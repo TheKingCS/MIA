@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1936 files, 404,373 lines; 1936 files describe themselves; 21,860 of 22,006 classes and functions are documented.
+1938 files, 404,914 lines; 1938 files describe themselves; 21,895 of 22,042 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-745 files, 212,657 lines; 10,458 of 10,536 classes and functions documented
+746 files, 213,126 lines; 10,488 of 10,566 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -269,6 +269,7 @@
 - `core/focus_presets.py`: What each person sees first (2026-10-01, accounts stage 2): MIA has dozens of apps, and a student, a homesteader and a small-business owner each need a different handful up front. A **focus** puts the most useful apps first and tucks the unlikely ones away. It never blocks anything: a tucked-away ap
 - `core/follow_through.py`: A short follow-up to one of her code answers, made whole (the live sweep, 2026-11-26: "What about this month?" after "How much did I spend last month?" got "check your bank statements", and "And the card?" after the truck loan's balance got a made-up balance). His last question and the new words are
 - `core/food_table.py`: MIA's built-in food table (DEC-0020): nutrition facts for about 7,800 everyday foods from the USDA's FoodData Central (public domain), per 100 g, in data/foods.tsv (tools/make_food_table.py builds it). Offline.
+- `core/frame_sim.py`: The framing simulator (the house plan's step 3, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "Could we make simulation for building structures and projects? And incorporate that with the missions and courses for it? Like sizing and materials and assembly"). A gable shed at his size,
 - `core/free_build.py`: The free build: his own parts, wired to his board as he likes, checked by what each part's spec says (Zac, 2026-11-25: "tell what hardware I have and simulate connecting it"). Where a lab's circuit is judged against its own build (core/esp32_sim.py), here there's no build to follow: each part is jud
 - `core/freedom.py`: Freedom (DEC-0038; Life Runway, slice E of docs/COGNITIVE_EXTENSION_PROPOSAL.md): the way out of the job you're saving to leave, in numbers. The person's own plan, never a child's. Every figure says what it is (`figure_kind`: Fact, Calculation or Missing, DEC-0113).
 - `core/freedom_actions.py`: Freedom's actions (DEC-0038, core/freedom.py) on the action contract: proposed in plain words, approved, run.
@@ -1044,7 +1045,7 @@
 
 ## tests/: the test suite: what each part must do
 
-781 files, 109,529 lines; 9,028 of 9,096 classes and functions documented
+782 files, 109,601 lines; 9,033 of 9,102 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1270,6 +1271,7 @@
 - `tests/test_follow_thread.py`: A conversation's thread (core/follow_through.thread, brainstorm round 18): a chain of follow-ups folded in turn, so the third leans on what the first two made of the question, and "same for X" is one of them.
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card.
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
+- `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own last message, and a finished run logged as carpentry practice. *(1 undocumented)*
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 
 - `tests/test_freedom.py`: Freedom (DEC-0038): the fund that covers the gap between a month of living and what the homestead earns, plus the builds; the estimated day; progress by period; what a shift buys. Every number from the person's own records, or their own number, and it says which (and what it is: Fact, Calculation or
 - `tests/test_gamification.py`: Unit tests for core.gamification.grant_xp() — the shared "credit XP credits + raise a real notification" helper every routine-completion hook (Workout/Kitchen/Maintenance/Budget) calls through. No Qt needed; fakes stand in for context.profiles/context.notifications/context.skills, same shape as test
