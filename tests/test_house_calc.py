@@ -21,7 +21,10 @@ def test_a_one_story_slab_house():
     assert _item(house, "roof trusses").qty == 17  # 32 ft at 24 in, plus one
     assert any(i.name.startswith("2x6") and "studs" in i.note for i in house.items)  # zone 4: R-20 walls
     assert _item(house, "architectural shingles").qty == 35
-    assert _item(house, "blown-in attic insulation to R-60").qty == 32
+    assert _item(house, "blown-in attic insulation to R-60").qty == 52  # 768 sq ft at about 15 a bag
+    assert any(i.name.startswith("1 in rigid foam R-5") for i in house.items)  # zone 4: R-20 plus R-5
+    assert _item(house, "5/8 in drywall").qty == 18 and _item(house, "ridge vent").qty == 33
+    assert not any(i.name.startswith("pressure-treated") for i in house.items)  # on a slab, the walls' own plates
     assert _item(house, "concrete for the thickened edge").qty == 4.56
     assert len(house.cuts) < 15  # grouped, one line for each part at its length
     assert any("permitted job" in n for n in house.notes)
@@ -43,3 +46,19 @@ def test_the_words_reach_it():
     assert _house_words({"structure": "two story house with a crawlspace in zone 5"}) == {
         "stories": 2, "foundation": "crawlspace", "climate_zone": 5}
     assert sizes_for("house", {"size": "24 by 32"})["width_ft"] == 24
+
+
+def test_the_fable_reviews_cases():
+    long = build_calcs.house(28, 40, roof="rafters")
+    rafters = next(i for i in long.items if "rafters" in i.note)
+    assert rafters.name.endswith("x 18 ft") and any("ridge board" in i.note for i in long.items)
+    assert not any("joined over studs" in c.part and "rafter" in c.part for c in long.cuts)
+    wide = build_calcs.house(40, 60, stories=2, foundation="crawlspace", climate_zone=6)
+    assert not any(i.name.startswith(" x") or i.name.startswith(" joist") for i in wide.items)
+    assert not any("joist hangers" in i.name for i in wide.items)
+    assert any(i.name.startswith("interior stairs") for i in wide.items)
+    assert any(i.name.startswith("R-30 batts for the floor") for i in wide.items)
+    assert any("frost line" in n for n in wide.notes)
+    mortar = next(i for i in wide.items if i.name.startswith("type S mortar"))
+    blocks = next(i for i in wide.items if i.name.startswith("8 x 8 x 16"))
+    assert mortar.qty == -(-blocks.qty // 12)
