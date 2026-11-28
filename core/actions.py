@@ -450,6 +450,7 @@ import core.esp32_lab  # noqa: E402,F401  (esplab.flash: a Build With ESP32 lab 
 import core.part_specs  # noqa: E402,F401  (partspec.add / remove: a part's spec he approved, for the free build)
 import core.bench_builds  # noqa: E402,F401  (benchbuild.save / remove / built: his builds on My Bench)
 import core.catch_actions  # noqa: E402,F401  (catch.log: a fish in his catch log)
+import core.frame_sim  # noqa: E402,F401  (framing.mission: a framing sim's real build made a mission)
 import core.account_actions  # noqa: E402,F401  (Profile, Settings)
 import core.system_helper  # noqa: E402,F401  (the system helper's three operations, FW-06)
 import core.model_store  # noqa: E402,F401  (her models removed and fetched again, REQ-HW-014)

@@ -643,6 +643,8 @@
       : call("POST", "/api/labs/" + encodeURIComponent(course || "esp32") + "/ask", { lesson, question, drill: drill || "", n: n || 0 }),
     courseSim: (course, lesson, wires, inputs, seconds, board) => demo ? demoOnly()
       : call("POST", "/api/labs/" + encodeURIComponent(course || "esp32") + "/sim", { lesson, wires, inputs, seconds, board: board || "" }),
+    framingSim: (width, length, answers) => demo ? demoOnly()
+      : call("POST", "/api/framing/sim", { width, length, answers: answers || [] }),
     courseRead: (course, lesson, seconds, board) => demo ? demoOnly()
       : call("POST", "/api/labs/" + encodeURIComponent(course || "esp32") + "/read", { lesson, seconds: seconds || 0, board: board || "" }),
     achievementsNew: () => demo ? Promise.resolve({ cards: [], more: 0 }) : call("GET", "/api/achievements/new"),

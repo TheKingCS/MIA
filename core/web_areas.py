@@ -103,6 +103,8 @@ YOU = Page("you", "The Picture of You", "assistant", "What she knows about you, 
            "you.html")
 STUDIO = Page("studio", "Theme Studio", "settings", "Make MIA look like you: themes, colours, light.", "studio.html")
 TRADES = Page("trades", "Trade Master", "workshop", "Any job or diagnosis, walked through step by step.", "trades.html")
+FRAMING = Page("framing", "Framing Sim", "workshop", "Frame a shed step by step, each answer checked, drawn to scale.",
+               "framing.html")
 PLANNER = Page("planner", "Planner", "workshop", "Plan a build or a garden together; confirmed, its steps are missions.",
                "planner.html")
 LOOKUP = Page("lookup", "Look It Up Online", "search", "Search the web through your own search engine.", "lookup.html")
@@ -165,7 +167,7 @@ AREAS: tuple[Area, ...] = (
          ("calendar", "notes", "life_notes", "operating_journal", "memories", "vault", "closet", "files", "relationships",
           CHECKIN, "observations", CONNECTIONS), hue="#ff8ad8", parent="home"),
     Area("learning", "Learning", "classroom", "Study, the library and what you're learning.",
-         ("classroom", "knowledge", "world_intel", GUITAR, LABS, BENCH, TRADES, PLANNER), hue="#6a5cff", parent="home",
+         ("classroom", "knowledge", "world_intel", GUITAR, LABS, BENCH, TRADES, FRAMING, PLANNER), hue="#6a5cff", parent="home",
          shortcuts=("skills",)),
     # ---- Finances' subdashboard
     Area("businesses", "Businesses", "business", "Each business: its money, its work, its customers.",

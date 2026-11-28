@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1938 files, 405,210 lines; 1938 files describe themselves; 21,908 of 22,054 classes and functions are documented.
+1939 files, 405,566 lines; 1939 files describe themselves; 21,919 of 22,065 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-746 files, 213,342 lines; 10,492 of 10,570 classes and functions documented
+746 files, 213,533 lines; 10,500 of 10,578 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -757,7 +757,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,033 lines; 65 of 65 classes and functions documented
+2 files, 5,052 lines; 66 of 66 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1045,7 +1045,7 @@
 
 ## tests/: the test suite: what each part must do
 
-782 files, 109,681 lines; 9,042 of 9,110 classes and functions documented
+782 files, 109,712 lines; 9,044 of 9,112 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1832,7 +1832,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-123 files, 23,302 lines
+124 files, 23,417 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -1871,6 +1871,7 @@
 - `web/field-kit.js`: field-kit.js — the Field Kit (claude, 2026-11-07, DEC-0125; the design canvas's Field Kit, DEC-0113). Renders MIA.fieldKit() (core/web_field_kit.py) in three tabs: Devices (what's plugged into the computer), Network (a hash's kind and a subnet, worked out in core by MIA.fieldKitCheck as you type) an
 - `web/files.js`: files.js — the Files screen (claude, 2026-10-16; Zac: the app only opened a chat). Renders MIA.files(path) (core/web_more.py, core/my_files.py): your own MIA files folder, with folders, Upload (from this phone or computer), Open (a picture, PDF, song or text shows here; anything else downloads), Ren
 - `web/flock.js`: flock.js — the Chickens screen (claude, 2026-10-21, DEC-0037). Renders MIA.flock() (core/web_flock.py): per flock, eggs today and this week, the lay rate, loose eggs, feed cost per dozen, two weeks of eggs, cartons on hand and the log. Log Eggs is one tap per count (the tap is the approval; Undo in 
+- `web/framing.js`: framing.js — the framing sim (claude, 2026-11-28; core/frame_sim.py, the house plan's step 3). The page keeps his answers; MIA.framingSim(width, length, answers) (POST /api/framing/sim) judges them in core exactly as by voice and returns each verdict, the next question and the frame's parts in inche
 - `web/freedom.js`: freedom.js — the Freedom screen (claude, 2026-10-21, DEC-0038). Renders MIA.freedom() (core/freedom.py): the estimated day and how far along the fund is, progress today / this week / this month, what a shift buys, how the fund adds up (each number with where it came from and what it is: Fact, Calcul
 - `web/glasses.js`: MIA on Display glasses (DEC-0016; Muse's composition H-0041/H-0043; Zac's layout, 2026-10-16; pins DEC-0024).
 - `web/grow-redirect.js`: grow-redirect.js — the old Grow page now lives in the Greenhouse (its Growing tab); this sends you there, keeping the part of the page asked for. Its own file because MIA's pages run no inline script (and not grow.js, which is the Grow Lab module the Greenhouse and asset pages load) (Content-Securit

@@ -536,6 +536,10 @@
   "action:savings_goal": {
    "status": "todo",
    "why": "savings goals (core/savings_goals): the loop to build is whether the month and paycheck figures she gives match what he actually puts in, and changing how she suggests them when they don't"
+  },
+  "action:framing": {
+   "status": "todo",
+   "why": "the framing sim (core/frame_sim): the loop to build is which steps his runs miss most, so she teaches those again (the lesson first, a hint sooner) and the mission's steps say more where he missed"
   }
  }
 }

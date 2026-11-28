@@ -98,7 +98,8 @@
       "partspec.remove",
       "benchbuild.save",
       "benchbuild.remove",
-      "benchbuild.built"
+      "benchbuild.built",
+      "framing.mission"
     ],
     "tiers": {
       "add_course": "act_within_grant",
@@ -153,7 +154,8 @@
       "partspec.add": "act_with_approval",
       "partspec.remove": "act_with_approval",
       "esplab.flash": "act_with_approval",
-      "path.start": "act_within_grant"
+      "path.start": "act_within_grant",
+      "framing.mission": "act_within_grant"
     },
     "outside": []
   },

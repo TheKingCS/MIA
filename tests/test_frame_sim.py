@@ -5,9 +5,12 @@ tests.test_frame_sim
 The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in
 code, where he is read back from her own messages, a finished run logged as carpentry practice and made a
 mission on his word; and the Fable review's cases: only an answer is judged, negations and swapped places are wrong.
+The screen's run (answers replayed, the frame drawn as it goes up) and its mission button as an action.
 """
 
 from types import SimpleNamespace
+
+import pytest
 
 from core import frame_sim
 
@@ -150,3 +153,31 @@ def test_a_finished_run_becomes_a_mission_on_his_word():
     assert "2x8 joists" in mission.objectives[1].description
     assert frame_sim.reply(context, SimpleNamespace(messages=[SimpleNamespace(role="assistant", content=said[-2])]),
                            "make it a mission").startswith("\"Build the 10 x 12 shed\" is already")
+
+
+def test_the_screen_replays_his_answers_and_draws_the_frame_as_it_goes_up():
+    first = frame_sim.run(10, 12, [])
+    assert first["next"]["n"] == 1 and not first["drawing"]["plan"]["parts"] and not first["drawing"]["end"]["parts"]
+    three = frame_sim.run(12, 10, ["15 ft 7 7/16", "2x6 at 24", "3/4"])
+    assert three["shed"]["title"] == "10 x 12 shed" and [s["ok"] for s in three["steps"]] == [True, False, True]
+    assert three["steps"][1]["lesson"] == "Lumber: nominal sizes and the crown"
+    assert three["next"]["title"] == "Cut the studs"
+    roles = {p["role"] for p in three["drawing"]["plan"]["parts"]}
+    assert {"outline", "diagonal", "joist", "rim", "sheet"} <= roles and "2x8 joists at 16 in" in \
+        three["drawing"]["plan"]["label"]  # a floor that would sag is drawn as the one that wouldn't
+    stopped = frame_sim.run(10, 12, ["15 ft 7 7/16", "remind me to call mom"])
+    assert len(stopped["steps"]) == 1 and stopped["unread"].startswith("I didn't catch an answer to \"Floor joists\"")
+    whole = frame_sim.run(10, 12, ["skip"] * 9)
+    assert whole["done"] and whole["next"] is None and {"rafter", "tie", "roof", "header", "brace"} <= {
+        p["role"] for p in whole["drawing"]["end"]["parts"]}
+
+
+def test_the_screens_mission_button_is_an_action():
+    from core import actions
+
+    context = SimpleNamespace(missions=_Missions())
+    kind = actions.ACTION_TYPES["framing.mission"]
+    assert kind.describe(context, {"width": 12, "length": 10}).startswith("Make the mission \"Build the 10 x 12 shed\"")
+    assert kind.execute(context, {"width": 10, "length": 12}).startswith("Made the mission")
+    with pytest.raises(actions.ActionError):
+        kind.describe(context, {"width": 40, "length": 12})

@@ -245,6 +245,13 @@ class LabSimRequest(BaseModel):
     board: str = ""
 
 
+class FramingSimRequest(BaseModel):
+    """The framing sim on the web (POST /api/framing/sim): the shed's size and his answers so far, one a step."""
+    width: float = 10
+    length: float = 12
+    answers: list[str] = Field(default_factory=list, max_length=9)
+
+
 class AchievementsSeenRequest(BaseModel):
     """Achievement cards closed: their ids (core/achievement_cards.mark_seen)."""
     ids: list[str] = Field(default_factory=list, max_length=50)
@@ -669,6 +676,7 @@ def create_app(context: AppContext) -> FastAPI:
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
     /api/labs/{course}/read.
     The ESP32 simulator runs a lab on his wires at POST /api/labs/{course}/sim (core/esp32_sim).
+    The framing sim runs at POST /api/framing/sim (core/frame_sim.run; web/framing.html).
     Ask MIA on a course page is POST /api/labs/{course}/ask (core/lab_ask.py).
     A lab's read runs as long as the lab needs unless asked otherwise (2 to 30 seconds).
     The labs' routes take Build With Arduino too, with the board he chose (`board`).
@@ -3386,6 +3394,17 @@ def create_app(context: AppContext) -> FastAPI:
                                               board_id=request.board),
                     "build": esp32_sim.build_progress(request.lesson, wires, course=course)}
         except (ValueError, TypeError) as problem:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem))
+
+    @app.post("/api/framing/sim")
+    def web_framing_sim(request: FramingSimRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """The framing sim's run on the web (core/frame_sim.run): his answers judged as by voice, the next question
+        and the frame drawn; pure, nothing kept, never a check's pass."""
+        from core import frame_sim
+
+        try:
+            return frame_sim.run(request.width, request.length, [a[:200] for a in request.answers])
+        except ValueError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem))
 
     @app.get("/api/achievements")

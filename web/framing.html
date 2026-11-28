@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Framing Sim — MIA</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    .fs-main { display: grid; gap: var(--gap); }
+    .fs-size { display: flex; gap: 0.6rem; align-items: end; flex-wrap: wrap; }
+    .fs-size label { display: grid; gap: 0.2rem; font-size: 0.85rem; }
+    .fs-size input { width: 5.5rem; }
+    .fs-ask { display: grid; gap: 0.6rem; }
+    .fs-ask .fs-q { font-size: 1.1rem; }
+    .fs-ask form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .fs-ask input[type=text] { flex: 1 1 14rem; min-width: 0; }
+    .fs-views { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .fs-view svg { width: 100%; height: auto; display: block; }
+    .fs-view .p-outline, .fs-view .p-diagonal { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+    .fs-view .p-diagonal { stroke-dasharray: 6 5; }
+    .fs-view .p-joist, .fs-view .p-rim, .fs-view .p-stud, .fs-view .p-plate, .fs-view .p-king,
+    .fs-view .p-jack, .fs-view .p-ridge { fill: rgba(var(--rgb-accent), 0.55); stroke: var(--accent); stroke-width: 0.5; }
+    .fs-view .p-sheet { fill: rgba(var(--rgb-accent), 0.08); stroke: var(--line); stroke-width: 0.8; }
+    .fs-view .p-header { fill: rgba(var(--rgb-accent), 0.85); stroke: var(--accent); stroke-width: 0.5; }
+    .fs-view .p-brace, .fs-view .p-tie { stroke: var(--attention); stroke-width: 2.5; }
+    .fs-view .p-rafter { stroke: var(--accent); stroke-width: 3.5; }
+    .fs-view .p-roof { stroke: var(--text); stroke-width: 1.5; }
+    .fs-view .new { filter: drop-shadow(0 0 3px var(--accent-glow)); }
+    .fs-steps { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+    .fs-steps li { padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--glass-line); }
+    .fs-steps li.ok { border-color: var(--ok); }
+    .fs-steps li.miss { border-color: var(--bad); }
+    .fs-steps b { display: block; }
+  </style>
+</head>
+<body data-app="framing" data-icon="workshop" class="mod-framing" data-say="Simulate building a 10 by 12 shed">
+  <!--
+    The framing sim (core/frame_sim.py, the house plan's step 3): a shed framed step by step, each answer judged in
+    code exactly as by voice, the floor plan and the end wall drawn to scale as they go up. MIA.framingSim() replays
+    the answers (POST /api/framing/sim: pure, nothing kept); the finished run's "Make It a Mission" is the
+    framing.mission action. Built by claude, 2026-11-28.
+  -->
+  <div class="layout" id="app" hidden>
+    <nav class="side" aria-label="Apps"></nav>
+    <main class="layout-main">
+      <header class="hero">
+        <h1>Framing Sim</h1>
+        <p class="tagline">Frame a shed the way a framer does, one step at a time: each answer checked, the frame drawn
+          to scale as it goes up.</p>
+      </header>
+      <div id="panel" class="fs-main"></div>
+    </main>
+  </div>
+  <script src="mia.js?v=17"></script>
+  <script src="icons.js"></script>
+  <script src="sound.js"></script>
+  <script src="places-watch.js"></script>
+  <script src="shell.js"></script>
+  <script src="framing.js"></script>
+</body>
+</html>

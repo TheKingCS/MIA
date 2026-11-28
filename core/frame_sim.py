@@ -27,7 +27,11 @@ simulator is never a check's pass. "Make it a mission" then puts the real build'
 shed's numbers (`make_mission`; "undo that" takes it back).
 
 `reply(context, conversation, words)` is the code route: "simulate building a 10 by 12 shed", "framing sim", then his
-answers, "hint", "skip", "repeat", "start over" and "stop the sim". The rules are rules of thumb said as such, never a
+answers, "hint", "skip", "repeat", "start over" and "stop the sim".
+
+**On screen** (web/framing.html): `run(width, length, answers)` replays the page's answers through the same judges
+(POST /api/framing/sim, nothing kept) with the next question and `drawing`: the floor plan and the end wall's parts
+to scale, each tagged with the step that put it up. The finished run's button is the action `framing.mission`. The rules are rules of thumb said as such, never a
 code approval: a real building is checked against the span tables and the local code.
 """
 
@@ -599,10 +603,24 @@ def mission_steps(shed: Shed) -> list[str]:
 
 
 def make_mission(context, shed: Shed) -> str:
-    """"Make it a mission" after a run: a mission "Build the 10 x 12 shed" with the real build's steps as its
-    objectives (`mission_steps`), his own; once (an open one of that name is said, not doubled); "undo that" takes it
+    """"Make it a mission" after a run, by voice: `_add_mission` inside an undo record, so "undo that" takes it
     back."""
     from core import undo_log
+    from core.person_settings import person_id
+
+    if getattr(context, "missions", None) is None:
+        return "Missions aren't on this MIA."
+    with undo_log.recording("framing_mission", person_id(context)) as change:
+        said = _add_mission(context, shed)
+    undo = getattr(context, "undo", None)
+    if undo is not None and said.startswith("Made"):
+        undo.add(change)
+    return said
+
+
+def _add_mission(context, shed: Shed) -> str:
+    """The mission itself (`make_mission` by voice, `framing.mission` from the screen): "Build the 10 x 12 shed"
+    with the real build's steps as its objectives, his own; an open one of that name is said, not doubled."""
     from core.person_settings import person_id
 
     missions = getattr(context, "missions", None)
@@ -612,16 +630,12 @@ def make_mission(context, shed: Shed) -> str:
     if any(m.name == name and getattr(m, "status", "") not in ("completed", "abandoned")
            for m in missions.all_missions()):
         return f"\"{name}\" is already in your Missions."
-    with undo_log.recording("framing_mission", person_id(context)) as change:
-        mission = missions.add_mission(name, icon="\U0001F528", profile_id=person_id(context),
-                                       summary=("The real build, in the order the framing sim walked it, with this "
-                                                "shed's numbers. Rules of thumb: check the span tables, your local "
-                                                "code and whether it needs a permit."))
-        for step in mission_steps(shed):
-            missions.add_objective(mission.mission_id, step, "tally", 1)
-    undo = getattr(context, "undo", None)
-    if undo is not None:
-        undo.add(change)
+    mission = missions.add_mission(name, icon="\U0001F528", profile_id=person_id(context),
+                                   summary=("The real build, in the order the framing sim walked it, with this "
+                                            "shed's numbers. Rules of thumb: check the span tables, your local "
+                                            "code and whether it needs a permit."))
+    for step in mission_steps(shed):
+        missions.add_objective(mission.mission_id, step, "tally", 1)
     return f"Made the mission \"{name}\" with {len(STEPS)} steps, one for each step of the build, in Missions."
 
 
@@ -681,3 +695,177 @@ def reply(context, conversation, words: str) -> Optional[str]:
             return make_mission(context, where["shed"])
         return None
     return answer(context, where, words)
+
+
+# ------------------------------------------------------------------ the screen (web/framing.html)
+
+
+def shed_for(width, length) -> Shed:
+    """A shed from the screen's sizes (the short side the span); ValueError outside 6-16 by 6-24 ft."""
+    try:
+        width, length = float(width), float(length)
+    except (TypeError, ValueError):
+        raise ValueError("Give the shed's width and length in feet.") from None
+    width, length = min(width, length), max(width, length)
+    if not (6 <= width <= 16 and 6 <= length <= 24):
+        raise ValueError("The framing sim builds a shed from 6 to 16 ft wide and up to 24 ft long.")
+    return Shed(width, length)
+
+
+def run(width, length, answers) -> dict:
+    """The screen's run: his answers so far (one a step, "skip" to skip one), each judged as by voice, then the next
+    question and the frame drawn for the steps done. Pure: the page keeps the answers, nothing here is kept.
+    {shed, steps: [{n, title, answer, ok, verdict, lesson}], next: {n, title, question, hint} or None, right, done,
+    of, drawing}. An answer that isn't one for its step stops the replay there, with `unread` saying so."""
+    shed = shed_for(width, length)
+    steps, right, unread = [], 0, ""
+    for n, said in enumerate(list(answers or [])[:len(STEPS)], 1):
+        step = STEPS[n - 1]
+        question = step.ask(shed, steps[-1]["answer"] if steps and step.key == "subfloor" else "")
+        text = " ".join(str(said or "").lower().split()).strip(" .!")
+        if re.fullmatch(_CONTROL["skip"], text):
+            ok, verdict = False, f"Skipped: {step.title}."
+        else:
+            judged = step.judge(str(said or ""), shed, question)
+            if judged is None:
+                unread = f"I didn't catch an answer to \"{step.title}\" there: say it like the question asks."
+                break
+            ok, verdict = judged
+        right += 1 if ok else 0
+        steps.append({"n": n, "title": step.title, "answer": str(said)[:200], "ok": ok, "verdict": verdict,
+                      "lesson": step.lesson[1] if not ok else ""})
+    done = len(steps) == len(STEPS)
+    following = None
+    if not done:
+        n = len(steps) + 1
+        step = STEPS[n - 1]
+        before = steps[-1]["answer"] if steps and step.key == "subfloor" else ""
+        following = {"n": n, "title": step.title, "question": step.ask(shed, before), "hint": step.hint}
+    return {"shed": {"width": shed.width, "length": shed.length, "title": shed.title}, "steps": steps,
+            "next": following, "right": right, "of": len(STEPS), "done": done, "unread": unread,
+            "drawing": drawing(shed, len(steps), [s["answer"] for s in steps]),
+            "note": "Rules of thumb, not a code approval: a real building is checked against the span tables and "
+                    "the local code."}
+
+
+def _joists_used(shed: Shed, said: str) -> tuple[str, float]:
+    """The joists the drawing shows: his size and spacing when they carry the span, else the rule of thumb's."""
+    size = _size(said or "")
+    spacing, given = _spacing(said or "")
+    spacing = spacing if given and spacing in SPACING_FACTOR else 16.0
+    if size and joist_span(size, spacing) >= shed.width:
+        return size, spacing
+    return next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "2x12"), 16.0
+
+
+def drawing(shed: Shed, upto: int, answers: list) -> dict:
+    """The frame as it stands after `upto` steps, to scale in inches, in two views: the floor plan (x along the
+    length, y across the width) and the end wall with the door (x across the width, y up from the subfloor). Each
+    part is {kind: line|rect, role, step, x1, y1, x2, y2 | x, y, w, h}; the page only scales and draws them."""
+    L, W = shed.length * 12, shed.width * 12
+    plan, end = [], []
+
+    def line(view, role, step, x1, y1, x2, y2):
+        """A line part, kept when its step is done."""
+        if step <= upto:
+            view.append({"kind": "line", "role": role, "step": step, "x1": round(x1, 2), "y1": round(y1, 2),
+                         "x2": round(x2, 2), "y2": round(y2, 2)})
+
+    def rect(view, role, step, x, y, w, h):
+        """A rectangle part, kept when its step is done."""
+        if step <= upto:
+            view.append({"kind": "rect", "role": role, "step": step, "x": round(x, 2), "y": round(y, 2),
+                         "w": round(w, 2), "h": round(h, 2)})
+
+    # the floor plan
+    rect(plan, "outline", 1, 0, 0, L, W)
+    line(plan, "diagonal", 1, 0, 0, L, W)
+    line(plan, "diagonal", 1, 0, W, L, 0)
+    size, spacing = _joists_used(shed, answers[1] if len(answers) > 1 else "")
+    x = 0.0
+    while x <= L - 1.5:
+        rect(plan, "joist", 2, x, 0, 1.5, W)
+        x += spacing
+    rect(plan, "joist", 2, L - 1.5, 0, 1.5, W)
+    rect(plan, "rim", 2, 0, 0, L, 1.5)
+    rect(plan, "rim", 2, 0, W - 1.5, L, 1.5)
+    for row in range(math.ceil(W / 48)):  # 4x8 sheets across the joists, each row's joints 4 ft from the last's
+        y, x = row * 48.0, -48.0 if row % 2 else 0.0
+        while x < L:
+            start, stop = max(0.0, x), min(L, x + 96.0)
+            if stop > start:
+                rect(plan, "sheet", 3, start, y, stop - start, min(48.0, W - y))
+            x += 96.0
+    # the end wall, with the door
+    H = STUD_WALL_IN
+    rect(end, "plate", 4, 0, 0, W, 1.5)
+    rect(end, "plate", 4, 0, H - 3, W, 3)
+    door, height = shed.door_in, 82.5
+    left = (W - door) / 2
+    header = {"2x6": 5.5, "2x8": 7.25, "2x10": 9.25, "2x12": 11.25}.get(header_for(door), 9.25)
+    x = 0.0
+    while x <= W - 1.5:
+        if not (left - 3 < x < left + door + 1.5):
+            rect(end, "stud", 4, x, 1.5, 1.5, H - 4.5)
+        x += 16
+    rect(end, "stud", 4, W - 1.5, 1.5, 1.5, H - 4.5)
+    for kx in (left - 3, left + door + 1.5):  # king studs
+        rect(end, "king", 5, kx, 1.5, 1.5, H - 4.5)
+    for jx in (left - 1.5, left + door):  # jack studs
+        rect(end, "jack", 5, jx, 1.5, 1.5, height - 1.5)
+    rect(end, "header", 5, left - 1.5, height, door + 3, header)
+    line(end, "brace", 6, W * 0.15, H - 6, -18, -6)
+    rise = (W / 2) * PITCH / 12
+    tail = OVERHANG_IN
+    for sign in (1, -1):
+        x0 = W / 2 - sign * (W / 2 + tail)
+        line(end, "rafter", 7, x0, H - tail * PITCH / 12, W / 2, H + rise)
+    rect(end, "ridge", 7, W / 2 - 0.75, H + rise - 5.5, 1.5, 7.25)
+    tie_y = H + rise / 3
+    line(end, "tie", 8, W * (1 / 6), tie_y, W * (5 / 6), tie_y)
+    for sign in (1, -1):
+        x0 = W / 2 - sign * (W / 2 + tail)
+        line(end, "roof", 9, x0, H - tail * PITCH / 12 + 2, W / 2, H + rise + 2)
+    return {"plan": {"w": L, "h": W, "parts": plan, "label": f"Floor plan, {shed.length:g} x {shed.width:g} ft: "
+                     f"{size} joists at {spacing:g} in" if upto >= 2 else "Floor plan"},
+            "end": {"w": W, "h": H + rise + 4, "below": 6, "parts": end, "label": f"End wall, {shed.width:g} ft, "
+                    f"the door {say_inches(door)} wide"}}
+
+
+# ------------------------------------------------------------------ the mission as an action (the screen's button)
+
+
+def _describe_mission(context, params) -> str:
+    """The approval sentence for `framing.mission`; ActionError for a shed out of the sim's range or no missions."""
+    from core.actions import ActionError
+
+    try:
+        shed = shed_for(params.get("width"), params.get("length"))
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+    if getattr(context, "missions", None) is None:
+        raise ActionError("Missions aren't on this MIA.")
+    return f"Make the mission \"Build the {shed.title}\": the real build's {len(STEPS)} steps with its numbers"
+
+
+def _do_mission(context, params) -> str:
+    """Does `framing.mission` (the contract keeps its undo)."""
+    from core.actions import ActionError
+
+    try:
+        shed = shed_for(params.get("width"), params.get("length"))
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+    return _add_mission(context, shed)
+
+
+def _register_actions() -> None:
+    """Puts `framing.mission` on the action contract (core/actions.py imports this module)."""
+    from core.actions import ACTION_TYPES, ActionType
+
+    ACTION_TYPES["framing.mission"] = ActionType("framing.mission", "Make It a Mission",
+                                                 {"width": "the shed's width, ft", "length": "its length, ft"},
+                                                 _describe_mission, _do_mission)
+
+
+_register_actions()
