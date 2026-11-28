@@ -67,7 +67,7 @@ def test_the_words_reach_it(context):
     assert paycheck_plan.reply(context, "what's a good way to budget my paycheck?") is None
 
 
-def test_the_reviews_cases(context):
+def test_the_paycheck_reviews_cases_are_fixed(context):
     budget = context.budget
     soon = (TODAY + timedelta(days=4)).isoformat()
     budget.add_income_source("Job A", 2000.0, soon, recurrence="biweekly")
