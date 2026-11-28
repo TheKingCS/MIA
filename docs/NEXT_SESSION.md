@@ -21,9 +21,17 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
   Goals tab. MIA only keeps the count: no money moves (Plaid stays deferred).
 - Also: "how much plywood do I have?" and "where's my drill?" across every store of his things
   (core/stock_lookup), never a made-up place.
-- Next in the plan: step 5, the paycheck plan (bills before the next paycheck, each goal's share, then what's
-  free; nothing moved), then step 3, the build simulation tied to the carpentry course and missions. Q-0020
-  (store prices through her browser) and Q-0021 (paycheck transfers once a bank is linked) wait on Zac.
+- Step 5, the paycheck plan (core/paycheck_plan): "plan my paycheck", "what should I do with my next paycheck?":
+  every job paying that day summed, overdue bills and the bills and debt minimums due before the next payday,
+  the budgets' share (less their own bills), each goal's share, and what's free or short; business records left
+  out; nothing moved. On the Money screen's Goals tab.
+- Step 3, the framing sim (core/frame_sim): "simulate building a 10 by 12 shed" frames it in nine steps judged in
+  code (diagonals, joists, subfloor, studs, header and jacks, bracing, a rafter by the slope factor, rafter ties,
+  drip edge), a miss naming its carpentry lesson; a finished run is carpentry practice, and "make it a mission"
+  puts the real build's steps into Missions with the shed's numbers. Voice only so far.
+- Next: the framing sim on screen (the frame drawn to scale as it goes up, parity), more structures in it (a
+  stud wall alone, a deck, a house's wall), and the electronics side of the Blueprint idea. Q-0020 (store prices
+  through her browser) and Q-0021 (paycheck transfers once a bank is linked) wait on Zac.
 
 
 **2026-11-26: conversation, money and automation sweeps.** At the PC: "what about this month?" after a spending

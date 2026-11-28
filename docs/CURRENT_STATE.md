@@ -11,8 +11,11 @@ drywall, cut list) and priced by phase (core/build_cost: his own prices for exac
 prices said as estimates, a contingency, what's assumed and left out). Savings goals (core/savings_goals, in the
 budget store, sealed) say a month and a paycheck to a date; the Money screen has a Goals tab; only the count
 changes, never money. Stock questions ("where's my drill?") read every store of his things (core/stock_lookup).
-Each was Fable-reviewed and its findings fixed. Next: the paycheck plan, then the build simulation. Waiting on
-Zac: Q-0018 to Q-0021. 8851 passing.
+A plan for his next paycheck (core/paycheck_plan: bills before the next one, budgets, goals, what's free; nothing
+moved) and a framing simulator (core/frame_sim: a shed framed in nine steps judged in code, a miss naming its
+carpentry lesson, a finished run counted as practice and made a mission on his word) followed. Each was
+Fable-reviewed and its findings fixed. Next: the framing sim on screen, more structures in it, the electronics side
+of the Blueprint idea. Waiting on Zac: Q-0018 to Q-0021. 8865 passing.
 
 **2026-11-25, night: the Fable reviews, and what they changed.** A Fable review of the day's 113 commits, two
 Fable audits of every write tool, and sweeps 11 to 19, each followed by a fresh Fable review. What stands now:
