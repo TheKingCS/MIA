@@ -17,7 +17,9 @@ insulation, inside), with a contingency (`CONTINGENCY`); it says what it assumed
 windows) and what isn't in it (permits and fees, labor, site work, the trades, finishes, tax and delivery).
 `say_house(context, words)` answers "what would a 24 by 32 house cost to build?" and only that: every word of the
 question has to be one a build-cost question uses (`_ALLOWED`), so "what does a 24x32 house cost to heat" or "a 12 by
-16 dog house" isn't answered with a house's materials. `house_from` and `total_with_contingency` give the same
+16 dog house" isn't answered with a house's materials; a part named before the size ("cost to roof a 24 by 32 house",
+"how much do trusses cost for ...") is a part's question, and "how much is a 24 by 32 house" without a build word a
+price to buy; both are left to the rest of her. `house_from` and `total_with_contingency` give the same
 estimate to a savings goal (core/savings_goals). Read only.
 """
 
@@ -193,7 +195,9 @@ def say(context, result, assumed: str = "") -> str:
 _ALLOWED = set("""
 hey mia ok okay so please can could you tell me roughly about approximately approx just
 how much what whats what's is would will does do it be the a an of for to cost costs costing price priced money
-build building built make total estimate estimated materials material i need ballpark
+build building built make total estimate estimated materials material i ballpark
+my us we our new small little simple basic are foundation gable that's thats wide long deep gonna going right now
+if myself ourselves put up own diy actually today all ready shell
 house home cabin ft feet foot by x
 one two three single double story stories storey storeys level levels 1 2 3 1-story 2-story one-story two-story
 on with and slab crawlspace crawl space crawl-space trusses truss rafters rafter stick framed roof zone climate in
@@ -202,11 +206,17 @@ windows window
 _COST_WORD = re.compile(r"\b(?:cost|costs|costing|price|priced|how much)\b")
 
 
-def _words_are_a_build_cost(words: str) -> bool:
-    """Pure logic. Whether every word is one a house's build-cost question uses (sizes and small numbers allowed,
-    never a year), and it asks a cost."""
+_SIZE_AT = re.compile(r"\d+(?:\.\d+)?\s*(?:'|ft|feet|foot)?\s*(?:by|x)\s*\d")
+# a part of the house named before its size: "cost to roof a 24 by 32 house", "how much do trusses cost for ..."
+_PART = re.compile(r"\b(?:roof|roofing|trusses|truss|rafters?|windows?|slab|crawl ?space|crawl-space|foundation|siding"
+                   r"|insulation|drywall|framing|lumber)\b")
+
+
+def only_build_words(words: str) -> bool:
+    """Pure logic. Whether every word of a house's description is one a build question uses: sizes and small
+    numbers, never a year ("in 199", "in 1990") or a word like "dog", "tree", "heat" or "basement"."""
     text = (words or "").lower().replace("’", "'")
-    if not _COST_WORD.search(text):
+    if re.search(r"\bin (?:the )?(?:\d{3,}|'\d\d)\b", text):
         return False
     tokens = re.findall(r"[a-z0-9'.-]+", re.sub(r"(\d)(x)(\d)", r"\1 x \3", re.sub(r"(\d)\s*'", r"\1 ft", text)))
     for token in tokens:
@@ -215,6 +225,22 @@ def _words_are_a_build_cost(words: str) -> bool:
             continue
         if re.fullmatch(r"\d{1,3}(?:\.\d+)?", token):
             continue  # a size, a story count, a zone, a window count; never a year
+        return False
+    return True
+
+
+def _words_are_a_build_cost(words: str) -> bool:
+    """Pure logic. Whether the words ask what a whole house costs to build: a cost word, only build words
+    (`only_build_words`), no part of the house named before its size (that's a part's cost), and "how much is a
+    24 by 32 house" only with a build word (without one it's a price to buy)."""
+    text = (words or "").lower().replace("’", "'")
+    if not _COST_WORD.search(text) or not only_build_words(text):
+        return False
+    size = _SIZE_AT.search(text)
+    if size and _PART.search(text[:size.start()]):
+        return False
+    if re.search(r"\bhow much (?:is|are)\b", text) and not re.search(r"\b(?:build|building|built|make|materials?)\b",
+                                                                      text):
         return False
     return True
 

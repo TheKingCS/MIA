@@ -615,8 +615,8 @@ class SavingsGoal:
     def from_dict(data: dict) -> "SavingsGoal":
         """A goal from its JSON, with defaults for anything missing."""
         return SavingsGoal(goal_id=data.get("goal_id", uuid.uuid4().hex[:10]), name=data.get("name", ""),
-                           target_amount=data.get("target_amount", 0.0), target_date=data.get("target_date"),
-                           saved=data.get("saved", 0.0), notes=data.get("notes", ""),
+                           target_amount=data.get("target_amount") or 0.0, target_date=data.get("target_date"),
+                           saved=data.get("saved") or 0.0, notes=data.get("notes") or "",
                            created_at=data.get("created_at", ""), last_added_date=data.get("last_added_date"))
 
 
@@ -1504,8 +1504,8 @@ class BudgetManager:
 
     def add_savings_goal(self, name: str, target_amount: float, target_date: Optional[str] = None, saved: float = 0.0,
                          notes: str = "") -> SavingsGoal:
-        """A new savings goal; ValueError for a blank name, a target of zero or less, a negative amount saved, or a
-        date that isn't one."""
+        """A new savings goal; ValueError for a blank name, a target of zero or less, a negative amount saved, a name
+        already a goal's, or a date that isn't one or has gone."""
         name = " ".join(str(name or "").split())
         if not name:
             raise ValueError("A savings goal needs a name.")
@@ -1513,6 +1513,10 @@ class BudgetManager:
             raise ValueError(f"target_amount must be more than zero, got {target_amount}")
         if saved < 0:
             raise ValueError(f"saved must not be negative, got {saved}")
+        if any(g.name.lower() == name.lower() for g in self._savings_goals):
+            raise ValueError(f"There's already a savings goal called {name}.")
+        if target_date and self._checked_goal_date(target_date) < _today_iso():
+            raise ValueError("That date has already gone: a savings goal's date is ahead.")
         goal = SavingsGoal(goal_id=uuid.uuid4().hex[:10], name=name, target_amount=float(target_amount),
                            target_date=self._checked_goal_date(target_date), saved=float(saved or 0.0), notes=notes,
                            created_at=datetime.now().isoformat(timespec="seconds"))

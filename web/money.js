@@ -253,7 +253,14 @@
   // money in only counts it: MIA moves no money.
   function goals() {
     const g = page.goals || [];
-    return [section("Savings goals", "Add a goal", () => add("savings_goal", "A savings goal"),
+    const p = page.paycheck;
+    // The next paycheck's plan (core/paycheck_plan.py): bills before the next one, budgets, goals, what's free.
+    const card = p ? el("section", { class: "glass money-section" },
+      el("div", { class: "sect" }, el("h2", {}, "Your next paycheck")),
+      el("div", { class: "rows" },
+        row(p.source + " · " + day(p.payday), "bills " + fmt(p.bills) + " · budgets " + fmt(p.spending) + " · goals " + fmt(p.goals),
+          fmt(p.free), p.free < 0 ? "overdue" : "", null, el("div", { class: "row-sub dim" }, p.said)))) : null;
+    return [card, section("Savings goals", "Add a goal", () => add("savings_goal", "A savings goal"),
       g.map((x) => el("div", { class: "row money-row" + (x.behind ? " overdue" : "") },
         el("div", {}, el("div", { class: "row-title" }, x.name),
           el("div", { class: "bar" }, el("div", { class: "bar-fill", style: "width:" + Math.min(100, x.percent) + "%" })),
@@ -264,7 +271,7 @@
             const values = await form("Into " + x.name, page.forms.savings_put_in.fields, {});
             if (values) act({ kind: "savings_goal.put_in", params: { goal_id: x.id, amount: values.amount } });
           }), editBtn("savings_goal", x), delBtn("savings_goal", x))))),
-      "No savings goals yet. Add one for a build (or ask MIA: \"start a savings goal for a 24 by 32 house by June 2028\").")];
+      "No savings goals yet. Add one for a build (or ask MIA: \"start a savings goal for a 24 by 32 house by June 2028\").")].filter(Boolean);
   }
 
   function trends() {

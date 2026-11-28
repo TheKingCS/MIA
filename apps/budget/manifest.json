@@ -83,7 +83,8 @@
       "spending_vs_usual",
       "add_savings_goal",
       "add_to_savings_goal",
-      "get_savings_goals"
+      "get_savings_goals",
+      "get_paycheck_plan"
     ],
     "actions": [
       "bill.add",
@@ -181,7 +182,8 @@
       "savings_goal.add": "act_within_grant",
       "savings_goal.edit": "act_within_grant",
       "savings_goal.delete": "act_with_approval",
-      "savings_goal.put_in": "act_within_grant"
+      "savings_goal.put_in": "act_within_grant",
+      "get_paycheck_plan": "observe"
     },
     "outside": [
       "get_receipt"

@@ -1129,6 +1129,18 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
         trigger_phrases=("my savings goals", "how much should i save", "on pace to save", "save each paycheck",
                          "save every paycheck"),
     ))
+    from core import paycheck_plan
+
+    registry.register(AssistantAction(
+        name="get_paycheck_plan", domain="savings",
+        description="A plan for his next paycheck: the bills and debt minimums due before the one after, his "
+                    "budgets' share for those days, each savings goal's share, and what's left free (or how short). "
+                    "MIA never moves money.",
+        parameters=_obj({}, []),
+        handler=paycheck_plan.action_plan,
+        trigger_phrases=("plan my paycheck", "split my paycheck", "paycheck plan", "do with my paycheck",
+                         "do with my next paycheck", "divide my paycheck"),
+    ))
     registry.register_domain_keywords("savings", ("savings goal", "savings goals"))
 
     # -- kitchen: recipes & meals ------------------------------------------

@@ -1,0 +1,67 @@
+"""
+tests.test_paycheck_plan
+==========================
+
+The next paycheck's plan (core/paycheck_plan, the house plan's step 5): the bills due before the next payday, the
+budgets' share, each goal's share and what's left; said, never moved.
+"""
+
+from datetime import date, timedelta
+from types import SimpleNamespace
+
+import pytest
+
+from core import assistant_turn, paycheck_plan
+from core.budget_manager import BudgetManager
+
+
+@pytest.fixture
+def context(tmp_path):
+    """A budget with a biweekly paycheck on a fixed day, a bill inside its stretch and one after, a grocery budget and a
+    savings goal."""
+    ctx = SimpleNamespace()
+    ctx.budget = BudgetManager(ctx, data_dir=tmp_path)
+    return ctx
+
+
+TODAY = date.today()  # the code route reads today, so the records are dated from it
+
+
+def _fill(budget):
+    """The fixture's records, dated from TODAY."""
+    budget.add_income_source("Paycheck", 1800.0, (TODAY + timedelta(days=3)).isoformat(), category="Salary",
+                             recurrence="biweekly")
+    budget.add_bill("Electric", 120.0, (TODAY + timedelta(days=9)).isoformat(), recurrence="monthly")
+    budget.add_bill("Rent", 900.0, (TODAY + timedelta(days=20)).isoformat(), category="Mortgage/Rent",
+                    recurrence="monthly")
+    budget.set_budget_target("Groceries", 600.0)
+    budget.add_savings_goal("House", 26000.0, (TODAY + timedelta(days=364)).isoformat())
+
+
+def test_the_plan_covers_the_stretch_to_the_next_payday(context):
+    _fill(context.budget)
+    found = paycheck_plan.plan(context, TODAY)
+    assert found["payday"] == TODAY + timedelta(days=3) and found["until"] == TODAY + timedelta(days=16)
+    assert [b[0] for b in found["bills"]] == ["Electric"] and found["bills_total"] == 120.0
+    assert round(found["spending_total"]) == round(600 * 14 / 30.44)
+    assert found["goals"][0][0] == "House" and 950 < found["goals_total"] < 1050
+    assert found["free"] == round(1800 - 120 - found["spending_total"] - found["goals_total"], 2)
+    said = paycheck_plan.say(context, TODAY)
+    payday, short = paycheck_plan._day(TODAY + timedelta(days=3), TODAY), paycheck_plan._short
+    assert said.startswith(f"Your next paycheck: Paycheck, $1,800, {payday}.")
+    assert (f"Due before the next one ({short(TODAY + timedelta(days=17))}): Electric $120 "
+            f"({short(TODAY + timedelta(days=9))}): $120.") in said
+    assert said.endswith("Nothing moves until you move it.")
+
+
+def test_without_a_paycheck_it_says_what_to_add(context):
+    assert paycheck_plan.say(context).startswith("I don't know your paycheck yet")
+
+
+def test_the_words_reach_it(context):
+    _fill(context.budget)
+    for words in ("plan my paycheck", "what should I do with my next paycheck?", "how should I split my paycheck",
+                  "Mia, where should my paycheck go?"):
+        assert assistant_turn._own_tool_reply(context, words).startswith("Your next paycheck:"), words
+    assert paycheck_plan.reply(context, "when is my next paycheck?") is None
+    assert paycheck_plan.reply(context, "what's a good way to budget my paycheck?") is None

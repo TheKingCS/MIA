@@ -1809,7 +1809,8 @@ def _own_tool_reply(context, prompt: str):
     course (log_practice: the course named whole, never "guitar hero"; unnamed only as "practiced", never a day or a
     game), "the tenant paid $1800 today" rent on his rental or investment property (record_rental_income; never his own rent,
     never the same payment twice), "what's due today?" today's things then the overdue (core/today.due_today_said), "what reports do you send
-    me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what would a 24 by 32 house cost to build?" its materials priced by phase (core/build_cost), "how are my savings goals?" a month and a paycheck for each (core/savings_goals), "what's overdue?"
+    me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what would a 24 by 32 house cost to build?" its materials priced by phase (core/build_cost), "how are my savings goals?" a month and a paycheck for each (core/savings_goals), "plan my paycheck" its
+    bills, budgets, goals and what's free (core/paycheck_plan), "what's overdue?"
     everything
     overdue on his list
     (core/today.overdue_said), "what has the shed cost me?" its money and hours
@@ -2236,6 +2237,15 @@ def _own_tool_reply(context, prompt: str):
 
         if not morning_briefing._OFF.search(said):  # "stop the morning report" is the briefing's own off switch
             return _run_own(context, "stop_standing_report", {"question": said})
+    try:  # "plan my paycheck", "what should I do with my next paycheck?" (core/paycheck_plan)
+        from core import paycheck_plan
+
+        paycheck = paycheck_plan.reply(context, said)
+    except Exception:
+        log.exception("Couldn't plan the paycheck")
+        paycheck = None
+    if paycheck:
+        return paycheck
     try:  # "how are my savings goals?", "how much should I save each paycheck for the house?" (core/savings_goals)
         from core import savings_goals
 

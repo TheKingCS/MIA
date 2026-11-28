@@ -32,7 +32,12 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 _NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
-                 "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "eighteen": 18, "twenty-four": 24}
+                 "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "eighteen": 18,
+                 "twenty": 20, "twenty-four": 24, "thirty": 30, "ninety": 90}
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_SEASON_END = {"spring": (5, 31), "summer": (8, 31), "fall": (11, 30), "autumn": (11, 30), "winter": (2, 28)}
+_HOLIDAYS = {"christmas": (12, 25), "new year": (12, 31), "new year's": (12, 31), "thanksgiving": (11, 22),
+             "halloween": (10, 31), "the fourth of july": (7, 4), "july 4th": (7, 4)}
 _NO_STORE = "Savings goals live in the Money app, which isn't set up here."
 
 
@@ -49,23 +54,55 @@ def _add_months(day: date, months: int) -> date:
 
 
 def read_target_date(text, today: Optional[date] = None) -> Optional[str]:
-    """Pure logic. When he'd like a goal by, as YYYY-MM-DD: "June 2028" (its last day), "in 18 months", "in two
-    years", "2028" or "end of 2028" (Dec 31), "next year", or any date core/budget_manager.read_date reads; None when
-    it can't be read."""
+    """Pure logic. When he'd like a goal by, as YYYY-MM-DD: "June 2028" or "in May 2027" (the month's last day), "by
+    June" (the next June's), "in 18 months", "in two weeks", "in 90 days", "next month", "2028" or "end of 2028" (Dec
+    31), "next year", "next summer" (its end), "before Christmas", "by Friday" (the next one), or any date
+    core/budget_manager.read_date reads (a day without a year that's already gone this year is next year's); None
+    when it can't be read."""
     from core.budget_manager import read_date
 
     today = today or datetime.now().date()
     words = " ".join(str(text or "").lower().replace(",", " ").split())
-    words = re.sub(r"^(?:by|before|around|about|for)\s+", "", words)
+    words = re.sub(r"^(?:by|before|around|about|for|till|until)\s+", "", words)
+    words = re.sub(r"^(?:in|on)\s+(?=[a-z]+\.?\s+\d{4}$|\d{4}$)", "", words)  # "in May 2027", "in 2028"
     if not words:
         return None
-    ahead = re.fullmatch(r"(?:in\s+)?(\d+|[a-z-]+)\s+(month|year)s?(?:\s+from\s+now)?", words)
+    ahead = re.fullmatch(r"(?:in\s+|within\s+)?(\d+|[a-z-]+)\s+(day|week|month|year)s?(?:\s+from\s+now)?", words)
     if ahead:
         count = int(ahead.group(1)) if ahead.group(1).isdigit() else _NUMBER_WORDS.get(ahead.group(1))
         if count:
-            return _add_months(today, count * (12 if ahead.group(2) == "year" else 1)).isoformat()
+            unit = ahead.group(2)
+            if unit in ("day", "week"):
+                return (today + timedelta(days=count * (7 if unit == "week" else 1))).isoformat()
+            return _add_months(today, count * (12 if unit == "year" else 1)).isoformat()
     if words in ("next year", "end of next year", "the end of next year"):
         return date(today.year + 1, 12, 31).isoformat()
+    if words in ("next month", "the end of next month", "end of next month"):
+        return (_month_end(today.year + 1, 1) if today.month == 12 else _month_end(today.year, today.month + 1)).isoformat()
+    season = re.fullmatch(r"(?:next|this|the end of|end of)?\s*(spring|summer|fall|autumn|winter)", words)
+    if season:
+        month, day = _SEASON_END[season.group(1)]
+        year = today.year + (1 if season.group(1) == "winter" and today.month > 2 else 0)
+        end = date(year, month, 29 if (month, day) == (2, 28) and calendar.isleap(year) else day)
+        if end <= today or (words.startswith("next") and (end - today).days < 270):
+            end = date(end.year + 1, month, 29 if (month, day) == (2, 28) and calendar.isleap(end.year + 1) else day)
+        return end.isoformat()
+    if words in _HOLIDAYS:
+        month, day = _HOLIDAYS[words]
+        end = date(today.year, month, day)
+        return (end if end > today else date(today.year + 1, month, day)).isoformat()
+    if words.removeprefix("next ") in _WEEKDAYS:
+        ahead_days = (_WEEKDAYS.index(words.removeprefix("next ")) - today.weekday()) % 7 or 7
+        return (today + timedelta(days=ahead_days)).isoformat()
+    alone = re.fullmatch(r"([a-z]+)", words)
+    if alone:
+        for form in ("%B", "%b"):
+            try:
+                month = datetime.strptime(alone.group(1) if form == "%B" else alone.group(1)[:3], form).month
+            except ValueError:
+                continue
+            end = _month_end(today.year, month)
+            return (end if end > today else _month_end(today.year + 1, month)).isoformat()
     year = re.fullmatch(r"(?:(?:the\s+)?end\s+of\s+)?(\d{4})", words)
     if year:
         return date(int(year.group(1)), 12, 31).isoformat()
@@ -77,17 +114,23 @@ def read_target_date(text, today: Optional[date] = None) -> Optional[str]:
             except ValueError:
                 continue
             return _month_end(int(named.group(2)), month).isoformat()
-    return read_date(words)
+    found = read_date(words)
+    if found and found < today.isoformat() and not re.search(r"\d{4}|\d+[/-]\d+[/-]\d+", words):
+        try:  # "by March 3" said in November is next March
+            return date.fromisoformat(found).replace(year=today.year + 1).isoformat()
+        except ValueError:
+            return None
+    return found
 
 
 def paydays_between(sources, start: date, end: date) -> int:
     """Pure logic. How many paydays fall from `start` to `end` (both counted), across the salary income sources that
-    repeat; 0 without one. Looks at most ten years ahead."""
+    repeat; 0 without one. Looks at most thirty years ahead."""
     from core.budget_manager import next_income_due_date
     from core.calendar_manager import date_recurs_on
 
     count = 0
-    stop = min(end, start + timedelta(days=3660))
+    stop = min(end, start + timedelta(days=11000))
     for source in sources or ():
         if getattr(source, "category", "") != "Salary" or not getattr(source, "recurrence", None):
             continue
@@ -108,10 +151,11 @@ def paydays_between(sources, start: date, end: date) -> int:
 
 def plan_for(goal, sources, today: date) -> dict:
     """Pure logic. Where a goal stands: {left, percent, months, per_month, paydays, per_paycheck, past, behind}. The
-    month and paycheck figures are None without a date (or once it's reached or its date has passed); `behind` is
+    month and paycheck figures are None without a date (or once it's reached, or its date is today or gone; `months`
+    can be under 1, while `per_month` is never more than what's left); `behind` is
     how far what's saved trails an even pace from the day the goal was made to its date (0 in its first two
     weeks)."""
-    target, saved = float(goal.target_amount or 0), float(goal.saved or 0)
+    target, saved = float(goal.target_amount or 0), float(goal.saved or 0)  # a blank in the file reads as 0
     left = max(0.0, target - saved)
     out = {"left": round(left, 2), "percent": int(min(100, 100 * saved / target)) if target else 0, "months": None,
            "per_month": None, "paydays": 0, "per_paycheck": None, "past": False, "behind": 0.0}
@@ -121,11 +165,13 @@ def plan_for(goal, sources, today: date) -> dict:
         end = date.fromisoformat(goal.target_date)
     except ValueError:
         return out
-    if end <= today:
+    if end < today:
         out["past"] = True
         return out
-    months = max(1.0, (end - today).days / 30.44)
-    out["months"], out["per_month"] = months, left / months
+    if end == today:
+        return out  # months stays None: describe says its date is today
+    months = (end - today).days / 30.44
+    out["months"], out["per_month"] = months, left / max(1.0, months)
     paydays = paydays_between(sources, today, end)
     out["paydays"], out["per_paycheck"] = paydays, (left / paydays if paydays else None)
     try:
@@ -159,19 +205,30 @@ def when(iso: str) -> str:
 
 
 def describe(goal, plan: dict) -> str:
-    """One goal in words: saved of target, to go, and by its date a month and a paycheck, and if it's behind an even
-    pace."""
-    head = f"{goal.name}: {_whole(goal.saved)} of {_whole(goal.target_amount)} ({plan['percent']}%)"
+    """One goal in words: saved (rounded down, so it never looks reached) of target, to go (rounded up), and by its
+    date a month and a paycheck ("all of it before then" inside a month, "your one paycheck" for one), its date today
+    or gone said as such, and if it's behind an even pace."""
+    from core.region import money
+
+    saved = money(math.floor(float(goal.saved or 0) + 0.005), ",.0f")  # never rounded up to look reached
+    head = f"{goal.name}: {saved} of {_whole(goal.target_amount or 0)} ({plan['percent']}%)"
     if plan["left"] <= 0:
         return head + ", reached."
-    head += f", {_whole(plan['left'])} to go"
+    head += f", {_up(plan['left'])} to go"
     if not goal.target_date:
         return head + "; no date yet, so say when you'd like it by and I'll work out a month and a paycheck."
     if plan["past"]:
         return head + f"; its date ({when(goal.target_date)}) has passed, so a new date?"
-    said = head + f" by {when(goal.target_date)}: about {_up(plan['per_month'])} a month"
-    if plan["per_paycheck"]:
+    if plan["months"] is None:
+        return head + "; its date is today, so a new date?"
+    if plan["months"] <= 1.0:
+        said = head + f" by {when(goal.target_date)}: all of it before then"
+    else:
+        said = head + f" by {when(goal.target_date)}: about {_up(plan['per_month'])} a month"
+    if plan["per_paycheck"] and plan["paydays"] > 1:
         said += f", or {_up(plan['per_paycheck'])} from each of your {plan['paydays']} paychecks till then"
+    elif plan["per_paycheck"]:
+        said += ", from your one paycheck till then"
     said += "."
     if plan["behind"] > 0.05 * float(goal.target_amount or 0):
         said += f" That's {_whole(plan['behind'])} behind an even pace from when you started it."
@@ -249,11 +306,12 @@ _ASKS = (
     re.compile(r"how(?:'s| is| are)(?: my)? savings? goals?(?: (?:doing|going|coming along))?"),
     re.compile(r"how am i doing (?:on|with)(?: my)? (?:savings?(?: goals?)?|saving)"),
     re.compile(r"(?:what are|show me|list|read me|tell me)(?: all)? my savings goals"),
-    re.compile(r"(?:am i|are we) on (?:pace|track)(?: to save| with (?:my |the )?(?:savings?(?: goals?)?|saving))?"
-               r"(?: for (?P<what>.+))?"),
+    re.compile(r"(?:am i|are we) on (?:pace|track)(?P<saving> to save| with (?:my |the )?(?:savings?(?: goals?)?"
+               r"|saving))?(?: for (?P<what>.+))?"),
     re.compile(r"how much (?:should|do|would|must) i (?:need to )?(?:save|put (?:away|aside|back))"
                r" (?:each|a|every|per|from (?:each|every|my)) (?:paycheck|pay ?day|pay check|month)(?: for (?P<what>.+))?"),
-    re.compile(r"how(?:'s| is) (?:my |the )?(?P<what>.+?) (?:savings? )?(?:fund|goal)(?: (?:doing|going|coming along))?"),
+    re.compile(r"how(?:'s| is) (?:my |the )?(?P<what>.+?) (?P<saving>savings? )?(?:fund|goal)"
+               r"(?: (?:doing|going|coming along))?"),
 )
 
 
@@ -289,24 +347,32 @@ def _name_and_date(rest: str, today: date) -> tuple[str, Optional[str]]:
     return rest.strip(" ,"), None
 
 
-def _named_goal(goals: list, words: str):
-    """The goal his words name by its own name (or "fund", "goal" or "savings" with one goal), else None: "I put $40
-    into gas" is no savings goal's."""
+_SAVINGS_WORD = re.compile(r"\b(?:fund|goal|savings?|account|pot)\b")
+
+
+def _named_goal(goals: list, words: str, said_as_savings: bool = False):
+    """The goal his words name, else None, so "I put $80 for house insurance" or "I put $40 into gas" is no goal's:
+    the words must say fund, goal or savings ("the house fund"; `said_as_savings` when the sentence already did) and
+    then name the goal by its whole name or its last words ("house" for "24 by 32 house"), or be only that word with
+    a single goal ("my savings"). A goal whose name is only such words is matched by nothing else."""
+    if not (said_as_savings or _SAVINGS_WORD.search((words or "").lower())):
+        return None
     wanted = _clean_goal_words(words)
-    named = [g for g in goals if wanted and (_clean_goal_words(g.name) == wanted or wanted in _clean_goal_words(g.name)
-                                              or _clean_goal_words(g.name) in wanted)]
-    if len(named) == 1:
-        return named[0]
-    if not wanted and len(goals) == 1 and re.search(r"\b(?:fund|goal|savings)\b", words or ""):
-        return goals[0]
-    return None
+    if not wanted:
+        return goals[0] if len(goals) == 1 else None
+    named = [g for g in goals if _clean_goal_words(g.name)
+             and (_clean_goal_words(g.name) == wanted or _clean_goal_words(g.name).endswith(" " + wanted))]
+    return named[0] if len(named) == 1 else None
 
 
 def reply(context, said: str) -> Optional[str]:
     """For "how are my savings goals?", "am I on track for the house?" or "how much should I save each paycheck for
     the house?": the goals said (or the one named). "Start a savings goal for a 24 by 32 house by June 2028" and "I
-    want to save 9k for a truck in 18 months" start one; "I put $300 into the house fund" (or "took ... out of")
-    counts it, only for a goal his words name. None for other words, or without the budget store."""
+    want to save 9k for a truck in 18 months" start one (under $100 with no date isn't one: "save 20 for lunch");
+    "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
+    (`_named_goal`: never "for house insurance"). "On track" and "<x> goal" questions need a savings word or a goal's
+    own name ("am I on track for my guitar practice?" isn't one). None for other words, or without the budget
+    store."""
     budget = getattr(context, "budget", None)
     if budget is None:
         return None
@@ -315,19 +381,30 @@ def reply(context, said: str) -> Optional[str]:
     for pattern in _ASKS:
         found = pattern.fullmatch(text)
         if found:
-            return say_all(context, found.groupdict().get("what") or "")
+            what = found.groupdict().get("what") or ""
+            needs_name = "saving" in found.groupdict() and not found.groupdict().get("saving") and "fund" not in text
+            if needs_name and not _clean_goal_words(what):
+                continue  # a bare "am I on track?" is no savings question
+            if needs_name and _named_goal(budget.all_savings_goals(), what, said_as_savings=True) is None:
+                continue  # "am I on track for my guitar practice?", "how's my fitness goal?": not a savings goal's
+            return say_all(context, what)
     today = _today()
     start = _START.fullmatch(text) or _WANT.fullmatch(text)
     if start:
         name, by = _name_and_date(start.group("rest"), today)
         amount = _amount(start.groupdict().get("amount"))
-        tail = re.search(r"(?:,| of| for)\s+" + _AMOUNT + r"$", name)
+        tail = re.search(r"(?:,| of| for| at)\s+" + _AMOUNT + r"$", name)
+        lead = re.match(_AMOUNT + r" (?:for|toward|towards) ", name)
         if amount is None and tail:
             amount, name = _amount(tail.group("amount")), name[:tail.start()].strip(" ,")
+        elif amount is None and lead:
+            amount, name = _amount(lead.group("amount")), name[lead.end():].strip(" ,")
+        if start.re is _WANT and (amount or 0) < 100 and by is None:
+            return None  # "I want to save 20 for lunch" is no savings goal
         return action_add(context, {"name": name, "amount": amount, "by": by})
     moved = _PUT.fullmatch(text) or _TOOK.fullmatch(text)
     if moved:
-        goal = _named_goal(budget.all_savings_goals(), moved.group("name"))
+        goal = _named_goal(budget.all_savings_goals(), moved.group("name"))  # a goal his words name as savings
         amount = _amount(moved.group("amount"))
         if goal is None or not amount:
             return None
@@ -346,8 +423,9 @@ def _number(value) -> Optional[float]:
 
 
 def action_add(context, arguments: dict) -> str:
-    """Assistant tool `add_savings_goal`: starts a goal, its target his amount, or with a house's size and no amount
-    the house's materials estimate with its contingency (core/build_cost); says a month and a paycheck. A date it
+    """Assistant tool `add_savings_goal`: starts a goal, its target his amount, or with a plain house's size and no
+    amount (never a dog house or a basement: core/build_cost.only_build_words) the house's materials estimate with its
+    contingency (core/build_cost); says a month and a paycheck. A 0 amount reads as none said. A date it
     can't read, or one already here, is asked about; a goal of that name already there is said, not doubled."""
     from core import build_cost
 
@@ -362,7 +440,7 @@ def action_add(context, arguments: dict) -> str:
     if amount is not None and amount <= 0:
         amount = None  # a model that sends 0 for "no amount said": the house estimate, or the question
     if amount is None:
-        house = build_cost.house_from(name)
+        house = build_cost.house_from(name) if build_cost.only_build_words(name) else None  # never a dog house
         if house is None:
             return f"How much do you want to save for {name}?"
         amount = build_cost.total_with_contingency(context, house)

@@ -72,7 +72,7 @@ def _r(value) -> float:
 
 
 def money_page(context, today: Optional[date] = None, strategy: str = "hybrid") -> dict:
-    """The Money screen's data: the same finances summary Life State serves, this month's spending by category (largest first), bills, income, debts ranked by the chosen payoff strategy, and the rest of the budget's records, each with its form values and its one-tap action (Mark paid...), and net worth with its change this month and its line (`_net_worth_line`, which keeps today's point); each bill whether it's a subscription and when it was last said to be in use, each expense its business and its receipt's lines (`receipt_lines`), and `business` holds the charges waiting to be sorted (`_business`); `goals` the savings goals, each with a month and a paycheck by its date (core/savings_goals.screen_rows); `ahead` is the next 13 weeks of bills, income and debt minimums by week (core/money_ahead.py). Not available without a budget."""
+    """The Money screen's data: the same finances summary Life State serves, this month's spending by category (largest first), bills, income, debts ranked by the chosen payoff strategy, and the rest of the budget's records, each with its form values and its one-tap action (Mark paid...), and net worth with its change this month and its line (`_net_worth_line`, which keeps today's point); each bill whether it's a subscription and when it was last said to be in use, each expense its business and its receipt's lines (`receipt_lines`), and `business` holds the charges waiting to be sorted (`_business`); `goals` the savings goals, each with a month and a paycheck by its date (core/savings_goals.screen_rows), `paycheck` the next paycheck's plan (core/paycheck_plan.screen); `ahead` is the next 13 weeks of bills, income and debt minimums by week (core/money_ahead.py). Not available without a budget."""
     from core.budget_manager import (DEBT_PAYOFF_STRATEGIES, days_until_bill_due, days_until_income_due,
                                      days_until_promo_expires, next_bill_due_date, next_income_due_date, rank_debts)
     from core.context_assembler import _finances
@@ -176,6 +176,9 @@ def money_page(context, today: Optional[date] = None, strategy: str = "hybrid") 
     from core.savings_goals import screen_rows
 
     page["goals"] = screen_rows(context, today)  # savings goals, each with a month and a paycheck (core/savings_goals)
+    from core.paycheck_plan import screen as paycheck
+
+    page["paycheck"] = paycheck(context, today)  # the next paycheck's plan (core/paycheck_plan), or None
     from core.money_ahead import page as ahead
 
     page["ahead"] = ahead(context, today)  # the next 13 weeks, week by week (core/money_ahead.py)

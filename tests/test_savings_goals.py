@@ -4,7 +4,8 @@ tests.test_savings_goals
 
 Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month
 and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them.
-MIA only counts: nothing here moves money.
+MIA only counts: nothing here moves money. And the second Fable review's cases: money counted only into a goal his
+words name as savings, dates said the way he says them, and part questions left alone.
 """
 
 from datetime import date, timedelta
@@ -114,3 +115,31 @@ def test_starting_and_counting_by_his_own_words(context):
     assert ask("I put $40 into gas") is None
     assert ask("make a savings goal for a new roof, 8000, by next year").startswith("Started a savings goal. New roof")
     assert savings_goals.action_add(context, {"name": "the 20 by 24 cabin", "amount": 0}).startswith("Started")
+
+
+def test_the_second_reviews_cases(context):
+    context.budget.add_savings_goal("House", 20000)
+    context.budget.add_savings_goal("Truck", 9000)
+    ask = lambda words: assistant_turn._own_tool_reply(context, words)  # noqa: E731
+    for other in ("I put $80 for house insurance", "I put $40 in the house", "I put $60 toward the truck payment",
+                  "am I on track?", "am I on track for my guitar practice?", "how's my fitness goal going?",
+                  "I want to save 20 for lunch", "savings goal for a 12 by 16 dog house by 2028",
+                  "what would it cost to roof a 24 by 32 house", "how much is a 24 by 32 house",
+                  "how much material do I need to build a 24 by 32 house"):
+        assert ask(other) is None, other
+    assert ask("I put 200 in my truck savings").startswith("Counted. Truck: $200")
+    assert ask("how's the truck fund doing?").startswith("Truck: $200 of $9,000")
+    assert ask("start a savings goal for a 24 by 32 house with a basement").startswith("How much do you want to save")
+    assert ask("make a savings goal for a vacation, 3000 by next summer").startswith(
+        "Started a savings goal. Vacation: $0 of $3,000")
+    assert ask("how much would a 24 by 32 house on a slab foundation cost").startswith("Materials for the 24 x 32")
+    today = date(2026, 11, 28)
+    assert savings_goals.read_target_date("by June", today) == "2027-06-30"
+    assert savings_goals.read_target_date("before Christmas", today) == "2026-12-25"
+    assert savings_goals.read_target_date("in 90 days", today) == "2027-02-26"
+    assert savings_goals.read_target_date("by March 3", today) == "2027-03-03"
+    assert savings_goals.read_target_date("by friday", today) == "2026-12-04"
+    close = context.budget.add_savings_goal("Close", 1000, saved=999.6)
+    assert savings_goals.describe(close, savings_goals.plan_for(close, [], today)).startswith("Close: $999 of $1,000")
+    with pytest.raises(ValueError):
+        context.budget.add_savings_goal("truck", 500)
