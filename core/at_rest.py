@@ -77,6 +77,7 @@ SEALED = frozenset({
     "relationships_people.json",  # the people in their life, birthdays, notes
     "relationships_pets.json",
     "financial_snapshots.json",  # net worth, accounts, balances
+    "savings_goals.json",  # what he's saving for, how much, and by when (sealed from its first save)
     "insurance.json",  # policies, numbers, coverage
     "gps_tracks.json",  # walks, rides and drives
     "operating_journal.json",  # how they mean to operate, and how they do

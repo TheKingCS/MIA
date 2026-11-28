@@ -1096,6 +1096,41 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     registry.register_domain_keywords("budget", ("bill", "bills", "expense", "expenses", "subscription",
                                                  "subscriptions", "paying for"))
 
+    # -- savings goals (core/savings_goals.py) --------------------------------
+    from core import savings_goals
+
+    registry.register(AssistantAction(
+        name="add_savings_goal", domain="savings",
+        description="Start a savings goal: what it's for, the target amount and the date he'd like it by. With a "
+                    "house size and no amount ('for a 24 by 32 house'), the target is that house's materials "
+                    "estimate with its contingency. Says what it means a month and a paycheck.",
+        parameters=_obj({"name": _s("What it's for, e.g. 'the house', 'a truck'."),
+                         "amount": _n("The target amount."),
+                         "by": _s("When he'd like it by, e.g. 'June 2028', 'in 18 months'.")}, ["name"]),
+        handler=savings_goals.action_add,
+        trigger_phrases=("savings goal", "save up for", "start saving for", "saving for a", "saving for the"),
+    ))
+    registry.register(AssistantAction(
+        name="add_to_savings_goal", domain="savings",
+        description="Count money he put into one of his savings goals (or took out, a negative amount). Only the "
+                    "count changes; MIA never moves money.",
+        parameters=_obj({"goal": _s("Which goal, e.g. 'the house'."),
+                         "amount": _n("What he put in; negative for what he took out.")}, ["amount"]),
+        handler=savings_goals.action_put_in,
+        trigger_phrases=("into the house fund", "into my savings goal", "toward the house", "towards the house",
+                         "put in savings for", "saved toward", "saved towards"),
+    ))
+    registry.register(AssistantAction(
+        name="get_savings_goals", domain="savings",
+        description="His savings goals: saved, to go, and what each needs a month and a paycheck by its date, and "
+                    "whether it's on pace.",
+        parameters=_obj({"goal": _s("One goal, or blank for all.")}, []),
+        handler=savings_goals.action_list,
+        trigger_phrases=("my savings goals", "how much should i save", "on pace to save", "save each paycheck",
+                         "save every paycheck"),
+    ))
+    registry.register_domain_keywords("savings", ("savings goal", "savings goals"))
+
     # -- kitchen: recipes & meals ------------------------------------------
     registry.register(AssistantAction(
         name="add_recipe", domain="kitchen",

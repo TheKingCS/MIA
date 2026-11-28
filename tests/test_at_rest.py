@@ -182,6 +182,7 @@ SEALED_STORES = [
     ("core.relationships_manager", "RelationshipsManager", "relationships_people.json"),
     ("core.relationships_manager", "RelationshipsManager", "relationships_pets.json"),
     ("core.finance_manager", "FinanceManager", "financial_snapshots.json"),
+    ("core.budget_manager", "BudgetManager", "savings_goals.json"),
     ("core.insurance", "InsuranceBook", "insurance.json"),
     ("core.gps_tracks", "GpsTracks", "gps_tracks.json"),
     ("core.operating_journal", "OperatingJournal", "operating_journal.json"),

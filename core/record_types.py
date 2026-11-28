@@ -45,6 +45,7 @@ TYPES: dict[str, RecordType] = {k.kind: k for k in (
     RecordType("maintenance_task", "maintenance task", "maintenance", "all_tasks", "task_id", "title"),
     RecordType("bill", "bill", "budget", "all_bills", "bill_id"),
     RecordType("debt", "debt", "budget", "all_debts", "debt_id"),
+    RecordType("savings_goal", "savings goal", "budget", "all_savings_goals", "goal_id"),
     RecordType("income_source", "income source", "budget", "all_income_sources", "source_id"),
     RecordType("business", "business", "budget", "all_business_entities", "entity_id"),
     RecordType("project", "project", "projects", "all_projects", "project_id"),

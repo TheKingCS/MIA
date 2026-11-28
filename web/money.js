@@ -8,7 +8,7 @@
   const { el, act, form, say } = MIAShell;
   const $ = (id) => document.getElementById(id);
   const TABS = [["overview", "Overview"], ["bills", "Bills"], ["income", "Income"], ["expenses", "Expenses"],
-    ["debts", "Debts"], ["budgets", "Budgets"], ["trends", "Trends"], ["ahead", "Ahead"], ["bank", "Bank"]];
+    ["debts", "Debts"], ["budgets", "Budgets"], ["goals", "Goals"], ["trends", "Trends"], ["ahead", "Ahead"], ["bank", "Bank"]];
   let page = null;
   let tab = (location.hash.slice(1) && TABS.some(([t]) => t === location.hash.slice(1))) ? location.hash.slice(1) : "overview";
   let strategy = "hybrid";
@@ -249,6 +249,24 @@
     "No budgets yet. Set one for a category you want to keep an eye on.")];
   }
 
+  // Savings goals (core/savings_goals.py): what's saved, what's to go, and a month and a paycheck by its date. Putting
+  // money in only counts it: MIA moves no money.
+  function goals() {
+    const g = page.goals || [];
+    return [section("Savings goals", "Add a goal", () => add("savings_goal", "A savings goal"),
+      g.map((x) => el("div", { class: "row money-row" + (x.behind ? " overdue" : "") },
+        el("div", {}, el("div", { class: "row-title" }, x.name),
+          el("div", { class: "bar" }, el("div", { class: "bar-fill", style: "width:" + Math.min(100, x.percent) + "%" })),
+          el("div", { class: "row-sub" }, fmt(x.saved) + " of " + fmt(x.target) + (x.left > 0 ? " · " + fmt(x.left) + " to go" : " · reached")),
+          x.plan ? el("div", { class: "row-sub dim" }, x.plan) : null),
+        el("div", { class: "row-meta" }, buttons(
+          btn("Put money in", "btn-amber", async () => {
+            const values = await form("Into " + x.name, page.forms.savings_put_in.fields, {});
+            if (values) act({ kind: "savings_goal.put_in", params: { goal_id: x.id, amount: values.amount } });
+          }), editBtn("savings_goal", x), delBtn("savings_goal", x))))),
+      "No savings goals yet. Add one for a build (or ask MIA: \"start a savings goal for a 24 by 32 house by June 2028\").")];
+  }
+
   function trends() {
     const most = Math.max(1, ...page.trends.map((m) => Math.max(m.income, m.expenses)));
     return [el("section", { class: "glass money-section" },
@@ -288,7 +306,7 @@
     a.tight.length ? el("p", { class: "dim" }, "More going out than coming in: " + a.tight.join(", ") + ". Weekly flow only: no bank balance until bank linking.") : null].filter(Boolean);
   }
 
-  const VIEWS = { overview, bills, income, expenses, debts, budgets, trends, ahead, bank };
+  const VIEWS = { overview, bills, income, expenses, debts, budgets, goals, trends, ahead, bank };
 
   function draw() {
     const s = page.summary;

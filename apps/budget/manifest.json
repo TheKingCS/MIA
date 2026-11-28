@@ -16,7 +16,8 @@
     "debts",
     "homestead_costs",
     "business_use",
-    "business_tags"
+    "business_tags",
+    "savings"
   ],
   "entry": "web:money.html",
   "components": {
@@ -79,7 +80,10 @@
       "tag_charge",
       "update_debt",
       "why_bill_high",
-      "spending_vs_usual"
+      "spending_vs_usual",
+      "add_savings_goal",
+      "add_to_savings_goal",
+      "get_savings_goals"
     ],
     "actions": [
       "bill.add",
@@ -104,7 +108,11 @@
       "income.receive",
       "income_source.add",
       "income_source.delete",
-      "income_source.edit"
+      "income_source.edit",
+      "savings_goal.add",
+      "savings_goal.edit",
+      "savings_goal.delete",
+      "savings_goal.put_in"
     ],
     "tiers": {
       "add_bill": "act_within_grant",
@@ -166,7 +174,14 @@
       "debt_payoff_mission": "act_with_approval",
       "debts.missions": "act_with_approval",
       "why_bill_high": "observe",
-      "spending_vs_usual": "observe"
+      "spending_vs_usual": "observe",
+      "add_savings_goal": "act_within_grant",
+      "add_to_savings_goal": "act_within_grant",
+      "get_savings_goals": "observe",
+      "savings_goal.add": "act_within_grant",
+      "savings_goal.edit": "act_within_grant",
+      "savings_goal.delete": "act_with_approval",
+      "savings_goal.put_in": "act_within_grant"
     },
     "outside": [
       "get_receipt"

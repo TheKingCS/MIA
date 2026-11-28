@@ -5,120 +5,174 @@ core.build_cost
 What a build's materials cost, by phase (the house plan, step 2: docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac,
 2026-11-28: "be able to generate costs"). From a calculator's material list (core/build_calcs), each item priced:
 
-1. his own price first, the Workshop's materials' `unit_cost` (core/plan_library._match, as core/plan_price does);
+1. his own price first: a Workshop material whose name is the item's own (spelling and spacing aside: "2x4x8" is
+   "2x4 x 8 ft"), with a number for its `unit_cost`; never a material that only shares words with it, since a bag of
+   concrete mix isn't a cubic yard of concrete;
 2. else a typical price from `TYPICAL` (US big-box and lumber-yard prices, `PRICES_AS_OF`), said as an estimate:
    prices move with the market and the region, so it's never a quote;
 3. else named as unpriced, never guessed.
 
-The total is broken down by phase (`PHASES`: foundation, framing, roof, outside, insulation, inside), with a
-contingency (`CONTINGENCY`), and says what isn't in it: permits and fees (his to fill in), labor unless he gives his
-hours and rate, and the mechanical trades. `say_house(context, words)` is "what would a 24 by 32 house cost to
-build?". Read only.
+The total is said to the nearest hundred, broken down by phase (`PHASES`: foundation, framing, roof, outside,
+insulation, inside), with a contingency (`CONTINGENCY`); it says what it assumed (foundation, roof, climate zone,
+windows) and what isn't in it (permits and fees, labor, site work, the trades, finishes, tax and delivery).
+`say_house(context, words)` answers "what would a 24 by 32 house cost to build?" and only that: every word of the
+question has to be one a build-cost question uses (`_ALLOWED`), so "what does a 24x32 house cost to heat" or "a 12 by
+16 dog house" isn't answered with a house's materials. `house_from` and `total_with_contingency` give the same
+estimate to a savings goal (core/savings_goals). Read only.
 """
 
 from __future__ import annotations
 
-import math
 import re
 from typing import Optional
 
 PRICES_AS_OF = "late 2026"
 CONTINGENCY = 0.10
-# dollars a linear foot of framing lumber, by size (pressure-treated about a third more)
+# dollars a linear foot of framing lumber, by size; boards of 18 ft and longer cost more a foot, pressure-treated more
 LUMBER_PER_FT = {"2x4": 0.55, "2x6": 0.85, "2x8": 1.15, "2x10": 1.55, "2x12": 2.00}
+LONG_FACTOR = 1.2
 PT_FACTOR = 1.35
 # (pattern on the item's name, price each unit as the list counts it)
 TYPICAL = (
-    (r"^concrete\b", 165.0), (r"compactible gravel", 45.0), (r"#4 rebar", 14.0), (r"rebar chairs", 0.5),
-    (r"form stakes", 1.5), (r"concrete block", 2.5), (r"type s mortar", 14.0), (r"6-mil poly", 60.0),
-    (r"10-mil vapor", 110.0), (r"anchor bolts", 2.5), (r"sill seal", 12.0), (r"2 in rigid foam", 45.0),
-    (r"1 in rigid foam", 35.0), (r"roof trusses", None), (r"hurricane ties", 1.2), (r"h-clips", 0.15),
-    (r"joist hangers", 1.75), (r"7/16 in (?:roof|wall) sheathing|sheathing \(7/16", 16.0),
-    (r"1/2 in roof sheathing", 20.0), (r"3/4 in tongue-and-groove subfloor", 40.0), (r"t1-11 siding", 50.0),
-    (r"construction adhesive", 6.0), (r"16d framing nails|8d nails|8d galvanized", 3.0),
-    (r"header spacers", 2.0), (r"synthetic underlayment", 130.0), (r"ice and water shield", 120.0),
-    (r"architectural shingles", 40.0), (r"starter strip", 45.0), (r"ridge cap", 60.0), (r"ridge vent", 3.0),
-    (r"drip edge", 10.0), (r"roofing nails", 3.0), (r"fascia", 20.0), (r"soffit", 3.0),
-    (r"house wrap", 170.0), (r"flashing tape", 25.0), (r"^siding", 250.0), (r"exterior doors", 350.0),
-    (r"^windows", 350.0), (r"interior doors", 120.0), (r"interior stairs", 400.0),
-    (r"r-13 batts", 0.6), (r"r-19 batts", 0.8), (r"r-20 batts", 0.85), (r"r-30 batts", 1.1), (r"r-38 batts", 1.3),
-    (r"blown-in attic insulation", 15.0), (r"5/8 in drywall", 24.0), (r"1/2 in drywall", 20.0),
-    (r"joint compound", 20.0), (r"drywall tape", 5.0), (r"corner bead", 4.0), (r"drywall screws", 8.0),
+    (r"^concrete\b(?!.*\b(?:mix|bags?)\b)", 185.0), (r"compactible gravel", 45.0), (r"#4 rebar", 14.0),
+    (r"rebar chairs", 0.5), (r"form stakes", 1.5), (r"concrete block", 2.5), (r"type s mortar", 14.0),
+    (r"6-mil poly", 60.0), (r"10-mil vapor", 150.0), (r"anchor bolts", 2.5), (r"sill seal", 12.0),
+    (r"2 in rigid foam", 45.0), (r"1 in rigid foam", 35.0), (r"hurricane ties", 1.2), (r"h-clips", 0.15),
+    (r"joist hangers", 1.75), (r"7/16 in (?:roof|wall) sheathing", 16.0), (r"1/2 in roof sheathing", 20.0),
+    (r"3/4 in tongue-and-groove subfloor", 40.0), (r"t1-11 siding", 50.0), (r"construction adhesive", 6.0),
+    (r"16d framing nails|8d nails|8d galvanized", 3.0), (r"header spacers", 2.0), (r"synthetic underlayment", 130.0),
+    (r"ice and water shield", 120.0), (r"architectural shingles", 40.0), (r"starter strip", 45.0),
+    (r"ridge cap", 60.0), (r"ridge vent", 3.0), (r"drip edge", 10.0), (r"roofing nails", 3.0), (r"fascia", 20.0),
+    (r"soffit", 3.0), (r"house wrap", 170.0), (r"flashing tape", 25.0), (r"^siding\b", 250.0),
+    (r"^exterior doors\b", 350.0), (r"^windows\b", 350.0), (r"^interior doors\b", 120.0),
+    (r"^interior stairs\b", 400.0), (r"r-13 batts", 0.75), (r"r-19 batts", 1.0), (r"r-20 batts", 1.1),
+    (r"r-30 batts", 1.45), (r"r-38 batts", 1.65), (r"blown-in attic insulation", 18.0), (r"5/8 in drywall", 29.0),
+    (r"1/2 in drywall", 22.0), (r"joint compound", 20.0), (r"drywall tape", 5.0), (r"corner bead", 4.0),
+    (r"drywall screws", 8.0),
 )
 TRUSS_PER_FT_OF_SPAN = 7.0
-PHASES = (  # (phase, pattern on the item's name), the first that fits
-    ("foundation", r"pressure-treated|concrete|gravel|rebar|form|stakes|block|mortar|vapor|poly|anchor|sill|2 in rigid foam"),
-    ("roof", r"truss|shingle|underlayment|ice and water|drip edge|roofing|ridge|h-clips|roof sheathing|fascia|soffit"
-             r"|hurricane"),
-    ("outside", r"house wrap|siding|1 in rigid foam|flashing|windows|exterior doors|wall sheathing"),
+_LUMBER = re.compile(r"\b(2x(?:4|6|8|10|12)) x (\d+) ft\b")
+PHASES = (  # (phase, pattern on the item's name, or on a board's use), the first that fits
+    ("foundation", r"pressure-treated|\bconcrete\b|gravel|rebar|\bforms?\b|stakes|\bblock\b|mortar|vapor|\bpoly\b"
+                   r"|anchor bolts|sill seal|2 in rigid foam"),
+    ("roof", r"truss|rafter|ceiling joist|ridge|shingle|underlayment|ice and water|drip edge|roofing|h-clips"
+             r"|roof sheathing|fascia|soffit|hurricane"),
+    ("outside", r"house wrap|siding|1 in rigid foam|flashing|^windows|exterior doors|wall sheathing"),
     ("insulation", r"batts|blown-in"),
-    ("inside", r"drywall|joint compound|corner bead|interior doors"),
+    ("inside", r"drywall|joint compound|corner bead|interior doors|interior stairs"),
     ("framing", r"."),
 )
+ORDER = ("foundation", "framing", "roof", "outside", "insulation", "inside")
 
 
 def typical_price(name: str, unit: str = "") -> Optional[float]:
-    """Pure logic. A typical price for one of what the list counts (a board, a sheet, a bag, a sq ft), or None."""
+    """Pure logic. A typical price for one of what the list counts (a board, a sheet, a bag, a sq ft), or None. A
+    board is priced by the foot, more for 18 ft and longer and for pressure-treated; a truss by its span."""
     text = (name or "").lower()
-    lumber = re.search(r"\b(2x(?:4|6|8|10|12)) x (\d+) ft\b", text)
+    lumber = _LUMBER.search(text)
     if lumber and lumber.group(1) in LUMBER_PER_FT:
-        each = LUMBER_PER_FT[lumber.group(1)] * int(lumber.group(2))
+        length = int(lumber.group(2))
+        each = LUMBER_PER_FT[lumber.group(1)] * length * (LONG_FACTOR if length >= 18 else 1)
         return round(each * (PT_FACTOR if "pressure-treated" in text else 1), 2)
     truss = re.search(r"roof trusses.*?(\d+(?:\.\d+)?) ft span", text)
     if truss:
         return round(float(truss.group(1)) * TRUSS_PER_FT_OF_SPAN, 2)
-    return next((price for pattern, price in TYPICAL if price is not None and re.search(pattern, text)), None)
+    return next((price for pattern, price in TYPICAL if re.search(pattern, text)), None)
 
 
-def phase_of(name: str) -> str:
-    """Pure logic. The phase an item belongs to."""
+def phase_of(name: str, note: str = "") -> str:
+    """Pure logic. The phase an item belongs to. A plain board ("2x10 x 18 ft") goes by what it's for: rafters,
+    ceiling joists and a ridge board are the roof; boards that are also plates or studs stay framing."""
     text = (name or "").lower()
+    if _LUMBER.search(text) and not text.startswith("pressure-treated"):
+        uses = (note or "").lower()
+        if re.search(r"rafter|ceiling joist|ridge", uses) and not re.search(r"stud|plate", uses):
+            return "roof"
+        return "framing"
     return next(phase for phase, pattern in PHASES if re.search(pattern, text))
+
+
+def _key(name: str) -> str:
+    """A name as compared with his materials: lower case, "2x4x8" and "2x4 x 8 ft" alike, punctuation and spacing
+    aside."""
+    text = (name or "").lower().replace("feet", "ft").replace("'", " ft")
+    text = re.sub(r"(?<=\d)\s*x\s*(?=\d)", "x", text)
+    text = re.sub(r"\bft\b", "", text)
+    return " ".join(re.sub(r"[^a-z0-9/#.-]+", " ", text).split())
+
+
+def _cost_of(material) -> Optional[float]:
+    """A material's own unit cost as a number above zero, or None (blank, zero, or not a number)."""
+    try:
+        value = float(getattr(material, "unit_cost", 0) or 0)
+    except (TypeError, ValueError):
+        return None
+    return value if value > 0 else None
+
+
+def own_price(name: str, stock: list) -> Optional[float]:
+    """His own price for an item: a material of exactly that name (by `_key`) with a cost; None otherwise."""
+    wanted = _key(name)
+    return next((cost for m in stock or () if _key(getattr(m, "name", "")) == wanted
+                 for cost in (_cost_of(m),) if cost is not None), None)
 
 
 def priced(result, stock: list) -> dict:
     """A material list priced: {lines: [{name, qty, unit, cost, how}], by_phase, mine, typical, unpriced, total}, `how`
     being "yours", "typical" or "" (none)."""
-    from core.plan_library import _match
-
     lines, by_phase, mine, typical, unpriced = [], {}, 0, 0, []
     for item in result.items:
         qty = float(item.qty or 0)
         if not qty:
             continue
-        match = _match(item.name, stock) if stock else None
-        if match is not None and getattr(match, "unit_cost", 0):
-            cost, how = qty * float(match.unit_cost), "yours"
-            mine += 1
-        else:
+        each = own_price(item.name, stock)
+        how = "yours" if each is not None else ""
+        if each is None:
             each = typical_price(item.name, item.unit)
-            cost, how = (qty * each, "typical") if each is not None else (None, "")
-            if each is None:
-                unpriced.append(item.name)
-            else:
-                typical += 1
+            how = "typical" if each is not None else ""
+        if how == "yours":
+            mine += 1
+        elif how == "typical":
+            typical += 1
+        else:
+            unpriced.append(item.name)
+        cost = None if each is None else qty * each
         if cost is not None:
-            phase = phase_of(item.name)
+            phase = phase_of(item.name, getattr(item, "note", ""))
             by_phase[phase] = by_phase.get(phase, 0.0) + cost
         lines.append({"name": item.name, "qty": qty, "unit": item.unit, "cost": None if cost is None else round(cost, 2),
                       "how": how})
-    total = sum(by_phase.values())
     return {"lines": lines, "by_phase": {k: round(v, 2) for k, v in by_phase.items()}, "mine": mine, "typical": typical,
-            "unpriced": unpriced, "total": round(total, 2)}
+            "unpriced": unpriced, "total": round(sum(by_phase.values()), 2)}
 
 
-def say(context, result) -> str:
-    """A material list's cost in words: the total and its contingency, by phase, how it was priced, and what isn't in
-    it."""
+def _stock(context) -> list:
+    """His Workshop materials, or [] without the store."""
+    try:
+        return list(getattr(getattr(context, "materials", None), "all_materials", lambda: [])())
+    except Exception:
+        return []
+
+
+def _round(amount: float, to: int = 100) -> float:
+    """An estimate rounded (to the nearest hundred by default): cents would claim a precision it hasn't got."""
+    return round(amount / to) * to
+
+
+def say(context, result, assumed: str = "") -> str:
+    """A material list's cost in words: the total and its contingency, by phase, how it was priced, what it assumed
+    (`assumed`), and what isn't in it."""
     from core.region import money
 
-    stock = list(getattr(getattr(context, "materials", None), "all_materials", lambda: [])())
-    found = priced(result, stock)
-    order = ("foundation", "framing", "roof", "outside", "insulation", "inside")
-    phases = "; ".join(f"{p} {money(found['by_phase'][p])}" for p in order if found["by_phase"].get(p))
-    extra = found["total"] * CONTINGENCY
-    said = (f"Materials for the {result.title}: about {money(found['total'])}, and {money(found['total'] + extra)} with "
-            f"a {int(CONTINGENCY * 100)}% contingency. By phase: {phases}.")
+    found = priced(result, _stock(context))
+    if not found["total"]:
+        return f"I couldn't price the {result.title}: none of its materials has a price yet."
+    whole = lambda amount, to=100: money(_round(amount, to), ",.0f")  # noqa: E731
+    phases = "; ".join(f"{p} {whole(found['by_phase'][p], 10)}" for p in ORDER if found["by_phase"].get(p))
+    said = (f"Materials for the {result.title}: about {whole(found['total'])}, or {whole(found['total'] * (1 + CONTINGENCY))}"
+            f" with a {int(CONTINGENCY * 100)}% contingency. By phase: {phases}.")
+    if assumed:
+        said += f" {assumed}"
     how = []
     if found["mine"]:
         how.append(f"{found['mine']} item{'s' if found['mine'] != 1 else ''} at your own prices")
@@ -128,31 +182,97 @@ def say(context, result) -> str:
         said += " Priced: " + ", ".join(how) + "."
     if found["unpriced"]:
         said += " No price for: " + ", ".join(found["unpriced"][:5]) + "."
-    said += (" Not in it: permits and fees, labor, plumbing, electrical, heating and cooling, and finishes. It's an "
-             "estimate to plan and save toward, never a quote.")
+    said += (" Not in it: permits and fees, labor, site work and excavation, a well and septic, plumbing, electrical, "
+             "heating and cooling, finishes, small hardware, and sales tax and delivery. It's an estimate to plan and "
+             "save toward, never a quote.")
     return said
 
 
-_HOUSE_COST = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did) (?:it )?(?:cost (?:me )?to build |a |an )|what "
-                         r"(?:would|will|does) (?:it )?(?:cost (?:me )?to build |a |an )|(?:the )?cost (?:of|to build) )"
-                         r"(?:an? )?(?P<size>\d+(?:\.\d+)?\s*(?:'|ft|feet|foot)?\s*(?:by|x)\s*\d+(?:\.\d+)?)\s*(?:'|ft|feet|"
-                         r"foot)?\s*(?P<rest>(?:[\w-]+ ){0,4}?)(?:house|home|cabin)(?P<tail>[\w ,-]*?)(?: cost(?: to build)?)?"
-                         r"\s*[?.!]*\s*$", re.I)
+# Every word a "what would a house cost to build" question uses; any other word ("heat", "insure", "dog", "sell",
+# "1990", "addition") means it's another question, left to the rest of her.
+_ALLOWED = set("""
+hey mia ok okay so please can could you tell me roughly about approximately approx just
+how much what whats what's is would will does do it be the a an of for to cost costs costing price priced money
+build building built make total estimate estimated materials material i need ballpark
+house home cabin ft feet foot by x
+one two three single double story stories storey storeys level levels 1 2 3 1-story 2-story one-story two-story
+on with and slab crawlspace crawl space crawl-space trusses truss rafters rafter stick framed roof zone climate in
+windows window
+""".split())
+_COST_WORD = re.compile(r"\b(?:cost|costs|costing|price|priced|how much)\b")
 
 
-def say_house(context, words: str) -> Optional[str]:
-    """For "what would a 24 by 32 house cost to build?": the house calculator at that size (and his words' stories,
-    foundation, roof and climate zone), priced; None when the words aren't that."""
+def _words_are_a_build_cost(words: str) -> bool:
+    """Pure logic. Whether every word is one a house's build-cost question uses (sizes and small numbers allowed,
+    never a year), and it asks a cost."""
+    text = (words or "").lower().replace("’", "'")
+    if not _COST_WORD.search(text):
+        return False
+    tokens = re.findall(r"[a-z0-9'.-]+", re.sub(r"(\d)(x)(\d)", r"\1 x \3", re.sub(r"(\d)\s*'", r"\1 ft", text)))
+    for token in tokens:
+        token = token.strip(".'-")
+        if not token or token in _ALLOWED:
+            continue
+        if re.fullmatch(r"\d{1,3}(?:\.\d+)?", token):
+            continue  # a size, a story count, a zone, a window count; never a year
+        return False
+    return True
+
+
+def house_from(words: str, size: str = ""):
+    """The house calculator's list for words that name a house and its size ("a 28x40 two story house on a
+    crawlspace with 10 windows"), or None: no size, no house word, or a size outside 12-60 by 12-120 ft."""
     from core import build_calcs
     from core.assistant_plan_actions import sizes_for
 
-    found = _HOUSE_COST.match(words or "")
-    if not found:
+    text = words or ""
+    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:by|x)\s*(\d+(?:\.\d+)?)", size or text, re.I)
+    if not found or not re.search(r"\b(?:house|home|cabin)\b", text, re.I):
         return None
-    sizes = {k: v for k, v in sizes_for("house", {"structure": words, "size": found.group("size")}).items()
-             if v is not None}
+    sizes = {k: v for k, v in sizes_for("house", {"structure": text, "size": found.group(0)}).items() if v is not None}
     if not sizes.get("width_ft") or not sizes.get("length_ft"):
         return None
     if not (12 <= sizes["width_ft"] <= 60 and 12 <= sizes["length_ft"] <= 120):
         return None  # a size no house this calculator works out
-    return say(context, build_calcs.house(**sizes))
+    windows = re.search(r"\b(\d{1,2}) windows?\b", text, re.I)
+    if windows:
+        sizes["windows"] = int(windows.group(1))
+    return build_calcs.house(**sizes)
+
+
+def assumptions(result) -> str:
+    """What the estimate assumed, from its own list: the foundation, the roof framing, the climate zone and the
+    windows; and a caution for a span past 40 ft or more than two stories."""
+    names = " ".join(i.name.lower() for i in result.items)
+    notes = " ".join(result.notes).lower()
+    foundation = "a crawlspace" if "concrete block" in names else "a slab"
+    roof = "trusses" if "roof trusses" in names else "rafters"
+    zone = re.search(r"climate zone (\d)", notes)
+    windows = next((int(i.qty) for i in result.items if i.name.lower().startswith("windows")), 0)
+    said = (f"Worked out on {foundation}, with {roof}"
+            + (f", for climate zone {zone.group(1)}" if zone else "")
+            + (f" and {windows} windows" if windows else "") + "; say if yours differ.")
+    span = re.search(r"(\d+(?:\.\d+)?) ft span", names)
+    if (span and float(span.group(1)) > 40) or re.search(r"\b[3-9] stories\b", result.title):
+        said += " A span past 40 ft or a third story needs an engineer's design, which can change these numbers."
+    return said
+
+
+def say_house(context, words: str) -> Optional[str]:
+    """For "what would a 24 by 32 house cost to build?": the house calculator at that size (and his words' stories,
+    foundation, roof, climate zone and windows), priced, with what it assumed; None when the words are any other
+    question. A basement is said as not worked out yet, never priced as a slab."""
+    text = re.sub(r"^\s*(?:hey\s+)?mia[,:]?\s+", "", words or "", flags=re.I)
+    if re.search(r"\bbasement\b", text, re.I) and _COST_WORD.search(text.lower()) and house_from(text) is not None:
+        return ("I can price a house on a slab or a crawlspace, not a basement yet: say which of those and I'll work "
+                "it out.")
+    if not _words_are_a_build_cost(text):
+        return None
+    house = house_from(text)
+    return say(context, house, assumptions(house)) if house is not None else None
+
+
+def total_with_contingency(context, result) -> float:
+    """A list's priced total with the contingency, rounded to the nearest hundred, as `say` says it (his prices
+    first)."""
+    return float(_round(priced(result, _stock(context))["total"] * (1 + CONTINGENCY)))

@@ -532,6 +532,10 @@
   "action:benchbuild": {
    "status": "none",
    "why": "his own builds saved, opened and marked built from My Bench (core/bench_builds.py): each is his press, undoable, and marking one built changes his Component DB only on his approval with each count shown"
+  },
+  "action:savings_goal": {
+   "status": "todo",
+   "why": "savings goals (core/savings_goals): the loop to build is whether the month and paycheck figures she gives match what he actually puts in, and changing how she suggests them when they don't"
   }
  }
 }

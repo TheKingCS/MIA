@@ -7,12 +7,13 @@ does everything the PC app's Budget screen does), as action kinds on the
 contract in core/actions.py: Propose → Approve → Execute → Record → Undo.
 
 One table, `RECORDS`, describes each kind of money record (bills, income
-sources, income, expenses, debts): its fields, and the BudgetManager
+sources, income, expenses, debts, savings goals): its fields, and the BudgetManager
 methods that add, edit and delete it. From it come the action kinds
 (`bill.add`, `bill.edit`, `bill.delete`, ...), the sentence the person
 approves ("Change Electric: amount $120.00 → $130.00"), and the forms the
-web shows (`form_spec()`), so they can't drift apart. Plus `debt.pay`
-and monthly budget targets, and `expense.business`: which of your businesses
+web shows (`form_spec()`), so they can't drift apart. Plus `debt.pay`,
+savings goals and what's put into them (`savings_goal.put_in`: only the count, no money moves), monthly budget
+targets, and `expense.business`: which of your businesses
 a charge was for, or that it was personal (core/business_tagging.py; by
 voice, tag_charge).
 
@@ -79,12 +80,21 @@ RECORDS: dict[str, Record] = {r.key: r for r in (
         Field("promo_expires_date", "Promo ends", "date", say="promo ends"),
         Field("notes", "Notes", "textarea"),
     )),
+    Record("savings_goal", "savings goal", "goal_id", "get_savings_goal", "add_savings_goal", "update_savings_goal",
+           "delete_savings_goal", delete_note="Only the count goes: what you saved stays where you put it.", fields=(
+               Field("name", "What it's for", "text", True, say="for"),
+               Field("target_amount", "Target", "money", True, say="target"),
+               Field("target_date", "By", "date", say="by"),
+               Field("saved", "Saved so far", "money", default=0.0, say="saved", quiet_default=True),
+               Field("notes", "Notes", "textarea"),
+           )),
 )}
 
 # ------------------------------------------------------------------ debts and budgets
 
 
 _PAYMENT = Field("amount", "Payment", "money", True)
+_PUT_IN = Field("amount", "Put in", "money", True)
 _TARGET = Field("monthly_amount", "Monthly budget", "money", True)
 _CATEGORY = Field("category", "Category", "choice", True, _EXPENSE)
 
@@ -108,6 +118,31 @@ def _debt_pay(context, params) -> str:
     amount = parse(_PAYMENT, params.get("amount", debt.minimum_payment or None))
     _need(context, "budget").record_debt_payment(debt.debt_id, amount)
     return f"Paid {money(amount)} on {debt.name}. {money(debt.balance)} left."
+
+
+def _describe_put_in(context, params) -> str:
+    """The approval sentence for `savings_goal.put_in`: "Count $300 put into House fund ($3,300 of $27,000)"."""
+    from core.region import money
+
+    goal = get(context, RECORDS["savings_goal"], params)
+    amount = parse(_PUT_IN, params.get("amount"))
+    if not amount:
+        raise ActionError("How much did you put in?")
+    return f"Count {money(amount)} put into {goal.name} ({money(goal.saved + amount)} of {money(goal.target_amount)})"
+
+
+def _put_in(context, params) -> str:
+    """Does `savings_goal.put_in`: the count goes up (no money moves), and says where it stands."""
+    from core.region import money
+
+    goal = get(context, RECORDS["savings_goal"], params)
+    amount = parse(_PUT_IN, params.get("amount"))
+    if not amount:
+        raise ActionError("How much did you put in?")
+    goal = _need(context, "budget").add_to_savings_goal(goal.goal_id, amount)
+    left = goal.target_amount - goal.saved
+    return (f"{goal.name}: {money(goal.saved)} of {money(goal.target_amount)}"
+            + (f", {money(left)} to go." if left > 0 else ". You've reached it."))
 
 
 def _describe_target(context, params) -> str:
@@ -178,7 +213,8 @@ def _set_business(context, params) -> str:
 
 
 def _kinds() -> list[ActionType]:
-    """Every money action kind: the record kinds for each record (bills, debts...), paying a debt, setting or
+    """Every money action kind: the record kinds for each record (bills, debts, savings goals...), paying a debt,
+    counting money put into a savings goal (only the count: no money moves), setting or
     removing a monthly budget, and sorting a charge to a business.
     """
     kinds = []
@@ -187,6 +223,8 @@ def _kinds() -> list[ActionType]:
     kinds += [
         ActionType("debt.pay", "Record payment", {"debt_id": "the debt", "amount": "what was paid"},
                    _describe_debt_pay, _debt_pay),
+        ActionType("savings_goal.put_in", "Put money in", {"goal_id": "the goal", "amount": "what you put in"},
+                   _describe_put_in, _put_in),
         ActionType("budget_target.set", "Set budget", {"category": "the category", "monthly_amount": "per month"},
                    _describe_target, _set_target),
         ActionType("budget_target.delete", "Remove", {"category": "the category"},
@@ -202,8 +240,10 @@ ACTION_TYPES.update(MONEY_ACTIONS)
 
 
 def form_spec() -> dict:
-    """What the web's forms ask for, from the same table (JSON-ready)."""
+    """What the web's forms ask for, from the same table (JSON-ready), plus a debt payment, money put into a
+    savings goal, and a monthly budget."""
     forms = {key: record_form(r) for key, r in RECORDS.items()}
     forms["debt_payment"] = {"noun": "payment", "id_param": "debt_id", "fields": [field_dict(_PAYMENT)]}
+    forms["savings_put_in"] = {"noun": "money in", "id_param": "goal_id", "fields": [field_dict(_PUT_IN)]}
     forms["budget_target"] = {"noun": "budget", "id_param": None, "fields": [field_dict(_CATEGORY), field_dict(_TARGET)]}
     return forms

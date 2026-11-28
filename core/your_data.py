@@ -55,6 +55,7 @@ LABELS = {
     "income.json": "Income",
     "budget_expenses.json": "Spending",
     "debts.json": "Debts",
+    "savings_goals.json": "Savings goals",
     "calendar_events.json": "Calendar",
     "kitchen.json": "Kitchen",
 }

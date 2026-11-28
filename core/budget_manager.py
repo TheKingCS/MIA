@@ -34,6 +34,10 @@ expense entries and the reporting functions can subtotal by it, same
 honest boundary Maintenance's Prediction feature draws around
 fabricated precision it doesn't actually have.
 
+**SavingsGoal** (2026-11-28, the house plan's step 4): money he's setting aside for a build or anything else, its
+target, date and what's saved; only the count, since MIA moves no money (core/savings_goals.py says a month and a
+paycheck).
+
 **IncomeSource** (2026-09-08, added for proactive nudges) is the
 expected/recurring counterpart to `IncomeEntry` — a real paycheck
 schedule to compute "when's the next payday" from, the exact gap
@@ -111,6 +115,7 @@ _INCOME_SOURCES_FILE = _DATA_DIR / "income_sources.json"
 _BUDGET_TARGETS_FILE = _DATA_DIR / "budget_targets.json"
 _BUSINESS_ENTITIES_FILE = _DATA_DIR / "business_entities.json"
 _DEBTS_FILE = _DATA_DIR / "debts.json"
+_SAVINGS_GOALS_FILE = _DATA_DIR / "savings_goals.json"
 
 INCOME_CATEGORIES = ["Salary", "Rental Income", "Investment", "Other"]
 EXPENSE_CATEGORIES = [
@@ -586,6 +591,35 @@ class Debt:
         )
 
 
+@dataclass
+class SavingsGoal:
+    """Money he's setting aside for something (a build, a truck, a cushion): the target, the date he'd like it by
+    (None when he hasn't said), and what's saved so far. MIA keeps the count; money moves only when he moves it
+    (core/savings_goals.py works out a month and a paycheck)."""
+    goal_id: str
+    name: str
+    target_amount: float
+    target_date: Optional[str] = None  # ISO date
+    saved: float = 0.0
+    notes: str = ""
+    created_at: str = ""
+    last_added_date: Optional[str] = None
+
+    def to_dict(self) -> dict:
+        """The goal as JSON."""
+        return {"goal_id": self.goal_id, "name": self.name, "target_amount": self.target_amount,
+                "target_date": self.target_date, "saved": self.saved, "notes": self.notes,
+                "created_at": self.created_at, "last_added_date": self.last_added_date}
+
+    @staticmethod
+    def from_dict(data: dict) -> "SavingsGoal":
+        """A goal from its JSON, with defaults for anything missing."""
+        return SavingsGoal(goal_id=data.get("goal_id", uuid.uuid4().hex[:10]), name=data.get("name", ""),
+                           target_amount=data.get("target_amount", 0.0), target_date=data.get("target_date"),
+                           saved=data.get("saved", 0.0), notes=data.get("notes", ""),
+                           created_at=data.get("created_at", ""), last_added_date=data.get("last_added_date"))
+
+
 def effective_apr(debt: Debt, today: date) -> float:
     """Pure logic — testable without Qt. The real APR in force today:
     the promotional rate if one is set and hasn't expired yet,
@@ -733,6 +767,7 @@ class BudgetManager:
         self._budget_targets_file = self.data_dir / "budget_targets.json" if data_dir is not None else _BUDGET_TARGETS_FILE
         self._business_entities_file = self.data_dir / "business_entities.json" if data_dir is not None else _BUSINESS_ENTITIES_FILE
         self._debts_file = self.data_dir / "debts.json" if data_dir is not None else _DEBTS_FILE
+        self._savings_goals_file = self.data_dir / "savings_goals.json" if data_dir is not None else _SAVINGS_GOALS_FILE
         self.context = context
         self._bills: list[Bill] = []
         self._income: list[IncomeEntry] = []
@@ -741,6 +776,7 @@ class BudgetManager:
         self._budget_targets: list[BudgetTarget] = []
         self._business_entities: list[BusinessEntity] = []
         self._debts: list[Debt] = []
+        self._savings_goals: list[SavingsGoal] = []
         self._load()
 
     # ------------------------------------------------------------------
@@ -755,14 +791,19 @@ class BudgetManager:
         self._budget_targets = self._load_file(self._budget_targets_file, BudgetTarget.from_dict)
         self._business_entities = self._load_file(self._business_entities_file, BusinessEntity.from_dict)
         self._debts = self._load_file(self._debts_file, Debt.from_dict)
+        self._savings_goals = self._load_file(self._savings_goals_file, SavingsGoal.from_dict)
 
     def _load_file(self, path: Path, from_dict) -> list:
+        """A list of records from one of the budget's files (opened if sealed); [] for no file, or one that can't be read
+        (a copy of a sealed file that won't open is set aside first), said as a data problem."""
         if not path.exists():
             return []
+        from core.at_rest import UnreadableFile, open_text
+
         try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
+            raw = json.loads(open_text(path))  # a sealed file opened (savings goals), a plain one as it is
             return [from_dict(d) for d in raw]
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, OSError, UnreadableFile):
             log.exception("Failed to load %s — starting with an empty list.", path.name)
             notify_data_corruption(self.context, path.name)
             return []
@@ -1440,6 +1481,100 @@ class BudgetManager:
             debt.promo_expires_date = None
         self._save_debts()
         return debt
+
+    # ------------------------------------------------------------------
+    # Savings goals (core/savings_goals.py works out a month and a paycheck)
+    # ------------------------------------------------------------------
+
+    def _save_savings_goals(self) -> None:
+        """Writes the savings goals (atomically, so "undo that" can restore them)."""
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(self._savings_goals_file, json.dumps([g.to_dict() for g in self._savings_goals], indent=2),
+                          encoding="utf-8")
+
+    @staticmethod
+    def _checked_goal_date(value: Optional[str]) -> Optional[str]:
+        """A goal's date as YYYY-MM-DD, None for none; ValueError for one that isn't a date."""
+        if value in (None, ""):
+            return None
+        try:
+            return date.fromisoformat(str(value)[:10]).isoformat()
+        except ValueError:
+            raise ValueError(f"'{value}' isn't a date.") from None
+
+    def add_savings_goal(self, name: str, target_amount: float, target_date: Optional[str] = None, saved: float = 0.0,
+                         notes: str = "") -> SavingsGoal:
+        """A new savings goal; ValueError for a blank name, a target of zero or less, a negative amount saved, or a
+        date that isn't one."""
+        name = " ".join(str(name or "").split())
+        if not name:
+            raise ValueError("A savings goal needs a name.")
+        if target_amount is None or target_amount <= 0:
+            raise ValueError(f"target_amount must be more than zero, got {target_amount}")
+        if saved < 0:
+            raise ValueError(f"saved must not be negative, got {saved}")
+        goal = SavingsGoal(goal_id=uuid.uuid4().hex[:10], name=name, target_amount=float(target_amount),
+                           target_date=self._checked_goal_date(target_date), saved=float(saved or 0.0), notes=notes,
+                           created_at=datetime.now().isoformat(timespec="seconds"))
+        self._savings_goals.append(goal)
+        self._save_savings_goals()
+        life_events.record(self, "savings_goal_added", f"Savings goal: {goal.name}, {money(goal.target_amount)}",
+                           [f"savings_goal:{goal.goal_id}"],
+                           {"target": goal.target_amount, "date": goal.target_date, "saved": goal.saved})
+        return goal
+
+    def update_savings_goal(self, goal_id: str, **fields) -> SavingsGoal:
+        """Changes a goal's fields; ValueError for no such goal or field, a target of zero or less, or a bad date. A
+        negative amount saved becomes zero."""
+        goal = self.get_savings_goal(goal_id)
+        if goal is None:
+            raise ValueError(f"No savings goal with id '{goal_id}'.")
+        for key, value in fields.items():
+            if not hasattr(goal, key) or key in ("goal_id", "created_at"):
+                raise ValueError(f"A savings goal has no field '{key}'.")
+        if "target_amount" in fields and (fields["target_amount"] is None or fields["target_amount"] <= 0):
+            raise ValueError("A savings goal's target must be more than zero.")
+        if "target_date" in fields:
+            fields = {**fields, "target_date": self._checked_goal_date(fields["target_date"])}
+        if "name" in fields and not " ".join(str(fields["name"] or "").split()):
+            raise ValueError("A savings goal needs a name.")
+        for key, value in fields.items():
+            setattr(goal, key, value)
+        goal.saved = max(0.0, float(goal.saved or 0.0))
+        self._save_savings_goals()
+        return goal
+
+    def add_to_savings_goal(self, goal_id: str, amount: float, on: Optional[str] = None) -> SavingsGoal:
+        """What he put into a goal (or took out, a negative amount), counted; ValueError for no such goal, zero, or
+        taking out more than is saved. Only the count changes: no money moves."""
+        goal = self.get_savings_goal(goal_id)
+        if goal is None:
+            raise ValueError(f"No savings goal with id '{goal_id}'.")
+        if not amount:
+            raise ValueError("amount must not be zero")
+        if goal.saved + amount < -0.005:
+            raise ValueError(f"Only {money(goal.saved)} is saved toward {goal.name}.")
+        goal.saved = round(max(0.0, goal.saved + amount), 2)
+        goal.last_added_date = on or _today_iso()
+        self._save_savings_goals()
+        life_events.record(self, "savings_added" if amount > 0 else "savings_taken_out",
+                           f"{'Put' if amount > 0 else 'Took'} {money(abs(amount))} {'into' if amount > 0 else 'out of'} "
+                           f"{goal.name} ({money(goal.saved)} of {money(goal.target_amount)})",
+                           [f"savings_goal:{goal.goal_id}"], {"amount": amount, "saved": goal.saved})
+        return goal
+
+    def delete_savings_goal(self, goal_id: str) -> None:
+        """Removes a goal (only the count: whatever he saved is wherever he put it)."""
+        self._savings_goals = [g for g in self._savings_goals if g.goal_id != goal_id]
+        self._save_savings_goals()
+
+    def get_savings_goal(self, goal_id: str) -> Optional[SavingsGoal]:
+        """One goal by id, or None."""
+        return next((g for g in self._savings_goals if g.goal_id == goal_id), None)
+
+    def all_savings_goals(self) -> list[SavingsGoal]:
+        """Every savings goal, in the order they were made."""
+        return list(self._savings_goals)
 
     def delete_debt(self, debt_id: str) -> None:
         self._debts = [d for d in self._debts if d.debt_id != debt_id]
