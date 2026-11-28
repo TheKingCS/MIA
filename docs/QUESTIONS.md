@@ -5,6 +5,29 @@ Answer under the question; Claude moves closed ones to the bottom.*
 
 ## Open
 
+### Q-0021: When the bank is linked, may a paycheck's savings move on their own? (claude → zac)
+- Asked: 2026-11-28 · Status: OPEN
+- What it means: the plan (docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md) gives each paycheck a plan: bills due
+  before the next one, then each savings goal's share, then what's free. Today nothing moves money, and bank linking
+  stays off until the security work is further along (your 2026-11-17 call). This is about later.
+- The choice:
+  1. Every transfer is your press, every paycheck.
+  2. You approve the plan once (amounts and accounts); each paycheck's transfers then run on their own, each with a
+     notice and an undo window, and any change to the plan is your press again.
+- Claude's recommendation: 1 until the bank has been linked for a while, then 2. Nothing is built for either yet.
+
+### Q-0020: May her browser look up current prices for a build's materials? (claude → zac)
+- Asked: 2026-11-28 · Status: OPEN
+- What it means: a build's cost (the house plan's first step) uses your own prices first, then typical prices said
+  as estimates. Like Blueprint's "real listings, real prices", her browser (Edge, her own profile) could read
+  today's prices for each item at a store's site you pick (Home Depot, Lowe's, a local yard). It would only read;
+  every order stays yours, and nothing about you is sent beyond the item searched.
+- The choice:
+  1. No: your own prices and the typical-price table only.
+  2. Yes, on your press each time ("price this list at Lowe's").
+  3. Yes, and keep the prices fresh on a schedule for an active build.
+- Claude's recommendation: 2. Nothing is built for it until you say.
+
 ### Q-0019: May a how-to about making a fire be let through the emergency floor? (claude → zac)
 - Asked: 2026-11-26 · Status: OPEN
 - What it means: "How do I make a fire in the rain?" gets the house-fire reply ("Get out now and call 911 from
