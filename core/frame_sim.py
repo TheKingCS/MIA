@@ -30,8 +30,9 @@ shed's numbers (`make_mission`; "undo that" takes it back).
 answers, "hint", "skip", "repeat", "start over" and "stop the sim".
 
 **On screen** (web/framing.html): `run(width, length, answers)` replays the page's answers through the same judges
-(POST /api/framing/sim, nothing kept) with the next question and `drawing`: the floor plan and the end wall's parts
-to scale, each tagged with the step that put it up. The finished run's button is the action `framing.mission`. The rules are rules of thumb said as such, never a
+(POST /api/framing/sim, nothing kept, the voice path's own test of what's an answer) with the next question and
+`drawing`: the floor plan, the side wall with the door and the gable end, to scale, each part tagged with the step
+that put it up, his right answers drawn as he said them. The finished run's button is the action `framing.mission`. The rules are rules of thumb said as such, never a
 code approval: a real building is checked against the span tables and the local code.
 """
 
@@ -646,8 +647,8 @@ _YES = re.compile(r"yes|yeah|yep|sure|ok|okay|please|do it|go ahead|sounds good"
 
 def answer(context, where: dict, words: str) -> Optional[str]:
     """His words as the answer to the step he's on (or a control: hint, skip, repeat, start over, stop), and the next
-    step; None when the words aren't an answer to it (another request goes on to the rest of her, and the step
-    waits)."""
+    step (the subfloor's question takes his joists' spacing only from a right answer); None when the words aren't an
+    answer to it (another request goes on to the rest of her, and the step waits)."""
     shed, n, right, asked = where["shed"], where["n"], where["right"], where["asked"]
     step = STEPS[n - 1]
     text = " ".join((words or "").lower().replace("’", "'").split()).strip(" .!")
@@ -676,7 +677,7 @@ def answer(context, where: dict, words: str) -> Optional[str]:
     right += 1 if ok else 0
     if n >= len(STEPS):
         return verdict + "\n\n" + _finish(context, shed, right)
-    return verdict + "\n\n" + ask(shed, n + 1, right, words if STEPS[n].key == "subfloor" else "")
+    return verdict + "\n\n" + ask(shed, n + 1, right, words if STEPS[n].key == "subfloor" and ok else "")
 
 
 def reply(context, conversation, words: str) -> Optional[str]:
@@ -701,12 +702,15 @@ def reply(context, conversation, words: str) -> Optional[str]:
 
 
 def shed_for(width, length) -> Shed:
-    """A shed from the screen's sizes (the short side the span); ValueError outside 6-16 by 6-24 ft."""
+    """A shed from the screen's sizes (the short side the span, each to the half foot); ValueError for a size that
+    isn't a number or is outside 6-16 by 6-24 ft."""
     try:
         width, length = float(width), float(length)
     except (TypeError, ValueError):
         raise ValueError("Give the shed's width and length in feet.") from None
-    width, length = min(width, length), max(width, length)
+    if not (math.isfinite(width) and math.isfinite(length)):
+        raise ValueError("Give the shed's width and length in feet.")
+    width, length = round(min(width, length) * 2) / 2, round(max(width, length) * 2) / 2  # to the half foot
     if not (6 <= width <= 16 and 6 <= length <= 24):
         raise ValueError("The framing sim builds a shed from 6 to 16 ft wide and up to 24 ft long.")
     return Shed(width, length)
@@ -716,19 +720,22 @@ def run(width, length, answers) -> dict:
     """The screen's run: his answers so far (one a step, "skip" to skip one), each judged as by voice, then the next
     question and the frame drawn for the steps done. Pure: the page keeps the answers, nothing here is kept.
     {shed, steps: [{n, title, answer, ok, verdict, lesson}], next: {n, title, question, hint} or None, right, done,
-    of, drawing}. An answer that isn't one for its step stops the replay there, with `unread` saying so."""
+    of, unread, drawing}. Words that aren't an answer to their step (another request, a question, words the step
+    doesn't use; the voice path's own test, `_is_answer`) stop the replay there, with `unread` saying so: the page
+    drops them."""
     shed = shed_for(width, length)
     steps, right, unread = [], 0, ""
     for n, said in enumerate(list(answers or [])[:len(STEPS)], 1):
         step = STEPS[n - 1]
-        question = step.ask(shed, steps[-1]["answer"] if steps and step.key == "subfloor" else "")
-        text = " ".join(str(said or "").lower().split()).strip(" .!")
+        question = step.ask(shed, _subfloor_before(steps) if step.key == "subfloor" else "")
+        text = " ".join(str(said or "").lower().replace("’", "'").split()).strip(" .!")
         if re.fullmatch(_CONTROL["skip"], text):
             ok, verdict = False, f"Skipped: {step.title}."
         else:
-            judged = step.judge(str(said or ""), shed, question)
+            judged = step.judge(str(said or ""), shed, question) if _is_answer(step, text) else None
             if judged is None:
-                unread = f"I didn't catch an answer to \"{step.title}\" there: say it like the question asks."
+                unread = (f"\"{str(said)[:60]}\" isn't an answer to \"{step.title}\": say it like the question asks, "
+                          "or press Skip.")
                 break
             ok, verdict = judged
         right += 1 if ok else 0
@@ -739,31 +746,50 @@ def run(width, length, answers) -> dict:
     if not done:
         n = len(steps) + 1
         step = STEPS[n - 1]
-        before = steps[-1]["answer"] if steps and step.key == "subfloor" else ""
-        following = {"n": n, "title": step.title, "question": step.ask(shed, before), "hint": step.hint}
+        following = {"n": n, "title": step.title, "hint": step.hint,
+                     "question": step.ask(shed, _subfloor_before(steps) if step.key == "subfloor" else "")}
     return {"shed": {"width": shed.width, "length": shed.length, "title": shed.title}, "steps": steps,
             "next": following, "right": right, "of": len(STEPS), "done": done, "unread": unread,
-            "drawing": drawing(shed, len(steps), [s["answer"] for s in steps]),
+            "drawing": drawing(shed, len(steps), steps),
             "note": "Rules of thumb, not a code approval: a real building is checked against the span tables and "
                     "the local code."}
 
 
-def _joists_used(shed: Shed, said: str) -> tuple[str, float]:
-    """The joists the drawing shows: his size and spacing when they carry the span, else the rule of thumb's."""
+def _subfloor_before(steps: list) -> str:
+    """What the subfloor's question reads its spacing from: his joists answer when it was right, else nothing (the
+    joists that would carry it are at 16 in, and that's what's drawn)."""
+    return steps[1]["answer"] if len(steps) > 1 and steps[1]["ok"] else ""
+
+
+def _is_answer(step: Step, text: str) -> bool:
+    """Pure logic. Whether words could be an answer to a step at all: not another request, not a question, and only
+    the step's own words (`Step.words`)."""
+    return not (_OTHER.match(text) or text.endswith("?") or (step.words and not _only(text, step.words)))
+
+
+def _joists_used(shed: Shed, said: str, ok: bool) -> tuple[str, float, bool]:
+    """The joists the drawing shows: (size, spacing, his): his when they were right, else the rule of thumb's."""
     size = _size(said or "")
     spacing, given = _spacing(said or "")
     spacing = spacing if given and spacing in SPACING_FACTOR else 16.0
-    if size and joist_span(size, spacing) >= shed.width:
-        return size, spacing
-    return next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "2x12"), 16.0
+    if ok and size and joist_span(size, spacing) >= shed.width:
+        return size, spacing, True
+    return next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "2x12"), 16.0, False
 
 
-def drawing(shed: Shed, upto: int, answers: list) -> dict:
-    """The frame as it stands after `upto` steps, to scale in inches, in two views: the floor plan (x along the
-    length, y across the width) and the end wall with the door (x across the width, y up from the subfloor). Each
-    part is {kind: line|rect, role, step, x1, y1, x2, y2 | x, y, w, h}; the page only scales and draws them."""
-    L, W = shed.length * 12, shed.width * 12
-    plan, end = [], []
+_DEPTH = {"2x4": 3.5, "2x6": 5.5, "2x8": 7.25, "2x10": 9.25, "2x12": 11.25}
+DOOR_HEIGHT_IN = 82.5  # a door's rough opening, from the subfloor
+
+
+def drawing(shed: Shed, upto: int, steps: list) -> dict:
+    """The frame as it stands after `upto` steps, to scale in inches, in three views: the floor plan (x along the
+    length, y across the width), the side wall that carries the rafters, with the door (x along the length, y up),
+    and the gable end (x across the width, y up). What he answered right is what's drawn (his joists, his header and
+    jacks, a ridge beam on posts); a wrong answer draws the rule of thumb's, and the label says so. Each part is
+    {kind: line|rect, role, step, x1, y1, x2, y2 | x, y, w, h}; the page only scales and draws them."""
+    L, W, H = shed.length * 12, shed.width * 12, STUD_WALL_IN
+    plan, side, end = [], [], []
+    said = {s["n"]: s for s in steps}
 
     def line(view, role, step, x1, y1, x2, y2):
         """A line part, kept when its step is done."""
@@ -773,90 +799,141 @@ def drawing(shed: Shed, upto: int, answers: list) -> dict:
 
     def rect(view, role, step, x, y, w, h):
         """A rectangle part, kept when its step is done."""
-        if step <= upto:
+        if step <= upto and w > 0 and h > 0:
             view.append({"kind": "rect", "role": role, "step": step, "x": round(x, 2), "y": round(y, 2),
                          "w": round(w, 2), "h": round(h, 2)})
 
-    # the floor plan
+    # ---- the floor plan: joists along the length at the spacing, the last at the end, sheets jointed on joists
     rect(plan, "outline", 1, 0, 0, L, W)
     line(plan, "diagonal", 1, 0, 0, L, W)
     line(plan, "diagonal", 1, 0, W, L, 0)
-    size, spacing = _joists_used(shed, answers[1] if len(answers) > 1 else "")
-    x = 0.0
-    while x <= L - 1.5:
-        rect(plan, "joist", 2, x, 0, 1.5, W)
+    joists = said.get(2, {})
+    size, spacing, his = _joists_used(shed, joists.get("answer", ""), joists.get("ok", False))
+    xs, x = [], 0.0
+    while x < L - 3:  # a joist only where it clears the end joist
+        xs.append(x)
         x += spacing
-    rect(plan, "joist", 2, L - 1.5, 0, 1.5, W)
+    xs.append(L - 1.5)
+    for x in xs:
+        rect(plan, "joist", 2, x, 0, 1.5, W)
     rect(plan, "rim", 2, 0, 0, L, 1.5)
     rect(plan, "rim", 2, 0, W - 1.5, L, 1.5)
-    for row in range(math.ceil(W / 48)):  # 4x8 sheets across the joists, each row's joints 4 ft from the last's
-        y, x = row * 48.0, -48.0 if row % 2 else 0.0
-        while x < L:
-            start, stop = max(0.0, x), min(L, x + 96.0)
-            if stop > start:
-                rect(plan, "sheet", 3, start, y, stop - start, min(48.0, W - y))
-            x += 96.0
-    # the end wall, with the door
-    H = STUD_WALL_IN
+    centers = [x + 0.75 for x in xs[1:-1]]
+    for row in range(math.ceil(W / 48)):  # 4x8 sheets across the joists, each joint on a joist, rows staggered
+        y, start = row * 48.0, 0.0
+        reach = 48.0 if row % 2 else 96.0
+        while start < L - 0.01:
+            stops = [c for c in centers if start + 0.01 < c <= start + reach]
+            stop = L if start + reach >= L - 0.01 or not stops else stops[-1]
+            rect(plan, "sheet", 3, start, y, stop - start, min(48.0, W - y))
+            start, reach = stop, 96.0
+    plan_label = f"Floor plan, {shed.length:g} x {shed.width:g} ft"
+    if upto >= 2:
+        plan_label += f": {size} joists at {spacing:g} in" + ("" if his else ", the ones that would carry it")
+    # ---- the side wall: the door in the wall that carries the rafters
+    header_said = said.get(5, {})
+    door = shed.door_in
+    header = _size(header_said.get("answer", "")) if header_said.get("ok") else None
+    header = header if header and _SIZES.index(header) >= _SIZES.index(header_for(door)) else header_for(door)
+    jacks = 1 if door <= 72 else 2
+    count = re.search(r"\b(two|2|three|3|double)\s+(?:jacks?|trimmers?)|\b(two|2|three|3)\s+(?:jack )?(?:studs? )?(?:on "
+                      r"each|each|a side|per side)", header_said.get("answer", "").lower()) if header_said.get("ok") \
+        else None
+    if count:
+        jacks = max(jacks, {"two": 2, "2": 2, "double": 2, "three": 3, "3": 3}[count.group(1) or count.group(2)])
+    left = round((L - door) / 2 * 2) / 2  # the opening near the middle of the wall
+    rect(side, "plate", 4, 0, 0, left, 1.5)  # the bottom plate is cut out of the doorway
+    rect(side, "plate", 4, left + door, 0, L - left - door, 1.5)
+    rect(side, "plate", 4, 0, H - 3, L, 3)
+    opening = (left - 1.5 * jacks - 1.5, left + door + 1.5 * jacks + 1.5)  # kings' outer faces
+    x = 0.0
+    while x < L - 3:
+        if x + 1.5 <= opening[0] or x >= opening[1]:
+            rect(side, "stud", 4, x, 1.5, 1.5, H - 4.5)
+        x += 16
+    rect(side, "stud", 4, L - 1.5, 1.5, 1.5, H - 4.5)
+    rect(side, "king", 5, opening[0], 1.5, 1.5, H - 4.5)
+    rect(side, "king", 5, opening[1] - 1.5, 1.5, 1.5, H - 4.5)
+    for j in range(jacks):
+        rect(side, "jack", 5, left - 1.5 * (j + 1), 1.5, 1.5, DOOR_HEIGHT_IN - 1.5)
+        rect(side, "jack", 5, left + door + 1.5 * j, 1.5, 1.5, DOOR_HEIGHT_IN - 1.5)
+    depth = _DEPTH[header]
+    rect(side, "header", 5, left - 1.5 * jacks, DOOR_HEIGHT_IN, door + 3 * jacks, depth)
+    for cx in [c for c in range(int(opening[0]) + 16, int(opening[1]) - 1, 16)]:
+        if DOOR_HEIGHT_IN + depth < H - 3:
+            rect(side, "cripple", 5, cx, DOOR_HEIGHT_IN + depth, 1.5, H - 3 - DOOR_HEIGHT_IN - depth)
+    line(side, "brace", 6, L * 0.2, H - 6, L * 0.2 - 72, -12)
+    side_label = (f"Side wall, {shed.length:g} ft, the door {say_inches(door)} wide: two {header}s over {jacks} jack"
+                  f"{'s' if jacks > 1 else ''} a side" if upto >= 5 else f"Side wall, {shed.length:g} ft")
+    # ---- the gable end: the end wall, rafters to the ridge, the tie low on them (or a ridge beam on posts)
     rect(end, "plate", 4, 0, 0, W, 1.5)
     rect(end, "plate", 4, 0, H - 3, W, 3)
-    door, height = shed.door_in, 82.5
-    left = (W - door) / 2
-    header = {"2x6": 5.5, "2x8": 7.25, "2x10": 9.25, "2x12": 11.25}.get(header_for(door), 9.25)
     x = 0.0
-    while x <= W - 1.5:
-        if not (left - 3 < x < left + door + 1.5):
-            rect(end, "stud", 4, x, 1.5, 1.5, H - 4.5)
+    while x < W - 3:
+        rect(end, "stud", 4, x, 1.5, 1.5, H - 4.5)
         x += 16
     rect(end, "stud", 4, W - 1.5, 1.5, 1.5, H - 4.5)
-    for kx in (left - 3, left + door + 1.5):  # king studs
-        rect(end, "king", 5, kx, 1.5, 1.5, H - 4.5)
-    for jx in (left - 1.5, left + door):  # jack studs
-        rect(end, "jack", 5, jx, 1.5, 1.5, height - 1.5)
-    rect(end, "header", 5, left - 1.5, height, door + 3, header)
-    line(end, "brace", 6, W * 0.15, H - 6, -18, -6)
     rise = (W / 2) * PITCH / 12
     tail = OVERHANG_IN
     for sign in (1, -1):
         x0 = W / 2 - sign * (W / 2 + tail)
         line(end, "rafter", 7, x0, H - tail * PITCH / 12, W / 2, H + rise)
-    rect(end, "ridge", 7, W / 2 - 0.75, H + rise - 5.5, 1.5, 7.25)
-    tie_y = H + rise / 3
-    line(end, "tie", 8, W * (1 / 6), tie_y, W * (5 / 6), tie_y)
+    ties = said.get(8, {})
+    beam = ties.get("ok") and re.search(r"ridge beam|structural ridge", ties.get("answer", "").lower())
+    if beam:
+        rect(end, "ridge", 7, W / 2 - 1.75, H + rise - 11.25, 3.5, 11.25)
+        rect(end, "post", 8, W / 2 - 1.75, 1.5, 3.5, H + rise - 11.25 - 1.5)
+    else:
+        rect(end, "ridge", 7, W / 2 - 0.75, H + rise - 7.25, 1.5, 7.25)
+        tie_y = H + rise * 0.25  # in the lower third of the rafters' rise
+        line(end, "tie", 8, (W / 2) * 0.25, tie_y, W - (W / 2) * 0.25, tie_y)
     for sign in (1, -1):
         x0 = W / 2 - sign * (W / 2 + tail)
         line(end, "roof", 9, x0, H - tail * PITCH / 12 + 2, W / 2, H + rise + 2)
-    return {"plan": {"w": L, "h": W, "parts": plan, "label": f"Floor plan, {shed.length:g} x {shed.width:g} ft: "
-                     f"{size} joists at {spacing:g} in" if upto >= 2 else "Floor plan"},
-            "end": {"w": W, "h": H + rise + 4, "below": 6, "parts": end, "label": f"End wall, {shed.width:g} ft, "
-                    f"the door {say_inches(door)} wide"}}
+    end_label = f"Gable end, {shed.width:g} ft, {PITCH}/12" + (": a ridge beam on posts" if beam else "")
+    return {"plan": {"w": L, "h": W, "parts": plan, "label": plan_label},
+            "side": {"w": L, "h": H, "below": 12, "parts": side, "label": side_label},
+            "end": {"w": W, "h": H + rise + 4, "below": 0, "parts": end, "label": end_label}}
 
 
 # ------------------------------------------------------------------ the mission as an action (the screen's button)
 
 
 def _describe_mission(context, params) -> str:
-    """The approval sentence for `framing.mission`; ActionError for a shed out of the sim's range or no missions."""
+    """The approval sentence for `framing.mission`; ActionError for a shed out of the sim's range, no missions, or
+    an open mission for this shed already there (never a card that would only say so)."""
     from core.actions import ActionError
 
     try:
         shed = shed_for(params.get("width"), params.get("length"))
     except ValueError as problem:
         raise ActionError(str(problem)) from None
-    if getattr(context, "missions", None) is None:
+    missions = getattr(context, "missions", None)
+    if missions is None:
         raise ActionError("Missions aren't on this MIA.")
+    if _open_mission(missions, shed):
+        raise ActionError(f"\"Build the {shed.title}\" is already in your Missions.")
     return f"Make the mission \"Build the {shed.title}\": the real build's {len(STEPS)} steps with its numbers"
 
 
 def _do_mission(context, params) -> str:
-    """Does `framing.mission` (the contract keeps its undo)."""
+    """Does `framing.mission` (the contract keeps its undo); ActionError when the mission was made meanwhile."""
     from core.actions import ActionError
 
     try:
         shed = shed_for(params.get("width"), params.get("length"))
     except ValueError as problem:
         raise ActionError(str(problem)) from None
+    if getattr(context, "missions", None) is not None and _open_mission(context.missions, shed):
+        raise ActionError(f"\"Build the {shed.title}\" is already in your Missions.")
     return _add_mission(context, shed)
+
+
+def _open_mission(missions, shed: Shed) -> bool:
+    """Whether an open mission to build this shed is already there."""
+    name = f"Build the {shed.title}"
+    return any(m.name == name and getattr(m, "status", "") not in ("completed", "abandoned")
+               for m in missions.all_missions())
 
 
 def _register_actions() -> None:

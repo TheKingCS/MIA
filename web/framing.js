@@ -2,24 +2,26 @@
  * framing.js — the framing sim (claude, 2026-11-28; core/frame_sim.py, the house plan's step 3).
  * The page keeps his answers; MIA.framingSim(width, length, answers) (POST /api/framing/sim) judges them in core
  * exactly as by voice and returns each verdict, the next question and the frame's parts in inches. This only scales
- * and draws them: the floor plan (along the length, across the width) and the end wall with the door (y up). A
- * finished run's "Make It a Mission" is the framing.mission action. Formatting only.
+ * and draws them: the floor plan, the side wall with the door, and the gable end (y up). Words that aren't an answer
+ * are dropped (core says which); a failed call drops only the last answer; a new size applies on Start Over; one
+ * press at a time. A finished run's "Make It a Mission" is the framing.mission action. Formatting only.
  */
 (function () {
   "use strict";
   const { el } = MIAShell;
   const $ = (id) => document.getElementById(id);
   const NS = "http://www.w3.org/2000/svg";
-  let width = 10, length = 12, answers = [], data = null, problem = "";
+  let width = 10, length = 12, pendingWidth = 10, pendingLength = 12;
+  let answers = [], data = null, problem = "", busy = false;
 
   const btn = (label, onclick, cls) => el("button", { type: "button", class: "btn " + (cls || "btn-ghost"), onclick }, label);
 
-  // One view's parts as an SVG, scaled to fit; `up` flips y so the end wall stands on its subfloor.
+  // One view's parts as an SVG, scaled to fit; `up` flips y so a wall stands on its subfloor.
   function view(v, up, newest) {
     const pad = 24, below = v.below || 0;
     const svg = document.createElementNS(NS, "svg");
-    const vw = v.w + 2 * pad + (up ? 40 : 0), vh = v.h + below + 2 * pad;
-    svg.setAttribute("viewBox", (up ? -pad - 20 : -pad) + " " + (-pad) + " " + vw + " " + vh);
+    const left = up ? pad + 90 : pad;
+    svg.setAttribute("viewBox", (-left) + " " + (-pad) + " " + (v.w + left + pad) + " " + (v.h + below + 2 * pad));
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", v.label);
     const y = (n) => (up ? v.h - n : n);
@@ -40,17 +42,24 @@
 
   function sizes() {
     const input = (label, value, set) => el("label", {}, label,
-      el("input", { type: "number", min: "6", max: "24", step: "1", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
+      el("input", { type: "number", min: "6", max: "24", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
+    const changed = pendingWidth !== width || pendingLength !== length;
     return el("section", { class: "glass fs-size" },
-      input("Width, ft", width, (n) => { width = n; }),
-      input("Length, ft", length, (n) => { length = n; }),
-      btn("Start Over", () => { answers = []; refresh(); }, "btn-primary"),
-      el("p", { class: "dim" }, "6 to 16 ft wide, up to 24 ft long. The short side is the joists' span."));
+      input("Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
+      input("Length, ft", pendingLength, (n) => { pendingLength = n; }),
+      btn("Start Over", () => { width = pendingWidth; length = pendingLength; answers = []; refresh(); }, "btn-primary"),
+      el("p", { class: "dim" }, changed ? "The new size starts on Start Over." : "6 to 16 ft wide, up to 24 ft long. The short side is the joists' span."));
+  }
+
+  function send(said) {
+    if (busy || !said || !said.trim()) return;
+    busy = true;
+    answers.push(said.trim());
+    refresh();
   }
 
   function asking(next) {
     const box = el("input", { type: "text", "aria-label": "Your answer", placeholder: "Your answer", autocomplete: "off" });
-    const send = (said) => { if (said && said.trim()) { answers.push(said.trim()); refresh(); } };
     const hint = el("p", { class: "dim", hidden: true }, "Hint: " + next.hint + ".");
     return el("section", { class: "glass fs-ask", "aria-live": "polite" },
       el("p", { class: "pw-label" }, "Step " + next.n + " of " + data.of + " · " + next.title),
@@ -81,15 +90,18 @@
   }
 
   function paint() {
+    const trouble = problem ? el("p", { class: "tm-instead", role: "alert" }, problem) : null;
     if (!data) {
-      $("panel").replaceChildren(sizes(), el("p", { class: "tm-instead" }, problem || "The framing sim isn't on this MIA."));
+      $("panel").replaceChildren(...[sizes(), trouble || el("p", { class: "dim" }, "Loading the framing sim…")].filter(Boolean));
       return;
     }
     const newest = data.steps.length;
+    const d = data.drawing;
     $("panel").replaceChildren(...[
       sizes(),
+      trouble,
       data.done ? finished() : asking(data.next),
-      el("div", { class: "fs-views" }, view(data.drawing.plan, false, newest), view(data.drawing.end, true, newest)),
+      el("div", { class: "fs-views" }, view(d.plan, false, newest), view(d.side, true, newest), view(d.end, true, newest)),
       verdicts(),
       el("p", { class: "dim" }, data.note),
     ].filter(Boolean));
@@ -99,12 +111,15 @@
 
   async function refresh() {
     try {
-      data = await MIA.framingSim(width, length, answers);
+      const got = await MIA.framingSim(width, length, answers);
+      if (got.unread) answers = answers.slice(0, got.steps.length);  // words that weren't an answer are dropped
+      data = got;
       problem = "";
     } catch (e) {
-      data = null;
-      problem = (e && e.message) || "";
-      answers = [];
+      answers.pop();  // only the last answer, never the run
+      problem = ((e && e.message) || "That didn't go through.") + " Your answers so far are kept.";
+    } finally {
+      busy = false;
     }
     paint();
   }

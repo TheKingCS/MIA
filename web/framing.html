@@ -25,7 +25,7 @@
     .fs-view .p-outline, .fs-view .p-diagonal { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
     .fs-view .p-diagonal { stroke-dasharray: 6 5; }
     .fs-view .p-joist, .fs-view .p-rim, .fs-view .p-stud, .fs-view .p-plate, .fs-view .p-king,
-    .fs-view .p-jack, .fs-view .p-ridge { fill: rgba(var(--rgb-accent), 0.55); stroke: var(--accent); stroke-width: 0.5; }
+    .fs-view .p-jack, .fs-view .p-ridge, .fs-view .p-cripple, .fs-view .p-post { fill: rgba(var(--rgb-accent), 0.55); stroke: var(--accent); stroke-width: 0.5; }
     .fs-view .p-sheet { fill: rgba(var(--rgb-accent), 0.08); stroke: var(--line); stroke-width: 0.8; }
     .fs-view .p-header { fill: rgba(var(--rgb-accent), 0.85); stroke: var(--accent); stroke-width: 0.5; }
     .fs-view .p-brace, .fs-view .p-tie { stroke: var(--attention); stroke-width: 2.5; }
@@ -42,7 +42,7 @@
 <body data-app="framing" data-icon="workshop" class="mod-framing" data-say="Simulate building a 10 by 12 shed">
   <!--
     The framing sim (core/frame_sim.py, the house plan's step 3): a shed framed step by step, each answer judged in
-    code exactly as by voice, the floor plan and the end wall drawn to scale as they go up. MIA.framingSim() replays
+    code exactly as by voice, the floor plan, the side wall with the door and the gable end drawn to scale as they go up. MIA.framingSim() replays
     the answers (POST /api/framing/sim: pure, nothing kept); the finished run's "Make It a Mission" is the
     framing.mission action. Built by claude, 2026-11-28.
   -->
