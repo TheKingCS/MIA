@@ -2383,6 +2383,12 @@ _PAID_ASK = re.compile(r"^\s*(?:did|have) (?:i|we) (?:already )?pa(?:y|id) (?:th
                        r"(?: yet| already| this month)?\s*\??\s*$", re.I)  # the bill's own name, whole (by_name)
 _HOW_MANY_HAVE = re.compile(r"^\s*how many (?!days\b|weeks\b|months\b|hours\b|years\b)(?P<what>[\w' -]+?) (?:do|have) (?:i|we) "
                             r"(?:have|got|got left|left)(?: in stock| on hand| left)?\s*\??\s*$", re.I)
+# "how much plywood do I have?" across every store, and "where's my drill?" (core/stock_lookup; the workshop check)
+_HOW_MUCH_HAVE = re.compile(r"^\s*(?:hey mia,? )?how (?:much|many) (?!days\b|weeks\b|months\b|hours\b|years\b|time\b|money\b|"
+                            r"cash\b|debt\b|water\b|feed\b|firewood\b|wood\b|food\b|fuel\b|gas\b)(?P<what>[\w' -]+?) "
+                            r"(?:do|have) (?:i|we) (?:have|got|got left|left)(?: in stock| on hand| left)?\s*\??\s*$", re.I)
+_WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|our) (?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
+                       re.I)
 
 
 def _follow_through_reply(context, conversation, prompt: str):
@@ -2432,7 +2438,8 @@ def _records_reply(context, prompt: str):
     boards do I have?" from his products' stock. None otherwise, or when no record of his is named.
     A recurring bill paid within its period is paid; a bill's and a product's names are matched whole (`by_name`),
     and the stock is the Product's quantity_in_stock.
-    And "how much is my truck loan?" from his debts (`_debt_line`)."""
+    And "how much is my truck loan?" from his debts (`_debt_line`); "how much plywood do I have?" and "where's my
+    drill?" from every store that holds his things (core/stock_lookup)."""
     said = prompt.replace("’", "'")
     line = _debt_line(context, said)
     if line is not None:
@@ -2466,6 +2473,18 @@ def _records_reply(context, prompt: str):
         if left < 0:
             return f"Not yet: {bill.name} is {-left} day{'' if left == -1 else 's'} overdue."
         return f"Not yet: {bill.name} is due {'today' if left == 0 else f'in {left} day' + ('' if left == 1 else 's')}."
+    from core import stock_lookup
+
+    asked = _HOW_MUCH_HAVE.match(said)
+    if asked:  # every store that holds it, never only the products (the workshop conversation check)
+        found_stock = stock_lookup.on_hand(context, asked.group("what"))
+        if found_stock:
+            return found_stock
+    where = _WHERE_IS.match(said)
+    if where:
+        found_place = stock_lookup.where_is(context, where.group("what"))
+        if found_place:
+            return found_place
     found = _HOW_MANY_HAVE.match(said)
     products = getattr(context, "products", None)
     if found and products is not None and hasattr(products, "all_products"):

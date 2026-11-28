@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1927 files, 402,273 lines; 1927 files describe themselves; 21,765 of 21,912 classes and functions are documented.
+1929 files, 402,434 lines; 1929 files describe themselves; 21,771 of 21,918 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-741 files, 210,969 lines; 10,390 of 10,469 classes and functions documented
+742 files, 211,097 lines; 10,394 of 10,473 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -601,6 +601,7 @@
 - `core/startup_sounds.py`: The startup sounds' names and which one is chosen (Zac, 2026-11-07: "sample some sounds and I will pick a good start up sound, and make it a togglable setting"). Kept apart from core/boot_sound.py, which makes the sounds with numpy, so Settings can list them anywhere MIA runs (the phone too).
 - `core/step_plan_actions.py`: Plans across apps (UI-7, core/step_plans.py) on the action contract in core/actions.py:
 - `core/step_plans.py`: Plans across apps (UI-7, prompt 23's review; REQ-FUN-220: "a plan spanning several apps shall show every step with its tier and let the person approve, change or drop steps one at a time"). A plan here is a list of changes MIA has lined up, each one an action kind of some app with its parameters, sh
+- `core/stock_lookup.py`: "How much plywood do I have?" and "where's my drill?" across every store that holds his things (the workshop conversation check, 2026-11-26: "I couldn't find any information about the plywood" with 10 sheets in the Workshop's materials, and a made-up place for the drill). Read only.
 - `core/stop.py`: "Stop" and "stop everything" (REQ-AUT-010; DEC-0181, DEC-0185; Zac, Q-34 and Q-40: "we need to specify what stopping everything really means"; the definition is `docs/mia_os/MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md` section 4, and this module is that table in code). Prompt 23's review, UI-2, built 
 - `core/store_lock.py`: The lock the server holds while a request reads or changes MIA's stores, let go of while the model thinks (roadmap 2.3, 2026-11-10).
 - `core/storm_ready.py`: "Is a storm coming? Get me ready." (Jarvis brainstorm, round 10; asked for, so no unprompted message): the next three days' forecast (core/weather.py) read for a storm, and one checklist from his own records for it.
@@ -1040,7 +1041,7 @@
 
 ## tests/: the test suite: what each part must do
 
-776 files, 109,142 lines; 9,001 of 9,069 classes and functions documented
+777 files, 109,175 lines; 9,003 of 9,071 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1655,6 +1656,7 @@
 - `tests/test_startup_briefing.py`: Unit tests for core.startup_briefing's pure functions — see gui/home_dashboard.py for how these feed the launch-greeting banner.
 - `tests/test_state_export.py`: The state export (Engine Phase 1 step 4, 2026-10-05): Life State v2 as JSON from `python -m tools.export_state` and `/api/state`, matching the published schema docs/schema/life_state.schema.json.
 - `tests/test_step_plans.py`: Plans across apps (UI-7, core/step_plans.py; REQ-FUN-220): a plan shows every step with its app, tier, reach and whether it can be undone; nothing runs when a plan is made; the person does, changes or drops steps one at a time; a kind that reaches outside, can't be undone or is tiered never is liste
+- `tests/test_stock_lookup.py`: "How much plywood do I have?" and "where's my drill?" across every store (core/stock_lookup, the workshop conversation check 2026-11-26: the model had found nothing with 10 sheets in the Workshop's materials).
 - `tests/test_stop.py`: "Stop" and "stop everything" (REQ-AUT-010; core/stop.py), one test per row of the definition's table (docs/mia_os/MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md section 4): the commands are recognised in code and nothing else is mistaken for them ("stop all alarms", "bus stop"); a time is read from words
 - `tests/test_stopwatch_format.py`: Unit tests for modules.toolbox.tools.stopwatch_tool.format_elapsed — pure formatting logic, no Qt/QApplication needed.
 - `tests/test_store_lock.py`: The server's store lock (core/store_lock.py, roadmap 2.3): released() lets go of the locks this thread holds and takes them back; a turn lets go of it while the model thinks, so another request (here /api/state) answers meanwhile; and one conversation's turns still run one after another.
