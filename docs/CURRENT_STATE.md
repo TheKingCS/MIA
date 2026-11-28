@@ -2,8 +2,17 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-11-25 (Opus at the PC: interactive labs, the ESP32 simulator, scenario drills), by
+session. Last updated: 2026-11-28 (Opus at the PC: houses, their costs and savings goals), by
 claude.*
+
+**2026-11-28: houses, costs and savings goals** (docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md). A house's shell is
+worked out in code (core/build_calcs.house: foundation, framing, roof, envelope, insulation by climate zone,
+drywall, cut list) and priced by phase (core/build_cost: his own prices for exact materials, else dated typical
+prices said as estimates, a contingency, what's assumed and left out). Savings goals (core/savings_goals, in the
+budget store, sealed) say a month and a paycheck to a date; the Money screen has a Goals tab; only the count
+changes, never money. Stock questions ("where's my drill?") read every store of his things (core/stock_lookup).
+Each was Fable-reviewed and its findings fixed. Next: the paycheck plan, then the build simulation. Waiting on
+Zac: Q-0018 to Q-0021. 8851 passing.
 
 **2026-11-25, night: the Fable reviews, and what they changed.** A Fable review of the day's 113 commits, two
 Fable audits of every write tool, and sweeps 11 to 19, each followed by a fresh Fable review. What stands now:

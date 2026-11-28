@@ -5,7 +5,26 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-25 (Opus on the PC: interactive labs, the ESP32 simulator, scenario drills)*
+*Last updated: 2026-11-28 (Opus on the PC: houses, their costs and savings goals)*
+
+**2026-11-28: houses, their costs and savings goals (Zac, 2026-11-28: "help me build houses and understand the finances, materials, steps ... generate costs ... savings goals for builds"; the plan is docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md, from a look at blueprint.io).** Built and Fable-reviewed, three of the plan's six steps:
+- Step 1, a house's shell in code (core/build_calcs.house): "what do I need to build a 24 by 32 house?" gives
+  the foundation (slab or crawlspace), floors, walls (2x6 from zone 3), trusses or rafters, roofing, sheathing,
+  wrap, siding, insulation by IECC 2021's climate zones, drywall and the cut list, ending with the permit note.
+- Step 2, its cost (core/build_cost): "what would a 24 by 32 house cost to build?" prices it by phase, with his
+  own Workshop price for a material of that exact name first, else typical late-2026 prices said as estimates,
+  to the nearest hundred, with a 10% contingency, what it assumed and what isn't in it. Only a build-cost question
+  reaches it (never "cost to heat" or a dog house). No basement yet.
+- Step 4, savings goals (core/savings_goals, kept in the budget store, sealed): "start a savings goal for a 24 by
+  32 house by June 2028" (the estimate becomes the target), "I put $300 into the house fund", "how are my savings
+  goals?"; a month and a paycheck from his salary paydays, and how far behind an even pace. The Money screen has a
+  Goals tab. MIA only keeps the count: no money moves (Plaid stays deferred).
+- Also: "how much plywood do I have?" and "where's my drill?" across every store of his things
+  (core/stock_lookup), never a made-up place.
+- Next in the plan: step 5, the paycheck plan (bills before the next paycheck, each goal's share, then what's
+  free; nothing moved), then step 3, the build simulation tied to the carpentry course and missions. Q-0020
+  (store prices through her browser) and Q-0021 (paycheck transfers once a bank is linked) wait on Zac.
+
 
 **2026-11-26: conversation, money and automation sweeps.** At the PC: "what about this month?" after a spending
 question, "and the card?", "every Sunday tell me what's due this week", "can I afford a $500 purchase this month?",
