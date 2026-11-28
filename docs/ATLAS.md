@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1930 files, 402,740 lines; 1930 files describe themselves; 21,779 of 21,926 classes and functions are documented.
+1932 files, 402,947 lines; 1932 files describe themselves; 21,787 of 21,934 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-742 files, 211,336 lines; 10,397 of 10,476 classes and functions documented
+743 files, 211,504 lines; 10,402 of 10,481 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -127,6 +127,7 @@
 - `core/budget_nudges.py`: Pure decision logic for a proactive daily budget nudge — 2026-09-08, at the user's explicit request following up on the "Field Manual" brainstorm: "are we meeting our income needs or exceeding our planned expenses, are we paying things on time, and covering what's due next and when next expected pay
 - `core/buffs.py`: Buffs (DEC-0028, the game layer's fifth piece): good effects you've earned by what you really did. **Never debuffs** (DEC-0014): nothing here is ever taken away as a penalty; a buff simply runs out, and earning it again brings it back.
 - `core/build_calcs.py`: Material lists worked out in code (Zac, 2026-11-07: "references for all kinds of stuff like woodworking plans, structure blueprints, material lists"). Each calculator takes a structure's size and gives what to buy and what to cut: a stud wall, a floor or deck frame, a raised garden bed, a fence run,
+- `core/build_cost.py`: What a build's materials cost, by phase (the house plan, step 2: docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "be able to generate costs"). From a calculator's material list (core/build_calcs), each item priced:
 - `core/build_media.py`: Photos and videos of a workshop build (DEC-0030 phase B): the before and after of a furniture flip, the build in progress, the finished piece for the portfolio. They live with the household's workshop data, in `<jobs folder>/workshop_media/<job_id>/`; a name starting "before-" or "after-" is shown a
 - `core/buildable.py`: What he could build with what he has (Jarvis brainstorm round 7, 2026-11-24; one intelligence: his stock read against the Library's plans, docs/future/UNIFIED_INTELLIGENCE.md): "what can I build with what I have?", "what could I build with the lumber in the shop?".
 - `core/bushcraft.py`: Survival and bushcraft, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Survival bushcraft"): priorities and the kit, fire and water, shelter and navigation. Stages of lessons with why and what to watch for, checks said, counted or read from his own records (a GPS track for
@@ -1041,7 +1042,7 @@
 
 ## tests/: the test suite: what each part must do
 
-778 files, 109,242 lines; 9,008 of 9,076 classes and functions documented
+779 files, 109,281 lines; 9,011 of 9,079 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1108,6 +1109,7 @@
 - `tests/test_budget_module.py`: Unit tests for modules.budget.module's pure row formatters — no Qt event loop needed, same shape as tests/test_maintenance_module.py.
 - `tests/test_budget_nudges.py`: Unit tests for core.budget_nudges — no Qt, no manager instances, same shape as tests/test_daily_occasions.py. *(2 undocumented)*
 - `tests/test_buffs.py`: Buffs (DEC-0028): good effects earned from what you really did, each lasting a while and lifting one attribute by +1. Never debuffs.
+- `tests/test_build_cost.py`: A build's materials priced by phase (core/build_cost, the house plan's step 2): his own prices first, else typical prices said as estimates, else named unpriced; and "what would a 24 by 32 house cost to build?".
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
 - `tests/test_business_report.py`: Unit tests for core.business_report — no Qt, no manager instances, same shape as tests/test_budget_nudges.py. Asserts on the literal returned HTML string's real content rather than just "it doesn't crash."

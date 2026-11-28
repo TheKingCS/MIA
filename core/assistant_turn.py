@@ -1809,7 +1809,8 @@ def _own_tool_reply(context, prompt: str):
     course (log_practice: the course named whole, never "guitar hero"; unnamed only as "practiced", never a day or a
     game), "the tenant paid $1800 today" rent on his rental or investment property (record_rental_income; never his own rent,
     never the same payment twice), "what's due today?" today's things then the overdue (core/today.due_today_said), "what reports do you send
-    me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what's overdue?" everything
+    me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what would a 24 by 32 house cost to build?" its materials priced by phase (core/build_cost), "what's overdue?"
+    everything
     overdue on his list
     (core/today.overdue_said), "what has the shed cost me?" its money and hours
     (core/project_status.whole_cost), or a machine's costs ("the truck": get_tool_costs), "how's the shed coming along?" that project's picture
@@ -2235,6 +2236,15 @@ def _own_tool_reply(context, prompt: str):
 
         if not morning_briefing._OFF.search(said):  # "stop the morning report" is the briefing's own off switch
             return _run_own(context, "stop_standing_report", {"question": said})
+    try:  # "what would a 24 by 32 house cost to build?": the house list priced by phase (core/build_cost)
+        from core import build_cost
+
+        house_cost = build_cost.say_house(context, said)
+    except Exception:
+        log.exception("Couldn't price the house")
+        house_cost = None
+    if house_cost:
+        return house_cost
     if _OVERDUE.match(said):  # "what's overdue?": his whole list's overdue (core/today.overdue_said)
         from core import today as _today
 
