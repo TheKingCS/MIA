@@ -10,7 +10,9 @@ a fence run, a concrete slab, a gable shed built from the others, and
 (added the same evening) a chicken coop and run, garage shelving, a
 bookshelf, a lean-to, a compost bin, a cold frame, a picnic table, a
 firewood rack and deck stairs; and (2026-11-08) a hoop house and a walk-in cold room, for
-Trade Master's greenhouse and cold-room jobs. `custom_cuts()` does any project of the
+Trade Master's greenhouse and cold-room jobs; and (2026-11-28) a house's shell, `house()`, from the others: the
+foundation, floors, exterior walls (2x6 where the climate zone's insulation needs them) with doors and windows,
+interior walls, trusses or rafters, roofing, sheathing, house wrap, siding, insulation by IECC 2021 and drywall. `custom_cuts()` does any project of the
 person's own: their parts packed into boards (`buy_boards()`) and 4x8
 sheets (`sheets_for()`). The model only phrases the result; it never does
 this arithmetic.
@@ -180,20 +182,21 @@ def joist_for(span_ft: float) -> str:
 
 
 def stud_wall(length_ft: float, height_ft: float = 8, spacing_in: int = 16, openings: tuple = (),
-              sheathing: bool = True) -> MaterialList:
-    """A 2x4 stud wall: studs on center (with two more at each opening, a king and a jack, and a doubled header
-    sized by its width), a bottom plate and a doubled top plate, and sheathing when asked."""
+              sheathing: bool = True, board: str = "2x4") -> MaterialList:
+    """A stud wall of 2x4s (or 2x6s, `board`, for a house's insulated exterior walls): studs on center (with two more
+    at each opening, a king and a jack, and a doubled header sized by its width), a bottom plate and a doubled top
+    plate, and sheathing when asked."""
     out = MaterialList(f"{_qty(length_ft)} ft stud wall, {_qty(height_ft)} ft tall",
                        {"length_ft": length_ft, "height_ft": height_ft, "spacing_in": spacing_in,
                         "openings": list(openings)})
     stud_in = height_ft * 12 - 4.5  # three plates
     studs = math.ceil(length_ft * 12 / spacing_in) + 1 + 2 * len(openings)
     stud_stock = stock_for(stud_in / 12)
-    out.add(f"2x4 x {stud_stock} ft", with_waste(studs), "", "studs")
-    out.cuts.append(Cut("stud", studs, stud_in, f"2x4 x {stud_stock} ft"))
+    out.add(f"{board} x {stud_stock} ft", with_waste(studs), "", "studs")
+    out.cuts.append(Cut("stud", studs, stud_in, f"{board} x {stud_stock} ft"))
     length, boards = buy_boards([length_ft * 12] * 3)
-    out.add(f"2x4 x {length} ft", boards, "", "plates: one bottom, two top")
-    out.cuts.append(Cut("plate", 3, length_ft * 12, f"2x4 x {length} ft"))
+    out.add(f"{board} x {length} ft", boards, "", "plates: one bottom, two top")
+    out.cuts.append(Cut("plate", 3, length_ft * 12, f"{board} x {length} ft"))
     for width in openings:
         size = "2x6" if width <= 3 else "2x8" if width <= 5 else "2x10" if width <= 6 else "2x12"
         header_in = width * 12 + 3
@@ -725,6 +728,146 @@ def cold_room(width_ft: float = 8, length_ft: float = 10, height_ft: float = 8, 
     return out
 
 
+# ------------------------------------------------------------------ a house (Zac, 2026-11-28)
+
+# IECC 2021 prescriptive insulation by climate zone: (wall cavity R, continuous R, ceiling R)
+HOUSE_R = {1: (13, 0, 30), 2: (13, 0, 49), 3: (20, 0, 49), 4: (20, 0, 60), 5: (20, 5, 60), 6: (20, 5, 60),
+           7: (20, 5, 60), 8: (20, 5, 60)}
+BLOWN_SQFT_PER_BAG = {30: 50, 38: 40, 49: 30, 60: 24}  # loose-fill cellulose, about: the bag's own chart has the last word
+HOUSE_NOTE = ("A house is a permitted job: your building department approves the plans and inspects each stage "
+              "(footings, framing, rough-ins, insulation, final), and trusses, beams and the foundation may need an "
+              "engineer's stamp. This list is a starting estimate for the shell, not a set of plans.")
+
+
+def house(width_ft: float, length_ft: float, stories: int = 1, wall_height_ft: float = 8, pitch: float = 6,
+          overhang_in: float = 16, foundation: str = "slab", climate_zone: int = 4, windows: int = 0,
+          exterior_doors: int = 2, interior_doors: int = 0, interior_wall_ft: float = 0,
+          roof: str = "trusses") -> MaterialList:
+    """A house's shell, from the calculators above: the foundation (a slab with a thickened edge, or a crawlspace on
+    a footing and block stem wall under a floor frame), any upper floor, exterior walls (2x6 from climate zone 3, by
+    IECC 2021's insulation) with its doors and windows, interior walls (about 0.12 ft per sq ft unless given), the
+    roof (trusses at 24 in by default, or rafters at 16 in), sheathing, roofing, house wrap, siding, insulation by
+    climate zone, and drywall. Mechanical, plumbing, electrical, cabinets, flooring and fixtures aren't in it."""
+    stories = max(1, min(3, int(stories or 1)))
+    zone = max(1, min(8, int(climate_zone or 4)))
+    wall_r, ci_r, ceiling_r = HOUSE_R[zone]
+    board = "2x6" if wall_r >= 20 else "2x4"
+    area = width_ft * length_ft
+    perimeter = 2 * (width_ft + length_ft)
+    out = MaterialList(f"{_qty(width_ft)} x {_qty(length_ft)} ft house, {stories} stor{'y' if stories == 1 else 'ies'} "
+                       f"({_qty(area * stories)} sq ft)",
+                       {"width_ft": width_ft, "length_ft": length_ft, "stories": stories, "wall_height_ft": wall_height_ft,
+                        "pitch": pitch, "overhang_in": overhang_in, "foundation": foundation, "climate_zone": zone,
+                        "roof": roof})
+    # the foundation
+    if foundation == "crawlspace":
+        footing = perimeter * (20 / 12) * (10 / 12) * (1 + WASTE) / 27
+        out.add("concrete for the footing", round(footing, 2), "cu yd", "20 x 10 in, around the outside")
+        courses = 4  # 32 in of block above the footing
+        out.add("8 x 8 x 16 in concrete block", math.ceil(perimeter * 12 / 16 * courses * 1.05), "", "stem wall")
+        out.add("type S mortar (80 lb)", math.ceil(perimeter * 12 / 16 * courses / 30), "bags")
+        out.add("6-mil poly vapor barrier", math.ceil(area * 1.1 / 1000), "rolls (10 x 100 ft)", "on the crawlspace floor")
+        out.merge(floor_frame(width_ft, length_ft), "floor: ")
+    else:
+        out.merge(concrete_slab(length_ft, width_ft, 4), "slab: ")
+        out.add("concrete for the thickened edge", round(perimeter * 1 * 1 * (1 + WASTE) / 27, 2), "cu yd",
+                "12 x 12 in around the slab, poured with it")
+        out.add("6-mil poly vapor barrier", math.ceil(area * 1.1 / 1000), "rolls (10 x 100 ft)", "under the slab")
+    sill_length, sills = buy_boards([length_ft * 12] * 2 + [width_ft * 12] * 2)
+    out.add(f"pressure-treated {board} x {sill_length} ft", sills, "", "sill plate")
+    out.add("1/2 in anchor bolts", math.ceil(perimeter / 6) + 4, "", "every 6 ft and near each corner")
+    for floor in range(2, stories + 1):
+        out.merge(floor_frame(width_ft, length_ft), f"floor {floor}: ")
+    # windows: about one for each 100 sq ft of floor, spread over the walls
+    each_story = max(4, round(area / 100)) if not windows else max(1, round(windows / stories))
+    inner = 2 * (BOARD_WIDTHS[board] + 0.5) / 12  # end walls fit between the long ones
+    walls = (("long wall", length_ft), ("long wall", length_ft), ("end wall", width_ft - inner),
+             ("end wall", width_ft - inner))
+    for level in range(1, stories + 1):
+        openings = [[] for _ in walls]
+        for n in range(each_story):
+            openings[n % 4].append(3)
+        if level == 1:
+            for n in range(max(0, int(exterior_doors))):
+                openings[(n * 2) % 4].append(3)
+        for (name, wall_length), holes in zip(walls, openings):
+            out.merge(stud_wall(wall_length, wall_height_ft, 16, tuple(holes), sheathing=False, board=board),
+                      f"story {level} {name}: ")
+    inside_ft = interior_wall_ft or round(area * 0.12)
+    inside_doors = interior_doors or max(3, round(area / 150))
+    for level in range(1, stories + 1):
+        out.merge(stud_wall(inside_ft, wall_height_ft, 16, tuple([2.5] * max(1, round(inside_doors / stories))),
+                            sheathing=False), f"story {level} interior walls: ")
+    # the roof
+    run_ft = width_ft / 2 + overhang_in / 12
+    slope_ft = run_ft * math.sqrt(1 + (pitch / 12) ** 2)
+    eave_ft = length_ft + 2 * overhang_in / 12
+    if roof == "rafters":
+        rafter = "2x8" if run_ft <= 11 else "2x10" if run_ft <= 14 else "2x12"
+        pairs = math.ceil(length_ft * 12 / 16) + 1
+        out.add(f"{rafter} x {stock_for(slope_ft)} ft", with_waste(pairs * 2), "", "rafters at 16 in")
+        out.cuts.append(Cut("rafter", pairs * 2, round(slope_ft * 12, 1), f"{rafter} x {stock_for(slope_ft)} ft"))
+        out.add(f"{rafter} x {stock_for(width_ft)} ft", with_waste(pairs), "", "ceiling joists")
+        out.notes.append("Rafters this long want a structural ridge or ceiling joists tying each pair: size them from "
+                         "the span tables (IRC R802) for your snow load.")
+    else:
+        trusses = math.ceil(length_ft * 12 / 24) + 1
+        out.add(f"roof trusses, common, {_qty(width_ft)} ft span, {_qty(pitch)}/12", trusses, "",
+                "two of them gable-end trusses; ordered from a truss maker, engineered for your snow and wind loads")
+        out.add("2x4 x 16 ft", 3 * math.ceil(length_ft / 14), "", "truss bracing, three rows")
+    out.add("hurricane ties", 2 * (math.ceil(length_ft * 12 / (16 if roof == "rafters" else 24)) + 1))
+    roof_sqft = 2 * slope_ft * eave_ft
+    squares = roof_sqft / 100
+    out.add("7/16 in roof sheathing 4x8", with_waste(roof_sqft / SHEET_SQFT), "sheets", "with H-clips")
+    out.add("synthetic underlayment", math.ceil(roof_sqft * (1 + WASTE) / 1000), "rolls (10 squares)")
+    if zone >= 5:
+        out.add("ice and water shield", math.ceil(2 * eave_ft / 65), "rolls (3 x 65 ft)", "along the eaves")
+    out.add("architectural shingles", math.ceil(squares * 3 * (1 + WASTE)), "bundles", f"{squares:.1f} squares")
+    out.add("starter strip shingles", math.ceil(2 * eave_ft / 100), "bundles")
+    out.add("ridge cap shingles", math.ceil(eave_ft / 25), "bundles")
+    out.add("drip edge x 10 ft", math.ceil(2 * (eave_ft + 2 * slope_ft) / 10))
+    out.add("roofing nails (1 1/4 in)", max(1, math.ceil(squares * 2.5)), "lb")
+    # the outside of the walls
+    gable_sqft = 2 * (width_ft / 2) * (width_ft / 2 * pitch / 12)
+    window_count = each_story * stories
+    holes_sqft = window_count * 3 * 4 + max(0, int(exterior_doors)) * 3 * 6.7
+    wall_sqft = perimeter * wall_height_ft * stories + gable_sqft - holes_sqft
+    out.add("7/16 in wall sheathing 4x8", with_waste(wall_sqft / SHEET_SQFT), "sheets")
+    out.add("house wrap", math.ceil(wall_sqft * (1 + WASTE) / 900), "rolls (9 x 100 ft)", "with cap nails and tape")
+    if ci_r:
+        out.add(f"1 in rigid foam R-{ci_r} 4x8", with_waste(wall_sqft / SHEET_SQFT), "sheets",
+                "continuous insulation over the sheathing")
+    out.add("siding", math.ceil(wall_sqft * (1 + WASTE) / 100), "squares", "vinyl, fiber cement or lap of choice")
+    out.add("exterior doors, 36 in prehung", max(0, int(exterior_doors)))
+    out.add("windows, about 3 x 4 ft", window_count, "", "sizes by your plan and the egress rules for bedrooms")
+    out.add("interior doors, 30 in prehung", inside_doors)
+    # insulation and drywall
+    out.add(f"R-{wall_r} batts for {board} walls", math.ceil(perimeter * wall_height_ft * stories - holes_sqft), "sq ft")
+    out.add(f"blown-in attic insulation to R-{ceiling_r}", math.ceil(area / BLOWN_SQFT_PER_BAG[ceiling_r]), "bags",
+            f"{_qty(area)} sq ft of ceiling; the bag's chart has the last word")
+    drywall_sqft = (area * stories + (perimeter * wall_height_ft * stories - holes_sqft)
+                    + 2 * inside_ft * wall_height_ft * stories)
+    out.add("1/2 in drywall 4x12", with_waste(drywall_sqft / 48), "sheets", "5/8 in on ceilings with trusses at 24 in")
+    out.add("joint compound", math.ceil(drywall_sqft / 500), "buckets (4.5 gal)")
+    out.add("paper drywall tape (500 ft)", math.ceil(drywall_sqft / 1000), "rolls")
+    out.add("drywall screws (1 1/4 in)", math.ceil(drywall_sqft / 300), "lb")
+    grouped: dict = {}  # one line for each part at its length, never one for each wall (a house has dozens)
+    for cut in out.cuts:
+        part, length, qty = cut.part.split(": ")[-1], cut.length_in, cut.qty
+        if length > 16 * 12:  # a run longer than any board: whole 16 ft boards, joined over a stud
+            part, qty, length = f"{part} (16 ft lengths, joined over studs)", qty * math.ceil(length / 192), 192
+        key = (part, length, cut.stock)
+        grouped[key] = grouped.get(key, 0) + qty
+    out.cuts = [Cut(part, qty, length, stock) for (part, length, stock), qty in grouped.items()]
+    out.notes.append(f"Insulation is IECC 2021's for climate zone {zone} (walls R-{wall_r}"
+                     + (f" plus R-{ci_r} continuous" if ci_r else "") + f", ceiling R-{ceiling_r}); your area may "
+                     "have adopted another edition, so check with the building department.")
+    out.notes.append("Not in this list: plumbing, electrical, heating and cooling, cabinets, flooring, trim, paint and "
+                     "fixtures.")
+    out.notes.append(HOUSE_NOTE)
+    return out
+
+
 CALCULATORS = {
     "stud_wall": stud_wall,
     "floor": floor_frame,
@@ -744,4 +887,5 @@ CALCULATORS = {
     "stairs": stairs,
     "hoop_house": hoop_house,
     "cold_room": cold_room,
+    "house": house,
 }

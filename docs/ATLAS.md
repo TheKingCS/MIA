@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1929 files, 402,434 lines; 1929 files describe themselves; 21,771 of 21,918 classes and functions are documented.
+1930 files, 402,651 lines; 1930 files describe themselves; 21,777 of 21,924 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-742 files, 211,097 lines; 10,394 of 10,473 classes and functions documented
+742 files, 211,266 lines; 10,396 of 10,475 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1041,7 +1041,7 @@
 
 ## tests/: the test suite: what each part must do
 
-777 files, 109,175 lines; 9,003 of 9,071 classes and functions documented
+778 files, 109,223 lines; 9,007 of 9,075 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1318,6 +1318,7 @@
 - `tests/test_homestead_sums.py`: Three homestead sums worked out in code (core/homestead_sums.py; live sweep, 2026-11-25, each had been answered from memory): water to store at a gallon a person a day for the days and people said (or his settings), a generator's hours on the fuel said at his burn rate (or how to tell MIA his rate, 
 - `tests/test_homestead_year.py`: The homestead's year (core/homestead_year.py, brainstorm 4.4): his confirmed garden plans' crop dates and his recurring upkeep, month by month over the next twelve, from his own records (a frequent task once a month, with how many times). *(1 undocumented)*
 - `tests/test_hourly_earnings.py`: What his work really makes an hour (core/hourly_earnings.py): finished jobs' revenue less materials and expenses over their hours, added up by hours, the best and lowest named, a finished job with no sale linked counted apart and never as zero, a batch sold later from stock counted for the job that 
+- `tests/test_house_calc.py`: A house's shell worked out in code (core/build_calcs.house, Zac 2026-11-28: "help me build houses ... materials ... to industry standard"), from the calculators that were there, with insulation by IECC 2021's climate zones.
 - `tests/test_household_module.py`: Unit tests for modules.household.module's pure functions, same style as tests/test_greenhouse_module.py (no Qt event loop, no fixtures).
 - `tests/test_household_routines.py`: The Household's web screen (core/household_routines.py, the design canvas's Household): the household's routines, each with its current occurrence, how far along, and its streak in words; paused ones apart; and routines added, paused and resumed as actions (core/routine_actions.py) and by voice (cor
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
@@ -1559,7 +1560,7 @@
 - `tests/test_relationships_module.py`: Unit tests for modules.relationships.module's pure row formatters — no Qt widget construction, same shape as tests/test_kitchen_module.py's own formatter tests.
 - `tests/test_relay_offers.py`: What the phone will offer the glasses through the relay (DEC-0064). Relay.kt holds the list; these keep it inside what the glasses may do at all.
 - `tests/test_relevance.py`: World Intelligence's relevance from the person's own records (W2, DEC-0170; core/relevance.py): a find that fits a goal, a project or the homestead plan's next step scores above one that only matched a watch, with a reason naming each record; it can fit several at once; a long record name needs two 
-- `tests/test_reminder_part_of_day.py`: "Remind me to go fishing Saturday morning" keeps its morning (core/assistant_turn._reminder_reply, the fishing conversation check 2026-11-26: the event had no time): a part of the day with no hour is that part's usual time.
+- `tests/test_reminder_part_of_day.py`: "Remind me to go fishing Saturday morning" keeps its morning (core/assistant_turn._reminder_reply, the fishing conversation check 2026-11-26: the event had no time): a part of the day with no hour is that part's usual time. The day named is never today, so the test holds whatever day it runs (a time
 - `tests/test_reminders_view.py`: His reminders and the everyday turns around them (core/reminders_view.py, the live sweep 2026-11-26): listed with the calendar's and the alarms, one cancelled by its words (never all at once), "good morning" back in kind with the day, and yesterday from his history. *(1 undocumented)*
 - `tests/test_rent_collected.py`: "How much rent did I collect this month?" (core/rent_collected.py): this month, last month, this year or a named month read from his words, rent summed by property from his records with the total, and a property that paid before but not yet this month named; no properties says how to add one. "May" 
 - `tests/test_rent_in.py`: "The tenant paid $1800 today" is rent on his one rental (record_rental_income, the rentals conversation check 2026-11-26: "I don't have a property called 'the tenant'"); with several, the one named, else which; never his own rent ("rent was paid"), never the same payment twice.

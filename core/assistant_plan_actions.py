@@ -62,6 +62,10 @@ STRUCTURES = (  # in order: "deck stairs" is stairs, "bookshelf" isn't shelving,
     (("fence",), "fence"),
     (("slab", "concrete pad", "pad", "patio"), "slab"),
     (("shed", "shop building", "outbuilding"), "shed"),
+    # never a dog house, a birdhouse, an outhouse or a playhouse; a hen house and a greenhouse are theirs above
+    (("dog house", "doghouse", "bird house", "birdhouse", "outhouse", "playhouse", "play house", "house wrap",
+      "house plant", "houseplant"), ""),
+    (("house", "home", "cabin", "cottage", "bungalow", "ranch"), "house"),
 )
 UPRIGHT = ("shelving", "bookshelf", "firewood_rack")  # a size said for these is width (or length) by height
 
@@ -91,11 +95,31 @@ def size_words(text: str) -> tuple:
     return tuple(float(n) for n in re.findall(r"\d+(?:\.\d+)?", text or "") if float(n))
 
 
+def _house_words(arguments: dict) -> dict:
+    """Pure logic. A house's own words from the tool's arguments or his sentence: stories ("two story"), the
+    foundation ("crawlspace"), the roof ("rafters"), the climate zone ("zone 5"); only the ones said."""
+    text = " ".join(str(arguments.get(k) or "") for k in ("structure", "size", "stories", "foundation", "roof",
+                                                          "climate_zone")).lower()
+    out = {}
+    story = re.search(r"\b(one|two|three|1|2|3)[- ]stor(?:y|ies)\b", text)
+    if story:
+        out["stories"] = {"one": 1, "two": 2, "three": 3}.get(story.group(1), None) or int(story.group(1))
+    if re.search(r"\bcrawl ?space\b", text):
+        out["foundation"] = "crawlspace"
+    if re.search(r"\brafters?\b|\bstick[- ]framed? roof\b", text):
+        out["roof"] = "rafters"
+    zone = re.search(r"\b(?:climate )?zone (\d)\b", text)
+    if zone:
+        out["climate_zone"] = int(zone.group(1))
+    return out
+
+
 def sizes_for(calc: str, arguments: dict) -> dict:
     """Pure logic. The calculator's arguments from what the tool was given: a size as said, which wins ("10 by 12":
     width, length, then height; for shelving, a bookshelf or a firewood rack, width by height; one number alone is
     the length), else length, width, height in feet or inches; and thickness, gates, a count (hens, shelves, bays),
-    depth and the rise of stairs. Only the ones given."""
+    depth and the rise of stairs; a house's own words too (stories, a crawlspace, rafters, the climate zone:
+    `_house_words`). Only the ones given."""
     length, width = _number(arguments.get("length_ft")), _number(arguments.get("width_ft"))
     height_ft, height_in = _number(arguments.get("height_ft")), _number(arguments.get("height_in"))
     said = size_words(str(arguments.get("size") or ""))
@@ -119,6 +143,7 @@ def sizes_for(calc: str, arguments: dict) -> dict:
 
     table = {
         "shed": {"width_ft": width, "length_ft": length, "wall_height_ft": height_ft},
+        "house": {"width_ft": width, "length_ft": length, "wall_height_ft": height_ft, **_house_words(arguments)},
         "deck": {"span_ft": width, "length_ft": length},
         "floor": {"span_ft": width, "length_ft": length},
         "fence": {"length_ft": length, "height_ft": height_ft, "gates": _number(arguments.get("gates"))},
@@ -283,7 +308,7 @@ def _qty(value) -> str:
 def _action_material_list(context, arguments: dict) -> str:
     """Tool material_list: what a structure needs at a size, worked out in code; kept as a plan when asked. A list of
     the person's own parts goes to cut_list instead. One she can't work out yet goes in the Fix-It Log, where it
-    becomes a capability gap."""
+    becomes a capability gap. A house's shell is one of them (build_calcs.house)."""
     if str(arguments.get("parts") or "").strip():  # a list of their own parts is a cut list, whatever it's called
         return _action_cut_list(context, {**arguments, "title": arguments.get("title") or arguments.get("structure")})
     structure = str(arguments.get("structure") or "")
@@ -292,7 +317,7 @@ def _action_material_list(context, arguments: dict) -> str:
         book = getattr(context, "failures", None)  # a structure she can't work out yet becomes a capability gap
         if book is not None and structure.strip():
             book.record("no_tool", prompt=f"material list for {structure.strip()}", tool="material_list")
-        return ("I can work out materials for a stud wall, floor, deck, deck stairs, raised bed, cold frame, compost bin, chicken coop, fence, concrete slab, gable shed, lean-to, garage shelving, bookshelf, workbench, picnic table or firewood rack, or a cut list of your own parts. Which, and what size?")
+        return ("I can work out materials for a house's shell, a stud wall, floor, deck, deck stairs, raised bed, cold frame, compost bin, chicken coop, fence, concrete slab, gable shed, lean-to, garage shelving, bookshelf, workbench, picnic table or firewood rack, or a cut list of your own parts. Which, and what size?")
     sizes = sizes_for(calc, arguments)
     try:
         result = calculate(calc, **sizes)
