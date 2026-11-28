@@ -8,19 +8,27 @@ Like sizing and materials and assembly"). A gable shed at his size, built in the
 a time: each step asks him for the number or the choice the real build needs (the diagonals that prove the floor
 square, the joists for the span, the subfloor, the studs' cut length, the door's header, what holds a wall up, a
 rafter's length, what stops the rafters spreading, the drip edge's order), and code judges his answer against the
-rules: the span table's rule of thumb (core/build_calcs.JOIST_SPANS), the subfloor's span rating, a stud's cut length
-to 1/16 in, a header by its opening, the slope factor, the order of work. A wrong answer says why and the right one,
-and names the carpentry course's lesson it belongs to (core/carpentry.py), so a miss sends him to the lesson.
+rules: the span table's rule of thumb (core/build_calcs.JOIST_SPANS, scaled by spacing under southern pine No. 2's
+numbers), the subfloor's span rating, a stud's cut length to 1/16 in, a header by its opening, the slope factor, the
+order of work. A wrong answer says why and the right one, and names the carpentry course's lesson it belongs to
+(core/carpentry.py), so a miss sends him to the lesson.
 
-Pure logic but for the end: nothing is kept between steps. Where he is rides in her own last message ("Framing sim
-(10 x 12 shed), step 3 of 9, 2 right so far: ..."), read back from the conversation (`_where`), so a sim survives
-nothing but the conversation and never touches a record. At the end, a finished run is logged as carpentry practice
-when he's started the course (core/paths.PathBook.log_practice), which feeds the course's homework missions; like the
-ESP32 lab, a run in the simulator is never a check's pass: the course's checks are passed on real wood.
+**Only an answer is judged.** Each step has the words an answer to it uses (`Step.words`); a sentence with others
+("remind me to call mom at 5", "add 2x8 lumber to my shopping list", "I'm under the weather") isn't an answer and
+goes on to the rest of her, and the step waits. A negated answer ("I don't brace it") is wrong, never right.
+
+**Where he is** rides in her own messages ("Framing sim (10 x 12 shed), step 3 of 9, 2 right so far: ..."), read
+back from the conversation (`_where`): the latest step, looking past her replies to other questions, until a stop or
+a finish. Nothing is kept between steps and no record is touched.
+
+**The end**: a finished run is logged as carpentry practice when he's started the course
+(core/paths.PathBook.log_practice), which feeds the course's homework missions; like the ESP32 lab, a run in the
+simulator is never a check's pass. "Make it a mission" then puts the real build's steps into Missions with this
+shed's numbers (`make_mission`; "undo that" takes it back).
 
 `reply(context, conversation, words)` is the code route: "simulate building a 10 by 12 shed", "framing sim", then his
-answers, "hint", "skip", "repeat" and "stop the sim". The rules are rules of thumb said as such, never a code
-approval: a real building is checked against the span tables and the local code.
+answers, "hint", "skip", "repeat", "start over" and "stop the sim". The rules are rules of thumb said as such, never a
+code approval: a real building is checked against the span tables and the local code.
 """
 
 from __future__ import annotations
@@ -36,9 +44,13 @@ PLATES_IN = 4.5
 PITCH = 4
 OVERHANG_IN = 12
 RIDGE_IN = 1.5
-SPACING_FACTOR = {12: 1.1, 16: 1.0, 19.2: 0.93, 24: 0.85}  # the span at 16 in on center, scaled (a rule of thumb)
+# the span at 16 in on center, scaled for other spacings (a rule of thumb kept under southern pine No. 2's table)
+SPACING_FACTOR = {12: 1.1, 16: 1.0, 19.2: 0.9, 24: 0.81}
 HEADERS = ((4, "2x6"), (5, "2x8"), (6.5, "2x10"), (8, "2x12"))  # doubled, in a one-story bearing wall (rule of thumb)
 _SIZES = ("2x4", "2x6", "2x8", "2x10", "2x12")
+_NUMBER_WORDS = {"twelve": "12", "sixteen": "16", "twenty four": "24", "twenty-four": "24", "nineteen point two": "19.2",
+                 "two": "2", "one": "1"}
+_NEGATED = re.compile(r"\b(?:no|not|don't|dont|do not|without|never|needn't|no need|won't|wouldn't|skip the)\b")
 
 
 @dataclass(frozen=True)
@@ -70,12 +82,26 @@ def say_inches(value: float) -> str:
     return f"{feet} ft {part}" if feet else part
 
 
-def read_length(text: str, expect_in: float) -> Optional[float]:
-    """Pure logic. A length he said, in inches: "15 ft 7 1/2 in", "15' 7 1/2\\"", "92 5/8", "187.5 inches", "15.6
-    feet", "15 foot 7". A bare number is inches, unless it's under a third of what's expected (then feet: "15.6" for a
-    187 in diagonal). None when there's no number."""
-    words = (text or "").lower().replace("”", '"').replace("’", "'").replace("and a half", "1/2")
+def _tidy(text: str) -> str:
+    """His words with lengths made readable: "and 5/8" and "and a half" joined to their number, "15-7 1/2" as feet
+    and inches, "1-1/8" as one and an eighth, and an answer worked out ("71 1/4 times 1.054 is 75.1") cut to what
+    it came to."""
+    words = (text or "").lower().replace("”", '"').replace("’", "'").replace("″", '"').replace("′", "'")
+    words = re.sub(r"\band a half\b", " 1/2", words)
+    words = re.sub(r"\band a quarter\b", " 1/4", words)
+    words = re.sub(r"\band three quarters\b", " 3/4", words)
+    words = re.sub(r"(\d)\s+and\s+(\d+/\d+)", r"\1 \2", words)
     words = re.sub(r"(\d)\s*-\s*(\d+/\d+)", r"\1 \2", words)
+    words = re.sub(r"\b(\d{1,2})-(\d{1,2})(?=[\s\d/]|$)", r"\1 ft \2", words)  # 15-7 1/2: feet and inches
+    worked = re.split(r"\s(?:is|=|equals|comes to|gives)\s", words)
+    return worked[-1] if len(worked) > 1 and re.search(r"\d", worked[-1]) else words
+
+
+def read_length(text: str, expect_in: float) -> Optional[float]:
+    """Pure logic. A length he said, in inches: "15 ft 7 1/2 in", "15' 7 1/2\\"", "15 feet, 7 and a half", "15-7 1/2",
+    "92 5/8", "92 and 5/8", "187.5 inches", "15.6 feet", and a worked answer's result. A bare number is inches, unless
+    it's under a third of what's expected (then feet: "15.6" for a 187 in diagonal). None when there's no number."""
+    words = _tidy(text)
     number = r"(\d+(?:\.\d+)?)(?:\s+(\d+)/(\d+))?|(\d+)/(\d+)"
 
     def value(found, start: int) -> float:
@@ -87,8 +113,8 @@ def read_length(text: str, expect_in: float) -> Optional[float]:
             return out
         return int(found.group(start + 3)) / max(1, int(found.group(start + 4)))
 
-    both = re.search(rf"(?:{number})\s*(?:ft|feet|foot|')\s*(?:{number})?\s*(?:in|inch|inches|\")?", words)
-    if both and re.search(r"ft|feet|foot|'", both.group(0)):
+    both = re.search(rf"(?:{number})\s*(?:ft|feet|foot|')[\s,]*(?:{number})?\s*(?:in|inch|inches|\")?", words)
+    if both:
         inches = value(both, 6) if (both.group(6) or both.group(9)) else 0.0
         return value(both, 1) * 12 + inches
     alone = re.search(rf"(?:{number})\s*(in|inch|inches|\")?", words)
@@ -109,20 +135,26 @@ def _size(text: str) -> Optional[str]:
     return f"2x{found.group(1)}" if found else None
 
 
-def _spacing(text: str) -> Optional[float]:
-    """An on-center spacing he said ("at 16", "24 inches on center", "16 oc"), or None."""
-    found = re.search(r"\b(12|16|19\.2|24)\s*(?:in|inch|inches|\"|o\.?c\.?|on cent(?:er|re))?\b(?!\s*(?:ft|feet|'))",
-                      re.sub(r"\b2\s*x\s*(?:4|6|8|10|12)\b", " ", (text or "").lower()))
-    return float(found.group(1)) if found else None
+def _spacing(text: str) -> tuple[Optional[float], bool]:
+    """The on-center spacing he said, and whether he said one: ("at 16" 16, True), (none, None False), or a number
+    that isn't a spacing (48: (48, True), judged wrong). A board's length ("12 foot 2x8") is never its spacing."""
+    words = (text or "").lower()
+    for said, digit in _NUMBER_WORDS.items():
+        if said not in ("two", "one"):
+            words = re.sub(rf"\b{said}\b", digit, words)
+    words = re.sub(r"\b2\s*x\s*(?:4|6|8|10|12)(?:'?s)?\b|\btwo by \w+", " ", words)
+    words = re.sub(r"\b\d+(?:\.\d+)?\s*(?:ft|feet|foot|')", " ", words)
+    found = re.search(r"\b(\d+(?:\.\d+)?)\b", words)
+    return (float(found.group(1)), True) if found else (None, False)
 
 
 def joist_span(size: str, spacing: float) -> float:
     """Pure logic. The span a joist size carries at a spacing, in feet (core/build_calcs.JOIST_SPANS's rule of thumb
-    at 16 in, scaled); 0 for a size it doesn't hold (a 2x4)."""
+    at 16 in, scaled); 0 for a size it doesn't hold (a 2x4) or a spacing that isn't one."""
     from core.build_calcs import JOIST_SPANS
 
     at16 = dict(JOIST_SPANS).get(size, 0.0)
-    return round(at16 * SPACING_FACTOR.get(spacing, 1.0), 1)
+    return round(at16 * SPACING_FACTOR.get(spacing, 0.0), 1)
 
 
 def header_for(opening_in: float) -> str:
@@ -143,14 +175,32 @@ def slope_factor(pitch: float = PITCH) -> float:
 @dataclass(frozen=True)
 class Step:
     """One step of the build: its key, title, the course lesson it belongs to (core/carpentry.py's lesson id and
-    title), the question (from the shed and his earlier answer), a hint, and the judge: (his words, the shed, the
-    question asked) -> (right, what to say), or None when the words aren't an answer to it."""
+    title), the question (from the shed and his earlier answer), a hint, the judge ((his words, the shed, the question
+    asked) -> (right, what to say), or None when the words aren't an answer to it), and the words an answer to it
+    may use beyond numbers (`words`, a pattern; None for a step whose judge looks for its own words)."""
     key: str
     title: str
     lesson: tuple
     ask: Callable
     hint: str
     judge: Callable
+    words: Optional[str] = None
+
+
+_FILLER = (r"i|i'd|i'll|i'm|it|it's|its|they|they're|the|a|an|is|are|be|should|would|will|about|roughly|around|"
+           r"exactly|approximately|maybe|probably|think|guess|say|so|um|uh|um,|ok|okay|well|and|of|each|both|that's|"
+           r"thats|go|with|use|using|answer|my|then|just|like|for|at|on|to|times|x|equals|comes|gives|=|point")
+_LENGTH_WORDS = (r"ft|feet|foot|in|inch|inches|half|quarter|diagonals?|corners?|length|long|measure|measures|"
+                 r"measurement|studs?|precuts?|precut|rafters?|line|cut|cuts|from|corner|across")
+
+
+def _only(words: str, allowed: str) -> bool:
+    """Pure logic. Whether every word is a number, a fraction, filler or one of `allowed`: an answer, not another
+    request."""
+    text = re.sub(r"\b2\s*x\s*\d+(?:'?s)?\b", " ", _tidy(words))  # board sizes ("2x6s") are an answer's own words
+    tokens = re.findall(r"[a-z][a-z'&.-]*", re.sub(r"\d+(?:\.\d+)?(?:/\d+)?", " ", text))
+    pattern = re.compile(rf"(?:{_FILLER}|{allowed})")
+    return all(pattern.fullmatch(t.strip(".'-")) for t in tokens if t.strip(".'-"))
 
 
 def _judge_square(words, shed, asked):
@@ -167,14 +217,21 @@ def _judge_square(words, shed, asked):
 
 
 def _judge_joists(words, shed, asked):
-    """The floor joists: a size and spacing whose span (rule of thumb) covers the width."""
-    size, spacing = _size(words), _spacing(words) or 16.0
+    """The floor joists: a size and a real spacing (12, 16, 19.2 or 24 in; 16 when none is said) whose span by the
+    rule of thumb covers the width."""
+    size = _size(words)
     if size is None:
         return None
-    carries = joist_span(size, spacing)
+    spacing, said = _spacing(words)
+    spacing = spacing if said else 16.0
     least = next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "a beam down the middle")
+    if spacing not in SPACING_FACTOR:
+        return False, (f"{spacing:g} in isn't a joist spacing: floors are framed at 12, 16, 19.2 or 24 in on center, "
+                       f"so the subfloor's edges land on joists. {least} at 16 in would carry this {shed.width:g} ft "
+                       "span.")
+    carries = joist_span(size, spacing)
     if carries >= shed.width:
-        heavy = _SIZES.index(size) - _SIZES.index(least) >= 2 if least in _SIZES else False
+        heavy = least in _SIZES and _SIZES.index(size) - _SIZES.index(least) >= 2
         return True, (f"That works: {size} at {spacing:g} in carries about {carries:g} ft, and the span is "
                       f"{shed.width:g} ft." + (f" It's heavier than it needs: {least} at 16 in would do." if heavy
                                                  else ""))
@@ -182,20 +239,34 @@ def _judge_joists(words, shed, asked):
                    f"and the span is {shed.width:g} ft. {least} at 16 in on center would carry it.")
 
 
+_THICK_WORDS = {"three quarter": "3/4", "three-quarter": "3/4", "three quarters": "3/4", "five eighths": "5/8",
+                "five-eighths": "5/8", "half inch": "1/2", "half an inch": "1/2", "one and an eighth": "1 1/8",
+                "seven sixteenths": "7/16"}
+
+
 def _judge_subfloor(words, shed, asked):
-    """The subfloor: 3/4 in (23/32) over any spacing to 24 in, 5/8 in (19/32) only to 16 in, thinner never."""
+    """The subfloor: 3/4 in (23/32) over any spacing to 24 in, 5/8 in (19/32) only to 16 in, thinner never; a
+    thickness past 1 1/4 in isn't a subfloor's."""
     spacing = float((re.search(r"joists at (\d+(?:\.\d+)?) in", asked) or [None, "16"])[1])
-    found = re.search(r"\b(23/32|3/4|19/32|5/8|15/32|1/2|7/16|1 1/8)\b", (words or "").lower())
+    text = (words or "").lower()
+    for said, fraction in _THICK_WORDS.items():
+        text = text.replace(said, fraction)
+    text = re.sub(r"(\d)\s*-\s*(\d+/\d+)", r"\1 \2", text)
+    found = re.search(r"(?:\b(\d)\s+)?\b(\d+/\d+)\b|\b(0?\.\d+)\b", text)
     if not found:
         return None
-    thick = float(Fraction(found.group(1).split(" ")[-1])) + (1 if found.group(1).startswith("1 ") else 0)
+    thick = float(Fraction(found.group(2))) + int(found.group(1) or 0) if found.group(2) else float(found.group(3))
+    named = (f"{found.group(1)} " if found.group(1) else "") + (found.group(2) or found.group(3))
+    if thick > 1.25:
+        return False, (f"{named} in is thicker than any subfloor: over joists at {spacing:g} in it's "
+                       f"{'5/8 in (19/32)' if spacing <= 16 else '3/4 in (23/32)'} tongue and groove at the least.")
     least = 19 / 32 if spacing <= 16 else 23 / 32
     if thick >= least - 0.001:
-        return True, (f"Good: {found.group(1)} in over joists at {spacing:g} in. Glue it to the joists and screw or "
-                      "ring-shank nail it, the tongue and groove across them, so it doesn't squeak.")
-    return False, (f"Too thin: {found.group(1)} in bounces between joists at {spacing:g} in. A subfloor's span rating "
-                   f"has to cover the spacing: {'5/8 in (19/32)' if spacing <= 16 else '3/4 in (23/32)'} tongue and "
-                   "groove at the least, glued and screwed.")
+        return True, (f"Good: {named} in over joists at {spacing:g} in. Glue it to the joists and screw or ring-shank "
+                      "nail it, the tongue and groove across them, so it doesn't squeak.")
+    return False, (f"Too thin: {named} in bounces between joists at {spacing:g} in. A subfloor's span rating has to "
+                   f"cover the spacing: {'5/8 in (19/32)' if spacing <= 16 else '3/4 in (23/32)'} tongue and groove at "
+                   "the least, glued and screwed.")
 
 
 def _judge_studs(words, shed, asked):
@@ -211,48 +282,125 @@ def _judge_studs(words, shed, asked):
 
 
 def _judge_header(words, shed, asked):
-    """The door's header: a doubled size at least the rule of thumb's for the opening, and the jack studs (one a
-    side to 6 ft, two past)."""
-    size = _size(words)
-    jacks = re.search(r"\b(one|two|1|2|single|double)\b(?:\s+jack|\s+on each|\s+each|\s+a side|\s+per side)",
-                      (words or "").lower())
+    """The door's header: doubled (never a single board), a size at least the rule of thumb's for the opening, and
+    the jack studs (one a side to 6 ft, two past; more is never wrong, none always is)."""
+    text = (words or "").lower()
+    size = _size(text)
     if size is None:
         return None
+    single = re.search(r"\b(?:a single|single|one|1|a)\s+2\s*x\s*\d+(?!'?s)\b", text) and \
+        not re.search(r"\b(?:two|2|double|doubled|pair)\b[^,;]*2\s*x", text)
+    jacks = re.search(r"\b(no|zero|0|one|two|three|1|2|3|single|double)\s+(?:jacks?|trimmers?)"
+                      r"|\b(one|two|three|1|2|3|a|single|double)\s+(?:jack|trimmer)?s?\s*(?:studs?\s*)?(?:on each|each"
+                      r"|a side|per side|on both)", text)
+    count = None
+    if jacks:
+        word = jacks.group(1) or jacks.group(2)
+        count = {"no": 0, "zero": 0, "0": 0, "one": 1, "1": 1, "a": 1, "single": 1, "two": 2, "2": 2, "double": 2,
+                 "three": 3, "3": 3}[word]
     right, need = header_for(shed.door_in), 1 if shed.door_in <= 72 else 2
-    said_jacks = None if not jacks else (2 if jacks.group(1) in ("two", "2", "double") else 1)
     size_ok = _SIZES.index(size) >= _SIZES.index(right)
     parts = []
-    if size_ok:
-        parts.append(f"{size} works for a {say_inches(shed.door_in)} opening (two of them, with a 1/2 in spacer in a "
-                     "2x6 wall)")
+    if single:
+        parts.append(f"A header over a door in a bearing wall is doubled: two {right}s at the least, never one board")
+    elif size_ok:
+        parts.append(f"two {size}s work for a {say_inches(shed.door_in)} opening (with a 1/2 in plywood spacer "
+                     "between them they make a 2x4 wall's 3 1/2 in; a 2x6 wall takes a third board or more spacer)")
     else:
         parts.append(f"A {size} header is too small for a {say_inches(shed.door_in)} opening holding up the rafters: "
                      f"two {right}s by the rule of thumb")
-    if said_jacks is not None and said_jacks != need:
-        parts.append(f"and it wants {need} jack stud{'s' if need > 1 else ''} each side, not {said_jacks}")
-    elif said_jacks is None:
+    if count is not None and count < need:
+        parts.append(f"and it wants {need} jack stud{'s' if need > 1 else ''} each side under it" +
+                     (": with none the header has nothing holding it up" if count == 0 else f", not {count}"))
+    elif count is not None and count > need:
+        parts.append(f"with {count} jacks a side, more than the {need} it needs, which is fine")
+    elif count is None:
         parts.append(f"with {need} jack stud{'s' if need > 1 else ''} each side under it, beside a king stud")
-    ok = size_ok and (said_jacks is None or said_jacks == need)
+    ok = not single and size_ok and (count is None or count >= need)
     return ok, ("Right: " if ok else "") + ", ".join(parts) + "."
 
 
 def _judge_raise(words, shed, asked):
     """What holds a raised wall: temporary bracing (a diagonal brace staked or nailed off), and the bottom plate
-    nailed down."""
+    nailed down; a negated brace is wrong. None for words that don't answer it."""
     text = (words or "").lower()
-    if re.search(r"\bbrac(e|es|ed|ing)\b|\bkicker", text):
+    if not re.search(r"\bbrac\w*|\bkickers?\b|\bstakes?\b|\bprops?\b|\bsupports?\b|\bdiagonal|\bnail\w*|\bhold\w*"
+                     r"|\bplumb\b|\blean\w*|\bnothing\b|\bscrews?\b|\b2\s*x\s*4s?\b", text):
+        return None
+    if re.search(r"\bbrac\w*|\bkickers?\b", text) and not _NEGATED.search(text):
         return True, ("Right: temporary diagonal braces, nailed to the wall and to a stake or the deck, hold it plumb "
                       "until the walls are tied together at the corners and the top plates lap. Nail the bottom plate "
                       "down first.")
-    if len(text.split()) < 2 and not re.search(r"\w", text):
-        return None
     return False, ("The answer is bracing: a 2x4 run diagonally from high on the wall to a stake or the deck, on each "
                    "wall, until the corners are nailed and the double top plate laps them. A wall stood up without "
                    "a brace is how walls fall on people.")
 
 
+def _judge_ties(words, shed, asked):
+    """What stops rafters spreading the walls: ties low on them (rafter ties or ceiling joists in the lower third),
+    or a structural ridge beam carried on posts; a collar tie up high, hurricane ties or sheathing don't. None for
+    words that don't answer it."""
+    text = (words or "").lower()
+    if not re.search(r"\bties?\b|\btied\b|\bjoists?\b|\bcollars?\b|\bridge\b|\bbeam\b|\bstraps?\b|\bsheath\w*"
+                     r"|\bgussets?\b|\bplates?\b", text):
+        return None
+    low = re.search(r"rafter ties?|ceiling joists?|ties? (?:low|across)|lower third|tie (?:beam|rod)s?", text)
+    ridge = re.search(r"(?:structural|load-bearing|bearing) ridge|ridge beam", text) and re.search(r"\bposts?\b", text)
+    collar_only = re.search(r"\bcollars?\b", text) and not re.search(r"not (?:a |the )?collar|no collar", text)
+    if (low or ridge) and not (collar_only and not low and not ridge):
+        said = ("Right: a structural ridge beam carried on posts to the ground takes the roof's weight, so the "
+                "rafters don't push out." if ridge and not low else
+                "Right: ties low on the rafters (ceiling joists or rafter ties in the lower third), nailed to the "
+                "rafters and the plate, keep the rafters from pushing the walls apart.")
+        return True, said + " Hurricane ties hold them down in wind; that's a different job."
+    if collar_only:
+        return False, ("Collar ties sit high and hold the ridge together; what stops the walls being pushed out is a "
+                       "tie low on the rafters: ceiling joists or rafter ties in the lower third.")
+    if re.search(r"hurricane", text):
+        return False, ("Hurricane ties hold the rafters down in wind; what stops them pushing the walls apart is a tie "
+                       "low on the rafters: ceiling joists or rafter ties in the lower third.")
+    return False, ("Ties low on the rafters: ceiling joists or rafter ties in the lower third, nailed to each rafter "
+                   "and the top plate. Without them (or a ridge beam on posts) a rafter roof pushes the walls apart.")
+
+
+_UNDER = r"under|underneath|beneath|below|first"
+_OVER = r"over|on top|above|outside"
+
+
+def _judge_drip(words, shed, asked):
+    """Drip edge: under the underlayment at the eaves, over it at the rakes, each word read with the place it's said
+    with ("over at the rakes and under at the eaves" is right; "under both" isn't). None for words that don't answer
+    it."""
+    text = (words or "").lower().replace("eave ", "eaves ").replace("rake ", "rakes ")
+    if not _only(text, r"under|underneath|beneath|below|first|over|top|above|outside|eaves?|rakes?|sides?|bottom|"
+                       r"edges?|drip|underlayment|felt|paper|goes|both|places|ends?|gables?|along|there|but"):
+        return None
+    if not re.search(rf"\b(?:{_UNDER}|{_OVER})\b", text):
+        return None
+    where: dict = {}
+    for part in re.split(r",|;|\band\b|\bbut\b|\bthen\b", text):
+        word = "under" if re.search(rf"\b(?:{_UNDER})\b", part) else "over" if re.search(rf"\b(?:{_OVER})\b", part) \
+            else None
+        place = "eaves" if re.search(r"\beaves?\b|\bbottom\b", part) else "rakes" if re.search(
+            r"\brakes?\b|\bsides?\b|\bgables?\b|\bends?\b", part) else None
+        if word and re.search(r"\bboth\b", part):
+            where.setdefault("eaves", word)
+            where.setdefault("rakes", word)
+        elif word and place:
+            where.setdefault(place, word)
+        elif word:
+            where.setdefault("eaves" if "eaves" not in where else "rakes", word)  # said in the asked order
+    if where.get("eaves") == "under" and where.get("rakes", "over") == "over":
+        return True, ("Right: under at the eaves, so water running down the underlayment lands on the drip edge, and "
+                      "over it at the rakes, so wind-blown rain can't get behind. Then the starter strip, then the "
+                      "shingles from the bottom up.")
+    return False, ("At the eaves it goes under the underlayment, so water on the underlayment runs off onto it; at the "
+                   "rakes over the underlayment. Starter strip, then shingles, from the bottom up.")
+
+
 def _judge_rafter(words, shed, asked):
-    """A rafter's length: its run (given) times the slope factor, within 1/2 in."""
+    """A rafter's length: its run (given) times the slope factor, within 1/2 in (a worked answer read at its
+    result)."""
     run = rafter_run_in(shed)
     right = run * slope_factor()
     said = read_length(words, right)
@@ -267,67 +415,43 @@ def _judge_rafter(words, shed, asked):
                    f"{say_inches(run)} x {slope_factor():.3f} is {say_inches(right)}. Cut one, try it, then copy it.")
 
 
-def _judge_ties(words, shed, asked):
-    """What stops rafters spreading the walls: rafter ties or ceiling joists low on them (a collar tie up high only
-    holds the ridge)."""
-    text = (words or "").lower()
-    if re.search(r"ceiling joists?|rafter ties?|\bties?\b(?!.*collar)|tie (?:beam|rod)", text) and "collar" not in text:
-        return True, ("Right: ties low on the rafters (ceiling joists or rafter ties in the lower third), nailed to "
-                      "the rafters and the plate, keep the rafters from pushing the walls apart. Hurricane ties hold "
-                      "them down in wind.")
-    if "collar" in text:
-        return False, ("Collar ties sit high and hold the ridge together; what stops the walls being pushed out is a "
-                       "tie low on the rafters: ceiling joists or rafter ties in the lower third.")
-    if len(text.split()) < 2:
-        return None
-    return False, ("Ties low on the rafters: ceiling joists or rafter ties in the lower third, nailed to each rafter "
-                   "and the top plate. Without them a rafter roof pushes the walls apart.")
-
-
-def _judge_drip(words, shed, asked):
-    """Drip edge: under the underlayment at the eaves, over it at the rakes."""
-    text = (words or "").lower()
-    found = re.findall(r"\b(under|over|beneath|below|on top|above)\b", text)
-    if not found:
-        return None
-    first = "under" if found[0] in ("under", "beneath", "below") else "over"
-    second = None if len(found) < 2 else ("under" if found[1] in ("under", "beneath", "below") else "over")
-    if first == "under" and second in (None, "over"):
-        return True, ("Right: under at the eaves, so water running down the underlayment lands on the drip edge, and "
-                      "over it at the rakes, so wind-blown rain can't get behind. Then the starter strip, then the "
-                      "shingles from the bottom up.")
-    return False, ("At the eaves it goes under the underlayment, so water on the underlayment runs off onto it; at the "
-                   "rakes over the underlayment. Starter strip, then shingles, from the bottom up.")
-
-
 def _ask_joists(shed, asked):
     """The joists' question."""
     return (f"The floor joists span the {shed.width:g} ft width. What size and spacing? Say it like \"2x8 at 16\".")
 
 
 def _ask_subfloor(shed, asked):
-    """The subfloor's question, with his joists' spacing in it (read back by the judge)."""
-    spacing = _spacing(asked or "") or 16.0
+    """The subfloor's question, with his joists' spacing in it (read back by the judge); 16 in when his answer gave
+    none or a spacing that isn't one."""
+    spacing, said = _spacing(asked or "")
+    spacing = spacing if said and spacing in SPACING_FACTOR else 16.0
     return f"Over your joists at {spacing:g} in on center, what thickness of subfloor?"
 
 
+_SIZE_WORDS = r"2x\d+s?|two|by|fours?|sixes|eights?|tens?|twelves?|joists?|on|center|centre|oc|o\.c\.?|spaced|spacing|" \
+              r"every|inch|inches|in|ft|feet|foot|apart|twenty|sixteen|nineteen|board|boards|lumber"
 STEPS: tuple[Step, ...] = (
     Step("square", "Square the floor", ("chalk_layout", "Laying out with a chalk line and 3-4-5"),
          lambda s, a: (f"The floor frame is {s.width:g} by {s.length:g} ft. What should both diagonals measure when "
                        "it's square?"),
-         "the square root of width squared plus length squared; or 3-4-5 on a corner", _judge_square),
+         "the square root of width squared plus length squared; or 3-4-5 on a corner", _judge_square, _LENGTH_WORDS),
     Step("joists", "Floor joists", ("lumber", "Lumber: nominal sizes and the crown"), _ask_joists,
-         "the rule of thumb at 16 in: 2x6 about 8 1/2 ft, 2x8 11 1/2, 2x10 13 1/2, 2x12 16", _judge_joists),
+         "the rule of thumb at 16 in: 2x6 about 8 1/2 ft, 2x8 11 1/2, 2x10 13 1/2, 2x12 16", _judge_joists,
+         _SIZE_WORDS),
     Step("subfloor", "Subfloor", ("lumber", "Lumber: nominal sizes and the crown"), _ask_subfloor,
-         "5/8 in (19/32) tongue and groove to 16 in on center, 3/4 in (23/32) to 24", _judge_subfloor),
+         "5/8 in (19/32) tongue and groove to 16 in on center, 3/4 in (23/32) to 24", _judge_subfloor,
+         r"in|inch|inches|thick|plywood|osb|tongue|groove|t&g|t-and-g|advantech|sheathing|subfloor|sheets?|glued|"
+         r"screwed|nailed|three|quarters?|five|eighths?|half|one|seven|sixteenths?|-"),
     Step("studs", "Cut the studs", ("wall_parts", "The parts of a framed wall"),
          lambda s, a: (f"The walls are {say_inches(STUD_WALL_IN)} from the subfloor to the top of the top plates, "
                        "with one bottom plate and two top plates. How long are the studs?"),
-         "take three plates of 1 1/2 in off the height", _judge_studs),
+         "take three plates of 1 1/2 in off the height", _judge_studs, _LENGTH_WORDS + r"|less|minus|plates?"),
     Step("header", "The door's header", ("wall_parts", "The parts of a framed wall"),
          lambda s, a: (f"The door's rough opening is {say_inches(s.door_in)} wide, in a wall that holds up the "
                        "rafters. What header, and how many jack studs each side?"),
-         "doubled: 2x6 to 4 ft, 2x8 to 5 ft, 2x10 to 6 1/2 ft; one jack a side to 6 ft", _judge_header),
+         "doubled: 2x6 to 4 ft, 2x8 to 5 ft, 2x10 to 6 1/2 ft; one jack a side to 6 ft", _judge_header,
+         _SIZE_WORDS + r"|header|headers|double|doubled|pair|single|one|three|no|zero|jacks?|trimmers?|studs?|kings?|"
+         r"side|sides|per|each|both|spacer|plywood|built-up|nailed|together|under|it|beside|over|door"),
     Step("raise", "Raise the walls", ("build_raise", "Building and raising a wall"),
          lambda s, a: ("You've framed the first wall flat on the deck and stood it up. Before the other walls and the "
                        "roof, what holds it plumb and keeps it from falling?"),
@@ -336,7 +460,8 @@ STEPS: tuple[Step, ...] = (
          lambda s, a: (f"The roof is {PITCH}/12. A rafter's run is {say_inches(rafter_run_in(s))} (half the width, "
                        f"less half the ridge board, plus a {OVERHANG_IN} in overhang). How long is the rafter along "
                        "its line?"),
-         f"the run times the slope factor: the square root of (144 + {PITCH} squared), over 12", _judge_rafter),
+         f"the run times the slope factor: the square root of (144 + {PITCH} squared), over 12", _judge_rafter,
+         _LENGTH_WORDS + r"|run|slope|factor|pitch|squared|root"),
     Step("ties", "Tie the rafters", ("build_raise", "Building and raising a wall"),
          lambda s, a: ("The rafters are up and braced. What keeps them from pushing the walls apart?"),
          "something low on the rafters, across the building", _judge_ties),
@@ -345,8 +470,11 @@ STEPS: tuple[Step, ...] = (
                        "rakes?"),
          "think where the water runs", _judge_drip),
 )
-_HEAD = re.compile(r"^Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) shed\), step (?P<n>\d+) of "
+_HEAD = re.compile(r"Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) shed\), step (?P<n>\d+) of "
                    r"(?P<of>\d+), (?P<right>\d+) right so far: (?P<rest>.*)$", re.S)
+_DONE = re.compile(r"Framing sim done \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) shed\)")
+_STOPPED = "Framing sim stopped"
+LOOK_BACK = 8  # her messages looked back through for a run's step, past her replies to other things
 
 
 def head(shed: Shed, n: int, right: int) -> str:
@@ -362,32 +490,63 @@ def ask(shed: Shed, n: int, right: int, before: str = "") -> str:
 
 
 def _where(conversation) -> Optional[dict]:
-    """Where a sim stands, from her last message: {shed, n, right, asked}, or None when her last message wasn't a
-    sim's step."""
+    """Where a run stands, from her messages, newest first, looking past her replies to other things (up to
+    `LOOK_BACK`): {kind: "step", shed, n, right, asked, latest} for a step, {kind: "done", shed, latest} after a
+    finish; None after a stop, or with no run. `latest` is whether it's her last message."""
+    seen = 0
     for message in reversed(list(getattr(conversation, "messages", None) or [])):
-        if getattr(message, "role", "") == "assistant":
-            text = str(getattr(message, "content", "") or "")
-            at = text.rfind("Framing sim (")
-            found = _HEAD.match(text[at:]) if at >= 0 else None
-            if not found:
-                return None
-            return {"shed": Shed(float(found["w"]), float(found["l"])), "n": int(found["n"]),
-                    "right": int(found["right"]), "asked": found["rest"]}
+        if getattr(message, "role", "") != "assistant":
+            continue
+        text = str(getattr(message, "content", "") or "")
+        latest = seen == 0
+        seen += 1
+        if text.startswith(_STOPPED):
+            return None
+        done = _DONE.search(text)
+        at = text.rfind("Framing sim (")
+        found = _HEAD.match(text[at:]) if at >= 0 else None
+        if done and (not found or done.start() > at):
+            return {"kind": "done", "shed": Shed(float(done["w"]), float(done["l"])), "latest": latest}
+        if found:
+            n = int(found["n"])
+            if not 1 <= n <= len(STEPS):
+                return None  # a garbled step: no run to follow
+            return {"kind": "step", "shed": Shed(float(found["w"]), float(found["l"])), "n": n,
+                    "right": min(int(found["right"]), n - 1), "asked": found["rest"], "latest": latest}
+        if seen >= LOOK_BACK:
+            return None
     return None
 
 
-_START = re.compile(r"\b(?:simulat\w*|sim|dry run|practi[cs]e)\b.*\b(?:build\w*|fram\w*|frame)\b"
-                    r"|\b(?:build\w*|fram\w*|frame)\b.*\b(?:simulat\w*|sim|simulator)\b|\bframing sim\b")
+# a start names the sim ("simulate", "sim", "simulator") with a build word, or "framing sim"; never a question about
+# one ("did I finish the framing sim?") or another sim ("sim city building game", "simulate the pot lab")
+_START = re.compile(r"\bsimulat\w*\b.*\b(?:build\w*|fram\w*|frame)\b|\b(?:build\w*|fram\w*|frame)\b.*\bsim(?:ulat\w*"
+                    r"|ulator)?\b|\bframing sim\b")
+_NOT_A_START = re.compile(r"^(?:did|have|has|was|were|is|when|how many|how long|what was)\b|\bsim ?city\b|\blab\b"
+                          r"|\bgreenhouse\b|\bcircuit\b|\bgame\b|\bbackup\b|\bmy score\b")
 _SIZE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:by|x)\s*(\d+(?:\.\d+)?)")
-_CONTROL = {"hint": r"hint|help|a hint|give me a hint|i don't know|no idea|not sure|idk",
-            "skip": r"skip(?: it| this(?: one)?)?|pass|next",
-            "repeat": r"repeat(?: that)?|say (?:that|it) again|what was the question|again",
-            "stop": r"stop(?: the)?(?: framing)?(?: sim(?:ulation|ulator)?)?|quit|end (?:it|the sim)|that's enough|i'm done"}
+_CONTROL = {"stop": r"stop(?: it| the| this)?(?: framing)?(?: sim(?:ulation|ulator)?)?|quit|cancel|never ?mind|end "
+                    r"(?:it|the sim)|that's enough|i'm done|enough",
+            "restart": r"start (?:it )?over|restart(?: it| the sim)?|start again|from the top",
+            "hint": r"hint|help|a hint|give me a hint|hint please|i don't know|i dont know|no idea|not sure|i'm not "
+                    r"sure|idk",
+            "skip": r"skip(?: it| this(?: one)?)?|pass|next|next one",
+            "repeat": r"repeat(?: that| it| the question)?|say (?:that|it) again|what was the question|again|come again"}
+# words that open another request, never an answer: those go on to the rest of her and the step waits
+_OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|schedule|order|buy|log|put|search|find|look"
+                    r"|check|what|what's|whats|when|where|who|how|why|can|could|would you|will you|tell me|please|"
+                    r"i spent|i bought|i paid|i got|i need|i want|thanks|thank you|cool|great|nice|lol|good "
+                    r"(?:morning|night|evening|afternoon)|hi|hello|hey)\b")
 
 
-def start(size_words: str) -> str:
-    """A new sim from his words' size (a 10 x 12 shed when none is said; the short side is the span), or why not."""
-    found = _SIZE.search(size_words or "")
+def start(words: str) -> str:
+    """A new run from his words' size (a 10 x 12 shed when none is said; the short side is the span), or why not: a
+    house or a shed out of its range."""
+    if re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
+        return ("The framing sim builds sheds for now (6 to 16 ft wide); a house's frame is bigger work it doesn't do "
+                "yet. Say \"simulate building a 12 by 16 shed\" to frame one, or ask what a house needs (\"what do I "
+                "need to build a 24 by 32 house?\").")
+    found = _SIZE.search(words or "")
     width, length = (float(found.group(1)), float(found.group(2))) if found else (10.0, 12.0)
     width, length = min(width, length), max(width, length)
     if not (6 <= width <= 16 and 6 <= length <= 24):
@@ -395,14 +554,14 @@ def start(size_words: str) -> str:
                 "beams and engineering it doesn't do yet. Try \"simulate building a 12 by 16 shed\".")
     shed = Shed(width, length)
     return (f"Let's frame a {shed.title}, in the order a framer builds it: nine steps, each one a number or a choice "
-            "the real build needs. Answer each, or say \"hint\", \"skip\" or \"stop the sim\". These are rules of "
-            "thumb, not a code approval.\n\n" + ask(shed, 1, 0))
+            "the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop the sim\". These "
+            "are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
 
 
 def _finish(context, shed: Shed, right: int) -> str:
-    """The end of a run: the score, and the run logged as carpentry practice when he's started the course (never a
-    check's pass)."""
-    said = f"That's the {shed.title} framed and dried in: {right} of {len(STEPS)} right."
+    """The end of a run: the score, the run logged as carpentry practice when he's started the course (never a
+    check's pass), and the offer to make the real build a mission."""
+    said = f"Framing sim done ({shed.title}): framed and dried in, {right} of {len(STEPS)} right."
     book = getattr(context, "paths", None)
     try:
         from core import paths
@@ -417,28 +576,83 @@ def _finish(context, shed: Shed, right: int) -> str:
         pass
     if right < len(STEPS):
         said += " Run it again any time; the ones you missed are the lessons to read."
-    return said + " Building it for real: \"what do I need to build a " + f"{shed.width:g} by {shed.length:g} shed?\""
+    return said + (" Say \"make it a mission\" to put the real build's steps into Missions with these numbers, or \"what "
+                   f"do I need to build a {shed.width:g} by {shed.length:g} shed?\" for its materials.")
+
+
+def mission_steps(shed: Shed) -> list[str]:
+    """The real build's steps, in the sim's order, each with this shed's own numbers."""
+    least = next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "")
+    need = 1 if shed.door_in <= 72 else 2
+    return [
+        f"Lay out the floor frame and square it: both diagonals {say_inches(math.hypot(shed.width, shed.length) * 12)}",
+        f"Frame the floor: {least} joists at 16 in on center, crowns up, with rim joists",
+        "Glue and screw the subfloor: 3/4 in (23/32) tongue and groove, across the joists",
+        f"Cut the studs: {say_inches(STUD_WALL_IN - PLATES_IN)} (or buy precuts)",
+        f"Frame the walls, the door's header two {header_for(shed.door_in)}s over {need} jack stud"
+        f"{'s' if need > 1 else ''} a side",
+        "Raise each wall and brace it plumb, then lap the double top plate at the corners",
+        f"Cut a pattern rafter ({say_inches(rafter_run_in(shed) * slope_factor())} at {PITCH}/12), check it, cut the rest",
+        "Set the ridge and rafters, with rafter ties low on them and hurricane ties at the plate",
+        "Sheathe the roof, drip edge under the underlayment at the eaves and over it at the rakes, then shingle",
+    ]
+
+
+def make_mission(context, shed: Shed) -> str:
+    """"Make it a mission" after a run: a mission "Build the 10 x 12 shed" with the real build's steps as its
+    objectives (`mission_steps`), his own; once (an open one of that name is said, not doubled); "undo that" takes it
+    back."""
+    from core import undo_log
+    from core.person_settings import person_id
+
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        return "Missions aren't on this MIA."
+    name = f"Build the {shed.title}"
+    if any(m.name == name and getattr(m, "status", "") not in ("completed", "abandoned")
+           for m in missions.all_missions()):
+        return f"\"{name}\" is already in your Missions."
+    with undo_log.recording("framing_mission", person_id(context)) as change:
+        mission = missions.add_mission(name, icon="\U0001F528", profile_id=person_id(context),
+                                       summary=("The real build, in the order the framing sim walked it, with this "
+                                                "shed's numbers. Rules of thumb: check the span tables, your local "
+                                                "code and whether it needs a permit."))
+        for step in mission_steps(shed):
+            missions.add_objective(mission.mission_id, step, "tally", 1)
+    undo = getattr(context, "undo", None)
+    if undo is not None:
+        undo.add(change)
+    return f"Made the mission \"{name}\" with {len(STEPS)} steps, one for each step of the build, in Missions."
+
+
+_MAKE_IT = re.compile(r"(?:yes,? |sure,? |ok(?:ay)?,? |please )?(?:make (?:it|that|this|the build|the shed) (?:a |into a )?"
+                      r"missions?|add it to (?:my )?missions|put it in (?:my )?missions)(?: please)?")
+_YES = re.compile(r"yes|yeah|yep|sure|ok|okay|please|do it|go ahead|sounds good")
 
 
 def answer(context, where: dict, words: str) -> Optional[str]:
-    """His words as the answer to the step he's on (or hint, skip, repeat, stop), and the next step; None when the
-    words aren't an answer to it (a question about something else goes on to the rest of her)."""
+    """His words as the answer to the step he's on (or a control: hint, skip, repeat, start over, stop), and the next
+    step; None when the words aren't an answer to it (another request goes on to the rest of her, and the step
+    waits)."""
     shed, n, right, asked = where["shed"], where["n"], where["right"], where["asked"]
     step = STEPS[n - 1]
     text = " ".join((words or "").lower().replace("’", "'").split()).strip(" .!")
     if re.fullmatch(_CONTROL["stop"], text):
-        return f"Stopped at step {n} of {len(STEPS)}, {right} right. Say \"framing sim\" to start again."
+        return f"{_STOPPED} at step {n} of {len(STEPS)}, {right} right. Say \"framing sim\" to start again."
+    if re.fullmatch(_CONTROL["restart"], text):
+        return f"Starting the {shed.title} over.\n\n" + ask(shed, 1, 0)
     if re.fullmatch(_CONTROL["hint"], text):
         return head(shed, n, right) + f"Hint: {step.hint}. " + step.ask(shed, asked)
     if re.fullmatch(_CONTROL["repeat"], text):
         return head(shed, n, right) + f"{step.title}. " + step.ask(shed, asked)
     if re.fullmatch(_CONTROL["skip"], text):
-        verdict = f"Skipped {step.title.lower()}."
-        ok = False
+        verdict, ok = f"Skipped: {step.title}.", False
     else:
+        if _OTHER.match(text) or text.endswith("?") or (step.words and not _only(text, step.words)):
+            return None
         judged = step.judge(words, shed, asked)
         if judged is None:
-            if text.endswith("?") or len(text.split()) > 12:
+            if len(text.split()) > 6:
                 return None
             return head(shed, n, right) + ("I didn't catch an answer there. " + step.ask(shed, asked)
                                            + " (Or \"hint\", \"skip\", \"stop the sim\".)")
@@ -452,16 +666,18 @@ def answer(context, where: dict, words: str) -> Optional[str]:
 
 
 def reply(context, conversation, words: str) -> Optional[str]:
-    """The code route: a sim started ("simulate building a 10 by 12 shed", "framing sim", "let's practice framing in
-    the simulator"), or his answer to the step her last message asked; None for other words. A plan's or a real
-    build's words ("what do I need to build a shed?", "simulate the pot lab") aren't a start."""
-    text = " ".join((words or "").lower().replace("’", "'").split())
-    where = _where(conversation)
-    if where is not None:
-        said = answer(context, where, words)
-        if said is not None:
-            return said
-    if _START.search(text) and re.search(r"\b(?:shed|framing|frame|wall|structure|building)\b", text) \
-            and not re.search(r"\blab\b|\bgreenhouse\b|\bcircuit\b", text):
+    """The code route: a run started ("simulate building a 10 by 12 shed", "framing sim"; a new start mid-run starts
+    over), his answer to the step a recent message of hers asked (looking past her replies to other things), or
+    "make it a mission" after a finish ("yes" too, right after it); None for other words."""
+    text = " ".join((words or "").lower().replace("’", "'").split()).strip(" .!?")
+    if _START.search(text) and not _NOT_A_START.search(text) and \
+            re.search(r"\b(?:shed|framing|frame|wall|structure|building|house|home|cabin|garage|barn)\b", text):
         return start(text)
-    return None
+    where = _where(conversation)
+    if where is None:
+        return None
+    if where["kind"] == "done":
+        if _MAKE_IT.fullmatch(text) or (where["latest"] and _YES.fullmatch(text)):
+            return make_mission(context, where["shed"])
+        return None
+    return answer(context, where, words)
