@@ -26,6 +26,7 @@
   "tests/test_needs_for.py": 1,
   "tests/test_needs_now.py": 1,
   "tests/test_offered_phrase.py": 1,
+  "tests/test_paycheck_plan.py": 1,
   "tests/test_picture_of_you.py": 1,
   "tests/test_plan_price.py": 1,
   "tests/test_preparedness.py": 1,

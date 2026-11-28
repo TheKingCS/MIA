@@ -65,3 +65,38 @@ def test_the_words_reach_it(context):
         assert assistant_turn._own_tool_reply(context, words).startswith("Your next paycheck:"), words
     assert paycheck_plan.reply(context, "when is my next paycheck?") is None
     assert paycheck_plan.reply(context, "what's a good way to budget my paycheck?") is None
+
+
+def test_the_reviews_cases(context):
+    budget = context.budget
+    soon = (TODAY + timedelta(days=4)).isoformat()
+    budget.add_income_source("Job A", 2000.0, soon, recurrence="biweekly")
+    budget.add_income_source("Job B", 600.0, soon, recurrence="weekly")
+    budget.add_income_source("Shop draw", 900.0, soon, recurrence="weekly", entity_id="shop")
+    budget.add_bill("Phone", 80.0, (TODAY - timedelta(days=3)).isoformat(), recurrence="monthly")
+    budget.add_bill("Rent", 900.0, (TODAY + timedelta(days=2)).isoformat(), category="Mortgage/Rent",
+                    recurrence="monthly")
+    budget.add_bill("Netflix", 15.0, (TODAY + timedelta(days=25)).isoformat(), category="Entertainment",
+                    recurrence="monthly")
+    budget.add_bill("Shop lease", 2000.0, (TODAY + timedelta(days=5)).isoformat(), recurrence="monthly",
+                    entity_id="shop")
+    budget.set_budget_target("Entertainment", 200.0)
+    budget.add_savings_goal("Boat", 5000.0)
+    found = paycheck_plan.plan(context, TODAY)
+    assert found["amount"] == 2600.0 and found["sources"] == ["Job A", "Job B"]
+    assert found["overdue_total"] == 80.0 and [b[0] for b in found["before"]] == ["Rent"]
+    assert not any(b[0] == "Shop lease" for b in found["bills"])
+    assert round(found["spending_total"]) == round(185 * 7 / 30.44)
+    assert found["goals_said"] == ["Boat has no date, so it isn't in the plan"]
+    assert found["free"] == round(2600 - 80 - found["bills_total"] - found["spending_total"], 2)
+    said = paycheck_plan.say(context, TODAY)
+    assert "Job A and Job B, $2,600" in said and "Before it comes, from what you have now: Rent $900" in said
+    for words in ("can you help me plan my paycheck", "plan this paycheck please", "give me a paycheck plan",
+                  "how much of my paycheck can I save", "I just got paid, what should I do with it"):
+        assert paycheck_plan.reply(context, words), words
+
+
+def test_bills_alone_over_the_paycheck_are_said_so(context):
+    context.budget.add_income_source("Pay", 1000.0, (TODAY + timedelta(days=1)).isoformat(), recurrence="biweekly")
+    context.budget.add_bill("Rent", 1400.0, (TODAY + timedelta(days=5)).isoformat(), recurrence="monthly")
+    assert "the bills alone are more than it brings" in paycheck_plan.say(context, TODAY)

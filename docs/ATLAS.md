@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1936 files, 404,275 lines; 1936 files describe themselves; 21,857 of 22,003 classes and functions are documented.
+1936 files, 404,373 lines; 1936 files describe themselves; 21,859 of 22,006 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-745 files, 212,594 lines; 10,457 of 10,535 classes and functions documented
+745 files, 212,657 lines; 10,458 of 10,536 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -462,7 +462,7 @@
 - `core/path_actions.py`: Learning paths on the action contract (DEC-0112, core/paths.py): proposed in plain words, approved, run, undoable.
 - `core/paths.py`: Learning paths: how MIA turns a desire into a skill (DEC-0112; Zac, 2026-11-07, after the guitar path: "That whole principle ... should be a principle she uses repeatedly when understanding a desire or interest, planning steps for implementing or improvement, tracking progress, monitoring statistics
 - `core/pathway_manager.py`: Mission Pathways — the user-driven counterpart to the "Discovery" concept from the connective-infrastructure architecture review (deferred, Phase 6: MIA inferring a pattern from history). Here the user picks a skill and MIA hands them a structured, pre-authored sequence of real Missions that build i
-- `core/paycheck_plan.py`: A plan for his next paycheck (the house plan's step 5, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "smart suggestions for me to be able to save each paycheck, monthly, etc and make investing and saving for those goals smooth and part of the routine"). Worked out in code from his bu
+- `core/paycheck_plan.py`: A plan for his next paycheck (the house plan's step 5, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "smart suggestions for me to be able to save each paycheck, monthly, etc and make investing and saving for those goals smooth and part of the routine"). Worked out in code from his ow
 - `core/person_settings.py`: Settings that belong to a person, not the device (2026-10-01, accounts): how many messages MIA may send you a day, the weekly journal reflection, whether she asks what kind of support you want (and what you usually pick), your trusted contact for the safety floor, and which apps you see first (core/
 - `core/personal_data.py`: Each person's own MIA (2026-10-01, "People and ownership" in docs/ROADMAP.md): MIA is built for any person or household, so what's personal belongs to the person, not the device.
 - `core/personality.py`: MIA's personality in one place (DEC-0067; the guide is docs/design/MIA_VOICE.md). Every prompt that speaks as her takes who she is from here: IDENTITY and CHARACTER. Zac's picks (2026-11-03): a companion, natural humor, independent initiative, with JARVIS's composure, EDITH's capability and Cortana'
@@ -1044,7 +1044,7 @@
 
 ## tests/: the test suite: what each part must do
 
-781 files, 109,494 lines; 9,026 of 9,094 classes and functions documented
+781 files, 109,529 lines; 9,027 of 9,096 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1495,7 +1495,7 @@
 - `tests/test_paths.py`: MIA's learning paths (core/paths.py, DEC-0112): the same loop for any desire. A program for an interest with none is drafted (grounded, checked in code, kept as a draft until started); several paths run side by side, each with its own homework mission that completes from the log; statistics; a path'
 - `tests/test_pathway_manager.py`: Unit tests for core.pathway_manager. Isolates _DATA_DIR/_PATHWAYS_FILE _PROGRESS_FILE plus core.mission_manager's own file constants (Pathway tests need a real MissionManager — start_pathway() creates real Missions) into a tmp_path scratch area, same monkeypatch pattern as every other manager test f
 - `tests/test_pathway_tool.py`: Unit tests for modules.toolbox.tools.pathway_tool's pure functions, same style as tests/test_intent_tool.py (no Qt event loop, no fixtures).
-- `tests/test_paycheck_plan.py`: The next paycheck's plan (core/paycheck_plan, the house plan's step 5): the bills due before the next payday, the budgets' share, each goal's share and what's left; said, never moved.
+- `tests/test_paycheck_plan.py`: The next paycheck's plan (core/paycheck_plan, the house plan's step 5): the bills due before the next payday, the budgets' share, each goal's share and what's left; said, never moved. *(1 undocumented)*
 - `tests/test_pc_tools.py`: The home-PC kit (DEC-0022): the readiness check says what's missing, and the model comparison recommends the most accurate model, the faster of two that are about as accurate.
 - `tests/test_personal_data.py`: Each person's own MIA (core/personal_data.py): conversations, memories, journal, notes, reasons and MIA's message log belong to the person, not the device; the formerly shared files move to the owner once.
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
