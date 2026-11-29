@@ -157,6 +157,18 @@
             onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, a.trial ? "Take The " + a.trial + " Trial" : "Make It A Mission") : null)))));
   }
 
+  function monthSection(page) {
+    const m = page.month;
+    const rows = [
+      ...m.areas.map((r) => el("li", {}, r.icon + " " + r.title, el("span", { class: "dim" }, " · " + r.why))),
+      ...m.records.map((w) => el("li", {}, "📒 " + w, el("span", { class: "dim" }, " · from your records"))),
+      ...m.usual.map((w) => el("li", {}, "🗓️ " + w, el("span", { class: "dim" }, " · the season's usual work")))];
+    return section("This month",
+      rows.length ? el("ul", { class: "gr-month" }, rows) : el("p", { class: "empty" }, "Nothing falls this month."),
+      m.mission ? el("p", { class: "dim" }, "\"" + m.mission + "\" is in your Missions.")
+        : rows.length ? el("button", { type: "button", class: "btn btn-small", onclick: () => MIAShell.act({ kind: "homestead.month", params: {} }) }, "Make This Month A Mission") : null);
+  }
+
   function titlesSection(page) {
     return section("Titles",
       el("p", { class: "dim" }, page.class ? "Your class: " + page.class + ". It comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
@@ -181,6 +193,6 @@
     $("panel").replaceChildren(
       section("At a glance", el("div", { class: "gr-glance" }, radar(page.areas),
         el("div", { class: "gr-legend" }, page.areas.map((a) => el("div", {}, a.icon + " " + a.name + " · ", el("strong", {}, a.tier_name)))))),
-      nextSteps(page), land(page), titlesSection(page), areaRows(page), timeline(page));
+      nextSteps(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
   });
 })();

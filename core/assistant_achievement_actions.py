@@ -57,10 +57,36 @@ def _homestead_mission(context, arguments: dict) -> str:
     return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
 
 
+def _homestead_month(context, arguments: dict) -> str:
+    """Tool homestead_month: this month across the homestead (core/self_reliance.month): the areas in season with their
+    next steps, his records' items and the season's usual work; and a card to make it a mission when he asks."""
+    from core import clock, self_reliance
+    from core.actions import ActionError
+
+    got = self_reliance.month(context, clock.today(context))
+    lines = [f"{r['icon']} {r['title']} ({r['why']})" for r in got["areas"]]
+    said = f"{got['label'][:1].upper()}{got['label'][1:]}: " + ("; ".join(lines) if lines else "no area is in season "
+                                                                "with a step")
+    if got["records"]:
+        said += ". From your records: " + "; ".join(got["records"])
+    if got["usual"]:
+        said += ". The season's usual work: " + "; ".join(got["usual"])
+    said += "."
+    if (arguments or {}).get("make") and getattr(context, "actions", None) is not None and not got["mission"]:
+        try:
+            card = context.actions.propose(context, "homestead.month", {})
+            said += f" {card.summary}. It's waiting for your yes."
+        except ActionError as problem:
+            said += f" {problem}"
+    elif not got["mission"]:
+        said += " Say \"make this month a mission\" to have it as one."
+    return said
+
+
 def register_achievement_actions(registry) -> None:
     """Registers my_achievements (reached by "my achievements", "which achievement am I closest to" and the like; a
-    bare "achievement" isn't enough), and the self-reliance map's my_homestead, homestead_next and
-    homestead_mission."""
+    bare "achievement" isn't enough), and the self-reliance map's my_homestead, homestead_next, homestead_mission and
+    homestead_month."""
     registry.register(AssistantAction(
         name="my_achievements", domain="skills",
         description="His achievements log: how many he's unlocked (harvest, eggs, jars, structures built, missions, "
@@ -101,4 +127,13 @@ def register_achievement_actions(registry) -> None:
                     "required": ["area"]},
         handler=_homestead_mission, trigger_phrases=("homestead mission", "a mission for my animals",
                                                      "mission for the greenhouse", "next tier a mission"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_month", domain="skills",
+        description="This month across his homestead: the areas in season with their next steps, his garden's dates "
+                    "and upkeep this month, and the season's usual work; make=true puts a card to make it a mission.",
+        parameters={"type": "object", "properties": {"make": {"type": "boolean",
+                                                              "description": "true when he asks to make it a mission"}}},
+        handler=_homestead_month, trigger_phrases=("this month on the homestead", "month a mission",
+                                                   "homestead this month", "month's missions"),
     ))

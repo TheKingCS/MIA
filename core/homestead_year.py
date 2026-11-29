@@ -13,7 +13,8 @@ month by month, from his own records, never a generic calendar:
 `year(context, today)` is the months, each {month: "2027-04", label: "April 2027", items: [...]} with the empty ones left
 out; `say` reads the next few months out ("what's coming on the homestead this year?"). Everything here is already a
 record of his: this only puts it in order. `this_month` is "what should I be doing on the homestead this month?":
-this month's own items, then the season's usual work (`SEASON`), said as general advice.
+this month's own items, then the season's usual work (`SEASON`), said as general advice; `month_items` is both for a
+month, which My Homestead's month (core/self_reliance.month) reads too.
 """
 
 from __future__ import annotations
@@ -158,30 +159,35 @@ def _burns_wood(context) -> bool:
         return False
 
 
+def month_items(context, today: date, asked: date) -> tuple[list, list]:
+    """A month's own items from his records ([(day, what)]: the garden's dates and his upkeep, as `year` has them) and
+    the season's usual work for it (`SEASON`: the flock's only with hens, the firewood's only when he burns it)."""
+    mine = next((m for m in year(context, today) if m["month"] == _key(asked)), None)
+    flock = getattr(context, "flock", None)
+    hens = any(max(0, getattr(f, "hens", 0) or 0) for f in getattr(flock, "flocks", []) or []) if flock else False
+    wood = _burns_wood(context)
+    usual = [what for months, what, whose in SEASON if asked.month in months
+             and (not whose or (whose == "flock" and hens) or (whose == "wood" and wood))]
+    return (mine["items"] if mine else []), usual
+
+
 def this_month(context, today: Optional[date] = None, month: str = "") -> str:
     """For "what should I be doing on the homestead this month?" (brainstorm round 18), or in a named month ("in
     march", its next one): that month's own items from his records (the garden's dates and his upkeep, as `year` has
-    them), then the season's usual work (`SEASON`, said as general advice), the flock's only when he has hens and the
+    them: `month_items`), then the season's usual work (`SEASON`, said as general advice), the flock's only when he has hens and the
     firewood's only when he burns it (the Fable review, 2026-11-26)."""
     today = today or date.today()
     asked = today
     if month and month.lower() in MONTHS:
         number = MONTHS.index(month.lower()) + 1
         asked = date(today.year + (1 if number < today.month else 0), number, 1) if number != today.month else today
-    key = _key(asked)
-    mine = next((m for m in year(context, today) if m["month"] == key), None)
+    items, usual = month_items(context, today, asked)
     parts = []
-    if mine:
-        items = mine["items"]
+    if items:
         parts.append(f"From your records {'this' if asked == today else 'in'} {asked:%B}: " + "; ".join(what for _d, what in items[:6])
                      + (f"; and {len(items) - 6} more" if len(items) > 6 else "") + ".")
     else:
         parts.append(f"Nothing from your garden plans or upkeep falls in {asked:%B}.")
-    flock = getattr(context, "flock", None)
-    hens = any(max(0, getattr(f, "hens", 0) or 0) for f in getattr(flock, "flocks", []) or []) if flock else False
-    wood = _burns_wood(context)
-    usual = [what for months, what, whose in SEASON if asked.month in months
-             and (not whose or (whose == "flock" and hens) or (whose == "wood" and wood))]
     if usual:
         parts.append("The season's usual work: " + "; ".join(usual) + ".")
     return " ".join(parts)

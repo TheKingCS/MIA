@@ -31,6 +31,9 @@ hold it, never kept twice:
   Abundant Master); the area's mission is its rank-up trial when its next tier crosses a rank. Titles are earned from
   real feats across the areas (`TITLES`: Provider, Keeper of the Larder, Builder of the Homestead...), never picked;
   the class emerges from where his tiers are (`life_class`: Homesteader, Maker, Wildcrafter, Engineer, or two).
+- **This month** (`month`, `make_month_mission`; the action `homestead.month`): the areas in season now with their
+  next steps, his own records' items for the month (the garden's dates, his upkeep: core/homestead_year) and the
+  season's usual work, together; made one mission ("December on the homestead") on his press.
 - **The screen** (`screen`): the areas with their tiers (a radar of the nine), the land (every structure: built,
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
@@ -374,14 +377,14 @@ def timeline(context, many: int = 40) -> list[dict]:
 
 def screen(context, today: Optional[date] = None) -> dict:
     """The page (web/growth.html): {areas, level: {sum, most, share}, land: [every structure with its area and state],
-    next, timeline, titles (earned first), class}."""
+    next, timeline, titles (earned first), class, month (`month`)}."""
     states = areas(context)
     land = [{**s, "area": a["id"]} for a in states for s in a["structures"]]
     total = sum(a["tier"] for a in states)
     return {"areas": states, "level": {"sum": total, "most": 5 * len(states), "share": round(total / (5 * len(states)),
                                                                                          3)},
             "land": land, "next": next_steps(context, today, 3, states), "timeline": timeline(context),
-            "titles": titles(states), "class": life_class(states)}
+            "titles": titles(states), "class": life_class(states), "month": month(context, today, states)}
 
 
 def say(context, today: Optional[date] = None) -> str:
@@ -638,3 +641,107 @@ def life_class(states: list) -> str:
     if top == 0:
         return ""
     return f"{first} and {runner}" if second and top - second <= 1 else first
+
+
+# ------------------------------------------------------------------ this month across the areas
+
+def month(context, today: Optional[date] = None, states: Optional[list] = None) -> dict:
+    """This month on the homestead: {label, areas: [{area, name, icon, title, why}] (the areas in season now, each with
+    its next step: `_step`, waiting areas left out), records: [what] (his garden's dates and upkeep this month), usual:
+    [what] (the season's usual work), mission (an open month mission's name, or "")}."""
+    from core import homestead_year
+
+    today = today or date.today()
+    states = states if states is not None else areas(context)
+    by_id = {s["id"]: s for s in states}
+    southern = _southern(context)
+    rows = []
+    for area in AREAS:
+        state = by_id[area.id]
+        if not in_season(area, today.month, southern):
+            continue
+        if state["tier"] < 1 and any(by_id[n]["tier"] < 1 for n, _ in area.needs):
+            continue  # waits on what it needs
+        step = _step(area, state)
+        if step is not None:
+            rows.append({"area": area.id, "name": area.name, "icon": area.icon, "title": step["title"],
+                         "why": area.season, "kind": step["kind"], "course": step["course"]})
+    try:
+        mine, usual = homestead_year.month_items(context, today, today)
+    except Exception:  # noqa: BLE001 - a record that can't be read leaves its part out
+        log.exception("Self-reliance: the month's records couldn't be read")
+        mine, usual = [], []
+    label = f"{today:%B} on the homestead"
+    missions = getattr(context, "missions", None)
+    open_one = next((m.name for m in (missions.all_missions() if missions is not None else [])
+                     if m.name == label and getattr(m, "status", "") not in ("completed", "abandoned")), "")
+    return {"label": label, "areas": rows, "records": [what for _day, what in mine][:8], "usual": usual,
+            "mission": open_one}
+
+
+def make_month_mission(context, today: Optional[date] = None) -> str:
+    """This month as one mission ("December on the homestead"): each in-season area's next step (a course's check
+    ticking itself where there is one), his records' items and the season's usual work, each a tick. ValueError when
+    there's nothing for the month, no missions here, or the month's mission is already open."""
+    from core import paths
+    from core.person_settings import person_id
+
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        raise ValueError("Missions aren't on this MIA.")
+    got = month(context, today)
+    if got["mission"]:
+        raise ValueError(f"\"{got['mission']}\" is already in your Missions.")
+    objectives = []
+    for row in got["areas"]:
+        if row["kind"] == "check":
+            program = paths.program_of(context, row["course"])
+            check = paths.open_checks(context.paths, program)[0]
+            objectives.append((f"{row['icon']} {row['title']}", "course_check", 1, f"{row['course']}:{check.id}"))
+        else:
+            objectives.append((f"{row['icon']} {row['title']}", "tally", 1, ""))
+    objectives += [(what[:1].upper() + what[1:], "tally", 1, "") for what in got["records"] + got["usual"]]
+    if not objectives:
+        raise ValueError("Nothing falls this month: no area in season with a step, nothing in your records.")
+    mission = missions.add_mission(got["label"], icon="\U0001F4C5", profile_id=person_id(context),
+                                   summary="What this month is for across the homestead: the areas in season, your "
+                                           "garden's dates and upkeep, and the season's usual work.")
+    for description, metric, target, stat in objectives:
+        missions.add_objective(mission.mission_id, description, metric, target, stat_id=stat)
+    return f"Made the mission \"{got['label']}\" with {len(objectives)} objectives, in Missions."
+
+
+def _describe_month(context, params) -> str:
+    """The approval sentence for `homestead.month`; ActionError when it can't be made."""
+    from core.actions import ActionError
+
+    if getattr(context, "missions", None) is None:
+        raise ActionError("Missions aren't on this MIA.")
+    got = month(context)
+    if got["mission"]:
+        raise ActionError(f"\"{got['mission']}\" is already in your Missions.")
+    n = len(got["areas"]) + len(got["records"]) + len(got["usual"])
+    if not n:
+        raise ActionError("Nothing falls this month.")
+    return f"Make the mission \"{got['label']}\": {n} things for the month across the homestead"
+
+
+def _do_month(context, params) -> str:
+    """Does `homestead.month` (the contract keeps its undo); ActionError when it can't be made."""
+    from core.actions import ActionError
+
+    try:
+        return make_month_mission(context)
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+
+
+def _register_month() -> None:
+    """Puts `homestead.month` on the action contract."""
+    from core.actions import ACTION_TYPES, ActionType
+
+    ACTION_TYPES["homestead.month"] = ActionType("homestead.month", "Make This Month A Mission", {}, _describe_month,
+                                                 _do_month)
+
+
+_register_month()

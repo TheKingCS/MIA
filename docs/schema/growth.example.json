@@ -613,5 +613,33 @@
       "earned": false
     }
   ],
-  "class": "Homesteader"
+  "class": "Homesteader",
+  "month": {
+    "label": "November on the homestead",
+    "areas": [
+      {
+        "area": "greenhouse",
+        "name": "Greenhouse",
+        "icon": "🏡",
+        "title": "Start Greenhouse growing",
+        "why": "under cover is how the cold months grow",
+        "kind": "course",
+        "course": "greenhouse"
+      },
+      {
+        "area": "woodwork",
+        "name": "Woodworking",
+        "icon": "🪚",
+        "title": "Start Woodworking at the bench",
+        "why": "the cold months are for shop work",
+        "kind": "course",
+        "course": "woodworking"
+      }
+    ],
+    "records": [],
+    "usual": [
+      "drain and store the hoses and mulch the beds for winter"
+    ],
+    "mission": ""
+  }
 }

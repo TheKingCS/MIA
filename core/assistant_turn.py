@@ -1404,6 +1404,9 @@ _OWN_TOOLS = (
     ("homestead_mission", re.compile(r"^\s*(?:hey mia,? )?(?:make (?:my |the )?(?:" + _AREA_WORDS + r") (?:area )?"
                                      r"(?:into )?a (?:homestead )?mission|(?:give|set) me a mission for (?:my |the )?(?:"
                                      + _AREA_WORDS + r"))\s*[?.!]*\s*$", re.I), True),
+    # "make this month a mission" (core/self_reliance.month); "what should I be doing this month?" stays homestead_year's
+    ("homestead_month", re.compile(r"^\s*(?:hey mia,? )?(?:make|turn) this month(?:'s homestead work)? (?:into )?a "
+                                   r"mission\s*[?.!]*\s*$", re.I), True),
     ("homestead_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should i (?:work on|focus on|do|learn|build) next (?:on|"
                                   r"for|at) (?:the|my) homestead|what(?:'s| is) next (?:on|for) (?:the|my) homestead|"
                                   r"how (?:do|can) i (?:become|be|get) more self[- ]?(?:sufficient|reliant)|what "

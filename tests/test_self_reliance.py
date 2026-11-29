@@ -15,6 +15,7 @@ its course checks and structure tick themselves when the check passes or the pro
 whose rank follows its tier and whose next rank is a trial; titles from real feats; the class from what he does
 (by each group's best tier, never by how many areas it has). One open mission an area, whatever its tier; a passed
 check says a mission it finishes is ready to claim; his words name the most particular area, never "as well".
+This month across the areas (in season, not waiting) with his records' items, made one mission on his press.
 """
 
 import json
@@ -112,7 +113,7 @@ def test_the_words_say_each_area_and_whats_next(home):
 def test_the_page_has_the_shape_of_its_example(home):
     page = sr.screen(home, WINTER)
     example = json.loads(Path("docs/schema/growth.example.json").read_text(encoding="utf-8"))
-    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline", "titles", "class"}
+    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline", "titles", "class", "month"}
     assert set(page["areas"][0]) == set(example["areas"][0])
     assert len(page["land"]) == 14 and page["level"] == {"sum": 0, "most": 45, "share": 0.0}
 
@@ -308,3 +309,35 @@ def test_his_words_name_the_most_particular_area_never_as_well():
                         ("electricity", "power"), ("growing", "grow")):
         assert sr.area_named(words) == area, words
     assert sr.area_named("as well") is None
+
+
+def test_this_month_across_the_areas_and_its_mission(tmp_path, monkeypatch):
+    from core import actions, homestead_year
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects()
+    monkeypatch.setattr(homestead_year, "month_items", lambda context, today, asked: (
+        [(WINTER, "Change the furnace filter")], ["order seeds and plan the garden before spring's rush"]))
+    got = sr.month(world, WINTER)
+    assert got["label"] == "December on the homestead" and got["mission"] == ""
+    assert [r["area"] for r in got["areas"]] == ["woodwork"]  # in season and not waiting (a greenhouse waits on a garden)
+    assert "animals" not in [r["area"] for r in got["areas"]]  # chicks are spring's, and it waits on building
+    assert got["records"] == ["Change the furnace filter"]
+    world.paths.start(paths.program_of(world, "woodworking"))
+    said = sr.make_month_mission(world, WINTER)
+    assert said.startswith('Made the mission "December on the homestead" with ')
+    mission = next(m for m in world.missions.all_missions() if m.name == "December on the homestead")
+    assert "course_check" in [o.metric_type for o in mission.objectives]  # the woodworking course's check ticks itself
+    assert sr.month(world, WINTER)["mission"] == "December on the homestead"
+    with pytest.raises(ValueError):
+        sr.make_month_mission(world, WINTER)
+
+
+def test_make_this_month_a_mission_is_his_words_and_what_should_i_do_this_month_is_not():
+    from core import assistant_turn
+
+    route = next(p for name, p, _ in assistant_turn._OWN_TOOLS if name == "homestead_month")
+    assert route.search("make this month a mission") and route.search("turn this month into a mission")
+    assert not route.search("what should I be doing on the homestead this month?")
