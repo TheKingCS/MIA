@@ -1879,3 +1879,20 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .gr-titles { display: flex; flex-wrap: wrap; gap: 8px; }
 .gr-title { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(var(--rgb-accent), 0.2); font-size: 13px; }
 .gr-title.earned { border-color: var(--accent); background: rgba(var(--rgb-accent), 0.14); font-weight: 600; }
+/* the land drawn (web/growth.js sceneOf): built solid, planned or building outlined, still to come a ghost */
+.gr-scene { width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 12px; }
+.sc-sky { fill: rgba(var(--rgb-accent), 0.05); }
+.sc-hill { fill: rgba(var(--rgb-accent), 0.08); }
+.sc-ground { fill: rgba(var(--rgb-accent), 0.1); }
+.gr-scene rect, .gr-scene polygon, .gr-scene path, .gr-scene ellipse, .gr-scene line, .gr-scene polyline, .gr-scene circle {
+  stroke-width: 1.5; stroke-linejoin: round; }
+.sc-house rect, .sc-house polygon { fill: rgba(var(--rgb-accent), 0.32); stroke: var(--accent); }
+.sc-built rect, .sc-built polygon, .sc-built path, .sc-built ellipse, .sc-built circle { fill: rgba(var(--rgb-accent), 0.42); stroke: var(--accent); }
+.sc-built line, .sc-built polyline { stroke: var(--accent); fill: none; }
+.sc-building > *, .sc-planned > * { fill: rgba(var(--rgb-accent), 0.08); stroke: var(--accent); stroke-dasharray: 4 3; }
+.sc-building line, .sc-planned line, .sc-building polyline, .sc-planned polyline { fill: none; }
+.sc-todo > * { fill: none; stroke: rgba(var(--rgb-accent), 0.22); stroke-dasharray: 2 4; }
+.gr-scene .sc-door, .gr-scene .sc-window { fill: rgba(var(--rgb-accent), 0.15); }
+.gr-scene .sc-plant, .gr-scene .sc-canopy { fill: var(--accent); stroke: none; opacity: 0.85; }
+.gr-scene .sc-hen { fill: var(--text); stroke: none; opacity: 0.85; }
+.sc-todo .sc-plant, .sc-todo .sc-canopy { fill: none; stroke: rgba(var(--rgb-accent), 0.22); }

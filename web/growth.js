@@ -1,7 +1,7 @@
 /*
  * growth.js — My Homestead (claude, 2026-11-29): the self-reliance map. Renders MIA.growth()
- * (core/self_reliance.py): the nine areas' tiers as a radar, the land (every structure built,
- * being built or still to come), what to work on next and why, each area's courses and record,
+ * (core/self_reliance.py): the nine areas' tiers as a radar, the land drawn as a scene and as
+ * plots (every structure built, being built, planned or still to come), what to work on next and why, each area's courses and record,
  * and the timeline of what's been done. Every number is core's; a course to start is the
  * path.start card (MIAShell.act). Nothing here works anything out.
  */
@@ -51,11 +51,79 @@
     return el("span", { class: "gr-pips", "aria-hidden": "true" }, [1, 2, 3, 4, 5].map((k) => el("span", { class: "gr-pip" + (k <= tier ? " on" : "") })));
   }
 
+  // The land drawn (2026-11-29): every structure in its place on a scene, drawn solid once built, outlined while
+  // planned or being built, a ghost before; the beds' plants, the orchard's trees and the hens grow with their areas'
+  // tiers. Only draws what core worked out (page.land, page.areas); nothing is decided here.
+  function sceneOf(page) {
+    const W = 640, H = 300;
+    const tierOf = (id) => (page.areas.find((a) => a.id === id) || { tier: 0 }).tier;
+    const stateOf = (id) => (page.land.find((s) => s.id === id) || { state: "" }).state;
+    const cls = (id) => "sc-" + (stateOf(id) || "todo");
+    const g = (id, label, ...kids) => {
+      const t = svg("title");
+      t.textContent = label + ": " + ({ built: "built", building: "being built", planned: "planned" }[stateOf(id)] || "still to come");
+      return svg("g", { class: cls(id) }, t, ...kids);
+    };
+    const rect = (x, y, w, h, extra) => svg("rect", Object.assign({ x, y, width: w, height: h, rx: 2 }, extra || {}));
+    const poly = (pts) => svg("polygon", { points: pts.map((p) => p.join(",")).join(" ") });
+    const kids = [
+      svg("rect", { class: "sc-sky", x: 0, y: 0, width: W, height: H }),
+      svg("path", { class: "sc-hill", d: "M0 150 Q160 110 320 140 T640 130 L640 300 L0 300 Z" }),
+      svg("rect", { class: "sc-ground", x: 0, y: 170, width: W, height: 130 }),
+      // the house, always there: the place it all grows round
+      svg("g", { class: "sc-house" }, rect(285, 120, 70, 50), poly([[278, 122], [320, 92], [362, 122]]), rect(312, 145, 14, 25, { class: "sc-door" })),
+      g("built_greenhouse", "Greenhouse", svg("path", { d: "M40 175 L40 140 Q85 105 130 140 L130 175 Z" }),
+        svg("line", { x1: 70, y1: 175, x2: 70, y2: 124 }), svg("line", { x1: 100, y1: 175, x2: 100, y2: 124 })),
+      g("built_aquaponics", "Aquaponics", rect(140, 158, 40, 17), svg("ellipse", { cx: 160, cy: 158, rx: 20, ry: 5 })),
+      g("built_chicken_coop", "Chicken coop", rect(400, 150, 44, 28), poly([[396, 152], [422, 132], [448, 152]]),
+        svg("line", { x1: 444, y1: 172, x2: 462, y2: 182 })),
+      g("built_barn", "Barn", rect(480, 120, 90, 60), poly([[474, 122], [492, 98], [558, 98], [576, 122]]),
+        rect(512, 145, 26, 35, { class: "sc-door" })),
+      g("built_shed", "Shed", rect(205, 150, 34, 26), poly([[201, 152], [222, 136], [243, 152]])),
+      g("built_workshop", "Workshop", rect(585, 145, 48, 34), poly([[581, 147], [609, 126], [637, 147]]),
+        rect(595, 154, 12, 10, { class: "sc-window" })),
+      g("built_garage", "Garage", rect(250, 236, 60, 32), rect(260, 246, 40, 22, { class: "sc-door" })),
+      g("built_cold_room", "Cold room or root cellar", svg("path", { d: "M450 225 Q475 192 500 225 Z" }),
+        rect(469, 212, 12, 13, { class: "sc-door" })),
+      g("built_power_station", "Solar or power station", poly([[240, 205], [290, 205], [282, 222], [232, 222]]),
+        poly([[296, 205], [346, 205], [338, 222], [288, 222]])),
+      g("built_water_system", "Rain catchment or water system", rect(250, 150, 18, 26), svg("ellipse", { cx: 259, cy: 150, rx: 9, ry: 3 })),
+      g("built_well_pump", "Well pump", rect(530, 205, 10, 22), svg("line", { x1: 535, y1: 210, x2: 552, y2: 202 })),
+      g("built_fence", "Fence", svg("polyline", { points: "10,285 630,285" }),
+        ...Array.from({ length: 16 }, (_, i) => svg("line", { x1: 10 + i * 41, y1: 274, x2: 10 + i * 41, y2: 290 }))),
+    ];
+    // the beds, and their plants by Grow food's tier
+    const beds = svg("g", { class: cls("built_raised_beds") }, svg("title"));
+    beds.firstChild.textContent = "Raised beds";
+    for (let i = 0; i < 3; i++) {
+      beds.appendChild(rect(30 + i * 62, 215, 52, 16));
+      for (let k = 0; k < tierOf("grow"); k++) beds.appendChild(svg("circle", { class: "sc-plant", cx: 38 + i * 62 + k * 9, cy: 212, r: 4 }));
+    }
+    kids.push(beds);
+    // the orchard, a tree for each tier (a ghost tree before)
+    const orchard = svg("g", { class: cls("built_orchard") }, svg("title"));
+    orchard.firstChild.textContent = "Orchard";
+    for (let i = 0; i < Math.max(1, tierOf("grow") && stateOf("built_orchard") ? tierOf("grow") : 1); i++) {
+      orchard.appendChild(svg("line", { x1: 560 + (i % 3) * 24, y1: 262 - Math.floor(i / 3) * 6, x2: 560 + (i % 3) * 24, y2: 248 - Math.floor(i / 3) * 6 }));
+      orchard.appendChild(svg("circle", { class: "sc-canopy", cx: 560 + (i % 3) * 24, cy: 242 - Math.floor(i / 3) * 6, r: 9 }));
+    }
+    kids.push(orchard);
+    // the hens, by Animals' tier, once there's a coop
+    if (stateOf("built_chicken_coop") === "built") {
+      for (let i = 0; i < Math.max(1, tierOf("animals")); i++) {
+        kids.push(svg("ellipse", { class: "sc-hen", cx: 402 + i * 13, cy: 190 + (i % 2) * 5, rx: 5, ry: 4 }));
+      }
+    }
+    return svg("svg", { class: "gr-scene", viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Your land: " + page.land.map((s) => s.name.replace(/^(the|a) /, "") + " " + (s.state || "to come")).join(", ") }, ...kids);
+  }
+
   function land(page) {
     const built = page.land.filter((s) => s.state === "built").length;
     return section("Your land",
       el("p", { class: "dim" }, built ? built + " of " + page.land.length + " built. Each appears here when its Workshop project is marked Complete."
         : "Nothing built yet. A structure appears here when its Workshop project (\"Build the chicken coop\") is marked Complete."),
+      sceneOf(page),
       el("div", { class: "gr-land" }, page.land.map((s) => el("div", { class: "gr-plot gr-" + (s.state || "todo"),
         title: s.name + (s.state === "built" ? ": built" : s.state === "building" ? ": being built" : s.state === "planned" ? ": planned" : ": still to come") },
         el("span", { class: "gr-plot-icon", "aria-hidden": "true" }, s.icon),

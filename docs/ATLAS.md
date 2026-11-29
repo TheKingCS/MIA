@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1960 files, 411,918 lines; 1960 files describe themselves; 22,224 of 22,370 classes and functions are documented.
+1960 files, 411,986 lines; 1960 files describe themselves; 22,224 of 22,370 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1852,7 +1852,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-125 files, 23,601 lines
+125 files, 23,669 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -1896,7 +1896,7 @@
 - `web/glasses.js`: MIA on Display glasses (DEC-0016; Muse's composition H-0041/H-0043; Zac's layout, 2026-10-16; pins DEC-0024).
 - `web/grow-redirect.js`: grow-redirect.js — the old Grow page now lives in the Greenhouse (its Growing tab); this sends you there, keeping the part of the page asked for. Its own file because MIA's pages run no inline script (and not grow.js, which is the Grow Lab module the Greenhouse and asset pages load) (Content-Securit
 - `web/grow.js`: grow.js — the Grow Lab (claude, 2026-10-17, DEC-0030 phase D). Renders MIA.grow() (core/web_grow.py), as tabs of the Greenhouse (Zac, 2026-10-17: "Isn't Grow Lab essentially what the Greenhouse app is"): equipment.js shows them beside the greenhouse's equipment through window.MIAGrow. Tabs: Growing 
-- `web/growth.js`: growth.js — My Homestead (claude, 2026-11-29): the self-reliance map. Renders MIA.growth() (core/self_reliance.py): the nine areas' tiers as a radar, the land (every structure built, being built or still to come), what to work on next and why, each area's courses and record, and the timeline of what
+- `web/growth.js`: growth.js — My Homestead (claude, 2026-11-29): the self-reliance map. Renders MIA.growth() (core/self_reliance.py): the nine areas' tiers as a radar, the land drawn as a scene and as plots (every structure built, being built, planned or still to come), what to work on next and why, each area's cours
 - `web/guitar.js`: guitar.js — a learning path (claude, 2026-11-07, DEC-0111, DEC-0112): guitar by default, any path with ?path=<id>. Renders MIA.guitar() (core/guitar.py): the stage, this week against the plan, the streak, the bests, what to work on next, and each open check. A check MIA hears gets a Record button: a
 - `web/health.js`: health.js — Health (DEC-0129, claude, 2026-11-08). Renders MIA.health() (core/health_actions.health_page): what's coming up, the week's sleep (tap a night's hours to log it), medications and supplements (Taken, reminders at their times, refills), visits, and records. Every change is an action, so un
 - `web/home.js`: home.js — MIA's Home (muse, 2026-10-05).
