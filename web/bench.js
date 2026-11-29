@@ -85,8 +85,7 @@
         fill(out, el("h3", {}, got.name), el("p", {}, got.about),
           got.have.length ? el("p", { class: "dim" }, "You have: " + got.have.join(", ") + ".") : null,
           got.need.length ? el("p", { class: "dim" }, "You'd need: " + got.need.join(", ")
-            + (got.need_cost_said ? ", about " + got.need_cost_said + " at typical " + got.prices_as_of
-              + " prices for single parts (kits often cost less; buying is yours to do)" : "") + ".") : null,
+            + (got.need_cost_line || "") + ".") : null,
           el("ol", { class: "crs-list" }, got.steps.map((s) => el("li", {}, s))),
           el("p", { class: "dim" }, got.use),
           got.libs.length ? el("p", { class: "dim" }, "Libraries: " + got.libs.join(", ")) : null,

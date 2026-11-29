@@ -22,9 +22,9 @@ a circuit that could hurt a part or a board isn't something to guess. Flashing a
   he has, the wiring as steps, and that it's on My Bench to see.
 His parts matched by whole word (`matching_parts`: "LED" never in "OLED display").
 - **What it costs** (the Blueprint pattern, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md: an idea in, a wiring diagram
-  and a priced parts list out): each part he'd need priced at a typical single-part price (`TYPICAL_PRICES`,
-  `PRICES_AS_OF`), said as an estimate ("about $6 at typical late-2026 prices; kits often cost less"), never a quote
-  and never an order: buying stays his.
+  and a priced parts list out): each part he'd need (only the shortfall of one he has some of) priced at a typical US
+  single-part price (`TYPICAL_PRICES`, `PRICES_AS_OF`), said as an estimate besides the board and wires, a part with
+  no price named (`cost_line`), and only in dollars; never a quote and never an order: buying stays his.
 """
 
 from __future__ import annotations
@@ -33,10 +33,12 @@ import re
 from typing import Optional
 
 PRICES_AS_OF = "late 2026"
-# a typical price for one of each built-in part (core/part_specs.BUILTIN), bought singly online; kits cost less a part
-TYPICAL_PRICES = {"hcsr04": 2.5, "dht11": 2.0, "dht22": 5.0, "sg90": 3.0, "relay5v": 2.5, "soil_cap": 2.5,
-                  "hcsr501": 2.5, "bme280": 6.0, "pot10k": 1.0, "led": 0.15, "resistor": 0.05, "button": 0.2,
-                  "buzzer": 1.0}
+# a typical US price, in dollars, for one of each built-in part (core/part_specs.BUILTIN) bought singly from a US
+# seller (a resistor or an LED as its share of a small assortment); kits and import marketplaces cost less, shipping
+# is extra
+TYPICAL_PRICES = {"hcsr04": 4.0, "dht11": 4.0, "dht22": 8.0, "sg90": 4.0, "relay5v": 4.0, "soil_cap": 4.0,
+                  "hcsr501": 4.0, "bme280": 10.0, "pot10k": 1.5, "led": 0.5, "resistor": 0.25, "button": 0.5,
+                  "buzzer": 2.0}
 
 # Each design: its words, parts (id -> spec), and per board family the wires and the sketch.
 DESIGNS: dict = {
@@ -298,8 +300,9 @@ def matching_parts(stock: list, spec) -> list:
 
 def design(context, design_id: str, board_id: str = "esp32dev", report: bool = False) -> dict:
     """A design for his board (see the module's opening): only the parts its wiring for that board uses (the
-    Arduino's tank gauge needs no divider), a part used twice counted once with its number; what he'd need priced at
-    typical prices (`need_priced`, `need_cost`, `prices_as_of`). KeyError for one there
+    Arduino's tank gauge needs no divider), a part used twice counted once with its number; what he'd need (only the
+    shortfall of a part he has some of) priced at typical US prices (`need_priced`, `need_cost`, `need_cost_line`,
+    `prices_as_of`). KeyError for one there
     isn't; ValueError for a board. `report`: on the ESP32, the sketch that also sends its reading to MIA
     (`connected`), with the secrets.h he fills in and how to add the sensor; `can_report` says if it can.
     Its reporting steps say first that MIA must listen on the home network (an ESP32 can't use Tailscale)."""
@@ -319,11 +322,14 @@ def design(context, design_id: str, board_id: str = "esp32dev", report: bool = F
     for part in parts:
         counts[part["spec"]] = counts.get(part["spec"], 0) + 1
     for spec_id, n in counts.items():
-        on_hand = _have(context, specs[spec_id])
+        on_hand = _have(context, specs[spec_id]) or 0
         name = (f"{n} x " if n > 1 else "") + specs[spec_id].name
-        (have if on_hand else need).append(name + (f" ({on_hand} on hand)" if on_hand else ""))
-        if not on_hand:
-            priced.append({"part": specs[spec_id].name, "qty": n, "each": TYPICAL_PRICES.get(spec_id)})
+        if on_hand:
+            have.append(name + f" ({on_hand} on hand)")
+        if on_hand < n:  # only the shortfall: one resistor on hand of two is one more to get
+            short = n - on_hand
+            need.append(f"{short} more {specs[spec_id].name}" if on_hand else name)
+            priced.append({"part": specs[spec_id].name, "qty": short, "each": TYPICAL_PRICES.get(spec_id)})
     checked = free_build.check(board.id, parts, [tuple(w) for w in wires], specs)
     steps = [f"{_words(a, parts, board)} to {_words(b, parts, board)}" for a, b in wires]
     can_report = board.family == "esp32" and design_id in CONNECTED
@@ -331,7 +337,8 @@ def design(context, design_id: str, board_id: str = "esp32dev", report: bool = F
            "parts": parts, "wires": wires, "sketch": code, "libs": list(d.get("libs", ())), "steps": steps,
            "have": have, "need": need, "need_priced": priced,
            "need_cost": round(sum(p["qty"] * p["each"] for p in priced if p["each"] is not None), 2),
-           "prices_as_of": PRICES_AS_OF, "need_cost_said": _cost_said(priced), "check": checked, "can_report": can_report, "reports": False, "secrets": ""}
+           "prices_as_of": PRICES_AS_OF, "need_cost_said": _cost_said(priced), "need_cost_line": cost_line(priced),
+           "check": checked, "can_report": can_report, "reports": False, "secrets": ""}
     if report and can_report:
         out.update(sketch=connected(design_id, code), reports=True, secrets=SECRETS,
                    report_steps=["MIA has to listen on your home network, not only on this PC: turn on Phone "
@@ -347,13 +354,29 @@ def design(context, design_id: str, board_id: str = "esp32dev", report: bool = F
 
 
 def _cost_said(priced: list) -> str:
-    """What the parts he'd need cost at typical prices, in his currency: cents under 10, whole above; "" for none."""
-    from core.region import money
+    """What the priced parts he'd need cost at typical US prices: cents under 10, whole dollars above; "" for none,
+    or when his currency isn't the dollar (the prices are dollars and nothing here converts them)."""
+    from core.region import money, symbol
 
     total = sum(p["qty"] * p["each"] for p in priced if p["each"] is not None)
-    if not total:
+    if not total or symbol() != "$":
         return ""
     return money(total) if total < 10 else money(round(total), ",.0f")
+
+
+def cost_line(priced: list) -> str:
+    """The clause after "You'd need: ...": about what it all costs at typical US prices, besides the board, a
+    breadboard and wires, the parts with no price named, and that buying is his; "" when nothing is priced (or his
+    currency isn't the dollar)."""
+    said = _cost_said(priced)
+    if not said:
+        return ""
+    unpriced = [p["part"] for p in priced if p["each"] is None]
+    line = (f", about {said} in all at typical {PRICES_AS_OF} US prices for single parts, besides the board, a "
+            "breadboard and jumper wires")
+    if unpriced:
+        line += ", plus the " + " and the ".join(unpriced) + ", which I have no price for"
+    return line + " (kits often cost less; buying is yours to do)"
 
 
 def _words(terminal: str, parts: list, board) -> str:
@@ -388,10 +411,7 @@ def _design_tool(context, arguments: dict) -> str:
         said += f" You have: {', '.join(got['have'])}."
     if got["need"]:
         said += f" You'd need: {', '.join(got['need'])}"
-        if got["need_cost_said"]:
-            said += (f", about {got['need_cost_said']} at typical {PRICES_AS_OF} prices for single parts (kits often "
-                     "cost less; buying is yours to do)")
-        said += "."
+        said += got["need_cost_line"] + "."
     said += " Wiring: " + "; ".join(got["steps"]) + ". " + got["use"]
     if got["reports"]:
         said += " It reports to MIA: add it as a sensor on the Sensors page, and type your Wi-Fi, your PC's address and " \

@@ -77,6 +77,20 @@ def test_an_esp32_design_can_report_to_mia_and_its_secrets_are_his_to_type():
 def test_what_he_would_need_is_priced_at_typical_prices_never_bought():
     got = bd.design(SimpleNamespace(), "motion_light")
     assert {p["part"].split(" ")[0] for p in got["need_priced"]} >= {"HC-SR501", "LED"}
-    assert got["need_cost"] == round(2.5 + 0.15 + 0.05, 2) and got["prices_as_of"] == bd.PRICES_AS_OF
+    assert got["need_cost"] == round(4.0 + 0.5 + 0.25, 2) and got["prices_as_of"] == bd.PRICES_AS_OF
     said = bd._design_tool(SimpleNamespace(), {"goal": "build me a motion light"})
-    assert "about $2.70 at typical" in said and "buying is yours to do" in said
+    assert "about $4.75 in all at typical" in said and "besides the board" in said and "buying is yours to do" in said
+
+
+def test_the_parts_review_cases_shortfall_unpriced_and_currency(monkeypatch):
+    stock = [SimpleNamespace(name="resistor", category="Resistor", quantity=1)]
+    context = SimpleNamespace(components=SimpleNamespace(all_components=lambda: stock))
+    got = bd.design(context, "tank_level", "esp32dev")
+    assert "1 more resistor" in got["need"] and any(p["part"] == "resistor" and p["qty"] == 1 for p in got["need_priced"])
+    line = bd.cost_line([{"part": "HC-SR04 ultrasonic sensor", "qty": 1, "each": 4.0},
+                         {"part": "mystery chip", "qty": 1, "each": None}])
+    assert "plus the mystery chip, which I have no price for" in line
+    from core import region
+
+    monkeypatch.setattr(region, "symbol", lambda: "£")
+    assert bd.cost_line([{"part": "LED", "qty": 1, "each": 0.5}]) == ""
