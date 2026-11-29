@@ -6,7 +6,7 @@ The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-2
 and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his
 day, worked out in code from his records like the evening wrap (core/evening_wrap.py): the forecast kept
 (core/weather.card, never fetched for this), today's list (core/today.py: how many things, and the first, a timed one
-with its time). Through the communication gate like any of her messages (paced, mutable from the message itself).
+with its time), and the quest log (`quest_line`: the missions closest to done and each one's next step). Through the communication gate like any of her messages (paced, mutable from the message itself).
 
 Off until he asks (`morning_briefing.hour` unset): "every morning at 7, tell me the weather and my day" sets it
 (`asked`, `set_hour`), "stop the morning briefing" clears it. `briefing(context, now)` is the words; `offer(context,
@@ -118,9 +118,41 @@ def day_today(context, today) -> str:
     return f"{many} thing{'s' if many != 1 else ''} on today's list, first up {first_words}"
 
 
+QUESTS = 2  # missions said in the morning
+
+
+def quest_line(context) -> str:
+    """The morning quest log (docs/MISSION_SYSTEM.md section 4: "today's loop and any adventure in the morning"): the
+    active missions closest to done (never a daily one: today's list has those), each with how far and its next
+    objective; "" with none. His own and shared ones only."""
+    from core.person_settings import person_id
+
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        return ""
+    me = person_id(context)
+    rows = []
+    for m in missions.all_missions():
+        if m.status != "active" or getattr(m, "recurring_kind", None) == "daily" or m.profile_id not in (None, me):
+            continue
+        done, total = missions.group_objective_progress(m.mission_id)
+        if not total or done >= total:
+            continue
+        nxt = next((o.description for i, o in enumerate(m.objectives)
+                    if not missions.is_objective_complete(m.mission_id, i)), "")
+        rows.append((done / total, m.name, done, total, nxt))
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: -r[0])
+    said = "; ".join(f"{name} ({done} of {total}), next: {nxt[:1].lower() + nxt[1:]}" for _, name, done, total, nxt
+                     in rows[:QUESTS])
+    return f"On your missions: {said}."
+
+
 def briefing(context, now: datetime) -> str:
-    """The briefing's words; "" when there's no weather, nothing on the list and nothing of the business. The business
-    follows the day (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
+    """The briefing's words; "" when there's no weather, nothing on the list, no mission on the go and nothing of the
+    business. The day is followed by the quest log (`quest_line`: the missions closest to done, each one's next step),
+    then the business (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
     something joined it, so it isn't said every morning); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
     (core/homestead_health.low_line)."""
@@ -139,12 +171,19 @@ def briefing(context, now: datetime) -> str:
     except Exception:  # noqa: BLE001 - never stops the briefing
         log.exception("Morning briefing: the business couldn't be read")
         business = ""
-    if not (sky or day or business):
+    try:
+        quests = quest_line(context)  # the morning quest log: the missions closest to done, each one's next step
+    except Exception:  # noqa: BLE001 - never stops the briefing
+        log.exception("Morning briefing: the missions couldn't be read")
+        quests = ""
+    if not (sky or day or business or quests):
         return ""
     said = "Good morning."
     if sky:
         said += f" Today: {sky}."
     said += f" {day[:1].upper() + day[1:]}." if day else " Nothing on today's list."
+    if quests:
+        said += f" {quests}"
     if business:
         said += f" {business}"
     try:
