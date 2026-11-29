@@ -5,6 +5,20 @@ Answer under the question; Claude moves closed ones to the bottom.*
 
 ## Open
 
+### Q-0022: Should MIA's local model be distilled from your own record? (claude → zac)
+- Asked: 2026-11-29 · Status: OPEN
+- What it means: from the skill-distill video. MIA's model (Qwen 14B on your PC) could be fine-tuned on examples of
+  her own job done well, so it picks the right tool and phrases replies better, offline. The examples would come from
+  your own record (your conversations with her, the tool she chose, and each time you corrected her), never from
+  Claude (Anthropic's terms don't allow training another model on Claude's outputs). Nothing leaves your PC to build
+  the examples; the training itself needs your graphics card's memory, or a rented one.
+  docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md has the steps.
+- The choice:
+  1. Not now.
+  2. Build the training set from your record, and show you its size and a sample before any training.
+  3. Build it and train on your PC, keeping the new model only if the live checks say it's better.
+- Claude's recommendation: 2.
+
 ### Q-0021: When the bank is linked, may a paycheck's savings move on their own? (claude → zac)
 - Asked: 2026-11-28 · Status: ANSWERED
 - Answer (zac, 2026-11-29): "yes she will be able to monitor my paychecks when a bank is linked." Logged as
