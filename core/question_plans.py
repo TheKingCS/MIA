@@ -483,10 +483,12 @@ def _market_prep(context, sheet, prompt, today):
 
 
 def _progress(context, sheet, prompt, today):
-    """Plan gatherer (goals and progress): their goals, missions, learning and the month's history."""
+    """Plan gatherer (goals and progress): their goals, missions, learning, the homestead map's next steps
+    (core/self_reliance) and the month's history."""
     _look(context, sheet, "show_my_why", "your goals")
     _look(context, sheet, "list_missions", "Missions")
     _look(context, sheet, "get_learning_progress", "Skills")
+    _look(context, sheet, "homestead_next", "the homestead map")
     _look(context, sheet, "get_life_events", "your history", period="month")
 
 

@@ -1,0 +1,536 @@
+{
+  "areas": [
+    {
+      "id": "grow",
+      "name": "Grow food",
+      "icon": "🌱",
+      "about": "Soil, seeds and a garden that feeds you.",
+      "tier": 1,
+      "tier_name": "Seed",
+      "score": 0.279,
+      "courses": [
+        {
+          "id": "gardening",
+          "name": "Gardening and homesteading",
+          "icon": "🌱",
+          "started": true,
+          "stage": 1,
+          "stages": 4,
+          "passed": 1,
+          "checks": 7,
+          "open": "Build or prepare a bed with compost worked in"
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_raised_beds",
+          "name": "the raised beds",
+          "verb": "Build",
+          "icon": "🪴",
+          "state": "built"
+        },
+        {
+          "id": "built_orchard",
+          "name": "the orchard",
+          "verb": "Plant",
+          "icon": "🍎",
+          "state": ""
+        }
+      ],
+      "record": {
+        "what": "harvested and weighed",
+        "value": 0.0,
+        "unit": "lb",
+        "crossed": 0,
+        "next": 10
+      }
+    },
+    {
+      "id": "greenhouse",
+      "name": "Greenhouse",
+      "icon": "🏡",
+      "about": "Growing under cover, all year.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "greenhouse",
+          "name": "Greenhouse growing",
+          "icon": "🏡",
+          "started": false,
+          "stage": 0,
+          "stages": 5,
+          "passed": 0,
+          "checks": 9,
+          "open": ""
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_greenhouse",
+          "name": "the greenhouse",
+          "verb": "Build",
+          "icon": "🌿",
+          "state": "building"
+        },
+        {
+          "id": "built_aquaponics",
+          "name": "the aquaponics system",
+          "verb": "Build",
+          "icon": "🐟",
+          "state": ""
+        }
+      ],
+      "record": null
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "icon": "🐔",
+      "about": "A flock kept well, and its eggs.",
+      "tier": 1,
+      "tier_name": "Seed",
+      "score": 0.227,
+      "courses": [
+        {
+          "id": "chickens",
+          "name": "Backyard chickens",
+          "icon": "🐔",
+          "started": false,
+          "stage": 0,
+          "stages": 4,
+          "passed": 0,
+          "checks": 7,
+          "open": ""
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_chicken_coop",
+          "name": "the chicken coop",
+          "verb": "Build",
+          "icon": "🐔",
+          "state": "built"
+        },
+        {
+          "id": "built_barn",
+          "name": "the barn",
+          "verb": "Build",
+          "icon": "🏚️",
+          "state": ""
+        },
+        {
+          "id": "built_fence",
+          "name": "the fence",
+          "verb": "Build",
+          "icon": "🚧",
+          "state": ""
+        }
+      ],
+      "record": {
+        "what": "collected",
+        "value": 150.0,
+        "unit": "eggs",
+        "crossed": 2,
+        "next": 600
+      }
+    },
+    {
+      "id": "preserve",
+      "name": "Preserve",
+      "icon": "🫙",
+      "about": "The harvest put by for the winter.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "preserving",
+          "name": "Food preservation",
+          "icon": "🫙",
+          "started": false,
+          "stage": 0,
+          "stages": 4,
+          "passed": 0,
+          "checks": 7,
+          "open": ""
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_cold_room",
+          "name": "the cold room or root cellar",
+          "verb": "Build",
+          "icon": "🧊",
+          "state": ""
+        }
+      ],
+      "record": {
+        "what": "put up",
+        "value": 0.0,
+        "unit": "jars",
+        "crossed": 0,
+        "next": 6
+      }
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "icon": "🔨",
+      "about": "Framing, sheds and the buildings a homestead runs on.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "carpentry",
+          "name": "Carpentry apprentice",
+          "icon": "🪚",
+          "started": false,
+          "stage": 0,
+          "stages": 3,
+          "passed": 0,
+          "checks": 9,
+          "open": ""
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_shed",
+          "name": "a shed",
+          "verb": "Build",
+          "icon": "🛖",
+          "state": ""
+        },
+        {
+          "id": "built_workshop",
+          "name": "the workshop",
+          "verb": "Build",
+          "icon": "🛠️",
+          "state": ""
+        },
+        {
+          "id": "built_garage",
+          "name": "the garage",
+          "verb": "Build",
+          "icon": "🚘",
+          "state": ""
+        }
+      ],
+      "record": null
+    },
+    {
+      "id": "woodwork",
+      "name": "Woodworking",
+      "icon": "🪚",
+      "about": "Furniture, tools and the things you make at the bench.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "woodworking",
+          "name": "Woodworking at the bench",
+          "icon": "🪵",
+          "started": false,
+          "stage": 0,
+          "stages": 3,
+          "passed": 0,
+          "checks": 8,
+          "open": ""
+        }
+      ],
+      "structures": [],
+      "record": null
+    },
+    {
+      "id": "power",
+      "name": "Water and power",
+      "icon": "☀️",
+      "about": "Water caught or pumped, and power of your own.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "soldering",
+          "name": "Soldering and the meter",
+          "icon": "🔌",
+          "started": false,
+          "stage": 0,
+          "stages": 2,
+          "passed": 0,
+          "checks": 3,
+          "open": ""
+        }
+      ],
+      "structures": [
+        {
+          "id": "built_water_system",
+          "name": "the rain catchment or water system",
+          "verb": "Build",
+          "icon": "💧",
+          "state": ""
+        },
+        {
+          "id": "built_well_pump",
+          "name": "the well pump",
+          "verb": "Put in",
+          "icon": "🚰",
+          "state": ""
+        },
+        {
+          "id": "built_power_station",
+          "name": "the solar or power station",
+          "verb": "Build",
+          "icon": "☀️",
+          "state": ""
+        }
+      ],
+      "record": null
+    },
+    {
+      "id": "sell",
+      "name": "Make and sell",
+      "icon": "🧵",
+      "about": "What you make, sold.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "business",
+          "name": "Small business basics",
+          "icon": "🏪",
+          "started": false,
+          "stage": 0,
+          "stages": 4,
+          "passed": 0,
+          "checks": 5,
+          "open": ""
+        }
+      ],
+      "structures": [],
+      "record": {
+        "what": "made",
+        "value": 0.0,
+        "unit": "sales",
+        "crossed": 0,
+        "next": 1
+      }
+    },
+    {
+      "id": "wild",
+      "name": "Wild skills",
+      "icon": "🏕️",
+      "about": "Fire, water, shelter and fishing: at home in the woods.",
+      "tier": 0,
+      "tier_name": "Untouched",
+      "score": 0.0,
+      "courses": [
+        {
+          "id": "bushcraft",
+          "name": "Survival and bushcraft",
+          "icon": "🔥",
+          "started": false,
+          "stage": 0,
+          "stages": 3,
+          "passed": 0,
+          "checks": 6,
+          "open": ""
+        },
+        {
+          "id": "fishing",
+          "name": "Fishing basics",
+          "icon": "🎣",
+          "started": false,
+          "stage": 0,
+          "stages": 3,
+          "passed": 0,
+          "checks": 6,
+          "open": ""
+        }
+      ],
+      "structures": [],
+      "record": null
+    }
+  ],
+  "level": {
+    "sum": 2,
+    "most": 45,
+    "share": 0.044
+  },
+  "land": [
+    {
+      "id": "built_raised_beds",
+      "name": "the raised beds",
+      "verb": "Build",
+      "icon": "🪴",
+      "state": "built",
+      "area": "grow"
+    },
+    {
+      "id": "built_orchard",
+      "name": "the orchard",
+      "verb": "Plant",
+      "icon": "🍎",
+      "state": "",
+      "area": "grow"
+    },
+    {
+      "id": "built_greenhouse",
+      "name": "the greenhouse",
+      "verb": "Build",
+      "icon": "🌿",
+      "state": "building",
+      "area": "greenhouse"
+    },
+    {
+      "id": "built_aquaponics",
+      "name": "the aquaponics system",
+      "verb": "Build",
+      "icon": "🐟",
+      "state": "",
+      "area": "greenhouse"
+    },
+    {
+      "id": "built_chicken_coop",
+      "name": "the chicken coop",
+      "verb": "Build",
+      "icon": "🐔",
+      "state": "built",
+      "area": "animals"
+    },
+    {
+      "id": "built_barn",
+      "name": "the barn",
+      "verb": "Build",
+      "icon": "🏚️",
+      "state": "",
+      "area": "animals"
+    },
+    {
+      "id": "built_fence",
+      "name": "the fence",
+      "verb": "Build",
+      "icon": "🚧",
+      "state": "",
+      "area": "animals"
+    },
+    {
+      "id": "built_cold_room",
+      "name": "the cold room or root cellar",
+      "verb": "Build",
+      "icon": "🧊",
+      "state": "",
+      "area": "preserve"
+    },
+    {
+      "id": "built_shed",
+      "name": "a shed",
+      "verb": "Build",
+      "icon": "🛖",
+      "state": "",
+      "area": "build"
+    },
+    {
+      "id": "built_workshop",
+      "name": "the workshop",
+      "verb": "Build",
+      "icon": "🛠️",
+      "state": "",
+      "area": "build"
+    },
+    {
+      "id": "built_garage",
+      "name": "the garage",
+      "verb": "Build",
+      "icon": "🚘",
+      "state": "",
+      "area": "build"
+    },
+    {
+      "id": "built_water_system",
+      "name": "the rain catchment or water system",
+      "verb": "Build",
+      "icon": "💧",
+      "state": "",
+      "area": "power"
+    },
+    {
+      "id": "built_well_pump",
+      "name": "the well pump",
+      "verb": "Put in",
+      "icon": "🚰",
+      "state": "",
+      "area": "power"
+    },
+    {
+      "id": "built_power_station",
+      "name": "the solar or power station",
+      "verb": "Build",
+      "icon": "☀️",
+      "state": "",
+      "area": "power"
+    }
+  ],
+  "next": [
+    {
+      "area": "woodwork",
+      "name": "Woodworking",
+      "icon": "🪚",
+      "title": "Start Woodworking at the bench",
+      "kind": "course",
+      "course": "woodworking",
+      "action": {
+        "kind": "path.start",
+        "params": {
+          "path": "woodworking"
+        }
+      },
+      "why": [
+        "you haven't started on it yet",
+        "in season: the cold months are for shop work",
+        "it opens Make and sell (something to sell first)"
+      ]
+    },
+    {
+      "area": "greenhouse",
+      "name": "Greenhouse",
+      "icon": "🏡",
+      "title": "Start Greenhouse growing",
+      "kind": "course",
+      "course": "greenhouse",
+      "action": {
+        "kind": "path.start",
+        "params": {
+          "path": "greenhouse"
+        }
+      },
+      "why": [
+        "you haven't started on it yet",
+        "in season: under cover is how the cold months grow"
+      ]
+    },
+    {
+      "area": "build",
+      "name": "Build",
+      "icon": "🔨",
+      "title": "Start Carpentry apprentice",
+      "kind": "course",
+      "course": "carpentry",
+      "action": {
+        "kind": "path.start",
+        "params": {
+          "path": "carpentry"
+        }
+      },
+      "why": [
+        "you haven't started on it yet",
+        "it opens Water and power (building comes before the install)"
+      ]
+    }
+  ],
+  "timeline": []
+}

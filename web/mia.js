@@ -629,6 +629,8 @@
     skills: () => read("/api/skills", "skills"),
     // The achievements log (core/achievement_cards.py), and the unlocks not yet shown as a card (web/cards.js).
     achievements: () => read("/api/achievements", "achievements"),
+    // My Homestead, the self-reliance map (core/self_reliance.py).
+    growth: () => read("/api/growth", "growth"),
     // A course's labs (web/course.html, core/lab_page.py): the course, the lab chosen and the board; reading the
     // board checks the lab. (Not the Data Logger's Lab above, MIA.lab.)
     course: (course, lesson, board) => read("/api/labs/" + encodeURIComponent(course || "esp32") +

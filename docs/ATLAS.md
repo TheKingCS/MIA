@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1956 files, 410,503 lines; 1956 files describe themselves; 22,158 of 22,304 classes and functions are documented.
+1959 files, 411,170 lines; 1959 files describe themselves; 22,191 of 22,337 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-756 files, 217,306 lines; 10,648 of 10,726 classes and functions documented
+757 files, 217,733 lines; 10,671 of 10,749 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -34,7 +34,7 @@
 - `core/art_studio.py`: MIA paints (DEC-0140, Zac 2026-11-08: "She should also be able to be prompted to generate art assets and use them in her program, like if you wanted the background to show a fantasy castle/village scene"). A description becomes a picture on the PC's own graphics card, through a local image engine (C
 - `core/asset_parts.py`: Parts per asset (2026-11-07; the asset page's "parts aren't tracked per asset yet", PLANNED since 2026-10-06): the oil filters, blades, belts and fluids a vehicle, tool or appliance uses, from the household's own inventory, workshop materials and parts bins.
 - `core/assistant_accessibility_actions.py`: "Make the text bigger", "turn on high contrast", "read this screen to me" (core/accessibility.py, 2026-10-01), and "switch to the cards look" (core/display_style.py, DEC-0135), "make it cyberpunk" (core/themes.py, DEC-0136). Each changes only the speaker's own look.
-- `core/assistant_achievement_actions.py`: Achievements by voice and from the screen (the game layer, 2026-11-24; DEC-0125, both ways). The tool `my_achievements` says what the Achievements page shows (core/achievement_cards.say): how many he's unlocked, the latest, and the next he's closest to. Closing a card isn't an action: marking it see
+- `core/assistant_achievement_actions.py`: Achievements by voice and from the screen (the game layer, 2026-11-24; DEC-0125, both ways). The tool `my_achievements` says what the Achievements page shows (core/achievement_cards.say): how many he's unlocked, the latest, and the next he's closest to. `my_homestead` and `homestead_next` say what M
 - `core/assistant_actions.py`: The Assistant's tool-use/action-execution registry — docs/ROADMAP.md milestone 5.5. Lets the LLM actually DO things in MIA (open a module, add an alarm, a note, an inventory item), not just answer questions, via Ollama's structured tool-calling API (core/llm_manager.py's `chat_with_tools()`).
 - `core/assistant_answer_style_actions.py`: How MIA answers, by voice (DEC-0138, DEC-0125's both-ways rule; the screen is web/answers.html): "keep your answers short", "use bullet points", "be more direct", "lead with the answer", "how do I like answers?", "forget how I like answers", "stop asking which I prefer". The person's words are mappe
 - `core/assistant_app_registry_actions.py`: MIA about her own apps, by voice (migration phase M2, DEC-0178; answers from `core/app_ecosystem.py`, never the model's guess): "What apps do I have?" (`list_my_apps`). "What can Greenhouse do?", "what depends on Home?" (`describe_app`). "Which app can monitor energy?", "which app has add_watch?" (`
@@ -576,6 +576,7 @@
 - `core/self_docs.py`: MIA about her own design, from her own documents (DEC-0041; the intelligence spec's Phase 2C/3, docs/INTELLIGENCE_AUDIT.md): "how does the freedom estimate work?", "why can't the phone connect banks?", "what did we decide about eggs?", answered with the passage and the file it came from, never from 
 - `core/self_knowledge.py`: What MIA can honestly say about herself — grounded in real data, never guessed. When the person asks "what are you?", "what can you do?", "what are you working on?" or "what do you know about me?", her answer should come from the facts (the system map, her Night School focus, the person's own stored
 - `core/self_merges.py`: MIA's own changes going in on Claude's pass, and the daily summary that tells Zac (DEC-0225; Zac, 2026-11-17, Q-76: yes to "her own fixes merge on Claude's pass when the suite passes, with a daily summary and an Undo each, rather than approving each").
+- `core/self_reliance.py`: The self-reliance map (Zac, 2026-11-29: "organize Woodworking skills, Crafting skills, building skills, homesteading skills, gardening skills, greenhouse skills ... structure them as missions and orient the user on how to efficiently progress and develop ... keep track and be able to display your pr
 - `core/self_repair.py`: MIA puts her own services right when a check fails, and tells Zac after (DEC-0222; Zac, 2026-11-17, Q-77: yes to "restart her own services, reload a model or re-run a failed job on her own when a check fails, no code or settings change"). A background job every five minutes (core/background_jobs.py,
 - `core/self_report.py`: MIA's weekly self-report (build plan step 6, DEC-0094): once a week, to the PC's owner, through the communication gate: what got better, what's slipping, what she's working on, and how Night School went. Assembled in code from her own records (the loops' history, Night School, the benchmarks, the ta
 - `core/self_test.py`: MIA's self-test (FW-04): whether this install of MIA works, checked without his data. `python -m core.self_test` always runs the check in a new, empty folder: it starts itself again with `MIA_HOME` set to a temporary folder (or to `--home`, which must be empty), so the stores it opens are new ones a
@@ -767,7 +768,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,054 lines; 66 of 66 classes and functions documented
+2 files, 5,062 lines; 66 of 66 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1055,7 +1056,7 @@
 
 ## tests/: the test suite: what each part must do
 
-789 files, 110,814 lines; 9,135 of 9,203 classes and functions documented
+790 files, 110,937 lines; 9,145 of 9,213 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1638,6 +1639,7 @@
 - `tests/test_self_audit.py`: MIA's weekly self-audit (core/self_audit.py) and her best-practices series (core/practices.py), DEC-0108: what the code audit finds, what the interconnection audit finds and leaves out by design, the docs audit's task, the weekly run's report and tasks, and the series written from the principles and
 - `tests/test_self_knowledge.py`: What MIA can honestly say about herself (core/self_knowledge.py): grounded in real data, never guessed; and a question that only ends with something she has ("what's due in the greenhouse?") isn't one about her. `about_me` reports her real scale from the system map; `my_focus` reflects her Night Sch
 - `tests/test_self_merges.py`: MIA's own changes going in on Claude's pass, the daily summary and the Undo (core/self_merges.py, DEC-0225).
+- `tests/test_self_reliance.py`: The self-reliance map (core/self_reliance): nine areas, each at a tier from its courses, structures and record (nothing done is Untouched, anything real at least Seed, everything Abundant); structures built, being built or to come from the Workshop's projects; what to work on next worked out in code
 - `tests/test_self_reliance_paths.py`: The self-reliance courses (2026-11-29): Greenhouse growing, Backyard chickens and Food preservation are registered on core/paths.py's method with their stages, skills and checks; their recorded checks read his own records since a date (eggs in the flock book, harvests weighed, jars on the canning sh
 - `tests/test_self_repair.py`: MIA putting her own services right and telling Zac after (core/self_repair.py, DEC-0222).
 - `tests/test_self_report.py`: MIA's weekly self-report and the standing mission (build plan step 6): what got better and what's slipping, from the loops' own history; Sundays, to the PC's owner only, through the gate; the "Keep MIA healthy" mission works the loops' tasks.
@@ -1849,7 +1851,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-124 files, 23,477 lines
+125 files, 23,586 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -1893,6 +1895,7 @@
 - `web/glasses.js`: MIA on Display glasses (DEC-0016; Muse's composition H-0041/H-0043; Zac's layout, 2026-10-16; pins DEC-0024).
 - `web/grow-redirect.js`: grow-redirect.js — the old Grow page now lives in the Greenhouse (its Growing tab); this sends you there, keeping the part of the page asked for. Its own file because MIA's pages run no inline script (and not grow.js, which is the Grow Lab module the Greenhouse and asset pages load) (Content-Securit
 - `web/grow.js`: grow.js — the Grow Lab (claude, 2026-10-17, DEC-0030 phase D). Renders MIA.grow() (core/web_grow.py), as tabs of the Greenhouse (Zac, 2026-10-17: "Isn't Grow Lab essentially what the Greenhouse app is"): equipment.js shows them beside the greenhouse's equipment through window.MIAGrow. Tabs: Growing 
+- `web/growth.js`: growth.js — My Homestead (claude, 2026-11-29): the self-reliance map. Renders MIA.growth() (core/self_reliance.py): the nine areas' tiers as a radar, the land (every structure built, being built or still to come), what to work on next and why, each area's courses and record, and the timeline of what
 - `web/guitar.js`: guitar.js — a learning path (claude, 2026-11-07, DEC-0111, DEC-0112): guitar by default, any path with ?path=<id>. Renders MIA.guitar() (core/guitar.py): the stage, this week against the plan, the streak, the bests, what to work on next, and each open check. A check MIA hears gets a Record button: a
 - `web/health.js`: health.js — Health (DEC-0129, claude, 2026-11-08). Renders MIA.health() (core/health_actions.health_page): what's coming up, the week's sleep (tap a night's hours to log it), medications and supplements (Taken, reminders at their times, refills), visits, and records. Every change is an action, so un
 - `web/home.js`: home.js — MIA's Home (muse, 2026-10-05).

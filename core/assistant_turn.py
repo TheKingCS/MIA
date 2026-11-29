@@ -1389,6 +1389,16 @@ def _load_watts_reply(context, prompt: str):
 # his homestead's own answers, which the model passed over (the live sweep, 2026-11-25): each read-only tool by the
 # words that are its whole question
 _OWN_TOOLS = (
+    # the self-reliance map (core/self_reliance): how far along, and what next on the homestead (a bare "what should
+    # I work on next?" stays the progress plan's and her course's)
+    ("my_homestead", re.compile(r"^\s*(?:hey mia,? )?(?:how self[- ]?(?:sufficient|reliant) am i|(?:show me |what'?s |"
+                                r"what is )?my (?:homestead|self[- ]?(?:sufficiency|reliance)) (?:progress|map|level)|"
+                                r"how (?:developed|far along) is my homestead|how far along am i on (?:the|my) "
+                                r"homestead)\s*[?.!]*\s*$", re.I), False),
+    ("homestead_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should i (?:work on|focus on|do|learn|build) next (?:on|"
+                                  r"for|at) (?:the|my) homestead|what'?s next (?:on|for) (?:the|my) homestead|how (?:do|"
+                                  r"can) i become more self[- ]?(?:sufficient|reliant)|what (?:homestead )?skill should "
+                                  r"i learn next)\s*[?.!]*\s*$", re.I), False),
     # the business's morning page (core/business_morning): what came in, what's waiting; never "my business plan" or a
     # neighbour's business
     # (a bare "what came in yesterday?" may be the mail or the eggs: the business is named; the Fable review)

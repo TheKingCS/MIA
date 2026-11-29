@@ -93,6 +93,8 @@ CHECKIN = Page("checkin", "Sunday Check-In", "calendar", "The week, looked back 
 PARTY = Page("party", "Party", "missions", "Raids and quests.", "party.html")
 ACHIEVEMENTS = Page("achievements", "Achievements", "skills", "Everything you've built, grown and earned.",
                     "achievements.html")
+GROWTH = Page("growth", "My Homestead", "skills", "Nine areas of a self-reliant life: how far, what's built, what's "
+              "next.", "growth.html")
 CHRONICLE = Page("chronicle", "The Chronicle", "character", "Your story, told back.", "chronicle.html")
 WALLET = Page("id_wallet", "ID Wallet", "passwords", "IDs, passports, insurance cards and registrations.", "wallet.html")
 SIGNINS = Page("signins", "Sign-Ins", "passwords", "Who signed in, from where.", "signins.html")
@@ -149,7 +151,7 @@ AREAS: tuple[Area, ...] = (
     Area("ai_tools", "AI Tools", "assistant", "What MIA does with you: look, browse, read and write.",
          ("sight", "browser", "taught_skills", STEPS, SPECIALISTS, LOOKUP, SHELF, "inbox", COMMS, "assistant", MADE), hue="#6fc6ff"),
     Area("missions", "Missions", "missions", "Goals, projects, levels and rewards.",
-         ("missions", PROJECTS, "dungeon", "skills", "character", "reward_shop", PARTY, ACHIEVEMENTS, CHRONICLE, WHY, DIRECTIONS),
+         ("missions", PROJECTS, "dungeon", "skills", "character", "reward_shop", PARTY, ACHIEVEMENTS, GROWTH, CHRONICLE, WHY, DIRECTIONS),
          hue="#c86bff"),
     Area("settings", "Settings", "settings", "Make MIA yours, keep it safe, see how she's doing.",
          ("settings", STUDIO, YOU, ANSWERS, ABOUT, "module_browser"), hue="#dfe9f2"),

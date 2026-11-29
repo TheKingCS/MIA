@@ -1848,3 +1848,30 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .wp-front { fill: rgba(var(--rgb-accent), 0.38); }
 .wp-label { font-size: 3px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--text); }
 .wp-letter { display: inline-block; min-width: 1.4em; color: var(--accent); }
+
+/* My Homestead (web/growth.js, core/self_reliance.py): the radar of nine areas, the land's plots, the timeline. */
+.gr-glance { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.gr-radar { width: 100%; max-width: 300px; height: auto; flex: 0 1 300px; }
+.gr-ring { fill: none; stroke: rgba(var(--rgb-accent), 0.16); stroke-width: 1; }
+.gr-spoke { stroke: rgba(var(--rgb-accent), 0.12); stroke-width: 1; }
+.gr-shape { fill: rgba(var(--rgb-accent), 0.28); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.gr-dot { fill: var(--accent); }
+.gr-label { font-size: 15px; text-anchor: middle; dominant-baseline: middle; }
+.gr-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 12px; flex: 1 1 220px; }
+.gr-pips { display: inline-flex; gap: 3px; vertical-align: middle; }
+.gr-pip { width: 10px; height: 6px; border-radius: 2px; background: rgba(var(--rgb-accent), 0.15); }
+.gr-pip.on { background: var(--accent); }
+.gr-land { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.gr-plot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 12px;
+  border: 1px solid rgba(var(--rgb-accent), 0.14); text-align: center; }
+.gr-plot-icon { font-size: 28px; }
+.gr-plot-name { font-size: 13px; }
+.gr-plot-state { font-size: 11px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.06em; }
+.gr-built { border-color: var(--accent); background: rgba(var(--rgb-accent), 0.12); box-shadow: 0 0 14px rgba(var(--rgb-accent), 0.25); }
+.gr-building { border-style: dashed; border-color: rgba(var(--rgb-accent), 0.6); }
+.gr-todo { opacity: 0.45; filter: grayscale(0.8); }
+.gr-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid rgba(var(--rgb-accent), 0.3); }
+.gr-timeline li { margin: 0 0 10px; position: relative; }
+.gr-timeline li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); }
+.gr-when { display: block; font-size: 12px; opacity: 0.7; }

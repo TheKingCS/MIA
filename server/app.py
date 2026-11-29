@@ -672,6 +672,7 @@ def create_app(context: AppContext) -> FastAPI:
     /api/achievements and /api/achievements/new serve the achievements log and the cards not yet seen
     (core/achievement_cards.py).
     POST /api/achievements/seen marks cards seen by id, outside undo.
+    /api/growth serves My Homestead, the self-reliance map (core/self_reliance.py).
     /api/music/youtube/search and /api/music/youtube/key are YouTube in Music's (core/youtube_music.py).
     /api/music/youtube/next and /next/played hand MIA's pick by voice to the frame's small player.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
@@ -3415,6 +3416,13 @@ def create_app(context: AppContext) -> FastAPI:
         from core.achievement_cards import page
 
         return _screen(profile_id, "skills", page)
+
+    @app.get("/api/growth")
+    def web_growth(profile_id: str = Depends(require_profile_id)) -> dict:
+        """My Homestead (core/self_reliance.screen): the areas' tiers, the land, what next, the story so far."""
+        from core import clock, self_reliance
+
+        return _screen(profile_id, "skills", lambda view: self_reliance.screen(view, clock.today(view)))
 
     @app.get("/api/achievements/new")
     def web_achievements_new(profile_id: str = Depends(require_profile_id)) -> dict:

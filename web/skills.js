@@ -65,6 +65,7 @@
     const r = page.rewards;
     if (!r.available) return null;
     return section("Rewards", el("a", { class: "btn btn-ghost btn-small", href: "achievements.html" }, "Achievements log"),
+      el("a", { class: "btn btn-ghost btn-small", href: "growth.html" }, "My Homestead"),
       el("div", { class: "rows" }, r.chains.map((c) => el("div", { class: "row chain-row rarity " + RARITY[(c.earned || c.next || {}).rarity || 0] },
         el("div", {},
           el("div", { class: "row-title" }, c.icon + " " + c.stat),

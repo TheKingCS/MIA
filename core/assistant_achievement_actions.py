@@ -4,7 +4,9 @@ core.assistant_achievement_actions
 
 Achievements by voice and from the screen (the game layer, 2026-11-24; DEC-0125, both ways). The tool
 `my_achievements` says what the Achievements page shows (core/achievement_cards.say): how many he's unlocked, the
-latest, and the next he's closest to. Closing a card isn't an action: marking it seen is bookkeeping
+latest, and the next he's closest to. `my_homestead` and `homestead_next` say what My Homestead shows (the
+self-reliance map, core/self_reliance.py, 2026-11-29): each area's tier, what's built, and what to work on next and
+why. Closing a card isn't an action: marking it seen is bookkeeping
 (POST /api/achievements/seen, core/achievement_cards.mark_seen), kept out of undo and Recent Changes.
 """
 
@@ -20,9 +22,24 @@ def _mine(context, arguments: dict) -> str:
     return say(context)
 
 
+def _homestead(context, arguments: dict) -> str:
+    """Tool my_homestead: the self-reliance map in words (core/self_reliance.say), by his own clock's day."""
+    from core import clock, self_reliance
+
+    return self_reliance.say(context, clock.today(context))
+
+
+def _homestead_next(context, arguments: dict) -> str:
+    """Tool homestead_next: the best three steps across the homestead's areas, each with why
+    (core/self_reliance.say_next)."""
+    from core import clock, self_reliance
+
+    return self_reliance.say_next(context, clock.today(context))
+
+
 def register_achievement_actions(registry) -> None:
     """Registers my_achievements (reached by "my achievements", "which achievement am I closest to" and the like; a
-    bare "achievement" isn't enough)."""
+    bare "achievement" isn't enough), and the self-reliance map's my_homestead and homestead_next."""
     registry.register(AssistantAction(
         name="my_achievements", domain="skills",
         description="His achievements log: how many he's unlocked (harvest, eggs, jars, structures built, missions, "
@@ -32,4 +49,24 @@ def register_achievement_actions(registry) -> None:
                                         "what have i unlocked", "what achievements", "closest achievement",
                                         "next achievement", "my milestones", "achievement am i", "achievements am i",
                                         "which achievement", "close to unlocking", "closest to unlocking"),
+    ))
+    registry.register(AssistantAction(
+        name="my_homestead", domain="skills",
+        description="His self-reliance map: each of nine areas (grow food, greenhouse, animals, preserve, build, "
+                    "woodworking, water and power, make and sell, wild skills) at its tier from his courses, the "
+                    "structures he's built and his records (harvest, eggs, jars, sales), and the next step.",
+        parameters={"type": "object", "properties": {}},
+        handler=_homestead, trigger_phrases=("self-sufficient", "self sufficient", "self-reliant", "self reliant",
+                                             "homestead progress", "my homestead map", "homestead level",
+                                             "how developed is my homestead", "self-sufficiency", "self sufficiency"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_next", domain="skills",
+        description="What to work on next across his homestead's areas, the best three, each with why: the least "
+                    "developed, in season, and what it opens (a coop before chickens, a garden before preserving).",
+        parameters={"type": "object", "properties": {}},
+        handler=_homestead_next, trigger_phrases=("next for the homestead",
+                                                  "next for my homestead", "focus on the homestead",
+                                                  "more self-sufficient", "more self sufficient", "more self-reliant",
+                                                  "homestead skill next", "skill should i learn next"),
     ))

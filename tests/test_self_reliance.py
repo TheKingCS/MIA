@@ -1,0 +1,123 @@
+"""
+tests.test_self_reliance
+==========================
+
+The self-reliance map (core/self_reliance): nine areas, each at a tier from its courses, structures and record
+(nothing done is Untouched, anything real at least Seed, everything Abundant); structures built, being built or to
+come from the Workshop's projects; what to work on next worked out in code (an untouched area whose need is untouched
+waits and raises what it needs, one begun never waits, the least developed first, raised in season and flipped south
+of the equator); the words for it; the page's shape against its example; and his words reaching it, never a bare
+"what should I work on next?".
+"""
+
+import json
+from datetime import date
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from core import paths, self_reliance as sr
+
+WINTER, SPRING = date(2026, 12, 2), date(2027, 4, 10)
+
+
+def _projects(*rows):
+    """A Workshop with these (name, status) projects."""
+    return SimpleNamespace(all_projects=lambda: [SimpleNamespace(name=n, status=s) for n, s in rows])
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    """A homestead with nothing in it yet: the paths book, no projects, no records, no town."""
+    from core import weather
+
+    monkeypatch.setattr(weather, "place", lambda context: None)
+    context = SimpleNamespace()
+    context.paths = paths.PathBook(context, data_dir=tmp_path)
+    context.projects = _projects()
+    return context
+
+
+def test_nothing_done_is_untouched_and_the_first_steps_are_offered(home):
+    states = sr.areas(home)
+    assert [a["id"] for a in states] == [a.id for a in sr.AREAS] and all(a["tier"] == 0 for a in states)
+    steps = sr.next_steps(home, WINTER)
+    assert [s["area"] for s in steps] == ["woodwork", "grow", "build"]  # in season, then what opens the most
+    every = [s["area"] for s in sr.next_steps(home, WINTER, 9)]
+    assert every == ["woodwork", "grow", "build", "wild"]  # the rest wait on what they need
+    assert steps[0]["action"] == {"kind": "path.start", "params": {"path": "woodworking"}}
+    assert sr.say(home, WINTER).startswith("Nothing on your homestead map yet")
+
+
+def test_an_area_waiting_on_another_raises_it_and_one_begun_never_waits(home):
+    build = next(s for s in sr.next_steps(home, SPRING, 9) if s["area"] == "build")
+    assert any("it opens Animals (a safe coop has to be built first)" in w for w in build["why"])
+    home.projects = _projects(("Build the chicken coop", "Complete"))
+    animals = sr.area_state(home, sr.BY_ID["animals"])
+    assert animals["tier"] == 1 and animals["structures"][0]["state"] == "built"
+    assert "animals" in [s["area"] for s in sr.next_steps(home, SPRING, 9)]  # a coop built: chickens never wait
+
+
+def test_the_tier_comes_from_courses_structures_and_the_record(home, monkeypatch):
+    from core import life_milestones
+
+    garden = paths.program_of(home, "gardening")
+    home.paths.start(garden, "feed us")
+    started = sr.area_state(home, sr.BY_ID["grow"])
+    assert started["tier"] == 1 and started["courses"][0]["started"] and started["courses"][0]["open"]
+    for stage in garden.stages:
+        for check in stage.checks:
+            home.paths.attempt(garden, check.id, True, how="said")
+    home.projects = _projects(("Raised beds", "Complete"), ("Plant the orchard", "Complete"))
+    monkeypatch.setattr(life_milestones, "produce_pounds", lambda context, since="": 1200.0)
+    full = sr.area_state(home, sr.BY_ID["grow"])
+    assert full["tier"] == 5 and full["tier_name"] == "Abundant" and full["record"]["next"] is None
+    assert full["structures"] == [
+        {"id": "built_raised_beds", "name": "the raised beds", "verb": "Build", "icon": "🪴", "state": "built"},
+        {"id": "built_orchard", "name": "the orchard", "verb": "Plant", "icon": "🍎", "state": "built"}]
+
+
+def test_structures_are_built_being_built_or_to_come(home):
+    home.projects = _projects(("Greenhouse", "Active"), ("Build a shed", "Complete"), ("Paint the barn", "Active"))
+    states = sr.structure_states(home)
+    assert states["built_greenhouse"] == "building" and states["built_shed"] == "built" and states["built_barn"] == ""
+    step = sr._step(sr.BY_ID["greenhouse"], {**sr.area_state(home, sr.BY_ID["greenhouse"]),
+                                             "courses": []})
+    assert step["title"] == "Finish the greenhouse"
+
+
+def test_the_seasons_follow_the_month_and_turn_round_south_of_the_equator():
+    greenhouse = sr.BY_ID["greenhouse"]
+    assert sr.in_season(greenhouse, 12) and not sr.in_season(greenhouse, 6)
+    assert sr.in_season(greenhouse, 6, southern=True) and not sr.in_season(greenhouse, 12, southern=True)
+    assert not sr.in_season(sr.BY_ID["power"], 5)  # an area with no season is never raised for one
+
+
+def test_the_words_say_each_area_and_whats_next(home):
+    home.projects = _projects(("Build the chicken coop", "Complete"))
+    said = sr.say(home, WINTER)
+    assert said.startswith("Your homestead: 1 of 45 across nine areas. Animals Seed. Built: the chicken coop. Next: ")
+    assert sr.say_next(home, WINTER).startswith("Here's what I'd work on next: 1. ")
+
+
+def test_the_page_has_the_shape_of_its_example(home):
+    page = sr.screen(home, WINTER)
+    example = json.loads(Path("docs/schema/growth.example.json").read_text(encoding="utf-8"))
+    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline"}
+    assert set(page["areas"][0]) == set(example["areas"][0])
+    assert len(page["land"]) == 14 and page["level"] == {"sum": 0, "most": 45, "share": 0.0}
+
+
+def test_his_words_reach_it_and_a_bare_whats_next_does_not():
+    from core import assistant_turn
+
+    tools = {name: p for name, p, _ in assistant_turn._OWN_TOOLS}
+    for words in ("how self-sufficient am I?", "how self sufficient am i", "show me my homestead progress",
+                  "how far along am I on the homestead"):
+        assert tools["my_homestead"].search(words), words
+    for words in ("what should I work on next on the homestead?", "what's next for my homestead",
+                  "how can I become more self-sufficient?", "what skill should I learn next"):
+        assert tools["homestead_next"].search(words), words
+    for words in ("what should I work on next?", "how's the homestead?", "what's next", "how self-sufficient is a cow"):
+        assert not any(p.search(words) for p in (tools["my_homestead"], tools["homestead_next"])), words

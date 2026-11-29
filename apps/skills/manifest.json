@@ -19,7 +19,8 @@
     "interface": {
       "web": [
         "skills.html",
-        "achievements.html"
+        "achievements.html",
+        "growth.html"
       ],
       "qt": [
         "modules/skills"
@@ -35,12 +36,16 @@
   "capabilities": {
     "tools": [
       "get_skills",
-      "my_achievements"
+      "my_achievements",
+      "my_homestead",
+      "homestead_next"
     ],
     "actions": [],
     "tiers": {
       "get_skills": "observe",
-      "my_achievements": "observe"
+      "my_achievements": "observe",
+      "my_homestead": "observe",
+      "homestead_next": "observe"
     },
     "outside": []
   },
