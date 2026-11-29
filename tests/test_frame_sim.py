@@ -113,7 +113,7 @@ def test_other_requests_mid_run_go_on_and_the_run_waits():
     assert said[1] is None and said[2].startswith("Right")
     assert _turns(SimpleNamespace(), ["I'm under the weather"], first="framing sim")[1] is None
     restarted = _turns(SimpleNamespace(), ["simulate building an 8 by 10 shed"])[1]
-    assert restarted.startswith("Let's frame a 8 x 10 shed")
+    assert restarted.startswith("Let's frame an 8 x 10 shed")
     nobody = SimpleNamespace(messages=[])
     for words in ("I want to practice building a shed someday", "I practice guitar in the building",
                   "sim city building game", "dry run the building backup", "did I finish the framing sim?"):

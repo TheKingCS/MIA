@@ -99,22 +99,45 @@ def steps_for(shed: "Shed") -> tuple:
 
 
 def say_inches(value: float) -> str:
-    """Pure logic. Inches said as a framer reads a tape: 92 5/8 in, or 15 ft 7 7/16 in from 10 ft (to 1/16); a whole
-    number of feet as "20 ft"."""
+    """Pure logic. Inches said as a framer reads a tape: 92 5/8 in, 1/2 in, or 15 ft 7 7/16 in from 10 ft (to 1/16); a
+    whole number of feet as "20 ft"."""
     sixteenths = round(value * 16)
     feet, rest = divmod(sixteenths, 12 * 16) if value >= 120 else (0, sixteenths)
     whole, frac = divmod(rest, 16)
-    part = f"{whole}" + (f" {Fraction(frac, 16)}" if frac else "") + " in"
+    part = (f"{whole}" if whole or not frac else "") + (f" {Fraction(frac, 16)}" if frac else "") + " in"
+    part = part.strip()
     if feet and not rest:
         return f"{feet} ft"
     return f"{feet} ft {part}" if feet else part
 
 
+_WORDS_AS_DIGITS = (("one hundred four", "104"), ("one hundred and four", "104"), ("forty eight", "48"),
+                 ("forty-eight", "48"), ("thirty six", "36"), ("thirty-six", "36"), ("thirty four", "34"),
+                 ("thirty one", "31"), ("twenty four", "24"), ("twenty-four", "24"), ("sixteen", "16"),
+                 ("fifteen", "15"), ("twelve", "12"), ("ten", "10"), ("nine", "9"), ("eight", "8"), ("six", "6"),
+                 ("four", "4"), ("three", "3"), ("two", "2"))
+
+
 def _tidy(text: str) -> str:
-    """His words with lengths made readable: "and 5/8" and "and a half" joined to their number, "15-7 1/2" as feet
-    and inches, "1-1/8" as one and an eighth, and an answer worked out ("71 1/4 times 1.054 is 75.1") cut to what
-    it came to."""
+    """His words with lengths made readable: numbers and fractions said in words ("fifteen and a quarter", "104 and
+    five eighths") as figures, "and 5/8" and "and a half" joined to their number, "16 minus 3/4" worked out, "15-7
+    1/2" as feet and inches, "1-1/8" as one and an eighth, and an answer worked out ("71 1/4 times 1.054 is 75.1")
+    cut to what it came to."""
     words = (text or "").lower().replace("”", '"').replace("’", "'").replace("″", '"').replace("′", "'")
+    for said, fraction in (("seven eighths", "7/8"), ("five eighths", "5/8"), ("three eighths", "3/8"),
+                           ("an eighth", "1/8"), ("one eighth", "1/8"), ("three quarters", "3/4"),
+                           ("a quarter", "1/4"), ("one quarter", "1/4"), ("a half", "1/2"), ("one half", "1/2")):
+        words = re.sub(rf"\band {said}\b", " " + fraction, words)
+        words = re.sub(rf"\b{said}\b", fraction, words)
+    for said, digit in _WORDS_AS_DIGITS:
+        words = re.sub(rf"\b{said}\b", digit, words)
+    minus = re.search(r"(\d+(?:\.\d+)?)(?:\s+(\d+)/(\d+))?\s*(?:minus|less)\s*(\d+)/(\d+)", words)
+    if minus:  # "16 minus 3/4": what it comes to
+        whole = float(minus.group(1)) + (int(minus.group(2)) / int(minus.group(3)) if minus.group(2) else 0)
+        left = whole - int(minus.group(4)) / int(minus.group(5))
+        sixteenths = round(left * 16)
+        words = words[:minus.start()] + (f"{sixteenths // 16} {Fraction(sixteenths % 16, 16)}" if sixteenths % 16
+                                         else str(sixteenths // 16)) + words[minus.end():]
     words = re.sub(r"\band a half\b", " 1/2", words)
     words = re.sub(r"\band a quarter\b", " 1/4", words)
     words = re.sub(r"\band three quarters\b", " 3/4", words)
@@ -127,10 +150,11 @@ def _tidy(text: str) -> str:
 
 def read_length(text: str, expect_in: float) -> Optional[float]:
     """Pure logic. A length he said, in inches: "15 ft 7 1/2 in", "15' 7 1/2\\"", "15 feet, 7 and a half", "15-7 1/2",
-    "92 5/8", "92 and 5/8", "187.5 inches", "15.6 feet", and a worked answer's result. A bare number is inches, unless
+    "92 5/8", "92 and 5/8", "1/2 in" (a half, never 1), "187.5 inches", "15.6 feet", numbers in words, and a worked
+    answer's result. A bare number is inches, unless
     it's under a third of what's expected (then feet: "15.6" for a 187 in diagonal). None when there's no number."""
     words = _tidy(text)
-    number = r"(\d+(?:\.\d+)?)(?:\s+(\d+)/(\d+))?|(\d+)/(\d+)"
+    number = r"(\d+(?:\.\d+)?)(?![\d/.])(?:\s+(\d+)/(\d+))?|(\d+)/(\d+)"  # "1/2" is a half, never 1
 
     def value(found, start: int) -> float:
         """The number a match holds from group `start`: a whole with a fraction, a decimal, or a bare fraction."""
@@ -571,14 +595,45 @@ _OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|sche
                     r"(?:morning|night|evening|afternoon)|hi|hello|hey)\b")
 
 
+def wall_size(words: str) -> tuple[float, float]:
+    """Pure logic. A house wall's height and length from his words: "9 ft tall", "a wall 20 ft long", "a 24 ft
+    garage wall" (over 10 ft before "wall" is its length; 8 to 10 its height, as in "9 foot walls"), "9 by 20"; a
+    board size ("a 2x6 wall") is never its size. 9 ft tall and 16 ft long when unsaid."""
+    text = re.sub(r"\b2\s*x\s*(?:4|6|8|10|12)\b", " ", (words or "").lower())
+    height, length = 9.0, 16.0
+    size = _SIZE.search(text)
+    if size:
+        a, b = float(size.group(1)), float(size.group(2))
+        return min(a, b), max(a, b)
+    tall = re.search(r"\b(\d{1,2})\s*(?:ft|feet|foot|')\s*(?:tall|high)\b", text)
+    long = re.search(r"\b(\d{1,2})\s*(?:ft|feet|foot|')\s*long\b", text)
+    before = re.search(r"\b(\d{1,2})\s*(?:ft|feet|foot|'|-foot|-ft)?\s*(?:[a-z]+ ){0,2}walls?\b", text)
+    if tall:
+        height = float(tall.group(1))
+    if long:
+        length = float(long.group(1))
+    if before and not (tall and before.start() == tall.start()) and not (long and before.start() == long.start()):
+        n = float(before.group(1))
+        if n <= 10 and not tall:
+            height = n
+        elif n > 10 and not long:
+            length = n
+    return height, length
+
+
 def start(words: str) -> str:
     """A new run from his words' kind (a deck when he says one and no shed, a house wall when he says "wall" and no
-    shed, else a shed; a wall's height from "9 ft tall", its length from "a 16 ft wall") and size (10 x 12 when none is
+    shed, never a retaining, stone or block wall and never "a house with 9 ft walls", else a shed; a wall's height from "9 ft tall", its length from "a 16 ft wall") and size (10 x 12 when none is
     said; a shed's short side is the span, a deck's first number how far out it goes unless only the second fits),
     or why not: a house, or a size out of the kind's range."""
     kind = "deck" if re.search(r"\bdecks?\b", words or "") and not re.search(r"\bsheds?\b", words or "") else "shed"
     if kind == "shed" and re.search(r"\bwalls?\b", words or "") and not re.search(r"\bsheds?\b", words or ""):
         kind = "wall"  # "simulate framing a 16 ft house wall"
+    if kind == "wall" and re.search(r"\b(?:retaining|stone|block|brick|garden|concrete|privacy) walls?\b", words or ""):
+        return ("The framing sim frames a wood-framed house wall; a retaining, stone or block wall is a different build "
+                "(it holds back soil or stands on its own footing). Try \"simulate framing a 16 ft house wall\".")
+    if kind == "wall" and re.search(r"\b(?:house|home|cabin)\b(?! wall)", words or ""):
+        kind = "shed"  # "a house with 9 ft walls" is a house: said as one below
     if kind == "shed" and re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
         return ("The framing sim builds sheds and decks for now; a house's frame is bigger work it doesn't do yet. Say "
                 "\"simulate building a 12 by 16 shed\" or \"... deck\" to build one, or ask what a house needs (\"what "
@@ -586,13 +641,7 @@ def start(words: str) -> str:
     found = _SIZE.search(words or "")
     width, length = (float(found.group(1)), float(found.group(2))) if found else (10.0, 12.0)
     if kind == "wall":
-        tall = re.search(r"\b(8|9|10)\s*(?:ft|feet|foot|')\s*(?:tall|high)", words or "")
-        long = re.search(r"\b(\d{1,2})\s*(?:ft|feet|foot|')?\s*(?:long\s+)?(?:house\s+)?wall", words or "")
-        width = float(tall.group(1)) if tall else (min(width, length) if found else 9.0)
-        length = float(long.group(1)) if long and not found else (max(width, length) if found else 16.0)
-        if found:
-            width, length = min(float(found.group(1)), float(found.group(2))), max(float(found.group(1)),
-                                                                                    float(found.group(2)))
+        width, length = wall_size(words or "")
     elif kind == "shed" or width > LIMITS["deck"][0] >= length:
         width, length = min(width, length), max(width, length)  # a deck's first number is how far out it goes
     most_wide, most_long = LIMITS[kind]
@@ -607,7 +656,8 @@ def start(words: str) -> str:
     verb = "build" if kind == "deck" else "frame"
     where = (f" ({width:g} ft out from the house, {length:g} ft along it)" if kind == "deck" else
              f" ({width:g} ft tall, {length:g} ft long, 2x6, with a window)" if kind == "wall" else "")
-    return (f"Let's {verb} a {shed.title}{where}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
+    article = "an" if re.match(r"(?:8|11|18)\b", shed.title) else "a"
+    return (f"Let's {verb} {article} {shed.title}{where}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
             "number or a choice the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop "
             "the sim\". These are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
 
@@ -778,8 +828,10 @@ def shed_for(width, length, kind: str = "shed") -> Shed:
         width, length = min(width, length), max(width, length)  # a deck's width is how far out it goes, as labelled
     width, length = round(width * 2) / 2, round(length * 2) / 2  # to the half foot
     if kind == "wall":
-        width = float(int(width)) if int(width) in (8, 9, 10) else width
+        width = float(round(width))  # a wall stands 8, 9 or 10 ft: the precut stud's own heights
     most_wide, most_long = LIMITS[kind]
+    if kind == "wall" and not (8 <= width <= 10 and 6 <= length <= most_long):
+        raise ValueError("The framing sim frames a house wall 8, 9 or 10 ft tall and up to 24 ft long.")
     if not (LEAST[kind] <= width <= most_wide and 6 <= length <= most_long):
         raise ValueError(f"The framing sim builds a {kind} from 6 to {most_wide} ft wide and up to {most_long} ft long.")
     return Shed(width, length, kind)

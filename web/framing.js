@@ -41,14 +41,16 @@
   }
 
   function sizes() {
-    const input = (label, value, set) => el("label", {}, label,
-      el("input", { type: "number", min: "6", max: "40", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
+    const range = { shed: [6, 16, 6, 24], deck: [6, 16, 6, 40], wall: [8, 10, 6, 24] }[pendingKind] || [6, 16, 6, 24];
+    const input = (label, value, set, first) => el("label", {}, label,
+      el("input", { type: "number", min: String(range[first ? 0 : 2]), max: String(range[first ? 1 : 3]),
+        step: pendingKind === "wall" && first ? "1" : "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
     const changed = pendingWidth !== width || pendingLength !== length || pendingKind !== kind;
-    const pick = el("select", { "aria-label": "What to build", onchange: (e) => { pendingKind = e.target.value; } },
+    const pick = el("select", { "aria-label": "What to build", onchange: (e) => { pendingKind = e.target.value; paint(); } },
       ...[["shed", "A shed"], ["deck", "A deck"], ["wall", "A house wall"]].map(([v, t]) => el("option", { value: v, selected: v === pendingKind }, t)));
     return el("section", { class: "glass fs-size" },
       el("label", {}, "Build", pick),
-      input(pendingKind === "deck" ? "Out from the house, ft" : pendingKind === "wall" ? "Tall, ft" : "Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
+      input(pendingKind === "deck" ? "Out from the house, ft" : pendingKind === "wall" ? "Tall, ft" : "Width, ft", pendingWidth, (n) => { pendingWidth = n; }, true),
       input(pendingKind === "deck" ? "Along the house, ft" : pendingKind === "wall" ? "Long, ft" : "Length, ft", pendingLength, (n) => { pendingLength = n; }),
       btn("Start Over", () => { width = pendingWidth; length = pendingLength; kind = pendingKind; answers = []; refresh(); }, "btn-primary"),
       el("p", { class: "dim" }, changed ? "The change starts on Start Over."
