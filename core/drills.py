@@ -681,7 +681,7 @@ ALSO = {"power_out": ("power outage", "outage", "blackout", "power out", "genera
 def named(words: str) -> Optional[Drill]:
     """Pure logic. The drill his words name by its own words (`ALSO`: "the power outage drill"; the longest words win,
     so "pressure canning" is the pressure canner's, never the green beans') or its title or a word of it ("the water
-    drill"), or None. "Fire drill" alone is the house's kind, not this."""
+    drill"; never an ordinary one, `_GENERIC`: "first", "morning", "batch"), or None. "Fire drill" alone is the house's kind, not this."""
     said = re.sub(r"\bfire drill\b", " ", str(words or "").lower())
     hits = [(len(w), -n, drill) for n, drill in enumerate(DRILLS) for w in ALSO.get(drill.id, ())
             if re.search(rf"\b{re.escape(w)}\b", said)]
