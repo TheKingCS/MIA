@@ -444,7 +444,7 @@ def size_fields(plan: dict, sizes: Optional[dict] = None) -> list[dict]:
 
 def read_sizes(plan: dict, given: dict) -> dict:
     """The sizes given for a plan's calculator, as numbers (only its own arguments; a blank one keeps the plan's).
-    ValueError for one that isn't a positive number."""
+    ValueError for one that isn't a positive, finite number ("nan" and "inf" refused: the Fable review)."""
     out = {}
     for name in plan.get("args", {}):
         raw = given.get(name)
@@ -454,6 +454,8 @@ def read_sizes(plan: dict, given: dict) -> dict:
             value = float(raw)
         except (TypeError, ValueError):
             raise ValueError(f"{SIZE_LABELS.get(name, (name,))[0]} has to be a number.") from None
+        if value != value or value in (float("inf"), float("-inf")):  # "nan" and "inf" are floats too
+            raise ValueError(f"{SIZE_LABELS.get(name, (name,))[0]} has to be a number.")
         if value <= 0:
             raise ValueError(f"{SIZE_LABELS.get(name, (name,))[0]} has to be more than zero.")
         out[name] = int(value) if value.is_integer() else value

@@ -6,6 +6,9 @@ Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Za
 every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the
 letters run in order and the steps name them, sizes outside a plan's range are kept in it and said, the drawing has
 three faces a box and one label a part, and the plans sit on the Library's shelf with their parts, steps and drawing.
+The Fable review's: no two parts in the same space and every part touching the rest, the grain up a leg, the
+planter's whole courses and floor on cleats with no interior screws, the shelf heights said, a size that isn't a number
+refused, and the drawing seen from the front right with paired parts pulled apart.
 """
 
 import itertools
@@ -113,5 +116,76 @@ def test_the_library_works_the_list_and_the_page_for_a_wood_plan():
     plan = next(p for p in plan_library.BUILT_IN if p["id"] == "wood-nightstand")
     extra = plan_library._wood(plan, {"width_in": 20})
     assert extra["room"] == "Bedroom" and extra["drawing"]["polygons"]
-    assert extra["parts"][0]["letter"] == "A" and extra["parts"][0]["size"].startswith("3/4 in x 16 in x ")
+    assert extra["parts"][0]["letter"] == "A" and extra["parts"][0]["size"] == "3/4 in x 15 3/4 in x 23 1/4 in"
     assert plan_library._wood({"calc": "shed"}, {}) == {}
+
+
+def _overlap(a, b):
+    """How far two boxes share space along each axis (all three above zero: they're in the same space)."""
+    return [min(a[k] + a[k + 3], b[k] + b[k + 3]) - max(a[k], b[k]) for k in range(3)]
+
+
+@pytest.mark.parametrize("plan", w.PLANS, ids=[p.id for p in w.PLANS])
+def test_no_two_parts_are_in_the_same_space_and_every_part_touches_the_rest(plan):
+    for W, D, H in _sizes(plan):
+        boxes = w.worked(plan.id, W, D, H)["boxes"]
+        for i, j in itertools.combinations(range(len(boxes)), 2):
+            shared = _overlap(boxes[i]["box"], boxes[j]["box"])
+            assert not all(s > 0.01 for s in shared), (plan.id, (W, D, H), boxes[i], boxes[j])
+        joined, reach = {0}, [0]
+        while reach:
+            i = reach.pop()
+            for j in range(len(boxes)):
+                if j not in joined and all(s > -0.01 for s in _overlap(boxes[i]["box"], boxes[j]["box"])):
+                    joined.add(j)
+                    reach.append(j)
+        assert len(joined) == len(boxes), (plan.id, (W, D, H), [b for k, b in enumerate(boxes) if k not in joined])
+
+
+def test_a_leg_panels_grain_runs_up_however_wide_it_is():
+    stool = w.worked("step-stool")["parts"][0]
+    assert (stool["name"], stool["width"], stool["length"]) == ("leg panel", 11, 8.25)
+    bench = w.worked("entry-bench", 24, 20, 16)["parts"][0]
+    assert (bench["width"], bench["length"], bench["glued"]) == (18, 15.25, True)
+    assert w.size_of((0, 0, 0, 0.75, 11, 8.25), "1x12", "z") == (0.75, 11, 8.25)
+
+
+def test_the_planter_is_whole_courses_on_a_floor_over_cleats_with_outdoor_screws():
+    got = w.worked("planter-box")
+    assert got["size"] == (24, 12, 11) and got["notes"] == []
+    tall = w.worked("planter-box", 24, 12, 14)
+    assert tall["size"] == (24, 12, 16.5) and tall["notes"][0].startswith("Sized to 24 x 12 x 16.5 in: whole")
+    assert sum(1 for b in tall["boxes"] if b["letter"] == "A") == 6  # three courses a side, never a sliver
+    names = [p["name"] for p in got["parts"]]
+    assert names == ["long side", "end", "corner post", "floor cleat", "floor slat"]
+    slats = [b["box"] for b in got["boxes"] if b["letter"] == "E"]
+    assert abs(sum(s[3] for s in slats) + 0.25 * (len(slats) - 1) - (24 - 1.5)) < 0.01  # the floor filled
+    bought = [name for name, _, _ in got["buy"]]
+    assert "exterior screws (1 5/8 in)" in bought and not any(n.startswith("wood screws") for n in bought)
+    assert not any("finish" in n for n in bought) and "never pressure-treated" in got["steps"][0]
+
+
+def test_the_steps_say_the_heights_the_shelves_sit_at():
+    assert "at the bottom, 14 5/8 in and 29 1/4 in up" in w.worked("over-toilet-shelf")["steps"][1]
+    assert "(B) at 3 in up and the shelf (C) at 12 in up" in w.worked("nightstand")["steps"][1]
+    assert w._at([0.0]) == "at the bottom"
+
+
+def test_a_size_that_isnt_a_finite_number_is_the_plans_own_or_refused():
+    assert w.worked("nightstand", float("nan"), 16, float("inf"))["size"] == (18, 16, 24)
+    plan = next(p for p in plan_library.BUILT_IN if p["id"] == "wood-nightstand")
+    for bad in ("nan", "inf", "-inf"):
+        with pytest.raises(ValueError):
+            plan_library.read_sizes(plan, {"width_in": bad})
+
+
+def test_the_drawing_is_seen_from_the_front_right_and_pairs_pull_apart():
+    assert w._project(1, 0, 0)[0] > 0 and w._project(0, 1, 0)[0] < 0  # right is right, the front comes toward you
+    assert w._project(0, 1, 0)[1] > w._project(0, 0, 0)[1]  # the front is lower on the page: nearer
+    got = w.worked("nightstand")
+    dw = w.exploded(got)
+    sides = [p for p in dw["polygons"] if p["letter"] == "A" and p["face"] == "top"]
+    left, right = sorted(sides, key=lambda p: min(q[0] for q in p["points"]))
+    assert max(q[0] for q in left["points"]) < min(q[0] for q in right["points"])
+    moved = {b["box"][0] for b in got["boxes"] if b["letter"] == "A"}
+    assert moved == {0, 18 - 0.75}  # the boxes themselves stay where they go; only the drawing pulls them apart
