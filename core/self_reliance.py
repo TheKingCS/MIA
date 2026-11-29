@@ -386,7 +386,7 @@ def screen(context, today: Optional[date] = None) -> dict:
 
 def say(context, today: Optional[date] = None) -> str:
     """For "how self-sufficient am I?": each area's tier and guild rank (the started ones first), the class and titles
-    earned, what's built, and the next step;
+    earned (said "Your class: Engineer", never "a Engineer"), what's built, and the next step;
     with nothing yet, a first step and how to ask for more ("what's next for my homestead?")."""
     states = areas(context)
     total = sum(a["tier"] for a in states)
@@ -402,7 +402,7 @@ def say(context, today: Optional[date] = None) -> str:
     kind = life_class(states)
     if kind:
         earned = [t["name"] for t in titles(states) if t["earned"]]
-        said += f" You're living as a {kind}" + (f", titled {', '.join(earned)}" if earned else "") + "."
+        said += f" Your class: {kind}" + (f"; titles: {', '.join(earned)}" if earned else "") + "."
     if built:
         said += " Built: " + ", ".join(built) + "."
     steps = next_steps(context, today, 1, states)
@@ -430,8 +430,8 @@ def say_next(context, today: Optional[date] = None) -> str:
 def mission_plan(context, area_id: str) -> dict:
     """A mission toward an area's next tier: {name, icon, summary, objectives: [(description, metric, target, stat)]}:
     the record's next mark counted from the records (core/mission_trophies.STATS: only what's logged after counts),
-    the open checks of the course on the go (course_check: each ticks itself when it passes), else starting the first
-    course, and the next structure to build (structure_built: done when its Workshop project is Complete). KeyError
+    the open checks of the course on the go (course_check: each ticks itself when it passes), else the first course's
+    first-stage checks (its Apprentice trial), and the next structure to build (structure_built: done when its Workshop project is Complete). KeyError
     for no such area; ValueError when the area has nothing left to do."""
     area = BY_ID[area_id]
     state = area_state(context, area)
@@ -450,8 +450,12 @@ def mission_plan(context, area_id: str) -> dict:
             objectives.append((f"{on['name']}: {check.what}", "course_check", 1, f"{on['id']}:{check.id}"))
     else:
         fresh = next((c for c in state["courses"] if not c["started"]), None)
-        if fresh is not None:
-            objectives.append((f"Start {fresh['name']} and pass its first stage", "tally", 1, ""))
+        if fresh is not None:  # its first stage's checks, each ticking itself (passed() works before it's started)
+            from core import paths
+
+            program = paths.program_of(context, fresh["id"])
+            for check in program.stages[0].checks:
+                objectives.append((f"{fresh['name']}: {check.what}", "course_check", 1, f"{fresh['id']}:{check.id}"))
     todo = next((s for s in state["structures"] if s["state"] != "built"), None)
     if todo is not None:
         objectives.append((f"{todo['verb']} {todo['name']} (its Workshop project marked Complete)", "structure_built",
@@ -460,22 +464,29 @@ def mission_plan(context, area_id: str) -> dict:
         raise ValueError(f"{area.name} has nothing left to do: every course, structure and mark is done.")
     goal = TIERS[min(5, state["tier"] + 1)]
     trial = state.get("trial") or trial_for(state["tier"])
-    return {"name": f"{area.name}: {trial} trial" if trial else f"{area.name}: toward {goal}", "icon": area.icon,
-            "summary": f"{area.about} From {state['tier_name']} toward {goal}: what's next in your course, on your "
-                       "land and in your records. The records objective counts itself as you log.",
+    toward = f"From {state['tier_name']} toward {goal}" if state["tier"] < 5 else "Abundant already: what's left"
+    counts = " Each objective ticks itself: the records as you log, a check when it passes, a structure when its " \
+             "project is Complete." if all(m != "tally" for _, m, _, _ in objectives) else ""
+    return {"name": f"{area.name}: {trial} trial" if trial else
+            (f"{area.name}: toward {goal}" if state["tier"] < 5 else f"{area.name}: the rest"), "icon": area.icon,
+            "summary": f"{area.about} {toward}: what's next in your course, on your land and in your records.{counts}",
             "objectives": objectives}
 
 
-def _open_mission(context, name: str) -> bool:
-    """Whether an open mission of this name is already there."""
+def _open_mission(context, name: str) -> Optional[str]:
+    """The open mission already there for this area (any of its tiers: the name before the colon), or None, so an area
+    never has two at once (the Fable review)."""
     missions = getattr(context, "missions", None)
-    return missions is not None and any(m.name == name and getattr(m, "status", "") not in ("completed", "abandoned")
-                                        for m in missions.all_missions())
+    if missions is None:
+        return None
+    area = name.split(": ")[0] + ": "
+    return next((m.name for m in missions.all_missions()
+                 if m.name.startswith(area) and getattr(m, "status", "") not in ("completed", "abandoned")), None)
 
 
 def make_mission(context, area_id: str) -> str:
-    """Makes `mission_plan`'s mission, his own; an open one of that name is said, never doubled. ValueError when it
-    can't be made (no missions here, no such area, nothing left)."""
+    """Makes `mission_plan`'s mission, his own; an area's mission still open (whatever its tier) is said, never a
+    second. ValueError when it can't be made (no missions here, no such area, nothing left, one open)."""
     from core.person_settings import person_id
 
     missions = getattr(context, "missions", None)
@@ -484,8 +495,9 @@ def make_mission(context, area_id: str) -> str:
     if area_id not in BY_ID:
         raise ValueError("That isn't one of the homestead's areas.")
     plan = mission_plan(context, area_id)
-    if _open_mission(context, plan["name"]):
-        raise ValueError(f"\"{plan['name']}\" is already in your Missions.")
+    open_one = _open_mission(context, plan["name"])
+    if open_one:
+        raise ValueError(f"\"{open_one}\" is still open in your Missions: claim or drop that one first.")
     mission = missions.add_mission(plan["name"], icon=plan["icon"], summary=plan["summary"],
                                    profile_id=person_id(context))
     for description, metric, target, stat in plan["objectives"]:
@@ -495,13 +507,15 @@ def make_mission(context, area_id: str) -> str:
 
 
 def area_named(words: str) -> Optional[str]:
-    """Pure logic. The area his words name ("animals", "the chickens", "preserving", "the greenhouse"), or None."""
+    """Pure logic. The area his words name ("animals", "the chickens", "preserving", "the greenhouse"), the most
+    particular first ("make crafts a mission as well" is Make and sell, never the well's), or None."""
     said = " ".join(str(words or "").lower().split())
-    names = {"grow": r"grow(?:ing)? food|garden\w*|grow", "greenhouse": r"greenhouse|aquaponics",
-             "animals": r"animals?|chickens?|hens|flock|livestock", "preserve": r"preserv\w*|canning|put(?:ting)? food by",
-             "build": r"build(?:ing)?|carpentry|construction", "woodwork": r"woodwork\w*|the bench",
-             "power": r"water and power|power|water|solar|well", "sell": r"make and sell|sell\w*|crafts?|business",
-             "wild": r"wild skills|bushcraft|survival|fishing|the woods"}
+    names = {"greenhouse": r"greenhouse|aquaponics", "animals": r"animals?|chickens?|hens|flock|livestock",
+             "preserve": r"preserv\w*|canning|put(?:ting)? food by", "woodwork": r"wood ?work\w*|the bench",
+             "sell": r"make and sell|sell\w*|crafts?|business|candles?|soap(?: making)?|leather\w*",
+             "wild": r"wild skills|bushcraft|survival|fishing|hunting|the woods",
+             "power": r"water and power|power|solar|electric\w*|the well|well pump|rain catchment",
+             "grow": r"grow(?:ing)? food|garden\w*|growing", "build": r"build(?:ing)?|carpentry|construction"}
     import re
 
     for area_id, pattern in names.items():
@@ -511,7 +525,8 @@ def area_named(words: str) -> Optional[str]:
 
 
 def _describe(context, params) -> str:
-    """The approval sentence for `homestead.mission`; ActionError when it can't be made."""
+    """The approval sentence for `homestead.mission`; ActionError when it can't be made (one of the area's missions
+    still open names it)."""
     from core.actions import ActionError
 
     area_id = str((params or {}).get("area") or "")
@@ -523,8 +538,9 @@ def _describe(context, params) -> str:
         plan = mission_plan(context, area_id)
     except ValueError as problem:
         raise ActionError(str(problem)) from None
-    if _open_mission(context, plan["name"]):
-        raise ActionError(f"\"{plan['name']}\" is already in your Missions.")
+    open_one = _open_mission(context, plan["name"])
+    if open_one:
+        raise ActionError(f"\"{open_one}\" is still open in your Missions: claim or drop that one first.")
     return (f"Make the mission \"{plan['name']}\": " + "; ".join(d for d, _, _, _ in plan["objectives"]))
 
 
@@ -612,12 +628,13 @@ def titles(states: list) -> list[dict]:
 
 
 def life_class(states: list) -> str:
-    """Pure logic. The class that emerges from what he does (never picked): the group of areas with the most tiers
-    (Homesteader, Maker, Wildcrafter, Engineer), two when the second is close behind (within one tier: "Homesteader
-    and Maker"); "" before anything's begun."""
-    scored = sorted(((sum(_tier(states, a) for a in areas), -order, name) for order, (name, areas)
-                     in enumerate(CLASSES)), reverse=True)  # a tie keeps CLASSES' order
-    (top, _, first), (second, _, runner) = scored[0], scored[1]
+    """Pure logic. The class that emerges from what he does (never picked): the group of areas whose best area is
+    furthest along (Homesteader, Maker, Wildcrafter, Engineer; then by the group's mean tier, so four food areas never
+    outweigh one wild one by count), two when the second is close behind (within one tier: "Homesteader and Maker");
+    "" before anything's begun."""
+    scored = sorted(((max(_tier(states, a) for a in areas), sum(_tier(states, a) for a in areas) / len(areas), -order,
+                      name) for order, (name, areas) in enumerate(CLASSES)), reverse=True)  # a tie keeps the order
+    (top, _, _, first), (second, _, _, runner) = scored[0], scored[1]
     if top == 0:
         return ""
     return f"{first} and {runner}" if second and top - second <= 1 else first

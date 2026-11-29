@@ -1388,7 +1388,8 @@ def _load_watts_reply(context, prompt: str):
 
 # the homestead map's areas as he names them, for "make the animals a mission" (core/self_reliance.area_named)
 _AREA_WORDS = (r"grow(?:ing)? food|garden(?:ing)?|greenhouse|aquaponics|animals|chickens|flock|preserving|canning|"
-               r"carpentry|building|woodworking|water and power|crafts|make and sell|wild skills|bushcraft|fishing")
+               r"carpentry|building|woodworking|water and power|power|crafts|make and sell|business|wild skills|"
+               r"bushcraft|fishing")  # "make building a mission" is the Build area's, no longer create_mission's
 # his homestead's own answers, which the model passed over (the live sweep, 2026-11-25): each read-only tool by the
 # words that are its whole question
 _OWN_TOOLS = (

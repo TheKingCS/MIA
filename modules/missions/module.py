@@ -666,7 +666,8 @@ class MissionsModule(ModuleBase):
         self._refresh()
 
     def _on_increment_objective(self, index: int) -> None:
-        """Adds one to a tally objective; a timed one (trip time, counted automatically) is said instead."""
+        """Adds one to a tally objective; one that counts itself (trip time, a task, records, a course's check, a
+        structure) is said instead."""
         if self._selected_mission_id is None:
             return
         mission = self.context.missions.get_mission(self._selected_mission_id)
@@ -675,7 +676,8 @@ class MissionsModule(ModuleBase):
         if mission.objectives[index].metric_type != "tally":
             QMessageBox.information(
                 None, "Not a Tally Objective",
-                "Only tally-type objectives can be incremented by hand — this one tracks trip time automatically.",
+                "Only tally-type objectives can be incremented by hand — this one counts itself (trip time, a task, "
+                "your records, a course's check or a structure built).",
             )
             return
 

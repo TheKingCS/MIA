@@ -12,7 +12,9 @@ planned (a bookshelf or a workbench builds nothing), her advice finishes a cours
 holiday markets stay December's south of the equator. An area's next tier made a mission (its record's next mark
 counted from the records, the course's open checks, the next structure), named by area, never the house build's;
 its course checks and structure tick themselves when the check passes or the project is Complete. Each area a guild
-whose rank follows its tier and whose next rank is a trial; titles from real feats; the class from what he does.
+whose rank follows its tier and whose next rank is a trial; titles from real feats; the class from what he does
+(by each group's best tier, never by how many areas it has). One open mission an area, whatever its tier; a passed
+check says a mission it finishes is ready to claim; his words name the most particular area, never "as well".
 """
 
 import json
@@ -103,7 +105,7 @@ def test_the_words_say_each_area_and_whats_next(home):
     home.projects = _projects(("Build the chicken coop", "Complete"))
     said = sr.say(home, WINTER)
     assert said.startswith("Your homestead: 1 of 45 across nine areas. Animals Seed (Apprentice of the Keepers of the "
-                           "Flock). You're living as a Homesteader. Built: the chicken coop. Next: ")
+                           "Flock). Your class: Homesteader. Built: the chicken coop. Next: ")
     assert sr.say_next(home, WINTER).startswith("Here's what I'd work on next: 1. ")
 
 
@@ -185,12 +187,15 @@ def test_an_areas_next_tier_becomes_a_mission_that_counts_itself_from_the_record
     plan = sr.mission_plan(world, "animals")
     assert plan["name"] == "Animals: toward Sprout"
     assert plan["objectives"] == [("450 more eggs collected (to 600)", "records", 450, "eggs_collected"),
-                                  ("Start Backyard chickens and pass its first stage", "tally", 1, ""),
+                                  ("Backyard chickens: Build or ready a coop and run to these sizes, hardware cloth "
+                                   "on every opening", "course_check", 1, "chickens:coop_ready"),
+                                  ("Backyard chickens: Walk the coop at dusk and check every opening and latch; tell "
+                                   "MIA what you fixed", "course_check", 1, "chickens:predator_check"),
                                   ("Build the barn (its Workshop project marked Complete)", "structure_built", 1,
                                    "built_barn")]
     kind = actions.ACTION_TYPES["homestead.mission"]
     assert kind.describe(world, {"area": "animals"}).startswith('Make the mission "Animals: toward Sprout": 450 more')
-    assert kind.execute(world, {"area": "animals"}) == 'Made the mission "Animals: toward Sprout" with 3 objectives, in Missions.'
+    assert kind.execute(world, {"area": "animals"}) == 'Made the mission "Animals: toward Sprout" with 4 objectives, in Missions.'
     made = next(m for m in world.missions.all_missions() if m.name == "Animals: toward Sprout")
     assert made.objectives[0].stat_id == "eggs_collected" and made.objectives[0].metric_type == "records"
     with pytest.raises(actions.ActionError):
@@ -257,7 +262,49 @@ def test_titles_are_earned_from_real_feats_and_the_class_emerges_from_what_he_do
     food = states(grow=3, animals=3, preserve=3)
     earned = [t["name"] for t in sr.titles(food) if t["earned"]]
     assert earned == ["Provider", "Keeper of the Larder"] and sr.life_class(food) == "Homesteader"
-    assert sr.life_class(states(grow=2, woodwork=2)) == "Homesteader and Maker"  # close: both
+    assert sr.life_class(states(grow=2, woodwork=2)) == "Maker and Homesteader"  # close: both, the higher mean first
+    assert sr.life_class(states(wild=5, grow=2, greenhouse=1, animals=1, preserve=1)) == "Wildcrafter"  # never by count
     assert sr.life_class(states(wild=4, grow=1)) == "Wildcrafter"
     every = states(**{a.id: 5 for a in sr.AREAS})
     assert all(t["earned"] for t in sr.titles(every) if t["name"] != "Builder of the Homestead")
+
+
+def test_an_area_has_one_open_mission_whatever_its_tier(tmp_path, monkeypatch):
+    from core import actions
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects()
+    sr.make_mission(world, "woodwork")  # "Woodworking: Apprentice trial"
+    world.paths.start(paths.program_of(world, "woodworking"))  # now Seed: a new name would be "toward Sprout"
+    with pytest.raises(ValueError, match="Woodworking: Apprentice trial.* still open"):
+        sr.make_mission(world, "woodwork")
+    with pytest.raises(actions.ActionError):
+        actions.ACTION_TYPES["homestead.mission"].describe(world, {"area": "woodwork"})
+
+
+def test_a_mission_finished_by_a_passed_check_is_said_ready_to_claim(tmp_path, monkeypatch):
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects(("Raised beds", "Complete"), ("Plant the orchard", "Complete"))
+    garden = paths.program_of(world, "gardening")
+    world.paths.start(garden)
+    sr.make_mission(world, "grow")
+    mission = next(m for m in world.missions.all_missions() if m.name.startswith("Grow food: "))
+    assert [o.metric_type for o in mission.objectives] == ["records", "course_check", "course_check"]
+    mission.objectives = mission.objectives[1:]  # its checks only
+    for check in garden.stages[0].checks:
+        world.paths.attempt(garden, check.id, True, how="said")
+    assert world.missions.get_mission(mission.mission_id).ready_said  # the pass published activity.logged
+
+
+def test_his_words_name_the_most_particular_area_never_as_well():
+    for words, area in (("make crafts a mission as well", "sell"), ("my business as well", "sell"),
+                        ("make the wild skills a mission as well", "wild"), ("make candles", "sell"),
+                        ("hunting", "wild"), ("wood working", "woodwork"), ("the well pump", "power"),
+                        ("electricity", "power"), ("growing", "grow")):
+        assert sr.area_named(words) == area, words
+    assert sr.area_named("as well") is None

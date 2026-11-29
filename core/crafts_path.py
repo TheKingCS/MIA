@@ -50,8 +50,11 @@ STAGES: tuple[Stage, ...] = (
             "Always add lye to water, never water to lye, in a well-ventilated place: it heats fast and gives off "
             "fumes.",
             "Use stainless steel or heavy plastic marked 5 (PP) or 2 (HDPE), never aluminium, which lye attacks.",
-            "If lye touches skin, rinse with plenty of running water; in the eyes, rinse for 15 minutes and get "
-            "medical help."),
+            "Mix lye in stainless steel or the plastics above, never glass (lye etches it, and a hot jar can break).",
+            "Lye on the skin: take off what it soaked, rinse with running water for 15 to 20 minutes (never vinegar), "
+            "and get medical help for more than a small splash. In the eyes: rinse for 15 minutes and get medical "
+            "help. Swallowed: rinse the mouth, don't make them sick, and call poison control or emergency services.",
+            "Raw batter and fresh soap stay caustic for a day or two: gloves on through the clean-up."),
             "Lye is the one dangerous ingredient; handled right it's routine.",
             ("Pouring water onto lye.", "An aluminium pot.")),
         Lesson("recipe", "The recipe and the cure", (
@@ -68,7 +71,7 @@ STAGES: tuple[Stage, ...] = (
     )),
     Stage(3, "Leather", "cutting, stitching and finishing veg-tan leather", (
         Lesson("cut_stitch", "Cutting and stitching", (
-            "Vegetable-tanned leather is the one to tool, shape and burnish; 4 to 5 oz suits wallets, 7 to 9 oz "
+            "Vegetable-tanned leather is the one to tool, shape and burnish; 2 to 4 oz suits wallets, 8 to 10 oz "
             "belts.",
             "Cut with a sharp knife against a steel rule on a cutting board, away from your other hand.",
             "Mark stitch holes with pricking irons, then saddle stitch with two needles on one thread: it holds if "
@@ -85,9 +88,9 @@ STAGES: tuple[Stage, ...] = (
             "Price from materials plus your time at your rate, then a margin; Crafting keeps each recipe's costs so "
             "MIA can work it out.",
             "Label each product with what it is, what's in it, its weight, and your business's name and address.",
-            "In the US, soap that only cleans is regulated by the Consumer Product Safety Commission; say it "
-            "moisturizes, heals or treats the skin and it's a cosmetic or drug under the FDA, with its own rules: "
-            "check before you claim it.",
+            "In the US, true soap (made mainly from fats and lye, not a detergent or a melt-and-pour base) sold only "
+            "as soap is the Consumer Product Safety Commission's; say it moisturizes or deodorizes and it's a cosmetic "
+            "under the FDA, and say it heals or treats the skin and it's a drug: check before you claim it.",
             "Candles carry the fire-safety warning (burn within sight, away from things that can catch, out of "
             "reach of children and pets)."),
             "Honest labels and the right price keep the hobby a business and out of trouble.",

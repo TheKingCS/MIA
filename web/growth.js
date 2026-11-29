@@ -153,13 +153,13 @@
             (c.started ? "stage " + c.stage + " of " + c.stages + ", " + c.passed + " of " + c.checks + " checks passed" : "not started"))),
           a.record ? el("div", { class: "row-sub" }, "📈 " + a.record.value.toLocaleString() + " " + a.record.unit + " " + a.record.what +
             (a.record.next != null ? " · next mark " + a.record.next.toLocaleString() : " · every mark crossed")) : null,
-          a.tier < 5 ? el("button", { type: "button", class: "btn btn-ghost btn-small",
+          a.tier < 5 ? el("button", { type: "button", class: "btn btn-ghost btn-small", "aria-label": (a.trial ? "Take the " + a.trial + " trial in " : "Make a mission for ") + a.name,
             onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, a.trial ? "Take The " + a.trial + " Trial" : "Make It A Mission") : null)))));
   }
 
   function titlesSection(page) {
     return section("Titles",
-      el("p", { class: "dim" }, page.class ? "You're living as a " + page.class + ": the class comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
+      el("p", { class: "dim" }, page.class ? "Your class: " + page.class + ". It comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
       el("div", { class: "gr-titles" }, page.titles.map((t) => el("span", { class: "gr-title" + (t.earned ? " earned" : ""),
         title: t.earned ? "Earned" : "Takes: " + t.takes }, (t.earned ? "🏅 " : "🔒 ") + t.name + (t.earned ? "" : " · " + t.takes)))));
   }

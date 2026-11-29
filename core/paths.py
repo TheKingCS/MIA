@@ -361,7 +361,7 @@ class PathBook:
     def attempt(self, program: Program, check_id: str, passed: bool, value: Optional[float] = None,
                 how: str = "said", detail: str = "", day: Optional[str] = None) -> dict:
         """Keeps one attempt at a check: passed or not, its value, how it was verified, what was found. A first pass
-        is a life event and earns XP; when every check of the current stage is passed the next opens (another life
+        is a life event, earns XP and is said as activity.logged (so a mission counting it is said ready to claim); when every check of the current stage is passed the next opens (another life
         event, more XP), and the day it opened is kept (`stage_since`: its recorded checks count from then). ValueError
         for a check the program hasn't or a path not started."""
         record = self.paths.get(program.id)
@@ -388,6 +388,13 @@ class PathBook:
                                [f"path:{program.id}"], {"path": program.id, "check": check_id, "value": value,
                                                         "how": how})
             self._xp(program, CHECK_XP, f"{program.icon} Check passed", check.what)
+            events = getattr(self.context, "events", None)
+            if events is not None:  # a mission counting this check (course_check) is said ready to claim
+                try:
+                    events.publish("activity.logged", source="paths", category="path_check_passed",
+                                   metadata={"path": program.id, "check": check_id})
+                except Exception:  # noqa: BLE001 - a listener that fails never undoes the pass
+                    log.exception("Paths: the check's activity couldn't be published")
         if moved:
             done = program.stages[record["stage"] - 2]
             life_events.record(self, "path_stage_done", f"Finished {program.name} stage {done.number}: {done.name}",
