@@ -37,9 +37,30 @@ def _homestead_next(context, arguments: dict) -> str:
     return self_reliance.say_next(context, clock.today(context))
 
 
+def _homestead_mission(context, arguments: dict) -> str:
+    """Tool homestead_mission: a card to make an area's next tier a mission (`homestead.mission`), the area from his
+    words; his press makes it."""
+    from core import self_reliance
+    from core.actions import ActionError
+
+    actions = getattr(context, "actions", None)
+    if actions is None:
+        return "I can't put that to you from here: it's on My Homestead, Make It A Mission."
+    area = self_reliance.area_named(str((arguments or {}).get("area") or (arguments or {}).get("question") or ""))
+    if area is None:
+        return ("Which area? Grow food, greenhouse, animals, preserve, build, woodworking, water and power, make and "
+                "sell, or wild skills.")
+    try:
+        card = actions.propose(context, "homestead.mission", {"area": area})
+    except ActionError as problem:
+        return str(problem)
+    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
+
+
 def register_achievement_actions(registry) -> None:
     """Registers my_achievements (reached by "my achievements", "which achievement am I closest to" and the like; a
-    bare "achievement" isn't enough), and the self-reliance map's my_homestead and homestead_next."""
+    bare "achievement" isn't enough), and the self-reliance map's my_homestead, homestead_next and
+    homestead_mission."""
     registry.register(AssistantAction(
         name="my_achievements", domain="skills",
         description="His achievements log: how many he's unlocked (harvest, eggs, jars, structures built, missions, "
@@ -69,4 +90,15 @@ def register_achievement_actions(registry) -> None:
                                                   "next for my homestead", "focus on the homestead",
                                                   "more self-sufficient", "more self sufficient", "more self-reliant",
                                                   "homestead skill next", "homestead skill should i learn"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_mission", domain="skills",
+        description="Puts a card to make one of his homestead's areas (grow food, greenhouse, animals, preserve, "
+                    "build, woodworking, water and power, make and sell, wild skills) a mission toward its next tier: "
+                    "the record's next mark, the course's open checks and the next structure; his press makes it.",
+        parameters={"type": "object", "properties": {"area": {"type": "string",
+                                                              "description": "the area, in his words"}},
+                    "required": ["area"]},
+        handler=_homestead_mission, trigger_phrases=("homestead mission", "a mission for my animals",
+                                                     "mission for the greenhouse", "next tier a mission"),
     ))

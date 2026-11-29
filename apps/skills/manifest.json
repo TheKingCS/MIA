@@ -38,14 +38,19 @@
       "get_skills",
       "my_achievements",
       "my_homestead",
-      "homestead_next"
+      "homestead_next",
+      "homestead_mission"
     ],
-    "actions": [],
+    "actions": [
+      "homestead.mission"
+    ],
     "tiers": {
       "get_skills": "observe",
       "my_achievements": "observe",
       "my_homestead": "observe",
-      "homestead_next": "observe"
+      "homestead_next": "observe",
+      "homestead_mission": "act_within_grant",
+      "homestead.mission": "act_within_grant"
     },
     "outside": []
   },

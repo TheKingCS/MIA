@@ -1386,6 +1386,9 @@ def _load_watts_reply(context, prompt: str):
         return None
 
 
+# the homestead map's areas as he names them, for "make the animals a mission" (core/self_reliance.area_named)
+_AREA_WORDS = (r"grow(?:ing)? food|garden(?:ing)?|greenhouse|aquaponics|animals|chickens|flock|preserving|canning|"
+               r"carpentry|building|woodworking|water and power|crafts|make and sell|wild skills|bushcraft|fishing")
 # his homestead's own answers, which the model passed over (the live sweep, 2026-11-25): each read-only tool by the
 # words that are its whole question
 _OWN_TOOLS = (
@@ -1396,6 +1399,10 @@ _OWN_TOOLS = (
                                 r"(?:progress|map|level)|"
                                 r"how (?:developed|far along) is my homestead|how far along am i on (?:the|my) "
                                 r"homestead)\s*[?.!]*\s*$", re.I), False),
+    # an area named (never "make the house build a mission", the house build's, or a framing sim's "make it a mission")
+    ("homestead_mission", re.compile(r"^\s*(?:hey mia,? )?(?:make (?:my |the )?(?:" + _AREA_WORDS + r") (?:area )?"
+                                     r"(?:into )?a (?:homestead )?mission|(?:give|set) me a mission for (?:my |the )?(?:"
+                                     + _AREA_WORDS + r"))\s*[?.!]*\s*$", re.I), True),
     ("homestead_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should i (?:work on|focus on|do|learn|build) next (?:on|"
                                   r"for|at) (?:the|my) homestead|what(?:'s| is) next (?:on|for) (?:the|my) homestead|"
                                   r"how (?:do|can) i (?:become|be|get) more self[- ]?(?:sufficient|reliant)|what "

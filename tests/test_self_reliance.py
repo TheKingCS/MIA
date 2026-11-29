@@ -9,7 +9,8 @@ waits and raises what it needs, one begun never waits, the least developed first
 of the equator); the words for it; the page's shape against its example; and his words reaching it, never a bare
 "what should I work on next?". The Fable review's: the work alone reaches Producing, a Planning or On Hold project is
 planned (a bookshelf or a workbench builds nothing), her advice finishes a course before starting more, and the
-holiday markets stay December's south of the equator.
+holiday markets stay December's south of the equator. An area's next tier made a mission (its record's next mark
+counted from the records, the course's open checks, the next structure), named by area, never the house build's.
 """
 
 import json
@@ -168,3 +169,46 @@ def test_south_of_the_equator_the_weather_turns_round_and_the_markets_stay_put(h
     assert sr._southern(home)
     assert sr.in_season(sr.BY_ID["sell"], 12, southern=True) and not sr.in_season(sr.BY_ID["sell"], 6, southern=True)
     assert sr.in_season(sr.BY_ID["greenhouse"], 6, southern=True)
+
+
+def test_an_areas_next_tier_becomes_a_mission_that_counts_itself_from_the_records(tmp_path, monkeypatch):
+    from core import actions, life_milestones
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects(("Build the chicken coop", "Complete"))
+    monkeypatch.setattr(life_milestones, "eggs_collected", lambda context, since="": 150.0)
+    plan = sr.mission_plan(world, "animals")
+    assert plan["name"] == "Animals: toward Sprout"
+    assert plan["objectives"] == [("450 more eggs collected (to 600)", "records", 450, "eggs_collected"),
+                                  ("Start Backyard chickens and pass its first stage", "tally", 1, ""),
+                                  ("Build the barn (its Workshop project marked Complete)", "tally", 1, "")]
+    kind = actions.ACTION_TYPES["homestead.mission"]
+    assert kind.describe(world, {"area": "animals"}).startswith('Make the mission "Animals: toward Sprout": 450 more')
+    assert kind.execute(world, {"area": "animals"}) == 'Made the mission "Animals: toward Sprout" with 3 objectives, in Missions.'
+    made = next(m for m in world.missions.all_missions() if m.name == "Animals: toward Sprout")
+    assert made.objectives[0].stat_id == "eggs_collected" and made.objectives[0].metric_type == "records"
+    with pytest.raises(actions.ActionError):
+        kind.describe(world, {"area": "animals"})  # already in Missions
+    with pytest.raises(actions.ActionError):
+        kind.describe(world, {"area": "rockets"})
+
+
+def test_a_course_on_the_go_puts_its_open_checks_in_the_mission(home):
+    home.paths.start(paths.program_of(home, "greenhouse"))
+    plan = sr.mission_plan(home, "greenhouse")
+    assert [d for d, _, _, _ in plan["objectives"]][:2] == [
+        "Greenhouse growing: Read the max/min thermometer for a week and tell MIA the highs and lows",
+        "Greenhouse growing: Set your venting routine (when you open and close) and tell MIA what it is"]
+
+
+def test_he_names_the_area_and_the_house_build_stays_its_own():
+    from core import assistant_turn
+
+    route = next(p for name, p, _ in assistant_turn._OWN_TOOLS if name == "homestead_mission")
+    for words, area in (("make the animals a mission", "animals"), ("make my greenhouse a mission", "greenhouse"),
+                        ("give me a mission for preserving", "preserve"), ("make woodworking a mission", "woodwork")):
+        assert route.search(words) and sr.area_named(words) == area, words
+    for words in ("make the house build a mission", "make it a mission", "make the shed a mission"):
+        assert not route.search(words), words

@@ -82,7 +82,9 @@
           ...a.courses.map((c) => el("div", { class: "row-sub" }, c.icon + " " + c.name + ": " +
             (c.started ? "stage " + c.stage + " of " + c.stages + ", " + c.passed + " of " + c.checks + " checks passed" : "not started"))),
           a.record ? el("div", { class: "row-sub" }, "📈 " + a.record.value.toLocaleString() + " " + a.record.unit + " " + a.record.what +
-            (a.record.next != null ? " · next mark " + a.record.next.toLocaleString() : " · every mark crossed")) : null)))));
+            (a.record.next != null ? " · next mark " + a.record.next.toLocaleString() : " · every mark crossed")) : null,
+          a.tier < 5 ? el("button", { type: "button", class: "btn btn-ghost btn-small",
+            onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, "Make It A Mission") : null)))));
   }
 
   function timeline(page) {

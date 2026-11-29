@@ -22,6 +22,10 @@ hold it, never kept twice:
   latitude) and the ones that open others raised. Each step is concrete: the next open check of a course he's on
   (core/paths.next_step's own words), a course to start (offered as the `path.start` card his press starts, so its
   weekly homework becomes his missions), a structure to build, or the record's next mark.
+- **A mission toward the next tier** (`mission_plan`, `make_mission`; the action `homestead.mission`, the page's
+  Make It A Mission and the tool `homestead_mission`): the record's next mark as an objective counted from the
+  records (it finishes itself as he logs), the open checks of the course he's on (or starting it), and the next
+  structure to build, each his own.
 - **The screen** (`screen`): the areas with their tiers (a radar of the nine), the land (every structure: built,
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
@@ -78,11 +82,13 @@ def _sales(context) -> float:
 @dataclass(frozen=True)
 class Record:
     """What measures an area: its words after the unit ("150 eggs collected"), how it's read (context -> a number),
-    its unit and the marks it crosses."""
+    its unit, the marks it crosses, and the lifetime stat a mission's objective counts it by
+    (core/mission_trophies.STATS)."""
     what: str
     read: Callable
     unit: str
     marks: tuple
+    stat: str = ""
 
 
 @dataclass(frozen=True)
@@ -106,17 +112,17 @@ class Area:
 
 AREAS: tuple[Area, ...] = (
     Area("grow", "Grow food", "🌱", "Soil, seeds and a garden that feeds you.", ("gardening",),
-         ("built_raised_beds", "built_orchard"), Record("harvested and weighed", _produce, "lb", (10, 100, 500, 1000)),
+         ("built_raised_beds", "built_orchard"), Record("harvested and weighed", _produce, "lb", (10, 100, 500, 1000), "produce_pounds"),
          (), (2, 3, 4, 5, 6, 7, 8, 9), "the growing season"),
     Area("greenhouse", "Greenhouse", "🏡", "Growing under cover, all year.", ("greenhouse",),
          ("built_greenhouse", "built_aquaponics"), None, (("grow", "a garden's basics come first"),),
          (9, 10, 11, 12, 1, 2, 3), "under cover is how the cold months grow"),
     Area("animals", "Animals", "🐔", "A flock kept well, and its eggs.", ("chickens",),
          ("built_chicken_coop", "built_barn", "built_fence"), Record("collected", _eggs, "eggs",
-                                                                     (12, 120, 600, 1200)),
+                                                                     (12, 120, 600, 1200), "eggs_collected"),
          (("build", "a safe coop has to be built first"),), (3, 4, 5), "chicks are started in spring"),
     Area("preserve", "Preserve", "🫙", "The harvest put by for the winter.", ("preserving",), ("built_cold_room",),
-         Record("put up", _jars, "jars", (6, 50, 200, 500)), (("grow", "it needs a harvest to put by"),),
+         Record("put up", _jars, "jars", (6, 50, 200, 500), "jars_canned"), (("grow", "it needs a harvest to put by"),),
          (7, 8, 9, 10), "harvest is when food is put by"),
     Area("build", "Build", "🔨", "Framing, sheds and the buildings a homestead runs on.", ("carpentry",),
          ("built_shed", "built_workshop", "built_garage"), None, (), (4, 5, 6, 7, 8, 9, 10),
@@ -127,7 +133,7 @@ AREAS: tuple[Area, ...] = (
          ("built_water_system", "built_well_pump", "built_power_station"), None,
          (("build", "building comes before the install"),)),
     Area("sell", "Make and sell", "🧵", "Crafts made well, and sold.", ("crafts", "business"), (),
-         Record("made", _sales, "sales", (1, 10, 50, 200)), (("woodwork", "something to sell first"),),
+         Record("made", _sales, "sales", (1, 10, 50, 200), "sales_made"), (("woodwork", "something to sell first"),),
          (10, 11, 12), "the holiday markets", by_calendar=True),
     Area("wild", "Wild skills", "🏕️", "Fire, water, shelter and fishing: at home in the woods.",
          ("bushcraft", "fishing"), (), None, (), (4, 5, 6, 7, 8, 9, 10), "the woods are kinder in the warm months"),
@@ -405,3 +411,125 @@ def say_next(context, today: Optional[date] = None) -> str:
     if first:
         said += f" To begin a course, say \"start {first['title'].removeprefix('Start ')}\", or press Start This Course on My Homestead."
     return said
+
+
+# ------------------------------------------------------------------ a mission toward the next tier
+
+def mission_plan(context, area_id: str) -> dict:
+    """A mission toward an area's next tier: {name, icon, summary, objectives: [(description, metric, target, stat)]}:
+    the record's next mark counted from the records (core/mission_trophies.STATS: only what's logged after counts),
+    the open checks of the course on the go (else starting the first course), and the next structure to build. KeyError
+    for no such area; ValueError when the area has nothing left to do."""
+    area = BY_ID[area_id]
+    state = area_state(context, area)
+    objectives = []
+    record = state["record"]
+    if record and record["next"] is not None and area.record.stat:
+        left = round(record["next"] - record["value"], 1)
+        objectives.append((f"{left:g} more {record['unit']} {record['what']} (to {record['next']:g})", "records", left,
+                           area.record.stat))
+    on = next((c for c in state["courses"] if c["started"] and c["open"]), None)
+    if on is not None:
+        from core import paths
+
+        program = paths.program_of(context, on["id"])
+        for check in paths.open_checks(context.paths, program):
+            objectives.append((f"{on['name']}: {check.what}", "tally", 1, ""))
+    else:
+        fresh = next((c for c in state["courses"] if not c["started"]), None)
+        if fresh is not None:
+            objectives.append((f"Start {fresh['name']} and pass its first stage", "tally", 1, ""))
+    todo = next((s for s in state["structures"] if s["state"] != "built"), None)
+    if todo is not None:
+        objectives.append((f"{todo['verb']} {todo['name']} (its Workshop project marked Complete)", "tally", 1, ""))
+    if not objectives:
+        raise ValueError(f"{area.name} has nothing left to do: every course, structure and mark is done.")
+    goal = TIERS[min(5, state["tier"] + 1)]
+    return {"name": f"{area.name}: toward {goal}", "icon": area.icon,
+            "summary": f"{area.about} From {state['tier_name']} toward {goal}: what's next in your course, on your "
+                       "land and in your records. The records objective counts itself as you log.",
+            "objectives": objectives}
+
+
+def _open_mission(context, name: str) -> bool:
+    """Whether an open mission of this name is already there."""
+    missions = getattr(context, "missions", None)
+    return missions is not None and any(m.name == name and getattr(m, "status", "") not in ("completed", "abandoned")
+                                        for m in missions.all_missions())
+
+
+def make_mission(context, area_id: str) -> str:
+    """Makes `mission_plan`'s mission, his own; an open one of that name is said, never doubled. ValueError when it
+    can't be made (no missions here, no such area, nothing left)."""
+    from core.person_settings import person_id
+
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        raise ValueError("Missions aren't on this MIA.")
+    if area_id not in BY_ID:
+        raise ValueError("That isn't one of the homestead's areas.")
+    plan = mission_plan(context, area_id)
+    if _open_mission(context, plan["name"]):
+        raise ValueError(f"\"{plan['name']}\" is already in your Missions.")
+    mission = missions.add_mission(plan["name"], icon=plan["icon"], summary=plan["summary"],
+                                   profile_id=person_id(context))
+    for description, metric, target, stat in plan["objectives"]:
+        missions.add_objective(mission.mission_id, description, metric, target, stat_id=stat)
+    n = len(plan["objectives"])
+    return f"Made the mission \"{plan['name']}\" with {n} objective{'s' if n != 1 else ''}, in Missions."
+
+
+def area_named(words: str) -> Optional[str]:
+    """Pure logic. The area his words name ("animals", "the chickens", "preserving", "the greenhouse"), or None."""
+    said = " ".join(str(words or "").lower().split())
+    names = {"grow": r"grow(?:ing)? food|garden\w*|grow", "greenhouse": r"greenhouse|aquaponics",
+             "animals": r"animals?|chickens?|hens|flock|livestock", "preserve": r"preserv\w*|canning|put(?:ting)? food by",
+             "build": r"build(?:ing)?|carpentry|construction", "woodwork": r"woodwork\w*|the bench",
+             "power": r"water and power|power|water|solar|well", "sell": r"make and sell|sell\w*|crafts?|business",
+             "wild": r"wild skills|bushcraft|survival|fishing|the woods"}
+    import re
+
+    for area_id, pattern in names.items():
+        if re.search(rf"\b(?:{pattern})\b", said):
+            return area_id
+    return None
+
+
+def _describe(context, params) -> str:
+    """The approval sentence for `homestead.mission`; ActionError when it can't be made."""
+    from core.actions import ActionError
+
+    area_id = str((params or {}).get("area") or "")
+    if area_id not in BY_ID:
+        raise ActionError("That isn't one of the homestead's areas.")
+    if getattr(context, "missions", None) is None:
+        raise ActionError("Missions aren't on this MIA.")
+    try:
+        plan = mission_plan(context, area_id)
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+    if _open_mission(context, plan["name"]):
+        raise ActionError(f"\"{plan['name']}\" is already in your Missions.")
+    return (f"Make the mission \"{plan['name']}\": " + "; ".join(d for d, _, _, _ in plan["objectives"]))
+
+
+def _do(context, params) -> str:
+    """Does `homestead.mission` (the contract keeps its undo); ActionError when it can't be made."""
+    from core.actions import ActionError
+
+    try:
+        return make_mission(context, str((params or {}).get("area") or ""))
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+
+
+def _register_actions() -> None:
+    """Puts `homestead.mission` on the action contract (core/actions.py imports this module)."""
+    from core.actions import ACTION_TYPES, ActionType
+
+    ACTION_TYPES["homestead.mission"] = ActionType("homestead.mission", "Make It A Mission",
+                                                   {"area": "the area's id (grow, greenhouse, animals...)"},
+                                                   _describe, _do)
+
+
+_register_actions()
