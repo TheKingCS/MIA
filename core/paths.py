@@ -149,7 +149,9 @@ def _builtins() -> None:
     """Imports the modules that register built-in programs: guitar, carpentry, and his hobbies' (DEC-0289).
     Build With ESP32 too (core/esp32_path.py, the first interactive lab course), and Build With Arduino
     (core/arduino_path.py), Money basics (core/money_path.py), Small business basics (core/business_path.py) and
-    Fishing basics (core/fishing_path.py) and Soldering and the meter (core/soldering_path.py)."""
+    Fishing basics (core/fishing_path.py) and Soldering and the meter (core/soldering_path.py); Greenhouse growing,
+    Backyard chickens and Food preservation (core/greenhouse_path.py, core/chickens_path.py,
+    core/preserving_path.py: the self-reliance skills, 2026-11-29)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -162,6 +164,9 @@ def _builtins() -> None:
     import core.business_path  # noqa: F401  (Small business basics, 2026-11-25)
     import core.fishing_path  # noqa: F401  (Fishing basics, 2026-11-25)
     import core.soldering_path  # noqa: F401  (Soldering and the meter, 2026-11-25)
+    import core.greenhouse_path  # noqa: F401  (Greenhouse growing, 2026-11-29)
+    import core.chickens_path  # noqa: F401  (Backyard chickens, 2026-11-29)
+    import core.preserving_path  # noqa: F401  (Food preservation, 2026-11-29)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:
@@ -689,6 +694,16 @@ SOURCES: dict[str, Source] = {
     "catches": Source("fish you've logged", "catches", lambda c, since: float(len(_catches(c, since)))),
     "species": Source("species you've logged", "species", lambda c, since: float(len(
         {str(x.get("species") or "").lower() for x in _catches(c, since) if x.get("species")}))),
+    # the homestead's own records (core/life_milestones: the same counts the achievements read), for the greenhouse,
+    # chickens and preserving paths (2026-11-29)
+    "harvest_lb": Source("pounds of harvest you've weighed", "lb", lambda c, since: (
+        None if getattr(c, "grow_lab", None) is None else __import__(
+            "core.life_milestones", fromlist=["x"]).produce_pounds(c, since))),
+    "eggs": Source("eggs in the flock book", "eggs", lambda c, since: (
+        None if getattr(c, "flock", None) is None else __import__(
+            "core.life_milestones", fromlist=["x"]).eggs_collected(c, since))),
+    "jars": Source("jars put up on the canning shelf", "jars", lambda c, since: __import__(
+        "core.life_milestones", fromlist=["x"]).jars_canned(c, since)),
 }
 
 

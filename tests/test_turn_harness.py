@@ -111,12 +111,12 @@ def test_a_question_about_her_reaches_the_model_with_her_records_and_no_help_pag
 
 
 def test_asked_to_summarize_the_conversation_she_reads_the_whole_of_it_and_leaves_the_request_out(talk):
-    script = _Script(ChatReply(content="Four square feet a bird inside."))
+    script = _Script(ChatReply(content="Something short and friendly."))
     say = talk(script)
-    say("How big should the coop be?")
+    say("What's a good name for a goat?")  # a question only the model answers (the coop's size is a course's now)
     reply = say("Summarize this conversation")
     said = " ".join(reply["replies"])
-    assert said.startswith("2 messages") and "- How big should the coop be?" in said
+    assert said.startswith("2 messages") and "- What's a good name for a goat?" in said
     assert "Summarize this conversation" not in said
     assert len(script.offered) == 1  # the model that answers with tools was asked the first question only
 

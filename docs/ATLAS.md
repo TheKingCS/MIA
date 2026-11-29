@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1952 files, 409,993 lines; 1952 files describe themselves; 22,151 of 22,297 classes and functions are documented.
+1956 files, 410,503 lines; 1956 files describe themselves; 22,158 of 22,304 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-753 files, 216,891 lines; 10,648 of 10,726 classes and functions documented
+756 files, 217,306 lines; 10,648 of 10,726 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -160,6 +160,7 @@
 - `core/change_history.py`: The lasting history of what MIA changed, with undo by time and subject (prompt 23's review, UI-3; DEC-0188; REQ-TRU-001, REQ-TRU-002; `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` sections 3 and 14). "Undo that" (core/undo_log.py) keeps the last 20 changes in memory, so it's for "oops, just 
 - `core/character_stats.py`: Real character stats (DEC-0028, the game layer's fourth piece): six RPG attributes, each 1 to 20, made from what the person has really done. Every point says where it came from.
 - `core/chat_worker.py`: Runs a single `AppContext.llm.chat_with_tools()` call off the GUI thread — docs/ROADMAP.md milestones 5.2/5.5. A blocking HTTP call to Ollama (core/llm_manager.py) on the GUI thread would freeze the whole app for the duration of every reply. This is the first module to need the scoped worker-thread 
+- `core/chickens_path.py`: Backyard chickens, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: homesteading skills "structure[d] as missions"): the coop and run, raising chicks, daily care and eggs, and the flock's health through the year. The egg checks pass from the flock book (core/flock.py, `SOURCE
 - `core/child_accounts.py`: Child accounts (2026-10-01): a young person in a household gets their own MIA, set up and looked after by a parent (their guardian).
 - `core/chronicle.py`: The Chronicle (DEC-0028, the game layer's eighth idea): the story of your week, and of your year, told from what really happened.
 - `core/chronicle_issue.py`: MIA: The Chronicles*, the weekly issue (build plan step 17, DEC-0085 and DEC-0086; the Story Bible is `docs/chronicles/`, the archive `core/saga.py`).
@@ -299,6 +300,7 @@
 - `core/grants.py`: Every capability's tier, the grants a person has given, and the one check MIA's own initiative goes through (DEC-0156, approved by Zac 2026-11-15; migration phase M4 of `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`; the Living System's G1).
 - `core/greenhouse_adjust.py`: MIA adjusting the greenhouse's targets (DEC-0185; Zac, 2026-11-16: "MIA absolutely should be able to adjust greenhouse controllers"; homestead/docs/MIA_COMMAND_INTERFACE.md step 4, MIA's side). Targets only: the pH and EC bands, and the air's temperature band (°F) and humidity limit, as the node lis
 - `core/greenhouse_link.py`: "Take over the greenhouse" (DEC-0150; Zac, 2026-11-08: "build it and essentially pass her to it, so that she can integrate and monitor everything she has set up for monitoring"). MIA's half of the link to the MIA Homestead node (`homestead/`): she watches; the node, its control loop and its safety M
+- `core/greenhouse_path.py`: Greenhouse growing, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... gardening skills, greenhouse skills ... structure them as missions and orient the user on how to efficiently progress and develop"): the climate under cover, growing through the seasons, pests 
 - `core/greenhouse_provision.py`: Setting up the greenhouse's hardware from MIA (DEC-0150; Zac, 2026-11-08: "MIA needs to be able to flash/program the pi and other components and help me set them up when it comes time. Maybe have like preloaded configs set up and all internal info able to be pushed by MIA").
 - `core/greenhouse_setup.py`: The greenhouse's setup from start to hand-over, as one sequence MIA keeps track of (DEC-0150; Zac, 2026-11-08: "if we are setting up the greenhouse and I ask what is next is she able to tell me what device to flash, how to set it up, what i need to ask next"). The pieces already exist: the build job
 - `core/grow_actions.py`: The grow lab's actions (DEC-0030 phase D, core/grow_lab.py) on the action contract: proposed in plain words, approved, run, undoable.
@@ -491,6 +493,7 @@
 - `core/practices.py`: MIA's best practices, a series that keeps growing (DEC-0108; Zac, 2026-11-07: "MIA should have some kind of understanding of best practices for AI building, development of any kind, honestly everything she does she should have an evolving best practices series of documentation").
 - `core/preparedness.py`: How ready he is if things go wrong (Jarvis brainstorm 4.3, first part; Zac, 2026-11-23: "survival skills, homestead skills ... offline"), worked out in code from his own pantry (core/kitchen_manager.py), never guessed:
 - `core/presence.py`: Presence (DEC-0044, docs/UX_SYSTEM_AUDIT.md): what matters now, across everything MIA keeps, in one ranked list, so nobody has to visit eight screens to find out. Each item says **why** it's there, what **kind** of thing it is (a deadline, a fact, a suggestion, progress), where it came from, where t
+- `core/preserving_path.py`: Food preservation, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: homesteading skills "structure[d] as missions"): water-bath canning, pressure canning, fermenting and pickling, and drying, freezing and cold storage. The jar checks pass from the canning shelf (core/canning_
 - `core/price_actions.py`: Prices on the action contract (Procurement P2, DEC-0172; core/price_book.py): proposed in plain words, approved, run, undoable.
 - `core/price_book.py`: Prices MIA has seen, and what a thing really costs (Procurement P2, DEC-0172; the proposal's section 5).
 - `core/print_parts.py`: Parts to 3D print, made in code (Zac, 2026-11-24: "help me design the devices too ... 3d printing assistant"; docs/future/HUB_AND_ENGINEER_PLAN.md part 2, step 2). The first parts need no CAD program: MIA writes them as STL files (`stl`), the format every slicer opens (Bambu Studio is on his PC), fr
@@ -1052,7 +1055,7 @@
 
 ## tests/: the test suite: what each part must do
 
-788 files, 110,719 lines; 9,128 of 9,196 classes and functions documented
+789 files, 110,814 lines; 9,135 of 9,203 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1635,6 +1638,7 @@
 - `tests/test_self_audit.py`: MIA's weekly self-audit (core/self_audit.py) and her best-practices series (core/practices.py), DEC-0108: what the code audit finds, what the interconnection audit finds and leaves out by design, the docs audit's task, the weekly run's report and tasks, and the series written from the principles and
 - `tests/test_self_knowledge.py`: What MIA can honestly say about herself (core/self_knowledge.py): grounded in real data, never guessed; and a question that only ends with something she has ("what's due in the greenhouse?") isn't one about her. `about_me` reports her real scale from the system map; `my_focus` reflects her Night Sch
 - `tests/test_self_merges.py`: MIA's own changes going in on Claude's pass, the daily summary and the Undo (core/self_merges.py, DEC-0225).
+- `tests/test_self_reliance_paths.py`: The self-reliance courses (2026-11-29): Greenhouse growing, Backyard chickens and Food preservation are registered on core/paths.py's method with their stages, skills and checks; their recorded checks read his own records since a date (eggs in the flock book, harvests weighed, jars on the canning sh
 - `tests/test_self_repair.py`: MIA putting her own services right and telling Zac after (core/self_repair.py, DEC-0222).
 - `tests/test_self_report.py`: MIA's weekly self-report and the standing mission (build plan step 6): what got better and what's slipping, from the loops' own history; Sundays, to the PC's owner only, through the gate; the "Keep MIA healthy" mission works the loops' tasks.
 - `tests/test_sensors.py`: tests/test_sensors.py — sensors that send their own readings (core/sensors.py): a sensor added by a person gets a key shown once and kept as a hash; its readings go through its app's own reading action (the Lab, Power, the Greenhouse) as that person; a key does nothing else, a reading must be a numb

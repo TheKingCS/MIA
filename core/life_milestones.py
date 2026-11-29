@@ -37,10 +37,11 @@ log = get_logger(__name__)
 POUNDS = {"lb": 1.0, "oz": 1 / 16, "kg": 2.20462, "g": 0.00220462}  # a harvest's unit (core.harvest_log.unit_of) to pounds
 
 
-def produce_pounds(context) -> float:
+def produce_pounds(context, since: str = "") -> float:
     """Every harvest in the grow lab that was weighed, in pounds (lb, oz, kg and g converted; heads, bunches and counts
     have no weight and are left out, never guessed), and the greenhouse node's produce harvests MIA kept
-    (core/greenhouse_link.keep_harvests; a fish harvest isn't produce). 0 without either."""
+    (core/greenhouse_link.keep_harvests; a fish harvest isn't produce), on or after `since` (YYYY-MM-DD, "" all time:
+    a learning path's harvest check counts from its stage's start). 0 without either."""
     from core import life_events
     from core.harvest_log import unit_of
 
@@ -48,6 +49,8 @@ def produce_pounds(context) -> float:
     total = 0.0
     for batch in (lab.batches if lab is not None else []):
         for harvest in batch.harvests or []:
+            if since and str(harvest.get("date") or "")[:10] < since[:10]:
+                continue
             factor = POUNDS.get(unit_of(str(harvest.get("unit", ""))))
             try:
                 total += float(harvest.get("amount") or 0) * factor if factor else 0.0
@@ -58,6 +61,8 @@ def produce_pounds(context) -> float:
     except Exception:  # noqa: BLE001 - a history that can't be read leaves the node's part out
         node = []
     for e in node:
+        if since and str(e.at)[:10] < since[:10]:
+            continue
         factor = POUNDS.get(unit_of(str(e.payload.get("unit", ""))))
         if factor and e.payload.get("kind") != "harvest_fish":
             try:
@@ -67,14 +72,17 @@ def produce_pounds(context) -> float:
     return round(total, 2)
 
 
-def eggs_collected(context) -> float:
-    """Every egg logged as collected in the flock book, all flocks together. 0 without one."""
+def eggs_collected(context, since: str = "") -> float:
+    """Every egg logged as collected in the flock book, all flocks together, on or after `since` (YYYY-MM-DD, "" all
+    time). 0 without one."""
     flock = getattr(context, "flock", None)
-    return float(sum(e.count or 0 for e in (flock.entries if flock is not None else []) if e.kind == "eggs"))
+    return float(sum(e.count or 0 for e in (flock.entries if flock is not None else [])
+                     if e.kind == "eggs" and (not since or str(e.date or "")[:10] >= since[:10])))
 
 
-def jars_canned(context) -> float:
-    """Every jar put up on the canning shelf, from its `canned` life events (an undone batch is dropped)."""
+def jars_canned(context, since: str = "") -> float:
+    """Every jar put up on the canning shelf, from its `canned` life events (an undone batch is dropped), on or after
+    `since` (YYYY-MM-DD, "" all time)."""
     from core import life_events
 
     try:
@@ -85,6 +93,8 @@ def jars_canned(context) -> float:
     undone = life_events.reversed_ids(events)
     total = 0.0
     for event in events:
+        if since and str(event.at)[:10] < since[:10]:
+            continue
         if event.type == "canned" and event.event_id not in undone:
             try:
                 total += float(event.payload.get("jars") or 0)

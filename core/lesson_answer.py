@@ -132,12 +132,50 @@ ASKS: dict[tuple, re.Pattern] = {
                                              r".{0,20}\b(?:" + _FISH + r"|fish)\b" + _NOT_FISH),
     ("gardening", "seed_starting"): re.compile(r"\bstart\w*\s+(?:my\s+|the\s+)?(?:\w+\s+)?seeds?\b|\bseeds?\s+"
                                                r"(?:indoors|inside)\b"),
+    # the self-reliance courses (2026-11-29): greenhouse, chickens and preserving, each by its own subject's words
+    ("greenhouse", "heat_safe"): re.compile(r"\b(?:heat|warm)\w*\s+(?:up\s+)?(?:a\s+|the\s+|my\s+)?(?:greenhouse|"
+                                            r"high tunnel|hoop house)\b|\b(?:greenhouse|high tunnel|hoop house)\b.{0,30}"
+                                            r"\b(?:warm|from freezing|in (?:the )?winter)\b"),
+    ("greenhouse", "heat_vent"): re.compile(r"\bvent\w*\s+(?:a\s+|the\s+|my\s+)?(?:greenhouse|high tunnel|hoop "
+                                            r"house)\b|\b(?:greenhouse|high tunnel|hoop house)\b.{0,30}\b(?:too hot|"
+                                            r"cool|get|vent\w*|overheat\w*)\b|\bhow hot\b.{0,30}\bgreenhouse\b"),
+    ("greenhouse", "pollinate"): re.compile(r"\b(?:hand[- ]?)?pollinat\w*\b"),
+    ("greenhouse", "cycle"): re.compile(r"\bcycl\w*\s+(?:\w+\s+){0,2}(?:aquaponics?|system|tank)\b|\bstart\w*\s+"
+                                        r"(?:an?\s+|my\s+)?aquaponics\b"),
+    ("greenhouse", "ipm"): re.compile(r"\b(?:aphids?|whitefl(?:y|ies)|fungus gnats|thrips)\b(?=.*\b(?:greenhouse|hoop "
+                                      r"house|high tunnel)\b)|\bsticky (?:cards?|traps?)\b"),
+    ("chickens", "predators"): re.compile(r"\b(?:raccoons?|fox(?:es)?|predators?|hawks?|possums?|opossums?|weasels?|"
+                                          r"minks?|snakes?|rats?)\b.{0,30}\b(?:coop|chickens?|hens?|flock|run|eggs)\b|"
+                                          r"\bpredator[- ]proof\w*"),
+    ("chickens", "space"): re.compile(r"\b(?:big|large)\b.{0,25}\b(?:chicken\s+)?(?:coop|run)\b|\bnest(?:ing)?\s+"
+                                      r"box\w*|\broost\w*\b(?=.*\b(?:chickens?|hens?|coop)\b)|\bbuild\s+(?:a\s+)?"
+                                      r"(?:chicken\s+)?coop\b"),
+    ("chickens", "brooder"): re.compile(r"\bbrooder\b|\b(?:raise|raising|care for|keep)\s+(?:baby\s+)?chicks\b|"
+                                        r"\bchicks?\b.{0,20}\b(?:warm|heat|temperature)\b"),
+    ("chickens", "biosecurity"): re.compile(r"\b(?:introduce|add)\w*\s+(?:new\s+)?(?:chickens|hens|birds)\b|"
+                                            r"\bquarantin\w*\s+(?:new\s+)?(?:chickens|hens|birds)\b|\bavian (?:flu|"
+                                            r"influenza)\b|\bbird flu\b"),
+    ("preserving", "canner"): re.compile(r"\bpressure[- ]?can\w*|\b(?:i|we|to)\s+can\s+(?:my\s+|the\s+|some\s+)?"
+                                         r"(?:green beans|beans|corn|carrots|potatoes|meat|chicken|venison|beef|soup|"
+                                         r"stock|broth|vegetables|veggies)\b"),
+    ("preserving", "acid"): re.compile(r"\bwater[- ]?bath\w*|\b(?:i|we|to)\s+can\s+(?:my\s+|the\s+|some\s+)?"
+                                       r"(?:tomatoes|jam|jelly|salsa|peaches|pears|fruit|applesauce|apple butter)\b|"
+                                       r"\b(?:start|get started)\s+canning\b"),
+    ("preserving", "ferment"): re.compile(r"\b(?:sauerkraut|kimchi|ferment(?:ed|ing)?\s+(?:\w+\s+)?(?:vegetables|"
+                                          r"veggies|cabbage|carrots|peppers|hot sauce|food))\b|\bferment\s+(?:my\s+)?"
+                                          r"(?:cabbage|vegetables|veggies|carrots|peppers)\b"),
+    ("preserving", "pickle"): re.compile(r"\bpickl(?:e|es|ed|ing)\b(?!\s*ball)"),
+    ("preserving", "freeze_dry"): re.compile(r"\bblanch\w*\b|\bfreez\w*\s+(?:my\s+|the\s+|fresh\s+)?(?:vegetables|"
+                                             r"veggies|green beans|beans|corn|peppers|produce|harvest)\b|"
+                                             r"\bdehydrat\w*\s+(?:\w+\s+)?(?:fruit|apples|herbs|vegetables|food)\b|"
+                                             r"\bmake\s+(?:\w+\s+)?jerky\b"),
 }
 _HOWTO = re.compile(r"\b(?:should (?:i|we) (?:form|start|get|set up|be|become) (?:a|an|my) (?:llc|sole proprietor\w*|"
                     r"business (?:structure|entity))\b|is an llc worth|"
                     r"(?:do|would) (?:i|we) need an llc|llc or (?:a )?sole|sole proprietor or|what size|which size|what hook|which hook|what knot|which knot|what(?:'s| is) the best knot|"
                     r"give me a|show me a|"
-                    r"how hot|what temp\w*|where (?:do|should|can|would) (?:i|you)|do i need a|"
+                    r"how hot|how (?:big|large|warm)|how many nest(?:ing)? box\w*|"
+                    r"what temp\w*|where (?:do|should|can|would) (?:i|you)|do i need a|"
                     r"how (?:do|should|would|can|could) (?:i|you|one|we)|how to|what'?s the (?:best|right|safest) "
                     r"way to|what is the (?:best|right|safest) way to|best way to|"
                     r"teach me (?:how )?to|show me how to|what(?:'s| is) a good|what should i (?:make|build) "
