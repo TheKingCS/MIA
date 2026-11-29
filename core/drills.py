@@ -8,7 +8,9 @@ it in a simulator first). A drill puts him in a situation and asks a few decisio
 best, fine or wrong, with why, written from the course's own sources (a survival drill from core/bushcraft.py's:
 US Army ATP 3-50.21, the BSA Fieldbook, the CDC and the EPA, and for a power outage the CDC on generators and
 carbon monoxide and the USDA on food in a fridge and freezer without power; the flock from land-grant extension
-backyard poultry guides; first aid (a deep cut, choking) from the American Red Cross and the American Heart
+backyard poultry guides (chicks in the brooder too); a greenhouse morning, pressure canning and a first batch of soap
+from the self-reliance courses' own lessons (core/greenhouse_path.py, core/preserving_path.py, core/crafts_path.py);
+first aid (a deep cut, choking) from the American Red Cross and the American Heart
 Association, in the same words as the emergency floor (core/first_aid_floor.py), so a drill never teaches what the
 floor wouldn't say, and with no medicine doses; money from core/money_path.py's (the CFPB's guides on emergency savings and debt); a market day from
 core/business_path.py's (the SBA's guides); canning from core/gardening_path.py's, the USDA Complete
@@ -521,6 +523,123 @@ DRILLS: tuple = (
                  ("Trust the block: it was set with the tape", "wrong",
                   "A block can be set from the wrong side of a mark or slip as it's clamped; one check catches it.")),
           ), "cut_list"),
+    # the self-reliance courses' drills (2026-11-29), from their own lessons: core/chickens_path.py,
+    # core/greenhouse_path.py, core/preserving_path.py, core/crafts_path.py
+    Drill("chicks_arrive", "chickens", "The chicks arrive",
+          "A box of day-old chicks has just come home. The brooder's set up in the garage with a heat source, pine "
+          "shavings, chick starter and a waterer.",
+          (
+              _q("How warm should it be under the heat this first week?",
+                 ("About 95 °F (35 °C), dropping about 5 °F a week", "best",
+                  "Day-olds can't hold their own heat yet; 95 °F, then 5 °F less each week until they're feathered."),
+                 ("Room temperature: they have their down", "wrong",
+                  "Down isn't enough: chilled chicks pile up and die in the first days."),
+                 ("As hot as the lamp will go", "wrong",
+                  "Overheated chicks pant and dehydrate; give them warmth with room to move away from it.")),
+              _q("An hour later they're all piled up under the heat, cheeping loudly. What does it mean?",
+                 ("They're cold: bring the heat closer or warmer", "best",
+                  "Watch the chicks, not just the thermometer: huddled under the heat is cold."),
+                 ("They're happy: that's how chicks sleep", "wrong",
+                  "Content chicks spread out and sleep quietly; a loud pile is cold chicks."),
+                 ("They're too hot: turn the heat off", "wrong",
+                  "Too hot is the opposite: spread to the edges, panting, wings held out.")),
+              _q("A chick has droppings caked over its vent. What do you do?",
+                 ("Soak it off gently with warm water and dry the chick", "best",
+                  "Pasty butt blocks the vent and can kill a chick; soaking it off is the fix, and checking daily."),
+                 ("Pull it off dry", "wrong", "Pulling tears the skin underneath; soak it loose instead."),
+                 ("Leave it: it'll fall off", "wrong", "A blocked vent can kill a chick within a day or two.")),
+              _q("You're using a heat lamp. How is it hung?",
+                 ("Fastened two ways, so it can't fall into the bedding (or a heat plate instead)", "best",
+                  "A fallen heat lamp is a common cause of brooder and coop fires."),
+                 ("By its own cord from a nail", "wrong", "Cords and clamps slip; a lamp in shavings starts a fire."),
+                 ("Clamped to the side of the box", "fine",
+                  "Better than the cord alone, but clamps slip: add a second fastening, or use a heat plate.")),
+          ), "brooder"),
+    Drill("greenhouse_morning", "greenhouse", "A sunny winter morning",
+          "It was 28 °F (-2 °C) overnight. By 10 am the sun is out and the thermometer inside the greenhouse "
+          "reads 82 °F (28 °C) and climbing. There's an aquaponics tank at one end.",
+          (
+              _q("What do you do about the heat?",
+                 ("Open the vents now, and close up again in the late afternoon", "best",
+                  "Open at about 80 to 85 °F; a closed greenhouse in sun can pass 100 °F within the hour, even in "
+                  "winter, and closing in the afternoon keeps the day's heat for the night."),
+                 ("Leave it shut: it's winter, the plants want the warmth", "wrong",
+                  "Heat, not cold, is what kills most greenhouse crops on a sunny day."),
+                 ("Open everything and leave it open tonight too", "wrong",
+                  "Leaving it open into a freezing night loses the heat the plants need to get through it.")),
+              _q("When do you water?",
+                 ("Now, in the morning, at the soil", "best", "Leaves dry by night, which keeps mildew and rot away."),
+                 ("This evening, over the leaves", "wrong", "Wet leaves in still night air are where disease starts."),
+                 ("Every day at the same time, whatever the soil's like", "fine",
+                  "A routine helps, but water by feel: when the top inch is dry, deeply.")),
+              _q("The sticky cards are covered in aphids. What first?",
+                 ("Wash them off, remove the worst leaves and bring in beneficial insects", "best",
+                  "Least harmful first; with the tank in the house, sprays are the last thing."),
+                 ("Spray insecticidal soap over everything", "wrong",
+                  "With aquaponics in the same house, even soap and pyrethrin sprays can kill the fish."),
+                 ("Ignore them: they'll go in the cold", "wrong",
+                  "Under cover with no rain or predators, aphids multiply fast.")),
+          ), "heat_vent"),
+    Drill("pressure_canner", "preserving", "Pressure canning green beans",
+          "You've packed quarts of green beans by a tested recipe and they're in the pressure canner with the lid "
+          "locked. You're below 1,000 ft with a weighted gauge.",
+          (
+              _q("Steam's coming out of the open vent. What next?",
+                 ("Let it vent steadily for 10 minutes, then put the weight on", "best",
+                  "Venting pushes the air out; air left inside means a lower temperature than the gauge says."),
+                 ("Put the weight on straight away", "wrong",
+                  "Without venting, trapped air keeps the canner below the temperature the time is for."),
+                 ("Vent for a minute or two", "wrong", "It takes 10 minutes of steady steam to clear the air.")),
+              _q("When do you start timing?",
+                 ("When it reaches 10 lb on the weighted gauge", "best",
+                  "The recipe's time counts at pressure, and 10 lb is the weighted gauge's at 1,000 ft or below."),
+                 ("As soon as the weight goes on", "wrong", "Until it's at pressure, it isn't at 240 °F."),
+                 ("When the jars went in", "wrong", "Time before pressure doesn't count.")),
+              _q("Halfway through, the pressure drops below 10 lb. What do you do?",
+                 ("Bring it back up, and start the time again from zero", "best",
+                  "A drop means the food may not have held 240 °F: the full time starts over."),
+                 ("Bring it back up and carry on the timing", "wrong",
+                  "The time before the drop doesn't count; restart it."),
+                 ("Add a few minutes to make up for it", "wrong", "Only the full time, again, is tested.")),
+              _q("The time's up. How do you finish?",
+                 ("Turn off the heat and let it come down to zero on its own, then wait before opening", "best",
+                  "Forcing it down can break seals and pull liquid from the jars."),
+                 ("Lift the weight to let the steam out fast", "wrong",
+                  "Rapid release can make jars boil over, lose liquid and fail to seal."),
+                 ("Run cold water over the canner", "wrong", "Never: forced cooling is unsafe and ruins the batch.")),
+              _q("A friend says you could do the next batch in an Instant Pot. Can you?",
+                 ("No: an electric pressure cooker isn't a pressure canner", "best",
+                  "It can't be trusted to hold the temperature; the USDA advises against canning in one."),
+                 ("Yes, if it has a canning button", "wrong",
+                  "A button doesn't make it a tested canner; only a pressure canner is."),
+                 ("Yes, for small jars", "wrong", "Size doesn't change it: it isn't a tested method.")),
+          ), "canner"),
+    Drill("first_soap", "crafts", "A first batch of soap",
+          "You're making cold-process soap from a recipe you ran through a lye calculator. The oils are weighed and "
+          "warm; the lye and water are weighed out.",
+          (
+              _q("How do you mix the lye solution?",
+                 ("Lye into the water, slowly, with goggles and gloves on, somewhere airy", "best",
+                  "Lye heats water fast and gives off fumes; adding lye to water keeps it from erupting."),
+                 ("Water onto the lye", "wrong", "Water poured on lye can boil up and spatter caustic solution."),
+                 ("In the kitchen with the windows shut so it doesn't cool", "wrong",
+                  "The fumes need air: ventilate.")),
+              _q("What do you mix it in?",
+                 ("Stainless steel, or heavy PP (5) or HDPE (2) plastic", "best", "They stand up to lye."),
+                 ("An aluminium pot", "wrong", "Lye attacks aluminium and gives off hydrogen."),
+                 ("A glass jar", "wrong", "Lye etches glass, and a hot jar can crack.")),
+              _q("A splash of lye solution lands on your forearm. What now?",
+                 ("Rinse it under running water for 15 to 20 minutes", "best",
+                  "Running water for a long time is the first aid; get medical help for more than a small splash."),
+                 ("Splash vinegar on it to neutralize it", "wrong",
+                  "Never vinegar: the reaction adds heat to the burn. Water, and plenty of it."),
+                 ("Wipe it off and keep going", "wrong", "Lye keeps burning until it's rinsed away.")),
+              _q("You decide to swap the olive oil for coconut oil. What do you do?",
+                 ("Run the recipe through the lye calculator again", "best",
+                  "Each oil takes a different amount of lye; the calculator keeps the bar mild."),
+                 ("Swap it gram for gram", "wrong", "Coconut oil needs more lye than olive: the bar comes out off."),
+                 ("Add a little extra lye to be safe", "wrong", "Extra lye is what makes a bar burn.")),
+          ), "lye_safe"),
 )
 
 
@@ -537,6 +656,10 @@ def by_id(drill_id: str) -> Optional[Drill]:
 # Words that name a drill besides its title's ("the power outage drill", "a blackout drill").
 # never the bare "power" (the Fable review: "quiz me on the power rule for calculus" had started the outage drill)
 ALSO = {"power_out": ("power outage", "outage", "blackout", "power out", "generator", "power cut", "no power"),
+        "chicks_arrive": ("chicks", "baby chicks", "brooder"),
+        "greenhouse_morning": ("greenhouse", "hoop house", "high tunnel"),
+        "pressure_canner": ("pressure canner", "pressure canning", "pressure can"),
+        "first_soap": ("soap", "soap making", "lye"),
         "flock_night": ("flock", "chicken", "chickens", "hens", "coop", "poultry"),
         "surprise_bill": ("money", "finance", "budget", "surprise bill", "debt"),
         "market_day": ("market day", "market", "business", "farmers market", "pricing"),
@@ -548,12 +671,14 @@ ALSO = {"power_out": ("power outage", "outage", "blackout", "power out", "genera
 
 
 def named(words: str) -> Optional[Drill]:
-    """Pure logic. The drill his words name by its own words (`ALSO`: "the power outage drill") or its title or a word
-    of it ("the water drill"), or None. "Fire drill" alone is the house's kind, not this."""
+    """Pure logic. The drill his words name by its own words (`ALSO`: "the power outage drill"; the longest words win,
+    so "pressure canning" is the pressure canner's, never the green beans') or its title or a word of it ("the water
+    drill"), or None. "Fire drill" alone is the house's kind, not this."""
     said = re.sub(r"\bfire drill\b", " ", str(words or "").lower())
-    for drill in DRILLS:
-        if any(re.search(rf"\b{re.escape(w)}\b", said) for w in ALSO.get(drill.id, ())):
-            return drill
+    hits = [(len(w), -n, drill) for n, drill in enumerate(DRILLS) for w in ALSO.get(drill.id, ())
+            if re.search(rf"\b{re.escape(w)}\b", said)]
+    if hits:  # the longest words win: "pressure canning" over "canning", whatever the order
+        return max(hits, key=lambda h: h[:2])[2]
     for drill in DRILLS:
         title = drill.title.lower()
         if title in said or any(re.search(rf"\b{w}\b", said) for w in title.split() if len(w) > 3):
@@ -563,7 +688,9 @@ def named(words: str) -> Optional[Drill]:
 
 FIRST_AID = ("deep_cut", "choking")  # "a first aid drill": one of these, by the day
 FOR_KIND = {"bleeding": "deep cut", "choking": "choking"}  # an emergency floor kind's drill, said to start it
-_COURSE_WORDS = {"gardening": r"\b(canning|preserving|food safety)\b",
+_COURSE_WORDS = {"preserving": r"\b(preserving|food preservation)\b",
+                 "gardening": r"\b(canning|food safety)\b", "chickens": r"\b(chickens?|poultry)\b",
+                 "crafts": r"\b(crafts?|crafting)\b",
                  "carpentry": r"\b(carpentry|circular saw|saw|woodworking)\b"}
 
 

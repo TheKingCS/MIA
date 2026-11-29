@@ -9,7 +9,8 @@ page's data; and a drill never touching his path.
 The canning and carpentry drills by their courses' words, and the Classroom's list of courses with labs or drills.
 And ordinary messages (a stud, a worst case scenario, a drill at work) that never start one, with commands let
 through while one waits.
-The power outage drill too, named by its own words.
+The power outage drill too, named by its own words. And the self-reliance courses' drills (the chicks, a greenhouse
+morning, pressure canning, a first soap batch), the Classroom listing their courses last.
 The flock drill too, its extension rules kept.
 The money drill too, on Money basics.
 The market day drill too, on Small business basics.
@@ -72,7 +73,8 @@ def test_canning_and_carpentry_drills_by_their_courses_words_and_the_classroom_l
     Survival has six drills now, the power outage and two for first aid among them.
     Gardening and homesteading has two drills now, the flock's beside the canning one.
     Money basics is listed among them too.
-    Small business basics is listed too, and Guitar, with its first jam."""
+    Small business basics is listed too, and Guitar, with its first jam; the chickens, greenhouse, preserving and
+    crafts courses after them."""
     canning = drills.reply(None, _said(), "give me a canning drill")
     assert canning.startswith("Drill: Putting up green beans.")
     carpentry = drills.reply(None, _said(), "run a carpentry drill")
@@ -83,7 +85,7 @@ def test_canning_and_carpentry_drills_by_their_courses_words_and_the_classroom_l
     assert drills.judge(beans, 2, 1)["verdict"] == "wrong" and "pressure canner" in drills.judge(beans, 2, 1)["best"]
     listed = lab_page.hands_on()
     assert [c["id"] for c in listed] == ["esp32", "arduino", "bushcraft", "gardening", "money", "business", "guitar",
-                                         "carpentry"]
+                                         "carpentry", "chickens", "greenhouse", "preserving", "crafts"]
     assert listed[3]["what"] == "Lessons, and 2 drills that judge each call"
     assert listed[2]["what"] == "Lessons, and 6 drills that judge each call"
 
@@ -169,3 +171,21 @@ def test_the_market_day_drill_keeps_price_records_and_refunds_right_and_leaves_h
     assert market.program == "business" and drills.judge(market, 1, 0)["verdict"] == "wrong"
     assert drills.judge(market, 2, 0)["verdict"] == "best" and drills.judge(market, 4, 1)["verdict"] == "wrong"
     assert drills.reply(None, _said(), "how is my business doing?") is None
+
+
+
+def test_the_self_reliance_courses_drills_by_their_words_and_their_lessons_verdicts():
+    """The chicks, a greenhouse morning, pressure canning and a first soap batch: each found by its own words ("a
+    pressure canning drill" never the green beans'), on its course, and judged as its lesson says."""
+    for words, drill_id in (("give me a pressure canning drill", "pressure_canner"), ("a canning drill", "canning_day"),
+                            ("give me a brooder drill", "chicks_arrive"), ("a greenhouse drill", "greenhouse_morning"),
+                            ("a soap drill", "first_soap"), ("a preserving drill", "pressure_canner"),
+                            ("a crafts drill", "first_soap"), ("give me a chicken drill", "flock_night")):
+        assert drills.find(words).id == drill_id, words
+    canner = drills.by_id("pressure_canner")
+    assert drills.judge(canner, 3, 1)["verdict"] == "wrong"  # carrying on the timing after a drop
+    assert drills.judge(canner, 5, 0)["verdict"] == "best"  # an Instant Pot isn't a pressure canner
+    soap = drills.by_id("first_soap")
+    assert drills.judge(soap, 3, 1)["verdict"] == "wrong" and "vinegar" in soap.questions[2].choices[1].text
+    for drill_id in ("chicks_arrive", "greenhouse_morning", "pressure_canner", "first_soap"):
+        assert drills.lesson_title(drills.by_id(drill_id)), drill_id
