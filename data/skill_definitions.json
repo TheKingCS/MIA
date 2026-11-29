@@ -29,6 +29,7 @@
     { "skill_id": "electronics", "name": "Electronics", "category": "Maker", "icon": "🔌", "tier": 1 },
     { "skill_id": "soldering", "name": "Soldering", "category": "Maker", "icon": "🔥", "tier": 2, "prerequisite_skill_ids": ["electronics"] },
     { "skill_id": "laser_engraving", "name": "Laser Engraving", "category": "Maker", "icon": "✨", "tier": 1 },
+    { "skill_id": "crafting", "name": "Crafting", "category": "Maker", "icon": "🕯️", "tier": 1 },
     { "skill_id": "repair", "name": "Repair", "category": "Maker", "icon": "🛠️", "tier": 1 },
 
     { "skill_id": "gardening", "name": "Gardening", "category": "Homestead", "icon": "🌱", "tier": 1 },

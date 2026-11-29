@@ -2,7 +2,8 @@
 tests.test_self_reliance_paths
 ================================
 
-The self-reliance courses (2026-11-29): Greenhouse growing, Backyard chickens and Food preservation are registered
+The self-reliance courses (2026-11-29): Greenhouse growing, Backyard chickens, Food preservation and Homestead crafts
+(its selling check from the ledger; soap scum or wax on the car no craft lesson) are registered
 on core/paths.py's method with their stages, skills and checks; their recorded checks read his own records since a
 date (eggs in the flock book, harvests weighed, jars on the canning shelf); their how-tos are answered from their
 lessons, never pickleball, a house's heat, a dryer vent or beer.
@@ -93,3 +94,35 @@ def test_the_older_lessons_keep_their_questions():
     assert lesson_answer.find("how do I check chickens for mites") == ("gardening", "flock_care")
     said = lesson_answer.reply(None, "how do I can green beans")
     assert said.startswith('From the Food preservation course, "The pressure canner"') and "240" in said
+
+
+def test_homestead_crafts_is_a_course_and_its_selling_check_reads_the_ledger(tmp_path):
+    from core.ledger_manager import LedgerManager
+
+    program = paths.program_of(None, "crafts")
+    assert program is not None and program.skill == "crafting" and paths.problems(program) == []
+    context = SimpleNamespace()
+    context.ledger = ledger = LedgerManager(context, data_dir=tmp_path)
+    ledger.add_revenue(12, "soap", date="2026-11-02")
+    ledger.add_revenue(30, "candle", date="2026-10-01")
+    ledger.add_revenue(0, "a gift", date="2026-11-03")
+    assert paths.SOURCES["sales"].read(context, "2026-11-01") == 1
+    assert paths.SOURCES["sales"].read(SimpleNamespace(), "2026-11-01") is None
+
+
+@pytest.mark.parametrize("words, lesson", [
+    ("how do I make soap", ("crafts", "lye_safe")), ("how do I handle lye safely", ("crafts", "lye_safe")),
+    ("how do I make candles", ("crafts", "melt_pour")), ("what size wick for a mason jar", ("crafts", "wick")),
+    ("how do I saddle stitch", ("crafts", "cut_stitch")), ("how do I burnish leather edges", ("crafts", "cut_stitch")),
+])
+def test_the_crafts_how_tos_are_answered_from_its_lessons(words, lesson):
+    assert lesson_answer.find(words) == lesson, words
+
+
+@pytest.mark.parametrize("words", [
+    "how do I make soap scum go away", "how do I melt wax off my car", "how do I unclog a drain with lye",
+    "how do I fix my leather couch", "how do I clean candle wax off carpet", "how do I make soup",
+])
+def test_soap_scum_or_wax_on_the_car_are_no_craft_lessons(words):
+    found = lesson_answer.find(words)
+    assert found is None or found[0] != "crafts", words

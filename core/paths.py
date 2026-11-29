@@ -151,7 +151,7 @@ def _builtins() -> None:
     (core/arduino_path.py), Money basics (core/money_path.py), Small business basics (core/business_path.py) and
     Fishing basics (core/fishing_path.py) and Soldering and the meter (core/soldering_path.py); Greenhouse growing,
     Backyard chickens and Food preservation (core/greenhouse_path.py, core/chickens_path.py,
-    core/preserving_path.py: the self-reliance skills, 2026-11-29)."""
+    core/preserving_path.py: the self-reliance skills, 2026-11-29), and Homestead crafts (core/crafts_path.py)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -167,6 +167,7 @@ def _builtins() -> None:
     import core.greenhouse_path  # noqa: F401  (Greenhouse growing, 2026-11-29)
     import core.chickens_path  # noqa: F401  (Backyard chickens, 2026-11-29)
     import core.preserving_path  # noqa: F401  (Food preservation, 2026-11-29)
+    import core.crafts_path  # noqa: F401  (Homestead crafts, 2026-11-29)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:
@@ -704,6 +705,9 @@ SOURCES: dict[str, Source] = {
             "core.life_milestones", fromlist=["x"]).eggs_collected(c, since))),
     "jars": Source("jars put up on the canning shelf", "jars", lambda c, since: __import__(
         "core.life_milestones", fromlist=["x"]).jars_canned(c, since)),
+    "sales": Source("sales in the workshop's ledger", "sales", lambda c, since: (
+        None if getattr(c, "ledger", None) is None else float(sum(
+            1 for r in c.ledger.all_revenue() if (r.amount or 0) > 0 and str(r.date or "")[:10] >= since[:10])))),
 }
 
 

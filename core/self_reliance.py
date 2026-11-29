@@ -120,7 +120,7 @@ AREAS: tuple[Area, ...] = (
     Area("power", "Water and power", "☀️", "Water caught or pumped, and power of your own.", ("soldering",),
          ("built_water_system", "built_well_pump", "built_power_station"), None,
          (("build", "building comes before the install"),)),
-    Area("sell", "Make and sell", "🧵", "What you make, sold.", ("business",), (),
+    Area("sell", "Make and sell", "🧵", "Crafts made well, and sold.", ("crafts", "business"), (),
          Record("made", _sales, "sales", (1, 10, 50, 200)), (("woodwork", "something to sell first"),),
          (10, 11, 12), "the holiday markets"),
     Area("wild", "Wild skills", "🏕️", "Fire, water, shelter and fishing: at home in the woods.",

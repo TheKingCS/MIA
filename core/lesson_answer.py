@@ -164,6 +164,15 @@ ASKS: dict[tuple, re.Pattern] = {
     ("preserving", "ferment"): re.compile(r"\b(?:sauerkraut|kimchi|ferment(?:ed|ing)?\s+(?:\w+\s+)?(?:vegetables|"
                                           r"veggies|cabbage|carrots|peppers|hot sauce|food))\b|\bferment\s+(?:my\s+)?"
                                           r"(?:cabbage|vegetables|veggies|carrots|peppers)\b"),
+    ("crafts", "lye_safe"): re.compile(r"\b(?:make|making)\s+(?:my\s+(?:own\s+)?|homemade\s+|cold[- ]process\s+)?"
+                                       r"(?:bar\s+)?soap\b|\b(?:handle|mix|use|add)\w*\s+lye\b|\bcold[- ]process\b"),
+    ("crafts", "melt_pour"): re.compile(r"\b(?:make|making|pour\w*)\s+(?:my\s+own\s+|some\s+)?(?:\w+\s+)?candles?\b"
+                                        r"|\bmelt\w*\s+(?:\w+\s+)?wax\b"),
+    ("crafts", "wick"): re.compile(r"\bwick(?:s|ing)?\b(?=.*\bcandles?\b)|\bcandles?\b.{0,30}\b(?:tunnel\w*|"
+                                   r"smok\w*)\b|\b(?:what|which) size wick\b"),
+    ("crafts", "cut_stitch"): re.compile(r"\bsaddle[- ]stitch\w*|\bstitch\w*\s+(?:\w+\s+)?leather\b|"
+                                         r"\bburnish\w*\s+(?:\w+\s+)?(?:leather|edges?)\b|\bmake\s+(?:a\s+)?leather\s+"
+                                         r"(?:wallet|belt|sheath|strap)\b"),
     ("preserving", "pickle"): re.compile(r"\bpickl(?:e|es|ed|ing)\b(?!\s*ball)"),
     ("preserving", "freeze_dry"): re.compile(r"\bblanch\w*\b|\bfreez\w*\s+(?:my\s+|the\s+|fresh\s+)?(?:vegetables|"
                                              r"veggies|green beans|beans|corn|peppers|produce|harvest)\b|"
@@ -188,6 +197,10 @@ _NOT_BENCH_SOLDER = (r"\b(?:pipes?|copper|plumbing|sweat\w*|fittings?|stained gl
 # What a lesson's words also mean but it doesn't teach (the sixth review): a fire pit or fire insurance, the tank's or
 # the aquaponics' water, a seed company
 NOT_ASKS = {
+    # soap scum or a dispenser, and wax to get off a car, a carpet or skis, are no craft lessons (2026-11-29)
+    ("crafts", "lye_safe"): re.compile(r"\bsoap\s+(?:scum|dispenser|dish|residue|stain)\w*|\b(?:drain|oven)\b"),
+    ("crafts", "melt_pour"): re.compile(r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"
+                                        r"snowboard|surfboard|ears?|floor|counter|tablecloth)\b"),
     # the Fable review of the skills sweep (2026-11-26): sweet potatoes chill-injure at the potato's temperatures, and
     # cooked food, recipes and pests aren't the lesson's
     ("gardening", "dry_store"): re.compile(r"\bsweet\s*potato\w*|\bseed potato\w*|\b(?:cooked|roasted|mashed|baked|fried|"
