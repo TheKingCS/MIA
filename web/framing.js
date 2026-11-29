@@ -45,14 +45,15 @@
       el("input", { type: "number", min: "6", max: "40", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
     const changed = pendingWidth !== width || pendingLength !== length || pendingKind !== kind;
     const pick = el("select", { "aria-label": "What to build", onchange: (e) => { pendingKind = e.target.value; } },
-      ...[["shed", "A shed"], ["deck", "A deck"]].map(([v, t]) => el("option", { value: v, selected: v === pendingKind }, t)));
+      ...[["shed", "A shed"], ["deck", "A deck"], ["wall", "A house wall"]].map(([v, t]) => el("option", { value: v, selected: v === pendingKind }, t)));
     return el("section", { class: "glass fs-size" },
       el("label", {}, "Build", pick),
-      input(pendingKind === "deck" ? "Out from the house, ft" : "Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
-      input(pendingKind === "deck" ? "Along the house, ft" : "Length, ft", pendingLength, (n) => { pendingLength = n; }),
+      input(pendingKind === "deck" ? "Out from the house, ft" : pendingKind === "wall" ? "Tall, ft" : "Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
+      input(pendingKind === "deck" ? "Along the house, ft" : pendingKind === "wall" ? "Long, ft" : "Length, ft", pendingLength, (n) => { pendingLength = n; }),
       btn("Start Over", () => { width = pendingWidth; length = pendingLength; kind = pendingKind; answers = []; refresh(); }, "btn-primary"),
       el("p", { class: "dim" }, changed ? "The change starts on Start Over."
-        : (kind === "deck" ? "A deck 6 to 16 ft out from the house (the joists' span), up to 40 ft along it."
+        : (kind === "wall" ? "A 2x6 house wall 8, 9 or 10 ft tall, up to 24 ft long, with a window."
+          : kind === "deck" ? "A deck 6 to 16 ft out from the house (the joists' span), up to 40 ft along it."
           : "A shed 6 to 16 ft wide, up to 24 ft long; the short side is the joists' span.")));
   }
 
@@ -80,7 +81,7 @@
   function finished() {
     return el("section", { class: "glass fs-ask" },
       el("p", { class: "pw-label" }, "Done · " + data.shed.title),
-      el("p", { class: "fs-q" }, (data.shed.kind === "deck" ? "Built: " : "Framed and dried in: ") + data.right + " of " + data.of + " right."),
+      el("p", { class: "fs-q" }, ({ deck: "Built: ", wall: "Framed, sheathed and wrapped: " }[data.shed.kind] || "Framed and dried in: ") + data.right + " of " + data.of + " right."),
       el("div", { class: "tm-row" },
         btn("Make It a Mission", () => MIAShell.act({ kind: "framing.mission", params: { width: data.shed.width, length: data.shed.length, kind: data.shed.kind } }), "btn-primary"),
         btn("Run It Again", () => { answers = []; refresh(); })),
@@ -106,7 +107,7 @@
       sizes(),
       trouble,
       data.done ? finished() : asking(data.next),
-      el("div", { class: "fs-views" }, view(d.plan, false, newest), view(d.side, true, newest), d.end ? view(d.end, true, newest) : null),
+      el("div", { class: "fs-views" }, view(d.plan, !!d.plan.up, newest), d.side ? view(d.side, true, newest) : null, d.end ? view(d.end, true, newest) : null),
       verdicts(),
       el("p", { class: "dim" }, data.note),
     ].filter(Boolean));

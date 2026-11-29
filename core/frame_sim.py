@@ -61,7 +61,8 @@ _NEGATED = re.compile(r"\b(?:no|not|don't|dont|do not|without|never|needn't|no n
 @dataclass(frozen=True)
 class Shed:
     """The simulated building: width (the joists' span, the short side) and length in feet, and its kind: a "shed"
-    (this module's steps) or a "deck" (core/deck_sim.py's); a shed's door in inches."""
+    (this module's steps), a "deck" (core/deck_sim.py's) or a house "wall" (core/wall_sim.py's: `width` its height);
+    a shed's door in inches."""
     width: float
     length: float
     kind: str = "shed"
@@ -77,16 +78,23 @@ class Shed:
         return f"{self.width:g} x {self.length:g} {self.kind}"
 
 
-KINDS = ("shed", "deck")
-LIMITS = {"shed": (16, 24), "deck": (16, 40)}  # the most width (the span) and length each kind's sim works out
+KINDS = ("shed", "deck", "wall")
+# the most width (a shed's or deck's span; a wall's height) and length each kind's sim works out
+LIMITS = {"shed": (16, 24), "deck": (16, 40), "wall": (10, 24)}
+LEAST = {"shed": 6, "deck": 6, "wall": 8}  # the least width each kind's sim works out (a wall from 8 ft tall)
 
 
 def steps_for(shed: "Shed") -> tuple:
-    """The steps a kind's run takes: a shed's (this module's `STEPS`) or a deck's (core/deck_sim.STEPS)."""
+    """The steps a kind's run takes: a shed's (this module's `STEPS`), a deck's (core/deck_sim.STEPS) or a house
+    wall's (core/wall_sim.STEPS)."""
     if shed.kind == "deck":
         from core import deck_sim
 
         return deck_sim.STEPS
+    if shed.kind == "wall":
+        from core import wall_sim
+
+        return wall_sim.STEPS
     return STEPS
 
 
@@ -490,9 +498,9 @@ STEPS: tuple[Step, ...] = (
                        "rakes?"),
          "think where the water runs", _judge_drip),
 )
-_HEAD = re.compile(r"Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck)\), step (?P<n>\d+) of "
+_HEAD = re.compile(r"Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck|wall)\), step (?P<n>\d+) of "
                    r"(?P<of>\d+), (?P<right>\d+) right so far: (?P<rest>.*)$", re.S)
-_DONE = re.compile(r"Framing sim done \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck)\)")
+_DONE = re.compile(r"Framing sim done \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck|wall)\)")
 _STOPPED = "Framing sim stopped"
 LOOK_BACK = 8  # her messages looked back through for a run's step, past her replies to other things
 
@@ -564,36 +572,52 @@ _OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|sche
 
 
 def start(words: str) -> str:
-    """A new run from his words' kind (a deck when he says one and no shed, else a shed) and size (10 x 12 when none is
+    """A new run from his words' kind (a deck when he says one and no shed, a house wall when he says "wall" and no
+    shed, else a shed; a wall's height from "9 ft tall", its length from "a 16 ft wall") and size (10 x 12 when none is
     said; a shed's short side is the span, a deck's first number how far out it goes unless only the second fits),
     or why not: a house, or a size out of the kind's range."""
     kind = "deck" if re.search(r"\bdecks?\b", words or "") and not re.search(r"\bsheds?\b", words or "") else "shed"
+    if kind == "shed" and re.search(r"\bwalls?\b", words or "") and not re.search(r"\bsheds?\b", words or ""):
+        kind = "wall"  # "simulate framing a 16 ft house wall"
     if kind == "shed" and re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
         return ("The framing sim builds sheds and decks for now; a house's frame is bigger work it doesn't do yet. Say "
                 "\"simulate building a 12 by 16 shed\" or \"... deck\" to build one, or ask what a house needs (\"what "
                 "do I need to build a 24 by 32 house?\").")
     found = _SIZE.search(words or "")
     width, length = (float(found.group(1)), float(found.group(2))) if found else (10.0, 12.0)
-    if kind == "shed" or width > LIMITS["deck"][0] >= length:
+    if kind == "wall":
+        tall = re.search(r"\b(8|9|10)\s*(?:ft|feet|foot|')\s*(?:tall|high)", words or "")
+        long = re.search(r"\b(\d{1,2})\s*(?:ft|feet|foot|')?\s*(?:long\s+)?(?:house\s+)?wall", words or "")
+        width = float(tall.group(1)) if tall else (min(width, length) if found else 9.0)
+        length = float(long.group(1)) if long and not found else (max(width, length) if found else 16.0)
+        if found:
+            width, length = min(float(found.group(1)), float(found.group(2))), max(float(found.group(1)),
+                                                                                    float(found.group(2)))
+    elif kind == "shed" or width > LIMITS["deck"][0] >= length:
         width, length = min(width, length), max(width, length)  # a deck's first number is how far out it goes
     most_wide, most_long = LIMITS[kind]
-    if not (6 <= width <= most_wide and 6 <= length <= most_long):
+    if not (LEAST[kind] <= width <= most_wide and 6 <= length <= most_long):
+        if kind == "wall":
+            return ("The framing sim frames a house wall 8, 9 or 10 ft tall and up to 24 ft long. Try \"simulate framing "
+                    "a 16 ft house wall\".")
         return (f"The framing sim builds a {kind} from 6 to {most_wide} ft {'out' if kind == 'deck' else 'wide'} and up "
                 f"to {most_long} ft long; bigger needs beams and engineering it doesn't do yet. Try \"simulate building "
                 f"a 12 by 16 {kind}\".")
     shed = Shed(width, length, kind)
     verb = "build" if kind == "deck" else "frame"
-    where = f" ({width:g} ft out from the house, {length:g} ft along it)" if kind == "deck" else ""
+    where = (f" ({width:g} ft out from the house, {length:g} ft along it)" if kind == "deck" else
+             f" ({width:g} ft tall, {length:g} ft long, 2x6, with a window)" if kind == "wall" else "")
     return (f"Let's {verb} a {shed.title}{where}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
             "number or a choice the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop "
             "the sim\". These are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
 
 
 def _finish(context, shed: Shed, right: int) -> str:
-    """The end of a run (a shed's or a deck's): the score, the run logged as carpentry practice when he's started the
+    """The end of a run (a shed's, a deck's or a house wall's): the score, the run logged as carpentry practice when he's started the
     course (never a check's pass), and the offer to make the real build a mission."""
     count = len(steps_for(shed))
-    built = "built, guarded and with its stairs" if shed.kind == "deck" else "framed and dried in"
+    built = {"deck": "built, guarded and with its stairs", "wall": "framed, sheathed and wrapped"}.get(
+        shed.kind, "framed and dried in")
     said = f"Framing sim done ({shed.title}): {built}, {right} of {count} right."
     book = getattr(context, "paths", None)
     try:
@@ -614,11 +638,16 @@ def _finish(context, shed: Shed, right: int) -> str:
 
 
 def mission_steps(shed: Shed) -> list[str]:
-    """The real build's steps, in the sim's order, each with this shed's own numbers (a deck's from core/deck_sim)."""
+    """The real build's steps, in the sim's order, each with this shed's own numbers (a deck's from core/deck_sim, a
+    house wall's from core/wall_sim)."""
     if shed.kind == "deck":
         from core import deck_sim
 
         return deck_sim.mission_steps(shed)
+    if shed.kind == "wall":
+        from core import wall_sim
+
+        return wall_sim.mission_steps(shed)
     least = next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "")
     need = 1 if shed.door_in <= 72 else 2
     return [
@@ -673,7 +702,7 @@ def _add_mission(context, shed: Shed) -> str:
     return f"Made the mission \"{name}\" with {len(steps)} steps, one for each step of the build, in Missions."
 
 
-_MAKE_IT = re.compile(r"(?:yes,? |sure,? |ok(?:ay)?,? |please )?(?:make (?:it|that|this|the build|the shed|the deck) (?:a |into a )?"
+_MAKE_IT = re.compile(r"(?:yes,? |sure,? |ok(?:ay)?,? |please )?(?:make (?:it|that|this|the build|the shed|the deck|the wall) (?:a |into a )?"
                       r"missions?|add it to (?:my )?missions|put it in (?:my )?missions)(?: please)?")
 _YES = re.compile(r"yes|yeah|yep|sure|ok|okay|please|do it|go ahead|sounds good")
 
@@ -734,11 +763,11 @@ def reply(context, conversation, words: str) -> Optional[str]:
 
 
 def shed_for(width, length, kind: str = "shed") -> Shed:
-    """A shed or a deck from the screen's sizes (a shed's short side the span; a deck's width as given, how far out
-    it goes; each to the half foot); ValueError for a kind it doesn't build, or a size that isn't a number or is
+    """A shed, a deck or a house wall from the screen's sizes (a shed's short side the span; a deck's width as given,
+    how far out it goes; a wall's width its height, 8 to 10 ft; each to the half foot); ValueError for a kind it doesn't build, or a size that isn't a number or is
     outside the kind's range (`LIMITS`)."""
     if kind not in KINDS:
-        raise ValueError("The framing sim builds a shed or a deck.")
+        raise ValueError("The framing sim builds a shed, a deck or a house wall.")
     try:
         width, length = float(width), float(length)
     except (TypeError, ValueError):
@@ -748,8 +777,10 @@ def shed_for(width, length, kind: str = "shed") -> Shed:
     if kind == "shed":
         width, length = min(width, length), max(width, length)  # a deck's width is how far out it goes, as labelled
     width, length = round(width * 2) / 2, round(length * 2) / 2  # to the half foot
+    if kind == "wall":
+        width = float(int(width)) if int(width) in (8, 9, 10) else width
     most_wide, most_long = LIMITS[kind]
-    if not (6 <= width <= most_wide and 6 <= length <= most_long):
+    if not (LEAST[kind] <= width <= most_wide and 6 <= length <= most_long):
         raise ValueError(f"The framing sim builds a {kind} from 6 to {most_wide} ft wide and up to {most_long} ft long.")
     return Shed(width, length, kind)
 
@@ -822,8 +853,8 @@ DOOR_HEIGHT_IN = 82.5  # a door's rough opening, from the subfloor
 
 
 def drawing(shed: Shed, upto: int, steps: list) -> dict:
-    """The frame as it stands after `upto` steps, to scale in inches (a deck's is core/deck_sim.drawing), in three
-    views: the floor plan (x along the
+    """The frame as it stands after `upto` steps, to scale in inches (a deck's is core/deck_sim.drawing, a house
+    wall's core/wall_sim.drawing), in three views: the floor plan (x along the
     length, y across the width), the side wall that carries the rafters, with the door (x along the length, y up),
     and the gable end (x across the width, y up). What he answered right is what's drawn (his joists, his header and
     jacks, a ridge beam on posts); a wrong answer draws the rule of thumb's, and the label says so. Each part is
@@ -832,6 +863,10 @@ def drawing(shed: Shed, upto: int, steps: list) -> dict:
         from core import deck_sim
 
         return deck_sim.drawing(shed, upto, steps)
+    if shed.kind == "wall":
+        from core import wall_sim
+
+        return wall_sim.drawing(shed, upto, steps)
     L, W, H = shed.length * 12, shed.width * 12, STUD_WALL_IN
     plan, side, end = [], [], []
     said = {s["n"]: s for s in steps}

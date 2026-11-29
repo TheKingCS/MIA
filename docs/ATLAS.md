@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1944 files, 407,612 lines; 1944 files describe themselves; 22,031 of 22,177 classes and functions are documented.
+1946 files, 408,031 lines; 1946 files describe themselves; 22,052 of 22,198 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-749 files, 215,136 lines; 10,577 of 10,655 classes and functions documented
+750 files, 215,487 lines; 10,593 of 10,671 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -676,6 +676,7 @@
 - `core/voice_loop.py`: The headless Core runtime's actual voice loop: push-to-talk -> transcribe > Assistant -> speak — docs/VISION.md's 2026-07-15 "Core drops its GUI entirely" sharpening, the piece it explicitly flagged as "not built yet, and genuinely substantial when it is."
 - `core/voice_manager.py`: The Voice interface's STT/TTS core service — docs/ROADMAP.md milestone 5.3. Defines backend-agnostic `STTBackend`/`TTSBackend` interfaces (same shape as `core/llm_manager.py`'s `LLMBackend`), with one concrete implementation each:
 - `core/volume_manager.py`: System volume control for the Home Dashboard's volume widget (gui/home_dashboard.py). Same backend-agnostic shape as core/power_manager.py (`PowerBackend`/`PsutilBatteryBackend`) and core/llm_manager.py's `LLMBackend`: one `VolumeBackend` Protocol, one concrete implementation, `AmixerVolumeBackend`,
+- `core/wall_sim.py`: The framing sim's house wall (the house plan's step 3, more structures; Zac, 2026-11-28: "help me build houses ... steps to build to industry standard"). An exterior 2x6 wall, `width` ft tall (8, 9 or 10) and `length` ft long, with a 36 x 48 window, judged step by step in code the way core/frame_sim
 - `core/warranty_watch.py`: A heads-up before a warranty runs out (2026-09-28). Machines got a "Warranty until" date (MaintenanceAsset.warranty_until), typed in or filled from a filed warranty/manual (core/inbox_classify.py). About a month before, and again a week before, MIA mentions it through the communication gate, so anyt
 - `core/water_budget.py`: The whole property's water (Zac, 2026-11-24: "will manage ... my water systems"; docs/future/SMART_AG_PLAN.md phase A2): what the place drinks a day and a month, what's stored, and what the roof brings in, from his own records.
 - `core/water_day.py`: A day without safe water (Jarvis brainstorm, round 10): the water's off, or there's a boil-water notice. What he has and how to make water safe, from his own records and the CDC's guidance, offline.
@@ -1048,7 +1049,7 @@
 
 ## tests/: the test suite: what each part must do
 
-784 files, 110,126 lines; 9,079 of 9,147 classes and functions documented
+785 files, 110,193 lines; 9,084 of 9,152 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1752,6 +1753,7 @@
 - `tests/test_voice_playlists.py`: Playlists by voice (DEC-0125, core/assistant_playlist_actions.py): listed, made, a song added ("this song" is the one playing), taken off, renamed and deleted, each through the Music screen's own action.
 - `tests/test_volume_manager.py`: Unit tests for core.volume_manager. parse_amixer_output() is tested directly against captured-shape amixer text (pure, deterministic — no real amixer binary involved, same reasoning as test_power_manager.py mocking psutil). AmixerVolumeBackend/VolumeManager are tested against monkeypatched subproces
 - `tests/test_volume_quick_control.py`: Unit tests for gui.widgets.volume_quick_control's pure format_volume_line() — moved here 2026-09-11 from tests/test_home_dashboard.py, alongside removing gui/home_dashboard.py's own dead copy of this function (and the entire dashboard-grid Volume widget it only ever served) — see that module's 2026-
+- `tests/test_wall_sim.py`: The framing sim's house wall (core/wall_sim, on core/frame_sim's machinery): nine steps judged in code (precut studs, the first layout mark, the window's rough opening, a header as thick as a 2x6 wall, the sill's height, the cripples, the top plate's joints, sheathing nailing, house wrap), by voice 
 - `tests/test_warranty_watch.py`: A heads-up before a warranty ends (core/warranty_watch.py).
 - `tests/test_watchdog_lab.py`: The ESP32 course's capstone, the greenhouse's safety brain (core/esp32_path.py stage 7, core/esp32_sim.py `_watchdog`): a watchdog that goes safe on its own after 15 seconds without a heartbeat, refuses a dose while safe or mid-dose, recovers on a heartbeat, and stays stopped after BOOT whatever com
 - `tests/test_water_budget.py`: The whole property's water (core/water_budget.py): the house, garden, orchard and flock a day from his records (each estimate said as one), the greenhouse said as not counted, tanks at their latest logged level, the days the stored water carries the outdoor uses, the roof's catch from his logged rai
@@ -1837,7 +1839,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-124 files, 23,444 lines
+124 files, 23,445 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
