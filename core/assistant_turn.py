@@ -1813,7 +1813,8 @@ def _own_tool_reply(context, prompt: str):
     never the same payment twice), "what's due today?" today's things then the overdue (core/today.due_today_said), "what reports do you send
     me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what would a 24 by 32 house cost to build?" its materials priced by phase (core/build_cost), "how are my savings goals?" a month and a paycheck for each (core/savings_goals), "plan my paycheck" its
     bills, budgets, goals and what's free (core/paycheck_plan), "price the 24 by 32 house at Lowe's" a store's prices
-    read by her browser (core/store_prices), "what's overdue?"
+    read by her browser (core/store_prices), "what's next on the house?" and "can I pour Thursday?" the build's
+    order and the weather each phase needs (core/build_sequence), "what's overdue?"
     everything
     overdue on his list
     (core/today.overdue_said), "what has the shed cost me?" its money and hours
@@ -2258,6 +2259,15 @@ def _own_tool_reply(context, prompt: str):
         saving = None
     if saving:
         return saving
+    try:  # "what's next on the house?", "can I pour Thursday?": the build's order and weather (core/build_sequence)
+        from core import build_sequence
+
+        sequenced = build_sequence.reply(context, said)
+    except Exception:
+        log.exception("Couldn't read the build's order")
+        sequenced = None
+    if sequenced:
+        return sequenced
     try:  # "price the 24 by 32 house at Lowe's", "my local hardware store is ...": store prices (core/store_prices)
         from core import store_prices
 
