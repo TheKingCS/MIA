@@ -72,3 +72,11 @@ def test_an_esp32_design_can_report_to_mia_and_its_secrets_are_his_to_type():
     assert not bd.design(_context(), "tank_level", "nano", report=True)["reports"]
     assert not bd.design(_context(), "motion_light", "esp32dev", report=True)["reports"]
     assert "It reports to MIA" in bd.reply(_context(), None, "build me a tank level gauge that reports to mia")
+
+
+def test_what_he_would_need_is_priced_at_typical_prices_never_bought():
+    got = bd.design(SimpleNamespace(), "motion_light")
+    assert {p["part"].split(" ")[0] for p in got["need_priced"]} >= {"HC-SR501", "LED"}
+    assert got["need_cost"] == round(2.5 + 0.15 + 0.05, 2) and got["prices_as_of"] == bd.PRICES_AS_OF
+    said = bd._design_tool(SimpleNamespace(), {"goal": "build me a motion light"})
+    assert "about $2.70 at typical" in said and "buying is yours to do" in said
