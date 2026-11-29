@@ -6,7 +6,9 @@ The self-reliance courses (2026-11-29): Greenhouse growing, Backyard chickens, F
 (its selling check from the ledger; soap scum or wax on the car no craft lesson) are registered
 on core/paths.py's method with their stages, skills and checks; their recorded checks read his own records since a
 date (eggs in the flock book, harvests weighed, jars on the canning shelf); their how-tos are answered from their
-lessons, never pickleball, a house's heat, a dryer vent or beer.
+lessons, never pickleball, a house's heat, a dryer vent or beer. The Fable review's: every canning question reaches
+a lesson with its safety steps (pickled eggs refrigerator-only, no Instant Pot, never taste a doubtful jar), and an
+owl's nest box, a marathon run or a power cycle are no course's.
 """
 
 from types import SimpleNamespace
@@ -126,3 +128,40 @@ def test_the_crafts_how_tos_are_answered_from_its_lessons(words, lesson):
 def test_soap_scum_or_wax_on_the_car_are_no_craft_lessons(words):
     found = lesson_answer.find(words)
     assert found is None or found[0] != "crafts", words
+
+
+@pytest.mark.parametrize("words, lesson", [
+    ("how do I can peppers", ("preserving", "canner")), ("how do I can pumpkin", ("preserving", "canner")),
+    ("how do I can tuna", ("preserving", "canner")), ("how do I can in an instant pot", ("preserving", "canner")),
+    ("can I water bath green beans", ("preserving", "canner")),
+    ("is it safe to water bath green beans", ("preserving", "canner")),
+    ("how do I know if my canned food is safe", ("preserving", "canner")),
+    ("how do I pickle eggs", ("preserving", "pickle")), ("how do I make pickles", ("preserving", "pickle")),
+    ("how much space do chickens need", ("chickens", "space")),
+    ("how many chickens in a 4x8 coop", ("chickens", "space")), ("how do I vent a coop", ("chickens", "space")),
+    ("what temperature do chicks need", ("chickens", "brooder")), ("how do I wash eggs", ("chickens", "eggs")),
+    ("how warm should my greenhouse be", ("greenhouse", "heat_vent")),
+    ("how do I cool my greenhouse", ("greenhouse", "heat_vent")),
+])
+def test_the_reviews_missed_questions_reach_their_lessons(words, lesson):
+    assert lesson_answer.find(words) == lesson, words
+
+
+@pytest.mark.parametrize("words", [
+    "how do I get out of a pickle", "how big is a pickle jar", "how big of a run should I do before a marathon",
+    "how big is the coop project budget", "how do I build a nest box for owls", "how do I power cycle the system",
+    "how do I cycle my septic system", "how do I pollinate my apple trees", "how do I attract pollinators to my garden",
+    "how do I blanch almonds", "how do I set sticky traps for mice", "rats in the attic near the run of pipes",
+])
+def test_the_reviews_false_hits_are_left_alone(words):
+    found = lesson_answer.find(words)
+    assert found is None or found[0] not in ("greenhouse", "chickens", "preserving"), words
+
+
+def test_the_canning_answers_carry_the_safety_steps():
+    eggs = lesson_answer.reply(None, "how do I pickle eggs")
+    assert "refrigerator-only" in eggs
+    pot = lesson_answer.reply(None, "how do I can in an instant pot")
+    assert "not a pressure canner" in pot
+    doubtful = lesson_answer.reply(None, "how do I know if my canned food is safe")
+    assert "Never taste a jar" in doubtful

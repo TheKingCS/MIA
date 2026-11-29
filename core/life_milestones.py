@@ -164,7 +164,8 @@ STRUCTURES: tuple[Structure, ...] = (
               r"solar(?: arrays?| panels?| systems?| power)?|power stations?|battery banks?|power systems?"),
     Structure("built_water_system", "Water Keeper", "Built the rain catchment or water system.", "💧", 3,
               r"rain ?catchment|cisterns?|rain ?barrels?|water systems?|irrigation(?: systems?)?"),
-    Structure("built_well_pump", "Wellspring", "Put in the well pump.", "🚰", 3, r"well pumps?|water wells?|wells?"),
+    Structure("built_well_pump", "Wellspring", "Put in the well pump.", "🚰", 3,
+              r"well pumps?|water wells?|wells?(?![-\w])(?!\s*-)"),
     Structure("built_raised_beds", "Bed Maker", "Built the raised beds.", "🪴", 1, r"raised beds?|garden beds?"),
     Structure("built_orchard", "Orchardist", "Planted the orchard.", "🍎", 3, r"orchards?"),
     Structure("built_fence", "Good Fences", "Built the fence.", "🚧", 1, r"fences?|fencing"),
@@ -177,7 +178,7 @@ _BUILD = re.compile(r"\b(?:build|built|building|raise|raising|construct\w*|erect
 _JUST = r"^\s*(?:(?:the|a|an|my|our|new|first|second|big|small)\s+)*(?:{words})\s*$"
 # Words that make it about mending, moving or a part of one, never building it: "Painting the shed", "Greenhouse
 # automation", "Barn door hardware". Stem-aware, so "repairing" and "winterize" are caught.
-_NOT_A_BUILD = re.compile(r"\b(?:repair|fix|paint|clean|re-?roof|insulat|organi[sz]|tear\w* down|demolish|mov|sell|"
+_NOT_A_BUILD = re.compile(r"\b(?:workbench|repair|fix|paint|clean|re-?roof|insulat|organi[sz]|tear\w* down|demolish|mov|sell|"
                           r"sold|winteriz|replac|prun|weed|harvest|automat|sensor|controller|door|opener|hardware|"
                           r"bench|roof|light|wiring|wire|shelv|shelf|join|upgrad|maintain|maintenance|inspect|"
                           r"stain|seal|patch|empty|restock)\w*", re.I)

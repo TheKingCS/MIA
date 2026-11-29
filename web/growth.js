@@ -57,10 +57,10 @@
       el("p", { class: "dim" }, built ? built + " of " + page.land.length + " built. Each appears here when its Workshop project is marked Complete."
         : "Nothing built yet. A structure appears here when its Workshop project (\"Build the chicken coop\") is marked Complete."),
       el("div", { class: "gr-land" }, page.land.map((s) => el("div", { class: "gr-plot gr-" + (s.state || "todo"),
-        title: s.name + (s.state === "built" ? ": built" : s.state === "building" ? ": being built" : ": still to come") },
+        title: s.name + (s.state === "built" ? ": built" : s.state === "building" ? ": being built" : s.state === "planned" ? ": planned" : ": still to come") },
         el("span", { class: "gr-plot-icon", "aria-hidden": "true" }, s.icon),
         el("span", { class: "gr-plot-name" }, s.name.replace(/^(the|a) /, "")),
-        el("span", { class: "gr-plot-state" }, s.state === "built" ? "Built" : s.state === "building" ? "Building" : "To come")))));
+        el("span", { class: "gr-plot-state" }, s.state === "built" ? "Built" : s.state === "building" ? "Building" : s.state === "planned" ? "Planned" : "To come")))));
   }
 
   function nextSteps(page) {

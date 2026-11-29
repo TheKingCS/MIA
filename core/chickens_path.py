@@ -52,6 +52,10 @@ STAGES: tuple[Stage, ...] = (
         Lesson("chick_health", "Healthy chicks", (
             "Check vents daily for pasty butt (droppings stuck over the vent) and soak it off with warm water.",
             "Keep bedding dry; change it when it's damp.",
+            "Coccidiosis kills chicks: raise them on medicated starter or buy vaccinated chicks, and ask the hatchery "
+            "before using both (the medicine can undo the vaccine).",
+            "Chicks and hens carry Salmonella even when healthy: wash your hands after handling them or anything in "
+            "the brooder, and keep them out of the kitchen.",
             "Move them to the coop once fully feathered and the nights are mild."),
             "Small checks every day catch what kills chicks quickly.",
             ("Moving chicks outside before they're feathered.",)),
@@ -62,7 +66,8 @@ STAGES: tuple[Stage, ...] = (
         Lesson("feed", "Feed and water", (
             "Chick starter until about 16 to 18 weeks, then a complete layer feed (about 16% protein) once they "
             "start laying or near 18 to 20 weeks.",
-            "Oyster shell free-choice on the side for strong shells.",
+            "Oyster shell free-choice on the side for strong shells, and grit if they eat anything but feed (scraps, "
+            "forage).",
             "Fresh, clean water every day; in freezing weather, a heated base or swapping waterers morning and "
             "evening.",
             "Scraps and treats no more than about a tenth of what they eat."),
@@ -70,6 +75,8 @@ STAGES: tuple[Stage, ...] = (
             ("Feeding layer feed to growing chicks: its calcium can harm their kidneys.",)),
         Lesson("eggs", "Eggs", (
             "Collect every day (twice in heat or cold): clean, uncracked eggs keep best.",
+            "Unwashed eggs keep on the counter a few weeks; once washed they go in the fridge. Wash only dirty ones, "
+            "in water warmer than the egg (cold water pulls germs in through the shell).",
             "Laying slows with fewer than about 14 hours of light and during the fall molt; that's normal.",
             "Log the count in the flock book: it shows a problem (a sick bird, a predator, an egg eater) days before "
             "you'd notice."),

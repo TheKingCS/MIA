@@ -91,7 +91,7 @@
       "about": "A flock kept well, and its eggs.",
       "tier": 1,
       "tier_name": "Seed",
-      "score": 0.227,
+      "score": 0.333,
       "courses": [
         {
           "id": "chickens",
@@ -153,7 +153,7 @@
           "stage": 0,
           "stages": 4,
           "passed": 0,
-          "checks": 7,
+          "checks": 6,
           "open": ""
         }
       ],
@@ -294,11 +294,22 @@
       "id": "sell",
       "name": "Make and sell",
       "icon": "🧵",
-      "about": "What you make, sold.",
+      "about": "Crafts made well, and sold.",
       "tier": 0,
       "tier_name": "Untouched",
       "score": 0.0,
       "courses": [
+        {
+          "id": "crafts",
+          "name": "Homestead crafts",
+          "icon": "🕯️",
+          "started": false,
+          "stage": 0,
+          "stages": 4,
+          "passed": 0,
+          "checks": 4,
+          "open": ""
+        },
         {
           "id": "business",
           "name": "Small business basics",
@@ -477,6 +488,18 @@
   ],
   "next": [
     {
+      "area": "grow",
+      "name": "Grow food",
+      "icon": "🌱",
+      "title": "Gardening and homesteading: Build or prepare a bed with compost worked in",
+      "kind": "check",
+      "course": "gardening",
+      "action": null,
+      "why": [
+        "you're on it"
+      ]
+    },
+    {
       "area": "woodwork",
       "name": "Woodworking",
       "icon": "🪚",
@@ -492,7 +515,7 @@
       "why": [
         "you haven't started on it yet",
         "in season: the cold months are for shop work",
-        "it opens Make and sell (something to sell first)"
+        "it opens Make and sell"
       ]
     },
     {
@@ -512,25 +535,18 @@
         "you haven't started on it yet",
         "in season: under cover is how the cold months grow"
       ]
-    },
-    {
-      "area": "build",
-      "name": "Build",
-      "icon": "🔨",
-      "title": "Start Carpentry apprentice",
-      "kind": "course",
-      "course": "carpentry",
-      "action": {
-        "kind": "path.start",
-        "params": {
-          "path": "carpentry"
-        }
-      },
-      "why": [
-        "you haven't started on it yet",
-        "it opens Water and power (building comes before the install)"
-      ]
     }
   ],
-  "timeline": []
+  "timeline": [
+    {
+      "when": "2026-11-29T09:12:00",
+      "icon": "📘",
+      "text": "Started learning Gardening and homesteading: feed us from the yard"
+    },
+    {
+      "when": "2026-11-20T17:40:00",
+      "icon": "🐔",
+      "text": "Rule the Roost: Built the chicken coop."
+    }
+  ]
 }

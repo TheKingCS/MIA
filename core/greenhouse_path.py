@@ -69,7 +69,9 @@ STAGES: tuple[Stage, ...] = (
             "Check the undersides of leaves, new growth first.",
             "Wash aphids off, remove bad leaves, and bring in beneficial insects (ladybugs, lacewings, parasitic "
             "wasps for whitefly) before reaching for a spray; any spray only one labelled for that pest, as its "
-            "label says."),
+            "label says.",
+            "With aquaponics in the same house, spray nothing without checking it's safe for fish: even soap and "
+            "pyrethrin sprays kill them."),
             "Pests multiply fast with no rain or predators; caught early, they're a nuisance, not a loss.",
             ("Spraying with beneficial insects released.",)),
         Lesson("pollinate", "Pollination under cover", (
@@ -103,12 +105,15 @@ STAGES: tuple[Stage, ...] = (
             ("An unvented heater in a closed greenhouse.",)),
     ), (
         Check("winter_crop", "Grow a crop through a hard freeze and harvest it", "said"),
-        Check("harvest_25", "Bring in 25 lb more, weighed and logged", "recorded", passes_at=25, unit="lb",
+        Check("harvest_25", "Bring in 25 lb more from the greenhouse or garden, weighed and logged", "recorded",
+              passes_at=25, unit="lb",
               source="harvest_lb"),
     )),
     Stage(5, "Aquaponics", "fish and plants feeding each other: the cycle and the water", (
         Lesson("cycle", "The nitrogen cycle", (
             "Fish waste is ammonia; bacteria turn it to nitrite and then nitrate, which the plants take up.",
+            "Tap water's chlorine or chloramine kills fish and the bacteria: dechlorinate it (let chlorine gas off "
+            "for a day or two; chloramine needs a dechlorinator) before it goes in.",
             "A new system needs those bacteria first: cycle it for 4 to 6 weeks with a small ammonia source, "
             "testing until ammonia and nitrite read near zero and nitrate rises, before adding many fish.",
             "Test ammonia, nitrite, nitrate and pH weekly; keep pH around 6.8 to 7.2, the middle ground fish, plants "

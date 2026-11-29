@@ -14,7 +14,8 @@ hold it, never kept twice:
   one, a record that measures it (pounds harvested, eggs, jars, sales).
 - **Its tier** (`area_state`), 0 to 5, Untouched, Seed, Sprout, Rooted, Producing, Abundant: from the courses (started,
   and the share of their checks passed: the best course in the area counts), the share of its structures built, and
-  the marks its record has crossed, scaled to what the area has. Anything real done gives at least Seed.
+  the marks its record has crossed, scaled to what the area has. Anything real done gives at least Seed; the work
+  alone (built and logged, no course) reaches Producing.
 - **What to work on next** (`next_steps`): worked out in code, never by the model. An area waits on what it needs
   (animals need a coop built first, so building; preserving needs a garden; a greenhouse the garden's basics); among
   the rest, the least developed first, the ones in season (by month, flipped south of the equator from his town's
@@ -25,7 +26,8 @@ hold it, never kept twice:
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
 
-Asked: "how self-sufficient am I?", "show my homestead progress" (`say`), "what should I work on next?" (`say_next`).
+Asked: "how self-sufficient am I?", "show my homestead progress" (`say`), "what's next for my homestead?" (`say_next`;
+a bare "what should I work on next?" is the progress plan's, which reads this too).
 Read-only: nothing here changes a record.
 """
 
@@ -40,6 +42,8 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 TIERS = ("Untouched", "Seed", "Sprout", "Rooted", "Producing", "Abundant")
+NO_COURSE_MOST = 0.8  # the work alone (structures, the record) reaches Producing; Abundant takes the course too
+MOST_OPEN = 3  # courses on the go at once before she offers another
 PATH_START, PATH_CHECKS, STRUCTURES_SHARE, RECORD_SHARE = 0.5, 2.0, 1.5, 1.5
 
 
@@ -85,7 +89,8 @@ class Record:
 class Area:
     """One area of a self-reliant life: its id, name, icon and what it is; its courses (program ids), its structures
     (life_milestones reward ids), its record (or None), what it needs first ((area id, why)), and the months it's in
-    season in the northern hemisphere, with why."""
+    season in the northern hemisphere, with why, and whether that season is the calendar's (the holiday markets)
+    rather than the weather's."""
     id: str
     name: str
     icon: str
@@ -96,6 +101,7 @@ class Area:
     needs: tuple = ()
     months: tuple = ()
     season: str = ""
+    by_calendar: bool = False  # its season is the calendar's, not the weather's: it never turns round in the south
 
 
 AREAS: tuple[Area, ...] = (
@@ -122,7 +128,7 @@ AREAS: tuple[Area, ...] = (
          (("build", "building comes before the install"),)),
     Area("sell", "Make and sell", "🧵", "Crafts made well, and sold.", ("crafts", "business"), (),
          Record("made", _sales, "sales", (1, 10, 50, 200)), (("woodwork", "something to sell first"),),
-         (10, 11, 12), "the holiday markets"),
+         (10, 11, 12), "the holiday markets", by_calendar=True),
     Area("wild", "Wild skills", "🏕️", "Fire, water, shelter and fishing: at home in the woods.",
          ("bushcraft", "fishing"), (), None, (), (4, 5, 6, 7, 8, 9, 10), "the woods are kinder in the warm months"),
 )
@@ -147,8 +153,8 @@ def _projects(context) -> list:
 
 
 def structure_states(context) -> dict:
-    """Every structure's state: "built" (a Complete project built it), "building" (an open one names it) or "" (not
-    yet), by reward id."""
+    """Every structure's state: "built" (a Complete project built it), "building" (an Active one names it), "planned"
+    (one in Planning or On Hold: core/project_manager.PROJECT_STATUSES) or "" (not yet), by reward id."""
     from core.life_milestones import structure_of
 
     out = {rid: "" for rid in _structures()}
@@ -156,10 +162,13 @@ def structure_states(context) -> dict:
         found = structure_of(getattr(project, "name", ""))
         if found is None:
             continue
-        if getattr(project, "status", "") == "Complete":
+        status = getattr(project, "status", "")
+        if status == "Complete":
             out[found.reward_id] = "built"
-        elif out[found.reward_id] != "built" and getattr(project, "status", "") not in ("Cancelled", "Archived"):
+        elif status == "Active" and out[found.reward_id] != "built":
             out[found.reward_id] = "building"
+        elif not out[found.reward_id]:  # Planning or On Hold
+            out[found.reward_id] = "planned"
     return out
 
 
@@ -193,7 +202,8 @@ def _said(description: str) -> dict:
 
 def area_state(context, area: Area, built: Optional[dict] = None) -> dict:
     """An area worked out: {id, name, icon, about, tier, tier_name, score (0 to 1), courses, structures: [{id, name,
-    verb, icon, state}], record: {what, value, unit, crossed, next} or None}."""
+    verb, icon, state}], record: {what, value, unit, crossed, next} or None}. The score is the course, structures and
+    record together, or the work alone (structures and record, up to `NO_COURSE_MOST`), whichever is more."""
     built = structure_states(context) if built is None else built
     known = _structures()
     courses = [c for c in (_course(context, p) for p in area.programs) if c is not None]
@@ -216,6 +226,9 @@ def area_state(context, area: Area, built: Optional[dict] = None) -> dict:
                   "next": next((m for m in area.record.marks if value < m), None)}
     most = PATH_START + PATH_CHECKS + (STRUCTURES_SHARE if structures else 0) + (RECORD_SHARE if record else 0)
     score = (course_part + structure_part + record_part) / most
+    doing = (STRUCTURES_SHARE if structures else 0) + (RECORD_SHARE if record else 0)
+    if doing:  # the work itself, with no course, reaches Producing (5,000 eggs and a coop, barn and fence built)
+        score = max(score, NO_COURSE_MOST * (structure_part + record_part) / doing)
     tier = 0 if score <= 0 else max(1, min(5, int(score * 5 + 1e-9)))
     return {"id": area.id, "name": area.name, "icon": area.icon, "about": area.about, "tier": tier,
             "tier_name": TIERS[tier], "score": round(score, 3), "courses": courses, "structures": structures,
@@ -240,8 +253,9 @@ def _southern(context) -> bool:
 
 
 def in_season(area: Area, month: int, southern: bool = False) -> bool:
-    """Pure logic. Whether a month is in an area's season (its months, six on from them south of the equator)."""
-    months = {((m + 5) % 12) + 1 for m in area.months} if southern else set(area.months)
+    """Pure logic. Whether a month is in an area's season (its months, six on from them south of the equator, unless
+    its season is the calendar's)."""
+    months = {((m + 5) % 12) + 1 for m in area.months} if southern and not area.by_calendar else set(area.months)
     return month in months
 
 
@@ -262,6 +276,10 @@ def _step(area: Area, state: dict) -> Optional[dict]:
         name = building[0]["name"]
         return {"title": "Finish " + ("the " + name[2:] if name.startswith("a ") else name), "kind": "structure",
                 "course": "", "action": None}
+    planned = [s for s in state["structures"] if s["state"] == "planned"]
+    if planned:
+        return {"title": f"{planned[0]['verb']} {planned[0]['name']} (it's planned in the Workshop)",
+                "kind": "structure", "course": "", "action": None}
     todo = [s for s in state["structures"] if not s["state"]]
     if todo:
         return {"title": f"{todo[0]['verb']} {todo[0]['name']}", "kind": "structure", "course": "", "action": None}
@@ -273,9 +291,11 @@ def _step(area: Area, state: dict) -> Optional[dict]:
 
 
 def next_steps(context, today: Optional[date] = None, many: int = 3, states: Optional[list] = None) -> list[dict]:
-    """What to work on next, best first: [{area, icon, title, why: [...], kind, course, action}]. An untouched area
-    whose need is untouched too waits (chickens before any building) and raises the area it waits on; one begun never
-    waits (hens kept mean a coop). The least developed first, raised in season."""
+    """What to work on next, best first: [{area, icon, title, why: [...], kind, course, action}]. A course on the go
+    comes first (the next check), and no new course is offered once `MOST_OPEN` are on the go, so following her
+    advice finishes things rather than starting course after course (the Fable review). An untouched area whose need
+    is untouched too waits (chickens before any building) and raises the area it waits on; one begun never waits
+    (hens kept mean a coop). Then the least developed first, raised in season."""
     today = today or date.today()
     states = states if states is not None else areas(context)
     by_id = {s["id"]: s for s in states}
@@ -286,25 +306,31 @@ def next_steps(context, today: Optional[date] = None, many: int = 3, states: Opt
         for need, why in area.needs:
             if area.id in blocked and by_id[need]["tier"] < 1:
                 waiting_on.setdefault(need, []).append((area, why))
+    on_the_go = sum(1 for s in states for c in s["courses"] if c["started"] and c["open"])
     out = []
     for order, area in enumerate(AREAS):
         state = by_id[area.id]
         if area.id in blocked:  # waits on what it needs (begun already, it never waits: he has hens, so a coop)
             continue
         step = _step(area, state)
-        if step is None:
-            continue
+        if step is None or (step["kind"] == "course" and on_the_go >= MOST_OPEN):
+            continue  # finish what's on the go before another course
         why, rank = [], (5 - state["tier"]) * 2.0
+        if step["kind"] == "check":
+            rank += 8  # a course on the go comes before starting another
+            why.append("you're on it")
         if state["tier"] == 0:
             why.append("you haven't started on it yet")
-        else:
+        elif step["kind"] != "check":
             why.append(f"it's at {state['tier_name']}")
         if in_season(area, today.month, southern):
             rank += 3
             why.append(f"in season: {area.season}")
         if area.id in waiting_on:
             rank += 2 * len(waiting_on[area.id])
-            why.append("it opens " + ", ".join(f"{a.name} ({w})" for a, w in waiting_on[area.id]))
+            names = [a.name for a, _ in waiting_on[area.id]]
+            why.append("it opens " + (" and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and "
+                                      + names[-1]))
         out.append((-rank, order, {"area": area.id, "name": area.name, "icon": area.icon, **step, "why": why}))
     out.sort(key=lambda r: (r[0], r[1]))
     return [r[2] for r in out[:many]]
@@ -346,14 +372,15 @@ def screen(context, today: Optional[date] = None) -> dict:
 
 
 def say(context, today: Optional[date] = None) -> str:
-    """For "how self-sufficient am I?": each area's tier (the started ones first), what's built, and the next step."""
+    """For "how self-sufficient am I?": each area's tier (the started ones first), what's built, and the next step;
+    with nothing yet, a first step and how to ask for more ("what's next for my homestead?")."""
     states = areas(context)
     total = sum(a["tier"] for a in states)
     if total == 0:
         steps = next_steps(context, today, 1, states)
         first = f" A good first step: {steps[0]['title']} ({steps[0]['why'][-1]})." if steps else ""
         return ("Nothing on your homestead map yet: no course started, nothing built or logged." + first
-                + " Say \"what should I work on next?\" any time.")
+                + " Say \"what's next for my homestead?\" any time.")
     going = sorted((a for a in states if a["tier"]), key=lambda a: -a["tier"])
     parts = [f"{a['name']} {a['tier_name']}" for a in going]
     built = [s["name"] for a in states for s in a["structures"] if s["state"] == "built"]
@@ -367,10 +394,14 @@ def say(context, today: Optional[date] = None) -> str:
 
 
 def say_next(context, today: Optional[date] = None) -> str:
-    """For "what should I work on next?": the best three steps, each with why; a course to start is offered as a card
-    (`path.start`) by the tool."""
+    """For "what's next for my homestead?": the best three steps, each with why; a course to start is said with how to
+    start it (the page's Start This Course is its card)."""
     steps = next_steps(context, today)
     if not steps:
         return "Every area's courses, structures and marks are done. Keep going: your records keep counting."
-    return "Here's what I'd work on next: " + " ".join(
+    said = "Here's what I'd work on next: " + " ".join(
         f"{i}. {s['icon']} {s['title']} ({'; '.join(s['why'])})." for i, s in enumerate(steps, 1))
+    first = next((s for s in steps if s["kind"] == "course"), None)
+    if first:
+        said += f" To begin a course, say \"start {first['title'].removeprefix('Start ')}\", or press Start This Course on My Homestead."
+    return said

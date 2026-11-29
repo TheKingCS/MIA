@@ -68,5 +68,5 @@ def register_achievement_actions(registry) -> None:
         handler=_homestead_next, trigger_phrases=("next for the homestead",
                                                   "next for my homestead", "focus on the homestead",
                                                   "more self-sufficient", "more self sufficient", "more self-reliant",
-                                                  "homestead skill next", "skill should i learn next"),
+                                                  "homestead skill next", "homestead skill should i learn"),
     ))

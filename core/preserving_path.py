@@ -47,30 +47,37 @@ STAGES: tuple[Stage, ...] = (
             "lowers the temperature.",
             "Bring it to the recipe's pressure for your altitude, then start timing; if the pressure drops below, "
             "bring it back up and start the time again from zero.",
-            "Weighted gauge: 10 lb at 1,000 ft or below, 15 lb above. A dial gauge gets tested for accuracy every "
-            "year (many extension offices do it).",
+            "Weighted gauge: 10 lb at 1,000 ft or below, 15 lb above. Dial gauge: 11 lb up to 2,000 ft, more above "
+            "by the recipe's table, and tested for accuracy every year (many extension offices do it).",
+            "An electric pressure cooker or multicooker (an Instant Pot) is not a pressure canner: it can't be "
+            "trusted to hold the temperature, and the USDA advises against canning in one.",
+            "Never can pumpkin or squash puree, dairy, or anything thickened with flour, in any canner: there's no "
+            "tested way. Can pumpkin in cubes, or freeze the puree.",
+            "Never taste a jar you're unsure of: a bulging lid, a broken seal, spurting or an off smell means throw "
+            "it away, still closed, where nothing can eat it.",
             "Let it come down to zero on its own; never force it, and wait before opening the lid."),
             "240°F, which only pressure reaches, is what kills botulism spores in low-acid food.",
             ("Water-bathing green beans.", "An untested dial gauge.")),
     ), (
         Check("pressure_batch", "Pressure-can a batch of a low-acid food from a tested recipe and tell MIA how it "
               "sealed", "said"),
-        Check("jars_24", "Put up 24 jars, logged on the canning shelf", "recorded", passes_at=24, unit="jars",
-              source="jars"),
     )),
     Stage(3, "Fermenting and pickling", "sauerkraut, brined vegetables and pickles", (
         Lesson("ferment", "Fermenting", (
-            "Weigh the vegetables and salt: about 2 to 2.5% salt by weight for sauerkraut, a 2 to 5% brine for whole "
-            "vegetables.",
+            "Follow a tested recipe and weigh the vegetables and salt: about 2 to 2.5% salt by weight for sauerkraut; "
+            "whole vegetables and cucumbers take the stronger brine their recipe gives.",
             "Keep everything under the brine with a weight; what's above it molds.",
             "Ferment at about 60 to 75°F; taste after a week or two, then move it somewhere cold to slow it.",
             "Fuzzy or colored mold, a slimy texture or an off smell means throw it out."),
-            "Salt and keeping it under brine let the good bacteria win; get those right and it's safe.",
+            "The right salt and keeping it under brine let the good bacteria win; a tested recipe is what keeps it "
+            "safe.",
             ("Guessing the salt instead of weighing.",)),
         Lesson("pickle", "Pickles", (
             "Vinegar pickles for the shelf use vinegar of 5% acidity, in the recipe's ratio; never dilute it more "
             "than it says.",
             "Refrigerator pickles skip the canner but stay in the fridge.",
+            "Pickled eggs, fish and meat are refrigerator-only: there's no tested way to keep them at room "
+            "temperature, and pickled eggs on the counter have caused botulism.",
             "Use pickling salt (no iodine or anti-caking agents) for clear brine."),
             "The vinegar's acid is what keeps a shelf pickle safe.",
             ("Homemade vinegar of unknown strength in a canning recipe.",)),
@@ -83,8 +90,8 @@ STAGES: tuple[Stage, ...] = (
             "Blanch most vegetables before freezing (boiling water for the time the guide gives, then ice water): "
             "it stops the enzymes that ruin flavor and color.",
             "Freeze flat in bags with the air pressed out; label what and when.",
-            "Dry herbs and fruit in a dehydrator; jerky's meat heated to 160°F (poultry 165°F) before or after "
-            "drying."),
+            "Dry herbs and fruit in a dehydrator. Jerky: heat the meat to 160°F (poultry 165°F) before drying, as "
+            "the USDA advises; if it wasn't, heat the dried strips in a 275°F oven for 10 minutes."),
             "Blanching and the right temperatures are what keep frozen and dried food good and safe.",
             ("Freezing vegetables unblanched.",)),
         Lesson("store", "Cold storage", (

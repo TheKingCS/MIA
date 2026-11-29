@@ -106,9 +106,9 @@ STAGES: tuple[Stage, ...] = (
             "Low-acid food canned wrong can carry botulism, which you can't see, smell or taste.",
             ("Water-bathing green beans or other low-acid food.", "Skipping the altitude adjustment.")),
         Lesson("dry_store", "Drying and storing", (
-            "Dry herbs and fruit in a dehydrator. Jerky: heat the meat to 160°F (poultry 165°F) before or after "
-            "drying, as the USDA says: a dehydrator alone may not kill what's in it. Store dried food airtight, cool "
-            "and dark.",
+            "Dry herbs and fruit in a dehydrator. Jerky: heat the meat to 160°F (poultry 165°F) before drying, as "
+            "the USDA advises (if it wasn't, heat the dried strips in a 275°F oven for 10 minutes): a dehydrator "
+            "alone may not kill what's in it. Store dried food airtight, cool and dark.",
             "Potatoes: cure them 1 to 2 weeks at 50 to 60°F and humid, then keep them dark at 38 to 45°F and humid "
             "(light greens them, and colder turns them sweet). Onions: cure them dry, keep them at 32 to 40°F and "
             "dry. Winter squash: cure 10 days warm (80 to 85°F), keep at 50 to 55°F and dry. Carrots and beets: 32 to "

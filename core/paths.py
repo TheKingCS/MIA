@@ -714,7 +714,9 @@ SOURCES: dict[str, Source] = {
 def measure(context, path_id: str, check: Check) -> Optional[float]:
     """What a recorded check's record says now, counting only since the current stage opened (or the path started,
     for the first stage: what came before isn't this stage's work, so one stage's workouts never pass the next
-    stage's checks), or None when MIA doesn't keep that record here."""
+    stage's checks; the day it opened counts, so an evening's workout after a morning's pass isn't lost, though that
+    day's records may count for both: accepted, the Fable review 2026-11-29), or None when MIA doesn't keep that
+    record here."""
     source = SOURCES.get(check.source)
     record = context.paths.path(path_id) if getattr(context, "paths", None) is not None else None
     if source is None or record is None:
@@ -739,7 +741,7 @@ def check_records(context, program: Program, check: Check, quiet: bool = False) 
         if not quiet:
             book.attempt(program, check.id, False, value=value, how=RECORDED, detail=check.source)
         return {"passed": False, "stage_done": False, "value": value,
-                "said": (f"Your records show {value:g} {unit} ({source.what}) since you started; it passes at "
+                "said": (f"Your records show {value:g} {unit} ({source.what}) since this stage began; it passes at "
                          f"{check.passes_at:g}. I'll pass it myself when they get there.")}
     done = book.attempt(program, check.id, True, value=value, how=RECORDED, detail=check.source)
     said = f"Passed from your records: {check.what} ({value:g} {unit}, {source.what})."

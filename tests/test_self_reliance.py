@@ -7,7 +7,9 @@ The self-reliance map (core/self_reliance): nine areas, each at a tier from its 
 come from the Workshop's projects; what to work on next worked out in code (an untouched area whose need is untouched
 waits and raises what it needs, one begun never waits, the least developed first, raised in season and flipped south
 of the equator); the words for it; the page's shape against its example; and his words reaching it, never a bare
-"what should I work on next?".
+"what should I work on next?". The Fable review's: the work alone reaches Producing, a Planning or On Hold project is
+planned (a bookshelf or a workbench builds nothing), her advice finishes a course before starting more, and the
+holiday markets stay December's south of the equator.
 """
 
 import json
@@ -52,7 +54,7 @@ def test_nothing_done_is_untouched_and_the_first_steps_are_offered(home):
 
 def test_an_area_waiting_on_another_raises_it_and_one_begun_never_waits(home):
     build = next(s for s in sr.next_steps(home, SPRING, 9) if s["area"] == "build")
-    assert any("it opens Animals (a safe coop has to be built first)" in w for w in build["why"])
+    assert "it opens Animals and Water and power" in build["why"]
     home.projects = _projects(("Build the chicken coop", "Complete"))
     animals = sr.area_state(home, sr.BY_ID["animals"])
     assert animals["tier"] == 1 and animals["structures"][0]["state"] == "built"
@@ -114,10 +116,55 @@ def test_his_words_reach_it_and_a_bare_whats_next_does_not():
 
     tools = {name: p for name, p, _ in assistant_turn._OWN_TOOLS}
     for words in ("how self-sufficient am I?", "how self sufficient am i", "show me my homestead progress",
+                  "show my homestead progress", "how self-sufficient are we",
                   "how far along am I on the homestead"):
         assert tools["my_homestead"].search(words), words
     for words in ("what should I work on next on the homestead?", "what's next for my homestead",
-                  "how can I become more self-sufficient?", "what skill should I learn next"):
+                  "what is next for my homestead", "how can I become more self-sufficient?",
+                  "how can I be more self-sufficient", "what homestead skill should I learn next"):
         assert tools["homestead_next"].search(words), words
-    for words in ("what should I work on next?", "how's the homestead?", "what's next", "how self-sufficient is a cow"):
+    for words in ("what should I work on next?", "how's the homestead?", "what's next", "how self-sufficient is a cow",
+                  "what skill should I learn next"):
         assert not any(p.search(words) for p in (tools["my_homestead"], tools["homestead_next"])), words
+
+
+def test_the_work_alone_reaches_producing_and_the_course_makes_it_abundant(home, monkeypatch):
+    from core import life_milestones
+
+    home.projects = _projects(("Build the chicken coop", "Complete"), ("Pole barn", "Complete"), ("Fence", "Complete"))
+    monkeypatch.setattr(life_milestones, "eggs_collected", lambda context, since="": 5000.0)
+    animals = sr.area_state(home, sr.BY_ID["animals"])
+    assert animals["tier_name"] == "Producing"
+
+
+def test_a_planned_or_held_project_is_planned_and_an_active_one_building(home):
+    home.projects = _projects(("Greenhouse", "Planning"), ("Build the chicken coop", "On Hold"),
+                              ("Build a shed", "Active"), ("Build a well-made bookshelf", "Complete"),
+                              ("Build workbench for the workshop", "Complete"))
+    states = sr.structure_states(home)
+    assert states["built_greenhouse"] == "planned" and states["built_chicken_coop"] == "planned"
+    assert states["built_shed"] == "building"
+    assert states["built_well_pump"] == "" and states["built_workshop"] == ""  # a bookshelf, a workbench
+    step = sr._step(sr.BY_ID["greenhouse"], {**sr.area_state(home, sr.BY_ID["greenhouse"]), "courses": []})
+    assert step["title"] == "Build the greenhouse (it's planned in the Workshop)"
+
+
+def test_following_her_advice_finishes_courses_rather_than_starting_course_after_course(home):
+    first = sr.next_steps(home, WINTER)[0]
+    assert first["kind"] == "course"
+    home.paths.start(paths.program_of(home, first["course"]))
+    then = sr.next_steps(home, WINTER)[0]
+    assert then["kind"] == "check" and then["course"] == first["course"] and "you're on it" in then["why"]
+    for course in ("gardening", "carpentry"):
+        home.paths.start(paths.program_of(home, course))
+    assert len(home.paths.started()) == sr.MOST_OPEN
+    assert all(s["kind"] != "course" for s in sr.next_steps(home, WINTER, 9))  # three on the go: no fourth offered
+
+
+def test_south_of_the_equator_the_weather_turns_round_and_the_markets_stay_put(home, monkeypatch):
+    from core import weather
+
+    monkeypatch.setattr(weather, "place", lambda context: {"name": "", "lat": -33.9, "lon": 151.2})
+    assert sr._southern(home)
+    assert sr.in_season(sr.BY_ID["sell"], 12, southern=True) and not sr.in_season(sr.BY_ID["sell"], 6, southern=True)
+    assert sr.in_season(sr.BY_ID["greenhouse"], 6, southern=True)

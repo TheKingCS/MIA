@@ -1869,7 +1869,8 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .gr-plot-state { font-size: 11px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.06em; }
 .gr-built { border-color: var(--accent); background: rgba(var(--rgb-accent), 0.12); box-shadow: 0 0 14px rgba(var(--rgb-accent), 0.25); }
 .gr-building { border-style: dashed; border-color: rgba(var(--rgb-accent), 0.6); }
-.gr-todo { opacity: 0.45; filter: grayscale(0.8); }
+.gr-planned { border-style: dashed; border-color: rgba(var(--rgb-accent), 0.3); }
+.gr-todo .gr-plot-icon, .gr-planned .gr-plot-icon { opacity: 0.45; filter: grayscale(0.8); }
 .gr-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid rgba(var(--rgb-accent), 0.3); }
 .gr-timeline li { margin: 0 0 10px; position: relative; }
 .gr-timeline li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
