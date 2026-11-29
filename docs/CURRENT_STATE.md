@@ -5,6 +5,25 @@
 session. Last updated: 2026-11-29 (Opus at the PC: construction order, prices, furniture plans, the business
 morning), by claude.*
 
+**2026-11-29, later: the self-reliance layer** (Zac's goal: organize woodworking, crafting, building, homesteading,
+gardening and greenhouse skills as missions, orient him on how to progress, and show his progress in ways that read
+well; docs/future/FULL_VISION_ROADMAP.md surveys every specced system and the order to build them):
+- **Four new courses** on the learning-path method: Greenhouse growing, Backyard chickens, Food preservation and
+  Homestead crafts.
+  - Their checks pass from his records (eggs, harvests weighed, jars, sales).
+  - Every canning question reaches a lesson with its safety steps.
+- **My Homestead** (core/self_reliance.py, web/growth.html, from Skills):
+  - nine areas tiered from Untouched to Abundant, from courses, structures built and records;
+  - a radar and the land drawn as a scene;
+  - what to work on next, worked out in code (a course on the go first, needs, season, hemisphere);
+  - each area a guild with a rank (Apprentice, Journeyman, Master) and a rank-up trial;
+  - titles from real feats, and a class that emerges from what he does;
+  - each area's next tier as a mission (homestead.mission) that ticks itself.
+- **Missions finish from evidence:** the new linked objective measures course_check and structure_built sit beside
+  records, and a records objective names the achievement its chain leads to.
+
+Each step was Fable-reviewed, and its findings fixed.
+
 **2026-11-29: construction in order, real prices, furniture plans, the business morning.** Each was Fable-reviewed
 and its findings fixed:
 - **Framing sim:** it now frames decks and house walls as well as sheds (core/deck_sim, core/wall_sim), drawn on

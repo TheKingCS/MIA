@@ -14,6 +14,17 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 - Furniture plans with lettered parts and an exploded drawing (core/wood_plans, on the Library's plans shelf).
 - The business part of the morning (core/business_morning).
 
+**Later on 2026-11-29: the self-reliance layer** (see CURRENT_STATE):
+- four courses (greenhouse, chickens, preserving, crafts);
+- My Homestead, with its areas, guilds, titles and missions;
+- missions that finish from evidence.
+
+The full plan is docs/future/FULL_VISION_ROADMAP.md. Its next items:
+- the year plan (what each month is for across the nine areas, offered as that month's missions);
+- drills and labs for the new courses;
+- adventures from the day's project;
+- the morning quest log.
+
 Next in the build queue:
 1. The business desk's steps 2 to 7 in docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md. Leads wait on
    core/email_inbox.py, which another session is building.
