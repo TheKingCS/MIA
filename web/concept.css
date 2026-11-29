@@ -1837,3 +1837,14 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .teach-steps li.now::marker, .teach-steps li.now strong { color: var(--accent); }
 .teach-steps li.done { opacity: 0.6; }
 .teach-steps li .form-row, .teach-steps li .row-buttons { margin-top: 8px; }
+
+/* A furniture plan's exploded drawing (core/wood_plans.exploded, web/knowledge.js): faces shaded top, side, front,
+   each part's letter over it. */
+.wp-figure { margin: 8px 0 12px; }
+.wp-drawing { width: 100%; max-width: 420px; height: auto; display: block; }
+.wp-drawing polygon { stroke: rgba(var(--rgb-accent), 0.9); stroke-width: 0.3; }
+.wp-top { fill: rgba(var(--rgb-accent), 0.75); }
+.wp-side { fill: rgba(var(--rgb-accent), 0.55); }
+.wp-front { fill: rgba(var(--rgb-accent), 0.38); }
+.wp-label { font-size: 3px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--text); }
+.wp-letter { display: inline-block; min-width: 1.4em; color: var(--accent); }

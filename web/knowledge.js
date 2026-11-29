@@ -85,7 +85,11 @@
         el("h2", {}, d.title), el("p", { class: "dim" }, d.where + (d.summary ? " · " + d.summary : "")),
         sizeForm, d.problem ? el("p", { class: "plan-problem" }, d.problem) : null,
         ...list(d.materials_title || "Materials", d.items.map((i) => n(i.qty) + " " + (i.unit ? i.unit + " " : "") + i.name + (i.note ? " (" + i.note + ")" : ""))),
-        ...list("Cuts", d.cuts.map((c) => c.qty + " × " + c.part + " at " + c.length + (c.stock ? " from " + c.stock : ""))),
+        d.drawing ? exploded(d.drawing, d.title) : null,
+        ...(d.parts ? [el("h3", {}, "Parts"), el("div", { class: "sync-rows" }, d.parts.map((x) => el("div", { class: "sync-row" },
+          el("span", {}, el("strong", { class: "wp-letter" }, x.letter), " " + x.count + " × " + x.name),
+          el("span", { class: "dim" }, x.size + " · " + x.stock))))] : []),
+        ...(d.parts ? [] : list("Cuts", d.cuts.map((c) => c.qty + " × " + c.part + " at " + c.length + (c.stock ? " from " + c.stock : "")))),
         ...shopping,
         ...list("Tools", d.tools),
         ...(d.steps.length ? [el("h3", {}, "Steps"), el("ol", {}, d.steps.map((s) => el("li", {}, s)))] : []),
@@ -99,6 +103,32 @@
           el("button", { type: "button", class: "btn btn-ghost", onclick: () => MIAShell.act({ kind: "plan.project", params }) }, "Start A Project"),
           d.kept ? el("button", { type: "button", class: "btn btn-ghost", onclick: () => MIAShell.act({ kind: "plan.delete", params: { plan_id: d.id } }) }, "Let It Go") : null),
         el("p", { class: "dim" }, "Or say \"what would a 10 by 12 one need?\" or \"what do I still need to buy for it?\"")));
+  }
+
+  // A furniture plan's exploded drawing (core/wood_plans.exploded): polygons worked out in core, drawn here with each
+  // part's letter; faces shaded top, front, side.
+  function exploded(dw, title) {
+    const NS = "http://www.w3.org/2000/svg";
+    const [x0, y0, x1, y1] = dw.box, pad = 6;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", (x0 - pad) + " " + (y0 - pad) + " " + (x1 - x0 + 2 * pad) + " " + (y1 - y0 + 2 * pad));
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", title + ", exploded, its parts lettered");
+    svg.setAttribute("class", "wp-drawing");
+    for (const p of dw.polygons) {
+      const poly = document.createElementNS(NS, "polygon");
+      poly.setAttribute("points", p.points.map((q) => q.join(",")).join(" "));
+      poly.setAttribute("class", "wp-" + p.face);
+      svg.appendChild(poly);
+    }
+    for (const l of dw.labels) {
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", l.x); t.setAttribute("y", l.y);
+      t.setAttribute("class", "wp-label");
+      t.textContent = l.letter;
+      svg.appendChild(t);
+    }
+    return el("figure", { class: "wp-figure" }, svg, el("figcaption", { class: "dim" }, "Exploded: each part pulled out the way it goes on, lettered as in the parts and steps."));
   }
 
   // Get More (core/offline_library.py): the packs she should have, shelf by shelf, with their size, here or not,
@@ -136,7 +166,7 @@
       el("div", { class: "row-buttons" }, el("a", { class: "btn btn-amber btn-small", href: "planner.html" }, "Open The Planner"),
         el("span", { class: "dim" }, "Plan a build or a garden together; confirmed, every step becomes a mission.")),
       el("div", { class: "sync-rows" }, shelf.plans.map((p) => el("div", { class: "sync-row" },
-        el("div", {}, el("p", { class: "council-text" }, p.title), el("p", { class: "dim" }, p.where + (p.summary ? " · " + p.summary : ""))),
+        el("div", {}, el("p", { class: "council-text" }, p.title), el("p", { class: "dim" }, (p.room ? p.room + " · " : "") + p.where + (p.summary ? " · " + p.summary : ""))),
         el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => openPlan(p) }, "Open")))),
       shelf.sources.length ? el("details", {}, el("summary", {}, "Where to get more free plans"),
         el("ul", {}, shelf.sources.map((s) => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name), " · " + s.what)))) : null);

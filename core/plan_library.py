@@ -224,12 +224,20 @@ BUILT_IN = (
                "Cut the plywood, notch the shelf around the legs, glue and screw both on."]},
 )
 _EXTRA = {"workbench": lambda **_args: _workbench()}
+# The furniture plans (core/wood_plans.py, Zac 2026-11-29: "something like" the Woodsense app): lettered parts, an
+# exploded drawing, by room. On the shelf with the rest.
+BUILT_IN = BUILT_IN + tuple(__import__("core.wood_plans", fromlist=["shelf_entries"]).shelf_entries())
 
 
 def calculate(calc: str, **args) -> build_calcs.MaterialList:
-    """A material list from a calculator by name (KeyError for one that isn't there)."""
+    """A material list from a calculator by name ("wood:nightstand" a furniture plan, core/wood_plans.py); KeyError
+    for one that isn't there."""
     if calc in _EXTRA:
         return _EXTRA[calc](**args)
+    if calc.startswith("wood:"):
+        from core import wood_plans
+
+        return wood_plans.material_list(calc[5:], **args)
     return build_calcs.CALCULATORS[calc](**args)
 
 
@@ -404,16 +412,16 @@ def _where(plan: dict) -> str:
 
 
 def screen(context, query: str = "") -> dict:
-    """The plans shelf for the Library page: the plans (matching the words, when given), each with its kind and
-    where it's from, the folder files go in, and where free plans are."""
+    """The plans shelf for the Library page: the plans (matching the words, when given), each with its kind, its room
+    (a furniture plan's), and where it's from, the folder files go in, and where free plans are."""
     library = getattr(context, "plans", None)
     if library is None:
         return {"available": False, "plans": [], "sources": [], "folder": ""}
     plans = library.find(query, limit=60) if query.strip() else library.all()
     return {"available": True, "folder": str(library.files_dir()), "sources": [dict(s) for s in SOURCES],
             "plans": [{"id": p["id"], "title": p["title"], "kind": p.get("kind", "other"),
-                       "summary": p.get("summary", ""), "where": _where(p), "file": p["id"].startswith("file:")}
-                      for p in plans]}
+                       "room": p.get("room", ""), "summary": p.get("summary", ""), "where": _where(p),
+                       "file": p["id"].startswith("file:")} for p in plans]}
 
 
 # A size's words on the plan page, by calculator argument: (label, unit). One not here shows its own name.
@@ -466,8 +474,8 @@ def _priced(shopping: dict) -> dict:
 
 def detail(context, plan_id: str, sizes: Optional[dict] = None) -> Optional[dict]:
     """One plan for the Library page: its materials, cuts (lengths as a person reads them), tools, steps, notes and
-    source, worked out at the sizes given when it has a calculator (`size_fields` says which, `problem` why a size
-    wasn't used); what to buy against the workshop's stock (`shopping_list`); whether it's kept (so it can be let go).
+    source (a furniture plan's lettered parts, its steps by letter and its exploded drawing too: `_wood`), worked out
+    at the sizes given when it has a calculator (`size_fields` says which, `problem` why a size wasn't used); what to buy against the workshop's stock (`shopping_list`); whether it's kept (so it can be let go).
     A file plan says it's a file. None when there's no such plan."""
     library = getattr(context, "plans", None)
     plan = library.get(plan_id) if library is not None else None
@@ -482,13 +490,31 @@ def detail(context, plan_id: str, sizes: Optional[dict] = None) -> Optional[dict
         except (ValueError, TypeError) as error:
             problem, used = str(error) or "Those sizes don't work for this plan.", {}
     cuts = [{**c, "length": build_calcs.inches(c["length_in"])} for c in materials.get("cuts", [])]
+    wood = _wood(plan, used)
     return {"id": plan["id"], "title": plan["title"], "kind": plan.get("kind", "other"),
             "summary": plan.get("summary", ""), "where": _where(plan), "file": plan["id"].startswith("file:"),
             "materials_title": materials.get("title", ""), "items": materials.get("items", []), "cuts": cuts,
             "notes": materials.get("notes", []), "tools": plan.get("tools", []), "steps": plan.get("steps", []),
             "source": plan.get("source", {}), "sizes": size_fields(plan, used), "sized": bool(used), "problem": problem,
             "shopping": _priced(shopping_list(context, materials)) if materials.get("items") else None,
-            "kept": plan["id"] in library.plans}
+            "kept": plan["id"] in library.plans, **wood}
+
+
+def _wood(plan: dict, used: dict) -> dict:
+    """A furniture plan's own parts for its page (core/wood_plans.py): {room, parts lettered with their sizes said as
+    a person reads them, steps naming the parts by letter at this size, drawing: the exploded view}; {} for any other
+    plan."""
+    calc = str(plan.get("calc") or "")
+    if not calc.startswith("wood:"):
+        return {}
+    from core import wood_plans
+
+    args = {**plan.get("args", {}), **used}
+    got = wood_plans.worked(calc[5:], args.get("width_in"), args.get("depth_in"), args.get("height_in"))
+    said = lambda v: build_calcs.inches(v).removeprefix("0 ")  # noqa: E731 - "3/4 in", never "0 3/4 in"
+    parts = [{**p, "size": f"{said(p['thickness'])} x {said(p['width'])} x {said(p['length'])}"}
+             for p in got["parts"]]
+    return {"room": got["plan"].room, "parts": parts, "steps": got["steps"], "drawing": wood_plans.exploded(got)}
 
 
 def file_path(context, plan_id: str) -> Optional[Path]:
