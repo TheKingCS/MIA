@@ -119,7 +119,7 @@ def test_other_requests_mid_run_go_on_and_the_run_waits():
                   "sim city building game", "dry run the building backup", "did I finish the framing sim?"):
         assert frame_sim.reply(SimpleNamespace(), nobody, words) is None, words
     assert frame_sim.reply(SimpleNamespace(), nobody, "can you simulate building a house").startswith(
-        "The framing sim builds sheds for now")
+        "The framing sim builds sheds and decks for now")
 
 
 class _Missions:

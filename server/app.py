@@ -246,9 +246,11 @@ class LabSimRequest(BaseModel):
 
 
 class FramingSimRequest(BaseModel):
-    """The framing sim on the web (POST /api/framing/sim): the shed's size and his answers so far, one a step."""
+    """The framing sim on the web (POST /api/framing/sim): what he's building (shed or deck), its size and his
+    answers so far, one a step."""
     width: float = 10
     length: float = 12
+    kind: str = "shed"
     answers: list[str] = Field(default_factory=list, max_length=9)
 
 
@@ -3403,7 +3405,7 @@ def create_app(context: AppContext) -> FastAPI:
         from core import frame_sim
 
         try:
-            return frame_sim.run(request.width, request.length, [a[:200] for a in request.answers])
+            return frame_sim.run(request.width, request.length, [a[:200] for a in request.answers], request.kind)
         except ValueError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem))
 

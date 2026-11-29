@@ -4,8 +4,8 @@ core.frame_sim
 
 The framing simulator (the house plan's step 3, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "Could
 we make simulation for building structures and projects? And incorporate that with the missions and courses for it?
-Like sizing and materials and assembly"). A gable shed at his size, built in the order a framer builds it, one step at
-a time: each step asks him for the number or the choice the real build needs (the diagonals that prove the floor
+Like sizing and materials and assembly"). A gable shed at his size (or a deck: core/deck_sim.py holds its steps, drawing
+and mission on this module's machinery, `Shed.kind`), built in the order a framer builds it, one step at a time: each step asks him for the number or the choice the real build needs (the diagonals that prove the floor
 square, the joists for the span, the subfloor, the studs' cut length, the door's header, what holds a wall up, a
 rafter's length, what stops the rafters spreading, the drip edge's order), and code judges his answer against the
 rules: the span table's rule of thumb (core/build_calcs.JOIST_SPANS, scaled by spacing under southern pine No. 2's
@@ -60,9 +60,11 @@ _NEGATED = re.compile(r"\b(?:no|not|don't|dont|do not|without|never|needn't|no n
 
 @dataclass(frozen=True)
 class Shed:
-    """The simulated building: width (the joists' span, the short side) and length in feet, its door in inches."""
+    """The simulated building: width (the joists' span, the short side) and length in feet, and its kind: a "shed"
+    (this module's steps) or a "deck" (core/deck_sim.py's); a shed's door in inches."""
     width: float
     length: float
+    kind: str = "shed"
 
     @property
     def door_in(self) -> int:
@@ -71,8 +73,21 @@ class Shed:
 
     @property
     def title(self) -> str:
-        """"10 x 12 shed"."""
-        return f"{self.width:g} x {self.length:g} shed"
+        """"10 x 12 shed", "12 x 16 deck"."""
+        return f"{self.width:g} x {self.length:g} {self.kind}"
+
+
+KINDS = ("shed", "deck")
+LIMITS = {"shed": (16, 24), "deck": (16, 40)}  # the most width (the span) and length each kind's sim works out
+
+
+def steps_for(shed: "Shed") -> tuple:
+    """The steps a kind's run takes: a shed's (this module's `STEPS`) or a deck's (core/deck_sim.STEPS)."""
+    if shed.kind == "deck":
+        from core import deck_sim
+
+        return deck_sim.STEPS
+    return STEPS
 
 
 def say_inches(value: float) -> str:
@@ -475,22 +490,23 @@ STEPS: tuple[Step, ...] = (
                        "rakes?"),
          "think where the water runs", _judge_drip),
 )
-_HEAD = re.compile(r"Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) shed\), step (?P<n>\d+) of "
+_HEAD = re.compile(r"Framing sim \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck)\), step (?P<n>\d+) of "
                    r"(?P<of>\d+), (?P<right>\d+) right so far: (?P<rest>.*)$", re.S)
-_DONE = re.compile(r"Framing sim done \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) shed\)")
+_DONE = re.compile(r"Framing sim done \((?P<w>\d+(?:\.\d+)?) x (?P<l>\d+(?:\.\d+)?) (?P<kind>shed|deck)\)")
 _STOPPED = "Framing sim stopped"
 LOOK_BACK = 8  # her messages looked back through for a run's step, past her replies to other things
 
 
 def head(shed: Shed, n: int, right: int) -> str:
-    """The line a step starts with: where he is, for the next turn to read back."""
-    return f"Framing sim ({shed.width:g} x {shed.length:g} shed), step {n} of {len(STEPS)}, {right} right so far: "
+    """The line a step starts with: where he is (the structure, its kind and size, the step of its steps), for the
+    next turn to read back."""
+    return f"Framing sim ({shed.title}), step {n} of {len(steps_for(shed))}, {right} right so far: "
 
 
 def ask(shed: Shed, n: int, right: int, before: str = "") -> str:
     """Step n (1-based) said: its head, title and question (`before` is the previous step's question, which the
     subfloor's reads its spacing from, or his answer)."""
-    step = STEPS[n - 1]
+    step = steps_for(shed)[n - 1]
     return head(shed, n, right) + f"{step.title}. " + step.ask(shed, before)
 
 
@@ -511,12 +527,13 @@ def _where(conversation) -> Optional[dict]:
         at = text.rfind("Framing sim (")
         found = _HEAD.match(text[at:]) if at >= 0 else None
         if done and (not found or done.start() > at):
-            return {"kind": "done", "shed": Shed(float(done["w"]), float(done["l"])), "latest": latest}
+            return {"kind": "done", "shed": Shed(float(done["w"]), float(done["l"]), done["kind"]), "latest": latest}
         if found:
             n = int(found["n"])
-            if not 1 <= n <= len(STEPS):
+            shed = Shed(float(found["w"]), float(found["l"]), found["kind"])
+            if not 1 <= n <= len(steps_for(shed)):
                 return None  # a garbled step: no run to follow
-            return {"kind": "step", "shed": Shed(float(found["w"]), float(found["l"])), "n": n,
+            return {"kind": "step", "shed": shed, "n": n,
                     "right": min(int(found["right"]), n - 1), "asked": found["rest"], "latest": latest}
         if seen >= LOOK_BACK:
             return None
@@ -545,48 +562,58 @@ _OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|sche
 
 
 def start(words: str) -> str:
-    """A new run from his words' size (a 10 x 12 shed when none is said; the short side is the span), or why not: a
-    house or a shed out of its range."""
-    if re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
-        return ("The framing sim builds sheds for now (6 to 16 ft wide); a house's frame is bigger work it doesn't do "
-                "yet. Say \"simulate building a 12 by 16 shed\" to frame one, or ask what a house needs (\"what do I "
-                "need to build a 24 by 32 house?\").")
+    """A new run from his words' kind (a deck when he says one, else a shed) and size (10 x 12 when none is said; the
+    short side is the span), or why not: a house, or a size out of the kind's range."""
+    kind = "deck" if re.search(r"\bdecks?\b", words or "") else "shed"
+    if kind == "shed" and re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
+        return ("The framing sim builds sheds and decks for now; a house's frame is bigger work it doesn't do yet. Say "
+                "\"simulate building a 12 by 16 shed\" or \"... deck\" to build one, or ask what a house needs (\"what "
+                "do I need to build a 24 by 32 house?\").")
     found = _SIZE.search(words or "")
     width, length = (float(found.group(1)), float(found.group(2))) if found else (10.0, 12.0)
     width, length = min(width, length), max(width, length)
-    if not (6 <= width <= 16 and 6 <= length <= 24):
-        return ("The framing sim builds a shed from 6 to 16 ft wide and up to 24 ft long; a bigger building needs "
-                "beams and engineering it doesn't do yet. Try \"simulate building a 12 by 16 shed\".")
-    shed = Shed(width, length)
-    return (f"Let's frame a {shed.title}, in the order a framer builds it: nine steps, each one a number or a choice "
-            "the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop the sim\". These "
-            "are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
+    most_wide, most_long = LIMITS[kind]
+    if not (6 <= width <= most_wide and 6 <= length <= most_long):
+        return (f"The framing sim builds a {kind} from 6 to {most_wide} ft {'out' if kind == 'deck' else 'wide'} and up "
+                f"to {most_long} ft long; bigger needs beams and engineering it doesn't do yet. Try \"simulate building "
+                f"a 12 by 16 {kind}\".")
+    shed = Shed(width, length, kind)
+    verb = "build" if kind == "deck" else "frame"
+    return (f"Let's {verb} a {shed.title}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
+            "number or a choice the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop "
+            "the sim\". These are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
 
 
 def _finish(context, shed: Shed, right: int) -> str:
-    """The end of a run: the score, the run logged as carpentry practice when he's started the course (never a
-    check's pass), and the offer to make the real build a mission."""
-    said = f"Framing sim done ({shed.title}): framed and dried in, {right} of {len(STEPS)} right."
+    """The end of a run (a shed's or a deck's): the score, the run logged as carpentry practice when he's started the
+    course (never a check's pass), and the offer to make the real build a mission."""
+    count = len(steps_for(shed))
+    built = "built, guarded and with its stairs" if shed.kind == "deck" else "framed and dried in"
+    said = f"Framing sim done ({shed.title}): {built}, {right} of {count} right."
     book = getattr(context, "paths", None)
     try:
         from core import paths
 
         program = paths.program_of(context, "carpentry") if book is not None else None
         if program is not None and book.path("carpentry") is not None:
-            book.log_practice(program, 15, f"framing sim: {shed.title}, {right} of {len(STEPS)} right")
+            book.log_practice(program, 15, f"framing sim: {shed.title}, {right} of {count} right")
             said += " Logged 15 minutes of carpentry practice; a sim run is practice, never a check's pass."
         elif program is not None:
             said += " Start the carpentry course (\"start the carpentry course\") and runs like this count as practice."
     except Exception:
         pass
-    if right < len(STEPS):
+    if right < count:
         said += " Run it again any time; the ones you missed are the lessons to read."
     return said + (" Say \"make it a mission\" to put the real build's steps into Missions with these numbers, or \"what "
-                   f"do I need to build a {shed.width:g} by {shed.length:g} shed?\" for its materials.")
+                   f"do I need to build a {shed.width:g} by {shed.length:g} {shed.kind}?\" for its materials.")
 
 
 def mission_steps(shed: Shed) -> list[str]:
-    """The real build's steps, in the sim's order, each with this shed's own numbers."""
+    """The real build's steps, in the sim's order, each with this shed's own numbers (a deck's from core/deck_sim)."""
+    if shed.kind == "deck":
+        from core import deck_sim
+
+        return deck_sim.mission_steps(shed)
     least = next((s for s in _SIZES if joist_span(s, 16) >= shed.width), "")
     need = 1 if shed.door_in <= 72 else 2
     return [
@@ -632,15 +659,16 @@ def _add_mission(context, shed: Shed) -> str:
            for m in missions.all_missions()):
         return f"\"{name}\" is already in your Missions."
     mission = missions.add_mission(name, icon="\U0001F528", profile_id=person_id(context),
-                                   summary=("The real build, in the order the framing sim walked it, with this "
-                                            "shed's numbers. Rules of thumb: check the span tables, your local "
-                                            "code and whether it needs a permit."))
-    for step in mission_steps(shed):
+                                   summary=(f"The real build, in the order a builder works, with this {shed.kind}'s "
+                                            "numbers. Rules of thumb: check the span tables, your local code and "
+                                            "whether it needs a permit."))
+    steps = mission_steps(shed)
+    for step in steps:
         missions.add_objective(mission.mission_id, step, "tally", 1)
-    return f"Made the mission \"{name}\" with {len(STEPS)} steps, one for each step of the build, in Missions."
+    return f"Made the mission \"{name}\" with {len(steps)} steps, one for each step of the build, in Missions."
 
 
-_MAKE_IT = re.compile(r"(?:yes,? |sure,? |ok(?:ay)?,? |please )?(?:make (?:it|that|this|the build|the shed) (?:a |into a )?"
+_MAKE_IT = re.compile(r"(?:yes,? |sure,? |ok(?:ay)?,? |please )?(?:make (?:it|that|this|the build|the shed|the deck) (?:a |into a )?"
                       r"missions?|add it to (?:my )?missions|put it in (?:my )?missions)(?: please)?")
 _YES = re.compile(r"yes|yeah|yep|sure|ok|okay|please|do it|go ahead|sounds good")
 
@@ -650,10 +678,11 @@ def answer(context, where: dict, words: str) -> Optional[str]:
     step (the subfloor's question takes his joists' spacing only from a right answer); None when the words aren't an
     answer to it (another request goes on to the rest of her, and the step waits)."""
     shed, n, right, asked = where["shed"], where["n"], where["right"], where["asked"]
-    step = STEPS[n - 1]
+    steps = steps_for(shed)
+    step = steps[n - 1]
     text = " ".join((words or "").lower().replace("’", "'").split()).strip(" .!")
     if re.fullmatch(_CONTROL["stop"], text):
-        return f"{_STOPPED} at step {n} of {len(STEPS)}, {right} right. Say \"framing sim\" to start again."
+        return f"{_STOPPED} at step {n} of {len(steps)}, {right} right. Say \"framing sim\" to start again."
     if re.fullmatch(_CONTROL["restart"], text):
         return f"Starting the {shed.title} over.\n\n" + ask(shed, 1, 0)
     if re.fullmatch(_CONTROL["hint"], text):
@@ -675,18 +704,18 @@ def answer(context, where: dict, words: str) -> Optional[str]:
         if not ok and step.lesson[0]:
             verdict += f" (The carpentry course's lesson on this: {step.lesson[1]}.)"
     right += 1 if ok else 0
-    if n >= len(STEPS):
+    if n >= len(steps):
         return verdict + "\n\n" + _finish(context, shed, right)
-    return verdict + "\n\n" + ask(shed, n + 1, right, words if STEPS[n].key == "subfloor" and ok else "")
+    return verdict + "\n\n" + ask(shed, n + 1, right, words if steps[n].key == "subfloor" and ok else "")
 
 
 def reply(context, conversation, words: str) -> Optional[str]:
-    """The code route: a run started ("simulate building a 10 by 12 shed", "framing sim"; a new start mid-run starts
-    over), his answer to the step a recent message of hers asked (looking past her replies to other things), or
+    """The code route: a run started ("simulate building a 10 by 12 shed", "... a 12 by 16 deck", "framing sim"; a new
+    start mid-run starts over), his answer to the step a recent message of hers asked (looking past her replies to other things), or
     "make it a mission" after a finish ("yes" too, right after it); None for other words."""
     text = " ".join((words or "").lower().replace("’", "'").split()).strip(" .!?")
     if _START.search(text) and not _NOT_A_START.search(text) and \
-            re.search(r"\b(?:shed|framing|frame|wall|structure|building|house|home|cabin|garage|barn)\b", text):
+            re.search(r"\b(?:shed|deck|framing|frame|wall|structure|building|house|home|cabin|garage|barn)\b", text):
         return start(text)
     where = _where(conversation)
     if where is None:
@@ -701,9 +730,11 @@ def reply(context, conversation, words: str) -> Optional[str]:
 # ------------------------------------------------------------------ the screen (web/framing.html)
 
 
-def shed_for(width, length) -> Shed:
-    """A shed from the screen's sizes (the short side the span, each to the half foot); ValueError for a size that
-    isn't a number or is outside 6-16 by 6-24 ft."""
+def shed_for(width, length, kind: str = "shed") -> Shed:
+    """A shed or a deck from the screen's sizes (the short side the span, each to the half foot); ValueError for a
+    kind it doesn't build, or a size that isn't a number or is outside the kind's range (`LIMITS`)."""
+    if kind not in KINDS:
+        raise ValueError("The framing sim builds a shed or a deck.")
     try:
         width, length = float(width), float(length)
     except (TypeError, ValueError):
@@ -711,19 +742,21 @@ def shed_for(width, length) -> Shed:
     if not (math.isfinite(width) and math.isfinite(length)):
         raise ValueError("Give the shed's width and length in feet.")
     width, length = round(min(width, length) * 2) / 2, round(max(width, length) * 2) / 2  # to the half foot
-    if not (6 <= width <= 16 and 6 <= length <= 24):
-        raise ValueError("The framing sim builds a shed from 6 to 16 ft wide and up to 24 ft long.")
-    return Shed(width, length)
+    most_wide, most_long = LIMITS[kind]
+    if not (6 <= width <= most_wide and 6 <= length <= most_long):
+        raise ValueError(f"The framing sim builds a {kind} from 6 to {most_wide} ft wide and up to {most_long} ft long.")
+    return Shed(width, length, kind)
 
 
-def run(width, length, answers) -> dict:
+def run(width, length, answers, kind: str = "shed") -> dict:
     """The screen's run: his answers so far (one a step, "skip" to skip one), each judged as by voice, then the next
     question and the frame drawn for the steps done. Pure: the page keeps the answers, nothing here is kept.
     {shed, steps: [{n, title, answer, ok, verdict, lesson}], next: {n, title, question, hint} or None, right, done,
     of, unread, drawing}. Words that aren't an answer to their step (another request, a question, words the step
     doesn't use; the voice path's own test, `_is_answer`) stop the replay there, with `unread` saying so: the page
     drops them."""
-    shed = shed_for(width, length)
+    shed = shed_for(width, length, kind)
+    STEPS = steps_for(shed)  # noqa: N806 (the kind's own)
     steps, right, unread = [], 0, ""
     for n, said in enumerate(list(answers or [])[:len(STEPS)], 1):
         step = STEPS[n - 1]
@@ -748,7 +781,8 @@ def run(width, length, answers) -> dict:
         step = STEPS[n - 1]
         following = {"n": n, "title": step.title, "hint": step.hint,
                      "question": step.ask(shed, _subfloor_before(steps) if step.key == "subfloor" else "")}
-    return {"shed": {"width": shed.width, "length": shed.length, "title": shed.title}, "steps": steps,
+    return {"shed": {"width": shed.width, "length": shed.length, "title": shed.title, "kind": shed.kind},
+            "steps": steps,
             "next": following, "right": right, "of": len(STEPS), "done": done, "unread": unread,
             "drawing": drawing(shed, len(steps), steps),
             "note": "Rules of thumb, not a code approval: a real building is checked against the span tables and "
@@ -782,11 +816,16 @@ DOOR_HEIGHT_IN = 82.5  # a door's rough opening, from the subfloor
 
 
 def drawing(shed: Shed, upto: int, steps: list) -> dict:
-    """The frame as it stands after `upto` steps, to scale in inches, in three views: the floor plan (x along the
+    """The frame as it stands after `upto` steps, to scale in inches (a deck's is core/deck_sim.drawing), in three
+    views: the floor plan (x along the
     length, y across the width), the side wall that carries the rafters, with the door (x along the length, y up),
     and the gable end (x across the width, y up). What he answered right is what's drawn (his joists, his header and
     jacks, a ridge beam on posts); a wrong answer draws the rule of thumb's, and the label says so. Each part is
     {kind: line|rect, role, step, x1, y1, x2, y2 | x, y, w, h}; the page only scales and draws them."""
+    if shed.kind == "deck":
+        from core import deck_sim
+
+        return deck_sim.drawing(shed, upto, steps)
     L, W, H = shed.length * 12, shed.width * 12, STUD_WALL_IN
     plan, side, end = [], [], []
     said = {s["n"]: s for s in steps}
@@ -905,7 +944,7 @@ def _describe_mission(context, params) -> str:
     from core.actions import ActionError
 
     try:
-        shed = shed_for(params.get("width"), params.get("length"))
+        shed = shed_for(params.get("width"), params.get("length"), str(params.get("kind") or "shed"))
     except ValueError as problem:
         raise ActionError(str(problem)) from None
     missions = getattr(context, "missions", None)
@@ -913,7 +952,7 @@ def _describe_mission(context, params) -> str:
         raise ActionError("Missions aren't on this MIA.")
     if _open_mission(missions, shed):
         raise ActionError(f"\"Build the {shed.title}\" is already in your Missions.")
-    return f"Make the mission \"Build the {shed.title}\": the real build's {len(STEPS)} steps with its numbers"
+    return f"Make the mission \"Build the {shed.title}\": the real build's {len(mission_steps(shed))} steps with its numbers"
 
 
 def _do_mission(context, params) -> str:
@@ -921,7 +960,7 @@ def _do_mission(context, params) -> str:
     from core.actions import ActionError
 
     try:
-        shed = shed_for(params.get("width"), params.get("length"))
+        shed = shed_for(params.get("width"), params.get("length"), str(params.get("kind") or "shed"))
     except ValueError as problem:
         raise ActionError(str(problem)) from None
     if getattr(context, "missions", None) is not None and _open_mission(context.missions, shed):
@@ -941,7 +980,8 @@ def _register_actions() -> None:
     from core.actions import ACTION_TYPES, ActionType
 
     ACTION_TYPES["framing.mission"] = ActionType("framing.mission", "Make It a Mission",
-                                                 {"width": "the shed's width, ft", "length": "its length, ft"},
+                                                 {"width": "the width (the span), ft", "length": "its length, ft",
+                                                  "kind": "shed or deck"},
                                                  _describe_mission, _do_mission)
 
 

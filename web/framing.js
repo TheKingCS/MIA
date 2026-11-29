@@ -11,7 +11,7 @@
   const { el } = MIAShell;
   const $ = (id) => document.getElementById(id);
   const NS = "http://www.w3.org/2000/svg";
-  let width = 10, length = 12, pendingWidth = 10, pendingLength = 12;
+  let width = 10, length = 12, pendingWidth = 10, pendingLength = 12, kind = "shed", pendingKind = "shed";
   let answers = [], data = null, problem = "", busy = false;
 
   const btn = (label, onclick, cls) => el("button", { type: "button", class: "btn " + (cls || "btn-ghost"), onclick }, label);
@@ -43,12 +43,16 @@
   function sizes() {
     const input = (label, value, set) => el("label", {}, label,
       el("input", { type: "number", min: "6", max: "24", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
-    const changed = pendingWidth !== width || pendingLength !== length;
+    const changed = pendingWidth !== width || pendingLength !== length || pendingKind !== kind;
+    const pick = el("select", { "aria-label": "What to build", onchange: (e) => { pendingKind = e.target.value; } },
+      ...[["shed", "A shed"], ["deck", "A deck"]].map(([v, t]) => el("option", { value: v, selected: v === pendingKind }, t)));
     return el("section", { class: "glass fs-size" },
-      input("Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
-      input("Length, ft", pendingLength, (n) => { pendingLength = n; }),
-      btn("Start Over", () => { width = pendingWidth; length = pendingLength; answers = []; refresh(); }, "btn-primary"),
-      el("p", { class: "dim" }, changed ? "The new size starts on Start Over." : "6 to 16 ft wide, up to 24 ft long. The short side is the joists' span."));
+      el("label", {}, "Build", pick),
+      input(pendingKind === "deck" ? "Out from the house, ft" : "Width, ft", pendingWidth, (n) => { pendingWidth = n; }),
+      input(pendingKind === "deck" ? "Along the house, ft" : "Length, ft", pendingLength, (n) => { pendingLength = n; }),
+      btn("Start Over", () => { width = pendingWidth; length = pendingLength; kind = pendingKind; answers = []; refresh(); }, "btn-primary"),
+      el("p", { class: "dim" }, changed ? "The change starts on Start Over."
+        : (kind === "deck" ? "A deck 6 to 16 ft out, up to 40 ft along the house." : "A shed 6 to 16 ft wide, up to 24 ft long.") + " The short side is the joists' span."));
   }
 
   function send(said) {
@@ -75,9 +79,9 @@
   function finished() {
     return el("section", { class: "glass fs-ask" },
       el("p", { class: "pw-label" }, "Done · " + data.shed.title),
-      el("p", { class: "fs-q" }, "Framed and dried in: " + data.right + " of " + data.of + " right."),
+      el("p", { class: "fs-q" }, (data.shed.kind === "deck" ? "Built: " : "Framed and dried in: ") + data.right + " of " + data.of + " right."),
       el("div", { class: "tm-row" },
-        btn("Make It a Mission", () => MIAShell.act({ kind: "framing.mission", params: { width: data.shed.width, length: data.shed.length } }), "btn-primary"),
+        btn("Make It a Mission", () => MIAShell.act({ kind: "framing.mission", params: { width: data.shed.width, length: data.shed.length, kind: data.shed.kind } }), "btn-primary"),
         btn("Run It Again", () => { answers = []; refresh(); })),
       el("p", { class: "dim" }, "A run here is practice; the carpentry course's checks are passed on real wood."));
   }
@@ -101,7 +105,7 @@
       sizes(),
       trouble,
       data.done ? finished() : asking(data.next),
-      el("div", { class: "fs-views" }, view(d.plan, false, newest), view(d.side, true, newest), view(d.end, true, newest)),
+      el("div", { class: "fs-views" }, view(d.plan, false, newest), view(d.side, true, newest), d.end ? view(d.end, true, newest) : null),
       verdicts(),
       el("p", { class: "dim" }, data.note),
     ].filter(Boolean));
@@ -111,7 +115,7 @@
 
   async function refresh() {
     try {
-      const got = await MIA.framingSim(width, length, answers);
+      const got = await MIA.framingSim(width, length, answers, kind);
       if (got.unread) answers = answers.slice(0, got.steps.length);  // words that weren't an answer are dropped
       data = got;
       problem = "";

@@ -103,7 +103,7 @@ YOU = Page("you", "The Picture of You", "assistant", "What she knows about you, 
            "you.html")
 STUDIO = Page("studio", "Theme Studio", "settings", "Make MIA look like you: themes, colours, light.", "studio.html")
 TRADES = Page("trades", "Trade Master", "workshop", "Any job or diagnosis, walked through step by step.", "trades.html")
-FRAMING = Page("framing", "Framing Sim", "workshop", "Frame a shed step by step, each answer checked, drawn to scale.",
+FRAMING = Page("framing", "Framing Sim", "workshop", "Frame a shed or build a deck step by step, each answer checked, drawn to scale.",
                "framing.html")
 PLANNER = Page("planner", "Planner", "workshop", "Plan a build or a garden together; confirmed, its steps are missions.",
                "planner.html")
