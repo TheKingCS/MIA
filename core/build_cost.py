@@ -8,9 +8,11 @@ What a build's materials cost, by phase (the house plan, step 2: docs/future/HOU
 1. his own price first: a Workshop material whose name is the item's own (spelling and spacing aside: "2x4x8" is
    "2x4 x 8 ft"), with a number for its `unit_cost`; never a material that only shares words with it, since a bag of
    concrete mix isn't a cubic yard of concrete;
-2. else a typical price from `TYPICAL` (US big-box and lumber-yard prices, `PRICES_AS_OF`), said as an estimate:
+2. else a store's price from his price book (one he said, or her browser read on his ask: core/store_prices,
+   DEC-0295), the lowest of the last 90 days;
+3. else a typical price from `TYPICAL` (US big-box and lumber-yard prices, `PRICES_AS_OF`), said as an estimate:
    prices move with the market and the region, so it's never a quote;
-3. else named as unpriced, never guessed.
+4. else named as unpriced, never guessed.
 
 The total is said to the nearest hundred, broken down by phase (`PHASES`: foundation, framing, roof, outside,
 insulation, inside), with a contingency (`CONTINGENCY`); it says what it assumed (foundation, roof, climate zone,
@@ -119,10 +121,33 @@ def own_price(name: str, stock: list) -> Optional[float]:
                  for cost in (_cost_of(m),) if cost is not None), None)
 
 
-def priced(result, stock: list) -> dict:
-    """A material list priced: {lines: [{name, qty, unit, cost, how}], by_phase, mine, typical, unpriced, total}, `how`
-    being "yours", "typical" or "" (none)."""
+def store_price(name: str, book) -> Optional[tuple[float, str]]:
+    """The lowest latest price in his price book (said by him or read by her browser, core/store_prices) for an item
+    of the list, by `store_prices.canon` ("2x6x8" is "2x6 x 8 ft"), in the last 90 days: (price each, store), or
+    None."""
+    from datetime import datetime, timedelta
+
+    from core.store_prices import canon
+
+    if book is None:
+        return None
+    want, since = canon(name), (datetime.now() - timedelta(days=90)).isoformat()
+    latest: dict = {}
+    for o in sorted(getattr(book, "observations", []), key=lambda o: o.at):
+        if o.at >= since and canon(o.item) == want:
+            latest[o.store.lower()] = o
+    if not latest:
+        return None
+    best = min(latest.values(), key=lambda o: o.unit_price())
+    return best.unit_price(), best.store
+
+
+def priced(result, stock: list, book=None) -> dict:
+    """A material list priced: {lines: [{name, qty, unit, cost, how}], by_phase, mine, store, stores, typical,
+    unpriced, total}, `how` being "yours" (his Workshop price), "store" (his price book: a store's price he said or her
+    browser read, `store_price`), "typical" or "" (none)."""
     lines, by_phase, mine, typical, unpriced = [], {}, 0, 0, []
+    at_store, stores = 0, []
     for item in result.items:
         qty = float(item.qty or 0)
         if not qty:
@@ -130,13 +155,20 @@ def priced(result, stock: list) -> dict:
         each = own_price(item.name, stock)
         how = "yours" if each is not None else ""
         if each is None:
+            seen = store_price(item.name, book)
+            if seen is not None:
+                each, how = seen[0], "store"
+                at_store += 1
+                if seen[1] not in stores:
+                    stores.append(seen[1])
+        if each is None:
             each = typical_price(item.name, item.unit)
             how = "typical" if each is not None else ""
         if how == "yours":
             mine += 1
         elif how == "typical":
             typical += 1
-        else:
+        elif how != "store":
             unpriced.append(item.name)
         cost = None if each is None else qty * each
         if cost is not None:
@@ -144,8 +176,8 @@ def priced(result, stock: list) -> dict:
             by_phase[phase] = by_phase.get(phase, 0.0) + cost
         lines.append({"name": item.name, "qty": qty, "unit": item.unit, "cost": None if cost is None else round(cost, 2),
                       "how": how})
-    return {"lines": lines, "by_phase": {k: round(v, 2) for k, v in by_phase.items()}, "mine": mine, "typical": typical,
-            "unpriced": unpriced, "total": round(sum(by_phase.values()), 2)}
+    return {"lines": lines, "by_phase": {k: round(v, 2) for k, v in by_phase.items()}, "mine": mine, "store": at_store,
+            "stores": stores, "typical": typical, "unpriced": unpriced, "total": round(sum(by_phase.values()), 2)}
 
 
 def _stock(context) -> list:
@@ -166,7 +198,7 @@ def say(context, result, assumed: str = "") -> str:
     (`assumed`), and what isn't in it."""
     from core.region import money
 
-    found = priced(result, _stock(context))
+    found = priced(result, _stock(context), getattr(context, "prices", None))
     if not found["total"]:
         return f"I couldn't price the {result.title}: none of its materials has a price yet."
     whole = lambda amount, to=100: money(_round(amount, to), ",.0f")  # noqa: E731
@@ -178,6 +210,8 @@ def say(context, result, assumed: str = "") -> str:
     how = []
     if found["mine"]:
         how.append(f"{found['mine']} item{'s' if found['mine'] != 1 else ''} at your own prices")
+    if found["store"]:
+        how.append(f"{found['store']} at store prices in your price book ({', '.join(found['stores'])})")
     if found["typical"]:
         how.append(f"{found['typical']} at typical {PRICES_AS_OF} prices, which vary by region and market")
     if how:
@@ -301,4 +335,4 @@ def say_house(context, words: str) -> Optional[str]:
 def total_with_contingency(context, result) -> float:
     """A list's priced total with the contingency, rounded to the nearest hundred, as `say` says it (his prices
     first)."""
-    return float(_round(priced(result, _stock(context))["total"] * (1 + CONTINGENCY)))
+    return float(_round(priced(result, _stock(context), getattr(context, "prices", None))["total"] * (1 + CONTINGENCY)))

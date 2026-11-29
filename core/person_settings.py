@@ -25,6 +25,8 @@ PERSONAL_SETTINGS = (
     "grants.kinds",  # Approve From Now On: his standing yeses by kind (core/kind_grants.py, DEC-0215)
     "world.on",  # World Intelligence switched on (DEC-0170)
     "procurement.cost_per_mile", "procurement.mpg", "procurement.fuel_price",  # their own trip cost (DEC-0172)
+    "procurement.local_store",  # their local hardware store's name and website (DEC-0295)
+    "procurement.lowes_store",  # the Lowe's store she picked from their town (DEC-0295)
     "communication.min_spacing_minutes",
     "communication.repeat_days",
     "journal.weekly_reflection",

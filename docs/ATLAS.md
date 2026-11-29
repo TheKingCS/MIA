@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1941 files, 406,393 lines; 1941 files describe themselves; 21,955 of 22,101 classes and functions are documented.
+1944 files, 407,342 lines; 1944 files describe themselves; 22,012 of 22,158 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-747 files, 214,163 lines; 10,524 of 10,602 classes and functions documented
+749 files, 214,944 lines; 10,564 of 10,642 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -609,6 +609,8 @@
 - `core/stock_lookup.py`: "How much plywood do I have?" and "where's my drill?" across every store that holds his things (the workshop conversation check, 2026-11-26: "I couldn't find any information about the plywood" with 10 sheets in the Workshop's materials, and a made-up place for the drill). Read only.
 - `core/stop.py`: "Stop" and "stop everything" (REQ-AUT-010; DEC-0181, DEC-0185; Zac, Q-34 and Q-40: "we need to specify what stopping everything really means"; the definition is `docs/mia_os/MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md` section 4, and this module is that table in code). Prompt 23's review, UI-2, built 
 - `core/store_lock.py`: The lock the server holds while a request reads or changes MIA's stores, let go of while the model thinks (roadmap 2.3, 2026-11-10).
+- `core/store_prices.py`: Store prices for a build (DEC-0295; Zac, 2026-11-29: "she should be able to compare with lowes and local hardware costs"). On his ask, her browser (core/browser.py, his own profile for her) reads a store's search results for the items that make up most of a build's cost, and keeps each price it can 
+- `core/store_window.py`: The window her browser checks store prices in (DEC-0295; Zac, 2026-11-29: "Start off Open Minimized but make the decision toggle able so if I wanted to watch I could"; "She picks it from my town"). Lowe's turns away a browser with no window, so a price check opens a real Edge window, minimized unles
 - `core/storm_ready.py`: "Is a storm coming? Get me ready." (Jarvis brainstorm, round 10; asked for, so no unprompted message): the next three days' forecast (core/weather.py) read for a storm, and one checklist from his own records for it.
 - `core/subnet_calculator.py`: Subnet/CIDR calculator — docs/ROADMAP.md milestone 11.5, Field Kit's Security/Network Toolkit. A thin wrapper around stdlib `ipaddress` (handles both IPv4 and IPv6 correctly) rather than hand-rolling bitmask math — "don't reinvent the wheel", same reasoning behind this project's other integration de
 - `core/subscriptions.py`: DEC-0054's "still using it?" mark on subscriptions (2026-11-07; the unused-subscription finding core/findings.py listed as not built "for want of data": nothing recorded use). Now the person records it: "I still use Netflix", or Still Using on the bill in Money, stamps the bill's `still_using_on` wi
@@ -1046,7 +1048,7 @@
 
 ## tests/: the test suite: what each part must do
 
-783 files, 109,886 lines; 9,056 of 9,124 classes and functions documented
+784 files, 110,048 lines; 9,073 of 9,141 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1671,6 +1673,7 @@
 - `tests/test_stop.py`: "Stop" and "stop everything" (REQ-AUT-010; core/stop.py), one test per row of the definition's table (docs/mia_os/MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md section 4): the commands are recognised in code and nothing else is mistaken for them ("stop all alarms", "bus stop"); a time is read from words
 - `tests/test_stopwatch_format.py`: Unit tests for modules.toolbox.tools.stopwatch_tool.format_elapsed — pure formatting logic, no Qt/QApplication needed.
 - `tests/test_store_lock.py`: The server's store lock (core/store_lock.py, roadmap 2.3): released() lets go of the locks this thread holds and takes them back; a turn lets go of it while the model thinks, so another request (here /api/state) answers meanwhile; and one conversation's turns still run one after another.
+- `tests/test_store_prices.py`: Store prices for a build (core/store_prices and core/store_window, DEC-0295): on his ask her price check window (a real Edge window, minimized unless he watches) picks his Lowe's from his town, reads each item's cheapest listing that is the item and near its typical price, keeps it in his price book
 - `tests/test_storm_ready.py`: "Is a storm coming?" (core/storm_ready.py): stormy days found by their weather or gusts in the next three (a night cold enough for the pipes adds them to the list), and a checklist from his records; the forecast's gusts read when Open-Meteo gives them (core/weather.read).
 - `tests/test_storm_thread.py`: The preparedness conversation check's fixes (2026-11-26): "how prepared am I for a winter storm?" is the checklist from his records, "what am I missing?" after it his kit's gaps (it had listed MIA's own software), and her setup's "what am I missing" only when it says her setup; a winter kind says th *(1 undocumented)*
 - `tests/test_subnet_calculator.py`: Unit tests for core.subnet_calculator — real stdlib `ipaddress` calls, not mocked (there's nothing external to fake; this is pure computation against known-correct real values).
@@ -1834,7 +1837,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-124 files, 23,438 lines
+124 files, 23,444 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

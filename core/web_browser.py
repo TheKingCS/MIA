@@ -63,7 +63,7 @@ def _still_waiting(context) -> set:
 
 def screen(context) -> dict:
     """The Browser screen: the open page and its size (to place clicks on the live view), the steps waiting for the
-    person, the task being learned, and the taught tasks. Not available where MIA has no browser."""
+    person, the task being learned, the taught tasks, and her price checks' window (`price_checks`). Not available where MIA has no browser."""
     from core.browser_routines import describe, state_of, step_words
 
     session = _session(context)
@@ -97,7 +97,17 @@ def screen(context) -> dict:
         "learning": (session.teaching or {}).get("name"),
         "waiting": waiting,
         "tasks": tasks,
+        "price_checks": _price_checks(context),
     }
+
+
+def _price_checks(context) -> dict:
+    """Her store price checks (core/store_window, DEC-0295): whether they run minimized or where he can watch, and
+    the Lowe's store she picked."""
+    from core import store_window
+
+    picked = store_window.lowes_store(context)
+    return {"watch": store_window.mode(context) == "watch", "lowes": picked["name"] if picked else ""}
 
 
 def shot_path(context, pending_id: str) -> Optional[Path]:

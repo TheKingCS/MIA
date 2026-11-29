@@ -88,8 +88,35 @@ def _trip(context, arguments: dict) -> str:
     return _run(context, "price.trip_cost", {k: arguments.get(k) or "" for k in ("cost_per_mile", "mpg", "fuel_price")})
 
 
+def _price_at_store(context, arguments: dict) -> str:
+    """Tool price_at_store: her browser reads a store's price for an item, or for a house's biggest-cost items
+    (core/store_prices); reading only."""
+    from core import build_cost, store_prices
+
+    store = store_prices.store_named(context, str(arguments.get("store") or ""))
+    if store is None:
+        return "Which store? Lowe's, The Home Depot, or your local store once you've told me it."
+    what = str(arguments.get("item") or arguments.get("build") or "").strip()
+    house = build_cost.house_from(what)
+    if house is not None:
+        items = store_prices.biggest_items(context, house)
+        return store_prices.said_lookup(store, store_prices.look_up(context, store, items), house.title.split(",")[0])
+    if not what:
+        return "Which item?"
+    got = store_prices.look_up(context, store, [(what, build_cost.typical_price(what))])
+    return store_prices.said_lookup(store, got, what)
+
+
+def _set_local_store(context, arguments: dict) -> str:
+    """Tool set_local_store: keeps his local hardware store (core/store_prices.set_local)."""
+    from core import store_prices
+
+    return store_prices.set_local(context, str(arguments.get("name") or ""), str(arguments.get("website") or ""))
+
+
 def register_price_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the price tools: record_price, check_price, compare_need and set_trip_cost."""
+    """Registers the price tools: record_price, check_price, compare_need, set_trip_cost, price_at_store and
+    set_local_store."""
     s = {"type": "string"}
     registry.register(AssistantAction(
         name="record_price", domain="prices", description="Keep a price seen at a store.",
@@ -132,4 +159,24 @@ def register_price_actions(registry: AssistantActionRegistry) -> None:
         handler=_trip,
         trigger_phrases=("miles per gallon", "mpg", "cost per mile", "gas is"),
         subjects=("trip", "fuel"),
+    ))
+    registry.register(AssistantAction(
+        name="price_at_store", domain="prices",
+        description="Her browser reads a store's current price (Lowe's, The Home Depot, or his local store) for an "
+                    "item, or for a house's biggest-cost items ('the 24 by 32 house'); reading only, nothing ordered.",
+        parameters={"type": "object", "properties": {"store": {**s, "description": "which store"},
+                                                     "item": {**s, "description": "the item, or a house by its size"}},
+                    "required": ["store", "item"]},
+        handler=_price_at_store,
+        trigger_phrases=("at lowe's", "at lowes", "at home depot", "price it at", "store price"),
+        subjects=("price",),
+    ))
+    registry.register(AssistantAction(
+        name="set_local_store", domain="prices", description="Keep the name and website of his local hardware store.",
+        parameters={"type": "object", "properties": {"name": {**s, "description": "the store's name"},
+                                                     "website": {**s, "description": "its website (optional)"}},
+                    "required": ["name"]},
+        handler=_set_local_store,
+        trigger_phrases=("my local hardware store", "my hardware store is", "my lumber yard is"),
+        subjects=("store",),
     ))

@@ -6,7 +6,9 @@ Answer under the question; Claude moves closed ones to the bottom.*
 ## Open
 
 ### Q-0021: When the bank is linked, may a paycheck's savings move on their own? (claude → zac)
-- Asked: 2026-11-28 · Status: OPEN
+- Asked: 2026-11-28 · Status: ANSWERED
+- Answer (zac, 2026-11-29): "yes she will be able to monitor my paychecks when a bank is linked." Logged as
+  DEC-0296: she watches each paycheck once the bank is linked; every transfer stays his press (choice 1).
 - What it means: the plan (docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md) gives each paycheck a plan: bills due
   before the next one, then each savings goal's share, then what's free. Today nothing moves money, and bank linking
   stays off until the security work is further along (your 2026-11-17 call). This is about later.
@@ -17,7 +19,9 @@ Answer under the question; Claude moves closed ones to the bottom.*
 - Claude's recommendation: 1 until the bank has been linked for a while, then 2. Nothing is built for either yet.
 
 ### Q-0020: May her browser look up current prices for a build's materials? (claude → zac)
-- Asked: 2026-11-28 · Status: OPEN
+- Asked: 2026-11-28 · Status: ANSWERED
+- Answer (zac, 2026-11-29): "Yes she should be able to compare with lowes and local hardware costs." Logged as
+  DEC-0295: on his ask (choice 2), Lowe's and his local store, read only.
 - What it means: a build's cost (the house plan's first step) uses your own prices first, then typical prices said
   as estimates. Like Blueprint's "real listings, real prices", her browser (Edge, her own profile) could read
   today's prices for each item at a store's site you pick (Home Depot, Lowe's, a local yard). It would only read;

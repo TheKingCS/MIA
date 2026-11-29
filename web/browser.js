@@ -188,6 +188,12 @@
       section("Tasks You Taught Her",
         data.tasks.length ? el("div", { class: "rows" }, data.tasks.map(taskRow))
           : el("p", { class: "empty" }, "None yet. Follow the steps above to teach the first one.")),
+      data.price_checks ? section("Price Checks",
+        el("p", { class: "dim" }, "When you ask for store prices, she reads them in a real Edge window "
+          + (data.price_checks.watch ? "you can watch." : "kept minimized on the taskbar.")
+          + (data.price_checks.lowes ? " Your Lowe's: " + data.price_checks.lowes + "." : " She picks your Lowe's from your town the first time.")),
+        el("div", { class: "row-buttons" }, btn(data.price_checks.watch ? "Run Them Minimized" : "Let Me Watch", "btn-ghost",
+          async () => { await act({ kind: "browser.store_window", params: { watch: !data.price_checks.watch } }, { quick: true }); draw(); }))) : null,
       section("How She Browses",
         el("p", { class: "dim" }, "Her own Edge window, with none of your sign-ins. She reads, searches and follows links by herself; "
           + "anything that submits, buys, sends, signs in or deletes waits here for your OK, and she never types passwords or card numbers.")),

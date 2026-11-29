@@ -60,7 +60,9 @@
       "watch_for",
       "what_is_worth_buying",
       "world_finds",
-      "world_intelligence_switch"
+      "world_intelligence_switch",
+      "price_at_store",
+      "set_local_store"
     ],
     "actions": [
       "condition_watch.add",
@@ -117,7 +119,9 @@
       "stop_condition_watch": "act_within_grant",
       "watch_condition": "act_within_grant",
       "condition_watch.add": "act_within_grant",
-      "condition_watch.remove": "act_within_grant"
+      "condition_watch.remove": "act_within_grant",
+      "price_at_store": "act_within_grant",
+      "set_local_store": "act_within_grant"
     },
     "outside": [
       "world_finds"

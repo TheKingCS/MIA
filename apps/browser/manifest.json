@@ -56,7 +56,8 @@
       "browser.learn",
       "browser.learn_done",
       "browser.open",
-      "browser.run_task"
+      "browser.run_task",
+      "browser.store_window"
     ],
     "tiers": {
       "browse": "act_within_grant",
@@ -78,7 +79,8 @@
       "browser.learn": "act_within_grant",
       "browser.learn_done": "act_within_grant",
       "browser.open": "act_within_grant",
-      "browser.run_task": "act_within_grant"
+      "browser.run_task": "act_within_grant",
+      "browser.store_window": "act_within_grant"
     },
     "outside": [
       "browse",

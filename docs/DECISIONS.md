@@ -4191,3 +4191,30 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Decision: When the same kind of thing (from his own doing, never MIA's) shows on the same weekday three weeks running, MIA offers one weekly reminder for it, once ever; his yes sets it in his own words; it never changes a record by itself.
 - Record: core/habit_offers.py
 - Related: DEC-0171
+
+### DEC-0295: Store prices for a build, from Lowe's and his local hardware store
+- Status: APPROVED (Zac, 2026-11-29: "Yes she should be able to compare with lowes and local hardware costs")
+- Proposed by: claude (Opus), 2026-11-28, Q-0020
+- Decision: When he asks ("price the 24 by 32 house at Lowe's", "what does my hardware store charge for a 2x6x8"),
+  MIA's browser reads the store's search results for the build's biggest-cost items and keeps each price in his price
+  book; it only reads, orders nothing, and sends nothing about him beyond the item searched. His local store is his
+  to name (its name and website). A store that blocks an automated browser is said plainly, with the search links
+  for him to check himself; MIA never disguises her browser to get past a store's bot checks. Prices he tells her
+  count the same. A build's cost then uses prices from his price book before the typical table, and compares stores
+  item by item. On his ask each time (Q-0020's choice 2), not on a schedule. She does the comparing herself and
+  never hands him links to check (Zac, 2026-11-29: "she should compare the prices, not have it where i can open
+  them and compare"). Lowe's turns away a browser with no window, so a price check runs in a real Edge window,
+  minimized by default, with a toggle to watch (Zac: "Start off Open Minimized but make the decision toggle able so
+  if I wanted to watch I could"); Lowe's shows no price without a store, so she picks his from his town (Zac: "She
+  picks it from my town"), pressing only its "Set as My Store".
+- Record: core/store_prices.py, core/store_window.py, core/build_cost.py, core/price_book.py
+- Related: DEC-0117, DEC-0172, DEC-0196
+
+### DEC-0296: She watches his paychecks once a bank is linked
+- Status: APPROVED (Zac, 2026-11-29: "yes she will be able to monitor my paychecks when a bank is linked")
+- Proposed by: claude (Opus), 2026-11-28, Q-0021
+- Decision: Once a bank is linked (still deferred: Zac, 2026-11-17), MIA watches each paycheck as it lands (the
+  amount, the day, a change from the usual) and plans it (core/paycheck_plan). Money moving on its own wasn't chosen:
+  every transfer stays his press until he says otherwise (Q-0021's choice 1).
+- Record: core/paycheck_plan.py (now from his logged income); the bank side waits on the Plaid work
+- Related: DEC-0295

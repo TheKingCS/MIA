@@ -1812,7 +1812,8 @@ def _own_tool_reply(context, prompt: str):
     game), "the tenant paid $1800 today" rent on his rental or investment property (record_rental_income; never his own rent,
     never the same payment twice), "what's due today?" today's things then the overdue (core/today.due_today_said), "what reports do you send
     me?" and "stop the Sunday one" her standing reports (core/standing_reports), "what would a 24 by 32 house cost to build?" its materials priced by phase (core/build_cost), "how are my savings goals?" a month and a paycheck for each (core/savings_goals), "plan my paycheck" its
-    bills, budgets, goals and what's free (core/paycheck_plan), "what's overdue?"
+    bills, budgets, goals and what's free (core/paycheck_plan), "price the 24 by 32 house at Lowe's" a store's prices
+    read by her browser (core/store_prices), "what's overdue?"
     everything
     overdue on his list
     (core/today.overdue_said), "what has the shed cost me?" its money and hours
@@ -2257,6 +2258,15 @@ def _own_tool_reply(context, prompt: str):
         saving = None
     if saving:
         return saving
+    try:  # "price the 24 by 32 house at Lowe's", "my local hardware store is ...": store prices (core/store_prices)
+        from core import store_prices
+
+        at_store = store_prices.reply(context, said)
+    except Exception:
+        log.exception("Couldn't read store prices")
+        at_store = None
+    if at_store:
+        return at_store
     try:  # "what would a 24 by 32 house cost to build?": the house list priced by phase (core/build_cost)
         from core import build_cost
 

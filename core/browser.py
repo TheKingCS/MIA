@@ -63,6 +63,10 @@ the page as she goes and stopping at every commit.
 A held step the person declines is let go at once (`drop_pending`, through browser.commit's `rejected`), and
 one that waits past PENDING_MINUTES expires; either way a routine run waiting on it ends, saying why (UI-1,
 core/runs.py).
+
+Store price checks (DEC-0295, core/store_window.py) use the same `EdgeDriver` in a real window of its own, with three
+more of its calls: `minimize` (out of his way unless he watches), `links` (every address on a page, read only) and
+`press_named` (a button by its name, for the one press he approved: a store's "Set as My Store").
 """
 
 from __future__ import annotations
@@ -504,6 +508,35 @@ class EdgeDriver(Driver):
             else:
                 raise BrowserError(f"I don't know \"{kind}\".")
         self.worker.call(go)
+
+    def minimize(self) -> None:
+        """Minimizes its window to the taskbar (a store price check, DEC-0295: a real window, out of his way)."""
+        def go(w):
+            page = self._page(w)
+            cdp = w.context.new_cdp_session(page)
+            window = cdp.send("Browser.getWindowForTarget")
+            cdp.send("Browser.setWindowBounds", {"windowId": window["windowId"], "bounds": {"windowState": "minimized"}})
+        self.worker.call(go)
+
+    def press_named(self, name: str) -> bool:
+        """Presses the button a person would call `name` (by its role and name, wherever it is on the page) and waits
+        for what it loads; whether there was one. Only for a step the person approved (a store's "Set as My Store",
+        DEC-0295)."""
+        def go(w):
+            page = self._page(w)
+            button = page.get_by_role("button", name=name).first
+            try:
+                button.wait_for(state="visible", timeout=10000)  # a store page draws its buttons after it loads
+            except Exception:
+                return False
+            button.click(timeout=10000)
+            self._settle(page)
+            return True
+        return bool(self.worker.call(go))
+
+    def links(self) -> list:
+        """Every link's address on the page now (a store directory lists more than the controls kept); read only."""
+        return self.worker.call(lambda w: self._page(w).evaluate("() => Array.from(document.links).map(a => a.href)"))
 
     def close(self) -> None:
         """Closes Edge."""
