@@ -545,7 +545,8 @@ def _where(conversation) -> Optional[dict]:
 _START = re.compile(r"\bsimulat\w*\b.*\b(?:build\w*|fram\w*|frame)\b|\b(?:build\w*|fram\w*|frame)\b.*\bsim(?:ulat\w*"
                     r"|ulator)?\b|\bframing sim\b")
 _NOT_A_START = re.compile(r"^(?:did|have|has|was|were|is|when|how many|how long|what was)\b|\bsim ?city\b|\blab\b"
-                          r"|\bgreenhouse\b|\bcircuit\b|\bgame\b|\bbackup\b|\bmy score\b")
+                          r"|\bgreenhouse\b|\bcircuit\b|\bgame\b|\bbackup\b|\bmy score\b|slide ?deck|\bcards?\b|shuffl\w*"
+                          r"|presentation|powerpoint|\bdeck of\b")
 _SIZE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:by|x)\s*(\d+(?:\.\d+)?)")
 _CONTROL = {"stop": r"stop(?: it| the| this)?(?: framing)?(?: sim(?:ulation|ulator)?)?|quit|cancel|never ?mind|end "
                     r"(?:it|the sim)|that's enough|i'm done|enough",
@@ -555,6 +556,7 @@ _CONTROL = {"stop": r"stop(?: it| the| this)?(?: framing)?(?: sim(?:ulation|ulat
             "skip": r"skip(?: it| this(?: one)?)?|pass|next|next one",
             "repeat": r"repeat(?: that| it| the question)?|say (?:that|it) again|what was the question|again|come again"}
 # words that open another request, never an answer: those go on to the rest of her and the step waits
+_IDIOM = re.compile(r"screw it|nail(?:ed)? it(?: down)?|forget it|whatever|i'm at work|that works for me|deck the halls")
 _OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|schedule|order|buy|log|put|search|find|look"
                     r"|check|what|what's|whats|when|where|who|how|why|can|could|would you|will you|tell me|please|"
                     r"i spent|i bought|i paid|i got|i need|i want|thanks|thank you|cool|great|nice|lol|good "
@@ -562,16 +564,18 @@ _OTHER = re.compile(r"^(?:remind|set|add|play|turn|open|show|call|text|send|sche
 
 
 def start(words: str) -> str:
-    """A new run from his words' kind (a deck when he says one, else a shed) and size (10 x 12 when none is said; the
-    short side is the span), or why not: a house, or a size out of the kind's range."""
-    kind = "deck" if re.search(r"\bdecks?\b", words or "") else "shed"
+    """A new run from his words' kind (a deck when he says one and no shed, else a shed) and size (10 x 12 when none is
+    said; a shed's short side is the span, a deck's first number how far out it goes unless only the second fits),
+    or why not: a house, or a size out of the kind's range."""
+    kind = "deck" if re.search(r"\bdecks?\b", words or "") and not re.search(r"\bsheds?\b", words or "") else "shed"
     if kind == "shed" and re.search(r"\b(?:house|home|cabin|garage|barn)\b", words or ""):
         return ("The framing sim builds sheds and decks for now; a house's frame is bigger work it doesn't do yet. Say "
                 "\"simulate building a 12 by 16 shed\" or \"... deck\" to build one, or ask what a house needs (\"what "
                 "do I need to build a 24 by 32 house?\").")
     found = _SIZE.search(words or "")
     width, length = (float(found.group(1)), float(found.group(2))) if found else (10.0, 12.0)
-    width, length = min(width, length), max(width, length)
+    if kind == "shed" or width > LIMITS["deck"][0] >= length:
+        width, length = min(width, length), max(width, length)  # a deck's first number is how far out it goes
     most_wide, most_long = LIMITS[kind]
     if not (6 <= width <= most_wide and 6 <= length <= most_long):
         return (f"The framing sim builds a {kind} from 6 to {most_wide} ft {'out' if kind == 'deck' else 'wide'} and up "
@@ -579,7 +583,8 @@ def start(words: str) -> str:
                 f"a 12 by 16 {kind}\".")
     shed = Shed(width, length, kind)
     verb = "build" if kind == "deck" else "frame"
-    return (f"Let's {verb} a {shed.title}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
+    where = f" ({width:g} ft out from the house, {length:g} ft along it)" if kind == "deck" else ""
+    return (f"Let's {verb} a {shed.title}{where}, in the order a builder works: {len(steps_for(shed))} steps, each one a "
             "number or a choice the real build needs. Answer each, or say \"hint\", \"skip\", \"start over\" or \"stop "
             "the sim\". These are rules of thumb, not a code approval.\n\n" + ask(shed, 1, 0))
 
@@ -676,7 +681,8 @@ _YES = re.compile(r"yes|yeah|yep|sure|ok|okay|please|do it|go ahead|sounds good"
 def answer(context, where: dict, words: str) -> Optional[str]:
     """His words as the answer to the step he's on (or a control: hint, skip, repeat, start over, stop), and the next
     step (the subfloor's question takes his joists' spacing only from a right answer); None when the words aren't an
-    answer to it (another request goes on to the rest of her, and the step waits)."""
+    answer to it (another request, an idiom like "screw it", anything its judge can't read: the rest of her answers
+    it, and the step waits)."""
     shed, n, right, asked = where["shed"], where["n"], where["right"], where["asked"]
     steps = steps_for(shed)
     step = steps[n - 1]
@@ -694,12 +700,9 @@ def answer(context, where: dict, words: str) -> Optional[str]:
     else:
         if _OTHER.match(text) or text.endswith("?") or (step.words and not _only(text, step.words)):
             return None
-        judged = step.judge(words, shed, asked)
+        judged = None if _IDIOM.fullmatch(text) else step.judge(words, shed, asked)
         if judged is None:
-            if len(text.split()) > 6:
-                return None
-            return head(shed, n, right) + ("I didn't catch an answer there. " + step.ask(shed, asked)
-                                           + " (Or \"hint\", \"skip\", \"stop the sim\".)")
+            return None  # not an answer to this step: the rest of her answers it, and the step waits
         ok, verdict = judged
         if not ok and step.lesson[0]:
             verdict += f" (The carpentry course's lesson on this: {step.lesson[1]}.)"
@@ -731,8 +734,9 @@ def reply(context, conversation, words: str) -> Optional[str]:
 
 
 def shed_for(width, length, kind: str = "shed") -> Shed:
-    """A shed or a deck from the screen's sizes (the short side the span, each to the half foot); ValueError for a
-    kind it doesn't build, or a size that isn't a number or is outside the kind's range (`LIMITS`)."""
+    """A shed or a deck from the screen's sizes (a shed's short side the span; a deck's width as given, how far out
+    it goes; each to the half foot); ValueError for a kind it doesn't build, or a size that isn't a number or is
+    outside the kind's range (`LIMITS`)."""
     if kind not in KINDS:
         raise ValueError("The framing sim builds a shed or a deck.")
     try:
@@ -741,7 +745,9 @@ def shed_for(width, length, kind: str = "shed") -> Shed:
         raise ValueError("Give the shed's width and length in feet.") from None
     if not (math.isfinite(width) and math.isfinite(length)):
         raise ValueError("Give the shed's width and length in feet.")
-    width, length = round(min(width, length) * 2) / 2, round(max(width, length) * 2) / 2  # to the half foot
+    if kind == "shed":
+        width, length = min(width, length), max(width, length)  # a deck's width is how far out it goes, as labelled
+    width, length = round(width * 2) / 2, round(length * 2) / 2  # to the half foot
     most_wide, most_long = LIMITS[kind]
     if not (6 <= width <= most_wide and 6 <= length <= most_long):
         raise ValueError(f"The framing sim builds a {kind} from 6 to {most_wide} ft wide and up to {most_long} ft long.")

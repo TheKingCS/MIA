@@ -42,7 +42,7 @@
 
   function sizes() {
     const input = (label, value, set) => el("label", {}, label,
-      el("input", { type: "number", min: "6", max: "24", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
+      el("input", { type: "number", min: "6", max: "40", step: "0.5", value: String(value), oninput: (e) => set(Number(e.target.value)) }));
     const changed = pendingWidth !== width || pendingLength !== length || pendingKind !== kind;
     const pick = el("select", { "aria-label": "What to build", onchange: (e) => { pendingKind = e.target.value; } },
       ...[["shed", "A shed"], ["deck", "A deck"]].map(([v, t]) => el("option", { value: v, selected: v === pendingKind }, t)));
@@ -52,7 +52,8 @@
       input(pendingKind === "deck" ? "Along the house, ft" : "Length, ft", pendingLength, (n) => { pendingLength = n; }),
       btn("Start Over", () => { width = pendingWidth; length = pendingLength; kind = pendingKind; answers = []; refresh(); }, "btn-primary"),
       el("p", { class: "dim" }, changed ? "The change starts on Start Over."
-        : (kind === "deck" ? "A deck 6 to 16 ft out, up to 40 ft along the house." : "A shed 6 to 16 ft wide, up to 24 ft long.") + " The short side is the joists' span."));
+        : (kind === "deck" ? "A deck 6 to 16 ft out from the house (the joists' span), up to 40 ft along it."
+          : "A shed 6 to 16 ft wide, up to 24 ft long; the short side is the joists' span.")));
   }
 
   function send(said) {

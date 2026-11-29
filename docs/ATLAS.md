@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1941 files, 406,212 lines; 1941 files describe themselves; 21,948 of 22,094 classes and functions are documented.
+1941 files, 406,360 lines; 1941 files describe themselves; 21,953 of 22,099 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-747 files, 214,038 lines; 10,521 of 10,599 classes and functions documented
+747 files, 214,143 lines; 10,523 of 10,601 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1046,7 +1046,7 @@
 
 ## tests/: the test suite: what each part must do
 
-783 files, 109,830 lines; 9,052 of 9,120 classes and functions documented
+783 files, 109,872 lines; 9,055 of 9,123 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1193,7 +1193,7 @@
 - `tests/test_debt_first.py`: "Should I pay off the card or the truck first?" (the live sweep, 2026-11-26: "put extra toward #1"): his own debts by name, the two he named compared, in code. *(1 undocumented)*
 - `tests/test_debt_math.py`: The payoff arithmetic behind "when will my debts be paid off?" and "what if I put an extra $200 toward it?" (core/debt_math.py).
 - `tests/test_debt_missions.py`: His debt payoff plan as a mission (core/debt_missions.py, brainstorm 6.2): the order and months worked out in code, one mission with an objective for each debt on his press, each ticked when that debt (by its id) reaches zero, the mission completed when all are, one running at a time. *(6 undocumented)*
-- `tests/test_deck_sim.py`: The framing sim's deck (core/deck_sim, on core/frame_sim's machinery): ten steps judged in code (footings below the frost line, 6x6 posts, joists for the span, diagonal decking, the ledger's bolts and flashing, hangers, the guard, balusters, risers), by voice and on screen, drawn to scale, and made 
+- `tests/test_deck_sim.py`: The framing sim's deck (core/deck_sim, on core/frame_sim's machinery): ten steps judged in code (footings below the frost line, 6x6 posts, joists for the span under the code's table, 5/4 decking on the diagonal, the ledger's bolts and flashing, hangers, the guard, balusters, risers), by voice and on
 - `tests/test_degraded_intelligence.py`: FW-12, the first version's part (REQ-AI-013, REQ-HW-029, DEC-0204): when the chosen local model fails or times out, the next one the computer has answers and MIA says which; and one model call runs at a time, a conversation before background work, so his turn waits at most for the one call already r
 - `tests/test_dependency_audit.py`: Known vulnerabilities in MIA's packages (docs/SECURITY.md step 5): OSV's answer is read into one finding per package and advisory with the fixing version (tools/dependency_audit.py); the weekly check is due after a week; findings are said once, plainly, and none means nothing is said (core/dependenc
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
@@ -1834,7 +1834,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-124 files, 23,438 lines
+124 files, 23,439 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
