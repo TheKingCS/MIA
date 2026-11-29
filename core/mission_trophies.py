@@ -155,7 +155,8 @@ def chain_toward(context, stat_id: str, profile_id: Optional[str]) -> Optional[d
 
 
 def ready_to_claim(context) -> list:
-    """The active missions counted from records whose every objective is now met and that haven't been said ready:
+    """The active missions counted from evidence (records, a course's checks, a structure built) whose every
+    objective is now met and that haven't been said ready:
     each is marked said (so it's said once) and he's told it's ready to claim. Returns those missions."""
     missions = getattr(context, "missions", None)
     if missions is None:
@@ -164,7 +165,7 @@ def ready_to_claim(context) -> list:
     for mission in missions.all_missions():
         if mission.status != "active" or getattr(mission, "ready_said", False):
             continue
-        if not any(o.metric_type == "records" for o in mission.objectives):
+        if not any(o.metric_type in ("records", "course_check", "structure_built") for o in mission.objectives):
             continue
         if all(missions.is_objective_complete(mission.mission_id, i) for i in range(len(mission.objectives))):
             missions.mark_ready_said(mission.mission_id)

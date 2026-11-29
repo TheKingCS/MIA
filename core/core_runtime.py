@@ -1147,7 +1147,7 @@ def _action_add_objective(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `add_objective`: adds an objective to a mission (an unknown metric type becomes a tally). The same behavior as core/application.py's handler, kept here so headless Core never
     imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
     An objective counted from records is count_toward_mission's (it names what it counts), so a records metric here
-    becomes a tally.
+    becomes a tally, as does a course_check or structure_built (each made with what it's linked to, never here).
     A target of 0 or less asks.
     """
     mission_name = str(arguments.get("mission_name", "")).strip().lower()
@@ -1158,8 +1158,8 @@ def _action_add_objective(context: AppContext, arguments: dict) -> str:
     if mission is None:
         return f"I don't have a mission called '{arguments.get('mission_name', '')}'."
     metric_type = str(arguments.get("metric_type", "") or "tally").strip()
-    if metric_type not in MISSION_METRIC_TYPES or metric_type == "records":
-        metric_type = "tally"  # one counted from records is count_toward_mission's, which names what it counts
+    if metric_type not in MISSION_METRIC_TYPES or metric_type in ("records", "course_check", "structure_built"):
+        metric_type = "tally"  # a linked one (records, a course check, a structure) names what it counts: never here
     try:
         target = float(arguments.get("target", 1))
         if target <= 0:

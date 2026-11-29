@@ -126,7 +126,12 @@ log = get_logger(__name__)
 _DATA_DIR = DATA_DIR
 _MISSIONS_FILE = _DATA_DIR / "missions.json"
 
-METRIC_TYPES: tuple[str, ...] = ("tally", "trip_duration_hours", "task_done", "records")
+METRIC_TYPES: tuple[str, ...] = ("tally", "trip_duration_hours", "task_done", "records", "course_check",
+                                  "structure_built")
+# Objectives that count themselves from something they're linked to (`stat_id`), never picked by hand: a lifetime stat
+# (records), a course's check passed (course_check, "path_id:check_id"), a structure built (structure_built, its
+# life_milestones reward id: a Workshop project that builds it marked Complete). 2026-11-29: missions finish from evidence.
+LINKED_METRICS: tuple[str, ...] = ("records", "course_check", "structure_built")
 
 # check_for_auto_assignment()'s two rule thresholds — see this module's
 # own "2026-07-16 gamification pass" docstring section above.
@@ -861,7 +866,8 @@ class MissionManager:
     ) -> Mission:
         """Adds an objective to a mission (ValueError for an unknown mission or metric type). A "records" objective
         names its lifetime stat (core/mission_trophies.STATS) and starts from that stat's value now, so only what's
-        logged after counts."""
+        logged after counts; a "course_check" names its course and check ("path_id:check_id"), a "structure_built"
+        its structure's reward id (ValueError for either malformed)."""
         from core.mission_trophies import STATS, stat_now
 
         mission = self.get_mission(mission_id)
@@ -874,9 +880,16 @@ class MissionManager:
             if stat_id not in STATS:
                 raise ValueError(f"A records objective counts one of: {', '.join(STATS)}.")
             baseline = stat_now(self.context, stat_id, assigned_profile_id or mission.profile_id)
+        elif metric_type == "course_check" and (stat_id.count(":") != 1 or not all(stat_id.split(":"))):
+            raise ValueError("A course_check objective names its course and check: \"path_id:check_id\".")
+        elif metric_type == "structure_built":
+            from core.life_milestones import STRUCTURES
+
+            if stat_id not in {s.reward_id for s in STRUCTURES}:
+                raise ValueError("A structure_built objective names a structure (core/life_milestones.STRUCTURES).")
         mission.objectives.append(Objective(
             description=description, metric_type=metric_type, target=target,
-            assigned_profile_id=assigned_profile_id, stat_id=stat_id if metric_type == "records" else "",
+            assigned_profile_id=assigned_profile_id, stat_id=stat_id if metric_type in LINKED_METRICS else "",
             baseline=baseline,
         ))
         self._bump_updated_at(mission)
@@ -985,8 +998,8 @@ class MissionManager:
 
     def objective_progress(self, mission_id: str, index: int) -> Optional[float]:
         """An objective's progress now: trip hours worked out live from the trip, 1 or 0 for a linked task done, what's
-        been logged since it was set for one counted from records, else the tally. None when the mission or objective
-        isn't there.
+        been logged since it was set for one counted from records, 1 or 0 for a course's check passed (course_check)
+        or a structure built (structure_built), else the tally. None when the mission or objective isn't there.
         """
         mission = self.get_mission(mission_id)
         if mission is None or not (0 <= index < len(mission.objectives)):
@@ -1006,6 +1019,14 @@ class MissionManager:
 
             now = stat_now(self.context, objective.stat_id, objective.assigned_profile_id or mission.profile_id)
             return round(max(0.0, now - objective.baseline), 2)
+        if objective.metric_type == "course_check":  # its check passed on his course (core/paths.PathBook.passed)
+            book = getattr(self.context, "paths", None)
+            path_id, _, check_id = objective.stat_id.partition(":")
+            return 1.0 if book is not None and book.passed(path_id, check_id) else 0.0
+        if objective.metric_type == "structure_built":  # its Workshop project marked Complete
+            from core.life_milestones import built
+
+            return 1.0 if built(self.context, objective.stat_id) else 0.0
         return objective.progress
 
     def is_objective_complete(self, mission_id: str, index: int) -> bool:

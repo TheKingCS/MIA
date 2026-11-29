@@ -418,7 +418,8 @@ def say_next(context, today: Optional[date] = None) -> str:
 def mission_plan(context, area_id: str) -> dict:
     """A mission toward an area's next tier: {name, icon, summary, objectives: [(description, metric, target, stat)]}:
     the record's next mark counted from the records (core/mission_trophies.STATS: only what's logged after counts),
-    the open checks of the course on the go (else starting the first course), and the next structure to build. KeyError
+    the open checks of the course on the go (course_check: each ticks itself when it passes), else starting the first
+    course, and the next structure to build (structure_built: done when its Workshop project is Complete). KeyError
     for no such area; ValueError when the area has nothing left to do."""
     area = BY_ID[area_id]
     state = area_state(context, area)
@@ -433,15 +434,16 @@ def mission_plan(context, area_id: str) -> dict:
         from core import paths
 
         program = paths.program_of(context, on["id"])
-        for check in paths.open_checks(context.paths, program):
-            objectives.append((f"{on['name']}: {check.what}", "tally", 1, ""))
+        for check in paths.open_checks(context.paths, program):  # each ticks itself when the check passes
+            objectives.append((f"{on['name']}: {check.what}", "course_check", 1, f"{on['id']}:{check.id}"))
     else:
         fresh = next((c for c in state["courses"] if not c["started"]), None)
         if fresh is not None:
             objectives.append((f"Start {fresh['name']} and pass its first stage", "tally", 1, ""))
     todo = next((s for s in state["structures"] if s["state"] != "built"), None)
     if todo is not None:
-        objectives.append((f"{todo['verb']} {todo['name']} (its Workshop project marked Complete)", "tally", 1, ""))
+        objectives.append((f"{todo['verb']} {todo['name']} (its Workshop project marked Complete)", "structure_built",
+                           1, todo["id"]))
     if not objectives:
         raise ValueError(f"{area.name} has nothing left to do: every course, structure and mark is done.")
     goal = TIERS[min(5, state["tier"] + 1)]

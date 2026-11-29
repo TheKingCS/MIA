@@ -10,7 +10,8 @@ of the equator); the words for it; the page's shape against its example; and his
 "what should I work on next?". The Fable review's: the work alone reaches Producing, a Planning or On Hold project is
 planned (a bookshelf or a workbench builds nothing), her advice finishes a course before starting more, and the
 holiday markets stay December's south of the equator. An area's next tier made a mission (its record's next mark
-counted from the records, the course's open checks, the next structure), named by area, never the house build's.
+counted from the records, the course's open checks, the next structure), named by area, never the house build's;
+its course checks and structure tick themselves when the check passes or the project is Complete.
 """
 
 import json
@@ -183,7 +184,8 @@ def test_an_areas_next_tier_becomes_a_mission_that_counts_itself_from_the_record
     assert plan["name"] == "Animals: toward Sprout"
     assert plan["objectives"] == [("450 more eggs collected (to 600)", "records", 450, "eggs_collected"),
                                   ("Start Backyard chickens and pass its first stage", "tally", 1, ""),
-                                  ("Build the barn (its Workshop project marked Complete)", "tally", 1, "")]
+                                  ("Build the barn (its Workshop project marked Complete)", "structure_built", 1,
+                                   "built_barn")]
     kind = actions.ACTION_TYPES["homestead.mission"]
     assert kind.describe(world, {"area": "animals"}).startswith('Make the mission "Animals: toward Sprout": 450 more')
     assert kind.execute(world, {"area": "animals"}) == 'Made the mission "Animals: toward Sprout" with 3 objectives, in Missions.'
@@ -212,3 +214,26 @@ def test_he_names_the_area_and_the_house_build_stays_its_own():
         assert route.search(words) and sr.area_named(words) == area, words
     for words in ("make the house build a mission", "make it a mission", "make the shed a mission"):
         assert not route.search(words), words
+
+
+def test_the_missions_course_checks_and_structure_tick_themselves(tmp_path, monkeypatch):
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects()
+    greenhouse = paths.program_of(world, "greenhouse")
+    world.paths.start(greenhouse)
+    sr.make_mission(world, "greenhouse")
+    mission = next(m for m in world.missions.all_missions() if m.name.startswith("Greenhouse: toward"))
+    kinds = [o.metric_type for o in mission.objectives]
+    assert kinds == ["course_check", "course_check", "structure_built"]
+    assert world.missions.objective_progress(mission.mission_id, 0) == 0.0
+    world.paths.attempt(greenhouse, "week_logged", True, how="said")
+    assert world.missions.objective_progress(mission.mission_id, 0) == 1.0  # the check passed: it ticked itself
+    world.projects = _projects(("Greenhouse", "Complete"))
+    assert world.missions.objective_progress(mission.mission_id, 2) == 1.0  # built: done
+    with pytest.raises(ValueError):
+        world.missions.add_objective(mission.mission_id, "x", "course_check", 1, stat_id="no-colon")
+    with pytest.raises(ValueError):
+        world.missions.add_objective(mission.mission_id, "x", "structure_built", 1, stat_id="built_rocket")

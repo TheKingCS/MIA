@@ -34,7 +34,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core.mission_manager import METRIC_TYPES
+from core.mission_manager import LINKED_METRICS, METRIC_TYPES
 
 _METRIC_TYPE_LABELS = {
     "tally": "Tally (manually counted, e.g. fish caught)",
@@ -47,7 +47,8 @@ _SHARED_ASSIGNEE_LABEL = "(Shared — anyone)"
 class AddEditObjectiveDialog(QDialog):
     """Adding an objective to a mission: what to do, how it's measured, the target, and who it's for when the mission has participants."""
     def __init__(self, parent=None, participant_names_by_id: Optional[dict[str, str]] = None) -> None:
-        """The fields (description, metric, target, and Assign to only when there are participants) with OK and Cancel."""
+        """The fields (description, metric, target, and Assign to only when there are participants) with OK and Cancel.
+        The metrics linked to something (records, a course check, a structure: LINKED_METRICS) aren't offered here."""
         super().__init__(parent)
         self.setWindowTitle("New Objective")
         self.setFixedSize(360, 260 if not participant_names_by_id else 300)
@@ -62,6 +63,8 @@ class AddEditObjectiveDialog(QDialog):
         layout.addWidget(QLabel("Metric:"))
         self.metric_combo = QComboBox()
         for metric_type in METRIC_TYPES:
+            if metric_type in LINKED_METRICS:  # counted from what it's linked to, never picked by hand
+                continue
             self.metric_combo.addItem(_METRIC_TYPE_LABELS.get(metric_type, metric_type), metric_type)
         layout.addWidget(self.metric_combo)
 

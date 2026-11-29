@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1960 files, 411,746 lines; 1960 files describe themselves; 22,214 of 22,360 classes and functions are documented.
+1960 files, 411,798 lines; 1960 files describe themselves; 22,215 of 22,361 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-758 files, 218,126 lines; 10,680 of 10,758 classes and functions documented
+758 files, 218,150 lines; 10,680 of 10,758 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -776,7 +776,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-125 files, 22,403 lines; 1,120 of 1,120 classes and functions documented
+125 files, 22,406 lines; 1,120 of 1,120 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1057,7 +1057,7 @@
 
 ## tests/: the test suite: what each part must do
 
-790 files, 111,115 lines; 9,159 of 9,227 classes and functions documented
+790 files, 111,140 lines; 9,160 of 9,228 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
