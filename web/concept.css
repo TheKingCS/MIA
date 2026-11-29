@@ -1876,3 +1876,6 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .gr-timeline li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
   background: var(--accent); }
 .gr-when { display: block; font-size: 12px; opacity: 0.7; }
+.gr-titles { display: flex; flex-wrap: wrap; gap: 8px; }
+.gr-title { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(var(--rgb-accent), 0.2); font-size: 13px; }
+.gr-title.earned { border-color: var(--accent); background: rgba(var(--rgb-accent), 0.14); font-weight: 600; }

@@ -78,13 +78,22 @@
       el("div", { class: "rows" }, page.areas.map((a) => el("div", { class: "row" + (a.tier ? "" : " locked") },
         el("div", {},
           el("div", { class: "row-title" }, a.icon + " " + a.name + " ", pips(a.tier), " " + a.tier_name),
+          el("div", { class: "row-sub" }, "🛡️ " + (a.rank ? a.rank + " of " + a.guild : a.guild.charAt(0).toUpperCase() + a.guild.slice(1) + ": not yet joined") +
+            (a.trial ? " · next: the " + a.trial + " trial" : "")),
           el("div", { class: "row-sub" }, a.about),
           ...a.courses.map((c) => el("div", { class: "row-sub" }, c.icon + " " + c.name + ": " +
             (c.started ? "stage " + c.stage + " of " + c.stages + ", " + c.passed + " of " + c.checks + " checks passed" : "not started"))),
           a.record ? el("div", { class: "row-sub" }, "📈 " + a.record.value.toLocaleString() + " " + a.record.unit + " " + a.record.what +
             (a.record.next != null ? " · next mark " + a.record.next.toLocaleString() : " · every mark crossed")) : null,
           a.tier < 5 ? el("button", { type: "button", class: "btn btn-ghost btn-small",
-            onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, "Make It A Mission") : null)))));
+            onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, a.trial ? "Take The " + a.trial + " Trial" : "Make It A Mission") : null)))));
+  }
+
+  function titlesSection(page) {
+    return section("Titles",
+      el("p", { class: "dim" }, page.class ? "You're living as a " + page.class + ": the class comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
+      el("div", { class: "gr-titles" }, page.titles.map((t) => el("span", { class: "gr-title" + (t.earned ? " earned" : ""),
+        title: t.earned ? "Earned" : "Takes: " + t.takes }, (t.earned ? "🏅 " : "🔒 ") + t.name + (t.earned ? "" : " · " + t.takes)))));
   }
 
   function timeline(page) {
@@ -99,10 +108,11 @@
     $("strip").replaceChildren(
       el("div", { class: "cell ok" }, el("span", { class: "n" }, page.level.sum + "/" + page.level.most), el("span", { class: "t" }, "Homestead level")),
       el("div", { class: "cell soon" }, el("span", { class: "n" }, page.areas.filter((a) => a.tier).length + "/" + page.areas.length), el("span", { class: "t" }, "Areas begun")),
-      el("div", { class: "cell" }, el("span", { class: "n" }, page.land.filter((s) => s.state === "built").length + "/" + page.land.length), el("span", { class: "t" }, "Built")));
+      el("div", { class: "cell" }, el("span", { class: "n" }, page.land.filter((s) => s.state === "built").length + "/" + page.land.length), el("span", { class: "t" }, "Built")),
+      el("div", { class: "cell" }, el("span", { class: "n" }, page.class || "—"), el("span", { class: "t" }, "Class")));
     $("panel").replaceChildren(
       section("At a glance", el("div", { class: "gr-glance" }, radar(page.areas),
         el("div", { class: "gr-legend" }, page.areas.map((a) => el("div", {}, a.icon + " " + a.name + " · ", el("strong", {}, a.tier_name)))))),
-      nextSteps(page), land(page), areaRows(page), timeline(page));
+      nextSteps(page), land(page), titlesSection(page), areaRows(page), timeline(page));
   });
 })();

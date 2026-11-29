@@ -11,7 +11,8 @@ of the equator); the words for it; the page's shape against its example; and his
 planned (a bookshelf or a workbench builds nothing), her advice finishes a course before starting more, and the
 holiday markets stay December's south of the equator. An area's next tier made a mission (its record's next mark
 counted from the records, the course's open checks, the next structure), named by area, never the house build's;
-its course checks and structure tick themselves when the check passes or the project is Complete.
+its course checks and structure tick themselves when the check passes or the project is Complete. Each area a guild
+whose rank follows its tier and whose next rank is a trial; titles from real feats; the class from what he does.
 """
 
 import json
@@ -101,14 +102,15 @@ def test_the_seasons_follow_the_month_and_turn_round_south_of_the_equator():
 def test_the_words_say_each_area_and_whats_next(home):
     home.projects = _projects(("Build the chicken coop", "Complete"))
     said = sr.say(home, WINTER)
-    assert said.startswith("Your homestead: 1 of 45 across nine areas. Animals Seed. Built: the chicken coop. Next: ")
+    assert said.startswith("Your homestead: 1 of 45 across nine areas. Animals Seed (Apprentice of the Keepers of the "
+                           "Flock). You're living as a Homesteader. Built: the chicken coop. Next: ")
     assert sr.say_next(home, WINTER).startswith("Here's what I'd work on next: 1. ")
 
 
 def test_the_page_has_the_shape_of_its_example(home):
     page = sr.screen(home, WINTER)
     example = json.loads(Path("docs/schema/growth.example.json").read_text(encoding="utf-8"))
-    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline"}
+    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline", "titles", "class"}
     assert set(page["areas"][0]) == set(example["areas"][0])
     assert len(page["land"]) == 14 and page["level"] == {"sum": 0, "most": 45, "share": 0.0}
 
@@ -237,3 +239,25 @@ def test_the_missions_course_checks_and_structure_tick_themselves(tmp_path, monk
         world.missions.add_objective(mission.mission_id, "x", "course_check", 1, stat_id="no-colon")
     with pytest.raises(ValueError):
         world.missions.add_objective(mission.mission_id, "x", "structure_built", 1, stat_id="built_rocket")
+
+
+def test_each_area_is_a_guild_whose_rank_follows_its_tier_and_whose_next_rank_is_a_trial(home):
+    assert [sr.rank_of(t) for t in range(6)] == ["", "Apprentice", "Apprentice", "Journeyman", "Journeyman", "Master"]
+    assert [sr.trial_for(t) for t in range(6)] == ["Apprentice", "", "Journeyman", "", "Master", ""]
+    state = sr.area_state(home, sr.BY_ID["woodwork"])
+    assert state["guild"] == "the Woodworkers' Guild" and state["rank"] == "" and state["trial"] == "Apprentice"
+    assert sr.mission_plan(home, "woodwork")["name"] == "Woodworking: Apprentice trial"
+
+
+def test_titles_are_earned_from_real_feats_and_the_class_emerges_from_what_he_does():
+    def states(**tiers):
+        return [{"id": a.id, "tier": tiers.get(a.id, 0), "structures": []} for a in sr.AREAS]
+
+    assert sr.life_class(states()) == "" and not any(t["earned"] for t in sr.titles(states()))
+    food = states(grow=3, animals=3, preserve=3)
+    earned = [t["name"] for t in sr.titles(food) if t["earned"]]
+    assert earned == ["Provider", "Keeper of the Larder"] and sr.life_class(food) == "Homesteader"
+    assert sr.life_class(states(grow=2, woodwork=2)) == "Homesteader and Maker"  # close: both
+    assert sr.life_class(states(wild=4, grow=1)) == "Wildcrafter"
+    every = states(**{a.id: 5 for a in sr.AREAS})
+    assert all(t["earned"] for t in sr.titles(every) if t["name"] != "Builder of the Homestead")

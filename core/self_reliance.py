@@ -26,6 +26,11 @@ hold it, never kept twice:
   Make It A Mission and the tool `homestead_mission`): the record's next mark as an objective counted from the
   records (it finishes itself as he logs), the open checks of the course he's on (or starting it), and the next
   structure to build, each his own.
+- **Guilds, ranks, titles and a class** (docs/MISSION_SYSTEM.md sections 3 and 5): each area is a guild (`GUILDS`),
+  its rank following the area's real tier (`rank_of`: Seed and Sprout Apprentice, Rooted and Producing Journeyman,
+  Abundant Master); the area's mission is its rank-up trial when its next tier crosses a rank. Titles are earned from
+  real feats across the areas (`TITLES`: Provider, Keeper of the Larder, Builder of the Homestead...), never picked;
+  the class emerges from where his tiers are (`life_class`: Homesteader, Maker, Wildcrafter, Engineer, or two).
 - **The screen** (`screen`): the areas with their tiers (a radar of the nine), the land (every structure: built,
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
@@ -208,7 +213,8 @@ def _said(description: str) -> dict:
 
 def area_state(context, area: Area, built: Optional[dict] = None) -> dict:
     """An area worked out: {id, name, icon, about, tier, tier_name, score (0 to 1), courses, structures: [{id, name,
-    verb, icon, state}], record: {what, value, unit, crossed, next} or None}. The score is the course, structures and
+    verb, icon, state}], record: {what, value, unit, crossed, next} or None, guild, rank (its tier's), trial (the
+    rank its next tier earns, or "")}. The score is the course, structures and
     record together, or the work alone (structures and record, up to `NO_COURSE_MOST`), whichever is more."""
     built = structure_states(context) if built is None else built
     known = _structures()
@@ -238,7 +244,7 @@ def area_state(context, area: Area, built: Optional[dict] = None) -> dict:
     tier = 0 if score <= 0 else max(1, min(5, int(score * 5 + 1e-9)))
     return {"id": area.id, "name": area.name, "icon": area.icon, "about": area.about, "tier": tier,
             "tier_name": TIERS[tier], "score": round(score, 3), "courses": courses, "structures": structures,
-            "record": record}
+            "record": record, "guild": GUILDS.get(area.id, ""), "rank": RANKS[tier], "trial": trial_for(tier)}
 
 
 def areas(context) -> list[dict]:
@@ -368,17 +374,19 @@ def timeline(context, many: int = 40) -> list[dict]:
 
 def screen(context, today: Optional[date] = None) -> dict:
     """The page (web/growth.html): {areas, level: {sum, most, share}, land: [every structure with its area and state],
-    next, timeline}."""
+    next, timeline, titles (earned first), class}."""
     states = areas(context)
     land = [{**s, "area": a["id"]} for a in states for s in a["structures"]]
     total = sum(a["tier"] for a in states)
     return {"areas": states, "level": {"sum": total, "most": 5 * len(states), "share": round(total / (5 * len(states)),
                                                                                          3)},
-            "land": land, "next": next_steps(context, today, 3, states), "timeline": timeline(context)}
+            "land": land, "next": next_steps(context, today, 3, states), "timeline": timeline(context),
+            "titles": titles(states), "class": life_class(states)}
 
 
 def say(context, today: Optional[date] = None) -> str:
-    """For "how self-sufficient am I?": each area's tier (the started ones first), what's built, and the next step;
+    """For "how self-sufficient am I?": each area's tier and guild rank (the started ones first), the class and titles
+    earned, what's built, and the next step;
     with nothing yet, a first step and how to ask for more ("what's next for my homestead?")."""
     states = areas(context)
     total = sum(a["tier"] for a in states)
@@ -388,9 +396,13 @@ def say(context, today: Optional[date] = None) -> str:
         return ("Nothing on your homestead map yet: no course started, nothing built or logged." + first
                 + " Say \"what's next for my homestead?\" any time.")
     going = sorted((a for a in states if a["tier"]), key=lambda a: -a["tier"])
-    parts = [f"{a['name']} {a['tier_name']}" for a in going]
+    parts = [f"{a['name']} {a['tier_name']} ({a['rank']} of {GUILDS[a['id']]})" for a in going]
     built = [s["name"] for a in states for s in a["structures"] if s["state"] == "built"]
     said = (f"Your homestead: {total} of {5 * len(states)} across nine areas. " + "; ".join(parts) + ".")
+    kind = life_class(states)
+    if kind:
+        earned = [t["name"] for t in titles(states) if t["earned"]]
+        said += f" You're living as a {kind}" + (f", titled {', '.join(earned)}" if earned else "") + "."
     if built:
         said += " Built: " + ", ".join(built) + "."
     steps = next_steps(context, today, 1, states)
@@ -447,7 +459,8 @@ def mission_plan(context, area_id: str) -> dict:
     if not objectives:
         raise ValueError(f"{area.name} has nothing left to do: every course, structure and mark is done.")
     goal = TIERS[min(5, state["tier"] + 1)]
-    return {"name": f"{area.name}: toward {goal}", "icon": area.icon,
+    trial = state.get("trial") or trial_for(state["tier"])
+    return {"name": f"{area.name}: {trial} trial" if trial else f"{area.name}: toward {goal}", "icon": area.icon,
             "summary": f"{area.about} From {state['tier_name']} toward {goal}: what's next in your course, on your "
                        "land and in your records. The records objective counts itself as you log.",
             "objectives": objectives}
@@ -535,3 +548,76 @@ def _register_actions() -> None:
 
 
 _register_actions()
+
+
+# ------------------------------------------------------------------ guilds, ranks, titles and a class (MISSION_SYSTEM.md 3, 5)
+
+GUILDS = {"grow": "the Growers' Guild", "greenhouse": "the Glasshouse Guild", "animals": "the Keepers of the Flock",
+          "preserve": "the Preservers' Guild", "build": "the Builders' Guild", "woodwork": "the Woodworkers' Guild",
+          "power": "the Water and Power Guild", "sell": "the Makers' Guild", "wild": "the Wildcrafters"}
+RANKS = ("", "Apprentice", "Apprentice", "Journeyman", "Journeyman", "Master")  # by tier
+CLASSES = (("Homesteader", ("grow", "greenhouse", "animals", "preserve")), ("Maker", ("build", "woodwork", "sell")),
+           ("Wildcrafter", ("wild",)), ("Engineer", ("power",)))
+
+
+def rank_of(tier: int) -> str:
+    """Pure logic. A guild rank from an area's tier: "" untouched, Apprentice (Seed, Sprout), Journeyman (Rooted,
+    Producing), Master (Abundant)."""
+    return RANKS[max(0, min(5, tier))]
+
+
+def trial_for(tier: int) -> str:
+    """Pure logic. The rank the next tier earns when it crosses one ("Journeyman" from Sprout, "Master" from
+    Producing; "Apprentice" from Untouched), else ""."""
+    if tier >= 5:
+        return ""
+    return rank_of(tier + 1) if rank_of(tier + 1) != rank_of(tier) else ""
+
+
+def _tier(states: list, area_id: str) -> int:
+    """Pure logic. An area's tier in the worked-out states."""
+    return next(s["tier"] for s in states if s["id"] == area_id)
+
+
+def _built(states: list) -> int:
+    """Pure logic. How many structures are built across the areas."""
+    return sum(1 for s in states for x in s["structures"] if x["state"] == "built")
+
+
+@dataclass(frozen=True)
+class Title:
+    """A title earned from real feats: its name, what it takes (said on the page until it's earned), and the test
+    (states -> bool)."""
+    name: str
+    takes: str
+    earned: Callable
+
+
+TITLES: tuple[Title, ...] = (
+    Title("Provider", "Grow food and Animals both Rooted", lambda st: _tier(st, "grow") >= 3 and _tier(st, "animals") >= 3),
+    Title("Keeper of the Larder", "Grow food and Preserve both Rooted",
+          lambda st: _tier(st, "grow") >= 3 and _tier(st, "preserve") >= 3),
+    Title("Builder of the Homestead", "three structures built", lambda st: _built(st) >= 3),
+    Title("Jack of All Trades", "six of the nine areas begun", lambda st: sum(1 for s in st if s["tier"]) >= 6),
+    Title("Master of One", "any area Abundant", lambda st: any(s["tier"] >= 5 for s in st)),
+    Title("Year-Round Grower", "the Greenhouse Producing", lambda st: _tier(st, "greenhouse") >= 4),
+    Title("Self-Reliant", "all nine areas Rooted", lambda st: all(s["tier"] >= 3 for s in st)),
+)
+
+
+def titles(states: list) -> list[dict]:
+    """Every title with whether it's earned: [{name, takes, earned}], earned first."""
+    rows = [{"name": t.name, "takes": t.takes, "earned": bool(t.earned(states))} for t in TITLES]
+    return sorted(rows, key=lambda r: not r["earned"])
+
+
+def life_class(states: list) -> str:
+    """Pure logic. The class that emerges from what he does (never picked): the group of areas with the most tiers
+    (Homesteader, Maker, Wildcrafter, Engineer), two when the second is close behind (within one tier: "Homesteader
+    and Maker"); "" before anything's begun."""
+    scored = sorted(((sum(_tier(states, a) for a in areas), -order, name) for order, (name, areas)
+                     in enumerate(CLASSES)), reverse=True)  # a tie keeps CLASSES' order
+    (top, _, first), (second, _, runner) = scored[0], scored[1]
+    if top == 0:
+        return ""
+    return f"{first} and {runner}" if second and top - second <= 1 else first

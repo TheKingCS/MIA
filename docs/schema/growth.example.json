@@ -43,7 +43,10 @@
         "unit": "lb",
         "crossed": 0,
         "next": 10
-      }
+      },
+      "guild": "the Growers' Guild",
+      "rank": "Apprentice",
+      "trial": ""
     },
     {
       "id": "greenhouse",
@@ -82,7 +85,10 @@
           "state": ""
         }
       ],
-      "record": null
+      "record": null,
+      "guild": "the Glasshouse Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "animals",
@@ -134,7 +140,10 @@
         "unit": "eggs",
         "crossed": 2,
         "next": 600
-      }
+      },
+      "guild": "the Keepers of the Flock",
+      "rank": "Apprentice",
+      "trial": ""
     },
     {
       "id": "preserve",
@@ -172,7 +181,10 @@
         "unit": "jars",
         "crossed": 0,
         "next": 6
-      }
+      },
+      "guild": "the Preservers' Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "build",
@@ -218,7 +230,10 @@
           "state": ""
         }
       ],
-      "record": null
+      "record": null,
+      "guild": "the Builders' Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "woodwork",
@@ -242,7 +257,10 @@
         }
       ],
       "structures": [],
-      "record": null
+      "record": null,
+      "guild": "the Woodworkers' Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "power",
@@ -288,7 +306,10 @@
           "state": ""
         }
       ],
-      "record": null
+      "record": null,
+      "guild": "the Water and Power Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "sell",
@@ -329,7 +350,10 @@
         "unit": "sales",
         "crossed": 0,
         "next": 1
-      }
+      },
+      "guild": "the Makers' Guild",
+      "rank": "",
+      "trial": "Apprentice"
     },
     {
       "id": "wild",
@@ -364,7 +388,10 @@
         }
       ],
       "structures": [],
-      "record": null
+      "record": null,
+      "guild": "the Wildcrafters",
+      "rank": "",
+      "trial": "Apprentice"
     }
   ],
   "level": {
@@ -548,5 +575,43 @@
       "icon": "🐔",
       "text": "Rule the Roost: Built the chicken coop."
     }
-  ]
+  ],
+  "titles": [
+    {
+      "name": "Provider",
+      "takes": "Grow food and Animals both Rooted",
+      "earned": false
+    },
+    {
+      "name": "Keeper of the Larder",
+      "takes": "Grow food and Preserve both Rooted",
+      "earned": false
+    },
+    {
+      "name": "Builder of the Homestead",
+      "takes": "three structures built",
+      "earned": false
+    },
+    {
+      "name": "Jack of All Trades",
+      "takes": "six of the nine areas begun",
+      "earned": false
+    },
+    {
+      "name": "Master of One",
+      "takes": "any area Abundant",
+      "earned": false
+    },
+    {
+      "name": "Year-Round Grower",
+      "takes": "the Greenhouse Producing",
+      "earned": false
+    },
+    {
+      "name": "Self-Reliant",
+      "takes": "all nine areas Rooted",
+      "earned": false
+    }
+  ],
+  "class": "Homesteader"
 }
