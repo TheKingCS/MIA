@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1944 files, 407,342 lines; 1944 files describe themselves; 22,012 of 22,158 classes and functions are documented.
+1944 files, 407,612 lines; 1944 files describe themselves; 22,031 of 22,177 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-749 files, 214,944 lines; 10,564 of 10,642 classes and functions documented
+749 files, 215,136 lines; 10,577 of 10,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -609,7 +609,7 @@
 - `core/stock_lookup.py`: "How much plywood do I have?" and "where's my drill?" across every store that holds his things (the workshop conversation check, 2026-11-26: "I couldn't find any information about the plywood" with 10 sheets in the Workshop's materials, and a made-up place for the drill). Read only.
 - `core/stop.py`: "Stop" and "stop everything" (REQ-AUT-010; DEC-0181, DEC-0185; Zac, Q-34 and Q-40: "we need to specify what stopping everything really means"; the definition is `docs/mia_os/MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md` section 4, and this module is that table in code). Prompt 23's review, UI-2, built 
 - `core/store_lock.py`: The lock the server holds while a request reads or changes MIA's stores, let go of while the model thinks (roadmap 2.3, 2026-11-10).
-- `core/store_prices.py`: Store prices for a build (DEC-0295; Zac, 2026-11-29: "she should be able to compare with lowes and local hardware costs"). On his ask, her browser (core/browser.py, his own profile for her) reads a store's search results for the items that make up most of a build's cost, and keeps each price it can 
+- `core/store_prices.py`: Store prices for a build (DEC-0295; Zac, 2026-11-29: "she should be able to compare with lowes and local hardware costs"). On his ask, her price check window (core/store_window: a real Edge window, minimized unless he watches) reads a store's search results for the items that make up most of a build
 - `core/store_window.py`: The window her browser checks store prices in (DEC-0295; Zac, 2026-11-29: "Start off Open Minimized but make the decision toggle able so if I wanted to watch I could"; "She picks it from my town"). Lowe's turns away a browser with no window, so a price check opens a real Edge window, minimized unles
 - `core/storm_ready.py`: "Is a storm coming? Get me ready." (Jarvis brainstorm, round 10; asked for, so no unprompted message): the next three days' forecast (core/weather.py) read for a storm, and one checklist from his own records for it.
 - `core/subnet_calculator.py`: Subnet/CIDR calculator — docs/ROADMAP.md milestone 11.5, Field Kit's Security/Network Toolkit. A thin wrapper around stdlib `ipaddress` (handles both IPv4 and IPv6 correctly) rather than hand-rolling bitmask math — "don't reinvent the wheel", same reasoning behind this project's other integration de
@@ -1048,7 +1048,7 @@
 
 ## tests/: the test suite: what each part must do
 
-784 files, 110,048 lines; 9,073 of 9,141 classes and functions documented
+784 files, 110,126 lines; 9,079 of 9,147 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven

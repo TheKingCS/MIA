@@ -6,7 +6,9 @@ Store prices for a build (core/store_prices and core/store_window, DEC-0295): on
 real Edge window, minimized unless he watches) picks his Lowe's from his town, reads each item's cheapest listing that
 is the item and near its typical price, keeps it in his price book, and says a store that turns her away plainly
 without handing him links; his local store kept; the price book's prices used by the build's cost; two stores
-compared.
+compared; and the Fable review's cases: no wrong price from a page (was, save, packs, per foot, another listing, a
+review, treated or not, accessories), no setting changed by other words, nothing searched that isn't a build's item,
+old and per-foot prices left out, and the store pick exact.
 """
 
 from types import SimpleNamespace
@@ -152,11 +154,87 @@ def test_two_stores_compared_for_the_items_both_have(context):
     house = build_calcs.house(24, 32)
     context.prices.record("2x6 x 8 ft", "Lowe's", 7.48, how="observed")
     context.prices.record("2x6x8", "Smith's", 6.95)
-    said = store_prices.compare(context, house, [store_prices.STORES["lowes"], store_prices.Store("local", "Smith's")])
-    assert said.startswith("For the 1 items priced at both") and "Smith's" in said.split(";")[0]
+    said = store_prices.compare(context, house, [store_prices.STORES["lowes"], store_prices.Store("local", "Smith's")],
+                                look=False)
+    assert said.startswith("For the 1 item priced at both") and "Smith's" in said.split(";")[0]
 
 
 def test_a_lowes_that_turns_her_away_while_picking_is_said_so(context):
     context.driver.pages = {"/store/": "Access Denied. No."}
     got = store_prices.look_up(context, store_prices.STORES["lowes"], [("2x6 x 8 ft", 6.8)])
     assert got["note"].startswith("Lowe's is turning my browser away right now") and not context.driver.clicked
+
+
+@pytest.mark.parametrize("page, item, typical, want", [
+    ("2-in x 6-in x 8-ft Fir Lumber\nWas $8.98\n$5.18", "2x6 x 8 ft", 6.8, 5.18),
+    ("2-in x 6-in x 8-ft Fir Lumber\nSave $3.00\n$5.18", "2x6 x 8 ft", 6.8, 5.18),
+    ("2-in x 6-in x 8-ft Fir Lumber\nFind My Store\n2-in x 6-in x 10-ft Fir Lumber\n$7.98", "2x6 x 8 ft", 6.8, None),
+    ("(2-Pack) 2-in x 6-in x 8-ft Fir Lumber\n$13.98", "2x6 x 8 ft", 6.8, None),
+    ("2-in x 6-in x 8-ft Fir Lumber\n$2.40 /linear ft", "2x6 x 8 ft", 6.8, None),
+    ("2-in x 6-in x 8-ft Fir Lumber\n$5\n.18", "2x6 x 8 ft", 6.8, None),
+    ("Great for a 2x6x8 bench, sturdy\nI paid $4.00 for it", "2x6 x 8 ft", 6.8, None),
+    ("2-in x 6-in x 8-ft Pressure Treated Lumber\n$4.10", "2x6 x 8 ft", 6.8, None),
+    ("2-in x 6-in x 16-ft Kiln-Dried Lumber\n$12.98", "pressure-treated 2x6 x 16 ft", 18.4, None),
+    ("Architectural Shingles Roofing Nails 1-1/4 in\n$14.98", "architectural shingles", 40.0, None),
+    ("4x4x8 Treated Post Lumber\n$199.00", "4x4x8 post", None, None),
+])
+def test_the_reviews_pages_never_give_a_wrong_price(page, item, typical, want):
+    found = store_prices.read_price(page, item, typical)
+    assert (found[0] if found else None) == want, page
+
+
+def test_matching_and_what_may_be_searched():
+    assert store_prices.canon("cedar 2x6x8 deck board") == "cedar 2x6x8"
+    assert store_prices.canon("2x6x8 untreated") == "2x6x8" and store_prices.canon("2 by 6 by 8") == "2x6x8"
+    assert store_prices.searchable("2x6x8") and store_prices.searchable("1/2 in drywall")
+    assert not store_prices.searchable("zac 123 main st ssn 123456789")
+    assert not store_prices.searchable("my email is me@example.com")
+    assert store_prices.typical_for("2x6x8") == store_prices.typical_for("2x6 x 8 ft") and \
+        store_prices.typical_for("cedar 2x6x8 deck board") is None
+
+
+@pytest.mark.parametrize("words", [
+    "my store is closed", "my yard is a mess", "my local store is out of milk", "show the price checker",
+    "open the price check for milk", "my lowes is in the middle of a remodel", "how much is 20 dollars at the bank",
+    "how much is 1 bitcoin at the moment",
+])
+def test_words_that_arent_his_store_or_a_price_check_are_left_alone(context, words):
+    store_prices.set_local(context, "The Hardware Store")
+    before = dict(context.settings.get(store_prices.LOCAL_KEY) or {})
+    assert store_prices.reply(context, words) is None, words
+    assert context.settings.get(store_prices.LOCAL_KEY) == before
+
+
+def test_more_ways_to_ask_and_every_store_named(context):
+    for words in ("what does a 2x6x8 cost at Lowe's", "price a 2x6x8 at lowes", "how much are 2x6x8s at lowes"):
+        assert "2x6x8 is $5.18" in (store_prices.reply(context, words) or ""), words
+    context.driver.pages["homedepot.com"] = BLOCKED_PAGE
+    both = store_prices.reply(context, "price a 2x6x8 at lowes and home depot")
+    assert "2x6x8 is $5.18" in both and "The Home Depot turned my browser away" in both
+
+
+def test_old_and_per_foot_prices_dont_count_and_store_names_match(context):
+    from datetime import datetime, timedelta
+
+    old = (datetime.now() - timedelta(days=80)).isoformat(timespec="seconds")
+    context.prices.record("2x6x8", "Smith's", 5.0, at=old)
+    context.prices.record("2x6x8", "Lowes", 9.0)
+    context.prices.record("2x6x8", "Lowe's", 2.0, unit="per linear ft")
+    assert build_cost.store_price("2x6 x 8 ft", context.prices) == (9.0, "Lowes")
+    context.prices.record("cedar 2x6x8 deck board", "Lowe's", 34.98)
+    assert build_cost.store_price("2x6 x 8 ft", context.prices) == (9.0, "Lowes")
+
+
+def test_the_lowes_pick_is_exact_and_said_when_a_town_has_two(context):
+    from core import store_window
+
+    assert store_prices._split_town("Alton Illinois") == ("Alton", "illinois")
+    context.settings["weather.place"] = {"name": "Alton, Illinois, United States"}
+    assert store_window.town_and_state(context) == ("Alton", "IL")
+    context.driver.link_list.append("https://www.lowes.com/store/IL-Alton/2200")
+    got = store_prices.look_up(context, store_prices.STORES["lowes"], [("2x6 x 8 ft", 6.8)])
+    assert "Alton has 2 Lowe's; I picked the first" in got["note"]
+    page = Page("x", "x", "x", [Control(ref=7, role="button", name="Don't Set as My Store, Sign In Instead")])
+    window = store_window.StoreWindow(context, lambda folder: SimpleNamespace(click=lambda ref: None))
+    window.driver = SimpleNamespace(click=lambda ref: None)
+    assert window.press(page, "Set as My Store") is False

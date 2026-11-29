@@ -519,12 +519,12 @@ class EdgeDriver(Driver):
         self.worker.call(go)
 
     def press_named(self, name: str) -> bool:
-        """Presses the button a person would call `name` (by its role and name, wherever it is on the page) and waits
-        for what it loads; whether there was one. Only for a step the person approved (a store's "Set as My Store",
+        """Presses the button named exactly `name` (by its role and name, wherever it is on the page, waiting for it to
+        be drawn) and waits for what it loads; whether there was one. Only for a step the person approved (a store's "Set as My Store",
         DEC-0295)."""
         def go(w):
             page = self._page(w)
-            button = page.get_by_role("button", name=name).first
+            button = page.get_by_role("button", name=name, exact=True).first
             try:
                 button.wait_for(state="visible", timeout=10000)  # a store page draws its buttons after it loads
             except Exception:

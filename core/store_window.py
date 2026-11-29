@@ -13,8 +13,9 @@ folder>/stores`), so it never collides with her open browser and keeps only the 
   first price check picks it from his town (his weather town, core/weather.KEY: "Springfield, Illinois"): Lowe's
   store directory for his state, the store in his town, and its "Set as My Store" (`pick_lowes_store`). A town with
   no Lowe's is said, and he names the store's town ("my Lowe's is in Alton").
-- **Steps**: only reading pages, and the one press of "Set as My Store" he approved (DEC-0295); nothing else is
-  clicked, typed or bought.
+- **Steps**: only reading pages, and the one press of "Set as My Store" he approved (DEC-0295), by that exact name;
+  nothing else is clicked, typed or bought. `forget_lowes_store` lets a store go (it didn't take, or he named
+  another); `state_code` reads a state's name or code.
 
 `StoreWindow(context)` is used as `with StoreWindow(context) as window: window.read(url)`; tests give it a driver
 factory.
@@ -134,12 +135,13 @@ class StoreWindow:
         return list(self.driver.links())
 
     def press(self, page, name: str) -> bool:
-        """Presses the button a person would call `name` on the page (by its role and name where the driver can,
+        """Presses the button whose name is exactly `name` on the page (by its role and name where the driver can,
         else the control read off the page); whether there was one."""
         pressed = getattr(self.driver, "press_named", None)
         if pressed is not None:
             return bool(pressed(name))
-        control = page.find(name)
+        want = " ".join(name.lower().split())  # exactly that name: never "Don't Set as My Store, Sign In Instead"
+        control = next((c for c in page.controls if " ".join(c.name.lower().split()) == want), None)
         if control is None:
             return False
         self.driver.click(control.ref)
@@ -147,7 +149,8 @@ class StoreWindow:
 
 
 def town_and_state(context) -> Optional[tuple[str, str]]:
-    """His town and its state's two-letter code, from his weather town ("Springfield, Illinois"), or None."""
+    """His town and its state's two-letter code, from his weather town ("Springfield, Illinois", or with the country
+    after it), or None."""
     from core import person_settings
     from core.weather import KEY
 
@@ -159,9 +162,24 @@ def town_and_state(context) -> Optional[tuple[str, str]]:
     parts = [p.strip() for p in name.split(",") if p.strip()]
     if len(parts) < 2:
         return None
-    state = parts[-1]
-    code = STATES.get(state.lower()) or (state.upper() if state.upper() in STATES.values() else None)
+    code = next((state_code(part) for part in parts[1:] if state_code(part)), None)  # "Alton, Illinois, United States"
     return (parts[0], code) if code else None
+
+
+def state_code(words: str) -> Optional[str]:
+    """Pure logic. A US state's two-letter code from its name or code ("Illinois", "IL"), or None."""
+    text = " ".join(str(words or "").replace(".", "").split())
+    return STATES.get(text.lower()) or (text.upper() if text.upper() in STATES.values() else None)
+
+
+def forget_lowes_store(context) -> None:
+    """Lets the Lowe's store she picked go (it didn't take, or he named another)."""
+    from core import person_settings
+
+    try:
+        person_settings.put(context, LOWES_KEY, None)
+    except Exception:
+        log.exception("Couldn't let the Lowe's store go")
 
 
 def lowes_store(context) -> Optional[dict]:
@@ -175,15 +193,28 @@ def lowes_store(context) -> Optional[dict]:
     return kept if isinstance(kept, dict) and kept.get("url") else None
 
 
-def store_link(page_text_links: list, town: str, state: str) -> Optional[str]:
-    """Pure logic. The store page for a town among a state directory's links ("/store/IL-Alton/0591"), or None."""
+def store_links(page_links: list, town: str, state: str) -> list:
+    """Pure logic. The store pages for a town among a state directory's links ("/store/IL-Alton/0591"), in order,
+    each once."""
     want = f"/store/{state}-{re.sub(r'[^A-Za-z0-9]+', '-', town).strip('-')}/".lower()
-    return next((href for href in page_text_links if href and href.lower().startswith(want)), None)
+    found = []
+    for href in page_links:
+        if href and href.lower().startswith(want) and href not in found:
+            found.append(href)
+    return found
+
+
+def store_link(page_links: list, town: str, state: str) -> Optional[str]:
+    """Pure logic. The first store page for a town among a state directory's links, or None."""
+    found = store_links(page_links, town, state)
+    return found[0] if found else None
 
 
 def pick_lowes_store(context, window: StoreWindow, town: Optional[str] = None, state: Optional[str] = None) -> str:
-    """Picks his Lowe's store from his town (or the town he names): the state directory, the town's store, its "Set
-    as My Store". Returns what happened in words; keeps the store in his settings ("undo that" takes it back)."""
+    """Picks his Lowe's store from his town (or the town he names): the state directory, the town's store (the first
+    of two, said), its "Set as My Store" pressed by that exact name. Returns what happened in words, never a page's
+    own words; keeps the store in his settings ("undo that" takes it back). A store that didn't take shows on the
+    next search ("for pricing and availability"), and core/store_prices picks it again, once."""
     from core import person_settings, undo_log
     from core.person_settings import person_id
 
@@ -197,10 +228,12 @@ def pick_lowes_store(context, window: StoreWindow, town: Optional[str] = None, s
     directory = f"{LOWES}/Lowes-Stores/{'-'.join(w.capitalize() for w in full.split())}/{state}"
     listing = window.read(directory)
     links = [re.sub(r"^https?://[^/]+", "", href) for href in window.links()]
-    link = store_link(links, town, state)
-    if link is None and (_TURNED_AWAY.search(listing.title or "") or not any("/store/" in href for href in links)):
-        return (f"Lowe's store directory didn't load for me just now ({listing.title or 'an empty page'}), so I "
-                "couldn't pick your store; I'll try again next time.")
+    choices = store_links(links, town, state)
+    link = choices[0] if choices else None
+    if link is None and _TURNED_AWAY.search(f"{listing.title} {str(listing.text)[:300]}"):
+        return "Lowe's is turning my browser away right now, so I couldn't pick your store; I'll try again later."
+    if link is None and not any("/store/" in href for href in links):
+        return "Lowe's store directory didn't load for me just now, so I couldn't pick your store; I'll try again later."
     if link is None:
         return (f"There's no Lowe's listed in {town}, {state}. Which town's Lowe's do you shop at? Say \"my Lowe's is "
                 "in Alton\".")
@@ -210,13 +243,16 @@ def pick_lowes_store(context, window: StoreWindow, town: Optional[str] = None, s
         return "Lowe's is turning my browser away right now, so I couldn't pick your store; I'll try again later."
     if not window.press(page, "Set as My Store"):
         return f"Lowe's store page for {town} didn't offer \"Set as My Store\", so I couldn't pick it."
-    name = f"Lowe's of {town}, {state}"
+    number = link.rstrip("/").rsplit("/", 1)[-1]
+    name = f"Lowe's of {town}, {state}" + (f" (store {number})" if len(choices) > 1 else "")
     with undo_log.recording("lowes_store", person_id(context)) as change:
         person_settings.put(context, LOWES_KEY, {"name": name, "url": store_url})
     undo = getattr(context, "undo", None)
     if undo is not None:
         undo.add(change)
-    return f"I set your Lowe's to {name}, so the prices are that store's."
+    more = (f" {town} has {len(choices)} Lowe's; I picked the first. Say \"my Lowe's is the one in ...\" with a "
+            "nearby town to change it." if len(choices) > 1 else "")
+    return f"I set your Lowe's to {name}, so the prices are that store's.{more}"
 
 
 def _describe_mode(context, params) -> str:

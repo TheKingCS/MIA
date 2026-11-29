@@ -9,7 +9,7 @@ What a build's materials cost, by phase (the house plan, step 2: docs/future/HOU
    "2x4 x 8 ft"), with a number for its `unit_cost`; never a material that only shares words with it, since a bag of
    concrete mix isn't a cubic yard of concrete;
 2. else a store's price from his price book (one he said, or her browser read on his ask: core/store_prices,
-   DEC-0295), the lowest of the last 90 days;
+   DEC-0295), the lowest of each store's latest in the last 30 days;
 3. else a typical price from `TYPICAL` (US big-box and lumber-yard prices, `PRICES_AS_OF`), said as an estimate:
    prices move with the market and the region, so it's never a quote;
 4. else named as unpriced, never guessed.
@@ -122,23 +122,19 @@ def own_price(name: str, stock: list) -> Optional[float]:
 
 
 def store_price(name: str, book) -> Optional[tuple[float, str]]:
-    """The lowest latest price in his price book (said by him or read by her browser, core/store_prices) for an item
-    of the list, by `store_prices.canon` ("2x6x8" is "2x6 x 8 ft"), in the last 90 days: (price each, store), or
-    None."""
-    from datetime import datetime, timedelta
-
-    from core.store_prices import canon
+    """The lowest of each store's latest price in his price book (said by him or read by her browser,
+    core/store_prices) for an item of the list, by `store_prices.canon` ("2x6x8" is "2x6 x 8 ft"; a cedar or treated
+    board its own), from the last 30 days and never a per-foot price (`store_prices.latest_prices`): (price each,
+    store), or None."""
+    from core.store_prices import canon, latest_prices
 
     if book is None:
         return None
-    want, since = canon(name), (datetime.now() - timedelta(days=90)).isoformat()
-    latest: dict = {}
-    for o in sorted(getattr(book, "observations", []), key=lambda o: o.at):
-        if o.at >= since and canon(o.item) == want:
-            latest[o.store.lower()] = o
-    if not latest:
+    want = canon(name)
+    seen = [o for (store, item), o in latest_prices(book).items() if item == want]
+    if not seen:
         return None
-    best = min(latest.values(), key=lambda o: o.unit_price())
+    best = min(seen, key=lambda o: o.unit_price())
     return best.unit_price(), best.store
 
 
