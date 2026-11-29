@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1948 files, 408,692 lines; 1948 files describe themselves; 22,084 of 22,230 classes and functions are documented.
+1948 files, 408,960 lines; 1948 files describe themselves; 22,100 of 22,246 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-751 files, 215,999 lines; 10,611 of 10,689 classes and functions documented
+751 files, 216,201 lines; 10,622 of 10,700 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1050,7 +1050,7 @@
 
 ## tests/: the test suite: what each part must do
 
-786 files, 110,340 lines; 9,098 of 9,166 classes and functions documented
+786 files, 110,406 lines; 9,103 of 9,171 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1118,7 +1118,7 @@
 - `tests/test_budget_nudges.py`: Unit tests for core.budget_nudges — no Qt, no manager instances, same shape as tests/test_daily_occasions.py. *(2 undocumented)*
 - `tests/test_buffs.py`: Buffs (DEC-0028): good effects earned from what you really did, each lasting a while and lifting one attribute by +1. Never debuffs.
 - `tests/test_build_cost.py`: A build's materials priced by phase (core/build_cost, the house plan's step 2): his own prices first, else typical prices said as estimates, else named unpriced; and "what would a 24 by 32 house cost to build?".
-- `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete, wind, shingles and paint, his house-build mission's ticks, and the words.
+- `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
 - `tests/test_business_report.py`: Unit tests for core.business_report — no Qt, no manager instances, same shape as tests/test_budget_nudges.py. Asserts on the literal returned HTML string's real content rather than just "it doesn't crash."
