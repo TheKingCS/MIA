@@ -1391,11 +1391,13 @@ def _load_watts_reply(context, prompt: str):
 _OWN_TOOLS = (
     # the business's morning page (core/business_morning): what came in, what's waiting; never "my business plan" or a
     # neighbour's business
+    # (a bare "what came in yesterday?" may be the mail or the eggs: the business is named; the Fable review)
     ("business_morning", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is| are) (?:my |the |our )?business(?:es)?(?: "
-                                    r"doing| going| looking)?(?: (?:this morning|today))?|(?:give me |what's |what is )?"
-                                    r"(?:my |the |our )?business (?:update|briefing|rundown|this morning|today)|what came "
-                                    r"in (?:to the business |for the business )?yesterday|what'?s waiting on me in the "
-                                    r"business)\s*[?.!]*\s*$", re.I), False),
+                                    r"doing| going| looking)?(?: (?:this morning|today))?|how did (?:my |the |our )?"
+                                    r"business do(?: yesterday| today)?|(?:give me |what's |what is )?(?:an? |any |my |the "
+                                    r"|our )?business (?:updates?|briefing|rundown|this morning)|any business updates?|what "
+                                    r"came in(?:to| to| for) (?:my |the |our )?business(?: yesterday)?|what'?s waiting on "
+                                    r"me in the business)\s*[?.!]*\s*$", re.I), False),
     # his own flock not laying (never "laying so much", a neighbour's hens or the sheep lying down: the Fable review)
     ("why_hens_not_laying", re.compile(r"^(?!.*\b(?:neighbou?r'?s?|book|video|sheep|cows?|goats?|so much|more)\b)(?:.*\b(?:why|"
                                        r"how come)\b.{0,40}\b(?:hens?|chickens?|flock|girls)\b.{0,30}\b(?:not|aren'?t|isn'?t|"

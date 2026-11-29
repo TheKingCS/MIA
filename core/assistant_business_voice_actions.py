@@ -53,8 +53,8 @@ FOLLOW_UP_DAYS = 7  # a sent quote this old with no answer is worth a call
 
 
 def _age_note(q, today: date) -> str:
-    """Pure logic. What a quote's dates say: expired or expiring soon (its good-until date), or, sent and a week old
-    with no answer, worth a follow-up."""
+    """Pure logic. What a quote's dates say: expired or expiring soon (its good-until date), or, sent a week ago (by
+    when it was sent, else made) with no answer, worth a follow-up."""
     try:
         until = date.fromisoformat(str(q.valid_until)[:10]) if q.valid_until else None
     except ValueError:
@@ -64,7 +64,8 @@ def _age_note(q, today: date) -> str:
     if until is not None and (until - today).days <= 3:
         return f", good until {until:%b} {until.day}"
     try:
-        made = date.fromisoformat(str(q.created_at)[:10]) if q.created_at else None
+        sent = getattr(q, "sent_at", "") or q.created_at  # when it went out; an older quote by its making
+        made = date.fromisoformat(str(sent)[:10]) if sent else None
     except ValueError:
         made = None
     if q.status == "Sent" and made is not None and (today - made).days >= FOLLOW_UP_DAYS:
@@ -260,11 +261,11 @@ def _prices_check(context, arguments: dict) -> str:
 
 
 def _business_morning(context, arguments: dict) -> str:
-    """Tool business_morning: what came into the business yesterday and what's waiting on him
-    (core/business_morning)."""
-    from core import business_morning
+    """Tool business_morning: what came in yesterday and what's waiting on him (core/business_morning), by his own
+    clock's day (core/clock)."""
+    from core import business_morning, clock
 
-    return business_morning.say(context)
+    return business_morning.say(context, clock.today(context))
 
 
 def _best_customers(context, arguments: dict) -> str:
@@ -307,9 +308,9 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     tool("business_morning", "The business this morning: what came in yesterday (payments, new orders and "
          "customers) and what's waiting on him (quotes with no answer, orders due or late, money owed on delivered "
          "orders).", {}, [], _business_morning,
-         ("business this morning", "business today", "business update", "business doing", "how's the business",
-          "how is the business", "came in yesterday", "what came in", "waiting on me in the business",
-          "business briefing", "business rundown", "state of the business"))
+         ("business this morning", "business update", "business doing", "how's the business",
+          "how is the business", "came in to the business", "came into the business", "waiting on me in the business",
+          "business briefing", "business rundown", "state of the business", "business do yesterday"))
     tool("best_customers", "His customers ranked by what they've paid on their orders, each one's share, and the "
          "regulars who haven't ordered in six months.", {}, [], _best_customers,
          ("best customers", "top customers", "biggest customers", "best clients", "top clients",

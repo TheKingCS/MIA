@@ -89,6 +89,7 @@ class Quote:
     order_id: str = ""
     created_at: str = ""
     entity_id: str = ""  # DEC-0153: the business it's for (core.budget_manager.BusinessEntity); "" not sorted yet
+    sent_at: str = ""  # when it was marked Sent (`update_quote`): a follow-up counts from here, not from its making
 
 
 @dataclass
@@ -255,7 +256,8 @@ class BusinessBook:
         return q
 
     def update_quote(self, quote_id: str, **fields) -> Quote:
-        """Changes a quote's fields, its status one of QUOTE_STATUSES (ValueError otherwise). `order_id` is set only
+        """Changes a quote's fields, its status one of QUOTE_STATUSES (ValueError otherwise); marked Sent, it's stamped
+        with when (`sent_at`, never set from a form). `order_id` is set only
         here, by accepting it (core/business_actions._accept), never through a form: _set refuses ids, and before
         2026-11-11 that refusal came after the status, so an accepted quote lost the order it became."""
         q = self.get_quote(quote_id)
@@ -264,7 +266,11 @@ class BusinessBook:
         if "status" in fields and fields["status"] not in QUOTE_STATUSES:
             raise ValueError("Unknown status.")
         order_id = fields.pop("order_id", None)
+        fields.pop("sent_at", None)  # stamped here only, never from a form
+        was = q.status
         self._set(q, fields, self._Q_NUM, self._Q_INT)
+        if q.status == "Sent" and was != "Sent":
+            q.sent_at = _now()  # sent now: its follow-up counts from today (the Fable review, 2026-11-29)
         if order_id is not None:
             q.order_id = str(order_id)
         self._save()

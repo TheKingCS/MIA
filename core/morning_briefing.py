@@ -120,7 +120,8 @@ def day_today(context, today) -> str:
 
 def briefing(context, now: datetime) -> str:
     """The briefing's words; "" when there's no weather, nothing on the list and nothing of the business. The business
-    follows the day (core/business_morning.line: what came in yesterday, what's waiting on him); a holiday in the next
+    follows the day (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
+    something joined it, so it isn't said every morning); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
     (core/homestead_health.low_line)."""
     parts = []
@@ -134,7 +135,7 @@ def briefing(context, now: datetime) -> str:
     try:
         from core.business_morning import line
 
-        business = line(context, now.date())  # what came in and what waits (the business desk, step 1)
+        business = line(context, now.date(), weekly=True)  # what came in; what waits, Mondays or when it's new
     except Exception:  # noqa: BLE001 - never stops the briefing
         log.exception("Morning briefing: the business couldn't be read")
         business = ""
@@ -185,8 +186,8 @@ def offer(context, now: datetime) -> list:
 
 def reply(context, words: str) -> Optional[str]:
     """His words about it, answered in code (core/assistant_turn.py): set from his hour, turned off, or asked again
-    for a morning hour; None for anything else.
-    A time with minutes is said as sent on the hour."""
+    for a morning hour; None for anything else. Turned on, it says what comes (the weather, the day, the business's
+    yesterday when there's a business). A time with minutes is said as sent on the hour."""
     found = asked(words)
     if found is None:
         return None
@@ -198,5 +199,5 @@ def reply(context, words: str) -> Optional[str]:
         return "What time in the morning? Say an hour from 4 to 11, like \"every morning at 7\"."
     set_hour(context, hour_of)
     on_the_hour = " (I send it on the hour)" if re.search(r"\bat\s+\d{1,2}:(?!00)\d{2}", str(words or "")) else ""
-    return (f"Done: every morning from {hour_of} am{on_the_hour}, the day's weather and your day, in one message. Say "
-            "\"stop the morning briefing\" to turn it off.")
+    return (f"Done: every morning from {hour_of} am{on_the_hour}, the day's weather and your day (and the business's "
+            "yesterday, when there's a business), in one message. Say \"stop the morning briefing\" to turn it off.")
