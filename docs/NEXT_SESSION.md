@@ -5,7 +5,27 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-28 (Opus on the PC: houses, their costs and savings goals)*
+*Last updated: 2026-11-29 (Opus on the PC: construction order, prices, furniture plans, the business morning)*
+
+**2026-11-29 (see docs/CURRENT_STATE.md for the whole list).** Built and Fable-reviewed:
+- The deck and house-wall framing sims.
+- The house build in order with the weather (core/build_sequence).
+- Store price comparison (Lowe's and local hardware).
+- Furniture plans with lettered parts and an exploded drawing (core/wood_plans, on the Library's plans shelf).
+- The business part of the morning (core/business_morning).
+
+Next in the build queue:
+1. The business desk's steps 2 to 7 in docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md. Leads wait on
+   core/email_inbox.py, which another session is building.
+2. Work and weather planning for the garden, homestead and animals, as build_sequence does for a house. Zac:
+   "I want her to be this smooth on construction, homesteading, gardening, animals".
+3. More furniture plans and the Library's room filter chips.
+4. Electronics from verified blocks (Pico support, about 20 more parts).
+5. Whole-range checks for the house calculator, the shed and the deck, like tests/test_wood_plans.py's.
+
+Zac's steps:
+- Say "my town is Murray, Kentucky" to MIA, so she picks his Lowe's.
+- Answer Q-0022 (build a training set from his own record to sharpen her local model; never from Claude).
 
 **2026-11-28: houses, their costs and savings goals (Zac, 2026-11-28: "help me build houses and understand the finances, materials, steps ... generate costs ... savings goals for builds"; the plan is docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md, from a look at blueprint.io).** Built and Fable-reviewed, three of the plan's six steps:
 - Step 1, a house's shell in code (core/build_calcs.house): "what do I need to build a 24 by 32 house?" gives

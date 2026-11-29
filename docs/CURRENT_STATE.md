@@ -2,8 +2,40 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-11-28 (Opus at the PC: houses, their costs and savings goals), by
-claude.*
+session. Last updated: 2026-11-29 (Opus at the PC: construction order, prices, furniture plans, the business
+morning), by claude.*
+
+**2026-11-29: construction in order, real prices, furniture plans, the business morning.** Each was Fable-reviewed
+and its findings fixed:
+- **Framing sim:** it now frames decks and house walls as well as sheds (core/deck_sim, core/wall_sim), drawn on
+  screen as each step goes up.
+- **Build order:** a house is built in order with the weather each phase needs (core/build_sequence, seventeen
+  phases). Asks like "what's next on the house?" and "can I pour the footings Thursday?" are answered from his
+  house-build mission and the forecast. Unsafe days are never a yes.
+- **Store prices:** prices are compared at Lowe's and local hardware stores (core/store_prices,
+  core/store_window). Her own Edge window is minimized unless he chooses to watch, and the store is picked from his
+  town. Lowe's was turning the PC away when last tried, and the code says so plainly.
+- **Bench parts:** the bench's parts are priced too.
+- **Furniture plans** (core/wood_plans, after the Woodsense app Zac sent): ten plans by room, any size within each
+  plan's range.
+  - Each part is lettered A, B, C with its size, board and grain.
+  - The steps name the parts by letter and say the heights.
+  - The buying list counts sheets and boards, and calls for edge-glued boards where a part is wider than one.
+  - An exploded drawing is worked out in core and shown on the Library's plan page.
+  - Tests check that no two parts share space and that every part touches the rest, at every size.
+- **Business morning:** the business part of his morning (core/business_morning) is step 1 of
+  docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md. It is in the morning briefing and answers "how's the business
+  this morning?".
+  - What came in yesterday: payments, new orders and customers.
+  - What's waiting on him: quotes with no answer, orders due or late, money owed on delivered orders.
+
+Next: the business desk's steps 2 to 7 (leads wait on the inbox work), work and weather planning for the garden,
+homestead and animals as build_sequence does for a house, more furniture plans and room filters, and electronics
+from verified blocks. Waiting on Zac:
+- Q-0018, Q-0019 and Q-0022 (distil her model from his own record).
+- Saying "my town is Murray, Kentucky" to MIA.
+
+9053 passing.
 
 **2026-11-28: houses, costs and savings goals** (docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md). A house's shell is
 worked out in code (core/build_calcs.house: foundation, framing, roof, envelope, insulation by climate zone,
