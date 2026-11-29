@@ -259,6 +259,14 @@ def _prices_check(context, arguments: dict) -> str:
     return product_pricing.say(context)
 
 
+def _business_morning(context, arguments: dict) -> str:
+    """Tool business_morning: what came into the business yesterday and what's waiting on him
+    (core/business_morning)."""
+    from core import business_morning
+
+    return business_morning.say(context)
+
+
 def _best_customers(context, arguments: dict) -> str:
     """Tool best_customers: his customers by what they've paid, and the regulars gone quiet (core/best_customers)."""
     from core import best_customers
@@ -268,7 +276,8 @@ def _best_customers(context, arguments: dict) -> str:
 
 def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     """Registers check_my_prices (products selling under their materials and time at his rate,
-    core/product_pricing.py), best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
+    core/product_pricing.py), business_morning (what came in yesterday and what's waiting on him,
+    core/business_morning.py), best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
     passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote and order_status
@@ -295,6 +304,12 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          "rate, from the finished jobs that made them, and what each would be at that rate.", {}, [], _prices_check,
          ("raise prices", "raise my prices", "charging enough", "charge enough", "underpriced", "under priced",
           "priced too low", "prices too low", "check my prices", "my prices right", "pricing my products"))
+    tool("business_morning", "The business this morning: what came in yesterday (payments, new orders and "
+         "customers) and what's waiting on him (quotes with no answer, orders due or late, money owed on delivered "
+         "orders).", {}, [], _business_morning,
+         ("business this morning", "business today", "business update", "business doing", "how's the business",
+          "how is the business", "came in yesterday", "what came in", "waiting on me in the business",
+          "business briefing", "business rundown", "state of the business"))
     tool("best_customers", "His customers ranked by what they've paid on their orders, each one's share, and the "
          "regulars who haven't ordered in six months.", {}, [], _best_customers,
          ("best customers", "top customers", "biggest customers", "best clients", "top clients",

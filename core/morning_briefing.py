@@ -119,8 +119,9 @@ def day_today(context, today) -> str:
 
 
 def briefing(context, now: datetime) -> str:
-    """The briefing's words; "" when there's no weather and nothing on the list. A holiday in the next three days is
-    named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
+    """The briefing's words; "" when there's no weather, nothing on the list and nothing of the business. The business
+    follows the day (core/business_morning.line: what came in yesterday, what's waiting on him); a holiday in the next
+    three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
     (core/homestead_health.low_line)."""
     parts = []
     for read, name in ((lambda: weather_today(context), "weather"), (lambda: day_today(context, now.date()), "day")):
@@ -130,12 +131,21 @@ def briefing(context, now: datetime) -> str:
             log.exception("Morning briefing: the %s couldn't be read", name)
             parts.append("")
     sky, day = parts
-    if not (sky or day):
+    try:
+        from core.business_morning import line
+
+        business = line(context, now.date())  # what came in and what waits (the business desk, step 1)
+    except Exception:  # noqa: BLE001 - never stops the briefing
+        log.exception("Morning briefing: the business couldn't be read")
+        business = ""
+    if not (sky or day or business):
         return ""
     said = "Good morning."
     if sky:
         said += f" Today: {sky}."
     said += f" {day[:1].upper() + day[1:]}." if day else " Nothing on today's list."
+    if business:
+        said += f" {business}"
     try:
         from core.holidays import coming_line
 
