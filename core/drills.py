@@ -552,8 +552,15 @@ DRILLS: tuple = (
                  ("Fastened two ways, so it can't fall into the bedding (or a heat plate instead)", "best",
                   "A fallen heat lamp is a common cause of brooder and coop fires."),
                  ("By its own cord from a nail", "wrong", "Cords and clamps slip; a lamp in shavings starts a fire."),
-                 ("Clamped to the side of the box", "fine",
-                  "Better than the cord alone, but clamps slip: add a second fastening, or use a heat plate.")),
+                 ("Clamped to the side of the box", "wrong",
+                  "Clamps slip, and a lamp in the shavings starts a fire: fasten it a second way, or use a heat "
+                  "plate.")),
+              _q("You've been holding the chicks. What then?",
+                 ("Wash your hands, and keep the chicks out of the kitchen", "best",
+                  "Chicks carry Salmonella even when they look healthy."),
+                 ("Nothing: they're clean, they just hatched", "wrong",
+                  "Healthy-looking chicks still carry Salmonella; wash your hands every time."),
+                 ("Give them a kiss goodnight", "wrong", "Never near your face: Salmonella.")),
           ), "brooder"),
     Drill("greenhouse_morning", "greenhouse", "A sunny winter morning",
           "It was 28 °F (-2 °C) overnight. By 10 am the sun is out and the thermometer inside the greenhouse "
@@ -570,8 +577,8 @@ DRILLS: tuple = (
               _q("When do you water?",
                  ("Now, in the morning, at the soil", "best", "Leaves dry by night, which keeps mildew and rot away."),
                  ("This evening, over the leaves", "wrong", "Wet leaves in still night air are where disease starts."),
-                 ("Every day at the same time, whatever the soil's like", "fine",
-                  "A routine helps, but water by feel: when the top inch is dry, deeply.")),
+                 ("Every day at the same time, whatever the soil's like", "wrong",
+                  "In a cool winter house that rots roots: water by feel, when the top inch is dry, deeply.")),
               _q("The sticky cards are covered in aphids. What first?",
                  ("Wash them off, remove the worst leaves and bring in beneficial insects", "best",
                   "Least harmful first; with the tank in the house, sprays are the last thing."),
@@ -591,11 +598,12 @@ DRILLS: tuple = (
                   "Without venting, trapped air keeps the canner below the temperature the time is for."),
                  ("Vent for a minute or two", "wrong", "It takes 10 minutes of steady steam to clear the air.")),
               _q("When do you start timing?",
-                 ("When it reaches 10 lb on the weighted gauge", "best",
-                  "The recipe's time counts at pressure, and 10 lb is the weighted gauge's at 1,000 ft or below."),
+                 ("When the 10 lb weight rocks or jiggles as its maker says it should", "best",
+                  "The recipe's time counts at pressure; a weighted gauge shows it by rocking, and 10 lb is the "
+                  "weight at 1,000 ft or below."),
                  ("As soon as the weight goes on", "wrong", "Until it's at pressure, it isn't at 240 °F."),
                  ("When the jars went in", "wrong", "Time before pressure doesn't count.")),
-              _q("Halfway through, the pressure drops below 10 lb. What do you do?",
+              _q("Halfway through, the weight stops rocking: the pressure's dropped. What do you do?",
                  ("Bring it back up, and start the time again from zero", "best",
                   "A drop means the food may not have held 240 °F: the full time starts over."),
                  ("Bring it back up and carry on the timing", "wrong",
@@ -681,16 +689,19 @@ def named(words: str) -> Optional[Drill]:
         return max(hits, key=lambda h: h[:2])[2]
     for drill in DRILLS:
         title = drill.title.lower()
-        if title in said or any(re.search(rf"\b{w}\b", said) for w in title.split() if len(w) > 3):
+        if title in said or any(re.search(rf"\b{w}\b", said) for w in title.split() if len(w) > 3 and w not in _GENERIC):
             return drill
     return None
 
 
+# title words too ordinary to name a drill ("quiz me on batch processing", "start my morning drill", "a first aid
+# drill" never the jam's: the Fable review, 2026-11-29)
+_GENERIC = {"fire", "first", "batch", "winter", "morning", "sunny", "pressure", "arrive", "night", "putting", "length",
+            "from", "with"}
 FIRST_AID = ("deep_cut", "choking")  # "a first aid drill": one of these, by the day
 FOR_KIND = {"bleeding": "deep cut", "choking": "choking"}  # an emergency floor kind's drill, said to start it
 _COURSE_WORDS = {"preserving": r"\b(preserving|food preservation)\b",
-                 "gardening": r"\b(canning|food safety)\b", "chickens": r"\b(chickens?|poultry)\b",
-                 "crafts": r"\b(crafts?|crafting)\b",
+                 "gardening": r"\b(canning|food safety)\b", "crafts": r"\b(crafts?|crafting)\b",
                  "carpentry": r"\b(carpentry|circular saw|saw|woodworking)\b"}
 
 
@@ -698,10 +709,10 @@ def find(words: str, today: Optional[date] = None) -> Optional[Drill]:
     """Pure logic. The drill his words name (`named`), else one of the course his words mean (a canning drill, a
     carpentry drill, a first aid one), else a survival one; by the day among them (so asking each day brings a
     different one)."""
-    drill = named(words)
-    if drill is not None:
-        return drill
     said = str(words or "").lower()
+    drill = named(words)
+    if drill is not None and drill.id in FIRST_AID or drill is not None and not re.search(r"\bfirst[ -]aid\b", said):
+        return drill
     if re.search(r"\bfirst[ -]aid\b", said):
         return by_id(FIRST_AID[(today or date.today()).toordinal() % len(FIRST_AID)])
     course = next((c for c, w in _COURSE_WORDS.items() if re.search(w, said)), "bushcraft")
@@ -760,9 +771,9 @@ _SURVIVAL = re.compile(r"\b(survival|bushcraft|wilderness|outdoor|outdoors|woods
 _REQUEST = re.compile(r"\b(give me|run|start|do|try|let's|lets|i want|i'd like|how about|another|new|drill me|quiz me|practi[cs]e|"
                       r"test me)\b")
 _SUBJECTS = sorted({"survival", "bushcraft", "wilderness", "outdoor", "canning", "preserving", "food safety",
-                    "first aid", "first-aid",
+                    "first aid", "first-aid", "food preservation", "crafts", "crafting",
                     "carpentry", "circular saw", "saw", "green beans", "dusk"}
-                   | {w for d in DRILLS for w in d.title.lower().split() if len(w) > 3 and w != "fire"}
+                   | {w for d in DRILLS for w in d.title.lower().split() if len(w) > 3 and w not in _GENERIC}
                    | {w for words in ALSO.values() for w in words}, key=len,
                    reverse=True)
 _SUBJECT = "(?:" + "|".join(re.escape(s) for s in _SUBJECTS) + ")"
@@ -849,15 +860,17 @@ def reply(context, conversation, text: str) -> Optional[str]:
 def requested(words: str) -> Optional[Drill]:
     """Pure logic. The drill his words ask for, or None: asked for with its subject beside the word ("a canning drill",
     "quiz me on first aid"), never "a drill at work" or "drill the holes"; a money or business one only with the word
-    "drill" ("a budget scenario" is his own planning). The quiz and study modes step aside for one
+    "drill" ("a budget scenario" is his own planning), and a greenhouse or crafts one too ("quiz me on the greenhouse
+    effect", "the soap opera"). The quiz and study modes step aside for one
     (core/conversation_modes.py: "quiz me on first aid" had gone to the textbooks)."""
     said = " ".join(str(words or "").lower().replace("’", "'").split())
     if not (_REQUEST.search(said) and _ASKED_FOR.search(said)) or _NOT_THIS.search(said) \
             or re.search(r"\b(fire drill|drill at work|drills? at work|at work)\b", said):
         return None
     drill = find(said)
-    if drill is not None and drill.program in ("money", "business") and not re.search(r"\bdrills?\b", said):
-        return None  # "a budget scenario", "quiz me on my budget": his own planning, not a drill (fourth review)
+    if drill is not None and drill.program in ("money", "business", "greenhouse", "crafts") \
+            and not re.search(r"\bdrills?\b", said):
+        return None  # "a budget scenario", "quiz me on the greenhouse effect", "the soap opera": not a drill
     return drill
 
 

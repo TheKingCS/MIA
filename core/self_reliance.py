@@ -139,7 +139,8 @@ AREAS: tuple[Area, ...] = (
          (), None, (), (11, 12, 1, 2), "the cold months are for shop work"),
     Area("power", "Water and power", "☀️", "Water caught or pumped, and power of your own.", ("soldering",),
          ("built_water_system", "built_well_pump", "built_power_station"), None,
-         (("build", "building comes before the install"),)),
+         (("build", "building comes before the install"),), (4, 5, 6, 7, 8, 9, 10),
+         "installs go in through the dry, warm months"),
     Area("sell", "Make and sell", "🧵", "Crafts made well, and sold.", ("crafts", "business"), (),
          Record("made", _sales, "sales", (1, 10, 50, 200), "sales_made"), (("woodwork", "something to sell first"),),
          (10, 11, 12), "the holiday markets", by_calendar=True),
@@ -645,10 +646,15 @@ def life_class(states: list) -> str:
 
 # ------------------------------------------------------------------ this month across the areas
 
+_MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December")
+
+
 def month(context, today: Optional[date] = None, states: Optional[list] = None) -> dict:
     """This month on the homestead: {label, areas: [{area, name, icon, title, why}] (the areas in season now, each with
     its next step: `_step`, waiting areas left out), records: [what] (his garden's dates and upkeep this month), usual:
-    [what] (the season's usual work), mission (an open month mission's name, or "")}."""
+    [what] (the season's usual work), mission (an open month's mission, this month's or one left open from before:
+    one at a time, or "")}. A course to start is offered only while fewer than `MOST_OPEN` are on the go."""
     from core import homestead_year
 
     today = today or date.today()
@@ -656,6 +662,7 @@ def month(context, today: Optional[date] = None, states: Optional[list] = None) 
     by_id = {s["id"]: s for s in states}
     southern = _southern(context)
     rows = []
+    starts_left = MOST_OPEN - sum(1 for s in states for c in s["courses"] if c["started"] and c["open"])
     for area in AREAS:
         state = by_id[area.id]
         if not in_season(area, today.month, southern):
@@ -663,6 +670,10 @@ def month(context, today: Optional[date] = None, states: Optional[list] = None) 
         if state["tier"] < 1 and any(by_id[n]["tier"] < 1 for n, _ in area.needs):
             continue  # waits on what it needs
         step = _step(area, state)
+        if step is not None and step["kind"] == "course":
+            if starts_left <= 0:
+                continue  # three courses on the go: no fourth offered this month either
+            starts_left -= 1
         if step is not None:
             rows.append({"area": area.id, "name": area.name, "icon": area.icon, "title": step["title"],
                          "why": area.season, "kind": step["kind"], "course": step["course"]})
@@ -674,14 +685,15 @@ def month(context, today: Optional[date] = None, states: Optional[list] = None) 
     label = f"{today:%B} on the homestead"
     missions = getattr(context, "missions", None)
     open_one = next((m.name for m in (missions.all_missions() if missions is not None else [])
-                     if m.name == label and getattr(m, "status", "") not in ("completed", "abandoned")), "")
+                     if m.name.endswith(" on the homestead") and m.name.split(" ")[0] in _MONTH_NAMES
+                     and getattr(m, "status", "") not in ("completed", "abandoned")), "")
     return {"label": label, "areas": rows, "records": [what for _day, what in mine][:8], "usual": usual,
             "mission": open_one}
 
 
 def make_month_mission(context, today: Optional[date] = None) -> str:
     """This month as one mission ("December on the homestead"): each in-season area's next step (a course's check
-    ticking itself where there is one), his records' items and the season's usual work, each a tick. ValueError when
+    ticking itself where there is one, a course to start ticked by its first check passing), his records' items and the season's usual work, each a tick. ValueError when
     there's nothing for the month, no missions here, or the month's mission is already open."""
     from core import paths
     from core.person_settings import person_id
@@ -698,6 +710,10 @@ def make_month_mission(context, today: Optional[date] = None) -> str:
             program = paths.program_of(context, row["course"])
             check = paths.open_checks(context.paths, program)[0]
             objectives.append((f"{row['icon']} {row['title']}", "course_check", 1, f"{row['course']}:{check.id}"))
+        elif row["kind"] == "course":  # starting it: its first check ticks this
+            first = paths.program_of(context, row["course"]).stages[0].checks[0]
+            objectives.append((f"{row['icon']} {row['title']} and {first.what[:1].lower() + first.what[1:]}",
+                               "course_check", 1, f"{row['course']}:{first.id}"))
         else:
             objectives.append((f"{row['icon']} {row['title']}", "tally", 1, ""))
     objectives += [(what[:1].upper() + what[1:], "tally", 1, "") for what in got["records"] + got["usual"]]
@@ -712,12 +728,14 @@ def make_month_mission(context, today: Optional[date] = None) -> str:
 
 
 def _describe_month(context, params) -> str:
-    """The approval sentence for `homestead.month`; ActionError when it can't be made."""
+    """The approval sentence for `homestead.month`, for his own clock's month; ActionError when it can't be made."""
     from core.actions import ActionError
 
     if getattr(context, "missions", None) is None:
         raise ActionError("Missions aren't on this MIA.")
-    got = month(context)
+    from core import clock
+
+    got = month(context, clock.today(context))
     if got["mission"]:
         raise ActionError(f"\"{got['mission']}\" is already in your Missions.")
     n = len(got["areas"]) + len(got["records"]) + len(got["usual"])
@@ -727,11 +745,14 @@ def _describe_month(context, params) -> str:
 
 
 def _do_month(context, params) -> str:
-    """Does `homestead.month` (the contract keeps its undo); ActionError when it can't be made."""
+    """Does `homestead.month` for his own clock's month (the contract keeps its undo); ActionError when it can't be
+    made."""
     from core.actions import ActionError
 
+    from core import clock
+
     try:
-        return make_month_mission(context)
+        return make_month_mission(context, clock.today(context))
     except ValueError as problem:
         raise ActionError(str(problem)) from None
 

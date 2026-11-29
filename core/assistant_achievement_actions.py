@@ -59,7 +59,8 @@ def _homestead_mission(context, arguments: dict) -> str:
 
 def _homestead_month(context, arguments: dict) -> str:
     """Tool homestead_month: this month across the homestead (core/self_reliance.month): the areas in season with their
-    next steps, his records' items and the season's usual work; and a card to make it a mission when he asks."""
+    next steps, his records' items and the season's usual work; and a card to make it a mission when he asks (make,
+    or his words "make this month a mission"), or what's in the way."""
     from core import clock, self_reliance
     from core.actions import ActionError
 
@@ -72,13 +73,21 @@ def _homestead_month(context, arguments: dict) -> str:
     if got["usual"]:
         said += ". The season's usual work: " + "; ".join(got["usual"])
     said += "."
-    if (arguments or {}).get("make") and getattr(context, "actions", None) is not None and not got["mission"]:
+    import re
+
+    asked = bool((arguments or {}).get("make")) or bool(re.search(r"\b(?:make|turn)\b.*\bmission\b",
+                                                                   str((arguments or {}).get("question") or ""), re.I))
+    if got["mission"]:
+        said += f" \"{got['mission']}\" is in your Missions."
+    elif asked and getattr(context, "actions", None) is None:
+        said += " I can't put it to you from here: press Make This Month A Mission on My Homestead."
+    elif asked:
         try:
             card = context.actions.propose(context, "homestead.month", {})
             said += f" {card.summary}. It's waiting for your yes."
         except ActionError as problem:
             said += f" {problem}"
-    elif not got["mission"]:
+    else:
         said += " Say \"make this month a mission\" to have it as one."
     return said
 

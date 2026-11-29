@@ -189,3 +189,18 @@ def test_the_self_reliance_courses_drills_by_their_words_and_their_lessons_verdi
     assert drills.judge(soap, 3, 1)["verdict"] == "wrong" and "vinegar" in soap.questions[2].choices[1].text
     for drill_id in ("chicks_arrive", "greenhouse_morning", "pressure_canner", "first_soap"):
         assert drills.lesson_title(drills.by_id(drill_id)), drill_id
+
+
+
+def test_ordinary_words_in_a_quiz_never_start_the_new_drills_and_first_aid_is_first_aids():
+    """The Fable review (2026-11-29): the greenhouse effect, pressure, batch processing, a soap opera and a morning
+    drill start nothing; "a first aid drill" is first aid's, never the jam's; crafts and food preservation by voice."""
+    for words in ("quiz me on the greenhouse effect", "quiz me on pressure", "quiz me on batch processing",
+                  "quiz me on the soap opera", "start my morning drill"):
+        assert drills.requested(words) is None, words
+    assert drills.requested("run a first aid drill").id in drills.FIRST_AID
+    assert drills.requested("give me a crafts drill").id == "first_soap"
+    assert drills.requested("give me a food preservation drill").id == "pressure_canner"
+    assert drills.requested("give me a greenhouse drill").id == "greenhouse_morning"
+    chicks = drills.by_id("chicks_arrive")
+    assert drills.judge(chicks, 4, 2)["verdict"] == "wrong"  # a clamped lamp slips

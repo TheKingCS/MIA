@@ -94,28 +94,32 @@
     ];
     // the beds, and their plants by Grow food's tier
     const beds = svg("g", { class: cls("built_raised_beds") }, svg("title"));
-    beds.firstChild.textContent = "Raised beds";
+    beds.firstChild.textContent = "Raised beds: " + (stateOf("built_raised_beds") || "still to come");
     for (let i = 0; i < 3; i++) {
       beds.appendChild(rect(30 + i * 62, 215, 52, 16));
-      for (let k = 0; k < tierOf("grow"); k++) beds.appendChild(svg("circle", { class: "sc-plant", cx: 38 + i * 62 + k * 9, cy: 212, r: 4 }));
+      if (stateOf("built_raised_beds") === "built") {  // plants only in beds that are there
+        for (let k = 0; k < tierOf("grow"); k++) beds.appendChild(svg("circle", { class: "sc-plant", cx: 38 + i * 62 + k * 9, cy: 212, r: 4 }));
+      }
     }
     kids.push(beds);
     // the orchard, a tree for each tier (a ghost tree before)
     const orchard = svg("g", { class: cls("built_orchard") }, svg("title"));
-    orchard.firstChild.textContent = "Orchard";
-    for (let i = 0; i < Math.max(1, tierOf("grow") && stateOf("built_orchard") ? tierOf("grow") : 1); i++) {
-      orchard.appendChild(svg("line", { x1: 560 + (i % 3) * 24, y1: 262 - Math.floor(i / 3) * 6, x2: 560 + (i % 3) * 24, y2: 248 - Math.floor(i / 3) * 6 }));
-      orchard.appendChild(svg("circle", { class: "sc-canopy", cx: 560 + (i % 3) * 24, cy: 242 - Math.floor(i / 3) * 6, r: 9 }));
+    orchard.firstChild.textContent = "Orchard: " + (stateOf("built_orchard") || "still to come");
+    const trees = stateOf("built_orchard") === "built" ? Math.max(1, tierOf("grow")) : 1;
+    for (let i = 0; i < trees; i++) {  // one row of up to five
+      orchard.appendChild(svg("line", { x1: 548 + i * 19, y1: 262, x2: 548 + i * 19, y2: 249 }));
+      orchard.appendChild(svg("circle", { class: stateOf("built_orchard") === "built" ? "sc-canopy" : "", cx: 548 + i * 19, cy: 243, r: 8 }));
     }
     kids.push(orchard);
     // the hens, by Animals' tier, once there's a coop
     if (stateOf("built_chicken_coop") === "built") {
-      for (let i = 0; i < Math.max(1, tierOf("animals")); i++) {
+      for (let i = 0; i < tierOf("animals"); i++) {
         kids.push(svg("ellipse", { class: "sc-hen", cx: 402 + i * 13, cy: 190 + (i % 2) * 5, rx: 5, ry: 4 }));
       }
     }
     return svg("svg", { class: "gr-scene", viewBox: "0 0 " + W + " " + H, role: "img",
-      "aria-label": "Your land: " + page.land.map((s) => s.name.replace(/^(the|a) /, "") + " " + (s.state || "to come")).join(", ") }, ...kids);
+      "aria-label": "Your land: " + page.land.map((s) => s.name.replace(/^(the|a) /, "") + ": " +
+        ({ built: "built", building: "being built", planned: "planned" }[s.state] || "still to come")).join(", ") }, ...kids);
   }
 
   function land(page) {

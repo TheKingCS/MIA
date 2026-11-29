@@ -99,7 +99,7 @@ def test_the_seasons_follow_the_month_and_turn_round_south_of_the_equator():
     greenhouse = sr.BY_ID["greenhouse"]
     assert sr.in_season(greenhouse, 12) and not sr.in_season(greenhouse, 6)
     assert sr.in_season(greenhouse, 6, southern=True) and not sr.in_season(greenhouse, 12, southern=True)
-    assert not sr.in_season(sr.BY_ID["power"], 5)  # an area with no season is never raised for one
+    assert sr.in_season(sr.BY_ID["power"], 5) and not sr.in_season(sr.BY_ID["power"], 1)  # installs: the warm months
 
 
 def test_the_words_say_each_area_and_whats_next(home):
@@ -341,3 +341,31 @@ def test_make_this_month_a_mission_is_his_words_and_what_should_i_do_this_month_
     route = next(p for name, p, _ in assistant_turn._OWN_TOOLS if name == "homestead_month")
     assert route.search("make this month a mission") and route.search("turn this month into a mission")
     assert not route.search("what should I be doing on the homestead this month?")
+
+
+def test_his_words_make_the_month_a_mission_and_one_month_mission_at_a_time(tmp_path, monkeypatch):
+    from core import homestead_year
+    from core.assistant_achievement_actions import _homestead_month
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.paths = paths.PathBook(world, data_dir=tmp_path / "paths")
+    world.projects = _projects()
+    from core.actions import ActionCenter
+
+    world.actions = ActionCenter()
+    monkeypatch.setattr(homestead_year, "month_items", lambda context, today, asked: ([], ["order seeds"]))
+    said = _homestead_month(world, {"question": "make this month a mission"})
+    assert "It's waiting for your yes" in said  # his words set it going, never "say make this month a mission"
+    world.missions.add_mission("November on the homestead")  # one left open from last month
+    assert sr.month(world, WINTER)["mission"] == "November on the homestead"
+    with pytest.raises(ValueError):
+        sr.make_month_mission(world, WINTER)
+    assert '"November on the homestead" is in your Missions.' in _homestead_month(world, {"make": True})
+
+
+def test_the_month_offers_no_more_course_starts_than_can_be_on_the_go(home):
+    for course in ("gardening", "carpentry", "bushcraft"):
+        home.paths.start(paths.program_of(home, course))
+    rows = sr.month(home, date(2027, 6, 10))["areas"]
+    assert all(r["kind"] != "course" for r in rows)
