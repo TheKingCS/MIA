@@ -77,7 +77,8 @@ def missions_page(context, today: Optional[date] = None) -> dict:
     the project it's part of and, while something guides it, the step it's on: core/mission_projects.py and
     core/mission_guide.py, DEC-0152), the skills and projects to pick from, the forms, the person's level, and MIA's
     mission idea waiting for a yes or no (core/web_proposals.py).
-    Each mission carries its trophies (said in words) and whether an objective counts from records; the forms
+    Each mission carries its trophies (said in words) and whether an objective counts from records, and for one that
+    does, the achievement its chain leads to (core/mission_trophies.chain_toward); the forms
     include a reward and a counted objective.
     """
     from core.mission_actions import ABANDON_LABELS, RECORDS, form_spec, is_mine
@@ -107,15 +108,17 @@ def missions_page(context, today: Optional[date] = None) -> dict:
     recurring = getattr(context, "recurring_missions", None)
     maintenance, tasks, kitchen = (getattr(context, a, None) for a in ("maintenance", "tasks", "kitchen"))
 
-    from core.mission_trophies import said as trophy_said
+    from core.mission_trophies import chain_toward, said as trophy_said
 
     def card(m) -> dict:
         objectives = []
         for i, o in enumerate(m.objectives):
             progress = missions.objective_progress(m.mission_id, i) or 0.0
+            toward = (chain_toward(context, o.stat_id, o.assigned_profile_id or m.profile_id or pid)
+                      if o.metric_type == "records" and o.stat_id and m.status == "active" else None)
             objectives.append({"index": i, "description": o.description, "progress": round(progress, 2),
                                "target": o.target, "done": progress >= o.target, "counts_itself": o.metric_type != "tally",
-                               "from_records": o.metric_type == "records",
+                               "from_records": o.metric_type == "records", "toward": toward,
                                "for": names.get(o.assigned_profile_id) if o.assigned_profile_id else None})
         done, total = missions.group_objective_progress(m.mission_id)
         skill_rewards = []

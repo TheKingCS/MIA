@@ -6,7 +6,8 @@ A mission's rewards beyond XP and its objectives counted from records (core/miss
 step 2): a structure, song or skill earned once on completion and kept in the history, a recipe unlocked, and "put
 up 20 jars" counted from the jars logged after it was set, said ready to claim once, never completed for him.
 And a mission found when the model says "my canning mission".
-And completing a mission that rewards a song offers it to the songbook.
+And completing a mission that rewards a song offers it to the songbook, and a records objective names the
+achievement its chain leads to.
 """
 
 import pytest
@@ -139,3 +140,17 @@ def test_completing_a_mission_that_rewards_a_song_offers_it_to_the_songbook(tmp_
     said = ACTION_TYPES["mission.complete"].execute(world, {"mission_id": mission.mission_id})
     assert "Can you play Wagon Wheel all the way through now?" in said
     assert "I learned Wagon Wheel on guitar" in said and "Ring of Fire all the way" not in said
+
+
+def test_a_records_objective_names_the_achievement_its_chain_leads_to(monkeypatch):
+    from types import SimpleNamespace
+
+    from core import mission_trophies
+
+    monkeypatch.setattr(mission_trophies, "stat_now", lambda context, stat_id, profile_id: 150.0)
+    toward = mission_trophies.chain_toward(SimpleNamespace(), "eggs_collected", "p1")
+    assert toward is not None and toward["value"] == 150.0 and toward["threshold"] > 150
+    assert 0 <= toward["earned"] < toward["of"]
+    assert mission_trophies.chain_toward(SimpleNamespace(), "not_a_stat", "p1") is None
+    monkeypatch.setattr(mission_trophies, "stat_now", lambda context, stat_id, profile_id: 10 ** 9)
+    assert mission_trophies.chain_toward(SimpleNamespace(), "eggs_collected", "p1") is None  # every tier earned

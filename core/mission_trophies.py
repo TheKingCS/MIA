@@ -21,7 +21,9 @@ the reply to his own Complete, never on its own.
 (core/rewards_manager.py's: produce grown, eggs, jars canned, meals cooked, workout hours, projects done...) and
 counts what's been added since the objective was set (its `baseline`), so "put up 20 jars this summer" finishes from
 the jars he logs, never from a tap. When every objective of such a mission is met, he's told it's ready to claim
-(`ready_to_claim`); claiming it stays his press, as every mission's completion is.
+(`ready_to_claim`); claiming it stays his press, as every mission's completion is. Such an objective names the
+achievement its chain leads to (`chain_toward`: "toward Rule the Roost, 1 of 5 earned"), so a mission shows what it
+builds to.
 """
 
 from __future__ import annotations
@@ -132,6 +134,24 @@ def stat_now(context, stat_id: str, profile_id: Optional[str]) -> float:
         active = context.profiles.get_active_profile()
         profile_id = active.profile_id if active is not None else None
     return float(rewards.stat_value(stat_id, profile_id)) if profile_id else 0.0
+
+
+def chain_toward(context, stat_id: str, profile_id: Optional[str]) -> Optional[dict]:
+    """The achievement chain a records objective leads to (GAME_LAYER_PLAN step 2, "3 of 5 toward Rule the Roost"):
+    {name, icon, threshold, value, earned, of} for the next tier of the chain counting this stat, with how many of
+    its tiers he's earned; None for a stat no chain counts, or every tier earned."""
+    from core.rewards_manager import CHALLENGE_CHAINS
+
+    chain = next((c for c in CHALLENGE_CHAINS if c.stat_id == stat_id), None)
+    if chain is None:
+        return None
+    value = stat_now(context, stat_id, profile_id)
+    earned = sum(1 for t in chain.tiers if value >= t.threshold)
+    tier = next((t for t in chain.tiers if value < t.threshold), None)
+    if tier is None:
+        return None
+    return {"name": tier.name, "icon": tier.icon, "threshold": tier.threshold, "value": round(value, 1),
+            "earned": earned, "of": len(chain.tiers)}
 
 
 def ready_to_claim(context) -> list:

@@ -118,7 +118,10 @@
         el("span", { class: "objective-check", "aria-hidden": "true" }, o.done ? "✓" : ""),
         el("span", { class: "objective-text" }, o.description + (o.for ? " (" + o.for + ")" : ""),
           o.target > 1 ? el("small", {}, " " + o.progress + "/" + o.target) : null,
-          o.from_records ? el("small", { class: "dim" }, " · counts from your records") : null),
+          o.from_records ? el("small", { class: "dim" }, " · counts from your records") : null,
+          o.toward ? el("small", { class: "dim" }, " · toward " + o.toward.icon + " " + o.toward.name + " (" +
+            o.toward.value.toLocaleString() + " of " + o.toward.threshold.toLocaleString() + "; " + o.toward.earned +
+            " of " + o.toward.of + " in the chain earned)") : null),
         active && !o.done && !o.counts_itself ? btn("+1", "btn-green btn-small", () => { close(); tick(m, o); }) : null,
         active ? btn("✕", "btn-ghost btn-small", () => { close(); act({ kind: "objective.delete", params: { mission_id: m.id, index: o.index } }); }) : null)))
         : el("p", { class: "dim" }, "No objectives yet. Add one, like “Clean the gutters”."),
