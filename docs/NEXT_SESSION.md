@@ -5,7 +5,33 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-29 (Opus on the PC: construction order, prices, furniture plans, the business morning)*
+*Last updated: 2026-11-30 (Opus on the PC: adventures)*
+
+**2026-11-30: adventures** (docs/MISSION_SYSTEM.md section 1, roadmap item 4; core/adventures.py). Built and
+Fable-reviewed, its 14 findings fixed:
+- "today I'm building a bench", "make the chicken coop an adventure", or a project's Make It An Adventure button make a
+  mission named for its guild and his rank ("Woodworkers' Guild, Apprentice Quest: build a bench").
+- Its objectives are the project's open tasks, each ticking itself when done (the new `project_task` measure; a task
+  done now says a finished mission ready), else a furniture plan's steps, else a trade job's (every step for an
+  Apprentice, a phase each at Journeyman or above).
+- The morning quest log offers one in view: a project started today or yesterday, or a one-off event today that names
+  something to build ("Build the coop"). "Make it an adventure" then makes that one.
+- Said in passing it's strict: only a verb that makes something new takes a plan's steps ("I'm fixing the deck" never
+  does), a one-word name only as the whole thing ("a bench", never "a bench grinder"), and an ordinary sentence
+  ("I'm making dinner today") falls through to the normal turn.
+- Left open (design gaps): tasks added to a project after its adventure is made aren't objectives; the real-gain
+  reward (the finished piece into his things, a plan's recipe unlocked: MISSION_SYSTEM.md rule 3) is next on the
+  roadmap row.
+- At the PC: say "today I'm building a bench"; open a project with tasks and press Make It An Adventure, then tick a
+  task and watch the mission move.
+- Loose ends found: tests/test_fable_review_routes.py::test_a_reminders_day_is_the_one_after_the_task fails on a
+  Monday (today's date), before and after this work. In the PC checkout, test_connections fails on another session's
+  uncommitted docs/specialists files, and test_runtime, test_data_root and test_server_app fail on that checkout's own
+  data and logs; all pass in a clean checkout. A review run left data/missions.json.unreadable-20261130-170638, a
+  byte-identical copy of missions.json, safe for Zac to delete. The pc.disk loop opened T-0061 (free space on the PC).
+
+Next in the build queue (unchanged below): the business desk's steps, work and weather planning for the garden and
+animals, more furniture plans, electronics from verified blocks, whole-range checks.
 
 **2026-11-29 (see docs/CURRENT_STATE.md for the whole list).** Built and Fable-reviewed:
 - The deck and house-wall framing sims.

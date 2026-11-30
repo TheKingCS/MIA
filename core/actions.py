@@ -483,6 +483,7 @@ import core.asset_parts  # noqa: E402,F401  (the parts an asset uses, as stated 
 import core.business_use_actions  # noqa: E402,F401  (business use of a tool, logged from its page, 2026-11-09)
 import core.saga_actions  # noqa: E402,F401  (the moments kept for the Chronicles, marked from the page, 2026-11-09)
 import core.mission_projects  # noqa: E402,F401  (a mission made part of a project, DEC-0152)
+import core.adventures  # noqa: E402,F401  (mission.adventure: a day's project, event or words as an adventure)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)

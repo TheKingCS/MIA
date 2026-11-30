@@ -127,11 +127,13 @@ _DATA_DIR = DATA_DIR
 _MISSIONS_FILE = _DATA_DIR / "missions.json"
 
 METRIC_TYPES: tuple[str, ...] = ("tally", "trip_duration_hours", "task_done", "records", "course_check",
-                                  "structure_built")
+                                  "structure_built", "project_task")
 # Objectives that count themselves from something they're linked to (`stat_id`), never picked by hand: a lifetime stat
 # (records), a course's check passed (course_check, "path_id:check_id"), a structure built (structure_built, its
 # life_milestones reward id: a Workshop project that builds it marked Complete). 2026-11-29: missions finish from evidence.
-LINKED_METRICS: tuple[str, ...] = ("records", "course_check", "structure_built")
+# 2026-11-30, adventures (core/adventures.py): a project's task done (project_task, its task id; a task taken off the
+# project counts as done once another of its tasks really is).
+LINKED_METRICS: tuple[str, ...] = ("records", "course_check", "structure_built", "project_task")
 
 # check_for_auto_assignment()'s two rule thresholds — see this module's
 # own "2026-07-16 gamification pass" docstring section above.
@@ -453,8 +455,8 @@ class MissionManager:
     sat untouched.
     """
     def __init__(self, context: AppContext) -> None:
-        """Loads the missions; `path` tells undo which file to reload. Listens for activity.logged, so a mission
-        counted from records is said ready to claim as soon as it is."""
+        """Loads the missions; `path` tells undo which file to reload. Listens for activity.logged and task.completed,
+        so a mission counted from evidence is said ready to claim as soon as it is."""
         self.context = context
         # The file it reads, so undo (core/undo_log.py) knows to reload it.
         self.path = _MISSIONS_FILE
@@ -463,10 +465,11 @@ class MissionManager:
         # A mission counted from records is said ready to claim the moment the record that finishes it is logged.
         if getattr(context, "events", None) is not None:
             context.events.subscribe("activity.logged", self._on_activity_logged)
+            context.events.subscribe("task.completed", self._on_activity_logged)  # a project's task (adventures)
 
     def _on_activity_logged(self, **_kwargs) -> None:
-        """Something was logged: each mission counted from records that it finished is said ready to claim
-        (core/mission_trophies.ready_to_claim). Never raises into the logging."""
+        """Something was logged, or a task done: each mission counted from evidence that it finished is said ready to
+        claim (core/mission_trophies.ready_to_claim). Never raises into the logging."""
         from core.mission_trophies import ready_to_claim
 
         try:
@@ -867,7 +870,7 @@ class MissionManager:
         """Adds an objective to a mission (ValueError for an unknown mission or metric type). A "records" objective
         names its lifetime stat (core/mission_trophies.STATS) and starts from that stat's value now, so only what's
         logged after counts; a "course_check" names its course and check ("path_id:check_id"), a "structure_built"
-        its structure's reward id (ValueError for either malformed)."""
+        its structure's reward id, a "project_task" a task that's on the tasks list (ValueError for any malformed)."""
         from core.mission_trophies import STATS, stat_now
 
         mission = self.get_mission(mission_id)
@@ -887,6 +890,10 @@ class MissionManager:
 
             if stat_id not in {s.reward_id for s in STRUCTURES}:
                 raise ValueError("A structure_built objective names a structure (core/life_milestones.STRUCTURES).")
+        elif metric_type == "project_task":
+            tasks = getattr(self.context, "tasks", None)
+            if tasks is None or tasks.get_task(stat_id) is None:
+                raise ValueError("A project_task objective names a task on the tasks list.")
         mission.objectives.append(Objective(
             description=description, metric_type=metric_type, target=target,
             assigned_profile_id=assigned_profile_id, stat_id=stat_id if metric_type in LINKED_METRICS else "",
@@ -999,7 +1006,10 @@ class MissionManager:
     def objective_progress(self, mission_id: str, index: int) -> Optional[float]:
         """An objective's progress now: trip hours worked out live from the trip, 1 or 0 for a linked task done, what's
         been logged since it was set for one counted from records, 1 or 0 for a course's check passed (course_check)
-        or a structure built (structure_built), else the tally. None when the mission or objective isn't there.
+        or a structure built (structure_built), 1 or 0 for a project's task done (project_task: a task taken off the
+        list counts as done once another of the mission's tasks really is, so deleting them all never earns it), else
+        the tally. None when the mission or objective isn't
+        there.
         """
         mission = self.get_mission(mission_id)
         if mission is None or not (0 <= index < len(mission.objectives)):
@@ -1027,6 +1037,16 @@ class MissionManager:
             from core.life_milestones import built
 
             return 1.0 if built(self.context, objective.stat_id) else 0.0
+        if objective.metric_type == "project_task":  # its task ticked on the project (core/adventures.py)
+            tasks = getattr(self.context, "tasks", None)
+            if tasks is None:
+                return 0.0
+            task = tasks.get_task(objective.stat_id)
+            if task is not None:
+                return 1.0 if task.done else 0.0
+            ticked = any(o.metric_type == "project_task" and (t := tasks.get_task(o.stat_id)) is not None and t.done
+                         for o in mission.objectives)
+            return 1.0 if ticked else 0.0  # taken off the project counts only beside one really done
         return objective.progress
 
     def is_objective_complete(self, mission_id: str, index: int) -> bool:

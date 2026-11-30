@@ -44,6 +44,7 @@ change the code, then regenerate. `tests/test_event_catalog.py` fails when it's 
 | `profile.switched` | `core/profile_manager.py` | `core/activity_log_manager.py`, `core/personal_data.py`, `gui/ambient_screens.py`, `modules/web_home/module.py` |
 | `profile.xp_changed` | `core/profile_manager.py` | `gui/main_window.py`, `modules/skills/module.py` |
 | `records.changed` | `core/actions.py`, `core/child_accounts.py`, `core/imports.py`, `core/main_thread.py`, `core/starter_templates.py`, `core/undo_log.py` | `gui/main_window.py` |
+| `task.completed` | `core/task_manager.py` | `core/mission_manager.py` |
 | `textbooks.updated` | `core/background_jobs.py` | — |
 | `theme.changed` | `core/assistant_tools.py`, `modules/settings/module.py` | `core/application.py` |
 | `user.setup_complete` | `core/event_bus.py`, `gui/setup_wizard.py` | `core/event_bus.py` |

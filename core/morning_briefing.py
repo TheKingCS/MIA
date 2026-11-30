@@ -151,7 +151,8 @@ def quest_line(context) -> str:
 
 def briefing(context, now: datetime) -> str:
     """The briefing's words; "" when there's no weather, nothing on the list, no mission on the go and nothing of the
-    business. The day is followed by the quest log (`quest_line`: the missions closest to done, each one's next step),
+    business. The day is followed by the quest log (`quest_line`: the missions closest to done, each one's next step,
+    and an adventure in view offered: core/adventures.morning_line),
     then the business (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
     something joined it, so it isn't said every morning); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
@@ -176,8 +177,13 @@ def briefing(context, now: datetime) -> str:
     except Exception:  # noqa: BLE001 - never stops the briefing
         log.exception("Morning briefing: the missions couldn't be read")
         quests = ""
+    from core.adventures import morning_line
+
     if not (sky or day or business or quests):
-        return ""
+        return ""  # an adventure on offer alone never makes a silent morning speak
+    adventure = morning_line(context, now.date())  # an adventure in view, offered (it never fails the briefing)
+    if adventure:
+        quests = f"{quests} {adventure}".strip()
     said = "Good morning."
     if sky:
         said += f" Today: {sky}."

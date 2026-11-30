@@ -144,6 +144,8 @@
         ...workspace(p),
         el("div", { class: "row-buttons" },
           btn("Add A Task", "btn-amber", () => addTask(p)),
+          // An adventure (docs/MISSION_SYSTEM.md 1): its open tasks as a guild quest's objectives, each ticking itself.
+          p.adventure && p.adventure.can ? btn("Make It An Adventure", "btn-ghost", () => act({ kind: "mission.adventure", params: { project_id: p.id } })) : null,
           btn(p.budget ? "Budget" : "Set A Budget", "btn-ghost", () => setBudget(p)),
           p.status !== "Complete" ? btn("Finished", "btn-green", () => act({ kind: "project.edit", params: Object.assign({ project_id: p.id }, p.values, { status: "Complete" }) })) : null,
           btn("Edit", "btn-ghost", () => editProject(p)),

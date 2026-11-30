@@ -49,7 +49,8 @@
       "start_questline",
       "suggest_mission",
       "add_mission_reward",
-      "count_toward_mission"
+      "count_toward_mission",
+      "make_adventure"
     ],
     "actions": [
       "mission.abandon",
@@ -67,7 +68,8 @@
       "objective.tick",
       "pathway.start",
       "mission.trophy",
-      "objective.count"
+      "objective.count",
+      "mission.adventure"
     ],
     "tiers": {
       "add_mission": "act_within_grant",
@@ -102,7 +104,9 @@
       "add_mission_reward": "act_within_grant",
       "count_toward_mission": "act_within_grant",
       "mission.trophy": "act_within_grant",
-      "objective.count": "act_within_grant"
+      "objective.count": "act_within_grant",
+      "make_adventure": "act_within_grant",
+      "mission.adventure": "act_within_grant"
     },
     "outside": []
   },

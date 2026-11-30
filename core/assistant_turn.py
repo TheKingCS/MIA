@@ -32,6 +32,7 @@ from typing import Optional
 from core.app_context import AppContext
 from core.assistant_chat import build_chat_request, named_tool, split_safe_tool_calls
 from core.conversation_manager import Conversation, ConversationMessage
+from core import adventures as _adventures
 from core.logger import get_logger
 from core.talk_it_out import Followup, after_fixed_reply, apply_followup, plan_followup, pre_turn, with_offer
 
@@ -1404,6 +1405,11 @@ _OWN_TOOLS = (
     ("homestead_mission", re.compile(r"^\s*(?:hey mia,? )?(?:make (?:my |the )?(?:" + _AREA_WORDS + r") (?:area )?"
                                      r"(?:into )?a (?:homestead )?mission|(?:give|set) me a mission for (?:my |the )?(?:"
                                      + _AREA_WORDS + r"))\s*[?.!]*\s*$", re.I), True),
+    # an adventure (core/adventures.py): "today I'm building a bench" (said with today, never a passing "I'm
+    # building..."), "make the chicken coop an adventure", "any adventures today?"
+    ("make_adventure", re.compile(r"^\s*(?:hey mia,? )?(?:" + _adventures.ROUTE_DOING + r"|(?:make|turn) .+? "
+                                  r"(?:into )?an adventure|(?:any|what(?:'s| is| are)?(?: my| the)?) adventures?"
+                                  r"(?: in view)? (?:for )?today|give me an adventure)\s*[?.!]*\s*$", re.I), True),
     # "make this month a mission" (core/self_reliance.month); "what should I be doing this month?" stays homestead_year's
     ("homestead_month", re.compile(r"^\s*(?:hey mia,? )?(?:make|turn) this month(?:'s homestead work)? (?:into )?a "
                                    r"mission\s*[?.!]*\s*$", re.I), True),

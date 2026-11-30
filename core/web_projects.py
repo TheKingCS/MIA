@@ -27,14 +27,17 @@ takes each back:
 from __future__ import annotations
 
 from core.actions import ACTION_TYPES, ActionError, ActionType, _need
+from core.logger import get_logger
+
+log = get_logger(__name__)
 
 ORDER = {"Active": 0, "Planning": 1, "On Hold": 2, "Complete": 3}
 
 
 def _card(context, project, tasks_store, names: dict) -> dict:
     """One project for the page: status, due, description, money (budget, spent, left, percent, the biggest kinds of
-    spending), tools bought, the reason it serves, its tasks (open first), its missions, its progress from both, its
-    workspace and teams (T2), and its form values."""
+    spending), tools bought, the reason it serves, its tasks (open first), its missions, whether it can be made an
+    adventure (`_adventure`), its progress from both, its workspace and teams (T2), and its form values."""
     from core.mission_projects import mission_card, missions_for, progress
     from core.homestead_costs import build_cost
     from core.region import money
@@ -58,10 +61,29 @@ def _card(context, project, tasks_store, names: dict) -> dict:
                       for t in tasks],
             "tasks_done": sum(1 for t in tasks if t.done), "tasks_total": len(tasks),
             "missions": [mission_card(context, m) for m in missions_for(context, project.project_id)],
+            "adventure": _adventure(context, project),
             "progress": progress(context, project),
             "workspace": _workspace(context, project.project_id),
             "values": {"name": project.name, "status": project.status, "due_date": project.due_date,
                        "description": project.description}}
+
+
+def _adventure(context, project) -> dict:
+    """Whether the project can be made an adventure (core/adventures.py): {"can": bool, "open": its open adventure's
+    name or ""}; a Complete project, or one with no steps to give, can't."""
+    from core import adventures
+
+    if project.status == "Complete" or getattr(context, "missions", None) is None:
+        return {"can": False, "open": ""}
+    try:
+        got = adventures.plan(context, project_id=project.project_id)
+    except ValueError:
+        return {"can": False, "open": ""}
+    except Exception:  # noqa: BLE001 - a project page never fails for its adventure
+        log.exception("Couldn't work out %s's adventure", project.name)
+        return {"can": False, "open": ""}
+    already = adventures.open_adventure(context, got["key"]) or ""
+    return {"can": not already, "open": already}
 
 
 def _workspace(context, project_id: str) -> dict:

@@ -114,14 +114,14 @@ sound, the glasses, the communication gate.
 |---|---|
 | Layers: questlines, bosses, side quests | ✅ built |
 | The Loop, auto-generated from what recurs | ✅ built 2026-10-27 (`core/the_loop.py`, The Dungeon → Loop): work and chores get a rhythm by themselves, days and times learned (yours win), the week's runs planned, reminders at the time, night shifts counted for the night they started |
-| Adventures from the day's project, guild quests | to build |
+| Adventures from the day's project, guild quests | ✅ built 2026-11-30 (`core/adventures.py`): a project just started, a one-off event today or "today I'm building a bench" becomes "<Guild>, <Rank> Quest: ...", its objectives the project's open tasks (each ticking itself, `project_task`), a furniture plan's steps or a trade job's (every step for an Apprentice, a phase each for a Journeyman or Master); offered in the morning quest log, made on his press (Projects: Make It An Adventure) or by voice |
 | Real-gain rewards (the craft, recipe unlocks) | to build |
-| Completion by evidence, tap or telling her | partly (tap, telling her) |
+| Completion by evidence, tap or telling her | ✅ tap, telling her, and evidence: records, a course's check, a structure built (2026-11-29), a project's task done (2026-11-30) |
 | Sunday morning check-in | ✅ built 2026-10-27 (`core/weekly_checkin.py`, `web/checkin.html`): last week's story, the loop's score, loot, what MIA noticed; this week day by day; a rhythm of its own (Sundays 9:00, movable); Debrief Done +15 XP |
 | Missed loop days shown as the share cleared | ✅ built (the week grid: cleared ✓, missed ✗ earning nothing, "3 of 4 cleared so far") |
-| Guilds, ranks, rank-up trials, unlocks | to build |
-| Morning quest log, evening debrief | to build |
+| Guilds, ranks, rank-up trials, unlocks | ✅ guilds, ranks and trials on My Homestead's nine areas (2026-11-29, `core/self_reliance.py`); unlocks to build |
+| Morning quest log, evening debrief | ✅ the morning quest log (2026-11-29, `core/morning_briefing.quest_line`, with an adventure in view since 2026-11-30); the evening wrap (`core/evening_wrap.py`) |
 | Pattern noticing (beyond abandonment) | to build |
-| Titles, emergent class, New Game+ | to build |
+| Titles, emergent class, New Game+ | ✅ titles and the class from real feats (2026-11-29, `core/self_reliance.py`); New Game+ to build |
 | Codex, rest as camp, party quests, seasons as quarters | to build (seasonal questlines exist) |
 | Cutscenes, rare finds | to build (sound exists) |

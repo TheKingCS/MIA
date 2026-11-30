@@ -2,8 +2,20 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-11-29 (Opus at the PC: construction order, prices, furniture plans, the business
-morning), by claude.*
+session. Last updated: 2026-11-30 (Opus at the PC: adventures), by claude.*
+
+**2026-11-30: adventures** (docs/MISSION_SYSTEM.md section 1; core/adventures.py). A project he started, a one-off
+event today that names something to build, or his words ("today I'm building a bench") become a mission named for its
+guild and his rank, its objectives the real steps:
+- a project's open tasks, ticking themselves (a new linked measure, `project_task`; finishing the last one says the
+  mission ready to claim);
+- else a furniture plan's steps (core/wood_plans) or a trade job's (core/trades), sized by his rank: every step for an
+  Apprentice, one per phase for a Journeyman or Master.
+It's offered in the morning quest log, made on his press (Projects: Make It An Adventure) or by voice
+(make_adventure), one open per thing. Said in passing, it's strict, so ordinary sentences are answered as usual
+(Fable-reviewed; 14 findings fixed). MISSION_SYSTEM.md's status table is brought up to date: guilds, titles and the
+morning quest log were built 2026-11-29. Next on that row: real-gain rewards (the piece into his things, a recipe
+unlocked).
 
 **2026-11-29, later: the self-reliance layer** (Zac's goal: organize woodworking, crafting, building, homesteading,
 gardening and greenhouse skills as missions, orient him on how to progress, and show his progress in ways that read

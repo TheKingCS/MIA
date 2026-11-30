@@ -16,6 +16,9 @@ this season); until now none of it could be asked about. Four tools, each from t
 - set_mission_project / get_project_missions (DEC-0152): "make the coop mission part of the homestead project"
   through `mission.project` ("on its own" takes it out), and a project's missions with its progress, from
   core/mission_projects.py, the same records the Projects and Missions pages show.
+- make_adventure (docs/MISSION_SYSTEM.md section 1): "today I'm building a bench", "make the chicken coop an adventure"
+  as an adventure through `mission.adventure` (core/adventures.py works out its guild, rank and steps); asked with
+  nothing named ("any adventures today?"), what's in view today.
 
 Changes run through the action kinds (checked, then run, as the screens do), so "undo that" takes them back. Money is
 never said to a child: bosses() already leaves debts out for one.
@@ -174,9 +177,37 @@ def _get_project_missions(context, arguments: dict) -> str:
     return f"{head}, {p['missions_done']} of {p['missions_total']} missions done. " + "; ".join(lines) + "."
 
 
+def _make_adventure(context, arguments: dict) -> str:
+    """Tool make_adventure: what he's doing today, or a project or today's event he names, made an adventure
+    (`mission.adventure`, so "undo that" takes it back); with nothing named, today's adventure in view and how to
+    make it, or that there's none. His own "I'm <doing> X today" naming nothing to make is None, so the turn answers
+    it."""
+    from core import adventures
+
+    arguments = arguments or {}
+    words = str(arguments.get("what") or "").strip()
+    question = str(arguments.get("question") or "").strip()
+    if not words and question and (adventures.doing(question) or adventures.ASK_MAKE.search(question)):
+        words = question
+    if words:
+        if adventures.doing(words) and not arguments.get("what"):  # said in passing: only when it names something
+            try:
+                adventures.plan(context, words=words)
+            except adventures.Unnamed:
+                return None  # "I'm making dinner today": the turn answers it, never "I don't have the steps"
+            except ValueError:
+                pass  # said by the action in its own words
+        return _run(context, "mission.adventure", {"words": words})
+    got = adventures.in_view(context)
+    if not got:
+        return ("No adventure in view today: nothing just started, nothing one-off on your calendar. Say what you're "
+                "doing (\"today I'm building a bench\") and I'll make it one.")
+    return f"An adventure in view: {got['what']} ({got['why']}). Say \"make {got['what']} an adventure\"."
+
+
 def register_game_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the boss, questline and place tools, and a mission's project (DEC-0152); a project's progress is
-    also asked "how's the shed build coming along?" (tests/test_everyday_phrasing_routing.py)."""
+    """Registers the boss, questline and place tools, a mission's project (DEC-0152) and make_adventure; a project's
+    progress is also asked "how's the shed build coming along?" (tests/test_everyday_phrasing_routing.py)."""
     registry.register(AssistantAction(
         name="set_mission_project", domain="missions",
         description="Make one of the person's missions part of a project (or 'none' to stand it on its own).",
@@ -187,6 +218,19 @@ def register_game_actions(registry: AssistantActionRegistry) -> None:
         handler=_set_mission_project,
         trigger_phrases=("part of the", "part of my", "put the mission", "mission part of", "mission to the project",
                          "out of the project"),
+    ))
+    registry.register(AssistantAction(
+        name="make_adventure", domain="missions",
+        description="Make what the person is doing today, or a project or today's calendar event they name, an "
+                    "adventure: a mission named for its guild and their rank, its steps the project's tasks or the "
+                    "plan's steps. With nothing named, says today's adventure in view.",
+        parameters={"type": "object", "properties": {
+            "what": {"type": "string", "description": "What they're doing or the project or event, as they said it "
+                                                      "(\"building a bench\", \"the chicken coop\"); empty to ask "
+                                                      "what's in view."}}},
+        handler=_make_adventure,
+        trigger_phrases=("an adventure", "adventure today", "adventures today", "today i'm building",
+                         "today i'm making"),
     ))
     registry.register(AssistantAction(
         name="get_project_missions", domain="missions",

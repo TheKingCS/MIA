@@ -137,7 +137,7 @@ class TaskManager:
 
     def update_task(self, task_id: str, **fields) -> Task:
         """Changes a task's fields and stamps updated_at (ValueError for an unknown task or field, or created_at); a task
-        newly done is recorded in the history.
+        newly done is recorded in the history and published (task.completed).
         """
         task = self.get_task(task_id)
         if task is None:
@@ -154,6 +154,9 @@ class TaskManager:
         if task.done and not was_done:
             life_events.record(self, "task_done", f"Done: {task.title}",
                                [f"task:{task.task_id}"] + ([f"project:{task.project_id}"] if task.project_id else []))
+            events = getattr(self.context, "events", None)
+            if events is not None:  # a mission whose last step this was is said ready (core/adventures.py)
+                events.publish("task.completed", task_id=task.task_id)
         return task
 
     def toggle_done(self, task_id: str) -> Task:
