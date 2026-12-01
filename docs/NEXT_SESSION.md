@@ -68,9 +68,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   notices; his missions are intact). conftest now redirects both (K-0511). A twenty-first: "I want to build a 10 by 12
   shed" its cost and next steps (assistant_plan_actions.build_wanted_reply; "make it a project" and "what will it
   cost?" after it), solar for the loads he names (a chest freezer alone, "and a well pump?" both, "not counting the
-  freezer", "all my essentials"). Open: "I only have 10 hours free" after "plan my week" (fitting the week's steps
-  into his hours would be a new planner; the model had looked for a recipe), and the model's slow empty answers
-  (62-129 s, "model, no answer": the server says it's unavailable). Next: more multi-turn sweeps.
+  freezer", "all my essentials"). Then "I only have 10 hours free this week" (core/week_fit.py: the week's list and
+  his missions fitted to his hours at typical times, overdue first, the rest left for later). Open: the model's slow
+  empty answers (62-129 s, "model, no answer": the server says it's unavailable). Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
