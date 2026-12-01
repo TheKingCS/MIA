@@ -44,7 +44,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   task she named. Then (the nineteenth) a calendar move never changes a different event than the one named; seed
   starting from his frost, raising pigs, maple syrup and the garden plan in code. Then (the twentieth) savings goals
   said with a date and their week, a failing freezer's first steps, winter eggs, the week's off-grid step, and a side
-  business with his budget from what he already has.
+  business with his budget from what he already has. Then (the twenty-first) a build he plans priced at his size,
+  and solar for the loads he names.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
