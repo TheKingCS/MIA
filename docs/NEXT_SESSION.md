@@ -20,8 +20,7 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - Every answer sheet's "also touches" (core/also_touches.py), the character sheet's guilds and titles, measured
   carpentry checks, gardening checks from his records, the greenhouse's schedule and modes in simulation.
 - Talking it through: two live sweeps of his kind of questions, each miss answered in code, and "why?" after one of
-  them. Next: "how long will my batteries last?" during an outage still gets the outage answer, not the battery's
-  hours. Run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
+  them; his battery's hours, size and charge too (e3567f72). Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
