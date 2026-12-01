@@ -96,6 +96,7 @@
         btn("Edit", "btn-ghost btn-small", () => edit("order", o, o.title)),
         btn("Cancel Order", "btn-ghost btn-small", () => status(o, "Cancelled"))) :
         o.status === "Delivered" ? el("div", { class: "row-buttons ord-more" },
+          btn("Ask For A Review", "btn-ghost btn-small", () => act({ kind: "order.review_request", params: { order_id: o.id } })),
           btn("Email Invoice", "btn-ghost btn-small", () => emailInvoice(o))) : null);
   }
 
@@ -151,8 +152,9 @@
       page.customers.length ? el("div", { class: "rows" }, page.customers.map((c) => el("div", { class: "row money-row" },
         el("div", {}, el("div", { class: "row-title" }, c.name),
           el("div", { class: "row-sub" }, [c.phone, c.email, c.orders ? c.orders + (c.orders === 1 ? " order" : " orders") : null,
-            c.spent ? "paid " + c.spent : null].filter(Boolean).join(" · "))),
-        buttons(btn("Edit", "btn-ghost btn-small", () => edit("customer", c, c.name)), btn("Delete", "btn-ghost btn-small", () => del("customer", c))))))
+            c.spent ? "paid " + c.spent : null, c.quiet ? "gone quiet" : null].filter(Boolean).join(" · "))),
+        buttons(c.quiet ? btn("Write A Note", "btn-ghost btn-small", () => act({ kind: "customer.winback", params: { customer_id: c.id } })) : null,
+          btn("Edit", "btn-ghost btn-small", () => edit("customer", c, c.name)), btn("Delete", "btn-ghost btn-small", () => del("customer", c))))))
         : el("p", { class: "empty" }, "No customers yet.")),
     portfolio: () => section("Portfolio", null,
       page.portfolio.length ? el("div", { class: "craft-grid" }, page.portfolio.map(portfolioCard))

@@ -84,6 +84,8 @@ REASONS: dict[str, tuple[str, str]] = {
                          "at your pace: said once a week with what to buy; you order it"),
     "quote_followups": ("quotes waiting on an answer", "a quote you sent has had no answer for a week or two: a "
                         "follow-up is ready for your yes, and after three weeks I say I'm letting it go"),
+    "customer_care": ("customers to write to", "an order you delivered a few days ago, or a regular who hasn't "
+                      "ordered in half a year: a short email is ready for your yes, and you send it"),
     "habit_offer": ("a routine from a habit of yours", "you chose (DEC-0294) that when I see the same thing on the "
                     "same weekday three weeks running, I offer one weekly reminder for it, once"),
     "greenhouse": ("the greenhouse", "you handed me the greenhouse node to watch (DEC-0150): its critical alerts "

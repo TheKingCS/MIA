@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1985 files, 421,087 lines; 1985 files describe themselves; 22,737 of 22,883 classes and functions are documented.
+1987 files, 421,529 lines; 1987 files describe themselves; 22,764 of 22,910 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-770 files, 224,891 lines; 11,065 of 11,143 classes and functions documented
+771 files, 225,225 lines; 11,085 of 11,163 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -203,6 +203,7 @@
 - `core/creation_spec.py`: What a screen MIA makes may say, and what it shows (DEC-0088/0091; ACAF, `docs/ACAF_REVIEW.md` sections 3.2 to 4). A screen is a specification: a title, the record set it shows (core/record_sets.py) and a list of blocks** from a fixed catalogue. It holds no HTML, script or free formula: values are a
 - `core/creations.py`: What MIA has made for a person, and every version of it (DEC-0091; ACAF, `docs/ACAF_REVIEW.md` section 5). A personal store (PERSONAL_STORES): a person's creations are theirs, even when the records they show are the household's.
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
+- `core/customer_care.py`: Reviews and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 4): an order he delivered gets a review request drafted, and a regular who's gone quiet a short note, each a draft he sends (core/email_drafts.py); nothing is sent by MIA.
 - `core/daily_occasions.py`: Pure decision logic for `core/background_jobs.py`'s daily-occasion-check timer — 2026-07-14 aesthetic pass part 5, at the user's explicit request: "know and celebrate the user's birthday, remind them of anniversaries, check in with them and see how they are doing." Split out as pure functions (no Qt
 - `core/dashboard_telemetry.py`: Pure telemetry math for the redesigned Home dashboard's gauges (2026-07-18 design handoff, CCH.zip's Dashboard console) — no Qt, no psutil calls of its own, testable in isolation (see tests/test_dashboard_telemetry.py). `gui/home_dashboard.py` owns the actual `core.system_health.read_system_health()
 - `core/dashboard_widgets.py`: The Home dashboard's widget registry — 2026-07-15, "framework first" per the widget/dashboard-customization conversation (`docs/VISION.md`'s companion-philosophy update names weather/trading-bot/music/current project widgets; this is the generic mechanism underneath all of them, built before any spe
@@ -1069,7 +1070,7 @@
 
 ## tests/: the test suite: what each part must do
 
-802 files, 113,074 lines; 9,295 of 9,363 classes and functions documented
+803 files, 113,180 lines; 9,302 of 9,370 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1206,6 +1207,7 @@
 - `tests/test_cross_routes.py`: The cross-route review of 2026-11-26: sentences two routes reached for, sent where they belong. A reminder's task never ends on a dangling word, a store's sale or the truck's gas is never a homestead watch, a bill paid is never a stray expense, a dozen cutting boards is never the eggs' price, a comm
 - `tests/test_cross_routes2.py`: The cross-route review's "falls to the model" sentences, answered in code: spending on a thing in any period, when he last paid rent or the truck, reports asked indirectly, and "remind me every month to ...".
 - `tests/test_curriculum.py`: MIA's curriculum (core/curriculum.py, DEC-0107): the tracks are whole and point at real files, mastery is counted from the nights' lessons, the next objective takes the tracks in turn, security lessons carry their rules, a night of school sets one lesson for it, and it all runs on the same learning-
+- `tests/test_customer_care.py`: Reviews and win-backs (core/customer_care.py; BUSINESS_DESK plan step 4): a delivered order gets a review request drafted three days after its delivery was noticed, once, never for Etsy's own orders; a regular gone quiet gets a short note, once in half a year; the daily check proposes each as MIA's 
 - `tests/test_cut_back.py`: "Where can I cut back?" from his own records (core/money_periods.cut_back, the money-stress conversation check 2026-11-26): what he chooses this month against his usual, then his recurring bills, never a fixed cost.
 - `tests/test_daily_occasions.py`: Unit tests for core.daily_occasions' pure decision logic — no Qt, no real clock, no manager instances needed.
 - `tests/test_daily_reminder.py`: A reminder every day goes on the calendar (core/assistant_turn._daily_reminder_reply; the eleventh review: "remind me every morning to give the dog his meds" had nowhere to go): a daily event from today, at the time said ("every night at 9" is 21:00), undoable through add_calendar_event; the calenda
@@ -1876,7 +1878,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,027 lines
+126 files, 24,029 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

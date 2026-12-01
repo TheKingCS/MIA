@@ -69,7 +69,8 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
     the craft section (builds and recipes). `business`: only that business's orders and quotes ("none": the ones with no
     business yet); the customers stay everyone's. What's paid on an order is `business_actions._paid` (its payments
     and a sale on its build), and "owed" counts every order not cancelled, delivered ones too, as "who owes me"
-    does. Not available without a business book."""
+    does. A customer's `quiet` says they're a regular gone quiet with no note yet (core/customer_care.quiet), for the
+    page's Write A Note. Not available without a business book."""
     from core.business_actions import CUSTOMER, ORDER, QUOTE, quote_figures
     from core.record_actions import record_form
     from core.web_craft import craft_section
@@ -127,13 +128,18 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
             "values": {fld.name: getattr(q, fld.name) for fld in QUOTE.fields}})
 
     customers = []
+    try:
+        from core import customer_care
+        quiet_ids = {c.customer_id for c in customer_care.quiet(context, today or date.today())}
+    except Exception:  # noqa: BLE001 - the page shows without the quiet flags
+        quiet_ids = set()
     for c in sorted(book.customers, key=lambda c: c.name.lower()):
         theirs = [o for o in orders if o["values"]["customer_id"] == c.customer_id]
         spent = sum(revenue[i].amount for o in book.orders if o.customer_id == c.customer_id
                     for i in o.payment_ids if i in revenue)
         customers.append({"id": c.customer_id, "name": c.name, "phone": c.phone, "email": c.email, "notes": c.notes,
                           "orders": len(theirs), "open_orders": sum(1 for o in theirs if o["open"]),
-                          "spent": _money(spent) if spent else "",
+                          "spent": _money(spent) if spent else "", "quiet": c.customer_id in quiet_ids,
                           "values": {f.name: getattr(c, f.name) for f in CUSTOMER.fields}})
 
     portfolio = []

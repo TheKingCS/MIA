@@ -584,7 +584,8 @@ def _reminder_reply(context, prompt: str):
     day is the one after the task, never one inside it ("remind me to send the invoice by Friday on Monday": the
     Fable review). A task ending on "before", "by", "and" or "or" is a deadline, the model's ("order feed before
     Friday": the cross-route review, 2026-11-26). A part of the day with no hour ("Saturday morning", "tonight") is
-    that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time)."""
+    that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
+    A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday"."""
     first = _REMIND_FIRST.match(prompt.replace("’", "'"))
     day_words = None
     if first:
@@ -603,6 +604,11 @@ def _reminder_reply(context, prompt: str):
                         re.I)  # never "night crawlers" or "game night saturday" (the eighth review)
     if "date" not in args:
         return None
+    from datetime import date as _date, timedelta as _days
+
+    if (str(args["date"]) == _date.today().isoformat() and re.search(r"\b(?:" + "|".join(_WEEKDAYS) + r")\b", day_words, re.I)
+            and not re.search(r"\b(?:today|tonight|this)\b", day_words, re.I)):
+        args["date"] = (_date.today() + _days(days=7)).isoformat()  # "on Monday" said on a Monday: next Monday
     if found.group(3):
         hour, minute = int(found.group(3)), int(found.group(4) or 0)
         if evening and not found.group(5) and hour == 12:

@@ -28,8 +28,9 @@ missions, and the specialists (another session is building them).
 3. **Follow-up until they decide** (built 2026-11-30, core/quote_followups.py): a quote with no answer after a week
    gets a follow-up drafted, a last one at two weeks, then at three she lets it go and says so; MIA proposes each as
    a card for his yes, and he presses Send.
-4. **Reviews and win-backs**: an order delivered gets a review request drafted; a regular gone quiet (already found)
-   gets a note drafted.
+4. **Reviews and win-backs** (built 2026-11-30, core/customer_care.py): an order delivered gets a review request
+   drafted three days on (not Etsy's own orders: Etsy asks its buyers itself); a regular gone quiet (already found)
+   gets a note drafted, once in half a year; each a card for his yes, and he presses Send.
 5. **Business cash watched**: a charge out of the business's pattern, a payment late, a month heading short.
 6. **Ready to buy more**: a customer's repeat orders and how recent, said as a score with why, and the next offer.
 7. **Posts drafted** from his finished builds and products, kept in a queue for his yes.

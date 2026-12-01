@@ -223,6 +223,35 @@ def _action_follow_up_quote(context, arguments: dict) -> str:
     return _run(context, "quote.followup", {"quote_id": quote.quote_id})
 
 
+def _action_ask_for_review(context, arguments: dict) -> str:
+    """Tool ask_for_review: a review request drafted for a delivered order (order.review_request,
+    core/customer_care.py), by its title or its customer's name; he presses Send."""
+    book = _book(context)
+    if book is None:
+        return "There's no business book here."
+    said = str(arguments.get("order") or "").lower()
+    names = _names(book)
+    found = [o for o in book.orders if o.status == "Delivered" and said and (
+        said in o.title.lower() or said in names.get(o.customer_id, "").lower())]
+    if not found:
+        return f"I don't see a delivered order for {arguments.get('order') or 'that'}."
+    return _run(context, "order.review_request", {"order_id": sorted(found, key=lambda o: o.created_at or "")[-1]
+                                                  .order_id})
+
+
+def _action_write_to_quiet(context, arguments: dict) -> str:
+    """Tool write_to_quiet_customers: a note drafted to each regular gone quiet (customer.winback,
+    core/customer_care.quiet); he presses Send on each."""
+    from datetime import date
+
+    from core import customer_care
+
+    quiet = customer_care.quiet(context, date.today())
+    if not quiet:
+        return "No regular has gone quiet (two orders or more, none in half a year), or each was written to already."
+    return " ".join(_run(context, "customer.winback", {"customer_id": c.customer_id}) for c in quiet[:5])
+
+
 def _action_accept_quote(context, arguments: dict) -> str:
     """Tool accept_quote: a quote accepted (quote.accept): it becomes an order, due when he says (`due_day`: a
     weekday, "tomorrow", "December 5", "12/5"); a day it can't read is asked again."""
@@ -293,10 +322,26 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     core/business_morning.py), best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
-    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote, order_status
-    and follow_up_quote (core/quote_followups.py) (domain business; list_quotes also says which quotes are worth a
+    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote, order_status,
+    follow_up_quote (core/quote_followups.py), ask_for_review and write_to_quiet_customers (core/customer_care.py) (domain business; list_quotes also says which quotes are worth a
     follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
     titles (`_record_names`)."""
+    registry.register(AssistantAction(
+        name="ask_for_review", domain="business",
+        description="Draft a review request email for a delivered order, by its title or customer (he presses Send).",
+        parameters={"type": "object", "properties": {
+            "order": {"type": "string", "description": "The order's title or the customer's name, as he said it."}},
+            "required": ["order"]},
+        handler=_action_ask_for_review,
+        trigger_phrases=("ask for a review", "review request", "ask them for a review"),
+    ))
+    registry.register(AssistantAction(
+        name="write_to_quiet_customers", domain="business",
+        description="Draft a short note to each regular customer who's gone quiet (he presses Send on each).",
+        parameters={"type": "object", "properties": {}},
+        handler=_action_write_to_quiet,
+        trigger_phrases=("quiet customers", "customers who stopped", "win back", "haven't ordered"),
+    ))
     registry.register(AssistantAction(
         name="follow_up_quote", domain="business",
         description="Draft a follow-up email for a quote he sent that hasn't been answered (he presses Send).",

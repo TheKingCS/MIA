@@ -153,6 +153,7 @@ DAILY_CHECKS: tuple[tuple[str, str], ...] = (
     ("habit_offer", "_check_habit_offer"),
     ("filament_reorder", "_check_filament_reorder"),
     ("quote_followups", "_check_quote_followups"),
+    ("customer_care", "_check_customer_care"),
 )
 
 
@@ -487,6 +488,13 @@ class BackgroundJobs:
         from core import morning_briefing
 
         self._offers.extend(morning_briefing.offer(self.context, now))
+
+    def _check_customer_care(self, now: datetime, today_iso: str) -> None:
+        """Review requests for delivered orders and notes to regulars gone quiet (core/customer_care.offer): each
+        proposed as a card for his yes, through the gate."""
+        from core import customer_care
+
+        self._offers.extend(customer_care.offer(self.context, now))
 
     def _check_quote_followups(self, now: datetime, today_iso: str) -> None:
         """Quotes sent with no answer (core/quote_followups.offer): each follow-up due proposed as a card for his yes,
