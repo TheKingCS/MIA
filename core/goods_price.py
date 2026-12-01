@@ -119,7 +119,7 @@ def register_goods_price_actions(registry) -> None:
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
-        name="price_my_goods", domain="workshop",
+        name="price_my_goods", domain="business",
         description="How to price something he makes in batches (jam, soap, bread, candles) from his own Workshop "
                     "recipe: its cost a piece and the price that covers it in person and on Etsy.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
