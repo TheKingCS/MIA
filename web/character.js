@@ -87,6 +87,12 @@
           ...page.chronicle.story.map((line) => el("p", { class: "dim" }, line)))) : null,
       attrs ? el("details", { class: "glass money-section ch-more" }, el("summary", {}, el("h2", {}, "How your stats are made")),
         el("p", { class: "dim" }, "Blue is training (your skills), which never goes down. Green is what you've done in the last 30 days. Gold is a buff."), attrs) : null,
+      page.guilds && (page.guilds.class || page.guilds.titles.length || page.guilds.ranks.length) ? sectionWith("Guilds and titles",
+        el("a", { class: "btn btn-ghost", href: "growth.html" }, "My Homestead"),
+        page.guilds.class ? el("p", {}, "Class: " + page.guilds.class) : null,
+        page.guilds.titles.length ? el("div", { class: "chip-row" }, page.guilds.titles.map((t) => el("span", { class: "chip" }, t))) : null,
+        page.guilds.ranks.length ? el("div", { class: "rows" }, page.guilds.ranks.map((r) => el("div", { class: "row" },
+          el("div", { class: "row-title" }, r.guild), el("span", { class: "dim" }, r.rank)))) : null) : null,
       section("Lifetime stats", stats),
       sectionWith("Latest missions", el("a", { class: "btn btn-ghost", href: "missions.html" }, "Missions"), page.latest_missions && page.latest_missions.length
         ? el("div", { class: "rows" }, page.latest_missions.map((m) => el("div", { class: "row" }, el("div", { class: "row-title" }, m.icon + " " + m.name), el("span", { class: "dim" }, day(m.when)))))

@@ -33,6 +33,10 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    in as an order every 10 minutes. Both run as her own undoable changes, held by "stop everything". The Fable review
    asks whether you'd rather approve each one as a card instead. Recommended: keep it as it is, since each can be
    undone.
+0zz3. [ ] **Should a guild rank unlock bigger building plans?** The mission spec (MISSION_SYSTEM.md section 3) says
+   ranks unlock bigger blueprints, the way a game gates gear by level. In MIA that would hide real plans (a shed, a
+   hoop house) until your rank in that guild is high enough. Recommended: never hide a plan; instead mark each plan
+   with the rank it suits ("a Journeyman's build") and offer the ones at your rank first.
 0zx. [ ] **Your figures for prices.** Your printer's cost an hour (power and wear), packaging a piece, and your margin
    (30% until you say). Each spool's cost per gram, and its product page as its supplier so MIA can check its price.
 0zy. [ ] **Name what each sliced file makes.** On the Printer page, a file's Makes chooses its recipe (a Workshop

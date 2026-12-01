@@ -1129,9 +1129,12 @@ def _action_add_mission(context: AppContext, arguments: dict) -> str:
 
 
 def _action_list_missions(context: AppContext, arguments: dict) -> str:
-    """Core's voice tool `list_missions`: every mission with each objective's progress. The same behavior as core/application.py's handler, kept here so headless Core never
+    """Core's voice tool `list_missions`: every mission with each objective's progress, and for one counted from
+    records the achievement its chain leads to (core/mission_trophies.toward_words). The same behavior as core/application.py's handler, kept here so headless Core never
     imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
     """
+    from core.mission_trophies import toward_words
+
     missions = context.missions.all_missions()
     if not missions:
         return "You have no missions yet."
@@ -1141,7 +1144,9 @@ def _action_list_missions(context: AppContext, arguments: dict) -> str:
         for index, objective in enumerate(mission.objectives):
             progress = context.missions.objective_progress(mission.mission_id, index) or 0.0
             mark = "x" if context.missions.is_objective_complete(mission.mission_id, index) else " "
-            lines.append(f"    [{mark}] {objective.description}: {progress:g} of {objective.target:g}")
+            toward = toward_words(context, mission, objective)
+            lines.append(f"    [{mark}] {objective.description}: {progress:g} of {objective.target:g}"
+                         + (f", {toward}" if toward else ""))
     return "Your missions:\n" + "\n".join(lines)
 
 

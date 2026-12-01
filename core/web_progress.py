@@ -6,7 +6,8 @@ Missions, Skills and Character on the web (2026-10-06, DEC-0017/0018,
 answering H-0013): everything the PC app's screens show, assembled here
 so `web/` holds no logic. Served as `/api/missions`, `/api/skills` and
 `/api/character`; changes are the action kinds in core/mission_actions.py. The Character card's
-portrait is a crest MIA paints from the two strongest attributes (`crest_words`, 2026-11-09).
+portrait is a crest MIA paints from the two strongest attributes (`crest_words`, 2026-11-09), and the sheet carries
+his class, earned titles and guild ranks (`guilds_block`, core/self_reliance.py, 2026-11-30).
 
 Every number is the stores' own: levels from core.leveling and
 core.skill_leveling (derived from total XP, never stored), objective
@@ -379,7 +380,7 @@ def character_page(context, today: Optional[date] = None) -> dict:
     """The data the Character screen shows, assembled here (the web only draws it): the person's level, their
     lifetime stats, the collection of rewards by rarity, emblems, buffs, this week's Chronicle, the six attributes
     (a part that fails is logged and left empty), their top five skills, missions completed and the latest, and
-    when they joined; and the crest on the portrait card (`crest`: the picture's address when MIA painted one, and
+    when they joined; their class, earned titles and guild ranks (`guilds_block`); and the crest on the portrait card (`crest`: the picture's address when MIA painted one, and
     the words she'd paint a new one from, `crest_words`).
     """
     from core.rarity import RARITY_NAMES
@@ -437,8 +438,27 @@ def character_page(context, today: Optional[date] = None) -> dict:
         page["latest_missions"] = [{"name": m.name, "icon": m.icon, "when": (m.updated_at or "")[:10]}
                                    for m in sorted(done, key=lambda m: m.updated_at or "", reverse=True)[:5]]
     page["member_since"] = (profile.created_at or "")[:10]
+    page["guilds"] = guilds_block(context)
     page["crest"] = _crest(context, page)
     return page
+
+
+def guilds_block(context) -> dict:
+    """The character sheet's guilds (docs/MISSION_SYSTEM.md sections 3 and 5, core/self_reliance.py): {class, titles
+    (earned, by name), ranks [{guild, rank}] for each area started, highest first}; empty when the homestead's areas
+    can't be read."""
+    try:
+        from core import self_reliance
+
+        states = self_reliance.areas(context)
+        ranks = [{"guild": s["guild"], "rank": s["rank"], "tier": s["tier"]} for s in states
+                 if s.get("tier") and s.get("guild") and s.get("rank")]
+        return {"class": self_reliance.life_class(states),
+                "titles": [t["name"] for t in self_reliance.titles(states) if t["earned"]],
+                "ranks": sorted(ranks, key=lambda r: (-r["tier"], r["guild"]))}
+    except Exception:  # noqa: BLE001 - the sheet shows without its guilds
+        log.exception("Character: the guilds couldn't be read")
+        return {"class": "", "titles": [], "ranks": []}
 
 
 def _crest(context, page: dict) -> dict:

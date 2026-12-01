@@ -23,7 +23,7 @@ counts what's been added since the objective was set (its `baseline`), so "put u
 the jars he logs, never from a tap. When every objective of such a mission is met, he's told it's ready to claim
 (`ready_to_claim`); claiming it stays his press, as every mission's completion is. Such an objective names the
 achievement its chain leads to (`chain_toward`: "toward Rule the Roost, 1 of 5 earned"), so a mission shows what it
-builds to.
+builds to: on the Missions page and when he asks for his missions by voice (`toward_words`).
 """
 
 from __future__ import annotations
@@ -152,6 +152,23 @@ def chain_toward(context, stat_id: str, profile_id: Optional[str]) -> Optional[d
         return None
     return {"name": tier.name, "icon": tier.icon, "threshold": tier.threshold, "value": round(value, 1),
             "earned": earned, "of": len(chain.tiers)}
+
+
+def toward_words(context, mission, objective) -> str:
+    """Pure wording over `chain_toward`: an active mission's records objective as the achievement it builds to,
+    "toward Rule the Roost (150 of 600; 1 of 5 in the chain earned)", the way the Missions page says it; "" for any
+    other objective or a chain all earned."""
+    if getattr(mission, "status", "") != "active" or objective.metric_type != "records" or not objective.stat_id:
+        return ""
+    try:
+        got = chain_toward(context, objective.stat_id, objective.assigned_profile_id or mission.profile_id or None)
+    except Exception:  # noqa: BLE001 - the list is said without it
+        log.exception("Couldn't work out the chain for %s", objective.description)
+        return ""
+    if not got:
+        return ""
+    return (f"toward {got['name']} ({got['value']:g} of {got['threshold']:g}; {got['earned']} of {got['of']} in the "
+            "chain earned)")
 
 
 def ready_to_claim(context) -> list:
