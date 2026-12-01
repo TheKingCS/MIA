@@ -17,7 +17,8 @@ where a family grows year after year; that's what rotating breaks.
 A bed's family is the one with the most room in it. `rotation(context)` is the plan (each bed: had, family, next);
 `repeats(context)` the beds whose newest plan repeats the family they had in the plan before; `say` answers "how
 should I rotate my beds next year?" (beds going the same way said together, `_beds_said`), and for a crop he names,
-its family's rule first (`crop_rule`: "can I plant tomatoes where they were last year?").
+its family's rule first (`crop_rule`: "can I plant tomatoes where they were last year?"); `why` gives the rule
+behind it when he asks "why?".
 """
 
 from __future__ import annotations
@@ -168,3 +169,15 @@ def say(context, question: str = "") -> str:
         said += " Already repeating: " + ", ".join(f"{r['bed']} grows {r['family']} two years running" for r in again) \
             + "; swap it with a bed of another family, or blight and clubroot build up there."
     return said
+
+
+def why(context, question: str = "") -> str:
+    """For "why?" after the rotation: the rule behind it (families, their order, what each leaves and wants, how a
+    bed's family is read), never a new claim."""
+    return ("Crops in the same family share the same soil-borne pests and diseases, and they build up where the "
+            "family grows year after year; moving each family on breaks that. The order is the usual four-step "
+            "rotation of extension gardening guides: legumes (beans, peas) leave nitrogen behind, so brassicas "
+            "(cabbage, kale, broccoli), which want it, follow them; then roots and onions, which prefer looser, less "
+            "rich soil; then the fruiting crops (tomatoes, peppers, potatoes, squash, corn), the heaviest feeders, "
+            "after the rest; then legumes again. A bed's family is the one with the most room in it in your newest "
+            "garden plan; greens and herbs fit anywhere and don't count.")

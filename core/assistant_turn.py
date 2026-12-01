@@ -2556,6 +2556,43 @@ _WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|o
                        re.I)
 
 
+_WHY = re.compile(r"^\s*(?:why|why\s+(?:is\s+that|that|so|those)|how did you (?:work|figure) (?:that|it|those) out|how "
+                  r"do you know(?: that)?|where (?:did|do) (?:that|those|these|the) (?:numbers?|figures?)? ?come from|"
+                  r"show (?:me )?your work|what'?s that based on|what is that based on)\s*[?.!]*\s*$", re.I)
+
+
+def _why_tools() -> dict:
+    """Each code answer that can say why: its own-tool name -> why(context, question)."""
+    from core import crop_rotation, food_plan, inventions, production
+
+    return {"food_plan": food_plan.why, "crop_rotation": crop_rotation.why, "homestead_production": production.why,
+            "invention_ideas": lambda context, question: inventions.why_ideas(question)}
+
+
+def _why_reply(context, conversation, prompt: str):
+    """"Why?" (or "how did you work that out?") right after one of her code answers: that answer's own reasons, from
+    its module (`_why_tools`: the figures, the rule, the records it read), never a justification the model makes
+    up. None when the last question wasn't one of those (the model has it)."""
+    if conversation is None or not _WHY.match(prompt or ""):
+        return None
+    asked = [str(getattr(m, "content", "") or "") for m in getattr(conversation, "messages", []) or []
+             if getattr(m, "role", "") == "user"]
+    if asked and asked[-1].strip() == prompt.strip():
+        asked = asked[:-1]  # this "why?", already stored
+    if not asked:
+        return None
+    last = asked[-1]
+    whys = _why_tools()
+    for name, pattern, _words in _OWN_TOOLS:
+        if name in whys and pattern.search(last):
+            try:
+                return whys[name](context, last)
+            except Exception:
+                log.exception("Couldn't say why for %s", name)
+                return None
+    return None
+
+
 def _follow_through_reply(context, conversation, prompt: str):
     """A short follow-up to one of her code answers, made whole (core/follow_through, the live sweep 2026-11-26:
     "what about this month?" after last month's spending, "and the card?" after the truck loan): his last question
@@ -2937,7 +2974,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     core/drills.reply).
     A design of hers nothing builds yet is said in code as a plan (core/self_knowledge.plan_reply).
     A first-aid how-to is answered in the floor's own words (`_first_aid_reply`), and a burst or frozen pipe or a
-    flooding basement in fixed words (`_home_urgent_reply`).
+    flooding basement in fixed words (`_home_urgent_reply`). "Why?" right after one of her code answers is that
+    answer's own reasons (`_why_reply`).
     His upkeep ("when is my truck due for an oil change?", "the truck needs new brakes": `_upkeep_reply`) and an
     LED's resistor (`_led_reply`) are taken in code too.
     What he spent on a category this month is said from his expenses (`_spent_on_reply`).
@@ -3115,6 +3153,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _home_trouble_reply(context, prompt)  # the house's trouble: the main shutoff, the power first
         if walked is None:
             walked = _outage_reply(context, prompt)  # the power out: the first things, then his own stores
+        if walked is None:
+            walked = _why_reply(context, conversation, prompt)  # "why?" after a code answer: its own reasons
         if walked is None:
             walked = _follow_through_reply(context, conversation, prompt)  # a follow-up to a code answer, made whole
         if walked is None:

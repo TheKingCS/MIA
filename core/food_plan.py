@@ -14,7 +14,8 @@ green beans), never guessed.
 
 `plan(people)` is the plan (pure logic); `say(context)` answers "how much should I plant to feed my family?",
 for the people he set (`prepared.people`) or the number he says; `garden_params` lays it out as a draft garden plan
-for the Planner (its beds and dates, then the rotation, follow from there), on his "make it my garden plan".
+for the Planner (its beds and dates, then the rotation, follow from there), on his "make it my garden plan"; `why`
+answers his "why?" after it with where each number came from.
 """
 
 from __future__ import annotations
@@ -143,3 +144,18 @@ def say(context, people: Optional[int] = None) -> str:
              "I'll plan next year from your own harvests. Say \"make it my garden plan\" and I'll lay it out on the "
              "Planner with its planting dates.")
     return said
+
+
+def why(context, question: str = "") -> str:
+    """For "why?" after the food plan: where each number came from (the figures a person, the spacing, the yields,
+    the USDA's pounds a quart, the people counted), never a new estimate."""
+    people = _people(context, people_in(question))
+    rows = ", ".join(f"{CROPS[s.crop].name.lower().split(' (')[0]} {s.fresh}+{s.put_by} at about {s.yield_lb:g} lb a "
+                     f"plant" for s in PER_PERSON[:4])
+    return (f"It's worked out for {people} {'person' if people == 1 else 'people'} ({'what you said' if people_in(question) else 'your household setting'}). "
+            f"Each crop's plants a person for a year, fresh plus put by, are typical extension planting-guide figures "
+            f"({rows}, and so on), times the people. The space is each crop's own square-foot spacing (a tomato takes "
+            f"a square foot, carrots 16 to the square foot), added up and split into 4 by 8 beds. The yield is the "
+            f"plants times a typical yield a plant, and the jars are the put-by share at the USDA's figures: about 3 lb "
+            f"of tomatoes and 2 lb of green beans a quart. It's a starting point: your own weighed harvests replace "
+            f"the yields next year.")

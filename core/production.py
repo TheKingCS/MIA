@@ -17,7 +17,8 @@ tool for self-sufficiency, making money and producing things). One picture acros
   said apart.
 
 `month(context, today)` is the picture (with last month's to compare); `say` answers "what did the homestead produce
-this month?"; `line` is the one line the homestead's also-touches carries (core/also_touches.py).
+this month?"; `line` is the one line the homestead's also-touches carries (core/also_touches.py); `why` says where
+each number came from when he asks "why?".
 """
 
 from __future__ import annotations
@@ -235,3 +236,17 @@ def _register() -> None:
 
 
 _register()
+
+
+def why(context, question: str = "") -> str:
+    """For "why?" after what the homestead made: where each number came from and what values it, never a new
+    estimate."""
+    from core.region import money as cash
+
+    priced = [f"{kind} at {cash(price)} {PRICES[kind][1]}" for kind, price in prices(context).items() if price]
+    return ("Each number is counted from its own record for this month alone: eggs from the flock book, harvest from "
+            "the weights in the grow lab's harvest log, jars from the canning shelf, prints from the printer's "
+            "finished prints, builds from the workshop's builds finished, fish from the catch log. Last month is "
+            "counted to the same day, so a part month isn't set against a whole one. What it's worth is only at your "
+            "own store prices" + (": " + ", ".join(priced) if priced else ", and you haven't given any yet") +
+            "; sales are the workshop ledger's money in, and the costs its expenses and the feed bought.")

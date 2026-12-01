@@ -29,6 +29,8 @@ here from core/tech_blocks.py, and the model only phrases it.
   every `dose_days`, never with the fertilizer tank low; open the cover over `open_above` °C and close it under
   `close_below`. Relays switch through RELAY_ON and RELAY_OFF (LOW and HIGH for most relay boards), each pin set off
   before it's made an output, so nothing switches on at power-up.
+- **Why those blocks** (`why_ideas`): for "why?" after a brainstorm, the words of his that picked each block and
+  what came along because the design needs it.
 - **Built step by step** (`mission_steps`, `make_mission`, the action `invention.mission`): its build as a mission
   in Missions, the parts ordered, printed, each build step, then connected and watched, ticked off as he goes.
 - **On the bench** (`project_files`): the design as a PlatformIO project (platformio.ini, src/main.cpp,
@@ -1049,3 +1051,28 @@ def _register() -> None:
 
 
 _register()
+
+
+def why_ideas(question: str) -> str:
+    """For "why?" after a brainstorm: which of his words picked each block, the ones that came along for this idea
+    because its design needs them (each with why), and where the prices come from."""
+    from core.tech_blocks import WORDS, blocks_for
+
+    import re
+
+    text = " " + re.sub(r"[^a-z0-9/+ ]+", " ", str(question or "").lower()) + " "  # as blocks_for reads his words
+    text = " " + " ".join(text.split()) + " "
+    picked = blocks_for(question)
+    said = [f"{BLOCKS[b].name} because you said \"{next(w for w in WORDS[b] if f' {w} ' in text)}\""
+            for b in picked if any(f" {w} " in text for w in WORDS.get(b, ()))]
+    out = "Your words picked the blocks: " + "; ".join(said) + "." if said else "No block came from your words alone."
+    came = [b for b in brainstorm(question, "", need_plants(question))["blocks"] if b not in picked]
+    because = {"soil_moisture": "to know when the soil is dry", "tank_level": "so nothing runs from an empty tank",
+               "drip_line": "to carry the water to each plant", "water_valve": "to let the fertilizer into the water",
+               "air_temp": "to know when to open or run it", "daylight": "to know dawn from dusk",
+               "controller": "to run the rules", "power_12v": "to power the motors, valves and pumps"}
+    if came:
+        out += " Along with them, since the design needs them: " + "; ".join(
+            f"{BLOCKS[b].name} {because.get(b, '')}".strip() for b in came) + "."
+    return (out + f" The prices are typical US single-part prices as of {PRICES_AS_OF}, an estimate, never a quote; "
+            "the cheaper choices are offered beside them.")
