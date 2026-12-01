@@ -2225,6 +2225,20 @@ _OWN_TOOLS = (
                                        r"what (?:side )?(?:business|hustle) (?:can|could|should) (?:i|we) start with "
                                        r"\$\s?\d[\d,]*(?:\.\d+)?k?|how (?:can|do|could|should) (?:i|we) start a side "
                                        r"(?:business|hustle) with \$\s?\d[\d,]*(?:\.\d+)?k?)\s*[?.!]*\s*$", re.I), True),
+    # his week fitted to his free hours (the twenty-first sweep: "I only have 10 hours free" had the model looking for a
+    # recipe called breakfast)
+    # only free time said as free: "only", "just", "free", "to spare" or "this week" (never "I have 40 hours a week",
+    # his work; the review)
+    ("week_fit", re.compile(r"^\s*(?:hey mia,? )?(?:(?:but |ok,? |well,? )?(?:i|we)(?:'ve| have)? (?:(?:only|just) (?:have |"
+                            r"got )?(?:about )?(?:\d+(?:\.\d+)?|a couple of|a few|one|two|three|four|five|six|seven|eight|"
+                            r"nine|ten|twelve|fifteen|twenty) (?:free )?(?:hours?|hrs?)(?: free| to spare| to work with)?(?: "
+                            r"this week| this weekend)?|(?:have |got )?(?:about )?(?:\d+(?:\.\d+)?|a couple of|a few|one|two|"
+                            r"three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty) (?:(?:free )(?:hours?|hrs?)"
+                            r"(?: this week| this weekend)?|(?:hours?|hrs?) (?:free|to spare|to work with)(?: this week| this "
+                            r"weekend)?|(?:hours?|hrs?) (?:this week|this weekend)))|(?:plan|fit) my week "
+                            r"(?:in|into|around|with) (?:\d+(?:\.\d+)?|a few) (?:hours?|hrs?)|what can (?:i|we) "
+                            r"(?:get done|do|finish) (?:in|with) (?:\d+(?:\.\d+)?|a few|a couple of) (?:hours?|hrs?)"
+                            r"(?: (?:this|next) week)?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

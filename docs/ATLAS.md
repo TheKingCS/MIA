@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2057 files, 435,911 lines; 2057 files describe themselves; 23,404 of 23,550 classes and functions are documented.
+2059 files, 436,170 lines; 2059 files describe themselves; 23,414 of 23,560 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-803 files, 235,648 lines; 11,468 of 11,546 classes and functions documented
+804 files, 235,826 lines; 11,473 of 11,551 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -784,6 +784,7 @@
 - `core/web_world_intel.py`: The World page (DEC-0170, W1): what World Intelligence found, the watches, and the sources it reads, assembled here so the web only draws (DEC-0017) and the voice tools say the same thing (DEC-0125).
 - `core/web_worlds.py`: Living Worlds on the web (web/worlds.html, DEC-0134 Phases 1 and 2, approved): the person's fictional universes, the campaigns in each, their central character and its version in each world, and each campaign's quests, over the living_worlds store (core/living_worlds.py). Everything here is fiction:
 - `core/week_ahead.py`: The weekly look-ahead (brainstorm round 16, 2026-11-25): "what does my week look like?" answered with more than what's due. After the week's bills, upkeep, events, tasks and birthdays (core/today.week_days, said by the tool get_week), it joins what the rest of MIA already knows about the coming seve
+- `core/week_fit.py`: "I only have 10 hours free this week" (the twenty-first live sweep, 2026-12-01: after "plan my week" the model had looked for a recipe called breakfast): what he can get done in the hours he has, in code. The week's list (core/today.week_days: what's overdue, today's and each day's next six, from bi
 - `core/weekly_checkin.py`: The Sunday check-in (DEC-0047 rule 5; Zac, 2026-10-27): Sunday morning, a recap of the week just past and the layout of the week ahead.
 - `core/weight_said.py`: His weight and what he eats, asked in his words and answered from his own fitness plan and weigh-ins (core/fitness_manager.py), in code (the seventeenth live sweep, 2026-12-01: "I want to lose 20 pounds" was the model asking why, "how many calories should I eat?" was the model saying fat should be 5
 - `core/welcome.py`: What comes after User Sync (slice 5 of docs/GLASSES_FIRST_BOOT_PLAN.md): the first mission, the tour of Home, the app menu with its optional tours, and the moment MIA hands over.
@@ -1102,7 +1103,7 @@
 
 ## tests/: the test suite: what each part must do
 
-840 files, 116,801 lines; 9,559 of 9,627 classes and functions documented
+841 files, 116,882 lines; 9,564 of 9,632 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1912,6 +1913,7 @@
 - `tests/test_web_why.py`: My Why on the web (core/web_why.py): the chains of reasons with their facts, and linking, unlinking and achieving goals as why.* actions, the same goals the voice tools keep (DEC-0125).
 - `tests/test_web_worlds.py`: Living Worlds on the web (DEC-0134 Phases 1 and 2): the screen, its world.* actions (playing a turn too) and the voice tools, all fiction.
 - `tests/test_week_ahead.py`: The weekly look-ahead (core/week_ahead.py, 2026-11-25): "what does my week look like?" (get_week) ends with what the rest of MIA knows about the coming week: a holiday, the weather against his plans, feed running out, the garden's steps and low supplies; a part that can't be read never stops the res
+- `tests/test_week_fit.py`: "I only have 10 hours free this week" (the twenty-first live sweep, 2026-12-01: the model had looked for a recipe called breakfast) is his week fitted to his hours in code (core/week_fit.py): overdue first, then the soonest due, then his missions, at typical times said as typical; what doesn't fit l
 - `tests/test_week_without_alarms.py`: The week said by voice (get_week, and the weekend plan through it) never lists an alarm as something due (the live sweep, 2026-11-25: the weekend plan said "you've got to pay your electric bill and wake up on time"); the evening wrap and the morning briefing leave alarms out the same way.
 - `tests/test_weight_said.py`: The seventeenth live sweep (2026-12-01): "I want to lose 20 pounds", "how many calories should I eat?", "set my calories to 2,400" and "how's my weight going?" are answered from his own plan and weigh-ins in code (core/weight_said.py), "why?" after them is the rule behind the numbers, and a goal wei
 - `tests/test_welcome.py`: What comes after User Sync (core/welcome.py, core/app_intro.py).

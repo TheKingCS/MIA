@@ -107,7 +107,8 @@
       "project_hours",
       "keep_standing_report",
       "list_standing_reports",
-      "stop_standing_report"
+      "stop_standing_report",
+      "week_fit"
     ],
     "actions": [
       "direction.add",
@@ -219,7 +220,8 @@
       "list_standing_reports": "observe",
       "stop_standing_report": "act_within_grant",
       "standing_report.add": "act_within_grant",
-      "standing_report.remove": "act_within_grant"
+      "standing_report.remove": "act_within_grant",
+      "week_fit": "observe"
     },
     "outside": [
       "whats_in_the_workspace"

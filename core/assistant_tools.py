@@ -95,6 +95,7 @@ from core.egg_sales import register_egg_sales_actions
 from core.money_periods import register_money_made_actions
 from core.maple_syrup import register_maple_syrup_actions
 from core.side_start import register_side_start_actions
+from core.week_fit import register_week_fit_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
 from core.quit_runway import register_quit_runway_actions
@@ -366,6 +367,7 @@ class AssistantTools:
         register_money_made_actions(self.context.assistant_actions)  # everything he took in for a period
         register_maple_syrup_actions(self.context.assistant_actions)  # making maple syrup
         register_side_start_actions(self.context.assistant_actions)  # a side business from what he has
+        register_week_fit_actions(self.context.assistant_actions)  # his week fitted to his free hours
         register_quit_runway_actions(self.context.assistant_actions)  # what quitting his job takes
         register_more_sum_actions(self.context.assistant_actions)  # fruit trees, hives, compost, a pond
         register_estimate_actions(self.context.assistant_actions)  # generator, battery, canning, pig, well...
