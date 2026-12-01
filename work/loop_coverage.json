@@ -556,6 +556,14 @@
   "action:printcatalog": {
    "status": "none",
    "why": "printcatalog.make writes the part he chose at the sizes he gave; whether a print came out well is the print queue's to learn (action:printqueue)"
+  },
+  "check:filament_reorder": {
+   "status": "none",
+   "why": "it says a spool is low from his own usage log; the gate already paces it by what he opens and dismisses (DEC-0171)"
+  },
+  "check:quote_followups": {
+   "status": "todo",
+   "why": "which follow-ups get an answer (a quote accepted after one) should tune the days to wait and the wording; the drafts and the quotes' outcomes are the record it needs"
   }
  }
 }

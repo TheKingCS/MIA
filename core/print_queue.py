@@ -39,7 +39,8 @@ queue action puts back only the entries it touched, never a print counted since 
 **Changing it** is actions (records, undoable): `printqueue.order`, `printqueue.recipe`, `printqueue.file`,
 `printqueue.remove`, `recipe.print_file`; and `printqueue.next` (reaches the printer, his yes). The history keeps each
 print's file, when, how long and whether it came out (`history`); an entry's `hours` are the printer's own (machine
-time, never his labor).
+time, never his labor). From it (Jarvis round 20): how long his printer really takes for a file (`real_time`, said
+beside Bambu's estimate when a print is started), and "print another egg rack" queued from the last one (`again`).
 """
 
 from __future__ import annotations
@@ -106,7 +107,7 @@ def merge_on_undo(path: Path, old: Optional[bytes], label: str) -> Optional[byte
     """What "undo" writes back to the queue file (core/undo_log._restore): for an action on the queue, only the entries
     that action touched go back (an entry it added is taken out, one it took out comes back), while every print the
     watcher counted since stays counted and the history is kept whole, so undoing an older change never loses a
-    plate. Undoing the watcher's own count (`printqueue_printed`) puts the whole file back. Another file, or a queue
+    plate; an entry added since that's on the printer or has printed is never taken out. Undoing the watcher's own count (`printqueue_printed`) puts the whole file back. Another file, or a queue
     that can't be read, is left to the plain restore."""
     from core import at_rest
 
@@ -124,7 +125,9 @@ def merge_on_undo(path: Path, old: Optional[bytes], label: str) -> Optional[byte
     now = read_file(path)
     current = {e["entry_id"]: e for e in now["entries"]}
     merged = []
+    before_ids = set()
     for entry in before["entries"]:
+        before_ids.add(entry["entry_id"])
         kept = current.get(entry["entry_id"])
         if kept is None:
             merged.append(entry)  # one the undone action took out (or nothing changed it since)
@@ -132,6 +135,9 @@ def merge_on_undo(path: Path, old: Optional[bytes], label: str) -> Optional[byte
             merged.append({**kept, "status": entry["status"]})  # its removal undone, its count kept
         else:
             merged.append(kept)  # everything counted since stays
+    for entry in now["entries"]:  # one added since that's on the printer or has printed is never taken out
+        if entry["entry_id"] not in before_ids and (entry["status"] == "printing" or entry["printed"] > 0):
+            merged.append(entry)
     text = json.dumps({"entries": merged, "history": now["history"]}, indent=1)
     return at_rest.seal_text(path, text).encode("utf-8")
 
@@ -541,6 +547,43 @@ def reconcile(context) -> str:
     names = ", ".join(e["name"] for e in stuck)
     return (f"I lost track of {names}'s print while I wasn't watching, so it's back in the queue. If it printed, take "
             f"it out of the queue and finish its build in the Workshop.")
+
+
+# ------------------------------------------------------------------ what the history knows (Jarvis round 20)
+
+
+def real_time(context, file_id: str) -> Optional[int]:
+    """How long his printer really takes for a file: the middle of its good prints' times (seconds), or None before
+    one has printed."""
+    times = sorted(h["seconds"] for h in _read(context)["history"]
+                   if h.get("file") == file_id and h.get("ok") and int(h.get("seconds") or 0) > 0)
+    return times[len(times) // 2] if times else None
+
+
+def again(context, words: str) -> str:
+    """"Print another egg rack": the last print whose name his words name, queued again, one print (as stock of its
+    recipe when it had one, else the file). ValueError when nothing he printed is called that."""
+    import re
+
+    said = {w for w in re.findall(r"[a-z0-9]+", str(words or "").lower()) if len(w) > 2 and w not in
+            {"print", "another", "again", "one", "more", "the", "those", "that", "for", "stock"}}
+    singular = lambda ws: {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in ws}  # noqa: E731
+    said = singular(said)
+    if not said:
+        raise ValueError("Print another what? Say its name, like \"print another egg rack\".")
+    queue = _read(context)
+    by_id = {e["entry_id"]: e for e in queue["entries"]}
+    for h in reversed(queue["history"]):
+        if not h.get("ok"):
+            continue
+        entry = by_id.get(h.get("entry_id"), {})
+        name = entry.get("name") or h.get("name", "")
+        if said <= singular(set(re.findall(r"[a-z0-9]+", name.lower()))) | singular(
+                set(re.findall(r"[a-z0-9]+", str(h.get("file", "")).lower()))):
+            if entry.get("recipe_id"):
+                return queue_recipe(context, entry["recipe_id"], 1)
+            return queue_file(context, h["file"], 1)
+    raise ValueError(f"I don't see a print called {words} in what you've printed.")
 
 
 # ------------------------------------------------------------------ the actions

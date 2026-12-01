@@ -57,7 +57,8 @@
       "accept_quote",
       "order_status",
       "what_to_make_next",
-      "tax_set_aside"
+      "tax_set_aside",
+      "follow_up_quote"
     ],
     "actions": [
       "customer.add",
@@ -77,7 +78,8 @@
       "quote.delete",
       "quote.edit",
       "quote.email",
-      "quote.send"
+      "quote.send",
+      "quote.followup"
     ],
     "tiers": {
       "get_business": "observe",
@@ -117,7 +119,9 @@
       "accept_quote": "act_within_grant",
       "order_status": "act_within_grant",
       "what_to_make_next": "observe",
-      "tax_set_aside": "observe"
+      "tax_set_aside": "observe",
+      "follow_up_quote": "act_within_grant",
+      "quote.followup": "act_within_grant"
     },
     "outside": []
   },
@@ -135,7 +139,8 @@
       "voice": true
     },
     "background": [
-      "market_eve"
+      "market_eve",
+      "quote_followups"
     ]
   }
 }

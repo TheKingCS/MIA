@@ -51,6 +51,8 @@ class _Etsy:
             return {"results": [{"id": 1, "name": "Home & Living", "children": [
                 {"id": 12, "name": "Outdoor & Gardening", "children": [{"id": 1204, "name": "Planters & Pots"}]},
                 {"id": 13, "name": "Kitchen & Dining"}]}]}
+        if url.endswith("/shops/42/readiness-state-definitions"):
+            return {"results": [{"readiness_state_id": 5, "readiness_state": "made_to_order"}]}
         if url.endswith("/shops/42/shipping-profiles"):
             return {"results": [{"shipping_profile_id": 77, "title": "Standard"}]}
         if method == "POST" and url.endswith("/shops/42/listings"):
@@ -94,7 +96,7 @@ def test_connecting_finds_his_shop_and_keeps_no_key_on_the_page(shop):
 
 
 def test_a_sign_in_not_started_by_mia_is_refused(shop):
-    etsy_api.set_keys(shop, "abcdefghij12345")
+    etsy_api.set_keys(shop, "abcdefghij12345", "secret9")
     etsy_api.authorize_url(shop)
     with pytest.raises(ValueError, match="didn't come from MIA's Connect"):
         etsy_api.finish(shop, "code123", "someone-elses-state")
@@ -146,9 +148,55 @@ def test_a_product_is_drafted_on_etsy_in_its_category_with_his_shipping_profile_
     said = ACTION_TYPES["printshop.etsy_draft"].execute(shop, {"recipe_id": shop.recipe.recipe_id})
     assert said.startswith("Drafted Mini planter on Etsy at $12.00") and "publish it" in said
     sent = shop.etsy.drafted
-    assert (sent["taxonomy_id"], sent["shipping_profile_id"], sent["who_made"], sent["when_made"]) ==         ("1204", "77", "i_did", "made_to_order")
+    assert (sent["taxonomy_id"], sent["shipping_profile_id"], sent["who_made"], sent["when_made"],
+            sent["readiness_state_id"]) == ("1204", "77", "i_did", "made_to_order", "5")
     product = shop.products.get_product(shop.craft_recipes.get_recipe(shop.recipe.recipe_id).product_id)
     assert product.listings[0].url == "https://www.etsy.com/listing/9001" and product.listings[0].status == "Inactive"
     from core.action_effects import effect_of
 
     assert effect_of("printshop.etsy_draft")[0] == "outside"
+
+    with pytest.raises(Exception, match="has an Etsy listing already"):  # never drafted twice
+        ACTION_TYPES["printshop.etsy_draft"].describe(shop, {"recipe_id": shop.recipe.recipe_id})
+
+
+def test_a_sale_matching_nothing_is_kept_and_said_once_and_variations_add_up(shop):
+    _connect(shop)
+    shop.etsy.receipts = [{"receipt_id": 6601, "name": "Ann Lee", "create_timestamp": 1764460800, "transactions": [
+        {"title": "Hand-made oak stand", "quantity": 1, "price": {"amount": 4000, "divisor": 100}}]}]
+    said = etsy_api.sync(shop)
+    assert said.startswith("New Etsy sales I couldn't match to a printed product, so not brought in: Hand-made oak "
+                           "stand.")
+    assert etsy_api.sync(shop) == ""  # said once
+    assert "Hand-made oak stand" in etsy_api.load(etsy_api._path(shop))["unplaced"]
+    shop.etsy.receipts = [{"receipt_id": 6602, "name": "Bo Diaz", "create_timestamp": 1764460800, "transactions": [
+        {"title": "Mini planter | PLA 3D printed", "quantity": 2, "price": {"amount": 1200, "divisor": 100}},
+        {"title": "Mini planter | PLA 3D printed", "quantity": 1, "price": {"amount": 1200, "divisor": 100}},
+        {"title": "Mini planter stand | oak", "quantity": 1, "price": {"amount": 900, "divisor": 100}}]}]
+    assert etsy_api.sync(shop).startswith("Brought in 1 Etsy order: Etsy #6602: 3 Mini planter.")  # red and blue
+    order = next(o for o in shop.business.orders if o.title.startswith("Etsy #6602"))
+    assert order.quantity == 2 and order.price == 36.0  # 3 pieces at 2 a print; "Mini planter stand" is never it
+
+
+def test_a_sign_in_older_than_ten_minutes_is_refused_and_a_state_is_used_once(shop):
+    etsy_api.set_keys(shop, "abcdefghij12345", "secret9")
+    url = etsy_api.authorize_url(shop)
+    state = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))["state"]
+    kept = etsy_api.load(etsy_api._path(shop))
+    kept["state_at"] = time.time() - 700
+    etsy_api._keep(shop, kept)
+    with pytest.raises(ValueError, match="more than ten minutes"):
+        etsy_api.finish(shop, "code123", state)
+    with pytest.raises(ValueError, match="didn't come from MIA's Connect"):
+        etsy_api.finish(shop, "code123", state)
+
+
+def test_the_background_sync_asks_etsy_off_the_store_lock_and_says_through_the_gate(shop):
+    import threading
+
+    _connect(shop)
+    said, done = [], threading.Event()
+    shop.communication = type("Gate", (), {"offer": lambda self, c: (said.append(c), done.set())})()
+    shop.store_lock = threading.RLock()
+    etsy_api.sync_in_background(shop)
+    assert done.wait(5) and said[0].topic == "etsy_orders" and said[0].message.startswith("Brought in 1 Etsy order")

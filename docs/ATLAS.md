@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1981 files, 420,193 lines; 1981 files describe themselves; 22,691 of 22,837 classes and functions are documented.
+1985 files, 421,087 lines; 1985 files describe themselves; 22,737 of 22,883 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-769 files, 224,300 lines; 11,038 of 11,116 classes and functions documented
+770 files, 224,891 lines; 11,065 of 11,143 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -529,6 +529,7 @@
 - `core/questlines.py`: Questlines and seasons (DEC-0028, the game layer's seventh idea; Zac, 2026-10-17): linked chapters ("Harvest Home: Ch. 1 Bring it in → Ch. 2 Put it up → Ch. 3 Put the beds to bed"), seasonal starters, and MIA as the quest-giver and narrator.
 - `core/quick_capture.py`: Quick capture (2026-10-01): one box, reachable from anywhere (the "+" in the header, or Ctrl+Shift+Space), for whatever is on your mind: "milk and eggs", "changed the truck's oil today", "dentist Tuesday at 2", "Pat's email is pat@example.com", "idea: a rain barrel by the shed". MIA files it where i
 - `core/quick_commands.py`: Things a person says that need no AI model (DEC-0020): "workout complete", "step one of today's workout complete", "finished my pull-ups", "today's lunch complete", "meal prep done", "this week's meal plans complete", "I weigh 182", "had 40 g of protein", "handstand 45 seconds", "undo that". MIA's o
+- `core/quote_followups.py`: Follow-up until they decide (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 3): a quote he sent with no answer gets a follow-up email drafted at a week, a second at two weeks, and at three she lets it go and says so, suggesting he mark it declined. Every email is a draft (core/email_drafts.
 - `core/rain_catchment.py`: Water off a roof (Jarvis brainstorm round 8, 2026-11-24): "how much rain could I catch off a 400 square foot roof?", "is a 12 by 20 roof enough to water the greenhouse?". Worked out in code, never by the model.
 - `core/rarity.py`: Shared Borderlands-style five-tier rarity vocabulary, from the user's 2026-09-14 "Prestige, Rarity & Character Progression" design handoff (see the [[project_mia_prestige_rarity_vision]] memory) — Common through Legendary, the same white/green/blue/purple/orange scale `core.leveling.PRESTIGE_COLORS`
 - `core/read_back.py`: Done means read back (DEC-0218, LS-05): after a change runs, code reads its effect back instead of trusting the report that it worked. One generic check for every change (docs/mia_os/MIA_UNIVERSAL_RUNTIME_CONTRACTS.md section 2):
@@ -1068,7 +1069,7 @@
 
 ## tests/: the test suite: what each part must do
 
-799 files, 112,783 lines; 9,276 of 9,344 classes and functions documented
+802 files, 113,074 lines; 9,295 of 9,363 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1136,6 +1137,7 @@
 - `tests/test_budget_module.py`: Unit tests for modules.budget.module's pure row formatters — no Qt event loop needed, same shape as tests/test_maintenance_module.py.
 - `tests/test_budget_nudges.py`: Unit tests for core.budget_nudges — no Qt, no manager instances, same shape as tests/test_daily_occasions.py. *(2 undocumented)*
 - `tests/test_buffs.py`: Buffs (DEC-0028): good effects earned from what you really did, each lasting a while and lifting one attribute by +1. Never debuffs.
+- `tests/test_build_calcs_range.py`: Whole-range checks (docs/future/FULL_VISION_ROADMAP.md item 10; BUSINESS_DESK plan section 3), as tests/test_wood_plans.py does for furniture: the house calculator, the shed and the yard structures swept across every size and choice they take, so no size gives nonsense: every quantity a real, non-ne
 - `tests/test_build_cost.py`: A build's materials priced by phase (core/build_cost, the house plan's step 2): his own prices first, else typical prices said as estimates, else named unpriced; and "what would a 24 by 32 house cost to build?".
 - `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
@@ -1377,6 +1379,7 @@
 - `tests/test_inventory_manager.py`: Unit tests for core.inventory_manager. Isolates _DATA_DIR/_ITEMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_inventory_tool.py`: Unit test for modules.toolbox.tools.inventory_tool.format_item_row — pure formatting logic, no Qt event loop needed.
 - `tests/test_invoice_email.py`: An order's invoice (core/business_actions.invoice_email, brainstorm 5.1): what, the price, what's been paid, the balance and when it's due, drafted for his Send, never sent; a paid-up order's is a receipt; a delivered order can be invoiced, a cancelled one can't; by voice too (draft_invoice). *(1 undocumented)*
+- `tests/test_jarvis_round20.py`: Jarvis brainstorm round 20 (docs/future/JARVIS_BRAINSTORM.md): a need said in his words becomes the part that answers it at the size he said (core/print_catalog.suggest), and a filament spool running low is said once a week through the communication gate with what to buy (core/filament.offer).
 - `tests/test_job_manager.py`: Unit tests for core.job_manager. Isolates _DATA_DIR/_JOBS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. consume_material() total_cost()/produce_product() also need core.material_manager core.product_manager isolated in the same tmp_path, s
 - `tests/test_job_quote.py`: A quote from a job's words (core/job_quote.py; brainstorm round 14): "write a quote for Sarah's 12 by 16 deck" reads the customer and the structure with its size, works the materials out with the calculators, prices what the workshop has prices for (never guessing the rest), and drafts the quote (qu
 - `tests/test_journal_manager.py`: Unit tests for core.journal_manager. Isolates _DATA_DIR/_ENTRIES_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
@@ -1579,6 +1582,7 @@
 - `tests/test_question_plans.py`: Question plans (DEC-0052 step 2a, core/question_plans.py): the right plan for a question, lookups gathered by code onto a marked sheet, and an answer that never states a number MIA didn't look up; and the weekend's plan with each day's forecast, reached only by a weekend ahead; and the winter plan w
 - `tests/test_questlines.py`: Questlines and seasons (DEC-0028): linked chapters, each one a mission; finishing a chapter opens the next with MIA's line for it; seasons follow the date and the hemisphere; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_quick_capture.py`: Quick capture (core/quick_capture.py, gui/quick_capture_dialog.py), 2026-10-01: type anything, MIA files it; nothing is ever lost.
+- `tests/test_quote_followups.py`: Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends; the daily check proposes them as MIA's cards, never drafting on h
 - `tests/test_rain_catchment.py`: Water off a roof (core/rain_catchment.py): a roof's square feet read from words, gallons an inch kept after gutters and the first flush, what his logged rain would have caught, his beds' monthly need (4.33 weeks) set against it, and the question reaching the tool.
 - `tests/test_rain_gauge.py`: His rain gauge (core/weather_watch.py `rain_inches`, `rain_this_week`, tool log_rain): rainfall read as he says it (inches, fractions, "a quarter of an inch", millimeters, a bare number), kept in the data logger in inches, the last seven days added up, and the watering answer led by the week's real 
 - `tests/test_rarity.py`: Unit tests for core.rarity's pure functions.
@@ -1872,7 +1876,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,015 lines
+126 files, 24,027 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

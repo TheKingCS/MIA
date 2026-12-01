@@ -120,8 +120,8 @@ def _named(rows, name_of, wanted: str):
 
 
 def _print_queue(context, arguments: dict) -> str:
-    """Tool print_queue: list it; queue an order's prints or a recipe's for stock (at once: records, undoable); or a
-    card to start the next print."""
+    """Tool print_queue: list it; queue an order's prints or a recipe's for stock (at once: records, undoable); queue
+    another of something printed before (what=again); or a card to start the next print."""
     from core import print_queue
     from core.actions import run_as_tool
 
@@ -133,6 +133,11 @@ def _print_queue(context, arguments: dict) -> str:
         if nxt is None:
             return "Nothing is waiting in the print queue."
         return _propose(context, "printqueue.next", {"entry_id": nxt["entry_id"]})
+    if what == "again":  # "print another egg rack"
+        try:
+            return print_queue.again(context, name)
+        except ValueError as problem:
+            return str(problem)
     if what == "order":
         book = getattr(context, "business", None)
         orders = [o for o in (book.orders if book is not None else []) if o.status in ("Open", "Building")]
@@ -216,7 +221,8 @@ def _print_shop(context, arguments: dict) -> str:
 
 def _print_catalog(context, arguments: dict) -> str:
     """Tool print_catalog: what MIA can make and print (homestead first, or one area); with an item, that part made at
-    his sizes in his prints folder (printcatalog.make, at once: files of his own, deletable)."""
+    his sizes in his prints folder (printcatalog.make, at once: files of his own, deletable); with a need in his words
+    instead of a part's name, the part that answers it at the size he said (core/print_catalog.suggest)."""
     from core import print_catalog
     from core.actions import run_as_tool
 
@@ -226,9 +232,14 @@ def _print_catalog(context, arguments: dict) -> str:
         area = str(arguments.get("area") or "").lower()
         return print_catalog.say(context, area if area in dict(print_catalog.AREAS) else "")
     item = print_catalog.named(wanted)
-    if item is None:
-        return f"\"{wanted}\" isn't in the print catalog. " + print_catalog.say(context)
     sizes = arguments.get("sizes") if isinstance(arguments.get("sizes"), dict) else {}
+    if item is None:  # a need, said in his words: the part that answers it (Jarvis round 20)
+        found = print_catalog.suggest(wanted)
+        if found is None:
+            return f"I don't have a part for \"{wanted}\" yet. " + print_catalog.say(context)
+        item, sizes = found["item"], {**found["sizes"], **sizes}
+        made = run_as_tool(context, "printcatalog.make", {"item": item.id, "sizes": sizes})
+        return f"A {item.name.lower()} would do it: {found['why']} {made}"
     return run_as_tool(context, "printcatalog.make", {"item": item.id, "sizes": sizes})
 
 
@@ -279,14 +290,15 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
                     "pieces=how many pieces he said, or plates=how many prints); or start the next print (what=next, a "
                     "card for his yes).",
         parameters={"type": "object", "properties": {
-            "what": {"type": "string", "description": "list, order, stock or next"},
+            "what": {"type": "string", "description": "list, order, stock, next, or again (print another of "
+                                                      "something printed before)"},
             "name": {"type": "string", "description": "the order's or product's name, as he said it"},
             "plates": {"type": "integer", "description": "how many prints, for stock (each makes the product's "
                                                        "pieces a print)"},
             "pieces": {"type": "integer", "description": "or how many pieces he wants, for stock"}}},
         handler=_print_queue,
         trigger_phrases=("print queue", "queue the prints", "queue prints", "print the next", "next print",
-                         "for stock", "prints for"),
+                         "for stock", "prints for", "print another", "print one more"),
     ))
     registry.register(AssistantAction(
         name="filament", domain="printer",
@@ -332,11 +344,14 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
                     "spacer. With item (and sizes in mm, e.g. {\"pipe\": 23.4}), that part is made at his sizes and "
                     "sliced in his prints folder.",
         parameters={"type": "object", "properties": {
-            "item": {"type": "string", "description": "the part to make, as he named it; empty to list"},
+            "item": {"type": "string", "description": "the part to make as he named it, or the problem it should "
+                                                      "solve in his words (\"the hose keeps falling off the post\"); "
+                                                      "empty to list"},
             "area": {"type": "string", "description": "greenhouse, garden, chickens, water, workshop or electronics"},
             "sizes": {"type": "object", "description": "its sizes by name (pipe, width, diameter, height, length...)"}}},
         handler=_print_catalog,
         trigger_phrases=("what can you print", "print catalog", "things to print", "make me a", "print for the "
-                         "homestead", "useful prints"),
+                         "homestead", "useful prints", "print something", "could i print", "can you print",
+                         "keeps falling", "blows loose"),
     ))
 

@@ -25,8 +25,9 @@ missions, and the specialists (another session is building them).
    business's money. One section of the morning briefing, from the records, worked out in code.
 2. **Leads answered fast**: a new lead (once the inbox work lands: core/email_inbox.py, in progress in another
    session) gets a drafted reply and a time to talk, for his press.
-3. **Follow-up until they decide**: a quote with no answer after a few days gets a follow-up drafted; a second;
-   then she lets it go and says so.
+3. **Follow-up until they decide** (built 2026-11-30, core/quote_followups.py): a quote with no answer after a week
+   gets a follow-up drafted, a last one at two weeks, then at three she lets it go and says so; MIA proposes each as
+   a card for his yes, and he presses Send.
 4. **Reviews and win-backs**: an order delivered gets a review request drafted; a regular gone quiet (already found)
    gets a note drafted.
 5. **Business cash watched**: a charge out of the business's pattern, a payment late, a month heading short.

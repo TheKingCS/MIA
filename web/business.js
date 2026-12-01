@@ -53,6 +53,16 @@
       if (d) MIAShell.showDraft(d, all.can_send);
     } catch (e) { MIAShell.say(e.message); }
   }
+  // A follow-up for a quote sent with no answer (core/quote_followups.py): drafted, then opened to check and Send.
+  async function followUp(q) {
+    if (!(await act({ kind: "quote.followup", params: { quote_id: q.id } }))) return;
+    try {
+      const all = await MIA.emailDrafts();
+      const d = all.drafts.find((x) => x.subject === "Following up: your quote for " + q.title) || all.drafts[0];
+      if (d) MIAShell.showDraft(d, all.can_send);
+    } catch (e) { MIAShell.say(e.message); }
+  }
+
   // MIA drafts the quote email; you check it and press Send (never sent by itself).
   async function emailQuote(q) {
     if (!(await act({ kind: "quote.email", params: { quote_id: q.id } }))) return;
@@ -102,6 +112,7 @@
       q.notes ? el("p", { class: "dim" }, q.notes) : null,
       buttons(q.open ? btn("Email Quote", "btn-amber btn-small", () => emailQuote(q)) : null,
         q.open && q.status === "Draft" ? btn("Sent", "btn-ghost btn-small", () => act({ kind: "quote.send", params: { quote_id: q.id } })) : null,
+        q.status === "Sent" ? btn("Follow Up", "btn-ghost btn-small", () => followUp(q)) : null,
         q.open ? btn("Accepted", "btn-green btn-small", () => accept(q)) : null,
         q.open ? btn("Declined", "btn-ghost btn-small", () => act({ kind: "quote.decline", params: { quote_id: q.id } })) : null,
         q.open ? btn("Edit", "btn-ghost btn-small", () => edit("quote", q, q.title)) : null,

@@ -10,9 +10,10 @@ on Etsy is changed.
 - **Reading it** (`read`): the order items file, one row an item sold (its order number, the buyer's name, the item's
   title, how many and the price), or the orders file (one row an order, its items as a count). Columns are found by
   their names as Etsy writes them, in any order; a file that isn't one of Etsy's is said, never guessed at.
-- **What each item is** (`product_for`): the printed product whose listing it is: the item's title begins with the
-  recipe's name, the way MIA's own listing titles do ("Mini planter | PLA 3D printed | 3 x 3 x 3 in"), the longest
-  name winning; an item no printed product names is said, not ordered.
+- **What each item is** (`product_for`): the printed product whose listing it is: by its Etsy listing (the one MIA
+  drafted for that product), else its title being the recipe's name or beginning with it and " | " the way MIA's own
+  listing titles do ("Mini planter | PLA 3D printed"), never a longer name that only starts the same ("Mini planter
+  stand"); an item no printed product names is said, not ordered.
 - **Bringing them in** (`import_orders`, the action `printshop.import_orders`, records, undoable): each sale not
   brought in before (its Etsy order number is kept in the order's notes, "Etsy order 1234567890") becomes an order of
   the product's recipe, for as many prints as make the pieces sold, at what it sold for, for the buyer (a customer made
@@ -44,6 +45,7 @@ _COLUMNS = {  # what MIA needs: the names Etsy uses for it
     "quantity": ("quantity", "number of items"),
     "price": ("item total", "price", "order value", "order total"),
     "date": ("sale date", "date paid", "order date"),
+    "listing": ("listing id", "listing_id"),
 }
 
 
@@ -67,7 +69,8 @@ def _money(text) -> float:
 
 
 def read(text: str) -> list[dict]:
-    """Pure logic. An Etsy orders file as its sales: [{order, buyer, item, quantity, price, date}], one a row. ValueError
+    """Pure logic. An Etsy orders file as its sales: [{order, buyer, item, quantity, price, date, listing}], one a row
+    (`listing` the listing's id where the file has it). ValueError
     for a file that isn't one of Etsy's orders files, or is too big to be one."""
     if len(text or "") > MAX_BYTES:
         raise ValueError("That file is too big to be an Etsy orders file.")
@@ -89,31 +92,43 @@ def read(text: str) -> list[dict]:
         except ValueError:
             quantity = 1
         out.append({"order": order, "buyer": get("buyer"), "item": get("item"), "quantity": quantity,
-                    "price": _money(get("price")), "date": get("date")})
+                    "price": _money(get("price")), "date": get("date"), "listing": get("listing")})
     return out
 
 
-def product_for(context, title: str):
-    """The printed recipe an item's title names: its title begins with the recipe's name (the longest winning);
-    None."""
+def product_for(context, title: str, listing: str = ""):
+    """The printed recipe an item is: by its Etsy listing first (the listing MIA drafted for the product, its link kept
+    on the product: core/etsy_api.draft_listing), else by its title being the recipe's name, or beginning with it and
+    MIA's " | " (her own listing titles: "Mini planter | PLA 3D printed"), the longest winning. A title that only
+    begins with the name ("Mini planter stand | oak") is never it. None."""
     from core.print_queue import recipes_printed
 
+    recipes = recipes_printed(context)
+    products = getattr(context, "products", None)
+    if listing and products is not None:
+        for recipe in recipes:
+            product = products.get_product(recipe.product_id) if recipe.product_id else None
+            if product is not None and any(str(lst.url or "").rstrip("/").endswith(f"/listing/{listing}")
+                                           for lst in product.listings):
+                return recipe
     said = " ".join(str(title or "").lower().split())
     best, length = None, 0
-    for recipe in recipes_printed(context):
+    for recipe in recipes:
         name = " ".join(recipe.name.lower().split())
-        if name and len(name) > length and (said == name or said.startswith(name + " ") or
-                                            said.startswith(name + "|") or said.startswith(name + " |")):
+        if name and len(name) > length and (said == name or said.startswith(name + " | ")
+                                            or said.startswith(name + "|")):
             best, length = recipe, len(name)
     return best
 
 
 def _known(context) -> set:
-    """The Etsy order numbers already brought in (from the orders' notes)."""
+    """What's been brought in already: (Etsy order number, recipe id) for each order of a recipe (from the orders'
+    notes), so an item of the same sale that matched nothing before can come in once its product exists."""
     book = getattr(context, "business", None)
     found = set()
     for order in (book.orders if book is not None else []):
-        found.update(re.findall(r"Etsy order ([^\s,]+)", order.notes or ""))
+        for number in re.findall(r"Etsy order ([^\s,]+)", order.notes or ""):
+            found.add((number, order.recipe_id))
     return found
 
 
@@ -124,26 +139,42 @@ def plan(context, text: str) -> dict:
 
 def plan_sales(context, sales: list[dict]) -> dict:
     """What these sales would bring in: {new: [{order, buyer, recipe, recipe_id, pieces, prints, price}], known: count,
-    unknown: [item titles no printed product names]}."""
+    unknown: [item titles no printed product names]}. Items of one sale and one product (its variations) are one order,
+    their pieces added up; one already brought in (its sale and its product) is counted as known."""
     known = _known(context)
-    new, unknown, seen = [], [], set()
+    by_key, unknown, already = {}, [], 0
     for sale in sales:
-        key = (sale["order"], sale["item"])
-        if sale["order"] in known:
-            continue
-        if key in seen:
-            continue
-        seen.add(key)
-        recipe = product_for(context, sale["item"])
+        recipe = product_for(context, sale["item"], sale.get("listing", ""))
         if recipe is None:
-            unknown.append(sale["item"] or f"order {sale['order']}")
+            label = sale["item"] or f"order {sale['order']}"
+            if label not in unknown:
+                unknown.append(label)
             continue
-        makes = max(1.0, float(recipe.makes or 1))
-        new.append({"order": sale["order"], "buyer": sale["buyer"] or "Etsy buyer", "recipe": recipe.name,
-                    "recipe_id": recipe.recipe_id, "pieces": sale["quantity"],
-                    "prints": max(1, math.ceil(sale["quantity"] / makes)), "price": sale["price"],
-                    "date": sale["date"]})
-    return {"new": new, "known": len({s["order"] for s in sales} & known), "unknown": unknown}
+        key = (sale["order"], recipe.recipe_id)
+        if key in known:
+            already += 1
+            continue
+        row = by_key.get(key)
+        if row is None:  # the sale's items of one product (its variations) are one order, their pieces added up
+            by_key[key] = {"order": sale["order"], "buyer": sale["buyer"] or "Etsy buyer", "recipe": recipe.name,
+                           "recipe_id": recipe.recipe_id, "pieces": sale["quantity"], "price": sale["price"],
+                           "date": sale["date"]}
+        else:
+            row["pieces"] += sale["quantity"]
+            row["price"] = round(row["price"] + sale["price"], 2)
+    new = []
+    for row in by_key.values():
+        recipe_makes = next((float(r.makes or 1) for r in _printed(context) if r.recipe_id == row["recipe_id"]), 1.0)
+        row["prints"] = max(1, math.ceil(row["pieces"] / max(1.0, recipe_makes)))
+        new.append(row)
+    return {"new": new, "known": already, "unknown": unknown}
+
+
+def _printed(context) -> list:
+    """The recipes that print (core/print_queue.recipes_printed)."""
+    from core.print_queue import recipes_printed
+
+    return recipes_printed(context)
 
 
 def import_orders(context, text: str) -> str:

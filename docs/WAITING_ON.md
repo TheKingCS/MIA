@@ -28,6 +28,11 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    product's listing on your shop as a draft (title, words, tags, price, category; make a shipping profile in Shop
    Manager first), for you to add photos and publish. MIA's server must be on while
    you connect. Until then, Bring In Etsy Orders reads Etsy's orders file.
+0zz2. [ ] **Is connecting Etsy (and starting a print) your yes to MIA keeping the books?** When a print she started
+   on your press ends, she counts it into the queue and the builds; once you connect Etsy, she brings each paid sale
+   in as an order every 10 minutes. Both run as her own undoable changes, held by "stop everything". The Fable review
+   asks whether you'd rather approve each one as a card instead. Recommended: keep it as it is, since each can be
+   undone.
 0zx. [ ] **Your figures for prices.** Your printer's cost an hour (power and wear), packaging a piece, and your margin
    (30% until you say). Each spool's cost per gram, and its product page as its supplier so MIA can check its price.
 0zy. [ ] **Name what each sliced file makes.** On the Printer page, a file's Makes chooses its recipe (a Workshop

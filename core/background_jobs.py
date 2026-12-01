@@ -151,6 +151,8 @@ DAILY_CHECKS: tuple[tuple[str, str], ...] = (
     ("evening_wrap", "_check_evening_wrap"),
     ("morning_briefing", "_check_morning_briefing"),
     ("habit_offer", "_check_habit_offer"),
+    ("filament_reorder", "_check_filament_reorder"),
+    ("quote_followups", "_check_quote_followups"),
 )
 
 
@@ -211,14 +213,12 @@ class BackgroundJobs:
         self.context.alarms.check_due(datetime.now())
 
     def _check_etsy_orders(self) -> None:
-        """Every 10 minutes: his new paid Etsy orders brought in (nothing until he's connected Etsy), said as they come
-        (core/etsy_api.sync)."""
+        """Every 10 minutes: his new paid Etsy orders brought in (nothing until he's connected Etsy), Etsy asked on a
+        thread of its own so the store lock is never held for it, and what came in said through the gate
+        (core/etsy_api.sync_in_background)."""
         from core import etsy_api
 
-        said = etsy_api.sync(self.context)
-        notifications = getattr(self.context, "notifications", None)
-        if said and notifications is not None:
-            notifications.notify(title="Etsy orders", message=said, level="info", source="printer")
+        etsy_api.sync_in_background(self.context)
 
     def _check_printer(self) -> None:
         """Every minute: one look at his 3D printer through its kept-open link (no network wait; nothing without one set
@@ -487,6 +487,19 @@ class BackgroundJobs:
         from core import morning_briefing
 
         self._offers.extend(morning_briefing.offer(self.context, now))
+
+    def _check_quote_followups(self, now: datetime, today_iso: str) -> None:
+        """Quotes sent with no answer (core/quote_followups.offer): each follow-up due proposed as a card for his yes,
+        the ones let go said, through the gate."""
+        from core import quote_followups
+
+        self._offers.extend(quote_followups.offer(self.context, now))
+
+    def _check_filament_reorder(self, now: datetime, today_iso: str) -> None:
+        """A filament spool running low, said once a week with what to buy (core/filament.offer), through the gate."""
+        from core import filament
+
+        self._offers.extend(filament.offer(self.context, now))
 
     def _check_habit_offer(self, now: datetime, today_iso: str) -> None:
         """A routine offered from a habit of his (core/habit_offers.py, DEC-0294): the same kind of thing on the same

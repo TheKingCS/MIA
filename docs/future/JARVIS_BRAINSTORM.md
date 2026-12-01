@@ -344,6 +344,32 @@ New ideas, each checked against what's there first:
 - *Built 2026-11-24 too:* his rain gauge (`log_rain`, counted by "should I water?") and a batch of meat birds to
   processing day (`core/broiler_batch.py`).
 
+## Round 20 (2026-11-30, after the print business was built): the workshop that runs itself
+
+Zac, 2026-11-30: "brainstorm how to make MIA more Jarvis like in the same theme we have been building her towards".
+The print business (docs/future/PRINT_BUSINESS_PLAN.md) gave her hands in the workshop: a printer she watches, a
+queue, filament, a catalog of parts and a shop. Jarvis in a workshop is the one who hears the problem and hands back
+the part, and keeps the shop stocked without being asked. The same rules hold: facts in code, the model phrases;
+unprompted words through the gate; his press for anything that prints, buys or posts.
+
+- **A need becomes a part** (built, core/print_catalog.suggest): "the hose keeps falling off the post" is a pipe clip
+  for a 5/8 inch hose, "the greenhouse plastic blows loose on the 3/4 inch EMT hoops" a film clip at 23.4 mm, made and
+  sliced in his prints folder. Next: more needs as the catalog grows, and asking for the one size he didn't say.
+- **Filament ordered in time** (built, core/filament.offer, the daily check filament_reorder): a spool at its reorder
+  point, or with under two weeks at his pace, said once a week through the gate with what to buy and its price.
+- **The shop in the morning** (built, core/print_shop.morning_line): ready to pack, the queue, the printer needing him,
+  low filament. Next: Etsy sales since yesterday named in it once the shop is connected (core/etsy_api.sync keeps them).
+- **A failure explained** (to build, S): a failed print's HMS code looked up in her offline library when it has Bambu's
+  wiki, with what to check, and the camera's frame beside it; until then, the code said plainly (as now).
+- **The print's shape on the glasses** (to build, S, waits on the glasses' display step): the progress line and the
+  next print's name as a glance, like the printer card on the phone.
+- **"Print one of those again"** (built, core/print_queue.again): the last thing he printed, or the last of a
+  product, queued by name from the history ("print another egg rack").
+- **Sales teach the shelf** (to build, M): which printed products sell, from the Etsy orders, so "print for stock"
+  suggests how many of each to keep on the shelf (core/goods.demand already does this for market days).
+- **Real times against Bambu's** (built, core/print_queue.real_time): how long his printer really took for a file is
+  said beside Bambu's estimate when he starts it again. Next: quotes and the queue's "done by" from it.
+
 ## Round 19 (2026-11-26, after round 18 was built): from his records to his whole picture
 
 A live check of everyday asks found three gaps: "how's the garage rewire coming along?" got "I'm not aware of any

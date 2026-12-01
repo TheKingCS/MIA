@@ -106,7 +106,8 @@
     },
     "background": [
       "printer",
-      "etsy_orders"
+      "etsy_orders",
+      "filament_reorder"
     ]
   }
 }

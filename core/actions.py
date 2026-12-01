@@ -490,6 +490,7 @@ import core.print_shop  # noqa: E402,F401  (the print shop: its settings, a prin
 import core.etsy_orders  # noqa: E402,F401  (his Etsy sales brought in as orders, DEC-0297)
 import core.etsy_api  # noqa: E402,F401  (printshop.etsy_draft: a product's listing drafted on his Etsy shop)
 import core.print_catalog  # noqa: E402,F401  (printcatalog.make: a homestead part from the print catalog)
+import core.quote_followups  # noqa: E402,F401  (quote.followup: a quote's follow-up email drafted)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)

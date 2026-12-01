@@ -24,7 +24,8 @@ overlap, which slicers merge, so every item prints with no supports flat on the 
 **Making one** (`make`, the action `printcatalog.make`: it writes files into his prints folder, his yes on the page or
 by voice): his sizes checked against each one's range (a size out of range is said, never stretched), the bed's size
 (256 mm on a P1P) checked, the files named so nothing earlier is overwritten. `page` lists the catalog for the Printer
-page; `say` for voice ("what can you print for the homestead?").
+page; `say` for voice ("what can you print for the homestead?"); `suggest` turns a need he says into the part that
+answers it at his size ("the hose keeps falling off the post" is a pipe clip for a 5/8 inch hose).
 """
 
 from __future__ import annotations
@@ -155,43 +156,46 @@ def _label(s: dict) -> dict:
 
 
 def _winder(s: dict) -> dict:
-    """An H: two end bars and a middle bar to wind twine on."""
-    length, wide, t = s["length"], 50.0, 4.0
-    shape = _Shape().box(0, 0, 0, length, 12, t)
-    shape.box(0, 0, 0, 12, wide, t).box(length - 12, 0, 0, length, wide, t)
-    shape.box(0, wide - 12, 0, length, wide, t)
-    shape.box(length / 2 - 6, 0, 0, length / 2 + 6, wide, t)
+    """An H: two end bars across, and one bar between their middles that the twine winds round (the end bars keep it
+    from sliding off)."""
+    length, wide, t, bar = s["length"], 50.0, 4.0, 12.0
+    shape = _Shape().box(0, 0, 0, bar, wide, t).box(length - bar, 0, 0, length, wide, t)
+    shape.box(bar - 0.2, wide / 2 - 8, 0, length - bar + 0.2, wide / 2 + 8, t)
     return _done([("winder", shape.tris)], (length, wide, t), shape.volume)
 
 
 def _dibber(s: dict) -> dict:
-    """A round handle with a stepped tip: the steps at 1 and 2 inches are the depths seeds go in."""
+    """A round handle with a stepped tip: the steps at 1 and 2 inches from the tip are the depths seeds go in. Made
+    handle down, narrowing upward, so it prints with nothing hanging in the air; each step sinks 0.2 mm into the one
+    below, so the slicer joins them."""
     length, d = s["length"], s["diameter"]
-    shape = _Shape().post(0, 0, 0, 25.4, d * 0.5)  # the tip: one inch
-    shape.post(0, 0, 25.4, 25.4, d * 0.75)  # the second inch
-    shape.post(0, 0, 50.8, max(10.0, length - 50.8), d)  # the handle
-    return _done([("dibber", shape.tris)], (d, d, max(length, 60.8)), shape.volume)
+    handle = max(10.0, length - 50.8)
+    shape = _Shape().post(0, 0, 0, handle, d)  # the handle, on the bed
+    shape.post(0, 0, handle - 0.2, 25.6, d * 0.75)  # the second inch
+    shape.post(0, 0, handle + 25.2, 25.6, d * 0.5)  # the tip: the last inch
+    return _done([("dibber", shape.tris)], (d, d, handle + 50.8), shape.volume)
 
 
 def _egg_rack(s: dict) -> dict:
-    """A plate with rows of rings, each an egg's seat."""
+    """A plate with rows of rings, each an egg's seat, sunk 0.2 mm into the plate so the slicer joins them."""
     cols, rows, pitch, seat = int(s["columns"]), int(s["rows"]), 48.0, 38.0
     w, d, t = cols * pitch, rows * pitch, 2.4
     shape = _Shape().box(0, 0, 0, w, d, t)
     for i in range(cols):
         for j in range(rows):
-            shape.ring(pitch / 2 + i * pitch, pitch / 2 + j * pitch, t, 10.0, seat + 4.0, seat)
+            shape.ring(pitch / 2 + i * pitch, pitch / 2 + j * pitch, t - 0.2, 10.2, seat + 4.0, seat)  # sunk in
     return _done([("rack", shape.tris)], (w, d, t + 10.0), shape.volume)
 
 
 def _pipe_clip(s: dict) -> dict:
-    """A snap ring the pipe presses into, on a flat tab to screw to a post or wall."""
+    """A snap ring the pipe presses into, on a flat tab to screw to a post or wall (the tab overlapping the ring 2 mm,
+    so they join)."""
     inner = s["pipe"] + 0.3
     wall, width = 3.0, s["width"]
     outer = inner + 2 * wall
     shape = _Shape().arc(0, 0, 0, width, outer, inner, 90 + 50, 450 - 50)  # open 100 degrees at the top
     tab = outer / 2 + 14
-    shape.box(-tab, -outer / 2 - 4, 0, tab, -outer / 2 + 1, width)
+    shape.box(-tab, -outer / 2 - 4, 0, tab, -outer / 2 + 2, width)  # overlaps the ring by 2 mm, so they join
     return _done([("clip", shape.tris)], (2 * tab, outer + 4, width), shape.volume)
 
 
@@ -244,7 +248,7 @@ ITEMS = (
     Item("dibber", "Seed dibber", "garden",
          "Pokes planting holes; the steps mark 1 and 2 inches deep, the depths most seeds want.",
          (Size("length", "Length", 120, 70, 200), Size("diameter", "Handle diameter", 20, 14, 30)),
-         PLA, "Upright, the tip down; a brim helps it stand."),
+         PLA, "Upright, handle down (no supports); a brim helps it stand."),
     Item("egg-rack", "Egg rack", "chickens", "Rows of seats that hold eggs on the counter or in the fridge, oldest first.",
          (Size("columns", "Eggs across", 4, 1, 5, ""), Size("rows", "Rows", 3, 1, 5, "")),
          PLA, "Flat on the bed, no supports."),
@@ -252,7 +256,8 @@ ITEMS = (
          "Holds a water or irrigation pipe to a post or wall; the pipe snaps in.",
          (Size("pipe", "Pipe's outside diameter (1/2 in PVC 21.3, 3/4 in PVC 26.7, 1/2 in PEX 15.9)", 21.3, 10, 60),
           Size("width", "Clip width", 15, 8, 40)),
-         PETG, "On its side with the tab flat on the bed; drill the screw holes, or add them in the slicer."),
+         PETG, "As it's made, its profile flat on the bed (no supports); drill the screw holes, or add them in the "
+               "slicer."),
     Item("hook", "Tool hook", "workshop", "Screws to a wall or a post: hangs a rake, hose or tool by its handle.",
          (Size("width", "Width", 20, 12, 50), Size("reach", "Reach", 40, 20, 100), Size("height", "Plate height", 50,
                                                                                          30, 120)),
@@ -401,6 +406,56 @@ def named(words: str) -> Optional[Item]:
             if all(w in said for w in core) and len(name) > length:
                 best, length = item, len(name)
     return best
+
+
+# What he might say he needs, and the part that answers it (Jarvis round 20: "the hose keeps falling off the post"
+# is a pipe clip at the hose's size). Each a pattern over his words, the most particular first.
+NEEDS = (
+    (r"\b(?:greenhouse|hoop ?house|high tunnel)\b.*\b(?:plastic|film|cover|sheeting)\b|\b(?:plastic|film|cover|"
+     r"sheeting)\b.*\b(?:greenhouse|hoop ?house|hoops?)\b", "film-clip"),
+    (r"\b(?:hose|pipe|drip ?line|irrigation|water line|pex|pvc)\b", "pipe-clip"),
+    (r"\b(?:start(?:ing)? seeds?|seedlings?|seed (?:pots?|starting)|pots? for (?:seeds|starts))\b", "seed-pot"),
+    (r"\b(?:labels?|which (?:plant|row|variety)|mark(?:ing)? (?:the )?(?:rows?|plants?))\b", "label"),
+    (r"\b(?:twine|string)\b.*\b(?:tangl\w*|wind\w*|mess)\b|\b(?:tangl\w*)\b.*\btwine\b", "winder"),
+    (r"\b(?:dibb\w*|holes? for (?:seeds|planting)|planting holes?)\b", "dibber"),
+    (r"\beggs?\b", "egg-rack"),
+    (r"\b(?:rake|shovel|hoe|tools?|extension cord)\b.*\b(?:hang\w*|wall|floor|hook)\b|\bhang (?:up )?(?:my |the )?"
+     r"(?:rake|shovel|hoe|tools?)\b", "hook"),
+    (r"\b(?:sensor|relay|esp32|board|arduino)\b.*\b(?:box|case|enclosure|weather|protect\w*)\b", "enclosure"),
+)
+# A pipe or hose said by its trade size, as its outside diameter in mm.
+TRADE_SIZES = (
+    (r"\b(?:1/2|half)[- ]?(?:inch|in|\")?\s*pex\b", 15.9), (r"\b(?:3/4|three quarter)[- ]?(?:inch|in|\")?\s*pex\b", 22.2),
+    (r"\b(?:1/2|half)[- ]?(?:inch|in|\")?\s*emt\b", 17.9), (r"\b(?:3/4|three quarter)[- ]?(?:inch|in|\")?\s*emt\b", 23.4),
+    (r"\b1[- ]?(?:inch|in|\")\s*emt\b", 29.5),
+    (r"\b(?:1/2|half)[- ]?(?:inch|in|\")?\s*(?:pvc|pipe)\b", 21.3), (r"\b(?:3/4|three quarter)[- ]?(?:inch|in|\")?\s*(?:pvc|pipe)\b", 26.7),
+    (r"\b1[- ]?(?:inch|in|\")\s*(?:pvc|pipe)\b", 33.4),
+    (r"\b(?:5/8|five eighths?)[- ]?(?:inch|in|\")?\s*(?:garden )?hose\b", 22.0),
+    (r"\b(?:3/4|three quarter)[- ]?(?:inch|in|\")?\s*(?:garden )?hose\b", 26.0),
+    (r"\b(?:1/2|half)[- ]?(?:inch|in|\")?\s*(?:drip|poly) ?(?:line|tubing)?\b", 16.0),
+    (r"\bgarden hose\b|\bhose\b", 22.0),  # a garden hose with no size: 5/8 inch, the usual one
+)
+
+
+def suggest(words: str) -> Optional[dict]:
+    """Pure logic. The part his need calls for (Jarvis round 20): {item, sizes, why}, from what he says is wrong or
+    wanted ("the hose keeps falling off the post", "the greenhouse plastic blows loose", "my seedlings get mixed up"),
+    with a pipe or hose's trade size read as its outside diameter; None when no part answers it."""
+    import re
+
+    said = " ".join(str(words or "").lower().replace("’", "'").split())
+    for pattern, item_id in NEEDS:
+        if re.search(pattern, said):
+            item, sizes = BY_ID[item_id], {}
+            if item_id in ("pipe-clip", "film-clip"):
+                diameter = next((mm for p, mm in TRADE_SIZES if re.search(p, said)), None)
+                if diameter is not None:
+                    sizes["pipe"] = diameter
+            why = item.what
+            if sizes.get("pipe"):
+                why += f" Made for a {sizes['pipe']:g} mm pipe, from the size you said."
+            return {"item": item, "sizes": sizes, "why": why}
+    return None
 
 
 def say(context, area: str = "") -> str:

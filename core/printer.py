@@ -646,7 +646,8 @@ def _file(context, params):
 
 
 def _describe_print(context, params) -> str:
-    """The approval sentence for printer.print: the file, its time and grams, and that the plate must be clear."""
+    """The approval sentence for printer.print: the file, its time and grams (and how long it really took last time,
+    when that differs: core/print_queue.real_time), and that the plate must be clear."""
     from core.actions import ActionError
 
     path = _file(context, params)
@@ -656,6 +657,11 @@ def _describe_print(context, params) -> str:
     seconds, grams = slice_info(path)
     how = ", ".join(x for x in (f"about {said_time(seconds)}" if seconds else "", f"{grams:g} g of filament"
                                 if grams else "") if x)
+    from core.print_queue import real_time
+
+    real = real_time(context, path.relative_to(prints_folder(context).resolve()).as_posix())
+    if real and seconds and abs(real - seconds) >= 300:  # his printer's own time, when it differs by 5 minutes or more
+        how += f"; it really took about {said_time(real)} last time"
     return (f"Start \"{_name(path)}\" on {the_printer(context).name}" + (f" ({how})" if how else "")
             + ". The plate must be clear and the filament loaded.")
 

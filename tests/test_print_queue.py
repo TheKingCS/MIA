@@ -245,3 +245,16 @@ def test_undoing_an_older_queue_action_never_loses_a_print_counted_since(shop):
     assert [e["name"] for e in got["entries"]] == ["Sarah's planters"]  # the undone file's entry taken out
     assert got["entries"][0]["printed"] == 1 and len(got["history"]) == 1  # the plate counted since, kept
     assert print_queue.merge_on_undo(path, b"{}", "printqueue_printed") == b"{}"  # undoing a count is whole
+
+
+def test_another_of_something_printed_is_queued_and_its_real_time_is_said(shop):
+    from core.actions import ACTION_TYPES
+    from core.assistant_printer_actions import _print_queue
+
+    print_queue.queue_recipe(shop, shop.recipe.recipe_id, 1)
+    _print_one(shop, True, datetime(2026, 11, 30, 8))  # it really took 90 minutes; Bambu said 2 h 5 min
+    assert print_queue.real_time(shop, "planter.3mf") == 90 * 60
+    assert "it really took about 1 h 30 min last time" in ACTION_TYPES["printer.print"].describe(shop, {"file": "planter"})
+    assert _print_queue(shop, {"what": "again", "name": "mini planters"}) == "Queued 1 print of Mini planter for stock " \
+                                                                           "(2 pieces)."
+    assert "I don't see a print called a dragon" in _print_queue(shop, {"what": "again", "name": "a dragon"})

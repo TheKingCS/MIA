@@ -18,6 +18,9 @@ day, and the days that leaves; low when it's at or under its reorder point, or u
 prints. **What to buy** (`reorder`): each low spool, how many 1 kg spools bring it to `COVER_DAYS` at that pace (one at
 least), at the price last seen.
 
+**Said in time** (`offer`, the daily check "filament_reorder"): a low spool is said once a week through the
+communication gate, with what to buy and its price, so it's ordered before it runs out.
+
 **Prices** (`check_prices`, one at a time): each spool's supplier, when it's a product page's address, read in her
 price check window (core/store_window: a real Edge window, minimized unless he watches): only the page's own structured
 price (its first product's schema.org offers, else its price meta tags), in his currency, and only when the page states
@@ -398,3 +401,32 @@ def say(context, now: Optional[datetime] = None) -> str:
         else:
             said += " Say \"check filament prices\" and I'll read each spool's page."
     return said
+
+
+def offer(context, now: Optional[datetime] = None) -> list:
+    """The daily check "filament_reorder" (Jarvis round 20): when a spool runs low (at its reorder point, or under
+    `LEAD_DAYS` at his pace), one paced message through the communication gate saying which, how long it lasts, and
+    what to buy at the price last seen; at most once a week for the same spools (its fingerprint), and nothing when
+    none is low. Ordering stays his press."""
+    from core.communication_gate import AMBIENT, Candidate
+
+    now = now or datetime.now()
+    order = reorder(context, now)
+    if not order["rows"]:
+        return []
+    low = {r["id"]: r for r in stock(context, now) if r["low"]}
+    parts = []
+    for row in order["rows"]:
+        spool = low.get(row["id"], {})
+        days = f", about {spool['days_left']} days left" if spool.get("days_left") is not None else ""
+        parts.append(f"{row['name']} ({spool.get('grams', 0)} g{days}): {row['spools']} spool"
+                     f"{'s' if row['spools'] != 1 else ''}" + (f" at {row['price_text']}" if row["price"] is not None
+                                                               else ""))
+    said = "Filament running low: " + "; ".join(parts) + "."
+    said += (f" About {order['total_text']} in all; the Printer page's Buy opens each one's page." if order["total_text"]
+             else " Say \"check filament prices\" and I'll read each one's page.")
+    week = now.isocalendar()
+    names = ",".join(sorted(r["id"] for r in order["rows"]))
+    return [Candidate(topic="filament_reorder", title="Filament running low", message=said, urgency=AMBIENT,
+                      source="system", fingerprint=f"filament-{names}-{week[0]}-{week[1]}")]
+

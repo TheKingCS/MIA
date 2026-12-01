@@ -60,11 +60,22 @@ class Item:
 
 @dataclass
 class Cut:
-    """One part to cut: what it is, how many, its length in inches, and the stock it comes from."""
+    """One part to cut: what it is, how many, its length in inches, and the stock it comes from. A part longer than
+    the longest board (`STOCK_LENGTHS`) is cut in equal pieces joined over a support (a joist, a stud, a post), said in
+    its name, so no cut is ever longer than a board (the whole-range check, 2026-11-30: a 20 ft wall's plate)."""
     part: str
     qty: int
     length_in: float
     stock: str = ""
+
+    def __post_init__(self) -> None:
+        """Splits a part longer than the longest board into equal pieces."""
+        longest = STOCK_LENGTHS[-1] * 12
+        if self.length_in > longest + 0.01:
+            pieces = math.ceil(self.length_in / longest)
+            self.part = f"{self.part} (each in {pieces} pieces, joined over a support)"
+            self.qty = int(self.qty) * pieces
+            self.length_in = round(self.length_in / pieces, 1)
 
 
 @dataclass
@@ -233,7 +244,7 @@ def floor_frame(span_ft: float, length_ft: float, spacing_in: int = 16, surface:
     out.cuts.append(Cut("joist", joists, each * 12 - 3, f"{size} x {stock} ft"))
     length, boards = buy_boards([length_ft * 12] * 2)
     out.add(f"{size} x {length} ft", boards, "", "rim joists")
-    out.cuts.append(Cut("rim joist", 2, length_ft * 12, f"{size} x {length} ft"))
+    out.cuts.append(Cut("rim joist", 2, length_ft * 12, f"{size} x {length} ft"))  # spliced past 16 ft (`Cut`)
     out.add(f"{size} joist hangers", joists * 2, "", "with hanger nails")
     if surface == "decking":
         rows = math.ceil(span_ft * 12 / 5.625)  # 5 1/2 in boards with an eighth gap

@@ -199,7 +199,7 @@
     const keys = async () => {
       const v = await MIAShell.form("Your Etsy App", [
         { name: "keystring", label: "Keystring", type: "text", required: true },
-        { name: "shared_secret", label: "Shared secret", type: "password" }]);
+        { name: "shared_secret", label: "Shared secret", type: "password", required: true }]);
       if (!v) return;
       try { MIAShell.say((await MIA.etsyKeys(v)).said); } catch (err) { MIAShell.say(err.message); }
       MIAShell.refresh();
@@ -216,7 +216,8 @@
       el("p", { class: "dim" }, e.connected ? "Connected to " + (e.shop || "your shop") + ": paid orders come in by themselves" +
         (e.last_sync ? " (last checked " + new Date(e.last_sync).toLocaleString() + ")" : "") + "."
         : "Connect your Etsy shop and paid orders come in by themselves. On etsy.com/developers, create an app with this " +
-          "callback address: " + (e.callback || "") + ". Then enter its keystring here and press Connect To Etsy."),
+          "callback address: " + (e.callback || "") + ". Then enter its keystring and shared secret here and press Connect To Etsy, " +
+          "from MIA on this PC (Etsy sends you back to it)."),
       e.said ? el("p", { class: "dim" }, e.said) : null,
       el("div", { class: "row-buttons" },
         btn(e.has_keys ? "Change App Keys" : "Enter App Keys", "btn-ghost", keys),

@@ -211,6 +211,18 @@ def due_day(said: str, today: Optional[date] = None) -> Optional[str]:
     return None
 
 
+def _action_follow_up_quote(context, arguments: dict) -> str:
+    """Tool follow_up_quote: a follow-up email drafted for a sent quote (quote.followup, core/quote_followups.py): he
+    presses Send."""
+    book = _book(context)
+    if book is None:
+        return "There's no business book here."
+    quote = _quote_named(book, str(arguments.get("quote") or ""))
+    if isinstance(quote, str):
+        return quote
+    return _run(context, "quote.followup", {"quote_id": quote.quote_id})
+
+
 def _action_accept_quote(context, arguments: dict) -> str:
     """Tool accept_quote: a quote accepted (quote.accept): it becomes an order, due when he says (`due_day`: a
     weekday, "tomorrow", "December 5", "12/5"); a day it can't read is asked again."""
@@ -281,9 +293,19 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     core/business_morning.py), best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
-    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote and order_status
-    (domain business; list_quotes also says which quotes are worth a follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
+    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote, order_status
+    and follow_up_quote (core/quote_followups.py) (domain business; list_quotes also says which quotes are worth a
+    follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
     titles (`_record_names`)."""
+    registry.register(AssistantAction(
+        name="follow_up_quote", domain="business",
+        description="Draft a follow-up email for a quote he sent that hasn't been answered (he presses Send).",
+        parameters={"type": "object", "properties": {
+            "quote": {"type": "string", "description": "The quote's title or the customer's name, as he said it."}},
+            "required": ["quote"]},
+        handler=_action_follow_up_quote,
+        trigger_phrases=("follow up on", "follow-up on", "chase the quote", "chase up"),
+    ))
     s = {"type": "string"}
 
     def tool(name, description, properties, required, handler, phrases, prompt_arg=""):

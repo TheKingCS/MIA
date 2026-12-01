@@ -85,10 +85,24 @@ def load(path: Path) -> dict:
 
 
 def _keep(context, data: dict) -> None:
-    """Keeps the keys and tokens (sealed at rest)."""
+    """Keeps the keys and tokens (sealed at rest), never as part of an undoable change: undo must never put an old,
+    rotated-out token back, nor keep a copy of one in the change history."""
+    from core.undo_log import outside_undo
+
     path = _path(context)
     path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_write_text(path, json.dumps(data))
+    with outside_undo():
+        atomic_write_text(path, json.dumps(data))
+
+
+def _update(context, **fields) -> dict:
+    """Changes some of what's kept, read fresh first (a Disconnect or a new Connect while a sync was out is never
+    undone by it), only while he's still connected; returns what's kept now."""
+    got = load(_path(context))
+    if got.get("refresh_token"):
+        got.update(fields)
+        _keep(context, got)
+    return got
 
 
 def connected(context) -> bool:
@@ -107,13 +121,14 @@ def state(context) -> dict:
 
 
 def set_keys(context, keystring: str, shared_secret: str = "") -> str:
-    """Keeps his Etsy app's keystring (and shared secret); a new key forgets any sign-in. ValueError for one that
-    can't be a keystring."""
+    """Keeps his Etsy app's keystring and shared secret (Etsy's API asks for both, as "keystring:secret"); a new key
+    forgets any sign-in. ValueError for one that can't be a keystring or a missing secret."""
     keystring, shared_secret = str(keystring or "").strip(), str(shared_secret or "").strip()
     if not keystring.isalnum() or not 10 <= len(keystring) <= 64:
         raise ValueError("The keystring is the letters and digits Etsy shows for your app (Your Apps, then the app).")
-    if shared_secret and (not shared_secret.isalnum() or len(shared_secret) > 64):
-        raise ValueError("The shared secret is letters and digits, from the same page.")
+    if not shared_secret or not shared_secret.isalnum() or len(shared_secret) > 64:
+        raise ValueError("The shared secret is the letters and digits on the same page as the keystring: Etsy asks "
+                         "for both.")
     _keep(context, {"keystring": keystring, "shared_secret": shared_secret})
     return "Kept your Etsy app's keys. Press Connect To Etsy to sign MIA in to your shop."
 
@@ -137,13 +152,13 @@ def _b64(data: bytes) -> str:
 
 
 def authorize_url(context) -> str:
-    """Etsy's sign-in page for his shop, with a fresh PKCE verifier and state kept for the callback. ValueError
-    without his app's keystring."""
+    """Etsy's sign-in page for his shop, with a fresh PKCE verifier and state kept for the callback (with when it was
+    made: it lives ten minutes). ValueError without his app's keystring."""
     got = load(_path(context))
     if not got.get("keystring"):
         raise ValueError("Enter your Etsy app's keystring first (the Printer page's Etsy section).")
     verifier, state_value = _b64(secrets.token_bytes(48)), _b64(secrets.token_bytes(16))
-    got.update({"verifier": verifier, "state": state_value})
+    got.update({"verifier": verifier, "state": state_value, "state_at": time.time()})
     _keep(context, got)
     query = {"response_type": "code", "client_id": got["keystring"], "redirect_uri": callback(context),
              "scope": SCOPES, "state": state_value,
@@ -155,11 +170,12 @@ Fetch = Callable[[str, str, dict, Optional[bytes]], dict]
 
 
 def _fetch(method: str, url: str, headers: dict, body: Optional[bytes] = None) -> dict:
-    """One request to Etsy, its JSON back; ValueError with Etsy's own error for a refusal or anything unexpected."""
+    """One request to Etsy, its JSON back (up to 20 MB: Etsy's category tree is big); ValueError with Etsy's own
+    error for a refusal or anything unexpected."""
     request = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=20) as answer:
-            data = answer.read(2_000_000)
+            data = answer.read(20_000_000)
     except urllib.error.HTTPError as problem:
         try:
             said = json.loads(problem.read(20000).decode("utf-8", "replace"))
@@ -184,7 +200,8 @@ def _fetcher(context) -> Fetch:
 
 
 def _api_key(got: dict) -> str:
-    """The x-api-key header: the keystring, with the shared secret after a colon when he gave one."""
+    """The x-api-key header: the keystring and the shared secret, joined by a colon (the keystring alone for keys
+    kept before the secret was asked for)."""
     return f"{got['keystring']}:{got['shared_secret']}" if got.get("shared_secret") else got["keystring"]
 
 
@@ -201,11 +218,18 @@ def _tokens(context, got: dict, form: dict) -> dict:
 
 
 def finish(context, code: str, state_value: str) -> str:
-    """The callback: the code exchanged for his tokens (the state must be the one sent), then his shop found. Says
-    which shop; ValueError when it can't be done."""
+    """The callback: the code exchanged for his tokens (the state must be the one sent, within ten minutes, and is
+    used once), then his shop found. Says which shop; ValueError when it can't be done."""
     got = load(_path(context))
     if not got.get("verifier") or not state_value or state_value != got.get("state"):
         raise ValueError("That sign-in didn't come from MIA's Connect: press Connect To Etsy again.")
+    verifier = got.pop("verifier")
+    got.pop("state", None)
+    fresh = time.time() - float(got.pop("state_at", 0) or 0) <= 600
+    _keep(context, got)  # a state is used once
+    if not fresh:
+        raise ValueError("That sign-in took more than ten minutes: press Connect To Etsy again.")
+    got["verifier"] = verifier
     got = _tokens(context, got, {"grant_type": "authorization_code", "redirect_uri": callback(context),
                                  "code": str(code or ""), "code_verifier": got["verifier"]})
     got.pop("verifier", None)
@@ -248,10 +272,12 @@ def _money(value) -> float:
 
 def sales_of(receipts: list) -> list[dict]:
     """Pure logic. Etsy's paid receipts as sales, one an item, the shape core/etsy_orders reads: {order, buyer, item,
-    quantity, price, date}."""
+    quantity, price, date, listing}."""
     out = []
     for receipt in receipts:
         if not isinstance(receipt, dict) or not receipt.get("receipt_id"):
+            continue
+        if receipt.get("is_canceled") or str(receipt.get("status") or "").lower() in ("canceled", "cancelled"):
             continue
         when = receipt.get("create_timestamp") or receipt.get("created_timestamp")
         date = datetime.fromtimestamp(float(when)).strftime("%m/%d/%Y") if when else ""
@@ -261,58 +287,147 @@ def sales_of(receipts: list) -> list[dict]:
             quantity = max(1, int(item.get("quantity") or 1))
             out.append({"order": str(receipt["receipt_id"]), "buyer": str(receipt.get("name") or ""),
                         "item": str(item.get("title") or ""), "quantity": quantity,
-                        "price": round(_money(item.get("price")) * quantity, 2), "date": date})
+                        "price": round(_money(item.get("price")) * quantity, 2), "date": date,
+                        "listing": str(item.get("listing_id") or "")})
     return out
 
 
+PAGE = 100
+
+
 def receipts(context, got: dict) -> list:
-    """His shop's paid receipts since the last sync (up to 100, newest first)."""
-    answer = _get(context, got, f"/application/shops/{urllib.parse.quote(got['shop_id'])}/receipts",
-                  {"was_paid": "true", "min_created": int(got.get("since") or 0), "limit": 100})
-    return [r for r in answer.get("results") or [] if isinstance(r, dict)]
+    """His shop's paid receipts since the last sync, every page of them (Etsy gives 100 at a time)."""
+    out, offset = [], 0
+    while True:
+        answer = _get(context, got, f"/application/shops/{urllib.parse.quote(got['shop_id'])}/receipts",
+                      {"was_paid": "true", "min_created": int(got.get("since") or 0), "limit": PAGE,
+                       "offset": offset})
+        page = [r for r in answer.get("results") or [] if isinstance(r, dict)]
+        out += page
+        offset += len(page)
+        if len(page) < PAGE or offset >= int(answer.get("count") or 0) or offset >= 2000:
+            return out
 
 
-def sync(context) -> str:
-    """Brings in his new paid Etsy orders (see the module docstring), as MIA's own change under the grant check; says
-    what came in ("" with nothing new, not connected, or held back by a stop-everything). Never raises: a problem is
-    kept for the page and said once."""
+def fetch_new(context) -> Optional[tuple[int, list]]:
+    """The network half of a sync (no store is touched, so it runs without the store lock): (when it started, the
+    sales since the last one); None when he isn't connected; ValueError for Etsy saying no or not answering."""
+    got = load(_path(context))
+    if not (got.get("refresh_token") and got.get("shop_id")):
+        return None
+    started = int(time.time())
+    got = _token(context, got)
+    return started, sales_of(receipts(context, got))
+
+
+def bring_in(context, started: int, sales: list) -> str:
+    """The stores' half of a sync (the caller holds the store lock): the new sales brought in as orders as MIA's own
+    change under the grant check, undoable; a sale no printed product names kept as unplaced and said once. Returns
+    what to say ("" when nothing's new)."""
     from core import etsy_orders, grants
     from core.actions import ActionError
     from core.person_settings import person_id
     from core.undo_log import recording
 
-    got = load(_path(context))
-    if not (got.get("refresh_token") and got.get("shop_id")) or getattr(context, "business", None) is None:
+    if getattr(context, "business", None) is None:
         return ""
     try:
         grants.require("printshop.import_orders", grants.MIA, granted=True)  # connecting Etsy is his yes to this
     except ActionError:
         return ""
-    started = int(time.time())
-    try:
-        got = _token(context, got)
-        sales = sales_of(receipts(context, got))
-    except ValueError as problem:
-        said = str(problem)
-        if got.get("said") != said:
-            got["said"] = said
-            _keep(context, got)
-            return f"Etsy: {said}"
-        return ""
+    plan = etsy_orders.plan_sales(context, sales)
     said = ""
-    if sales:
+    if plan["new"]:
         with recording("etsy_orders", person_id(context)) as change:
             try:
                 said = etsy_orders.import_sales(context, sales)
             except ValueError:
-                said = ""  # nothing new
+                said = ""
         undo = getattr(context, "undo", None)
         if undo is not None and change.files:
             change.by, change.summary = "mia", "Brought in new Etsy orders"
             undo.add(change)
-    got.update({"since": started - 3600, "last_sync": datetime.now().isoformat(timespec="minutes"), "said": said})
-    _keep(context, got)
+    kept = load(_path(context))
+    before = set(kept.get("unplaced") or [])
+    unplaced = sorted(before | set(plan["unknown"]))[-50:]
+    new_unplaced = [u for u in plan["unknown"] if u not in before]
+    if new_unplaced and not plan["new"]:
+        said = ("New Etsy sales I couldn't match to a printed product, so not brought in: "
+                f"{', '.join(new_unplaced[:5])}. Choose what each sliced file makes on the Printer page, or add them "
+                "as orders yourself.")
+    _update(context, since=started - 2 * 86400, last_sync=datetime.now().isoformat(timespec="minutes"),
+            said=said or kept.get("said", ""), unplaced=unplaced)
     return said
+
+
+def sync(context) -> str:
+    """A whole sync in one go (voice, tests): `fetch_new`, then `bring_in`. Says what came in ("" with nothing new or
+    not connected); a problem with Etsy is kept for the page and said once."""
+    try:
+        got = fetch_new(context)
+    except ValueError as problem:
+        said = str(problem)
+        kept = load(_path(context))
+        if kept.get("said") != said:
+            _update(context, said=said)
+            return f"Etsy: {said}"
+        return ""
+    if got is None:
+        return ""
+    return bring_in(context, *got)
+
+
+_syncing = __import__("threading").Lock()
+
+
+def sync_in_background(context) -> None:
+    """The background job's sync (core/background_jobs, every 10 minutes): Etsy is asked on a thread of its own, so a
+    slow Etsy never holds the store lock or the scheduler; the orders are brought in under the store lock, and what
+    came in is said through the communication gate. One at a time."""
+    import threading
+
+    if not connected(context) or not _syncing.acquire(blocking=False):
+        return
+
+    def run() -> None:
+        try:
+            try:
+                got = fetch_new(context)
+            except ValueError as problem:
+                kept = load(_path(context))
+                if kept.get("said") != str(problem):
+                    _update(context, said=str(problem))
+                    _say(context, f"Etsy: {problem}")
+                return
+            if got is None:
+                return
+            lock = getattr(context, "store_lock", None)
+            if lock is not None:
+                with lock:
+                    said = bring_in(context, *got)
+            else:
+                said = bring_in(context, *got)
+            if said:
+                _say(context, said)
+        except Exception:  # noqa: BLE001 - a sync that fails tries again next time
+            log.exception("The Etsy sync failed")
+        finally:
+            _syncing.release()
+
+    threading.Thread(target=run, name="etsy-sync", daemon=True).start()
+
+
+def _say(context, said: str) -> None:
+    """What a sync found, through the communication gate (an unprompted message: never straight to a notification)."""
+    from core.communication_gate import AMBIENT, Candidate
+
+    gate = getattr(context, "communication", None)
+    if gate is None:
+        return
+    try:
+        gate.offer(Candidate(topic="etsy_orders", title="Etsy orders", message=said, urgency=AMBIENT, source="system"))
+    except Exception:  # noqa: BLE001 - a message that can't be offered never stops the sync
+        log.exception("Couldn't offer the Etsy sync's message")
 
 
 # ------------------------------------------------------------------ his listings, drafted on Etsy (the store set up)
@@ -365,8 +480,9 @@ def category_for(tree: list, recipe) -> Optional[tuple]:
 
 def draft_plan(context, recipe_id: str) -> dict:
     """What drafting a product's listing on Etsy would send: {recipe, listing (core/print_shop.listing), category
-    (id, path), shipping_profile_id}, from his records and his shop's own settings. ValueError when it can't be:
-    not connected, no price, no category that fits, no shipping profile on his shop."""
+    (id, path), shipping_profile_id, readiness_state_id (his shop's first processing profile, None without one)}, from
+    his records and his shop's own settings. ValueError when it can't be: not connected, an Etsy listing already on the
+    product (never drafted twice), no price, no category that fits, no shipping profile on his shop."""
     from core import print_shop
     from core.print_queue import print_recipe
 
@@ -374,11 +490,16 @@ def draft_plan(context, recipe_id: str) -> dict:
     if not (got.get("refresh_token") and got.get("shop_id")):
         raise ValueError("Connect your Etsy shop first (the Printer page's Etsy section).")
     recipe = print_recipe(context, recipe_id)
+    products = getattr(context, "products", None)
+    product = products.get_product(recipe.product_id) if products is not None and recipe.product_id else None
+    if product is not None and any(lst.platform == "Etsy" and "/listing/" in str(lst.url or "")
+                                   for lst in product.listings):
+        raise ValueError(f"{recipe.name} has an Etsy listing already: edit it in Etsy's Shop Manager.")
     listing = print_shop.listing(context, recipe)
     if not (listing["his_price"] or listing["price"]):
         raise ValueError(f"{recipe.name} has no price yet: give the spool its cost, or the recipe its price.")
     got = _token(context, got)
-    tree = _get(context, got, "/application/seller-taxonomy/nodes").get("results") or []
+    tree = _taxonomy(context, got)
     category = category_for(tree, recipe)
     if category is None:
         raise ValueError(f"I couldn't find Etsy's category for {recipe.name}: give its recipe a category like "
@@ -388,13 +509,35 @@ def draft_plan(context, recipe_id: str) -> dict:
     if not profile or not profile.get("shipping_profile_id"):
         raise ValueError("Your Etsy shop has no shipping profile yet: make one in Shop Manager (Settings, Delivery "
                          "settings), then draft again.")
+    readiness = None
+    try:  # a processing profile (how long it takes to make), when his shop has one: newer shops need it
+        states = _get(context, got, f"/application/shops/{urllib.parse.quote(got['shop_id'])}/readiness-state-"
+                                    f"definitions")
+        first = next(iter(states.get("results") or []), None)
+        readiness = int(first["readiness_state_id"]) if first and first.get("readiness_state_id") else None
+    except (ValueError, KeyError, TypeError):
+        readiness = None
     return {"recipe": recipe, "listing": listing, "category": category,
-            "shipping_profile_id": int(profile["shipping_profile_id"])}
+            "shipping_profile_id": int(profile["shipping_profile_id"]), "readiness_state_id": readiness}
+
+
+_tree: dict = {}
+
+
+def _taxonomy(context, got: dict) -> list:
+    """Etsy's category tree, asked once a day (it's big, and both the card and the draft need it)."""
+    if _tree.get("at", 0) > time.time() - 86400 and _tree.get("fetch") is _fetcher(context):
+        return _tree["nodes"]
+    nodes = _get(context, got, "/application/seller-taxonomy/nodes").get("results") or []
+    _tree.update({"at": time.time(), "nodes": nodes, "fetch": _fetcher(context)})
+    return nodes
 
 
 def draft_listing(context, recipe_id: str) -> str:
-    """Creates the product's listing on Etsy as a draft (he publishes it there), from `draft_plan`, and keeps it on
-    the product as an inactive Etsy listing with its link. ValueError when it can't be done, with Etsy's own reason."""
+    """Creates the product's listing on Etsy as a draft (he publishes it there), from `draft_plan` (its processing
+    profile too, when his shop has one), and keeps it on the product as an inactive Etsy listing with its link, which
+    is how a later sale of that listing is matched to the product (core/etsy_orders.product_for). ValueError when it
+    can't be done, with Etsy's own reason."""
     plan = draft_plan(context, recipe_id)
     recipe, listing = plan["recipe"], plan["listing"]
     got = _token(context, load(_path(context)))
@@ -403,7 +546,8 @@ def draft_listing(context, recipe_id: str) -> str:
                  {"quantity": 1, "title": listing["title"], "description": listing["description"], "price": price,
                   "who_made": "i_did", "when_made": "made_to_order", "taxonomy_id": plan["category"][0],
                   "shipping_profile_id": plan["shipping_profile_id"], "tags": listing["tags"], "type": "physical",
-                  "is_supply": "false", "materials": [k for k in (listing["title"].split(" | ")[1:2]) if k]})
+                  "is_supply": "false", "materials": [k for k in (listing["title"].split(" | ")[1:2]) if k],
+                  "readiness_state_id": plan.get("readiness_state_id")})
     listing_id = made.get("listing_id")
     if not listing_id:
         raise ValueError("Etsy didn't make the draft.")
