@@ -205,8 +205,8 @@ def to_dict(program: Program) -> dict:
 
 def problems(program: Program) -> list[str]:
     """What's wrong with a program's shape: no stages; a stage without lessons or checks; a lesson without steps or
-    why; a check verified a way the program can't; a counted check without a mark and a unit; a recorded one without
-    a mark or a record MIA keeps; ids used twice."""
+    why; a check verified a way the program can't; a counted check without a mark and a unit; a measured one without
+    a mark or a tolerance; a recorded one without a mark or a record MIA keeps; ids used twice."""
     out = []
     if not program.stages:
         out.append("it has no stages")
@@ -220,10 +220,12 @@ def problems(program: Program) -> list[str]:
             if not l.steps or not l.why:
                 out.append(f"lesson {l.id} needs steps and why")
         for c in s.checks:
-            if c.how not in PLAIN_HOWS and c.how != RECORDED and c.how not in program.verifiers:
+            if c.how not in PLAIN_HOWS and c.how not in (RECORDED, "measured") and c.how not in program.verifiers:
                 out.append(f"check {c.id} is verified {c.how!r}, which this program can't")
             if c.how == "counted" and not (c.passes_at > 0 and c.unit):
                 out.append(f"check {c.id} is counted but has no mark or unit")
+            if c.how == "measured" and not (c.passes_at > 0 and "within" in c.unit):
+                out.append(f"check {c.id} is measured but has no mark or no tolerance (\"within 1/16 in\")")
             if c.how == RECORDED and not (c.passes_at > 0 and c.source in SOURCES):
                 out.append(f"check {c.id} is recorded but has no mark or no record MIA keeps")
     return out
@@ -430,12 +432,13 @@ def open_checks(book: PathBook, program: Program) -> list[Check]:
     return [c for c in stage_of(book, program).checks if not book.passed(program.id, c.id)]
 
 
-HOW_TO = {"counted": "time or measure it and tell me the number", "said": "tell me when you've done it"}
+HOW_TO = {"counted": "time or measure it and tell me the number", "said": "tell me when you've done it",
+          "measured": "measure each and tell me what it should be and what you got, like \"24 at 23 15/16\""}
 
 
 def next_step(book: PathBook, program: Program) -> str:
-    """Pure logic. What to work on now, and why: start, the first open check and the lesson behind it, or that the
-    program is done."""
+    """Pure logic. What to work on now, and why: start, the first open check (with its mark, for a counted or measured
+    one) and the lesson behind it, or that the program is done."""
     if book.path(program.id) is None:
         return f"Say \"start {program.name}\" and how much time you have, and I'll set up your plan."
     stage = stage_of(book, program)
@@ -445,7 +448,7 @@ def next_step(book: PathBook, program: Program) -> str:
     check = left[0]
     lesson = next((l for l in stage.lessons if check.about and check.about in l.about), stage.lessons[0])
     how = HOW_TO.get(check.how, "show me, and I'll check it")
-    if check.how == "counted":
+    if check.how in ("counted", "measured"):
         how += f" (passes at {check.passes_at:g} {check.unit})"
     return (f"{program.name}, stage {stage.number} ({stage.name}): next is \"{check.what}\" ({how}). The lesson for "
             f"it: {lesson.title}. {len(left)} check{'s' if len(left) != 1 else ''} left in this stage.")
@@ -614,8 +617,9 @@ def ensure_homework(context, today: Optional[date] = None) -> list:
 # ------------------------------------------------------------------ verifying (a verifier, or counted, or said)
 
 def verify(context, program: Program, check_id: str, payload) -> dict:
-    """A check verified by its program's verifier from what was sent (a recording, for guitar): the verifier decides
-    and the attempt is kept. ValueError for a check that isn't verified that way, or what can't be checked."""
+    """A check verified by its program's verifier from what was sent (a recording, for guitar), or by his
+    measurements for a "measured" check (core/measuring.py, any program's): the verifier decides and the attempt is
+    kept. ValueError for a check that isn't verified that way, or what can't be checked."""
     book = getattr(context, "paths", None)
     if book is None:
         raise ValueError("Learning paths aren't on this MIA.")
@@ -625,6 +629,10 @@ def verify(context, program: Program, check_id: str, payload) -> dict:
     _stage, check = found
     if check.how == RECORDED:
         return check_records(context, program, check)
+    if check.how == "measured":  # any program's: his measurements judged against the check's tolerance
+        from core import measuring
+
+        return measuring.verify(context, program, check, payload)
     verifier = program.verifiers.get(check.how)
     if verifier is None:
         raise ValueError("That check is counted or said: tell me how it went.")

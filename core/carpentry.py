@@ -79,7 +79,7 @@ STAGES: tuple[Stage, ...] = (
         Check("safety_said", "Tell MIA what to wear running a circular saw, and what to do before changing its blade",
               "said"),
         Check("ten_marks", "Measure and mark ten lengths MIA reads out, then check each with her, to 1/16 in",
-              "counted", passes_at=10, unit="marks within 1/16 in"),
+              "measured", passes_at=10, unit="marks within 1/16 in"),
         Check("square_cuts", "Cut five boards to a line, each square (checked with a speed square)", "counted",
               passes_at=5, unit="square cuts"),
     )),
@@ -108,8 +108,8 @@ STAGES: tuple[Stage, ...] = (
               "said"),
         Check("square_layout", "Lay out a rectangle at least 8 by 10 ft whose diagonals match within 1/8 in", "counted",
               passes_at=1, unit="square layouts"),
-        Check("cut_list_done", "Cut a six-part cut list, each part within 1/16 in", "counted", passes_at=6,
-              unit="parts to length"),
+        Check("cut_list_done", "Cut a six-part cut list, each part within 1/16 in", "measured", passes_at=6,
+              unit="parts within 1/16 in"),
     )),
     Stage(3, "Framing basics", "framing a stud wall with an opening, square and plumb", (
         Lesson("wall_parts", "The parts of a framed wall", (
@@ -136,8 +136,9 @@ STAGES: tuple[Stage, ...] = (
         Check("parts_said", "Name every part of a framed door opening to MIA and say which carries the load", "said"),
         Check("practice_wall", "Frame a practice wall with a door opening, square within 1/8 in and plumb, and tell "
               "MIA", "said"),
-        Check("layout_marks", "Lay out a 12 ft plate at 16 in on center, every mark within 1/16 in", "counted",
-              passes_at=1, unit="plates laid out"),
+        Check("layout_marks", "Lay out a 12 ft plate at 16 in on center, every mark within 1/16 in (say each mark "
+              "as where it should be and where it is: \"15 1/4 at 15 1/4, 31 1/4 at 31 5/16\")", "measured",
+              passes_at=10, unit="marks within 1/16 in"),
     )),
 )
 

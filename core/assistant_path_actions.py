@@ -205,8 +205,9 @@ def _find_check(program: paths.Program, book: paths.PathBook, words: str) -> Opt
 
 
 def _action_check(context, arguments: dict) -> str:
-    """Tool learning_check: a counted or said check passed or not; a recorded one read from the person's records; one
-    a verifier checks points to the page.
+    """Tool learning_check: a counted or said check passed or not; a measured one judged from his measurements
+    (`measurements`: "24 at 23 15/16, 36 at 36 1/16", core/measuring.py); a recorded one read from the person's
+    records; one a verifier checks points to the page.
     A course named that isn't started is said as not started.
     Asked again with the same words its course was looked for by."""
     book = _book(context)
@@ -218,6 +219,13 @@ def _action_check(context, arguments: dict) -> str:
     check = _find_check(program, book, str(arguments.get("check") or ""))
     if check is None:
         return "Which check? " + paths.next_step(book, program)
+    if check.how == "measured":  # his measurements, judged in code (core/measuring.py)
+        try:
+            result = paths.verify(context, program, check.id, {"text": str(arguments.get("measurements") or "")})
+        except ValueError as problem:
+            return str(problem)
+        paths.ensure_homework(context)
+        return result["said"] + (" " + paths.next_step(book, program) if result["passed"] else "")
     if check.how not in paths.PLAIN_HOWS and check.how != paths.RECORDED:
         return (f"\"{check.what}\" is one I check myself: open the {program.name} page (web/guitar.html?path="
                 f"{program.id}) on the phone or the web and show me.")
@@ -303,8 +311,8 @@ def _action_practice_today(context, arguments: dict) -> str:
 
 
 def register_path_actions(registry) -> None:
-    """Registers the learning-path tools: start_learning, learning_lesson, log_practice, learning_check and
-    learning_progress, and the words that reach them (`LEARNING_WORDS`, the programs' names), so his own way of
+    """Registers the learning-path tools: start_learning, learning_lesson, log_practice, learning_check (a measured
+    check's measurements too: "check my marks") and learning_progress, and the words that reach them (`LEARNING_WORDS`, the programs' names), so his own way of
     asking about woodworking, gardening, fitness or bushcraft finds them (tests/test_everyday_phrasing_routing.py).
     practice_today (read only, so MIA can answer it herself) is reached by "what should I practice on guitar
     today?".
@@ -373,10 +381,14 @@ def register_path_actions(registry) -> None:
                     "changes a minute, a tempo, a time) or something done.",
         parameters={"type": "object", "properties": {
             "check": {**s, "description": "Which check, in their words, e.g. 'G to C changes'."},
-            "value": {"type": "number", "description": "The number they got."}, "path": path}, "required": []},
+            "value": {"type": "number", "description": "The number they got."},
+            "measurements": {**s, "description": "For a measured check: each as what it should be and what they "
+                                                 "measured, e.g. '24 at 23 15/16, 36 at 36 1/16'."},
+            "path": path}, "required": []},
         handler=_action_check,
         trigger_phrases=("changes in a minute", "chord changes", "one minute changes", "one-minute changes",
-                         "skill check", "passed the check", "played the whole song"),
+                         "skill check", "passed the check", "played the whole song", "check my marks",
+                         "check my cuts", "measured my cuts"),
         subjects=("check", "changes"),
     ))
     registry.register(AssistantAction(
