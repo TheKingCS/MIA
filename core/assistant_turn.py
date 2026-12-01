@@ -2264,6 +2264,21 @@ _OWN_TOOLS = (
                               r"\d+) (?:steers?|beef (?:steers?|cows?)|calf|calves|cows? for beef)|how much (?:does|do) (?:a steer|"
                               r"steers|beef cattle) cost to raise|is (?:raising a steer|it worth (?:it )?(?:to )?rais(?:e|ing) "
                               r"(?:a|my own) (?:steer|beef))(?: worth it)?)\s*[?.!]*\s*$", re.I), True),
+    # planting depth, honey ready, canned food's life (a stubbed sweep, 2026-12-01: each went to the model)
+    ("planting_depth", re.compile(r"^(?!.*\b(?:stakes?|cages?|bins?|posts?|trellis|fence|beds?|box(?:es)?|towers?|poles?|"
+                                  r"hoops?|tunnels?|tubs?|pots?)\b)\s*(?:hey mia,? )?how deep (?:should|do|can|would|to) "
+                                  r"(?:i |we )?(?:plant|sow|put|set)"
+                                  r"(?: (?:in|out))? (?:my |the |our )?[a-z ]{3,30}?(?: seeds?| sets?| starts?)?\s*[?.!]*\s*$",
+                                  re.I), True),
+    ("honey_ready", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|will) (?:i|we) (?:know|tell) (?:when|if) (?:my |the |our )?"
+                               r"honey is ready(?: to (?:harvest|pull|take))?|when (?:should|do|can) (?:i|we) (?:harvest|"
+                               r"pull|take) (?:my |the |our )?honey|is (?:my |the |our )?honey ready(?: to harvest)?)"
+                               r"\s*[?.!]*\s*$", re.I), False),
+    ("canned_life", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|does|will|can) (?:my |the |our )?(?:home[- ]?)?(?:canned|"
+                               r"jarred) (?:goods|foods?|vegetables|veggies|tomatoes|tomato sauce|salsa|meat|beef|venison|chicken|pork|beans|green beans|corn|peas|carrots|beets|potatoes|soup|stock|broth|chili|fruit|peaches|pears|apples|applesauce|jam|jelly|pickles|relish|peppers|pumpkin|squash) (?:last|keep|stay good|be good)(?: for)?|how long (?:do|does|will|can) (?:my |"
+                               r"the |our )?(?:home[- ]?canned|canned) (?:goods|food|foods) (?:last|keep|stay good|be good)|how long "
+                               r"(?:do|does|will|can) (?:my |the |our )?jars of (?:home[- ]?canned )?(?:goods|foods?|vegetables|veggies|tomatoes|tomato sauce|salsa|meat|beef|venison|chicken|pork|beans|green beans|corn|peas|carrots|beets|potatoes|soup|stock|broth|chili|fruit|peaches|pears|apples|applesauce|jam|jelly|pickles|relish|peppers|pumpkin|squash) (?:last|keep|stay "
+                               r"good)|do canned (?:goods|foods?) (?:go bad|expire))\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3305,7 +3320,8 @@ def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food), and that's
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
+    only for a crop she knows), and that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
     actions = getattr(context, "assistant_actions", None)
@@ -3328,6 +3344,11 @@ def _own_tool_for(context, said: str):
 
             if _pp.load_named(_pp.loads(context)[0], said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads
+        if name == "planting_depth":
+            from core.planting_now import crop_named
+
+            if crop_named(said) is None:
+                continue  # "how deep should I plant a fence post?": never a seed's depth
         if name == "log_meal_eaten":
             from core.meals_said import meal_said
 

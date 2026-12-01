@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2061 files, 436,574 lines; 2061 files describe themselves; 23,436 of 23,582 classes and functions are documented.
+2063 files, 436,779 lines; 2063 files describe themselves; 23,446 of 23,592 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-805 files, 236,123 lines; 11,488 of 11,566 classes and functions documented
+806 files, 236,273 lines; 11,493 of 11,571 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -297,6 +297,7 @@
 - `core/game_master.py`: MIA as Game Master (DEC-0046): the real day's trouble, reframed as the game the person is playing, without pretending the trouble isn't real.
 - `core/gamification.py`: Shared "grant XP for a real completion" helper — docs/VISION.md's Missions/Gamification concept, extended 2026-09-11 from the dedicated Missions module out to routine completion moments in other domains (Kitchen/Workout/Maintenance/Budget), at the user's own explicit request to make MIA feel more li
 - `core/gap_actions.py`: Capability gaps (core/capability_gaps.py, build plan step 9) through the action contract (core/actions.py): `gap.build` (the person says yes to a new ability being built: a development task naming the gap, never their words) and `gap.dismiss` (not wanted: never offered again).
+- `core/garden_facts.py`: Three small facts asked often, answered in code (a stubbed sweep, 2026-12-01: each went to the model), from the extension guides, said as rules of thumb:
 - `core/garden_plans.py`: A garden worked out in code (T-0060; Zac, 2026-11-22: "auto generated missions for plans we confirm together for different builds or gardens"), the way core/build_calcs.py works out lumber: never by the model.
 - `core/garden_week.py`: This week in the garden (Jarvis brainstorm, round 2; Zac, 2026-11-23: "homestead skills ... aware"): what his confirmed garden plans say is due in the next seven days (start indoors, transplant or sow, ready to harvest), said once a week through the communication gate, so a seed-starting date never 
 - `core/gardening_path.py`: Gardening and homesteading, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Gardening homesteading"): soil, seeds and transplants, growing through the season, and putting food by. Stages of lessons with why and what to watch for, checks said, counted (a seed packet's germin
@@ -1104,7 +1105,7 @@
 
 ## tests/: the test suite: what each part must do
 
-842 files, 116,989 lines; 9,571 of 9,639 classes and functions documented
+843 files, 117,044 lines; 9,576 of 9,644 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1353,6 +1354,7 @@
 - `tests/test_freedom.py`: Freedom (DEC-0038): the fund that covers the gap between a month of living and what the homestead earns, plus the builds; the estimated day; progress by period; what a shift buys. Every number from the person's own records, or their own number, and it says which (and what it is: Fact, Calculation or
 - `tests/test_gamification.py`: Unit tests for core.gamification.grant_xp() — the shared "credit XP credits + raise a real notification" helper every routine-completion hook (Workout/Kitchen/Maintenance/Budget) calls through. No Qt needed; fakes stand in for context.profiles/context.notifications/context.skills, same shape as test
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
+- `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth.
 - `tests/test_garden_thread.py`: The garden conversation check's fixes (2026-11-26): "my last frost is April 20" kept (her own suggested words had kept nothing), a bare date after her frost ask kept too, undoable, never a frost that happened or a date out of its season; and "and peppers?" after "when should I start tomatoes?", neve
 - `tests/test_garden_week.py`: This week in the garden (core/garden_week.py): his confirmed garden plans' steps in the next seven days, said once a week through the gate, with their days; nothing said when nothing's due; and asked, whether no plan is confirmed or the confirmed ones have nothing this week. *(1 undocumented)*
 - `tests/test_gardening_path.py`: The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is passed from the weights in his harvest log, never from his say-so; his p

@@ -79,7 +79,8 @@
       "what_to_plant",
       "feed_mix",
       "next_cut",
-      "seed_starting"
+      "seed_starting",
+      "planting_depth"
     ],
     "actions": [
       "library.fetch",
@@ -136,7 +137,8 @@
       "what_to_plant": "observe",
       "feed_mix": "observe",
       "next_cut": "observe",
-      "seed_starting": "observe"
+      "seed_starting": "observe",
+      "planting_depth": "observe"
     },
     "outside": []
   },

@@ -63,7 +63,8 @@
       "fix_jar_count",
       "meat_cure",
       "canning_time",
-      "whats_in_the_freezer"
+      "whats_in_the_freezer",
+      "canned_life"
     ],
     "actions": [
       "cooking.back",
@@ -158,7 +159,8 @@
       "jars.correct": "act_within_grant",
       "meat_cure": "observe",
       "canning_time": "observe",
-      "whats_in_the_freezer": "observe"
+      "whats_in_the_freezer": "observe",
+      "canned_life": "observe"
     },
     "outside": []
   },

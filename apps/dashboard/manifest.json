@@ -108,7 +108,8 @@
       "keep_standing_report",
       "list_standing_reports",
       "stop_standing_report",
-      "week_fit"
+      "week_fit",
+      "honey_ready"
     ],
     "actions": [
       "direction.add",
@@ -221,7 +222,8 @@
       "stop_standing_report": "act_within_grant",
       "standing_report.add": "act_within_grant",
       "standing_report.remove": "act_within_grant",
-      "week_fit": "observe"
+      "week_fit": "observe",
+      "honey_ready": "observe"
     },
     "outside": [
       "whats_in_the_workspace"
