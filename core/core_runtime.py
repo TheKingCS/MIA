@@ -119,6 +119,7 @@ from core.week_fit import register_week_fit_actions
 from core.livestock_sums import register_livestock_actions
 from core.garden_facts import register_garden_fact_actions
 from core.wood_sell import register_wood_sell_actions
+from core.morning_briefing import register_briefing_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
 from core.quit_runway import register_quit_runway_actions
@@ -440,6 +441,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_livestock_actions(registry)  # livestock's land, water and a steer
     register_garden_fact_actions(registry)  # planting depth, honey, canned food's life
     register_wood_sell_actions(registry)  # what to make and sell from wood
+    register_briefing_actions(registry)  # a status report, any time
     register_quit_runway_actions(registry)  # what quitting his job takes
     register_more_sum_actions(registry)  # fruit trees, hives, compost, a pond
     register_estimate_actions(registry)  # generator, battery, canning, pig, well...

@@ -2307,6 +2307,11 @@ _OWN_TOOLS = (
                               r"debt (?:do|does) (?:i|we) have|what(?:'s| is) my (?:total )?debt)\s*[?.!]*\s*$", re.I), False),
     ("get_paycheck_plan", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my |our )?next (?:payday|paycheck|pay day|check)|"
                                      r"when do (?:i|we) get paid(?: next)?|when(?:'s| is) payday)\s*[?.!]*\s*$", re.I), False),
+    # a status report any time, the morning briefing's words (no plan or route answered these)
+    ("status_report", re.compile(r"^\s*(?:hey mia,? )?(?:(?:give me|let'?s (?:have|get)|i (?:need|want)) (?:a |my |the |"
+                                 r"your )?(?:status report|status update|sitrep|rundown|briefing|daily briefing)|(?:catch|"
+                                 r"fill) me in|catch me up|brief me|what'?s new(?: with me| today)?|status report|what(?:'s| "
+                                 r"is) the rundown)(?: (?:on|for) today| please)?\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

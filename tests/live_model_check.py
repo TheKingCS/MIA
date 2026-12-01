@@ -40,6 +40,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 _TEMP_DATA_DIR = Path(tempfile.mkdtemp(prefix="mia_live_model_check_"))
 
+# the log first, before any core module opens it (2026-12-01): a live check had written into his real logs/mia.log,
+# which his running MIA holds open, so its rollover failed on every line (as tests/conftest.py does for the suite)
+import core.logger as logger_module  # noqa: E402
+
+logger_module._LOG_DIR = _TEMP_DATA_DIR / "logs"
+logger_module._LOG_FILE = _TEMP_DATA_DIR / "logs" / "mia.log"
+
 import core.alarm_manager as alarm_manager_module
 import core.calendar_manager as calendar_manager_module
 import core.component_manager as component_manager_module

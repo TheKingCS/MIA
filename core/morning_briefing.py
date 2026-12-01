@@ -10,7 +10,8 @@ with its time), and the quest log (`quest_line`: the missions closest to done an
 
 Off until he asks (`morning_briefing.hour` unset): "every morning at 7, tell me the weather and my day" sets it
 (`asked`, `set_hour`), "stop the morning briefing" clears it. `briefing(context, now)` is the words; `offer(context,
-now)` the daily check's message (from his hour on, once a day, gone at noon when it's a morning's).
+now)` the daily check's message (from his hour on, once a day, gone at noon when it's a morning's); `now_said` the
+same words asked for at any hour ("give me a status report"), greeted for the time of day.
 """
 
 from __future__ import annotations
@@ -156,7 +157,8 @@ def briefing(context, now: datetime) -> str:
     then the business (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
     something joined it, so it isn't said every morning) and the print shop (core/print_shop.morning_line); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
-    (core/homestead_health.low_line)."""
+    (core/homestead_health.low_line). Greeted for the hour it's said at (good morning, afternoon or evening), since a
+    status report can be asked for any time (`now_said`)."""
     parts = []
     for read, name in ((lambda: weather_today(context), "weather"), (lambda: day_today(context, now.date()), "day")):
         try:
@@ -192,7 +194,7 @@ def briefing(context, now: datetime) -> str:
     adventure = morning_line(context, now.date())  # an adventure in view, offered (it never fails the briefing)
     if adventure:
         quests = f"{quests} {adventure}".strip()
-    said = "Good morning."
+    said = ("Good morning." if now.hour < 12 else "Good afternoon." if now.hour < 17 else "Good evening.")
     if sky:
         said += f" Today: {sky}."
     said += f" {day[:1].upper() + day[1:]}." if day else " Nothing on today's list."
@@ -235,6 +237,27 @@ def offer(context, now: datetime) -> list:
     return [Candidate(topic="morning_briefing", title="Your morning briefing", message=said, urgency=TIMELY,
                       source="system", fingerprint=f"morning-briefing-{now.date().isoformat()}",
                       expires=noon.isoformat())]
+
+
+def now_said(context, now: Optional[datetime] = None) -> str:
+    """For "give me a status report", "catch me up", "what's new?": the briefing now, at any hour (the twenty-fourth
+    sweep, 2026-12-01: no plan or route answered them), else that nothing's waiting."""
+    said = briefing(context, now or datetime.now())
+    return said or "Nothing's waiting on you: no list for today, no mission on the go and nothing new in the business."
+
+
+def register_briefing_actions(registry) -> None:
+    """Registers status_report: the briefing asked for now (read only)."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="status_report", domain="today",
+        description="A status report now: the weather, today's list, his missions' next steps, the business and the "
+                    "homestead, as the morning briefing says them.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=lambda c, a: now_said(c),
+        trigger_phrases=("status report", "catch me up", "brief me", "the rundown"),
+    ))
 
 
 def reply(context, words: str) -> Optional[str]:

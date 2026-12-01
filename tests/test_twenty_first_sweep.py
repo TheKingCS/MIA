@@ -5,8 +5,8 @@ tests.test_twenty_first_sweep
 The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do
 next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar
 panels to run a chest freezer?" sizes the freezer alone (core/solar_size), "and a well pump?" adding it; and his
-status questions (his hens, what he owes, his next payday) go straight to their tools. Placeholder numbers only
-(DEC-0002).
+status questions (his hens, what he owes, his next payday) go straight to their tools, and a status report any time
+is the morning briefing's words. Placeholder numbers only (DEC-0002).
 """
 
 from __future__ import annotations
@@ -85,3 +85,16 @@ def test_his_status_questions_go_straight_to_their_tools():
         assert first(words) == name, words
     for words in ("how many eggs this week?", "how much do I owe on the truck?"):
         assert first(words) not in ("get_eggs", "list_debts"), words
+
+
+def test_a_status_report_any_time_is_the_briefing_greeted_for_the_hour(monkeypatch):
+    """2026-12-01: "give me a status report", "what's new?", "catch me up" reached no plan or route; now the morning
+    briefing's words, greeted for the time of day, or that nothing's waiting."""
+    from datetime import datetime
+
+    from core import assistant_turn, morning_briefing
+
+    for words in ("give me a status report", "what's new?", "catch me up", "brief me"):
+        assert next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None) == "status_report", words
+    monkeypatch.setattr(morning_briefing, "briefing", lambda c, now: "")
+    assert morning_briefing.now_said(None).startswith("Nothing's waiting on you")
