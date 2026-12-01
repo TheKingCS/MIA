@@ -4,7 +4,8 @@ tests.test_unusual
 
 Noticing what's unusual (core/unusual.py, brainstorm 2.3): the hens' laying against their own normal, judged only
 on days he logged before today (today's count is still coming in), said once a week through the gate with the
-causes worth checking; and a spending category already far past its usual whole month, said once a month.
+causes worth checking; a spending category already far past its usual whole month, said once a month; and a
+monthly bill that hasn't come this month, a week past the latest day it usually does.
 """
 
 from datetime import date, datetime, timedelta
@@ -101,3 +102,29 @@ def test_a_spending_overrun_is_said_once_a_month():
                              {"Feed": 300} if start.startswith("2026-11") else {"Feed": 100})
     [found] = unusual.findings(SimpleNamespace(budget=budget, flock=None), TODAY)
     assert found["key"] == "spend-feed-2026-11"
+
+
+def _paid(payee, day, amount=90.0, entity=""):
+    """One household expense paid to a payee on a day."""
+    return SimpleNamespace(payee=payee, description="", date=day, amount=amount, entity_id=entity)
+
+
+def test_a_monthly_bill_that_hasnt_come_is_said_a_week_past_its_latest_day():
+    paid = [_paid("Electric Co-op #4471", d) for d in ("2026-09-12", "2026-10-15", "2026-11-14")]
+    paid += [_paid("Hardware store", d, 40.0) for d in ("2026-09-02", "2026-11-20")]  # not every month: no bill
+    paid += [_paid("Internet", d, 60.0) for d in ("2026-09-03", "2026-10-03", "2026-11-03", "2026-12-02")]  # came
+    assert unusual.missing_bills(paid, date(2026, 12, 21)) == []  # the 15th + 7: not yet
+    found = unusual.missing_bills(paid, date(2026, 12, 22))
+    assert found == [{"name": "Electric Co-op #4471", "usual_day": 15, "last_amount": 90.0}]
+    assert unusual.missing_bills(paid + [_paid("electric co-op", "2026-12-20")], date(2026, 12, 22)) == []
+
+
+def test_the_missing_bill_is_offered_once_a_month_and_a_businesss_bills_are_its_own():
+    paid = [_paid("Electric Co-op", d) for d in ("2026-09-12", "2026-10-15", "2026-11-14")]
+    paid += [_paid("Shop rent", d, 500.0, entity="llc1") for d in ("2026-09-01", "2026-10-01", "2026-11-01")]
+    context = SimpleNamespace(budget=SimpleNamespace(all_expenses=lambda: paid))
+    found = [f for f in unusual.findings(context, date(2026, 12, 23)) if f["kind"] == "bill"]
+    assert [f["title"] for f in found] == ["Electric Co-op: no bill this month"]
+    assert found[0]["text"].startswith("No Electric Co-op payment yet this month; it's usually in by the 15th")
+    assert found[0]["key"] == "bill-electric co op-2026-12"
+    assert unusual._nth(1) == "1st" and unusual._nth(12) == "12th" and unusual._nth(22) == "22nd"

@@ -25,13 +25,16 @@ flock eats, once for each bag.
 **Builds** (core/project_ripple.gone_short): a confirmed build's material that was fully on hand and isn't any more
 (used on something else), while it's short; the gate says each shortage once.
 
+**A bill that didn't come** (`missing_bills`): a payee paid in each of the last three months, a week past the latest
+day it's come, with nothing this month: missed, or moved to another card? Once a month for each.
+
 **His inventions** (core/inventions.findings): a tank low, a system he built gone quiet, a coop door still open at
 night.
 
 **The business's money** (core/business_cash.py): a business charge far past its category's usual, money owed
 on a delivered order two weeks on, a month's revenue heading well short of usual.
 
-More checks belong here as their records allow (a bill that didn't come): each its own pure function, its own
+More checks belong here as their records allow: each its own pure function, its own
 fingerprint.
 """
 
@@ -119,6 +122,65 @@ def spending_over(by_month: list, this_month: dict) -> list[dict]:
     return sorted(out, key=lambda f: f["usual"] - f["so_far"])
 
 
+BILL_GRACE = 7  # days past a bill's usual day before its not coming is said
+BILL_MONTHS = 3  # a payee paid in each of the last this-many months is a monthly bill
+
+
+def _norm(text: str) -> str:
+    """Pure logic. A name lowercase with digits and punctuation dropped ("Electric Co-op #4471" is "electric co op")."""
+    import re
+
+    return " ".join(re.sub(r"[^a-z ]+", " ", str(text or "").lower()).split())
+
+
+def _bill_key(e) -> str:
+    """Pure logic. What a payment is to: its payee, else its description, normalized (`_norm`), so "Electric Co-op
+    #4471" and "electric co-op" are one bill."""
+    return _norm(getattr(e, "payee", "") or getattr(e, "description", "") or "")
+
+
+def missing_bills(expenses: list, today: date) -> list[dict]:
+    """Pure logic. Monthly bills that haven't come this month: a payee paid in each of the last `BILL_MONTHS` full
+    months, now `BILL_GRACE` days past the latest day of the month it usually came, with nothing this month: each
+    {name, usual_day, last_amount}. The day is the latest it's come, so one that drifts later is never called
+    missing early."""
+    months = [_month_bounds(today, back) for back in range(1, BILL_MONTHS + 1)]
+    start, _end = _month_bounds(today, 0)
+    seen: dict = {}
+    for e in expenses:
+        key = _bill_key(e)
+        when = str(getattr(e, "date", "") or "")[:10]
+        if not key or len(when) < 10:
+            continue
+        try:
+            day = date.fromisoformat(when)
+        except ValueError:
+            continue
+        seen.setdefault(key, []).append((day, e))
+    out = []
+    for key, paid in seen.items():
+        if any(start <= d <= today for d, _e in paid):
+            continue  # it came this month
+        last = [[(d, e) for d, e in paid if m0 <= d <= m1] for m0, m1 in months]
+        if not all(last):
+            continue  # not every month: not a monthly bill
+        usual = max(d.day for month in last for d, _e in month)
+        if today.day < usual + BILL_GRACE:
+            continue
+        newest = max((d, e) for month in last for d, e in month)[1]
+        name = str(getattr(newest, "payee", "") or getattr(newest, "description", "") or key)
+        out.append({"name": name, "usual_day": usual, "last_amount": round(float(newest.amount or 0), 2)})
+    return sorted(out, key=lambda b: b["name"].lower())
+
+
+def _missing_bills(context, today: date) -> list[dict]:
+    """His household's monthly bills that haven't come this month (`missing_bills`; a business's are its own)."""
+    budget = getattr(context, "budget", None)
+    if budget is None:
+        return []
+    return missing_bills([e for e in budget.all_expenses() if not getattr(e, "entity_id", "")], today)
+
+
 def _spending(context, today: date) -> list[dict]:
     """His budget's categories already far past their usual month, from his own household expenses (a business's
     are its own)."""
@@ -143,7 +205,8 @@ def _egg_words(name: str, found: dict) -> str:
 
 
 def findings(context, today: date) -> list[dict]:
-    """Every unusual thing found in his records today, spending first, then the business's money
+    """Every unusual thing found in his records today, spending first, then a monthly bill that hasn't come
+    (`missing_bills`), then the business's money
     (core/business_cash.py: a charge out of pattern, a payment late, a month heading short) after his inventions'
     needs (core/inventions.findings), then feed running low
     (core/feed_runway.py),
@@ -160,6 +223,15 @@ def findings(context, today: date) -> list[dict]:
                         "key": f"spend-{f['category'].lower()}-{today:%Y-%m}"})  # once a month
     except Exception:  # noqa: BLE001 - the budget that can't be read never stops the rest
         log.exception("Unusual: the budget couldn't be read")
+    try:  # a monthly bill that hasn't come (`missing_bills`): once a month for each
+        for b in _missing_bills(context, today):
+            out.append({"kind": "bill", "title": f"{b['name']}: no bill this month",
+                        "text": (f"No {b['name']} payment yet this month; it's usually in by the {_nth(b['usual_day'])} "
+                                 f"(last time {money(b['last_amount'])}). Worth checking it wasn't missed, or moved to "
+                                 "another card."),
+                        "key": f"bill-{_norm(b['name'])}-{today:%Y-%m}"})
+    except Exception:  # noqa: BLE001
+        log.exception("Unusual: the bills couldn't be read")
     try:  # his inventions (core/inventions.findings): a tank low, a system gone quiet, a coop door open at night
         from core import inventions
 
@@ -198,6 +270,11 @@ def findings(context, today: date) -> list[dict]:
             out.append({"kind": "eggs", "title": f"{flock.name}: fewer eggs", "text": _egg_words(flock.name, found),
                         "key": f"eggs-{flock.flock_id}-{year}-W{week:02d}"})  # once a week
     return out
+
+
+def _nth(n: int) -> str:
+    """Pure logic. 1st, 2nd, 3rd, 4th ... 21st, 22nd."""
+    return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
 def offer(context, now: datetime) -> list:
