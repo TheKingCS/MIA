@@ -43,6 +43,11 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    own API, which needs a free Reddit app key from you; (b) Facebook groups only while you scroll them yourself in
    her browser, since Facebook's terms forbid automated reading; (c) she never posts, comments or messages anyone,
    only drafts replies you post yourself. Recommended: all three as written.
+0zz6. [ ] **Three greenhouse settings MIA can now change: are the defaults right?** (smart ag phase B, simulation;
+   homestead/docs/MIA_COMMAND_INTERFACE.md) (a) The grow light now has a daily window; its default is 24 hours (no
+   dark period, how it ran before). Recommended: 16 hours from 6 am, most vegetables' choice. (b) "Conservative mode"
+   means the aquaponics cell doses at most half as often; is that what you'd want it to mean? (c) Water temperature
+   isn't adjustable, since the heater follows the stocked fish's range; say if you want it to be.
 0zz3. [ ] **Should a guild rank unlock bigger building plans?** The mission spec (MISSION_SYSTEM.md section 3) says
    ranks unlock bigger blueprints, the way a game gates gear by level. In MIA that would hide real plans (a shed, a
    hoop house) until your rank in that guild is high enough. Recommended: never hide a plan; instead mark each plan
