@@ -33,7 +33,7 @@ ACRE = 43_560
 PATHS = 0.5  # paths and access: half again the beds' own area
 DIET_SQFT_A_PERSON = 0.25 * ACRE  # a quarter acre a person for all calories, the usual planning figure
 BIOINTENSIVE_SQFT_A_PERSON = 4_000  # Ecology Action's minimum for a whole diet with compost crops
-HEN_SQFT, HENS_A_PERSON = 10, 1.5  # coop and run a hen; about a dozen eggs a person a week from laying hens
+HEN_SQFT, HENS_A_PERSON = 10, 2.5  # coop and run a hen; a dozen eggs a person a week at about 5 a hen
 CORDS_AN_ACRE = (0.5, 1.0)  # a managed hardwood woodlot's growth a year
 GOAT_ACRES = 0.5  # a pair of dairy goats on browse and pasture
 
@@ -78,7 +78,8 @@ def need(context, words: str = "") -> dict:
 
 def say(context, words: str = "") -> str:
     """For "how many acres do I need to be self-sufficient?": each part's land for his people, and what it adds up to
-    for vegetables and eggs, for a whole diet, and with a woodlot and goats."""
+    for vegetables and eggs, for a whole diet, and with a woodlot and goats (the woodlot said as left out, and usually
+    the biggest part, when he hasn't said his cords)."""
     got = need(context, words)
     who = "you" if got["people"] == 1 else f"{got['people']} people"
     base = got["vegetables"] + got["hens"]
@@ -86,8 +87,9 @@ def say(context, words: str = "") -> str:
     parts = [f"For {who}: vegetables for the year take about {area(got['vegetables'])} with paths (the food plan's "
              f"beds, planted intensively), and {got['hen_count']} laying hens about {area(got['hens'])}, so "
              f"{area(base)} feeds you vegetables and eggs.",
-             f"Growing every calorie too (grains, beans, potatoes and the cover crops that keep the soil) takes about a "
-             f"quarter acre a person by ordinary methods, {area(got['diet'])}, or as little as "
+             f"Growing every calorie too (grains, beans, potatoes and the cover crops that keep the soil) takes a quarter "
+             f"acre a person as the usual planning figure (ordinary methods often take more), {area(got['diet'])}, or "
+             f"as little as "
              f"{area(got['biointensive'])} at its most intensive (Ecology Action's biointensive figure)."]
     if got["woodlot"]:
         low, high = got["woodlot"]
@@ -99,7 +101,8 @@ def say(context, words: str = "") -> str:
     parts.append(f"A pair of dairy goats adds about {GOAT_ACRES:g} acre of browse and pasture.")
     total_low = whole + (got["woodlot"][0] if got["woodlot"] else 0)
     total_high = whole + GOAT_ACRES + (got["woodlot"][1] if got["woodlot"] else 0)
-    parts.append(f"All of it: about {total_low:.1f} to {total_high:.1f} acres, and good soil, water and your own "
+    wood = "" if got["woodlot"] else ", plus the woodlot if you heat with wood (usually the biggest part)"
+    parts.append(f"All of it: about {total_low:.1f} to {total_high:.1f} acres{wood}; good soil, water and your own "
                  "work count for more than the acreage.")
     return " ".join(parts)
 

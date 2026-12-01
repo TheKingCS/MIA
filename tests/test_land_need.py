@@ -16,10 +16,11 @@ from core import assistant_turn, land_need, person_settings
 
 
 def test_a_family_of_four_burning_four_cords_takes_five_to_nine_and_a_half_acres(monkeypatch):
+    """Ten laying hens for four people (two and a half a person), a quarter acre a person, and 4 to 8 acres of woodlot."""
     monkeypatch.setattr(person_settings, "get", lambda c, k, d=None: 4 if k == "prepared.firewood_cords" else d)
     said = land_need.say(E(), "how many acres do I need to be self sufficient for a family of 4")
     assert said.startswith("For 4 people: vegetables for the year take about")
-    assert "6 laying hens about 60 square feet" in said and "a quarter acre a person by ordinary methods, 1.00 acres" in said
+    assert "10 laying hens about 100 square feet" in said and "the usual planning figure (ordinary methods often take "         "more), 1.00 acres" in said
     assert "the 4 cords you burn takes 4 to 8 acres" in said and said.split("All of it: ")[1].startswith(
         "about 5.0 to 9.5 acres")
 

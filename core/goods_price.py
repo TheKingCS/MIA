@@ -13,8 +13,10 @@ candles, salsa: a Workshop recipe, core/craft_recipes.py), one piece's cost and 
   says) after the shop's fees, for selling in person and on Etsy; the recipe's own price, when he's set one, beside it
   with the margin it really makes. A part he hasn't given a figure for is said as not counted, never taken as zero.
 
-`say(context, words)` answers for the recipe his words name; with none that matches, how to save one so it can be
-priced. Selling food he makes at home is governed by his state's cottage food rules, which the answer says to check.
+`say(context, words)` answers for the recipe his words name (`recipe_named`: the most of its name's words, never
+the question's own, "at the farmers market"); the route reaches it only when one does, so a service, a used couch or
+his firewood stays with the model and the product plan. Selling food he makes at home is governed by his state's
+cottage food rules, which the answer says to check for food (`_is_food`).
 """
 
 from __future__ import annotations
@@ -27,20 +29,52 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 
+# the question's own words, never a recipe's name ("at the farmers market", "on etsy", "my old couch")
+_QUESTION_WORDS = {"the", "and", "with", "for", "how", "what", "should", "price", "charge", "sell", "much", "market",
+                   "farmers", "etsy", "online", "good", "old", "new", "our", "can", "put"}
+
+
+def _stem(word: str) -> str:
+    """Pure logic. A word without a plural ending ("candles" -> "candle", "loaves" -> "loaf", "boxes" -> "box")."""
+    for end, back in (("ves", "f"), ("ies", "y"), ("xes", "x"), ("ches", "ch"), ("shes", "sh"), ("ses", "s")):
+        if word.endswith(end) and len(word) > len(end) + 2:
+            return word[: -len(end)] + back
+    return word[:-1] if word.endswith("s") and not word.endswith("ss") and len(word) > 3 else word
+
+
 def recipe_named(context, words: str):
-    """The Workshop recipe his words name ("my jam" -> "Strawberry Jam"), the longest name match first; None."""
+    """The Workshop recipe his words name ("my jam" -> "Strawberry Jam"): the most of its name's words said (plural or
+    not), then the longest; the question's own words ("market", "etsy", "old") never count. None for none."""
     book = getattr(context, "craft_recipes", None)
     if book is None:
         return None
-    said = str(words or "").lower()
-    best, score = None, 0
+    skip = {_stem(w) for w in _QUESTION_WORDS} | _QUESTION_WORDS
+    said = {_stem(w) for w in re.findall(r"[a-z]{3,}", str(words or "").lower())} - skip
+    best, score = None, (0, 0)
     for recipe in book.all_recipes():
-        for word in re.findall(r"[a-z]{3,}", recipe.name.lower()):
-            if word in ("the", "and", "with", "for") or not re.search(rf"\b{word}s?\b", said):
-                continue
-            if len(word) > score:
-                best, score = recipe, len(word)
+        hits = [w for w in {_stem(x) for x in re.findall(r"[a-z]{3,}", recipe.name.lower())} - skip
+                if w in said]
+        got = (len(hits), sum(len(w) for w in hits))
+        if hits and got > score:
+            best, score = recipe, got
     return best
+
+
+def unit_of(recipe) -> str:
+    """Pure logic. One of what a batch makes ("jars" -> "jar", "loaves" -> "loaf", "glass" stays), or "piece"."""
+    unit = str(getattr(recipe, "makes_unit", "") or "").strip().lower()
+    return _stem(unit) if unit else "piece"
+
+
+def _is_food(recipe) -> bool:
+    """Whether a recipe is food (a shelf life, allergens, label ingredients, or a kitchen word): the cottage food
+    rules are said only then."""
+    if int(getattr(recipe, "shelf_days", 0) or 0) or getattr(recipe, "allergens", "") or \
+            getattr(recipe, "label_ingredients", ""):
+        return True
+    return bool(re.search(r"\b(?:jams?|jelly|jellies|bread|loa(?:f|ves)|salsa|pickles?|sauce|honey|syrup|cookies?|"
+                          r"pies?|cakes?|muffins?|granola|butter|preserves|relish|candy|fudge|eggs?)\b",
+                          str(getattr(recipe, "name", "")).lower()))
 
 
 def costing(context, recipe) -> dict:
@@ -72,7 +106,8 @@ def costing(context, recipe) -> dict:
 
 def say(context, words: str = "") -> str:
     """For "how do I price my jam?": the recipe's cost a piece and the price that covers it in person and on Etsy, at
-    his margin; with no recipe named, how to save one."""
+    his margin (0 is his too), his own price's real margin (or what each loses under cost; "of what's counted" when
+    a part isn't), and the cottage food rules for food; with no recipe named, how to save one."""
     from core import print_shop
     from core.region import money
 
@@ -83,8 +118,9 @@ def say(context, words: str = "") -> str:
                 "costs you and the price that covers it. Selling food you make at home falls under your state's "
                 "cottage food rules: check what they allow and what the label needs.")
     got = costing(context, recipe)
-    unit = (recipe.makes_unit or "piece").rstrip("s")
-    margin = print_shop._number(print_shop._setting(context, "printshop.margin")) or print_shop.DEFAULT_MARGIN
+    unit = unit_of(recipe)
+    margin = print_shop._number(print_shop._setting(context, "printshop.margin"))
+    margin = print_shop.DEFAULT_MARGIN if margin is None else margin
     said = f"{recipe.name}: "
     if got["parts"]:
         said += (f"about {money(got['total'])} a {unit} (" + ", ".join(f"{p['what']} {money(p['amount'])}"
@@ -100,13 +136,19 @@ def say(context, words: str = "") -> str:
             said += f". At your {margin:g}% margin that's " + " or ".join(prices)
         if float(recipe.price or 0) > 0:
             real = print_shop.margin_at(got["total"], float(recipe.price), "local")
-            said += f". Your price, {money(float(recipe.price))}, makes {real:g}% in person" if real is not None else ""
+            partial = " of what's counted" if got["not_counted"] else ""
+            if real is not None and real < 0:
+                said += (f". Your price, {money(float(recipe.price))}, is under what it costs you{partial}: each one "
+                         f"loses {money(got['total'] - float(recipe.price))}")
+            elif real is not None:
+                said += f". Your price, {money(float(recipe.price))}, makes {real:g}% in person{partial}"
         said += "."
     else:
         said += "I can't cost it yet."
     if got["not_counted"]:
         said += " Not counted yet: " + "; ".join(got["not_counted"]) + "."
-    return said + " Check what the same sells for at your market, and your state's cottage food rules."
+    return said + " Check what the same sells for at your market" + (
+        ", and your state's cottage food rules." if _is_food(recipe) else ".")
 
 
 def _tool(context, arguments: dict) -> str:

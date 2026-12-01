@@ -5,7 +5,8 @@ tests.test_goods_price
 "How do I price my jam?" from his own Workshop recipe (core/goods_price.py, a live sweep 2026-12-01): a jar's cost
 from the recipe's priced lines and his time over the jars a batch makes, the price that covers it in person and on
 Etsy at his margin, and his own price's real margin; with no recipe, how to save one; and only his goods' words reach
-it (never his time, a build, or eggs).
+it (never his time, a build, or eggs); the recipe is the one his words name, never one the question's own words
+("at the farmers market") would pick.
 """
 
 from __future__ import annotations
@@ -46,3 +47,15 @@ def test_only_his_goods_words_reach_it():
     for words in ("what should I charge for my time", "what should I charge for my deck build",
                   "how much should I sell my eggs for at the market", "how do I price my house"):
         assert first(words) is None, words
+
+
+def test_the_recipe_is_the_one_his_words_name_never_the_questions_own_words():
+    """The review (2026-12-01): "at the farmers market" or "on etsy" never picks a recipe, and the most words win."""
+    recipes = [E(name="Farmers Market Salsa"), E(name="Strawberry Jam"), E(name="Strawberry Rhubarb Pie"),
+               E(name="Candles")]
+    context = E(craft_recipes=E(all_recipes=lambda: recipes))
+    assert goods_price.recipe_named(context, "how do I price my jam at the farmers market").name == "Strawberry Jam"
+    assert goods_price.recipe_named(context, "how do I price my strawberry jam").name == "Strawberry Jam"
+    assert goods_price.recipe_named(context, "what should I charge for my candle").name == "Candles"
+    assert goods_price.recipe_named(context, "how much should I sell my old couch for") is None
+    assert goods_price.unit_of(E(makes_unit="loaves")) == "loaf" and goods_price.unit_of(E(makes_unit="glass")) == "glass"

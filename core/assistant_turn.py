@@ -1664,23 +1664,33 @@ _OWN_TOOLS = (
                              r"\s*[?.!]*\s*$", re.I), False),
     # "how do I price my jam?" from his own recipe (the fourth sweep): a thing of his, never "my time", "my house", a
     # build (price_build's) or eggs (no recipe)
-    ("price_my_goods", re.compile(r"^(?!.*\b(?:time|house|home|labor|services?|hourly|truck|car|build|job|quote|work|"
-                                  r"eggs?)\b)\s*(?:hey mia,? )?(?:how "
-                                  r"(?:do|should) (?:i|we) price (?:my|our)|what should (?:i|we) charge for (?:my|our)|how "
-                                  r"much should (?:i|we) (?:sell|charge for) (?:my|our)) [a-z][\w' -]{1,30}?"
-                                  r"(?: (?:for|at) (?:the )?(?:market|farmers market|etsy))?\s*[?.!]*\s*$", re.I), True),
-    ("land_needed", re.compile(r"^(?!.*\b(?:house|lot|mortgage|cost|price|buy|tax)\b)\s*(?:hey mia,? )?how (?:many acres|much "
-                               r"land) (?:do|would|will) (?:i|we) need(?: to (?:be|become|live) (?:self[- ]?(?:sufficient|"
-                               r"reliant)|off (?:the )?grid|homestead)| to (?:feed|grow (?:all )?(?:our|my) (?:own )?food "
-                               r"for) [\w ]{1,30})?(?: for (?:a family of \w+|\w+ people|my family|us|me))?"
-                               r"\s*[?.!]*\s*$", re.I), True),
+    ("price_my_goods", re.compile(r"^(?!.*\b(?:time|house|home|labou?r|services?|hourly|truck|car|build|job|quote|work|"
+                                  r"eggs?|lawn|rental|apartment|resume)\b)\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) "
+                                  r"price(?: (?:my|our))?|what should (?:i|we) charge for(?: (?:my|our))?|how much should "
+                                  r"(?:i|we) (?:sell|charge for)(?: (?:my|our))?|how much can (?:i|we) sell (?:my|our)|"
+                                  r"what(?:'s| is) a (?:good|fair) price for (?:my|our)|what price should (?:i|we) put on "
+                                  r"(?:my|our)) [a-z][\w' -]{1,30}?(?: for)?(?: (?:for|at|on) (?:the )?(?:market|farmers "
+                                  r"market|etsy))?\s*[?.!]*\s*$", re.I), True),
+    # self-sufficiency for his household; never land for a pond, a house, or to feed livestock
+    ("land_needed", re.compile(r"^(?!.*\b(?:house|lot|mortgage|cost|price|buy|tax|pond|horses?|cattle|cows?|sheep|goats?|"
+                               r"livestock|pigs?)\b)\s*(?:hey mia,? )?(?:how (?:many acres|much land) (?:do|would|will|does)"
+                               r" (?:i|we|it take|a family(?: of \w+)?)(?: (?:need|take))?|how (?:many acres|much land) (?:for|"
+                               r"to be))(?: to (?:be|become|live) (?:self[- ]?(?:sufficient|reliant)|off (?:the )?grid)| "
+                               r"self[- ]?(?:sufficient|sufficiency|reliant|reliance)| to homestead| for a homestead| to "
+                               r"(?:feed(?: (?:a family of \w+|\w+ people|my family|us|me|ourselves|myself))?|grow (?:all )?(?:our|my) "
+                               r"(?:own )?food)(?: for [\w ]{1,30})?)?(?: for (?:a family "
+                               r"of \w+|\w+ people|my family|us|me(?: and my \w+)?))?\s*[?.!]*\s*$", re.I), True),
     # quitting his job, from his own money (the fourth sweep: "The Dungeon (your job) doesn't have a pay rate")
     ("quit_runway", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:do|would|should) (?:i|we) need(?: to have)?(?: to "
-                               r"save| saved)? (?:to|before (?:i|we)) (?:quit|leave) (?:my|the|our) (?:job|day job|work)|"
-                               r"can (?:i|we) afford to (?:quit|leave) (?:my|the|our) (?:job|day job)(?: yet)?|how long "
-                               r"could (?:i|we) (?:last|live|go) (?:without|if i quit) (?:my|the|a) (?:job|paycheck))"
-                               r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we) (?:have|'ve got|have got) (?:about |around )?\$?"
-                               r"\s?\d[\d,]*(?:\.\d+)?\s*k? (?:dollars )?(?:saved|in savings)\s*[.!]?\s*$", re.I), True),
+                               r"save| saved)? (?:to|before (?:i|we)) (?:quit|leave) (?:my|the|our) (?:jobs?|day jobs?|"
+                               r"work)|can (?:i|we) afford to (?:quit|leave) (?:my|the|our) (?:jobs?|day jobs?)(?: yet)?|"
+                               r"can (?:i|we) afford to go full[- ]time on the (?:homestead|farm|business)|when can (?:i|"
+                               r"we) (?:quit|leave) (?:my|our) (?:jobs?|day jobs?)|how long (?:could|can) (?:i|we) "
+                               r"(?:last|live|go|survive) (?:without|if i quit) (?:my|the|a) (?:job|paycheck)|how many "
+                               r"months (?:could|can) (?:i|we) live on (?:my|our) savings|how much runway do (?:i|we) "
+                               r"have)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we)(?: have|'ve got| have got|'ve) (?:about "
+                               r"|around )?\$?\s?\d[\d,]*(?:\.\d+)?\s*(?:k|grand)? (?:dollars )?(?:saved(?: up)?|in "
+                               r"savings)\s*[.!]?\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -2711,7 +2721,7 @@ def _own_tool_reply(context, prompt: str):
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
-    it or says "my invention"), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
+    it or says "my invention", pricing goods only when one of his recipes is named), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
     asks it which answer a "why?" follows."""
     actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
@@ -2728,6 +2738,11 @@ def _own_tool_for(context, said: str):
                 continue  # "how's my X doing?" is an invention's only when he has one
             if not re.search(r"\bmy inventions?\b", said, re.I) and book.named(said) is None:
                 continue  # "how's my garden doing?", "the invention of the printing press": not his invention
+        if name == "price_my_goods":
+            from core import goods_price as _gp
+
+            if _gp.recipe_named(context, said) is None:
+                continue  # a service, a used couch, his firewood: the model's and the product plan's, never a recipe
         if actions is not None and name not in getattr(actions, "_actions", {name: 1}):
             continue
         return name, words
