@@ -294,6 +294,21 @@ def _action_broilers_status(context, arguments: dict) -> str:
     return broiler_batch.say(context)
 
 
+def _action_feed_cost(context, arguments: dict) -> str:
+    """Tool feed_cost: what feeding his flocks costs, a hen and a dozen eggs (core/flock.say_feed_cost)."""
+    from core import flock
+
+    return flock.say_feed_cost(context)
+
+
+def _action_when_to_butcher(context, arguments: dict) -> str:
+    """Tool when_to_butcher: his batches' processing days, else the age each meat breed is ready at
+    (core/broiler_batch.say_when)."""
+    from core import broiler_batch
+
+    return broiler_batch.say_when(context, str(arguments.get("question") or ""))
+
+
 def _action_hatch_status(context, arguments: dict) -> str:
     """Tool hatch_status: what day each hatch is on and what's next (core/hatch_tracker.say)."""
     from core import hatch_tracker
@@ -302,7 +317,8 @@ def _action_hatch_status(context, arguments: dict) -> str:
 
 
 def register_goods_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, list_goods_on_hand,
+    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, feed_cost (core/flock.say_feed_cost),
+    when_to_butcher (core/broiler_batch.say_when), list_goods_on_hand,
     sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (never "what's overdue?"
     alone, his whole list's: core/today.overdue_said); get_eggs is also reached by asking about the feed ("how long
     will the feed last?": its answer says how long the feed lasts, core/feed_runway.py) and what the eggs cost ("do the
@@ -359,6 +375,20 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
                          "percent protein", "mix two feeds", "% feed", "% layer", "% grower", "% starter",
                          "% supplement", "% pellet", "% crumble", "% ration", "percent feed", "percent layer",
                          "percent supplement", "percent grower"),
+    ))
+    registry.register(AssistantAction(
+        name="feed_cost", domain="flock",
+        description="What feeding his chickens costs: the last 30 days' feed, a hen's share and a dozen eggs' feed.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_action_feed_cost,
+        trigger_phrases=("cost to feed my chickens", "cost to feed the chickens", "feed cost", "cost per dozen",
+                         "what do my chickens cost"),
+    ))
+    registry.register(AssistantAction(
+        name="when_to_butcher", domain="flock",
+        description="When meat birds or meat rabbits are ready to process: his batches' days, else each breed's age.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_action_when_to_butcher, prompt_arg="question",
+        trigger_phrases=("when should i butcher", "when to process meat", "how old to butcher", "butcher age"),
     ))
     registry.register(AssistantAction(
         name="hatch_status", domain="flock",

@@ -25,6 +25,12 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   backyard pace (more is possible, harder on her), so the does it takes, a buck for up to ten, and a spare doe.
   Chickens: raised in batches of up to 50, with the freezer room it takes. Land-grant extension figures.
 
+- **Hay** (`hay_needed`): for "how much hay do I need for 2 goats for the winter?" (a live sweep: "8-10 cuttings"):
+  every animal he names counted (`herd_in`: "2 goats and a horse", "20 head of cattle"), pounds a head a day
+  (`HAY_LB_A_DAY`: a standard goat or a sheep about 4, a mini goat 2, a horse 20, a cow 25, a donkey 8, from the usual
+  1.5 to 2.5% of body weight a day; or his own rate, "4 lb a day"), the days his words say (`hay_days`; a winter is 150
+  unless said), 15% more for what's wasted, in 50 lb small squares and 1,000 lb round bales.
+
 Each is a read-only tool that takes his own words (`prompt_arg`, core/tool_loop.his_words) and is said as it is
 (core/tool_loop.SAID_AS_IS). Nothing is kept.
 """
@@ -250,6 +256,73 @@ def meat_animals(context, words: str) -> str:
     return "Rabbits or meat chickens? Tell me which, like \"how many rabbits for meat for a family of 4?\"."
 
 
+HAY_LB_A_DAY = {"mini goat": 2.0, "pygmy goat": 2.0, "nigerian dwarf": 2.0, "goat": 4.0, "sheep": 4.0, "alpaca": 3.0,
+                "llama": 6.0, "donkey": 8.0, "horse": 20.0, "pony": 12.0, "cow": 25.0, "steer": 25.0, "cattle": 25.0,
+                "rabbit": 0.3}
+_HAY_SAID = {"mini goat": r"mini goats?", "pygmy goat": r"pygmy goats?", "nigerian dwarf": r"nigerian dwarfs?(?: goats?)?",
+             "goat": r"goats?", "sheep": r"sheep|ewes?|lambs?", "alpaca": r"alpacas?", "llama": r"llamas?",
+             "donkey": r"donkeys?", "horse": r"horses?", "pony": r"pon(?:y|ies)", "cow": r"cows?",
+             "steer": r"steers?", "cattle": r"(?:head of )?cattle|head", "rabbit": r"rabbits?"}
+_PLURAL = {"sheep": "sheep", "cattle": "head of cattle", "pony": "ponies", "nigerian dwarf": "Nigerian Dwarfs"}
+WINTER_DAYS, HAY_WASTE = 150, 0.15
+
+
+def herd_in(words: str) -> list:
+    """Pure logic. Each kind of animal his words count, with how many: [(kind, head)] ("2 goats and a horse",
+    "20 head of cattle"); a kind named with no number is one. A longer name wins ("mini goats" over "goats")."""
+    said = str(words or "").lower()
+    out, taken = [], []
+    for kind in sorted(_HAY_SAID, key=len, reverse=True):
+        for m in re.finditer(rf"(?:\b{_NUM}\s+)?\b(?:{_HAY_SAID[kind]})\b", said):
+            if any(m.start() < e and s < m.end() for s, e in taken):
+                continue  # already counted as a longer name
+            taken.append((m.start(), m.end()))
+            head = _number(m.group(1)) if m.group(1) else 1
+            out.append((kind, max(1, int(head))))
+    return out
+
+
+def hay_days(words: str) -> tuple:
+    """Pure logic. (days, said) from "for 5 months", "for 90 days", "for 6 weeks", "for a year", "half a year"; else a
+    winter (`WINTER_DAYS`, said False). A rate ("4 lb a day") is never a span."""
+    said = str(words or "").lower()
+    if re.search(r"\bhalf a year\b|\bsix months\b", said):
+        return 182, True
+    if re.search(r"\b(?:a|the|one) (?:whole )?year\b|\b12 months\b", said):
+        return 365, True
+    found = re.search(rf"\b(?:for|over|through)\s+(?:the next\s+)?{_NUM}\s+(days?|weeks?|months?)\b", said)
+    if found:
+        n, unit = _number(found.group(1)), found.group(2)
+        return n * (30 if unit.startswith("month") else 7 if unit.startswith("week") else 1), True
+    return WINTER_DAYS, False
+
+
+def hay_needed(context, words: str) -> str:
+    """The hay his animals need for the days his words say: pounds a head a day by kind (or the rate he says, "4 lb a
+    day", for one kind), plus waste, in bales; every kind he names counted."""
+    said = str(words or "").lower()
+    herd = herd_in(said)
+    if not herd:
+        return "Hay for which animals? Like \"how much hay for 2 goats for the winter?\""
+    days, days_said = hay_days(said)
+    rate = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\s+(?:a|per|each)\s+day\b", said)
+    parts, lb = [], 0.0
+    for kind, head in herd:
+        a_day = float(rate.group(1)) if rate and len(herd) == 1 else HAY_LB_A_DAY[kind]
+        lb += a_day * head * days * (1 + HAY_WASTE)
+        name = kind if head == 1 else _PLURAL.get(kind, kind + "s")
+        parts.append(f"{head} {name} at {a_day:g} lb a day")
+    note = "" if days_said else f" I counted a winter as {WINTER_DAYS} days; say yours if it runs longer."
+    return (f"For {', '.join(parts)}, for {days:g} days: about {lb:,.0f} lb of hay, with {HAY_WASTE:.0%} added for "
+            f"what's wasted: {lb / 50:,.0f} small square bales at 50 lb or {lb / 1000:.1f} round bales at 1,000 lb."
+            f"{note} Weigh a few of your own bales: they vary a lot.")
+
+
+def _hay_tool(context, arguments: dict) -> str:
+    """Tool hay_needed."""
+    return hay_needed(context, str(arguments.get("question") or ""))
+
+
 def _meat_tool(context, arguments: dict) -> str:
     """Tool meat_animals."""
     return meat_animals(context, str(arguments.get("question") or ""))
@@ -271,7 +344,7 @@ def _hens_tool(context, arguments: dict) -> str:
 
 
 def register_homestead_sum_actions(registry) -> None:
-    """Registers water_to_store, generator_runtime, hens_for_eggs and meat_animals: read only, his own words
+    """Registers water_to_store, generator_runtime, hens_for_eggs, meat_animals and hay_needed: read only, his own words
     (`prompt_arg`)."""
     from core.assistant_actions import AssistantAction
 
@@ -304,3 +377,9 @@ def register_homestead_sum_actions(registry) -> None:
         parameters=words, handler=_meat_tool, prompt_arg="question",
         trigger_phrases=("rabbits for meat", "meat rabbits", "meat chickens do i need", "meat birds do i need",
                          "broilers do i need", "how many rabbits")))
+    registry.register(AssistantAction(
+        name="hay_needed", domain="flock",
+        description="How much hay goats, sheep, horses or cattle need for a winter or a number of days or months.",
+        parameters=words, handler=_hay_tool, prompt_arg="question",
+        trigger_phrases=("how much hay", "bales of hay", "hay for the winter", "hay do i need")))
+

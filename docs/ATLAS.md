@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2025 files, 428,988 lines; 2025 files describe themselves; 23,106 of 23,252 classes and functions are documented.
+2027 files, 429,540 lines; 2027 files describe themselves; 23,134 of 23,280 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-789 files, 230,536 lines; 11,296 of 11,374 classes and functions documented
+790 files, 230,989 lines; 11,315 of 11,393 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -326,6 +326,7 @@
 - `core/hatch_tracker.py`: Eggs in the incubator, as a mission (Jarvis brainstorm, round 4: homestead). "I set 12 chicken eggs in the incubator today" makes one mission whose steps are the dated milestones of that bird's incubation: candling, lockdown (stop turning, raise the humidity) and hatch day, each with its date worked
 - `core/health_actions.py`: Every change to Health (core/health_manager.py) as an action, so the page, the phone, the glasses and voice agree and undo takes each one back, and the Health page's data (`health_page`) with its forms.
 - `core/health_manager.py`: Health and Fitness's records (DEC-0129, Zac 2026-11-08: "sleep, doctor and dentist visits, medications and supplements, health records... are good"). One personal store, `health.json` in the person's own folder, sealed at rest (core/at_rest.SEALED, DEC-0126), never on a shared screen and never sent 
+- `core/heat_cost.py`: "What's the cheapest way to heat my house?" worked out in code (a live sweep, 2026-12-01: the model said "Third one? Natural gas." and once nothing at all; Zac's goal: self-sufficiency and off-grid living). Each fuel's cost for a million BTU of heat delivered into the house, cheapest first:
 - `core/heavy_jobs.py`: Heavy jobs on the home computer (DEC-0022; Zac, 2026-10-18): when this device can't do a job well itself and it's linked to MIA on the home computer (core/home_link.py), the computer does it:
 - `core/hen_laying.py`: "Why did my hens stop laying?" (Jarvis brainstorm, round 12; asked for, so no unprompted message: the daily check's egg drop is core/unusual.py's): the likely causes for his flock, worked out from his own records and the sun for his town, the most likely first, never one his records rule out.
 - `core/her_asks.py`: His bare answer to her own last question, finished in code (brainstorm round 19; the live check 2026-11-26: "5 gallons" after "How much fuel?" got the question echoed back, "Springfield, Illinois" after "I don't know your town yet" a made-up forecast). Each ask is known by its own words in her last 
@@ -1088,7 +1089,7 @@
 
 ## tests/: the test suite: what each part must do
 
-822 files, 114,990 lines; 9,433 of 9,501 classes and functions documented
+823 files, 115,089 lines; 9,442 of 9,510 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1327,6 +1328,7 @@
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card.
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
+- `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 
 - `tests/test_freedom.py`: Freedom (DEC-0038): the fund that covers the gap between a month of living and what the homestead earns, plus the builds; the estimated day; progress by period; what a shift buys. Every number from the person's own records, or their own number, and it says which (and what it is: Fact, Calculation or

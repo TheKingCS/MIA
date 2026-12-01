@@ -43,7 +43,9 @@
       "set_power_load",
       "power_outage",
       "size_solar",
-      "battery_hours"
+      "battery_hours",
+      "heat_cost",
+      "set_heat_price"
     ],
     "actions": [
       "energy.reading",
@@ -68,7 +70,9 @@
       "outage.start": "act_within_grant",
       "outage.end": "act_within_grant",
       "size_solar": "observe",
-      "battery_hours": "observe"
+      "battery_hours": "observe",
+      "heat_cost": "observe",
+      "set_heat_price": "act_within_grant"
     },
     "outside": []
   },

@@ -22,6 +22,9 @@ from typing import Any, Optional
 
 PERSONAL_SETTINGS = (
     "communication.daily_budget",
+    # his own heating fuel prices (core/heat_cost.py)
+    "heat.price.natural_gas", "heat.price.propane", "heat.price.heating_oil", "heat.price.electric",
+    "heat.price.heat_pump", "heat.price.wood", "heat.price.pellets",
     "grants.kinds",  # Approve From Now On: his standing yeses by kind (core/kind_grants.py, DEC-0215)
     "world.on",  # World Intelligence switched on (DEC-0170)
     "procurement.cost_per_mile", "procurement.mpg", "procurement.fuel_price",  # their own trip cost (DEC-0172)

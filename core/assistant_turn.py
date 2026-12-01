@@ -1551,7 +1551,8 @@ _OWN_TOOLS = (
     # firewood or the woodpile, or wood for the winter: never "how much wood do I have" (his lumber, the Fable review)
     ("firewood_check", re.compile(r"^(?!.*\b(?:if|neighbou?r'?s?)\b)\s*(?:hey mia,? )?(?:do (?:i|we) have enough (?:firewood|"
                                   r"wood(?= for (?:the |this )?winter))(?: for (?:the |this )?winter)?|how much firewood do "
-                                  r"(?:i|we) have(?: left)?|is (?:my|our|the) (?:firewood|woodpile) enough|will (?:my|our|the) "
+                                  r"(?:i|we) have(?: left)?|how many cords(?: of (?:fire)?wood)? do (?:i|we) have"
+                                  r"(?: left)?|is (?:my|our|the) (?:firewood|woodpile) enough|will (?:my|our|the) "
                                   r"(?:firewood|woodpile) last(?: the winter)?)\s*[?.!]*\s*$", re.I), False),
     # "is it a good day to work outside?": her forecast's own words (or her ask for his town, which a bare town answers:
     # core/her_asks), never the model's "can you tell me your city or zip code?"
@@ -1623,6 +1624,47 @@ _OWN_TOOLS = (
                                   r"barrels?|drums?|cistern|totes?|right now|in the)\b)\s*(?:hey mia,? )?how much "
                                   r"(?:drinking )?water (?:should|do|would) (?:i|we) (?:store|keep|stock|need to store|put "
                                   r"away)\b(?:(?! if\b| when\b| and\b).)*$", re.I), True),
+    # the fourth live sweep (2026-12-01): meat birds "ready after they start laying", goats' hay in "cuttings", the
+    # feed's cost from a library article, "how many cords do I have left?" answered with what he burns
+    # the fourth live sweep (2026-12-01): meat birds "ready after they start laying", goats' hay in "cuttings", the
+    # feed's cost from a library article, "how many cords do I have left?" answered with what he burns. Meat birds or
+    # rabbits as the subject, the question whole (the review: "process the deer meat", "if one is sick" aren't this)
+    ("when_to_butcher", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:should|do|can) (?:i|we) (?:butcher|process|slaughter|harvest) "
+                                   r"(?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits)|when (?:to|should you) (?:butcher|process) (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits)|how old "
+                                   r"(?:should|do) (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits) (?:be|need to be) (?:to|for|before) (?:butcher|process)\w*"
+                                   r"|(?:at )?what age (?:do|should) (?:i|we|you) (?:butcher|process) (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits)|when "
+                                   r"(?:are|will) (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits) be ready(?: to (?:butcher|process))?|when are (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits) ready(?: to (?:butcher|process))?)\s*[?.!]*\s*$", re.I), True),
+    # an animal named, never hay to sell, mulch or bedding
+    ("hay_needed", re.compile(r"^(?=.*\b(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?|"
+                              r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|mulch|garden|nest|bedding|"
+                              r"cut)\b)\s*(?:hey mia,? )?how (?:much|many (?:bales of|bales)) hay (?:do|will|would|should) "
+                              r"(?:i|we) need\b.*$", re.I), True),
+    # "what's my feed cost per dozen" stays the eggs' own answer (get_eggs)
+    ("feed_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|is) it cost (?:me )?to feed (?:my|the|our) "
+                             r"(?:chickens|hens|flock|birds)|what (?:does|do) (?:my|the|our) (?:chickens|hens|flock) cost"
+                             r"(?: (?:me|to feed))?(?: a month)?)\s*[?.!]*\s*$", re.I), False),
+    # his own fuel price, said plainly, for the heat comparison ("propane is at 60%" stays a tank reading)
+    ("set_heat_price", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the )?(?:propane|heating oil|fuel oil|natural gas|firewood|wood|"
+                                  r"pellets|electricity|power|a cord(?: of (?:fire)?wood)?|a ton of pellets) (?:is|are|"
+                                  r"costs?|runs?|goes for|go for)|i pay|we pay|i'?m paying) (?:about |around )?\$\s?\d+"
+                                  r"(?:\.\d+)?\s*(?:a|per|/)\s*(?:gallon|gal|therm|cord|ton|kwh)(?: for (?:propane|heating "
+                                  r"oil|fuel oil|firewood|wood|pellets|electricity|power|natural gas))?(?: (?:here|now|"
+                                  r"around here|delivered))?\s*[.!]?\s*$|^\s*(?:hey mia,? )?(?:a|one) (?:gallon of (?:propane|heating oil)|cord of "
+                                  r"(?:fire)?wood|ton of pellets|therm of natural gas) (?:is|costs?|runs?|goes for) "
+                                  r"(?:about |around )?\$\s?\d+(?:\.\d+)?(?: (?:here|now|around here|delivered))?"
+                                  r"\s*[.!]?\s*$", re.I), True),
+    ("heat_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is) )?(?:the )?cheapest (?:way to heat|heat(?:ing)?(?: fuel)?)"
+                             r"(?: (?:my|the|our|a) (?:house|home|place|cabin))?(?: in (?:the )?winter)?|what(?:'s| is) the "
+                             r"cheapest (?:fuel|way) to heat (?:with|my (?:house|home))|compare (?:heating|heat) "
+                             r"(?:costs|fuels)|how much (?:does|will) it cost to heat (?:my|the|our) (?:house|home)|"
+                             r"which is cheaper,? (?:propane|wood|firewood|pellets|electric(?:ity)?|a heat pump|heating "
+                             r"oil|natural gas) or (?:propane|wood|firewood|pellets|electric(?:ity)?|a heat pump|heating "
+                             r"oil|natural gas)|is (?:a heat pump|wood|propane|pellets|electric heat) cheaper than "
+                             r"(?:propane|wood|pellets|electric(?:ity| heat)?|heating oil|natural gas|a heat pump))"
+                             r"\s*[?.!]*\s*$", re.I), False),
+    ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
+                                r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
+                                r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
                                  r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
@@ -1636,7 +1678,8 @@ _OWN_TOOLS = (
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
                                     r"profit)|profitable)(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
-    ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
+    ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:work on|do)(?: today| this week)? to "
+                               r"(?:make|earn) (?:more |some )?money|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"
                                r"(?:money|income))(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),

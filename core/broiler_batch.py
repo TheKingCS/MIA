@@ -11,7 +11,8 @@ How: `BREEDS` holds each meat breed's weeks to processing and feed per bird (Cor
 of feed a bird; red rangers and Freedom Rangers about 11 weeks and 20 lb; heritage breeds 16 weeks and more);
 `plan(breed, birds, started)` is the dated steps (pure); `broilers.start` (act_within_grant, undoable like any
 mission) makes the mission, the batch kept in the settings (`MAP_KEY`, saved inside the change so a restart keeps
-it and "undo that" takes it back), the day read looking back (core/hatch_tracker.set_day).
+it and "undo that" takes it back), the day read looking back (core/hatch_tracker.set_day). `say_when` answers "when
+should I butcher my meat chickens?": his batches' days, else each breed's age (never by laying), and a fryer rabbit's.
 """
 
 from __future__ import annotations
@@ -158,6 +159,27 @@ def say(context, today: Optional[date] = None) -> str:
                      f"{found['processing']:%b} {found['processing'].day}.")
     return " ".join(lines) if lines else ("No meat birds that I know of. Tell me when you get some (\"I got 25 "
                                           "Cornish cross chicks today\") and I'll keep the dates.")
+
+
+RABBIT_WEEKS = (10, 12)  # a meat fryer's age at processing, about 5 lb live
+
+
+def say_when(context, words: str = "", today: Optional[date] = None) -> str:
+    """For "when should I butcher my meat chickens?": his batches' processing days when he has any (`say`), else the
+    age each meat breed is ready at (`BREEDS`, never a layer's), and a fryer rabbit's for rabbits (a live sweep,
+    2026-12-01: the model said meat chickens are ready "5-7 days after they've started laying, 16-20 weeks")."""
+    said = str(words or "").lower()
+    if "rabbit" in said:
+        return (f"Meat rabbits are ready as fryers at about {RABBIT_WEEKS[0]} to {RABBIT_WEEKS[1]} weeks, near 5 lb "
+                "live (about 2.5 lb dressed); older ones get tougher, and one of about 8 months or more is a roaster, best "
+                "slow-cooked.")
+    mine = say(context, today)
+    if not mine.startswith("No meat birds"):
+        return mine
+    ages = "; ".join(f"{b.title()} at about {w} weeks" for b, (w, _f, _h) in BREEDS.items())
+    return (f"Meat birds are ready by age, never by laying: {ages} (Cornish Cross past 9 or 10 weeks risk leg and heart "
+            "trouble). Take their feed away the night before, keep water in. Tell me when you get a batch (\"I got 25 "
+            "Cornish cross chicks today\") and I'll date processing day for you.")
 
 
 ACTION_TYPES["broilers.start"] = ActionType(

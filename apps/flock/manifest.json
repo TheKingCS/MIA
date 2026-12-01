@@ -44,7 +44,10 @@
       "why_hens_not_laying",
       "hens_for_eggs",
       "log_feed",
-      "meat_animals"
+      "meat_animals",
+      "when_to_butcher",
+      "hay_needed",
+      "feed_cost"
     ],
     "actions": [
       "flock.add",
@@ -78,7 +81,10 @@
       "why_hens_not_laying": "observe",
       "hens_for_eggs": "observe",
       "log_feed": "act_within_grant",
-      "meat_animals": "observe"
+      "meat_animals": "observe",
+      "when_to_butcher": "observe",
+      "hay_needed": "observe",
+      "feed_cost": "observe"
     },
     "outside": []
   },

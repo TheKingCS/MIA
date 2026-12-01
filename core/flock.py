@@ -16,6 +16,8 @@ Chickens (DEC-0037): a flock log that turns eggs into money you can see.
   add_to_stock) at the feed cost per dozen; **For baking** puts eggs into
   Materials at the feed cost per egg, so the banana bread's cost is real;
   **Eaten at home** just takes them off the count.
+- **What feeding them costs** (`say_feed_cost`): each flock's feed over the last 90 days as a month's cost, a hen's
+  share and a dozen eggs' feed against his store price, for "how much does it cost to feed my chickens?".
 
 The numbers are worked out from the log (pure functions below), never
 kept twice. A household store, written through atomic_write_text so
@@ -255,3 +257,51 @@ class FlockBook:
     def entries_for(self, flock_id: str) -> list[Entry]:
         """One flock's log, by date (lines on the same day as logged)."""
         return sorted((e for e in self.entries if e.flock_id == flock_id), key=lambda e: e.date)  # stable: as logged
+
+
+def say_feed_cost(context, today: Optional[date] = None) -> str:
+    """For "how much does it cost to feed my chickens?": each flock's feed over the last 90 days (a bag or two in a
+    month is lumpy) as a month's cost and a hen's share, and the feed in a dozen eggs over the same days, against his
+    store price for eggs when he's said it (core/production.prices); with no feed logged, how to log it."""
+    from core.region import money
+
+    today = today or date.today()
+    book = getattr(context, "flock", None)
+    flocks = list(getattr(book, "flocks", []) or [])
+    if not flocks:
+        return "No flock in your records yet: add your hens on the Flock page and log the feed you buy, with its price."
+    since = today - timedelta(days=89)
+    store = None
+    try:
+        from core import production
+
+        store = production.prices(context).get("eggs")
+    except Exception:  # noqa: BLE001 - the comparison is one part
+        pass
+    lines = []
+    for f in flocks:
+        mine = [e for e in book.entries_for(f.flock_id) if (_day(e.date) or today) >= since]
+        feed = [e for e in mine if e.kind == "feed" and e.cost]
+        if not feed:
+            continue
+        first = min((_day(e.date) or today) for e in feed)
+        span = max(30, (today - first).days + 1)  # a bag bought yesterday is a month's, never a day's
+        cost = sum(e.cost for e in feed)
+        a_month = cost * 30 / span
+        eggs = sum(e.count for e in mine if e.kind == "eggs")
+        line = f"{f.name}: about {money(a_month)} of feed a month"
+        if f.hens:
+            line += f", {money(a_month / f.hens)} a hen"
+        if eggs >= 24 and span >= 30:
+            dozen = cost / (eggs / 12)
+            line += f"; {money(dozen)} of feed in a dozen eggs"
+            if store:
+                line += f" against {money(float(store))} at the store"
+        lines.append(line)
+    if not lines:
+        return ("No feed with a price in the last 90 days: log a bag when you buy it (\"bought a 50 lb bag of layer "
+                "feed for $22\") and I'll say what they cost to feed and what a dozen costs you.")
+    tail = "" if store else (" Tell me what eggs cost at the store (\"eggs are $4.50 a dozen at the store\") and "
+                             "I'll set yours against them.")
+    return ". ".join(lines) + "." + tail
+
