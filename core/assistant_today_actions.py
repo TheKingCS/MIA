@@ -18,6 +18,19 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_debt_free(context, arguments: dict) -> str:
+    """Tool debt_free: when he's debt-free at the minimums and with extra a month (core/debt_math.say_debt_free)."""
+    import re as _re
+
+    from core.debt_math import say_debt_free
+
+    # only an amount said as more a month ("$300 more", "an extra 200 a month"), never a year or a goal's number
+    said = _re.search(r"(?:extra|another|additional)\s+\$?\s?(\d[\d,]*(?:\.\d+)?)|\$?\s?(\d[\d,]*(?:\.\d+)?)\s*"
+                      r"(?:dollars\s+|bucks\s+)?(?:more|extra)\b", str(arguments.get("question") or ""), _re.I)
+    extra = float((said.group(1) or said.group(2)).replace(",", "")) if said else 0.0
+    return say_debt_free(context, extra if 0 < extra < 50000 else 0.0)
+
+
 def _action_offgrid_next(context, arguments: dict) -> str:
     """Tool offgrid_next: the next step toward off grid (core/self_reliance.offgrid_next)."""
     from core import self_reliance
@@ -472,7 +485,7 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
+    """Registers debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
     market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
@@ -561,6 +574,13 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="debt_free", domain="debts",
+        description="When he'll be debt-free at the minimums, and how much sooner with extra a month.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_action_debt_free, prompt_arg="question",
+        trigger_phrases=("debt free", "debt-free", "pay off my debts"),
     ))
     registry.register(AssistantAction(
         name="offgrid_next", domain="today",

@@ -88,7 +88,8 @@
       "cut_electric_bill",
       "quit_runway",
       "business_miles",
-      "money_leaks"
+      "money_leaks",
+      "debt_free"
     ],
     "actions": [
       "bill.add",
@@ -191,7 +192,8 @@
       "cut_electric_bill": "observe",
       "quit_runway": "act_within_grant",
       "business_miles": "observe",
-      "money_leaks": "observe"
+      "money_leaks": "observe",
+      "debt_free": "observe"
     },
     "outside": [
       "get_receipt"

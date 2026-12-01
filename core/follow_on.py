@@ -18,7 +18,12 @@ course). Each follow-on uses the question that was answered, never a guess at wh
   sell it for?" after a part she made (`print_price`); "what should I preserve from that?" after the food plan; and
   "remind me to do that Saturday", titled from the question it follows.
 
-`kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind"); core/assistant_turn._then_reply
+- **The thirteenth sweep's**: a winter's heat after the heat comparison (`heat_winter`), "how many 55 gallon
+  barrels is that?" after any answer in gallons (`containers`), and "what if I paid $200 more a month?" after a debt
+  question (core/debt_math.say_debt_free).
+
+`kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
+"winter", "containers", "debt_extra"); core/assistant_turn._then_reply
 finds the question it follows and runs it.
 """
 
@@ -47,6 +52,17 @@ PRESERVE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?what (?:should|do) (?:i|we) (
 REMIND_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? )?(?:hey mia,? )?(?:please |can you |could you )?remind me (?:to )?(?:do (?:that|it|this)|about (?:that|it|this)|(?:look "
                         r"into|check on|deal with|get to|work on|start on) (?:that|it|this)) (?P<when>.+?)\s*[.!]?\s*$",
                         re.I)
+WINTER_ASK = re.compile(r"^\s*(?:and |so )?(?:how much (?:would|will) (?:that|it) (?:be|cost|run me) (?:for|over|in) (?:the |a )?"
+                        r"(?:winter|heating season)|what would (?:a|the) winter cost)\s*[?.!]*\s*$", re.I)
+CONTAINERS_ASK = re.compile(r"^\s*(?:and |so )?how many (?P<n>\d+(?:\.\d+)?)[- ]?(?:gallon|gal) (?:barrels|drums|totes|jugs|"
+                            r"containers|tanks|cans|buckets)(?: (?:is that|would that be|do i need|would i need|"
+                            r"will it take|does that take))?\s*[?.!]*\s*$", re.I)
+# more a month on all his debts only: never a lump sum ("put 1000 on the loan"), a whole payment ("500 a month"), or
+# one debt named ("on the card": the debts plan puts it on that one)
+DEBT_EXTRA_ASK = re.compile(r"^\s*(?:and |so )?what if (?:i|we) (?:paid|put|pay|added) (?:(?:an extra|another) \$?\s?"
+                            r"(?P<n>\d[\d,]*(?:\.\d+)?)(?: dollars| bucks)?|\$?\s?(?P<n2>\d[\d,]*(?:\.\d+)?)(?: dollars| "
+                            r"bucks)? (?:more|extra))(?: (?:a|per|each) month)?(?: (?:on|to|toward|towards) (?:my |"
+                            r"the )?debts)?\s*[?.!]*\s*$", re.I)
 GENERATOR = {"portable": (400.0, 1100.0), "large": (700.0, 1500.0), "switch": (150.0, 500.0)}  # to ~4,500 W,
 # to ~10,000 W, and an interlock kit or a manual transfer switch with its inlet
 STANDBY = ((3500.0, 7000.0), (8000.0, 15000.0))  # a 10 to 26 kW standby: the unit, then installed with its switch
@@ -59,8 +75,8 @@ HIVE_MORE = (350.0, 500.0)  # each hive after it: the gear (veil, smoker, tool) 
 
 
 def kind(prompt: str) -> str:
-    """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind", or
-    ""."""
+    """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
+    "winter", "containers", "debt_extra", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -74,6 +90,12 @@ def kind(prompt: str) -> str:
         return "preserve"
     if REMIND_ASK.match(said):
         return "remind"
+    if WINTER_ASK.match(said):
+        return "winter"
+    if CONTAINERS_ASK.match(said):
+        return "containers"
+    if DEBT_EXTRA_ASK.match(said):
+        return "debt_extra"
     return ""
 
 
@@ -234,4 +256,32 @@ def _money_cents(value: float) -> str:
     from core.region import money
 
     return money(value)
+
+
+def heat_winter(context) -> str:
+    """For "how much would that be for the winter?" after the heat comparison: a house's winter (40 to 80 million
+    BTU) at the three cheapest ways to heat, at his prices or typical ones."""
+    from core import heat_cost
+
+    rows = heat_cost.rows(context)[:3]
+    parts = [f"{r['name'].split(' (')[0]} about {_money(40 * r['per_mmbtu'])} to {_money(80 * r['per_mmbtu'])}"
+             for r in rows]
+    return ("A winter's heat, for a house using 40 to 80 million BTU: " + "; ".join(parts) + ". A small tight house is "
+            "at the low end, a big drafty one past the high; your own fuel bills say which you are.")
+
+
+def containers(said_before: str, size: float) -> Optional[str]:
+    """For "how many 55 gallon barrels is that?" after an answer about water to store (never fuel or a pond): the
+    gallons to store it gave ("Store 120 gallons"), in containers of that size."""
+    if not re.search(r"\bwater\b", said_before, re.I) or re.search(r"\b(?:propane|gasoline|diesel|fuel|pond)\b",
+                                                                  said_before, re.I):
+        return None
+    found = re.search(r"\bstore (\d[\d,]*(?:\.\d+)?) gallons\b", said_before, re.I)
+    if not found or size <= 0:
+        return None
+    gallons = float(found.group(1).replace(",", ""))
+    n = math.ceil(gallons / size)
+    return (f"{gallons:,.10g} gallons is {n} container{'s' if n != 1 else ''} of {size:g} gallons"
+            + (" (the last one part full)" if gallons % size and n > 1 else "") + ". Food-grade only for drinking water, "
+            "and full ones are heavy: a 55-gallon drum of water weighs about 460 lb.")
 

@@ -2023,6 +2023,11 @@ _OWN_TOOLS = (
     ("money_leaks", re.compile(r"^\s*(?:hey mia,? )?(?:where am i (?:losing|wasting|leaking) money|what(?:'s| is| are) my "
                                r"(?:biggest )?(?:waste of money|money leaks?)|what (?:am i|are we) wasting money on)"
                                r"\s*[?.!]*\s*$", re.I), False),
+    # "how close am I to being debt free?" in code (the thirteenth sweep: the model called the months saved the months left)
+    ("debt_free", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:close|far) am i (?:to|from) (?:being )?debt[- ]free|when (?:will|can) "
+                             r"(?:i|we) be debt[- ]free|how long (?:until|till|before) (?:i'?m|we'?re|i am|we are) "
+                             r"debt[- ]free|how long will it take (?:me |us )?to pay off (?:my|our|all (?:my|our)) "
+                             r"debts?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3188,7 +3193,9 @@ def _then_reply(context, conversation, prompt: str):
     and a project she already started in this conversation is said as started, never made twice. None when his words
     aren't one of those, or the question isn't one it follows (the model has it). Also (the twelfth sweep): a generator's or a solar array's cost; "how much should I sell it for?" after a
     part she just made; "what should I preserve from that?" after the food plan; "remind me to do that Saturday",
-    titled from his last real question and made by `_reminder_reply` with its own day and time handling."""
+    titled from his last real question and made by `_reminder_reply` with its own day and time handling. And (the
+    thirteenth): a winter's heat after the heat comparison, "how many 55 gallon barrels is that?" after an answer in
+    gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3221,6 +3228,24 @@ def _then_reply(context, conversation, prompt: str):
             said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
                               or []) if getattr(m, "role", "") == "assistant"), "")
             return follow_on.print_price(context, said_last) if said_last.startswith("Made ") else None
+        if want == "winter":
+            found = _own_tool_for(context, last)
+            return follow_on.heat_winter(context) if found and found[0] == "heat_cost" else None
+        if want == "containers":
+            said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
+                              or []) if getattr(m, "role", "") == "assistant"), "")
+            return follow_on.containers(said_last, float(follow_on.CONTAINERS_ASK.match(prompt).group("n")))
+        if want == "debt_extra":
+            found = _own_tool_for(context, last)
+            if not found or found[0] != "debt_free":
+                return None  # only after her own debt-free answer: a mortgage, a loan to come or the IRS is the model's
+            from core.debt_math import say_debt_free
+
+            asked_n = follow_on.DEBT_EXTRA_ASK.match(prompt)
+            n = float((asked_n.group("n") or asked_n.group("n2")).replace(",", ""))
+            if not 0 < n < 50000:
+                return None
+            return say_debt_free(context, n)
         if want == "remind":
             # the question "that" is: his last real question, never a thanks or an earlier reminder (the review)
             topic = next((q for q in reversed(asked) if _QUESTION.match(q) and not re.search(r"\bremind me\b", q, re.I)),

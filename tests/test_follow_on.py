@@ -7,6 +7,7 @@ eleventh live sweep in one conversation, 2026-12-01): "how much would that cost?
 fruit trees or the hives is its cost; "make it a project" after a structure's cost starts its project at his size;
 "add those materials to my list" then says they're on its needs list already, never the grocery list. And a
 twelfth's: a generator's cost, what to preserve from the food plan, a part's price, "remind me to do that Saturday".
+And a thirteenth's: debt-free in code, a winter's heat, barrels from gallons, more a month on his debts.
 """
 
 from __future__ import annotations
@@ -133,3 +134,47 @@ def test_a_reminder_about_that_keeps_its_time_and_follows_a_real_question():
     assert ran[0]["title"] == "Follow up on: what should I plant this month" and ran[0]["time"] == "15:00"
     assert assistant_turn._then_reply(context, _convo("ok thanks", "remind me to do that saturday"),
                                       "remind me to do that saturday") is None
+
+
+def test_the_thirteenth_sweeps_answers():
+    """Debt-free in code (never the months saved said as the months left), a winter's heat after the heat
+    comparison, and barrels from any answer in gallons."""
+    from core import debt_math
+
+    debt = E(name="Visa", balance=2000.0, minimum_payment=100.0, interest_rate=20.0, promo_rate=None,
+             promo_until="", debt_type="Credit Card")
+    budget = E(debt_payoff_priority=lambda: [E(debt=debt)])
+    said = debt_math.say_debt_free(E(budget=budget), 300.0)
+    assert said.startswith("At the minimums ($100.00 a month): debt-free in") and "months sooner" in said
+    winter = assistant_turn._then_reply(E(assistant_actions=None), _convo("what's the cheapest way to heat my house?",
+                                                                          "how much would that be for the winter?"),
+                                        "how much would that be for the winter?")
+    assert winter.startswith("A winter's heat, for a house using 40 to 80 million BTU: natural gas about $632")
+    water = E(messages=[E(role="user", content="how much water should I store?"),
+                        E(role="assistant", content="Store 120 gallons: a gallon of water a person a day."),
+                        E(role="user", content="how many 55 gallon barrels is that?")])
+    said = assistant_turn._then_reply(E(assistant_actions=None), water, "how many 55 gallon barrels is that?")
+    assert said.startswith("120 gallons is 3 containers of 55 gallons (the last one part full)")
+    assert assistant_turn._then_reply(E(assistant_actions=None), _convo("how much is my rent?",
+                                                                        "what if I paid 200 more a month?"),
+                                      "what if I paid 200 more a month?") is None
+
+
+def test_more_on_his_debts_only_follows_her_debt_free_answer_and_never_a_lump_sum():
+    """The review (2026-12-01): after a mortgage question, a lump sum, a whole payment or one debt named, it's the
+    plan's or the model's; with no minimums recorded, she says so, never a billion dollars saved."""
+    from core import debt_math
+
+    for words in ("what if I put 1000 on the loan?", "what if I paid 500 a month?",
+                  "what if I paid 300 more a month on the card?"):
+        assert follow_on.kind(words) == "", words
+    assert assistant_turn._then_reply(E(assistant_actions=None), _convo("how much do I owe on my mortgage?",
+                                                                        "what if I paid 300 more a month?"),
+                                      "what if I paid 300 more a month?") is None
+    debt = E(name="Visa", balance=2000.0, minimum_payment=0.0)
+    budget = E(debt_payoff_priority=lambda: [E(debt=debt)])
+    assert debt_math.say_debt_free(E(budget=budget)).startswith("No minimum payments recorded")
+    gen = E(messages=[E(role="user", content="how long will 400 gallons of propane run the generator?"),
+                      E(role="assistant", content="400 gallons of propane runs it about 800 hours."),
+                      E(role="user", content="how many 55 gallon drums is that?")])
+    assert assistant_turn._then_reply(E(assistant_actions=None), gen, "how many 55 gallon drums is that?") is None

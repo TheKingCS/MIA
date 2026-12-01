@@ -12,6 +12,8 @@ gets its minimum; the extra, and every paid-off debt's minimum after it
 (the "rollover"), goes to the first debt in the payoff order that still
 has a balance. A debt whose minimum doesn't cover its interest never
 gets paid off by the minimum alone: that's reported, not looped forever.
+
+`say_debt_free` answers "how close am I to being debt free?" and "what if I paid $200 more a month?" in code.
 """
 
 from __future__ import annotations
@@ -103,3 +105,42 @@ def simulate(debts: list, extra: float = 0.0, today: Optional[date] = None) -> P
     last = max(done) if open_ and all(m is not None for m in done) else None
     return Payoff(results, last, _add_months(start, last - 1) if last else None,
                   round(sum(interest), 2), round(monthly, 2))
+
+
+def say_debt_free(context, extra: float = 0.0, today: Optional[date] = None) -> str:
+    """For "how close am I to being debt free?" and "what if I paid $200 more a month?": at the minimums, when he's
+    debt-free, how many months that is and the interest; with extra a month to the first debt in his payoff order,
+    how much sooner and the interest saved. Worked out in code (a live sweep, 2026-12-01: the model phrased the plan's
+    sheet and called the months saved the months left)."""
+    from core.region import money
+
+    budget = getattr(context, "budget", None)
+    ranked = [p.debt for p in budget.debt_payoff_priority()] if budget is not None else []
+    if not ranked:
+        return "No debts in your records: you're debt-free, or add them under Money and I'll work out the payoff."
+    today = today or date.today()
+    missing = [d.name for d in ranked if not (d.minimum_payment or 0)]
+    if len(missing) == len(ranked):
+        return ("No minimum payments recorded for your debts (" + ", ".join(missing) + "), so I can't work out a "
+                "payoff: add each one's minimum under Money.")
+    now = simulate(ranked, 0, today)
+    if now.months is None:
+        said = (f"At the minimums ({money(now.monthly)} a month), you'd never get there: "
+                + ("some debts have no minimum recorded" if missing else "some debt's minimum doesn't cover its "
+                                                                          "interest") + ".")
+    else:
+        said = (f"At the minimums ({money(now.monthly)} a month): debt-free in {now.debt_free}, {now.months} months "
+                f"from now, with about {money(now.interest)} in interest.")
+    extra = extra or 200.0
+    more = simulate(ranked, extra, today)
+    if more.months is not None and (now.months is None or more.months < now.months):
+        if now.months is None:  # never at the minimums: no interest "saved" against an endless run
+            said += f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {more.debt_free}."
+        else:
+            said += (f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {more.debt_free}, "
+                     f"{now.months - more.months} months sooner, about {money(max(0.0, now.interest - more.interest))} "
+                     "less interest.")
+    if missing:
+        said += " Minimum payments missing for " + ", ".join(missing) + ": those dates assume nothing is paid on them."
+    return said
+
