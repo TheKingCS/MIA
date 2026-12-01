@@ -16,7 +16,8 @@ where a family grows year after year; that's what rotating breaks.
 
 A bed's family is the one with the most room in it. `rotation(context)` is the plan (each bed: had, family, next);
 `repeats(context)` the beds whose newest plan repeats the family they had in the plan before; `say` answers "how
-should I rotate my beds next year?".
+should I rotate my beds next year?" (beds going the same way said together, `_beds_said`), and for a crop he names,
+its family's rule first (`crop_rule`: "can I plant tomatoes where they were last year?").
 """
 
 from __future__ import annotations
@@ -106,17 +107,62 @@ def repeats(context) -> list[dict]:
             if fam and before.get(bed, ("", []))[0] == fam]
 
 
-def say(context) -> str:
-    """For "how should I rotate my beds next year?": each bed's next family with why, and any repeat to fix."""
+TROUBLE = {"fruiting": "early blight and other soil-borne diseases (tomatoes, peppers and potatoes share them)",
+           "brassicas": "clubroot and cabbage pests", "legumes": "root rots", "roots": "root maggots and nematodes"}
+
+
+def crop_rule(question: str) -> str:
+    """Pure logic. For "can I plant tomatoes where they were last year?": the family rule for the crop his words
+    name, or "" when none is named."""
+    from core.garden_plans import CROPS
+
+    text = str(question or "").lower()
+    crop = next((c for c in CROPS.values() if c.id in FAMILY and (c.name.lower().split(" (")[0] in text or
+                                                              c.id.replace("_", " ") in text)), None)
+    if crop is None:
+        return ""
+    fam = FAMILY[crop.id]
+    nxt = next_family(fam)
+    return (f"Better not: {crop.name.lower().split(' (')[0]} are {fam} crops, and the same family in the same bed "
+            f"builds up {TROUBLE[fam]}. Give that bed {WHAT[nxt]} next ({WHY[nxt]}), and put the "
+            f"{crop.name.lower().split(' (')[0]} where a different family grew.")
+
+
+def _beds_said(names: list) -> str:
+    """Pure logic. Bed names said compactly: "Beds 1-6, 9" when they're numbered "Bed N", else listed."""
+    import re
+
+    nums = [int(m.group(1)) for n in names if (m := re.fullmatch(r"Bed (\d+)", n))]
+    if len(nums) != len(names) or len(names) == 1:
+        return ", ".join(names)
+    runs, start = [], nums[0]
+    for prev, cur in zip(nums, nums[1:] + [None]):
+        if cur != prev + 1:
+            runs.append(f"{start}-{prev}" if prev > start else f"{start}")
+            start = cur
+    return "Beds " + ", ".join(runs)
+
+
+def say(context, question: str = "") -> str:
+    """For "how should I rotate my beds next year?": each bed's next family with why (beds with the same crops and
+    the same next family said together, "Beds 1-9, 13"), and any repeat to fix; for a crop named ("can I plant
+    tomatoes where they were last year?"), its family rule first (`crop_rule`)."""
+    rule = crop_rule(question)
     beds = rotation(context)
     if not beds:
-        return ("No garden plan with beds yet: plan this year's garden on the Planner (\"plan my garden: two 4 by 8 "
-                "beds, tomatoes and beans\") and I'll rotate it for next year.")
-    parts = []
+        plan_it = ("Plan this year's garden on the Planner (\"plan my garden: two 4 by 8 beds, tomatoes and beans\") and "
+                   "I'll rotate it for next year.")
+        return f"{rule} {plan_it}" if rule else "No garden plan with beds yet. " + plan_it
+    groups: dict = {}  # beds with the same next family said together ("Beds 1-10, 13")
     for b in beds:
-        had = ", ".join(n.lower() for n in b["had"][:3]) or "nothing yet"
-        parts.append(f"{b['bed']} (had {had}): {b['what']}, since {b['why']}")
-    said = "Next year: " + "; ".join(parts) + "."
+        g = groups.setdefault((b["what"], b["why"]), {"beds": [], "had": []})
+        g["beds"].append(b["bed"])
+        g["had"] += [n.lower() for n in b["had"] if n.lower() not in g["had"]]
+    parts = []
+    for (what, why), g in groups.items():
+        had = ", ".join(g["had"][:4]) or "nothing yet"
+        parts.append(f"{_beds_said(g['beds'])} (now {had}): {what}, since {why}")
+    said = (rule + " " if rule else "") + "Next year: " + "; ".join(parts) + "."
     again = repeats(context)
     if again:
         said += " Already repeating: " + ", ".join(f"{r['bed']} grows {r['family']} two years running" for r in again) \

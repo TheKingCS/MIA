@@ -13,7 +13,8 @@ it. Jars are worked out from the put-by share at the USDA's figures for a quart 
 green beans), never guessed.
 
 `plan(people)` is the plan (pure logic); `say(context)` answers "how much should I plant to feed my family?",
-for the people he set (`prepared.people`) or the number he says.
+for the people he set (`prepared.people`) or the number he says; `garden_params` lays it out as a draft garden plan
+for the Planner (its beds and dates, then the rotation, follow from there), on his "make it my garden plan".
 """
 
 from __future__ import annotations
@@ -74,6 +75,46 @@ def plan(people: int) -> dict:
             "lb": sum(r["lb"] for r in rows), "jars": sum(r["jars"] for r in rows)}
 
 
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                 "ten": 10}
+
+
+def people_in(words: str) -> Optional[int]:
+    """Pure logic. How many people his words say ("for 4 people", "a family of five", "the two of us", "just me"),
+    or None; a number that isn't said as people (a date's "April 20") never counts."""
+    import re
+
+    text = str(words or "").lower()
+    if re.search(r"\bjust (?:me|myself)\b|\bfor me\b|\bmyself\b", text):
+        return 1
+    # only a number said as people: never a date's ("last frost April 20" isn't twenty people)
+    found = re.search(r"\b(\d{1,2}|" + "|".join(_NUMBER_WORDS) + r")(?= (?:people|of us|persons?|adults|mouths)\b)|"
+                      r"\bfamily of (\d{1,2}|" + "|".join(_NUMBER_WORDS) + r")\b|\bthe (\w+) of us\b", text)
+    if not found:
+        return None
+    said = next(g for g in found.groups() if g)
+    return int(said) if said.isdigit() else _NUMBER_WORDS.get(said)
+
+
+def garden_params(got: dict) -> dict:
+    """Pure logic. The plan as a draft garden plan's params for the Planner (projectplan.draft): its 4 by 8 beds, and
+    each crop packed into them in order, a big one (200 sq ft of potatoes) spread across as many beds as it takes."""
+    beds = [{"name": f"Bed {n}", "length_ft": 8, "width_ft": 4} for n in range(1, got["beds"] + 1)]
+    crops, bed, room = [], 0, float(BED_SQFT)
+    for row in sorted(got["rows"], key=lambda r: -r["sqft"]):
+        left = float(row["sqft"])
+        while left > 0 and bed < len(beds):
+            take = min(left, room)
+            crops.append({"crop": row["crop"], "bed": beds[bed]["name"], "sqft": round(take, 1)})
+            left -= take
+            room -= take
+            if room <= 0.5:
+                bed, room = bed + 1, float(BED_SQFT)
+    who = "1 person" if got["people"] == 1 else f"{got['people']} people"
+    return {"kind": "garden", "title": f"A year's vegetables for {who}", "beds": beds, "crops": crops,
+            "notes": "From the food plan (core/food_plan.py): typical planting-guide figures, a starting point."}
+
+
 def _people(context, said: Optional[int]) -> int:
     """The people he named, else the household he set (`prepared.people`), else 1."""
     if said:
@@ -87,7 +128,8 @@ def _people(context, said: Optional[int]) -> int:
 
 
 def say(context, people: Optional[int] = None) -> str:
-    """For "how much should I plant to feed my family?": the plan in a few sentences, the biggest plantings first."""
+    """For "how much should I plant to feed my family?": the plan in a few sentences, the biggest plantings first,
+    ending with the offer to lay it out on the Planner ("make it my garden plan")."""
     got = plan(_people(context, people))
     who = "you" if got["people"] == 1 else f"{got['people']} people"
     big = sorted(got["rows"], key=lambda r: -r["sqft"])[:6]
@@ -98,5 +140,6 @@ def say(context, people: Optional[int] = None) -> str:
     if canned:
         said += " Put up: " + ", ".join(f"about {r['jars']} quarts of {r['name'].lower()}" for r in canned) + "."
     said += (" These are typical planting-guide figures, a starting point: weigh what each crop gives this year and "
-             "I'll plan next year from your own harvests.")
+             "I'll plan next year from your own harvests. Say \"make it my garden plan\" and I'll lay it out on the "
+             "Planner with its planting dates.")
     return said

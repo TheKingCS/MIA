@@ -1515,6 +1515,26 @@ _OWN_TOOLS = (
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
                                 r" )?can\b|\s*how long (?:do|should) (?:i|you) (?:pressure |water[- ]bath )?(?:can|process)\b)",
                                 re.I), True),
+    # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
+    # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention
+    ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:how (?:should|do) i rotate (?:my |the )?(?:beds|crops|"
+                                 r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
+                                 r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow) (?:\w+ ){1,2}where "
+                                 r"(?:they|it) (?:were|was|grew) last year|next year'?s beds)\s*[?.!]*\s*$", re.I), True),
+    ("food_plan", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many \w+) should (?:i|we) (?:plant|grow)|how (?:big|large) "
+                             r"(?:a|of a|should my) garden (?:do|would|should) (?:i|we) (?:need|have)|how much (?:garden|"
+                             r"space) (?:do|would) (?:i|we) need|what should (?:i|we) (?:plant|grow) to feed|how (?:do|can) "
+                             r"(?:i|we) grow (?:all|most|a year) of (?:our|my) (?:own )?food|make (?:it|that) "
+                             r"(?:my|our|a|into a|into my) garden plan)\b.*$", re.I), True),
+    # "produce" for anyone, "make" only with the homestead as the subject: "what did I make this month?" is money
+    ("homestead_production", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|has) (?:the homestead|the farm|my homestead|"
+                                        r"we|i) produced?(?: this month)?|what (?:did|has) (?:the homestead|the farm|my "
+                                        r"homestead) (?:made|make)(?: this month)?|what(?:'s| has) the homestead "
+                                        r"(?:produced|made)(?: this month)?|how(?:'s| is) (?:the homestead'?s?|our) "
+                                        r"production)\s*[?.!]*\s*$", re.I), False),
+    ("invention_design", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is| are) (?:my|the) .+ (?:doing|going|holding up)|"
+                                    r"(?:how(?:'s| is) )?(?:my|the) invention\b.*|(?:show|tell) me (?:about )?my inventions?)"
+                                    r"\s*[?.!]*\s*$", re.I), True),
 )
 
 
@@ -1834,7 +1854,11 @@ def _own_tool_reply(context, prompt: str):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
     her grants (list_grants). "How's the homestead?" is its days in one line (core/homestead_health), "how's my
     money this week?" its pulse (core/money_pulse), "what did you learn this week?" the week's learning
-    (core/learned_week), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
+    (core/learned_week), "how should I rotate my beds next year?" (core/crop_rotation, a crop's rule for "can I plant
+    tomatoes where they were last year?"), "how big a garden do I need for 4 people?" and "make it my garden plan"
+    (core/food_plan), "what did the homestead produce this month?" (core/production; "what did I make" is money,
+    never this), "how's my bed waterer doing?" (an invention's live panel), "teach me about off grid solar" her course
+    started with his words (`_TEACH_ABOUT`), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
     kit, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
@@ -2448,7 +2472,23 @@ def _own_tool_reply(context, prompt: str):
         return None
     if _COMMAND_FIRST.match(said):
         return None  # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis
+    taught = _TEACH_ABOUT.match(said)
+    if taught and "start_learning" in getattr(actions, "_actions", {"start_learning": 1}):
+        from core import paths
+
+        subject = taught.group("x").strip(" ?.!")
+        if paths.find_program(context, subject) is not None:  # one of her courses: started with his words, never
+            try:                                              # the model's empty "what would you like to learn?"
+                return actions.execute(context, "start_learning", {"interest": subject})
+            except Exception:
+                log.exception("Couldn't start the course for %s", subject)
+                return None
     for name, pattern, words in _OWN_TOOLS:
+        if name == "invention_design" and not getattr(getattr(context, "inventions", None), "inventions", None):
+            continue  # "how's my X doing?" is an invention's only when he has one
+        if name == "invention_design" and not re.search(r"\binvention", said, re.I) and \
+                context.inventions.named(said) is None:
+            continue  # "how's my garden doing?" isn't an invention's unless one is named that
         if pattern.search(said) and name in getattr(actions, "_actions", {name: 1}):
             try:
                 return actions.execute(context, name, {"question": said} if words else {})
@@ -2456,6 +2496,11 @@ def _own_tool_reply(context, prompt: str):
                 log.exception("Couldn't run %s", name)
                 return None
     return None
+
+
+_TEACH_ABOUT = re.compile(r"^\s*(?:hey mia,? )?(?:teach me(?: about| how to| about how to)?|i (?:want|would like|'d like) "
+                          r"to learn(?: about| how to)?|help me learn(?: about)?|how do i get started (?:with|in))\s+"
+                          r"(?P<x>.+)$", re.I)
 
 
 _DEBT_ASK = re.compile(r"^\s*how much (?:is|do (?:i|we) (?:still )?owe on|is left on|do (?:i|we) have left on) (?:my|the|our) "

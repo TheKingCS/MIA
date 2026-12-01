@@ -200,7 +200,9 @@
       el("div", { class: "rows" }, f.rows.map((r) => el("div", { class: "row money-row" },
         el("div", {}, el("div", { class: "row-title" }, r.name), el("div", { class: "row-sub" },
           r.plants + " plants (" + r.fresh + " fresh" + (r.put_by ? ", " + r.put_by + " to put up" + (r.how ? ", " + r.how : "") : "") + ")")),
-        el("span", { class: "dim" }, r.sqft + " sq ft")))));
+        el("span", { class: "dim" }, r.sqft + " sq ft")))),
+      el("div", { class: "row-buttons" }, el("button", { type: "button", class: "btn btn-amber btn-small",
+        onclick: () => MIAShell.act({ kind: "projectplan.draft", params: f.garden }) }, "Make It My Garden Plan")));
   }
 
   // Next year's beds, rotated (core/crop_rotation.py): each bed's next family and why, and any bed repeating one.

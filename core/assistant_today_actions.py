@@ -20,21 +20,41 @@ from core.today import describe, today_items
 
 def _action_rotation(context, arguments: dict) -> str:
     """Tool crop_rotation: what each bed should grow next year so no family follows itself, and any bed already
-    repeating one (core/crop_rotation.say)."""
+    repeating one (core/crop_rotation.say), with the family rule first for a crop his words name."""
     from core import crop_rotation
 
-    return crop_rotation.say(context)
+    return crop_rotation.say(context, str(arguments.get("question") or ""))
 
 
 def _action_food_plan(context, arguments: dict) -> str:
     """Tool food_plan: how much to plant to grow a year's vegetables for his household (core/food_plan.say), for the
-    people he says or the household he set."""
+    people he says or the household he set; with `make` (or "make it my garden plan"), laid out as a draft garden plan
+    on the Planner (projectplan.draft)."""
     from core import food_plan
 
     try:
         people = int(float(arguments.get("people"))) if arguments.get("people") not in (None, "") else None
     except (TypeError, ValueError):
         people = None
+    if people is None:  # his own words: "for 4 people", "a family of five", "the two of us"
+        people = food_plan.people_in(str(arguments.get("question") or ""))
+    if arguments.get("make") or "garden plan" in str(arguments.get("question") or "").lower():
+        from core.actions import ActionError, run_as_tool
+
+        import re
+
+        params = food_plan.garden_params(food_plan.plan(food_plan._people(context, people)))
+        frost = re.search(r"last (?:spring )?frost(?: is| on| date is)?\s+(?:around |about )?([a-z]+ \d{1,2})",
+                          str(arguments.get("question") or "").lower())
+        if frost:
+            params["last_frost"] = frost.group(1)
+        try:  # the plan laid out on the Planner as a draft (his to change or confirm)
+            return run_as_tool(context, "projectplan.draft", params)
+        except ActionError as problem:
+            if "frost" in str(problem).lower():  # said so the answer comes back to this same request
+                return ("I need your last spring frost to date it. Say \"make it my garden plan, last frost April 20\" "
+                        "with your own date (the extension office or a frost-date chart for your area has it).")
+            return str(problem)
     return food_plan.say(context, people)
 
 
@@ -386,7 +406,7 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
     """Registers crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
-    vegetables, core/food_plan.py), homestead_production (what
+    vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
     the homestead made this month and its worth, core/production.py),
     get_today, get_week, get_weather (never the wind chill or heat index: those go to
     work_outside_wind_chill_heat_index, core/outdoor_work.py), should_i_water (core/weather_watch.say_watering, heard only of the
@@ -484,9 +504,12 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
         description="How much to plant to grow a year's vegetables for his household: plants of each staple, fresh "
                     "and to put up, the square feet and beds it takes, the yield and the jars.",
         parameters={"type": "object", "properties": {
-            "people": {"type": "number", "description": "how many people, when he says"}}, "required": []},
+            "people": {"type": "number", "description": "how many people, when he says"},
+            "make": {"type": "boolean", "description": "true when he asks to make it his garden plan"}},
+            "required": []},
         handler=_action_food_plan,
         trigger_phrases=("how much should i plant", "how much to plant", "feed my family", "feed my household",
+                         "make it my garden plan",
                          "year of food", "year's worth of food", "grow all our food", "grow enough food"),
     ))
     registry.register(AssistantAction(

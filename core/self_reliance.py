@@ -404,11 +404,13 @@ def _rotation(context) -> Optional[dict]:
 
 
 def _food_plan(context) -> Optional[dict]:
-    """A year's vegetables for his household (core/food_plan.plan), for the page; None when it can't be worked out."""
+    """A year's vegetables for his household (core/food_plan.plan), for the page, with the draft garden plan Make It
+    My Garden Plan sends (`garden`); None when it can't be worked out."""
     try:
         from core import food_plan
 
-        return food_plan.plan(food_plan._people(context, None))
+        got = food_plan.plan(food_plan._people(context, None))
+        return {**got, "garden": food_plan.garden_params(got)}  # what Make It My Garden Plan drafts
     except Exception:  # noqa: BLE001 - the page shows without it
         log.exception("My Homestead: the food plan couldn't be worked out")
         return None

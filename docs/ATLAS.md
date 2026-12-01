@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2018 files, 426,800 lines; 2018 files describe themselves; 23,005 of 23,151 classes and functions are documented.
+2018 files, 427,010 lines; 2018 files describe themselves; 23,013 of 23,159 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-786 files, 228,902 lines; 11,242 of 11,320 classes and functions documented
+786 files, 229,074 lines; 11,246 of 11,324 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1085,7 +1085,7 @@
 
 ## tests/: the test suite: what each part must do
 
-818 files, 114,439 lines; 9,386 of 9,454 classes and functions documented
+818 files, 114,475 lines; 9,390 of 9,458 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1220,7 +1220,7 @@
 - `tests/test_council_session.py`: Council Mode through the glasses (T-0035, core/council_session.py): opened and closed by voice, members addressed by name the way speech recognition hears them, answers arriving as cards with who's speaking and in what voice.
 - `tests/test_crafting.py`: Crafting recipes (DEC-0030 phase B): the smallest real end-to-end workflow. A recipe → what's short → a shopping list → receive what you bought → build it → photos → sell it → the build's real profit. Inventory has to add up, nothing doubles on retry, and every step can be undone.
 - `tests/test_creations.py`: ACAF's first working demonstration (DEC-0088 to DEC-0091): from one sentence about information MIA has no screen for, she makes a record set and a screen, checked, previewed, published on approval, used, undone and rolled back, all through her own design system and the action contract; and the same 
-- `tests/test_crop_rotation.py`: Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round; a bed whose newest plan repeats last plan's family is named; by voic
+- `tests/test_crop_rotation.py`: Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round; a bed whose newest plan repeats last plan's family is named; beds go
 - `tests/test_cross_domain.py`: Cross-domain reasoning (build plan step 8): questions that span apps gather several plans onto one sheet; "can I afford it and still hit my freedom date" is worked out by the freedom plan twice; every plan answer says how sure it can be, from the sheet, and answers.calibration checks that "sure" is 
 - `tests/test_cross_routes.py`: The cross-route review of 2026-11-26: sentences two routes reached for, sent where they belong. A reminder's task never ends on a dangling word, a store's sale or the truck's gas is never a homestead watch, a bill paid is never a stray expense, a dozen cutting boards is never the eggs' price, a comm
 - `tests/test_cross_routes2.py`: The cross-route review's "falls to the model" sentences, answered in code: spending on a thing in any period, when he last paid rent or the truck, reports asked indirectly, and "remind me every month to ...".
@@ -1908,7 +1908,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,301 lines
+127 files, 24,303 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

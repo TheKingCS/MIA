@@ -64,15 +64,28 @@ def _invention_ideas(context, arguments: dict) -> str:
 
 
 def _invention_design(context, arguments: dict) -> str:
-    """Tool invention_design: one kept invention's design in a few sentences (core/inventions.say_design)."""
+    """Tool invention_design: one kept invention, named by his words (`name`, or the whole `question`): once
+    connected, how it's doing now from its live panel (core/inventions.panel); before, its design in a few sentences
+    (core/inventions.say_design) and its stage."""
     from core import inventions
 
     book = getattr(context, "inventions", None)
     if book is None or not book.inventions:
         return "You haven't kept any inventions yet: send me a sketch on the Inventions page, or tell me the idea."
-    inv = book.named(str(arguments.get("name") or "")) or max(book.inventions, key=lambda i: i.created_at)
+    said = str(arguments.get("name") or arguments.get("question") or "")
+    inv = book.named(said) or max(book.inventions, key=lambda i: i.created_at)
     try:
-        return inventions.say_design(inv) + " The parts, wiring and firmware are on the Inventions page."
+        live = inventions.panel(context, inv)
+    except Exception:  # noqa: BLE001 - said without its readings
+        live = None
+    if live:  # connected: how it's doing now, from its readings
+        now = "; ".join(r["said"] for r in live["readings"] if r["value"] is not None) or "no readings yet"
+        need = (" " + " ".join(live["needs"])) if live["needs"] else ""
+        return f"{inv.name}, right now: {now}.{need} Its panel is on the Inventions page."
+    try:
+        return inventions.say_design(inv) + (f" It's at the {inv.stage} stage; connect it to MIA once it's built and "
+                                             "I'll watch its readings.") + " The parts, wiring and firmware are on the " \
+            "Inventions page."
     except ValueError as problem:
         return f"{inv.name}: {problem}"
 
