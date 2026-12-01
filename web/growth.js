@@ -189,6 +189,20 @@
         btn("Jar Price", () => setPrice("jars", "a jar"))));
   }
 
+  // A year's vegetables for his household (core/food_plan.py): plants, space, yield and jars, from core's numbers.
+  function foodPlanSection(page) {
+    const f = page.food_plan;
+    if (!f) return null;
+    return section("Grow a year's food",
+      el("p", { class: "dim" }, "For " + f.people + (f.people === 1 ? " person" : " people") + ": about " + f.sqft.toLocaleString() +
+        " sq ft, " + f.beds + " beds of 4 by 8, about " + f.lb.toLocaleString() + " lb" + (f.jars ? ", " + f.jars + " quarts put up" : "") +
+        ". Typical planting-guide figures: your own weighed harvests refine them."),
+      el("div", { class: "rows" }, f.rows.map((r) => el("div", { class: "row money-row" },
+        el("div", {}, el("div", { class: "row-title" }, r.name), el("div", { class: "row-sub" },
+          r.plants + " plants (" + r.fresh + " fresh" + (r.put_by ? ", " + r.put_by + " to put up" + (r.how ? ", " + r.how : "") : "") + ")")),
+        el("span", { class: "dim" }, r.sqft + " sq ft")))));
+  }
+
   function titlesSection(page) {
     return section("Titles",
       el("p", { class: "dim" }, page.class ? "Your class: " + page.class + ". It comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
@@ -213,6 +227,6 @@
     $("panel").replaceChildren(
       section("At a glance", el("div", { class: "gr-glance" }, radar(page.areas),
         el("div", { class: "gr-legend" }, page.areas.map((a) => el("div", {}, a.icon + " " + a.name + " · ", el("strong", {}, a.tier_name)))))),
-      nextSteps(page), productionSection(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
+      nextSteps(page), productionSection(page), foodPlanSection(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
   });
 })();

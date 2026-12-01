@@ -379,7 +379,7 @@ def timeline(context, many: int = 40) -> list[dict]:
 def screen(context, today: Optional[date] = None) -> dict:
     """The page (web/growth.html): {areas, level: {sum, most, share}, land: [every structure with its area and state],
     next, timeline, titles (earned first), class, month (`month`), production (what was made this month, its worth
-    and money, `_production`)}."""
+    and money, `_production`), food_plan (a year's vegetables for his household, `_food_plan`)}."""
     states = areas(context)
     land = [{**s, "area": a["id"]} for a in states for s in a["structures"]]
     total = sum(a["tier"] for a in states)
@@ -387,7 +387,18 @@ def screen(context, today: Optional[date] = None) -> dict:
                                                                                          3)},
             "land": land, "next": next_steps(context, today, 3, states), "timeline": timeline(context),
             "titles": titles(states), "class": life_class(states), "month": month(context, today, states),
-            "production": _production(context, today)}
+            "production": _production(context, today), "food_plan": _food_plan(context)}
+
+
+def _food_plan(context) -> Optional[dict]:
+    """A year's vegetables for his household (core/food_plan.plan), for the page; None when it can't be worked out."""
+    try:
+        from core import food_plan
+
+        return food_plan.plan(food_plan._people(context, None))
+    except Exception:  # noqa: BLE001 - the page shows without it
+        log.exception("My Homestead: the food plan couldn't be worked out")
+        return None
 
 
 def _production(context, today: Optional[date] = None) -> Optional[dict]:

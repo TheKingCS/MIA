@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2014 files, 426,238 lines; 2014 files describe themselves; 22,974 of 23,120 classes and functions are documented.
+2016 files, 426,424 lines; 2016 files describe themselves; 22,982 of 23,128 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-784 files, 228,496 lines; 11,222 of 11,300 classes and functions documented
+785 files, 228,632 lines; 11,228 of 11,306 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -283,6 +283,7 @@
 - `core/flock_actions.py`: Chickens' actions (DEC-0037, core/flock.py) on the action contract: proposed in plain words, approved, run, undoable.
 - `core/focus_presets.py`: What each person sees first (2026-10-01, accounts stage 2): MIA has dozens of apps, and a student, a homesteader and a small-business owner each need a different handful up front. A **focus** puts the most useful apps first and tucks the unlikely ones away. It never blocks anything: a tucked-away ap
 - `core/follow_through.py`: A short follow-up to one of her code answers, made whole (the live sweep, 2026-11-26: "What about this month?" after "How much did I spend last month?" got "check your bank statements", and "And the card?" after the truck loan's balance got a made-up balance). His last question and the new words are
+- `core/food_plan.py`: Grow a year's food (Zac's goal, 2026-12-01: self-sufficiency; the self-reliance layer's Grow food area): for the people he feeds, how many plants of each staple to grow for eating fresh and for putting by, the square feet and 4 by 8 beds that takes at each crop's own spacing (core/garden_plans.CROPS
 - `core/food_table.py`: MIA's built-in food table (DEC-0020): nutrition facts for about 7,800 everyday foods from the USDA's FoodData Central (public domain), per 100 g, in data/foods.tsv (tools/make_food_table.py builds it). Offline.
 - `core/frame_sim.py`: The framing simulator (the house plan's step 3, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "Could we make simulation for building structures and projects? And incorporate that with the missions and courses for it? Like sizing and materials and assembly"). A gable shed at his size 
 - `core/free_build.py`: The free build: his own parts, wired to his board as he likes, checked by what each part's spec says (Zac, 2026-11-25: "tell what hardware I have and simulate connecting it"). Where a lab's circuit is judged against its own build (core/esp32_sim.py), here there's no build to follow: each part is jud
@@ -1083,7 +1084,7 @@
 
 ## tests/: the test suite: what each part must do
 
-816 files, 114,309 lines; 9,375 of 9,443 classes and functions documented
+817 files, 114,345 lines; 9,377 of 9,445 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1319,6 +1320,7 @@
 - `tests/test_focus_presets.py`: Each person's Apps screen (core/focus_presets.py) and MIA's setup questions (gui/onboarding_dialog.py), 2026-10-01.
 - `tests/test_follow_thread.py`: A conversation's thread (core/follow_through.thread, brainstorm round 18): a chain of follow-ups folded in turn, so the third leans on what the first two made of the question, and "same for X" is one of them.
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card.
+- `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 
@@ -1904,7 +1906,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,275 lines
+127 files, 24,289 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

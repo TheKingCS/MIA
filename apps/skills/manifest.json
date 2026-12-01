@@ -41,7 +41,8 @@
       "homestead_next",
       "homestead_mission",
       "homestead_month",
-      "homestead_production"
+      "homestead_production",
+      "food_plan"
     ],
     "actions": [
       "homestead.mission",
@@ -58,7 +59,8 @@
       "homestead_month": "act_within_grant",
       "homestead.month": "act_within_grant",
       "homestead_production": "act_within_grant",
-      "production.price": "act_within_grant"
+      "production.price": "act_within_grant",
+      "food_plan": "observe"
     },
     "outside": []
   },

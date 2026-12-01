@@ -675,5 +675,157 @@
       "jars": null
     },
     "said": "This month: 120 eggs (10.0 dozen), 14.5 lb of harvest, 6 jars put up, 2 prints finished, 1 build finished. At your store prices that's about $50.00 of food you didn't buy."
+  },
+  "food_plan": {
+    "people": 2,
+    "rows": [
+      {
+        "crop": "tomato",
+        "name": "Tomatoes",
+        "plants": 18,
+        "fresh": 6,
+        "put_by": 12,
+        "sqft": 18,
+        "lb": 180,
+        "jars": 40,
+        "how": "canned"
+      },
+      {
+        "crop": "pepper",
+        "name": "Peppers",
+        "plants": 10,
+        "fresh": 6,
+        "put_by": 4,
+        "sqft": 10,
+        "lb": 20,
+        "jars": 0,
+        "how": "frozen"
+      },
+      {
+        "crop": "bean_bush",
+        "name": "Bush beans",
+        "plants": 160,
+        "fresh": 60,
+        "put_by": 100,
+        "sqft": 18,
+        "lb": 40,
+        "jars": 12,
+        "how": "canned"
+      },
+      {
+        "crop": "potato",
+        "name": "Potatoes",
+        "plants": 100,
+        "fresh": 100,
+        "put_by": 0,
+        "sqft": 100,
+        "lb": 200,
+        "jars": 0,
+        "how": "stored cool and dark"
+      },
+      {
+        "crop": "onion",
+        "name": "Onions (sets)",
+        "plants": 100,
+        "fresh": 100,
+        "put_by": 0,
+        "sqft": 12,
+        "lb": 30,
+        "jars": 0,
+        "how": "cured and stored"
+      },
+      {
+        "crop": "carrot",
+        "name": "Carrots",
+        "plants": 320,
+        "fresh": 160,
+        "put_by": 160,
+        "sqft": 20,
+        "lb": 48,
+        "jars": 0,
+        "how": "stored in damp sand"
+      },
+      {
+        "crop": "winter_squash",
+        "name": "Winter squash",
+        "plants": 6,
+        "fresh": 6,
+        "put_by": 0,
+        "sqft": 24,
+        "lb": 60,
+        "jars": 0,
+        "how": "cured and stored"
+      },
+      {
+        "crop": "zucchini",
+        "name": "Zucchini and summer squash",
+        "plants": 2,
+        "fresh": 2,
+        "put_by": 0,
+        "sqft": 8,
+        "lb": 12,
+        "jars": 0,
+        "how": ""
+      },
+      {
+        "crop": "cucumber",
+        "name": "Cucumbers",
+        "plants": 10,
+        "fresh": 4,
+        "put_by": 6,
+        "sqft": 5,
+        "lb": 50,
+        "jars": 0,
+        "how": "pickled"
+      },
+      {
+        "crop": "cabbage",
+        "name": "Cabbage",
+        "plants": 12,
+        "fresh": 6,
+        "put_by": 6,
+        "sqft": 12,
+        "lb": 36,
+        "jars": 0,
+        "how": "made into kraut"
+      },
+      {
+        "crop": "corn",
+        "name": "Sweet corn",
+        "plants": 120,
+        "fresh": 60,
+        "put_by": 60,
+        "sqft": 30,
+        "lb": 60,
+        "jars": 0,
+        "how": "frozen"
+      },
+      {
+        "crop": "peas",
+        "name": "Peas",
+        "plants": 160,
+        "fresh": 80,
+        "put_by": 80,
+        "sqft": 20,
+        "lb": 16,
+        "jars": 0,
+        "how": "frozen"
+      },
+      {
+        "crop": "lettuce",
+        "name": "Lettuce",
+        "plants": 24,
+        "fresh": 24,
+        "put_by": 0,
+        "sqft": 6,
+        "lb": 12,
+        "jars": 0,
+        "how": ""
+      }
+    ],
+    "sqft": 283,
+    "beds": 9,
+    "lb": 764,
+    "jars": 52
   }
 }

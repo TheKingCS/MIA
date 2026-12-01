@@ -18,6 +18,18 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_food_plan(context, arguments: dict) -> str:
+    """Tool food_plan: how much to plant to grow a year's vegetables for his household (core/food_plan.say), for the
+    people he says or the household he set."""
+    from core import food_plan
+
+    try:
+        people = int(float(arguments.get("people"))) if arguments.get("people") not in (None, "") else None
+    except (TypeError, ValueError):
+        people = None
+    return food_plan.say(context, people)
+
+
 def _action_production(context, arguments: dict) -> str:
     """Tool homestead_production: what the homestead made this month and what it's worth (core/production.say); with
     `kind` and `price`, his store price kept first (production.price)."""
@@ -365,7 +377,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers homestead_production (what the homestead made this month and its worth, core/production.py),
+    """Registers food_plan (what to plant for a year's vegetables, core/food_plan.py), homestead_production (what
+    the homestead made this month and its worth, core/production.py),
     get_today, get_week, get_weather (never the wind chill or heat index: those go to
     work_outside_wind_chill_heat_index, core/outdoor_work.py), should_i_water (core/weather_watch.say_watering, heard only of the
     garden or a garden crop by name, GARDEN_CROPS: "should I water the tomatoes?", never houseplants or the hens), log_rain (his rain gauge, which that answer counts; heard only when he reads it, never "is an inch of rain enough?"), weather_for_my_plans (the forecast against his garden, flock and pipes,
@@ -447,6 +460,16 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="food_plan", domain="today",
+        description="How much to plant to grow a year's vegetables for his household: plants of each staple, fresh "
+                    "and to put up, the square feet and beds it takes, the yield and the jars.",
+        parameters={"type": "object", "properties": {
+            "people": {"type": "number", "description": "how many people, when he says"}}, "required": []},
+        handler=_action_food_plan,
+        trigger_phrases=("how much should i plant", "how much to plant", "feed my family", "feed my household",
+                         "year of food", "year's worth of food", "grow all our food", "grow enough food"),
     ))
     registry.register(AssistantAction(
         name="homestead_production", domain="today",

@@ -1,0 +1,102 @@
+"""
+core.food_plan
+================
+
+Grow a year's food (Zac's goal, 2026-12-01: self-sufficiency; the self-reliance layer's Grow food area): for the
+people he feeds, how many plants of each staple to grow for eating fresh and for putting by, the square feet and 4 by
+8 beds that takes at each crop's own spacing (core/garden_plans.CROPS), what it should yield, and the jars it puts up.
+
+**The figures** (`PER_PERSON`): plants a person for a year, fresh and to put by, and a plant's usual yield, as
+typical US extension planting guides give them, each a starting point, said as one: a garden's first year is the
+test, and his own weighed harvests by crop (core/life_milestones, the grow lab's harvest log) are what to trust after
+it. Jars are worked out from the put-by share at the USDA's figures for a quart (about 3 lb of tomatoes, 2 lb of
+green beans), never guessed.
+
+`plan(people)` is the plan (pure logic); `say(context)` answers "how much should I plant to feed my family?",
+for the people he set (`prepared.people`) or the number he says.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Optional
+
+from core.garden_plans import CROPS
+
+BED_SQFT = 32  # a 4 by 8 foot bed
+
+
+@dataclass(frozen=True)
+class Staple:
+    """A staple crop's plants a person for a year (fresh, put by), a plant's usual yield in lb, how it's put by, and
+    the lb a quart jar takes (0: not canned)."""
+    crop: str
+    fresh: int
+    put_by: int
+    yield_lb: float
+    how: str = ""
+    lb_per_quart: float = 0.0
+
+
+PER_PERSON: tuple[Staple, ...] = (
+    Staple("tomato", 3, 6, 10.0, "canned", 3.0),
+    Staple("pepper", 3, 2, 2.0, "frozen"),
+    Staple("bean_bush", 30, 50, 0.25, "canned", 2.0),
+    Staple("potato", 50, 0, 2.0, "stored cool and dark"),
+    Staple("onion", 50, 0, 0.3, "cured and stored"),
+    Staple("carrot", 80, 80, 0.15, "stored in damp sand"),
+    Staple("winter_squash", 3, 0, 10.0, "cured and stored"),
+    Staple("zucchini", 1, 0, 6.0),
+    Staple("cucumber", 2, 3, 5.0, "pickled"),
+    Staple("cabbage", 3, 3, 3.0, "made into kraut"),
+    Staple("corn", 30, 30, 0.5, "frozen"),
+    Staple("peas", 40, 40, 0.1, "frozen"),
+    Staple("lettuce", 12, 0, 0.5),
+)
+
+
+def plan(people: int) -> dict:
+    """Pure logic. {rows [{crop, name, plants, fresh, put_by, sqft, lb, jars, how}], sqft, beds, lb, jars} for that
+    many people for a year."""
+    people = max(1, min(30, int(people or 1)))
+    rows = []
+    for s in PER_PERSON:
+        crop = CROPS[s.crop]
+        plants = (s.fresh + s.put_by) * people
+        sqft = math.ceil(plants / max(0.01, crop.per_sqft))
+        lb = round(plants * s.yield_lb)
+        jars = math.floor(s.put_by * people * s.yield_lb / s.lb_per_quart) if s.lb_per_quart else 0
+        rows.append({"crop": s.crop, "name": crop.name, "plants": plants, "fresh": s.fresh * people,
+                     "put_by": s.put_by * people, "sqft": sqft, "lb": lb, "jars": jars, "how": s.how})
+    total = sum(r["sqft"] for r in rows)
+    return {"people": people, "rows": rows, "sqft": total, "beds": math.ceil(total / BED_SQFT),
+            "lb": sum(r["lb"] for r in rows), "jars": sum(r["jars"] for r in rows)}
+
+
+def _people(context, said: Optional[int]) -> int:
+    """The people he named, else the household he set (`prepared.people`), else 1."""
+    if said:
+        return int(said)
+    try:
+        from core import person_settings
+
+        return int(float(person_settings.get(context, "prepared.people", 1) or 1))
+    except (TypeError, ValueError, AttributeError):
+        return 1
+
+
+def say(context, people: Optional[int] = None) -> str:
+    """For "how much should I plant to feed my family?": the plan in a few sentences, the biggest plantings first."""
+    got = plan(_people(context, people))
+    who = "you" if got["people"] == 1 else f"{got['people']} people"
+    big = sorted(got["rows"], key=lambda r: -r["sqft"])[:6]
+    said = (f"To grow most of a year's vegetables for {who}: about {got['sqft']:,} square feet, {got['beds']} beds of "
+            f"4 by 8 planted square-foot style (paths between them on top), for about {got['lb']:,} lb. The biggest: " +
+            "; ".join(f"{r['name'].lower()} {r['plants']} plants ({r['sqft']} sq ft)" for r in big) + ".")
+    canned = [r for r in got["rows"] if r["jars"]]
+    if canned:
+        said += " Put up: " + ", ".join(f"about {r['jars']} quarts of {r['name'].lower()}" for r in canned) + "."
+    said += (" These are typical planting-guide figures, a starting point: weigh what each crop gives this year and "
+             "I'll plan next year from your own harvests.")
+    return said
