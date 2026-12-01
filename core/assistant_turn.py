@@ -23,6 +23,7 @@ his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from dataclasses import dataclass, field
@@ -1389,12 +1390,65 @@ _LOAD_WATTS = re.compile(r"^\s*(?:my|the|our)\s+(?P<load>[a-z][\w' -]{1,30}?)\s+
                          r"\s*hours?(?: a day)?)?\s*[.!]?\s*$", re.I)
 
 
+# "my battery is 10 kWh", "our battery bank holds 13.5 kWh": its usable size, for the battery's hours
+_BATTERY_SIZE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:battery(?:\s+bank)?|batteries|power\s?wall|"
+                           r"battery\s+system)\s+(?:is|are|holds|has|stores|is about|is around)\s+(?:about\s+|around\s+)?"
+                           r"(?P<k>\d+(?:\.\d+)?)\s*(?:kwh|kilowatt[- ]hours?)(?:\s+usable)?\s*[.!]?\s*$", re.I)
+
+
+# "the battery bank is at 60%", "battery's at 45 percent": its charge now, logged on his Battery Bank source
+_BATTERY_CHARGE = re.compile(r"^\s*(?:(?:my|our|the)\s+)?(?:battery(?:\s+bank)?|batteries|power\s?wall)(?:'s|\s+is|\s+are)?"
+                             r"\s+(?:at|on|reads?|showing|down to|up to)\s+(?P<p>\d+(?:\.\d+)?)\s*(?:%|percent)"
+                             r"(?:\s+(?:now|right now|charged))?\s*[.!]?\s*$", re.I)
+
+
+def _battery_charge_kept(context, pct: float):
+    """Logs the battery bank's charge through log_energy_reading (on its "Charge" meter, in %; undoable) and says
+    how long that carries his essentials. With no "Battery Bank" source yet, says where to add one; None when the
+    tools aren't there."""
+    actions = getattr(context, "assistant_actions", None)
+    store = getattr(context, "energy", None)
+    if actions is None or store is None or getattr(context, "actions", None) is None or \
+            "log_energy_reading" not in getattr(actions, "_actions", {}):
+        return None
+    banks = [b for b in store.all_energy_sources() if b.source_type == "Battery Bank"]
+    if not banks:
+        return ("No battery bank in your Power app yet: add one there (type Battery Bank), and I'll log its charge and "
+                "say how long it lasts.")
+    try:
+        done = actions.execute(context, "log_energy_reading", {"source": banks[0].name, "value": f"{pct:g}%",
+                                                               "unit": "%", "meter": "Charge"})
+        from core import power_picture
+
+        return f"{done} " + power_picture.say_battery_hours(context)
+    except Exception:
+        log.exception("Couldn't log the battery's charge")
+        return None
+
+
 def _load_watts_reply(context, prompt: str):
     """"My freezer uses 150 watts" (and "for 8 hours a day"), kept as one of his essential loads through
     set_power_load (the live sweep, 2026-11-25: the pantry's tools were offered and nothing was kept); a car, a
-    phone or a light bulb's watts are the model's. None otherwise.
+    phone or a light bulb's watts are the model's. And "my battery is 10 kWh" (`_BATTERY_SIZE`), kept through
+    set_preparedness and answered with how long it carries his essentials, and "the battery bank is at 60%"
+    (`_BATTERY_CHARGE`, `_battery_charge_kept`), logged as its charge. None otherwise.
     Only what a load uses or draws: never a solar panel, a generator, a battery or a number like a total or a
     budget, and never 0 watts."""
+    size = _BATTERY_SIZE.match(prompt.replace("’", "'"))
+    if size and 0 < float(size.group("k")) <= 500 and "set_preparedness" in getattr(
+            getattr(context, "assistant_actions", None), "_actions", {"set_preparedness": 1}):
+        try:  # "my battery is 10 kWh" kept for the power picture and the battery's hours (the second sweep: the model
+            context.assistant_actions.execute(context, "set_preparedness",  # asked for the size it was just given)
+                                              {"battery_kwh": float(size.group("k"))})
+            from core import power_picture
+
+            return f"Kept: your battery holds {float(size.group('k')):g} kWh. " + power_picture.say_battery_hours(context)
+        except Exception:
+            log.exception("Couldn't keep the battery's size")
+            return None
+    charge = _BATTERY_CHARGE.match(prompt.replace("’", "'"))
+    if charge and 0 <= float(charge.group("p")) <= 100:
+        return _battery_charge_kept(context, float(charge.group("p")))
     found = _LOAD_WATTS.match(prompt.replace("’", "'"))
     if not found or re.search(r"\b(?:bulbs?|phones?|laptops?|chargers?|car|truck|tv|solar|panels?|generator|inverter|"
                               r"batter(?:y|ies)|answer|budget|limit|total|capacity|max(?:imum)?)\b", found.group("load"),
@@ -1530,6 +1584,11 @@ _OWN_TOOLS = (
     ("homestead_start", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|would|should) (?:i|we) (?:start|get started (?:with|on)|"
                                    r"begin)(?: an?)? (?:off[- ]?grid|self[- ]?(?:sufficient|reliant)|homestead)\w*\b.*$",
                                    re.I), False),
+    # "how long will my batteries last?" in an outage got the outage's checklist, not the hours (the second sweep)
+    ("battery_hours", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many hours) (?:will|would|can|does|do) (?:my |the |our )?"
+                                 r"(?:batter(?:y|ies)|battery bank|power ?wall)(?: bank)? (?:last|run|carry|hold)"
+                                 r"(?: (?:us|me|the house|the essentials))?(?: (?:tonight|without sun|with no sun|"
+                                 r"in (?:the|this) outage))?\s*[?.!]*\s*$", re.I), False),
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
                                  r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
@@ -3047,7 +3106,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     """One turn, in order: the lockdown phrase (core/lockdown.py), "stop", "stop everything" and "carry on"
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
     show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), question plans and direct lookups (none in a personal conversation), then the
-    model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run.
+    model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, and the
+    same call twice in one reply runs once.
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
     A reply that only echoes the question is never said as an answer (ECHO_REPLY).
@@ -3325,7 +3385,12 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             skipped_names = ", ".join(tc.name for tc in skipped_calls)
             log.warning("Skipped destructive tool call(s) bundled with other calls in one reply: %s", skipped_names)
         replies = list(notices)
+        seen_calls = set()
         for tool_call in calls_to_execute:
+            same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
+            if same in seen_calls:
+                continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
+            seen_calls.add(same)
             if tool_call.name not in offered:  # only a tool offered this turn runs (2026-11-10)
                 log.warning("The model called %s, which wasn't offered this turn; not run.", tool_call.name)
                 confirmation = "I got that mixed up on my end. Could you say it another way?"

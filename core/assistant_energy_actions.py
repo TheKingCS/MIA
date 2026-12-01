@@ -90,6 +90,13 @@ def _action_log_energy_reading(context, arguments: dict) -> str:
     return f"{done.result} (Say “undo that” to take it back.)"
 
 
+def _battery_hours(context, arguments: dict) -> str:
+    """Tool battery_hours: how long his battery bank carries the essentials (core/power_picture.say_battery_hours)."""
+    from core import power_picture
+
+    return power_picture.say_battery_hours(context)
+
+
 def _power_picture(context, arguments: dict) -> str:
     """Tool power_picture: the homestead's essentials, battery, solar and generator (core/power_picture.say)."""
     from core import power_picture
@@ -116,10 +123,18 @@ def _set_power_load(context, arguments: dict) -> str:
 
 def register_energy_actions(registry: AssistantActionRegistry) -> None:
     """Registers the get_energy and log_energy_reading tools, and the homestead's power picture: power_picture and
-    set_power_load (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
+    set_power_load and battery_hours (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
     set_power_load is reached by watts or amps with a time ("watts for"), never a bare "draws" ("the dog draws
     attention").
     set_power_load is given his words, so 0 watts takes a load off only when he says to."""
+    registry.register(AssistantAction(
+        name="battery_hours", domain="power",
+        description="How long his homestead battery bank carries the essentials: from its size, its newest charge "
+                    "reading and the sun's average day; never this computer's battery (get_power_status).",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_battery_hours,
+        trigger_phrases=("batteries last", "battery last", "battery bank last", "hours on the battery",
+                         "battery carry"),
+    ))
     registry.register(AssistantAction(
         name="power_picture", domain="power",
         description="The homestead's power: the essential loads a day (well pump, aquaponics pumps, fridge, "

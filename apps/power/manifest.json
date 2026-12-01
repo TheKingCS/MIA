@@ -42,7 +42,8 @@
       "generator_runtime",
       "set_power_load",
       "power_outage",
-      "size_solar"
+      "size_solar",
+      "battery_hours"
     ],
     "actions": [
       "energy.reading",
@@ -66,7 +67,8 @@
       "power_outage": "act_within_grant",
       "outage.start": "act_within_grant",
       "outage.end": "act_within_grant",
-      "size_solar": "observe"
+      "size_solar": "observe",
+      "battery_hours": "observe"
     },
     "outside": []
   },

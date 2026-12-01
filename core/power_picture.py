@@ -17,6 +17,10 @@ essentials with no sun.
 **The solar** (core/energy_manager.py): the kilowatt-hours a day his solar sources' readings show over the last 30
 days, against what the essentials take. Without readings in kWh it says so.
 
+**The battery's hours** (`say_battery_hours`, `battery_charge`): "how long will my batteries last?", from its size,
+its newest charge reading (a "Battery Bank" energy source's % meter) and the sun's average day, with the outage when
+one is on.
+
 **The biggest loads** (`say_biggest`): "what's using the most power?", the essentials by kWh a day, most first.
 
 **The generator** (core/power_ready.py): its days on the fuel in his records, as "how prepared am I?" says it.
@@ -152,3 +156,76 @@ def say_biggest(context) -> str:
         said += (" These are a typical homestead's figures, not yours: tell me your own (\"the freezer draws 150 watts for "
                  "8 hours a day\") and I'll use them; a plug-in watt meter shows what each one really draws.")
     return said
+
+
+def battery_charge(context) -> Optional[tuple]:
+    """His battery bank's newest state of charge from its energy readings: (percent, when) from a "Battery Bank"
+    source's meter in % (or named charge/SOC), or None when none is logged."""
+    import re
+
+    energy = getattr(context, "energy", None)
+    if energy is None:
+        return None
+    best = None
+    try:
+        for source in energy.all_energy_sources():
+            if source.source_type != "Battery Bank":
+                continue
+            for meter in energy.energy_source_meter_names(source.source_id):
+                for r in energy.energy_source_readings(source.source_id, meter):
+                    unit = f"{r.unit or ''} {meter}".lower()
+                    if not re.search(r"%|percent|charge|\bsoc\b", unit):
+                        continue
+                    if best is None or str(r.timestamp) > best[1]:
+                        best = (max(0.0, min(100.0, float(r.value))), str(r.timestamp))
+    except Exception:  # noqa: BLE001 - a reading that can't be read leaves the charge unknown
+        log.exception("The battery's charge couldn't be read")
+        return None
+    return best
+
+
+def say_battery_hours(context, today: Optional[date] = None) -> str:
+    """For "how long will my batteries last?": the hours his battery carries the essentials (his loads or the typical
+    homestead's, said as typical), from its newest charge reading when there is one (else full), and what the sun
+    gives back on an average day of the last 30; with an outage on, said from it. His battery size is asked for
+    when it isn't set."""
+    from core import person_settings
+
+    today = today or date.today()
+    try:
+        size = float(person_settings.get(context, "power.battery_kwh", 0) or 0)
+    except (TypeError, ValueError, AttributeError):
+        size = 0.0
+    if not size:
+        return ("I don't know your battery's size yet: tell me its usable kilowatt-hours, like \"my battery is 10 "
+                "kWh\", and I'll say how long it carries your essentials.")
+    rows, mine = loads(context)
+    need = sum(r["kwh_day"] for r in rows)
+    if not need:
+        return "No essential loads to run it on: tell me one, like \"the freezer draws 150 watts for 8 hours a day\"."
+    charge = battery_charge(context)
+    pct = charge[0] if charge else 100.0
+    hours = size * pct / 100 / need * 24
+    said = (f"At {pct:g}% ({charge[1][:16].replace('T', ' ')})" if charge else "Full") + \
+        f", your {size:g} kWh battery carries " + ("your" if mine else "a typical homestead's") + \
+        f" essentials ({need:g} kWh a day) about {hours:.0f} hours with no sun."
+    if not charge:
+        said += " Log its charge (\"battery bank at 60%\") and I'll go by what's in it."
+    solar = solar_kwh_day(context, today)
+    if solar:
+        said += (f" On an average day of the last 30 your solar puts back {solar:g} kWh, " +
+                 ("more than they take: on a sunny day it keeps up." if solar >= need else
+                  f"so it stretches to about {size * pct / 100 / (need - solar):.1f} days."))
+    try:
+        from core import outage
+
+        began = outage.since(context)
+        if began is not None:
+            said += " The power's been out since " + began.strftime("%a %H:%M") + \
+                ": run only the essentials, and the freezer stays shut."
+    except Exception:  # noqa: BLE001 - the outage line is one part
+        log.exception("The battery's hours couldn't read the outage")
+    if not mine:
+        said += " Tell me your own loads and it's your number, not a typical one."
+    return said
+
