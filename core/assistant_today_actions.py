@@ -18,6 +18,21 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_what_to_preserve(context, arguments: dict) -> str:
+    """Tool what_to_preserve: a year's putting-by for his household (core/food_plan.say_preserve)."""
+    from core import food_plan
+
+    return food_plan.say_preserve(context, str(arguments.get("question") or ""))
+
+
+def _action_homestead_spent(context, arguments: dict) -> str:
+    """Tool homestead_spent: what the homestead cost this year, or the period his words say
+    (core/homestead_costs.say_spent)."""
+    from core import homestead_costs
+
+    return homestead_costs.say_spent(context, words=str(arguments.get("question") or ""))
+
+
 def _action_build_next(context, arguments: dict) -> str:
     """Tool build_next: the structures to build next on the homestead (core/self_reliance.say_build_next)."""
     from core import self_reliance
@@ -450,7 +465,9 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers build_next and homestead_start (core/self_reliance), biggest_loads (core/power_picture),
+    """Registers what_to_preserve (core/food_plan.say_preserve), homestead_spent
+    (core/homestead_costs.say_spent), build_next and homestead_start
+    (core/self_reliance), biggest_loads (core/power_picture),
     market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
     itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
@@ -537,6 +554,22 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="what_to_preserve", domain="today",
+        description="What to can, freeze, store or ferment for a year's food for his household: quarts and pounds "
+                    "by crop, from the food plan.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_action_what_to_preserve,
+        trigger_phrases=("what should i preserve", "what should i can", "put by for the year", "what to preserve"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_spent", domain="today",
+        description="What the homestead cost this year: building materials, tools and equipment, animals and feed, "
+                    "and the builds it went to.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_action_homestead_spent,
+        trigger_phrases=("spent on the homestead", "spend on the homestead", "homestead cost me", "homestead costs"),
     ))
     registry.register(AssistantAction(
         name="build_next", domain="today",

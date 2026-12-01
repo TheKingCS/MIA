@@ -43,7 +43,8 @@
       "broilers_status",
       "why_hens_not_laying",
       "hens_for_eggs",
-      "log_feed"
+      "log_feed",
+      "meat_animals"
     ],
     "actions": [
       "flock.add",
@@ -76,7 +77,8 @@
       "broilers.start": "act_within_grant",
       "why_hens_not_laying": "observe",
       "hens_for_eggs": "observe",
-      "log_feed": "act_within_grant"
+      "log_feed": "act_within_grant",
+      "meat_animals": "observe"
     },
     "outside": []
   },

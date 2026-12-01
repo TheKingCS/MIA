@@ -43,7 +43,8 @@
       "filament_prices",
       "print_catalog",
       "shelf_plan",
-      "listing_photo"
+      "listing_photo",
+      "print_to_sell"
     ],
     "actions": [
       "printer.print",
@@ -96,7 +97,8 @@
       "printcatalog.make": "act_within_grant",
       "shelf_plan": "observe",
       "listing_photo": "act_within_grant",
-      "printphoto.edit": "act_within_grant"
+      "printphoto.edit": "act_within_grant",
+      "print_to_sell": "observe"
     },
     "outside": []
   },

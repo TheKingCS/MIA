@@ -18,6 +18,13 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   a heritage breed nearer 4 (land-grant extension backyard-poultry guides), then one or two more for winter's short
   days and the molt, when they lay less or stop (core/hen_laying.py).
 
+- **Meat animals** (`meat_animals`): rabbits or meat chickens for his household (live sweep 2026-12-01: "how many
+  rabbits for meat for a family of 4?" got "2-3 rabbits"). One animal is a meal for about four (a fryer rabbit dresses
+  about 2.5 lb at 10 to 12 weeks, a Cornish Cross about 4 to 5 lb at 8 weeks); the meals a week his words say (one
+  unless said) times the people's share of one (two people eat half of one a meal) is the year's count. Rabbits: a doe raises about 4 litters of 6 a year at a
+  backyard pace (more is possible, harder on her), so the does it takes, a buck for up to ten, and a spare doe.
+  Chickens: raised in batches of up to 50, with the freezer room it takes. Land-grant extension figures.
+
 Each is a read-only tool that takes his own words (`prompt_arg`, core/tool_loop.his_words) and is said as it is
 (core/tool_loop.SAID_AS_IS). Nothing is kept.
 """
@@ -195,6 +202,59 @@ def hens_for_eggs(context, words: str) -> str:
             "lay a bit less every year after her second. Your own egg log shows what yours actually lay.")
 
 
+RABBIT_LITTERS_A_YEAR, RABBIT_KITS_RAISED = 4, 6  # a backyard pace; extension guides give 4 to 6 litters of 6 to 8
+RABBIT_DRESSED_LB, BROILER_DRESSED_LB = 2.5, 4.5
+PEOPLE_A_MEAL = 4  # one fryer or one meat bird is a meal for about four
+
+
+def meals_a_week(words: str) -> float:
+    """Pure logic. The meals a week his words want ("twice a week", "3 meals a week", "once a month"), else 1."""
+    said = str(words or "").lower()
+    if re.search(r"\btwice a week\b", said):
+        return 2.0
+    if re.search(r"\bonce a month\b|\ba meal a month\b", said):
+        return 12 / 52
+    found = re.search(rf"\b{_NUM}\s+(?:meals?|times|dinners?)\s+(?:a|per)\s+week\b", said)
+    return max(0.25, _number(found.group(1))) if found else 1.0
+
+
+def meat_animals(context, words: str) -> str:
+    """Rabbits or meat chickens for his household for a year: the animals a year from the meals a week and the
+    people (his words, else his household, `prepared.people`), and for rabbits the breeding stock that raises them."""
+    said = str(words or "").lower()
+    people = people_in(words) or int(_setting(context, "prepared.people", 1))
+    meals = meals_a_week(words)
+    a_year = math.ceil(52 * meals * people / PEOPLE_A_MEAL)  # one feeds four: one or two of you share it
+    often = {1: "once a week", 2: "twice a week"}.get(meals) or (f"{meals:g} times a week" if meals >= 1 else
+                                                                 "now and then")
+    who = f"{people} {'person' if people == 1 else 'people'}"
+    if "rabbit" in said:
+        does = max(1, math.ceil(a_year / (RABBIT_LITTERS_A_YEAR * RABBIT_KITS_RAISED)))
+        bucks = math.ceil(does / 10)
+        return (f"For {who} eating rabbit {often}: about {a_year} fryers a year, {a_year * RABBIT_DRESSED_LB:g} lb "
+                f"dressed (a fryer is about 2.5 lb at 10 to 12 weeks, a meal for about four). That takes {does} "
+                f"{'doe' if does == 1 else 'does'} and {bucks} {'buck' if bucks == 1 else 'bucks'}: a meat doe "
+                f"(New Zealand or Californian) raises about {RABBIT_LITTERS_A_YEAR} litters of "
+                f"{RABBIT_KITS_RAISED} a year at an easy pace. Keep one more doe than that, for a missed breeding or "
+                "a poor mother. Each needs her own cage or hutch, about 30 by 36 inches, plus grow-out space for the "
+                "litters.")
+    if re.search(r"\b(?:chickens?|broilers?|meat birds?|cornish)\b", said):
+        batches = max(1, math.ceil(a_year / 50))  # up to 50 a batch, a backyard brooder's
+        return (f"For {who} eating chicken {often}: about {a_year} meat birds a year, {a_year * BROILER_DRESSED_LB:g} lb "
+                f"dressed (a Cornish Cross is about 4 to 5 lb at 8 weeks, a meal for about four). Raise them in "
+                f"{batches} {'batch' if batches == 1 else 'batches'} of about {math.ceil(a_year / batches)}"
+                f"{', spring and fall' if batches == 2 else ', a few weeks apart from spring to fall' if batches > 2 else ''}"
+                f", and plan the freezer: about {a_year * BROILER_DRESSED_LB / 25:.0f} cubic feet for the "
+                "year's birds (25 lb a cubic foot). Slower breeds (Freedom Rangers) take 10 to 12 weeks and forage "
+                "more.")
+    return "Rabbits or meat chickens? Tell me which, like \"how many rabbits for meat for a family of 4?\"."
+
+
+def _meat_tool(context, arguments: dict) -> str:
+    """Tool meat_animals."""
+    return meat_animals(context, str(arguments.get("question") or ""))
+
+
 def _water_tool(context, arguments: dict) -> str:
     """Tool water_to_store."""
     return water_to_store(context, str(arguments.get("question") or ""))
@@ -211,7 +271,8 @@ def _hens_tool(context, arguments: dict) -> str:
 
 
 def register_homestead_sum_actions(registry) -> None:
-    """Registers water_to_store, generator_runtime and hens_for_eggs: read only, his own words (`prompt_arg`)."""
+    """Registers water_to_store, generator_runtime, hens_for_eggs and meat_animals: read only, his own words
+    (`prompt_arg`)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -236,3 +297,10 @@ def register_homestead_sum_actions(registry) -> None:
         parameters=words, handler=_hens_tool, prompt_arg="question",
         trigger_phrases=("chickens do i need for", "hens do i need for", "how many hens for", "how many chickens for",
                          "hens for a dozen", "chickens for a dozen", "hens to get", "chickens to get")))
+    registry.register(AssistantAction(
+        name="meat_animals", domain="flock",
+        description="How many meat rabbits (and the does and bucks to raise them) or meat chickens a household "
+                    "needs for a year.",
+        parameters=words, handler=_meat_tool, prompt_arg="question",
+        trigger_phrases=("rabbits for meat", "meat rabbits", "meat chickens do i need", "meat birds do i need",
+                         "broilers do i need", "how many rabbits")))

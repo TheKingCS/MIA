@@ -26,6 +26,11 @@ spent on it since (parts, repairs, fuel, maintenance). The expense
 that bought it is flagged `asset_purchase`, so the purchase counts
 once. With engine-hour readings, it's also a **cost per hour**, which
 is what the mower business-use write-off (Finance #3) builds on.
+
+**The homestead's spending, all of it** (`spent`, `say_spent`): Money's expenses in its categories
+(`HOMESTEAD_CATEGORIES`), or tagged to a build or a tool and not groceries, fuel or the house's bills (`NOT_HOMESTEAD`),
+for this year, last year, this month or last month (`period`), by category and by build, with the flock book's feed
+beyond what Money has (a bag logged in both counted once).
 """
 
 from __future__ import annotations
@@ -253,3 +258,83 @@ def record_tool_purchase(
         date=when, asset_id=asset.asset_id, project_id=project_id, asset_purchase=True,
     )
     return asset, expense
+
+
+# ---------------------------------------------------------------------------
+# The homestead's spending, all of it (a live sweep, 2026-12-01: "what did I spend on the homestead this year?" was
+# answered "The homestead I don't have any expenses.")
+# ---------------------------------------------------------------------------
+
+HOMESTEAD_CATEGORIES = ("Building Materials", "Tools & Equipment", "Animals & Feed")
+# a build's or a tool's tag never makes these the homestead's (groceries for the crew, the truck's fuel)
+NOT_HOMESTEAD = ("Groceries", "Transportation", "Mortgage/Rent", "Insurance", "Medical", "Personal Care",
+                 "Entertainment", "Travel", "Debt Payment", "Bank Fees", "Taxes", "Utilities", "Shopping")
+
+
+def period(words: str, today: date) -> tuple:
+    """Pure logic. (since, until, said) for "this year" (the default), "last year", "this month", "last month" or
+    "so far" in his words, as ISO days with `until` inclusive."""
+    import re
+
+    said = str(words or "").lower()
+    if re.search(r"\blast month\b", said):
+        first = date(today.year, today.month, 1)
+        end = date.fromordinal(first.toordinal() - 1)
+        return date(end.year, end.month, 1).isoformat(), end.isoformat(), "last month"
+    if re.search(r"\bthis month\b", said):
+        return date(today.year, today.month, 1).isoformat(), today.isoformat(), "this month"
+    if re.search(r"\blast year\b", said):
+        return date(today.year - 1, 1, 1).isoformat(), date(today.year - 1, 12, 31).isoformat(), "last year"
+    return date(today.year, 1, 1).isoformat(), today.isoformat(), "this year"
+
+
+def spent(context, today: Optional[date] = None, words: str = "") -> dict:
+    """What the homestead cost in the period his words say (this year unless said: `period`): {total, by_category,
+    builds (name, spent), feed_book (the flock book's feed beyond what Money already has as Animals & Feed, so a bag
+    logged in both is counted once), since, until, when}: Money's expenses in the homestead's categories, or tagged to
+    a build or a tool and not in a category that's never the homestead's (`NOT_HOMESTEAD`)."""
+    today = today or date.today()
+    since, until, when = period(words, today)
+    budget = getattr(context, "budget", None)
+    rows = [e for e in (budget.all_expenses() if budget is not None else [])
+            if since <= str(e.date or "")[:10] <= until
+            and (e.category in HOMESTEAD_CATEGORIES or ((getattr(e, "project_id", "") or getattr(e, "asset_id", ""))
+                                                       and e.category not in NOT_HOMESTEAD))]
+    by_category: dict = defaultdict(float)
+    builds: dict = defaultdict(float)
+    names = {}
+    projects = getattr(context, "projects", None)
+    for e in rows:
+        by_category[e.category] += float(e.amount or 0)
+        pid = getattr(e, "project_id", "")
+        if pid:
+            if pid not in names:
+                p = projects.get_project(pid) if projects is not None and hasattr(projects, "get_project") else None
+                names[pid] = getattr(p, "name", "") or f"a build no longer listed ({pid[:6]})"
+            builds[names[pid]] += float(e.amount or 0)
+    book = getattr(context, "flock", None)
+    flock_feed = sum(float(getattr(x, "cost", 0) or 0) for x in (getattr(book, "entries", []) or [])
+                     if getattr(x, "kind", "") == "feed" and since <= str(getattr(x, "date", "") or "")[:10] <= until)
+    feed_book = max(0.0, flock_feed - by_category.get("Animals & Feed", 0.0))
+    total = sum(by_category.values()) + feed_book
+    return {"total": round(total, 2), "since": since, "until": until, "when": when, "feed_book": round(feed_book, 2),
+            "by_category": {k: round(v, 2) for k, v in sorted(by_category.items(), key=lambda kv: -kv[1])},
+            "builds": sorted(((n, round(v, 2)) for n, v in builds.items()), key=lambda kv: -kv[1])}
+
+
+def say_spent(context, today: Optional[date] = None, words: str = "") -> str:
+    """For "what did I spend on the homestead this year?" (or last month, last year): the total, by category, the
+    builds it went to, the flock book's feed Money doesn't have; and what isn't counted."""
+    got = spent(context, today, words)
+    when = got["when"]
+    if not got["total"]:
+        return (f"Nothing spent on the homestead {when} in your records: expenses in Money as Building Materials, Tools "
+                "& Equipment or Animals & Feed, or tagged to a build or a tool, count here.")
+    parts = [f"{_money(v)} on {k.lower()}" for k, v in got["by_category"].items()]
+    if got["feed_book"]:
+        parts.append(f"{_money(got['feed_book'])} of feed from the flock book")
+    said = f"The homestead cost {_money(got['total'])} {when}: " + ", ".join(parts) + "."
+    if got["builds"]:
+        said += " By build: " + ", ".join(f"{n} {_money(v)}" for n, v in got["builds"][:4]) + "."
+    return said + (" Groceries, the house's bills and the workshop's own ledger aren't in it; ask \"is the homestead "
+                   "paying for itself?\" for it against what it made.")

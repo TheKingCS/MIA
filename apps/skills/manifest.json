@@ -49,7 +49,9 @@
       "market_offer",
       "build_next",
       "homestead_start",
-      "biggest_loads"
+      "biggest_loads",
+      "homestead_spent",
+      "what_to_preserve"
     ],
     "actions": [
       "homestead.mission",
@@ -74,7 +76,9 @@
       "market_offer": "observe",
       "build_next": "observe",
       "homestead_start": "observe",
-      "biggest_loads": "observe"
+      "biggest_loads": "observe",
+      "homestead_spent": "observe",
+      "what_to_preserve": "observe"
     },
     "outside": []
   },

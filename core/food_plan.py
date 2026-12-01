@@ -15,7 +15,8 @@ green beans), never guessed.
 `plan(people)` is the plan (pure logic); `say(context)` answers "how much should I plant to feed my family?",
 for the people he set (`prepared.people`) or the number he says; `garden_params` lays it out as a draft garden plan
 for the Planner (its beds and dates, then the rotation, follow from there), on his "make it my garden plan"; `why`
-answers his "why?" after it with where each number came from.
+answers his "why?" after it with where each number came from. `preserve` and `say_preserve` answer "what should I
+preserve this fall?": the plan's put-by share in quarts to can and pounds to freeze, store or ferment.
 """
 
 from __future__ import annotations
@@ -25,6 +26,9 @@ from dataclasses import dataclass
 from typing import Optional
 
 from core.garden_plans import CROPS
+from core.logger import get_logger
+
+log = get_logger(__name__)
 
 BED_SQFT = 32  # a 4 by 8 foot bed
 
@@ -147,6 +151,39 @@ def say(context, people: Optional[int] = None) -> str:
              "I'll plan next year from your own harvests. Say \"make it my garden plan\" and I'll lay it out on the "
              "Planner with its planting dates.")
     return said
+
+
+def preserve(people: int) -> list[dict]:
+    """Pure logic. What a year's food plan puts by for that many people, by how it keeps: [{name, how, lb, jars}],
+    the most first (the plan's own rows with plants to put by)."""
+    rows = [r for r in plan(people)["rows"] if r["put_by"] and r["how"]]
+    by_crop = {s.crop: s for s in PER_PERSON}
+    out = [{"name": r["name"].split(" (")[0].lower(), "how": r["how"], "jars": r["jars"],
+            "lb": round(r["put_by"] * by_crop[r["crop"]].yield_lb)} for r in rows]
+    return sorted(out, key=lambda r: -r["lb"])
+
+
+def say_preserve(context, question: str = "") -> str:
+    """For "what should I preserve this fall?": a year's putting-by for his household from the food plan (quarts to
+    can, pounds to freeze, store or ferment), with how much he's harvested this year when he logs it."""
+    from datetime import date
+
+    people = _people(context, people_in(question))
+    who = "you" if people == 1 else f"{people} people"
+    rows = preserve(people)
+    said = (f"To put by a year's worth for {who}: " + "; ".join(
+        f"{r['name']} {r['jars']} quarts {r['how']}" if r["jars"] else f"{r['name']} about {r['lb']} lb {r['how']}"
+        for r in rows) + ".")
+    try:
+        from core import life_milestones as lm
+
+        today = date.today()
+        lb = round(float(lm.produce_pounds(context, date(today.year, 1, 1).isoformat()) or 0), 1)
+        if lb:
+            said += f" You've logged {lb:g} lb harvested this year."
+    except Exception:  # noqa: BLE001 - the harvest line is one part
+        log.exception("Preserve: the harvest couldn't be read")
+    return said + (" Ask \"how long do I process quarts of green beans?\" for a canning time, tested figures only.")
 
 
 def why(context, question: str = "") -> str:

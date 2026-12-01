@@ -13,6 +13,12 @@ latest month with that bill, or the one he names.
 **The meter** (`kwh_used`): an energy source's meter logged in kWh (core/energy_manager.py, a running total), its rise
 over the month; with the bill, the cost a kWh. Without a meter, the answer says so: what changed can't be told apart.
 
+**Cutting it** (`cut`, a live sweep 2026-12-01: "how can I cut my electric bill?" got generic tips): his bill (the
+last three months' average) and his rate a kWh (the bill over the meter's kWh, else a typical rate said as typical),
+then his biggest loads (core/power_picture.loads) each priced a month at that rate, most first, with what an hour a
+day less of each saves (never for one that runs all day: its fix is the saving), and the fixes for the loads that have a known one (`FIXES`: a freezer's seal and setting, a
+well pump's leaks, a space heater, a dehumidifier, a water heater's temperature, lights).
+
 Read only; every number from his records, never a guess at the weather or the rate.
 """
 
@@ -121,6 +127,80 @@ def say(context, kind: str = "electric", month: str = "") -> str:
     return " ".join(parts)
 
 
+RATE_SENSE = (0.05, 0.60)  # a kWh rate outside this is a meter logged for part of the month, not his rate
+TYPICAL_RATE = 0.17  # a US residential kWh, late 2026 (EIA's average runs about 17 cents)
+# a load's known fixes, by a word in its name
+FIXES = (
+    (r"freezer", "check the door seal (a dollar bill shut in it should drag), set it to 0°F, keep it full"),
+    (r"fridge|refrigerator", "check the door seal, set it to 37°F, and give the coils room to breathe (vacuum them)"),
+    (r"water heater|hot water", "set it to 120°F and wrap the first few feet of pipe"),
+    (r"heat lamp|brooder", "a radiant brooder plate uses a fraction of a heat lamp's watts, and is no fire risk"),
+    (r"stock tank|waterer|de-?icer", "use a thermostatic de-icer that only runs below freezing, and insulate the tank"),
+    (r"\bwell\b", "fix any leak or running toilet, and check the pressure tank's air charge: a waterlogged tank "
+                  "cycles the pump on every glass"),
+    (r"aquaponics|\bpond\b|fish tank", "size the pump to the flow the system needs: an oversized pump runs all day for "
+                              "nothing, and a timer on a flood-and-drain bed cuts its hours"),
+    (r"space heater|\bheaters?\b", "heat the room you're in, not the house, and seal the drafts around it first"),
+    (r"dehumidifier", "set it to 50% and close the room it's in"),
+    (r"\blights?\b|\blamps?\b|bulb", "LEDs use about a sixth of what old bulbs did"),
+    (r"dryer", "dry on a line when the weather lets you"),
+)
+
+
+def cut(context, today: Optional[date] = None) -> str:
+    """For "how can I cut my electric bill?": his bill and rate, his biggest loads priced a month at it with what an
+    hour a day less saves, and the known fixes for them (see the module's opening)."""
+    from core import power_picture
+    from core.region import money
+
+    budget = getattr(context, "budget", None)
+    bills = monthly(budget.all_expenses() if budget is not None else [], "electric")
+    parts = []
+    rate, mine = TYPICAL_RATE, False
+    if bills:
+        latest = max(bills)
+        recent = [bills[m] for m in (latest, _back(latest, 1), _back(latest, 2)) if m in bills]
+        avg = sum(recent) / len(recent)
+        parts.append(f"Your electric bill was {money(avg)} last month." if len(recent) == 1 else
+                     f"Your electric bill averages {money(avg)} a month over your last {len(recent)}.")
+        used = kwh_used(context, latest)
+        if used and RATE_SENSE[0] <= bills[latest] / used <= RATE_SENSE[1]:  # a part month's meter isn't a rate
+            rate, mine = bills[latest] / used, True
+    rows, his_loads = power_picture.loads(context)
+    rows = sorted(rows, key=lambda r: -r["kwh_day"])[:4]
+    say_rate = f"{money(rate)} a kWh" + ("" if mine else " (a typical rate: log your meter for yours)")
+    if rows:
+        priced = []
+        for r in rows:
+            month_cost = r["kwh_day"] * 30 * rate
+            hour = r["watts"] / 1000 * 30 * rate
+            less = (f" (an hour a day less saves {money(hour)})" if r["hours"] < 20 else "")  # one always on: its
+            priced.append(f"{r['name']} about {money(month_cost)} a month{less}")             # fix is the saving
+        parts.append(("Your" if his_loads else "A typical homestead's") + f" biggest loads at {say_rate}: "
+                     + "; ".join(priced) + ".")
+        import re as _re
+
+        fixes = []
+        for r in rows:
+            for pattern, fix in FIXES:
+                if _re.search(pattern, r["name"], _re.I):
+                    fixes.append(f"{r['name']}: {fix}")
+                    break
+        if fixes:
+            parts.append("What to do first: " + "; ".join(fixes[:3]) + ".")
+    if not his_loads:
+        parts.append("Tell me your own (\"the freezer draws 150 watts for 8 hours a day\"), or plug each into a "
+                     "watt meter for a day, and these become yours.")
+    if not bills:
+        parts.append("Log your electric bill in Money (\"electric bill $182\") and I'll watch it month to month.")
+    return " ".join(parts)
+
+
+def _cut_tool(context, arguments: dict) -> str:
+    """Tool cut_electric_bill."""
+    return cut(context)
+
+
 def _tool(context, arguments: dict) -> str:
     """Tool why_bill_high: one kind's bill against last year and his recent average, and the meter. A month that
     isn't one (the model sometimes sends "YYYY-MM" itself) is the latest."""
@@ -130,9 +210,18 @@ def _tool(context, arguments: dict) -> str:
 
 
 def register_utility_bill_actions(registry) -> None:
-    """Registers why_bill_high (reached by asking why a bill was high, never by logging one: that's add_expense)."""
+    """Registers why_bill_high (reached by asking why a bill was high, never by logging one: that's add_expense) and
+    cut_electric_bill (`cut`)."""
     from core.assistant_actions import AssistantAction
 
+    registry.register(AssistantAction(
+        name="cut_electric_bill", domain="budget",
+        description="How to cut his electric bill: his bill and rate, his biggest loads priced a month with what an "
+                    "hour a day less saves, and the fixes to make first.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_cut_tool,
+        trigger_phrases=("cut my electric bill", "lower my electric bill", "save on electricity", "reduce my power bill",
+                         "lower my power bill", "use less electricity"),
+    ))
     registry.register(AssistantAction(
         name="why_bill_high", domain="budget",
         description="Why an energy bill (electric, propane, natural gas, heating oil) was high: this month's against "

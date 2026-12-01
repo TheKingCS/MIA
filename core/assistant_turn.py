@@ -1397,7 +1397,8 @@ _BATTERY_SIZE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:batter
 
 
 # "the battery bank is at 60%", "battery's at 45 percent": its charge now, logged on his Battery Bank source
-_BATTERY_CHARGE = re.compile(r"^\s*(?:(?:my|our|the)\s+)?(?:battery(?:\s+bank)?|batteries|power\s?wall)(?:'s|\s+is|\s+are)?"
+_BATTERY_CHARGE = re.compile(r"^\s*(?:(?:my|our|the)\s+)?(?:battery\s+bank|(?:house|home|solar)\s+batter(?:y|ies)|batteries|"
+                             r"power\s?wall)(?:'s|\s+is|\s+are)?"
                              r"\s+(?:at|on|reads?|showing|down to|up to)\s+(?P<p>\d+(?:\.\d+)?)\s*(?:%|percent)"
                              r"(?:\s+(?:now|right now|charged))?\s*[.!]?\s*$", re.I)
 
@@ -1589,6 +1590,39 @@ _OWN_TOOLS = (
                                  r"(?:batter(?:y|ies)|battery bank|power ?wall)(?: bank)? (?:last|run|carry|hold)"
                                  r"(?: (?:us|me|the house|the essentials))?(?: (?:tonight|without sun|with no sun|"
                                  r"in (?:the|this) outage))?\s*[?.!]*\s*$", re.I), False),
+    # the third live sweep (2026-12-01): "how many rabbits for meat for a family of 4?" got "2-3 rabbits", and "how
+    # much water should I store?" said it needed his living costs
+    # only with a meat word, never eggs, a past count or someone else's (the review, 2026-12-01: "how many chickens
+    # died this year" got 52 broilers)
+    ("meat_animals", re.compile(r"^(?=.*\b(?:meat|broilers?|cornish)\b)(?!.*\b(?:eggs?|lay|laid|laying|hens?|did|died|"
+                                r"does|has|have|neighbou?r'?s?|bag|feeder|sold|ate)\b)\s*(?:hey mia,? )?how many (?:meat )?"
+                                r"(?:rabbits|chickens|broilers|meat birds|cornish cross)\b.*$", re.I), True),
+    # selling only: "what can I print on my printer?" is the catalog's
+    ("print_to_sell", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:make|(?:3d )?print)(?: (?:and|to) "
+                                 r"sell| to make money)(?: (?:with|from|on) (?:my|the|our) (?:3d |3-d )?printer)?|what "
+                                 r"(?:can|could|should) (?:i|we) make (?:with|on|from) (?:my|the|our) (?:3d |3-d )?printer "
+                                 r"(?:and|to) sell(?: it)?|what (?:can|could) (?:i|we) sell from (?:my|the|our) (?:3d |3-d )?"
+                                 r"printer|what (?:3d )?prints sell(?: (?:well|best))?)\s*[?.!]*\s*$", re.I), False),
+    ("cut_electric_bill", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:can|do|could|should) (?:i|we) (?:cut(?: down)?|lower|reduce|"
+                                     r"bring down|save (?:money )?on) (?:my |our |the )?(?:electric(?:ity)?|power|energy|"
+                                     r"light) (?:bill|costs?|use|usage)|how (?:can|do) (?:i|we) (?:use less|save(?: on)?) "
+                                     r"(?:electricity|power|energy)|ways to (?:cut|lower|reduce) (?:my |our |the )?"
+                                     r"(?:electric(?:ity)?|power|energy) (?:bill|costs?|use))\s*[?.!]*\s*$", re.I), False),
+    ("homestead_spent", re.compile(r"^\s*(?:hey mia,? )?(?:what|how much) (?:did|have) (?:i|we) spen[dt] on (?:the |my |our )?"
+                                   r"(?:homestead|farm|land)(?: (?:this|last|so far this) (?:year|month)| so far)?"
+                                   r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what|how much) (?:has|did) (?:the |my |our )?"
+                                   r"(?:homestead|farm) cost(?: me| us)?(?: (?:this|last) (?:year|month)| so far)?"
+                                   r"\s*[?.!]*\s*$", re.I), True),
+    # "put away" only with a season: "how much should I put away?" is savings
+    ("what_to_preserve", re.compile(r"^\s*(?:hey mia,? )?(?:what|how much) (?:should|do) (?:i|we) (?:(?:preserve|can|put (?:by|up))"
+                                    r"(?: (?:this|for the) (?:fall|year|winter|season)| for (?:a|the) (?:year|winter)| "
+                                    r"for (?:my|our) family| for a family of \w+| for \w+ people)?|put away (?:this|for "
+                                    r"the) (?:fall|winter))\s*[?.!]*\s*$", re.I), True),
+    # people's water only: never the chickens', the garden's or what a tank or barrel holds
+    ("water_to_store", re.compile(r"^(?!.*\b(?:chickens?|hens|animals|livestock|goats?|garden|plants?|tomatoes|trees|tanks?|"
+                                  r"barrels?|drums?|cistern|totes?|right now|in the)\b)\s*(?:hey mia,? )?how much "
+                                  r"(?:drinking )?water (?:should|do|would) (?:i|we) (?:store|keep|stock|need to store|put "
+                                  r"away)\b(?:(?! if\b| when\b| and\b).)*$", re.I), True),
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
                                  r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
@@ -3107,7 +3141,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
     show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), question plans and direct lookups (none in a personal conversation), then the
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, and the
-    same call twice in one reply runs once.
+    same call twice in one reply runs once (a log or an add twice is two, like two egg collections).
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
     A reply that only echoes the question is never said as an answer (ECHO_REPLY).
@@ -3388,7 +3422,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         seen_calls = set()
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
-            if same in seen_calls:
+            if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
                 continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
             seen_calls.add(same)
             if tool_call.name not in offered:  # only a tool offered this turn runs (2026-11-10)

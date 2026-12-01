@@ -237,6 +237,13 @@ def _print_shop(context, arguments: dict) -> str:
     return print_shop.say(context)
 
 
+def _print_to_sell(context, arguments: dict) -> str:
+    """Tool print_to_sell: what he can make and sell from his printer (core/print_sell.say)."""
+    from core import print_sell
+
+    return print_sell.say(context)
+
+
 def _print_catalog(context, arguments: dict) -> str:
     """Tool print_catalog: what MIA can make and print (homestead first, or one area); with an item, that part made at
     his sizes in his prints folder (printcatalog.make, at once: files of his own, deletable); with a need in his words
@@ -264,7 +271,8 @@ def _print_catalog(context, arguments: dict) -> str:
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
     """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices,
     print_shop, shelf_plan (what to print for stock from what sold, core/shelf_plan.py), listing_photo (a finished
-    print's picture edited for a listing, core/print_photos.py) and print_catalog (its
+    print's picture edited for a listing, core/print_photos.py), print_to_sell (what he can make and sell,
+    core/print_sell.py) and print_catalog (its
     trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
@@ -373,6 +381,14 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         parameters={"type": "object", "properties": {}},
         handler=_shelf_plan,
         trigger_phrases=("print for stock", "for the shelf", "keep on the shelf", "print for the shelf"),
+    ))
+    registry.register(AssistantAction(
+        name="print_to_sell", domain="printer",
+        description="What he can make and sell from his 3D printer: what already sells, his printed products' prices, "
+                    "and the catalog parts homesteaders buy with their plastic cost.",
+        parameters={"type": "object", "properties": {}}, handler=_print_to_sell,
+        trigger_phrases=("sell from my printer", "sell from my 3d printer", "print to sell", "prints to sell",
+                         "make and sell with my printer", "sell with my 3d printer"),
     ))
     registry.register(AssistantAction(
         name="print_catalog", domain="printer",

@@ -160,7 +160,8 @@ def say_biggest(context) -> str:
 
 def battery_charge(context) -> Optional[tuple]:
     """His battery bank's newest state of charge from its energy readings: (percent, when) from a "Battery Bank"
-    source's meter in % (or named charge/SOC), or None when none is logged."""
+    source's meter whose readings are in % (or, with no unit, a meter named charge, SOC or %; one in kWh is never
+    a percent), or None when none is logged."""
     import re
 
     energy = getattr(context, "energy", None)
@@ -173,9 +174,10 @@ def battery_charge(context) -> Optional[tuple]:
                 continue
             for meter in energy.energy_source_meter_names(source.source_id):
                 for r in energy.energy_source_readings(source.source_id, meter):
-                    unit = f"{r.unit or ''} {meter}".lower()
-                    if not re.search(r"%|percent|charge|\bsoc\b", unit):
-                        continue
+                    unit = str(r.unit or "").strip().lower()
+                    if not (unit in ("%", "percent", "pct") or (not unit and re.search(r"%|percent|charge|\bsoc\b",
+                                                                                      meter, re.I))):
+                        continue  # a meter in kWh is never a percent
                     if best is None or str(r.timestamp) > best[1]:
                         best = (max(0.0, min(100.0, float(r.value))), str(r.timestamp))
     except Exception:  # noqa: BLE001 - a reading that can't be read leaves the charge unknown
