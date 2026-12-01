@@ -151,6 +151,18 @@ import core.change_history as change_history_module  # noqa: E402
 
 change_history_module.DATA_DIR = _TEST_RUNTIME_DIR
 
+# 2026-12-01: the notifications and missions stores default to the real data/ too; a test that builds the runtime
+# (core.core_runtime) read the real notifications.json and missions.json with the test key below, couldn't open them
+# (they're sealed with his key), set them aside as .unreadable and saved a test-sealed notifications.json in their
+# place, which his running MIA then couldn't open in turn. They live in this session's temp dir.
+import core.mission_manager as mission_manager_module  # noqa: E402
+import core.notification_manager as notification_manager_module  # noqa: E402
+
+notification_manager_module._DATA_DIR = _TEST_RUNTIME_DIR
+notification_manager_module._NOTIFICATIONS_FILE = _TEST_RUNTIME_DIR / "notifications.json"
+mission_manager_module._DATA_DIR = _TEST_RUNTIME_DIR
+mission_manager_module._MISSIONS_FILE = _TEST_RUNTIME_DIR / "missions.json"
+
 # 2026-11-08: sealed files (core/at_rest.py, DEC-0126): every test seals with a fixed test key, never DPAPI or the
 # real data/.keys, so the whole suite writes and reads the most private stores sealed, as MIA does.
 import core.at_rest as at_rest_module  # noqa: E402

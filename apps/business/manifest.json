@@ -65,7 +65,8 @@
       "ready_to_buy",
       "posts_ready",
       "price_my_goods",
-      "customers_this_month"
+      "customers_this_month",
+      "side_business_start"
     ],
     "actions": [
       "customer.add",
@@ -143,7 +144,8 @@
       "post.done": "act_within_grant",
       "post.skip": "act_within_grant",
       "price_my_goods": "observe",
-      "customers_this_month": "observe"
+      "customers_this_month": "observe",
+      "side_business_start": "observe"
     },
     "outside": []
   },

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2054 files, 435,325 lines; 2054 files describe themselves; 23,384 of 23,530 classes and functions are documented.
+2056 files, 435,735 lines; 2056 files describe themselves; 23,398 of 23,544 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-802 files, 235,262 lines; 11,459 of 11,537 classes and functions documented
+803 files, 235,540 lines; 11,465 of 11,543 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -630,6 +630,7 @@
 - `core/show_off.py`: Show-off mode (DEC-0031): "MIA, show off for my friends" starts a short narrated tour of what MIA can do, on the person's **real** profile, in front of other people. So the tour is built here, in code, from a filtered copy of the person's data, and the screens it shows are its own cards, never the r
 - `core/show_source.py`: "Show me where it says that" (Jarvis brainstorm 3.2; Zac, 2026-11-22: "really good at reading through these references and talking naturally but factually about what knowledge they contain"): after she answers from her offline library, the page she read opens on the Knowledge page, at that article, 
 - `core/side_hustle.py`: "What's a good side hustle for me?" (the live sweep, 2026-11-26: the model guessed, from a fishing mission and an overdue bill), answered from what he already has and does, each idea with the one next step:
+- `core/side_start.py`: "I have $500 to start a side business, what should I do?" answered from what he already has, in code (the twentieth live sweep, 2026-12-01: the business plan had asked him what his skills were). It builds on core/side_hustle (what already sells, his hens, his courses, his equipment: starts that cost
 - `core/sight.py`: Sight (build plan step 15): a photo the person takes, with the glasses' camera, the phone or the PC, and a question about it, answered by a local vision model on this PC (Ollama, `sight.model`, Qwen2.5-VL 7B by default). Nothing leaves the PC.
 - `core/sign_in_guard.py`: Sign-in protection for MIA's server (2026-11-08, Zac: "fortify our security measures to industry standards and beyond"; docs/SECURITY.md). Two rules, both from OWASP's authentication and session guidance:
 - `core/skill_leveling.py`: Pure XP/Level math for a single Skill in "My Hero's Path" — same "derive it, don't persist a second copy that can drift" philosophy as core/leveling.py's profile-wide Level, but scaled down: a single skill's XP pool fills from a handful of small per-activity grants (core.gamification.grant_xp()'s sk
@@ -1101,7 +1102,7 @@
 
 ## tests/: the test suite: what each part must do
 
-838 files, 116,601 lines; 9,548 of 9,616 classes and functions documented
+839 files, 116,733 lines; 9,556 of 9,624 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1831,6 +1832,7 @@
 - `tests/test_trip_route.py`: A trip's route and checkpoints on the web and by voice (core/trip_route.py, core/assistant_trip_route_actions.py): stops from saved waypoints, "arrived" logged now, the legs walked, an out-and-back route, undo, the glasses' On The Trail panel, and a trip's log with its weather.
 - `tests/test_turn_harness.py`: Turns through the real engine with a scripted model (roadmap 2.8, 2026-11-10): the server built on the real headless context (build_core_context), the real model manager with a backend that replies from a script, and the real tools. Each test says what was asked, what the model "chose", and checks w
 - `tests/test_turn_trace.py`: Turn traces (DEC-0067, core/turn_trace.py): one line per turn, how it was answered and how long it took; never a private turn, never a password.
+- `tests/test_twentieth_sweep.py`: The twentieth live sweep (2026-12-01): "I want to save $5000 by summer" is a savings goal and "how much a week is that?" its week (core/savings_goals); a freezer making a noise or going warm is fixed steps, the meat first (core/home_trouble); winter eggs and their light are code even with no flock l
 - `tests/test_two_step.py`: Two-step sign-in (core/two_step.py, docs/SECURITY.md step 4): the codes are RFC 6238's, a clock a step off still works, a used code never works twice, and the authenticator link carries the secret and MIA's name.
 - `tests/test_two_things.py`: Two things in one sentence (core/assistant_turn._two_things_reply, brainstorm round 18): "I spent $40 on screws and 2 hours on the shed" logs both, each through its own code, and says them together; one never swallows the other. *(1 undocumented)*
 - `tests/test_ual.py`: The Universal Action Layer, phase U1 (DEC-0165): the capture contract, the catalogue and its tiers, what's offered for a selection, and running a pick (a read action at once; an act action only as a proposal to approve). And U2's phone card: a selection from a banking, health or password app is sens *(1 undocumented)*

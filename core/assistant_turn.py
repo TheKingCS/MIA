@@ -1824,7 +1824,11 @@ _OWN_TOOLS = (
                                   r"\s*[?.!]*\s*$", re.I), False),
     ("offgrid_next", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the|my) next step (?:to (?:get|go)|(?:toward|towards) "
                                 r"(?:getting|going)) off(?: the)? grid|how (?:do|can) (?:i|we) (?:get|go) off(?: the)? "
-                                r"grid(?: from here)?)\s*[?.!]*\s*$", re.I), False),
+                                r"grid(?: from here)?|what(?:'s| is) the (?:best|most useful|one) thing (?:i|we) (?:can|could|"
+                                r"should) do (?:this week|this month|today|now|next) to (?:get closer to|move toward|work "
+                                r"toward|get to) (?:living |being |going )?off(?: the)? grid|what should (?:i|we) do (?:this "
+                                r"week|this month|next) to (?:get|go|live|be) off(?: the)? grid)\s*[?.!]*\s*$", re.I),
+     False),
     # the business's morning page (core/business_morning): what came in, what's waiting; never "my business plan" or a
     # neighbour's business
     # (a bare "what came in yesterday?" may be the mail or the eggs: the business is named; the Fable review)
@@ -2074,8 +2078,12 @@ _OWN_TOOLS = (
     ("propane_tank", re.compile(r"^\s*(?:hey mia,? )?how long (?:will|does|would) (?:a|my|our|the) (?:full )?(?:\d+ ?(?:gallon|"
                                 r"gal|lb|pound) )?(?:propane tank|tank of propane|propane)(?: of propane)? last"
                                 r"\s*[?.!]*\s*$", re.I), True),
-    ("winter_eggs", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:will|would|do|should) (?:my|our|the|\d+) (?:hens|chickens)"
-                               r" (?:lay|give)(?: (?:me|us))? (?:this |in (?:the )?)?winter\s*[?.!]*\s*$", re.I), True),
+    ("winter_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:how many eggs (?:will|would|do|should) (?:my|our|the|\d+) (?:hens|"
+                               r"chickens) (?:lay|give)(?: (?:me|us))? (?:this |in (?:the )?)?winter|how (?:do|can|could) "
+                               r"(?:i|we) (?:get|keep) (?:more )?(?:eggs|(?:my|the|our) (?:hens|chickens) laying)(?: (?:in|"
+                               r"through|over) (?:the )?winter| this winter)|how much "
+                               r"light do (?:my |the |our )?(?:hens|chickens|layers) need(?: in (?:the )?winter)?)"
+                               r"\s*[?.!]*\s*$", re.I), True),
     ("pig_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does it|would it|will it) cost to raise (?:a|one|two) (?:pig|hog|"
                             r"feeder pig)s?|how much (?:does|do) (?:a pig|pigs|hogs) cost to raise|what does (?:it|a "
                             r"pig) cost to raise(?: a pig)?|is (?:raising (?:a pig|pigs) worth it|it worth (?:it )?(?:to )?"
@@ -2208,6 +2216,15 @@ _OWN_TOOLS = (
                                r"(?:do|should|can) (?:i|we) tap (?:my |our |the )?(?:maple )?trees|how much sap (?:do|does|"
                                r"would) (?:i|we|it) (?:need|take) (?:for|to make) (?:a|one|\d+) (?:gallons?|quarts?)(?: of "
                                r"syrup)?)\s*[?.!]*\s*$", re.I), True),
+    # a side business from what he has (the twentieth sweep: the business plan had asked what his skills were)
+    # (with no money said, "what side business could I start?" is core/side_hustle's, which this builds on)
+    ("side_business_start", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i(?:'ve| have)?|we(?:'ve| have)?) (?:got )?(?:about |around )?"
+                                       r"(?:\$\s?\d[\d,]*(?:\.\d+)?k?(?: dollars| bucks)?|\d[\d,]*(?:\.\d+)?k?(?: "
+                                       r"dollars| bucks)) to (?:start|put into|spend on) (?:a |an )?(?:side (?:business|"
+                                       r"hustle|gig)|small business|business)(?:,? what should (?:i|we) (?:do|start))?|"
+                                       r"what (?:side )?(?:business|hustle) (?:can|could|should) (?:i|we) start with "
+                                       r"\$\s?\d[\d,]*(?:\.\d+)?k?|how (?:can|do|could|should) (?:i|we) start a side "
+                                       r"(?:business|hustle) with \$\s?\d[\d,]*(?:\.\d+)?k?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -2430,7 +2447,7 @@ _MONEY_LEFT = re.compile(r"^\s*(?:hey mia,? )?(?:and\s+|so\s+|ok(?:ay)?,?\s+)?(?
                          r"month|for the month|after (?:the |my |those )?bills|to spend|in the budget))+)\s*[?.!]*\s*$", re.I)
 _SIDE_HUSTLE = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| would be) a good side (?:hustle|business|gig|income)(?: for "
                           r"me)?|how (?:can|could) i (?:make|earn) (?:some )?(?:extra|side) (?:money|income|cash)|"
-                          r"what (?:side hustle|side business) (?:should|could) i (?:do|start|try))\s*[?.!]*\s*$", re.I)
+                          r"what (?:side hustle|side business) (?:should|could|can) i (?:do|start|try))\s*[?.!]*\s*$", re.I)
 _STOP_REMINDING = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:stop|quit|don'?t keep) reminding me (?:to|about|of) "
                              r"(?P<what>.+?)\s*[.!]*\s*$", re.I)
 _TRACK_SPENDING = re.compile(r"^\s*(?:hey mia,? )?(?:can|could|will) you (?:track|log|watch|keep track of|record) (?:my |our )"
@@ -3469,7 +3486,8 @@ def _then_reply(context, conversation, prompt: str):
     about next month?" after what to plant, "how can I cut that?" after his loads, and a coop's cost after how big a
     coop is, for the hens the conversation named; and (the eighteenth) "where did it come from?" after what he took
     in, each source (core/money_periods.made); and (the nineteenth) "when are they ready?" after pigs, their weeks
-    to butcher weight (core/homestead_estimates.pig_plan)."""
+    to butcher weight (core/homestead_estimates.pig_plan); and (the twentieth) "how much a week is that?" after a
+    savings goal (core/savings_goals.per_week)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3524,6 +3542,10 @@ def _then_reply(context, conversation, prompt: str):
             from core import planting_now
 
             return planting_now.say_next_month(context)  # its dates, the days counted from today
+        if want == "week":
+            from core import savings_goals
+
+            return savings_goals.per_week(context, last)  # None unless his last question was a savings goal's
         if want == "ready":
             if not re.search(r"\b(?:pigs?|hogs?|piglets?|feeder pigs?)\b", " ".join(asked[base:]), re.I):
                 return None  # only the pigs' weeks are worked out here

@@ -13,7 +13,8 @@ basement", "water's pouring from the ceiling", "my pipes are frozen", "the basem
 anything else, a question about the topic ("how do I keep pipes from freezing?") included, which is the library's or
 the model's. Written from the American Red Cross's flood safety, FEMA's Ready.gov, and plumbers' and insurers' common
 burst-pipe steps. And no water from the well ("the well pump quit"): the water on hand first, then the breaker, the
-pressure gauge and switch (never opened live), and when it's a well pro's job.
+pressure gauge and switch (never opened live), and when it's a well pro's job. And a freezer failing or noisy (the
+meat in it first: the door kept shut, USDA's 48 and 24 hours, then the fans, the coils and the compressor).
 """
 
 from __future__ import annotations
@@ -68,12 +69,30 @@ TROUBLE = (
      "stuck contacts, but never open that box with the breaker on: it's live. A pump that runs and runs, or clicks on "
      "and off at every glass, is a waterlogged tank or a leak; one that runs with no water may be a dry well or a broken "
      "pipe. A submersible pump down the well is a well pro's job."),
+    # a freezer (or fridge) failing, with the meat in it (the twentieth live sweep: "the freezer is making a weird
+    # noise" got "have you checked its contents?"); USDA's food safety in a power outage and appliance makers' checks
+    ("freezer", re.compile(r"\b(?:chest |upright |deep |big |garage |basement )?(?:freezer|deep freeze|fridge|"
+                           r"refrigerator)(?: (?:in|out in|down in) the (?:garage|basement|barn|shop|kitchen))? (?:is |'s "
+                           r"|has |keeps? )?(?:(?:making|started making) (?:a |an )?(?:weird|loud|strange|funny|odd|new|"
+                           r"grinding|rattling|buzzing|clicking)? ?(?:noise|sound)|(?:really |very |so )?(?:loud|noisy)(?! "
+                           r"for)|buzzing|rattling|grinding|clicking|squealing|not (?:cold|freezing|cooling|working|"
+                           r"running)|(?:isn'?t|won'?t) (?:cold|freezing|cooling|working|running|run|start|cool|freeze)|"
+                           r"warm(?:ing up)?(?![\w-])|thawing|(?:stopped|quit) (?:working|running|cooling|freezing|"
+                           r"keeping things (?:cold|frozen))|(?:stopped|quit|died|went out)(?=\s*[.!?]*\s*$))"),
+     "Keep the door shut first: a full freezer holds food safe about 48 hours, a half-full one about 24, a fridge "
+     "about 4 (USDA), so don't open it to look. Check a thermometer inside when you do: 0 F is right; food with ice crystals, or at 40 F "
+     "or below, can be refrozen. A noise is most often a fan: the one inside (behind the back panel) catching on ice, or "
+     "the condenser fan at the bottom back catching on dust or failing; unplug it, clear ice or dust, and listen again. "
+     "Then check that it's level and not touching the wall, that the door seal closes on a dollar bill, and vacuum the "
+     "condenser coils. If it's warm and the compressor (the black tank at the bottom back) isn't running or clicks on "
+     "and off, call a repair shop; move the meat to another freezer or coolers with ice meanwhile."),
 )
 # a question about the topic, or one about later, is the library's or the model's
 _ABOUT = re.compile(r"^\s*(?:how (?:do|can|should) (?:i|you|we) (?:keep|stop|prevent|avoid|protect)|how to (?:keep|"
                     r"prevent|avoid)|how much|what (?:causes|happens|does)|why do|is it (?:normal|bad)|is (?:water|a|"
                     r"it)\b.{0,30}\bcovered|can pipes|remind me|add\b|note\b)\b|\bprevent\b|\bwinteriz|\binsurance\b|"
-                    r"\bcost\b|\blast (?:year|week|month|winter)\b|\b(?:my |a )?neighbou?r\b|\bbought\b|\bused to\b",
+                    r"\bcost\b|\blast (?:year|week|month|winter)\b|\b(?:my |a )?neighbou?r\b|\bbought\b|\bused to\b|"
+                    r"^\s*is (?:my|the|our) (?:freezer|fridge)\b",
                     re.I)
 # happening now, whatever the question's opening: "how do I keep it from flooding? it's flooding right now"
 _NOW = re.compile(r"\bright now\b|\bit'?s (?:flooding|pouring|spraying)\b|\bhelp\b|!|\b(?:is|are|'s) (?:pouring|"

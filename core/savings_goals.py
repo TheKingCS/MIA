@@ -12,8 +12,10 @@ suggestions for me to be able to save each paycheck, monthly"). The goals live i
 - `plan_for`: what's left, a month and a paycheck to make the date, and how far behind an even pace it is;
 - the tools `add_savings_goal` (with a house's size and no amount, the target is that house's materials estimate
   with its contingency, core/build_cost), `add_to_savings_goal` and `get_savings_goals`; `reply` for "how are my
-  savings goals?" and "how much should I save each paycheck for the house?"; `screen_rows` for the Money screen's
-  Goals tab.
+  savings goals?" and "how much should I save each paycheck for the house?" ("I want to save $5000 by summer", a
+  date and no name, starts one named by its date, "Savings by August 31, 2027"; "in my emergency fund by June" the
+  emergency fund); `per_week` for "how much a week is that?" after one; `screen_rows`
+  for the Money screen's Goals tab.
 
 MIA only keeps the count: money moves when he moves it. There's no bank link, and nothing here would move money with
 one.
@@ -320,6 +322,9 @@ _START = re.compile(r"(?:can you |please |let's |i want to |i'd like to )?(?:sta
                     r" (?:a |an )?(?:new )?savings goal (?:for|called|named) (?P<rest>.+)")
 _WANT = re.compile(r"(?:i (?:want|need|would like|'d like|wanna) to |help me |let's |i'm going to |i'm gonna )"
                    r"(?:start )?sav(?:e|ing)(?: up)? " + _AMOUNT + r" (?:for|toward|towards) (?P<rest>.+)")
+# "I want to save $5000 by summer": a goal with only a date said (the twentieth live sweep: the money plan had answered)
+_WANT_BY = re.compile(r"(?:i (?:want|need|would like|'d like|wanna) to |help me |let's |i'm going to |i'm gonna )"
+                      r"(?:start )?sav(?:e|ing)(?: up)? " + _AMOUNT + r" (?P<rest>(?:by|before|in|within) .+)")
 _PUT = re.compile(r"i (?:just )?(?:put|added|moved|saved|transferred|stuck|set aside) " + _AMOUNT +
                   r" (?:in|into|toward|towards|to|for) (?P<name>.+)")
 _TOOK = re.compile(r"i (?:just )?(?:took|pulled|moved|spent) " + _AMOUNT + r" (?:out of|from) (?P<name>.+)")
@@ -368,7 +373,9 @@ def _named_goal(goals: list, words: str, said_as_savings: bool = False):
 def reply(context, said: str) -> Optional[str]:
     """For "how are my savings goals?", "am I on track for the house?" or "how much should I save each paycheck for
     the house?": the goals said (or the one named). "Start a savings goal for a 24 by 32 house by June 2028" and "I
-    want to save 9k for a truck in 18 months" start one (under $100 with no date isn't one: "save 20 for lunch");
+    want to save 9k for a truck in 18 months" start one (under $100 with no date isn't one: "save 20 for lunch"), and
+    "I want to save $5000 by summer" one named by its date (a date it reads and $100 or more; "in my emergency fund
+    by June" names it);
     "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
     (`_named_goal`: never "for house insurance"). "On track" and "<x> goal" questions need a savings word or a goal's
     own name ("am I on track for my guitar practice?" isn't one). None for other words, or without the budget
@@ -390,6 +397,22 @@ def reply(context, said: str) -> Optional[str]:
             return say_all(context, what)
     today = _today()
     start = _START.fullmatch(text) or _WANT.fullmatch(text)
+    by_only = _WANT_BY.fullmatch(text) if start is None else None
+    if by_only:
+        rest = by_only.group("rest")
+        named = ""
+        found_for = re.search(r"\s+for (?P<name>.+)$", rest)  # "by june for a truck": a truck, by June
+        if found_for:
+            named, rest = found_for.group("name"), rest[:found_for.start()]
+        lead, by = _name_and_date(rest, today)  # "in my emergency fund by june": the emergency fund, by June
+        if by is None:
+            by = read_target_date(re.sub(r"^within\b", "in", rest), today)
+        named = named or re.sub(r"^(?:in|into|to|toward|towards)\s+(?:my|our|the|a)?\s*", "", lead).strip()
+        amount = _amount(by_only.group("amount"))
+        if by is not None and (amount or 0) >= 100:
+            # with no name said, the date names it ("Savings by August 2027"), so a second one is its own goal
+            name = named or f"Savings by {when(by)}"
+            return action_add(context, {"name": name, "amount": amount, "by": by})
     if start:
         name, by = _name_and_date(start.group("rest"), today)
         amount = _amount(start.groupdict().get("amount"))
@@ -410,6 +433,43 @@ def reply(context, said: str) -> Optional[str]:
             return None
         return action_put_in(context, {"goal": goal.name, "amount": amount if moved.re is _PUT else -amount})
     return None
+
+
+def per_week(context, last: str = "", today: Optional[date] = None) -> Optional[str]:
+    """For "how much a week is that?" after his last question started or asked about a goal: that goal (the one his
+    words name, else the newest with a date when his words started one), what's left a week until its date; None
+    when his last question wasn't about a savings goal (the review: "how much did I spend on savings bonds?")."""
+    from core.region import money
+
+    budget = getattr(context, "budget", None)
+    goals = [g for g in (budget.all_savings_goals() if budget is not None else []) if g.target_date]
+    if not goals:
+        return None
+    text = re.sub(r"\s*[?.!]+$", "", " ".join(str(last or "").lower().split()))
+    started = bool(_START.fullmatch(text) or _WANT.fullmatch(text) or _WANT_BY.fullmatch(text))
+    asked = bool(re.search(r"\bsavings? goals?\b|\b(?:save|saving) (?:each|per|every|a) (?:paycheck|month)\b", text))
+    if not (started or asked):
+        return None
+    today = today or _today()
+    named = None
+    wanted = _clean_goal_words(text)
+    if wanted:
+        hits = [g for g in goals if _clean_goal_words(g.name) and _clean_goal_words(g.name) in wanted]
+        named = hits[0] if len(hits) == 1 else None
+    goal = named or goals[-1]
+    left = max(0.0, float(goal.target_amount or 0) - float(goal.saved or 0))
+    try:
+        end = date.fromisoformat(goal.target_date)
+    except ValueError:
+        return None
+    weeks = (end - today).days / 7
+    if left <= 0:
+        return f"{goal.name} is reached."
+    if weeks < 1:
+        return f"{goal.name}: all {_up(left)} before {when(goal.target_date)}."
+    many = round(weeks)
+    return (f"{goal.name}: about {money(math.ceil(left / weeks), ',.0f')} a week for the {many} week"
+            f"{'' if many == 1 else 's'} until {when(goal.target_date)} ({_up(left)} to go).")
 
 
 def _number(value) -> Optional[float]:

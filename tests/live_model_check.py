@@ -109,6 +109,45 @@ budget_manager_module._INCOME_SOURCES_FILE = _TEMP_DATA_DIR / "income_sources.js
 budget_manager_module._BUDGET_TARGETS_FILE = _TEMP_DATA_DIR / "budget_targets.json"
 budget_manager_module._BUSINESS_ENTITIES_FILE = _TEMP_DATA_DIR / "business_entities.json"
 budget_manager_module._DEBTS_FILE = _TEMP_DATA_DIR / "debts.json"
+# 2026-12-01: the savings goals too (a live check's "I want to save $5000 by summer" had saved one in his real data)
+budget_manager_module._SAVINGS_GOALS_FILE = _TEMP_DATA_DIR / "savings_goals.json"
+
+
+def _real_data_files() -> dict:
+    """Every file under his real data folder and its modified time, to tell afterwards what a run wrote there."""
+    from core.data_root import DATA_DIR
+
+    out = {}
+    for path in Path(DATA_DIR).rglob("*"):
+        try:
+            if path.is_file():
+                out[str(path)] = path.stat().st_mtime
+        except OSError:
+            continue
+    return out
+
+
+_REAL_BEFORE = _real_data_files()
+
+
+def _report_real_writes() -> None:
+    """At exit: any file this run created or changed in his real data folder, said loudly (his running app's own
+    activity and communication logs change on their own, so they're listed apart)."""
+    after = _real_data_files()
+    changed = sorted(p for p, t in after.items() if _REAL_BEFORE.get(p) != t)
+    if not changed:
+        return
+    app_own = ("activity.json", "communication_log.json")
+    mine = [p for p in changed if not p.endswith(app_own)]
+    if mine:
+        print("\n!!! THIS RUN WROTE TO HIS REAL DATA (redirect these in tests/live_model_check.py):", file=sys.stderr)
+        for path in mine:
+            print("   ", path, file=sys.stderr)
+
+
+import atexit  # noqa: E402
+
+atexit.register(_report_real_writes)
 # 2026-09-27 conversational audit: Kitchen + the parts/materials/products
 # usage logs, so seeding and any future executed call stay in the temp dir.
 kitchen_manager_module._DATA_DIR = _TEMP_DATA_DIR

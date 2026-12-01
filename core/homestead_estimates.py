@@ -213,14 +213,20 @@ def propane_tank(context, words: str = "") -> str:
 
 
 def winter_eggs(context, words: str = "") -> str:
-    """The hens his words say (else his flock's) eggs a week in winter, against the long days, and with light."""
+    """The hens his words say (else his flock's) eggs a week in winter, against the long days, and with light;
+    with no hens known, the light and care that keep any flock laying."""
     hens = int(_num(words, r"hens?|chickens?") or 0)  # the hens he names first
     whose = "" if hens else "Your "
     if not hens:
         book = getattr(context, "flock", None)
         hens = sum(int(getattr(f, "hens", 0) or 0) for f in (getattr(book, "flocks", []) or []))
-    if not hens:
-        return "How many hens? Add your flock on the Flock page, or ask \"how many eggs will 6 hens lay this winter?\"."
+    if not hens:  # the light and the care hold for any flock: never only a question back (the twentieth sweep)
+        return ("Hens slow or stop laying under about 14 hours of light, and the fall molt stops them a few weeks. "
+                "To keep eggs coming: a light on a timer to 14 to 16 hours a day, added in the early morning so they "
+                "still go to roost at dusk (a warm-white LED of about 9 watts, a 60-watt equivalent, lights a small "
+                "coop); layer feed at 16% protein or more; water that doesn't freeze; and younger hens, since each "
+                "lays a bit less every year after her second. Add your flock on the Flock page and I'll say how many "
+                "eggs yours should give this winter.")
     summer = hens * EGGS_A_WEEK
     return (f"{whose}{hens} hens: about {summer:.0f} eggs a week in the long days, and about {summer * WINTER_SHARE:.0f} "
             "in winter's short ones (hens slow or stop under about 14 hours of light, and the molt stops them a few "

@@ -100,9 +100,14 @@ READY_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:when (?:are|will) (?:they|tho
                        re.I)
 
 
+# "how much a week is that?" after a savings goal (the twentieth sweep: it had been the month's money sheet)
+WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would that be |is it )?(?:a|per|each) week(?: is "
+                      r"that| would that be)?|what(?:'s| is) that (?:a|per) week|and (?:a|per) week)\s*[?.!]*\s*$", re.I)
+
+
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -134,6 +139,8 @@ def kind(prompt: str) -> str:
         return "source"
     if READY_ASK.match(said):
         return "ready"
+    if WEEK_ASK.match(said):
+        return "week"
     return ""
 
 
