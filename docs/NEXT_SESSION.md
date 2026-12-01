@@ -39,7 +39,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   files in its temp folder; a thirteenth: debt-free in code, a winter's heat, barrels of water, more a month on his
   debts (5680b38d); "send them a reminder" (invoice drafts for his yes), "make more of those" (a build for his
   yes), the best seller from his sales (591d02d7); a fourteenth: what's next to plant, next month's planting, a
-  coop's cost for the hens named, "how can I cut that?" (fa27a125). Next: more multi-turn sweeps.
+  coop's cost for the hens named, "how can I cut that?" (fa27a125); a fifteenth: "what about 4 goats?", "for 6
+  people", "twice a week", "12 by 16" made whole in code (0c887b11). Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
