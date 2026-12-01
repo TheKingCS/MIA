@@ -2436,6 +2436,17 @@ _OWN_TOOLS = (
                                 r"season|summer|drought|\d{1,3} (?:days|weeks|months)))(?: (?:for|to get through|to last) "
                                 r"(?:the |a )?(?:dry season|summer|drought|\d{1,3} (?:days?|weeks?|months?)))?"
                                 r"\s*[?.!]*\s*$", re.I), True),
+    # a log's board feet, a sawmill's sums, and what homestead goods sell for (a sweep, 2026-12-01: the model had them);
+    # a good only when farm_prices knows it (the gate), his own goods' prices staying price_my_goods'
+    ("log_board_feet", re.compile(r"^\s*(?:hey mia,? )?(?:how many board feet (?:are |is )?(?:in|from|does|will|would|can i get "
+                                  r"(?:out of|from)) (?:a|an|this|that|my|one) [^?]{0,60}?\blogs?\b(?! (?:cabin|home|house|"
+                                  r"wall|siding|book))|scale (?:a|this|my) (?:\d[^?]{0,40}?)?\blogs?\b(?! (?:cabin|home|"
+                                  r"house|wall|siding|book)))[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
+    ("sawmill_economics", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|would|will) (?:a |an )?(?:portable |band |"
+                                     r"small )?saw ?mills? cost|how much (?:money )?(?:can|could) (?:i|we|you) make (?:with|"
+                                     r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
+                                     r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
+                                     r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
     # what firewood sells for (a sweep, 2026-12-01: the model had it); his own firewood product's price stays
     # price_my_goods' (earlier), and "how much firewood do I need" the winter's
     ("firewood_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|does|do|would|could|can) (?:a |one |my |our )?"
@@ -2448,6 +2459,16 @@ _OWN_TOOLS = (
                                   r"face cord)(?: for)?|what(?:'s| is) (?:the )?(?:going )?(?:price|rate) (?:of|for) "
                                   r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
                                   r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it)\s*[?.!]*\s*$", re.I), True),
+    ("farm_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are) (?:a |an |one )?(?:jar|pound|pint|quart|bar|loaf|"
+                              r"dozen|bouquet|head|tray|clamshell)?s? ?(?:of )?[a-z' ]{3,30}? (?:worth|selling for|going "
+                              r"for)(?: at (?:the |a )?(?:farmers )?market)?|how much (?:do|does|can|could|would|will) "
+                              r"(?:a |an )?[a-z' ]{3,30}? (?:sell|go) for(?: at (?:the |a )?(?:farmers )?market)?|how much "
+                              r"(?:can|could|would) (?:i|we) (?:sell|get for) (?:a |an |one |my |our )?[a-z' ]{3,30}?"
+                              r"(?: for)?(?: at (?:the |a )?(?:farmers )?market)?|what (?:do|does) [a-z' ]{3,30}? sell "
+                              r"for(?: at (?:the |a )?(?:farmers )?market)?|what(?:'s| is) the going (?:rate|price) (?:for|on) (?:a |an )?[a-z' ]{3,30}?|what "
+                              r"(?:should|can|could) (?:i|we) (?:charge|ask|get) for (?:a |an |one )(?:jar|pound|pint|"
+                              r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?)\s*[?.!]*"
+                              r"\s*$", re.I), True),
     ("buy_or_grow", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:cheaper|better|worth it|less expensive) to (?:buy or grow|grow "
                                r"or buy|grow (?:my|our) own (?:food|vegetables|veggies|produce)(?: (?:than|or) (?:to )?buy"
                                r"(?: it| them)?)?)(?: (?:my|our) (?:own )?(?:food|vegetables|veggies|produce))?|(?:does|do) "
@@ -3536,7 +3557,8 @@ def _own_tool_for(context, said: str):
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
     a harvest or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
-    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock), and
+    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
+    good's price only for a good core/farm_prices knows), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3570,6 +3592,11 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "farm_price":
+            from core import farm_prices
+
+            if farm_prices.named(said) is None:
+                continue  # "how much is my truck worth?", "what do stocks sell for": never a farm good's price
         if name == "get_eggs" and re.match(r"\s*(?:hey mia,? )?how many (?:eggs|dozens?|cartons)\b", said, re.I) \
                 and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
             continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"

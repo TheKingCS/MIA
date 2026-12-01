@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2070 files, 439,240 lines; 2070 files describe themselves; 23,550 of 23,696 classes and functions are documented.
+2073 files, 439,633 lines; 2073 files describe themselves; 23,567 of 23,713 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-808 files, 238,065 lines; 11,549 of 11,627 classes and functions documented
+810 files, 238,379 lines; 11,560 of 11,638 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -265,6 +265,7 @@
 - `core/fact_owners.py`: One owner per fact (DEC-0052, docs/REASONING_PLAN.md section 2). A fact MIA knows about a person lives in exactly one store; every other screen, answer and finding reads it from that owner and never keeps a copy, so two places can't disagree. `tests/test_fact_owners.py` fails when a retired copy com
 - `core/failure_actions.py`: The Fix-It Log's actions (DEC-0049, core/failure_log.py) on the action contract, and its screen (served as /api/failures).
 - `core/failure_log.py`: Where MIA stumbles, so it gets fixed (DEC-0049; Zac, 2026-10-27): "a log that you can be sent to audit the users interactions with MIA, see when she fails, why she fails, when the user runs into an issue and then use that information to fix her ... nearly self developing in a way that doesnt break h
+- `core/farm_prices.py`: What homestead goods sell for, typical late-2026 prices, in code (a sweep, 2026-12-01: "how much is a jar of honey worth?", "how much do microgreens sell for?", "how much could I sell a goat for?" all went to the model, which can only guess). `GOODS` is the table: each good, the words that name it, 
 - `core/feed_mix.py`: Mixing two feeds to a target protein, the Pearson square (Jarvis brainstorm, round 5: homestead). "How do I mix 16% layer feed and a 32% supplement to get 20%?" says how many parts of each, the share of each, and, given a batch size, the pounds of each; worked out in code, the model only says it.
 - `core/feed_runway.py`: How long the hens' feed will last (Jarvis brainstorm round 2; Zac, 2026-11-23: "homestead skills ... aware"), from his flock log (core/flock.py): the last bag bought, how much his flock really eats (from his own purchases over time, at least two weeks of them), else the usual quarter pound a hen a d
 - `core/filament.py`: Filament: how much he has, how long it lasts, and what to reorder at what price (docs/future/PRINT_BUSINESS_PLAN.md step 3; Zac, 2026-11-30: "help me order materials").
@@ -400,6 +401,7 @@
 - `core/llm_manager.py`: The Assistant's LLM backend core service — docs/ROADMAP.md milestone 5.1. Defines a small backend-agnostic interface (`LLMBackend`) with one concrete implementation, `OllamaBackend`, talking to a local Ollama server's HTTP API (https://github.com/ollama/ollama/blob/main/docs/api.md), and a second, `
 - `core/local_model.py`: MIA's model on the phone (2026-10-07, DEC-0019, docs/PHONE_MODEL_TEST.md): download a small open model once, run it with llama.cpp's server (`llama-server`, built into the phone app) on 127.0.0.1, point MIA's Talk at it, and measure whether it does MIA's job (core/model_bench.py).
 - `core/lockdown.py`: The lockdown (WP-01, DEC-0254, Q-93 yes, REQ-IMP-007): one phrase, or the Lockdown button on Sign-ins and Security, and MIA closes up until he signs in again with his password.
+- `core/log_scale.py`: "How many board feet in a log?" worked out in code (a sweep, 2026-12-01: it went to the model; sawing his own lumber is producing for himself and for sale). From the log's small-end diameter inside the bark and its length, his words ("a 16 inch log 10 feet long"), by the three log rules mills and fo
 - `core/logger.py`: Centralized logging setup for MIA
 - `core/loop_actions.py`: The Loop's actions (DEC-0047, core/the_loop.py) on the action contract: what the person says about when things happen, in plain words, undoable.
 - `core/loop_catalog.py`: The loops as built (DEC-0094, DEC-0101): `docs/LOOPS.md` is the code's own list of every loop in `core/loops.py`, by area, with what it watches, its floor, what it does when it slips and the processes it covers. It's generated, never edited by hand, and `tests/test_loop_catalog.py` fails when it fal
@@ -1107,7 +1109,7 @@
 
 ## tests/: the test suite: what each part must do
 
-848 files, 117,713 lines; 9,624 of 9,692 classes and functions documented
+849 files, 117,792 lines; 9,630 of 9,698 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1841,6 +1843,7 @@
 - `tests/test_turn_harness.py`: Turns through the real engine with a scripted model (roadmap 2.8, 2026-11-10): the server built on the real headless context (build_core_context), the real model manager with a backend that replies from a script, and the real tools. Each test says what was asked, what the model "chose", and checks w
 - `tests/test_turn_trace.py`: Turn traces (DEC-0067, core/turn_trace.py): one line per turn, how it was answered and how long it took; never a private turn, never a password.
 - `tests/test_twentieth_sweep.py`: The twentieth live sweep (2026-12-01): "I want to save $5000 by summer" is a savings goal and "how much a week is that?" its week (core/savings_goals); a freezer making a noise or going warm is fixed steps, the meat first (core/home_trouble); winter eggs and their light are code even with no flock l
+- `tests/test_twenty_fifth_sweep.py`: A sweep (2026-12-01) of making money and producing: a log's board feet by the three log rules and what a sawmill costs and earns (core/log_scale.py), and what homestead goods sell for (core/farm_prices.py), each of which went to the model. Placeholder figures only.
 - `tests/test_twenty_first_sweep.py`: The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar panels to run a chest freezer?" sizes the freezer alone (core/solar_s
 - `tests/test_twenty_fourth_sweep.py`: A sweep (2026-12-01) of the flock, money and haying: eggs on hand straight to get_eggs; what to do with extra eggs and how many hens an egg profit takes (core/egg_sales); when to cut hay by the forecast's dry days (core/homestead_sums.hay_cut); feed spending counting the flock book's feed (the budge
 - `tests/test_twenty_second_sweep.py`: A sweep of everyday homestead, money and food questions (2026-12-01) that went to the model, now in code: what he made from one thing ("selling eggs this year", core/money_periods.made), a year's food storage and his days of food (core/preparedness), what a dairy goat or a family cow gives and meat 

@@ -95,7 +95,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   against the garden's costs; K-0516). A twenty-fourth: eggs on hand, what to do with extra eggs, how many hens an
   egg profit takes (break-even said when a price doesn't cover cost), when to cut hay by the forecast's dry days, feed
   spending with the flock book's bags matched one by one, and a rental with no rent this month in "who owes me?"
-  (K-0517). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  (K-0517). A twenty-fifth: a log's board feet by the Doyle, Scribner and International rules and a sawmill's
+  sums (core/log_scale.py), and what homestead goods sell for (core/farm_prices.py: honey, jam, microgreens, goats,
+  rabbits, pullets, seedlings, syrup, soap, beef and pork by the half...), a good only as the thing itself (K-0518).
+  Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

@@ -38,6 +38,8 @@
   "capabilities": {
     "tools": [
       "calculate_board_feet",
+      "log_board_feet",
+      "sawmill_economics",
       "calculate_concrete",
       "calculate_ohms_law",
       "convert_units"
@@ -49,6 +51,8 @@
     ],
     "tiers": {
       "calculate_board_feet": "observe",
+      "log_board_feet": "observe",
+      "sawmill_economics": "observe",
       "calculate_concrete": "observe",
       "calculate_ohms_law": "observe",
       "convert_units": "observe",
