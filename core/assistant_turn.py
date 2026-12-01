@@ -2347,6 +2347,15 @@ _OWN_TOOLS = (
     ("filament", re.compile(r"^\s*(?:hey mia,? )?(?:how much filament (?:do i have|is) left|how(?:'s| is) my filament|do i "
                             r"need (?:more |to order )?filament|what filament (?:do i have|should i order))\s*[?.!]*\s*$",
                             re.I), False),
+    # his to-do list and his next lesson straight to their tools (a sweep, 2026-12-01: the list had reached the job
+    # walkthrough's plan, the lesson the model); never "what did I learn this week?" or "my next lesson plan for ..."
+    ("list_tasks", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:left )?on my (?:to[- ]?do )?list|what(?:'s| is) left "
+                              r"(?:on|in) my (?:to[- ]?do )?list|what (?:tasks|to[- ]?dos) do i have(?: left)?|what do i "
+                              r"(?:still )?have (?:left )?to do|show me my (?:to[- ]?do )?list|read me my (?:to[- ]?do )?list)"
+                              r"\s*[?.!]*\s*$", re.I), False),
+    ("get_learning_progress", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) my next lesson|what am i learning|where am i "
+                                         r"(?:in|on) my (?:lessons|courses)|how(?:'s| is) my learning going|what lesson "
+                                         r"(?:is|am i on) next)\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

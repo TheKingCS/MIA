@@ -98,3 +98,19 @@ def test_a_status_report_any_time_is_the_briefing_greeted_for_the_hour(monkeypat
         assert next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None) == "status_report", words
     monkeypatch.setattr(morning_briefing, "briefing", lambda c, now: "")
     assert morning_briefing.now_said(None).startswith("Nothing's waiting on you")
+
+
+def test_his_to_do_list_and_next_lesson_go_straight_to_their_tools():
+    """A sweep (2026-12-01): "what's left on my to do list?" had reached the job walkthrough's plan and "what's my
+    next lesson?" the model; the grocery list and "what did I learn this week?" stay where they were."""
+    from core import assistant_turn
+
+    def first(words):
+        """The first own-tool route his words take, or None."""
+        return next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None)
+
+    for words, name in (("what's left on my to do list?", "list_tasks"), ("what do I have left to do", "list_tasks"),
+                        ("what's my next lesson?", "get_learning_progress")):
+        assert first(words) == name, words
+    for words in ("what's on my grocery list?", "what did I learn this week?"):
+        assert first(words) not in ("list_tasks", "get_learning_progress"), words
