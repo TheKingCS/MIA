@@ -1691,6 +1691,30 @@ _OWN_TOOLS = (
                                r"have)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we)(?: have|'ve got| have got|'ve) (?:about "
                                r"|around )?\$?\s?\d[\d,]*(?:\.\d+)?\s*(?:k|grand)? (?:dollars )?(?:saved(?: up)?|in "
                                r"savings)\s*[.!]?\s*$", re.I), True),
+    # the fifth live sweep (2026-12-01): a hive "up to 50 kg a year", fruit trees "a mix of 3-5", compost a page of
+    # unrelated facts, a fish pond "I don't have a trip called 'pond'"
+    ("fruit_trees", re.compile(r"^\s*(?:hey mia,? )?how many fruit trees (?:should|do|would|will|does) (?:i|we|a family) "
+                               r"(?:plant|need)(?: (?:for|to feed) (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me|a family))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many fruit trees "
+                               r"(?:to feed|for) (?:a family of \w+|\w+ people|the \w+ of us|my family)\s*[?.!]*\s*$",
+                               re.I), True),
+    ("hives_for_honey", re.compile(r"^(?!.*\b(?:did|have i|do i have|died|lost|pollinat\w*)\b)\s*(?:hey mia,? )?how many "
+                                   r"(?:bee ?hives|hives|bees|colonies) (?:(?:do|should|would) (?:i|we) (?:need|get|have|"
+                                   r"keep)(?: to get)? ?)?(?:for )?(?:(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of )?(?:honey)?"
+                                   r"(?: a year)?\s*[?.!]*\s*$", re.I), True),
+    # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
+    ("compost_needed", re.compile(r"^\s*(?:hey mia,? )?(?:how much compost (?:(?:do|should|would|will) (?:i|we) need(?: to buy)?|"
+                                  r"does (?:my|the|our) (?:garden|beds?) need)|how many (?:cubic )?yards of compost (?:do|"
+                                  r"should|would|will) (?:i|we) need|how much compost)(?: for (?:my|the|our) (?:garden|"
+                                  r"beds|raised beds|vegetable garden)| for (?:an? )?\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'?"
+                                  r" (?:garden|bed|plot)| for \d+ (?:raised )?beds(?: (?:that are |of )?\d+ ?(?:x|by) "
+                                  r"?\d+)?| for \d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft))?(?: a year| this year)?"
+                                  r"\s*[?.!]*\s*$", re.I), True),
+    # fish only, never ducks, swimming or irrigation (the review)
+    ("fish_pond", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:big|large) (?:of )?an? (?:fish )?pond (?:do|would|should) (?:i|we) "
+                             r"(?:need|dig)|what size (?:fish )?pond (?:do|would|should) (?:i|we) need|how (?:big|large) "
+                             r"should (?:my|our|a|the) fish pond be|how (?:big|large) (?:of )?an? (?:fish )?pond)(?: for "
+                             r"(?:fish|(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of fish)| to (?:raise|grow) fish)?(?: a year)?"
+                             r"\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

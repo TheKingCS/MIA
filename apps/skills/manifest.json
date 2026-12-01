@@ -52,7 +52,11 @@
       "biggest_loads",
       "homestead_spent",
       "what_to_preserve",
-      "land_needed"
+      "land_needed",
+      "fruit_trees",
+      "hives_for_honey",
+      "compost_needed",
+      "fish_pond"
     ],
     "actions": [
       "homestead.mission",
@@ -80,7 +84,11 @@
       "biggest_loads": "observe",
       "homestead_spent": "observe",
       "what_to_preserve": "observe",
-      "land_needed": "observe"
+      "land_needed": "observe",
+      "fruit_trees": "observe",
+      "hives_for_honey": "observe",
+      "compost_needed": "observe",
+      "fish_pond": "observe"
     },
     "outside": []
   },

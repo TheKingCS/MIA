@@ -1,0 +1,193 @@
+"""
+core.more_sums
+================
+
+A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory:
+a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of
+unrelated facts, a fish pond as "I don't have a trip called 'pond'"). Each is a read-only tool that takes his words,
+each figure said as the usual extension figure it is:
+
+- **Fruit trees** (`fruit_trees`): about 150 lb of fruit a person a year (`FRUIT_LB_A_PERSON`, fresh and put by), over
+  what a mature semi-dwarf tree bears (`TREE_LB`, a mix of apples, pears, peaches and plums: about 200 lb), for the
+  people his words say or his household; with the years to bearing, a second variety to pollinate and the room they
+  take (`TREE_SQFT`, 15 ft apart).
+- **Bees** (`hives_for_honey`): an established hive gives about 40 lb of honey to take a year (`HIVE_LB`, cautious;
+  much more in a good year, and often none the first), for the pounds his words want, and never fewer than two hives
+  (`MIN_HIVES`), so one can help the other.
+- **Compost** (`compost_needed`): an inch or two a year on the beds (`COMPOST_INCHES`), in cubic yards and in 1 cubic
+  foot bags, for the square feet his words give ("a 4.5 by 8 bed", "3 beds that are 4 by 8", "200 sq ft", "20' by
+  30'"), or his newest garden plan's beds; a depth said ("12 inches deep") is the fill for that depth.
+- **A fish pond** (`fish_pond`): what a pond gives to harvest a year (`POND_LB_AN_ACRE`): about 25 to 50 lb an acre
+  unfed (bass and bluegill: it holds more, but takes only that much a year to stay balanced), about 1,000 fed (catfish),
+  about 2,000 fed and aerated; the surface it takes for the pounds a year his words want, never under a quarter acre
+  (`MIN_POND_ACRES`), 8 ft deep in part, for a pond that keeps itself.
+- **Numbers in words** (`number_in`): "two hundred pounds", "a hundred lb", as well as figures.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+FRUIT_LB_A_PERSON = 150
+TREE_LB = 200  # a mature semi-dwarf tree, a mix of kinds
+TREE_SQFT = 225  # 15 ft apart
+HIVE_LB, MIN_HIVES = 40, 2
+COMPOST_INCHES = (1, 2)
+BAG_CUFT = 1.0  # bagged compost runs 0.75 to 2 cubic feet; counted by the cubic foot
+POND_LB_AN_ACRE = {"unfed": (25, 50), "fed": (1000, 1000), "fed and aerated": (2000, 2000)}  # harvest a year
+MIN_POND_ACRES = 0.25
+_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+          "ten": 10, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+ACRE = 43_560
+
+
+def _people(context, words: str) -> int:
+    """The people his words say, else his household (core/food_plan)."""
+    from core import food_plan
+
+    return food_plan._people(context, food_plan.people_in(words))
+
+
+def number_in(said: str) -> Optional[float]:
+    """Pure logic. A number in figures or words ("200", "1,000", "two hundred", "a hundred", "fifty"), or None."""
+    said = str(said or "").strip().lower()
+    if re.fullmatch(r"\d[\d,]*(?:\.\d+)?", said):
+        return float(said.replace(",", ""))
+    found = re.fullmatch(r"(a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)"
+                         r"(?: (hundred))?", said)
+    if not found:
+        return None
+    return float(_WORDS[found.group(1)] * (100 if found.group(2) else 1))
+
+
+def _number_before(words: str, unit: str) -> Optional[float]:
+    """Pure logic. The number said before a unit ("60 lb", "200 square feet", "two hundred pounds"), or None."""
+    found = re.search(rf"\b(\d[\d,]*(?:\.\d+)?|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|"
+                      rf"forty|fifty)(?: hundred)?)\s*(?:{unit})\b", str(words or "").lower())
+    return number_in(found.group(1)) if found else None
+
+
+def fruit_trees(context, words: str = "") -> str:
+    """How many fruit trees feed his household, and what they take."""
+    people = _people(context, words)
+    trees = max(4, math.ceil(FRUIT_LB_A_PERSON * people / TREE_LB))  # two kinds, two varieties each at least
+    who = "you" if people == 1 else f"{people} people"
+    return (f"For {who}, about {trees} fruit trees: {FRUIT_LB_A_PERSON} lb of fruit a person a year, fresh and put "
+            f"by, from semi-dwarf trees that bear about {TREE_LB} lb each once they're grown (a mix of apples, pears, "
+            f"peaches and plums; dwarfs bear a quarter of that). Plant at least two varieties of each kind that needs a "
+            f"partner, plus a couple more for losses: they take 3 to 6 years to bear. At 15 ft apart they need about "
+            f"{trees * TREE_SQFT:,} square feet. Ask \"what does a peach tree need?\" for one kind's chill hours and "
+            "spacing.")
+
+
+def hives_for_honey(context, words: str = "") -> str:
+    """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive."""
+    wanted = _number_before(words, r"lb|lbs|pounds?")
+    if wanted:
+        hives = max(MIN_HIVES, math.ceil(wanted / HIVE_LB))
+        head = f"For {wanted:g} lb of honey a year, {hives} hives"
+    else:
+        hives = MIN_HIVES
+        head = f"Start with {hives} hives"
+    return (f"{head}: an established hive gives about {HIVE_LB} lb to take a year once it's left enough to winter on "
+            f"(60 lb or more in a good year, and often none the first year while the colony builds). Two at the least, "
+            "so one can lend the other brood or a queen. Each starts from a package or a nucleus colony of about 10,000 "
+            "bees in spring, and grows to 40,000 or more by summer. Check your state's apiary registration.")
+
+
+def compost_needed(context, words: str = "") -> str:
+    """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's."""
+    said = str(words or "").lower()
+    if re.search(r"\d\s*(?:m|meters?|metres?)\b", said):
+        return "In feet, please: like \"a 20 by 30 garden\" or \"200 square feet\"."
+    sqft = _number_before(said, r"sq\.? ?ft\.?|square feet|square foot|sqft")
+    where = "those"
+    depth = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:inches|inch|in)\s+deep\b", said)
+    if sqft is None:
+        found = re.search(r"(\d+(?:\.\d+)?)\s*'?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*'?", said)
+        if found:
+            sqft = float(found.group(1)) * float(found.group(2))
+            beds = re.search(r"\b(\d+)\s+(?:raised\s+)?beds\b", said)
+            if beds:
+                sqft *= float(beds.group(1))
+    if sqft and depth:
+        cuft = sqft * float(depth.group(1)) / 12
+        return (f"To fill {sqft:,.0f} square feet {float(depth.group(1)):g} inches deep: {cuft:,.0f} cubic feet, "
+                f"{cuft / 27:.1f} cubic yards. For raised beds, a mix of about a third compost to topsoil is usual: "
+                f"{cuft / 3 / 27:.1f} yards of compost.")
+    if sqft is None:
+        try:
+            book = getattr(context, "project_plans", None)
+            plans = sorted((p for p in (book.plans.values() if book is not None else [])
+                            if p.kind == "garden" and p.status != "dropped" and p.beds),
+                           key=lambda p: p.created_at or "", reverse=True)
+            if plans:
+                sqft = sum(b["length_ft"] * b["width_ft"] for b in plans[0].beds)
+                where = "your garden plan's"
+        except Exception:  # noqa: BLE001 - asked for instead
+            log.exception("Compost: the garden plan couldn't be read")
+    if not sqft:
+        return "For how many square feet of beds? Like \"compost for 200 square feet\" or \"for a 20 by 30 garden\"."
+    low, high = (sqft * inch / 12 for inch in COMPOST_INCHES)
+    return (f"For {where} {sqft:,.0f} square feet, an inch to two a year: about {low:,.0f} to {high:,.0f} cubic feet, "
+            f"{low / 27:.1f} to {high / 27:.1f} cubic yards, or {math.ceil(low / BAG_CUFT)} to "
+            f"{math.ceil(high / BAG_CUFT)} one-cubic-foot bags. Bought by the yard it's far cheaper than "
+            "bags; your own pile of manure, bedding and leaves is free.")
+
+
+def fish_pond(context, words: str = "") -> str:
+    """The pond surface it takes for the pounds of fish a year his words want, unfed, fed and aerated."""
+    wanted = _number_before(words, r"lb|lbs|pounds?")
+
+    def size(small: float, big: float) -> str:
+        """An acreage or a range of them, never under the least a pond that keeps itself takes."""
+        small, big = max(small, MIN_POND_ACRES), max(big, MIN_POND_ACRES)
+        said = f"{small:.2f}" + (f" to {big:.2f}" if round(big, 2) != round(small, 2) else "") + " acres"
+        return said if big >= 1 else said + f" ({big * ACRE:,.0f} square feet)"
+
+    parts = []
+    if wanted:
+        for how, (low, high) in POND_LB_AN_ACRE.items():
+            parts.append(f"{how} about {size(wanted / high, wanted / low)}")
+        head = (f"For {wanted:g} lb of fish to harvest a year: " + "; ".join(parts) + " (a quarter acre at the least "
+                "either way).")
+    else:
+        head = ("A pond gives about 25 to 50 lb of fish an acre to harvest a year unfed (bass and bluegill: it holds "
+                "more, but takes only that to stay balanced), about 1,000 fed (catfish), and about 2,000 fed and "
+                "aerated. Tell me the pounds a year you want and I'll size it.")
+    return (head + " For a pond that keeps itself, 8 ft deep in part so it doesn't "
+            "freeze solid or overheat; smaller ponds and tanks need feeding, aeration and filtering (aquaponics). "
+            "Check your state's rules for stocking and for digging a pond.")
+
+
+def _tool(fn):
+    """A tool handler around one sum that reads his words."""
+    def handler(context, arguments: dict) -> str:
+        """Tool: the sum on his words."""
+        return fn(context, str(arguments.get("question") or ""))
+    return handler
+
+
+def register_more_sum_actions(registry) -> None:
+    """Registers fruit_trees, hives_for_honey, compost_needed and fish_pond: read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, domain, fn, description, phrases in (
+            ("fruit_trees", "today", fruit_trees, "How many fruit trees feed his household, and the room they take.",
+             ("how many fruit trees", "fruit trees should i plant", "how many apple trees")),
+            ("hives_for_honey", "today", hives_for_honey, "How many beehives for the honey he wants.",
+             ("how many hives", "how many bees", "bees for honey", "hives for honey")),
+            ("compost_needed", "today", compost_needed, "How much compost his beds need a year.",
+             ("how much compost", "compost do i need", "yards of compost")),
+            ("fish_pond", "today", fish_pond, "How big a pond for the fish he wants.",
+             ("pond for fish", "fish pond", "how big a pond", "how big of a pond"))):
+        registry.register(AssistantAction(name=name, domain=domain, description=description, parameters=words,
+                                          handler=_tool(fn), prompt_arg="question", trigger_phrases=phrases))
