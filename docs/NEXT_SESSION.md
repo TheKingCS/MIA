@@ -57,7 +57,15 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (calendar_move.which fell back to the newest event for a title it couldn't find: now nothing moves and an upkeep
   task is said as that); the garden plan for "grow all our vegetables"; seed-starting dates from his frost; raising
   pigs (feed, weeks, cost, "when are they ready?"); maple syrup (core/maple_syrup.py); making or raising something
-  is never the project picture unless a build is said. Next: more multi-turn sweeps.
+  is never the project picture unless a build is said. A twentieth: "I want to save $5000 by summer" a savings goal
+  and "how much a week is that?" its week; a noisy or failing freezer in fixed steps, the meat first
+  (core/home_trouble); winter eggs and light even with no flock; "the best thing this week toward off grid"; "$500 to
+  start a side business" (core/side_start.py, built on core/side_hustle). A probe had saved a test savings goal in
+  his real data (the harness missed that file): removed, redirected, and the harness now prints "THIS RUN WROTE TO
+  HIS REAL DATA" at exit when anything there changed (K-0510). And tests read his real notifications and missions
+  with the test key (conftest didn't redirect them): his notifications file was set aside twice and is now sealed with
+  the test key, so his running MIA will reset it once more (a "Data file recovered" notice; the copies held only such
+  notices; his missions are intact). conftest now redirects both (K-0511). Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
