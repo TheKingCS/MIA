@@ -18,6 +18,9 @@ x)` the whole question, or None when it can't be joined (then the model has it, 
 joined, never a command (the Fable review: "cancel the dentist reminder" then "what about today?"), and a debt
 follow-up stays a debt question ("and the mortgage?" is what he owes on it).
 
+- a count for a count (the fifteenth sweep): "what about 4 goats?" after the hay for 2 goats, "for 6 people" after
+  a household answer (added when the question named none), "twice a week" for its "once a week" (`_count_swap`).
+
 `thread(asked, x)` follows a conversation's thread (brainstorm round 18): the question his follow-ups lean on, each
 follow-up since folded in turn ("how much did I spend on gas last month?", "what about this month?", "and
 groceries?" is groceries this month), then the new words; at most `THREAD_TURNS` follow-ups back.
@@ -86,13 +89,69 @@ def follow_on(text: str) -> Optional[str]:
     return found.group("x").strip() if found else None
 
 
+_COUNT = r"(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty)"
+_OFTEN = re.compile(r"\b(?:once|twice|(?:\d+|two|three|four|five) (?:times|meals))(?: a| per) (?:week|month)\b", re.I)
+
+
+def _stem(word: str) -> str:
+    """Pure logic. A word as one of it ("goats" goat, "people" person, "ponies" pony)."""
+    word = word.lower()
+    if word in ("people", "persons"):
+        return "person"
+    if word.endswith("ies") and len(word) > 4:
+        return word[:-3] + "y"
+    return word[:-1] if word.endswith("s") and not word.endswith("ss") else word
+
+
+# a question sized by his household: water to store, food, a garden, rabbits, fruit trees, land; never spending, a
+# debt or the days of water on hand
+_BY_HOUSEHOLD = re.compile(r"\b(?:water (?:should|do|would) (?:i|we) store|store|plant|grow|feed (?:a|my|our)|rabbits|"
+                           r"meat (?:chickens|birds)|fruit trees|acres|land|preserve|can |put up|food)\b", re.I)
+_NOT_BY_HOUSEHOLD = re.compile(r"\b(?:spen[dt]|owe|paid|pay|days of water|days until|how many days|cost)\b", re.I)
+
+
+def _count_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A count or how often in place of his question's own: "4 goats" for its "2 goats" (never a size's
+    number: "16 shed" in "a 12 by 16 shed"), "for 6 people" for its people (or added when it named none and it's a
+    question sized by household, `_BY_HOUSEHOLD`), "twice a week" for its "once a week" (or added when it has no
+    period of its own); "" for people a question can't take (nothing to merge); None otherwise."""
+    often = _OFTEN.fullmatch(x.strip())
+    if often:
+        found = _OFTEN.search(prev)
+        if found:
+            return prev[:found.start()] + often.group(0) + prev[found.end():]
+        if re.search(r"\b(?:week|month|day|daily|weekly)\b", prev, re.I):
+            return None  # its own period ("this week", "a week"): never "this week, twice a week"
+        return prev.rstrip(" ?.!") + f", {often.group(0)}?"
+    people = re.fullmatch(rf"(?:for )?(?:a family of {_COUNT}|{_COUNT} (?:people|persons|of us))", x.strip(), re.I)
+    if people:
+        n = people.group(1) or people.group(2)
+        found = re.search(rf"\b(?:a family of {_COUNT}|{_COUNT} (?:people|persons|of us))\b", prev, re.I)
+        if found:
+            return prev[:found.start()] + f"{n} people" + prev[found.end():]
+        if _BY_HOUSEHOLD.search(prev) and not _NOT_BY_HOUSEHOLD.search(prev):
+            return prev.rstrip(" ?.!") + f" for {n} people?"
+        return ""  # spending, a debt, the days of water on hand: never "for 4 people" tacked on, nor swapped in
+    thing = re.fullmatch(rf"(?:for )?{_COUNT} ([a-z][a-z'-]{{1,20}}(?: [a-z][a-z'-]{{1,20}})?)", x.strip(), re.I)
+    if thing and not re.search(r"\b(?:more|less|extra|for|of|the|this|that)\b", thing.group(2), re.I):
+        n, noun = thing.group(1), thing.group(2)
+        sizes = [m.span() for m in _SIZE.finditer(prev)]
+        for found in re.finditer(rf"\b{_COUNT} ([a-z][a-z'-]+)", prev, re.I):
+            if any(a <= found.start() < b for a, b in sizes):
+                continue  # "16 shed" in "a 12 by 16 shed" is its size, never a count of sheds
+            if _stem(found.group(2)) == _stem(noun.split()[-1]) or _stem(found.group(2)) == _stem(noun.split()[0]):
+                return prev[:found.start()] + f"{n} {noun}" + prev[found.start() + len(found.group(0)):]
+    return None
+
+
 def merged(prev: str, x: str) -> Optional[str]:
     """Pure logic. His last question with the follow-up's words in place: a period for its period, or a thing for
     its thing (a debt follow-up kept a debt question; a spending one keeps its period, a planting one swaps
     its crop; never a "before ..." or
     "that"; a sentence of his, `_NOT_A_THING`, never), a bare month as a period, a voltage for its one voltage ("and on 12 volts?", his unit kept), or a size for the thing's
     own (the last) size; None when they can't be joined or his last words weren't a
-    question."""
+    question. A count, people or how often swapped for its own (`_count_swap`).
+    """
     from core.money_periods import _PERIOD_WORDS, only_period
 
     prev, x = (prev or "").strip(), (x or "").strip()
@@ -116,6 +175,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     if size and _SIZE.search(prev):  # "and a 10 by 12?" after "the square footage of a 12 by 16 shed?"
         last = list(_SIZE.finditer(prev))[-1]  # the thing's size, never a lumber size before it ("2 by 4 studs")
         return prev[:last.start()] + size.group(1) + prev[last.end():]
+    counted = _count_swap(prev, x)  # "what about 4 goats?", "for 6 people?", "twice a week?" (the fifteenth sweep)
+    if counted is not None:
+        return counted or None  # "" is people a question can't take: nothing to merge
     for shape in _THING_ASKS:
         found = shape.match(prev)
         if found:

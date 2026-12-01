@@ -3,7 +3,8 @@ tests.test_follow_through
 ===========================
 
 A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a
-period, a thing for a thing, answered by the same code; "my card" is his one credit card.
+period, a thing for a thing, answered by the same code; "my card" is his one credit card. A count, people or how
+often for its own (the fifteenth sweep).
 """
 
 from types import SimpleNamespace
@@ -59,3 +60,31 @@ def test_and_the_card_after_the_truck_loan_reads_his_card():
                                              SimpleNamespace(role="user", content="And the card?")])
     said = assistant_turn._follow_through_reply(context, conversation, "And the card?")
     assert said == "Chase Freedom: $4,200.00 left at 24.99%, $95.00 a month minimum."
+
+
+def test_a_count_people_or_how_often_is_swapped_for_its_own():
+    """The fifteenth live sweep (2026-12-01): "what about 4 goats?" after the hay for 2 goats had the model count six;
+    "for 6 people", "twice a week" and "12 by 16" each take their own place, or are added when the question had none."""
+    from core.follow_through import merged
+
+    assert merged("how much hay do I need for 2 goats for the winter?", "4 goats") == \
+        "how much hay do I need for 4 goats for the winter?"
+    assert merged("how many rabbits for meat for a family of 4?", "twice a week") == \
+        "how many rabbits for meat for a family of 4, twice a week?"
+    assert merged("how much water should I store?", "for 4 people") == "how much water should I store for 4 people?"
+    assert merged("how many rabbits for meat for a family of 4?", "for 6 people") == \
+        "how many rabbits for meat for 6 people?"
+    assert merged("how much would a 10 by 12 shed cost to build?", "12 by 16") == \
+        "how much would a 12 by 16 shed cost to build?"
+
+
+def test_a_size_is_never_a_count_and_people_only_where_a_household_sizes_it():
+    """The review (2026-12-01): "2 sheds" never becomes a 12 by 2 shed; "for 4 people" is never tacked onto spending
+    or the days of water on hand; "twice a week" never beside the question's own period."""
+    from core.follow_through import merged
+
+    assert merged("how much would it cost to build a 12 by 16 shed?", "2 sheds") is None
+    assert merged("how much did I spend on groceries?", "for 4 people") is None
+    assert merged("how many days of water do I have?", "6 people") is None
+    assert merged("how many eggs did I get this week?", "twice a week") is None
+    assert merged("how much hay for 4 goats for the winter?", "2 goats for the winter") is None
