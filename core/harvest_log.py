@@ -18,6 +18,10 @@ recorded for that crop in the same unit in the last year (core/price_book.py), s
 (the batches' seeds and starts), so it's never called savings it isn't. A crop with no such price is said as not
 valued, never guessed. The greenhouse node's harvests MIA kept (`greenhouse_harvest` life events,
 core/greenhouse_link.keep_harvests) are in it too, its produce beside the garden's and its fish said on their own.
+
+**Buy or grow** (`buy_or_grow`, the tool `buy_or_grow`): that worth against the garden's costs this year (its
+plantings' seeds and starts, and the expenses naming the garden's things, `garden_spent`), and which crops usually
+pay (a sweep, 2026-12-01: it went to the model).
 """
 
 from __future__ import annotations
@@ -239,3 +243,76 @@ def say_year(context, today: Optional[date] = None) -> str:
     if fish:
         out += " The greenhouse's fish: " + "; ".join(f"{r['crop']}: {_amount(r)}" for r in fish) + "."
     return out
+
+
+_GARDEN_SPEND = re.compile(r"\b(?:garden|gardening|seeds?|seedlings?|starts|transplants|potting|soil|compost|mulch|"
+                           r"fertili[sz]er|raised beds?|drip (?:line|tape|irrigation|kit|emitter)s?|irrigation|row "
+                           r"covers?|trellis)\b", re.I)
+# never the lawn's, the birds' or the kitchen's: "bird seed", "grass seed", "lawn fertilizer", "a drip coffee maker"
+_NOT_GARDEN = re.compile(r"\b(?:bird|grass|lawn|turf|coffee|front yard|flower bed|houseplants?)\b", re.I)
+
+
+def plantings_cost(context, today: Optional[date] = None) -> float:
+    """What this year's plantings cost in seeds and starts: each grow-lab batch once (never once a unit it was
+    harvested in), planted this year or harvested this year, a failed one's too."""
+    today = today or date.today()
+    lab = getattr(context, "grow_lab", None)
+    year_said = str(today.year)
+    return round(sum(float(b.cost or 0) for b in (lab.batches if lab is not None else [])
+                     if str(b.planted or "").startswith(year_said)
+                     or any(str(h.get("date", "")).startswith(year_said) for h in b.harvests or [])), 2)
+
+
+def garden_spent(context, today: Optional[date] = None) -> tuple[float, int]:
+    """(what his household's expenses this year whose description names the garden's things came to, how many):
+    "garden", seeds, soil, compost, mulch, fertilizer, raised beds, drip lines, row covers, a trellis; never the lawn's,
+    the birds' or the kitchen's (`_NOT_GARDEN`: "bird seed", "lawn fertilizer", "a drip coffee maker")."""
+    today = today or date.today()
+    budget = getattr(context, "budget", None)
+    hits = [e for e in (budget.all_expenses() if budget is not None else [])
+            if not getattr(e, "entity_id", "") and str(e.date or "")[:4] == str(today.year)
+            and _GARDEN_SPEND.search(str(getattr(e, "description", "") or ""))
+            and not _NOT_GARDEN.search(str(getattr(e, "description", "") or ""))]
+    return round(sum(float(e.amount or 0) for e in hits), 2), len(hits)
+
+
+def buy_or_grow(context, today: Optional[date] = None) -> str:
+    """For "is it cheaper to buy or grow my own food?": this year's harvest at his recorded store prices against what
+    the garden cost (its plantings' seeds and starts, and the expenses that name the garden's things), the difference
+    said either way; then which crops usually pay and which rarely do (extension budgets), so the answer stands with
+    nothing logged too."""
+    from core.region import money
+
+    today = today or date.today()
+    rows = [r for r in year(context, today) if not r["fish"]]
+    valued = [r for r in rows if r["value"] is not None]
+    worth = sum(r["value"] for r in valued)
+    seeds = plantings_cost(context, today)
+    bought, n = garden_spent(context, today)
+    cost = seeds + bought
+    rule = (" As a rule, growing beats buying for tomatoes, peppers, herbs, salad greens, berries, garlic and squash "
+            "(dear at the store, heavy for their space), and rarely for potatoes, onions, dry beans, grain or cabbage "
+            "(cheap to buy). A garden's first year costs most (beds, soil, tools); after that it's seed, water and "
+            "your hours.")
+    if not valued:
+        unpriced = (" You've logged harvests, but no store price in the same unit for them: record what they cost at the "
+                    "store and I'll weigh it." if rows else
+                    " Log your harvests (\"I harvested 3 pounds of beans\") and what they cost at the store, and I'll "
+                    "weigh your own garden.")
+        spent = f" This year the garden's spending I can see is {money(cost)}." if cost else ""
+        return "I can't weigh yours yet." + unpriced + spent + rule
+    out = (f"This year your harvest would cost about {money(worth)} at store prices you recorded ({len(valued)} "
+           f"crop{'s' if len(valued) != 1 else ''})")
+    if cost:
+        parts = ([f"{money(seeds)} in seeds and starts"] if seeds else []) + (
+            [f"{money(bought)} in {n} garden purchase{'s' if n != 1 else ''}"] if bought else [])
+        diff = worth - cost
+        out += (f", against {' and '.join(parts)}: growing it came out about {money(abs(diff))} "
+                + ("ahead" if diff >= 0 else "behind") + ", before your hours and water.")
+    else:
+        out += "; no garden costs are logged this year, so that's its worth, not what it saved."
+    unvalued = [r["crop"] for r in rows if r["value"] is None]
+    if unvalued:
+        out += (f" Not priced: {', '.join(unvalued[:5])}, so its worth is missing from that"
+                + (" and the garden did better than it says." if cost else "."))
+    return out + rule

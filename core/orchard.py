@@ -22,7 +22,8 @@ date it says so and asks, never assumes one.
 
 **What it says** (`say_month`, the tool `orchard_this_month`): the orchard's jobs in the next 30 days for the kinds
 he has, with their dates and which trees, and a kind that needs a pollination partner he doesn't have (one variety
-alone). `say_kind` (the tool `fruit_tree_facts`): one kind's needs. Read-only.
+alone). `say_kind` (the tool `fruit_tree_facts`): one kind's needs. `say_bearing` (the tool `fruit_bearing`):
+when his trees should start bearing, from each one's planting date (a sweep, 2026-12-01). Read-only.
 """
 
 from __future__ import annotations
@@ -234,3 +235,47 @@ def say_kind(name: str) -> str:
             + ("prune near bloom, as stone fruit" if kind.stone else "prune while dormant in late winter")
             + f"; fruit ripens about {kind.ripe_days[0]} to {kind.ripe_days[1]} days after bloom. These are usual "
             "figures; your variety's tag or nursery comes first.")
+
+
+_OTHER_TREE = re.compile(r"\b(oak|maple|pine|spruce|fir|cedar|birch|walnut|pecan|hickory|chestnut|hazelnut|almond|lemon|"
+                         r"lime|orange|grapefruit|avocado|olive|banana|money|christmas|willow|elm|poplar|cottonwood|"
+                         r"locust|sycamore)\s+trees?\b", re.I)
+
+
+def say_bearing(context, words: str = "", today: Optional[date] = None) -> str:
+    """For "how long until my apple trees produce?": the kind his words name (else each kind he has), its years to
+    first fruit (dwarf to standard), and for each of his trees of it with a planting date in Maintenance (its
+    purchase date), the year it should start; without a date, asked for."""
+    today = today or date.today()
+    kind = kind_in(words)
+    other = _OTHER_TREE.search(str(words or ""))
+    if kind is None and other:  # "my walnut trees": a tree she has no figures for, never his apples' answer
+        return (f"I don't have bearing figures for {other.group(1).lower()} trees; I know " + ", ".join(
+            k.name for k in KINDS) + ".")
+    mine = [t for t in trees(context) if kind is None or t["kind"] == kind]
+    kinds = [kind] if kind is not None else list(dict.fromkeys(t["kind"] for t in mine))
+    if not kinds:
+        return ("Which fruit? Like \"how long until apple trees bear?\". I know " + ", ".join(k.name for k in KINDS)
+                + ".")
+    lines = []
+    for k in kinds:
+        line = (f"{k.name.capitalize()} trees bear in about {k.bearing[0]} to {k.bearing[1]} years from planting "
+                "(dwarf soonest, standard latest)")
+        dated = []
+        maintenance = getattr(context, "maintenance", None)
+        for tree in (t for t in mine if t["kind"] == k):
+            asset = maintenance.get_asset(tree["asset_id"]) if maintenance is not None else None
+            planted = re.match(r"\s*(\d{4})", str(getattr(asset, "purchase_date", "") or ""))  # "2024-04-10", "2024"
+            if not planted:
+                dated.append(f"{tree['name']}: no planting date (add the year it went in as its purchase date in Maintenance)")
+                continue
+            year = int(planted.group(1))
+            first, last = year + k.bearing[0], year + k.bearing[1]
+            when = (f"should be bearing by now (planted {year})" if today.year >= last else
+                    f"planted {year}, so about {first} to {last}" if today.year < first else
+                    f"planted {year}, so any year now, by {last}")
+            dated.append(f"{tree['name']} {when}")
+        lines.append(line + (": " + "; ".join(dated) if dated else "") + ".")
+    return (" ".join(lines) + " Pick off the first blossoms for a year or two so the roots and branches come first; "
+            "full sun, a pollinator where it needs one and no heavy nitrogen bring it sooner. Usual figures; the "
+            "variety's tag or nursery comes first.")

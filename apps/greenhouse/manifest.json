@@ -44,7 +44,9 @@
     "tools": [
       "get_homestead_next_step",
       "fruit_tree_facts",
+      "fruit_bearing",
       "harvest_this_year",
+      "buy_or_grow",
       "log_harvest",
       "log_water_level",
       "orchard_this_month",
@@ -72,11 +74,13 @@
     "tiers": {
       "get_homestead_next_step": "observe",
       "harvest_this_year": "observe",
+      "buy_or_grow": "observe",
       "orchard_this_month": "observe",
       "water_budget": "observe",
       "cistern_size": "observe",
       "log_water_level": "act_within_grant",
       "fruit_tree_facts": "observe",
+      "fruit_bearing": "observe",
       "log_harvest": "act_within_grant",
       "batch.add": "act_within_grant",
       "batch.delete": "act_with_approval",

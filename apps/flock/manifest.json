@@ -57,7 +57,8 @@
       "livestock_water",
       "steer_cost",
       "livestock_yield",
-      "broiler_cost"
+      "broiler_cost",
+      "best_layers"
     ],
     "actions": [
       "flock.add",
@@ -104,7 +105,8 @@
       "livestock_water": "observe",
       "steer_cost": "observe",
       "livestock_yield": "observe",
-      "broiler_cost": "observe"
+      "broiler_cost": "observe",
+      "best_layers": "observe"
     },
     "outside": []
   },

@@ -14,6 +14,9 @@ model). One answer across the parts that each know some of it, nothing guessed:
   Workshop and price from his own costs.
 
 How to price ends it: materials plus his hours at his rate, which the Workshop works out once a build is logged.
+`firewood_price` answers "how much is a cord of firewood worth?": typical prices a cord, a face cord and a
+bundle, what a cord pays an hour of his work against his rate, and the cords he has past his winter's figure
+(core/firewood) priced (a sweep, 2026-12-01: it went to the model).
 Read only.
 """
 
@@ -97,9 +100,79 @@ def say(context, today: Optional[date] = None) -> str:
     return " ".join(parts)
 
 
+CORD_PRICE = {"cord": (250.0, 450.0), "face cord": (100.0, 200.0), "bundle": (5.0, 8.0)}  # seasoned hardwood, late 2026
+CORD_HOURS = (8.0, 12.0)  # felling, bucking, splitting and stacking a cord with a saw and a maul
+CORD_FUEL = (15.0, 30.0)  # a cord's saw gas, bar oil and chain wear
+
+
+def firewood_price(context, words: str = "") -> str:
+    """For "how much is a cord of firewood worth?" or "what should I sell firewood for?": typical prices a cord, a
+    face cord and a bundle (said as typical, and to check locally), and what a cord pays an hour at his own pace
+    against his rate (`workshop.labor_rate_per_hour`), after the saw's fuel."""
+    from core.region import money
+
+    m = lambda v: money(v, ",.0f")  # noqa: E731
+    c, f, b = CORD_PRICE["cord"], CORD_PRICE["face cord"], CORD_PRICE["bundle"]
+    out = (f"Seasoned hardwood sells for about {m(c[0])} to {m(c[1])} a full cord (4 by 4 by 8 feet, 128 cubic feet), "
+           f"{m(f[0])} to {m(f[1])} a face cord (a third of that: one row of 16-inch pieces), and {money(b[0])} to "
+           f"{money(b[1])} a bundle at a campground or store; delivered and stacked brings the top of the range, green "
+           "wood far less. Prices swing by region, so the going rate near you sets yours.")
+    low = (c[0] - CORD_FUEL[1]) / CORD_HOURS[1]
+    high = (c[1] - CORD_FUEL[0]) / CORD_HOURS[0]
+    out += (f" A cord takes about {CORD_HOURS[0]:g} to {CORD_HOURS[1]:g} hours to cut, split and stack by hand and "
+            f"{m(CORD_FUEL[0])} to {m(CORD_FUEL[1])} in saw fuel and chain, so it pays about {money(low)} to "
+            f"{money(high)} an hour")
+    rate = None
+    if getattr(context, "config", None) is not None:
+        try:  # his own rate, as goods pricing reads it (his person settings, then the config)
+            from core.print_shop import _number, _setting
+
+            rate = _number(_setting(context, "workshop.labor_rate_per_hour")) or None
+        except Exception:  # noqa: BLE001 - the rate is one part
+            log.exception("Firewood price: his labor rate couldn't be read")
+            rate = None
+    if rate:
+        out += f", against your {money(rate)} an hour"
+    out += " (more with a log splitter, and your own trees cost nothing but the work). Bundles bring the most a cord."
+    return out + _spare_cords(context)
+
+
+def _spare_cords(context) -> str:
+    """" Past your 4 cords a winter, 2 cords to spare: about $500 to $900." from his inventory's cords and his
+    winter's figure (core/firewood), or "" when there's none to spare or no winter figure."""
+    from core import firewood
+    from core.region import money
+
+    inventory = getattr(context, "inventory", None)
+    if inventory is None:
+        return ""
+    try:
+        have, _unread = firewood.cords_on_hand(inventory.all_items())
+        need = firewood._setting(context, "prepared.firewood_cords")
+    except Exception:  # noqa: BLE001 - the spare line is one part
+        log.exception("Firewood price: the cords on hand couldn't be read")
+        return ""
+    spare = round(have - need, 2) if need else 0
+    if spare <= 0:
+        return ""
+    c = CORD_PRICE["cord"]
+    return (f" Past your {need:g} cords a winter you have {spare:g} to spare: about {money(spare * c[0], ',.0f')} to "
+            f"{money(spare * c[1], ',.0f')} at those prices.")
+
+
 def register_wood_sell_actions(registry) -> None:
-    """Registers wood_to_sell (read only)."""
+    """Registers wood_to_sell and firewood_price (read only)."""
     from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="firewood_price", domain="business",
+        description="What firewood sells for (a cord, a face cord, a bundle, typical prices) and what a cord pays an "
+                    "hour of his work.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: firewood_price(c, str(a.get("question") or "")), prompt_arg="question",
+        trigger_phrases=("cord of firewood worth", "sell firewood for", "price of firewood", "price a cord"),
+    ))
 
     registry.register(AssistantAction(
         name="wood_to_sell", domain="business",

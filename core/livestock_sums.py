@@ -18,6 +18,7 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
 - **What they give** (`yield_of`): a dairy goat's and a family cow's milk a day and a year, a sheep's fleece; and **meat
   chickens' cost** (`broiler_cost`): the chick, the breed's feed, bedding and processing, a bird, a pound and a batch
   (a sweep, 2026-12-01: both went to the model).
+- **The best layers** (`best_layers`): the common laying breeds, eggs a year, egg color and what each is good for.
 
 Read only.
 """
@@ -217,6 +218,30 @@ def steer_cost(context, words: str = "") -> str:
             "the calf locally. Selling halves or quarters to neighbors pays for yours.")
 
 
+# laying breeds: (name, eggs a year (low, high), egg color, what it's good for); extension and hatchery figures
+LAYERS = (
+    ("ISA Brown, Golden Comet and other sex-link hybrids", (280, 320), "brown",
+     "the most eggs, gentle, but they lay hard for 2 to 3 years and slow down sooner"),
+    ("White Leghorn", (250, 300), "white", "light eaters, flighty, do well in heat"),
+    ("Australorp", (250, 300), "brown", "calm, cold-hardy, keeps laying in winter better than most"),
+    ("Rhode Island Red", (200, 280), "brown", "tough, cold-hardy, good foragers"),
+    ("Plymouth Rock (Barred Rock)", (200, 280), "brown", "friendly, cold-hardy, a dual-purpose bird for meat too"),
+    ("Orpington (Buff)", (180, 250), "brown", "very calm, cold-hardy, broody, a good dual-purpose bird"),
+    ("Easter Egger", (200, 250), "blue or green", "hardy, colorful eggs that sell well at a stand"),
+)
+
+
+def best_layers(context, words: str = "") -> str:
+    """For "what's the best breed of chicken for eggs?": the common laying breeds, eggs a year and what each is good
+    for, the most first, with how to choose (cold winters, selling eggs, a bird that lasts)."""
+    lines = "; ".join(f"{name}: about {low} to {high} {color} eggs a year, {note}" for name, (low, high), color, note
+                      in LAYERS)
+    return ("For eggs: " + lines + ". For the most eggs, the sex-link hybrids; for cold winters and years of laying, "
+            "Australorps or Rhode Island Reds; for selling at a stand, a mix of colors (Easter Eggers' blue and green "
+            "with brown) sells well. Every breed lays less in its second year and after, and less in short winter "
+            "days without added light. Typical figures from hatcheries and extension guides.")
+
+
 # a meat bird's typical late-2026 costs: the chick, feed a pound, bedding and grit, a processor's fee a bird
 BROILER = {"chick": (2.5, 4.5), "feed_lb": (0.35, 0.55), "other": (0.5, 1.5), "processor": (4.0, 7.0)}
 _BIRDS = re.compile(r"\b(\d{1,4})\s+(?:\w+\s+){0,2}(?:chickens?|birds?|broilers?|chicks?|cornish|rangers?)\b", re.I)
@@ -296,7 +321,8 @@ def yield_of(context, words: str = "") -> str:
 
 
 def register_livestock_actions(registry) -> None:
-    """Registers livestock_land, livestock_water, steer_cost, livestock_yield and broiler_cost (read only)."""
+    """Registers livestock_land, livestock_water, steer_cost, livestock_yield, best_layers and broiler_cost (read
+    only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -310,6 +336,9 @@ def register_livestock_actions(registry) -> None:
          ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer")),
         ("livestock_yield", yield_of, "How much milk a dairy goat or a family cow gives, or a sheep's wool a year.",
          ("milk does a goat", "milk does a cow", "milk do goats", "wool does a sheep")),
+        ("best_layers", best_layers, "The best laying chicken breeds: eggs a year, egg color and what each is good "
+                                     "for.",
+         ("best breed for eggs", "best laying hens", "best egg layers", "best chickens for eggs")),
         ("broiler_cost", broiler_cost, "What raising meat chickens costs a bird, a pound and a batch.",
          ("raise chickens for meat", "raise meat chickens", "cost to raise broilers", "meat birds cost")),
     ):

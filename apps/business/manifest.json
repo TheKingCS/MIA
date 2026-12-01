@@ -68,6 +68,7 @@
       "customers_this_month",
       "side_business_start",
       "wood_to_sell",
+      "firewood_price",
       "product_margin"
     ],
     "actions": [
@@ -149,6 +150,7 @@
       "customers_this_month": "observe",
       "side_business_start": "observe",
       "wood_to_sell": "observe",
+      "firewood_price": "observe",
       "product_margin": "observe"
     },
     "outside": []

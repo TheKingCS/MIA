@@ -1979,7 +1979,13 @@ _OWN_TOOLS = (
     ("what_to_preserve", re.compile(r"^\s*(?:hey mia,? )?(?:what|how much) (?:should|do) (?:i|we) (?:(?:preserve|can|put (?:by|up))"
                                     r"(?: (?:this|for the) (?:fall|year|winter|season)| for (?:a|the) (?:year|winter)| "
                                     r"for (?:my|our) family| for a family of \w+| for \w+ people)?|put away (?:this|for "
-                                    r"the) (?:fall|winter))\s*[?.!]*\s*$", re.I), True),
+                                    r"the) (?:fall|winter))\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how (?:many (?:jars|quarts|"
+                                    r"pints) of (?:[a-z]+ )?[a-z]+ (?:do|should|would) (?:i|we) (?:need(?: to (?:can|put "
+                                    r"(?:up|by)|freeze))?|can|put (?:up|by)|freeze)|much (?:[a-z]+ )?[a-z]+ (?:do|should|"
+                                    r"would) (?:i|we) (?:need to )?(?:can|put (?:up|by)|freeze)) (?:for (?:a|the|one) "
+                                    r"(?:year|winter)|to (?:last|get through) (?:a|the) (?:year|winter))(?: for (?:my|our) "
+                                    r"family| for a family of \w+| for \w+ people)?\s*[?.!]*\s*$", re.I), True),
+    # (the second form, one crop's year put by, a sweep 2026-12-01: "how many jars of tomatoes do I need for a year?")
     # people's water only: never the chickens', the garden's or what a tank or barrel holds
     ("water_to_store", re.compile(r"^(?!.*\b(?:chickens?|hens|animals|livestock|goats?|garden|plants?|tomatoes|trees|tanks?|"
                                   r"barrels?|drums?|cistern|totes?|right now|in the)\b)\s*(?:hey mia,? )?how much "
@@ -2405,6 +2411,40 @@ _OWN_TOOLS = (
                                 r"season|summer|drought|\d{1,3} (?:days|weeks|months)))(?: (?:for|to get through|to last) "
                                 r"(?:the |a )?(?:dry season|summer|drought|\d{1,3} (?:days?|weeks?|months?)))?"
                                 r"\s*[?.!]*\s*$", re.I), True),
+    # what firewood sells for (a sweep, 2026-12-01: the model had it); his own firewood product's price stays
+    # price_my_goods' (earlier), and "how much firewood do I need" the winter's
+    ("firewood_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|does|do|would|could|can) (?:a |one |my |our )?"
+                                  r"(?:full |face )?(?:(?:cords?|bundles?) of (?:fire ?wood|wood|split wood|hardwood)|ricks?"
+                                  r"(?: of (?:fire ?wood|wood|split wood|hardwood))?) (?:worth|sell for|go for|cost|bring)|"
+                                  r"how much is (?:a |one )?(?:full |face )?cord of (?:fire ?)?wood|how much (?:is|are) "
+                                  r"(?:my|our) (?:fire ?wood|cords? of (?:fire ?)?wood) worth|what(?:'s| is) (?:a |one )?(?:full |face )?"
+                                  r"(?:cord|rick) of (?:fire ?wood|wood|hardwood) (?:worth|going for|selling for)|how much "
+                                  r"(?:should|can|could) (?:i|we) (?:sell|charge for) (?:a cord of )?(?:fire ?wood|a cord|a "
+                                  r"face cord)(?: for)?|what(?:'s| is) (?:the )?(?:going )?(?:price|rate) (?:of|for) "
+                                  r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
+                                  r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it)\s*[?.!]*\s*$", re.I), True),
+    ("buy_or_grow", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:cheaper|better|worth it|less expensive) to (?:buy or grow|grow "
+                               r"or buy|grow (?:my|our) own (?:food|vegetables|veggies|produce)(?: (?:than|or) (?:to )?buy"
+                               r"(?: it| them)?)?)(?: (?:my|our) (?:own )?(?:food|vegetables|veggies|produce))?|(?:does|do) "
+                               r"(?:growing|a garden) (?:my|our) own (?:food|vegetables) (?:save|actually save) (?:me |us )?"
+                               r"money|(?:am i|are we) saving money (?:by )?(?:growing|with the garden|gardening)|should "
+                               r"(?:i|we) (?:buy or grow|grow or buy) (?:my|our) (?:food|vegetables))\s*[?.!]*\s*$", re.I),
+     False),
+    ("best_layers", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the )?(?:best|good|top) (?:chicken |hen )?"
+                               r"(?:breeds?|chickens?|hens?|layers?)(?: of (?:chickens?|hens?))? (?:for (?:eggs|laying|egg "
+                               r"production)|to (?:lay|get) (?:the most )?eggs)|which (?:chicken |hen )?breeds? (?:lays?|"
+                               r"gives?) the most eggs|what chickens? (?:lays?|gives?) the most eggs|what(?:'s| is| are) "
+                               r"the best (?:egg[- ]?layers|laying (?:hens|breeds?|chickens)))\s*[?.!]*\s*$", re.I), False),
+    # when his fruit trees bear, from their planting dates (a sweep, 2026-12-01: the products plan had it)
+    ("fruit_bearing", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:until|till|before|for) (?:my |our |the |an? )?(?:[a-z]+ )?"
+                                 r"(?:fruit )?trees? (?:(?:will )?(?:produce|bears?|fruits?|start (?:producing|bearing|"
+                                 r"to bear|to produce))|give fruit)|when (?:will|do|should) (?:my |our |the )?(?:[a-z]+ )?"
+                                 r"(?:fruit )?trees? (?:start )?(?:produce|producing|bear|bearing|fruit|fruiting|give "
+                                 r"fruit)|how (?:many|long) years? (?:until|till|before|for) (?:my |our |an? |the )?"
+                                 r"(?:[a-z]+ )?(?:fruit )?trees? (?:to )?(?:bears?|produces?|fruits?)|how long (?:does it "
+                                 r"take )?for (?:an? |my |our )?(?:[a-z]+ )?(?:fruit )?trees? to (?:bear|produce|fruit|"
+                                 r"start (?:bearing|producing)))(?: fruit)?"
+                                 r"\s*[?.!]*\s*$", re.I), True),
     ("compost_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|do|will|would) (?:it take )?(?:for )?(?:compost|a "
                                 r"compost pile|my compost|the compost|composting)(?: pile)?(?: take| to (?:be ready|finish|"
                                 r"break down|be done))?(?: to (?:be ready|finish|break down))?|how (?:do|can) (?:i|you) "
@@ -3471,7 +3511,8 @@ def _own_tool_for(context, said: str):
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
     a harvest or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
-    product's margin only for a product of his), and that's
+    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by), and
+    that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
     actions = getattr(context, "assistant_actions", None)
@@ -3504,6 +3545,12 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "what_to_preserve" and re.search(r"\b(?:jars|quarts|pints) of\b|\bhow much (?:[a-z]+ )?[a-z]+ (?:do|"
+                                                    r"should|would) (?:i|we)\b", said, re.I):  # one crop's form
+            from core import food_plan
+
+            if food_plan.crop_row(food_plan.preserve(1), said) is None:
+                continue  # "how much money should I freeze..." or a crop the food plan doesn't put by: never the list
         if name == "harvest_when":
             from core.planting_now import crop_named
 

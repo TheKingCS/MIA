@@ -16,12 +16,14 @@ green beans), never guessed.
 for the people he set (`prepared.people`) or the number he says; `garden_params` lays it out as a draft garden plan
 for the Planner (its beds and dates, then the rotation, follow from there), on his "make it my garden plan"; `why`
 answers his "why?" after it with where each number came from. `preserve` and `say_preserve` answer "what should I
-preserve this fall?": the plan's put-by share in quarts to can and pounds to freeze, store or ferment.
+preserve this fall?": the plan's put-by share in quarts to can and pounds to freeze, store or ferment; one crop's
+alone when his words name it (`crop_row`, "how many jars of tomatoes do I need for a year?"), with its jars on hand.
 """
 
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from typing import Optional
 
@@ -163,14 +165,68 @@ def preserve(people: int) -> list[dict]:
     return sorted(out, key=lambda r: -r["lb"])
 
 
+def _singular(word: str) -> str:
+    """Pure logic. "tomatoes" -> "tomato", "beans" -> "bean", "peas" -> "pea"; short words as they are."""
+    if word.endswith("oes") and len(word) > 4:
+        return word[:-2]
+    return word[:-1] if word.endswith("s") and len(word) > 3 and not word.endswith("ss") else word
+
+
+def crop_row(rows: list, question: str) -> Optional[dict]:
+    """Pure logic. The one row of `preserve` his words name ("how many jars of tomatoes...": tomatoes; "green beans":
+    bush beans), by a whole word of its name, else None (none, or more than one named). Asked "jars of X" or "how much
+    X should I...", X itself must be the crop, every word of it: "pea soup", "carrot cake", "pepper jelly", "baked
+    beans" and "coffee beans" are never the crop."""
+    text = str(question or "").lower()
+    asked = re.search(r"\b(?:jars|quarts|pints) of ([a-z ]+?) (?:do|should|would)\b|\bhow much ([a-z ]+?) "
+                      r"(?:do|should|would)\b", text)
+    if asked:
+        phrase = re.sub(r"^(?:(?:my|our|the|green|sweet|fresh|garden) )+", "", (asked.group(1) or asked.group(2)).strip())
+        said = [_singular(w) for w in phrase.split()]
+        found = [r for r in rows if said and all(w in {_singular(n) for n in r["name"].split()} for w in said)]
+    else:
+        said = {_singular(w) for w in re.findall(r"[a-z]+", text)}
+        found = [r for r in rows if any(_singular(w) in said for w in r["name"].split() if len(w) > 3 and w != "sweet")]
+    return found[0] if len(found) == 1 else None
+
+
+def _say_one(context, row: dict, who: str) -> str:
+    """One crop's year put by for his household, and the jars of it already on his canning shelf
+    (core/canning_shelf.shelf)."""
+    if row["jars"]:
+        said = f"For a year's {row['name']} for {who}: about {row['jars']} quarts {row['how']} (about {row['lb']} lb fresh)."
+    else:
+        said = f"For a year's {row['name']} for {who}: about {row['lb']} lb {row['how']}."
+    kitchen = getattr(context, "kitchen", None)
+    if kitchen is not None and row["jars"]:  # a canned crop's jars only, matched as a whole word ("peas", never Peaches)
+        try:
+            from datetime import date
+
+            from core.canning_shelf import shelf
+
+            stem = re.escape(_singular(row["name"].split()[-1]))
+            have = sum(float(b["jars"]) for b in shelf(kitchen.all_pantry_items(), date.today())
+                       if re.search(rf"\b{stem}(?:e?s)?\b", b["name"], re.I))
+            if have:
+                said += f" You have {have:g} jars of it on the shelf."
+        except Exception:  # noqa: BLE001 - the shelf line is one part
+            log.exception("Preserve: the canning shelf couldn't be read")
+    source = " (the USDA's pounds a quart)" if row["jars"] else ""
+    return said + f" From the food plan's figures a person{source}; say \"why?\" for where they come from."
+
+
 def say_preserve(context, question: str = "") -> str:
     """For "what should I preserve this fall?": a year's putting-by for his household from the food plan (quarts to
-    can, pounds to freeze, store or ferment), with how much he's harvested this year when he logs it."""
+    can, pounds to freeze, store or ferment), with how much he's harvested this year when he logs it; one crop's alone
+    when his words name it (`crop_row`: "how many jars of tomatoes do I need for a year?"), with its jars on hand."""
     from datetime import date
 
     people = _people(context, people_in(question))
     who = "you" if people == 1 else f"{people} people"
     rows = preserve(people)
+    one = crop_row(rows, question)
+    if one is not None:
+        return _say_one(context, one, who)
     said = (f"To put by a year's worth for {who}: " + "; ".join(
         f"{r['name']} {r['jars']} quarts {r['how']}" if r["jars"] else f"{r['name']} about {r['lb']} lb {r['how']}"
         for r in rows) + ".")

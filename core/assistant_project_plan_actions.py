@@ -176,6 +176,13 @@ def _fruit_facts(context, arguments: dict) -> str:
     return orchard.say_kind(str(arguments.get("fruit") or ""))
 
 
+def _fruit_bearing(context, arguments: dict) -> str:
+    """Tool fruit_bearing: when his fruit trees should bear (core/orchard.say_bearing)."""
+    from core import orchard
+
+    return orchard.say_bearing(context, str(arguments.get("question") or ""))
+
+
 def _cistern_size(context, arguments: dict) -> str:
     """Tool cistern_size: the tank his uses need through his dry spell (core/water_budget.cistern_size)."""
     from core import water_budget
@@ -227,6 +234,13 @@ def _log_harvest(context, arguments: dict) -> str:
                            str(arguments.get("planted") or ""))
 
 
+def _buy_or_grow(context, arguments: dict) -> str:
+    """Tool buy_or_grow: this year's harvest's worth against the garden's costs (core/harvest_log.buy_or_grow)."""
+    from core import harvest_log
+
+    return harvest_log.buy_or_grow(context)
+
+
 def _harvest_year(context, arguments: dict) -> str:
     """Tool harvest_this_year: this year's harvests and what they'd have cost (core/harvest_log.say_year)."""
     from core import harvest_log
@@ -246,10 +260,10 @@ def register_project_plan_actions(registry) -> None:
     sizes, beds, crops, frosts, stages and notes; its build is
     chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget,
     cistern_size and log_water_level (the property's water, core/water_budget.py),
-    orchard_this_month and fruit_tree_facts (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
+    orchard_this_month, fruit_tree_facts and fruit_bearing (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
     named, and his yearly rain kept when he says it; a
-    roof's gallons, core/rain_catchment.py), log_harvest and
-    harvest_this_year (harvests by voice and what the garden produced,
+    roof's gallons, core/rain_catchment.py), log_harvest,
+    harvest_this_year and buy_or_grow (harvests by voice and what the garden produced,
     core/harvest_log.py; reached by "harvested" and the garden's words, never a bare "harvest" or "dug up"),
     what_can_i_build (the builds closest to done from his stock, core/buildable.py; reached by
     "build with what I have" or his lumber, never a bare "what could I build", which is often about something else),
@@ -362,6 +376,15 @@ def register_project_plan_actions(registry) -> None:
                          "dormant oil", "thin the fruit", "thin the apples", "thin the peaches"),
     ))
     registry.register(AssistantAction(
+        name="fruit_bearing", domain="orchard",
+        description="How long until his fruit trees bear: a kind's years to first fruit, and for each of his trees "
+                    "with a planting date, the year it should start.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_fruit_bearing, prompt_arg="question",
+        trigger_phrases=("until my apple trees", "until my trees produce", "when will my trees bear",
+                         "when will my fruit trees"),
+    ))
+    registry.register(AssistantAction(
         name="fruit_tree_facts", domain="orchard",
         description="What one kind of fruit tree needs: chill hours, years to fruit, whether it needs a pollination "
                     "partner, spacing, when to prune and how long from bloom to ripe. Use this, before the offline "
@@ -402,6 +425,13 @@ def register_project_plan_actions(registry) -> None:
         handler=_log_harvest, trigger_phrases=("harvested", "log a harvest", "log the harvest", "log my harvest",
                                                "picked today", "out of the garden today",
                                                "from the garden today"),
+    ))
+    registry.register(AssistantAction(
+        name="buy_or_grow", domain="harvest",
+        description="Whether growing his own food is cheaper than buying it: this year's harvest at his recorded store "
+                    "prices against what the garden cost, and which crops usually pay.",
+        parameters={"type": "object", "properties": {}}, handler=_buy_or_grow,
+        trigger_phrases=("cheaper to grow", "cheaper to buy or grow", "grow my own food cheaper", "buy or grow"),
     ))
     registry.register(AssistantAction(
         name="harvest_this_year", domain="harvest",
