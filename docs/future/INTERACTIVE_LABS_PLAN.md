@@ -73,7 +73,9 @@ never MIA's.
    mark or part as what it should be and what he measured ("24 at 23 15/16, 36 at 36 1/16"; feet and inches or
    millimetres too), and code judges each against the check's own tolerance ("within 1/16 in"), keeping the
    attempt with how many were within and saying which were off and by how much. Carpentry's ten marks, cut list
-   and plate layout are measured now; by voice through learning_check ("check my marks: ...").
+   and plate layout are measured now; by voice through learning_check ("check my marks: ..."). Gardening's evidence
+   is his own records: the first harvest passes from the weights in his harvest log, and a seed packet's
+   germination test (8 of 10 sprouted) is the seed-starting stage's first check.
 4b. **His own boards** (*built 2026-11-25*, Zac: an ELEGOO MEGA R3 kit and a bunch of Nanos). Boards are data
    (core/boards.py: pins as printed, logic voltage, ADC, input-only and serial pins, USB chips, PlatformIO ids), and
    the bench, the simulator and the course page work on any of them. Build With Arduino (core/arduino_path.py): ten

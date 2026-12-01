@@ -4,7 +4,8 @@ core.gardening_path
 
 Gardening and homesteading, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Gardening /
 homesteading"): soil, seeds and transplants, growing through the season, and putting food by. Stages of lessons with
-why and what to watch for, checks said or counted, homework missions from the practice log. His own garden plans
+why and what to watch for, checks said, counted (a seed packet's germination test, 8 of 10) or passed from his
+own records (the first harvest, from the weights in the harvest log), homework missions from the practice log. His own garden plans
 (the Planner, core/garden_plans.py) are where it's practised; canning follows the USDA only.
 
 Written from: US land-grant extension vegetable gardening guides (soil testing, planting and watering); Mel
@@ -58,6 +59,9 @@ STAGES: tuple[Stage, ...] = (
             "Seedlings raised indoors scorch and stall if they go straight into full sun and wind.",
             ("Planting tender crops before the last frost has passed.",)),
     ), (
+        Check("germination_test", "Test a seed packet before you sow it: ten seeds on a damp paper towel in a bag, "
+              "somewhere warm, and count how many sprouted after a week", "counted", passes_at=8,
+              unit="of 10 seeds sprouted"),
         Check("seeds_started", "Start a tray of seeds and keep them alive to transplant size", "counted", passes_at=1,
               unit="trays raised"),
         Check("planted_out", "Harden off and plant out a crop, and tell MIA how it took", "said"),
@@ -92,7 +96,8 @@ STAGES: tuple[Stage, ...] = (
             "A flock does well on routine: shut in at night, clean water, the right feed, and an eye on each bird.",
             ("Chicken wire as predator protection.", "A heat lamp in the coop.")),
     ), (
-        Check("first_harvest", "Bring in a first harvest from a crop you planned", "said"),
+        Check("first_harvest", "Bring in a first harvest from a crop you planned and weigh it in the garden's "
+              "harvest log", "recorded", passes_at=1, unit="lb", source="harvest_lb"),
         Check("rotation_planned", "Plan next year's beds so no family grows where it grew this year", "said"),
     )),
     Stage(4, "Putting food by", "canning safely, drying and storing", (
