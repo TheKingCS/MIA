@@ -62,7 +62,8 @@
       "update_pantry_item",
       "fix_jar_count",
       "meat_cure",
-      "canning_time"
+      "canning_time",
+      "whats_in_the_freezer"
     ],
     "actions": [
       "cooking.back",
@@ -156,7 +157,8 @@
       "fix_jar_count": "act_within_grant",
       "jars.correct": "act_within_grant",
       "meat_cure": "observe",
-      "canning_time": "observe"
+      "canning_time": "observe",
+      "whats_in_the_freezer": "observe"
     },
     "outside": []
   },

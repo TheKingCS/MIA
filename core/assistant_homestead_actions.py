@@ -34,6 +34,20 @@ _S = {"type": "string"}
 _N = {"type": "number"}
 
 
+def _business_miles(context, arguments: dict) -> str:
+    """Tool business_miles: this year's business miles, or last year's when he says so
+    (core/business_use.say_business_miles)."""
+    import re as _re
+    from datetime import date as _date
+
+    from core.business_use import say_business_miles
+
+    said = str(arguments.get("question") or "").lower()
+    year = _date.today().year - 1 if "last year" in said else None
+    found = _re.search(r"\b(20\d\d)\b", said)
+    return say_business_miles(context, int(found.group(1)) if found else year)
+
+
 def _amount(value) -> Optional[float]:
     """An amount from what was said (currency signs and commas allowed), only when it's more than 0; else None."""
     try:
@@ -384,7 +398,8 @@ def _budget_from(said) -> Optional[float]:
 
 
 def register_homestead_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the build, tool and business-use tools, and get_receipt, with the Assistant's registry."""
+    """Registers the build, tool and business-use tools (business_miles: this year's, core/business_use.say_business_miles),
+    and get_receipt, with the Assistant's registry."""
     registry.register(AssistantAction(
         name="log_business_use", domain="business_use",
         description=(
@@ -406,6 +421,14 @@ def register_homestead_actions(registry: AssistantActionRegistry) -> None:
         trigger_phrases=("for business", "business use", "business hours", "lawn job", "lawn care", "mowing job",
                          "for a client", "for the client", "mowed the", "contract job", "business miles",
                          "miles for", "drove to"),
+    ))
+    registry.register(AssistantAction(
+        name="business_miles", domain="business_use",
+        description="How many business miles he's logged this year, and the standard mileage at the IRS rate he "
+                    "entered.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_business_miles, prompt_arg="question",
+        trigger_phrases=("business miles this year", "miles did i drive for the business"),
     ))
     registry.register(AssistantAction(
         name="get_business_use", domain="business_use",

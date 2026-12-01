@@ -1428,14 +1428,73 @@ def _battery_charge_kept(context, pct: float):
         return None
 
 
+# "add 12 lb of venison to the freezer", "put 6 packs of ground beef in the freezer": kept in the pantry (the seventh
+# sweep: the model said it was already there and nothing was kept)
+_FREEZER_ADD = re.compile(r"^\s*(?:please\s+)?(?:add|put|i put|we put)\s+(?P<q>\d+(?:\.\d+)?)\s*(?P<u>lbs|lb|pounds?|ounces?|"
+                          r"oz|kilograms?|kilos?|kg|packages?|packs?|bags?|quarts?|pints?|jars?|bottles?|boxes|box|"
+                          r"cans?)?\b\s*(?:of\s+)?(?:the\s+)?(?P<n>[a-z][a-z' -]{1,40}?)\s+(?:to|in|into)\s+(?:the|my|"
+                          r"our)\s+(?:chest\s+|deep\s+)?freezer\s*[.!]?\s*$", re.I)
+# "drove 34 miles to the Maple duplex for the business": a business trip logged (the seventh sweep: the model chatted)
+_BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d+)?)\s*miles?\s+(?:to\s+(?P<w>[\w' -]{2,40}?)\s+)?"
+                             r"for\s+(?:the\s+|my\s+|a\s+)?(?:business|client)(?:\s+in\s+(?:the|my)\s+"
+                             r"(?P<v>[\w -]{2,30}?))?\s*[.!]?\s*$", re.I)
+
+
+def _kept_said_reply(context, prompt: str):
+    """What he says he put in the freezer (`_FREEZER_ADD`: add_pantry_item, filed as Meat for meat
+    (core/kitchen_manager.is_meat), else Frozen, in the unit he says, added to what's already there in that unit) and
+    a business drive (`_BUSINESS_DRIVE`: log_business_use in miles, only "for the business" or "for a client", never
+    "for work", which may be his commute; for whom when he says, in the vehicle he names); None otherwise or when the
+    tool isn't there."""
+    actions = getattr(context, "assistant_actions", None)
+    if actions is None:
+        return None
+    said = prompt.replace("’", "'")
+    found = _FREEZER_ADD.match(said)
+    if found and "add_pantry_item" in getattr(actions, "_actions", {"add_pantry_item": 1}):
+        from core.kitchen_manager import is_meat
+
+        name = found.group("n").strip()
+        unit = (found.group("u") or "").lower()
+        unit = {"lbs": "lb", "pound": "lb", "pounds": "lb", "ounce": "oz", "ounces": "oz", "kilo": "kg", "kilos": "kg",
+                "kilogram": "kg", "kilograms": "kg"}.get(unit, unit)
+        quantity = float(found.group("q"))
+        kitchen = getattr(context, "kitchen", None)  # "add" adds to what's there in the same unit, never replaces it
+        have = next((p for p in (kitchen.all_pantry_items() if kitchen is not None else [])
+                     if p.name.lower() == name.lower() and (p.unit or "").lower() == unit), None)
+        if have is not None:
+            quantity += float(have.quantity or 0)
+        try:
+            return actions.execute(context, "add_pantry_item", {
+                "name": name, "quantity": quantity, "unit": unit,
+                "category": "Meat" if is_meat(name) else "Frozen", "question": prompt})
+        except Exception:
+            log.exception("Couldn't keep what went in the freezer")
+            return None
+    found = _BUSINESS_DRIVE.match(said)
+    if found and "log_business_use" in getattr(actions, "_actions", {"log_business_use": 1}):
+        try:
+            return actions.execute(context, "log_business_use", {
+                "miles": float(found.group("m")), "for_whom": (found.group("w") or "").strip(),
+                "tool": (found.group("v") or "").strip(), "purpose": "business"})
+        except Exception:
+            log.exception("Couldn't log the business drive")
+            return None
+    return None
+
+
 def _load_watts_reply(context, prompt: str):
     """"My freezer uses 150 watts" (and "for 8 hours a day"), kept as one of his essential loads through
     set_power_load (the live sweep, 2026-11-25: the pantry's tools were offered and nothing was kept); a car, a
     phone or a light bulb's watts are the model's. And "my battery is 10 kWh" (`_BATTERY_SIZE`), kept through
     set_preparedness and answered with how long it carries his essentials, and "the battery bank is at 60%"
-    (`_BATTERY_CHARGE`, `_battery_charge_kept`), logged as its charge. None otherwise.
+    (`_BATTERY_CHARGE`, `_battery_charge_kept`), logged as its charge; and what he put in the freezer or a business
+    drive (`_kept_said_reply`). None otherwise.
     Only what a load uses or draws: never a solar panel, a generator, a battery or a number like a total or a
     budget, and never 0 watts."""
+    kept = _kept_said_reply(context, prompt)  # the freezer and a business drive (the seventh sweep)
+    if kept is not None:
+        return kept
     size = _BATTERY_SIZE.match(prompt.replace("’", "'"))
     if size and 0 < float(size.group("k")) <= 500 and "set_preparedness" in getattr(
             getattr(context, "assistant_actions", None), "_actions", {"set_preparedness": 1}):
@@ -1775,6 +1834,13 @@ _OWN_TOOLS = (
                                 r"(?:garden|beds|vegetable garden|raised beds) need(?: a week| each week| a day)?"
                                 r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how much should (?:i|we) water (?:my|the|our) garden"
                                 r"\s*[?.!]*\s*$", re.I), True),
+    ("business_miles", re.compile(r"^\s*(?:hey mia,? )?how many (?:business )?miles (?:did|have) (?:i|we) (?:driven|drive|"
+                                  r"drove|logged|put on)(?: for (?:the |my )?(?:business|shop))?(?: this year| last year| "
+                                  r"in 20\d\d| so far)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what are|how many are) my "
+                                  r"business miles(?: this year| last year| in 20\d\d)?\s*[?.!]*\s*$", re.I), True),
+    ("whats_in_the_freezer", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|food|venison|beef|pork|chicken) (?:do|have) "
+                                        r"(?:i|we) (?:have|got) (?:left )?in (?:the|my|our) (?:chest |deep )?freezer|what(?:'s| "
+                                        r"is) in (?:the|my|our) (?:chest |deep )?freezer)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

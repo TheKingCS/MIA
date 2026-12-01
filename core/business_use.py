@@ -36,7 +36,8 @@ odometer readings. It also shows the **standard mileage** figure
 share, because vehicle owners choose between the two. MIA doesn't know
 future IRS rates: the owner enters each year's rate once
 (`business_use.mileage_rates`, from irs.gov), and until then the
-worksheet says it's missing instead of guessing.
+worksheet says it's missing instead of guessing. `say_business_miles` answers "how many miles did I drive for the
+business?" from the log, this year.
 """
 
 from __future__ import annotations
@@ -490,3 +491,37 @@ def equipment_report_rows(sheets: list[Worksheet], entity_name: Optional[str], e
             "standard_mileage": scale(sheet.standard_mileage),
         })
     return rows
+
+
+def say_business_miles(context, year: Optional[int] = None) -> str:
+    """For "how many miles did I drive for the business?": this year's business miles from his log, by vehicle and
+    by who they were for, and the standard mileage figure at the IRS rate he entered for the year (never a guessed
+    rate). Records and arithmetic, not tax advice."""
+    from datetime import date as _date
+
+    from core.region import money
+
+    year = year or _date.today().year
+    log_ = getattr(context, "business_use", None)
+    entries = [e for e in (getattr(log_, "_entries", []) or [])
+               if e.purpose == BUSINESS and e.miles and str(e.date).startswith(f"{year}-")]
+    if not entries:
+        return (f"No business miles logged in {year}. Log a trip as you make it (\"drove 34 miles to the Maple "
+                "duplex for the business\") against the truck, and I'll keep the total and the standard mileage.")
+    miles = sum(float(e.miles) for e in entries)
+    maint = getattr(context, "maintenance", None)
+    by_vehicle: dict = {}
+    for e in entries:
+        asset = maint.get_asset(e.asset_id) if maint is not None and hasattr(maint, "get_asset") else None
+        name = getattr(asset, "name", "") or "a vehicle"
+        by_vehicle[name] = by_vehicle.get(name, 0.0) + float(e.miles)
+    said = f"{miles:,.0f} business miles in {year} over {len(entries)} trip{'s' if len(entries) != 1 else ''}"
+    if len(by_vehicle) > 1:
+        said += " (" + ", ".join(f"{n} {m:,.0f}" for n, m in by_vehicle.items()) + ")"
+    rate = mileage_rate(context, year)
+    if rate:
+        said += f": at the IRS's {money(rate)} a mile, {money(miles * rate)} as standard mileage."
+    else:
+        said += (f". Enter the IRS standard mileage rate for {year} once (from irs.gov) and I'll give the deduction "
+                 "figure; I won't guess it.")
+    return said + " Records and arithmetic, not tax advice."

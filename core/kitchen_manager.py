@@ -34,6 +34,9 @@ Nutrition facts (calories/protein/carbs/fat) are optional, manually
 entered fields on Recipe — no USDA/nutrition-API lookup exists here,
 same "manual entry now, real integration later" precedent as Energy
 tracking and Real Estate's own manually-updated current_value.
+
+**The freezer** (`freezer_items`, `say_freezer`): "how much meat do I have in the freezer?", from the pantry's Frozen
+and Meat items and the inventory kept in a freezer.
 """
 
 from __future__ import annotations
@@ -924,3 +927,99 @@ class KitchenManager:
     def recipes_makeable_now(self) -> list[tuple[Recipe, list[str]]]:
         """Every recipe with what it's missing from the pantry, the ones that can be made now first."""
         return recipes_makeable_from_pantry(self.all_recipes(), self._pantry)
+
+
+MEAT_WORDS = (r"beef|steaks?|roasts?|ground (?:beef|pork|turkey|venison|chicken|lamb)|hamburger|burgers?|pork|chops?|"
+              r"bacon|ham|sausages?|hot dogs?|chicken|thighs?|breasts?|drumsticks?|chicken wings|turkey|venison|deer|elk|"
+              r"lamb|goat|rabbit|duck|fish|salmon|trout|catfish|bass|shrimp|crab|lobster|scallops?|meatballs?|brisket|"
+              r"ribs?|loin|tenderloin|jerky|meat")
+NOT_MEAT = r"broth|stock|bouillon|sauce|cherries|flax|seasoning|rub|tipups?|bait"
+
+
+def is_meat(name: str) -> bool:
+    """Pure logic. Whether a freezer item is meat: a meat word, never broth, sauce, ground cherries or fishing bait."""
+    import re
+
+    text = str(name or "")
+    return bool(re.search(rf"\b(?:{MEAT_WORDS})\b", text, re.I)) and not re.search(rf"\b(?:{NOT_MEAT})\b", text, re.I)
+
+
+def pounds_of(quantity: float, unit: str) -> Optional[float]:
+    """Pure logic. A quantity in pounds when its unit is a weight (lb, oz, kg, g), else None."""
+    unit = str(unit or "").lower().strip()
+    if unit in ("lb", "lbs", "pound", "pounds"):
+        return quantity
+    if unit in ("oz", "ounce", "ounces"):
+        return quantity / 16
+    if unit in ("kg", "kilo", "kilos", "kilogram", "kilograms"):
+        return quantity * 2.2046
+    if unit in ("g", "gram", "grams"):
+        return quantity / 453.6
+    return None
+
+
+def freezer_items(context) -> list[dict]:
+    """What's in the freezer: pantry items filed Frozen, or Meat unless their note puts them in the fridge, or noted as
+    in the freezer; and inventory items whose place is a freezer: [{name, quantity, unit, meat}]."""
+    import re
+
+    in_freezer = re.compile(r"(?<!un)\bfrozen\b|\bfreezer\b", re.I)
+    not_freezer = re.compile(r"\b(?:fridge|refrigerator|not (?:in )?the freezer|thaw(?:ed|ing)?|unfrozen)\b", re.I)
+    out = []
+    kitchen = getattr(context, "kitchen", None)
+    for p in (kitchen.all_pantry_items() if kitchen is not None else []):
+        notes = str(p.notes or "")
+        if not p.quantity or not_freezer.search(notes):
+            continue
+        if p.category in ("Frozen", "Meat") or in_freezer.search(notes):
+            out.append({"name": p.name, "quantity": float(p.quantity), "unit": p.unit or "",
+                        "meat": is_meat(p.name) or (p.category == "Meat" and not re.search(rf"\b(?:{NOT_MEAT})\b",
+                                                                                         p.name, re.I))})
+    inventory = getattr(context, "inventory", None)
+    for i in (inventory.all_items() if inventory is not None else []):
+        place = f"{i.location} {i.notes}"
+        if i.quantity and in_freezer.search(place) and not not_freezer.search(place):
+            out.append({"name": i.name, "quantity": float(i.quantity), "unit": "", "meat": is_meat(i.name)})
+    return out
+
+
+def say_freezer(context, words: str = "") -> str:
+    """For "how much meat do I have in the freezer?", "how much venison...", or "what's in the freezer?": the meat (or
+    the one kind named, or everything) in it, the pounds of what's kept by weight (ounces and kilograms converted, and
+    what isn't by weight said), and the days of meat that makes at a pound a day for his household."""
+    import re
+
+    said = str(words or "").lower()
+    items = freezer_items(context)
+    kind = re.search(r"\bhow much (venison|beef|pork|chicken|fish|lamb|turkey)\b", said)
+    meat_only = bool(re.search(r"\bhow much meat\b|\bmeat (?:do|have)\b", said)) or kind is not None
+    if kind:
+        items = [i for i in items if re.search(rf"\b{kind.group(1)}", i["name"], re.I)]
+    elif meat_only:
+        items = [i for i in items if i["meat"]]
+    what = kind.group(1) if kind else ("meat" if meat_only else "")
+    if not items:
+        return ("Nothing in the freezer in your records" + (f" that's {what}" if what else "") + ": add it as you put "
+                "it in (\"add 12 lb of venison to the freezer\"), or give inventory items the place \"freezer\".")
+    weights = [pounds_of(i["quantity"], i["unit"]) for i in items]
+    pounds = sum(w for w in weights if w is not None)
+    unweighed = sum(1 for w in weights if w is None)
+    parts = [f"{i['quantity']:g}{' ' + i['unit'] if i['unit'] else ''} {i['name']}" for i in items[:12]]
+    more = f" and {len(items) - 12} more" if len(items) > 12 else ""
+    out = "In the freezer" + (f", {what}" if what else "") + ": " + "; ".join(parts) + more + "."
+    if pounds:
+        out += f" That's {pounds:g} lb by weight" if pounds == int(pounds) else f" That's {pounds:.1f} lb by weight"
+        if unweighed:
+            out += f" (and {unweighed} kept by the pack or count, not in that)"
+        if meat_only:
+            try:
+                from core import food_plan
+
+                people = food_plan._people(context, food_plan.people_in(said))
+                out += (f", about {pounds / people:.0f} days at a pound a day for {people}" if people > 1 else
+                        f", about {pounds:.0f} days at a pound a day")
+            except Exception:  # noqa: BLE001
+                pass
+        out += "."
+    return out
+

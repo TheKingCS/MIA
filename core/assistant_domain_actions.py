@@ -53,6 +53,13 @@ _WORD_NUMBERS = {
 # ---------------------------------------------------------------------------
 
 
+def _whats_in_the_freezer(context, arguments: dict) -> str:
+    """Tool whats_in_the_freezer: the freezer's contents or its meat (core/kitchen_manager.say_freezer)."""
+    from core.kitchen_manager import say_freezer
+
+    return say_freezer(context, str(arguments.get("question") or ""))
+
+
 def parse_quantity_phrase(text: str) -> tuple[float, str, str]:
     """Pure logic. "2 lb ground venison" -> (2.0, "lb", "ground venison");
     "a dozen eggs" -> (1.0, "dozen", "eggs"); "milk" -> (0.0, "", "milk").
@@ -907,7 +914,8 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     """Registers every tool above with the Assistant's registry, with its description, parameters and trigger
     phrases, plus each domain's everyday words and the names of the person's own records (assets, debts, recipes,
     pantry, parts, materials, products), so plain speech reaches the right tools without a trigger phrase.
-    add_grocery_item and add_pantry_item are given his words (their guards read them). Among
+    add_grocery_item and add_pantry_item are given his words (their guards read them); whats_in_the_freezer reads the
+    freezer (core/kitchen_manager.say_freezer). Among
     them money_ahead, the next 13 weeks of money (core/money_ahead.py), budget_left ("am I over budget"; this month's budgets, spent and
     left, from core/finance_summary.py; "over my budget", never a build's; its description says it isn't bills or
     what's due, which the model confused it with), get_net_worth (the Money page's figure, each
@@ -1237,6 +1245,14 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
         parameters=_NO_PARAMS, handler=_action_canning_shelf,
         trigger_phrases=("canning shelf", "canned goods", "canned stuff", "canned food", "home canned", "my jars",
                          "how many jars", "jars of"),
+    ))
+    registry.register(AssistantAction(
+        name="whats_in_the_freezer", domain="groceries",
+        description="What's in the freezer, or how much meat: the pantry's Frozen and Meat items and the inventory "
+                    "kept in a freezer, the pounds, and the days of meat that makes.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_whats_in_the_freezer, prompt_arg="question",
+        trigger_phrases=("in the freezer", "in my freezer", "meat in the freezer", "meat do i have"),
     ))
     registry.register(AssistantAction(
         name="list_pantry", domain="groceries", description="Read back what's in the pantry and what's run out.",

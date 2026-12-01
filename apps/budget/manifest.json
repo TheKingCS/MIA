@@ -86,7 +86,8 @@
       "get_savings_goals",
       "get_paycheck_plan",
       "cut_electric_bill",
-      "quit_runway"
+      "quit_runway",
+      "business_miles"
     ],
     "actions": [
       "bill.add",
@@ -187,7 +188,8 @@
       "savings_goal.put_in": "act_within_grant",
       "get_paycheck_plan": "observe",
       "cut_electric_bill": "observe",
-      "quit_runway": "act_within_grant"
+      "quit_runway": "act_within_grant",
+      "business_miles": "observe"
     },
     "outside": [
       "get_receipt"
