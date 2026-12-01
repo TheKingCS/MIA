@@ -82,7 +82,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   sweep can't see plans matched by meaning). Then status questions straight to their tools (his hens, what he owes,
   his next payday), a sale "to Sarah" kept, a status report any time (the morning briefing's words), and the live
   harness's log in its temp folder. To find what a sweep can't see, ask question_plans.match_scored with real
-  embeddings (the nomic model answers on the processor fine). Next: more multi-turn sweeps.
+  embeddings (the nomic model answers on the processor fine; scratchpad where.py does both). Then when to harvest,
+  a crop's plants for his household, how often upkeep, a wood stove's size (a34d36ad). Next: more multi-turn
+  sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
