@@ -89,6 +89,8 @@ from core.greenhouse_adjust import register_greenhouse_adjust_actions
 from core.outage_actions import register_outage_actions
 from core.utility_bills import register_utility_bill_actions
 from core.heat_cost import register_heat_cost_actions
+from core.weight_said import register_weight_said_actions
+from core.meals_said import register_meals_said_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
 from core.quit_runway import register_quit_runway_actions
@@ -354,6 +356,8 @@ class AssistantTools:
         register_heat_cost_actions(self.context.assistant_actions)  # the cheapest way to heat
         register_goods_price_actions(self.context.assistant_actions)  # pricing what he makes in batches
         register_land_need_actions(self.context.assistant_actions)  # the land self-sufficiency takes
+        register_weight_said_actions(self.context.assistant_actions)  # his weight goal, calories and trend
+        register_meals_said_actions(self.context.assistant_actions)  # what he ate, said, and his day of food
         register_quit_runway_actions(self.context.assistant_actions)  # what quitting his job takes
         register_more_sum_actions(self.context.assistant_actions)  # fruit trees, hives, compost, a pond
         register_estimate_actions(self.context.assistant_actions)  # generator, battery, canning, pig, well...

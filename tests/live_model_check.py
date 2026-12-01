@@ -827,7 +827,8 @@ def _build_context() -> AppContext:
     """A context with every store the golden cases use (the life-event history too), on temporary data, and the real
     model.
     The greenhouse link is there too, on its own temporary folder.
-    His learning paths are there too, on a temporary folder, and the household folder's files (his prints)."""
+    His learning paths are there too, on a temporary folder, and the household folder's files (his prints), and his
+    fitness store and the action center the quick commands run through."""
     config = ConfigManager()
     events = EventBus()
     context = AppContext(config=config, events=events)
@@ -871,6 +872,13 @@ def _build_context() -> AppContext:
     context.kitchen = KitchenManager(context)
     context.recurring_missions = RecurringMissionManager(context)
     context.workout = WorkoutManager(context)
+    # his fitness plan and weigh-ins, and the action center the quick commands ("I weigh 212") run through, as in the
+    # app (core/core_runtime.py); held in memory, the fitness file in the temp folder (2026-12-01)
+    from core.actions import ActionCenter
+    from core.fitness_manager import FitnessManager
+
+    context.actions = ActionCenter()
+    context.fitness = FitnessManager(context, data_dir=_TEMP_DATA_DIR)
     context.relationships = RelationshipsManager(context)
     context.classroom = ClassroomManager(context)
     context.textbooks = textbook_manager_module.TextbookManager(context)

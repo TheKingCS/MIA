@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2045 files, 433,580 lines; 2045 files describe themselves; 23,310 of 23,456 classes and functions are documented.
+2049 files, 434,465 lines; 2049 files describe themselves; 23,349 of 23,495 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-798 files, 233,993 lines; 11,418 of 11,496 classes and functions documented
+800 files, 234,641 lines; 11,441 of 11,519 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -416,6 +416,7 @@
 - `core/market_offer.py`: "What can I sell at the farmers market?" from what he has (Zac's goal, 2026-12-01: making money and producing things; a live sweep: the model offered a sheet of plywood). One list across the apps that each keep part of it, each from its own records, nothing guessed:
 - `core/material_manager.py`: MIA Home's fabrication-materials inventory — the first concrete slice of the proposed `mia_home_schema.sql`'s `materials` table (see `docs/VISION.md`'s "MIA Home's expanded scope" section), adapted to this project's persisted-JSON-manager convention rather than adopting SQLite, per the user's explic
 - `core/meal_plan.py`: The week's meals (DEC-0020, docs/KITCHEN_FITNESS_PLAN.md phase 3): what's planned each day, the prep sessions that cook ahead, the nutrition the plan adds up to against the person's targets, a shopping list for the whole week, and a suggested week from the person's own recipes. The plan is the perso
+- `core/meals_said.py`: What he ate, said in his words and kept in his food log (core/fitness_manager.py), in code (the seventeenth live sweep, 2026-12-01: "had 2 eggs and toast for breakfast" was the model looking for a recipe by that name):
 - `core/meaning.py`: Comparing what someone said with example sentences by meaning, not by the words they share (DEC-0052; docs/TOOL_CALLING_RESEARCH.md R2). A small local embedding model on the home computer's Ollama (`llm.embed_model`, default nomic-embed-text) turns each sentence into a vector; the nearest example wi
 - `core/measuring.py`: A check passed by his measurements (docs/future/INTERACTIVE_LABS_PLAN.md step 4: carpentry's evidence is a measurement): he says what each mark or part was meant to be and what he measured ("24 at 23 15/16, 36 at 36 1/16"), and code judges each against the check's own tolerance, never the model.
 - `core/meat_cure.py`: "How much curing salt for 5 pounds of pork belly?" (Jarvis brainstorm, round 12; his homestead): the meat cure worked out in code (core/eng_calcs.py `meat_cure`), never from the model's memory: curing salt #1 by the meat's weight for the ingoing nitrite (156 ppm for most cured meat, 120 for bacon, `
@@ -781,6 +782,7 @@
 - `core/web_worlds.py`: Living Worlds on the web (web/worlds.html, DEC-0134 Phases 1 and 2, approved): the person's fictional universes, the campaigns in each, their central character and its version in each world, and each campaign's quests, over the living_worlds store (core/living_worlds.py). Everything here is fiction:
 - `core/week_ahead.py`: The weekly look-ahead (brainstorm round 16, 2026-11-25): "what does my week look like?" answered with more than what's due. After the week's bills, upkeep, events, tasks and birthdays (core/today.week_days, said by the tool get_week), it joins what the rest of MIA already knows about the coming seve
 - `core/weekly_checkin.py`: The Sunday check-in (DEC-0047 rule 5; Zac, 2026-10-27): Sunday morning, a recap of the week just past and the layout of the week ahead.
+- `core/weight_said.py`: His weight and what he eats, asked in his words and answered from his own fitness plan and weigh-ins (core/fitness_manager.py), in code (the seventeenth live sweep, 2026-12-01: "I want to lose 20 pounds" was the model asking why, "how many calories should I eat?" was the model saying fat should be 5
 - `core/welcome.py`: What comes after User Sync (slice 5 of docs/GLASSES_FIRST_BOOT_PLAN.md): the first mission, the tour of Home, the app menu with its optional tours, and the moment MIA hands over.
 - `core/whimsy.py`: A little grounded inspiration toward the slow, made, hand-crafted life — the whimsy and art Zac asked MIA to keep alive (2026-11-08: "slow down, draw, create, think about forest creatures, make stuff, dream, do", and his shift from consumer to producer). The standing directions (`core/direction.py`)
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
@@ -1097,7 +1099,7 @@
 
 ## tests/: the test suite: what each part must do
 
-833 files, 116,125 lines; 9,515 of 9,583 classes and functions documented
+835 files, 116,362 lines; 9,531 of 9,599 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1487,6 +1489,7 @@
 - `tests/test_material_manager.py`: Unit tests for core.material_manager. Isolates _DATA_DIR/_MATERIALS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. materials_needing_restock() is also tested directly as a pure function (no filesystem I/O), same reasoning as every other pur
 - `tests/test_materials_reply.py`: A materials question with its structure and size answered in code (core/assistant_plan_actions.materials_reply; live check, 2026-11-25: "how many fence posts for 200 feet?" reached find_plans, and once the model said "2 posts" for 100 feet): the calculators' list, never saved; with no size, the size
 - `tests/test_meal_plan.py`: Meal plans, prep and the shopping list (core/meal_plan.py, DEC-0020), with their actions (meal.*) and missions. Placeholder recipes and values.
+- `tests/test_meals_said.py`: The seventeenth live sweep (2026-12-01): "had 2 eggs and toast for breakfast" is logged in his food log by name (core/meals_said.py), with calories only as he says them or from his own recipe, "I had a great time for lunch" is never food, and "what have I eaten today?" reads his day back. Placeholde
 - `tests/test_measuring.py`: A check passed by his measurements (core/measuring.py; INTERACTIVE_LABS_PLAN step 4): lengths read the way he says them, each "meant at got" pair judged in code against the check's own tolerance, the attempt kept on his path with how many were within, and by voice through learning_check; the carpent
 - `tests/test_meat_cure.py`: "How much curing salt for 5 pounds of pork belly?" (core/meat_cure.py): the weight read from his words in any unit, bacon at the USDA's 120 ppm and the rest at 156, a salt percentage he names, the fridge and tested-recipe advice, and a question without a weight asked back.
 - `tests/test_memories_module.py`: Unit tests for modules.memories.module's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).
@@ -1902,6 +1905,7 @@
 - `tests/test_web_worlds.py`: Living Worlds on the web (DEC-0134 Phases 1 and 2): the screen, its world.* actions (playing a turn too) and the voice tools, all fiction.
 - `tests/test_week_ahead.py`: The weekly look-ahead (core/week_ahead.py, 2026-11-25): "what does my week look like?" (get_week) ends with what the rest of MIA knows about the coming week: a holiday, the weather against his plans, feed running out, the garden's steps and low supplies; a part that can't be read never stops the res
 - `tests/test_week_without_alarms.py`: The week said by voice (get_week, and the weekend plan through it) never lists an alarm as something due (the live sweep, 2026-11-25: the weekend plan said "you've got to pay your electric bill and wake up on time"); the evening wrap and the morning briefing leave alarms out the same way.
+- `tests/test_weight_said.py`: The seventeenth live sweep (2026-12-01): "I want to lose 20 pounds", "how many calories should I eat?", "set my calories to 2,400" and "how's my weight going?" are answered from his own plan and weigh-ins in code (core/weight_said.py), "why?" after them is the rule behind the numbers, and a goal wei
 - `tests/test_welcome.py`: What comes after User Sync (core/welcome.py, core/app_intro.py).
 - `tests/test_what_i_used.py`: What I Used (DEC-0029, ALICE pick 1): a turn gets the memories that match what was asked, returns them with the reply, and each can be fixed or forgotten (and the forgetting undone).
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n

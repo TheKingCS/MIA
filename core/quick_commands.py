@@ -26,6 +26,10 @@ DONE = r"(?:done|complete|completed|finished|over|knocked out|in the books)"
 FINISHED = r"(?:finished|done with|completed|did|crushed|knocked out)"
 MEAL = r"(breakfast|lunch|dinner|supper|snack)"
 UNDO = re.compile(r"^(?:undo(?: that| it| the last (?:one|thing))?|take (?:that|it) back|scratch that)$")
+# a weight wished for, never one weighed: "my goal weight is 190", "I want to weigh 190" (core/weight_said.py keeps
+# those); only before the number, so "I weigh 212, trying to get lower" is still a weigh-in (the review)
+_GOAL = re.compile(r"\b(?:goal|target|want|wanna|would like|'d like|hop(?:e|ing)|trying|aim|aiming|plan|should|"
+                   r"ideal|dream|used to|get (?:down |up )?to)\b")
 WEIGHT = re.compile(r"\b(?:i )?(?:weigh(?:ed)?(?: in)?(?: at)?|weight(?: is| was| today)?|weighing in at)\s*:?\s*"
                     r"(\d{2,4}(?:\.\d)?)\s*(lbs?|pounds|kgs?|kilos|kilograms)?\b")
 PROTEIN = re.compile(r"\b(\d{1,3}(?:\.\d)?)\s*(?:g|grams?|gs)\s*(?:of\s+)?protein\b")
@@ -59,7 +63,8 @@ def _number(word: str) -> int:
 def parse(text: str, plan: Optional[dict] = None, today_training: Optional[dict] = None,
           planned: Optional[dict] = None) -> Optional[tuple[str, dict]]:
     """Pure logic. What a short sentence asks for, or None (let the model
-    have it). Long messages and questions are never commands."""
+    have it). Long messages and questions are never commands, and a weight wished for ("my goal weight is 190")
+    is never a weigh-in."""
     said = _clean(text)
     if not said or len(said.split()) > 14 or said.endswith("?") or text.strip().endswith("?"):
         return None
@@ -68,6 +73,8 @@ def parse(text: str, plan: Optional[dict] = None, today_training: Optional[dict]
     if UNDO.match(said):
         return ("undo", {})
     match = WEIGHT.search(said)
+    if match and _GOAL.search(said[:match.start()]):  # a goal word before the number: wished for, not weighed
+        match = None
     if match:
         unit = match.group(2) or ""
         params = {"weight": match.group(1)}

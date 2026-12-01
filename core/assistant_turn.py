@@ -2037,6 +2037,41 @@ _OWN_TOOLS = (
     ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
                                    r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
+    # the seventeenth live sweep (2026-12-01): his weight goal, his calories and his weight's trend, in code
+    ("set_weight_goal", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we) (?:want|need|would like|'d like|wanna|hope|plan|"
+                                   r"am trying|'m trying|am going|'m going|gotta|have) to |i'?m (?:trying|going|aiming) to |i'd (?:like|love) to "
+                                   r"|my goal is to |help me |i should )(?:(?:lose|drop|shed|gain|put on|get down to|weigh) (?:about |around |"
+                                   r"another )?\d{1,3}(?:\.\d)? ?(?:lbs?|pounds?|kgs?|kilos?|kilograms?)?|(?:get (?:up )?"
+                                   r"to|be|reach|hit) (?:about |around )?\d{2,3}(?:\.\d)? ?(?:lbs?|pounds?|kgs?|kilos?|"
+                                   r"kilograms?))(?: (?:by|before) [\w ]{2,25})?\s*[.!]?\s*$|"
+                                   r"^\s*(?:hey mia,? )?(?:(?:my (?:goal|target) weight is|my weight goal is|set my (?:goal|"
+                                   r"target) weight (?:to|at)) \d{2,3}(?:\.\d)? ?(?:lbs?|pounds?|kgs?|kilos?)?|my goal is "
+                                   r"(?:to weigh )?\d{2,3}(?:\.\d)? ?(?:lbs?|pounds?|kgs?|kilos?))\s*[.!]?\s*$", re.I), True),
+    ("set_fitness_target", re.compile(r"^\s*(?:hey mia,? )?(?:set|change|make|put) my (?:daily )?(?:calorie|calories|kcal|"
+                                      r"protein)(?: (?:target|goal|limit))? (?:(?:to|at) )?(?:about )?\d[\d,]{1,5} ?(?:calories|"
+                                      r"kcal|cals?|g|grams?)?(?: (?:a|per) day)?\s*[.!]?\s*$|^\s*(?:hey mia,? )?my (?:daily "
+                                      r")?(?:calorie|protein) (?:target|goal) is \d[\d,]{1,5} ?(?:calories|kcal|g|grams?)?"
+                                      r"(?: (?:a|per) day)?\s*[.!]?\s*$", re.I), True),
+    ("calories_to_eat", re.compile(r"^\s*(?:hey mia,? )?(?:how many calories (?:(?:should|can) (?:i|we) (?:eat|have|need|"
+                                   r"be eating|get)|do (?:i|we) need|do i eat)(?: (?:a|per) day| each day)?(?: to (?:lose|drop|cut|gain) "
+                                   r"(?:weight|fat|\d{1,3} ?(?:lbs?|pounds?|kgs?)))?|what should my calories be|"
+                                   r"what(?:'s| is) my calorie (?:target|goal|limit)|how many calories (?:a|per) day "
+                                   r"should i (?:eat|have))\s*[?.!]*\s*$", re.I), False),
+    ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is) my weight (?:going|doing|trending|looking)|am i "
+                                r"(?:losing|gaining) (?:any )?weight|how much (?:weight )?have i (?:lost|gained)(?: so "
+                                r"far)?|what(?:'s| is) my weight(?: trend| doing| at)?|what do i weigh(?: now)?|how am i "
+                                r"doing on my (?:weight|goal weight)(?: goal)?)\s*[?.!]*\s*$", re.I), False),
+    # what he ate, said (logged by name; calories only as said or from his recipe), and his day of food
+    ("log_meal_eaten", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i |we )?(?:just )?(?:had|ate|have had|'ve had) [^?]{2,60}? for "
+                                  r"(?:breakfast|lunch|dinner|supper|a snack|snack)|for (?:breakfast|lunch|dinner|supper)"
+                                  r",? (?:i |we )?(?:just )?(?:had|ate) [^?]{2,60}?)(?:[,;]?\s*(?:that'?s |it was |was )?"
+                                  r"(?:about |around |maybe |roughly |like )?\d{2,4}\s*(?:calories|kcal|cals))?(?:[,;]?\s*"
+                                  r"(?:and\s*)?(?:about |around )?\d{1,3}\s*(?:g|grams)\s*(?:of\s*)?protein)?\s*[.!]?\s*$",
+                                  re.I), True),
+    ("food_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:have|did) i (?:eaten|eat|had|have)(?: (?:today|so far|so far "
+                              r"today|yesterday))?|how many calories (?:have|did) i (?:had|have|eaten|eat)(?: (?:today|so "
+                              r"far|so far today|yesterday))?|how much protein (?:have|did) i (?:had|have|eaten|eat|got|"
+                              r"get)(?: (?:today|so far|so far today|yesterday))?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3071,8 +3106,9 @@ def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
-    asks it which answer a "why?" follows."""
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food), and that's
+    registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
+    follows."""
     actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
         if not pattern.search(said):
@@ -3093,6 +3129,11 @@ def _own_tool_for(context, said: str):
 
             if _pp.load_named(_pp.loads(context)[0], said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads
+        if name == "log_meal_eaten":
+            from core.meals_said import meal_said
+
+            if meal_said(said) is None:
+                continue  # "I had a great time for lunch", "had a meeting for lunch": never food
         if name == "maintenance_last_done":
             from core import maintenance_said as _ms
 
@@ -3156,17 +3197,20 @@ _WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|o
                        re.I)
 
 
-_WHY = re.compile(r"^\s*(?:why|why\s+(?:is\s+that|that|so|those)|how did you (?:work|figure) (?:that|it|those) out|how "
+_WHY = re.compile(r"^\s*(?:why|why\s+(?:is\s+that|that|so|those)|why (?:that|so|those) (?:many|much|few|long)(?: "
+                  r"(?:calories|weeks|pounds|lbs?|kg))?|how did you (?:work|figure) (?:that|it|those) out|how "
                   r"do you know(?: that)?|where (?:did|do) (?:that|those|these|the) (?:numbers?|figures?)? ?come from|"
                   r"show (?:me )?your work|what'?s that based on|what is that based on)\s*[?.!]*\s*$", re.I)
 
 
 def _why_tools() -> dict:
     """Each code answer that can say why: its own-tool name -> why(context, question)."""
-    from core import crop_rotation, food_plan, inventions, production
+    from core import crop_rotation, food_plan, inventions, production, weight_said
 
     return {"food_plan": food_plan.why, "crop_rotation": crop_rotation.why, "homestead_production": production.why,
-            "invention_ideas": lambda context, question: inventions.why_ideas(question)}
+            "invention_ideas": lambda context, question: inventions.why_ideas(question),
+            "calories_to_eat": weight_said.why_calories, "set_fitness_target": weight_said.why_calories,
+            "set_weight_goal": weight_said.why_goal}
 
 
 def _why_reply(context, conversation, prompt: str):

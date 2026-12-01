@@ -42,15 +42,21 @@
       "add_health_record",
       "add_health_visit",
       "add_medication",
+      "calories_to_eat",
       "delete_last_weigh_in",
+      "food_today",
       "get_health",
       "get_personal_record",
       "get_wallet",
       "get_workout_summary",
+      "log_meal_eaten",
       "log_sleep",
       "log_workout",
+      "set_fitness_target",
+      "set_weight_goal",
       "stop_medication",
-      "took_medication"
+      "took_medication",
+      "weight_trend"
     ],
     "actions": [
       "exercise.add",
@@ -138,7 +144,13 @@
       "visit.delete": "act_with_approval",
       "visit.edit": "act_within_grant",
       "workout.delete": "act_with_approval",
-      "workout.log": "act_within_grant"
+      "workout.log": "act_within_grant",
+      "calories_to_eat": "observe",
+      "weight_trend": "observe",
+      "set_weight_goal": "act_within_grant",
+      "set_fitness_target": "act_within_grant",
+      "food_today": "observe",
+      "log_meal_eaten": "act_within_grant"
     },
     "outside": []
   },
