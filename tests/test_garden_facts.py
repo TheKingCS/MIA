@@ -107,3 +107,17 @@ def test_the_garden_s_year_and_this_year_s_jars_reach_their_answers(monkeypatch)
         {"name": "Beans, quarts, Sep 2025", "jars": 3, "put_up": "2025-09-01"}])
     said = canning_shelf.this_year(E(kitchen=E(all_pantry_items=lambda: [])), date(2026, 12, 1))
     assert said.startswith("7 jars put up in 2026 still on the shelf, in 1 batch: Tomatoes, quarts, Aug 2026")
+
+
+def test_whether_the_garden_pays_for_itself_is_its_harvest_worth():
+    """A sweep (2026-12-01): "does the garden pay for itself?" had reached the "discussed" plan; it's the garden's year
+    at his store prices, and the homestead's question stays the homestead's."""
+    from core import assistant_turn
+
+    def first(words):
+        """The first own-tool route his words take, or None."""
+        return next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None)
+
+    for words in ("does the garden pay for itself?", "is my garden worth it?", "how much did the garden save me?"):
+        assert first(words) == "harvest_this_year", words
+    assert first("is the homestead paying for itself?") == "homestead_paying"

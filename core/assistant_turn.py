@@ -2329,8 +2329,11 @@ _OWN_TOOLS = (
                               r"burning stove) (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to heat) (?:an? |my |our "
                               r")?[\d,]+ ?(?:sq(?:uare)?\.? ?(?:ft|feet|foot))(?: (?:house|home|cabin|shop|space))?)?"
                               r"\s*[?.!]*\s*$", re.I), True),
-    # the garden's year and the jars put up this year (a sweep, 2026-12-01: the project picture and the model had them)
-    ("harvest_this_year", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:did|has) (?:the|my|our) garden (?:produce|produced|"
+    # the garden's year and the jars put up this year (a sweep, 2026-12-01: the project picture and the model had them;
+    # "does the garden pay for itself?" the "discussed" plan): the harvest, worth at his store prices
+    ("harvest_this_year", re.compile(r"^\s*(?:hey mia,? )?(?:(?:does|is|did) (?:the|my|our) garden (?:pay|paying|paid) for "
+                                     r"itself|is (?:the|my|our) garden worth it|how much (?:did|has|does) (?:the|my|our) "
+                                     r"garden save(?:d)? (?:me|us)|how much (?:did|has) (?:the|my|our) garden (?:produce|produced|"
                                      r"grow|grown|yield|yielded|give|given)(?: (?:us|me))?|what (?:did|have) (?:i|we) "
                                      r"harvest(?:ed)?|how much (?:did|have) (?:i|we) harvest(?:ed)?)(?: (?:this|so far this) "
                                      r"year| so far)?\s*[?.!]*\s*$", re.I), False),
