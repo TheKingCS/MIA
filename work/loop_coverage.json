@@ -572,6 +572,14 @@
   "action:post": {
    "status": "todo",
    "why": "which posts he marks posted and which he skips should tune what she drafts (which builds, which words); the marks in posts.json are the record it needs"
+  },
+  "store:inventions": {
+   "status": "todo",
+   "why": "which inventions reach running, and which blocks he swaps out or adds, should tune what the brainstorm suggests first; the stage and block changes are the record it needs"
+  },
+  "action:invention": {
+   "status": "todo",
+   "why": "his edits to a design (blocks, rules) are corrections of MIA's first design: counted, they show which defaults to change"
   }
  }
 }

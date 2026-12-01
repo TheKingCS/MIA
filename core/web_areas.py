@@ -119,6 +119,8 @@ PROFILE = Page("profile", "Profile", "character", "You, and how MIA knows you.",
 YOURDATA = Page("yourdata", "Your Data", "files", "What MIA keeps, and taking it out.", "yourdata.html")
 CHANGES = Page("changes", "Recent Changes", "issues", "What changed, with Undo.", "changes.html")
 SENSORS = Page("sensors", "Sensors", "lab", "Sensors that send their own readings.", "sensors.html")
+INVENTIONS = Page("inventions", "Inventions", "lab", "Your homestead tech, from a sketch to a working build.",
+                  "inventions.html")
 NOTIFS = Page("notifications", "Notifications", "inbox", "What MIA told you.", "notifications.html")
 HEALTH = Page("health", "Health", "workout", "Sleep, visits, medications and records.", "health.html")
 PLAN = Page("plan", "My Plan", "plan", "Goals, the training week and meals.", "plan.html")
@@ -159,7 +161,7 @@ AREAS: tuple[Area, ...] = (
     Area("kitchen", "Kitchen", "kitchen", "Meals, recipes and the pantry.", ("kitchen",), hue="#e9d4a8", parent="home",
          shortcuts=("plan",)),
     Area("smart_devices", "Smart Devices", "power", "Cameras, power, sensors and what's plugged in.",
-         ("security", "power", SENSORS, "lab", "field_kit"), hue="#bfefff", parent="home"),
+         ("security", "power", SENSORS, "lab", INVENTIONS, "field_kit"), hue="#bfefff", parent="home"),
     Area("homestead", "Homestead", "greenhouse", "What grows and who you feed.", ("greenhouse", "flock", PETS),
          hue="#35d4ff", parent="home"),
     Area("recreation", "Recreation", "expeditions", "Music, games, maps, trips and the worlds.",

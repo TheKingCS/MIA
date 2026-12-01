@@ -238,6 +238,7 @@ SEALED_STORES = [
     ("core.shelf", "Shelf", "shelf.json"),
     ("core.step_plans", "StepPlanBook", "step_plans.json"),
     ("core.project_plans", "ProjectPlanBook", "project_plans.json"),
+    ("core.inventions", "InventionBook", "inventions.json"),
     ("core.teamwork", "TeamworkBook", "teamwork.json"),
     ("core.alarm_manager", "AlarmManager", "alarms.json"),
     ("core.business_book", "BusinessBook", "business.json"),

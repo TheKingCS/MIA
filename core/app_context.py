@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     from core.browser import Browsers
     from core.plan_library import PlanLibrary
     from core.project_plans import ProjectPlanBook
+    from core.inventions import InventionBook
     from core.budget_manager import BudgetManager
     from core.plaid_manager import PlaidManager
     from core.net_worth_history import NetWorthHistory
@@ -153,7 +154,8 @@ class AppContext:
     sensors that send readings), the one store lock the server and the background schedule share, each person's
     stores, the skills they taught her among them (core/taught_skills.py) and the record of everything she runs in
     steps (core/runs.py), what he's working on (core/activity_watch.py), his recall index (core/recall_index.py) and
-    the plans made together (core/project_plans.py), what he asked her to watch in his own world
+    the plans made together (core/project_plans.py), his homestead tech ideas from sketch to design
+    (core/inventions.py), what he asked her to watch in his own world
     (core/condition_watch.py), what he asked her to tell him on a schedule (core/standing_reports.py), and, when MIA
     runs with no window, the
     runtime she belongs to and its schedule (core/runtime.py)."""
@@ -183,6 +185,7 @@ class AppContext:
     # The Library's plans shelf (core/plan_library.py).
     plans: Optional["PlanLibrary"] = field(default=None, repr=False)
     project_plans: Optional["ProjectPlanBook"] = field(default=None, repr=False)  # plans made together (T-0060)
+    inventions: Optional["InventionBook"] = field(default=None, repr=False)  # homestead tech, sketch to design
     # How things relate (core/links.py): the household's stated links.
     links: Optional["LinkStore"] = field(default=None, repr=False)
     # "Undo that" for MIA's changes (core/undo_log.py).

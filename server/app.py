@@ -671,7 +671,7 @@ def create_app(context: AppContext) -> FastAPI:
     /api/sensors/reading with their own key (core/sensors.py), and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -1969,6 +1969,40 @@ def create_app(context: AppContext) -> FastAPI:
             return look(view_for(context, profile_id), data, question)
         except SightError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from problem
+
+    @app.get("/api/inventions")
+    def inventions_page(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Inventions (core/inventions.page): his homestead tech ideas, each with its choices and design (parts and
+        prices, pins, wiring, power, firmware), and the blocks. Changes go through /api/actions (invention.*)."""
+        from core import inventions
+
+        with app.state.turn_lock:
+            return inventions.page(view_for(context, profile_id))
+
+    @app.post("/api/inventions/sketch")
+    async def inventions_sketch(request: Request, profile_id: str = Depends(require_profile_id)) -> dict:
+        """His sketch of an idea (core/inventions.read_sketch): kept in the household's inventions folder and read
+        by this PC's vision model; answers {title, words, file, plants, idea} for the page to keep with Keep It
+        (invention.add). Nothing leaves the PC."""
+        from core import inventions
+
+        data = await request.body()
+        try:
+            return inventions.read_sketch(view_for(context, profile_id), data)
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from problem
+
+    @app.get("/api/inventions/sketch/{name}")
+    def inventions_sketch_file(name: str, profile_id: str = Depends(require_profile_id)):
+        """A kept sketch's picture, by the name keep_sketch gave it (never a path)."""
+        from fastapi.responses import FileResponse
+
+        from core import inventions
+
+        path = inventions.sketch_path(view_for(context, profile_id), name)
+        if path is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "No such sketch.")
+        return FileResponse(path)
 
     @app.get("/api/paths")
     def learning_paths(profile_id: str = Depends(require_profile_id)) -> dict:

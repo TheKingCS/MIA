@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1997 files, 422,772 lines; 1997 files describe themselves; 22,829 of 22,975 classes and functions are documented.
+2001 files, 424,080 lines; 2001 files describe themselves; 22,884 of 23,030 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-776 files, 226,060 lines; 11,122 of 11,200 classes and functions documented
+778 files, 227,039 lines; 11,169 of 11,247 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -351,6 +351,7 @@
 - `core/insurance.py`: The insurance check-up (Zac, 2026-10-18 idea, picked 2026-10-19: `docs/future/IDEAS.md` #1, DEC-0034): keep your policies in one place, see what they cost and what's worth a look, and shop them with quotes you collect, compared fairly.
 - `core/insurance_actions.py`: The insurance check-up's changes (DEC-0034, core/insurance.py) on the action contract: policies and quotes are records (add, edit, delete, undoable); then drafting a quote request (MIA drafts, you press Send), "Switch To This" (a mission with the steps, no gap in coverage) and "I Switched" (the poli
 - `core/intent_manager.py`: Intent — the "why" layer in the connective-infrastructure pass that followed the "My Hero's Path" architecture review (see docs/ROADMAP.md's dated entry for the full reasoning). An Intent is a long-running, open-ended goal ("Homestead Independence," "Get really good at making things") that a core.pr
+- `core/inventions.py`: Homestead tech from his own ideas (docs/future/HOMESTEAD_TECH_PLAN.md; Zac, 2026-11-30, sending a sketch of a collapsible per-plant greenhouse: "I want to be able to send MIA pictures like this and brainstorm, design and build hardware and software for all kinds of homestead tech ... affordable and 
 - `core/inventory_manager.py`: Backs the Inventory tool (modules/toolbox/tools/inventory_tool.py) — milestone 3.5 in docs/ROADMAP.md. Same persisted-JSON pattern as core.calendar_manager.CalendarManager / core.alarm_manager.AlarmManager: data/inventory_items.json, a dataclass with to_dict/from_dict, a manager class wrapping load/
 - `core/job_manager.py`: MIA Home's fabrication jobs — the second slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section and `core/material_manager.py`'s docstring for the first slice), adapted to this project's persisted-JSON-manager convention. Same shape as every other man
 - `core/job_quote.py`: A quote from a job's words (brainstorm round 14; Zac's vision: "my businesses skills ... automation of as much as possible"): "write a quote for Sarah's 12 by 16 deck" works the job out in code and drafts the quote for his yes.
@@ -655,6 +656,7 @@
 - `core/teach_something.py`: "Teach me something" (brainstorm round 18, 2026-11-26): a lesson from her own courses (core/paths), never a model's trivia. On a course he's started, a lesson from the stage he's on (one a day, turning through the stage's lessons by the date); with none started, a first lesson from one of her course
 - `core/teamwork.py`: A project's team and workspace (T2 of `docs/mia_os/MIA_OS_SPECIALIZED_AGENT_TEAMS.md`, sections 4 and 5; DEC-0198). The workspace is the structured record of work on one project: what was found, what must be respected, what is asked, recommended, disputed, reviewed, decided and delivered. It replace
 - `core/teamwork_actions.py`: A project's workspace and team (core/teamwork.py, T2) on the action contract in core/actions.py:
+- `core/tech_blocks.py`: The building blocks of homestead tech (docs/future/HOMESTEAD_TECH_PLAN.md; Zac, 2026-11-30: "brainstorm, design and build hardware and software for all kinds of homestead tech ... affordable and efficient smart tech"). An invention (core/inventions.py) is made of these blocks; each is written here, 
 - `core/textbook_manager.py`: The textbook tutor's library (2026-09-28): "a feature where MIA gets textbooks that can be added to her that she can reference to help educate the user on subjects of their choice... understand it and assist a user in understanding it."
 - `core/textbook_study.py`: The study and quiz conversation modes of the textbook tutor (2026-09-28): which book and chapter a conversation is on, and the passages MIA answers from each turn. The library itself is core/textbook_manager.py; the tone lines are in core/conversation_modes.py (STUDY, QUIZ).
 - `core/the_loop.py`: The Loop (DEC-0047, step 1; Zac 2026-10-27): the normal week, run as the same grind every week, and MIA learning *when* it happens so she knows when to start each part and remind you.
@@ -787,7 +789,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,238 lines; 68 of 68 classes and functions documented
+2 files, 5,272 lines; 68 of 68 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1075,7 +1077,7 @@
 
 ## tests/: the test suite: what each part must do
 
-808 files, 113,568 lines; 9,330 of 9,398 classes and functions documented
+809 files, 113,704 lines; 9,338 of 9,406 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1384,6 +1386,7 @@
 - `tests/test_intent_tool.py`: Unit tests for modules.toolbox.tools.intent_tool's pure functions, same style as tests/test_project_tool.py (no Qt event loop, no fixtures).
 - `tests/test_interface_sounds.py`: WP-06 (DEC-0240, REQ-VIS-023, REQ-VIS-026, REQ-VIS-012): interface sounds come from her orb's real changes of state, each with its visual twin (the orb's state and words), all off with the one sound setting, and never the alarm's; while a local model generates, auto glass drops to light effects and 
 - `tests/test_interview_form.py`: Unit tests for gui.widgets.interview_form's pure functions, same style as every other *_module.py test file in this project (no Qt event loop, no fixtures).
+- `tests/test_inventions.py`: Homestead tech from his own ideas (core/inventions.py, core/tech_blocks.py): a sketch's words become building blocks with cheaper choices and the questions to decide; a design's parts are priced, its pins safe with Wi-Fi on and never used twice, its power budgeted, and its firmware whole (every pin 
 - `tests/test_inventory_manager.py`: Unit tests for core.inventory_manager. Isolates _DATA_DIR/_ITEMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_inventory_tool.py`: Unit test for modules.toolbox.tools.inventory_tool.format_item_row — pure formatting logic, no Qt event loop needed.
 - `tests/test_invoice_email.py`: An order's invoice (core/business_actions.invoice_email, brainstorm 5.1): what, the price, what's been paid, the balance and when it's due, drafted for his Send, never sent; a paid-up order's is a receipt; a delivered order can be invoiced, a cancelled one can't; by voice too (draft_invoice). *(1 undocumented)*
@@ -1888,7 +1891,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,049 lines
+127 files, 24,208 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -1942,6 +1945,7 @@
 - `web/inbox.js`: inbox.js — the Inbox screen (claude, 2026-10-16; Zac: "build the inbox for sending stuff to MIA"). Send To MIA: a photo, a file or a note (and from any app, the phone's Share menu). Waiting: what MIA read in each one and where she proposes it goes; File It opens the proposal to check (what it's for,
 - `web/insurance.js`: insurance.js — the insurance check-up (claude, 2026-10-19, DEC-0034). Renders MIA.insurance() (core/insurance.py) in tabs: My Policies (each policy, what it costs a year, what's worth a look), Shop It (what an agent asks for, the quote request MIA drafts, the quotes side by side against what you hav
 - `web/intel.js`: intel.js — World (claude, 2026-11-15, DEC-0170, World Intelligence phase W1).
+- `web/inventions.js`: inventions.js — Inventions (claude, 2026-11-30): his homestead tech ideas, sketch to design. Renders MIA.inventions() (core/inventions.py): a sketch sent here is read by the PC's vision model (POST /api/inventions/sketch) and kept with Keep It (invention.add); each invention shows its building block
 - `web/issues.js`: issues.js — the Fix-It Log (claude, 2026-10-27, DEC-0049). Renders MIA.failures() (core/failure_actions.py): open issues first, worst first, each with what happened (the latest examples) and Mark Fixed / Ignore; what MIA learned you mean, with Forget; Report A Problem; and the fix report, ready for 
 - `web/journal.js`: journal.js — the Journal screen (claude, 2026-10-16; Zac: the app only opened a chat). Renders MIA.journal() (core/web_more.py): entries newest first, search, tags; an entry opens to read in full with Edit and Delete. Write Entry proposes journal.add. Talk It Out opens the chat to journal with MIA (
 - `web/kept.js`: kept.js — Kept (claude, 2026-11-06, DEC-0054). Renders MIA.lifeNotes() (core/life_notes.py): the promises, decisions, ideas and goals set aside the person asked MIA to keep. Done and Forget go through actions (life_note.done / .forget), so undo takes them back. Formatting only; laid out as the desig

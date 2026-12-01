@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Inventions — MIA</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-app="lab" class="mod-lab" data-say="I have an idea for a self-watering planter">
+  <!--
+    Inventions (claude, 2026-11-30; Zac: "send MIA pictures like this and brainstorm, design and build hardware and
+    software for all kinds of homestead tech"). Send a sketch or say the idea; MIA reads it, suggests the building
+    blocks and cheaper choices, and makes the design: parts and prices, the ESP32's pins, wiring, power, firmware and
+    build steps. From MIA.inventions() (core/inventions.py); changes are invention.* actions.
+  -->
+  <div class="layout" id="app" hidden>
+    <nav class="side" aria-label="Apps"></nav>
+    <main class="layout-main">
+      <header class="hero">
+        <h1><span aria-hidden="true">💡</span> <span>Inventions</span></h1>
+        <p class="tagline">Your homestead tech, from a sketch to a working build.</p>
+      </header>
+      <section class="strip" id="strip" aria-label="Status"></section>
+      <div id="panel"></div>
+    </main>
+  </div>
+  <script src="mia.js"></script>
+  <script src="icons.js"></script>
+  <script src="sound.js"></script>
+  <script src="places-watch.js"></script>
+  <script src="shell.js"></script>
+  <script src="inventions.js"></script>
+</body>
+</html>

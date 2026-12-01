@@ -1,0 +1,136 @@
+"""
+tests.test_inventions
+=======================
+
+Homestead tech from his own ideas (core/inventions.py, core/tech_blocks.py): a sketch's words become building blocks
+with cheaper choices and the questions to decide; a design's parts are priced, its pins safe with Wi-Fi on and never
+used twice, its power budgeted, and its firmware whole (every pin filled, relays off at power-up, a low water tank
+never watered from, a low fertilizer tank never dosed from); a sketch is kept by its content and read by the vision
+model; kept, changed and put on his bench through the actions; and by voice.
+"""
+
+from __future__ import annotations
+
+import re
+from types import SimpleNamespace as E
+
+import pytest
+
+from core import inventions, tech_blocks
+from core.inventions import Invention
+
+# What his sketch of a collapsible per-plant greenhouse says (Zac, 2026-11-30).
+SKETCH = ("TITLE: collapsible per plant greenhouse\nclosed\nopen\nCould have rollers on track to auto open + adjust for "
+          "temp\nH2O\nFertilizer\nCould connect to sensors to tell when to water/fertilize + open/close\nTHINGS:\n"
+          "a water tank and a fertilizer tank joined by a tee with two valves\na tower planter with 12 pots")
+
+
+def test_a_sketch_becomes_blocks_with_cheaper_choices_and_questions():
+    idea = inventions.brainstorm("", SKETCH, plants=4)
+    assert idea["blocks"] == {"air_temp": 1, "tank_level": 2, "water_valve": 1, "dosing_pump": 1, "track_motor": 1,
+                              "drip_line": 4, "soil_moisture": 4, "controller": 1, "power_12v": 1}
+    uses = {a["use"]: a["instead_of"] for a in idea["alternatives"]}
+    assert uses == {"wax_opener": "track_motor", "water_pump": "water_valve", "power_solar": "power_12v"}
+    assert any("above the plants" in q for q in idea["questions"])
+    assert inventions.need_plants(SKETCH) == 12  # "a tower planter with 12 pots"
+
+
+def test_pins_are_safe_with_wifi_and_never_shared_and_too_many_is_said():
+    pins = tech_blocks.allocate([("a", ("analog",) * 6), ("b", ("output", "input")), ("c", ("i2c",)), ("d", ("i2c",))])
+    assert pins["a"] == [34, 35, 36, 39, 32, 33]  # ADC1 only: ADC2 stops reading with Wi-Fi on
+    assert pins["b"] == [25, 26] and pins["c"] == pins["d"] == [21, 22]
+    flat = [p for k in ("a", "b") for p in pins[k]]
+    assert len(flat) == len(set(flat)) and not set(flat) & {0, 2, 5, 12, 14, 15, 1, 3, 6, 7, 8, 9, 10, 11}
+    with pytest.raises(ValueError, match="more pins than one ESP32"):
+        tech_blocks.allocate([("a", ("analog",) * 7)])
+    with pytest.raises(ValueError, match="more pins than one ESP32"):
+        tech_blocks.allocate([("a", ("output",) * 13)])
+
+
+def test_the_greenhouse_design_is_priced_budgeted_and_its_firmware_whole():
+    inv = Invention("i1", "Per-plant greenhouse", blocks=inventions.brainstorm("", SKETCH, 4)["blocks"])
+    got = inventions.design(inv)
+    assert got["cost"] == round(sum(r["total"] for r in got["parts"]), 2) and 100 < got["cost"] < 200
+    assert got["power"]["supply_ok"] and got["power"]["rails"]["12V"] == 2.8
+    used = [p for pins in got["pins"].values() for p in pins]
+    assert len(used) == len(set(used))
+    fw = got["firmware"]
+    assert "{" not in re.sub(r"\{[^{}]*\}", "", fw.replace("{0}", "")) or fw.count("{") == fw.count("}")
+    assert fw.count("{") == fw.count("}") and not re.search(r"\{(?:pin\d|n)\}", fw)
+    assert "const int RELAY_ON = LOW;" in fw
+    for relay in ("VALVE_PIN_0", "DOSE_PIN_0"):  # off before it's an output: nothing switches on at power-up
+        assert fw.index(f"digitalWrite({relay}, RELAY_OFF);") < fw.index(f"pinMode({relay}, OUTPUT);")
+    assert "zone0 < WATER_BELOW && tankOk(0)" in fw and "if (tankOk(1) && (lastDose == 0" in fw
+    assert "if (!coverOpen && air0 > OPEN_ABOVE) moveCover(true);" in fw
+    assert fw.index("#include <DHT.h>") < fw.index("const int SOIL_PIN_0")  # includes first
+    files = inventions.project_files(inv)
+    assert "adafruit/DHT sensor library" in files["platformio.ini"] and files["src/main.cpp"] == fw
+
+
+def test_a_passive_opener_needs_no_board_and_a_design_too_big_is_said():
+    lid = Invention("i2", "Cold frame lid", blocks={"wax_opener": 2})
+    got = inventions.design(lid)
+    assert got["pins"] == {} and got["cost"] == 56.0 and got["power"]["rails"] == {}
+    big = Invention("i3", "Big bed", blocks={"soil_moisture": 7, "controller": 1})
+    with pytest.raises(ValueError, match="more pins"):
+        inventions.design(big)
+
+
+@pytest.fixture
+def home(tmp_path):
+    """A household with its inventions."""
+    context = E(home_dir=tmp_path, config=None)
+    context.inventions = inventions.InventionBook(context, data_dir=tmp_path)
+    return context
+
+
+JPEG = b"\xff\xd8\xff\xe0" + b"sketch" * 10
+
+
+def test_a_sketch_is_kept_by_its_content_and_read_by_the_vision_model(home):
+    got = inventions.read_sketch(home, JPEG, ask=lambda model, prompt, image: SKETCH)
+    assert got["title"] == "collapsible per plant greenhouse" and got["plants"] == 12
+    assert inventions.sketch_path(home, got["file"]).read_bytes() == JPEG
+    assert inventions.read_sketch(home, JPEG, ask=lambda *a: SKETCH)["file"] == got["file"]  # one file, not two
+    assert inventions.sketch_path(home, "../inventions.json") is None
+    with pytest.raises(ValueError, match="JPEG, PNG or WebP"):
+        inventions.keep_sketch(home, b"not a picture")
+    with pytest.raises(ValueError, match="aren't answering"):
+        inventions.read_sketch(home, JPEG, ask=lambda *a: 1 / 0)
+
+
+def test_kept_changed_and_put_on_his_bench_through_the_actions(home, tmp_path, monkeypatch):
+    from core.actions import ACTION_TYPES, ActionError
+
+    name = inventions.keep_sketch(home, JPEG)
+    said = ACTION_TYPES["invention.add"].execute(home, {"name": "Per-plant greenhouse", "sketch_file": name,
+                                                        "sketch_words": SKETCH, "plants": "4"})
+    assert said.startswith("Kept Per-plant greenhouse in your inventions, with a first design. Per-plant greenhouse: "
+                           "about $")
+    inv = home.inventions.inventions[0]
+    assert inv.blocks["soil_moisture"] == 4 and inv.sketch_file == name
+    ACTION_TYPES["invention.update"].execute(home, {"invention_id": inv.invention_id,
+                                                    "blocks": {**inv.blocks, "track_motor": 0, "wax_opener": 4},
+                                                    "rules": {"open_above": 30}, "stage": "designing"})
+    again = inventions.InventionBook(home, data_dir=tmp_path).inventions[0]
+    assert "track_motor" not in again.blocks and again.blocks["wax_opener"] == 4 and again.rules == {"open_above": 30}
+    with pytest.raises(ActionError, match="No block called"):
+        ACTION_TYPES["invention.update"].execute(home, {"invention_id": inv.invention_id, "blocks": {"laser": 1}})
+    with pytest.raises(ActionError, match="isn't kept here"):
+        ACTION_TYPES["invention.add"].execute(home, {"name": "X", "sketch_file": "0123456789abcdef.jpg"})
+    monkeypatch.setattr(inventions, "bench_folder", lambda inv: tmp_path / "labs" / "greenhouse")
+    ACTION_TYPES["invention.bench"].execute(home, {"invention_id": inv.invention_id})
+    assert (tmp_path / "labs" / "greenhouse" / "src" / "main.cpp").read_text(encoding="utf-8").startswith("#include")
+    page = inventions.page(home)
+    assert page["inventions"][0]["design"]["cost"] > 0 and page["blocks"]
+
+
+def test_by_voice_an_idea_is_brainstormed_then_kept(home, monkeypatch):
+    from core import assistant_lab_actions as voice
+
+    said = voice._invention_ideas(home, {"idea": "auto water my 6 tomato plants from a rain barrel"})
+    assert said.startswith("For that I'd use ") and "Soil moisture (capacitive) x6" in said
+    assert "keep it as an invention" in said
+    assert voice._invention_design(home, {}).startswith("You haven't kept any inventions yet")
+    monkeypatch.setattr("core.actions.run_as_tool", lambda context, kind, params: f"ran {kind} {params['name']}")
+    assert voice._keep_invention(home, {"name": "Tomato waterer", "idea": "auto water"}) == "ran invention.add Tomato waterer"

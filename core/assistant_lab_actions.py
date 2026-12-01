@@ -36,8 +36,63 @@ def _delete_last(context, arguments: dict) -> str:
         return str(problem)
 
 
+
+def _invention_ideas(context, arguments: dict) -> str:
+    """Tool invention_ideas: the blocks his idea needs, the cheaper or simpler choices, and the questions only he can
+    answer (core/inventions.brainstorm), from his words; nothing kept until he says (keep_invention)."""
+    from core import inventions
+    from core.region import money
+    from core.tech_blocks import BLOCKS
+
+    words = str(arguments.get("idea") or "")
+    if not words.strip():
+        return "Tell me the idea: what it should do, and for how many plants or animals."
+    idea = inventions.brainstorm(words, "", inventions.need_plants(words))
+    if not idea["blocks"]:
+        return ("I don't have blocks for that yet: I can build from soil moisture, air temperature, tank level, "
+                "water valves and pumps, fertilizer dosing, a servo vent, a cover on a track, a wax-cylinder "
+                "opener, drip line, and mains or solar power.")
+    cost = sum(BLOCKS[b].cost(c) for b, c in idea["blocks"].items())
+    said = ("For that I'd use " + ", ".join(f"{BLOCKS[b].name}{' x' + str(c) if c > 1 else ''}"
+                                            for b, c in idea["blocks"].items())
+            + f": about {money(cost)} in parts at typical prices.")
+    for alt in idea["alternatives"][:2]:
+        said += f" Or {BLOCKS[alt['use']].name.lower()}: {alt['why']}."
+    if idea["questions"]:
+        said += " To design it: " + " ".join(idea["questions"][:3])
+    return said + " Say \"keep it as an invention\" and I'll make the full design."
+
+
+def _invention_design(context, arguments: dict) -> str:
+    """Tool invention_design: one kept invention's design in a few sentences (core/inventions.say_design)."""
+    from core import inventions
+
+    book = getattr(context, "inventions", None)
+    if book is None or not book.inventions:
+        return "You haven't kept any inventions yet: send me a sketch on the Inventions page, or tell me the idea."
+    inv = book.named(str(arguments.get("name") or "")) or max(book.inventions, key=lambda i: i.created_at)
+    try:
+        return inventions.say_design(inv) + " The parts, wiring and firmware are on the Inventions page."
+    except ValueError as problem:
+        return f"{inv.name}: {problem}"
+
+
+def _keep_invention(context, arguments: dict) -> str:
+    """Tool keep_invention: his idea kept as an invention with a first design (invention.add)."""
+    from core.actions import ActionError, run_as_tool
+
+    name = str(arguments.get("name") or "").strip()
+    idea = str(arguments.get("idea") or "").strip()
+    if not name:
+        return "What should I call it?"
+    try:
+        return run_as_tool(context, "invention.add", {"name": name, "need": idea})
+    except ActionError as problem:
+        return str(problem)
+
 def register_lab_actions(registry) -> None:
-    """Registers the Lab's added voice tool: delete_lab_reading."""
+    """Registers the Lab's added voice tools: delete_lab_reading, and for his homestead tech (core/inventions.py)
+    invention_ideas, invention_design and keep_invention."""
     registry.register(AssistantAction(
         name="delete_lab_reading", domain="lab",
         description="Delete the newest reading in a Lab (Data Logger) series, when they logged it by mistake.",
@@ -47,4 +102,33 @@ def register_lab_actions(registry) -> None:
         trigger_phrases=("delete the last reading", "remove the last reading", "delete that reading",
                          "undo the last reading"),
         subjects=("reading",),
+    ))
+    registry.register(AssistantAction(
+        name="invention_ideas", domain="lab",
+        description="Brainstorm homestead tech from his idea: the building blocks (sensors, valves, pumps, motors, "
+                    "power), the cheaper or simpler choices, a typical cost, and what to decide.",
+        parameters={"type": "object", "properties": {
+            "idea": {"type": "string", "description": "His idea in his words, with how many plants if he said."}},
+            "required": ["idea"]},
+        handler=_invention_ideas,
+        trigger_phrases=("i have an idea for", "how could i build", "how would i make", "smart greenhouse",
+                         "auto water", "self watering", "automatic watering"),
+    ))
+    registry.register(AssistantAction(
+        name="invention_design", domain="lab",
+        description="One of his kept inventions' design: cost, blocks, pins and what to know first.",
+        parameters={"type": "object", "properties": {
+            "name": {"type": "string", "description": "The invention's name, as he said it."}}},
+        handler=_invention_design,
+        trigger_phrases=("my invention", "the design for", "inventions"),
+    ))
+    registry.register(AssistantAction(
+        name="keep_invention", domain="lab",
+        description="Keep his idea as an invention with a first design (parts, wiring, firmware) on the Inventions "
+                    "page.",
+        parameters={"type": "object", "properties": {
+            "name": {"type": "string", "description": "A short name for it."},
+            "idea": {"type": "string", "description": "What it should do, in his words."}}, "required": ["name"]},
+        handler=_keep_invention,
+        trigger_phrases=("keep it as an invention", "save the idea", "save that idea", "make it an invention"),
     ))

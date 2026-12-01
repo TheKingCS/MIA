@@ -647,6 +647,9 @@
     etsyForget: () => demo ? demoOnly() : call("POST", "/api/printer/etsy/forget", {}),
     // My Homestead, the self-reliance map (core/self_reliance.py).
     growth: () => read("/api/growth", "growth"),
+    // Inventions (core/inventions.py): his homestead tech ideas, sketch to design.
+    inventions: () => demo ? Promise.resolve({ available: true, inventions: [], blocks: [], rules: {}, stages: [] })
+      : call("GET", "/api/inventions"),
     // A course's labs (web/course.html, core/lab_page.py): the course, the lab chosen and the board; reading the
     // board checks the lab. (Not the Data Logger's Lab above, MIA.lab.)
     course: (course, lesson, board) => read("/api/labs/" + encodeURIComponent(course || "esp32") +

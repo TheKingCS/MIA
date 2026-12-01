@@ -26,6 +26,13 @@ Each is drafted for his press or said through the gate; nothing sends or buys on
   - his printer's real time said beside Bambu's;
   - a failed print's codes explained, with what to check (core/print_failure.py);
   - how many of each printed product to keep in stock, from what sold (core/shelf_plan.py).
+- **Inventions** (Zac, sending a sketch of a collapsible per-plant greenhouse: "send MIA pictures like this and
+  brainstorm, design and build hardware and software for all kinds of homestead tech"; docs/future/
+  HOMESTEAD_TECH_PLAN.md): the Inventions page in The Lab. A sketch is read by the PC's vision model and kept; MIA
+  suggests building blocks (core/tech_blocks.py: sensors, valves, pumps, a cover on a track, a wax-cylinder opener,
+  power), cheaper choices and the questions to decide, then designs it: parts and prices, ESP32 pins safe with Wi-Fi,
+  wiring, power budget, the rules and the whole firmware, written to his labs folder on Put On My Bench. By voice:
+  "I have an idea for a self-watering planter". His sketch, worked: about $126 for four plants on one board.
 - A reminder for "on Monday" said on a Monday is now next Monday.
 - Waiting on Zac, unchanged: the printer's LAN setup (0zv), an Etsy app and Connect To Etsy (0zz), his figures
   (0zx), what each file makes (0zy), whether connecting counts as his yes to keep the books (0zz2).
