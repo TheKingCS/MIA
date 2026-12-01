@@ -1462,6 +1462,42 @@ _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|f
 _CORDS_CUT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:cut|bought|got|picked up) (?P<n>\d{1,2}|a|one|two|three|four|"
                         r"five|six) (?:full )?cords? of (?:fire)?wood(?: today| this week)?\s*[.!]?\s*$", re.I)
 _NUMBER = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+# the ninth sweep: "picked 5 lb of green beans" had been small talk, "I harvested 20 lb of tomatoes" only a note (never
+# the harvest log production counts), "I got 8 hens" a note, "bought 25 cornish cross chicks" refused
+_HARVESTED = re.compile(r"^\s*(?:i |we )?(?:just )?(?:harvested|picked|dug(?: up)?) (?P<a>\d+(?:\.\d+)?|(?:a|an|one|two|three|"
+                        r"four|five|six)(?= (?:lbs?|pounds?|ounces?|oz|quarts?|pints?|cups?|gallons?|bushels?|pecks?|"
+                        r"heads?|bunch(?:es)?|ears?|baskets?|kg|dozen)\b)|a dozen|a couple(?: of)?|a few|a handful(?: of)?)"
+                        r"\s*(?P<u>lbs|lb|pounds?|ounces?|oz|quarts?|pints?|cups?|gallons?|bushels?|pecks?|heads?|"
+                        r"bunch(?:es)?|ears?|baskets?|kg|dozen)?\b\s*(?:of\s+)?(?P<c>[a-z][a-z' -]{1,30}?)"
+                        r"(?: (?P<day>today|yesterday|this morning|this afternoon|tonight|last night))?"
+                        r"(?: (?:from|out of) (?:the )?(?P<w>garden|greenhouse|bed \d+|[a-z]+ bed|row \d+))?"
+                        r"(?: (?:today|yesterday|this morning|this afternoon))?\s*[.!]?\s*$", re.I)
+# a crop only: one MIA knows (core/planting_now.crop_named), one of his plantings, or a fruit, berry or herb
+_HARVEST_EXTRA = re.compile(r"\b(?:\w*berr(?:y|ies)|apples?|pears?|peach(?:es)?|plums?|cherr(?:y|ies)|grapes?|figs?|"
+                            r"apricots?|mushrooms?|basil|parsley|cilantro|dill|mint|oregano|thyme|sage|rhubarb|"
+                            r"asparagus|garlic|scallions?|chard|spinach|lettuce|arugula|herbs?)\b", re.I)
+_A_FEW = {"a dozen": 12, "a couple": 2, "a couple of": 2, "a few": 3, "a handful": 1, "a handful of": 1}
+
+
+def _is_crop(context, crop: str) -> bool:
+    """Whether his words name a crop: one MIA knows, one of his grow lab's plantings, or a fruit, berry or herb;
+    never "a fight", "3 weeds", "2 holes for posts" or "3 ideas"."""
+    try:
+        from core import harvest_log, planting_now
+
+        return bool(planting_now.crop_named(crop) or harvest_log.growing(context, crop) or _HARVEST_EXTRA.search(crop))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+_HENS_ADDED = re.compile(r"^\s*(?:i |we )?(?:just )?(?:(?:bought|picked up|brought home) (?P<n>\d{1,3}|two|three|four|five|six) "
+                         r"(?:new )?(?:laying )?(?:hens|pullets)(?: (?:from|at) (?P<w>(?!the (?:grocery|store)\b)"
+                         r"[\w' -]{2,30}?))?|(?:got|added) (?P<n2>\d{1,3}|two|three|four|five|six) (?:new )?(?:laying )?"
+                         r"(?:hens|pullets)(?: (?:from|at) (?P<w2>(?!the (?:grocery|store)\b)[\w' -]{2,30}?)| to the "
+                         r"flock))(?: today| this morning)?\s*[.!]?\s*$", re.I)
+_CHICKS_CAME = re.compile(r"^\s*(?:i |we )?(?:just )?(?:got|bought|picked up|brought home) (?P<n>[1-9]\d{0,2}) (?P<b>cornish(?: "
+                          r"cross)?|cornish rocks?|freedom rangers?|red rangers?|broilers?|meat birds?|meat)"
+                          r" chicks(?: today| this morning)?\s*[.!]?\s*$", re.I)
 
 
 def _said_number(word: str) -> float:
@@ -1471,7 +1507,12 @@ def _said_number(word: str) -> float:
 
 
 def _told_reply(context, prompt: str):
-    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): eggs collected
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a harvest
+    (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
+    the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
+    with where from, never "we got 12 hens" alone, which may be what he has), a batch of meat chicks (`_CHICKS_CAME`:
+    start_broilers, "chicks" said, dated to processing day), each only when its record is on this MIA, eggs
+    collected
     (`_EGGS_LAID`: log_eggs; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
     takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
     record_sale for a product, sell_goods for a batch good, by its own name) and cords of firewood cut or bought
@@ -1483,6 +1524,34 @@ def _told_reply(context, prompt: str):
     said = prompt.replace("’", "'")
     has = lambda name: name in getattr(actions, "_actions", {name: 1})  # noqa: E731
     try:
+        found = _HARVESTED.match(said)
+        if found and has("log_harvest") and getattr(context, "grow_lab", None) is not None and \
+                _is_crop(context, found.group("c")):
+            unit = (found.group("u") or "").lower()
+            unit = {"lbs": "lb", "pound": "lb", "pounds": "lb", "ounce": "oz", "ounces": "oz"}.get(unit, unit)
+            amount_said = found.group("a").lower()
+            amount = float(_A_FEW[amount_said]) if amount_said in _A_FEW else _said_number(amount_said)
+            if unit == "dozen":
+                amount, unit = amount * 12, ""
+            args = {"crop": found.group("c").strip(), "amount": amount, "unit": unit,
+                    "where": (found.group("w") or "").strip()}
+            if (found.group("day") or "").lower() in ("yesterday", "last night"):
+                return None  # a day it doesn't log: the model asks
+            return actions.execute(context, "log_harvest", args)
+        found = _HENS_ADDED.match(said)
+        if found and has("hens_added") and list(getattr(getattr(context, "flock", None), "flocks", []) or []):
+            if "got" in said.lower() and not (found.group("w2") or re.search(r"\bnew\b|to the flock", said, re.I)):
+                found = None  # "we got 12 hens" is often what he has: only a source, "new" or "to the flock" adds
+            if found is not None:
+                return actions.execute(context, "hens_added", {
+                    "count": int(_said_number(found.group("n") or found.group("n2"))),
+                    "where": (found.group("w") or found.group("w2") or "").strip()})
+        found = _CHICKS_CAME.match(said)
+        if found and has("start_broilers") and getattr(context, "missions", None) is not None:
+            from core.broiler_batch import breed_of
+
+            return actions.execute(context, "start_broilers", {"birds": int(found.group("n")),
+                                                               "breed": breed_of(found.group("b")) or "cornish cross"})
         found = _EGGS_LAID.match(said)
         if found and has("log_eggs"):
             return actions.execute(context, "log_eggs", {"count": int(found.group("n") or found.group("n2")
@@ -3471,7 +3540,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
     show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), question plans and direct lookups (none in a personal conversation), then the
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, and the
-    same call twice in one reply runs once (a log or an add twice is two, like two egg collections).
+    same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
+    answer twice is said once.
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
     A reply that only echoes the question is never said as an answer (ECHO_REPLY).
@@ -3750,6 +3820,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             log.warning("Skipped destructive tool call(s) bundled with other calls in one reply: %s", skipped_names)
         replies = list(notices)
         seen_calls = set()
+        said_by: dict = {}
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
             if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
@@ -3761,6 +3832,10 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             else:
                 confirmation = context.assistant_actions.execute(context, tool_call.name,
                                                                  with_his_day(tool_call.name, tool_call.arguments, prompt))
+            if confirmation in said_by.get(tool_call.name, ()):
+                continue  # the same tool to the same answer twice: said once (a write that ran is still said)
+            if not tool_call.name.startswith(("log_", "add_", "record_")):
+                said_by.setdefault(tool_call.name, set()).add(confirmation)
             add_message(conversation, "assistant", confirmation)
             replies.append(confirmation)
         called = calls_to_execute[0].name if calls_to_execute else ""

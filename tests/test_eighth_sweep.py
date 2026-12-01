@@ -5,7 +5,8 @@ tests.test_eighth_sweep
 An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs
 collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the
 predator, one of his products sold to the ledger, cords of firewood to his firewood record; and a gasoline fill never
-answered as a propane tank.
+answered as a propane tank. And a ninth's: a harvest to the harvest log, hens added to the flock, meat chicks to
+their dated batch.
 """
 
 from __future__ import annotations
@@ -91,3 +92,32 @@ def test_a_product_sold_and_cords_cut_are_kept():
 def test_a_gasoline_fill_is_never_a_propane_tank():
     said = homestead_estimates.propane_tank(E(), "I filled the generator with 5 gallons of gas")
     assert "BTU" not in said
+
+
+def test_harvests_new_hens_and_meat_chicks_reach_their_own_records():
+    """The ninth sweep: a harvest to the harvest log (only a crop, with the bed he names), hens bought to the flock's
+    count, and a batch of meat chicks to its dated mission; each only with its record on this MIA."""
+    actions = _Actions("log_harvest", "hens_added", "start_broilers")
+    context = E(assistant_actions=actions, grow_lab=E(batches=[]), flock=E(flocks=[E(name="The hens")]),
+                missions=object())
+    assistant_turn._told_reply(context, "picked 5 lb of green beans")
+    assistant_turn._told_reply(context, "picked 4 tomatoes from bed 3")
+    assistant_turn._told_reply(context, "I got 8 hens from the feed store")
+    assistant_turn._told_reply(context, "bought 25 cornish cross chicks")
+    assert actions.ran == [("log_harvest", {"crop": "green beans", "amount": 5.0, "unit": "lb", "where": ""}),
+                           ("log_harvest", {"crop": "tomatoes", "amount": 4.0, "unit": "", "where": "bed 3"}),
+                           ("hens_added", {"count": 8, "where": "the feed store"}),
+                           ("start_broilers", {"birds": 25, "breed": "cornish cross"})]
+
+
+def test_a_fight_weeds_post_holes_hens_he_has_and_grocery_broilers_are_never_these():
+    """The review (2026-12-01): only a crop is a harvest, "we got 12 hens" may be what he has, grocery broilers are
+    meat already, and yesterday's harvest is the model's (a day it doesn't log)."""
+    actions = _Actions("log_harvest", "hens_added", "start_broilers")
+    context = E(assistant_actions=actions, grow_lab=E(batches=[]), flock=E(flocks=[E(name="The hens")]),
+                missions=object())
+    for words in ("I picked a fight with my brother", "pulled 3 weeds", "dug 2 holes for posts",
+                  "harvested 3 ideas from the meeting", "harvested 4 tilapia", "picked 1 lb", "we got 12 hens",
+                  "I bought 3 broilers", "picked 5 lb of beans yesterday"):
+        assert assistant_turn._told_reply(context, words) is None, words
+    assert actions.ran == []

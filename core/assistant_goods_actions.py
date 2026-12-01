@@ -144,6 +144,33 @@ def _hen_lost(context, arguments: dict) -> str:
             "wrong.)")
 
 
+def _hens_added(context, arguments: dict) -> str:
+    """Tool hens_added: hens or pullets added to the flock named (or the only one) through `flock.birds`; asks which
+    flock when it can't tell."""
+    book = getattr(context, "flock", None)
+    if book is None or not book.flocks:
+        return "No flock in MIA yet: add it under Apps → Chickens (with these hens), and I'll keep its count."
+    name = str(arguments.get("flock") or "").strip().lower()
+    flock = next((f for f in book.flocks if name and name in f.name.lower()),
+                 book.flocks[0] if len(book.flocks) == 1 else None)
+    if flock is None:
+        return "Which flock are they joining: " + " or ".join(f.name for f in book.flocks) + "?"
+    try:
+        count = int(float(arguments.get("count") or 0))
+    except (TypeError, ValueError):
+        count = 0
+    if not 0 < count <= 500:
+        return "How many hens?"
+    before = int(flock.hens or 0)
+    done = _run(context, "flock.birds", {"flock_id": flock.flock_id, "change": count,
+                                        "why": str(arguments.get("where") or "added")})
+    left = int(getattr(book.get_flock(flock.flock_id), "hens", 0) or 0)
+    if left == before:
+        return done
+    return (f"{flock.name}: {left} hens now. New birds do best kept apart a couple of weeks before they join the "
+            "flock. (Say \"undo that\" if it's wrong.)")
+
+
 def _log_feed(context, arguments: dict) -> str:
     """Tool log_feed: proposes `flock.feed` (the pounds and what it cost, for the flock named or the only one), so
     feed bought counts toward the flock's feed runway and goes in the business's books (brainstorm round 14: "I spent
@@ -345,7 +372,8 @@ def _action_hatch_status(context, arguments: dict) -> str:
 
 
 def register_goods_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, hen_lost (one fewer, undoable),
+    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, hens_added and hen_lost (the
+    count up or down, undoable),
     feed_cost (core/flock.say_feed_cost),
     when_to_butcher (core/broiler_batch.say_when), list_goods_on_hand,
     sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (never "what's overdue?"
@@ -449,6 +477,17 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
         handler=_log_eggs,
         trigger_phrases=("collected", "gathered", "got eggs", "log eggs", "eggs from the coop", "picked up eggs"),
         subjects=("egg",),
+    ))
+    registry.register(AssistantAction(
+        name="hens_added", domain="flock",
+        description="Hens or pullets added to the flock (bought, given, hatched and grown): the count goes up.",
+        parameters={"type": "object", "properties": {
+            "count": {"type": "integer", "description": "how many"},
+            "where": {"type": "string", "description": "where they came from, only if he said"},
+            "flock": {"type": "string", "description": "Which flock, only if there are several."}},
+            "required": ["count"]},
+        handler=_hens_added,
+        trigger_phrases=("got new hens", "bought hens", "added hens", "new pullets", "bought pullets"),
     ))
     registry.register(AssistantAction(
         name="hen_lost", domain="flock",
