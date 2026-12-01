@@ -16,6 +16,8 @@ words; `say_garlic` is fall's garlic, from his first frost. `keep_frost` keeps a
 frost is April 20"); everything else is read-only. With nothing due yet (winter), `say_now` says the next ones
 coming and when (`coming_up`), so "what should I plant this month?" in December says what's next. `say_next_month`
 answers "what about next month?": what falls in next calendar month, with the days counted from today.
+`say_seed_starting` answers "when do I start the seeds?": each crop started indoors and its date, still ahead, from
+his frost (the nineteenth live sweep, 2026-12-01).
 """
 
 from __future__ import annotations
@@ -62,18 +64,19 @@ def crop_named(said: str):
 
 def _frost(context, today: date) -> Optional[date]:
     """His last spring frost for the season ahead, from `garden.last_frost`, or None: this year's until three months
-    after it, then the same day next year (in November the spring that counts is the coming one), a date saved with
-    its year moved on too."""
+    after it, then the same day next year (in November the spring that counts is the coming one); a date saved with
+    its year is moved to this year's or next year's the same way, never two years on (the nineteenth sweep's review)."""
     from core.garden_plans import parse_day
 
     config = getattr(context, "config", None)
     said = str(config.get("garden.last_frost", "") if config is not None else "")
     found = parse_day(said, today.year) if said else None
     if found is not None and (today - found).days > SEASON_AFTER_DAYS:
-        try:  # "2026-04-20" as saved, or "April 20": the same day, next year (parse_day keeps a year it's given)
-            found = found.replace(year=today.year + 1)
+        try:  # "2026-04-20" as saved, or "April 20": this year's day if it's still in season, else next year's
+            here = found.replace(year=today.year)
         except ValueError:  # Feb 29
-            found = found.replace(year=today.year + 1, day=28)
+            here = found.replace(year=today.year, day=28)
+        found = here if (today - here).days <= SEASON_AFTER_DAYS else here.replace(year=today.year + 1)
     return found
 
 
@@ -243,6 +246,33 @@ def say_now(context, today: Optional[date] = None) -> str:
                 f"{frost.day}). Ask me about one crop, like \"when do I plant tomatoes?\"")
     lines = [f"{x['name']}: {x['step']} {_when(x['days'], x['on'])}" for x in found]
     return f"From your last frost ({frost:%b} {frost.day}): " + "; ".join(lines) + "."
+
+
+def say_seed_starting(context, today: Optional[date] = None, many: int = 8) -> str:
+    """For "when do I start the seeds?" (the nineteenth live sweep: the model said "late February or early March"
+    without his frost): each crop started indoors and its date, from his last frost for the season ahead, earliest
+    first, the ones still ahead; without his frost, his frost asked for (`_ASK`)."""
+    from core.garden_plans import CROPS, schedule
+
+    today = today or date.today()
+    frost = _frost(context, today)
+    if frost is None:
+        return _ASK
+    rows = []
+    for crop in CROPS.values():
+        on = schedule(crop, frost)["start_indoors"]
+        if on is not None and on >= today:
+            rows.append((on, crop.name))
+    if not rows:
+        return (f"Nothing's left to start indoors before your last frost ({frost:%b} {frost.day}); sow the rest "
+                "straight in the garden, or buy transplants.")
+    rows.sort()
+    first = rows[0][0]
+    lines = [f"{name.lower()} {on:%b} {on.day}" + (f", {on.year}" if on.year != today.year else "")
+             for on, name in rows[:many]]
+    return (f"Seed starting, from your last frost ({frost:%b} {frost.day}): " + "; ".join(lines)
+            + (f", and {len(rows) - many} more" if len(rows) > many else "") + f". The first is {first:%b} "
+            f"{first.day}: have the lights, trays and seed-starting mix ready a week before.")
 
 
 def say_garlic(context, today: Optional[date] = None) -> str:

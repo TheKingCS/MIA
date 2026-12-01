@@ -61,7 +61,9 @@
       "pig_cost",
       "well_cost",
       "garden_water",
-      "offgrid_next"
+      "offgrid_next",
+      "pig_plan",
+      "maple_syrup"
     ],
     "actions": [
       "homestead.mission",
@@ -98,7 +100,9 @@
       "pig_cost": "observe",
       "well_cost": "observe",
       "garden_water": "observe",
-      "offgrid_next": "observe"
+      "offgrid_next": "observe",
+      "pig_plan": "observe",
+      "maple_syrup": "observe"
     },
     "outside": []
   },

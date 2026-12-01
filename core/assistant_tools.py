@@ -93,6 +93,7 @@ from core.weight_said import register_weight_said_actions
 from core.meals_said import register_meals_said_actions
 from core.egg_sales import register_egg_sales_actions
 from core.money_periods import register_money_made_actions
+from core.maple_syrup import register_maple_syrup_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
 from core.quit_runway import register_quit_runway_actions
@@ -362,6 +363,7 @@ class AssistantTools:
         register_meals_said_actions(self.context.assistant_actions)  # what he ate, said, and his day of food
         register_egg_sales_actions(self.context.assistant_actions)  # starting to sell his eggs
         register_money_made_actions(self.context.assistant_actions)  # everything he took in for a period
+        register_maple_syrup_actions(self.context.assistant_actions)  # making maple syrup
         register_quit_runway_actions(self.context.assistant_actions)  # what quitting his job takes
         register_more_sum_actions(self.context.assistant_actions)  # fruit trees, hives, compost, a pond
         register_estimate_actions(self.context.assistant_actions)  # generator, battery, canning, pig, well...

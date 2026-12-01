@@ -26,6 +26,9 @@ names its figures as the usual extension or trade figures they are, and uses his
   light.
 - **A pig** (`pig_cost`): a feeder pig, about 725 lb of hog feed to about 250 lb (about 3.5 to 1), and custom cut and
   wrap, at typical late-2026 prices (or the feed price his words say, "feed is $0.40 a pound"), and the meat a pound.
+- **Raising pigs** (`pig_plan`, the nineteenth sweep: "how much feed will 2 pigs eat?" had been the model's "USDA
+  canning guide"): for the pigs his words say, the feed in all and a month, about 16 to 20 weeks from an 8-week
+  feeder to about 250 lb dated from today, and the cost.
 - **A well** (`well_cost`): drilled about $25 to $65 a foot, plus the pump, wiring and pressure tank, for the depth
   his words say or a typical 150 to 300 ft.
 - **Chickens on an acre** (`chickens_an_acre`): free-ranging layers about 100 to 200 an acre moved around it, a
@@ -36,6 +39,7 @@ from __future__ import annotations
 
 import math
 import re
+from datetime import date, timedelta
 from typing import Optional
 
 from core.logger import get_logger
@@ -239,6 +243,40 @@ def pig_cost(context, words: str = "") -> str:
             "than one (they're company and they grow faster); sell the second's halves to cover yours.")
 
 
+PIG_WEEKS = (16, 20)  # an 8-week, 40 to 50 lb feeder to about 250 lb, gaining about 1.5 to 1.8 lb a day
+_PIG_COUNT = re.compile(r"\b(\d{1,3}|a couple(?: of)?|a few|a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
+                        r"twelve) (?:feeder )?(?:pigs?|hogs?|piglets?|feeders)\b", re.I)
+_COUNT_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "a couple": 2, "a couple of": 2, "a few": 3}
+
+
+def pig_plan(context, words: str = "", part: str = "all", today: Optional[date] = None) -> str:
+    """Raising feeder pigs, for the number his words say (one when none is said): `part` "feed" is the feed they eat
+    in all and a month, "ready" how long until they're butcher weight and about when from today, "all" both and the
+    cost (`pig_cost`)."""
+    today = today or date.today()
+    found = _PIG_COUNT.search(str(words or ""))
+    pigs = (int(found.group(1)) if found.group(1).isdigit() else _COUNT_WORDS[found.group(1).lower()]) if found else 1
+    pigs = max(1, min(pigs, 999))
+    each = PIG["feed_lb"]
+    months = (PIG_WEEKS[0] + PIG_WEEKS[1]) / 2 / 4.35
+    who = "a pig" if pigs == 1 else f"{pigs} pigs"
+    feed = (f"{who.capitalize()} raised from an 8-week feeder to about 250 lb eat{'s' if pigs == 1 else ''} about "
+            f"{each * pigs:,} lb of hog feed in all ({each:,} lb a pig, about 3.5 lb of feed for each pound gained): "
+            f"about {round(each * pigs / months / 50) * 50:,} lb a month on average, from about 3 lb a pig a day at the "
+            f"start to 7 or 8 at the end. That's about {_money(each * pigs * PIG['feed_price'])} at "
+            f"{_cents(PIG['feed_price'])} a pound; garden scraps, whey and pasture cut it.")
+    first, last = today + timedelta(weeks=PIG_WEEKS[0]), today + timedelta(weeks=PIG_WEEKS[1])
+    ready = (f"Feeder pigs bought at about 8 weeks (40 to 50 lb) reach butcher weight, about 250 lb, in about "
+             f"{PIG_WEEKS[0]} to {PIG_WEEKS[1]} weeks, near 6 months old: brought home now, that's about "
+             f"{first:%B} {first.day} to {last:%B} {last.day}. Book the butcher early; their slots fill months ahead.")
+    if part == "feed":
+        return feed
+    if part == "ready":
+        return ready
+    return feed + " " + ready + " " + pig_cost(context, words)
+
+
 def well_cost(context, words: str = "") -> str:
     """A drilled well's cost for the depth his words say or a typical range."""
     depth = _num(words, r"feet|ft|foot")
@@ -283,6 +321,10 @@ TOOLS = (
      ("lay this winter", "eggs in winter", "winter eggs")),
     ("pig_cost", "today", pig_cost, "What raising a pig costs, and the meat a pound.",
      ("cost to raise a pig", "raise a pig", "raising pigs cost")),
+    ("pig_plan", "today", lambda c, w: pig_plan(c, w, "feed" if re.search(r"\bfeed\b", w or "", re.I) else
+                                                "ready" if re.search(r"\bready\b|\bbutcher\b", w or "", re.I) else "all"),
+     "Raising feeder pigs: the feed they eat, how long until they're butcher weight, and the cost.",
+     ("raise pigs", "feed will pigs eat", "pigs ready", "pigs eat")),
     ("well_cost", "today", well_cost, "What drilling a well costs.",
      ("cost to drill a well", "well cost", "drill a well")),
     ("chickens_an_acre", "flock", chickens_an_acre, "How many chickens an acre carries.",

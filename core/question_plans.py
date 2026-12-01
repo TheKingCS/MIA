@@ -1595,10 +1595,26 @@ NOT_FOR = {
 }
 
 
+# making a food or a good isn't a build, unless one is said too (the nineteenth sweep: "I want to make maple syrup" and
+# "grow all our vegetables" had the garage project; "build a greenhouse to grow all our vegetables" is still a build)
+NOT_FOR_UNLESS = {
+    "project picture": (
+        re.compile(r"\b(?:want|going|planning|like|hope|love) to (?:make|brew|cure|smoke) (?!an? )|\bgrow all\b|"
+                   r"\b(?:maple )?syrup\b|\bcheese\b|\bsoap\b", re.I),
+        re.compile(r"\b(?:build|put up|set up|install|put in|building|putting up|construct|add(?:ing)? an?)\b|"
+                   r"\b(?:shed|barn|pen|coop|greenhouse|hoop house|raised beds?|cave|station|room|cellar|kitchen)\b",
+                   re.I)),
+}
+
+
 def _not_for(name: str, said: str) -> bool:
-    """Pure logic. Whether a question is one plan `name` mustn't take (NOT_FOR): its topic is another tool's."""
+    """Pure logic. Whether a question is one plan `name` mustn't take (NOT_FOR): its topic is another tool's; or
+    (NOT_FOR_UNLESS) its words are another's and none of the plan's own are said."""
     words = NOT_FOR.get(name)
-    return bool(words and words.search(said or ""))
+    if words and words.search(said or ""):
+        return True
+    unless = NOT_FOR_UNLESS.get(name)
+    return bool(unless and unless[0].search(said or "") and not unless[1].search(said or ""))
 
 
 _JOINED = re.compile(r"\b(and|still|while|if|but|also|plus)\b")

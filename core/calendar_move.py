@@ -6,8 +6,9 @@ core.calendar_move
 or time. Before, the calendar could add and delete but not move, so "make it Sunday" after "remind me to change the
 truck oil next Saturday" added a second task (live check through the whole turn, 2026-11-24).
 
-**Which event** (`which`): the one whose title his words name ("move the dentist to Friday"), else the one added most
-recently (core/calendar_manager.py all_events keeps the order added): "it" and "that" are what was just said.
+**Which event** (`which`): the one whose title his words name ("move the dentist to Friday"); with no title said,
+the one added most recently (core/calendar_manager.py all_events keeps the order added): "it" and "that" are what was
+just said. A title that names none of them is said as not on the calendar, never another event moved in its place.
 **The day** (`day_of`): a date as YYYY-MM-DD, else a day in his words ("Sunday", "tomorrow", "the day after",
 core/weather.days_meant), the next one from today. **The time**: HH:MM when he gives one; else it keeps its own.
 Undoable like any calendar change (core/calendar_manager.update_event writes through atomic_write).
@@ -23,13 +24,34 @@ from typing import Optional
 
 
 def which(events: list, title: str):
-    """Pure logic. The event a title names (every word of it in the event's), else the newest; None without any."""
-    words = [w for w in re.findall(r"[a-z0-9']+", str(title or "").lower()) if w not in ("the", "my", "a", "it", "that")]
+    """Pure logic. The event a title names (every word of it in the event's); the newest only when no title is said
+    ("make it Sunday"); None without any, or when the title names none of them (the nineteenth live sweep: "move the
+    oil change to Saturday" had moved the Doctor Appointment, the newest)."""
+    words = _title_words(title)
     if words:
         named = [e for e in events if all(w in e.title.lower() for w in words)]
         if named:
             return named[-1]
+        some = [e for e in events if any(len(w) > 2 and w in e.title.lower() for w in words)]
+        return some[0] if len(some) == 1 else None  # one event shares a word ("doctor on friday"): that one
     return events[-1] if events else None
+
+
+_FILLER = {"the", "my", "a", "an", "it", "that", "this", "thing", "event", "on", "at", "for", "to", "in", "next",
+           "reminder", "one", "our", "today", "tomorrow", "morning", "afternoon", "evening", "night", "am", "pm",
+           "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+
+
+def _title_words(title: str) -> list:
+    """Pure logic. The words of a title that name an event: possessives as their noun ("doctor's" is doctor), and
+    never a day, a time or a filler word ("the doctor appointment on friday at 3pm" is doctor, appointment)."""
+    out = []
+    for w in re.findall(r"[a-z0-9']+", str(title or "").lower()):
+        w = re.sub(r"'s$|'$", "", w)
+        if w in _FILLER or re.fullmatch(r"\d{1,2}(?::\d{2})?(?:am|pm)?", w):
+            continue
+        out.append(w)
+    return out
 
 
 def day_of(text: str, today: Optional[date] = None) -> Optional[str]:
@@ -132,10 +154,13 @@ def event_day(date_str: str) -> Optional[str]:
 
 def move(context, title: str = "", when: str = "", time: str = "", today: Optional[date] = None) -> str:
     """Moves the event (see the module's opening) and says where it is now; a repeating one says its whole series
-    moved, and one stored with a day that doesn't exist asks for a day (the Fable review)."""
+    moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
+    is said as that (`_not_on_it`), nothing moved."""
     calendar = getattr(context, "calendar", None)
     events = calendar.all_events() if calendar is not None else []
     event = which(events, title)
+    if event is None and events and _title_words(title):
+        return _not_on_it(context, events, str(title).strip(), day_of(when, today))
     if event is None:
         return "There's nothing on your calendar to move yet."
     new_day = day_of(when, today)
@@ -153,6 +178,23 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
               if new_day and getattr(event, "recurrence", "") else "")  # said, never a series moved unsaid
     return (f"Moved '{event.title}' to {moved:%A, %B} {moved.day}" + (f" at {new_time}" if new_time else "") + "."
             + series)
+
+
+def _not_on_it(context, events: list, title: str, day: Optional[str] = None) -> str:
+    """What he named isn't on his calendar: said, never another event moved in its place; one of his upkeep tasks
+    said as that, with how to put it on the calendar on the day he said; else what is on it."""
+    try:
+        from core.maintenance_said import task_named
+
+        task, asset = task_named(context, title)
+    except Exception:  # noqa: BLE001 - said as not on the calendar
+        task, asset = None, None
+    if task is not None:
+        on = f"{date.fromisoformat(day):%A}" if day else "Saturday"
+        return (f"The {asset.name}'s {task.title.lower()} is upkeep, not on your calendar, so nothing was moved. Say "
+                f"\"remind me to do the {task.title.lower()} {on}\" and I'll put it on your calendar.")
+    some = ", ".join(f"'{e.title}'" for e in events[-4:])
+    return f"I don't see '{title}' on your calendar, so nothing was moved. On it: {some}."
 
 
 def _tool(context, arguments: dict) -> str:

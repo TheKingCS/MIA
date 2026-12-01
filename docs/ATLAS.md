@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2052 files, 434,960 lines; 2052 files describe themselves; 23,368 of 23,514 classes and functions are documented.
+2054 files, 435,325 lines; 2054 files describe themselves; 23,384 of 23,530 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-801 files, 234,987 lines; 11,450 of 11,528 classes and functions documented
+802 files, 235,262 lines; 11,459 of 11,537 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -412,6 +412,7 @@
 - `core/map_share_actions.py`: Showing MIA's places on TAK apps on the local network (build plan step 14, DEC-0099; `docs/MAPS_AND_COMMS.md`), through the action contract (core/actions.py): `map.tak_share` sends each waypoint once as a Cursor on Target event over UDP multicast with a one-hop limit, so it never leaves the network 
 - `core/map_tile_cache.py`: Disk-backed cache for real basemap tiles — the actual "offline maps" imagery gui/widgets/tile_map_view.py renders, unlike gui/widgets/waypoint_map_canvas.py's schematic waypoint plot (which has no basemap imagery at all, by design — see that module's docstring).
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
+- `core/maple_syrup.py`: Making maple syrup, in code (the nineteenth live sweep, 2026-12-01: "I want to make maple syrup" got an empty answer from the model after a minute). The long-standing sugaring rules of thumb (state extension and maple producers' guides): sap is about 2% sugar, so about 40 gallons boil down to one of
 - `core/maps_web.py`: Maps' web screen (web/maps.html): the basemap tiles the desktop keeps offline (core/map_tile_cache.py), with the waypoints on top. A tile is served from the cache; one that isn't cached is fetched once and kept, by the cache's own rules (the same as viewing the map on the desktop):
 - `core/market_eve.py`: The day before a market day (Jarvis brainstorm round 2; Zac, 2026-11-23: "my businesses skills ... automation"): when he has a market day set for tomorrow (core/business_book.py MarketDay, still open), one message through the gate with what to bring: for each good, how many usually sell and so how m
 - `core/market_offer.py`: "What can I sell at the farmers market?" from what he has (Zac's goal, 2026-12-01: making money and producing things; a live sweep: the model offered a sheet of plywood). One list across the apps that each keep part of it, each from its own records, nothing guessed:
@@ -1100,7 +1101,7 @@
 
 ## tests/: the test suite: what each part must do
 
-837 files, 116,511 lines; 9,541 of 9,609 classes and functions documented
+838 files, 116,601 lines; 9,548 of 9,616 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1184,7 +1185,7 @@
 - `tests/test_calculator_engine.py`: Unit tests for core.calculator_engine.CalculatorEngine.
 - `tests/test_calculators_are_lookups.py`: The pure calculators (board feet, concrete, Ohm's law, units, a subnet) only read (the observe tier), so a question reaching for one keeps it (live sweep, 2026-11-25: "how many bags of concrete for a 10 by 10 slab?" reached calculate_concrete, was taken for a change, and the model answered from memo
 - `tests/test_calendar_manager.py`: Unit tests for core.calendar_manager. Isolates _DATA_DIR/_EVENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_backup_manager.py's isolated_paths) so these tests never touch the real data/calendar_events.json.
-- `tests/test_calendar_move.py`: "Actually, make it Sunday" (core/calendar_move.py): the event his words name, else the newest, moved to a weekday, "tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said.
+- `tests/test_calendar_move.py`: "Actually, make it Sunday" (core/calendar_move.py): the event his words name, else (no title said) the newest, moved to a weekday, "tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said; and a title not on the calendar moves nothing.
 - `tests/test_calendar_view.py`: The Calendar (Zac, 2026-10-16: "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses"): core/calendar_view.py fills it from everything with a date, sorted Past Due / Due Today / Due Soon; your own events are actions.
 - `tests/test_camera_voice.py`: The Security cameras by voice (DEC-0125, core/assistant_camera_actions.py): which cameras there are and whether each last worked, and saving a camera's picture through the screen's own Save Picture.
 - `tests/test_canning_fix.py`: A batch put up with the wrong count, fixed (core/canning_fix.py): the history gains the difference, so the jars he has ever canned are right again, and the jars on hand move by it; a bought can or a count that's already right is refused.
@@ -1543,6 +1544,7 @@
 - `tests/test_next_cut.py`: A plan's cut list read one cut at a time in the shop (next_cut): the plan he names, then "next cut" walking on from where he is, the last one said, "start the cuts over", a plan with no cuts or none named answered plainly, going back to a plan carrying on, a finished one named starting again, a vagu
 - `tests/test_next_lesson_reply.py`: "What's my next guitar lesson?" answered in code, read only (core/assistant_path_actions.next_lesson_reply; live sweep, 2026-11-25): a course named and started gets its next step from his own path, one not started says so and how to start it, a course named by its id as a word counts ("my next money
 - `tests/test_night_school.py`: Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never merges, and her picks are scored against her teacher's before she's trusted to choose.
+- `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
 - `tests/test_no_control_characters.py`: No stray control characters in MIA's code or docs. A shell heredoc turns a regex's \b into a backspace byte, and the pattern then silently matches nothing (it happened in 2026-11 twice: the turn traces' patterns, and the check that keeps passwords out of what MIA remembers by voice).
 - `tests/test_no_flashing_windows.py`: Every program MIA starts is started with no window.
 - `tests/test_no_secrets_in_logs.py`: No secret reaches a log (docs/SECURITY.md step 6). Two checks:

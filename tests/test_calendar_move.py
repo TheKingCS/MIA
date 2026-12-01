@@ -2,8 +2,9 @@
 tests.test_calendar_move
 ==========================
 
-"Actually, make it Sunday" (core/calendar_move.py): the event his words name, else the newest, moved to a weekday,
-"tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said.
+"Actually, make it Sunday" (core/calendar_move.py): the event his words name, else (no title said) the newest, moved
+to a weekday, "tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said; and a
+title not on the calendar moves nothing.
 """
 
 from datetime import date
@@ -42,6 +43,16 @@ def test_the_newest_moves_to_the_day_said_and_a_named_one_by_its_title():
     assert cal.events[0].time == "09:00"
     # a day he named wins over a date the model made up
     assert cm.day_of("Move it to Monday 2024-01-01", date(2026, 11, 24)) == "2026-11-30"
+
+
+def test_a_title_not_on_the_calendar_moves_nothing():
+    """The nineteenth live sweep (2026-12-01): "move the oil change to Saturday" had moved the newest event; a title
+    that names none of them is said as not there, and the calendar is untouched."""
+    cal = _Calendar()
+    said = cm.move(SimpleNamespace(calendar=cal, maintenance=None), "vet visit", "Saturday", "", date(2026, 11, 24))
+    assert said.startswith("I don't see 'vet visit' on your calendar, so nothing was moved.")
+    assert [e.date for e in cal.events] == ["2026-12-01", "2026-11-28"]
+    assert cm.which(cal.events, "") is cal.events[-1]
 
 
 def test_nothing_to_move_or_no_day_is_said():

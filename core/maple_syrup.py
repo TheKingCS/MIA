@@ -1,0 +1,85 @@
+"""
+core.maple_syrup
+==================
+
+Making maple syrup, in code (the nineteenth live sweep, 2026-12-01: "I want to make maple syrup" got an empty answer
+from the model after a minute). The long-standing sugaring rules of thumb (state extension and maple producers'
+guides): sap is about 2% sugar, so about 40 gallons boil down to one of syrup; a tap gives about 10 gallons of sap
+a season (5 to 15), so about a quart of syrup a tap; a tree takes one tap at 10 to 12 inches across at chest height,
+two at about 18 to 20 inches; the sap runs in late winter when days thaw above freezing after nights below it, for
+4 to 6 weeks; it's boiled outdoors (the steam would peel a kitchen's wallpaper) and finished at 7 degrees F above
+water's boiling point (about 219 F at sea level).
+
+- `say(context, words)`: for "I want to make maple syrup", "how many trees do I need for a gallon?": the taps and
+  trees for the gallons his words want (one when none is said), when to tap, what it takes, and how to finish it.
+
+Read only. Nothing here is his record; it's the rule of thumb, said as that.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+SAP_TO_SYRUP = 40  # gallons of sap to a gallon of syrup, at about 2% sugar
+SAP_A_TAP = 10  # gallons a tap a season (5 to 15)
+_GALLONS = re.compile(r"(?<![\w/])(\d+/\d+|\d+(?:\.\d+)?|a|one|two|three|four|five|half a)\s*(gallons?|quarts?|pints?)"
+                      r"\b(?P<sap> of sap)?", re.I)
+_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "half a": 0.5}
+
+
+def gallons_wanted(words: str) -> Optional[float]:
+    """Pure logic. The syrup his words want, in gallons ("a gallon", "1/2 gallon", "3 quarts"; "40 gallons of sap"
+    is a gallon of syrup), or None."""
+    found = _GALLONS.search(str(words or ""))
+    if not found:
+        return None
+    raw = found.group(1).lower()
+    if "/" in raw:
+        top, bottom = raw.split("/")
+        many = float(top) / float(bottom) if float(bottom) else 0.0
+    else:
+        many = float(raw) if raw[0].isdigit() else _WORDS[raw]
+    unit = found.group(2).lower()
+    many = many / 4 if unit.startswith("quart") else many / 8 if unit.startswith("pint") else many
+    return many / SAP_TO_SYRUP if found.group("sap") else many  # "40 gallons of sap" is a gallon of syrup
+
+
+def say(context, words: str = "") -> str:
+    """The taps and trees for the syrup his words want (a gallon when none is said), when to tap, what it takes and
+    how to finish it; "when do I tap?" leads with when."""
+    when = ("Tap in late winter, when days thaw above freezing after nights below it; the run lasts 4 to 6 weeks, and "
+            "it's over when the buds swell (the syrup turns bitter). ")
+    if re.search(r"\bwhen\b", str(words or ""), re.I):
+        return when + _amounts(gallons_wanted(words) or 1.0)
+    return _amounts(gallons_wanted(words) or 1.0, when)
+
+
+def _amounts(gallons: float, when: str = "") -> str:
+    """Pure logic. The sap, taps and trees for `gallons` of syrup, `when` to tap, what it takes and the finish."""
+    sap = gallons * SAP_TO_SYRUP
+    taps = max(1, math.ceil(sap / SAP_A_TAP))
+    amount = f"{gallons:g} gallon{'s' if gallons != 1 else ''}"
+    return (f"For {amount} of syrup: about {sap:g} gallons of sap (it's about 2% sugar, so 40 to 1), and at about "
+            f"10 gallons a tap a season, about {taps} tap{'s' if taps != 1 else ''}; a sugar maple 10 to 12 inches "
+            "across at chest height takes one tap, about 18 to 20 inches two, so that's about "
+            f"{taps} tree{'s' if taps != 1 else ''} of the smaller size (red and black maples work too, a little less "
+            f"sweet). {when}You need spiles (taps), buckets or tubing, and a way to boil a lot of water outdoors: the steam is "
+            "too much for a kitchen. Keep the sap cold and boil it within a day or two; it's syrup at 7 degrees F "
+            "above where water boils for you (about 219 F at sea level). Filter it hot and jar it hot.")
+
+
+def register_maple_syrup_actions(registry) -> None:
+    """Registers maple_syrup (read only)."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="maple_syrup", domain="today",
+        description="Making maple syrup: the taps and trees for the syrup he wants, when to tap, what it takes, and "
+                    "how to finish it.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: say(c, str(a.get("question") or "")), prompt_arg="question",
+        trigger_phrases=("maple syrup", "tap maple", "tapping maple", "sugar maples", "maple sap"),
+    ))

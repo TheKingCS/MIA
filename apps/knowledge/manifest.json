@@ -78,7 +78,8 @@
       "seed_viability",
       "what_to_plant",
       "feed_mix",
-      "next_cut"
+      "next_cut",
+      "seed_starting"
     ],
     "actions": [
       "library.fetch",
@@ -134,7 +135,8 @@
       "seed_viability": "observe",
       "what_to_plant": "observe",
       "feed_mix": "observe",
-      "next_cut": "observe"
+      "next_cut": "observe",
+      "seed_starting": "observe"
     },
     "outside": []
   },

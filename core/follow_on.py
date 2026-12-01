@@ -94,9 +94,15 @@ SOURCE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:where did (?:it|that|that mo
                         re.I)
 
 
+# "when are they ready?" after the animals he's raising (the nineteenth sweep: pigs had got the "coming up" plan)
+READY_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:when (?:are|will) (?:they|those|it|them) (?:be )?ready(?: to (?:butcher|"
+                       r"process|eat))?|how long (?:until|till|before) (?:they'?re|they are|it'?s) ready)\s*[?.!]*\s*$",
+                       re.I)
+
+
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -126,6 +132,8 @@ def kind(prompt: str) -> str:
         return "debt_extra"
     if SOURCE_ASK.match(said):
         return "source"
+    if READY_ASK.match(said):
+        return "ready"
     return ""
 
 

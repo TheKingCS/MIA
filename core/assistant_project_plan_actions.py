@@ -227,8 +227,16 @@ def _harvest_year(context, arguments: dict) -> str:
     return harvest_log.say_year(context)
 
 
+def _seed_starting(context, arguments: dict) -> str:
+    """Tool seed_starting: each crop's seed-starting date from his last frost (core/planting_now.say_seed_starting)."""
+    from core import planting_now
+
+    return planting_now.say_seed_starting(context)
+
+
 def register_project_plan_actions(registry) -> None:
-    """Registers plan_with_me, change_plan (a draft's sizes, beds, crops, frosts, stages and notes; its build is
+    """Registers seed_starting (each crop's seed-starting date from his frost), plan_with_me, change_plan (a draft's
+    sizes, beds, crops, frosts, stages and notes; its build is
     chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget
     and log_water_level (the property's water, core/water_budget.py),
     orchard_this_month and fruit_tree_facts (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
@@ -420,6 +428,13 @@ def register_project_plan_actions(registry) -> None:
                                                "plant this week", "seeds do i still need", "seeds i still need",
                                                "seeds do i need", "doing in the garden", "to do in the garden",
                                                "needs done in the garden"),
+    ))
+    registry.register(AssistantAction(
+        name="seed_starting", domain=DOMAIN,
+        description="When to start each crop's seeds indoors, from his last frost, earliest first.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=_seed_starting,
+        trigger_phrases=("seed starting dates", "seed-starting schedule", "start seeds indoors"),
     ))
     registry.register(AssistantAction(
         name="what_to_plant", domain=DOMAIN,

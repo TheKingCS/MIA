@@ -2189,6 +2189,25 @@ _OWN_TOOLS = (
                               r"much (?:money )?(?:came|has come) in)(?: (?:this|last) (?:month|week|year)| (?:so far )?this "
                               r"(?:month|week|year)| in (?:january|february|march|april|may|june|july|august|september|"
                               r"october|november|december)| today| so far)?\s*[?.!]*\s*$", re.I), True),
+    # raising pigs: the feed, the weeks to butcher weight and the cost (the nineteenth sweep: the model had cited the
+    # "USDA canning guide" for pig feed)
+    ("pig_plan", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i'?m|i am|we'?re|we are) (?:going|planning|thinking about|about) "
+                            r"(?:to )?(?:rais(?:e|ing)|get(?:ting)?) (?:some |a couple of |a few |\d+ |two |three )?(?:feeder )?"
+                            r"(?:pigs|hogs)|(?:i|we)(?: (?:want|would like|plan)|'d like|'d love) to (?:raise|get) (?:some |a couple of |"
+                            r"a few |\d+ |two |three )?(?:feeder )?(?:pigs|hogs)|how much (?:feed )?(?:will|does|do|would) "
+                            r"(?:a|one|two|three|four|\d+|my|the|our) (?:feeder )?(?:pigs?|hogs?) (?:eat|need)|how long "
+                            r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
+                            r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
+                            r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # making maple syrup (the nineteenth sweep: the model had given an empty answer)
+    ("maple_syrup", re.compile(r"^(?!.*\b(?:apple|cider|juice|fruit|nut|walnut|pecan)\b)\s*(?:hey mia,? )?(?:(?:i|we)(?: (?:want|would like|plan|am going|are going)|'d like|'d love|'m going|"
+                               r"'re going) to (?:make|start making|try making) (?:some |our own |my own )?maple syrup(?: this "
+                               r"(?:year|spring|winter))?(?: (?:from|with) (?:our|my|the) (?:own )?(?:maple )?trees)?|how (?:do|can|would) (?:i|we) make (?:my own |our own )?maple syrup|"
+                               r"how many (?:maple )?(?:trees|taps) (?:do|would|will) (?:i|we) need (?:for|to make) (?:a|one|"
+                               r"two|three|half a|\d+(?:\.\d+)?) (?:gallons?|quarts?|pints?)(?: of (?:maple )?syrup)?|when "
+                               r"(?:do|should|can) (?:i|we) tap (?:my |our |the )?(?:maple )?trees|how much sap (?:do|does|"
+                               r"would) (?:i|we|it) (?:need|take) (?:for|to make) (?:a|one|\d+) (?:gallons?|quarts?)(?: of "
+                               r"syrup)?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -2219,6 +2238,11 @@ _OWN_TOOLS = (
     # the garden week's, and a crop named goes to the model with its crop
     ("what_to_plant", re.compile(r"^\s*(?:hey mia,? )?what (?:can|should) (?:i|we) (?:plant|sow|be planting)(?: (?:right )?now|"
                                  r"| this month| in the garden(?: now| this month)?)\s*[?.!]*\s*$", re.I), False),
+    # seed starting from his frost (the nineteenth sweep: the model had said "late February or early March")
+    ("seed_starting", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) start (?:the |my |our )?(?:seeds|"
+                                 r"seedlings|transplants)(?: indoors| inside)?|when (?:do|should) (?:i|we) start seeds "
+                                 r"(?:indoors|inside)|what (?:seeds )?(?:do|should) (?:i|we) start (?:indoors|inside)(?: and "
+                                 r"when)?|(?:my )?seed[- ]starting (?:dates|schedule|calendar))\s*[?.!]*\s*$", re.I), False),
     ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:(?:how (?:should|do)|should) (?:i|we) rotate (?:my |the |our )?(?:beds|crops|"
                                  r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
                                  r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow|put) (?:\w+ ){1,2}where "
@@ -2231,7 +2255,9 @@ _OWN_TOOLS = (
                              r"(?:for|to feed)|how (?:big|large) "
                              r"(?:a|of a|should my) garden (?:do|would|should) (?:i|we) (?:need|have)|how much (?:garden|"
                              r"space) (?:do|would) (?:i|we) need|what should (?:i|we) (?:plant|grow) to feed|how (?:do|can) "
-                             r"(?:i|we) grow (?:all|most|a year) of (?:our|my) (?:own )?food|make (?:it|that) "
+                             r"(?:i|we) grow (?:all|most|a year) of (?:our|my) (?:own )?food|(?:i|we)(?: (?:want|would like|plan|am going|"
+                             r"are going|hope)|'d like|'d love|'m going|'re going) to grow (?:all|most) (?:of )?(?:our|my) "
+                             r"(?:own )?(?:vegetables|veggies|veg|food|produce)|make (?:it|that) "
                              r"(?:my|our|a|into a|into my) garden plan)\b.*$", re.I), True),
     # "produce" for anyone, "make" only with the homestead as the subject: "what did I make this month?" is money
     ("homestead_production", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|has|have) (?:the homestead|the farm|my homestead|"
@@ -3442,7 +3468,8 @@ def _then_reply(context, conversation, prompt: str):
     more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes); and "what
     about next month?" after what to plant, "how can I cut that?" after his loads, and a coop's cost after how big a
     coop is, for the hens the conversation named; and (the eighteenth) "where did it come from?" after what he took
-    in, each source (core/money_periods.made)."""
+    in, each source (core/money_periods.made); and (the nineteenth) "when are they ready?" after pigs, their weeks
+    to butcher weight (core/homestead_estimates.pig_plan)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3497,6 +3524,12 @@ def _then_reply(context, conversation, prompt: str):
             from core import planting_now
 
             return planting_now.say_next_month(context)  # its dates, the days counted from today
+        if want == "ready":
+            if not re.search(r"\b(?:pigs?|hogs?|piglets?|feeder pigs?)\b", " ".join(asked[base:]), re.I):
+                return None  # only the pigs' weeks are worked out here
+            from core.homestead_estimates import pig_plan
+
+            return pig_plan(context, " ".join(asked[base:]), "ready")
         if want == "source":
             found = _own_tool_for(context, last)
             if not found or found[0] != "money_made":
