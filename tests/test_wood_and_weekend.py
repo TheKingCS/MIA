@@ -5,7 +5,8 @@ tests.test_wood_and_weekend
 "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model),
 the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had
 made a firewood rack $766 (concrete blocks as a yard of concrete) and a cold frame's screws a box each
-(core/build_cost). Placeholder figures only.
+(core/build_cost); and what one product keeps (core/product_pricing.margin), what to make next and the filament
+left. Placeholder figures only.
 """
 
 from __future__ import annotations
@@ -47,3 +48,23 @@ def test_the_wood_answer_is_his_wood_goods_and_the_builds_priced(monkeypatch):
     assert "eggs" not in said
     assert "Builds I can work out for you, with their materials' cost: a 4 by 8 raised bed about $" in said
     assert "picnic table" in said and "your hours at your rate" in said
+
+
+def test_what_one_product_keeps_a_piece_and_an_hour_against_his_rate(monkeypatch):
+    """A sweep (2026-12-01): "am I making money on cutting boards?" had reached the rentals plan; now the product's
+    price, materials and minutes a piece, what it keeps a piece and an hour, and against his rate."""
+    from core import product_pricing
+
+    board = E(product_id="b", name="Cutting Board", base_price=40.0)
+    context = E(products=E(all_products=lambda: [board]),
+                config=E(get=lambda key, default=None: 30 if key == "workshop.labor_rate_per_hour" else default))
+    monkeypatch.setattr(product_pricing, "per_piece", lambda c: {"b": {"materials": 8.0, "hours": 1.5, "timed": True}})
+    said = product_pricing.margin(context, "am I making money on cutting boards?")
+    assert said.startswith("Cutting Board: sells at $40.00, takes about $8.00 in materials and 90 minutes a piece, so "
+                           "it keeps about $32.00 a piece, about $21.33 an hour. That's under your $30.00 an hour.")
+    assert "it would sell for about $53.00" in said
+    assert product_pricing.margin(context, "am I making money on rentals?") is None
+    for words, name in (("am I making money on cutting boards?", "product_margin"),
+                        ("what should I make next?", "what_to_make_next"),
+                        ("how much filament do I have left?", "filament")):
+        assert _route(words) == name, words

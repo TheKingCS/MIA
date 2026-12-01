@@ -67,7 +67,8 @@
       "price_my_goods",
       "customers_this_month",
       "side_business_start",
-      "wood_to_sell"
+      "wood_to_sell",
+      "product_margin"
     ],
     "actions": [
       "customer.add",
@@ -147,7 +148,8 @@
       "price_my_goods": "observe",
       "customers_this_month": "observe",
       "side_business_start": "observe",
-      "wood_to_sell": "observe"
+      "wood_to_sell": "observe",
+      "product_margin": "observe"
     },
     "outside": []
   },

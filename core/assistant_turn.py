@@ -2336,6 +2336,17 @@ _OWN_TOOLS = (
                                      r"year| so far)?\s*[?.!]*\s*$", re.I), False),
     ("canned_this_year", re.compile(r"^\s*(?:hey mia,? )?how many (?:jars|quarts|pints) (?:did|have) (?:i|we) (?:can|canned|put "
                                     r"up)(?: (?:this|so far this) year| so far)?\s*[?.!]*\s*$", re.I), False),
+    # what one product keeps, what to make next, the filament left (a sweep, 2026-12-01: "am I making money on cutting
+    # boards?" had reached the rentals plan; the others the model)
+    ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:making|losing) money (?:on|with) (?:my |the )?[a-z' -]{3,40}?|"
+                                  r"(?:is|are) (?:my |the )?[a-z' -]{3,40}? (?:profitable|worth (?:it|making)|making money)|how "
+                                  r"much (?:do|does) (?:i|we) (?:make|keep|clear) (?:on|from) (?:a|each|one|every|my|the) "
+                                  r"[a-z' -]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|build|print) next(?: for the (?:shop|"
+                                     r"business|store))?\s*[?.!]*\s*$", re.I), False),
+    ("filament", re.compile(r"^\s*(?:hey mia,? )?(?:how much filament (?:do i have|is) left|how(?:'s| is) my filament|do i "
+                            r"need (?:more |to order )?filament|what filament (?:do i have|should i order))\s*[?.!]*\s*$",
+                            re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3378,8 +3389,8 @@ def _own_tool_for(context, said: str):
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
-    a harvest or a crop's plants only for a crop she knows, how often only for his task or a machine's part), and
-    that's
+    a harvest or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
+    product's margin only for a product of his), and that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
     actions = getattr(context, "assistant_actions", None)
@@ -3402,6 +3413,11 @@ def _own_tool_for(context, said: str):
 
             if _pp.load_named(_pp.loads(context)[0], said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads
+        if name == "product_margin":
+            from core.product_pricing import product_named
+
+            if product_named(context, said) is None:
+                continue  # "am I making money on rentals?", a product he doesn't have: never a product's margin
         if name == "maintenance_how_often":
             from core import maintenance_said as _ms
 

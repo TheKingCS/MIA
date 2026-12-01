@@ -12,10 +12,14 @@ count of each); added up across those jobs and divided by all the pieces made, s
 the average of what they really took. At his quoting rate (`workshop.labor_rate_per_hour`) that's the least a piece
 should sell for; a product whose price is under it is named, with the gap and what the price would be at his rate.
 Without a rate, the materials and hours a piece are said and he's asked for one. A product no finished job made, or
-made with no hours logged, is said as not worked out, never guessed. Read-only.
+made with no hours logged, is said as not worked out, never guessed. `margin` answers "am I making money on cutting
+boards?" for the one product his words name (`product_named`): what a piece keeps, and an hour, against his rate.
+Read-only.
 """
 
 from __future__ import annotations
+
+from typing import Optional
 
 from core.logger import get_logger
 
@@ -80,6 +84,73 @@ def checked(context) -> list[dict]:
                     "materials": p["materials"] if p else None, "hours": p["hours"] if p else None, "floor": floor,
                     "gap": round(floor - product.base_price, 2) if floor is not None else None})
     return sorted(out, key=lambda r: -(r["gap"] or -1e9))
+
+
+def product_named(context, words: str):
+    """His one product his words name (its name's words all said, else the one whose name holds a said word), or
+    None."""
+    import re
+
+    products = getattr(context, "products", None)
+    if products is None:
+        return None
+    said = set(w.rstrip("s") for w in re.findall(r"[a-z]+", str(words or "").lower()) if len(w) > 2)
+    items = list(products.all_products())
+    whole = [p for p in items if p.name and all(w.rstrip("s") in said for w in re.findall(r"[a-z]+", p.name.lower())
+                                                  if len(w) > 2)]
+    if len(whole) == 1:
+        return whole[0]
+    some = [p for p in items if p.name and said & set(w.rstrip("s") for w in re.findall(r"[a-z]+", p.name.lower())
+                                                      if len(w) > 2)]
+    return some[0] if len(some) == 1 else None
+
+
+def margin(context, words: str) -> Optional[str]:
+    """For "am I making money on cutting boards?": the product his words name, its price, what a piece takes in
+    materials and hours (from his finished, timed jobs), what it keeps a piece and an hour, and against his rate;
+    None when his words name no product of his (the model's)."""
+    from core.region import money
+
+    product = product_named(context, words)
+    if product is None:
+        return None
+    price = float(product.base_price or 0)
+    if not price:
+        return f"{product.name} has no price yet: set one in the Workshop and I'll say what it keeps."
+    p = per_piece(context).get(product.product_id)
+    if not (p and p["timed"]):
+        return (f"{product.name} sells at {money(price)}, but no finished build of it has its hours and materials "
+                "logged, so I can't say what it keeps. Log the next build's time and materials in the Workshop.")
+    keeps = price - p["materials"]
+    hourly = keeps / p["hours"] if p["hours"] else None
+    out = (f"{product.name}: sells at {money(price)}, takes about {money(p['materials'])} in materials and "
+           f"{p['hours'] * 60:.0f} minutes a piece, so it keeps about {money(keeps)} a piece"
+           + (f", about {money(hourly)} an hour" if hourly is not None else "") + ".")
+    config = getattr(context, "config", None)
+    rate = float(config.get("workshop.labor_rate_per_hour", 0) or 0) if config is not None else 0.0
+    if rate and hourly is not None:
+        out += (" That's above your " if hourly >= rate else " That's under your ") + f"{money(rate)} an hour."
+        if hourly < rate:
+            out += f" At your rate it would sell for about {money(p['materials'] + p['hours'] * rate)}."
+    elif keeps <= 0:
+        out += " It sells for less than its materials."
+    return out
+
+
+def register_product_margin_actions(registry) -> None:
+    """Registers product_margin (read only)."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="product_margin", domain="business",
+        description="Whether one of his products makes money: its price, materials and time a piece, and what it "
+                    "keeps a piece and an hour against his rate.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: margin(c, str(a.get("question") or "")) or "Which product? Say it as it's named.",
+        prompt_arg="question",
+        trigger_phrases=("making money on", "profitable", "make on each", "keep on each"),
+    ))
 
 
 def say(context) -> str:
