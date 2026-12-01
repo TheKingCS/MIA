@@ -17,6 +17,13 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   hasn't come (core/unusual.py).
 - Every answer sheet's "also touches" (core/also_touches.py), the character sheet's guilds and titles, measured
   carpentry checks, gardening checks from his records, the greenhouse's schedule and modes in simulation.
+- Talking it through (later the same day; his question "how well can she guide me through using them?"): two live
+  sweeps of his kind of questions, each miss answered in code. "Why?" after a code answer is its own reasons. The
+  food plan becomes a garden plan, and an invention becomes a mission. Also answered in code: what a structure costs
+  to build, priced whole; solar sized; whether the homestead pays for itself; the money levers his records show
+  (core/money_moves.py); what he has to sell at market (core/market_offer.py); what to build next; how to start
+  off-grid with no money; the biggest power loads; the homestead's month. A fresh review fixed seven routing and
+  money bugs (a92b6f4d). The lesson is in K-0506: never end a route in a bare `.*$`.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
