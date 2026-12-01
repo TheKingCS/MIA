@@ -82,6 +82,8 @@
       "seed_starting",
       "planting_depth",
       "harvest_when",
+      "compost_time",
+      "fertilizer_homemade",
       "crop_plants_for"
     ],
     "actions": [
@@ -142,6 +144,8 @@
       "seed_starting": "observe",
       "planting_depth": "observe",
       "harvest_when": "observe",
+      "compost_time": "observe",
+      "fertilizer_homemade": "observe",
       "crop_plants_for": "observe"
     },
     "outside": []

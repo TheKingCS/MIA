@@ -87,7 +87,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   year's jars (1fa0405c); what one product keeps, what to make next, the filament left (224a3bbd); his to-do list
   and next lesson (bb4a0e05); whether the garden pays for itself (56b360d4); what going fully off grid costs
   (core/offgrid_cost.py: power and battery for his kWh or his essentials, backup, a well, a wood stove, totalled,
-  leaving out what he says he has; K-0514). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  leaving out what he says he has; K-0514). A twenty-second sweep: what he made from one thing ("selling eggs this
+  year"), a year's food storage and his days of food, a goat's or a cow's milk and a sheep's wool, meat chickens'
+  cost, how long compost takes, his own fertilizer, the fall garden from his first frost, how big a cistern (K-0515).
+  Still the model's: "is it cheaper to buy or grow my own food?" (needs the garden's costs beside its harvest's
+  worth). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

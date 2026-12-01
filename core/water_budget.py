@@ -20,6 +20,9 @@ tool `log_water_level`, kept in the data logger as `water:<name>`), each at its 
 **What comes in**: the roof he catches from (`water.roof_sqft`, set by voice) against his rain gauge's last 30 days
 (core/rain_catchment.py).
 
+**How big a cistern** (`cistern_size`): the uses a day times his dry spell (a month unless he says), outdoor alone
+and with the house, each as the smallest common tank that holds it (a sweep, 2026-12-01: it went to the model).
+
 Then the days the stored water carries the outdoor uses and the animals (the house is often on a well or the town's
 water; with no other source it's said with the house too). Every estimate is marked as one. Read-only, but for the
 level he logs.
@@ -165,3 +168,47 @@ def say(context, today: Optional[date] = None) -> str:
     else:
         parts.append("No catchment roof set: tell me its size (\"my catchment roof is 600 square feet\").")
     return " ".join(parts)
+
+
+TANK_SIZES = (550, 1100, 1500, 2500, 3000, 5000, 10000, 15000, 20000, 30000)  # common poly and steel tank gallons
+DRY_DAYS = 30  # a month without rain, unless he says his dry spell
+_DAYS_SAID = re.compile(r"(\d{1,3})\s*(day|week|month)s?", re.I)
+
+
+def _tank_for(gallons: float) -> str:
+    """Pure logic. The smallest common tank that holds it, or how many of the largest."""
+    for size in TANK_SIZES:
+        if size >= gallons:
+            return f"a {size:,} gallon tank"
+    many = -(-gallons // TANK_SIZES[-1])
+    return f"{many:.0f} tanks of {TANK_SIZES[-1]:,} gallons"
+
+
+def cistern_size(context, words: str = "") -> str:
+    """For "how big should my cistern be?": what the place uses a day (`uses`) times the dry spell his words say
+    (a month unless said), outdoor uses alone and with the house, each as the common tank that holds it, and what he
+    stores now."""
+    found = _DAYS_SAID.search(str(words or ""))
+    if found:
+        days = int(found.group(1)) * {"day": 1, "week": 7, "month": 30}[found.group(2).lower()]
+        span = f"{found.group(1)} {found.group(2).lower()}{'s' if found.group(1) != '1' else ''}"
+    elif re.search(r"\b(?:dry season|summer)\b", str(words or ""), re.I):
+        days, span = 90, "a 90-day dry season"
+    else:
+        days, span = DRY_DAYS, "a month with no rain"
+    used = uses(context)
+    total = sum(u["gal_day"] for u in used)
+    outdoor = sum(u["gal_day"] for u in used if u["use"] != "the house")
+    parts = [f"For {span}:"]
+    if outdoor:
+        parts.append(f"the garden, orchard and animals use about {outdoor:g} gallons a day, so about "
+                     f"{outdoor * days:,.0f} gallons ({_tank_for(outdoor * days)});")
+    parts.append(f"with the house on it too ({total:g} gallons a day), about {total * days:,.0f} gallons "
+                 f"({_tank_for(total * days)}).")
+    tanks = stored(context)
+    held = sum(t["gallons"] for t in tanks)
+    tail = (f" Your logged tanks hold {held:,.0f} gallons now (their latest readings), not their size." if tanks else "")
+    return (" ".join(parts) + tail + " Size it to your driest stretch, not the average month: tell me it (\"for 60 "
+            "days\"). The house figure is a usual household's 80 gallons a person; a careful off-grid one uses far "
+            "less, and drinking water alone is a gallon a person a day. Ask \"how much water does my roof catch?\" for "
+            "what refills it.")

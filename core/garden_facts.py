@@ -15,6 +15,9 @@ extension guides, said as rules of thumb:
 - **How long canned food lasts** (`canned_life`): home-canned best within a year for quality (the National Center for
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
+- **How long compost takes** (`compost_time`) and **making his own fertilizer** (`fertilizer_homemade`): a hot pile
+  1 to 3 months, a cold one 6 to 12; compost, aged manure (the USDA organic rule's 90 and 120 days), comfrey tea, wood
+  ash only where the soil's acid, and a soil test first (a sweep, 2026-12-01: both went to the model).
 
 Read only.
 """
@@ -183,8 +186,33 @@ def canned_life(context, words: str = "", today: Optional[date] = None) -> str:
     return out
 
 
+def compost_time(context, words: str = "") -> str:
+    """For "how long does compost take?": a hot pile and a cold one, how to tell it's done, and what speeds it."""
+    return ("A hot pile, built about 3 feet each way with roughly 3 parts browns (leaves, straw, cardboard) to 1 part "
+            "greens (kitchen scraps, grass, manure), kept as damp as a wrung-out sponge and turned when it cools "
+            "(about weekly), runs 130 to 160 F and is done in 1 to 3 months. A cold pile left alone takes 6 to 12 "
+            "months or more. It's done when it's dark, crumbly and smells like earth, you can't tell what went in, and "
+            "it no longer heats up after a turn; let it cure 2 to 4 weeks before it goes on seedlings. Faster: chop "
+            "things small, more greens if it won't heat, more browns if it smells. Manure from meat-eaters, and "
+            "diseased plants, stay out of it.")
+
+
+def fertilizer_homemade(context, words: str = "") -> str:
+    """For "how do I make my own fertilizer?": what the homestead already makes, what each gives, and the soil test
+    first."""
+    return ("Most of it the homestead already makes. Compost is the base: an inch or two on the beds each year. Aged "
+            "manure: chicken manure is strong in nitrogen, so compost it or age it 6 months first (rabbit manure can "
+            "go straight on); keep fresh manure 90 days off anything eaten that touches soil, 120 days for root crops "
+            "(the USDA organic rule). Comfrey or nettle tea: a bucket of leaves under water for 3 to 5 weeks, then "
+            "about 1 part to 10 of water, for potassium and nitrogen. Wood ash adds potassium and raises the soil's pH, "
+            "so only a light dusting where a soil test says it's acid. Crushed eggshells add calcium slowly; grass "
+            "clippings mulch and feed nitrogen. A soil test first (your county extension office does them cheaply) "
+            "tells you what's short, so you add only that.")
+
+
 def register_garden_fact_actions(registry) -> None:
-    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready and canned_life (read only)."""
+    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready, canned_life, compost_time and
+    fertilizer_homemade (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -202,6 +230,12 @@ def register_garden_fact_actions(registry) -> None:
         ("canned_life", canned_life, "kitchen", "How long canned food lasts, home-canned and store-bought, and his "
                                                 "shelf's oldest batch.",
          ("canned goods last", "canned food last", "how long do canned", "home canned last")),
+        ("compost_time", compost_time, "project_plans", "How long compost takes, hot pile or cold, and how to tell "
+                                                        "it's done.",
+         ("compost take", "compost to be ready", "compost is ready", "compost done")),
+        ("fertilizer_homemade", fertilizer_homemade, "project_plans", "How to make his own fertilizer from what the "
+                                                                      "homestead makes, and the soil test first.",
+         ("make my own fertilizer", "homemade fertilizer", "natural fertilizer", "organic fertilizer")),
     ):
         registry.register(AssistantAction(name=name, domain=domain, description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),

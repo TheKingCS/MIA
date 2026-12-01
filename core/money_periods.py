@@ -24,7 +24,9 @@ sheet's words). From his own records:
   balance: none is linked).
 - `made`: everything he took in for the period (this month when none is said), his household income by where it
   came from and the shop's sales (the eighteenth live sweep, 2026-12-01: the business plan had said only the
-  business's $0.00, and "where did it come from?" was "not available"); registered as money_made.
+  business's $0.00, and "where did it come from?" was "not available"); registered as money_made. "How much did I
+  make selling eggs this year?" is the part from the thing named (`from_thing`): his income lines and the shop's
+  sales whose name says it (a sweep, 2026-12-01: it went to the model); none that say it, said, with the whole.
 
 `period(words, today)` reads "today", "yesterday", "this week", "last week", "this month", "last month", "this year",
 "last year" and a month by name ("in October": the latest one not after today; "in March 2025" that year, said in
@@ -172,12 +174,82 @@ def _sources(context, start: date, end: date) -> list:
     return sorted(((k, v) for k, v in got.items() if v), key=lambda kv: -kv[1])
 
 
+# "selling eggs", "from the eggs", "on firewood": the thing the money came from, before any period
+_FROM_THING = re.compile(r"\b(?:selling|from selling|from|on|off)\s+(?:my |the |our |all (?:my |the |our )?)?"
+                         r"(?P<thing>[a-z][a-z' -]{1,30}?)(?=\s+(?:this|last|so far|today|yesterday|in (?:19|20|"
+                         r"january|february|march|april|may|june|july|august|september|october|november|december))\b|"
+                         r"\s*[?.!]*\s*$)", re.I)
+# his pay is the whole answer's, never a thing; nor "on the side", "on average", "on top of", "off of the sale"
+_NOT_A_THING = re.compile(r"^(?:it|that|this|them|those|side|month|year|week|hour|average|total|job|work|paycheck|"
+                          r"salary|wages)$|^(?:of|top|top of)\b", re.I)
+
+
+def from_thing(words: str) -> str:
+    """Pure logic. The thing his words say the money came from ("how much did I make selling eggs this year?" ->
+    "eggs"), or ""."""
+    found = _FROM_THING.search(str(words or ""))
+    thing = found.group("thing").strip().lower() if found else ""
+    return "" if _NOT_A_THING.search(thing) else thing
+
+
+def says_thing(thing: str) -> "re.Pattern":
+    """Pure logic. A whole-word pattern for the thing and its singular ("eggs" finds "Egg sales", never "Eggplant";
+    "bees" never "Beef"): a trailing "s" comes off (an "oes" word's "es"), then an optional "s" or "es" goes back on,
+    matched as whole words."""
+    words = thing.split()
+    last = words[-1] if words else thing
+    if len(last) > 4 and last.endswith("oes"):
+        last = last[:-2]  # tomatoes, potatoes
+    elif len(last) > 3 and last.endswith("s") and not last.endswith("ss"):
+        last = last[:-1]
+    stem = " ".join([*words[:-1], last]) if words else last
+    return re.compile(r"\b" + re.escape(stem) + r"(?:e?s)?\b", re.I)
+
+
+def _thing_rows(context, thing: str, start: date, end: date) -> list:
+    """(name, amount) of his income lines and the shop's sales between the days whose name says `thing` (its
+    singular too, whole words: "egg" in "Egg sales", "Sold Farm-fresh eggs", never "Eggplant", `says_thing`)."""
+    says = says_thing(thing)
+    got: dict = {}
+    s, e = start.isoformat(), end.isoformat()
+    budget = getattr(context, "budget", None)
+    if budget is not None:
+        for entry in budget.all_income():
+            if entry.entity_id or not (s <= str(entry.date)[:10] <= e):
+                continue
+            name = entry.description.split(":")[0].strip()[:40] if entry.description else (entry.category or "")
+            if says.search(f"{entry.category or ''} {entry.description or ''}"):
+                got[name or thing] = got.get(name or thing, 0.0) + float(entry.amount or 0)
+    ledger = getattr(context, "ledger", None)
+    if ledger is not None:
+        for entry in ledger.all_revenue():
+            if not (s <= str(entry.date)[:10] <= e) or not says.search(entry.description or ""):
+                continue
+            name = re.sub(r"^Sold\s+", "", entry.description or "")[:40] or thing
+            got[name] = got.get(name, 0.0) + float(entry.amount or 0)
+    return sorted(((k, v) for k, v in got.items() if v), key=lambda kv: -kv[1])
+
+
 def made(context, words: str = "", today: Optional[date] = None, every: bool = False) -> str:
     """For "how much money did I make this month?": everything he took in for the period (this month when none is
     said), household income and the shop's sales, with where the most came from (`every`: each source, for "where did
-    it come from?")."""
+    it come from?"); with a thing named ("selling eggs"), the part from it (`from_thing`), else that none says it and
+    the whole."""
     today = today or date.today()
     start, end, label = period(words, today) or (today.replace(day=1), today, "this month")
+    thing = "" if every else from_thing(words)
+    if thing:
+        mine = _thing_rows(context, thing, start, end)
+        if mine:
+            total = sum(v for _k, v in mine)
+            parts = f" ({', '.join(f'{k} {_money(v)}' for k, v in mine[:3])})" if len(mine) > 1 else ""
+            return (f"From {thing} {label}: {_money(total)}{parts}. That's the income and sales logged with "
+                    f"{thing} in their name; a sale that wasn't told to me isn't in it.")
+        rows = _sources(context, start, end)
+        whole = (f" All you took in {label}: {_money(sum(v for _k, v in rows))}, the most from "
+                 f"{rows[0][0]}." if rows else "")
+        return (f"Nothing logged {label} says {thing}.{whole} Tell me each sale (\"sold 3 dozen eggs for "
+                f"{_money(15)}\") and I'll count it.")
     rows = _sources(context, start, end)
     if not rows:
         return (f"Nothing logged as coming in {label}: no income and no sales. Tell me as it comes (\"got paid "

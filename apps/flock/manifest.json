@@ -55,7 +55,9 @@
       "start_selling_eggs",
       "livestock_land",
       "livestock_water",
-      "steer_cost"
+      "steer_cost",
+      "livestock_yield",
+      "broiler_cost"
     ],
     "actions": [
       "flock.add",
@@ -100,7 +102,9 @@
       "start_selling_eggs": "observe",
       "livestock_land": "observe",
       "livestock_water": "observe",
-      "steer_cost": "observe"
+      "steer_cost": "observe",
+      "livestock_yield": "observe",
+      "broiler_cost": "observe"
     },
     "outside": []
   },

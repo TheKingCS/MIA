@@ -17,7 +17,9 @@ frost is April 20"); everything else is read-only. With nothing due yet (winter)
 coming and when (`coming_up`), so "what should I plant this month?" in December says what's next. `say_next_month`
 answers "what about next month?": what falls in next calendar month, with the days counted from today.
 `say_seed_starting` answers "when do I start the seeds?": each crop started indoors and its date, still ahead, from
-his frost (the nineteenth live sweep, 2026-12-01).
+his frost (the nineteenth live sweep, 2026-12-01). `say_fall` answers "what should I plant in the fall?": each
+cold-hardy crop's last day to sow or transplant, counted back from his first frost (`fall_dates`), this year's still
+ahead, else next year's (a sweep, 2026-12-01: she had asked for his spring frost).
 """
 
 from __future__ import annotations
@@ -292,6 +294,56 @@ def say_garlic(context, today: Optional[date] = None) -> str:
                 f"frost; if the ground isn't frozen yet, you can still get it in now. " + how)
     return (f"Garlic goes in this fall, from about your first frost ({first:%b} {first.day}) to {end:%b} {end.day}, so "
             f"the cloves root before the ground freezes. " + how)
+
+
+FALL_FACTOR = 14  # days added for fall's shorter, cooler days (the extension guides' "fall factor")
+_NOT_FALL = ("onion", "leek", "potato", "parsley")  # too slow, or spring's only
+
+
+def fall_dates(first_frost: date) -> list[dict]:
+    """Pure logic. The fall garden from his first frost: each hardy or half-hardy crop and its last day to sow
+    (or transplant), counted back by its days to harvest and `FALL_FACTOR`; a transplant's seed starts 6 weeks
+    before. Soonest first: [{name, step, on, start}]."""
+    from core.garden_plans import CROPS
+
+    out = []
+    for crop in CROPS.values():
+        if crop.frost == "tender" or crop.id in _NOT_FALL:
+            continue
+        on = first_frost - timedelta(days=crop.days + FALL_FACTOR)
+        indoors = crop.start == "indoors"
+        out.append({"name": crop.name, "step": "transplant by" if indoors else "sow by", "on": on,
+                    "start": on - timedelta(weeks=6) if indoors else None})
+    return sorted(out, key=lambda x: x["on"])
+
+
+def say_fall(context, today: Optional[date] = None) -> str:
+    """For "what should I plant in the fall?": the fall garden's last days from his first frost (`fall_dates`), the
+    ones still ahead this year, else next year's, and garlic after the frost; without his first frost, asked for."""
+    today = today or date.today()
+    first = _first_frost(context, today)
+    if first is None:
+        return ("For a fall garden I count back from your first fall frost: tell me it (\"my first frost is October "
+                "15\") and I'll give each crop its last day to sow. The fall crops are the cold-hardy ones: lettuce, "
+                "spinach, kale, chard, peas, carrots, beets, radishes, turnips, broccoli and cabbage, and garlic after "
+                "the frost.")
+    garlic_end = first + timedelta(days=42)  # garlic still goes in until about six weeks past the frost
+    garlic = (f" Garlic goes in now: from your first frost ({first:%b} {first.day}) to about {garlic_end:%b} "
+              f"{garlic_end.day}, while the ground isn't frozen." if first <= today <= garlic_end else "")
+    ahead = [x for x in fall_dates(first) if x["on"] >= today - timedelta(days=7)]
+    label = "this fall"
+    if not ahead:
+        try:
+            first = first.replace(year=first.year + 1)
+        except ValueError:  # a Feb 29 frost
+            first = first.replace(year=first.year + 1, day=28)
+        ahead, label = fall_dates(first), f"next year's fall (your first frost about {first:%b} {first.day})"
+    lines = [f"{x['name']} {x['step']} {x['on']:%b} {x['on'].day}"
+             + (f" (seed indoors about {x['start']:%b} {x['start'].day})" if x["start"] else "") for x in ahead[:14]]
+    garlic = garlic or f" Garlic goes in after the frost, from about {first:%b} {first.day}."
+    return (f"For {label}, counted back from your first frost by each crop's days to harvest plus two weeks for the "
+            f"shorter days: " + "; ".join(lines) + "." + garlic + " Kale, spinach and carrots taste sweeter after a "
+            "frost; a row cover stretches the season.")
 
 
 def say_crop(context, said: str, today: Optional[date] = None) -> str:

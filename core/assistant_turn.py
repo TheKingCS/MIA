@@ -1019,6 +1019,11 @@ _PLANT_WHEN = re.compile(r"^\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+(?:ne
 _PLANT_NOW = re.compile(r"^\s*what (?:should|can|could|do) (?:i|we) (?:plant|sow|grow|start (?:planting|seeds|in the "
                         r"garden|now|this month|indoors))(?: (?:now|in the spring|this "
                         r"spring|this month|this week|next|soon|in the garden|this time of year))?\s*\??\s*$", re.I)
+_PLANT_FALL = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could|do) (?:i|we) (?:plant|sow|grow)(?: (?:in|for) "
+                         r"(?:the|a|my|our))? (?:fall|autumn)(?: garden)?|what (?:can|should) (?:i|we) (?:plant|sow|grow) "
+                         r"(?:this|next) (?:fall|autumn)|what (?:goes|grows) (?:in|well in) a (?:fall|autumn) garden|when "
+                         r"(?:do|should) (?:i|we) (?:plant|start) (?:my|our|a|the) (?:fall|autumn) garden)\s*[?.!]*\s*$",
+                         re.I)
 _KIT_ASK = re.compile(r"^\s*(?:what\s+(?:should|would|do i|goes|do you)\s+(?:be\s+|go\s+|i\s+(?:put|pack|have|keep|need)\s+|"
                       r"need\s+|put\s+|pack\s+)?(?:in|into|for)\s+|check\s+|am i missing\s+(?:anything\s+)?(?:from|in|for)?\s*)"
                       r"(?:a|an|my|the|our)?\s*(?:72[- ]?hour|go[- ]?|bug[- ]?out|emergency|disaster|get[- ]home)\s*(?:bag|kit)s?"
@@ -1033,7 +1038,8 @@ def _garden_kit_reply(context, prompt: str):
     Never "when should I start selling tomatoes?" (a verb after start), and the kit only when what's in it is asked.
     Spring and string are crops' words, never a verb ("start spring peas").
     "What should I plant in the spring?" is what's due to plant from his frost (core/planting_now.say_now,
-    `_PLANT_NOW`); "when should I plant garlic?" is fall's, from his first frost (planting_now.say_garlic); "my last
+    `_PLANT_NOW`); "what should I plant in the fall?" the fall garden from his first frost (planting_now.say_fall,
+    `_PLANT_FALL`); "when should I plant garlic?" is fall's, from his first frost (planting_now.say_garlic); "my last
     frost is April 20" is kept as his frost date (planting_now.keep_frost)."""
     found = _PLANT_WHEN.match(prompt)
     try:
@@ -1042,6 +1048,8 @@ def _garden_kit_reply(context, prompt: str):
         kept = _planting.keep_frost(context, prompt)  # "my last frost is April 20": kept, then what's due from it
         if kept is not None:
             return kept
+        if _PLANT_FALL.match(prompt):  # the fall garden from his first frost (a sweep, 2026-12-01: spring's frost asked)
+            return _planting.say_fall(context)
         if _PLANT_NOW.match(prompt):  # "what should I plant in the spring?": what's due from his frost (the live sweep)
             from core import planting_now
 
@@ -2214,7 +2222,10 @@ _OWN_TOOLS = (
     # never "what did I make this month?", which may be what he built or cooked (tests/test_code_routes_corpus.py)
     ("money_made", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:did|have) (?:i|we) (?:make|made|earn|earned|"
                               r"bring in|brought in|take in|taken in)|what did (?:i|we) (?:earn|bring in|take in)|how "
-                              r"much (?:money )?(?:came|has come) in)(?: (?:this|last) (?:month|week|year)| (?:so far )?this "
+                              r"much (?:money )?(?:came|has come) in)(?: (?:selling|from selling|from|on|off) (?!(?:(?:my|"
+                              r"the|our) )?(?:it|that|side|job|work|paycheck|salary|wages|average|total|top|of|hour|"
+                              r"month|year|week)\b)(?:my |the |our )?[a-z][a-z' -]{1,30}?)?"
+                              r"(?: (?:this|last) (?:month|week|year)| (?:so far )?this "
                               r"(?:month|week|year)| in (?:january|february|march|april|may|june|july|august|september|"
                               r"october|november|december)| today| so far)?\s*[?.!]*\s*$", re.I), True),
     # raising pigs: the feed, the weeks to butcher weight and the cost (the nineteenth sweep: the model had cited the
@@ -2372,9 +2383,54 @@ _OWN_TOOLS = (
                                 r"homestead)))?(?:,? (?:if|when|since) (?:we|i) (?:use|(?:already )?(?:have|own|got)) "
                                 r"[^?.!]{1,60}|,? (?:we|i) (?:use|(?:already )?(?:have|own|got)) [^?.!]{1,60})?"
                                 r"\s*[?.!]*\s*$", re.I), True),
-    ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
+    # what a dairy goat, a family cow or a sheep gives; how long compost takes; making his own fertilizer (a sweep,
+    # 2026-12-01: each went to the model); never "how much milk do I have" (the pantry) or "how much compost do I need"
+    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
+                                   r"my|our|\d{1,2}|two|three|four|five|six) (?:(?:dairy|milk|family|jersey|nubian|"
+                                   r"nigerian dwarf|alpine|lamancha) )?(?:goats?|does|cows?|sheep|ewes?) (?:give|make|"
+                                   r"produce)(?: (?:a|per) (?:day|year))?\s*[?.!]*\s*$", re.I), True),
+    ("broiler_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|would|will) it cost (?:me |us )?to raise (?:\d{1,4} "
+                                r")?(?:(?:cornish(?: cross)?|freedom ranger|red ranger) )?(?:chickens? for meat|meat "
+                                r"(?:chickens|birds)|broilers|cornish(?: cross(?:es)?| rocks)?|(?:freedom |red )?rangers)|"
+                                r"how much (?:does|do) (?:a |it cost to raise a )?(?:meat (?:chicken|bird)|broiler) cost "
+                                r"(?:to raise)?|is it (?:cheaper|worth it) to raise (?:my own )?(?:meat chickens|broilers|"
+                                r"chickens for meat)(?: than (?:buying|store[- ]bought)(?: chicken)?)?|is raising (?:my own )?"
+                                r"(?:meat chickens|broilers|chickens for meat) (?:cheaper|worth it)(?: than (?:buying|"
+                                r"store[- ]bought)(?: chicken)?)?)\s*[?.!]*\s*$", re.I), True),  # never a bare "is it worth it?"
+    ("cistern_size", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:big|large) (?:should|does|do|would) (?:my|our|the|a) "
+                                r"(?:cistern|water (?:storage )?tank|rain(?:water)? tank|water storage) (?:be|need to be)|"
+                                r"how (?:big|large) (?:of )?a (?:cistern|water (?:storage )?tank|rain(?:water)? tank) "
+                                r"(?:do|should|would) (?:i|we) (?:need|get|buy)|how much water (?:storage )?(?:do|should) "
+                                r"(?:i|we) (?:need to )?(?:store|have|keep) (?:for|to get through) (?:the |a )?(?:dry "
+                                r"season|summer|drought|\d{1,3} (?:days|weeks|months)))(?: (?:for|to get through|to last) "
+                                r"(?:the |a )?(?:dry season|summer|drought|\d{1,3} (?:days?|weeks?|months?)))?"
+                                r"\s*[?.!]*\s*$", re.I), True),
+    ("compost_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|do|will|would) (?:it take )?(?:for )?(?:compost|a "
+                                r"compost pile|my compost|the compost|composting)(?: pile)?(?: take| to (?:be ready|finish|"
+                                r"break down|be done))?(?: to (?:be ready|finish|break down))?|how (?:do|can) (?:i|you) "
+                                r"(?:tell|know) (?:when |if )?(?:my |the )?compost is (?:ready|done|finished))\s*[?.!]*\s*$",
+                                re.I), False),
+    ("fertilizer_homemade", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|could|should) (?:i|we) make (?:my|our) own "
+                                       r"(?:fertili[sz]er|plant food)|how (?:do|can) (?:i|we) (?:fertili[sz]e|feed) (?:my|"
+                                       r"the|our) garden (?:naturally|organically|for free|without buying (?:any )?"
+                                       r"fertili[sz]er)|what(?:'s| is) (?:a )?(?:good )?(?:homemade|natural|organic|free) "
+                                       r"fertili[sz]er(?: for (?:my|the|our) garden)?)\s*[?.!]*\s*$", re.I), False),
+    # a year's food storage, worked out (a sweep, 2026-12-01: it and "how many days of food do I have?" went to the model)
+    ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?(?:how much food (?:do|should|would|will) (?:i|we) (?:need to )?"
+                                   r"(?:store|stock ?pile|put (?:away|by)|keep)(?: (?:for|to last))? (?:a|one|1) year|how "
+                                   r"much food storage (?:do|should|would) (?:i|we) need(?: for (?:a|one) year)?|"
+                                   r"what(?:'s| is| does) a year(?:'s| of) (?:food|food storage|food supply)(?: look like| "
+                                   r"take)?|how (?:much|do i build|do we build) a year(?:'s)? (?:supply )?of food)"
+                                   r"(?: for (?:a family of (?:\d{1,2}|two|three|four|five|six)|(?:\d{1,2}|two|three|four|"
+                                   r"five|six) (?:people|of us)|us|me|my family|our family|the family))?\s*[?.!]*\s*$",
+                                   re.I), True),
+    ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?(?:how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
-                                r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
+                                r"food and water) last(?: (?:us|me))?|how many (?:days|weeks|months) of food (?:do|have) "
+                                r"(?:i|we)(?: got| have)?(?: (?:stored|put away|on hand|in storage|left))?|how much food storage (?:do|have) "
+                                r"(?:i|we)(?: got| have)?|how much food (?:do|"
+                                r"have) (?:i|we) (?:got |have )?(?:stored|put away|on hand|in storage))\s*[?.!]*\s*$",
+                                re.I), False),
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
                                  r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),

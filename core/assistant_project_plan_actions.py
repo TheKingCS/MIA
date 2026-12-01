@@ -176,6 +176,13 @@ def _fruit_facts(context, arguments: dict) -> str:
     return orchard.say_kind(str(arguments.get("fruit") or ""))
 
 
+def _cistern_size(context, arguments: dict) -> str:
+    """Tool cistern_size: the tank his uses need through his dry spell (core/water_budget.cistern_size)."""
+    from core import water_budget
+
+    return water_budget.cistern_size(context, str(arguments.get("question") or ""))
+
+
 def _water_budget(context, arguments: dict) -> str:
     """Tool water_budget: the whole property's water a day and a month, what's stored and caught
     (core/water_budget.say)."""
@@ -237,8 +244,8 @@ def _seed_starting(context, arguments: dict) -> str:
 def register_project_plan_actions(registry) -> None:
     """Registers seed_starting (each crop's seed-starting date from his frost), plan_with_me, change_plan (a draft's
     sizes, beds, crops, frosts, stages and notes; its build is
-    chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget
-    and log_water_level (the property's water, core/water_budget.py),
+    chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget,
+    cistern_size and log_water_level (the property's water, core/water_budget.py),
     orchard_this_month and fruit_tree_facts (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
     named, and his yearly rain kept when he says it; a
     roof's gallons, core/rain_catchment.py), log_harvest and
@@ -311,6 +318,15 @@ def register_project_plan_actions(registry) -> None:
                          "make a standoff"),
     ))
     registry.register_domain_keywords("water", ("cistern", "water tank", "rain barrels", "water budget", "well water"))
+    registry.register(AssistantAction(
+        name="cistern_size", domain="water",
+        description="How big a cistern or water tank his place needs: its uses a day through his dry spell (a month "
+                    "unless he says), outdoor alone and with the house, as the common tank that holds it.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=_cistern_size, prompt_arg="question",
+        trigger_phrases=("how big should my cistern", "cistern size", "size a cistern", "how big a water tank"),
+    ))
     registry.register(AssistantAction(
         name="water_budget", domain="water",
         description="The whole property's water: what the house, garden, orchard and flock use a day and a month, "

@@ -20,6 +20,9 @@ skills ... offline"), worked out in code from his own pantry (core/kitchen_manag
   counted, never guessed.
 - **Not counted** (said plainly): power needs his batteries and generator; it waits for him (brainstorm 4.1).
 
+`year_supply(context, words)` answers "how much food do I need to store for a year?": the long-standing "basic
+four" year (`YEAR_PER_ADULT`) for the people his words say, and how far his staples go toward it.
+
 `say(context)` answers "how prepared am I?"; its water part, `water_lines(context)`, is also the drinking half of
 "how many days of water do I have?" (core/assistant_turn.py says the property's stored water after it).
 """
@@ -206,3 +209,38 @@ def say(context, today: Optional[date] = None) -> str:
         log.exception("Preparedness: the power line failed")
         parts.append("Power: I couldn't count the fuel just now.")
     return " ".join(parts)
+
+
+# a year's basic storage for an adult (the long-standing "basic four" food storage guide, with legumes, as extension
+# and church food storage guides give it): about 2,500 calories a day from these alone (400 lb of grain at about 1,600
+# calories a pound, the rest likewise); the garden, the freezer and canned food make it a diet
+YEAR_PER_ADULT = (("grains (wheat, rice, oats, flour, pasta, cornmeal)", 400.0, "lb"), ("beans and lentils", 60.0, "lb"),
+                  ("sugar or honey", 60.0, "lb"), ("powdered milk", 16.0, "lb"), ("cooking oil", 10.0, "qt"),
+                  ("salt", 8.0, "lb"))
+_PEOPLE = re.compile(r"\b(?:for|feed|family of|household of|there are|we'?re|we are)\s+(?P<n>\d{1,2}|two|three|four|"
+                     r"five|six|seven|eight)(?!\s*years?\b)(?: (?:of us|people|adults|persons))?\b",
+                     re.I)  # never "for 1 year"
+_WORD_NUMBERS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+
+
+def year_supply(context, words: str = "") -> str:
+    """For "how much food do I need to store for a year?": the basic year's storage (`YEAR_PER_ADULT`) for the people
+    his words say (else `prepared.people`, 1 unless he's said), and how far his staples by weight go toward a year."""
+    found = _PEOPLE.search(str(words or ""))
+    if found:
+        n = found.group("n").lower()
+        people = int(n) if n.isdigit() else _WORD_NUMBERS[n]
+    else:
+        people = _setting(context, "prepared.people", 1)
+    who = "you" if people == 1 else f"{people} people"
+    lines = ", ".join(f"{amount * people:,.0f} {unit} of {name}" for name, amount, unit in YEAR_PER_ADULT)
+    kitchen = getattr(context, "kitchen", None)
+    days, counted, _uncounted = food_days(kitchen.all_pantry_items() if kitchen is not None else [], people)
+    have = (f" Your staples by weight are about {days:g} days of that for {who} ({days / 365 * 100:.0f}% of a year)."
+            if counted else " No staples logged by weight yet: log them in Kitchen, Pantry (\"rice, 20 lb\") and I'll "
+                            "count how far along you are.")
+    return (f"A year's basic storage for {who}: about {lines} (the long-standing 'basic four' guide, about 2,500 "
+            "calories a day; children need less). That's the base: add canned and garden food, and vitamins, for a "
+            "diet you can live on, and store what you eat so it rotates." + have
+            + " Store it cool, dry and dark, in sealed buckets or Mylar with oxygen absorbers; white rice and wheat "
+              "keep 25 years and more that way, brown rice and flour far less.")

@@ -49,6 +49,7 @@
       "log_water_level",
       "orchard_this_month",
       "water_budget",
+      "cistern_size",
       "adjust_greenhouse"
     ],
     "actions": [
@@ -73,6 +74,7 @@
       "harvest_this_year": "observe",
       "orchard_this_month": "observe",
       "water_budget": "observe",
+      "cistern_size": "observe",
       "log_water_level": "act_within_grant",
       "fruit_tree_facts": "observe",
       "log_harvest": "act_within_grant",

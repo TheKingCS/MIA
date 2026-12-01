@@ -343,6 +343,14 @@ def _action_how_prepared(context, arguments: dict) -> str:
     return preparedness.say(context)
 
 
+
+def _action_food_for_a_year(context, arguments: dict) -> str:
+    """A year's basic food storage for his household and how far his staples go (core/preparedness.year_supply)."""
+    from core import preparedness
+
+    return preparedness.year_supply(context, str(arguments.get("question") or ""))
+
+
 _PREPARED = {  # argument: (setting, lowest, highest, whole number, how it's said)
     "people": ("prepared.people", 1, 20, True, "people"),
     "target_days": ("prepared.target_days", 1, 365, True, "days to plan for"),
@@ -485,7 +493,7 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
+    """Registers food_for_a_year (core/preparedness.year_supply), debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
     market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
@@ -714,6 +722,16 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
         trigger_phrases=("how prepared", "days of water", "how much water do i have", "emergency supplies",
                          "generator run", "generator last", "fuel last", "fuel for the generator",
                          "if the power goes out", "grid down", "prepared for an emergency", "what should i rotate"),
+    ))
+    registry.register(AssistantAction(
+        name="food_for_a_year", domain="today",
+        description="How much food a year's basic storage takes for his household (grains, beans, sugar, milk, oil, "
+                    "salt by the pound), and how far his pantry's staples go toward it.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=_action_food_for_a_year,
+        prompt_arg="question",
+        trigger_phrases=("food for a year", "year's supply of food", "year of food", "food storage for a year"),
     ))
     registry.register(AssistantAction(
         name="set_preparedness", domain="today",

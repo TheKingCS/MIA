@@ -15,6 +15,9 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
   else said as each one's; and a month of it.
 - **A steer** (`steer_cost`): a weaned calf to about 1,150 lb on grass and hay in 12 to 14 months, its hay, the
   butcher's kill fee and cut and wrap by hanging weight, and the beef to take home a pound; for the count he says.
+- **What they give** (`yield_of`): a dairy goat's and a family cow's milk a day and a year, a sheep's fleece; and **meat
+  chickens' cost** (`broiler_cost`): the chick, the breed's feed, bedding and processing, a bird, a pound and a batch
+  (a sweep, 2026-12-01: both went to the model).
 
 Read only.
 """
@@ -214,8 +217,86 @@ def steer_cost(context, words: str = "") -> str:
             "the calf locally. Selling halves or quarters to neighbors pays for yours.")
 
 
+# a meat bird's typical late-2026 costs: the chick, feed a pound, bedding and grit, a processor's fee a bird
+BROILER = {"chick": (2.5, 4.5), "feed_lb": (0.35, 0.55), "other": (0.5, 1.5), "processor": (4.0, 7.0)}
+_BIRDS = re.compile(r"\b(\d{1,4})\s+(?:\w+\s+){0,2}(?:chickens?|birds?|broilers?|chicks?|cornish|rangers?)\b", re.I)
+
+
+def broiler_cost(context, words: str = "") -> str:
+    """For "how much does it cost to raise chickens for meat?": a bird's chick, feed (the breed's pounds, from
+    core/broiler_batch.BREEDS), bedding and processing, done yourself or by a processor, a pound of the meat, and the
+    batch's for the count his words say (25 unless said)."""
+    from core.broiler_batch import BREEDS, breed_of
+    from core.homestead_sums import BROILER_DRESSED_LB
+    from core.region import money
+
+    breed = breed_of(words) or "cornish cross"
+    weeks, feed_lb, _heat = BREEDS[breed]
+    found = _BIRDS.search(str(words or ""))
+    birds = int(found.group(1)) if found else 25
+    b = BROILER
+    low = b["chick"][0] + feed_lb * b["feed_lb"][0] + b["other"][0]
+    high = b["chick"][1] + feed_lb * b["feed_lb"][1] + b["other"][1]
+    dressed = BROILER_DRESSED_LB if breed == "cornish cross" else 4.0
+    m = lambda v: money(v, ",.2f")  # noqa: E731
+    return (f"A {breed.title()} raised to about {weeks} weeks: the chick {m(b['chick'][0])} to {m(b['chick'][1])}, about "
+            f"{feed_lb} lb of feed ({m(feed_lb * b['feed_lb'][0])} to {m(feed_lb * b['feed_lb'][1])}), bedding and grit: "
+            f"about {m(low)} to {m(high)} a bird if you process them yourself, {m(low + b['processor'][0])} to "
+            f"{m(high + b['processor'][1])} at a processor. That's about {m(low / dressed)} to "
+            f"{m((high + b['processor'][1]) / dressed)} a pound for about {dressed:g} lb dressed. For {birds}: about "
+            f"{money(low * birds, ',.0f')} to {money((high + b['processor'][1]) * birds, ',.0f')}, plus the brooder, "
+            "feeders and a tractor once. Typical late-2026 prices; your feed bag's price is the biggest part, and a "
+            "few die young, so start a couple extra.")
+
+
+# what an animal gives: (a day at its peak (low, high) or None, a year (low, high), the unit, the note); a year's
+# milk from breed averages (a Nubian about 1,800 lb, an Alpine 2,400, a Nigerian Dwarf 700, a Jersey 17,000 to 20,000:
+# 8.6 lb a gallon)
+YIELDS = {
+    ("goat", "milk"): ((0.75, 1.5), (150, 300), "gallons", "for a full-size dairy goat (Nubian, Alpine, LaMancha) "
+                       "milked about 10 months; she kids each year to keep milking"),
+    ("dwarf", "milk"): ((0.25, 0.5), (50, 100), "gallons", "for the small dairy breed, milked "
+                        "about 10 months; richer milk, good for cheese"),
+    ("cow", "milk"): ((4.0, 8.0), (1000, 2300), "gallons", "for a family Jersey or Guernsey milked twice a day (once a "
+                      "day, or sharing with her calf, about half), a Holstein far more; she calves each year and is "
+                      "dried off two months before"),
+    ("sheep", "wool"): (None, (5.0, 10.0), "lb", "a wool breed's fleece, shorn each spring (hair sheep shed and give "
+                        "none)"),
+}
+_GIVES = re.compile(r"\b(?P<what>milk|wool|fleece)\b", re.I)
+_DWARF = re.compile(r"\b(?:nigerian(?: dwarf)?|dwarf goats?|mini(?:ature)? goats?)\b", re.I)
+
+
+def yield_of(context, words: str = "") -> str:
+    """For "how much milk does a goat give?": a day at her peak and a year, for the count his words say ("my goats":
+    each), a Nigerian Dwarf's own; a sheep's fleece a year. Typical figures, said as typical."""
+    words = str(words or "")
+    animal = animal_in(words)
+    found = _GIVES.search(words)
+    what = "wool" if found and found.group("what").lower() in ("wool", "fleece") else "milk"
+    key = ("dwarf", "milk") if animal == "goat" and what == "milk" and _DWARF.search(words) else (animal, what)
+    if animal is None or key not in YIELDS:
+        return ("Which animal and what it gives? I know a dairy goat's and a family cow's milk and a sheep's wool, "
+                "like \"how much milk does a goat give?\"")
+    peak, (ylow, yhigh), unit, note = YIELDS[key]
+    many = count_in(words, animal) or 1
+    name = "Nigerian Dwarf" if key[0] == "dwarf" else animal
+    if many > 1:
+        who, gives = f"{many} {PLURAL[animal]}", "give"
+    elif re.search(r"\b(?:my|our)\s+(?:\w+\s+)?" + PLURAL[animal] + r"\b", words, re.I) and PLURAL[animal] != animal:
+        who, gives = f"Each {name}", "gives"  # "my goats", no count: each one's
+    else:
+        who, gives = f"A {name}", "gives"
+    if peak is None:
+        return (f"{who} {gives} about {_range(ylow * many, yhigh * many, unit)} of {what} a year: {note}. Typical "
+                "figures, from extension guides.")
+    return (f"{who} {gives} about {_range(peak[0] * many, peak[1] * many, unit)} of {what} a day at the peak, {note}. "
+            f"Over a year that's about {_range(ylow * many, yhigh * many, unit)}. Typical figures, from extension "
+            "guides.")
+
+
 def register_livestock_actions(registry) -> None:
-    """Registers livestock_land, livestock_water and steer_cost (read only)."""
+    """Registers livestock_land, livestock_water, steer_cost, livestock_yield and broiler_cost (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -227,6 +308,10 @@ def register_livestock_actions(registry) -> None:
          ("water does a cow", "water do cows", "water does a goat", "water do chickens", "water do goats")),
         ("steer_cost", steer_cost, "What raising a steer for beef costs, and the beef a pound.",
          ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer")),
+        ("livestock_yield", yield_of, "How much milk a dairy goat or a family cow gives, or a sheep's wool a year.",
+         ("milk does a goat", "milk does a cow", "milk do goats", "wool does a sheep")),
+        ("broiler_cost", broiler_cost, "What raising meat chickens costs a bird, a pound and a batch.",
+         ("raise chickens for meat", "raise meat chickens", "cost to raise broilers", "meat birds cost")),
     ):
         registry.register(AssistantAction(name=name, domain="flock", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),
