@@ -52,7 +52,10 @@
       "chickens_an_acre",
       "hen_lost",
       "hens_added",
-      "start_selling_eggs"
+      "start_selling_eggs",
+      "livestock_land",
+      "livestock_water",
+      "steer_cost"
     ],
     "actions": [
       "flock.add",
@@ -94,7 +97,10 @@
       "chickens_an_acre": "observe",
       "hen_lost": "act_within_grant",
       "hens_added": "act_within_grant",
-      "start_selling_eggs": "observe"
+      "start_selling_eggs": "observe",
+      "livestock_land": "observe",
+      "livestock_water": "observe",
+      "steer_cost": "observe"
     },
     "outside": []
   },

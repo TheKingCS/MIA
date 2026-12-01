@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2059 files, 436,235 lines; 2059 files describe themselves; 23,417 of 23,563 classes and functions are documented.
+2061 files, 436,574 lines; 2061 files describe themselves; 23,436 of 23,582 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-804 files, 235,851 lines; 11,474 of 11,552 classes and functions documented
+805 files, 236,123 lines; 11,488 of 11,566 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -394,6 +394,7 @@
 - `core/linux_apps.py`: MIA OS's own desktop, reached from MIA (FW-11, the first version's part; DEC-0233, DEC-0227):
 - `core/lite_capture_manager.py`: The receiving/processing side of "MIA Lite" (`docs/VISION.md`'s Core/Home split section, "MIA Lite — a fourth tier, lighter than Core") — scoped directly with the user across 4 real questions before any code: hardware (a mode on the existing Receiver, no new device), capture scope v1 (voice notes on
 - `core/live.py`: Live updates (2026-10-05, Phase 2 foundation, DEC-0013): one number, the state version, that goes up whenever any of MIA's data changes, so every open surface (the web Home, the phone, later the glasses) knows to re-read `/api/state` the moment something changes, wherever it changed: the desktop, th
+- `core/livestock_sums.py`: Livestock's land, water and a steer's cost, in code (a stubbed sweep, 2026-12-01: "how many acres for a cow?", "how many chickens can I keep on half an acre?", "how much water does a cow drink a day?" and "how much does it cost to raise a steer?" all went to the model). Typical figures from extensio
 - `core/living_worlds.py`: Living Worlds Phase 1 (DEC-0134): the persistent data models for MIA's interactive worlds — **universes**, campaigns**, **characters** and their per-universe **versions** — so a campaign survives sessions and context limits by living in a store, not in a conversation (the spec's §3.3). Phase 1 is th
 - `core/llm_manager.py`: The Assistant's LLM backend core service — docs/ROADMAP.md milestone 5.1. Defines a small backend-agnostic interface (`LLMBackend`) with one concrete implementation, `OllamaBackend`, talking to a local Ollama server's HTTP API (https://github.com/ollama/ollama/blob/main/docs/api.md), and a second, `
 - `core/local_model.py`: MIA's model on the phone (2026-10-07, DEC-0019, docs/PHONE_MODEL_TEST.md): download a small open model once, run it with llama.cpp's server (`llama-server`, built into the phone app) on 127.0.0.1, point MIA's Talk at it, and measure whether it does MIA's job (core/model_bench.py).
@@ -1103,7 +1104,7 @@
 
 ## tests/: the test suite: what each part must do
 
-841 files, 116,922 lines; 9,566 of 9,634 classes and functions documented
+842 files, 116,989 lines; 9,571 of 9,639 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1467,6 +1468,7 @@
 - `tests/test_lite_capture_manager.py`: Unit tests for core.lite_capture_manager. format_capture_journal_title() is tested directly (pure). LiteCaptureManager itself is tested against a real tmp_path watched folder (genuine file moves/reads, same reasoning test_finance_manager.py already gives for not mocking the filesystem) with a _FakeC
 - `tests/test_lite_captures_tool.py`: Unit tests for modules.toolbox.tools.lite_captures_tool's pure format_capture_card_text(), same style as tests/test_discovery_tool.py (no Qt event loop, no fixtures).
 - `tests/test_live_sweep.py`: The live sweep's checks (tools/live_sweep.py, 2026-11-25): each sign the day's sweeps found is flagged, and a plain good answer is flagged with nothing; the corpus holds only strings and conversations of strings.
+- `tests/test_livestock_sums.py`: Livestock's land, water and a steer's cost in code (core/livestock_sums.py; a stubbed sweep, 2026-12-01: each had gone to the model), and the hay a goat eats a year and "when do I need to start my tomatoes?" reaching their existing answers. Typical figures only.
 - `tests/test_living_system.py`: The Living System doctrine's invariants that had no test yet (DEC-0173, `docs/mia_os/MIA_OS_LIVING_SYSTEM.md` section 8): Identity:** MIA's identity is written in one place (core/personality.py). The files that already frame a task prompt as "You are MIA" in their own words are listed here and may o
 - `tests/test_living_worlds.py`: Living Worlds Phase 1 (core/living_worlds.py, DEC-0134): universes, campaigns, characters and per-universe versions are created and persisted so a campaign survives sessions; a version's growth is its own and never touches another's; ids are validated; and a campaign can be paused and resumed. The s
 - `tests/test_llm_manager.py`: Unit tests for core.llm_manager. No real Ollama server involved — urllib.request.urlopen is monkeypatched to a fake so these exercise the manager/backend's success and graceful-degradation paths in isolation, same fake-dependency approach as test_reference_library_manager.py's _FakeConfig. And (T-00

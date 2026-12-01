@@ -1,0 +1,233 @@
+"""
+core.livestock_sums
+=====================
+
+Livestock's land, water and a steer's cost, in code (a stubbed sweep, 2026-12-01: "how many acres for a cow?", "how
+many chickens can I keep on half an acre?", "how much water does a cow drink a day?" and "how much does it cost to
+raise a steer?" all went to the model). Typical figures from extension guides, said as typical, never as his:
+
+- **Land** (`land_for`): pasture an animal needs (`ANIMALS`: a beef cow with her calf 1.5 to 2 acres of good pasture
+  where it rains, far more in dry country; goats 6 to 8 an acre of browse; sheep 4 to 6; pigs rotated 10 to 20;
+  free-ranging hens 100 to 200, said in square feet when it's under a quarter acre; a horse 1.5 to 2), for the count
+  his words say, how many fit the acres he says ("how many cows on 5 acres?"), or whether his count fits his acres
+  ("can I keep 3 cows on 5 acres?"); winter hay said for the grazers only.
+- **Water** (`water_for`): what each drinks a day, for the count his words say, his own flock's for "my chickens",
+  else said as each one's; and a month of it.
+- **A steer** (`steer_cost`): a weaned calf to about 1,150 lb on grass and hay in 12 to 14 months, its hay, the
+  butcher's kill fee and cut and wrap by hanging weight, and the beef to take home a pound; for the count he says.
+
+Read only.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+# name: (words that name it, acres each (low, high) or None, an acre carries (low, high) or None, gallons a day)
+ANIMALS = {
+    "cow": (r"cows?|cattle|steers?|heifers?|beef|calf|calves", (1.5, 2.0), None, (10, 20)),
+    "horse": (r"horses?|pon(?:y|ies)|donkeys?|mules?", (1.5, 2.0), None, (5, 12)),
+    "goat": (r"goats?", None, (6, 8), (1, 3)),
+    "sheep": (r"sheep|lambs?|ewes?", None, (4, 6), (1, 3)),
+    "pig": (r"pigs?|hogs?|swine", None, (10, 20), (2, 5)),
+    "hen": (r"chickens?|hens?|layers?|birds?", None, (100, 200), (0.12, 0.25)),
+    "rabbit": (r"rabbits?", None, None, (0.12, 0.25)),
+}
+PLURAL = {"cow": "cows", "horse": "horses", "goat": "goats", "sheep": "sheep", "pig": "pigs", "hen": "hens",
+          "rabbit": "rabbits"}
+GRAZERS = ("cow", "horse", "goat", "sheep")  # the ones fed hay through the winter
+SQFT_ACRE = 43560
+_COUNT = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+          "nine": 9, "ten": 10, "twelve": 12, "twenty": 20, "a dozen": 12, "a couple of": 2, "a couple": 2, "a few": 3}
+_NUMBER = r"(\d[\d,]{0,7}|a couple(?: of)?|a few|a dozen|an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty)"
+STEER = {"calf": (1500, 2200), "hay_tons": 2.5, "hay_ton": (120, 200), "vet": (100, 200), "kill": 100,
+         "cut_lb": (1.00, 1.25), "hanging": 700, "home": 475}
+
+
+def animal_in(words: str) -> Optional[str]:
+    """Pure logic. The animal his words name ("cow", "goat", "hen"...), or None."""
+    said = str(words or "").lower()
+    return next((name for name, (pattern, *_r) in ANIMALS.items() if re.search(rf"\b(?:{pattern})\b", said)), None)
+
+
+def count_in(words: str, animal: str) -> Optional[int]:
+    """Pure logic. How many of the animal his words say ("2 cows", "1,000 hens", "a dozen hens", "ten goats"), or
+    None."""
+    pattern = ANIMALS[animal][0]
+    found = re.search(rf"\b{_NUMBER}\s+(?:\w+\s+)?(?:{pattern})\b", str(words or ""), re.I)
+    if not found:
+        return None
+    raw = found.group(1).lower().replace(",", "")
+    return int(raw) if raw.isdigit() else _COUNT.get(raw)
+
+
+def acres_in(words: str) -> Optional[float]:
+    """Pure logic. The land his words say ("5 acres", "half an acre", "1.5 acres", "an acre"), or None."""
+    said = str(words or "").lower()
+    if re.search(r"\bhalf an? acre\b", said):
+        return 0.5
+    if re.search(r"\b(?:a|an|one|per) acre\b", said):
+        return 1.0
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*acres?\b", said)
+    return float(found.group(1)) if found else None
+
+
+def _fmt(value: float) -> str:
+    """Pure logic. A figure as said: two places under 1, one under 10, whole above."""
+    if value < 1:
+        return f"{value:.2f}".rstrip("0").rstrip(".")
+    return f"{value:,.1f}".rstrip("0").rstrip(".") if value < 10 else f"{value:,.0f}"
+
+
+def _range(low: float, high: float, unit: str = "") -> str:
+    """Pure logic. "2 to 3 acres", "about 5 gallons"."""
+    said = f"about {_fmt(low)}" if _fmt(low) == _fmt(high) else f"{_fmt(low)} to {_fmt(high)}"
+    return said + (f" {unit}" if unit else "")
+
+
+def _flock_count(context) -> Optional[int]:
+    """His hens, from his flock, or None."""
+    book = getattr(context, "flock", None)
+    hens = sum(int(getattr(f, "hens", 0) or 0) for f in (getattr(book, "flocks", None) or []))
+    return hens or None
+
+
+def _his_count(context, words: str, animal: str) -> tuple[Optional[int], bool]:
+    """(how many, whether it's his own): the count his words say; for "my chickens" his flock's; else None."""
+    said = count_in(words, animal)
+    if said is not None:
+        return said, False
+    if animal == "hen" and re.search(r"\b(?:my|our)\s+(?:chickens|hens|flock|layers|birds)\b", str(words), re.I):
+        mine = _flock_count(context)
+        if mine:
+            return mine, True
+    return None, False
+
+
+def _area(acres_low: float, acres_high: float) -> str:
+    """Pure logic. Land as said: square feet under a quarter acre, else acres."""
+    if acres_high < 0.25:
+        return f"{_range(acres_low * SQFT_ACRE, acres_high * SQFT_ACRE, 'square feet')} of ground"
+    return f"{_range(acres_low, acres_high, 'acres')} of pasture"
+
+
+def _capacity(animal: str, acres: float) -> tuple[int, int]:
+    """Pure logic. How many of the animal an area carries, (low, high)."""
+    _p, each, per_acre, _w = ANIMALS[animal]
+    if each:
+        return math.floor(acres / each[1]), math.floor(acres / each[0])
+    return math.floor(acres * per_acre[0]), math.floor(acres * per_acre[1])
+
+
+def _land_words(acres: float) -> str:
+    """Pure logic. "half an acre", "an acre", "5 acres"."""
+    return "half an acre" if acres == 0.5 else "an acre" if acres == 1 else f"{acres:g} acre{'s' if acres != 1 else ''}"
+
+
+def land_for(context, words: str = "") -> str:
+    """For "how many acres for a cow?", "how many goats on 2 acres?" or "can I keep 3 cows on 5 acres?": the land for
+    the count his words say, how many fit his acres, or whether his count fits; a question back when no animal is
+    named."""
+    animal = animal_in(words)
+    if animal is None or animal == "rabbit":
+        return "Which animal? Like \"how many acres for 2 cows?\" or \"how many goats on 2 acres?\""
+    acres = acres_in(words)
+    many, mine = _his_count(context, words, animal)
+    name = PLURAL[animal]
+    steer = bool(re.search(r"\bsteers?\b", str(words), re.I))
+    if acres is not None and many is not None and not re.search(r"\bhow many\b", str(words), re.I):
+        low, high = _capacity(animal, acres)
+        fits = "fits" if many <= low else "is at the edge of what fits" if many <= high else "is more than fits"
+        said = (f"{many:,} {name if many != 1 else animal} on {_land_words(acres)} {fits}: it carries about "
+                f"{_range(low, high)} {name}")
+    elif acres is not None:
+        low, high = _capacity(animal, acres)
+        if high == 0:
+            said = f"{_land_words(acres)[:1].upper() + _land_words(acres)[1:]} is less than one {animal} needs on pasture"
+        elif low == 0:
+            said = f"On {_land_words(acres)}: about 1 {animal}" + (", 2 on the best pasture" if high > 1 else "")
+        else:
+            said = f"On {_land_words(acres)}: {_range(low, high)} {name}"
+    else:
+        _p, each, per_acre, _w = ANIMALS[animal]
+        shown = many or 1
+        if each:
+            low, high = each[0] * shown, each[1] * shown
+        else:
+            low, high = shown / per_acre[1], shown / per_acre[0]
+        who = ("your " if mine else "") + (f"{shown:,} {name}" if shown != 1 else ("a steer" if steer else f"a {animal}"))
+        said = f"{who[:1].upper() + who[1:]}: {_area(low, high)}" + ("" if many else " each")
+    rule = {"cow": "a steer or a beef cow with her calf needs 1.5 to 2 acres of good pasture where it rains well, 10 "
+                   "or more in dry country",
+            "horse": "a horse needs 1.5 to 2 acres of good pasture",
+            "goat": "goats browse brush more than they graze: 6 to 8 an acre",
+            "sheep": "4 to 6 sheep an acre of good pasture",
+            "pig": "pigs rotated through paddocks: 10 to 20 an acre, moved before they root it bare",
+            "hen": "free-ranging hens: 100 to 200 an acre, moved around so the ground recovers; a fixed run is 10 "
+                   "square feet a bird"}[animal]
+    winter = ", and you still feed hay through the winter" if animal in GRAZERS else ""
+    return f"{said} ({rule}). That's typical, from extension guides: your rain, soil and grass decide it{winter}."
+
+
+def water_for(context, words: str = "") -> str:
+    """For "how much water does a cow drink a day?": each animal's day, for the count his words say (his flock for "my
+    chickens", else each one's), and a month."""
+    animal = animal_in(words)
+    if animal is None:
+        return "Which animal? Like \"how much water do 2 cows drink a day?\""
+    many, mine = _his_count(context, words, animal)
+    low, high = ANIMALS[animal][3]
+    if many is None:
+        head = f"Each {animal} drinks"
+        many = 1
+    else:
+        head = (f"Your {many} {PLURAL[animal]} drink" if mine else
+                f"{'A' if many == 1 else many} {PLURAL[animal] if many != 1 else animal} drink{'s' if many == 1 else ''}")
+    out = (f"{head} {_range(low * many, high * many, 'gallons')} a day, "
+           f"{_range(low * many * 30, high * many * 30, 'gallons')} a month")
+    extra = " and when milking or nursing" if animal in ("cow", "goat", "sheep") else ""
+    return out + f". More in the heat{extra}; keep it from freezing in winter. Typical figures, from extension guides."
+
+
+def steer_cost(context, words: str = "") -> str:
+    """For "how much does it cost to raise a steer?": a weaned calf to about 1,150 lb, its hay, the butcher, and the
+    beef to take home a pound, for the count he says, at typical prices said as typical."""
+    from core.region import money
+
+    s = STEER
+    many = count_in(words, "cow") or 1
+    hay = (s["hay_tons"] * s["hay_ton"][0], s["hay_tons"] * s["hay_ton"][1])
+    cut = (s["kill"] + s["hanging"] * s["cut_lb"][0], s["kill"] + s["hanging"] * s["cut_lb"][1])
+    low = s["calf"][0] + hay[0] + s["vet"][0] + cut[0]
+    high = s["calf"][1] + hay[1] + s["vet"][1] + cut[1]
+    m = lambda v: money(v, ",.0f")  # noqa: E731
+    total = (f" For {many}: about {m(low * many)} to {m(high * many)}, for about {s['home'] * many:,} lb of beef."
+             if many > 1 else "")
+    return (f"A steer from a weaned calf (about 500 lb, {m(s['calf'][0])} to {m(s['calf'][1])}) to about 1,150 lb on "
+            f"grass and hay takes 12 to 14 months: about {s['hay_tons']:g} tons of hay for the winter ({m(hay[0])} to "
+            f"{m(hay[1])}), minerals and the vet ({m(s['vet'][0])} to {m(s['vet'][1])}), and the butcher's kill fee "
+            f"and cut and wrap on about {s['hanging']} lb hanging ({m(cut[0])} to {m(cut[1])}): about {m(low)} to "
+            f"{m(high)} a steer, for about {s['home']} lb of beef to take home, {money(low / s['home'])} to "
+            f"{money(high / s['home'])} a pound.{total} Typical late-2026 prices; cattle prices swing a lot, so price "
+            "the calf locally. Selling halves or quarters to neighbors pays for yours.")
+
+
+def register_livestock_actions(registry) -> None:
+    """Registers livestock_land, livestock_water and steer_cost (read only)."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, fn, description, phrases in (
+        ("livestock_land", land_for, "How much pasture an animal needs, or how many fit his acres.",
+         ("acres for a cow", "acres for cows", "how many goats on", "how many cows on", "how much land for")),
+        ("livestock_water", water_for, "How much water his animals drink a day and a month.",
+         ("water does a cow", "water do cows", "water does a goat", "water do chickens", "water do goats")),
+        ("steer_cost", steer_cost, "What raising a steer for beef costs, and the beef a pound.",
+         ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer")),
+    ):
+        registry.register(AssistantAction(name=name, domain="flock", description=description, parameters=words,
+                                          handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),
+                                          prompt_arg="question", trigger_phrases=phrases))

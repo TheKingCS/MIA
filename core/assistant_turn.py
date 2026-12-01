@@ -1013,7 +1013,8 @@ _SPENT_ON_ASK = re.compile(r"^\s*how much (?:money )?(?:did|have) (?:i|we) (?:sp
                            r"november|december)(?:,? \d{4})?))?\s*\??\s*$", re.I)
 
 
-_PLANT_WHEN = re.compile(r"^\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+(?:start|plant|sow|transplant|put out|set out)"
+_PLANT_WHEN = re.compile(r"^\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+(?:need to\s+|have to\s+)?(?:start|plant|sow|"
+                         r"transplant|put out|set out)"
                          r"\b(?P<rest>.+?)\s*\??\s*$", re.I)
 _PLANT_NOW = re.compile(r"^\s*what (?:should|can|could|do) (?:i|we) (?:plant|sow|grow|start (?:planting|seeds|in the "
                         r"garden|now|this month|indoors))(?: (?:now|in the spring|this "
@@ -1793,6 +1794,14 @@ _AREA_WORDS = (r"grow(?:ing)? food|garden(?:ing)?|greenhouse|aquaponics|animals|
                r"bushcraft|fishing")  # "make building a mission" is the Build area's, no longer create_mission's
 # his homestead's own answers, which the model passed over (the live sweep, 2026-11-25): each read-only tool by the
 # words that are its whole question
+# livestock words for the routes below: a count said ("2", "1,000", "ten", "a dozen", "my", "the") and the animal
+_COUNTED = (r"(?:an?|one|my|our|the|\d[\d,]{0,7}|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|a dozen|"
+            r"a couple of|a few)")
+_BEASTS = (r"(?:cows?|cattle|steers?|heifers?|horses?|pon(?:y|ies)|donkeys?|goats?|sheep|pigs?|hogs?|chickens?|hens?|"
+           r"layers?)")
+_HERD = rf"(?:{_COUNTED} )?{_BEASTS}"
+_LAND = r"(?:half an? acre|an? acre|one acre|acre|\d+(?:\.\d+)? acres?)(?: of (?:pasture|land))?"
+
 _OWN_TOOLS = (
     # first: "what should I build next for the homestead?" is a structure, never a course (homestead_next's words
     # would take it too: the second live sweep)
@@ -1972,8 +1981,9 @@ _OWN_TOOLS = (
     # an animal named, never hay to sell, mulch or bedding
     ("hay_needed", re.compile(r"^(?=.*\b(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?|"
                               r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|mulch|garden|nest|bedding|"
-                              r"cut)\b)\s*(?:hey mia,? )?how (?:much|many (?:bales of|bales)) hay (?:do|will|would|should) "
-                              r"(?:i|we) need\b.*$", re.I), True),
+                              r"cut)\b)\s*(?:hey mia,? )?how (?:much|many (?:bales of|bales)) hay (?:(?:do|will|would|should) "
+                              r"(?:i|we) need\b|(?:does|do|will|would) (?:an? |my |the |one |\d+ )?\w+ (?:eat|need|go "
+                              r"through)\b).*$", re.I), True),
     # "what's my feed cost per dozen" stays the eggs' own answer (get_eggs)
     ("feed_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|is) it cost (?:me )?to feed (?:my|the|our) "
                              r"(?:chickens|hens|flock|birds)|what (?:does|do) (?:my|the|our) (?:chickens|hens|flock) cost"
@@ -2239,6 +2249,21 @@ _OWN_TOOLS = (
                             r"(?:in|into|around|with) (?:\d+(?:\.\d+)?|a few) (?:hours?|hrs?)|what can (?:i|we) "
                             r"(?:get done|do|finish) (?:in|with) (?:\d+(?:\.\d+)?|a few|a couple of) (?:hours?|hrs?)"
                             r"(?: (?:this|next) week)?)\s*[?.!]*\s*$", re.I), True),
+    # livestock's land, water and a steer, in code (a stubbed sweep, 2026-12-01: each went to the model)
+    ("livestock_land", re.compile(
+        rf"^\s*(?:hey mia,? )?(?:how (?:many acres|much (?:land|pasture)) (?:do|does|would|will) (?:i|we|it take|{_HERD})"
+        rf"(?: need)?(?: (?:for|to (?:keep|raise|run|graze)) {_HERD})?(?: need)?|how (?:many acres|much (?:land|pasture)) "
+        rf"(?:for|per) {_HERD}|how many {_BEASTS} (?:(?:can|could|should|will) (?:i|we) (?:keep|raise|run|have|put|graze) )?"
+        rf"(?:on|per) {_LAND}|(?:can|could) (?:i|we) (?:keep|raise|run|put|graze) {_HERD} on {_LAND})\s*[?.!]*\s*$",
+        re.I), True),
+    ("livestock_water", re.compile(
+        rf"^\s*(?:hey mia,? )?how (?:much|many gallons of) water (?:does|do|will|would) (?:{_HERD}|(?:{_COUNTED} )?"
+        rf"rabbits?) (?:drink|need|use)(?: (?:a|per|each|in a) (?:day|week|month))?(?: in (?:the )?(?:summer|winter))?"
+        rf"\s*[?.!]*\s*$", re.I), True),
+    ("steer_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does it|would it|will it) cost to raise (?:a|one|two|three|"
+                              r"\d+) (?:steers?|beef (?:steers?|cows?)|calf|calves|cows? for beef)|how much (?:does|do) (?:a steer|"
+                              r"steers|beef cattle) cost to raise|is (?:raising a steer|it worth (?:it )?(?:to )?rais(?:e|ing) "
+                              r"(?:a|my own) (?:steer|beef))(?: worth it)?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

@@ -299,7 +299,8 @@ def hay_days(words: str) -> tuple:
 
 def hay_needed(context, words: str) -> str:
     """The hay his animals need for the days his words say: pounds a head a day by kind (or the rate he says, "4 lb a
-    day", for one kind), plus waste, in bales; every kind he names counted."""
+    day", for one kind), plus waste, in bales; every kind he names counted. Asked a day ("how much hay does a cow eat
+    a day?"), the day's pounds first, then a winter's."""
     said = str(words or "").lower()
     herd = herd_in(said)
     if not herd:
@@ -313,6 +314,15 @@ def hay_needed(context, words: str) -> str:
         name = kind if head == 1 else _PLURAL.get(kind, kind + "s")
         parts.append(f"{head} {name} at {a_day:g} lb a day")
     note = "" if days_said else f" I counted a winter as {WINTER_DAYS} days; say yours if it runs longer."
+    a_day_total = lb / (days * (1 + HAY_WASTE)) if days else 0
+    lead = ""
+    if re.search(r"\b(?:a|per|each|in a) day\b|\bdaily\b", said) and not rate:  # "how much hay does a cow eat a day?"
+        lead = f"About {a_day_total:,.0f} lb of hay a day ({', '.join(parts)}). "
+        note = ""
+        days, lb = WINTER_DAYS, a_day_total * WINTER_DAYS * (1 + HAY_WASTE)
+        return (lead + f"For a {WINTER_DAYS}-day winter: about {lb:,.0f} lb with {HAY_WASTE:.0%} added for what's "
+                f"wasted, {lb / 50:,.0f} small square bales at 50 lb or {lb / 1000:.1f} round bales at 1,000 lb. Weigh "
+                "a few of your own bales: they vary a lot.")
     return (f"For {', '.join(parts)}, for {days:g} days: about {lb:,.0f} lb of hay, with {HAY_WASTE:.0%} added for "
             f"what's wasted: {lb / 50:,.0f} small square bales at 50 lb or {lb / 1000:.1f} round bales at 1,000 lb."
             f"{note} Weigh a few of your own bales: they vary a lot.")
