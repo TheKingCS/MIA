@@ -82,7 +82,9 @@ SAID_AS_IS = frozenset({"canning_time", "meat_cure", "bleach_for_water", "work_o
                         "calculate_concrete", "calculate_board_feet", "material_list", "cut_list", "feed_mix",
                         "water_to_store", "generator_runtime", "hens_for_eggs", "meat_animals",
                         "hay_needed", "when_to_butcher", "feed_cost", "heat_cost",
-                        "fruit_trees", "hives_for_honey", "compost_needed", "fish_pond"})
+                        "fruit_trees", "hives_for_honey", "compost_needed", "fish_pond",
+                        "plants_for_canning", "generator_size", "battery_size", "cords_a_winter", "propane_tank",
+                        "winter_eggs", "pig_cost", "well_cost", "chickens_an_acre"})
 
 # What her orb says while a lookup runs (brainstorm 1.1), by the tool's domain; the rest say "Looking it up".
 DOING = {"library": "Reading your library", "budget": "Checking your money", "debts": "Checking your money",

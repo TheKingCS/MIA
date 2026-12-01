@@ -1722,6 +1722,41 @@ _OWN_TOOLS = (
                                   r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:my|our|the) roof)?(?: (?:a|each|per) "
                                   r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
                                   r"(?:fall)? (?:a|per|each) year(?: here)?)\s*[?.!]*\s*$", re.I), True),
+    # the sixth live sweep (2026-12-01): canning plants asked "which asset?", a generator's size asked for fuel, battery
+    # storage had no answer, a pig got the pricing template; each question whole
+    ("plants_for_canning", re.compile(r"^\s*(?:hey mia,? )?how many (?:tomato|paste tomato|roma|bean|green bean|cucumber|pickling "
+                                      r"cucumber) plants? (?:(?:do|should|would) (?:i|we) (?:need|plant|grow) )?(?:for|to) "
+                                      r"(?:canning|can|put up|pickles|pickling|make (?:sauce|pickles))(?: (?:\d+ (?:quarts|jars)|a "
+                                      r"year))?(?: for (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me))?\s*[?.!]*\s*$", re.I), True),
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
+                                  r"generator (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to run) (?:the |my |our )?(?:house|home|"
+                                  r"essentials|well pump|freezer|homestead))?\s*[?.!]*\s*$", re.I), True),
+    ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big (?:of )?an? "
+                                r"battery(?: bank)?|how many kwh of batter(?:y|ies)) (?:do|would|should) (?:i|we) need"
+                                r"(?: for (?:\d+ days?|the house|my essentials|off grid|backup))?\s*[?.!]*\s*$", re.I),
+     True),
+    ("cords_a_winter", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:fire)?wood (?:does|will) (?:a|my|the) wood ?stove burn"
+                                  r"(?: (?:a|in a|per) (?:winter|year))?|how many cords (?:of (?:fire)?wood )?(?:does it "
+                                  r"take|do (?:i|we) need|will (?:i|we) (?:need|burn)) to heat (?:a|my|our|the) "
+                                  r"(?:house|home)(?: (?:for )?(?:a|the) winter)?|how (?:much (?:fire)?wood|many cords(?: of (?:fire)?wood)?) "
+                                  r"(?:do|will|would) (?:i|we) need (?:for|to get through) (?:the |a )?winter)"
+                                  r"\s*[?.!]*\s*$", re.I), False),
+    ("propane_tank", re.compile(r"^\s*(?:hey mia,? )?how long (?:will|does|would) (?:a|my|our|the) (?:full )?(?:\d+ ?(?:gallon|"
+                                r"gal|lb|pound) )?(?:propane tank|tank of propane|propane)(?: of propane)? last"
+                                r"\s*[?.!]*\s*$", re.I), True),
+    ("winter_eggs", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:will|would|do|should) (?:my|our|the|\d+) (?:hens|chickens)"
+                               r" (?:lay|give)(?: (?:me|us))? (?:this |in (?:the )?)?winter\s*[?.!]*\s*$", re.I), True),
+    ("pig_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does it|would it|will it) cost to raise (?:a|one|two) (?:pig|hog|"
+                            r"feeder pig)s?|how much (?:does|do) (?:a pig|pigs|hogs) cost to raise|what does (?:it|a "
+                            r"pig) cost to raise(?: a pig)?|is (?:raising (?:a pig|pigs) worth it|it worth (?:it )?(?:to )?"
+                            r"rais(?:e|ing) (?:a|my own) pig))(?: (?:if|when) feed is \$\s?\d+(?:\.\d+)? (?:a|per) "
+                            r"(?:lb|pound))?\s*[?.!]*\s*$", re.I), True),
+    ("well_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|would|will) (?:a|it) (?:\d+ ?(?:ft|foot|feet) )?(?:new )?well "
+                             r"cost(?: to drill)?|how much (?:does|would|will) it cost to (?:drill|put in) a (?:\d+ ?(?:ft|"
+                             r"foot|feet) )?well|what does (?:a|it) (?:cost to drill a )?well cost)\s*[?.!]*\s*$", re.I),
+     True),
+    ("chickens_an_acre", re.compile(r"^\s*(?:hey mia,? )?how many chickens (?:(?:can|could|should) (?:i|we|you) (?:keep|raise|"
+                                    r"have|run) )?(?:on|per) (?:(?:an?|one|1) )?acre\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

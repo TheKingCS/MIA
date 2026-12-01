@@ -1,0 +1,293 @@
+"""
+core.homestead_estimates
+==========================
+
+A sixth live sweep's questions, worked out in code (2026-12-01). Each had been answered from the model's memory or
+by the wrong tool: "how many tomato plants for canning?" asked which asset he meant, "what size generator?" asked how
+much fuel, "how much battery storage?" had no answer, raising a pig got the product-pricing template. Each answer
+names its figures as the usual extension or trade figures they are, and uses his own records where MIA has them:
+
+- **Plants for canning** (`plants_for_canning`): the food plan's canning crops (core/food_plan.PER_PERSON: tomatoes,
+  green beans, cucumbers for pickles: about 2 lb a quart, `PICKLE_LB_A_QUART`), the plants for the quarts his words
+  want or a year's put-by for his household, at each plant's yield and the pounds a quart.
+- **Generator size** (`generator_size`): his essential loads (core/power_picture.loads) running together, or the one
+  load his words name, 25% headroom, and the biggest motor's start (about three times its running watts: `SURGE`);
+  with the carbon monoxide rule and a transfer switch.
+- **Battery storage** (`battery_size`): his essentials' kWh a day, for the days without sun his words say (two unless
+  said), with the inverter's loss (`INVERTER`, about 10%), over the share a battery can give (`USABLE`: about 90% for
+  lithium iron phosphate, 50% for lead-acid).
+- **A wood stove's winter** (`cords_a_winter`): a house's heat a winter (40 to 80 million BTU) over a seasoned
+  hardwood cord's 20 million at an EPA stove's 70%: about 3 to 6 cords.
+- **A propane tank** (`propane_tank`): filled to 80%, its gallons at 91,500 BTU and an 80 to 95% furnace, against a
+  house's winter heat; a tank under 100 gallons (a grill's or a heater's) in burner hours instead; and his generator's
+  hours only when it burns propane (`prepared.generator_fuel`) at his burn rate (`prepared.generator_gph`).
+- **Hens in winter** (`winter_eggs`): the hens his words say, else his flock's (core/flock), about 5 eggs a hen a
+  week in the long days and about half that in winter's short ones, or near the summer rate with 14 to 16 hours of
+  light.
+- **A pig** (`pig_cost`): a feeder pig, about 725 lb of hog feed to about 250 lb (about 3.5 to 1), and custom cut and
+  wrap, at typical late-2026 prices (or the feed price his words say, "feed is $0.40 a pound"), and the meat a pound.
+- **A well** (`well_cost`): drilled about $25 to $65 a foot, plus the pump, wiring and pressure tank, for the depth
+  his words say or a typical 150 to 300 ft.
+- **Chickens on an acre** (`chickens_an_acre`): free-ranging layers about 100 to 200 an acre moved around it, a
+  chicken tractor's broilers more; a fixed run's 10 square feet a bird.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+SURGE, HEADROOM = 3.0, 1.25
+USABLE = {"lithium": 0.9, "lead-acid": 0.5}
+INVERTER = 0.9  # an inverter's and the battery's round trip
+PICKLE_LB_A_QUART = 2.0
+SMALL_TANK = 100  # gallons: under it, a grill's or a heater's tank
+HOUSE_MMBTU = (40, 80)
+CORD_BTU, STOVE_EFF = 20_000_000, 0.70
+PROPANE_BTU, FURNACE_EFF, TANK_FILL = 91_500, (0.80, 0.95), 0.80
+BURNERS = (("a grill", 30_000), ("a portable heater", 18_000))  # BTU an hour
+EGGS_A_WEEK, WINTER_SHARE = 5.0, 0.5
+PIG = {"piglet": (75, 150), "feed_lb": 725, "feed_price": 0.35, "processing": (250, 450), "meat_lb": 130}
+WELL_FOOT, WELL_PUMP, WELL_DEPTH = (25, 65), (2_000, 4_500), (150, 300)
+
+
+def _num(words: str, unit: str) -> Optional[float]:
+    """Pure logic. The number said before a unit ("40 quarts", "300 feet", "3 days"), or None."""
+    found = re.search(rf"\b(\d[\d,]*(?:\.\d+)?)\s*(?:{unit})\b", str(words or "").lower())
+    return float(found.group(1).replace(",", "")) if found else None
+
+
+def _setting(context, key: str) -> Optional[float]:
+    """One of his settings as a number, or None."""
+    try:
+        from core import person_settings
+
+        got = person_settings.get(context, key, None)
+        return float(got) if got not in (None, "") else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def _money(value: float) -> str:
+    """An amount in his currency (core/region.money), whole."""
+    from core.region import money
+
+    return money(round(value)).replace(".00", "")
+
+
+def _cents(value: float) -> str:
+    """An amount in his currency with its cents (a price a pound)."""
+    from core.region import money
+
+    return money(value)
+
+
+def plants_for_canning(context, words: str = "") -> str:
+    """Plants of a canning crop for the quarts his words want, or a year's put-by for his household."""
+    from core import food_plan
+
+    said = str(words or "").lower()
+    crops = {"tomato": r"tomato", "bean_bush": r"beans?", "cucumber": r"cucumbers?|pickles?"}
+    crop = next((c for c, p in crops.items() if re.search(rf"\b(?:{p})", said)), "tomato")
+    staple = next(s for s in food_plan.PER_PERSON if s.crop == crop)
+    per_quart = staple.lb_per_quart or PICKLE_LB_A_QUART  # pickles: the food plan counts them as pickled, not canned
+    name = {"tomato": "tomato", "bean_bush": "bush bean", "cucumber": "cucumber"}[crop]
+    quarts = _num(said, r"quarts?|jars?")
+    if quarts:
+        plants = math.ceil(quarts * per_quart / staple.yield_lb)
+        return (f"For {quarts:g} quarts, about {plants} {name} plants: a plant gives about {staple.yield_lb:g} lb and a "
+                f"quart takes about {per_quart:g} lb. Plant a few more for a poor year.")
+    people = food_plan._people(context, food_plan.people_in(said))
+    plants = staple.put_by * people
+    quarts = math.floor(plants * staple.yield_lb / per_quart)
+    who = "you" if people == 1 else f"{people} people"
+    return (f"To put up a year's worth for {who}: about {plants} {name} plants for canning (on top of what you eat "
+            f"fresh), about {quarts} quarts, at about {staple.yield_lb:g} lb a plant and {per_quart:g} lb a "
+            "quart (USDA). Paste varieties (Roma, San Marzano) can down with less cooking." if crop == "tomato" else
+            f"To put up a year's worth for {who}: about {plants} {name} plants, about {quarts} quarts, at about "
+            f"{staple.yield_lb:g} lb a plant and {per_quart:g} lb a quart.")
+
+
+def generator_size(context, words: str = "") -> str:
+    """The generator his essentials take running together, with headroom and the biggest motor's start."""
+    from core import power_picture
+
+    rows, mine = power_picture.loads(context)
+    if not rows:
+        return "Tell me what it has to run, like \"the well pump draws 1000 watts\"."
+    said = str(words or "").lower()
+    named = [r for r in rows if r["name"].lower() in said or r["name"].lower().split()[-1] in said.split()]
+    if named and not re.search(r"\b(?:house|home|homestead|everything|essentials)\b", said):
+        rows = named  # "for my freezer": that load alone
+    running = sum(r["watts"] for r in rows)
+    biggest = max(rows, key=lambda r: r["watts"])
+    start = running + biggest["watts"] * (SURGE - 1)
+    whose = "your" if mine else "a typical homestead's"
+    what = (f"{whose} essentials running together ({', '.join(r['name'] for r in rows)})" if len(rows) > 1 else
+            f"the {rows[0]['name']}" + ("" if mine else " (a typical one's watts)"))
+    return (f"For {what}: about "
+            f"{running:,.0f} watts running, {running * HEADROOM:,.0f} with 25% headroom, and about {start:,.0f} for a "
+            f"moment while the {biggest['name']} starts (a motor takes about three times its running watts to start). "
+            f"So a generator rated about {math.ceil(running * HEADROOM / 500) * 500:,.0f} running and "
+            f"{math.ceil(start / 500) * 500:,.0f} starting watts; stagger the big loads and a smaller one will do. "
+            + ("" if mine else "Tell me your own loads and it's your number. ")
+            + "A transfer switch or interlock, never a backfeed cord; run it outdoors, 20 ft from windows and doors, "
+              "never in a garage or under a porch (carbon monoxide kills), with a CO alarm inside.")
+
+
+def battery_size(context, words: str = "") -> str:
+    """The battery his essentials take for the days without sun his words say (two unless said)."""
+    from core import power_picture
+
+    rows, mine = power_picture.loads(context)
+    need = sum(r["kwh_day"] for r in rows)
+    if not need:
+        return "Tell me what it has to run, like \"the freezer draws 150 watts for 8 hours a day\"."
+    days = _num(words, r"days?") or 2
+    lfp = need * days / INVERTER / USABLE["lithium"]
+    lead = need * days / INVERTER / USABLE["lead-acid"]
+    whose = "your" if mine else "a typical homestead's"
+    return (f"For {whose} essentials ({need:g} kWh a day) through {days:g} days without sun: about {lfp:.0f} kWh of "
+            f"lithium iron phosphate (it gives about 90%, after the inverter's 10%), or {lead:.0f} kWh of lead-acid "
+            "(about half, to last). "
+            "Ask \"how much solar do I need?\" for the panels that fill it."
+            + ("" if mine else " Tell me your own loads and it's your number."))
+
+
+def cords_a_winter(context, words: str = "") -> str:
+    """The cords a wood stove burns heating a house a winter."""
+    low, high = (m * 1_000_000 / (CORD_BTU * STOVE_EFF) for m in HOUSE_MMBTU)
+    return (f"Heating a whole house with a wood stove takes about {low:.0f} to {high:.0f} cords a winter: a house uses "
+            "40 to 80 million BTU, and a cord of seasoned hardwood gives about 20 million, 70% of it in an EPA stove "
+            "(softwood or wet wood, less). A small, tight house in a mild winter takes 2; an old drafty one up north, "
+            "8 or more. Tell me yours (\"I burn 4 cords a winter\") and I'll keep count of your woodpile against it.")
+
+
+def propane_tank(context, words: str = "") -> str:
+    """How long a propane tank lasts: a big one heating a house a winter, a small one in burner hours; and on his
+    generator when it burns propane."""
+    from core import person_settings
+
+    size = _num(words, r"gallons?|gal")
+    pounds = _num(words, r"lb|lbs|pounds?")
+    if size is None and pounds:
+        size = pounds / 4.24  # a gallon of propane weighs about 4.24 lb
+    said_size = size is not None
+    size = size or 500
+    if size < SMALL_TANK:
+        btu = size * PROPANE_BTU
+        hours = "; ".join(f"about {btu / rate:.0f} hours on {what} ({rate:,} BTU an hour)" for what, rate in BURNERS)
+        return (f"A {size:.1f} gallon tank ({size * 4.24:.0f} lb) holds about {btu / 1_000_000:.1f} million BTU: {hours}. "
+                "Indoors only with a heater rated for it, a window cracked and a CO alarm.")
+    gallons = size * TANK_FILL
+    low, high = (gallons * PROPANE_BTU * eff / 1_000_000 for eff in FURNACE_EFF)
+    said = (f"A {size:g} gallon tank" + ("" if said_size else " (the usual home size; say yours)") +
+            f" is filled to 80%, {gallons:g} gallons: about {low:.0f} to {high:.0f} million BTU of heat in an 80 to 95% "
+            f"furnace, {low / HOUSE_MMBTU[1]:.0%} to {high / HOUSE_MMBTU[0]:.0%} of a house's winter (40 to 80 million "
+            "BTU).")
+    try:
+        fuel = str(person_settings.get(context, "prepared.generator_fuel", "") or "").lower()
+    except AttributeError:
+        fuel = ""
+    gph = _setting(context, "prepared.generator_gph")
+    if gph and fuel in ("propane", "lp", "lpg"):
+        said += f" On your generator at {gph:g} gallons an hour, about {gallons / gph:,.0f} hours of running."
+    return said
+
+
+def winter_eggs(context, words: str = "") -> str:
+    """The hens his words say (else his flock's) eggs a week in winter, against the long days, and with light."""
+    hens = int(_num(words, r"hens?|chickens?") or 0)  # the hens he names first
+    whose = "" if hens else "Your "
+    if not hens:
+        book = getattr(context, "flock", None)
+        hens = sum(int(getattr(f, "hens", 0) or 0) for f in (getattr(book, "flocks", []) or []))
+    if not hens:
+        return "How many hens? Add your flock on the Flock page, or ask \"how many eggs will 6 hens lay this winter?\"."
+    summer = hens * EGGS_A_WEEK
+    return (f"{whose}{hens} hens: about {summer:.0f} eggs a week in the long days, and about {summer * WINTER_SHARE:.0f} "
+            "in winter's short ones (hens slow or stop under about 14 hours of light, and the molt stops them a few "
+            "weeks in fall). A light on a timer to 14 to 16 hours keeps them near summer's rate; older hens lay less "
+            "either way. Your egg log will show what yours really do.")
+
+
+def pig_cost(context, words: str = "") -> str:
+    """Raising a feeder pig to butcher, at typical prices or the feed price his words say, and the meat a pound."""
+    said = re.search(r"\$\s?(\d+(?:\.\d+)?)\s*(?:a|per|/)\s*(?:lb|pound)", str(words or "").lower())
+    price = float(said.group(1)) if said and 0.05 <= float(said.group(1)) <= 2 else PIG["feed_price"]
+    feed = PIG["feed_lb"] * price
+    low = PIG["piglet"][0] + feed + PIG["processing"][0]
+    high = PIG["piglet"][1] + feed + PIG["processing"][1]
+    return (f"A feeder pig to about 250 lb: the piglet {_money(PIG['piglet'][0])} to {_money(PIG['piglet'][1])}, about "
+            f"{PIG['feed_lb']} lb of hog feed ({_money(feed)} at {_cents(price)} a pound), and cut and wrap "
+            f"{_money(PIG['processing'][0])} to {_money(PIG['processing'][1])}: about {_money(low)} to "
+            f"{_money(high)}, for about {PIG['meat_lb']} lb of meat to take home, {_cents(low / PIG['meat_lb'])} to "
+            f"{_cents(high / PIG['meat_lb'])} a pound. Garden scraps, whey and pasture cut the feed. Two are easier "
+            "than one (they're company and they grow faster); sell the second's halves to cover yours.")
+
+
+def well_cost(context, words: str = "") -> str:
+    """A drilled well's cost for the depth his words say or a typical range."""
+    depth = _num(words, r"feet|ft|foot")
+    low_d, high_d = (depth, depth) if depth else WELL_DEPTH
+    low = low_d * WELL_FOOT[0] + WELL_PUMP[0]
+    high = high_d * WELL_FOOT[1] + WELL_PUMP[1]
+    span = f"{depth:g} ft" if depth else f"a typical {WELL_DEPTH[0]} to {WELL_DEPTH[1]} ft"
+    return (f"A drilled well at {span}: about {_money(WELL_FOOT[0])} to {_money(WELL_FOOT[1])} a foot drilled and cased, "
+            f"plus {_money(WELL_PUMP[0])} to {_money(WELL_PUMP[1])} for the pump, wiring and pressure tank: about "
+            f"{_money(low)} to {_money(high)}. Ask local drillers how deep neighbors' wells are (your state's well "
+            "records often show it), and get two quotes; a solar pump lets it run off grid.")
+
+
+def chickens_an_acre(context, words: str = "") -> str:
+    """How many chickens an acre carries, by how they're kept."""
+    return ("Free-ranging layers: about 100 to 200 an acre if you move them around it so the ground recovers (fewer "
+            "keeps the grass). Broilers in a chicken tractor moved daily: a few hundred a season. In a fixed run, "
+            "about 10 square feet a bird, so the run, not the acre, is the limit; a coop needs 3 to 4 square feet a "
+            "bird inside.")
+
+
+def _tool(fn):
+    """A tool handler around one estimate that reads his words."""
+    def handler(context, arguments: dict) -> str:
+        """Tool: the estimate on his words."""
+        return fn(context, str(arguments.get("question") or ""))
+    return handler
+
+
+TOOLS = (
+    ("plants_for_canning", "today", plants_for_canning, "How many tomato (or bean, cucumber) plants for canning.",
+     ("plants for canning", "tomatoes for canning", "plants to can")),
+    ("generator_size", "power", generator_size, "What size generator his essentials need.",
+     ("size generator", "generator do i need", "how big a generator")),
+    ("battery_size", "power", battery_size, "How much battery storage his essentials need.",
+     ("battery storage", "how big a battery", "battery bank do i need")),
+    ("cords_a_winter", "power", cords_a_winter, "How much wood a wood stove burns a winter.",
+     ("wood stove burn", "how much wood will i burn", "wood stove use a winter")),
+    ("propane_tank", "power", propane_tank, "How long a propane tank lasts heating and running a generator.",
+     ("propane tank last", "gallon propane tank", "tank of propane last")),
+    ("winter_eggs", "flock", winter_eggs, "How many eggs his hens will lay in winter.",
+     ("lay this winter", "eggs in winter", "winter eggs")),
+    ("pig_cost", "today", pig_cost, "What raising a pig costs, and the meat a pound.",
+     ("cost to raise a pig", "raise a pig", "raising pigs cost")),
+    ("well_cost", "today", well_cost, "What drilling a well costs.",
+     ("cost to drill a well", "well cost", "drill a well")),
+    ("chickens_an_acre", "flock", chickens_an_acre, "How many chickens an acre carries.",
+     ("chickens on an acre", "chickens per acre", "chickens an acre")),
+)
+
+
+def register_estimate_actions(registry) -> None:
+    """Registers the sixth sweep's estimates (`TOOLS`): read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, domain, fn, description, phrases in TOOLS:
+        registry.register(AssistantAction(name=name, domain=domain, description=description, parameters=words,
+                                          handler=_tool(fn), prompt_arg="question", trigger_phrases=phrases))

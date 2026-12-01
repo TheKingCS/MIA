@@ -47,7 +47,9 @@
       "meat_animals",
       "when_to_butcher",
       "hay_needed",
-      "feed_cost"
+      "feed_cost",
+      "winter_eggs",
+      "chickens_an_acre"
     ],
     "actions": [
       "flock.add",
@@ -84,7 +86,9 @@
       "meat_animals": "observe",
       "when_to_butcher": "observe",
       "hay_needed": "observe",
-      "feed_cost": "observe"
+      "feed_cost": "observe",
+      "winter_eggs": "observe",
+      "chickens_an_acre": "observe"
     },
     "outside": []
   },

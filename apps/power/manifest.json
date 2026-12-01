@@ -45,7 +45,11 @@
       "size_solar",
       "battery_hours",
       "heat_cost",
-      "set_heat_price"
+      "set_heat_price",
+      "generator_size",
+      "battery_size",
+      "cords_a_winter",
+      "propane_tank"
     ],
     "actions": [
       "energy.reading",
@@ -72,7 +76,11 @@
       "size_solar": "observe",
       "battery_hours": "observe",
       "heat_cost": "observe",
-      "set_heat_price": "act_within_grant"
+      "set_heat_price": "act_within_grant",
+      "generator_size": "observe",
+      "battery_size": "observe",
+      "cords_a_winter": "observe",
+      "propane_tank": "observe"
     },
     "outside": []
   },

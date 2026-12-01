@@ -56,7 +56,10 @@
       "fruit_trees",
       "hives_for_honey",
       "compost_needed",
-      "fish_pond"
+      "fish_pond",
+      "plants_for_canning",
+      "pig_cost",
+      "well_cost"
     ],
     "actions": [
       "homestead.mission",
@@ -88,7 +91,10 @@
       "fruit_trees": "observe",
       "hives_for_honey": "observe",
       "compost_needed": "observe",
-      "fish_pond": "observe"
+      "fish_pond": "observe",
+      "plants_for_canning": "observe",
+      "pig_cost": "observe",
+      "well_cost": "observe"
     },
     "outside": []
   },
