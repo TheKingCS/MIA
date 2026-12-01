@@ -4194,7 +4194,8 @@ def _spent_on_reply(context, prompt: str):
     words name no category, or there's no budget.
     "Am I over budget anywhere?" is his budgets, each spent against its target (budget_left, `_OVER_BUDGET`).
     A period it can't read ("last week") or two things are the model's; "so far" is all of it. A thing no category
-    names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said.
+    names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
+    of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent).
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book)."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
@@ -4219,7 +4220,18 @@ def _spent_on_reply(context, prompt: str):
     category = next((c for c in EXPENSE_CATEGORIES if c.lower() == what.lower()), None)
     category = category or next((c for c, words in _SPENT_ON if re.search(words, what, re.I)), None)
     today = _date.today()
-    if category is None:  # "fishing gear": the expenses whose own description names it (the conversation check)
+    if category is None:  # one of his things ("the truck"): what's tagged to it; else what names it
+        from core import homestead_costs
+
+        asset = homestead_costs.asset_named(context, what) if len(what.split()) <= 4 else None
+        if asset is not None:
+            from core.money_periods import period
+
+            when = (found.group("when") or "this year").lower()
+            start, end, said = (None, today, "so far") if when == "so far" else (
+                period(when, today) or (today.replace(month=1, day=1), today, "this year"))
+            label = said if said.split()[0].lower() in ("this", "last", "today", "yesterday", "so") else f"in {said}"
+            return homestead_costs.say_asset_spent(context, asset, start, end, label)
         return _spent_by_words(book, what, found.group("when") or "this year", today)
     when = (found.group("when") or "this month").lower()
     if when == "so far":

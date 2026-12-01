@@ -4,7 +4,8 @@ tests.test_twenty_eighth_sweep
 
 A sweep (2026-12-01) of everyday life questions that went to the model: protein from his plan or his weight
 (core/weight_said.protein) and how a learning path of his is going ("how far along am I in my guitar practice?",
-the learning_progress tool by his own words, only for a path he's started). Placeholder figures only.
+the learning_progress tool by his own words, only for a path he's started), and one of his things' spending for a
+period ("how much did I spend on the truck this year?", core/homestead_costs). Placeholder figures only.
 """
 
 from __future__ import annotations
@@ -51,3 +52,27 @@ def test_a_learning_path_s_progress_by_his_own_words(monkeypatch):
     said = assistant_path_actions._action_progress(None, {"question": "how far along am I in my guitar practice?"})
     assert seen["words"] == "how far along am I in my guitar practice?"
     assert said.startswith("You haven't started learning anything with me yet")
+
+
+def test_one_thing_s_spending_for_a_period_is_what_s_tagged_to_it():
+    """"How much did I spend on the truck this year?" (a sweep, 2026-12-01: the money plan's model had it): the expenses
+    tagged to the asset named, its purchase left out; a thing with nothing tagged says what counts."""
+    from core import homestead_costs
+
+    truck = E(asset_id="t1", name="Truck", category="Vehicle")
+    mower = E(asset_id="m1", name="Riding Mower", category="Power Equipment")
+    spent = [E(asset_id="t1", asset_purchase=False, date="2026-03-01", amount=52.0, category="Transportation"),
+             E(asset_id="t1", asset_purchase=False, date="2026-05-01", amount=120.0, category="Maintenance"),
+             E(asset_id="t1", asset_purchase=True, date="2026-01-02", amount=9000.0, category="Transportation"),
+             E(asset_id="t1", asset_purchase=False, date="2025-12-01", amount=40.0, category="Maintenance")]
+    context = E(maintenance=E(all_assets=lambda: [truck, mower]), budget=E(all_expenses=lambda: spent))
+    assert homestead_costs.asset_named(context, "the truck").name == "Truck"
+    assert homestead_costs.asset_named(context, "the mower").name == "Riding Mower"
+    assert homestead_costs.asset_named(context, "fishing gear") is None
+    said = homestead_costs.say_asset_spent(context, truck, date(2026, 1, 1), date(2026, 12, 1), "this year")
+    assert said == "The Truck cost you $172 this year: Maintenance $120, Transportation $52. That's what's tagged to it " \
+                   "in Money."
+    assert homestead_costs.say_asset_spent(context, mower, None, date(2026, 12, 1), "so far").startswith(
+        "Nothing tagged to the Riding Mower so far. What counts here: its upkeep logged done")
+    rod = E(asset_id="r1", name="Fishing Rod", category="Tool")
+    assert homestead_costs.asset_named(E(maintenance=E(all_assets=lambda: [rod])), "fishing gear") is None

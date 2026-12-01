@@ -31,10 +31,15 @@ is what the mower business-use write-off (Finance #3) builds on.
 (`HOMESTEAD_CATEGORIES`), or tagged to a build or a tool and not groceries, fuel or the house's bills (`NOT_HOMESTEAD`),
 for this year, last year, this month or last month (`period`), by category and by build, with the flock book's feed
 beyond what Money has (a bag logged in both counted once).
+
+**One thing's spending for a period** (`asset_named`, `asset_spent`, `say_asset_spent`): "how much did I spend on
+the truck this year?" is the expenses tagged to the asset his words name (its gas from his fill-ups, its repairs), by
+category, its purchase left out (a sweep, 2026-12-01: the money plan's model had it).
 """
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
@@ -222,6 +227,55 @@ def all_tool_costs(context) -> list[ToolCost]:
         return []
     costs = [tool_cost(context, a) for a in context.maintenance.all_assets()]
     return sorted((c for c in costs if c.total > 0), key=lambda c: -c.total)
+
+
+_STOP = {"the", "my", "our", "old", "new", "and", "a", "an", "his", "her", "of", "on", "for", "this", "last", "year",
+         "month", "week", "spend", "spent", "did", "have", "how", "much", "i", "we"}
+
+
+def asset_named(context, words: str):
+    """The one asset of his his words name by whole words ("the truck", "my mower"): its whole name said, or every word
+    said in its name ("fishing gear" is never the Fishing Rod), the one with the most of its name said; None when
+    none, or two alike."""
+    maintenance = getattr(context, "maintenance", None)
+    said = set(re.findall(r"[a-z0-9][a-z0-9-]*", str(words or "").lower())) - _STOP
+    scored = []
+    for asset in (maintenance.all_assets() if maintenance is not None else []):
+        own = [w for w in re.findall(r"[a-z0-9][a-z0-9-]*", asset.name.lower()) if w not in _STOP]
+        hits = sum(1 for w in own if w in said)
+        if hits and (hits == len(own) or said <= set(own)):  # "the mower" is the Riding Mower; "fishing gear" no Fishing Rod
+            scored.append((hits == len(own), hits, asset))
+    scored.sort(key=lambda s: (s[0], s[1]), reverse=True)
+    if not scored or (len(scored) > 1 and scored[0][:2] == scored[1][:2]):
+        return None
+    return scored[0][2]
+
+
+def asset_spent(context, asset, start: Optional[date], end: date) -> tuple[float, dict]:
+    """(what his expenses tagged to the asset came to between the days, by category), its purchase left out."""
+    budget = getattr(context, "budget", None)
+    by_category: dict = defaultdict(float)
+    for e in (budget.all_expenses() if budget is not None else []):
+        if getattr(e, "asset_id", "") != asset.asset_id or getattr(e, "asset_purchase", False):
+            continue
+        on = str(e.date or "")[:10]
+        if (start is None or start.isoformat() <= on) and on <= end.isoformat():
+            by_category[e.category] += float(e.amount or 0)
+    return round(sum(by_category.values()), 2), {k: round(v, 2) for k, v in sorted(by_category.items(),
+                                                                                   key=lambda kv: -kv[1])}
+
+
+def say_asset_spent(context, asset, start: Optional[date], end: date, label: str) -> str:
+    """"The Truck cost you $412.00 this year: Transportation $300.00, Maintenance $112.00." from the expenses tagged to
+    it, or that none are, with how to tag them."""
+    total, by_category = asset_spent(context, asset, start, end)
+    if not total:
+        how = (f"its fill-ups (\"filled up the {asset.name.lower()} with 15 gallons for {_money(52)}\") and its upkeep "
+               "logged done with what it cost" if getattr(asset, "category", "") == "Vehicle" else
+               "its upkeep logged done with what it cost, and what's spent tagged to it in Money")
+        return f"Nothing tagged to the {asset.name} {label}. What counts here: {how}."
+    parts = ", ".join(f"{k} {_money(v)}" for k, v in list(by_category.items())[:3])
+    return f"The {asset.name} cost you {_money(total)} {label}: {parts}. That's what's tagged to it in Money."
 
 
 def describe_tool(cost: ToolCost) -> str:
