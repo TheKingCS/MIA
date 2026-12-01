@@ -110,6 +110,7 @@ from core.outage_actions import register_outage_actions
 from core.utility_bills import register_utility_bill_actions
 from core.heat_cost import register_heat_cost_actions
 from core.goods_price import register_goods_price_actions
+from core.land_need import register_land_need_actions
 from core.spending_pace import register_spending_pace_actions
 from core.condition_watch import register_condition_watch_actions
 from core.trip_packing import register_trip_packing_actions
@@ -351,7 +352,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes the read
     tools
     for Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
-    cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), and fixing groceries, recipes, the meal plan, bills and expenses,
+    cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
     core/assistant_toolbox_actions.py), the Lab's delete_lab_reading (core/assistant_lab_actions.py) and the
@@ -413,6 +414,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_utility_bill_actions(registry)  # why an energy bill was high
     register_heat_cost_actions(registry)  # the cheapest way to heat
     register_goods_price_actions(registry)  # pricing what he makes in batches
+    register_land_need_actions(registry)  # the land self-sufficiency takes
     register_spending_pace_actions(registry)  # spending against his usual month
     register_condition_watch_actions(registry)  # "tell me when..." in his own world
     register_trip_packing_actions(registry)  # a trip's list from the last one

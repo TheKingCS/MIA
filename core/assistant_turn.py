@@ -1669,6 +1669,11 @@ _OWN_TOOLS = (
                                   r"(?:do|should) (?:i|we) price (?:my|our)|what should (?:i|we) charge for (?:my|our)|how "
                                   r"much should (?:i|we) (?:sell|charge for) (?:my|our)) [a-z][\w' -]{1,30}?"
                                   r"(?: (?:for|at) (?:the )?(?:market|farmers market|etsy))?\s*[?.!]*\s*$", re.I), True),
+    ("land_needed", re.compile(r"^(?!.*\b(?:house|lot|mortgage|cost|price|buy|tax)\b)\s*(?:hey mia,? )?how (?:many acres|much "
+                               r"land) (?:do|would|will) (?:i|we) need(?: to (?:be|become|live) (?:self[- ]?(?:sufficient|"
+                               r"reliant)|off (?:the )?grid|homestead)| to (?:feed|grow (?:all )?(?:our|my) (?:own )?food "
+                               r"for) [\w ]{1,30})?(?: for (?:a family of \w+|\w+ people|my family|us|me))?"
+                               r"\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
