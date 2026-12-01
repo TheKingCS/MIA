@@ -3198,7 +3198,9 @@ def _then_reply(context, conversation, prompt: str):
     thirteenth): a winter's heat after the heat comparison, "how many 55 gallon barrels is that?" after an answer in
     gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free), and "send
     them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes, never sent), and "make
-    more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes)."""
+    more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes); and "what
+    about next month?" after what to plant, "how can I cut that?" after his loads, and a coop's cost after how big a
+    coop is, for the hens the conversation named."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3219,7 +3221,22 @@ def _then_reply(context, conversation, prompt: str):
     try:
         if want == "cost":
             found = _own_tool_for(context, last)
-            return follow_on.cost(context, found[0], last) if found else None
+            if found:
+                return follow_on.cost(context, found[0], last)
+            if re.search(r"\bhow (?:big|large) (?:of )?an? (?:chicken )?coop\b", last, re.I) and \
+                    re.search(r"\bbuild\b", prompt, re.I):
+                if re.search(r"\b(?:meat birds?|broilers?|cornish|ducks?|turkeys?|geese|goats?)\b", last, re.I):
+                    return None  # a coop for meat birds or other stock isn't the layers' calculator
+                said_count = re.search(r"\b(\d+) (?:hens|chickens|layers|birds)\b", last, re.I)  # his own first
+                count = int(said_count.group(1)) if said_count else None
+                if count is None:  # else the hens her own answer said ("about 3 hens"), the newest
+                    said_before = " ".join(str(getattr(m, "content", "") or "") for m in
+                                           getattr(conversation, "messages", []) or [] if getattr(m, "role", "") ==
+                                           "assistant")
+                    hens = re.findall(r"\babout (\d+) hens\b", said_before)
+                    count = int(hens[-1]) if hens else None
+                return follow_on.coop_cost(context, count) if count else None
+            return None
         if want == "preserve":
             found = _own_tool_for(context, last)
             if found and found[0] == "food_plan":
@@ -3231,6 +3248,20 @@ def _then_reply(context, conversation, prompt: str):
             said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
                               or []) if getattr(m, "role", "") == "assistant"), "")
             return follow_on.print_price(context, said_last) if said_last.startswith("Made ") else None
+        if want == "next_month":
+            found = _own_tool_for(context, last)
+            if not found or found[0] != "what_to_plant":
+                return None
+            from core import planting_now
+
+            return planting_now.say_next_month(context)  # its dates, the days counted from today
+        if want == "cut":
+            found = _own_tool_for(context, last)
+            if not found or found[0] not in ("biggest_loads", "load_cost"):
+                return None
+            from core import utility_bills
+
+            return utility_bills.cut(context)
         if want == "more":
             if not re.search(r"\b(?:sold|sells|sell) (?:the )?(?:most|best)|best[- ]sell", last, re.I):
                 return None  # "make more" after anything else is the model's

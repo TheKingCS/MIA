@@ -8,7 +8,8 @@ fruit trees or the hives is its cost; "make it a project" after a structure's co
 "add those materials to my list" then says they're on its needs list already, never the grocery list. And a
 twelfth's: a generator's cost, what to preserve from the food plan, a part's price, "remind me to do that Saturday".
 And a thirteenth's: debt-free in code, a winter's heat, barrels from gallons, more a month on his debts, "send them
-a reminder" (invoice drafts for his yes) and "make more of those" (a build for his yes).
+a reminder" (invoice drafts for his yes) and "make more of those" (a build for his yes). And a fourteenth's: what's
+next to plant, a coop's cost for the hens named, "how can I cut that?" after his loads.
 """
 
 from __future__ import annotations
@@ -215,3 +216,51 @@ def test_send_them_a_reminder_and_make_more_of_those():
                                      actions=Actions()), date(2026, 12, 1))
     assert cards[-1] == ("craft.start", {"recipe_id": "r1", "times": 1}) and "waiting for your yes" in more
     assert assistant_turn._BEST_SELLER.match("what sold the most this year?")
+
+
+def test_the_fourteenth_sweeps_follow_ons():
+    """What's next to plant when nothing's due yet, a coop's cost for the hens the conversation named, and "how can I
+    cut that?" after the biggest loads."""
+    from datetime import date
+
+    from core import planting_now
+
+    coming = planting_now.coming_up(date(2027, 4, 20), date(2026, 12, 1))
+    assert coming and all(x["days"] > planting_now.DUE_DAYS for x in coming)
+    convo = E(messages=[E(role="user", content="how many chickens do I need for a dozen eggs a week?"),
+                        E(role="assistant", content="For 12 eggs a week, about 3 hens: ..."),
+                        E(role="user", content="how big a coop for them?"),
+                        E(role="assistant", content="Inside the coop about 3 to 4 sq ft a bird"),
+                        E(role="user", content="how much would that cost to build?")])
+    said = assistant_turn._then_reply(E(assistant_actions=None), convo, "how much would that cost to build?")
+    assert said.startswith("Materials for the 4 x 4 ft chicken coop for 3 hens")
+    cut = assistant_turn._then_reply(E(assistant_actions=None), _convo("what's using the most power?",
+                                                                       "how can I cut that?"), "how can I cut that?")
+    assert "biggest loads" in cut
+    assert assistant_turn._then_reply(E(assistant_actions=None), _convo("my brake hose is too long",
+                                                                        "how can I cut that?"),
+                                      "how can I cut that?") is None
+
+
+def test_next_month_counts_from_today_and_the_coop_takes_his_own_count(monkeypatch):
+    """The review (2026-12-01): "what about next month?" says what falls in next month with the days from today, and
+    a coop's cost is for the hens his own question names, never an earlier answer's; meat birds and huge flocks aren't
+    the layers' calculator."""
+    from datetime import date
+
+    from core import planting_now
+
+    monkeypatch.setattr(planting_now, "_frost", lambda c, t: date(2027, 4, 20))
+    said = planting_now.say_next_month(E(), date(2027, 1, 15))
+    assert said.startswith("In February (your last frost is Apr 20): Leeks: start indoors in 25 days (Feb 9)")
+    convo = E(messages=[E(role="user", content="how many hens for eggs?"), E(role="assistant", content="about 3 hens"),
+                        E(role="user", content="how big a coop for 12 chickens?"),
+                        E(role="assistant", content="Inside about 4 sq ft a bird"),
+                        E(role="user", content="how much would that cost to build?")])
+    said = assistant_turn._then_reply(E(assistant_actions=None), convo, "how much would that cost to build?")
+    assert said.startswith("Materials for the 6 x 8 ft chicken coop for 12 hens")
+    meat = E(messages=[E(role="user", content="how big a coop for 40 meat birds?"),
+                       E(role="assistant", content="about 3 hens"),
+                       E(role="user", content="how much would that cost to build?")])
+    assert assistant_turn._then_reply(E(assistant_actions=None), meat, "how much would that cost to build?") is None
+    assert follow_on.coop_cost(E(), 5000) is None

@@ -13,7 +13,9 @@ the next DUE_DAYS days or the last LATE_DAYS (still fine). A crop is named by wh
 potatoes" are never potatoes, "peanuts" never peas); a crop sown again and again is still sowable through the summer,
 until its days to harvest before his first frost (`garden.first_frost`). `say_now` and `say_crop` read his frost date and put it in
 words; `say_garlic` is fall's garlic, from his first frost. `keep_frost` keeps a frost date from his words ("my last
-frost is April 20"); everything else is read-only.
+frost is April 20"); everything else is read-only. With nothing due yet (winter), `say_now` says the next ones
+coming and when (`coming_up`), so "what should I plant this month?" in December says what's next. `say_next_month`
+answers "what about next month?": what falls in next calendar month, with the days counted from today.
 """
 
 from __future__ import annotations
@@ -181,14 +183,62 @@ _ASK = ("When's your last spring frost? Tell me (\"my last frost is April 20\") 
         "extension office or a frost-date lookup by zip code has it.")
 
 
+def coming_up(last_frost: date, today: date, many: int = 4) -> list[dict]:
+    """Pure logic. The next crops whose step comes after the two weeks `now` covers: [{name, step, on, days}], soonest
+    first (for "what should I plant this month?" in winter, when nothing's due yet)."""
+    from core.garden_plans import CROPS
+
+    out = []
+    for crop in CROPS.values():
+        w = window(crop, last_frost, today)
+        if w["step"] != "past" and w["days"] > DUE_DAYS:
+            out.append({"name": crop.name, **w})
+    return sorted(out, key=lambda x: (x["days"], x["name"]))[:many]
+
+
+def say_next_month(context, today: Optional[date] = None) -> str:
+    """For "what about next month?": the crops whose step falls in next calendar month, each with its date and the
+    days from today; with none, the next ones after it (`coming_up`). His frost date asked for when it isn't set."""
+    import calendar as _cal
+
+    today = today or date.today()
+    frost = _frost(context, today)
+    if frost is None:
+        return _ASK
+    y, m = (today.year + 1, 1) if today.month == 12 else (today.year, today.month + 1)
+    start, end = date(y, m, 1), date(y, m, _cal.monthrange(y, m)[1])
+    from core.garden_plans import CROPS
+
+    due = []
+    for crop in CROPS.values():
+        w = window(crop, frost, today)
+        if w["step"] != "past" and start <= w["on"] <= end:
+            due.append({"name": crop.name, **w})
+    due.sort(key=lambda x: (x["on"], x["name"]))
+    if due:
+        return (f"In {start:%B} (your last frost is {frost:%b} {frost.day}): " + "; ".join(
+            f"{x['name']}: {x['step']} {_when(x['days'], x['on'])}" for x in due[:8]) + ".")
+    after = [x for x in coming_up(frost, today, 12) if x["on"] > end][:3]
+    if after:
+        return (f"Nothing falls in {start:%B}. After it: " + "; ".join(
+            f"{x['name']}: {x['step']} {_when(x['days'], x['on'])}" for x in after) + ".")
+    return f"Nothing on the spring calendar falls in {start:%B} (your last frost is {frost:%b} {frost.day})."
+
+
 def say_now(context, today: Optional[date] = None) -> str:
-    """For "what can I plant now?": the crops due now or just past, by step, from his last frost."""
+    """For "what can I plant now?": the crops due now or just past, by step, from his last frost; with none, the
+    next ones coming and when (`coming_up`)."""
     today = today or date.today()
     frost = _frost(context, today)
     if frost is None:
         return _ASK
     found = now(frost, today)
     if not found:
+        coming = coming_up(frost, today)
+        if coming:
+            lines = [f"{x['name']}: {x['step']} {_when(x['days'], x['on'])}" for x in coming]
+            return (f"Nothing's due in the next two weeks (your last frost is {frost:%b} {frost.day}). Next up: "
+                    + "; ".join(lines) + ". Order seed and get the seed-starting setup ready before then.")
         return (f"Nothing on the spring calendar is due in the next two weeks (your last frost is {frost:%b} "
                 f"{frost.day}). Ask me about one crop, like \"when do I plant tomatoes?\"")
     lines = [f"{x['name']}: {x['step']} {_when(x['days'], x['on'])}" for x in found]

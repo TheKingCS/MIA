@@ -23,10 +23,13 @@ course). Each follow-on uses the question that was answered, never a guess at wh
   question (core/debt_math.say_debt_free).
 
 And "send them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes), and "make
-more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes).
+more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes). The
+fourteenth sweep's: "what about next month?" after what to plant (core/planting_now a month on), "how can I cut that?"
+after his biggest loads or a load's cost (core/utility_bills.cut), and a coop's cost after how big a coop is, for the
+hens the conversation named (`coop_cost`).
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
-"winter", "containers", "debt_extra", "chase", "more"); core/assistant_turn._then_reply
+"winter", "containers", "debt_extra", "chase", "more", "next_month", "cut"); core/assistant_turn._then_reply
 finds the question it follows and runs it.
 """
 
@@ -55,6 +58,9 @@ PRESERVE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?what (?:should|do) (?:i|we) (
 REMIND_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? )?(?:hey mia,? )?(?:please |can you |could you )?remind me (?:to )?(?:do (?:that|it|this)|about (?:that|it|this)|(?:look "
                         r"into|check on|deal with|get to|work on|start on) (?:that|it|this)) (?P<when>.+?)\s*[.!]?\s*$",
                         re.I)
+NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
+CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
+                     r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
 MORE_ASK = re.compile(r"^\s*(?:ok,? |okay,? |then |great,? )?(?:make|build) (?:more|another batch|some more|a batch|"
                       r"another)(?: of (?:those|them|that|it))?\s*[.!]?\s*$", re.I)
 CHASE_ASK = re.compile(r"^\s*(?:ok,? |okay,? |then )?(?:send (?:them|him|her|those|each of them) (?:a |an )?(?:reminders?|"
@@ -84,7 +90,7 @@ HIVE_MORE = (350.0, 500.0)  # each hive after it: the gear (veil, smoker, tool) 
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -104,6 +110,10 @@ def kind(prompt: str) -> str:
         return "chase"
     if MORE_ASK.match(said):
         return "more"
+    if NEXT_MONTH_ASK.match(said):
+        return "next_month"
+    if CUT_ASK.match(said):
+        return "cut"
     if CONTAINERS_ASK.match(said):
         return "containers"
     if DEBT_EXTRA_ASK.match(said):
@@ -296,4 +306,19 @@ def containers(said_before: str, size: float) -> Optional[str]:
     return (f"{gallons:,.10g} gallons is {n} container{'s' if n != 1 else ''} of {size:g} gallons"
             + (" (the last one part full)" if gallons % size and n > 1 else "") + ". Food-grade only for drinking water, "
             "and full ones are heavy: a 55-gallon drum of water weighs about 460 lb.")
+
+
+def coop_cost(context, hens: int) -> Optional[str]:
+    """A coop's materials cost for that many hens (core/plan_library.calculate's chicken coop at its size for them,
+    priced by core/build_cost), or None when it can't be worked out."""
+    try:
+        from core import build_cost
+        from core.plan_library import calculate
+
+        if not 0 < int(hens) <= 200:
+            return None  # past a backyard flock, a calculator coop isn't the answer
+        result = calculate("chicken_coop", hens=int(hens))
+        return build_cost.say(context, result) + " Say \"make it a project\" to start it."
+    except Exception:  # noqa: BLE001 - the model has it
+        return None
 
