@@ -1,6 +1,6 @@
 """
 Imports from other apps (core/imports.py), 2026-10-01: calendars (.ics),
-contacts (.vcf) and bank statements (.csv).
+contacts (.vcf) and bank statements (.csv), a statement line he already said kept once.
 """
 
 import time
@@ -190,3 +190,25 @@ def test_outside_the_us_dates_are_day_first(ctx, tmp_path):
     (tmp_path / "bank.csv").write_text(UK_BANK)
     imports.run(ctx, tmp_path / "bank.csv")
     assert ctx.budget.all_expenses()[0].date == "2026-10-03"
+
+
+def test_a_statement_line_he_already_said_is_kept_once():
+    """A fill-up he said on Monday is the card's line posted Wednesday: kept once (the fuel log's review,
+    2026-12-01); a second line of the same amount, or one outside the days, is its own."""
+    said = [SimpleNamespace(amount=52.0, date="2026-12-01", notes="", plaid_transaction_id=""),
+            SimpleNamespace(amount=30.0, date="2026-12-01", notes="Imported from a bank statement",
+                            plaid_transaction_id="")]
+    budget = SimpleNamespace(all_expenses=lambda: said)
+    pool = imports.said_expenses(budget)
+    assert len(pool) == 1  # a statement's own line is never a said one
+    assert imports._match_said(pool, "2026-12-03", 52.0) is True
+    assert imports._match_said(pool, "2026-12-03", 52.0) is False  # matched once
+    pool = imports.said_expenses(budget)
+    assert imports._match_said(pool, "2026-12-08", 52.0) is False  # a week later: another purchase
+    assert imports._match_said(pool, "2026-11-30", 52.0) is False  # before he said it
+
+
+def test_the_summary_names_what_he_had_already_told_her():
+    summary = imports.Summary(imports.BANK, added=4, skipped=1, said=["SHELL OIL 1234 $52.00 on 2026-12-03"])
+    assert summary.describe() == ("Imported 4 transactions; 1 were already in MIA (including 1 you'd already told "
+                                  "me: SHELL OIL 1234 $52.00 on 2026-12-03).")

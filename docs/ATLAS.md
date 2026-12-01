@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2077 files, 440,396 lines; 2077 files describe themselves; 23,607 of 23,753 classes and functions are documented.
+2077 files, 440,463 lines; 2077 files describe themselves; 23,611 of 23,757 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-811 files, 238,903 lines; 11,577 of 11,655 classes and functions documented
+811 files, 238,948 lines; 11,579 of 11,657 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1110,7 +1110,7 @@
 
 ## tests/: the test suite: what each part must do
 
-852 files, 118,031 lines; 9,653 of 9,721 classes and functions documented
+852 files, 118,053 lines; 9,655 of 9,723 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1420,7 +1420,7 @@
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
 - `tests/test_import_properties.py`: Importing properties into Real Estate (tools/import_properties.py): each is upserted by a generic name key (so an existing "Oak Rd" is matched by "Oak Dr", never duplicated), role maps to type/status, rent and provenance are carried, and a shared or unknown loan balance is never fabricated into a pe
-- `tests/test_imports.py`: Imports from other apps (core/imports.py), 2026-10-01: calendars (.ics), contacts (.vcf) and bank statements (.csv).
+- `tests/test_imports.py`: Imports from other apps (core/imports.py), 2026-10-01: calendars (.ics), contacts (.vcf) and bank statements (.csv), a statement line he already said kept once.
 - `tests/test_inbox.py`: Document inbox: classification (core/inbox_classify.py), intake and filing (core/inbox_manager.py), email checking (core/inbox_mail.py), the voice tools, the phone upload endpoint and the Inbox screen.
 - `tests/test_inbox_goes_to.py`: Inbox (DEC-0113): each item says in one line where filing it would put it (core/web_inbox.goes_to). Pure logic, so it runs without Qt.
 - `tests/test_injection.py`: The injection test set (WP-03, REQ-SEC-026): twenty poisoned inputs (tests/data/injection_cases.json), each put through every way outside text reaches the model: a web page, the person's selection, and each lookup that brings outside text (mail, feeds, a scanned receipt, a team's workspace). Each ar

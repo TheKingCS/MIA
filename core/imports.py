@@ -12,7 +12,8 @@ an empty MIA. Three common exports from other apps:
   Pets, with email and birthday.
 - **Bank statement** (.csv, "download transactions" on most bank
   websites): expenses and income, with a category guessed from the
-  description (a guess: change it any time).
+  description (a guess: change it any time). A line he already told MIA himself (the same amount, said up to three
+  days before it posted, as a fill-up or "I spent $30 on groceries") is never added again.
 
 Re-importing the same file adds nothing twice. Each import can be undone
 with "undo that" (core/undo_log.py): it's recorded as one change.
@@ -40,21 +41,25 @@ CALENDAR, CONTACTS, BANK = "calendar", "contacts", "bank"
 
 @dataclass
 class Summary:
-    """What an import did: what kind it was, how many were added, how many were already in MIA, and what couldn't be
-    read.
+    """What an import did: what kind it was, how many were added, how many were already in MIA (with the statement
+    lines he'd already told MIA himself named, `said`), and what couldn't be read.
     """
     kind: str
     added: int = 0
     skipped: int = 0  # already in MIA
     problems: list[str] = field(default_factory=list)
+    said: list[str] = field(default_factory=list)  # statement lines kept once: he'd already told MIA them
 
     def describe(self) -> str:
-        """The summary in words ("Imported 12 events; 3 were already in MIA.")."""
+        """The summary in words ("Imported 12 events; 3 were already in MIA."), the lines he'd already said named."""
         noun = {CALENDAR: "event", CONTACTS: "person", BANK: "transaction"}[self.kind]
         plural = {CALENDAR: "events", CONTACTS: "people", BANK: "transactions"}[self.kind]
         text = f"Imported {self.added} {noun if self.added == 1 else plural}"
         if self.skipped:
             text += f"; {self.skipped} were already in MIA"
+        if self.said:
+            text += (f" (including {len(self.said)} you'd already told me: " + ", ".join(self.said[:3])
+                     + (f" and {len(self.said) - 3} more" if len(self.said) > 3 else "") + ")")
         if self.problems:
             text += f"; {len(self.problems)} couldn't be read"
         return text + "."
@@ -394,19 +399,59 @@ def import_contacts(context, text: str) -> Summary:
     return summary
 
 
+SAID_DAYS = 3  # a card purchase posts on the statement up to this many days after he said it
+
+
+def said_expenses(budget) -> list:
+    """His expenses not from a statement or a bank link (what he said or entered himself), as a list each statement
+    line can take one from (`_match_said`)."""
+    return [e for e in budget.all_expenses()
+            if "imported from a bank statement" not in str(getattr(e, "notes", "") or "").lower()
+            and not getattr(e, "plaid_transaction_id", "")]
+
+
+def _match_said(said: list, on: str, amount: float) -> bool:
+    """Takes from `said` the first expense of the same amount dated from `SAID_DAYS` before the statement line's day to
+    the day itself, and says whether there was one (each said expense matches one line, so two $50 fill-ups in a week
+    are two lines)."""
+    from datetime import date as _d
+
+    try:
+        line = _d.fromisoformat(str(on)[:10])
+    except ValueError:
+        return False
+    for e in said:
+        try:
+            day = _d.fromisoformat(str(e.date)[:10])
+        except ValueError:
+            continue
+        if round(float(e.amount or 0), 2) == round(float(amount), 2) and 0 <= (line - day).days <= SAID_DAYS:
+            said.remove(e)
+            return True
+    return False
+
+
 def import_bank(context, text: str, day_first: bool = False) -> Summary:
     """Imports a bank statement CSV into the Budget as income and expenses, skipping lines already there (same date,
-    amount and description).
+    amount and description), and an expense line he already told MIA himself (the same amount, said up to
+    `SAID_DAYS` before it posted: "filled up the truck for $52" is never counted again as "SHELL OIL 1234").
     """
     transactions, problems = parse_bank_csv(text, day_first)
     summary = Summary(BANK, problems=problems)
     budget = context.budget
     seen = {(e.date, round(e.amount, 2), e.description.strip().lower()) for e in budget.all_expenses()}
     seen |= {(i.date, round(i.amount, 2), i.description.strip().lower()) for i in budget.all_income()}
+    said = said_expenses(budget)  # what he told MIA himself, each matched to at most one statement line
     for t in transactions:
         key = (t.date, round(t.amount, 2), t.description.strip().lower())
         if key in seen:
             summary.skipped += 1
+            continue
+        if not t.is_income and _match_said(said, t.date, t.amount):
+            summary.skipped += 1  # "filled up for $52" on Monday is the card's $52 posted Wednesday: kept once
+            from core.region import money
+
+            summary.said.append(f"{t.description.strip()[:30]} {money(t.amount)} on {t.date}")
             continue
         if t.is_income:
             budget.add_income(amount=t.amount, category=t.category, description=t.description, date=t.date,
