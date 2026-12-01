@@ -91,12 +91,17 @@ def rotation(context) -> list[dict]:
 
 
 def repeats(context) -> list[dict]:
-    """Beds whose newest garden plan grows the family they had in the plan before: [{bed, family}]."""
+    """Beds whose newest garden plan grows the family they had in the newest plan of an earlier year: [{bed,
+    family}]; two plans in the same year (a second garden, a revision) are never compared."""
     plans = _garden_plans(context)
     if len(plans) < 2:
         return []
+    year = (plans[0].created_at or "")[:4]
+    earlier = next((p for p in plans[1:] if (p.created_at or "")[:4] and (p.created_at or "")[:4] < year), None)
+    if earlier is None:
+        return []  # two plans in one season (a second garden, a revision) are never "two years running"
     now = bed_families(plans[0].beds, plans[0].crops)
-    before = bed_families(plans[1].beds, plans[1].crops)
+    before = bed_families(earlier.beds, earlier.crops)
     return [{"bed": bed, "family": fam} for bed, (fam, _n) in now.items()
             if fam and before.get(bed, ("", []))[0] == fam]
 

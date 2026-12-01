@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2018 files, 426,735 lines; 2018 files describe themselves; 23,002 of 23,148 classes and functions are documented.
+2018 files, 426,800 lines; 2018 files describe themselves; 23,005 of 23,151 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-786 files, 228,859 lines; 11,241 of 11,319 classes and functions documented
+786 files, 228,902 lines; 11,242 of 11,320 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1085,7 +1085,7 @@
 
 ## tests/: the test suite: what each part must do
 
-818 files, 114,417 lines; 9,384 of 9,452 classes and functions documented
+818 files, 114,439 lines; 9,386 of 9,454 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1595,7 +1595,7 @@
 - `tests/test_procurement_prices.py`: Procurement P2 (DEC-0172; core/product_specs.py, core/price_book.py, core/price_actions.py, core/assistant_price_actions.py): specifications are read from words with their units, and a product is judged identical, equivalent, similar or not suitable by numbers, never by its title; prices are kept pe
 - `tests/test_product_manager.py`: Unit tests for core.product_manager. Isolates _DATA_DIR/_PRODUCTS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths.
 - `tests/test_product_pricing.py`: Which products are priced below what they take (core/product_pricing.py): a piece's materials and hours from the finished jobs that made it (shared when a job made two products), the least it should sell for at his quoting rate, the underpriced named most first, a product no timed job made said as n
-- `tests/test_production.py`: What the homestead made this month and what it's worth (core/production.py): each kind counted from its own records for the month alone, against last month; eggs, harvest and jars valued only at his own store prices (one he hasn't given said as not valued, never made up); sales and the month's costs
+- `tests/test_production.py`: What the homestead made this month and what it's worth (core/production.py): each kind counted from its own records for the month alone, against last month to the same day; eggs, harvest and jars valued only at his own store prices (one he hasn't given said as not valued, never made up); sales and t
 - `tests/test_profile_manager.py`: Unit tests for the birthday field added to core.profile_manager.Profile (2026-07-14 aesthetic pass part 5) — not a full ProfileManager test suite (none existed before this addition; out of scope to backfill here). Isolates config_manager's _CONFIG_FILE into a tmp_path scratch area, same "config.save
 - `tests/test_progress_history.py`: A prestige reached or a reward unlocked is kept in that person's history (core/progress_history.py, 2026-11-09): heard on the bus, recorded in their own folder, the reward named from its tier, and nothing for a profile that's gone.
 - `tests/test_project_manager.py`: Unit tests for core.project_manager. Isolates _DATA_DIR/_PROJECTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_expedition_manager.py's isolated_paths).

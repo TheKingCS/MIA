@@ -124,6 +124,7 @@ def spending_over(by_month: list, this_month: dict) -> list[dict]:
 
 BILL_GRACE = 7  # days past a bill's usual day before its not coming is said
 BILL_MONTHS = 3  # a payee paid in each of the last this-many months is a monthly bill
+BILL_CATEGORIES = ("Utilities", "Mortgage/Rent", "Insurance", "Bank Fees")  # a description alone counts only in these
 
 
 def _norm(text: str) -> str:
@@ -141,13 +142,16 @@ def _bill_key(e) -> str:
 
 def missing_bills(expenses: list, today: date) -> list[dict]:
     """Pure logic. Monthly bills that haven't come this month: a payee paid in each of the last `BILL_MONTHS` full
-    months, now `BILL_GRACE` days past the latest day of the month it usually came, with nothing this month: each
-    {name, usual_day, last_amount}. The day is the latest it's come, so one that drifts later is never called
-    missing early."""
+    months, now `BILL_GRACE` days past the latest day of the month it usually came (or the month's last day, for a
+    bill late in the month), with nothing this month: each {name, usual_day, last_amount}. The day is the latest it's
+    come, so one that drifts later is never called missing early. Without a payee, only an expense in a bill's
+    category (`BILL_CATEGORIES`) counts, so the groceries bought every month are never a missing bill."""
     months = [_month_bounds(today, back) for back in range(1, BILL_MONTHS + 1)]
     start, _end = _month_bounds(today, 0)
     seen: dict = {}
     for e in expenses:
+        if not getattr(e, "payee", "") and str(getattr(e, "category", "") or "") not in BILL_CATEGORIES:
+            continue  # without a payee, only a bill's category counts: never the groceries bought each month
         key = _bill_key(e)
         when = str(getattr(e, "date", "") or "")[:10]
         if not key or len(when) < 10:
@@ -165,9 +169,12 @@ def missing_bills(expenses: list, today: date) -> list[dict]:
         if not all(last):
             continue  # not every month: not a monthly bill
         usual = max(d.day for month in last for d, _e in month)
-        if today.day < usual + BILL_GRACE:
+        import calendar
+
+        month_end = calendar.monthrange(today.year, today.month)[1]
+        if today.day < min(usual + BILL_GRACE, month_end):  # one due on the 25th is said on the month's last day
             continue
-        newest = max((d, e) for month in last for d, e in month)[1]
+        newest = max((pair for month in last for pair in month), key=lambda pair: pair[0])[1]
         name = str(getattr(newest, "payee", "") or getattr(newest, "description", "") or key)
         out.append({"name": name, "usual_day": usual, "last_amount": round(float(newest.amount or 0), 2)})
     return sorted(out, key=lambda b: b["name"].lower())
@@ -235,7 +242,9 @@ def findings(context, today: date) -> list[dict]:
     try:  # his inventions (core/inventions.findings): a tank low, a system gone quiet, a coop door open at night
         from core import inventions
 
-        out.extend(inventions.findings(context, datetime.combine(today, datetime.now().time())))
+        from core import clock
+
+        out.extend(inventions.findings(context, datetime.combine(today, clock.now(context).time())))
     except Exception:  # noqa: BLE001
         log.exception("Unusual: the inventions couldn't be read")
     try:  # the business's money (core/business_cash.py): odd charges, payments late, a month heading short

@@ -775,6 +775,13 @@ def panel(context, inv, now: Optional[datetime] = None) -> Optional[dict]:
 NIGHT_HOURS = (22, 5)  # from 10 pm to 5 am, a coop door reading open is said
 
 
+def _norm_key(text: str) -> str:
+    """Pure logic. Words as a key: lowercase, letters and digits joined by dashes ("Tank 2" is "tank-2")."""
+    import re
+
+    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-") or "need"
+
+
 def findings(context, now: Optional[datetime] = None) -> list[dict]:
     """What his connected inventions need, for the daily check `unusual` (core/unusual.findings): each panel's needs
     (a tank low, gone quiet) and a coop door still reading open at night, as {kind, title, text, key}; each key names
@@ -789,7 +796,8 @@ def findings(context, now: Optional[datetime] = None) -> list[dict]:
         if not got:
             continue
         for need in got["needs"]:
-            kind = "quiet" if need.startswith("Not heard from") else "tank" if "refill" in need else "need"
+            kind = "quiet" if need.startswith("Not heard from") else _norm_key(need.split(" is low")[0]) \
+                if "refill" in need else "need"  # each tank its own key, so a second low tank isn't a repeat
             out.append({"kind": "invention", "title": f"{inv.name}: needs you", "text": f"{inv.name}: {need}",
                         "key": f"inv-{inv.invention_id}-{kind}-{now:%Y-%m-%d}"})
         door = next((r for r in got["readings"] if r["label"] == "door open"), None)

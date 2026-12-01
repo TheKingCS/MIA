@@ -47,11 +47,14 @@ def _between(count, context, start: str, end: str) -> float:
     return max(0.0, float(count(context, start) or 0) - float(count(context, end) or 0))
 
 
-def made(context, today: date, back: int = 0) -> dict:
-    """What was made in a month: {eggs, harvest_lb, jars, prints, builds, fish}; a record MIA doesn't keep here is 0."""
+def made(context, today: date, back: int = 0, to_day: int = 0) -> dict:
+    """What was made in a month: {eggs, harvest_lb, jars, prints, builds, fish}; a record MIA doesn't keep here is 0.
+    With `to_day`, only through that day of the month (last month to this month's same day, to compare fairly)."""
     from core import life_milestones as lm
 
     start, end = _bounds(today, back)
+    if to_day:
+        end = min(end, (date.fromisoformat(start) + timedelta(days=to_day)).isoformat())
     out = {"eggs": 0.0, "harvest_lb": 0.0, "jars": 0.0, "prints": 0, "builds": 0, "fish": 0}
     for key, count in (("eggs", lm.eggs_collected), ("harvest_lb", lm.produce_pounds), ("jars", lm.jars_canned)):
         try:
@@ -82,7 +85,7 @@ def money(context, today: date, back: int = 0) -> dict:
     start, end = _bounds(today, back)
     ledger = getattr(context, "ledger", None)
     sold = sum(float(r.amount or 0) for r in (ledger.all_revenue() if ledger is not None else [])
-               if start <= str(r.date or "")[:10] < end and float(r.amount or 0) > 0)
+               if start <= str(r.date or "")[:10] < end)  # a refund (negative) takes its sale back
     spent = sum(float(e.amount or 0) for e in (ledger.all_expenses() if ledger is not None else [])
                 if start <= str(e.date or "")[:10] < end)
     book = getattr(context, "flock", None)
@@ -122,12 +125,13 @@ def worth(made_: dict, prices_: dict) -> tuple[float, list]:
 
 
 def month(context, today: Optional[date] = None) -> dict:
-    """This month's picture and last month's made, for comparing."""
+    """This month's picture, and last month's made through the same day of the month (never a part month against a
+    whole one)."""
     today = today or date.today()
     got = made(context, today)
     value, unpriced = worth(got, prices(context))
-    return {"made": got, "last": made(context, today, 1), "money": money(context, today), "worth": value,
-            "unpriced": unpriced}
+    return {"made": got, "last": made(context, today, 1, to_day=today.day), "money": money(context, today),
+            "worth": value, "unpriced": unpriced}
 
 
 def _made_words(m: dict) -> list[str]:
@@ -161,7 +165,7 @@ def say(context, today: Optional[date] = None) -> str:
     for key, what in (("eggs", "eggs"), ("harvest_lb", "lb of harvest")):
         if last[key] and got["made"][key]:
             change = got["made"][key] - last[key]
-            said += f" {abs(change):g} {what} {'more' if change >= 0 else 'fewer'} than last month so far."
+            said += f" {abs(change):g} {what} {'more' if change >= 0 else 'fewer'} than last month by this day."
     if got["worth"]:
         said += f" At your store prices that's about {cash(got['worth'])} of food you didn't buy."
     if got["unpriced"]:

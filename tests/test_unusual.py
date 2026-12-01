@@ -128,3 +128,15 @@ def test_the_missing_bill_is_offered_once_a_month_and_a_businesss_bills_are_its_
     assert found[0]["text"].startswith("No Electric Co-op payment yet this month; it's usually in by the 15th")
     assert found[0]["key"] == "bill-electric co op-2026-12"
     assert unusual._nth(1) == "1st" and unusual._nth(12) == "12th" and unusual._nth(22) == "22nd"
+
+
+def test_two_payments_one_day_never_stop_the_check_groceries_are_no_bill_and_a_late_bill_is_said_at_months_end():
+    paid = [_paid("Electric Co-op", d) for d in ("2026-09-12", "2026-09-12", "2026-10-15", "2026-11-14")]
+    assert unusual.missing_bills(paid, date(2026, 12, 22))[0]["name"] == "Electric Co-op"  # never a TypeError
+    groceries = [SimpleNamespace(payee="", description="Groceries", category="Groceries", date=d, amount=80.0,
+                                 entity_id="") for d in ("2026-09-03", "2026-10-02", "2026-11-04")]
+    assert unusual.missing_bills(groceries, date(2026, 12, 20)) == []
+    rent = [SimpleNamespace(payee="", description="Rent", category="Mortgage/Rent", date=d, amount=900.0,
+                            entity_id="") for d in ("2026-09-27", "2026-10-28", "2026-11-27")]
+    assert unusual.missing_bills(rent, date(2026, 12, 30)) == []
+    assert unusual.missing_bills(rent, date(2026, 12, 31))[0]["usual_day"] == 28  # the month's last day

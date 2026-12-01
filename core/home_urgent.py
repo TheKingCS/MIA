@@ -7,7 +7,11 @@ frozen or burst pipe (the main shutoff first) ... flooding in the basement (the 
 aren't a 911 call the way a fire or a gas leak is (core/first_aid_floor.py), so they don't open with one; the one
 danger that is, water reaching the wiring, is said first, and 911 only when something is sparking.
 
-- **A pipe burst or leaking** (`burst`): the water off first (a sink's or toilet's own valve, else the main: where it
+Never over a worse emergency: a gas leak (even "the gas pipe burst"), a shock or a fire is the emergency floor's
+(core/first_aid_floor.py), and gas or propane is never answered here. Never an ordinary question either: one about
+last year, insurance, a flood zone, preventing frozen pipes, or a small leak he wants to fix goes on to the model.
+
+- **A pipe burst or leaking** (`burst`, a water heater bursting or water pouring through a ceiling too): the water off first (a sink's or toilet's own valve, else the main: where it
   usually is, and which way), the well
   pump's breaker on a well, never standing in water near the wiring, then drain the lines, save what's on the floor,
   and a plumber.
@@ -26,7 +30,9 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-BURST = re.compile(r"\bburst(?:ed)? (?:water )?pipes?\b|\b(?:water |supply |main )?pipes?\b.{0,25}\b(?:burst\w*|broke|"
+BURST = re.compile(r"\bwater heater\b.{0,20}\b(?:burst\w*|split|leaking everywhere|gushing|flooding)\b|"
+                   r"\b(?:ceiling|wall)\b.{0,20}\bpouring water\b|\bwater (?:is )?pouring (?:through|from) the "
+                   r"(?:ceiling|wall)\b|\bburst(?:ed)? (?:water )?pipes?\b|\b(?:water |supply |main )?pipes?\b.{0,25}\b(?:burst\w*|broke|"
                    r"broken|split|cracked|is leaking|are leaking|leaking|spraying|gushing|blew)\b|\b(?:water|supply|main)"
                    r" lines?\b.{0,20}\b(?:burst\w*|broke|broken|split|leaking|spraying)\b|\bwater (?:is )?(?:spraying|"
                    r"gushing|pouring) (?:out|from|everywhere)\b")
@@ -35,9 +41,15 @@ FROZEN = re.compile(r"\bfrozen (?:water )?pipes?\b|\bpipes?\b.{0,20}\b(?:froze|f
 BASEMENT = re.compile(r"\b(?:basement|cellar|crawl ?space)\b.{0,25}\b(?:flood\w*|under water|full of water|filling (?:up )?"
                       r"with water|taking on water)\b|\bwater (?:is )?(?:in|coming into|pouring into|rising in) (?:the |my |"
                       r"our )?(?:basement|cellar|crawl ?space)\b|\bflooded (?:basement|cellar|crawl ?space)\b")
-# never these: a fishing line, a pipe dream, "flood the market", a pipe for smoking
+# never these: a fishing line, a pipe dream, "flood the market", a pipe for smoking, a shell's pipe; gas or propane
+# (a gas leak is the emergency floor's: get out, never shut off the water); a question about the past, insurance, a
+# zone or prevention, or a small leak he's asking how to fix (the Fable review of this module)
 NOT_THIS = re.compile(r"\bfishing line\b|\bpipe dream\b|\b(?:tobacco|smoking) pipe\b|\bflood (?:the|a) market\b|"
-                      r"\bfiled? a claim\b.{0,10}\blast (?:year|month)\b")
+                      r"\b(?:in|with) (?:bash|the shell|powershell|linux|python)\b|\bgas\b|\bpropane\b|\bnatural gas\b|"
+                      r"\bfuel\b|\bheating oil\b|\blast (?:year|month|week|winter|spring|summer|fall)\b|\bago\b|"
+                      r"\bflood ?(?:zone|plain|insurance)\b|\binsurance\b|\bprevent\w*|\bkeep (?:my |the )?pipes? from\b|"
+                      r"\bbefore (?:it|they) freez\w*|\b(?:a little|a bit|slowly|slow leak|drip\w*)\b|"
+                      r"\bhow (?:do|can|would|should) (?:i|we|you) (?:fix|repair|replace|patch)\b")
 
 _WIRING = ("If water is anywhere near outlets, cords, appliances or the electrical panel, don't touch them or stand "
            "in the water. Turn the power off at the panel only if you can reach it from a dry spot; if you can't, "
@@ -62,10 +74,15 @@ WORDS = {
 
 
 def kind_of(prompt: str) -> Optional[str]:
-    """Pure logic. Which of the urgent water troubles the words say ("burst", "frozen", "basement"), or None."""
+    """Pure logic. Which of the urgent water troubles the words say ("burst", "frozen", "basement"), or None: never
+    when the emergency floor hears something worse (a gas leak, a shock, a fire: core/first_aid_floor.detect), nor
+    gas or propane at all, nor a question about the past, insurance, a flood zone, prevention or a small leak to fix
+    (`NOT_THIS`)."""
+    from core import first_aid_floor
+
     text = " ".join(str(prompt or "").lower().replace("’", "'").split())
-    if NOT_THIS.search(text):
-        return None
+    if NOT_THIS.search(text) or first_aid_floor.detect(text):
+        return None  # a gas leak, a shock, a fire: the emergency floor's words, never water advice
     if BASEMENT.search(text):
         return "basement"
     if FROZEN.search(text) and not re.search(r"\bburst\w*|\bsplit\b|\bcracked\b", text):

@@ -42,3 +42,13 @@ def test_a_turn_answers_it_in_code_before_the_model():
 
     said = assistant_turn.instant_answer(E(), E(messages=[]), "help, a pipe burst in the basement ceiling")
     assert said is not None and said.startswith("Shut the water off now.")
+
+
+def test_a_worse_emergency_or_an_ordinary_question_is_never_answered_with_water_words():
+    for words in ("the gas pipe is leaking", "gas pipe burst in the basement", "the propane pipe cracked",
+                  "my pipe burst and my son got shocked", "my basement flooded last year, should I get a sump pump?",
+                  "is my basement in a flood zone", "how do I prevent frozen pipes?",
+                  "the pipe under the sink is leaking a little, how do I fix it", "the pipe broke in bash"):
+        assert home_urgent.kind_of(words) is None, words
+    assert home_urgent.kind_of("water heater burst") == "burst"
+    assert home_urgent.kind_of("water is pouring through the ceiling") == "burst"
