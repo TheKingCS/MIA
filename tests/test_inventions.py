@@ -10,7 +10,7 @@ model; kept, changed and put on his bench through the actions; connected to MIA 
 shown once, only its own person's old sensors removed, a reading added later not reported until reconnected); its
 own live panel; the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
 power-up, and a cover shut at power-up; a design that can't be built safely refused, and rules held to their range;
-many plants sharing the board's six soil sensors; what his inventions need said once a day through the daily
+many plants sharing the board's six soil sensors; its build made a mission once; what his inventions need said once a day through the daily
 check (a coop door open at night, a quiet system's stale readings never said as fact); and by voice.
 """
 
@@ -308,3 +308,21 @@ def test_what_his_inventions_need_is_said_once_a_day_and_an_open_coop_door_at_ni
     logged["Coop light"] = [E(value=80.0, timestamp="2026-12-01T12:55:00")]
     logged["Coop tank"] = [E(value=1.0, timestamp="2026-12-01T12:55:00")]
     assert inventions.findings(context, datetime(2026, 12, 1, 13, 0)) == []  # open by day: as it should be
+
+
+def test_an_invention_is_built_step_by_step_as_a_mission_once(tmp_path, monkeypatch):
+    from core.actions import ACTION_TYPES, ActionError
+    from tests.engine_world import build_world
+
+    world = build_world(tmp_path, monkeypatch)
+    world.inventions = inventions.InventionBook(world, data_dir=tmp_path)
+    inv = world.inventions.add("Bed waterer", need="water 2 plants from the tank", plants=2)
+    said = ACTION_TYPES["invention.mission"].execute(world, {"invention_id": inv.invention_id})
+    assert said.startswith('Made the mission "Build: Bed waterer" with ') and "first: Order the parts (about $" in said
+    mission = next(m for m in world.missions.all_missions() if m.name == "Build: Bed waterer")
+    steps = [o.description for o in mission.objectives]
+    assert steps[0].startswith("Order the parts") and steps[-1].startswith("Connect it to MIA")
+    assert any(s.startswith("Calibrate each soil sensor") for s in steps)
+    assert world.inventions.get(inv.invention_id).stage == "building"
+    with pytest.raises(ActionError, match="already in your Missions"):
+        ACTION_TYPES["invention.mission"].execute(world, {"invention_id": inv.invention_id})

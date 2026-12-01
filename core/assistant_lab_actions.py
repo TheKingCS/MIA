@@ -103,9 +103,25 @@ def _keep_invention(context, arguments: dict) -> str:
     except ActionError as problem:
         return str(problem)
 
+
+def _invention_mission(context, arguments: dict) -> str:
+    """Tool invention_mission: an invention's build made a mission, step by step (invention.mission), the one his
+    words name or his newest."""
+    from core.actions import ActionError, run_as_tool
+
+    book = getattr(context, "inventions", None)
+    if book is None or not book.inventions:
+        return "You haven't kept any inventions yet: send me a sketch on the Inventions page, or tell me the idea."
+    inv = book.named(str(arguments.get("name") or arguments.get("question") or "")) or \
+        max(book.inventions, key=lambda i: i.created_at)
+    try:
+        return run_as_tool(context, "invention.mission", {"invention_id": inv.invention_id})
+    except ActionError as problem:
+        return str(problem)
+
 def register_lab_actions(registry) -> None:
     """Registers the Lab's added voice tools: delete_lab_reading, and for his homestead tech (core/inventions.py)
-    invention_ideas, invention_design and keep_invention."""
+    invention_ideas, invention_design, keep_invention and invention_mission (its build as a mission)."""
     registry.register(AssistantAction(
         name="delete_lab_reading", domain="lab",
         description="Delete the newest reading in a Lab (Data Logger) series, when they logged it by mistake.",
@@ -144,4 +160,14 @@ def register_lab_actions(registry) -> None:
             "idea": {"type": "string", "description": "What it should do, in his words."}}, "required": ["name"]},
         handler=_keep_invention,
         trigger_phrases=("keep it as an invention", "save the idea", "save that idea", "make it an invention"),
+    ))
+    registry.register(AssistantAction(
+        name="invention_mission", domain="lab",
+        description="Make building one of his inventions a mission, step by step (order the parts, print, build, "
+                    "connect), in Missions.",
+        parameters={"type": "object", "properties": {
+            "name": {"type": "string", "description": "The invention's name, as he said it."}}},
+        handler=_invention_mission,
+        trigger_phrases=("invention a mission", "help me build my invention", "build my invention step by step",
+                         "invention step by step"),
     ))

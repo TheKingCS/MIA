@@ -133,6 +133,7 @@
           } catch (e) { MIAShell.say(e.message); }
         }) : null,
         btn("Copy The Firmware", "btn-ghost btn-small", () => { MIAShell.copy(d.firmware); MIAShell.say("Copied " + inv.name + "'s firmware."); }),
+        btn("Make It A Mission", "btn-ghost btn-small", () => MIAShell.act({ kind: "invention.mission", params: { invention_id: inv.id } })),
         btn("Put On My Bench", "btn-amber btn-small", () => MIAShell.act({ kind: "invention.bench", params: { invention_id: inv.id } }))));
   }
 

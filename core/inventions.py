@@ -29,6 +29,8 @@ here from core/tech_blocks.py, and the model only phrases it.
   every `dose_days`, never with the fertilizer tank low; open the cover over `open_above` °C and close it under
   `close_below`. Relays switch through RELAY_ON and RELAY_OFF (LOW and HIGH for most relay boards), each pin set off
   before it's made an output, so nothing switches on at power-up.
+- **Built step by step** (`mission_steps`, `make_mission`, the action `invention.mission`): its build as a mission
+  in Missions, the parts ordered, printed, each build step, then connected and watched, ticked off as he goes.
 - **On the bench** (`project_files`): the design as a PlatformIO project (platformio.ini, src/main.cpp,
   src/secrets.h left for his Wi-Fi), the way core/esp32_lab.py writes a lab; flashing stays his to do.
 - **Connected to MIA** (`connect`, POST /api/inventions/connect): each reading made a Lab sensor of his own, so the
@@ -936,6 +938,45 @@ def connect(context, profile_id: str, invention_id: str, mia_url: str = "") -> d
     return {"sensors": made, "secrets_h": secrets_h}
 
 
+def mission_steps(inv: Invention) -> list[str]:
+    """Pure logic. An invention's build as a mission's objectives, in order: order the parts (with what they come to),
+    print what prints, each build step, then connect it and watch a day of its rules. ValueError when it won't fit one
+    board."""
+    from core.region import money
+
+    got = design(inv)
+    steps = [f"Order the parts (about {money(got['cost'])} at typical prices; the list is on the Inventions page)"]
+    if got["prints"]:
+        steps.append("Print " + ", ".join(f"{p['count']} {p['name'].lower()}" for p in got["prints"]))
+    steps += list(got["steps"])
+    if got["readings"]:
+        steps.append("Connect it to MIA and watch its live panel for a day")
+    return steps
+
+
+def make_mission(context, invention_id: str) -> str:
+    """Its build as a mission of his own ("Build: Bed waterer"), each step an objective he ticks off, and the
+    invention moved to building; one still open for it is said, never a second. ValueError when it can't be."""
+    from core.person_settings import person_id
+
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        raise ValueError("Missions aren't on this MIA.")
+    inv = _one(context, {"invention_id": invention_id})
+    name = f"Build: {inv.name}"[:80]
+    if any(m.name == name and m.status == "active" for m in missions.all_missions()):
+        raise ValueError(f"\"{name}\" is already in your Missions.")
+    steps = mission_steps(inv)
+    mission = missions.add_mission(name, icon="\U0001F4A1", summary=f"Build {inv.name}, step by step: "
+                                   f"{inv.need or 'his own design'}"[:300], profile_id=person_id(context))
+    for step in steps:
+        missions.add_objective(mission.mission_id, step[:200], "tally", 1)
+    if inv.stage in ("idea", "designing"):
+        _book(context).update(inv.invention_id, stage="building")
+    return (f"Made the mission \"{name}\" with {len(steps)} steps, in Missions; first: {steps[0]}. Tick each off as "
+            "you go, or tell me \"done with the next step\".")
+
+
 def bench_folder(inv) -> Path:
     """Where an invention's PlatformIO project goes: his labs folder, `labs/inventions/<its name>`."""
     import re
@@ -961,7 +1002,7 @@ def _bench(context, params) -> str:
 
 
 def _describe(what: str):
-    """The approval sentence for each invention action."""
+    """The approval sentence for each invention action (add, update, delete, bench, mission)."""
     def describe(context, params) -> str:
         p = params or {}
         if what == "add":
@@ -970,7 +1011,8 @@ def _describe(what: str):
             return f"Keep {p.get('name')} in your inventions, with a first design"
         inv = _one(context, p)
         return {"update": f"Change {inv.name}", "delete": f"Take {inv.name} off your inventions",
-                "bench": f"Write {inv.name}'s firmware into your labs folder"}[what]
+                "bench": f"Write {inv.name}'s firmware into your labs folder",
+                "mission": f"Make building {inv.name} a mission, step by step"}[what]
     return describe
 
 
@@ -987,7 +1029,8 @@ def _wrap(do):
 
 
 def _register() -> None:
-    """Puts invention.add, .update, .delete and .bench on the action contract (core/actions.py imports this)."""
+    """Puts invention.add, .update, .delete, .bench and .mission on the action contract (core/actions.py imports
+    this)."""
     from core.actions import ACTION_TYPES, ActionType
 
     for kind, label, doc, do in (
@@ -996,6 +1039,8 @@ def _register() -> None:
             ("update", "Save", {"invention_id": "the invention", "blocks": "{block: count}", "rules": "{rule: value}",
                                 "stage": "idea, designing, building or running"}, _update),
             ("delete", "Remove", {"invention_id": "the invention"}, _delete),
+            ("mission", "Make It A Mission", {"invention_id": "the invention"},
+             lambda c, p: make_mission(c, str((p or {}).get("invention_id") or ""))),
             ("bench", "Put On My Bench", {"invention_id": "the invention"}, _bench)):
         ACTION_TYPES[f"invention.{kind}"] = ActionType(f"invention.{kind}", label, doc, _wrap(_describe(kind)),
                                                        _wrap(do))
