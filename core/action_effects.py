@@ -61,6 +61,8 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     "printer.light": ("device", "compensable", "turns the printer's light on or off; the other press turns it back"),
     "printer.speed": ("device", "compensable", "sets the print's speed; another speed sets it back"),
     "printqueue.next": ("device", "irreversible", "starts the queue's next print on his 3D printer"),
+    "printshop.etsy_draft": ("outside", "compensable", "creates a draft listing on his Etsy shop; he can delete the draft "
+                                                       "there"),
     "track.delete": ("device", "irreversible", "deletes a music file from the disk"),
     "esplab.flash": ("device", "compensable", "writes a lab's sketch to his ESP32; flashing another sketch replaces it"),
     "security.picture_delete": ("device", "irreversible", "deletes a camera picture file"),

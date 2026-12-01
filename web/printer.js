@@ -163,6 +163,7 @@
         r.product_id ? btn("Draft Listing", "btn-ghost btn-small", () => act("listing.add", { product_id: r.product_id, platform: r.shop,
           price: r.his_price || r.price, status: "Inactive" }))
           : btn("Make It A Product", "btn-ghost btn-small", () => act("printshop.product", { recipe_id: r.recipe_id })),
+        page.etsy && page.etsy.connected ? btn("Draft On Etsy", "btn-amber btn-small", () => act("printshop.etsy_draft", { recipe_id: r.recipe_id })) : null,
         btn("Copy For Etsy", "btn-ghost btn-small", () => copyEtsy(r)),
         btn("Copy A Post", "btn-ghost btn-small", async () => {
           try { MIAShell.copy((await MIA.shopPost(r.recipe_id)).text); MIAShell.say("Copied a post about " + r.name + " to share."); }

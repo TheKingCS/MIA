@@ -8,8 +8,8 @@ only, his own app's key and his own sign-in, so a paid order on Etsy becomes an 
 **Connecting** (his steps, once): he registers an app at Etsy's developer site (etsy.com/developers, "Create a New
 App"), with this callback address, `CALLBACK` (MIA's own server on this PC), and enters its keystring (and shared secret)
 on the Printer page (`set_keys`, never an action: a proposal would show and keep them). Connect then opens Etsy's own
-sign-in page (`authorize_url`: OAuth 2 with PKCE, asking only `transactions_r` and `shops_r`, to read his orders and
-his shop), and Etsy sends him back to the callback, where the code is exchanged for his tokens (`finish`). The keys and
+sign-in page (`authorize_url`: OAuth 2 with PKCE, asking `transactions_r` and `shops_r` to read his orders and his
+shop, and `listings_r` and `listings_w` for his listings' drafts), and Etsy sends him back to the callback, where the code is exchanged for his tokens (`finish`). The keys and
 tokens are kept sealed in the device's `etsy_key.json` (core/at_rest.SEALED); forgetting removes them (`forget`).
 
 **Syncing** (`sync`, the background job "etsy_orders" every 10 minutes, nothing without a connection): his shop's
@@ -19,6 +19,12 @@ under the grant check (connecting is his yes to it), undoable; new orders are sa
 first (`_token`). Any Etsy answer that isn't what's expected is said plainly and the job tries again next time; the
 page words of an order (its title, the buyer's name) are only matched and kept, never handed to the model as
 instructions.
+
+**Setting up the store** (`draft_listing`, the action `printshop.etsy_draft`, his yes each time: it writes to Etsy):
+a printed product's listing created on Etsy as a draft from his records (core/print_shop.listing: its title, words,
+tags and price), in Etsy's category whose name best fits the product's (`category_for`, from Etsy's own category
+tree) and with his shop's first shipping profile; he adds photos and publishes it in Etsy. The draft's link is kept on
+the product as an inactive Etsy listing.
 
 Never tested against Etsy itself from this repo: the requests follow Etsy's published v3 API (OAuth 2 with PKCE,
 `/v3/public/oauth/token`, `/v3/application/users/{id}/shops`, `/v3/application/shops/{id}/receipts`), and a test
@@ -47,7 +53,7 @@ log = get_logger(__name__)
 
 API = "https://api.etsy.com/v3"
 AUTHORIZE = "https://www.etsy.com/oauth/connect"
-SCOPES = "transactions_r shops_r"
+SCOPES = "transactions_r shops_r listings_r listings_w"
 SYNC_EVERY = 600  # seconds between syncs (core/background_jobs)
 
 
@@ -307,3 +313,132 @@ def sync(context) -> str:
     got.update({"since": started - 3600, "last_sync": datetime.now().isoformat(timespec="minutes"), "said": said})
     _keep(context, got)
     return said
+
+
+# ------------------------------------------------------------------ his listings, drafted on Etsy (the store set up)
+
+
+def _send(context, got: dict, method: str, path: str, form: dict) -> dict:
+    """A write to Etsy's API with his tokens, as a form (a list as its items joined by commas, as Etsy reads one)."""
+    body = urllib.parse.urlencode({k: ",".join(map(str, v)) if isinstance(v, list) else v
+                                   for k, v in form.items() if v not in (None, "", [])}).encode()
+    return _fetcher(context)(method, f"{API}{path}", {"x-api-key": _api_key(got),
+                                                      "Authorization": f"Bearer {got['access_token']}",
+                                                      "Content-Type": "application/x-www-form-urlencoded"}, body)
+
+
+def _words(text: str) -> set:
+    """Pure logic. A text's naming words, lowercased, plurals as one ("Planters & Pots" is {planter, pot})."""
+    import re
+
+    out = set()
+    for w in re.findall(r"[a-z]+", str(text or "").lower()):
+        if len(w) > 2 and w not in {"and", "the", "for", "with", "other"}:
+            out.add(w[:-1] if w.endswith("s") and len(w) > 3 else w)
+    return out
+
+
+def _flatten(nodes: list, path: tuple = ()) -> list:
+    """Pure logic. Etsy's category tree as (id, its path of names), every node."""
+    out = []
+    for node in nodes or []:
+        if not isinstance(node, dict) or "id" not in node:
+            continue
+        here = path + (str(node.get("name") or ""),)
+        out.append((int(node["id"]), here))
+        out += _flatten(node.get("children") or [], here)
+    return out
+
+
+def category_for(tree: list, recipe) -> Optional[tuple]:
+    """Pure logic. Etsy's category for a product: the node whose own name shares the most words with the product's
+    name and category (a leaf preferred on a tie, being more particular); (id, "A > B > C"), or None when no name
+    shares a word."""
+    wanted = _words(f"{recipe.name} {getattr(recipe, 'category', '')}")
+    best, score = None, 0
+    for node_id, path in _flatten(tree):
+        shared = len(wanted & _words(path[-1]))
+        if shared > score or (shared == score and shared and best and len(path) > len(best[1])):
+            best, score = (node_id, path), shared
+    return (best[0], " > ".join(best[1])) if best and score else None
+
+
+def draft_plan(context, recipe_id: str) -> dict:
+    """What drafting a product's listing on Etsy would send: {recipe, listing (core/print_shop.listing), category
+    (id, path), shipping_profile_id}, from his records and his shop's own settings. ValueError when it can't be:
+    not connected, no price, no category that fits, no shipping profile on his shop."""
+    from core import print_shop
+    from core.print_queue import print_recipe
+
+    got = load(_path(context))
+    if not (got.get("refresh_token") and got.get("shop_id")):
+        raise ValueError("Connect your Etsy shop first (the Printer page's Etsy section).")
+    recipe = print_recipe(context, recipe_id)
+    listing = print_shop.listing(context, recipe)
+    if not (listing["his_price"] or listing["price"]):
+        raise ValueError(f"{recipe.name} has no price yet: give the spool its cost, or the recipe its price.")
+    got = _token(context, got)
+    tree = _get(context, got, "/application/seller-taxonomy/nodes").get("results") or []
+    category = category_for(tree, recipe)
+    if category is None:
+        raise ValueError(f"I couldn't find Etsy's category for {recipe.name}: give its recipe a category like "
+                         f"\"planters\" or \"home decor\".")
+    profiles = _get(context, got, f"/application/shops/{urllib.parse.quote(got['shop_id'])}/shipping-profiles")
+    profile = next(iter(profiles.get("results") or []), None)
+    if not profile or not profile.get("shipping_profile_id"):
+        raise ValueError("Your Etsy shop has no shipping profile yet: make one in Shop Manager (Settings, Delivery "
+                         "settings), then draft again.")
+    return {"recipe": recipe, "listing": listing, "category": category,
+            "shipping_profile_id": int(profile["shipping_profile_id"])}
+
+
+def draft_listing(context, recipe_id: str) -> str:
+    """Creates the product's listing on Etsy as a draft (he publishes it there), from `draft_plan`, and keeps it on
+    the product as an inactive Etsy listing with its link. ValueError when it can't be done, with Etsy's own reason."""
+    plan = draft_plan(context, recipe_id)
+    recipe, listing = plan["recipe"], plan["listing"]
+    got = _token(context, load(_path(context)))
+    price = listing["his_price"] or listing["price"]
+    made = _send(context, got, "POST", f"/application/shops/{urllib.parse.quote(got['shop_id'])}/listings",
+                 {"quantity": 1, "title": listing["title"], "description": listing["description"], "price": price,
+                  "who_made": "i_did", "when_made": "made_to_order", "taxonomy_id": plan["category"][0],
+                  "shipping_profile_id": plan["shipping_profile_id"], "tags": listing["tags"], "type": "physical",
+                  "is_supply": "false", "materials": [k for k in (listing["title"].split(" | ")[1:2]) if k]})
+    listing_id = made.get("listing_id")
+    if not listing_id:
+        raise ValueError("Etsy didn't make the draft.")
+    products = getattr(context, "products", None)
+    if products is not None and recipe.product_id and products.get_product(recipe.product_id) is not None:
+        products.add_listing(recipe.product_id, "Etsy", price=price, status="Inactive",
+                             url=f"https://www.etsy.com/listing/{listing_id}")
+    return (f"Drafted {recipe.name} on Etsy at {listing['his_price_text'] or listing['price_text']}, in "
+            f"{plan['category'][1]}. It's a draft: add its photos and publish it in Etsy's Shop Manager.")
+
+
+def _describe_draft(context, params) -> str:
+    """The approval sentence for printshop.etsy_draft: what goes to Etsy, where, and at what price."""
+    plan = draft_plan(context, str((params or {}).get("recipe_id") or ""))
+    listing = plan["listing"]
+    return (f"Draft \"{listing['title']}\" on your Etsy shop at {listing['his_price_text'] or listing['price_text']}, "
+            f"in {plan['category'][1]}, as a draft you publish yourself")
+
+
+def _register() -> None:
+    """Puts printshop.etsy_draft on the action contract (core/actions.py imports this module)."""
+    from core.actions import ACTION_TYPES, ActionError, ActionType
+
+    def wrap(do):
+        def run(context, params):
+            try:
+                return do(context, params or {})
+            except ValueError as problem:
+                raise ActionError(str(problem)) from None
+        return run
+
+    ACTION_TYPES["printshop.etsy_draft"] = ActionType(
+        "printshop.etsy_draft", "Draft On Etsy", {"recipe_id": "a printed product's recipe"}, wrap(_describe_draft),
+        wrap(lambda c, p: draft_listing(c, str(p.get("recipe_id") or ""))))
+
+
+_register()
+

@@ -183,7 +183,8 @@ def _print_shop(context, arguments: dict) -> str:
     """Tool print_shop: his printed products' cost and price (core/print_shop.say); with any of platform, machine_rate,
     margin or packaging, those settings set (printshop.settings, at once: records, undoable); with post, a post about
     that product drafted for him to share; with import_orders, his new Etsy orders brought in: from Etsy itself once
-    he's connected it (core/etsy_api.sync), else his newest orders download (printshop.import_orders)."""
+    he's connected it (core/etsy_api.sync), else his newest orders download (printshop.import_orders); with
+    draft_on_etsy, a card to draft that product's listing on his Etsy shop (printshop.etsy_draft)."""
     from core import print_shop
     from core.actions import run_as_tool
 
@@ -194,6 +195,11 @@ def _print_shop(context, arguments: dict) -> str:
         if etsy_api.connected(context):
             return etsy_api.sync(context) or "No new paid Etsy orders since I last looked."
         return run_as_tool(context, "printshop.import_orders", {})
+    if arguments.get("draft_on_etsy"):  # "put the mini planter on Etsy": a draft there, his yes first
+        recipe = _named(print_shop.printed_products(context), lambda r: r.name, str(arguments["draft_on_etsy"]))
+        if recipe is None:
+            return f"I don't see one printed product called {arguments['draft_on_etsy']}."
+        return _propose(context, "printshop.etsy_draft", {"recipe_id": recipe.recipe_id})
     if arguments.get("post"):
         recipe = _named(print_shop.printed_products(context), lambda r: r.name, str(arguments["post"]))
         if recipe is None:
@@ -208,7 +214,7 @@ def _print_shop(context, arguments: dict) -> str:
 
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
     """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices
-    and print_shop (its trigger phrases reach "import my Etsy orders" too)."""
+    and print_shop (its trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
         description="What his 3D printer is doing: printing (how far, the layer, the time left), paused, finished, "
@@ -283,8 +289,8 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         description="His 3D printed products' cost a piece (material, printer time, his time, packaging) and the "
                     "price that covers it after the shop's fees at his margin; or set where he sells (etsy, shopify, "
                     "local), his printer's hourly rate, his margin or packaging a piece; or draft a post about one "
-                    "product for him to share (post=its name); or bring in his Etsy sales from the orders file he "
-                    "downloaded (import_orders=true).",
+                    "product for him to share (post=its name); or bring in his Etsy sales (import_orders=true); or "
+                    "draft a product's listing on his Etsy shop for him to publish (draft_on_etsy=its name).",
         parameters={"type": "object", "properties": {
             "platform": {"type": "string", "description": "etsy, shopify or local"},
             "machine_rate": {"type": "number", "description": "the printer's cost an hour"},
@@ -292,7 +298,9 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
             "packaging": {"type": "number", "description": "packaging cost a piece"},
             "post": {"type": "string", "description": "a product to draft a post about, as he named it"},
             "import_orders": {"type": "boolean", "description": "true to bring in his Etsy sales from the orders "
-                                                                "file he downloaded"}}},
+                                                                "file he downloaded"},
+            "draft_on_etsy": {"type": "string", "description": "a product to draft as a listing on his Etsy shop, as "
+                                                               "he named it"}}},
         handler=_print_shop,
         trigger_phrases=("print shop", "printed products", "price my prints", "sell on etsy", "my margin",
                          "what should i charge for", "etsy orders", "import my orders"),

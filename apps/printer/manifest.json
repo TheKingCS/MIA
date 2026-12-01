@@ -58,7 +58,8 @@
       "printshop.settings",
       "printshop.product",
       "printqueue.printed",
-      "printshop.import_orders"
+      "printshop.import_orders",
+      "printshop.etsy_draft"
     ],
     "tiers": {
       "printer_status": "observe",
@@ -79,12 +80,13 @@
       "printqueue.next": "act_with_approval",
       "recipe.print_file": "act_within_grant",
       "filament": "observe",
-      "print_shop": "act_within_grant",
+      "print_shop": "act_with_approval",
       "printshop.settings": "act_within_grant",
       "printshop.product": "act_within_grant",
       "printqueue.printed": "act_within_grant",
       "filament_prices": "act_within_grant",
-      "printshop.import_orders": "act_within_grant"
+      "printshop.import_orders": "act_within_grant",
+      "printshop.etsy_draft": "act_with_approval"
     },
     "outside": []
   },

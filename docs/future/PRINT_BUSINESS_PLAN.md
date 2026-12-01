@@ -59,7 +59,9 @@ Built, each step reviewed by Fable and its findings fixed:
    only from each spool's own product page (its structured data, in his currency, one price only), buying left to
    him.
 4. **The store**: core/print_shop.py. Cost a piece from his figures, the price that covers the shop's fees at his
-   margin, the listing within Etsy's limits, Etsy's sheet to copy, Shopify's import file.
+   margin, the listing within Etsy's limits, Etsy's sheet to copy, Shopify's import file; and once his shop is
+   connected, each listing drafted on Etsy itself on his yes (core/etsy_api.draft_listing: Etsy's best-fitting
+   category, his shipping profile), for him to add photos and publish.
 5. **Sales**: a post drafted from a product's records to share, the print shop in the morning briefing, and his
    Etsy sales brought in as orders from Etsy's own orders file (core/etsy_orders.py: from the Printer page, or "import
    my Etsy orders" from his newest download), ready to queue; and by themselves every 10 minutes once he connects his

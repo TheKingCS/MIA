@@ -21,6 +21,7 @@ Built, with two Fable reviews' findings fixed:
   morning briefing.
 - Then: Zac picked Etsy (DEC-0297, the default shop now), and Etsy's own orders file brings sales in as orders
   (core/etsy_orders.py: the Printer page's Bring In Etsy Orders, or "import my Etsy orders" from his Downloads).
+- Once connected, Draft On Etsy also creates each product's listing on his shop as a draft (core/etsy_api.draft_listing).
 - Etsy sales also come in by themselves once he connects his shop (core/etsy_api.py, Etsy's v3 API, read only, every
   10 minutes; never tried against Etsy itself yet).
 - Waiting on Zac: WAITING_ON 0zv (LAN Only mode, Developer Mode, IP, access code, serial: then Add And Test; his

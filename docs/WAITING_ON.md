@@ -24,7 +24,9 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 0zz. [ ] **Connect your Etsy shop, so paid orders come in by themselves.** On etsy.com/developers, create an app
    (any name, for your own shop) with this callback address: http://localhost:8765/api/printer/etsy/callback. Then
    on the Printer page's Etsy section, Enter App Keys (its keystring and shared secret) and press Connect To Etsy.
-   From then on, every 10 minutes, MIA brings each new paid order in, for the queue. MIA's server must be on while
+   From then on, every 10 minutes, MIA brings each new paid order in, for the queue, and Draft On Etsy puts a
+   product's listing on your shop as a draft (title, words, tags, price, category; make a shipping profile in Shop
+   Manager first), for you to add photos and publish. MIA's server must be on while
    you connect. Until then, Bring In Etsy Orders reads Etsy's orders file.
 0zx. [ ] **Your figures for prices.** Your printer's cost an hour (power and wear), packaging a piece, and your margin
    (30% until you say). Each spool's cost per gram, and its product page as its supplier so MIA can check its price.
