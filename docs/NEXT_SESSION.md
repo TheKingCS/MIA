@@ -73,7 +73,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   answers: every live check so far had run on the defaults' llama3.2 (the harness redirects the config; it now uses
   his qwen2.5:14b), and his Ollama has been on the processor since a failed update on 2026-11-30 (WAITING_ON 0zz9:
   reinstall Ollama; K-0512). Her answers now say "on the processor" when it happens. After he reinstalls: re-run a
-  sweep on the GPU to judge the model's own answers again. Next: more multi-turn sweeps.
+  sweep on the GPU to judge the model's own answers again. Then livestock in code (core/livestock_sums.py): pasture
+  per animal and how many fit his acres (hens in square feet), water a day, a steer's cost; hay a day; "when do I
+  need to start my tomatoes?". A stubbed-model sweep (review21/probe.py in the scratchpad) finds what falls to the
+  model fast while Ollama is slow. Still the model's: honey harvest, potato depth, canned goods' shelf life, what
+  to make from wood, the weekend's plan. Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
