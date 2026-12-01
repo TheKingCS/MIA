@@ -12,7 +12,8 @@ How: `reply(words)` (pure) gives the steps for the trouble the words say is happ
 basement", "water's pouring from the ceiling", "my pipes are frozen", "the basement is flooding"), or None for
 anything else, a question about the topic ("how do I keep pipes from freezing?") included, which is the library's or
 the model's. Written from the American Red Cross's flood safety, FEMA's Ready.gov, and plumbers' and insurers' common
-burst-pipe steps.
+burst-pipe steps. And no water from the well ("the well pump quit"): the water on hand first, then the breaker, the
+pressure gauge and switch (never opened live), and when it's a well pro's job.
 """
 
 from __future__ import annotations
@@ -55,6 +56,18 @@ TROUBLE = (
      "carry sewage and hide what's under it. Then find the source: a burst pipe (shut off the main), a sump pump (check "
      "its breaker and float), or water coming in from outside (move what you can up high). Take photos for insurance "
      "before you clean up."),
+    # no water from the well (the ninth live sweep, 2026-12-01: "the well pump quit" got "do you have a backup plan?")
+    ("well", re.compile(r"(?:\b(?:the|my|our) well(?: pump)?|\bwell pump)\b.{0,20}\b(?:quit|died|stopped|isn'?t working|not working|won'?t (?:turn on|run|"
+                        r"start|kick on|shut off)|keeps? (?:running|cycling|clicking)|failed|is out|went out)\b|\bno water"
+                        r"\b(?!.{0,30}\b(?:froze|frozen|freezing)\b).{0,30}\b(?:well|from the well|in the house|at the "
+                        r"taps?|faucets?)\b|\bpressure tank\b.{0,20}\b(?:waterlogged|empty|not working)\b"),
+     "First, fill what you can from the pressure tank's drain and the water heater for drinking and flushing. Then: "
+     "check the well pump's breaker (a double breaker, often marked well or pump) and reset it once; if it trips again, "
+     "leave it off and call a well pro, it's a short or a seized pump. Look at the pressure gauge by the tank: if it's "
+     "below the pump's cut-in (often 30 or 40 psi) and nothing clicks, a tap on the pressure switch's box can free "
+     "stuck contacts, but never open that box with the breaker on: it's live. A pump that runs and runs, or clicks on "
+     "and off at every glass, is a waterlogged tank or a leak; one that runs with no water may be a dry well or a broken "
+     "pipe. A submersible pump down the well is a well pro's job."),
 )
 # a question about the topic, or one about later, is the library's or the model's
 _ABOUT = re.compile(r"^\s*(?:how (?:do|can|should) (?:i|you|we) (?:keep|stop|prevent|avoid|protect)|how to (?:keep|"

@@ -4,7 +4,8 @@ tests.test_home_trouble
 
 The house's trouble in fixed words (core/home_trouble.py, 2026-11-25): a burst pipe starts with the main shutoff, a
 frozen one with the faucet open and never a flame, a flooded basement with the power; a question about the topic, or
-a pipe that isn't his house's, is never one. And when to fish, from his own catch log (core/catch_log.best_time).
+a pipe that isn't his house's, is never one; no water from the well is the breaker and the gauge first. And
+when to fish, from his own catch log (core/catch_log.best_time).
 """
 
 from core import home_trouble
@@ -39,3 +40,16 @@ def test_when_to_fish_is_from_his_own_log(monkeypatch):
     monkeypatch.setattr(catch_log, "catches", lambda c: [])
     assert assistant_turn._fish_when_reply(None, "best time to fish?").startswith("Your log doesn't have enough")
     assert assistant_turn._fish_when_reply(None, "I had fish for dinner") is None
+
+
+def test_no_water_from_the_well_is_the_breaker_and_the_gauge_first_never_the_switch_box_open():
+    """The ninth live sweep (2026-12-01): "the well pump quit" had been small talk; and "well, it quit raining", a
+    question about preventing it, or last year's are never this."""
+    reply = home_trouble.reply
+    said = reply("the well pump quit")
+    assert said.startswith("First, fill what you can") and "never open that box with the breaker on" in said
+    for words in ("our well is out", "my well pump won't turn on", "we have no water from the well"):
+        assert reply(words) == said, words
+    for words in ("well, it quit raining", "how do I keep my well pump from failing", "the well pump quit last year",
+                  "my neighbor's well pump quit"):
+        assert reply(words) is None, words

@@ -3279,7 +3279,8 @@ def _outage_reply(context, prompt: str):
 
 
 def _home_trouble_reply(context, prompt: str):
-    """A burst or frozen pipe or a flooded basement, in fixed words (core/home_trouble.reply); None otherwise."""
+    """A burst or frozen pipe, a flooded basement, or no water from the well, in fixed words (core/home_trouble.reply);
+    None otherwise."""
     from core import home_trouble
 
     return home_trouble.reply(prompt)
