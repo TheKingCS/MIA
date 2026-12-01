@@ -417,8 +417,9 @@ don't have last month's spending", and a bare "why?" said "you mentioned a fact 
   hours on it, what it still needs.
 - **This month against last** (built, core/money_periods.compare): "did I spend more this month than last?", "groceries this month vs last
   month", at the same point in the month, the categories that moved most, in code (core/money_periods).
-- **"Why?" after a code answer** (no decision): the numbers behind it (the bills and pay "can I afford it" counted,
-  the frost date behind a planting day), never a fact sheet's words.
+- **"Why?" after a code answer** (*built 2026-12-01, core/assistant_turn._why_reply*): the answer's own reasons from
+  its module, never a fact sheet's words: the food plan, the rotation, what the homestead made, an idea's blocks. Next:
+  "can I afford it" (the bills and pay counted) and a planting day (the frost date behind it).
 - **A job's whole cost** (built, core/project_status.whole_cost): "what has the shed cost me?" joining his expenses, its build's materials and
   his hours at his own rate.
 - **When she doesn't know** (firewood built, core/firewood.answer_to_ask; the other asks next): an answer that needs one number of his ("how much firewood a winter?")

@@ -65,7 +65,7 @@ By voice: "how self-sufficient am I?", "what's next for my homestead?", "make th
 | 9 | Reasoning step 4 (REASONING_PLAN) | ✅ steps 1 to 4: "it" across turns (core/conversation_state.what_it_means), the questions she asked answered in code (core/her_asks), the earlier questions carried in his own words (earlier_topics: a summary written by code, never by the model) | Which record "it" means across turns, the questions she asked and is waiting on, a running summary |
 | 10 | Whole-range checks (BUSINESS_DESK plan §3; HOUSE_BUILD plan) | ✅ 2026-11-30: tests/test_build_calcs_range.py sweeps the house (every size, story count, foundation, roof, climate zone), the shed and nine yard structures, and the deck's span and stair tables; it found cuts longer than any board (now split into pieces joined over a support, core/build_calcs.Cut) | |
 | 11 | Unified intelligence step 4 (UNIFIED_INTELLIGENCE) | ✅ 2026-12-01: every sheet's "also touches" (core/also_touches.py): money knows what the business is owed, a repair the deliveries due, the business the filament low, the homestead an invention that needs him | "Also touches" on non-project sheets, from the links that come from existing fields |
-| 12 | Jarvis rounds 15 and 19 (JARVIS_BRAINSTORM) | most rounds | "Why?" after a code answer shows the numbers behind it; the weakest tools' descriptions rewritten from the failure log |
+| 12 | Jarvis rounds 15 and 19 (JARVIS_BRAINSTORM) | most rounds; "Why?" after a code answer (2026-12-01); the tool rewrite waits on a filled failure log | "Why?" after a code answer shows the numbers behind it; the weakest tools' descriptions rewritten from the failure log |
 
 ### Waits on Zac
 
