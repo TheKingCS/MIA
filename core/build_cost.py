@@ -33,12 +33,13 @@ from typing import Optional
 PRICES_AS_OF = "late 2026"
 CONTINGENCY = 0.10
 # dollars a linear foot of framing lumber, by size; boards of 18 ft and longer cost more a foot, pressure-treated more
-LUMBER_PER_FT = {"2x4": 0.55, "2x6": 0.85, "2x8": 1.15, "2x10": 1.55, "2x12": 2.00, "4x4": 1.35, "6x6": 3.2}
+LUMBER_PER_FT = {"1x2": 0.45, "2x2": 0.6, "2x4": 0.55, "2x6": 0.85, "2x8": 1.15, "2x10": 1.55, "2x12": 2.00,
+                 "4x4": 1.35, "6x6": 3.2}
 LONG_FACTOR = 1.2
 PT_FACTOR = 1.35
 # (pattern on the item's name, price each unit as the list counts it)
 TYPICAL = (
-    (r"^concrete\b(?!.*\b(?:mix|bags?)\b)", 185.0), (r"compactible gravel", 45.0), (r"#4 rebar", 14.0),
+    (r"^concrete\b(?!\s+blocks?)(?!.*\b(?:mix|bags?)\b)", 185.0), (r"compactible gravel", 45.0), (r"#4 rebar", 14.0),
     (r"rebar chairs", 0.5), (r"form stakes", 1.5), (r"concrete block", 2.5), (r"type s mortar", 14.0),
     (r"6-mil poly", 60.0), (r"10-mil vapor", 150.0), (r"anchor bolts", 2.5), (r"sill seal", 12.0),
     (r"2 in rigid foam", 45.0), (r"1 in rigid foam", 35.0), (r"hurricane ties", 1.2), (r"h-clips", 0.15),
@@ -56,13 +57,16 @@ TYPICAL = (
     # the smaller structures' own (the chicken coop, sheds, cold frames: a live check, 2026-12-01, priced a coop
     # without its plywood, roof or hardware cloth)
     (r"3/4 in plywood", 55.0), (r"1/2 in plywood", 40.0), (r"roofing screws", 0.15),
-    (r"\b80 lb bags? of concrete|concrete mix", 6.5), (r"hardware cloth staples|screws with washers", 8.0),
-    (r"door hinges", 10.0), (r"\blatches\b", 10.0),
+    (r"\b80 lb bags? of concrete|concrete mix", 6.5), (r"polycarbonate screws", 0.3),
+    (r"hardware cloth staples|screws with washers", 8.0), (r"^3 in exterior screws$", 0.1),
+    (r"twinwall polycarbonate", 85.0), (r"automatic vent opener|lid prop", 35.0),
+    (r"1/2 x \d+ in carriage bolts", 3.5), (r"3/8 x \d+ in carriage bolts", 1.25),
+    (r"door hinges", 10.0), (r"\blatches\b", 10.0), (r"^hinges\b", 10.0),
 )
 METAL_PANEL_PER_FT = 3.75  # a 29-gauge ribbed metal roof panel, a foot of its length (typical, late 2026)
 HARDWARE_CLOTH_PER_FT = 2.4  # 1/2 in galvanized hardware cloth, 3 ft wide, a foot of the roll (typical, late 2026)
 TRUSS_PER_FT_OF_SPAN = 7.0
-_LUMBER = re.compile(r"\b(2x(?:4|6|8|10|12)|4x4|6x6) x (\d+) ft\b")
+_LUMBER = re.compile(r"\b(1x2|2x(?:2|4|6|8|10|12)|4x4|6x6) x (\d+) ft\b")
 PHASES = (  # (phase, pattern on the item's name, or on a board's use), the first that fits
     ("foundation", r"pressure-treated|\bconcrete\b|gravel|rebar|\bforms?\b|stakes|\bblock\b|mortar|vapor|\bpoly\b"
                    r"|anchor bolts|sill seal|2 in rigid foam"),

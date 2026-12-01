@@ -2279,6 +2279,13 @@ _OWN_TOOLS = (
                                r"the |our )?(?:home[- ]?canned|canned) (?:goods|food|foods) (?:last|keep|stay good|be good)|how long "
                                r"(?:do|does|will|can) (?:my |the |our )?jars of (?:home[- ]?canned )?(?:goods|foods?|vegetables|veggies|tomatoes|tomato sauce|salsa|meat|beef|venison|chicken|pork|beans|green beans|corn|peas|carrots|beets|potatoes|soup|stock|broth|chili|fruit|peaches|pears|apples|applesauce|jam|jelly|pickles|relish|peppers|pumpkin|squash) (?:last|keep|stay "
                                r"good)|do canned (?:goods|foods?) (?:go bad|expire))\s*[?.!]*\s*$", re.I), True),
+    # what to make and sell from wood (a stubbed sweep, 2026-12-01: it went to the model); never "what can I make with
+    # scrap wood?", which is about using it up
+    ("wood_to_sell", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:make|build) (?:and sell |to sell )"
+                                r"(?:from|with|out of) (?:wood|lumber)|what (?:can|could|should) (?:i|we) (?:make|build) "
+                                r"(?:from|with|out of) (?:wood|lumber) (?:to sell|and sell|that sells?)|what (?:wood|"
+                                r"woodworking) (?:projects|things|items|goods) (?:sell|can i sell|make money|sell best)(?: "
+                                r"locally| at a farmers market)?)\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

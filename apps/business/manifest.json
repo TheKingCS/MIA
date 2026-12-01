@@ -66,7 +66,8 @@
       "posts_ready",
       "price_my_goods",
       "customers_this_month",
-      "side_business_start"
+      "side_business_start",
+      "wood_to_sell"
     ],
     "actions": [
       "customer.add",
@@ -145,7 +146,8 @@
       "post.skip": "act_within_grant",
       "price_my_goods": "observe",
       "customers_this_month": "observe",
-      "side_business_start": "observe"
+      "side_business_start": "observe",
+      "wood_to_sell": "observe"
     },
     "outside": []
   },

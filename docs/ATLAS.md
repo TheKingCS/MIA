@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2063 files, 436,779 lines; 2063 files describe themselves; 23,446 of 23,592 classes and functions are documented.
+2065 files, 436,955 lines; 2065 files describe themselves; 23,453 of 23,599 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-806 files, 236,273 lines; 11,493 of 11,571 classes and functions documented
+807 files, 236,400 lines; 11,496 of 11,574 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -793,6 +793,7 @@
 - `core/whimsy.py`: A little grounded inspiration toward the slow, made, hand-crafted life — the whimsy and art Zac asked MIA to keep alive (2026-11-08: "slow down, draw, create, think about forest creatures, make stuff, dream, do", and his shift from consumer to producer). The standing directions (`core/direction.py`)
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
+- `core/wood_sell.py`: "What can I make and sell from wood?" from what MIA knows, in code (a stubbed sweep, 2026-12-01: it went to the model). One answer across the parts that each know some of it, nothing guessed:
 - `core/woodworking.py`: Woodworking, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Woodworking / building"), beside the carpentry apprentice (core/carpentry.py, framing and site work): this one is the bench: sharp tools, reading the wood, joinery and finishing. Stages of lessons with why and wha
 - `core/work_activity.py`: Who did what to the development work, and when (DEC-0068, step 2 of `docs/DEV_ECOSYSTEM_AUDIT.md`): `work/activity.jsonl`, one line per event, only ever added to. Every change `tools/work.py` makes to a task is recorded here, so the history is searchable and a task interrupted halfway can be picked 
 - `core/work_agents.py`: Who can do the development work, and what each may do (DEC-0068/0069, step 3 of `docs/DEV_ECOSYSTEM_AUDIT.md`). Roles live in `work/agents.json`: each is a provider (Claude Code, Ollama, Codex...), a model, a permission tier and the documents it reads first. Roles are configuration; providers are ad
@@ -1105,7 +1106,7 @@
 
 ## tests/: the test suite: what each part must do
 
-843 files, 117,044 lines; 9,576 of 9,644 classes and functions documented
+844 files, 117,093 lines; 9,580 of 9,648 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1925,6 +1926,7 @@
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
 - `tests/test_why_graph.py`: Slice B, "Remember Why": the reason chain on Intents, the evidence builder (core/why_graph.py), the tools (core/assistant_why_actions.py), and the Perspective path. Checks facts and structure, never wording.
+- `tests/test_wood_and_weekend.py`: "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model), the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had made a firewood rack $766 (concrete blocks as a yard of concrete
 - `tests/test_wood_plans.py`: Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Zac 2026-11-29, from the Woodsense app): every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the letters run in order and the steps name them, sizes outside a plan's
 - `tests/test_work_activity.py`: Who did what to the development work (DEC-0068, core/work_activity.py): an append-only log, searchable, that says where an interrupted task got to, and closing a task gathers its evidence.
 - `tests/test_work_dashboard.py`: The development dashboard (DEC-0068/0070, core/work_dashboard.py): the device's owner sees the work, the queue and the history; nobody else does.
