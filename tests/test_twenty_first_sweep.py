@@ -4,8 +4,9 @@ tests.test_twenty_first_sweep
 
 The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do
 next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar
-panels to run a chest freezer?" sizes the freezer alone (core/solar_size), "and a well pump?" adding it. Placeholder
-numbers only (DEC-0002).
+panels to run a chest freezer?" sizes the freezer alone (core/solar_size), "and a well pump?" adding it; and his
+status questions (his hens, what he owes, his next payday) go straight to their tools. Placeholder numbers only
+(DEC-0002).
 """
 
 from __future__ import annotations
@@ -66,3 +67,21 @@ def test_the_review_s_cases_clauses_after_the_build_follow_ons_and_loads_left_ou
                                              "chest freezer?)").startswith("From a typical chest freezer")
     assert solar_size.say(E(), "essentials", "how much solar to keep the lights on during an outage").startswith(
         "From typical homestead essentials")
+
+
+def test_his_status_questions_go_straight_to_their_tools():
+    """2026-12-01: with the model slow, "how are my hens doing?", "how much do I owe?" and "when is my next payday?" go
+    straight to get_eggs, list_debts and get_paycheck_plan; "how many eggs this week?" and "how much do I owe on the
+    truck?" stay where they were."""
+    from core import assistant_turn
+
+    def first(words):
+        """The first own-tool route his words take, or None."""
+        return next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None)
+
+    for words, name in (("how are my hens doing?", "get_eggs"), ("how is the flock doing?", "get_eggs"),
+                        ("how much do I owe?", "list_debts"), ("what are my debts?", "list_debts"),
+                        ("when is my next payday?", "get_paycheck_plan")):
+        assert first(words) == name, words
+    for words in ("how many eggs this week?", "how much do I owe on the truck?"):
+        assert first(words) not in ("get_eggs", "list_debts"), words

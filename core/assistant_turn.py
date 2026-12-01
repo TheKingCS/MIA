@@ -2296,6 +2296,17 @@ _OWN_TOOLS = (
                                 r"(?:from|with|out of) (?:wood|lumber) (?:to sell|and sell|that sells?)|what (?:wood|"
                                 r"woodworking) (?:projects|things|items|goods) (?:sell|can i sell|make money|sell best)(?: "
                                 r"locally| at a farmers market)?)\s*[?.!]*\s*$", re.I), False),
+    # his status questions straight to their tools, no model in between (2026-12-01: with the model slow, a minute or
+    # more for an answer a tool gives at once); "how many eggs this week?" and "how much do I owe on the truck?" stay
+    # where they were (tests/test_code_routes_corpus.py)
+    ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:are|is|'s) (?:my|the|our) (?:hens|chickens|layers|flock|girls|"
+                            r"birds)(?: doing| laying)?|how(?:'s| is) (?:the |my |our )?flock(?: doing)?)(?: today| lately| "
+                            r"this week)?\s*[?.!]*\s*$", re.I), False),
+    ("list_debts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:do|does) (?:i|we) owe(?: in total| altogether| all told)?|"
+                              r"what (?:do|does) (?:i|we) owe(?: in total| altogether)?|what are (?:my|our) debts|how much "
+                              r"debt (?:do|does) (?:i|we) have|what(?:'s| is) my (?:total )?debt)\s*[?.!]*\s*$", re.I), False),
+    ("get_paycheck_plan", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my |our )?next (?:payday|paycheck|pay day|check)|"
+                                     r"when do (?:i|we) get paid(?: next)?|when(?:'s| is) payday)\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
