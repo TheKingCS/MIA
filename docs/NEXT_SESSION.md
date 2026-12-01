@@ -33,7 +33,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   firewood (7297ceb1); a ninth: harvests, hens bought, meat chicks (78b6c8bf); no water from the well in fixed
   steps (caf561c9); a tenth: money leaks (built on money_periods), an extra $N a month, the next step off grid
   (3f3fc75c; lesson K-0507: grep for an existing answer first). Goat milk and the house's own water use wait on Zac
-  (WAITING_ON 0zz7, 0zz8). Next: another live sweep.
+  (WAITING_ON 0zz7, 0zz8). An eleventh sweep, in one conversation: what follows her answers ("how much would that
+  cost?", "make it a project", core/follow_on.py, 893e553a). Next: more multi-turn sweeps (live_convo.py in the
+  scratchpad pattern: one conversation, turns joined by " || ").
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
