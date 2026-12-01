@@ -18,6 +18,22 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_paying(context, arguments: dict) -> str:
+    """Tool homestead_paying: whether the homestead paid for itself over the last twelve months (core/production
+    .paying): its food at his store prices and sales against feed and the workshop's costs."""
+    from core import production
+
+    return production.paying(context)
+
+
+def _action_money_moves(context, arguments: dict) -> str:
+    """Tool money_moves: how to make more money from the homestead, from his own records, most money first
+    (core/money_moves.say)."""
+    from core import money_moves
+
+    return money_moves.say(context)
+
+
 def _action_rotation(context, arguments: dict) -> str:
     """Tool crop_rotation: what each bed should grow next year so no family follows itself, and any bed already
     repeating one (core/crop_rotation.say), with the family rule first for a crop his words name."""
@@ -405,7 +421,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
+    """Registers homestead_paying (whether it paid for itself, core/production.paying), money_moves (how to make
+    more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
     the homestead made this month and its worth, core/production.py),
     get_today, get_week, get_weather (never the wind chill or heat index: those go to
@@ -489,6 +506,23 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_paying", domain="today",
+        description="Whether the homestead paid for itself over the last twelve months: its food at his store prices "
+                    "and its sales, against the feed and the workshop's costs, and what that leaves.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=_action_paying,
+        trigger_phrases=("paying for itself", "pay for itself", "homestead worth it", "homestead pays",
+                         "homestead making money"),
+    ))
+    registry.register(AssistantAction(
+        name="money_moves", domain="today",
+        description="How to make more money from the homestead and his businesses, from his own records: money owed, "
+                    "quotes waiting, customers due to reorder, prices too low, his best-paying work, what to print.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=_action_money_moves,
+        trigger_phrases=("make more money", "earn more", "more income", "make money from", "bring in more money"),
     ))
     registry.register(AssistantAction(
         name="crop_rotation", domain="today",

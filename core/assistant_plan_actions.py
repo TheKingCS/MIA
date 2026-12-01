@@ -26,7 +26,8 @@ buying words, and `plan_saving` (keep a plan, start a project) only when
 the person says to, so a question never saves anything.
 
 `materials_reply(context, words)`: a materials question naming a structure and its size, answered in code before the
-model (core/assistant_turn.py), so a list's quantities are never the model's.
+model (core/assistant_turn.py), so a list's quantities are never the model's. `cost_reply(context, words)`: "how much
+would it cost to build a 10 by 12 chicken coop?", the same list priced (core/build_cost.say).
 """
 
 from __future__ import annotations
@@ -350,6 +351,31 @@ _NOT_MATERIALS = re.compile(r"\b(?:did|built|charged?|paid|bought|used|took|cost
                             r"\b\d+\s+(?:fence\s+)?posts\b|\baround\b|\bperimeter\b", re.I)
 _OTHER_FENCE = re.compile(r"\b(?:barbed|barb|electric|hot wire|woven wire|field fence|rail|split rail|horse|goat|"
                           r"cattle|chain[- ]link|t-?posts?|wire)\b", re.I)
+
+
+_COST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did|should) (?:it|a|an) .{0,40}?cost(?: me)?"
+                       r"(?: to build)?|what (?:would|will|does) (?:it|a|an) .{0,40}?cost(?: me)?(?: to build)?|how much "
+                       r"to build|what(?:'s| is) the cost (?:of|to build))\b", re.I)
+
+
+def cost_reply(context, words: str) -> Optional[str]:
+    """"How much would it cost to build a 10 by 12 chicken coop?" in code (a live check, 2026-12-01: it took 90 s and
+    the model said there was nothing to price): the calculator's list at his size priced by core/build_cost.say (his
+    own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
+    size asked for; None when the words aren't a build's cost or name nothing she works out."""
+    said = str(words or "")
+    calc = structure_for(said) if _COST_ASK.search(said) else ""
+    if not calc or calc == "house" or _NOT_MATERIALS.search(said):
+        return None
+    if not size_words(said):
+        return "Tell me its size and I'll price it, like \"a 10 by 12 chicken coop\"."
+    from core import build_cost
+
+    try:
+        result = calculate(calc, **sizes_for(calc, {"structure": said, "size": said}))
+    except TypeError:
+        return "What size? Give me the length and width (and height where it matters) in feet."
+    return build_cost.say(context, result) + " Ask for its materials and I'll give you the whole list and the cuts."
 
 
 def materials_reply(context, words: str) -> Optional[str]:

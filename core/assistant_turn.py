@@ -122,7 +122,7 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
     (`_home_urgent_reply`).
     A how-to from a course lesson too (`_lesson_reply`).
     Days of water too (`_water_on_hand_reply`).
-    A materials question too (`_materials_reply`).
+    A materials question too (`_materials_reply`), and what a structure would cost to build (`_build_cost_reply`).
     A reminder on a day too (`_reminder_reply`).
     A course's next lesson too (`_next_lesson_reply`).
     His upkeep (`_upkeep_reply`) and an LED's resistor (`_led_reply`) too.
@@ -187,6 +187,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
         walked = _water_on_hand_reply(context, prompt)  # "how many days of water do I have?", as in a turn
     if walked is None:
         walked = _job_quote_reply(context, prompt)  # "write a quote for Sarah's 12 by 16 deck", as in a turn
+    if walked is None:
+        walked = _build_cost_reply(context, prompt)  # "what would a 10 by 12 coop cost to build?", as in a turn
     if walked is None:
         walked = _materials_reply(context, prompt)  # "how many fence posts for 200 feet?", as in a turn
     if walked is None:
@@ -1517,6 +1519,19 @@ _OWN_TOOLS = (
                                 re.I), True),
     # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
     # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention
+    # "how much solar do I need?": the sizing in code, never the model's "not enough information" (a live check)
+    # the homestead's money (a live check: "is the homestead paying for itself?" got its water use, "how do I make
+    # more money from the homestead?" three courses to start)
+    ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
+                                    r"for itself|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
+                                    r"profit)|profitable)\b.*$", re.I), False),
+    ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
+                               r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"
+                               r"(?:money|income))(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
+                               r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
+    ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
+                              r"solar (?:system|array|setup) (?:do|would) (?:i|we) need|how many solar panels (?:do|would|"
+                              r"will) (?:i|we) need|size (?:my|a) solar (?:system|array|setup))\b.*$", re.I), True),
     ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:how (?:should|do) i rotate (?:my |the )?(?:beds|crops|"
                                  r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
                                  r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow) (?:\w+ ){1,2}where "
@@ -2844,6 +2859,18 @@ def _spent_by_words(book, what: str, when: str, today):
     return f"{money(total)} {when_said} on {what}, from {len(hits)} expense{'' if one else 's'} that name{'s' if one else ''} it."
 
 
+def _build_cost_reply(context, prompt: str):
+    """"How much would it cost to build a 10 by 12 chicken coop?" in code (core/assistant_plan_actions.cost_reply: the
+    calculator's list priced by core/build_cost); None otherwise."""
+    from core.assistant_plan_actions import cost_reply
+
+    try:
+        return cost_reply(context, prompt)
+    except Exception:
+        log.exception("Couldn't price the build")
+        return None
+
+
 def _materials_reply(context, prompt: str):
     """A materials question with its structure and size, in code (core/assistant_plan_actions.materials_reply: the
     calculators' list, never the model's); None otherwise."""
@@ -2974,7 +3001,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     core/drills.reply).
     A design of hers nothing builds yet is said in code as a plan (core/self_knowledge.plan_reply).
     A first-aid how-to is answered in the floor's own words (`_first_aid_reply`), and a burst or frozen pipe or a
-    flooding basement in fixed words (`_home_urgent_reply`). "Why?" right after one of her code answers is that
+    flooding basement in fixed words (`_home_urgent_reply`), and what a structure would cost to build
+    (`_build_cost_reply`). "Why?" right after one of her code answers is that
     answer's own reasons (`_why_reply`).
     His upkeep ("when is my truck due for an oil change?", "the truck needs new brakes": `_upkeep_reply`) and an
     LED's resistor (`_led_reply`) are taken in code too.
@@ -3121,6 +3149,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _water_on_hand_reply(context, prompt)  # days of water: the pantry's and the property's
         if walked is None:
             walked = _job_quote_reply(context, prompt)  # a quote from a job's words: a draft for his yes
+        if walked is None:
+            walked = _build_cost_reply(context, prompt)  # a structure, its size and "what would it cost"
         if walked is None:
             walked = _materials_reply(context, prompt)  # a structure and its size: the calculators' list
         if walked is None:

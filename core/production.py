@@ -18,7 +18,8 @@ tool for self-sufficiency, making money and producing things). One picture acros
 
 `month(context, today)` is the picture (with last month's to compare); `say` answers "what did the homestead produce
 this month?"; `line` is the one line the homestead's also-touches carries (core/also_touches.py); `why` says where
-each number came from when he asks "why?".
+each number came from when he asks "why?"; `year` and `paying` answer "is the homestead paying for itself?"
+with the last twelve months' food and sales against its costs.
 """
 
 from __future__ import annotations
@@ -250,3 +251,41 @@ def why(context, question: str = "") -> str:
             "counted to the same day, so a part month isn't set against a whole one. What it's worth is only at your "
             "own store prices" + (": " + ", ".join(priced) if priced else ", and you haven't given any yet") +
             "; sales are the workshop ledger's money in, and the costs its expenses and the feed bought.")
+
+
+def year(context, today: Optional[date] = None) -> dict:
+    """The last twelve months together: {made (each kind's total), worth (at his store prices), unpriced, sold, feed,
+    workshop_spent, net}: what the homestead gave and earned against what it cost, from the same records as a month."""
+    today = today or date.today()
+    total = {"eggs": 0.0, "harvest_lb": 0.0, "jars": 0.0, "prints": 0, "builds": 0, "fish": 0}
+    cash = {"sold": 0.0, "feed": 0.0, "workshop_spent": 0.0}
+    for back in range(12):
+        for k, v in made(context, today, back).items():
+            total[k] += v
+        for k, v in money(context, today, back).items():
+            cash[k] += v
+    value, unpriced = worth(total, prices(context))
+    net = round(value + cash["sold"] - cash["feed"] - cash["workshop_spent"], 2)
+    return {"made": total, "worth": value, "unpriced": unpriced, **{k: round(v, 2) for k, v in cash.items()},
+            "net": net}
+
+
+def paying(context, today: Optional[date] = None) -> str:
+    """For "is the homestead paying for itself?": the last twelve months' food at his store prices and sales, against
+    the feed and the workshop's costs, and what that leaves; what isn't counted said plainly (his time, costs not
+    logged, food with no store price)."""
+    from core.region import money as cash
+
+    got = year(context, today)
+    came_in = got["worth"] + got["sold"]
+    went_out = got["feed"] + got["workshop_spent"]
+    if not came_in and not went_out:
+        return ("Nothing to weigh yet: log eggs in the flock book, harvests by weight, sales in the workshop ledger and "
+                "the feed you buy, and tell me what eggs and produce cost at the store, and I'll say whether it pays.")
+    verdict = "it's ahead" if got["net"] > 0 else "it's behind" if got["net"] < 0 else "it's even"
+    said = (f"Over the last twelve months, {verdict} by {cash(abs(got['net']))}: {cash(got['worth'])} of food at your "
+            f"store prices and {cash(got['sold'])} in sales, against {cash(got['feed'])} of feed and "
+            f"{cash(got['workshop_spent'])} of workshop costs.")
+    if got["unpriced"]:
+        said += " Not valued: " + ", ".join(got["unpriced"]) + " (tell me the store price)."
+    return said + " Not counted: your time, and any cost you haven't logged (seed, fencing, fuel)."

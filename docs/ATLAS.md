@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2019 files, 427,337 lines; 2019 files describe themselves; 23,029 of 23,175 classes and functions are documented.
+2021 files, 427,686 lines; 2021 files describe themselves; 23,043 of 23,189 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-786 files, 229,309 lines; 11,256 of 11,334 classes and functions documented
+787 files, 229,570 lines; 11,264 of 11,342 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -439,6 +439,7 @@
 - `core/momentum.py`: Natural Momentum (DEC-0148; Zac, 2026-11-08: a morning where waking naturally and a cup of coffee led to the dishes, laundry, the kitchen, the development list and getting ready for work, quickly and without forcing it). MIA learns the conditions of those runs and helps them happen again, and stays 
 - `core/money_actions.py`: Every change the Money screen can make (2026-10-06, DEC-0017: the web does everything the PC app's Budget screen does), as action kinds on the contract in core/actions.py: Propose → Approve → Execute → Record → Undo.
 - `core/money_ahead.py`: The next 13 weeks of money, week by week (Jarvis brainstorm 6.1; Zac, 2026-11-23: "finance skills"): what's coming in and going out from the bills, income and debt payments he keeps in the budget, so the tight weeks show before they come. Worked out in code from his records; the model only says it. 
+- `core/money_moves.py`: "How do I make more money from the homestead?" answered from his own records (Zac's goal, 2026-12-01: "making money and producing things"; a live check: the model listed three courses to start). Each line is a lever his records already show, worked out by the module that keeps it, most money first; 
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
@@ -1085,7 +1086,7 @@
 
 ## tests/: the test suite: what each part must do
 
-819 files, 114,566 lines; 9,396 of 9,464 classes and functions documented
+820 files, 114,654 lines; 9,402 of 9,470 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1155,7 +1156,7 @@
 - `tests/test_budget_nudges.py`: Unit tests for core.budget_nudges — no Qt, no manager instances, same shape as tests/test_daily_occasions.py. *(2 undocumented)*
 - `tests/test_buffs.py`: Buffs (DEC-0028): good effects earned from what you really did, each lasting a while and lifting one attribute by +1. Never debuffs.
 - `tests/test_build_calcs_range.py`: Whole-range checks (docs/future/FULL_VISION_ROADMAP.md item 10; BUSINESS_DESK plan section 3), as tests/test_wood_plans.py does for furniture: the house calculator, the shed and the yard structures swept across every size and choice they take, so no size gives nonsense: every quantity a real, non-ne
-- `tests/test_build_cost.py`: A build's materials priced by phase (core/build_cost, the house plan's step 2): his own prices first, else typical prices said as estimates, else named unpriced; and "what would a 24 by 32 house cost to build?".
+- `tests/test_build_cost.py`: A build's materials priced by phase (core/build_cost, the house plan's step 2): his own prices first, else typical prices said as estimates, else named unpriced; and "what would a 24 by 32 house cost to build?"; any structure's cost in his words ("how much would it cost to build a 10 by 12 chicken c
 - `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
@@ -1496,6 +1497,7 @@
 - `tests/test_momentum.py`: Natural Momentum (core/momentum.py, DEC-0148): runs of things done found in the history, what they have in common said as counts once there are enough, what tends to follow what, whether the person is in flow (and the gate holding her non-urgent messages then), one easy start in their usual hour, an
 - `tests/test_money_ahead.py`: The next 13 weeks of money (core/money_ahead.py, brainstorm 6.1): bills, income and debt minimums by week from his budget, the tight weeks worst first, every overdue and late one said now, a debt never counted twice (paid this month, or already a bill), never a bank balance it can't know. *(2 undocumented)*
 - `tests/test_money_left.py`: The money conversation check's fixes (2026-11-26): "how much is left this month?" from the month's records (the model had made up a starting balance), "can I afford a $300 chainsaw?" reaching the afford check, and "what bills are still due?" the month's due list with the debts' minimums; "I paid the
+- `tests/test_money_moves.py`: The homestead's money in his words (core/money_moves.py, core/production.paying): "how do I make more money?" is the levers his records show, most money first (owed, quotes waiting, customers due, prices too low, his best work an hour), and what to log when there are none; "is the homestead paying f
 - `tests/test_money_periods.py`: Money over a period in code (core/money_periods.py, the live sweep 2026-11-26): spending in a period with its top categories, the biggest category, the shop's month; and plan answers never say "the fact sheet". *(1 undocumented)*
 - `tests/test_money_pulse.py`: The money pulse (core/money_pulse.py, 2026-11-25): the category drifting furthest over its usual pace, what's due in the next seven days and the tightest week ahead, from his own budget; said on Sundays once a week through the gate, and on "how's my money this week?". *(5 undocumented)*
 - `tests/test_month_vs.py`: This month against last (core/money_periods.compare, brainstorm round 19): to the same day, last month's whole beside it, the categories that moved most, or one category's own.

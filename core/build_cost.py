@@ -33,7 +33,7 @@ from typing import Optional
 PRICES_AS_OF = "late 2026"
 CONTINGENCY = 0.10
 # dollars a linear foot of framing lumber, by size; boards of 18 ft and longer cost more a foot, pressure-treated more
-LUMBER_PER_FT = {"2x4": 0.55, "2x6": 0.85, "2x8": 1.15, "2x10": 1.55, "2x12": 2.00}
+LUMBER_PER_FT = {"2x4": 0.55, "2x6": 0.85, "2x8": 1.15, "2x10": 1.55, "2x12": 2.00, "4x4": 1.35, "6x6": 3.2}
 LONG_FACTOR = 1.2
 PT_FACTOR = 1.35
 # (pattern on the item's name, price each unit as the list counts it)
@@ -53,15 +53,23 @@ TYPICAL = (
     (r"r-30 batts", 1.45), (r"r-38 batts", 1.65), (r"blown-in attic insulation", 18.0), (r"5/8 in drywall", 29.0),
     (r"1/2 in drywall", 22.0), (r"joint compound", 20.0), (r"drywall tape", 5.0), (r"corner bead", 4.0),
     (r"drywall screws", 8.0),
+    # the smaller structures' own (the chicken coop, sheds, cold frames: a live check, 2026-12-01, priced a coop
+    # without its plywood, roof or hardware cloth)
+    (r"3/4 in plywood", 55.0), (r"1/2 in plywood", 40.0), (r"roofing screws", 0.15),
+    (r"\b80 lb bags? of concrete|concrete mix", 6.5), (r"hardware cloth staples|screws with washers", 8.0),
+    (r"door hinges", 10.0), (r"\blatches\b", 10.0),
 )
+METAL_PANEL_PER_FT = 3.75  # a 29-gauge ribbed metal roof panel, a foot of its length (typical, late 2026)
+HARDWARE_CLOTH_PER_FT = 2.4  # 1/2 in galvanized hardware cloth, 3 ft wide, a foot of the roll (typical, late 2026)
 TRUSS_PER_FT_OF_SPAN = 7.0
-_LUMBER = re.compile(r"\b(2x(?:4|6|8|10|12)) x (\d+) ft\b")
+_LUMBER = re.compile(r"\b(2x(?:4|6|8|10|12)|4x4|6x6) x (\d+) ft\b")
 PHASES = (  # (phase, pattern on the item's name, or on a board's use), the first that fits
     ("foundation", r"pressure-treated|\bconcrete\b|gravel|rebar|\bforms?\b|stakes|\bblock\b|mortar|vapor|\bpoly\b"
                    r"|anchor bolts|sill seal|2 in rigid foam"),
-    ("roof", r"truss|rafter|ceiling joist|ridge|shingle|underlayment|ice and water|drip edge|roofing|h-clips"
+    ("roof", r"truss|rafter|ceiling joist|ridge|shingle|underlayment|ice and water|drip edge|roofing|roof panels|h-clips"
              r"|roof sheathing|fascia|soffit|hurricane"),
-    ("outside", r"house wrap|siding|1 in rigid foam|flashing|^windows|exterior doors|wall sheathing"),
+    ("outside", r"house wrap|siding|1 in rigid foam|flashing|^windows|exterior doors|wall sheathing|hardware cloth"
+                r"|hinges|latches"),
     ("insulation", r"batts|blown-in"),
     ("inside", r"drywall|joint compound|corner bead|interior doors|interior stairs"),
     ("framing", r"."),
@@ -71,7 +79,8 @@ ORDER = ("foundation", "framing", "roof", "outside", "insulation", "inside")
 
 def typical_price(name: str, unit: str = "") -> Optional[float]:
     """Pure logic. A typical price for one of what the list counts (a board, a sheet, a bag, a sq ft), or None. A
-    board is priced by the foot, more for 18 ft and longer and for pressure-treated; a truss by its span."""
+    board is priced by the foot, more for 18 ft and longer and for pressure-treated; a truss by its span; a metal roof
+    panel and a roll of hardware cloth by their length."""
     text = (name or "").lower()
     lumber = _LUMBER.search(text)
     if lumber and lumber.group(1) in LUMBER_PER_FT:
@@ -81,6 +90,12 @@ def typical_price(name: str, unit: str = "") -> Optional[float]:
     truss = re.search(r"roof trusses.*?(\d+(?:\.\d+)?) ft span", text)
     if truss:
         return round(float(truss.group(1)) * TRUSS_PER_FT_OF_SPAN, 2)
+    panel = re.search(r"metal roof panels? x (\d+) ft", text)
+    if panel:  # by its length
+        return round(int(panel.group(1)) * METAL_PANEL_PER_FT, 2)
+    cloth = re.search(r"hardware cloth, 3 x (\d+) ft roll", text)
+    if cloth:  # by the roll's length
+        return round(int(cloth.group(1)) * HARDWARE_CLOTH_PER_FT, 2)
     return next((price for pattern, price in TYPICAL if re.search(pattern, text)), None)
 
 
