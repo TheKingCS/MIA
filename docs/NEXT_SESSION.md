@@ -37,8 +37,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   cost?", "make it a project", core/follow_on.py, 893e553a); a twelfth: a generator's and solar's cost, what to
   preserve from that, a part's price, "remind me to do that Saturday" (8de5c0ce). The live harness now keeps print
   files in its temp folder; a thirteenth: debt-free in code, a winter's heat, barrels of water, more a month on his
-  debts (5680b38d). Open: "send them a reminder" after "who owes me money?" with nobody owing (the model invented
-  one), "make more of those" after his best seller. Next: more multi-turn sweeps.
+  debts (5680b38d); "send them a reminder" (invoice drafts for his yes), "make more of those" (a build for his
+  yes), the best seller from his sales (591d02d7). Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.

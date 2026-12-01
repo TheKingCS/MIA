@@ -30,6 +30,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   with his own fuel prices (8c63471c). Each sweep gets a fresh reviewer before it's committed.
   Then pricing his goods, land needed and quitting his job (1fb95f5b), a fifth sweep's sums (46c17032, 36b0f4a4) and
   a sixth's estimates (9e3ed032): about 60 everyday homestead and money questions now answered in code.
+  Then what he tells her, kept through each record's own undoable tool (eggs, a hen lost, a sale, firewood, harvests,
+  hens bought, meat chicks, the freezer, a business drive: 7297ceb1, 78b6c8bf, af96a947), money leaks and the next
+  step off grid (3f3fc75c), and what follows her answers in one conversation, from that answer (core/follow_on.py:
+  "how much would that cost?", "make it a project", "remind me to do that Saturday", "what if I paid $300 more?",
+  "send them a reminder", "make more of those": 893e553a, 8de5c0ce, 5680b38d, 591d02d7).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
