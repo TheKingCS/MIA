@@ -23,7 +23,9 @@ follow-up stays a debt question ("and the mortgage?" is what he owes on it).
 - a number and unit for its own (the twenty-sixth sweep, `_unit_swap`): "what about 20 inches?" after a log's board
   feet, "what if we use 900 kWh a month?" after the off-grid cost ("what if" leads only what he uses or has,
   `_IF_LEAD`); a thing for one of its kind (`_kind_swap`): "what about a cow?" after a goat's milk, "and jam?" after
-  honey's price; and "and we already have a well?" said with the off-grid cost question only (`_HAS`).
+  honey's price; and "and we already have a well?" said with the off-grid cost question only (`_HAS`); "what about
+  2?" the question's one animal counted, "3 dozen" for "a dozen", "5 sun hours" on a solar question, and one crop
+  for its one crop ("and peppers?" after tomato plants: `_CROP`).
 
 `thread(asked, x)` follows a conversation's thread (brainstorm round 18): the question his follow-ups lean on, each
 follow-up since folded in turn ("how much did I spend on gas last month?", "what about this month?", "and
@@ -121,7 +123,8 @@ _NOT_BY_HOUSEHOLD = re.compile(r"\b(?:spen[dt]|owe|paid|pay|days of water|days u
 
 
 def _count_swap(prev: str, x: str) -> Optional[str]:
-    """Pure logic. A count or how often in place of his question's own: "4 goats" for its "2 goats" (never a size's
+    """Pure logic. A count or how often in place of his question's own: "4 goats" for its "2 goats", "3 dozen" for its
+    "a dozen" (never a size's
     number: "16 shed" in "a 12 by 16 shed"), "for 6 people" for its people (or added when it named none and it's a
     question sized by household, `_BY_HOUSEHOLD`), "twice a week" for its "once a week" (or added when it has no
     period of its own); "" for people a question can't take (nothing to merge); None otherwise."""
@@ -151,6 +154,11 @@ def _count_swap(prev: str, x: str) -> Optional[str]:
                 continue  # "16 shed" in "a 12 by 16 shed" is its size, never a count of sheds
             if _stem(found.group(2)) == _stem(noun.split()[-1]) or _stem(found.group(2)) == _stem(noun.split()[0]):
                 return prev[:found.start()] + f"{n} {noun}" + prev[found.start() + len(found.group(0)):]
+        for found in re.finditer(r"\b(?:a|an|one) ([a-z][a-z'-]+)", prev, re.I):  # "3 dozen" for "a dozen"
+            if re.fullmatch(r"(?:day|week|month|year|hour|minute)s?", found.group(1), re.I):
+                continue  # "a dozen eggs a day" is a rate: "2 days" never makes it a count
+            if _stem(found.group(1)) == _stem(noun.split()[-1]):
+                return prev[:found.start()] + f"{n} {noun}" + prev[found.end():]
     return None
 
 
@@ -162,7 +170,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     own (the last) size; None when they can't be joined or his last words weren't a
     question. A number and unit for its own (`_unit_swap`), an animal or a farm good for its own kind
     (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
-    swapped for its own (`_count_swap`).
+    swapped for its own (`_count_swap`: "3 dozen" for "a dozen" too); a bare number
+    never lands as a thing ("what about 2?" after a spending question), and counts only the animal of a question an
+    animal sizes (a steer's cost, a goat's milk, the hay: `_SIZED_BY_ANIMALS`), never one named in passing.
     """
     from core.money_periods import _PERIOD_WORDS, only_period
 
@@ -214,7 +224,7 @@ def merged(prev: str, x: str) -> Optional[str]:
                 if period and period[-1].end() == len(thing.rstrip()) and thing[:period[-1].start()].strip():
                     end = f" {period[-1].group(0)}?"
                     thing = thing[:period[-1].start()].strip()
-            if len(thing.split()) > 3 or _NOT_A_THING.search(thing):
+            if len(thing.split()) > 3 or _NOT_A_THING.search(thing) or thing.strip().isdigit():
                 return None  # a sentence of his after the question, never a thing in it (the model has it)
             if shape is _THING_ASKS[2] and re.search(r"\b(?:loan|card|debt|balance|owe|left on)\b", prev, re.I) and \
                     not re.search(r"\b(?:loan|card|debt|balance)\b", thing, re.I):
@@ -225,7 +235,7 @@ def merged(prev: str, x: str) -> Optional[str]:
 
 # a number and its unit, by kind: one swapped for the question's own of the same kind ("what about 20 inches?" after
 # "a 16 inch log 10 feet long"; "we use 900 kWh a month" after the off-grid cost, said with it when it had none)
-_UNITS = (("inch", r"(?:inch(?:es)?|in\b|\")"), ("foot", r"(?:feet|foot|ft\b|')"),
+_UNITS = (("sun", r"(?:peak\s*)?sun\s*hours?"), ("inch", r"(?:inch(?:es)?|in\b|\")"), ("foot", r"(?:feet|foot|ft\b|')"),
           ("kwh", r"kwh(?:\s*(?:a|per|/)\s*(?:month|day))?"), ("acre", r"acres?"), ("gallon", r"gallons?"),
           ("hour", r"hours?"))
 _NUMBER_UNIT = r"(\d[\d,]*(?:\.\d+)?)\s*-?\s*"
@@ -241,7 +251,7 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
     kept ("20 inches" makes "a 16 inch log" "a 20 inch log"); with a qualifier ("20 inches long", "wide", "thick"),
     only the figure the question gives with it; never a guess between two of the same unit ("a 12 foot by 16 foot
     shed"). Kilowatt hours a month or a day ("we use 900 kWh a month") are added to the off-grid cost question when
-    it had none. None when the follow-up is more than a number and unit, or the question has no one place for it."""
+    it had none, and peak sun hours to a solar question ("what about 5 sun hours?"). None when the follow-up is more than a number and unit, or the question has no one place for it."""
     for kind, unit in _UNITS:
         said = re.search(_NUMBER_UNIT + unit, x, re.I)
         if not said:
@@ -262,6 +272,11 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
         if kind == "kwh" and re.search(r"\b(?:a|per|/)\s*(?:month|day)\b", said.group(0), re.I) \
                 and _OFF_GRID_COST.search(prev):
             return prev.rstrip(" ?.!") + f", we use {said.group(0)}?"
+        if kind == "sun" and _SOLAR_SIZING.search(prev):  # "what about 5 sun hours?" after sizing solar
+            other = _OTHER_SUN.search(prev)  # "with 4 hours of sun", "4 PSH": that figure replaced, never two
+            if other:
+                return prev[:other.start(1)] + said.group(1) + prev[other.end(1):]
+            return prev.rstrip(" ?.!") + f" at {said.group(1)} peak sun hours?"
         return None
     return None
 
@@ -269,14 +284,35 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
 def _kind_swap(prev: str, x: str) -> Optional[str]:
     """Pure logic. A thing in place of the question's own thing of the same kind: an animal for its one animal ("a
     cow" for "a goat", its article dropped after "my"), or a counted one for the same animal ("4 goats" for "2 goats"
-    beside a horse); a farm good for its good in a price question only ("jam" for "a jar of honey"); None when the
-    follow-up names no such thing, the question has none or two, or nothing would change."""
+    beside a horse); a bare count for its one animal ("2" makes "a steer" "2 steers"); a crop for its one crop, as
+    one or many as the question had it ("peppers" makes "tomato plants" "pepper plants"); a farm good for its good in
+    a price question only ("jam" for "a jar of honey"); None when the follow-up names no such thing, the question has
+    none or two, or nothing would change."""
     from core.farm_prices import GOODS
 
     thing = re.sub(r"^(?:the|my|our)\s+", "", x.strip(" ?.!"), flags=re.I)
     if len(thing.split()) > 3 or _NOT_A_THING.search(thing):
         return None
     out = None
+    bare = re.fullmatch(r"(\d{1,4}|two|three|four|five|six|seven|eight|nine|ten)(?: of (?:them|those))?", thing, re.I)
+    if bare:  # "what about 2?" after "how much does it cost to raise a steer?": the one animal, counted
+        if not _SIZED_BY_ANIMALS.search(prev) or _NOT_SIZED.search(prev):
+            return None  # "chicken feed", "the feed left for the chickens": the animal is in passing, never counted
+        found = list(re.finditer(rf"\b(?:(?:a|an|one|\d+|two|three|four|five|six) )?({_ANIMALS})\b", prev, re.I))
+        if len(found) != 1:
+            return None
+        noun = found[0].group(1)
+        many = noun if re.search(r"(?:s|sheep|cattle)$", noun, re.I) else noun + "s"
+        out = prev[:found[0].start()] + f"{bare.group(1)} {many}" + prev[found[0].end():]
+        return out if out.strip().lower() != prev.strip().lower() else None
+    crop = _CROP.fullmatch(thing)
+    if crop:  # "and peppers?" after "how many tomato plants do I need for 4 people?": its one crop swapped
+        found = list(_CROP.finditer(prev))
+        if len(found) == 1 and _CROP_ITSELF.match(prev[found[0].end():]):  # never "corn feed", "tomato cages"
+            one = found[0]
+            said = _crop_one(thing) if re.match(r"\s+(?:plants?|seeds?|starts?|seedlings?)\b", prev[one.end():], re.I) else thing
+            out = prev[:one.start()] + said + prev[one.end():]
+        return out if out and out.strip().lower() != prev.strip().lower() else None
     animal = rf"(?:(?:a|an|one|\d+|two|three|four|five|six) )?(?:{_ANIMALS})"
     if re.fullmatch(animal, thing, re.I):
         found = list(re.finditer(rf"\b{animal}\b", prev, re.I))
@@ -299,3 +335,32 @@ def _kind_swap(prev: str, x: str) -> Optional[str]:
                 last = found[-1]
                 out = prev[:last.start()] + thing + prev[last.end():]
     return out if out and out.strip().lower() != prev.strip().lower() else None  # the same question is no follow-up
+
+
+# the garden's crops, by the words people say for them (core/garden_plans.CROPS and garlic)
+_CROP = re.compile(r"\b(?:tomato(?:es)?|peppers?|eggplants?|okra|melons?|watermelons?|cucumbers?|zucchinis?|"
+                   r"(?:winter )?squash(?:es)?|pumpkins?|(?:bush |pole |green )?beans?|(?:sweet )?corn|"
+                   r"sweet potato(?:es)?|lettuce|spinach|(?:swiss )?chard|kale|broccoli|cabbages?|cauliflower|peas?|"
+                   r"carrots?|beets?|radish(?:es)?|turnips?|onions?|leeks?|potato(?:es)?|cilantro|parsley|dill|"
+                   r"garlic|basil)\b", re.I)
+
+
+def _crop_one(crop: str) -> str:
+    """Pure logic. A crop said as one ("peppers" pepper, "tomatoes" tomato, "radishes" radish), for "pepper plants"."""
+    word = crop.strip()
+    if re.search(r"(?:tomato|potato)es$", word, re.I) or re.search(r"(?:sh|ch)es$", word, re.I):
+        return word[:-2]
+    return word[:-1] if re.search(r"[^s]s$", word, re.I) else word
+
+
+# the questions a bare count sizes ("what about 2?" after a steer's cost, a goat's milk, a cow's water or land, the hay)
+_SIZED_BY_ANIMALS = re.compile(r"\b(?:cost (?:me |us )?to raise|raise|milk|wool|water|drink|acres?|land|pasture|hay)\b",
+                               re.I)
+_NOT_SIZED = re.compile(r"\b(?:spen[dt]|left|have|lay|laid|cold|hot|kid|pregnant|old|weigh|feed|sick|eat)\b", re.I)
+# what may follow a crop for it to be the crop itself: "tomato plants", "peppers?", "beans for 4 people"
+_CROP_ITSELF = re.compile(r"\s*(?:$|[?.!,]|(?:plants?|seeds?|starts?|seedlings?|for|in|to|this|next|do|does|should|"
+                          r"from|and|or|are|is|need|after|before|ready|grow|come|take)\b)", re.I)
+_SOLAR_SIZING = re.compile(r"\bhow (?:much|many|big)\b(?!.*\b(?:pay|paid|cost|make|enough|spen[dt])\b).*\b(?:solar|"
+                           r"panels?)\b", re.I)
+_OTHER_SUN = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:hours? of (?:full |direct )?sun(?:light|shine)?|peak hours|psh)\b",
+                        re.I)

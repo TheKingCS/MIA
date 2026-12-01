@@ -3556,7 +3556,7 @@ def _own_tool_for(context, said: str):
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
-    a harvest or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
+    a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows), and
     that's
@@ -3609,8 +3609,10 @@ def _own_tool_for(context, said: str):
         if name == "harvest_when":
             from core.planting_now import crop_named
 
-            if crop_named(said) is None:
-                continue  # "when do I harvest honey?": never a crop's answer
+            from core.garden_facts import names_garlic
+
+            if crop_named(said) is None and not names_garlic(said):
+                continue  # "when do I harvest honey?": never a crop's answer (garlic's own, fall-planted)
         if name == "crop_plants_for":
             from core.garden_facts import plants_for
 

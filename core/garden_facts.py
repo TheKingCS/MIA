@@ -10,7 +10,8 @@ extension guides, said as rules of thumb:
   potatoes 4 inches, hilled as they grow; a transplant at its pot's depth, a tomato deeper, to its first leaves.
 - **When honey is ready** (`honey_ready`): frames about 80 to 90% capped (the bees cap it once it's under about 18.6%
   water, so a refractometer can check an uncapped frame), and enough left for the bees' winter.
-- **When to harvest** (`harvest_when`): each crop's signs (`HARVEST`) and its days from planting.
+- **When to harvest** (`harvest_when`): each crop's signs (`HARVEST`) and its days from planting; garlic
+  (`names_garlic`, fall-planted, never garlic chives or mustard) its own.
 - **How many plants** (`plants_for`): one crop's plants for his household for a year, from the food plan's figures.
 - **How long canned food lasts** (`canned_life`): home-canned best within a year for quality (the National Center for
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
@@ -107,12 +108,24 @@ HARVEST = {
 }
 
 
+def names_garlic(words: str) -> bool:
+    """Pure logic. Whether his words name garlic the bulb: never garlic chives, garlic mustard, wild garlic or
+    elephant garlic (a leek)."""
+    return bool(re.search(r"(?<!wild )(?<!elephant )\bgarlic\b(?!\s+(?:chives|mustard))", str(words or ""), re.I))
+
+
 def harvest_when(context, words: str = "") -> str:
-    """For "when do I harvest potatoes?": each crop's signs (`HARVEST`) and its days from planting (CROPS)."""
+    """For "when do I harvest potatoes?": each crop's signs (`HARVEST`) and its days from planting (CROPS); garlic,
+    fall-planted and so not among the Planner's crops, its own."""
     crops = [c for c in crops_named(words)]
-    if not crops:
-        return "Which crop? Like \"when do I harvest potatoes?\""
     out = []
+    if names_garlic(words):  # fall-planted, so not in the Planner's
+        out.append("Garlic: planted in fall, it's ready the next early to mid summer, when the lower third to half of "
+                   "the leaves have browned (each green leaf left is a wrapper on the bulb); dig, don't pull, on a dry "
+                   "day, and cure it airy and shaded for 2 to 4 weeks. Cut hardneck scapes in late spring for bigger "
+                   "bulbs.")
+    if not crops and not out:
+        return "Which crop? Like \"when do I harvest potatoes?\""
     for c in crops:
         signs = HARVEST.get(c.id, "when it's the size and color the seed packet says")
         verb = "dig" if c.id in _DUG else "pull" if c.id in _PULLED else "pick"

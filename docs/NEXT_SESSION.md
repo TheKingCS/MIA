@@ -100,7 +100,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   rabbits, pullets, seedlings, syrup, soap, beef and pork by the half...), a good only as the thing itself (K-0518).
   A twenty-sixth, multi-turn (CONV="a||b||c" with review21/probe.py): follow-ups to the newer answers carried in
   code (core/follow_through: a unit, an animal or a good swapped, "what if we use 900 kWh a month?", "and we already
-  have a well?"; K-0519). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  have a well?"; K-0519). A twenty-seventh, multi-turn across the older answers: "what about 2?" after a steer,
+  "3 dozen" for "a dozen", sun hours on solar, "and peppers?" after tomato plants, and garlic's harvest (K-0520).
+  Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
