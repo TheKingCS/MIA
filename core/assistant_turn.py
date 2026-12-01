@@ -3377,6 +3377,55 @@ _DID_IT = re.compile(r"\b(?:already|just) (?:did|done|changed|paid|finished)|\b(
                      r"(?:paid|done|changed|finished|fixed|replaced)\b|\bgot paid\b", re.I)
 
 
+# "ok I did the first one" right after she named things to do (the eighteenth sweep: the model said "now that you've
+# taken care of the electric bill" and marked nothing)
+_DID_THAT = re.compile(r"^\s*(?:ok,? |okay,? |alright,? |great,? |so )?(?:i(?:'ve| have)? (?:just |already )?(?:did|done|paid|"
+                       r"finished|handled|took care of|knocked out) (?P<w>the first one|the first thing|that one|that|"
+                       r"it|the (?:first|second|last) (?:one|thing))|(?P<w2>that'?s|it'?s|the first one'?s|first one(?:'s| "
+                       r"is)) (?:done|paid|handled|taken care of))(?: (?:already|now|today))?\s*[.!]?\s*$", re.I)
+_ORDINAL = {"first": 0, "second": 1, "last": -1}
+
+
+def _did_that_reply(context, conversation, prompt: str):
+    """"ok I did the first one", "paid it", "that's done" right after her reply named things to do: the bill or the
+    open task it names (the first, second or last when he says which, by where her reply names them; else the one
+    it names), marked through its own tool (mark_bill_paid, mark_task_done: undoable). None when her last reply
+    names none of them, or several and he didn't say which (the model has it)."""
+    found = _DID_THAT.match(prompt or "") if conversation is not None else None
+    if not found:
+        return None
+    said = [m for m in getattr(conversation, "messages", []) or [] if getattr(m, "role", "") == "assistant"]
+    if not said:
+        return None
+    last = str(getattr(said[-1], "content", "") or "")
+    low = last.lower()
+    named = []  # (where in her reply, tool, args, name)
+    budget = getattr(context, "budget", None)
+    bills = budget.all_bills() if budget is not None and re.search(r"\b(?:bills?|pay|paid|due)\b", low) else []
+    for bill in bills:  # only when her reply is about paying: "the electric fence" is never the Electric bill
+        word = bill.name.lower().replace(" bill", "").strip()
+        at = low.find(word)
+        if word and at >= 0:
+            named.append((at, "mark_bill_paid", {"name": bill.name}, bill.name))
+    tasks = getattr(context, "tasks", None)
+    for task in (tasks.all_tasks() if tasks is not None else []):
+        at = low.find(task.title.lower())
+        if not task.done and len(task.title) > 3 and at >= 0:
+            named.append((at, "mark_task_done", {"title": task.title, "done": True}, task.title))
+    if not named:
+        return None
+    named.sort(key=lambda n: n[0])
+    which = (found.group("w") or "").lower()
+    pick = next((i for word, i in _ORDINAL.items() if word in which), None)
+    if pick is None and len(named) > 1 and "first" not in which:
+        return None
+    _at, tool, args, _name = named[pick if pick is not None else 0]
+    actions = getattr(context, "assistant_actions", None)
+    if actions is None or tool not in getattr(actions, "_actions", {tool: 1}):
+        return None
+    return actions.execute(context, tool, args)
+
+
 def _then_reply(context, conversation, prompt: str):
     """What comes after one of her code answers, from that answer (core/follow_on, the eleventh live sweep): "how much
     would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" or "add
@@ -3912,7 +3961,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     # never waits on.
     """One turn, in order: the lockdown phrase (core/lockdown.py), "stop", "stop everything" and "carry on"
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
-    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), question plans and direct lookups (none in a personal conversation), then the
+    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), "ok I did the first one" after she named things to do (the bill or task marked through its own tool, `_did_that_reply`), question plans and direct lookups (none in a personal conversation), then the
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
@@ -4115,6 +4164,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _why_reply(context, conversation, prompt)  # "why?" after a code answer: its own reasons
         if walked is None:
             walked = _then_reply(context, conversation, prompt)  # "how much would that cost?", "make it a project"
+        if walked is None:
+            walked = _did_that_reply(context, conversation, prompt)  # "ok I did the first one": marked, never only said
         if walked is None:
             walked = _follow_through_reply(context, conversation, prompt)  # a follow-up to a code answer, made whole
         if walked is None:

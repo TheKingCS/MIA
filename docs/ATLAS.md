@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2051 files, 434,863 lines; 2051 files describe themselves; 23,363 of 23,509 classes and functions are documented.
+2052 files, 434,960 lines; 2052 files describe themselves; 23,368 of 23,514 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-801 files, 234,936 lines; 11,449 of 11,527 classes and functions documented
+801 files, 234,987 lines; 11,450 of 11,528 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1100,7 +1100,7 @@
 
 ## tests/: the test suite: what each part must do
 
-836 files, 116,465 lines; 9,537 of 9,605 classes and functions documented
+837 files, 116,511 lines; 9,541 of 9,609 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1276,6 +1276,7 @@
 - `tests/test_diagnostics.py`: Diagnostic procedures (ACAF step 4, T-0040, core/diagnostics.py): check-ups written as specs over what inspection's PASSIVE methods read; checked before they run, so they can only read and compare; what couldn't be read said as such; the hardware list, only what was read; the log's newest problems, 
 - `tests/test_diagnostics_log_viewer.py`: Unit tests for the pure tail/filter helpers backing the Diagnostics module's log viewer (modules.diagnostics.module.tail_lines filter_lines). The QWidget-building side of get_widget() needs a live Qt event loop and is exercised manually instead — see docs/testing/2.6_system_logs_viewer.md.
 - `tests/test_did_it.py`: "I did X" (core/did_it.py, DEC-0148): what the person says they did is kept in their history, counted toward a routine it names (undoable), and offered once toward a task, a mission objective, or as a new routine when they keep doing it; never a negative, a vague or self-critical "I did", or a priva
+- `tests/test_did_that.py`: "ok I did the first one" right after MIA named things to do (the eighteenth live sweep, 2026-12-01: the model said "now that you've taken care of the electric bill" and marked nothing) is the bill or task her reply named, marked through its own tool (core/assistant_turn._did_that_reply). Placeholder
 - `tests/test_direction.py`: The standing directions MIA holds and encourages (core/direction.py, DEC-0141): a direction is set, persisted (sealed, DEC-0126), and turns up in the context block she carries every turn — framed to lean her suggestions that way, never to preach; turning one off removes it.
 - `tests/test_disagreements.py`: Disagreements over a decision or a design (core/disagreements.py, T-0022, DEC-0071 point 3): an objection names a real decision or doc, is answered, goes to Zac when raised again after an answer, closes only when Zac settles it at the keyboard, and shows in the dashboard's list with the tasks whose 
 - `tests/test_discovery_manager.py`: Unit tests for core.discovery_manager. Isolates _DATA_DIR/file constants for discovery_manager, skill_manager, mission_manager, project_manager, and intent_manager into a shared tmp_path scratch area, same monkeypatch pattern as tests/test_pathway_manager.py.
