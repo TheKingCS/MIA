@@ -182,7 +182,8 @@ def _filament_prices(context, arguments: dict) -> str:
 def _print_shop(context, arguments: dict) -> str:
     """Tool print_shop: his printed products' cost and price (core/print_shop.say); with any of platform, machine_rate,
     margin or packaging, those settings set (printshop.settings, at once: records, undoable); with post, a post about
-    that product drafted for him to share."""
+    that product drafted for him to share; with import_orders, his newest Etsy orders download brought in as orders
+    (printshop.import_orders)."""
     from core import print_shop
     from core.actions import run_as_tool
 
