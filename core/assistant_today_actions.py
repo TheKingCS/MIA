@@ -18,6 +18,13 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_offgrid_next(context, arguments: dict) -> str:
+    """Tool offgrid_next: the next step toward off grid (core/self_reliance.offgrid_next)."""
+    from core import self_reliance
+
+    return self_reliance.offgrid_next(context)
+
+
 def _action_what_to_preserve(context, arguments: dict) -> str:
     """Tool what_to_preserve: a year's putting-by for his household (core/food_plan.say_preserve)."""
     from core import food_plan
@@ -465,7 +472,7 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers what_to_preserve (core/food_plan.say_preserve), homestead_spent
+    """Registers offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
     market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
@@ -554,6 +561,13 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="offgrid_next", domain="today",
+        description="The next step toward getting off grid: his Water and power area's next step and the cheapest "
+                    "first moves (loads, battery, solar, rain).",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_action_offgrid_next,
+        trigger_phrases=("get off grid", "going off grid", "next step off grid"),
     ))
     registry.register(AssistantAction(
         name="what_to_preserve", domain="today",

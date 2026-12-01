@@ -1723,7 +1723,12 @@ _OWN_TOOLS = (
     ("homestead_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should i (?:work on|focus on|do|learn|build) next (?:on|"
                                   r"for|at) (?:the|my) homestead|what(?:'s| is) next (?:on|for) (?:the|my) homestead|"
                                   r"how (?:do|can) i (?:become|be|get) more self[- ]?(?:sufficient|reliant)|what "
-                                  r"homestead skill should i learn next)\s*[?.!]*\s*$", re.I), False),
+                                  r"homestead skill should i learn next|what(?:'s| is) (?:the|my) next step (?:to|toward|"
+                                  r"towards) (?:being )?self[- ]?(?:sufficient|sufficiency|reliant|reliance))"
+                                  r"\s*[?.!]*\s*$", re.I), False),
+    ("offgrid_next", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the|my) next step (?:to (?:get|go)|(?:toward|towards) "
+                                r"(?:getting|going)) off(?: the)? grid|how (?:do|can) (?:i|we) (?:get|go) off(?: the)? "
+                                r"grid(?: from here)?)\s*[?.!]*\s*$", re.I), False),
     # the business's morning page (core/business_morning): what came in, what's waiting; never "my business plan" or a
     # neighbour's business
     # (a bare "what came in yesterday?" may be the mail or the eggs: the business is named; the Fable review)
@@ -2007,6 +2012,11 @@ _OWN_TOOLS = (
     ("whats_in_the_freezer", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|food|venison|beef|pork|chicken) (?:do|have) "
                                         r"(?:i|we) (?:have|got) (?:left )?in (?:the|my|our) (?:chest |deep )?freezer|what(?:'s| "
                                         r"is) in (?:the|my|our) (?:chest |deep )?freezer)\s*[?.!]*\s*$", re.I), True),
+    # the tenth live sweep (2026-12-01): "where am I losing money?" got an overdue bill, "my biggest waste of money" a
+    # guess at his materials, "what should I stop doing?" "you can't say for sure"
+    ("money_leaks", re.compile(r"^\s*(?:hey mia,? )?(?:where am i (?:losing|wasting|leaking) money|what(?:'s| is| are) my "
+                               r"(?:biggest )?(?:waste of money|money leaks?)|what (?:am i|are we) wasting money on)"
+                               r"\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -2026,7 +2036,9 @@ _OWN_TOOLS = (
     ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:work on|do)(?: today| this week)? to "
                                r"(?:make|earn) (?:more |some )?money|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"
-                               r"(?:money|income))(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
+                               r"(?:money|income)|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:an? )?"
+                               r"(?:extra|more|another) \$?\s?\d[\d,]*(?: dollars| bucks)?(?: (?:a|per|each) (?:month|"
+                               r"week|year))?)(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
     ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar(?: power| panels?| capacity)? (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
                               r"solar (?:system|array|setup) (?:do|would) (?:i|we) need|how many solar panels (?:do|would|"

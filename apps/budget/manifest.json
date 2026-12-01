@@ -87,7 +87,8 @@
       "get_paycheck_plan",
       "cut_electric_bill",
       "quit_runway",
-      "business_miles"
+      "business_miles",
+      "money_leaks"
     ],
     "actions": [
       "bill.add",
@@ -189,7 +190,8 @@
       "get_paycheck_plan": "observe",
       "cut_electric_bill": "observe",
       "quit_runway": "act_within_grant",
-      "business_miles": "observe"
+      "business_miles": "observe",
+      "money_leaks": "observe"
     },
     "outside": [
       "get_receipt"

@@ -37,6 +37,8 @@ hold it, never kept twice:
 - **What to build next** (`build_next`, `say_build_next`): the structures on the land, one under way first, then one
   planned, then the next to come in the areas his next steps put first; and **getting started** (`getting_started`):
   skills, water, food, money in, power last, each with what MIA does for it.
+- **The next step off grid** (`offgrid_next`): the Water and power area's own next step, and the cheapest first moves
+  (his loads, a battery, solar, rain).
 - **The screen** (`screen`): the areas with their tiers (a radar of the nine), the land (every structure: built,
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
@@ -856,3 +858,26 @@ def getting_started(context, today: Optional[date] = None) -> str:
             "4. Money in before money out: sell what you make (\"how do I make more money from the homestead?\"). "
             "5. Power last, it costs the most: size it to the essentials first (\"how much solar do I need?\"). "
             + ("Your own next steps: " + "; ".join(steps) + "." if steps else ""))
+
+
+def offgrid_next(context) -> str:
+    """For "what's the next step to get off grid?": the Water and power area's own next step (the course he's on, the
+    off-grid course to start, or the next water or power build), what it's waiting on, and the cheapest first moves
+    MIA can work out for him (his loads, a battery, the solar to fill it, rain off his roof)."""
+    states = areas(context)
+    state = next((s for s in states if s["id"] == "power"), None)
+    area = next((a for a in AREAS if a.id == "power"), None)
+    if state is None or area is None:
+        return getting_started(context)
+    step = _step(area, state)
+    waits = [why for need, why in area.needs
+             if next((s for s in states if s["id"] == need), {"tier": 1})["tier"] < 1 and state["tier"] < 1]
+    said = "Next toward off grid: " + (step["title"] if step else "the water and power on your map are all done")
+    if waits:
+        said += f" (though {waits[0]}: a start on Build comes first)"
+    said += (". Before buying anything: tell me what has to keep running (\"the well pump draws 1000 watts for an "
+             "hour a day\"), then ask \"how big a battery do I need?\" and \"how much solar do I need?\"; and "
+             "\"how much rainwater can I collect?\" for the water off your roof. Water first, power last: it costs "
+             "the most.")
+    return said
+

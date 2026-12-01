@@ -60,7 +60,8 @@
       "plants_for_canning",
       "pig_cost",
       "well_cost",
-      "garden_water"
+      "garden_water",
+      "offgrid_next"
     ],
     "actions": [
       "homestead.mission",
@@ -96,7 +97,8 @@
       "plants_for_canning": "observe",
       "pig_cost": "observe",
       "well_cost": "observe",
-      "garden_water": "observe"
+      "garden_water": "observe",
+      "offgrid_next": "observe"
     },
     "outside": []
   },

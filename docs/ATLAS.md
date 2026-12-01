@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2039 files, 432,057 lines; 2039 files describe themselves; 23,257 of 23,403 classes and functions are documented.
+2041 files, 432,270 lines; 2041 files describe themselves; 23,266 of 23,412 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-795 files, 232,882 lines; 11,388 of 11,466 classes and functions documented
+796 files, 233,045 lines; 11,394 of 11,472 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -444,6 +444,7 @@
 - `core/momentum.py`: Natural Momentum (DEC-0148; Zac, 2026-11-08: a morning where waking naturally and a cup of coffee led to the dishes, laundry, the kitchen, the development list and getting ready for work, quickly and without forcing it). MIA learns the conditions of those runs and helps them happen again, and stays 
 - `core/money_actions.py`: Every change the Money screen can make (2026-10-06, DEC-0017: the web does everything the PC app's Budget screen does), as action kinds on the contract in core/actions.py: Propose → Approve → Execute → Record → Undo.
 - `core/money_ahead.py`: The next 13 weeks of money, week by week (Jarvis brainstorm 6.1; Zac, 2026-11-23: "finance skills"): what's coming in and going out from the bills, income and debt payments he keeps in the budget, so the tight weeks show before they come. Worked out in code from his records; the model only says it. 
+- `core/money_leaks.py`: "Where am I losing money?", "what's my biggest waste of money?" from his own records (a live sweep, 2026-12-01: the model guessed his product materials, then "you can't say for sure"; Zac's goal: money and his position). Built on core/money_periods.cut_back (his spending against its usual by this da
 - `core/money_moves.py`: "How do I make more money from the homestead?" answered from his own records (Zac's goal, 2026-12-01: "making money and producing things"; a live check: the model listed three courses to start). Each line is a lever his records already show, worked out by the module that keeps it, most money first; 
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
@@ -1094,7 +1095,7 @@
 
 ## tests/: the test suite: what each part must do
 
-830 files, 115,713 lines; 9,492 of 9,560 classes and functions documented
+831 files, 115,763 lines; 9,495 of 9,563 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1510,6 +1511,7 @@
 - `tests/test_module_validator.py`: Unit tests for core.module_validator.validate_module_folder.
 - `tests/test_momentum.py`: Natural Momentum (core/momentum.py, DEC-0148): runs of things done found in the history, what they have in common said as counts once there are enough, what tends to follow what, whether the person is in flow (and the gate holding her non-urgent messages then), one easy start in their usual hour, an
 - `tests/test_money_ahead.py`: The next 13 weeks of money (core/money_ahead.py, brainstorm 6.1): bills, income and debt minimums by week from his budget, the tight weeks worst first, every overdue and late one said now, a debt never counted twice (paid this month, or already a bill), never a bank balance it can't know. *(2 undocumented)*
+- `tests/test_money_leaks.py`: A tenth live sweep (2026-12-01): "where am I losing money?" from his records (core/money_leaks.py, built on core/money_periods.cut_back): an overdue bill first (never a task called "Pay ..."), a subscription he hasn't said he uses by its own period, a product under cost, then his spending against it
 - `tests/test_money_left.py`: The money conversation check's fixes (2026-11-26): "how much is left this month?" from the month's records (the model had made up a starting balance), "can I afford a $300 chainsaw?" reaching the afford check, and "what bills are still due?" the month's due list with the debts' minimums; "I paid the
 - `tests/test_money_moves.py`: The homestead's money in his words (core/money_moves.py, core/production.paying): "how do I make more money?" is the levers his records show, most money first (owed, quotes waiting, customers due, prices too low, his best work an hour), and what to log when there are none; "is the homestead paying f
 - `tests/test_money_periods.py`: Money over a period in code (core/money_periods.py, the live sweep 2026-11-26): spending in a period with its top categories, the biggest category, the shop's month; and plan answers never say "the fact sheet". *(1 undocumented)*
