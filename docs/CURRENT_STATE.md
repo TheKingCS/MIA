@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-11-30 (Opus at the PC: adventures, the 3D print business, the business desk), by
+session. Last updated: 2026-12-01 (the homestead OS sweeps: off-grid costs, farm prices, follow-ups, fill-ups), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -51,7 +51,22 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - Livestock in code: pasture per animal and how many fit his acres, water a day, a steer's cost
   (core/livestock_sums.py); planting depth, honey ready and canned food's life (core/garden_facts.py); what to make
   and sell from wood (core/wood_sell.py), with the small builds' typical prices fixed.
-- Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
+- Later the same day (the twenty-second to twenty-eighth sweeps, each with a fresh reviewer and the full suite
+  before committing):
+  - what going fully off grid costs, added up from his kWh or essentials (core/offgrid_cost.py);
+  - eggs' money, a year of food, milk and wool, meat chickens' cost, compost and fertilizer, the fall garden from his
+    first frost, a cistern's size;
+  - when his trees bear, a crop's jars for a year, firewood's price, the best layers, buy or grow;
+  - extra eggs, an egg business's sums, the hay window by the forecast, feed with the flock book, rent owed in "who
+    owes me?";
+  - a log's board feet and a sawmill's sums (core/log_scale.py), what homestead goods sell for (core/farm_prices.py);
+  - follow-ups carried in code (core/follow_through.py: an animal, a unit, a good, a count, a crop swapped in, "what
+    if we use 900 kWh a month?");
+  - fill-ups and gas mileage feeding the oil change and the money (core/fuel_log.py), a bank import that keeps a
+    said expense once (core/imports.py);
+  - protein from his plan or weight, a learning path's progress by his words.
+  About 200 everyday questions are now answered in code. Lessons: K-0514 to K-0521.
+- Waiting on Zac (docs/WAITING_ON.md): reinstall Ollama (0zz9), the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
 according to spec sheets and brainstorm how to make MIA more Jarvis like ... and finish out the 3d printing set up").
