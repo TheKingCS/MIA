@@ -116,6 +116,34 @@ def _log_eggs(context, arguments: dict) -> str:
     return _run(context, "flock.eggs", {"flock_id": flock.flock_id, "count": arguments.get("count")})
 
 
+def _hen_lost(context, arguments: dict) -> str:
+    """Tool hen_lost: one hen fewer in the flock named (or the only one) through `flock.birds`, with what took her, and
+    a word on keeping the next one safe; asks which flock when it can't tell, and never takes one off an empty flock."""
+    book = getattr(context, "flock", None)
+    if book is None or not book.flocks:
+        return "Sorry. No flock in MIA yet to take her off: add it under Apps → Chickens and I'll keep its count."
+    name = str(arguments.get("flock") or "").strip().lower()
+    flock = next((f for f in book.flocks if name and name in f.name.lower()),
+                 book.flocks[0] if len(book.flocks) == 1 else None)
+    if flock is None:
+        return "Sorry. Which flock was she in: " + " or ".join(f.name for f in book.flocks) + "?"
+    if int(flock.hens or 0) <= 0:
+        return f"Sorry. {flock.name} has no hens in your records to take off."
+    by = str(arguments.get("by") or "").strip().lower()
+    before = int(flock.hens or 0)
+    done = _run(context, "flock.birds", {"flock_id": flock.flock_id, "change": -1,
+                                        "why": f"lost to a {by}" if by else "died"})
+    left = int(getattr(book.get_flock(flock.flock_id), "hens", 0) or 0)
+    if left == before:
+        return done  # refused or held: its own words
+    safe = (f" A {by} that's found the flock comes back: close the coop at dusk, and check the run's bottom edge and "
+            "the roof." if by in ("fox", "raccoon", "coyote", "weasel", "possum", "opossum", "bobcat", "dog") else
+            " A hawk or owl comes back too: cover the run or give them cover to hide under." if by else
+            " If you can tell why (sick, egg-bound, a predator), watch the rest for the same.")
+    return (f"Sorry. {flock.name}: {left} hen{'s' if left != 1 else ''} left.{safe} (Say \"undo that\" if it's "
+            "wrong.)")
+
+
 def _log_feed(context, arguments: dict) -> str:
     """Tool log_feed: proposes `flock.feed` (the pounds and what it cost, for the flock named or the only one), so
     feed bought counts toward the flock's feed runway and goes in the business's books (brainstorm round 14: "I spent
@@ -317,7 +345,8 @@ def _action_hatch_status(context, arguments: dict) -> str:
 
 
 def register_goods_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, feed_cost (core/flock.say_feed_cost),
+    """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, hen_lost (one fewer, undoable),
+    feed_cost (core/flock.say_feed_cost),
     when_to_butcher (core/broiler_batch.say_when), list_goods_on_hand,
     sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (never "what's overdue?"
     alone, his whole list's: core/today.overdue_said); get_eggs is also reached by asking about the feed ("how long
@@ -420,6 +449,16 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
         handler=_log_eggs,
         trigger_phrases=("collected", "gathered", "got eggs", "log eggs", "eggs from the coop", "picked up eggs"),
         subjects=("egg",),
+    ))
+    registry.register(AssistantAction(
+        name="hen_lost", domain="flock",
+        description="A hen died or was taken: one fewer in the flock, with what took her if he said.",
+        parameters={"type": "object", "properties": {
+            "by": {"type": "string", "description": "what took her (fox, hawk, raccoon...), only if he said"},
+            "flock": {"type": "string", "description": "Which flock, only if there are several."}}, "required": []},
+        handler=_hen_lost,
+        trigger_phrases=("hen died", "chicken died", "lost a hen", "lost a chicken", "got one of my hens",
+                         "got one of the hens", "killed one of"),
     ))
     registry.register(AssistantAction(
         name="log_feed", domain="flock",

@@ -1440,6 +1440,100 @@ _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d
                              r"(?P<v>[\w -]{2,30}?))?\s*[.!]?\s*$", re.I)
 
 
+# the eighth live sweep (2026-12-01): what he tells MIA, kept in code. "The hens laid 9 eggs" had been 9 dozen in the
+# pantry, "one of the hens died" small talk about basil, "sold a cutting board for $45" a request for a recipe name,
+# "I cut 2 cords of firewood" what he burns, and a gasoline fill a propane grill's hours
+_EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?:laid|gave (?:us |me )?)\s*(?P<n>\d{1,3}) eggs?"
+                        r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered) (?P<n2>\d{1,3}) "
+                        r"eggs?(?: today| this morning| tonight| from the coop)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:got|"
+                        r"picked up) (?P<n3>\d{1,3}) eggs? from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
+                        r"morning| tonight)?\s*[.!]?\s*$", re.I)
+_HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|my|our) (?:hen|chicken)|an? (?:hen|chicken)|"
+                       r"(?:i|we) lost an? (?:hen|chicken))(?: (?:died|passed(?: away)?|is dead|was killed|got killed|"
+                       r"got taken))?(?: (?:to|by) an? "
+                       r"(?P<by>fox|hawk|raccoon|coyote|dog|owl|possum|opossum|weasel|bobcat))?(?: (?:last night|today|"
+                       r"this morning|overnight))?\s*[.!]?\s*$|^\s*an? (?P<by2>fox|hawk|raccoon|coyote|dog|owl|possum|"
+                       r"opossum|weasel|bobcat) (?:got|killed|took) (?:one of (?:the|my|our) (?:hens|chickens)|(?:a|my|"
+                       r"our|the) (?:hen|chicken))"
+                       r"(?: last night| today| overnight)?\s*[.!]?\s*$", re.I)
+_SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?) for "
+                       r"\$\s?(?P<a>\d+(?:\.\d{1,2})?)(?: (?:at|on) (?:the )?(?:market|farmers market|etsy|stand))?"
+                       r"\s*[.!]?\s*$", re.I)
+_CORDS_CUT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:cut|bought|got|picked up) (?P<n>\d{1,2}|a|one|two|three|four|"
+                        r"five|six) (?:full )?cords? of (?:fire)?wood(?: today| this week)?\s*[.!]?\s*$", re.I)
+_NUMBER = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
+def _said_number(word: str) -> float:
+    """Pure logic. A small number in figures or words."""
+    word = word.lower()
+    return float(_NUMBER[word]) if word in _NUMBER else float(word)
+
+
+def _told_reply(context, prompt: str):
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): eggs collected
+    (`_EGGS_LAID`: log_eggs; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
+    takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
+    record_sale for a product, sell_goods for a batch good, by its own name) and cords of firewood cut or bought
+    (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted).
+    None otherwise, or when the record it needs isn't there (the model has it)."""
+    actions = getattr(context, "assistant_actions", None)
+    if actions is None:
+        return None
+    said = prompt.replace("’", "'")
+    has = lambda name: name in getattr(actions, "_actions", {name: 1})  # noqa: E731
+    try:
+        found = _EGGS_LAID.match(said)
+        if found and has("log_eggs"):
+            return actions.execute(context, "log_eggs", {"count": int(found.group("n") or found.group("n2")
+                                                                      or found.group("n3"))})
+        found = _HEN_LOST.match(said)
+        if found and re.search(r"\b(?:died|passed|dead|killed|taken|lost|got|took)\b", said, re.I):
+            if not has("hen_lost"):
+                return None
+            # through the tool, so "undo that" takes it back (the review: run_as_tool alone left no undo)
+            return actions.execute(context, "hen_lost", {"by": found.group("by") or found.group("by2") or ""})
+        found = _SOLD_ONE.match(said)
+        if found:
+            from core.assistant_tools import by_name
+
+            name, qty, amount = found.group("n").strip(), _said_number(found.group("q")), float(found.group("a"))
+            products = getattr(context, "products", None)
+            product = by_name(products.all_products(), name) if products is not None else None
+            if product is not None and has("record_sale"):  # its own name: "shelves" is the Shelf
+                return actions.execute(context, "record_sale", {"product_name": product.name, "quantity": qty,
+                                                                "amount": amount})
+            book = getattr(context, "craft_recipes", None)
+            recipe = by_name(book.all_recipes(), name) if book is not None else None
+            if recipe is not None and has("sell_goods"):
+                return actions.execute(context, "sell_goods", {"item": recipe.name, "quantity": qty, "amount": amount})
+            return None
+        found = _CORDS_CUT.match(said)
+        if found and getattr(context, "inventory", None) is not None:
+            cords = int(_said_number(found.group("n")))
+            from core.firewood import cords_on_hand
+
+            before, _unread = cords_on_hand(context.inventory.all_items())
+            # his record counted by the cord with no amount in its name ("Firewood (cords)", "Firewood, cords")
+            mine = [i for i in context.inventory.all_items()
+                    if re.fullmatch(r"(?:fire ?wood|cord ?wood|split wood)\W*\(?cords?\)?", i.name.strip(), re.I)]
+            if len(mine) == 1 and has("adjust_inventory_quantity"):
+                said_back = actions.execute(context, "adjust_inventory_quantity", {"name": mine[0].name, "delta": cords})
+            elif not mine and has("add_inventory_item"):
+                said_back = actions.execute(context, "add_inventory_item", {"name": "Firewood (cords)", "quantity": cords})
+            else:
+                return None  # two such records, or no tool: the model asks
+            total, _unread = cords_on_hand(context.inventory.all_items())
+            if total == before:
+                return said_back  # refused or held: its own words
+            return (f"Added {cords} cord{'s' if cords != 1 else ''} of firewood: {total:g} on hand now. Ask \"do I "
+                    "have enough firewood?\" for it against your winter.")
+    except Exception:
+        log.exception("Couldn't keep what he told me")
+        return None
+    return None
+
+
 def _kept_said_reply(context, prompt: str):
     """What he says he put in the freezer (`_FREEZER_ADD`: add_pantry_item, filed as Meat for meat
     (core/kitchen_manager.is_meat), else Frozen, in the unit he says, added to what's already there in that unit) and
@@ -1489,10 +1583,13 @@ def _load_watts_reply(context, prompt: str):
     phone or a light bulb's watts are the model's. And "my battery is 10 kWh" (`_BATTERY_SIZE`), kept through
     set_preparedness and answered with how long it carries his essentials, and "the battery bank is at 60%"
     (`_BATTERY_CHARGE`, `_battery_charge_kept`), logged as its charge; and what he put in the freezer or a business
-    drive (`_kept_said_reply`). None otherwise.
+    drive (`_kept_said_reply`); and eggs collected, a hen lost, a product sold, firewood cut (`_told_reply`). None
+    otherwise.
     Only what a load uses or draws: never a solar panel, a generator, a battery or a number like a total or a
     budget, and never 0 watts."""
     kept = _kept_said_reply(context, prompt)  # the freezer and a business drive (the seventh sweep)
+    if kept is None:
+        kept = _told_reply(context, prompt)  # eggs, a hen lost, a sale, firewood (the eighth sweep)
     if kept is not None:
         return kept
     size = _BATTERY_SIZE.match(prompt.replace("’", "'"))

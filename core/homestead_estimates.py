@@ -171,9 +171,16 @@ def cords_a_winter(context, words: str = "") -> str:
 
 def propane_tank(context, words: str = "") -> str:
     """How long a propane tank lasts: a big one heating a house a winter, a small one in burner hours; and on his
-    generator when it burns propane."""
+    generator when it burns propane. The generator with gasoline or diesel said (and no propane) is its runtime
+    instead; a gas grill or furnace stays propane's."""
     from core import person_settings
 
+    if re.search(r"\bgenerator\b", str(words or ""), re.I) and \
+            re.search(r"\b(?:gas|gasoline|diesel|petrol)\b", str(words or ""), re.I) and \
+            not re.search(r"\b(?:propane|lp|lpg)\b", str(words or ""), re.I):
+        from core.homestead_sums import generator_runtime
+
+        return generator_runtime(context, words)  # "filled the generator with 5 gallons of gas" is never propane
     size = _num(words, r"gallons?|gal")
     pounds = _num(words, r"lb|lbs|pounds?")
     if size is None and pounds:

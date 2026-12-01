@@ -24,7 +24,9 @@ EVERYDAY = (
     "hey, how's it going?", "thanks for the help earlier", "I'm tired today", "what do you think about that?",
     "tell me a story about a dragon", "that's a good point", "I had a rough day at work", "good night MIA",
     # the homestead's records
-    "I fed the chickens this morning", "the hens laid 6 eggs today", "how many eggs this week?",
+    # ("the hens laid 6 eggs today" is kept in code now, to the egg log: the eighth live sweep found the model putting
+    # them in the pantry as dozens; tests/test_eighth_sweep.py)
+    "I fed the chickens this morning", "how many eggs this week?",
     "I built 50 feet of fence yesterday", "the water tank is at 300 gallons", "we used a lot of water this week",
     "I lit a fire in the wood stove", "the creek is up after the rain", "how's the garden doing?",
     "what's the weather tomorrow?", "is it going to freeze tonight?", "I started the tomato seeds today",

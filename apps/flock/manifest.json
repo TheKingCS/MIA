@@ -49,7 +49,8 @@
       "hay_needed",
       "feed_cost",
       "winter_eggs",
-      "chickens_an_acre"
+      "chickens_an_acre",
+      "hen_lost"
     ],
     "actions": [
       "flock.add",
@@ -88,7 +89,8 @@
       "hay_needed": "observe",
       "feed_cost": "observe",
       "winter_eggs": "observe",
-      "chickens_an_acre": "observe"
+      "chickens_an_acre": "observe",
+      "hen_lost": "act_within_grant"
     },
     "outside": []
   },
