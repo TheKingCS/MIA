@@ -1674,6 +1674,13 @@ _OWN_TOOLS = (
                                r"reliant)|off (?:the )?grid|homestead)| to (?:feed|grow (?:all )?(?:our|my) (?:own )?food "
                                r"for) [\w ]{1,30})?(?: for (?:a family of \w+|\w+ people|my family|us|me))?"
                                r"\s*[?.!]*\s*$", re.I), True),
+    # quitting his job, from his own money (the fourth sweep: "The Dungeon (your job) doesn't have a pay rate")
+    ("quit_runway", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:do|would|should) (?:i|we) need(?: to have)?(?: to "
+                               r"save| saved)? (?:to|before (?:i|we)) (?:quit|leave) (?:my|the|our) (?:job|day job|work)|"
+                               r"can (?:i|we) afford to (?:quit|leave) (?:my|the|our) (?:job|day job)(?: yet)?|how long "
+                               r"could (?:i|we) (?:last|live|go) (?:without|if i quit) (?:my|the|a) (?:job|paycheck))"
+                               r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we) (?:have|'ve got|have got) (?:about |around )?\$?"
+                               r"\s?\d[\d,]*(?:\.\d+)?\s*k? (?:dollars )?(?:saved|in savings)\s*[.!]?\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

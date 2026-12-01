@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2031 files, 429,903 lines; 2031 files describe themselves; 23,153 of 23,299 classes and functions are documented.
+2033 files, 430,104 lines; 2033 files describe themselves; 23,165 of 23,311 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-792 files, 231,264 lines; 11,327 of 11,405 classes and functions documented
+793 files, 231,413 lines; 11,334 of 11,412 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -548,6 +548,7 @@
 - `core/questlines.py`: Questlines and seasons (DEC-0028, the game layer's seventh idea; Zac, 2026-10-17): linked chapters ("Harvest Home: Ch. 1 Bring it in → Ch. 2 Put it up → Ch. 3 Put the beds to bed"), seasonal starters, and MIA as the quest-giver and narrator.
 - `core/quick_capture.py`: Quick capture (2026-10-01): one box, reachable from anywhere (the "+" in the header, or Ctrl+Shift+Space), for whatever is on your mind: "milk and eggs", "changed the truck's oil today", "dentist Tuesday at 2", "Pat's email is pat@example.com", "idea: a rain barrel by the shed". MIA files it where i
 - `core/quick_commands.py`: Things a person says that need no AI model (DEC-0020): "workout complete", "step one of today's workout complete", "finished my pull-ups", "today's lunch complete", "meal prep done", "this week's meal plans complete", "I weigh 182", "had 40 g of protein", "handstand 45 seconds", "undo that". MIA's o
+- `core/quit_runway.py`: "How much do I need to save to quit my job?" from his own money (a live sweep, 2026-12-01: the model said "The Dungeon (your job) doesn't have a pay rate" and to see a financial advisor; Zac's goal: making money and his position). Worked out in code from what his records hold, each figure said:
 - `core/quote_followups.py`: Follow-up until they decide (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 3): a quote he sent with no answer gets a follow-up email drafted at a week, a second at two weeks, and at three she lets it go and says so, suggesting he mark it declined. Every email is a draft (core/email_drafts.
 - `core/rain_catchment.py`: Water off a roof (Jarvis brainstorm round 8, 2026-11-24): "how much rain could I catch off a 400 square foot roof?", "is a 12 by 20 roof enough to water the greenhouse?". Worked out in code, never by the model.
 - `core/rarity.py`: Shared Borderlands-style five-tier rarity vocabulary, from the user's 2026-09-14 "Prestige, Rarity & Character Progression" design handoff (see the [[project_mia_prestige_rarity_vision]] memory) — Common through Legendary, the same white/green/blue/purple/orange scale `core.leveling.PRESTIGE_COLORS`
@@ -1091,7 +1092,7 @@
 
 ## tests/: the test suite: what each part must do
 
-825 files, 115,177 lines; 9,449 of 9,517 classes and functions documented
+826 files, 115,229 lines; 9,454 of 9,522 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1623,6 +1624,7 @@
 - `tests/test_question_plans.py`: Question plans (DEC-0052 step 2a, core/question_plans.py): the right plan for a question, lookups gathered by code onto a marked sheet, and an answer that never states a number MIA didn't look up; and the weekend's plan with each day's forecast, reached only by a weekend ahead; and the winter plan w
 - `tests/test_questlines.py`: Questlines and seasons (DEC-0028): linked chapters, each one a mission; finishing a chapter opens the next with MIA's line for it; seasons follow the date and the hemisphere; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_quick_capture.py`: Quick capture (core/quick_capture.py, gui/quick_capture_dialog.py), 2026-10-01: type anything, MIA files it; nothing is ever lost.
+- `tests/test_quit_runway.py`: "How much do I need to save to quit my job?" from his own money (core/quit_runway.py, a live sweep 2026-12-01): a month's spending over the months he logged, what comes in without the job (never salary), the gap, six and twelve months of it, what his savings carry, and "I have $12,000 saved" kept.
 - `tests/test_quote_followups.py`: Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends; the daily check proposes them as MIA's cards, each once, never dr
 - `tests/test_rain_catchment.py`: Water off a roof (core/rain_catchment.py): a roof's square feet read from words, gallons an inch kept after gutters and the first flush, what his logged rain would have caught, his beds' monthly need (4.33 weeks) set against it, and the question reaching the tool.
 - `tests/test_rain_gauge.py`: His rain gauge (core/weather_watch.py `rain_inches`, `rain_this_week`, tool log_rain): rainfall read as he says it (inches, fractions, "a quarter of an inch", millimeters, a bare number), kept in the data logger in inches, the last seven days added up, and the watering answer led by the week's real 

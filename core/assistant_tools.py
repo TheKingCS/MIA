@@ -91,6 +91,7 @@ from core.utility_bills import register_utility_bill_actions
 from core.heat_cost import register_heat_cost_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
+from core.quit_runway import register_quit_runway_actions
 from core.spending_pace import register_spending_pace_actions
 from core.condition_watch import register_condition_watch_actions
 from core.trip_packing import register_trip_packing_actions
@@ -247,7 +248,7 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
+        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
         put the post hole digger", "what did I miss?", "we bought the house" as a property: never "where is my wife?" or
         "what's new in the news": tests/test_everyday_phrasing_routing.py; "what phase is the moon tonight?" and "when's
@@ -349,6 +350,7 @@ class AssistantTools:
         register_heat_cost_actions(self.context.assistant_actions)  # the cheapest way to heat
         register_goods_price_actions(self.context.assistant_actions)  # pricing what he makes in batches
         register_land_need_actions(self.context.assistant_actions)  # the land self-sufficiency takes
+        register_quit_runway_actions(self.context.assistant_actions)  # what quitting his job takes
         register_spending_pace_actions(self.context.assistant_actions)  # spending against his usual month
         register_condition_watch_actions(self.context.assistant_actions)  # "tell me when..." in his own world
         register_trip_packing_actions(self.context.assistant_actions)  # a trip's list from the last one
