@@ -1522,6 +1522,11 @@ _OWN_TOOLS = (
     # "how much solar do I need?": the sizing in code, never the model's "not enough information" (a live check)
     # the homestead's money (a live check: "is the homestead paying for itself?" got its water use, "how do I make
     # more money from the homestead?" three courses to start)
+    ("market_offer", re.compile(r"^\s*(?:hey mia,? )?what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
+                                r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b.*$", re.I), False),
+    ("earnings_per_hour", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the most profitable thing (?:i|we) (?:make|"
+                                     r"build|sell)|what (?:makes|earns) (?:me|us) the most(?: money)?|what(?:'s| is) my "
+                                     r"best money ?maker)\s*[?.!]*\s*$", re.I), True),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
                                     r"for itself|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
                                     r"profit)|profitable)\b.*$", re.I), False),
@@ -1801,7 +1806,12 @@ _HOMESTEAD_MONTH = re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:be
                               r"do|what needs doing|what are the chores) (?:on|around) (?:the |my |our )?(?:homestead|farm|"
                               r"place|land|property)(?: this month| in (?P<month>january|february|march|april|may|june|july|"
                               r"august|september|october|november|december))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:homestead|farm) "
-                              r"(?:chores|jobs|tasks|work) (?:for )?this month\s*[?.!]*\s*$", re.I)
+                              r"(?:chores|jobs|tasks|work) (?:for )?this month\s*[?.!]*\s*$|"
+                              # the garden or yard too, only with the month said: "this week" is the garden week's
+                              r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:be )?(?:doing|do|work on)|what(?:'s| is) there "
+                              r"to do|what needs doing) in (?:the |my |our )?(?:garden|yard)(?: this month| in "
+                              r"(?P<month2>january|february|march|april|may|june|july|august|september|october|november|"
+                              r"december))\s*[?.!]*\s*$", re.I)
 _MONEY_PULSE = re.compile(r"^\s*(?:(?:give me |what's |what is )?(?:my |the )?(?:money pulse|weekly money check)|"
                           r"how(?:'s| is) (?:my )?money (?:this week|(?:looking|doing)(?: this week)?)|"
                           r"how(?:'s| is) my money this week looking|how are my finances this week|how am i doing "
@@ -1879,7 +1889,10 @@ def _own_tool_reply(context, prompt: str):
     (core/food_plan), "what did the homestead produce this month?" (core/production; "what did I make" is money,
     never this), "how's my bed waterer doing?" (an invention's live panel), "teach me about off grid solar" her course
     started with his words (`_TEACH_ABOUT`), "I have an idea for a self-watering planter" her brainstorm (only when one
-    of her blocks answers it: a birthday party is the model's), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
+    of her blocks answers it: a birthday party is the model's), "what can I sell at the farmers market?"
+    (core/market_offer), "what's the most profitable thing I make?" (earnings_per_hour), "is the homestead paying for
+    itself?" (core/production.paying), "how do I make more money from the homestead?" (core/money_moves), "how much
+    solar do I need?" (size_solar), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
     kit, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
@@ -2427,7 +2440,8 @@ def _own_tool_reply(context, prompt: str):
         from core import homestead_year
 
         try:
-            return homestead_year.this_month(context, month=month_asked.group("month") or "")
+            return homestead_year.this_month(context, month=month_asked.group("month") or
+                                             month_asked.group("month2") or "")
         except Exception:
             log.exception("Couldn't say the homestead's month")
             return None

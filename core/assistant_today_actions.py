@@ -18,6 +18,13 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_market_offer(context, arguments: dict) -> str:
+    """Tool market_offer: what he has to sell at a market, from his records (core/market_offer.say)."""
+    from core import market_offer
+
+    return market_offer.say(context)
+
+
 def _action_paying(context, arguments: dict) -> str:
     """Tool homestead_paying: whether the homestead paid for itself over the last twelve months (core/production
     .paying): its food at his store prices and sales against feed and the workshop's costs."""
@@ -421,7 +428,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers homestead_paying (whether it paid for itself, core/production.paying), money_moves (how to make
+    """Registers market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
+    itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
     the homestead made this month and its worth, core/production.py),
@@ -506,6 +514,15 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="market_offer", domain="today",
+        description="What he has to sell at a farmers market or stand, from his records: homestead goods on hand, "
+                    "workshop products in stock, eggs this month.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=_action_market_offer,
+        trigger_phrases=("sell at the market", "sell at the farmers market", "take to the market", "what can i sell",
+                         "bring to the market"),
     ))
     registry.register(AssistantAction(
         name="homestead_paying", domain="today",

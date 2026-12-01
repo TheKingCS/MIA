@@ -5,7 +5,8 @@ tests.test_money_moves
 The homestead's money in his words (core/money_moves.py, core/production.paying): "how do I make more money?" is the
 levers his records show, most money first (owed, quotes waiting, customers due, prices too low, his best work an
 hour), and what to log when there are none; "is the homestead paying for itself?" is twelve months of food at his
-store prices and sales against feed and the workshop, with what isn't counted said; both answered in code.
+store prices and sales against feed and the workshop, with what isn't counted said; what he can sell at a market,
+from his records; the garden's month, the market and his best money maker routed in code.
 """
 
 from __future__ import annotations
@@ -59,3 +60,27 @@ def test_both_are_answered_in_code_in_his_words():
     assert assistant_turn._own_tool_reply(context, "is the homestead paying for itself?").startswith("Nothing to weigh")
     assert assistant_turn._own_tool_reply(context, "how do I make more money from the homestead?").startswith(
         "Your records don't show a lever yet")
+
+
+def test_what_he_can_sell_at_the_market_is_what_his_records_hold(monkeypatch):
+    from core import market_offer
+
+    monkeypatch.setattr("core.web_craft.goods_section", lambda c: {"goods": [
+        {"on_hand": 6, "on_hand_text": "6 jars", "name": "Strawberry jam"}]})
+    monkeypatch.setattr(production, "made", lambda c, t, back=0, to_day=0: {"eggs": 60.0})
+    products = E(all_products=lambda: [E(name="Birdhouse", quantity_in_stock=2, base_price=25.0),
+                                       E(name="Shelf", quantity_in_stock=0, base_price=60.0)])
+    said = market_offer.say(E(products=products), TODAY)
+    assert said.startswith("What you have to sell, from your records: Homestead goods: 6 jars of Strawberry jam; "
+                           "From the workshop: 2 Birdhouse at $25.00; Eggs: 5 dozen collected this month")
+    assert "Shelf" not in said
+
+
+def test_the_garden_month_the_market_and_the_best_money_maker_are_routed_in_code():
+    from core import assistant_turn
+
+    assert assistant_turn._HOMESTEAD_MONTH.match("what should I do in the garden this month?")
+    assert not assistant_turn._HOMESTEAD_MONTH.match("what should I do in the garden this week?")
+    routes = {name: pattern for name, pattern, _words in assistant_turn._OWN_TOOLS}
+    assert routes["market_offer"].search("what can I sell at the farmers market?")
+    assert routes["earnings_per_hour"].search("what's the most profitable thing I make?")

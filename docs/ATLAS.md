@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2021 files, 427,686 lines; 2021 files describe themselves; 23,043 of 23,189 classes and functions are documented.
+2022 files, 427,813 lines; 2022 files describe themselves; 23,048 of 23,194 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-787 files, 229,570 lines; 11,264 of 11,342 classes and functions documented
+788 files, 229,672 lines; 11,267 of 11,345 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -407,6 +407,7 @@
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
 - `core/maps_web.py`: Maps' web screen (web/maps.html): the basemap tiles the desktop keeps offline (core/map_tile_cache.py), with the waypoints on top. A tile is served from the cache; one that isn't cached is fetched once and kept, by the cache's own rules (the same as viewing the map on the desktop):
 - `core/market_eve.py`: The day before a market day (Jarvis brainstorm round 2; Zac, 2026-11-23: "my businesses skills ... automation"): when he has a market day set for tomorrow (core/business_book.py MarketDay, still open), one message through the gate with what to bring: for each good, how many usually sell and so how m
+- `core/market_offer.py`: "What can I sell at the farmers market?" from what he has (Zac's goal, 2026-12-01: making money and producing things; a live sweep: the model offered a sheet of plywood). One list across the apps that each keep part of it, each from its own records, nothing guessed:
 - `core/material_manager.py`: MIA Home's fabrication-materials inventory — the first concrete slice of the proposed `mia_home_schema.sql`'s `materials` table (see `docs/VISION.md`'s "MIA Home's expanded scope" section), adapted to this project's persisted-JSON-manager convention rather than adopting SQLite, per the user's explic
 - `core/meal_plan.py`: The week's meals (DEC-0020, docs/KITCHEN_FITNESS_PLAN.md phase 3): what's planned each day, the prep sessions that cook ahead, the nutrition the plan adds up to against the person's targets, a shopping list for the whole week, and a suggested week from the person's own recipes. The plan is the perso
 - `core/meaning.py`: Comparing what someone said with example sentences by meaning, not by the words they share (DEC-0052; docs/TOOL_CALLING_RESEARCH.md R2). A small local embedding model on the home computer's Ollama (`llm.embed_model`, default nomic-embed-text) turns each sentence into a vector; the nearest example wi
@@ -1086,7 +1087,7 @@
 
 ## tests/: the test suite: what each part must do
 
-820 files, 114,654 lines; 9,402 of 9,470 classes and functions documented
+820 files, 114,679 lines; 9,404 of 9,472 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven

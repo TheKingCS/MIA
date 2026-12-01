@@ -45,7 +45,8 @@
       "food_plan",
       "crop_rotation",
       "homestead_paying",
-      "money_moves"
+      "money_moves",
+      "market_offer"
     ],
     "actions": [
       "homestead.mission",
@@ -66,7 +67,8 @@
       "food_plan": "act_within_grant",
       "crop_rotation": "observe",
       "homestead_paying": "observe",
-      "money_moves": "observe"
+      "money_moves": "observe",
+      "market_offer": "observe"
     },
     "outside": []
   },
