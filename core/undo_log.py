@@ -241,10 +241,13 @@ def keep_sticky(path: Path, old: Optional[bytes]) -> Optional[bytes]:
 def _restore(change: Change) -> list[Path]:
     """Puts each file back as it was before a change (a file the change made is deleted), through a temporary file
     so a restore is never half-written; returns the files touched. The config file keeps today's stop and standing
-    yeses (`keep_sticky`).
+    yeses (`keep_sticky`), and the print queue keeps every print counted since (core/print_queue.merge_on_undo).
     """
+    from core.print_queue import merge_on_undo
+
     for path, old in change.files.items():
         old = keep_sticky(path, old)
+        old = merge_on_undo(path, old, change.label)
         if old is None:
             path.unlink(missing_ok=True)
         else:

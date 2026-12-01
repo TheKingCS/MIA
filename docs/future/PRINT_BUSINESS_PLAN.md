@@ -77,8 +77,8 @@ Next:
 - Photos for listings from the camera's frame of a finished print.
 - The print queue learning from its history: which files fail, and real times against Bambu's estimates
   (work/loop_coverage.json `action:printqueue`).
-- Known gap: undoing an older queue action restores the whole queue file, so it can undo the watcher's later count.
-  Each undo should be of one entry.
+- Undoing a queue action puts back only the entries it touched; prints counted since stay
+  (core/print_queue.merge_on_undo, 2026-11-30).
 
 ## What he does once (WAITING_ON)
 

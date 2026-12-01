@@ -220,3 +220,28 @@ def test_by_voice_the_queue_is_said_an_order_queued_at_once_and_the_next_print_a
     assert shop.sim.state["gcode_state"] == "IDLE"  # nothing printed on the model's say-so
     assert _print_queue(shop, {"what": "stock", "name": "mini planters", "pieces": 6}) == \
         "Queued 3 prints of Mini planter for stock (6 pieces)."
+
+
+def test_undoing_an_older_queue_action_never_loses_a_print_counted_since(shop):
+    from core.actions import ActionCenter
+
+    center = ActionCenter()
+    order = _order(shop, 2)
+    print_queue.queue_order(shop, order.order_id)
+    card = center.propose(shop, "printqueue.file", {"file": "planter.3mf", "plates": 1})  # the change to undo
+    center.approve(shop, card.proposal_id)
+    _print_one(shop, True, datetime(2026, 11, 30, 8))  # Sarah's first plate, counted after it
+    queue = print_queue.read_file(print_queue._path(shop))
+    path = print_queue._path(shop)
+    older = next(e for e in queue["entries"] if e["name"] == "planter")
+    before = {"entries": [e for e in queue["entries"] if e["entry_id"] != older["entry_id"]], "history": []}
+    sarah_before = next(e for e in before["entries"] if e["name"] == "Sarah's planters")
+    sarah_before["printed"] = 0  # how it was when the file was queued
+    merged = print_queue.merge_on_undo(path, __import__("json").dumps(before).encode(), "action_printqueue.file")
+    from core import at_rest
+
+    text = merged.decode()
+    got = print_queue._parsed(__import__("json").loads(at_rest.unseal(text) if at_rest.is_sealed(text) else text))
+    assert [e["name"] for e in got["entries"]] == ["Sarah's planters"]  # the undone file's entry taken out
+    assert got["entries"][0]["printed"] == 1 and len(got["history"]) == 1  # the plate counted since, kept
+    assert print_queue.merge_on_undo(path, b"{}", "printqueue_printed") == b"{}"  # undoing a count is whole

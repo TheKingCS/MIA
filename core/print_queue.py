@@ -33,7 +33,8 @@ free with nothing running (MIA closed while it ended) is put back in the queue a
 
 **Taking one out** (`remove`): before anything printed, its build is cancelled and its order goes back to Open; after
 some printed, the build stays open with what's printed, and queueing the order again prints only the rest. The
-watcher's bookkeeping runs as MIA's own change under the grant check and is undoable (core/printer.watch).
+watcher's bookkeeping runs as MIA's own change under the grant check and is undoable (core/printer.watch). Undoing a
+queue action puts back only the entries it touched, never a print counted since (`merge_on_undo`).
 
 **Changing it** is actions (records, undoable): `printqueue.order`, `printqueue.recipe`, `printqueue.file`,
 `printqueue.remove`, `recipe.print_file`; and `printqueue.next` (reaches the printer, his yes). The history keeps each
@@ -72,13 +73,18 @@ def _path(context) -> Path:
 
 def read_file(path: Path) -> dict:
     """A queue file as {"entries", "history"} (both empty for a file that's missing, won't open or isn't a queue:
-    open_text sets a sealed one that won't open aside). Each entry has every field, so a damaged one can't break a
-    page."""
+    open_text sets a sealed one that won't open aside), read through `_parsed`: each entry has every field, so a
+    damaged one can't break a page."""
     try:
         got = json.loads(open_text(path)) if Path(path).exists() else {}
     except Exception:  # noqa: BLE001 - a queue that can't be read starts empty
         log.exception("Couldn't read the print queue")
         got = {}
+    return _parsed(got)
+
+
+def _parsed(got) -> dict:
+    """Pure logic. A queue's JSON as {"entries", "history"}, every entry with every field (a damaged one skipped)."""
     if not isinstance(got, dict):
         got = {}
     entries = []
@@ -94,6 +100,40 @@ def read_file(path: Path) -> dict:
             entries.append(entry)
     history = [h for h in got.get("history") or [] if isinstance(h, dict)]
     return {"entries": entries, "history": history}
+
+
+def merge_on_undo(path: Path, old: Optional[bytes], label: str) -> Optional[bytes]:
+    """What "undo" writes back to the queue file (core/undo_log._restore): for an action on the queue, only the entries
+    that action touched go back (an entry it added is taken out, one it took out comes back), while every print the
+    watcher counted since stays counted and the history is kept whole, so undoing an older change never loses a
+    plate. Undoing the watcher's own count (`printqueue_printed`) puts the whole file back. Another file, or a queue
+    that can't be read, is left to the plain restore."""
+    from core import at_rest
+
+    path = Path(path)
+    if path.name != "print_queue.json" or label == "printqueue_printed" or not path.exists():
+        return old
+    try:
+        text = old.decode("utf-8") if old is not None else "{}"
+        if at_rest.is_sealed(text):
+            text = at_rest.unseal(text)
+        before = _parsed(json.loads(text))
+    except Exception:  # noqa: BLE001 - a copy that can't be read is restored as it was
+        log.exception("Couldn't merge the print queue's undo")
+        return old
+    now = read_file(path)
+    current = {e["entry_id"]: e for e in now["entries"]}
+    merged = []
+    for entry in before["entries"]:
+        kept = current.get(entry["entry_id"])
+        if kept is None:
+            merged.append(entry)  # one the undone action took out (or nothing changed it since)
+        elif kept["status"] == "cancelled" and entry["status"] != "cancelled":
+            merged.append({**kept, "status": entry["status"]})  # its removal undone, its count kept
+        else:
+            merged.append(kept)  # everything counted since stays
+    text = json.dumps({"entries": merged, "history": now["history"]}, indent=1)
+    return at_rest.seal_text(path, text).encode("utf-8")
 
 
 def entries_in(path: Path) -> list[dict]:
