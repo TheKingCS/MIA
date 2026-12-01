@@ -62,7 +62,8 @@ Built, each step reviewed by Fable and its findings fixed:
    margin, the listing within Etsy's limits, Etsy's sheet to copy, Shopify's import file.
 5. **Sales**: a post drafted from a product's records to share, the print shop in the morning briefing, and his
    Etsy sales brought in as orders from Etsy's own orders file (core/etsy_orders.py: from the Printer page, or "import
-   my Etsy orders" from his newest download), ready to queue.
+   my Etsy orders" from his newest download), ready to queue; and by themselves every 10 minutes once he connects his
+   shop through Etsy's own API (core/etsy_api.py: his app's keys, Etsy's sign-in, read only; WAITING_ON 0zz).
 
 **The shop is Etsy** (DEC-0297, Zac, 2026-11-30): prices are after Etsy's fees by default.
 

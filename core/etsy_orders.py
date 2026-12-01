@@ -16,7 +16,8 @@ on Etsy is changed.
 - **Bringing them in** (`import_orders`, the action `printshop.import_orders`, records, undoable): each sale not
   brought in before (its Etsy order number is kept in the order's notes, "Etsy order 1234567890") becomes an order of
   the product's recipe, for as many prints as make the pieces sold, at what it sold for, for the buyer (a customer made
-  the first time). They show at once among the orders to print (core/print_queue.orders_to_print).
+  the first time). They show at once among the orders to print (core/print_queue.orders_to_print). Etsy's own API
+  brings the same sales in by itself once he's connected it (core/etsy_api.sync, through `import_sales`).
 - **Where the file comes from** (`latest_download`): the newest Etsy orders file in his Downloads folder (its name as
   Etsy gives it, "EtsySoldOrderItems..." or "EtsySoldOrders..."), so "import my Etsy orders" works by voice; the
   Printer page takes the file too.
@@ -117,9 +118,13 @@ def _known(context) -> set:
 
 
 def plan(context, text: str) -> dict:
-    """What a file would bring in: {new: [{order, buyer, recipe, recipe_id, pieces, prints, price}], known: count,
-    unknown: [item titles no printed product names]}. ValueError for a file that isn't Etsy's."""
-    sales = read(text)
+    """What a file would bring in (`plan_sales` of its sales). ValueError for a file that isn't Etsy's."""
+    return plan_sales(context, read(text))
+
+
+def plan_sales(context, sales: list[dict]) -> dict:
+    """What these sales would bring in: {new: [{order, buyer, recipe, recipe_id, pieces, prints, price}], known: count,
+    unknown: [item titles no printed product names]}."""
     known = _known(context)
     new, unknown, seen = [], [], set()
     for sale in sales:
@@ -142,12 +147,18 @@ def plan(context, text: str) -> dict:
 
 
 def import_orders(context, text: str) -> str:
-    """Brings each new sale in as an order (see the module docstring); says how many, and what it couldn't place.
-    ValueError for a file that isn't Etsy's or nothing new in it."""
+    """Brings each new sale in a file in as an order (`import_sales`). ValueError for a file that isn't Etsy's or
+    nothing new in it."""
+    return import_sales(context, read(text))
+
+
+def import_sales(context, sales: list[dict]) -> str:
+    """Brings each new sale in as an order (see the module docstring), from a file or from Etsy itself
+    (core/etsy_api.sync); says how many, and what it couldn't place. ValueError for nothing new."""
     book = getattr(context, "business", None)
     if book is None:
         raise ValueError("The business book isn't on this MIA.")
-    got = plan(context, text)
+    got = plan_sales(context, sales)
     if not got["new"]:
         reason = "everything in it is in already" if got["known"] else "no sale in it is one of your printed products"
         raise ValueError(f"Nothing new to bring in: {reason}." + (

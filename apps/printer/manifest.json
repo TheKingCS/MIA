@@ -99,7 +99,8 @@
       "voice": true
     },
     "background": [
-      "printer"
+      "printer",
+      "etsy_orders"
     ]
   }
 }

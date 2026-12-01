@@ -191,6 +191,38 @@
         } }, "Export For Shopify") : null));
   }
 
+  // His Etsy shop connected (core/etsy_api.py): his app's keys, then Etsy's own sign-in; then paid orders come in
+  // by themselves every 10 minutes.
+  function etsy(page) {
+    const e = page.etsy || {};
+    const keys = async () => {
+      const v = await MIAShell.form("Your Etsy App", [
+        { name: "keystring", label: "Keystring", type: "text", required: true },
+        { name: "shared_secret", label: "Shared secret", type: "password" }]);
+      if (!v) return;
+      try { MIAShell.say((await MIA.etsyKeys(v)).said); } catch (err) { MIAShell.say(err.message); }
+      MIAShell.refresh();
+    };
+    const connect = async () => {
+      try { window.open((await MIA.etsyConnect()).url, "_blank", "noopener"); MIAShell.say("Sign in on Etsy's page, then come back here."); }
+      catch (err) { MIAShell.say(err.message); }
+    };
+    const forget = async () => {
+      try { MIAShell.say((await MIA.etsyForget()).said); } catch (err) { MIAShell.say(err.message); }
+      MIAShell.refresh();
+    };
+    return section("Etsy",
+      el("p", { class: "dim" }, e.connected ? "Connected to " + (e.shop || "your shop") + ": paid orders come in by themselves" +
+        (e.last_sync ? " (last checked " + new Date(e.last_sync).toLocaleString() + ")" : "") + "."
+        : "Connect your Etsy shop and paid orders come in by themselves. On etsy.com/developers, create an app with this " +
+          "callback address: " + (e.callback || "") + ". Then enter its keystring here and press Connect To Etsy."),
+      e.said ? el("p", { class: "dim" }, e.said) : null,
+      el("div", { class: "row-buttons" },
+        btn(e.has_keys ? "Change App Keys" : "Enter App Keys", "btn-ghost", keys),
+        e.has_keys && !e.connected ? btn("Connect To Etsy", "btn-amber", connect) : null,
+        e.has_keys ? btn("Disconnect", "btn-ghost", forget) : null));
+  }
+
   function recent(page) {
     if (!page.history.length) return null;
     return section("Recent prints", el("ul", { class: "gear-list" }, page.history.map((h) =>
@@ -248,7 +280,7 @@
     }
     const page = await MIA.printer();
     strip(page);
-    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), files(page), filament(page), shop(page), recent(page), setup(page)].filter(Boolean));
+    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), files(page), filament(page), shop(page), etsy(page), recent(page), setup(page)].filter(Boolean));
     clearTimeout(timer);
     if (page.busy) timer = setTimeout(() => MIAShell.refresh(), 20000);
   });

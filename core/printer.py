@@ -363,7 +363,7 @@ def page(context) -> dict:
     """The Printer page: the printer (never its access code), what it's doing in words and parts, his sliced files,
     whether a camera frame is kept, the print queue (core/print_queue.py): its entries, what's next, the open
     orders that print and aren't queued, the recipes with the file each prints from (for Makes), recent prints, the
-    filament (`_filament`) and the shop (`_shop`)."""
+    filament (`_filament`), the shop (`_shop`) and the Etsy connection (`_etsy`)."""
     from core import print_queue
 
     printer = the_printer(context)
@@ -377,7 +377,19 @@ def page(context) -> dict:
             "orders": print_queue.orders_to_print(context),
             "recipes": [{"id": r.recipe_id, "name": r.name, "file": getattr(r, "print_file", ""),
                          "makes": float(r.makes or 1)} for r in (recipes.all_recipes() if recipes is not None else [])],
-            "history": print_queue.history(context, many=10), "filament": _filament(context), "shop": _shop(context)}
+            "history": print_queue.history(context, many=10), "filament": _filament(context), "shop": _shop(context),
+            "etsy": _etsy(context)}
+
+
+def _etsy(context) -> dict:
+    """The page's Etsy connection (core/etsy_api.state): never a key or token."""
+    from core import etsy_api
+
+    try:
+        return etsy_api.state(context)
+    except Exception:  # noqa: BLE001 - the page never fails for Etsy
+        log.exception("Couldn't read the Etsy connection")
+        return {"has_keys": False, "connected": False}
 
 
 def _shop(context) -> dict:

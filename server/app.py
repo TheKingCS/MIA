@@ -99,7 +99,9 @@ POST /api/labs/{course}/ask (core/lab_ask.py): GET /api/labs/{course} (core/lab_
 board's serial output read and the lab checked from it, core/esp32_lab.py).
 His 3D printer (core/printer.py): GET /api/printer, POST /api/printer/setup (PrinterSetupRequest: the access code goes
 only here, never an action) and /forget, GET /api/printer/snapshot, POST /api/printer/filament/prices,
-GET /api/printer/shop.csv, /api/printer/shop/etsy/{recipe_id} and /api/printer/shop/post/{recipe_id}.
+GET /api/printer/shop.csv, /api/printer/shop/etsy/{recipe_id} and /api/printer/shop/post/{recipe_id}; his Etsy shop
+connected (core/etsy_api.py): POST /api/printer/etsy/keys (EtsyKeysRequest) and /forget, GET /api/printer/etsy/connect
+and /api/printer/etsy/callback (Etsy's redirect, checked by its state).
 YouTube in Music: GET /api/music/youtube/search and POST /api/music/youtube/key (YouTubeKeyRequest); the
 Content-Security-Policy allows YouTube's privacy-enhanced player and its thumbnails, nothing else from outside.
 """
@@ -494,6 +496,12 @@ class PrinterSetupRequest(BaseModel):
     access_code: str = Field("", max_length=32)
 
 
+class EtsyKeysRequest(BaseModel):
+    """His Etsy app's keystring and shared secret (core/etsy_api.set_keys)."""
+    keystring: str = Field(..., max_length=64)
+    shared_secret: str = Field("", max_length=64)
+
+
 class YouTubeKeyRequest(BaseModel):
     """His YouTube Data API key for search (core/youtube_music.set_key); empty removes it."""
     key: str = Field("", max_length=100)
@@ -690,7 +698,8 @@ def create_app(context: AppContext) -> FastAPI:
     account), GET /api/printer/snapshot (?fresh=1 takes a new frame), POST /api/printer/filament/prices (the low
     spools' prices read from their pages), GET /api/printer/shop.csv (Shopify's import file) and
     /api/printer/shop/etsy/{recipe_id} (a listing to copy into Etsy) and /api/printer/shop/post/{recipe_id} (a post to
-    share); printing and pausing are actions.
+    share); his Etsy shop connected: POST /api/printer/etsy/keys and /forget, GET /api/printer/etsy/connect and
+    /api/printer/etsy/callback (Etsy's redirect, checked by its state); printing and pausing are actions.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
     /api/labs/{course}/read.
@@ -3519,6 +3528,63 @@ def create_app(context: AppContext) -> FastAPI:
             return {"text": print_shop.post(_printer_view(profile_id), recipe_id)}
         except ValueError as problem:
             raise HTTPException(status.HTTP_404_NOT_FOUND, str(problem)) from None
+
+    @app.post("/api/printer/etsy/keys")
+    def web_printer_etsy_keys(body: EtsyKeysRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Keeps his Etsy app's keys (sealed), never as an action; the device's first account only."""
+        from core import etsy_api
+        from core.person_settings import _is_first_account
+
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner connects its Etsy shop.")
+        try:
+            return {"said": etsy_api.set_keys(_printer_view(profile_id), body.keystring, body.shared_secret)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/printer/etsy/connect")
+    def web_printer_etsy_connect(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Etsy's own sign-in page for his shop (core/etsy_api.authorize_url), for the page to open."""
+        from core import etsy_api
+        from core.person_settings import _is_first_account
+
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner connects its Etsy shop.")
+        try:
+            return {"url": etsy_api.authorize_url(_printer_view(profile_id))}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/printer/etsy/callback")
+    def web_printer_etsy_callback(code: str = "", state: str = "", error: str = ""):
+        """Where Etsy sends him back after signing in: no MIA sign-in of its own (Etsy's redirect carries none); the
+        state, a secret only MIA's own Connect made, must match, so nothing else can sign MIA in to a shop. A plain
+        page says how it went."""
+        from fastapi.responses import HTMLResponse
+
+        from core import etsy_api
+
+        if error:
+            said = "Etsy didn't connect: you can close this tab and press Connect To Etsy again."
+        else:
+            try:
+                with app.state.turn_lock:
+                    said = etsy_api.finish(context, code, state)
+            except ValueError as problem:
+                said = str(problem)
+        safe = said.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return HTMLResponse(f"<!doctype html><meta charset=utf-8><title>MIA and Etsy</title><p>{safe}</p>"
+                            "<p>You can close this tab.</p>")
+
+    @app.post("/api/printer/etsy/forget")
+    def web_printer_etsy_forget(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Signs MIA out of Etsy and forgets the app's keys; the device's first account only."""
+        from core import etsy_api
+        from core.person_settings import _is_first_account
+
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner connects its Etsy shop.")
+        return {"said": etsy_api.forget(_printer_view(profile_id))}
 
     @app.get("/api/printer/snapshot")
     def web_printer_snapshot(fresh: bool = False, profile_id: str = Depends(require_profile_id)):

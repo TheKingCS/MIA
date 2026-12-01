@@ -634,13 +634,17 @@
     printer: () => demo ? Promise.resolve({ printer: null, status: { state: "offline", problem: "The demo has no printer." },
       said: "The demo has no printer.", busy: false, free: false, files: [], snapshot: false, folder: "", queue: [], next: null,
       orders: [], recipes: [], history: [], filament: { spools: [], reorder: { rows: [], total: null, total_text: "", unknown: [] } },
-      shop: { platform: "", platforms: [], products: [] } })
+      shop: { platform: "", platforms: [], products: [] }, etsy: { has_keys: false, connected: false } })
       : call("GET", "/api/printer"),
     printerSetup: (form) => demo ? demoOnly() : call("POST", "/api/printer/setup", form),
     printerForget: () => demo ? demoOnly() : call("POST", "/api/printer/forget", {}),
     filamentPrices: () => demo ? demoOnly() : call("POST", "/api/printer/filament/prices", {}),
     etsySheet: (recipeId) => demo ? demoOnly() : call("GET", "/api/printer/shop/etsy/" + encodeURIComponent(recipeId)),
     shopPost: (recipeId) => demo ? demoOnly() : call("GET", "/api/printer/shop/post/" + encodeURIComponent(recipeId)),
+    // His Etsy shop connected (core/etsy_api.py): its keys (only here, never an action), its sign-in page, sign out.
+    etsyKeys: (form) => demo ? demoOnly() : call("POST", "/api/printer/etsy/keys", form),
+    etsyConnect: () => demo ? demoOnly() : call("GET", "/api/printer/etsy/connect"),
+    etsyForget: () => demo ? demoOnly() : call("POST", "/api/printer/etsy/forget", {}),
     // My Homestead, the self-reliance map (core/self_reliance.py).
     growth: () => read("/api/growth", "growth"),
     // A course's labs (web/course.html, core/lab_page.py): the course, the lab chosen and the board; reading the

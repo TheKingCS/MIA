@@ -89,6 +89,7 @@ JOBS: tuple[tuple[str, int, str], ...] = (
     ("activity_watch", 30, "_check_activity_watch"),  # the app and title in front of him, when he allows it (DEC-0197)
     ("recall_index", 600, "_check_recall_index"),  # his records embedded for recall by meaning (DEC-0210)
     ("printer", 60, "_check_printer"),  # his 3D printer: a print finishing, failing or stopping (core/printer.watch)
+    ("etsy_orders", 600, "_check_etsy_orders"),  # his paid Etsy orders brought in, once connected (core/etsy_api.sync)
 )
 
 # The once-a-day checks, in the order they run: (name, the method). Each has its own "already ran today" gate.
@@ -208,6 +209,16 @@ class BackgroundJobs:
     def _check_alarms(self) -> None:
         """Every 20 seconds: rings any alarm that's due now."""
         self.context.alarms.check_due(datetime.now())
+
+    def _check_etsy_orders(self) -> None:
+        """Every 10 minutes: his new paid Etsy orders brought in (nothing until he's connected Etsy), said as they come
+        (core/etsy_api.sync)."""
+        from core import etsy_api
+
+        said = etsy_api.sync(self.context)
+        notifications = getattr(self.context, "notifications", None)
+        if said and notifications is not None:
+            notifications.notify(title="Etsy orders", message=said, level="info", source="printer")
 
     def _check_printer(self) -> None:
         """Every minute: one look at his 3D printer through its kept-open link (no network wait; nothing without one set

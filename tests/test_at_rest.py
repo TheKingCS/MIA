@@ -337,6 +337,7 @@ SEALED_READERS = [
     ("core.youtube_music", "key_in", "youtube_key.json", "path"),
     ("core.bambu", "load", "printers.json", "path"),
     ("core.print_queue", "entries_in", "print_queue.json", "path"),
+    ("core.etsy_api", "load", "etsy_key.json", "path"),
 ]
 
 

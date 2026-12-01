@@ -21,8 +21,11 @@ Built, with two Fable reviews' findings fixed:
   morning briefing.
 - Then: Zac picked Etsy (DEC-0297, the default shop now), and Etsy's own orders file brings sales in as orders
   (core/etsy_orders.py: the Printer page's Bring In Etsy Orders, or "import my Etsy orders" from his Downloads).
+- Etsy sales also come in by themselves once he connects his shop (core/etsy_api.py, Etsy's v3 API, read only, every
+  10 minutes; never tried against Etsy itself yet).
 - Waiting on Zac: WAITING_ON 0zv (LAN Only mode, Developer Mode, IP, access code, serial: then Add And Test; his
-  printer wasn't on when asked), 0zx (his figures), 0zy (what each file makes), and opening the Etsy shop. The first test against the real printer will show whether the
+  printer wasn't on when asked), 0zz (an Etsy app and Connect To Etsy), 0zx (his figures), 0zy (what each file
+  makes), and opening the Etsy shop. The first test against the real printer will show whether the
   FTPS upload and the camera behave as the simulator does: watch for "couldn't put the file on the printer".
 - Next: orders arriving from the shop's emails (waits on core/email_inbox.py), the business desk's follow-ups for
   printed products, listing photos from the camera, and per-entry undo for the queue.
@@ -582,7 +585,7 @@ bundled in the image); the 53 proposed decisions approved as a batch; **FW-01 be
   every 30 seconds, kept 7 days in your folder; never password managers, private windows, sign-ins or MIA herself.
   The sidebar says "Noting your active app" while it's on; Settings has the switch and **Erase**. Ask "what am I
   working on?" or "where was I?". `core/activity_watch.py`. **It now shapes when her offers come** (Q-74,
-  DEC-0217): after 10 of the last 15 minutes on one window, non-urgent offers wait (once, at most 30 minutes) unless
+  DEC-0217): after 10 of the last 10 minutes on one window, non-urgent offers wait (once, at most 30 minutes) unless
   they're about the project in front of you; urgent ones never wait.
 
 **New 2026-11-17, Prompt 11 (Claude on Opus, overnight).**

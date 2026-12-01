@@ -21,6 +21,11 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    store; 2.9% plus 30 cents a card payment and a monthly plan), or local only. Say "I sell on Etsy" or press Shop
    Settings. Recommended: Etsy first, for the buyers already there; Shopify's import file is ready when you want your
    own store too.
+0zz. [ ] **Connect your Etsy shop, so paid orders come in by themselves.** On etsy.com/developers, create an app
+   (any name, for your own shop) with this callback address: http://localhost:8765/api/printer/etsy/callback. Then
+   on the Printer page's Etsy section, Enter App Keys (its keystring and shared secret) and press Connect To Etsy.
+   From then on, every 10 minutes, MIA brings each new paid order in, for the queue. MIA's server must be on while
+   you connect. Until then, Bring In Etsy Orders reads Etsy's orders file.
 0zx. [ ] **Your figures for prices.** Your printer's cost an hour (power and wear), packaging a piece, and your margin
    (30% until you say). Each spool's cost per gram, and its product page as its supplier so MIA can check its price.
 0zy. [ ] **Name what each sliced file makes.** On the Printer page, a file's Makes chooses its recipe (a Workshop
@@ -173,7 +178,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    from the USB enclosure first; a licence for the repository; starting FW-01 (a reproducible image build, in a VM);
    the 53 proposed decisions as a batch.
 0v. [ ] **When the 4 TB drive and the enclosure come** (HW-02, before anything is installed): put the old drive in
-   the enclosure and try starting Windows from it (about 15 minutes). If it won't start, that's fine: the fallback is
+   the enclosure and try starting Windows from it (about 10 minutes). If it won't start, that's fine: the fallback is
    the drive back in the slot.
 
 ### From the Opus night (2026-11-17 into the 18th)
