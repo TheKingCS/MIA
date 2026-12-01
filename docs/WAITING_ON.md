@@ -33,6 +33,16 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    in as an order every 10 minutes. Both run as her own undoable changes, held by "stop everything". The Fable review
    asks whether you'd rather approve each one as a card instead. Recommended: keep it as it is, since each can be
    undone.
+0zz4. [ ] **Start the Pi 5 photo station now?** Your idea: a Pi 5 and camera that photograph each finished print, with
+   MIA editing them and drafting the post. Your plan (DEC-0015) puts the Pi after the PC, phone and glasses. Saying
+   yes moves just this one job ahead: a Pi 5 with its camera module in a small light box by the printer, sending
+   photos to MIA with its own key. Recommended: yes, it's small and self-contained; posting stays your press each
+   time. Until then she can edit the printer's own end-of-print picture.
+0zz5. [ ] **How should MIA look for buyers?** She'd read where people ask for things (Reddit, forums, your Facebook
+   groups) and turn the asks into product ideas with the evidence. Three choices are yours: (a) Reddit through its
+   own API, which needs a free Reddit app key from you; (b) Facebook groups only while you scroll them yourself in
+   her browser, since Facebook's terms forbid automated reading; (c) she never posts, comments or messages anyone,
+   only drafts replies you post yourself. Recommended: all three as written.
 0zz3. [ ] **Should a guild rank unlock bigger building plans?** The mission spec (MISSION_SYSTEM.md section 3) says
    ranks unlock bigger blueprints, the way a game gates gear by level. In MIA that would hide real plans (a shed, a
    hoop house) until your rank in that guild is high enough. Recommended: never hide a plan; instead mark each plan

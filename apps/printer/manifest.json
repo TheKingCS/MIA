@@ -42,7 +42,8 @@
       "print_shop",
       "filament_prices",
       "print_catalog",
-      "shelf_plan"
+      "shelf_plan",
+      "listing_photo"
     ],
     "actions": [
       "printer.print",
@@ -62,7 +63,8 @@
       "printqueue.printed",
       "printshop.import_orders",
       "printshop.etsy_draft",
-      "printcatalog.make"
+      "printcatalog.make",
+      "printphoto.edit"
     ],
     "tiers": {
       "printer_status": "observe",
@@ -92,7 +94,9 @@
       "printshop.etsy_draft": "act_with_approval",
       "print_catalog": "act_within_grant",
       "printcatalog.make": "act_within_grant",
-      "shelf_plan": "observe"
+      "shelf_plan": "observe",
+      "listing_photo": "act_within_grant",
+      "printphoto.edit": "act_within_grant"
     },
     "outside": []
   },

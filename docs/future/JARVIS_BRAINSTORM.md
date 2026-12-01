@@ -344,6 +344,41 @@ New ideas, each checked against what's there first:
 - *Built 2026-11-24 too:* his rain gauge (`log_rain`, counted by "should I water?") and a batch of meat birds to
   processing day (`core/broiler_batch.py`).
 
+## Round 21 (2026-11-30, Zac's own list): the maker who builds, shows and sells
+
+Zac, 2026-11-30: "set up the pi5 and a camera to auto take pictures of prints and any filters/edit and post"; "MIA
+being able to scroll forums and Facebook groups and reddit and being able to find buyers in all kinds of niches and
+helping me find print projects to sell as well as woodworking or homestead related ventures"; "develop ways to
+interact with and display information for systems we build together ... for all kinds of tech we build together";
+"building all kinds of things like automatic coop doors, hoop house pipe connectors, and all kinds of homestead gear".
+
+- **Every system gets its own screen** (built, core/inventions.panel): once an invention is connected, its live panel
+  is laid out from its blocks: each reading in words with its last day as a trend line, the cover's and the door's
+  state, a tank low, gone quiet. Next: controls back to the device (open the cover now), and MIA noticing from the
+  readings through the gate (a plant drying faster than the others, a door that didn't shut at dusk).
+- **Homestead gear** (built): an automatic coop door, a fan, daylight (core/tech_blocks.py); a hoop house cross
+  connector in the print catalog, sized from his words. Next: a ground post socket, an end-wall T, a tank level in
+  liters, a frost cloth on a timer; each new block checked the way the first ones were.
+- **The photo station** (to build, M; the Pi 5 is the device for it, DEC-0015 puts the Pi after the PC and phone,
+  so this waits on his yes to start it now, WAITING_ON 0zz4): a Pi 5 with its camera in a small light box beside the
+  printer. When a print finishes and the plate's cleared to the box, it takes a set (front, three-quarter, top),
+  sends them to MIA with its own device key, and MIA edits them in code (white balance, levels, a square crop on
+  the part, a plain background, Etsy's sizes), keeps them with the product, and drafts the post and the listing's
+  photos for his press. Posting stays his press every time: a post goes out under his name. Until the Pi: the same
+  edits on the P1P's own end-of-print frame.
+- **Finding buyers** (to build, L; waits on WAITING_ON 0zz5): MIA reads where people ask for things (Reddit's
+  homesteading, chickens, 3D printing and woodworking communities; forums; his Facebook groups) for demand: "where
+  can I buy", "wish someone made", "does anyone make", a part that keeps breaking. Each found need is matched to what
+  he makes or could make (the print catalog, a woodworking plan, an invention), counted over time into niches ("coop
+  door kits asked for 14 times this month"), and offered as a product idea with the evidence. Reading only, through
+  her browser's safety gate with page text as untrusted (DEC-0117); she never posts, comments or messages anyone:
+  she drafts a reply he can post himself. Facebook's terms forbid automated reading, so Facebook groups are read only
+  as he scrolls them himself in her browser (she notes what's on the screen he's looking at), never by her alone;
+  Reddit through its own API with his app key.
+- **Ventures beyond prints** (to build, M, after finding buyers): the same evidence for woodworking and homestead
+  products (a raised bed kit, a coop door kit, a cold frame), each with its costing from core/build_calcs and his
+  hours, so a niche becomes a priced product before he builds one.
+
 ## Round 20 (2026-11-30, after the print business was built): the workshop that runs itself
 
 Zac, 2026-11-30: "brainstorm how to make MIA more Jarvis like in the same theme we have been building her towards".

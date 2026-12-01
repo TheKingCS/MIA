@@ -30,6 +30,17 @@ from __future__ import annotations
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
 
 
+def _listing_photo(context, arguments: dict) -> str:
+    """Tool listing_photo: the newest finished print's picture made a listing photo (printphoto.edit,
+    core/print_photos.py), in his prints folder; nothing posted."""
+    from core.actions import ActionError, run_as_tool
+
+    try:
+        return run_as_tool(context, "printphoto.edit", {})
+    except ActionError as problem:
+        return str(problem)
+
+
 def _shelf_plan(context, arguments: dict) -> str:
     """Tool shelf_plan: what to print for stock from what sold (core/shelf_plan.py)."""
     from core import shelf_plan
@@ -252,7 +263,8 @@ def _print_catalog(context, arguments: dict) -> str:
 
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
     """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices,
-    print_shop, shelf_plan (what to print for stock from what sold, core/shelf_plan.py) and print_catalog (its
+    print_shop, shelf_plan (what to print for stock from what sold, core/shelf_plan.py), listing_photo (a finished
+    print's picture edited for a listing, core/print_photos.py) and print_catalog (its
     trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
@@ -344,6 +356,15 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         handler=_print_shop,
         trigger_phrases=("print shop", "printed products", "price my prints", "sell on etsy", "my margin",
                          "what should i charge for", "etsy orders", "import my orders"),
+    ))
+    registry.register(AssistantAction(
+        name="listing_photo", domain="printer",
+        description="Make a listing photo from the last finished print's picture: colour, levels, a square crop, "
+                    "sharpened, saved in his prints folder (nothing is posted).",
+        parameters={"type": "object", "properties": {}},
+        handler=_listing_photo,
+        trigger_phrases=("listing photo", "photo of the print", "picture of the print", "photo for the listing",
+                         "edit the photo"),
     ))
     registry.register(AssistantAction(
         name="shelf_plan", domain="printer",

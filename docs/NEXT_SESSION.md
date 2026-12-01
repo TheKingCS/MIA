@@ -35,6 +35,10 @@ Each is drafted for his press or said through the gate; nothing sends or buys on
   power), cheaper choices and the questions to decide, then designs it: parts and prices, ESP32 pins safe with Wi-Fi,
   wiring, power budget, the rules and the whole firmware, written to his labs folder on Put On My Bench. By voice:
   "I have an idea for a self-watering planter". His sketch, worked: about $126 for four plants on one board.
+- **Round 21** (Zac's list: the Pi 5 photo station, finding buyers in forums and groups, a screen for every system
+  we build, homestead gear): each connected invention has its own live panel; a coop door, a fan, daylight and a
+  hoop house cross connector are built; a finished print's picture is made a listing photo (core/print_photos.py).
+  The photo station and finding buyers wait on WAITING_ON 0zz4 and 0zz5 (docs/future/JARVIS_BRAINSTORM.md round 21).
 - A reminder for "on Monday" said on a Monday is now next Monday.
 - Waiting on Zac, unchanged: the printer's LAN setup (0zv), an Etsy app and Connect To Etsy (0zz), his figures
   (0zx), what each file makes (0zy), whether connecting counts as his yes to keep the books (0zz2).

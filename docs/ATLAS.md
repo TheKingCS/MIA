@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2001 files, 424,687 lines; 2001 files describe themselves; 22,903 of 23,049 classes and functions are documented.
+2003 files, 424,935 lines; 2003 files describe themselves; 22,916 of 23,062 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-778 files, 227,418 lines; 11,177 of 11,255 classes and functions documented
+779 files, 227,595 lines; 11,187 of 11,265 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -511,6 +511,7 @@
 - `core/print_catalog.py`: What MIA can print, homestead first (Zac, 2026-11-30: "I want to be able to see a catalog of parts and things she can print too. Especially prints that would be useful for the homestead."). Each item is a part made in code at his sizes, like core/print_parts.py's enclosure and spacer, written as an 
 - `core/print_failure.py`: A failure explained (docs/future/JARVIS_BRAINSTORM.md round 20): the error codes his Bambu printer raises (core/bambu.read_status: "print error 0x0300400C", "HMS_0300_1000_0002_0001") turned into which part of the printer it's about, how serious the printer calls it and what to check first, in code;
 - `core/print_parts.py`: Parts to 3D print, made in code (Zac, 2026-11-24: "help me design the devices too ... 3d printing assistant"; docs/future/HUB_AND_ENGINEER_PLAN.md part 2, step 2). The first parts need no CAD program: MIA writes them as STL files (`stl`), the format every slicer opens (Bambu Studio is on his PC), fr
+- `core/print_photos.py`: Photos of his prints, edited for a listing (docs/future/JARVIS_BRAINSTORM.md round 21; Zac, 2026-11-30: "auto take pictures of prints and any filters/edit and post"). The photo station on a Pi 5 is the next step (WAITING_ON 0zz4); until then, the picture the printer's own camera keeps when a print f
 - `core/print_queue.py`: The print queue (docs/future/PRINT_BUSINESS_PLAN.md step 2): orders turned into prints, each print started on his press, and a finished print counted into the books, so an order says "ready to pack" by itself.
 - `core/print_shop.py`: The store for his printed products (docs/future/PRINT_BUSINESS_PLAN.md step 4; Zac, 2026-11-30: "set up the store"): what a printed piece really costs, the price that covers it, and its listing written out, for the shop he picks.
 - `core/printer.py`: His 3D printer in MIA (docs/future/PRINT_BUSINESS_PLAN.md step 1): the Printer page's data, his print files, the watcher and the actions, on top of the printer's own protocol and its kept-open link (core/bambu.py).
@@ -1077,7 +1078,7 @@
 
 ## tests/: the test suite: what each part must do
 
-809 files, 113,863 lines; 9,349 of 9,417 classes and functions documented
+810 files, 113,923 lines; 9,352 of 9,420 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1570,6 +1571,7 @@
 - `tests/test_print_catalog.py`: The print catalog (core/print_catalog.py): every item builds at its default sizes and fits the printer's bed, a size out of its range is said and never stretched, a part too big for the bed is refused, making one writes its STL files in his prints folder without overwriting an earlier one (the slice
 - `tests/test_print_failure.py`: A failure explained (core/print_failure.py; Jarvis brainstorm round 20): a printer code is said with the part of the printer it's from, how serious the printer calls it and what to check first; a code it can't place is said plainly; in the printer's status sentence and its notification.
 - `tests/test_print_parts.py`: Parts to 3D print made in code (core/print_parts.py): a binary STL every slicer reads, an enclosure whose inside is the size asked and whose lid's lip clears the walls, a spacer, sizes read in millimetres or inches, the files kept in his prints folder, and the request reaching the tool. Mounting pos
+- `tests/test_print_photos.py`: Photos of his prints edited for a listing (core/print_photos.py; Jarvis round 21): the colour cast taken out, the levels stretched, cropped square, never enlarged and at most 2000 pixels; a finished print's kept picture made a listing photo in his prints folder on his press, never over an earlier on
 - `tests/test_print_queue.py`: The print queue (core/print_queue.py; docs/future/PRINT_BUSINESS_PLAN.md step 2): an order's prints queued as its build, started on his press through the printer's own action, each finished print counted by the watcher, the build finished into stock and the order marked Ready when the last plate is 
 - `tests/test_print_shop.py`: The store for printed products (core/print_shop.py; docs/future/PRINT_BUSINESS_PLAN.md step 4): what a piece costs from his own figures (each part named, a missing figure said as not counted), the price that covers it after a shop's fees at his margin, the listing from his records within Etsy's limi
 - `tests/test_printer.py`: His Bambu printer (core/bambu.py, core/printer.py, core/assistant_printer_actions.py; docs/future/PRINT_BUSINESS_PLAN.md step 1), end to end against the simulated P1P (core/bambu_sim.py), which speaks the printer's own protocol over a socket pair: nothing here reaches a network. With the Fable revie
@@ -1891,7 +1893,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,248 lines
+127 files, 24,259 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

@@ -373,7 +373,8 @@ def page(context) -> dict:
     """The Printer page: the printer (never its access code), what it's doing in words and parts, his sliced files,
     whether a camera frame is kept, the print queue (core/print_queue.py): its entries, what's next, the open
     orders that print and aren't queued, the recipes with the file each prints from (for Makes), recent prints, the
-    filament (`_filament`), the shop (`_shop`), the Etsy connection (`_etsy`) and the print catalog (`_catalog`)."""
+    filament (`_filament`), the shop (`_shop`), the Etsy connection (`_etsy`), the print catalog (`_catalog`) and the
+    finished prints' pictures to make listing photos of (`_photos`)."""
     from core import print_queue
 
     printer = the_printer(context)
@@ -388,7 +389,18 @@ def page(context) -> dict:
             "recipes": [{"id": r.recipe_id, "name": r.name, "file": getattr(r, "print_file", ""),
                          "makes": float(r.makes or 1)} for r in (recipes.all_recipes() if recipes is not None else [])],
             "history": print_queue.history(context, many=10), "filament": _filament(context), "shop": _shop(context),
-            "etsy": _etsy(context), "catalog": _catalog(context)}
+            "etsy": _etsy(context), "catalog": _catalog(context), "photos": _photos(context)}
+
+
+def _photos(context) -> list:
+    """The page's finished prints' pictures (core/print_photos.finished), each one his to make a listing photo of."""
+    try:
+        from core import print_photos
+
+        return print_photos.finished(context)
+    except Exception:  # noqa: BLE001 - the page never fails for its photos
+        log.exception("Couldn't list the prints' pictures")
+        return []
 
 
 def _catalog(context) -> dict:

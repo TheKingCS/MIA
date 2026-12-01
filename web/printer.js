@@ -230,6 +230,17 @@
 
   // The print catalog (core/print_catalog.py): what MIA can make and print, homestead first, each with its picture;
   // Make It asks its sizes (defaults filled in) and makes the part sliced in his prints folder (printcatalog.make).
+  // His finished prints' pictures (core/print_photos.py): each made a listing photo (white balance, levels, a square
+  // crop, sharpened) in his prints folder on his press (printphoto.edit). Nothing is posted.
+  function photos(page) {
+    if (!page.photos || !page.photos.length) return null;
+    return section("Listing photos",
+      el("p", { class: "dim" }, "The printer keeps a picture when a print finishes. MIA can edit one for a listing or a post."),
+      el("div", { class: "rows" }, page.photos.map((p) => el("div", { class: "row" },
+        el("div", { class: "row-title" }, "Finished " + p.when),
+        btn("Make A Listing Photo", "btn-ghost btn-small", () => act("printphoto.edit", { frame: p.frame }))))));
+  }
+
   function catalog(page) {
     const areas = (page.catalog && page.catalog.areas) || [];
     if (!areas.length) return null;
@@ -309,7 +320,7 @@
     }
     const page = await MIA.printer();
     strip(page);
-    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), files(page), catalog(page), filament(page), shop(page), etsy(page), recent(page), setup(page)].filter(Boolean));
+    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), photos(page), files(page), catalog(page), filament(page), shop(page), etsy(page), recent(page), setup(page)].filter(Boolean));
     clearTimeout(timer);
     if (page.busy) timer = setTimeout(() => MIAShell.refresh(), 20000);
   });
