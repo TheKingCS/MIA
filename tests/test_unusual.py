@@ -5,7 +5,8 @@ tests.test_unusual
 Noticing what's unusual (core/unusual.py, brainstorm 2.3): the hens' laying against their own normal, judged only
 on days he logged before today (today's count is still coming in), said once a week through the gate with the
 causes worth checking; a spending category already far past its usual whole month, said once a month; and a
-monthly bill that hasn't come this month, a week past the latest day it usually does.
+monthly bill that hasn't come this month, a week past the latest day it usually does; and a mission he ticks by
+hand untouched three weeks, with its next step.
 """
 
 from datetime import date, datetime, timedelta
@@ -140,3 +141,22 @@ def test_two_payments_one_day_never_stop_the_check_groceries_are_no_bill_and_a_l
                             entity_id="") for d in ("2026-09-27", "2026-10-28", "2026-11-27")]
     assert unusual.missing_bills(rent, date(2026, 12, 30)) == []
     assert unusual.missing_bills(rent, date(2026, 12, 31))[0]["usual_day"] == 28  # the month's last day
+
+
+def test_a_mission_he_ticks_by_hand_untouched_three_weeks_is_said_once_a_fortnight():
+    tally = SimpleNamespace(metric_type="tally", description="Order the parts")
+    stuck = SimpleNamespace(mission_id="m1", name="Build: Bed waterer", status="active", recurring_kind=None,
+                            objectives=[tally, SimpleNamespace(metric_type="tally", description="Wire it")],
+                            updated_at="2026-11-01T09:00:00", created_at="")
+    counted = SimpleNamespace(mission_id="m2", name="Eggs", status="active", recurring_kind=None,
+                              objectives=[SimpleNamespace(metric_type="records", description="100 eggs")],
+                              updated_at="2026-10-01T09:00:00", created_at="")
+    daily = SimpleNamespace(mission_id="m3", name="Water", status="active", recurring_kind="daily",
+                            objectives=[tally], updated_at="2026-10-01T09:00:00", created_at="")
+    missions = SimpleNamespace(all_missions=lambda: [stuck, counted, daily],
+                               is_objective_complete=lambda mid, i: mid == "m1" and i == 0)
+    assert unusual.stalled_missions(missions, date(2026, 11, 21)) == []  # 20 days
+    [found] = unusual.stalled_missions(missions, date(2026, 11, 22))
+    assert found["next"] == "Wire it" and found["days"] == 21
+    [said] = [f for f in unusual.findings(SimpleNamespace(missions=missions), date(2026, 11, 22)) if f["kind"] == "mission"]
+    assert said["text"].startswith('"Build: Bed waterer" hasn\'t moved in 3 weeks. The next step is: Wire it.')

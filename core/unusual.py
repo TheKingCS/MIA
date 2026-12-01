@@ -28,6 +28,9 @@ flock eats, once for each bag.
 **A bill that didn't come** (`missing_bills`): a payee paid in each of the last three months, a week past the latest
 day it's come, with nothing this month: missed, or moved to another card? Once a month for each.
 
+**A mission stalled** (`stalled_missions`): one he ticks by hand, untouched three weeks with steps left: its next
+step, or to let it go; once a fortnight. One counted from his records moves by itself and is never called stalled.
+
 **His inventions** (core/inventions.findings): a tank low, a system he built gone quiet, a coop door still open at
 night.
 
@@ -188,6 +191,30 @@ def _missing_bills(context, today: date) -> list[dict]:
     return missing_bills([e for e in budget.all_expenses() if not getattr(e, "entity_id", "")], today)
 
 
+STALL_DAYS = 21  # a mission he ticks by hand, untouched this long, is said once a fortnight
+
+
+def stalled_missions(missions, today: date) -> list[dict]:
+    """Missions that have stalled: active, not recurring, every objective his to tick (a "tally": one counted from his
+    records moves by itself, and a quiet date there isn't a stall), some left, and untouched `STALL_DAYS` or more:
+    each {mission, days, next}, the longest first."""
+    out = []
+    for m in missions.all_missions():
+        if m.status != "active" or getattr(m, "recurring_kind", None) or not m.objectives:
+            continue
+        if any(o.metric_type != "tally" for o in m.objectives):
+            continue
+        try:
+            touched = datetime.fromisoformat(str(m.updated_at or m.created_at or "")[:19]).date()
+        except ValueError:
+            continue
+        days = (today - touched).days
+        left = [o for i, o in enumerate(m.objectives) if not missions.is_objective_complete(m.mission_id, i)]
+        if days >= STALL_DAYS and left:
+            out.append({"mission": m, "days": days, "next": left[0].description})
+    return sorted(out, key=lambda s: -s["days"])
+
+
 def _spending(context, today: date) -> list[dict]:
     """His budget's categories already far past their usual month, from his own household expenses (a business's
     are its own)."""
@@ -213,7 +240,7 @@ def _egg_words(name: str, found: dict) -> str:
 
 def findings(context, today: date) -> list[dict]:
     """Every unusual thing found in his records today, spending first, then a monthly bill that hasn't come
-    (`missing_bills`), then the business's money
+    (`missing_bills`), a mission stalled (`stalled_missions`), then the business's money
     (core/business_cash.py: a charge out of pattern, a payment late, a month heading short) after his inventions'
     needs (core/inventions.findings), then feed running low
     (core/feed_runway.py),
@@ -239,6 +266,17 @@ def findings(context, today: date) -> list[dict]:
                         "key": f"bill-{_norm(b['name'])}-{today:%Y-%m}"})
     except Exception:  # noqa: BLE001
         log.exception("Unusual: the bills couldn't be read")
+    try:  # a mission he ticks by hand, untouched three weeks: its next step, once a fortnight
+        missions = getattr(context, "missions", None)
+        for s in stalled_missions(missions, today) if missions is not None else []:
+            m = s["mission"]
+            fortnight = today.toordinal() // 14
+            out.append({"kind": "mission", "title": f"{m.name}: stalled",
+                        "text": (f"\"{m.name}\" hasn't moved in {s['days'] // 7} weeks. The next step is: "
+                                 f"{s['next']}. Do that one thing, or let it go in Missions if it's not for now."),
+                        "key": f"mission-stalled-{m.mission_id}-{fortnight}"})
+    except Exception:  # noqa: BLE001
+        log.exception("Unusual: the missions couldn't be read")
     try:  # his inventions (core/inventions.findings): a tank low, a system gone quiet, a coop door open at night
         from core import inventions
 
