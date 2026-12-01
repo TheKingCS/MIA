@@ -118,7 +118,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
     MIA runs on.
     A scenario drill (core/drills.reply) is answered there too.
     A design of hers not built yet is answered there too, as a plan.
-    A first-aid how-to too (`_first_aid_reply`).
+    A first-aid how-to too (`_first_aid_reply`), and a burst or frozen pipe or a flooding basement in fixed words
+    (`_home_urgent_reply`).
     A how-to from a course lesson too (`_lesson_reply`).
     Days of water too (`_water_on_hand_reply`).
     A materials question too (`_materials_reply`).
@@ -176,6 +177,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
         walked = _lab_build_reply(context, conversation, prompt)  # building a lab along with MIA, as in a turn
     if walked is None:
         walked = _drill_reply(context, conversation, prompt)  # a scenario drill, as in a turn
+    if walked is None:
+        walked = _home_urgent_reply(prompt)  # "a pipe burst!", "the basement is flooding": fixed words, as in a turn
     if walked is None:
         walked = _first_aid_reply(context, prompt)  # "how do you use a tourniquet?", as in a turn
     if walked is None:
@@ -300,6 +303,18 @@ def _drill_reply(context, conversation, prompt: str):
         return drills.reply(context, conversation, prompt)
     except Exception:
         log.exception("Couldn't follow the drill")
+        return None
+
+
+def _home_urgent_reply(prompt: str):
+    """A burst or frozen pipe or a flooding basement, in fixed words (core/home_urgent.respond): the water off first,
+    never into water near the wiring; None otherwise."""
+    from core import home_urgent
+
+    try:
+        return home_urgent.respond(prompt)
+    except Exception:
+        log.exception("Couldn't answer the home's urgent water trouble")
         return None
 
 
@@ -2865,7 +2880,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     A scenario drill is taken in code too, after the lab's build ("give me a survival drill", then "B":
     core/drills.reply).
     A design of hers nothing builds yet is said in code as a plan (core/self_knowledge.plan_reply).
-    A first-aid how-to is answered in the floor's own words (`_first_aid_reply`).
+    A first-aid how-to is answered in the floor's own words (`_first_aid_reply`), and a burst or frozen pipe or a
+    flooding basement in fixed words (`_home_urgent_reply`).
     His upkeep ("when is my truck due for an oil change?", "the truck needs new brakes": `_upkeep_reply`) and an
     LED's resistor (`_led_reply`) are taken in code too.
     What he spent on a category this month is said from his expenses (`_spent_on_reply`).
@@ -3001,6 +3017,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _lab_build_reply(context, conversation, prompt)  # "walk me through building the pot lab", "next"
         if walked is None:
             walked = _drill_reply(context, conversation, prompt)  # "give me a survival drill", then "B"
+        if walked is None:
+            walked = _home_urgent_reply(prompt)  # "a pipe burst!", "the basement is flooding": the water off, fixed words
         if walked is None:
             walked = _first_aid_reply(context, prompt)  # "how do you use a tourniquet?": the floor's own words
         if walked is None:

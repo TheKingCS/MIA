@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2012 files, 426,095 lines; 2012 files describe themselves; 22,968 of 23,114 classes and functions are documented.
+2014 files, 426,238 lines; 2014 files describe themselves; 22,974 of 23,120 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-783 files, 228,397 lines; 11,219 of 11,297 classes and functions documented
+784 files, 228,496 lines; 11,222 of 11,300 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -331,6 +331,7 @@
 - `core/holidays.py`: When a holiday falls (the live sweep, 2026-11-25: "What day is Thanksgiving this year?" got "I don't have that information"), worked out in code: the ones on a fixed date (Christmas, the Fourth of July, Halloween...), the ones on a weekday of a month (Thanksgiving, the fourth Thursday of November in
 - `core/home_link.py`: Supercharged online (DEC-0022, level 2): when the phone can reach MIA on the home computer (same Wi-Fi, or anywhere through Tailscale), Talk uses the computer's bigger model; when it can't, mid-conversation or not, the phone's own model answers. MIA always says which one did (`level`).
 - `core/home_trouble.py`: The house's trouble that can't wait but isn't a call to the emergency number (brainstorm round 15, 2026-11-25): a burst or frozen pipe and a flooded basement, answered in fixed words, the first thing first, the same idea as the emergency floor (core/first_aid_floor.py, which has a fire, a gas leak a
+- `core/home_urgent.py`: The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They aren't a 911 call the way a fire or a gas leak is (core/first_aid_flo
 - `core/homeostasis.py`: MIA easing off her own background work (the Living System doctrine's homeostasis, DEC-0173, G2; Zac 2026-11-15: "Mia should slow herself down but make a notice about it").
 - `core/homestead_costs.py`: Finance #2 (2026-09-28): what the owner's homestead builds and tools actually cost. The owner asked for MIA to "help me manage my homestead I am building and the costs associated with my tools, and builds."
 - `core/homestead_health.py`: The homestead's health in one line (brainstorm round 16, 2026-11-25): how many days his water, food, the flock's feed and the generator's fuel last, the lowest first ("Feed: 6 days, the lowest. Water: 9 days. Food: 23 days. Fuel: 2 days of generator."), each worked out by the module that already kee
@@ -1082,7 +1083,7 @@
 
 ## tests/: the test suite: what each part must do
 
-815 files, 114,265 lines; 9,372 of 9,440 classes and functions documented
+816 files, 114,309 lines; 9,375 of 9,443 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1364,6 +1365,7 @@
 - `tests/test_home_dashboard.py`: Unit tests for gui.home_dashboard's pure formatting helpers. The reactive widget/QTimer behavior itself is verified with a headless offscreen-QPA smoke test (this project's convention for Qt widget behavior), not pytest — see gui/character_panel.py's own test file for the same split.
 - `tests/test_home_link.py`: Supercharged online (DEC-0022 level 2, core/home_link.py): a phone links to MIA on the home computer with the person's own sign-in, Talk uses the computer's model, and the phone's own model answers whenever the computer can't (and MIA says which one did).
 - `tests/test_home_trouble.py`: The house's trouble in fixed words (core/home_trouble.py, 2026-11-25): a burst pipe starts with the main shutoff, a frozen one with the faucet open and never a flame, a flooded basement with the power; a question about the topic, or a pipe that isn't his house's, is never one. And when to fish, from
+- `tests/test_home_urgent.py`: The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring first; none opens with a 911 call the way a fire does; other words with "li
 - `tests/test_homeostasis.py`: MIA easing off her own work (the Living System doctrine's homeostasis, DEC-0173; core/homeostasis.py, core/scheduler.py): deferrable jobs wait while the computer is busy, on a low battery, offline (the online ones) or nearly out of disk (the heavy ones), essential jobs never do; a waiting job is tri
 - `tests/test_homestead_costs.py`: Finance #2, homestead builds and tools: expense tags, build budgets, tool cost of ownership (core/homestead_costs.py), the Assistant tools (core/assistant_homestead_actions.py), the maintenance-cost hook, and the Budget tab's formatting.
 - `tests/test_homestead_goods.py`: Homestead goods (DEC-0036): batches in kitchen units, stock with a made date and a sell-by, sold oldest first, leftovers tossed as a loss, a market day's tally read from the books, the Builds tab's Sell First and Best Earner (DEC-0113), and cups against pounds for materials on the density table.
