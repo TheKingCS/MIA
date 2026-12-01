@@ -28,6 +28,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   what to make and sell from the printer, cutting the electric bill, homestead spending, what to preserve (1ebe97f7).
   A fourth: butchering age, hay for his animals, the flock's feed cost, the cheapest way to heat (core/heat_cost.py)
   with his own fuel prices (8c63471c). Each sweep gets a fresh reviewer before it's committed.
+  Then pricing his goods, land needed and quitting his job (1fb95f5b), a fifth sweep's sums (46c17032, 36b0f4a4) and
+  a sixth's estimates (9e3ed032): about 60 everyday homestead and money questions now answered in code.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely

@@ -26,7 +26,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (core/goods_price.py), the acres self-sufficiency takes (core/land_need.py) and what quitting his job takes
   (core/quit_runway.py, 85123550), each reviewed and fixed (1fb95f5b); a fifth sweep: fruit trees, hives, compost,
   a fish pond (core/more_sums.py, 46c17032); rain off his own roof at his yearly rain and his hours worked
-  (36b0f4a4). Next: another live sweep.
+  (36b0f4a4); a sixth: generator and battery size, canning plants, a wood stove's cords, a propane tank, hens in
+  winter, a pig, a well, chickens an acre (core/homestead_estimates.py, 9e3ed032). Next: another live sweep.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
