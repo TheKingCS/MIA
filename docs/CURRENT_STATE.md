@@ -35,6 +35,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   step off grid (3f3fc75c), and what follows her answers in one conversation, from that answer (core/follow_on.py:
   "how much would that cost?", "make it a project", "remind me to do that Saturday", "what if I paid $300 more?",
   "send them a reminder", "make more of those": 893e553a, 8de5c0ce, 5680b38d, 591d02d7).
+  Then his body, on the existing fitness store (the seventeenth sweep): "I want to lose 20 pounds" is a goal weight
+  with its time at a steady pace, calorie and protein targets kept, "how many calories should I eat?" from his
+  target or a rough rule said as rough, his weight's trend, "why?" as the rule (core/weight_said.py); meals said
+  logged by name, calories only as he says them or from his own recipe, and his day of food (core/meals_said.py).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely

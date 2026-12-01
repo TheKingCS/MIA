@@ -41,9 +41,13 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   yes), the best seller from his sales (591d02d7); a fourteenth: what's next to plant, next month's planting, a
   coop's cost for the hens named, "how can I cut that?" (fa27a125); a fifteenth: "what about 4 goats?", "for 6
   people", "twice a week", "12 by 16" made whole in code (0c887b11); a sixteenth: never marked done on "I need
-  to...", his upkeep's last and next (c3485798). Open from it: "what's my day look like tomorrow?" gets the
-  "tonight" plan (fine), "I want to lose 20 pounds" / "how many calories?" are the model's (a fitness module would
-  be new: ask Zac). Next: more multi-turn sweeps.
+  to...", his upkeep's last and next (c3485798); a seventeenth: his weight goal, calorie and protein targets,
+  "how many calories should I eat?", his weight's trend and "why?" after them (core/weight_said.py), meals said
+  logged by name with calories only as said or from his recipe, and his day of food (core/meals_said.py), all on
+  the existing fitness store; "my goal weight is 190" is no longer a weigh-in. The live harness now has
+  context.fitness and context.actions (not the undo log: its history writes real files). Open: calorie estimates
+  for meals said would need an eaten-food table (core/food_table.py is for raw recipe ingredients). Next: more
+  multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
