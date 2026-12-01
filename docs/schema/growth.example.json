@@ -827,5 +827,21 @@
     "beds": 9,
     "lb": 764,
     "jars": 52
+  },
+  "rotation": {
+    "beds": [
+      {
+        "bed": "Bed 1",
+        "had": [
+          "Tomatoes",
+          "Basil"
+        ],
+        "family": "fruiting",
+        "next": "legumes",
+        "what": "beans or peas",
+        "why": "they put nitrogen back"
+      }
+    ],
+    "repeats": []
   }
 }

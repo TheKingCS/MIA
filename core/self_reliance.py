@@ -379,7 +379,8 @@ def timeline(context, many: int = 40) -> list[dict]:
 def screen(context, today: Optional[date] = None) -> dict:
     """The page (web/growth.html): {areas, level: {sum, most, share}, land: [every structure with its area and state],
     next, timeline, titles (earned first), class, month (`month`), production (what was made this month, its worth
-    and money, `_production`), food_plan (a year's vegetables for his household, `_food_plan`)}."""
+    and money, `_production`), food_plan (a year's vegetables for his household, `_food_plan`), rotation (next year's beds,
+    `_rotation`)}."""
     states = areas(context)
     land = [{**s, "area": a["id"]} for a in states for s in a["structures"]]
     total = sum(a["tier"] for a in states)
@@ -387,7 +388,19 @@ def screen(context, today: Optional[date] = None) -> dict:
                                                                                          3)},
             "land": land, "next": next_steps(context, today, 3, states), "timeline": timeline(context),
             "titles": titles(states), "class": life_class(states), "month": month(context, today, states),
-            "production": _production(context, today), "food_plan": _food_plan(context)}
+            "production": _production(context, today), "food_plan": _food_plan(context),
+            "rotation": _rotation(context)}
+
+
+def _rotation(context) -> Optional[dict]:
+    """Next year's beds (core/crop_rotation): {beds, repeats}; None when it can't be worked out."""
+    try:
+        from core import crop_rotation
+
+        return {"beds": crop_rotation.rotation(context), "repeats": crop_rotation.repeats(context)}
+    except Exception:  # noqa: BLE001 - the page shows without it
+        log.exception("My Homestead: the rotation couldn't be worked out")
+        return None
 
 
 def _food_plan(context) -> Optional[dict]:

@@ -203,6 +203,18 @@
         el("span", { class: "dim" }, r.sqft + " sq ft")))));
   }
 
+  // Next year's beds, rotated (core/crop_rotation.py): each bed's next family and why, and any bed repeating one.
+  function rotationSection(page) {
+    const r = page.rotation;
+    if (!r || !r.beds.length) return null;
+    return section("Next year's beds",
+      r.repeats.length ? el("p", { class: "warn" }, "Repeating a family: " + r.repeats.map((x) => x.bed + " (" + x.family + ")").join(", ") +
+        ". Swap it with a bed of another family.") : null,
+      el("div", { class: "rows" }, r.beds.map((b) => el("div", { class: "row" },
+        el("div", {}, el("div", { class: "row-title" }, b.bed + ": " + b.what),
+          el("div", { class: "row-sub" }, "This year " + (b.had.length ? b.had.join(", ").toLowerCase() : "nothing yet") + "; " + b.why))))));
+  }
+
   function titlesSection(page) {
     return section("Titles",
       el("p", { class: "dim" }, page.class ? "Your class: " + page.class + ". It comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
@@ -227,6 +239,6 @@
     $("panel").replaceChildren(
       section("At a glance", el("div", { class: "gr-glance" }, radar(page.areas),
         el("div", { class: "gr-legend" }, page.areas.map((a) => el("div", {}, a.icon + " " + a.name + " · ", el("strong", {}, a.tier_name)))))),
-      nextSteps(page), productionSection(page), foodPlanSection(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
+      nextSteps(page), productionSection(page), foodPlanSection(page), rotationSection(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
   });
 })();

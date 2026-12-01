@@ -18,6 +18,14 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_rotation(context, arguments: dict) -> str:
+    """Tool crop_rotation: what each bed should grow next year so no family follows itself, and any bed already
+    repeating one (core/crop_rotation.say)."""
+    from core import crop_rotation
+
+    return crop_rotation.say(context)
+
+
 def _action_food_plan(context, arguments: dict) -> str:
     """Tool food_plan: how much to plant to grow a year's vegetables for his household (core/food_plan.say), for the
     people he says or the household he set."""
@@ -377,7 +385,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers food_plan (what to plant for a year's vegetables, core/food_plan.py), homestead_production (what
+    """Registers crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
+    vegetables, core/food_plan.py), homestead_production (what
     the homestead made this month and its worth, core/production.py),
     get_today, get_week, get_weather (never the wind chill or heat index: those go to
     work_outside_wind_chill_heat_index, core/outdoor_work.py), should_i_water (core/weather_watch.say_watering, heard only of the
@@ -460,6 +469,15 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="crop_rotation", domain="today",
+        description="Next year's garden beds rotated from this year's plan: what plant family each bed should grow so "
+                    "none follows itself, with why, and any bed already repeating a family.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=_action_rotation,
+        trigger_phrases=("rotate my beds", "crop rotation", "rotate the garden", "rotate my crops",
+                         "what should go in each bed next year", "next year's beds"),
     ))
     registry.register(AssistantAction(
         name="food_plan", domain="today",

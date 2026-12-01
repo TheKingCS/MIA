@@ -42,7 +42,8 @@
       "homestead_mission",
       "homestead_month",
       "homestead_production",
-      "food_plan"
+      "food_plan",
+      "crop_rotation"
     ],
     "actions": [
       "homestead.mission",
@@ -60,7 +61,8 @@
       "homestead.month": "act_within_grant",
       "homestead_production": "act_within_grant",
       "production.price": "act_within_grant",
-      "food_plan": "observe"
+      "food_plan": "observe",
+      "crop_rotation": "observe"
     },
     "outside": []
   },
