@@ -16,6 +16,8 @@ of his that needs him.
   (core/filament.stock).
 - **The homestead and the day** (homestead, today, coming up, winter): an invention of his that needs him: a tank low,
   gone quiet (core/inventions.panel).
+- **What was made** (homestead, winter, money month): this month's eggs, harvest, jars, prints and builds
+  (core/production.line).
 
 Each line is added once (a sheet keeps each text once) and only when it says something: an empty fact isn't a line.
 A rule that can't read its records is logged and left out; the sheet never fails for it.
@@ -102,8 +104,17 @@ def _inventions(context) -> list[tuple[str, str]]:
     return out[:2]
 
 
+def _made(context, today: date) -> list[tuple[str, str]]:
+    """What the homestead made this month (core/production.line)."""
+    from core import production
+
+    got = production.line(context, today)
+    return [("fact", got)] if got else []
+
+
 def lines_for(context, plan_names: list, today: Optional[date] = None) -> list[tuple[str, str]]:
-    """The also-touches lines for a sheet gathered by these plans: [(kind, text)], each rule once."""
+    """The also-touches lines for a sheet gathered by these plans: [(kind, text)], each rule once (what was made this
+    month for the homestead, winter and money month plans)."""
     today = today or date.today()
     rules = []
     if any(p in MONEY_PLANS for p in plan_names):
@@ -114,6 +125,8 @@ def lines_for(context, plan_names: list, today: Optional[date] = None) -> list[t
         rules.append(lambda: _filament(context))
     if any(p in HOME_PLANS for p in plan_names):
         rules.append(lambda: _inventions(context))
+    if any(p in ("homestead", "winter", "money month") for p in plan_names):
+        rules.append(lambda: _made(context, today))
     out = []
     for rule in rules:
         try:

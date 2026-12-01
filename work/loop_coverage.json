@@ -584,6 +584,10 @@
   "action:printphoto": {
    "status": "todo",
    "why": "which edited photos he keeps and uses on listings (against ones he redoes by hand) should tune the edit's numbers; the photos folder and his listings are the record it needs"
+  },
+  "action:production": {
+   "status": "none",
+   "why": "a store price is his own number, kept as he says it; nothing for MIA to learn from it"
   }
  }
 }

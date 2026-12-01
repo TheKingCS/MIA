@@ -495,6 +495,7 @@ import core.customer_care  # noqa: E402,F401  (order.review_request, customer.wi
 import core.post_queue  # noqa: E402,F401  (post.done, post.skip: his posts queue)
 import core.inventions  # noqa: E402,F401  (invention.add / update / delete / bench: homestead tech)
 import core.print_photos  # noqa: E402,F401  (printphoto.edit: a finished print's picture made a listing photo)
+import core.production  # noqa: E402,F401  (production.price: his store prices, for what the homestead made)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)

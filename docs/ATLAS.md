@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2008 files, 425,522 lines; 2008 files describe themselves; 22,944 of 23,090 classes and functions are documented.
+2010 files, 425,901 lines; 2010 files describe themselves; 22,964 of 23,110 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-781 files, 227,961 lines; 11,201 of 11,279 classes and functions documented
+782 files, 228,253 lines; 11,218 of 11,296 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -521,6 +521,7 @@
 - `core/product_manager.py`: MIA Home's finished-goods products — the third slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section, `core/material_manager.py`'s docstring for the first slice, and `core/job_manager.py`'s for the second), adapted to this project's persisted-JSON-ma
 - `core/product_pricing.py`: Which products are priced below what they take (Jarvis brainstorm round 8, 2026-11-24; his businesses): "which products should I raise prices on?", "am I charging enough?". The products, the jobs that made them and his own quoting rate read together.
 - `core/product_specs.py`: Products compared by their real specifications, not their titles (Procurement P2, DEC-0172; the proposal's section 5). Everything here is pure code: a model never decides whether two things are the same.
+- `core/production.py`: What the homestead produced this month, and what it's worth (the goal Zac set 2026-12-01: MIA as the most useful tool for self-sufficiency, making money and producing things). One picture across the apps that each keep a part:
 - `core/profile_manager.py`: Manages MIA user profiles — distinct from ConfigManager, which holds app-wide settings (theme, kiosk mode, etc.) that apply regardless of who's using the device. A "profile" is a person: their display name, when they were created, an optional password, and (going forward) the namespace their persona
 - `core/progress_history.py`: A prestige reached or a reward unlocked, kept in that person's history (2026-11-09, from the self-audit's unheard events). The profile manager publishes `profile.prestiged` and `profile.reward_unlocked`, and until now nothing heard either: a toast said it, and then it was gone, so the Chronicle and 
 - `core/project_manager.py`: Project Manager — the v1.0+-bucket "Project Manager" tool listed in docs/ROADMAP.md's Toolbox section, buildable with zero real hardware (same rationale as Activity Log/Navigation/Field Kit/Expedition Mode before it). Top-level container for a Project; each Project can hold multiple core.task_manage
@@ -1080,7 +1081,7 @@
 
 ## tests/: the test suite: what each part must do
 
-813 files, 114,144 lines; 9,366 of 9,434 classes and functions documented
+814 files, 114,215 lines; 9,369 of 9,437 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1586,6 +1587,7 @@
 - `tests/test_procurement_prices.py`: Procurement P2 (DEC-0172; core/product_specs.py, core/price_book.py, core/price_actions.py, core/assistant_price_actions.py): specifications are read from words with their units, and a product is judged identical, equivalent, similar or not suitable by numbers, never by its title; prices are kept pe
 - `tests/test_product_manager.py`: Unit tests for core.product_manager. Isolates _DATA_DIR/_PRODUCTS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths.
 - `tests/test_product_pricing.py`: Which products are priced below what they take (core/product_pricing.py): a piece's materials and hours from the finished jobs that made it (shared when a job made two products), the least it should sell for at his quoting rate, the underpriced named most first, a product no timed job made said as n
+- `tests/test_production.py`: What the homestead made this month and what it's worth (core/production.py): each kind counted from its own records for the month alone, against last month; eggs, harvest and jars valued only at his own store prices (one he hasn't given said as not valued, never made up); sales and the month's costs
 - `tests/test_profile_manager.py`: Unit tests for the birthday field added to core.profile_manager.Profile (2026-07-14 aesthetic pass part 5) — not a full ProfileManager test suite (none existed before this addition; out of scope to backfill here). Isolates config_manager's _CONFIG_FILE into a tmp_path scratch area, same "config.save
 - `tests/test_progress_history.py`: A prestige reached or a reward unlocked is kept in that person's history (core/progress_history.py, 2026-11-09): heard on the bus, recorded in their own folder, the reward named from its tier, and nothing for a profile that's gone.
 - `tests/test_project_manager.py`: Unit tests for core.project_manager. Isolates _DATA_DIR/_PROJECTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_expedition_manager.py's isolated_paths).
@@ -1898,7 +1900,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,259 lines
+127 files, 24,275 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

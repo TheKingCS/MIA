@@ -641,5 +641,39 @@
       "drain and store the hoses and mulch the beds for winter"
     ],
     "mission": ""
+  },
+  "production": {
+    "made": {
+      "eggs": 120,
+      "harvest_lb": 14.5,
+      "jars": 6,
+      "prints": 2,
+      "builds": 1,
+      "fish": 0
+    },
+    "last": {
+      "eggs": 180,
+      "harvest_lb": 9,
+      "jars": 0,
+      "prints": 1,
+      "builds": 0,
+      "fish": 2
+    },
+    "money": {
+      "sold": 45.0,
+      "feed": 22.0,
+      "workshop_spent": 12.5
+    },
+    "worth": 50.0,
+    "unpriced": [
+      "harvest",
+      "jars"
+    ],
+    "prices": {
+      "eggs": 5.0,
+      "harvest": null,
+      "jars": null
+    },
+    "said": "This month: 120 eggs (10.0 dozen), 14.5 lb of harvest, 6 jars put up, 2 prints finished, 1 build finished. At your store prices that's about $50.00 of food you didn't buy."
   }
 }

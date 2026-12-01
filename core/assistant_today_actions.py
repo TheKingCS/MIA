@@ -18,6 +18,22 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_production(context, arguments: dict) -> str:
+    """Tool homestead_production: what the homestead made this month and what it's worth (core/production.say); with
+    `kind` and `price`, his store price kept first (production.price)."""
+    from core import production
+
+    kind, price = str(arguments.get("kind") or ""), arguments.get("price")
+    if kind and price not in (None, ""):
+        from core.actions import ActionError, run_as_tool
+
+        try:
+            return run_as_tool(context, "production.price", {"kind": kind, "price": price})
+        except ActionError as problem:
+            return str(problem)
+    return production.say(context)
+
+
 def _action_get_today(context, arguments: dict) -> str:
     """Tool get_today: everything that needs the person today, across every app (core.today)."""
     return describe(today_items(context))
@@ -349,7 +365,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers get_today, get_week, get_weather (never the wind chill or heat index: those go to
+    """Registers homestead_production (what the homestead made this month and its worth, core/production.py),
+    get_today, get_week, get_weather (never the wind chill or heat index: those go to
     work_outside_wind_chill_heat_index, core/outdoor_work.py), should_i_water (core/weather_watch.say_watering, heard only of the
     garden or a garden crop by name, GARDEN_CROPS: "should I water the tomatoes?", never houseplants or the hens), log_rain (his rain gauge, which that answer counts; heard only when he reads it, never "is an inch of rain enough?"), weather_for_my_plans (the forecast against his garden, flock and pipes,
     core/weather_watch.py), anything_unusual (core/unusual.py), where_were_we (core/left_off.py), how_prepared (core/preparedness.py), emergency_kit (core/ready_kit.py), firewood_check (core/firewood.py), bleach_for_water (the EPA's dose, core/eng_calcs.py), set_preparedness (what those count with: people, days, the generator's rate in gallons or a propane
@@ -430,6 +447,19 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_production", domain="today",
+        description="What the homestead made this month (eggs, harvest, jars, prints, builds, fish), against last "
+                    "month, what it's worth at his store prices, what sold and what it cost; or keep a store price "
+                    "(kind eggs, harvest or jars; price) when he says one.",
+        parameters={"type": "object", "properties": {
+            "kind": {"type": "string", "description": "eggs, harvest or jars, when he says a store price"},
+            "price": {"type": "number", "description": "what it costs at the store (a dozen eggs, a pound, a jar)"}},
+            "required": []},
+        handler=_action_production,
+        trigger_phrases=("homestead produce", "did we produce", "did i produce", "produced this month",
+                         "made this month", "worth of food", "store price", "a dozen at the store"),
     ))
     registry.register(AssistantAction(
         name="anything_unusual", domain="today",

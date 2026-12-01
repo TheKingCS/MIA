@@ -113,7 +113,8 @@ def test_the_words_say_each_area_and_whats_next(home):
 def test_the_page_has_the_shape_of_its_example(home):
     page = sr.screen(home, WINTER)
     example = json.loads(Path("docs/schema/growth.example.json").read_text(encoding="utf-8"))
-    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline", "titles", "class", "month"}
+    assert set(page) == set(example) == {"areas", "level", "land", "next", "timeline", "titles", "class", "month",
+                                         "production"}
     assert set(page["areas"][0]) == set(example["areas"][0])
     assert len(page["land"]) == 14 and page["level"] == {"sum": 0, "most": 45, "share": 0.0}
 

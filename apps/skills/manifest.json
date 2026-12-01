@@ -40,11 +40,13 @@
       "my_homestead",
       "homestead_next",
       "homestead_mission",
-      "homestead_month"
+      "homestead_month",
+      "homestead_production"
     ],
     "actions": [
       "homestead.mission",
-      "homestead.month"
+      "homestead.month",
+      "production.price"
     ],
     "tiers": {
       "get_skills": "observe",
@@ -54,7 +56,9 @@
       "homestead_mission": "act_within_grant",
       "homestead.mission": "act_within_grant",
       "homestead_month": "act_within_grant",
-      "homestead.month": "act_within_grant"
+      "homestead.month": "act_within_grant",
+      "homestead_production": "act_within_grant",
+      "production.price": "act_within_grant"
     },
     "outside": []
   },

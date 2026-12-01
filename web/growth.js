@@ -173,6 +173,22 @@
         : rows.length ? el("button", { type: "button", class: "btn btn-small", onclick: () => MIAShell.act({ kind: "homestead.month", params: {} }) }, "Make This Month A Mission") : null);
   }
 
+  // What the homestead made this month (core/production.py), and his store prices that value it (production.price).
+  function productionSection(page) {
+    const p = page.production;
+    if (!p) return null;
+    const btn = (label, onclick) => el("button", { type: "button", class: "btn btn-ghost btn-small", onclick }, label);
+    const setPrice = async (kind, unit) => {
+      const v = await MIAShell.form("What " + kind + " cost at the store", [{ name: "price", label: "Price " + unit, type: "money", required: true }],
+        { price: p.prices[kind] || "" });
+      if (v) MIAShell.act({ kind: "production.price", params: { kind, price: v.price } });
+    };
+    return section("Made this month", el("p", {}, p.said),
+      el("div", { class: "row-buttons" },
+        btn("Egg Price", () => setPrice("eggs", "a dozen")), btn("Harvest Price", () => setPrice("harvest", "a pound")),
+        btn("Jar Price", () => setPrice("jars", "a jar"))));
+  }
+
   function titlesSection(page) {
     return section("Titles",
       el("p", { class: "dim" }, page.class ? "Your class: " + page.class + ". It comes from what you do, never picked." : "Your class comes from what you do: begin an area and it shows."),
@@ -197,6 +213,6 @@
     $("panel").replaceChildren(
       section("At a glance", el("div", { class: "gr-glance" }, radar(page.areas),
         el("div", { class: "gr-legend" }, page.areas.map((a) => el("div", {}, a.icon + " " + a.name + " · ", el("strong", {}, a.tier_name)))))),
-      nextSteps(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
+      nextSteps(page), productionSection(page), monthSection(page), land(page), titlesSection(page), areaRows(page), timeline(page));
   });
 })();
