@@ -49,7 +49,9 @@
       "log_maintenance_reading",
       "remove_asset_part",
       "set_item_owner",
-      "update_maintenance_asset"
+      "update_maintenance_asset",
+      "maintenance_last_done",
+      "maintenance_due"
     ],
     "actions": [
       "asset.add",
@@ -97,7 +99,9 @@
       "maintenance.reading": "act_within_grant",
       "maintenance_task.add": "act_within_grant",
       "maintenance_task.delete": "act_with_approval",
-      "maintenance_task.edit": "act_within_grant"
+      "maintenance_task.edit": "act_within_grant",
+      "maintenance_last_done": "observe",
+      "maintenance_due": "observe"
     },
     "outside": []
   },

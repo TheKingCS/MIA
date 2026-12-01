@@ -95,6 +95,7 @@ from core.quit_runway import register_quit_runway_actions
 from core.more_sums import register_more_sum_actions
 from core.homestead_estimates import register_estimate_actions
 from core.money_leaks import register_money_leak_actions
+from core.maintenance_said import register_maintenance_said_actions
 from core.spending_pace import register_spending_pace_actions
 from core.condition_watch import register_condition_watch_actions
 from core.trip_packing import register_trip_packing_actions
@@ -251,7 +252,7 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; where his money leaks, core/money_leaks.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
+        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
         put the post hole digger", "what did I miss?", "we bought the house" as a property: never "where is my wife?" or
         "what's new in the news": tests/test_everyday_phrasing_routing.py; "what phase is the moon tonight?" and "when's
@@ -357,6 +358,7 @@ class AssistantTools:
         register_more_sum_actions(self.context.assistant_actions)  # fruit trees, hives, compost, a pond
         register_estimate_actions(self.context.assistant_actions)  # generator, battery, canning, pig, well...
         register_money_leak_actions(self.context.assistant_actions)  # where his money leaks
+        register_maintenance_said_actions(self.context.assistant_actions)  # when it was last done, what's due
         register_spending_pace_actions(self.context.assistant_actions)  # spending against his usual month
         register_condition_watch_actions(self.context.assistant_actions)  # "tell me when..." in his own world
         register_trip_packing_actions(self.context.assistant_actions)  # a trip's list from the last one

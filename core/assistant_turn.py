@@ -2028,6 +2028,15 @@ _OWN_TOOLS = (
                              r"(?:i|we) be debt[- ]free|how long (?:until|till|before) (?:i'?m|we'?re|i am|we are) "
                              r"debt[- ]free|how long will it take (?:me |us )?to pay off (?:my|our|all (?:my|our)) "
                              r"debts?)\s*[?.!]*\s*$", re.I), True),
+    # the sixteenth live sweep (2026-12-01): his upkeep, his week and his tomorrow, in code
+    ("maintenance_last_done", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:did|have) (?:i|we) last (?:change|changed|do|did|replace|"
+                                         r"replaced|service|serviced|clean|cleaned|check|checked|rotate|rotated|"
+                                         r"sharpen|sharpened|flush|flushed) .{3,40}|when was (?:the|my|our) .{3,40} "
+                                         r"last (?:done|changed|replaced|serviced|cleaned|checked))\s*[?.!]*\s*$",
+                                         re.I), True),
+    ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
+                                   r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
+                                   r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3062,7 +3071,7 @@ def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
+    his loads is, when upkeep was last done only when one of his tasks is), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
     asks it which answer a "why?" follows."""
     actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
@@ -3084,6 +3093,11 @@ def _own_tool_for(context, said: str):
 
             if _pp.load_named(_pp.loads(context)[0], said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads
+        if name == "maintenance_last_done":
+            from core import maintenance_said as _ms
+
+            if _ms.task_named(context, said)[0] is None:
+                continue  # "when did I last check my email": the history's and the model's, never a smoke detector
         if name == "price_my_goods":
             from core import goods_price as _gp
 
@@ -3183,6 +3197,23 @@ def _why_reply(context, conversation, prompt: str):
 
 _QUESTION = re.compile(r"^\s*(?:hey mia,? )?(?:what|how|when|where|which|who|why|should|can|could|would|is|are|do|does|"
                        r"will)\b.{6,}", re.I)
+
+
+# tools that record something as done or paid: never on words that say it still needs doing
+_MARKS_DONE = frozenset({"complete_maintenance_task", "mark_task_done", "mark_bill_paid", "complete_mission",
+                         "complete_lesson", "mark_goal_achieved", "mark_income_received", "finish_world_quest"})
+_NOT_DONE = re.compile(r"\b(?:i|we)(?:'ve| have)? (?:still |really |probably )?(?:need|have|ought|got|gotta|should|must|"
+                       r"plan|mean) to\b|^\s*(?:gotta|need to|have to|got to|time to|going to|gonna)\b|\b(?:i|we)(?:'m| am|"
+                       r"'re| are) (?:going|gonna|planning|about) to\b|\b(?:i|we)(?:'ll| will|'d better| had better) "
+                       r"(?:need to |have to )?(?:change|do|pay|fix|replace|finish)\b|\bremind me\b|\bneeds? (?:to be )?"
+                       r"(?:doing|done|changing|changed|paid|paying|replaced|replacing)\b|\b(?:is|are|'s) (?:due|overdue)\b|"
+                       r"\bdue for\b|\bhaven'?t (?:done|changed|paid)\b|\btomorrow\b", re.I)
+# anything that says it's done (or asks to mark it so) lets a completion run: "I want to mark the oil change done",
+# "oil change done, I'm going to do the filter next week", "I've paid the electric bill" (the review)
+_DID_IT = re.compile(r"\b(?:already|just) (?:did|done|changed|paid|finished)|\b(?:i|we)(?:'ve| have)? (?:did|done|changed|"
+                     r"paid|finished|replaced|completed)\b|\bmark\b|\b(?:is|are|'s) (?:done|finished|complete|paid)\b|"
+                     r"\b(?:done|finished|complete)\b(?!\s+(?:yet|soon))|\bgot (?:it |them |(?:the |my |our )?\w+(?: \w+)? )?"
+                     r"(?:paid|done|changed|finished|fixed|replaced)\b|\bgot paid\b", re.I)
 
 
 def _then_reply(context, conversation, prompt: str):
@@ -3713,7 +3744,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     """One turn, in order: the lockdown phrase (core/lockdown.py), "stop", "stop everything" and "carry on"
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
     show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), question plans and direct lookups (none in a personal conversation), then the
-    model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, and the
+    model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
+    marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
     answer twice is said once.
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
@@ -4002,6 +4034,14 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
             if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
+                continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
+            if tool_call.name in _MARKS_DONE and _NOT_DONE.search(prompt) and not _DID_IT.search(prompt):
+                # "I need to change the oil in the truck" is never the oil change done (the sixteenth live sweep)
+                note = ("Not marked done: you said it still needs doing. Tell me once it's done, or say \"remind me "
+                        "Saturday\" and I'll put it on your calendar.")
+                if note not in replies:
+                    add_message(conversation, "assistant", note)
+                    replies.append(note)
                 continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
             seen_calls.add(same)
             if tool_call.name not in offered:  # only a tool offered this turn runs (2026-11-10)

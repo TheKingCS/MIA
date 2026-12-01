@@ -115,6 +115,7 @@ from core.quit_runway import register_quit_runway_actions
 from core.more_sums import register_more_sum_actions
 from core.homestead_estimates import register_estimate_actions
 from core.money_leaks import register_money_leak_actions
+from core.maintenance_said import register_maintenance_said_actions
 from core.spending_pace import register_spending_pace_actions
 from core.condition_watch import register_condition_watch_actions
 from core.trip_packing import register_trip_packing_actions
@@ -356,7 +357,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes the read
     tools
     for Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
-    cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), what quitting his job takes (core/quit_runway.py), fruit trees, hives, compost and a fish pond (core/more_sums.py), a generator's and a battery's size, canning plants, a pig, a well and more (core/homestead_estimates.py), where his money leaks (core/money_leaks.py), and fixing groceries, recipes, the meal plan, bills and expenses,
+    cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), what quitting his job takes (core/quit_runway.py), fruit trees, hives, compost and a fish pond (core/more_sums.py), a generator's and a battery's size, canning plants, a pig, a well and more (core/homestead_estimates.py), where his money leaks (core/money_leaks.py), his upkeep's last and next (core/maintenance_said.py), and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
     core/assistant_toolbox_actions.py), the Lab's delete_lab_reading (core/assistant_lab_actions.py) and the
@@ -423,6 +424,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_more_sum_actions(registry)  # fruit trees, hives, compost, a pond
     register_estimate_actions(registry)  # generator, battery, canning, pig, well...
     register_money_leak_actions(registry)  # where his money leaks
+    register_maintenance_said_actions(registry)  # when it was last done, what's due
     register_spending_pace_actions(registry)  # spending against his usual month
     register_condition_watch_actions(registry)  # "tell me when..." in his own world
     register_trip_packing_actions(registry)  # a trip's list from the last one
