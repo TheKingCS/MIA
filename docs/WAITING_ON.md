@@ -4,9 +4,18 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-11-30*
+*Last updated: 2026-12-01*
 
 ## Zac
+
+### The homestead's records (2026-12-01)
+
+0zz7. [ ] **Do you keep (or plan to keep) dairy goats or a cow?** A live sweep said "the goat gave a gallon of milk"
+   and MIA had nowhere to keep it. If yes, she'll get a milk log (by animal, a day's pounds or quarts, counted in what
+   the homestead makes and worth at your store price). If not, nothing is built for it.
+0zz8. [ ] **Your house's water use a day, if you know it.** MIA counts the house at about 80 gallons a person a day
+   (a US average) in the water budget; "we used 50 gallons of water today" isn't kept anywhere. Say if you'd like
+   her to keep your own figure (a meter reading or a well pump's hours), and she'll use it instead.
 
 ### The 3D print business (2026-11-30, `docs/future/PRINT_BUSINESS_PLAN.md`)
 

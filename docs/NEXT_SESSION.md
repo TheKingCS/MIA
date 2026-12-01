@@ -30,9 +30,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   winter, a pig, a well, chickens an acre (core/homestead_estimates.py, 9e3ed032); a seventh: customers this
   month, taxes owed, a load's running cost, the garden's water (1e87aaef); the freezer and business miles kept from
   his words and read back (af96a947); an eighth, of what he tells her: eggs, a hen lost (undoable), a sale,
-  firewood (7297ceb1); a ninth: harvests, hens bought, meat chicks (78b6c8bf). Open: goat milk has no record (a
-  dairy log would be a new store: ask Zac first if he keeps goats), the well pump quitting (a troubleshooting answer),
-  water used a day. Next: another live sweep.
+  firewood (7297ceb1); a ninth: harvests, hens bought, meat chicks (78b6c8bf); no water from the well in fixed
+  steps (caf561c9). Goat milk and the house's own water use wait on Zac (WAITING_ON 0zz7, 0zz8). Next: another live
+  sweep.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
