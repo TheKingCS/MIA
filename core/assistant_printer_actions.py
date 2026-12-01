@@ -13,6 +13,8 @@ code as the Printer page (core/printer.py):
   speed at once.
 - filament (core/filament.py): "how much filament do I have?", "do I need to order filament?", "check filament
   prices" (each low spool's page read for its price; nothing bought);
+- print_catalog (core/print_catalog.py): "what can you print for the homestead?", "make a hoop house film clip for
+  3/4 inch EMT";
 - print_shop (core/print_shop.py): "what should I charge for my prints?", "I sell on Etsy", "my margin is 40%",
   "import my Etsy orders" (core/etsy_orders.py: his newest Etsy orders download, brought in as orders);
 - print_queue (core/print_queue.py): "what's in the print queue?" (what's waiting, what's next, orders not queued),
@@ -212,9 +214,27 @@ def _print_shop(context, arguments: dict) -> str:
     return print_shop.say(context)
 
 
+def _print_catalog(context, arguments: dict) -> str:
+    """Tool print_catalog: what MIA can make and print (homestead first, or one area); with an item, that part made at
+    his sizes in his prints folder (printcatalog.make, at once: files of his own, deletable)."""
+    from core import print_catalog
+    from core.actions import run_as_tool
+
+    arguments = arguments or {}
+    wanted = str(arguments.get("item") or "").strip()
+    if not wanted:
+        area = str(arguments.get("area") or "").lower()
+        return print_catalog.say(context, area if area in dict(print_catalog.AREAS) else "")
+    item = print_catalog.named(wanted)
+    if item is None:
+        return f"\"{wanted}\" isn't in the print catalog. " + print_catalog.say(context)
+    sizes = arguments.get("sizes") if isinstance(arguments.get("sizes"), dict) else {}
+    return run_as_tool(context, "printcatalog.make", {"item": item.id, "sizes": sizes})
+
+
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
-    """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices
-    and print_shop (its trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
+    """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices,
+    print_shop and print_catalog (its trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
         description="What his 3D printer is doing: printing (how far, the layer, the time left), paused, finished, "
@@ -305,3 +325,18 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         trigger_phrases=("print shop", "printed products", "price my prints", "sell on etsy", "my margin",
                          "what should i charge for", "etsy orders", "import my orders"),
     ))
+    registry.register(AssistantAction(
+        name="print_catalog", domain="printer",
+        description="What MIA can make and print, homestead first: hoop house film clips, seed pots, plant labels, a "
+                    "twine winder, a seed dibber, an egg rack, pipe wall clips, tool hooks, a sensor enclosure, a "
+                    "spacer. With item (and sizes in mm, e.g. {\"pipe\": 23.4}), that part is made at his sizes and "
+                    "sliced in his prints folder.",
+        parameters={"type": "object", "properties": {
+            "item": {"type": "string", "description": "the part to make, as he named it; empty to list"},
+            "area": {"type": "string", "description": "greenhouse, garden, chickens, water, workshop or electronics"},
+            "sizes": {"type": "object", "description": "its sizes by name (pipe, width, diameter, height, length...)"}}},
+        handler=_print_catalog,
+        trigger_phrases=("what can you print", "print catalog", "things to print", "make me a", "print for the "
+                         "homestead", "useful prints"),
+    ))
+

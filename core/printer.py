@@ -363,7 +363,7 @@ def page(context) -> dict:
     """The Printer page: the printer (never its access code), what it's doing in words and parts, his sliced files,
     whether a camera frame is kept, the print queue (core/print_queue.py): its entries, what's next, the open
     orders that print and aren't queued, the recipes with the file each prints from (for Makes), recent prints, the
-    filament (`_filament`), the shop (`_shop`) and the Etsy connection (`_etsy`)."""
+    filament (`_filament`), the shop (`_shop`), the Etsy connection (`_etsy`) and the print catalog (`_catalog`)."""
     from core import print_queue
 
     printer = the_printer(context)
@@ -378,7 +378,18 @@ def page(context) -> dict:
             "recipes": [{"id": r.recipe_id, "name": r.name, "file": getattr(r, "print_file", ""),
                          "makes": float(r.makes or 1)} for r in (recipes.all_recipes() if recipes is not None else [])],
             "history": print_queue.history(context, many=10), "filament": _filament(context), "shop": _shop(context),
-            "etsy": _etsy(context)}
+            "etsy": _etsy(context), "catalog": _catalog(context)}
+
+
+def _catalog(context) -> dict:
+    """The page's print catalog (core/print_catalog.page): what MIA can make and print, homestead first."""
+    from core import print_catalog
+
+    try:
+        return print_catalog.page(context)
+    except Exception:  # noqa: BLE001 - the page never fails for its catalog
+        log.exception("Couldn't read the print catalog")
+        return {"areas": []}
 
 
 def _etsy(context) -> dict:

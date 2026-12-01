@@ -634,7 +634,7 @@
     printer: () => demo ? Promise.resolve({ printer: null, status: { state: "offline", problem: "The demo has no printer." },
       said: "The demo has no printer.", busy: false, free: false, files: [], snapshot: false, folder: "", queue: [], next: null,
       orders: [], recipes: [], history: [], filament: { spools: [], reorder: { rows: [], total: null, total_text: "", unknown: [] } },
-      shop: { platform: "", platforms: [], products: [] }, etsy: { has_keys: false, connected: false } })
+      shop: { platform: "", platforms: [], products: [] }, etsy: { has_keys: false, connected: false }, catalog: { areas: [] } })
       : call("GET", "/api/printer"),
     printerSetup: (form) => demo ? demoOnly() : call("POST", "/api/printer/setup", form),
     printerForget: () => demo ? demoOnly() : call("POST", "/api/printer/forget", {}),

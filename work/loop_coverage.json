@@ -552,6 +552,10 @@
   "action:printqueue": {
    "status": "todo",
    "why": "the print queue should learn from its own history which files fail and how long prints really take against Bambu's estimate, for the quotes and the next print (PRINT_BUSINESS_PLAN step 2's history is the record it needs)"
+  },
+  "action:printcatalog": {
+   "status": "none",
+   "why": "printcatalog.make writes the part he chose at the sizes he gave; whether a print came out well is the print queue's to learn (action:printqueue)"
   }
  }
 }

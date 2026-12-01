@@ -69,7 +69,14 @@ Built, each step reviewed by Fable and its findings fixed:
 
 **The shop is Etsy** (DEC-0297, Zac, 2026-11-30): prices are after Etsy's fees by default.
 
+6. **The catalog** (Zac, 2026-11-30: "a catalog of parts and things she can print ... especially prints that would be
+   useful for the homestead"): core/print_catalog.py, on the Printer page with a picture of each and by voice. Hoop
+   house film clips, seed pots, plant labels, a twine winder, a seed dibber, an egg rack, pipe wall clips, tool hooks,
+   the sensor enclosure and spacer. Each is made in code at his sizes, sliced, and put in his prints folder.
+
 Next:
+- More catalog parts as the homestead needs them (a chicken waterer's nipple mount, a seed tray insert, a feeder
+  scoop), and threads and holes once the parts maker can cut, not just add.
 - Orders arriving by themselves from Etsy's sale emails, once core/email_inbox.py lands (another session's); until
   then, Etsy's orders file brings them in.
 - The business desk's follow-ups, review requests and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md

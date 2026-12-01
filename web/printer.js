@@ -224,6 +224,30 @@
         e.has_keys ? btn("Disconnect", "btn-ghost", forget) : null));
   }
 
+  // The print catalog (core/print_catalog.py): what MIA can make and print, homestead first, each with its picture;
+  // Make It asks its sizes (defaults filled in) and makes the part sliced in his prints folder (printcatalog.make).
+  function catalog(page) {
+    const areas = (page.catalog && page.catalog.areas) || [];
+    if (!areas.length) return null;
+    const makeIt = async (item) => {
+      const v = await MIAShell.form(item.name, item.sizes.map((s) => ({ name: s.key,
+        label: s.label + " (" + s.least + "–" + s.most + (s.unit === "mm" ? " mm" : s.unit) + ")", type: "number", default: s.default })));
+      if (v) act("printcatalog.make", { item: item.id, sizes: v });
+    };
+    const card = (item) => {
+      const picture = el("div", { class: "pr-picture", "aria-hidden": "true" });
+      picture.innerHTML = item.picture || "";  // drawn in core (print_catalog.preview), never from outside
+      return el("div", { class: "pr-item" }, picture,
+        el("div", {}, el("div", { class: "row-title" }, item.name),
+          el("div", { class: "row-sub" }, item.what),
+          el("div", { class: "dim" }, "Print in " + item.material.split(" (")[0] + ". " + item.how),
+          el("div", { class: "row-buttons" }, btn("Make It", "btn-amber btn-small", () => makeIt(item)))));
+    };
+    return section("Catalog: what MIA can print",
+      el("p", { class: "dim" }, "Made at your sizes, sliced for your printer, and put in your prints folder: then Print, Queue, or choose what it makes to sell it."),
+      areas.filter((a) => a.items.length).map((a) => [el("h4", {}, a.name), el("div", { class: "pr-catalog" }, a.items.map(card))]));
+  }
+
   function recent(page) {
     if (!page.history.length) return null;
     return section("Recent prints", el("ul", { class: "gear-list" }, page.history.map((h) =>
@@ -281,7 +305,7 @@
     }
     const page = await MIA.printer();
     strip(page);
-    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), files(page), filament(page), shop(page), etsy(page), recent(page), setup(page)].filter(Boolean));
+    $("panel").replaceChildren(...[now(page), queue(page), orders(page), camera(page), files(page), catalog(page), filament(page), shop(page), etsy(page), recent(page), setup(page)].filter(Boolean));
     clearTimeout(timer);
     if (page.busy) timer = setTimeout(() => MIAShell.refresh(), 20000);
   });
