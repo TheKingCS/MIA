@@ -21,7 +21,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   carpentry checks, gardening checks from his records, the greenhouse's schedule and modes in simulation.
 - Talking it through: two live sweeps of his kind of questions, each miss answered in code, and "why?" after one of
   them; his battery's hours, size and charge too (e3567f72); a third sweep: meat rabbits and chickens, selling
-  prints, cutting the electric bill, homestead spending, what to preserve (1ebe97f7). Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
+  prints, cutting the electric bill, homestead spending, what to preserve (1ebe97f7); a fourth: butchering age, hay,
+  flock feed cost, the cheapest heat with his fuel prices (8c63471c). Still to do from it: jam pricing (a goods
+  costing like print_shop's), acres for self-sufficiency (from the food plan and animals), savings to quit his job.
+  Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 

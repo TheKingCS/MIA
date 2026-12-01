@@ -26,6 +26,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   money bugs (a92b6f4d). The lesson is in K-0506: never end a route in a bare `.*$`.
   Then his battery's hours from its size and charge (e3567f72), and a third sweep: meat animals for his household,
   what to make and sell from the printer, cutting the electric bill, homestead spending, what to preserve (1ebe97f7).
+  A fourth: butchering age, hay for his animals, the flock's feed cost, the cheapest way to heat (core/heat_cost.py)
+  with his own fuel prices (8c63471c). Each sweep gets a fresh reviewer before it's committed.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
