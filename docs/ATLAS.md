@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2041 files, 432,270 lines; 2041 files describe themselves; 23,266 of 23,412 classes and functions are documented.
+2043 files, 432,542 lines; 2043 files describe themselves; 23,277 of 23,423 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-796 files, 233,045 lines; 11,394 of 11,472 classes and functions documented
+797 files, 233,237 lines; 11,399 of 11,477 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -283,6 +283,7 @@
 - `core/flock.py`: Chickens (DEC-0037): a flock log that turns eggs into money you can see.
 - `core/flock_actions.py`: Chickens' actions (DEC-0037, core/flock.py) on the action contract: proposed in plain words, approved, run, undoable.
 - `core/focus_presets.py`: What each person sees first (2026-10-01, accounts stage 2): MIA has dozens of apps, and a student, a homesteader and a small-business owner each need a different handful up front. A **focus** puts the most useful apps first and tucks the unlikely ones away. It never blocks anything: a tucked-away ap
+- `core/follow_on.py`: What comes after one of her code answers, from that answer (an eleventh live sweep, 2026-12-01, in one conversation: after the hay a goat herd takes, "how much would that cost?" got the product-pricing template; after the rabbits for a family, "what would that cost to set up?" the running costs; aft
 - `core/follow_through.py`: A short follow-up to one of her code answers, made whole (the live sweep, 2026-11-26: "What about this month?" after "How much did I spend last month?" got "check your bank statements", and "And the card?" after the truck loan's balance got a made-up balance). His last question and the new words are
 - `core/food_plan.py`: Grow a year's food (Zac's goal, 2026-12-01: self-sufficiency; the self-reliance layer's Grow food area): for the people he feeds, how many plants of each staple to grow for eating fresh and for putting by, the square feet and 4 by 8 beds that takes at each crop's own spacing (core/garden_plans.CROPS
 - `core/food_table.py`: MIA's built-in food table (DEC-0020): nutrition facts for about 7,800 everyday foods from the USDA's FoodData Central (public domain), per 100 g, in data/foods.tsv (tools/make_food_table.py builds it). Offline.
@@ -1095,7 +1096,7 @@
 
 ## tests/: the test suite: what each part must do
 
-831 files, 115,763 lines; 9,495 of 9,563 classes and functions documented
+832 files, 115,843 lines; 9,501 of 9,569 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1331,6 +1332,7 @@
 - `tests/test_flock_and_harvests.py`: DEC-0037: chickens (eggs, feed, birds; cartons into goods, eggs into the bakery), Grow Lab harvests into stock, goods added by hand, and the starter recipes.
 - `tests/test_flow_loops.py`: The flow loops Night School's teacher drafted (T-0047, core/loops.py): actions that broke or were turned down, email drafts thrown away or left open, unprompted messages dismissed or expired. Each reads records the person already keeps; an action's record carries its kind only, never what was in it.
 - `tests/test_focus_presets.py`: Each person's Apps screen (core/focus_presets.py) and MIA's setup questions (gui/onboarding_dialog.py), 2026-10-01.
+- `tests/test_follow_on.py`: What comes after one of her code answers, from that answer (core/follow_on.py and core/assistant_turn._then_reply, an eleventh live sweep in one conversation, 2026-12-01): "how much would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" after a st
 - `tests/test_follow_thread.py`: A conversation's thread (core/follow_through.thread, brainstorm round 18): a chain of follow-ups folded in turn, so the third leans on what the first two made of the question, and "same for X" is one of them.
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card.
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p

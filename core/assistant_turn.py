@@ -3169,6 +3169,62 @@ def _why_reply(context, conversation, prompt: str):
         return None
 
 
+def _then_reply(context, conversation, prompt: str):
+    """What comes after one of her code answers, from that answer (core/follow_on, the eleventh live sweep): "how much
+    would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" or "add
+    those materials to my list" after a structure's cost or materials is the project started at his size with its
+    materials on its needs list (start_plan_project; never the grocery list), only after a build she really priced
+    (cost_reply, never an iPad or a recipe). The question it follows is his last one that wasn't itself a follow-on,
+    and a project she already started in this conversation is said as started, never made twice. None when his words
+    aren't one of those, or the question isn't one it follows (the model has it)."""
+    from core import follow_on
+
+    want = follow_on.kind(prompt)
+    if not want or conversation is None:
+        return None
+    asked = [str(getattr(m, "content", "") or "") for m in getattr(conversation, "messages", []) or []
+             if getattr(m, "role", "") == "user"]
+    if asked and asked[-1].strip() == prompt.strip():
+        asked = asked[:-1]
+    if not asked:
+        return None
+    before = [follow_on.kind(q) for q in asked]
+    base = next((i for i in range(len(asked) - 1, -1, -1) if not before[i]), None)  # past earlier follow-ons
+    if base is None or len(asked) - base > 3:
+        return None
+    last = asked[base]
+    actions = getattr(context, "assistant_actions", None)
+    try:
+        if want == "cost":
+            found = _own_tool_for(context, last)
+            return follow_on.cost(context, found[0], last) if found else None
+        from core.assistant_plan_actions import cost_reply
+
+        priced = cost_reply(context, last)  # only a build she really priced: never an iPad, a recipe or a repair
+        if not priced or not priced.startswith("Materials for"):
+            return None
+        msgs = list(getattr(conversation, "messages", []) or [])
+        at = max((i for i, m in enumerate(msgs) if getattr(m, "role", "") == "user"
+                  and str(getattr(m, "content", "") or "").strip() == last.strip()), default=len(msgs))
+        started = next((str(getattr(m, "content", "") or "") for m in msgs[at + 1:]  # since that question only
+                        if getattr(m, "role", "") == "assistant"
+                        and str(getattr(m, "content", "") or "").startswith("Started the project")), "")
+        if started:  # what she did, never what his words said she did
+            name = re.search(r'"([^"]+)"', started)
+            return (f"That's started already{' as ' + name.group(1) if name else ''}: its materials are on its needs "
+                    "list, your buying list for it, never the grocery list.")
+        args = follow_on.project_args(last)
+        if args is None or actions is None or "start_plan_project" not in getattr(actions, "_actions", {}):
+            return None
+        said = actions.execute(context, "start_plan_project", args)
+        if want == "list" and said.startswith("Started"):
+            said += " That needs list is your buying list for it; tick things off as you get them."
+        return said
+    except Exception:
+        log.exception("Couldn't follow on from her answer")
+        return None
+
+
 def _follow_through_reply(context, conversation, prompt: str):
     """A short follow-up to one of her code answers, made whole (core/follow_through, the live sweep 2026-11-26:
     "what about this month?" after last month's spending, "and the card?" after the truck loan): his last question
@@ -3558,6 +3614,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
     A reply that only echoes the question is never said as an answer (ECHO_REPLY).
+    "Why?" and what follows one of her code answers ("how much would that cost?", "make it a project") are answered
+    from that answer (`_why_reply`, `_then_reply`).
     An echo of one of his messages from a moment ago is caught too.
     Building an ESP32 lab along with MIA is taken in code there too, before the plans ("walk me through building the
     pot lab", then "next step": core/esp32_sim.reply).
@@ -3749,6 +3807,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _outage_reply(context, prompt)  # the power out: the first things, then his own stores
         if walked is None:
             walked = _why_reply(context, conversation, prompt)  # "why?" after a code answer: its own reasons
+        if walked is None:
+            walked = _then_reply(context, conversation, prompt)  # "how much would that cost?", "make it a project"
         if walked is None:
             walked = _follow_through_reply(context, conversation, prompt)  # a follow-up to a code answer, made whole
         if walked is None:
