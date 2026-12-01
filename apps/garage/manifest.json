@@ -51,7 +51,8 @@
       "set_item_owner",
       "update_maintenance_asset",
       "maintenance_last_done",
-      "maintenance_due"
+      "maintenance_due",
+      "maintenance_how_often"
     ],
     "actions": [
       "asset.add",
@@ -101,7 +102,8 @@
       "maintenance_task.delete": "act_with_approval",
       "maintenance_task.edit": "act_within_grant",
       "maintenance_last_done": "observe",
-      "maintenance_due": "observe"
+      "maintenance_due": "observe",
+      "maintenance_how_often": "observe"
     },
     "outside": []
   },

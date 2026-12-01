@@ -3,7 +3,8 @@ tests.test_garden_facts
 =========================
 
 Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each
-went to the model), and a fence post is never a seed's depth.
+went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how
+often upkeep, and a wood stove's size.
 """
 
 from __future__ import annotations
@@ -53,3 +54,38 @@ def test_the_review_s_cases_canned_air_corn_stakes_and_two_crops():
         assert _route(words) not in ("canned_life", "planting_depth"), words
     said = garden_facts.depth(None, "how deep do i plant peas and carrots")
     assert said.startswith("Peas: 1 to 1.5 inches. Carrots: 1/4 inch")
+
+
+def test_harvest_plants_upkeep_and_a_stove_reach_their_answers_and_others_do_not():
+    """A sweep with the plans checked (2026-12-01): "when do I harvest potatoes?", "how many tomato plants for a
+    family of 4?", "how often should I change my oil?" and "what size wood stove do I need?" had gone to the model;
+    "how often should I change my sheets?" and "how many plants for the porch?" still do."""
+    from core import homestead_estimates, maintenance_said
+
+    for words, name in (("when do I harvest potatoes?", "harvest_when"),
+                        ("how many tomato plants for a family of 4?", "crop_plants_for"),
+                        ("how often should I change my oil?", "maintenance_how_often"),
+                        ("what size wood stove do I need for 1500 square feet?", "stove_size")):
+        assert _route(words) == name, words
+    for words in ("how often should I change my sheets?", "how many plants for the porch?"):
+        assert _route(words) is None, words
+    assert garden_facts.harvest_when(None, "when do I harvest potatoes?").startswith("Potatoes: about 90 days")
+    context = E(config=E(get=lambda key, default=None: default), profiles=None)
+    assert garden_facts.plants_for(context, "how many tomato plants for a family of 4?").startswith(
+        "For 4 people for a year: about 36 tomato plants")
+    assert maintenance_said.how_often(E(maintenance=None), "how often should I change my oil?").startswith(
+        "Most cars and trucks today")
+    assert homestead_estimates.stove_size(None, "for 1500 square feet").startswith(
+        "For 1,500 square feet: about 37,500 to 60,000 BTU")
+
+
+def test_the_review_s_cases_another_machine_s_oil_a_bed_s_plants_and_a_pie():
+    """The review (2026-12-01): a lawn mower's oil is never the truck's, tires with no task of his are the model's,
+    "for a 4x8 bed" isn't a household's plants, a pie isn't a pumpkin harvest, and roots are dug or pulled."""
+    for words in ("how often should I change the oil in my lawn mower", "how often should I rotate my tires?",
+                  "how many tomato plants do I need for a 4x8 bed", "how many basil plants do I need",
+                  "how do I know when my pumpkin pie is ready", "when should I pull the beets out of the oven",
+                  "what kind of wood stove should I get"):
+        assert _route(words) is None, words
+    assert "dig new potatoes" in garden_facts.harvest_when(None, "when do I harvest potatoes?")
+    assert "pull when most tops have fallen over" in garden_facts.harvest_when(None, "when do I harvest onions?")

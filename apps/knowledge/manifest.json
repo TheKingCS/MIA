@@ -80,7 +80,9 @@
       "feed_mix",
       "next_cut",
       "seed_starting",
-      "planting_depth"
+      "planting_depth",
+      "harvest_when",
+      "crop_plants_for"
     ],
     "actions": [
       "library.fetch",
@@ -138,7 +140,9 @@
       "feed_mix": "observe",
       "next_cut": "observe",
       "seed_starting": "observe",
-      "planting_depth": "observe"
+      "planting_depth": "observe",
+      "harvest_when": "observe",
+      "crop_plants_for": "observe"
     },
     "outside": []
   },

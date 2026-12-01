@@ -2312,6 +2312,23 @@ _OWN_TOOLS = (
                                  r"your )?(?:status report|status update|sitrep|rundown|briefing|daily briefing)|(?:catch|"
                                  r"fill) me in|catch me up|brief me|what'?s new(?: with me| today)?|status report|what(?:'s| "
                                  r"is) the rundown)(?: (?:on|for) today| please)?\s*[?.!]*\s*$", re.I), False),
+    # harvest timing, plants for his household, how often upkeep, a wood stove's size (a sweep with the plans checked,
+    # 2026-12-01: each went to the model)
+    ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
+                                r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
+                                r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
+                                r"(?:do|can) (?:i|we) (?:tell|know) (?:when|if) (?:my |the |our )?)(?:my |the |our )?"
+                                r"[a-z ]{3,30}?(?: (?:are|is) ready(?: to (?:harvest|pick|dig))?)?\s*[?.!]*\s*$", re.I), True),
+    ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
+                                   r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of \d{1,2}|\d{1,2} people|my family|"
+                                   r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
+    ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:should|do|must) (?:i|we) (?:need to )?(?:change|"
+                                         r"service|replace|rotate|flush|sharpen|clean) (?:the |my |our )?[a-z' ]{3,40}?"
+                                         r"\s*[?.!]*\s*$", re.I), True),
+    ("stove_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a) (?:wood ?stove|woodstove|wood burner|wood "
+                              r"burning stove) (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to heat) (?:an? |my |our "
+                              r")?[\d,]+ ?(?:sq(?:uare)?\.? ?(?:ft|feet|foot))(?: (?:house|home|cabin|shop|space))?)?"
+                              r"\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3353,8 +3370,9 @@ def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
-    only for a crop she knows), and that's
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
+    a harvest or a crop's plants only for a crop she knows, how often only for his task or a machine's part), and
+    that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
     actions = getattr(context, "assistant_actions", None)
@@ -3377,6 +3395,21 @@ def _own_tool_for(context, said: str):
 
             if _pp.load_named(_pp.loads(context)[0], said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads
+        if name == "maintenance_how_often":
+            from core import maintenance_said as _ms
+
+            if _ms.how_often(context, said) is None:
+                continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "harvest_when":
+            from core.planting_now import crop_named
+
+            if crop_named(said) is None:
+                continue  # "when do I harvest honey?": never a crop's answer
+        if name == "crop_plants_for":
+            from core.garden_facts import plants_for
+
+            if plants_for(context, said) is None:
+                continue  # a crop the food plan doesn't count (basil, pumpkins): the model's
         if name == "planting_depth":
             from core.planting_now import crop_named
 

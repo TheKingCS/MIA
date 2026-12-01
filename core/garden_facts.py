@@ -10,6 +10,8 @@ extension guides, said as rules of thumb:
   potatoes 4 inches, hilled as they grow; a transplant at its pot's depth, a tomato deeper, to its first leaves.
 - **When honey is ready** (`honey_ready`): frames about 80 to 90% capped (the bees cap it once it's under about 18.6%
   water, so a refractometer can check an uncapped frame), and enough left for the bees' winter.
+- **When to harvest** (`harvest_when`): each crop's signs (`HARVEST`) and its days from planting.
+- **How many plants** (`plants_for`): one crop's plants for his household for a year, from the food plan's figures.
 - **How long canned food lasts** (`canned_life`): home-canned best within a year for quality (the National Center for
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
@@ -19,6 +21,7 @@ Read only.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Optional
 
@@ -72,6 +75,81 @@ def depth(context, words: str = "") -> str:
     return " ".join(f"{c.name}: {DEPTH[c.id]}." for c in crops) + " Firm the soil over them and water them in."
 
 
+# crop id: how to tell it's ready (the extension guides' signs); its days come from core/garden_plans.CROPS
+HARVEST = {
+    "potato": "new potatoes 2 to 3 weeks after they flower; storage potatoes 2 to 3 weeks after the vines die back, "
+              "left in the ground that long so the skins set, then dug on a dry day",
+    "sweet_potato": "before the first frost, when the leaves start to yellow; cure them warm (80 to 85 F) for 10 days",
+    "tomato": "fully colored and slightly soft; picked at first blush, they ripen on the counter",
+    "pepper": "full size and firm, green or left to turn red for sweeter",
+    "onion": "when most tops have fallen over; cure them dry for 2 to 3 weeks before storing",
+    "leek": "once the shanks are an inch thick; they hold in the ground into winter",
+    "carrot": "when the shoulders are about an inch across; sweeter after a frost",
+    "beet": "1.5 to 3 inches across", "radish": "an inch across, before they go pithy",
+    "turnip": "2 to 3 inches across",
+    "corn": "when the silks are brown and a kernel squeezed gives milky juice, about 3 weeks after silking",
+    "winter_squash": "when the rind won't dent under a fingernail and the stem is dry, before a hard frost; cure "
+                     "them warm for 10 days", "pumpkin": "deep color, hard rind, dry stem, before a hard frost",
+    "zucchini": "6 to 8 inches long; pick every day or two", "cucumber": "before they yellow, 6 to 8 inches for "
+                "slicers, 2 to 4 for pickles", "bean_bush": "pencil-thick, before the seeds bulge",
+    "bean_pole": "pencil-thick, before the seeds bulge", "peas": "pods full and bright green; snap peas while "
+                 "the pods snap", "lettuce": "leaves as you need them, before it bolts",
+    "spinach": "leaves as you need them, before it bolts", "kale": "lower leaves first, all season",
+    "chard": "outer leaves first, all season", "cabbage": "heads firm when squeezed",
+    "broccoli": "tight green heads before the buds open; side shoots follow",
+    "cauliflower": "heads firm and white, 6 to 8 inches", "melon": "when it slips from the vine with a light push "
+                   "and smells sweet", "watermelon": "the curly tendril by the stem dry and brown, the ground spot "
+                   "yellow", "eggplant": "glossy skin that springs back", "okra": "pods 2 to 4 inches, every day or "
+                   "two", "basil": "leaves before it flowers; pinch the tops",
+}
+
+
+def harvest_when(context, words: str = "") -> str:
+    """For "when do I harvest potatoes?": each crop's signs (`HARVEST`) and its days from planting (CROPS)."""
+    crops = [c for c in crops_named(words)]
+    if not crops:
+        return "Which crop? Like \"when do I harvest potatoes?\""
+    out = []
+    for c in crops:
+        signs = HARVEST.get(c.id, "when it's the size and color the seed packet says")
+        verb = "dig" if c.id in _DUG else "pull" if c.id in _PULLED else "pick"
+        out.append(f"{c.name.split(' (')[0]}: about {c.days} days from "
+                   f"{'transplanting' if c.start == 'indoors' else 'planting'}; {verb} {signs}.")
+    return " ".join(out)
+
+
+_DUG = ("potato", "sweet_potato")
+_PULLED = ("onion", "carrot", "beet", "turnip", "radish", "leek")
+
+
+def plants_for(context, words: str = "") -> Optional[str]:
+    """For "how many tomato plants for a family of 4?": the food plan's plants a person for a year (fresh and put by,
+    core/food_plan.PER_PERSON) for his people, with the yield; None for a crop the plan doesn't count."""
+    from core import food_plan
+
+    crops = crops_named(words)
+    staples = {s.crop: s for s in food_plan.PER_PERSON}
+    crop = next((c for c in crops if c.id in staples), None)
+    if crop is None:
+        return None
+    s = staples[crop.id]
+    said_people = food_plan.people_in(words)
+    people = food_plan._people(context, said_people)
+    fresh, put_by = s.fresh * people, s.put_by * people
+    who = "you" if people == 1 else f"{people} people"
+    if put_by:
+        kept = f": {fresh} to eat fresh and {put_by} to put by, {s.how}"
+    else:
+        kept = f", {s.how}" if s.how else ""
+    name = crop.name.lower().split(" (")[0].split(" and ")[0]
+    plant = name[:-2] if name.endswith("oes") else name[:-1] if name.endswith("s") else name  # "tomato plants"
+    ask = (" Say how many you're feeding (\"for 4 people\") to scale it." if said_people is None and people == 1
+           and re.search(r"\b(?:family|us|we|household)\b", str(words or ""), re.I) else "")
+    return (f"For {who} for a year: about {fresh + put_by} {plant} plants{kept}; "
+            f"about {round((fresh + put_by) * s.yield_lb):,} lb at about {s.yield_lb:g} lb a plant. Plant a few more for "
+            "a poor year. Ask \"how much should I plant to feed my family?\" for the whole garden." + ask)
+
+
 def honey_ready(context, words: str = "") -> str:
     """For "how do I know when my honey is ready?": capped frames, the water in it, and the bees' winter store."""
     return ("Honey's ready when a frame is about 80 to 90% capped with wax: the bees cap a cell once the honey is under "
@@ -106,12 +184,17 @@ def canned_life(context, words: str = "", today: Optional[date] = None) -> str:
 
 
 def register_garden_fact_actions(registry) -> None:
-    """Registers planting_depth, honey_ready and canned_life (read only)."""
+    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready and canned_life (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
              "required": []}
     for name, fn, domain, description, phrases in (
+        ("harvest_when", harvest_when, "project_plans", "When and how to tell a crop is ready to harvest.",
+         ("when do i harvest", "when to harvest", "ready to harvest", "when to pick")),
+        ("crop_plants_for", lambda c, w: plants_for(c, w) or "Which crop, for how many people?", "project_plans",
+         "How many plants of one crop to grow for his household for a year.",
+         ("plants for a family", "plants do i need", "how many tomato plants")),
         ("planting_depth", depth, "project_plans", "How deep to plant a crop's seed (or seed potatoes, onion sets).",
          ("how deep to plant", "how deep should i plant", "how deep do i plant", "planting depth")),
         ("honey_ready", honey_ready, "today", "How to tell when honey is ready to harvest, and what to leave the bees.",

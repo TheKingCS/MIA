@@ -13,6 +13,9 @@ core/assistant_turn's `_NOT_DONE`):
   calendar fallback) overdue or due within two weeks, most overdue first; open one-time jobs and the ones never logged
   said as that.
 
+- **How often** (`how_often`): his own task's interval (days, or so many miles or hours), else for an oil change
+  the usual guidance said as that.
+
 Read-only. A task found by the words its title and its thing share with his (`_words`), one clear match only.
 """
 
@@ -87,6 +90,49 @@ def last_done(context, words: str, today: Optional[date] = None) -> Optional[str
     return said + "."
 
 
+# machines other than a car or truck: their oil is never the vehicles' guidance (the review: "the oil in my lawn
+# mower" had been the Truck's oil change)
+_OTHER_MACHINE = re.compile(r"\b(?:mowers?|fryers?|generators?|chainsaws?|saws?|tractors?|atvs?|utvs?|boats?|"
+                            r"motorcycles?|bikes?|tillers?|snow ?blowers?|compressors?|splitters?|furnaces?|heaters?|"
+                            r"fridges?|refrigerators?|freezers?|bar)\b", re.I)
+
+
+def _every(days: int) -> str:
+    """Pure logic. "every day", "every week", "every month", "once a year", "every 90 days"."""
+    return {1: "every day", 7: "every week", 30: "every month", 31: "every month", 365: "once a year",
+            366: "once a year"}.get(days, f"every {days} days")
+
+
+def how_often(context, words: str) -> Optional[str]:
+    """For "how often should I change my oil?": the interval his own task keeps on the thing his words name (days, or
+    miles or hours on its meter), a one-time job said as that; else for a car's or truck's oil the usual guidance
+    said as that; None otherwise (the model's: another machine's oil, tires, a furnace filter with no task of his)."""
+    said = str(words or "")
+    task, asset = task_named(context, said)
+    if task is not None:
+        named_thing = bool(_words(asset.name) & _words(said))
+        if not named_thing and _OTHER_MACHINE.search(said):
+            return None  # "the oil in my lawn mower" is never the truck's
+        what = f"{task.title} on the {asset.name}"
+        parts = []
+        if getattr(task, "meter_interval", None):
+            parts.append(f"every {task.meter_interval:,g} " + (task.meter_unit or "(on its meter)"))
+        if task.interval_days:
+            parts.append(_every(int(task.interval_days)))
+        fallback = getattr(task, "calendar_fallback_days", None)
+        if fallback:
+            parts.append(f"or {_every(int(fallback))}, whichever comes first")
+        if parts:
+            return f"{what}: " + ", ".join(parts) + ", as you've set it."
+        return f"{what} is a one-time job: no interval is set. Give it one in Maintenance to have it come round again."
+    if re.search(r"\boil\b", said, re.I) and not _OTHER_MACHINE.search(said):
+        return ("Most cars and trucks today: every 5,000 to 7,500 miles on synthetic oil, 3,000 to 5,000 on "
+                "conventional, and at least once a year; towing, dust and short trips call for the shorter end. Your "
+                "owner's manual has your engine's own. Add it in Maintenance (every so many miles) and I'll say when "
+                "it's due.")
+    return None
+
+
 def due(context, today: Optional[date] = None) -> str:
     """For "what maintenance is due?": tasks due by their meter or reading, calendar tasks (or a calendar fallback)
     overdue or due within two weeks, most overdue first, open one-time jobs, and the ones never logged."""
@@ -144,7 +190,7 @@ def due(context, today: Optional[date] = None) -> str:
 
 
 def register_maintenance_said_actions(registry) -> None:
-    """Registers maintenance_last_done and maintenance_due (read only)."""
+    """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -156,6 +202,15 @@ def register_maintenance_said_actions(registry) -> None:
         "Which task on which thing? Like \"when did I last change the truck's oil?\"",
         prompt_arg="question",
         trigger_phrases=("when did i last", "last changed", "last done"),
+    ))
+    registry.register(AssistantAction(
+        name="maintenance_how_often", domain="maintenance",
+        description="How often a maintenance job is done: his own task's interval, else typical guidance.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: how_often(c, str(a.get("question") or "")) or
+        "Which job on which thing? Like \"how often should I change the truck's oil?\"", prompt_arg="question",
+        trigger_phrases=("how often should i change", "how often do i need to change", "how often should i service"),
     ))
     registry.register(AssistantAction(
         name="maintenance_due", domain="maintenance",

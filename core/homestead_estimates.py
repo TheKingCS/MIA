@@ -29,6 +29,8 @@ names its figures as the usual extension or trade figures they are, and uses his
 - **Raising pigs** (`pig_plan`, the nineteenth sweep: "how much feed will 2 pigs eat?" had been the model's "USDA
   canning guide"): for the pigs his words say, the feed in all and a month, about 16 to 20 weeks from an 8-week
   feeder to about 250 lb dated from today, and the cost.
+- **A wood stove** (`stove_size`): about 25 BTU an hour a square foot in a mild winter, 40 in a cold one, for the
+  square feet his words say, and the firebox that takes.
 - **A well** (`well_cost`): drilled about $25 to $65 a foot, plus the pump, wiring and pressure tank, for the depth
   his words say or a typical 150 to 300 ft.
 - **Chickens on an acre** (`chickens_an_acre`): free-ranging layers about 100 to 200 an acre moved around it, a
@@ -283,6 +285,25 @@ def pig_plan(context, words: str = "", part: str = "all", today: Optional[date] 
     return feed + " " + ready + " " + pig_cost(context, words)
 
 
+STOVE_BTU_SQFT = (25, 40)  # heat a square foot of a house needs, a mild winter to a cold one
+
+
+def stove_size(context, words: str = "") -> str:
+    """For "what size wood stove do I need?": the stove's heat for the square feet his words say, a mild winter to a
+    cold one, and the firebox it takes; a question back without a size."""
+    sqft = _num(words, r"sq(?:uare)?\.?\s*(?:ft|feet|foot)")
+    if not sqft:
+        return ("How big is the space it heats? Like \"a wood stove for 1,500 square feet\". As a guide, a house "
+                "takes about 25 BTU an hour a square foot in a mild winter, 40 in a cold one.")
+    low, high = sqft * STOVE_BTU_SQFT[0], sqft * STOVE_BTU_SQFT[1]
+    box = "a small stove (under 2 cubic feet of firebox)" if high <= 40_000 else (
+        "a medium stove (2 to 3 cubic feet)" if high <= 75_000 else "a large stove (3 cubic feet or more)")
+    return (f"For {sqft:,g} square feet: about {low:,.0f} to {high:,.0f} BTU an hour (25 a square foot in a mild "
+            f"winter, 40 in a cold one), {box}. An open floor plan spreads it; closed-off rooms or poor insulation need "
+            "more. Makers' square-foot ratings run high: pick by the BTU range on its EPA label, and a stove a little big "
+            "burns better than one run flat out.")
+
+
 def well_cost(context, words: str = "") -> str:
     """A drilled well's cost for the depth his words say or a typical range."""
     depth = _num(words, r"feet|ft|foot")
@@ -331,6 +352,8 @@ TOOLS = (
                                                 "ready" if re.search(r"\bready\b|\bbutcher\b", w or "", re.I) else "all"),
      "Raising feeder pigs: the feed they eat, how long until they're butcher weight, and the cost.",
      ("raise pigs", "feed will pigs eat", "pigs ready", "pigs eat")),
+    ("stove_size", "power", stove_size, "What size wood stove heats his square feet.",
+     ("size wood stove", "wood stove do i need", "how big a wood stove")),
     ("well_cost", "today", well_cost, "What drilling a well costs.",
      ("cost to drill a well", "well cost", "drill a well")),
     ("chickens_an_acre", "flock", chickens_an_acre, "How many chickens an acre carries.",
