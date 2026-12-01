@@ -25,6 +25,9 @@ flock eats, once for each bag.
 **Builds** (core/project_ripple.gone_short): a confirmed build's material that was fully on hand and isn't any more
 (used on something else), while it's short; the gate says each shortage once.
 
+**His inventions** (core/inventions.findings): a tank low, a system he built gone quiet, a coop door still open at
+night.
+
 **The business's money** (core/business_cash.py): a business charge far past its category's usual, money owed
 on a delivered order two weeks on, a month's revenue heading well short of usual.
 
@@ -141,7 +144,8 @@ def _egg_words(name: str, found: dict) -> str:
 
 def findings(context, today: date) -> list[dict]:
     """Every unusual thing found in his records today, spending first, then the business's money
-    (core/business_cash.py: a charge out of pattern, a payment late, a month heading short), then feed running low
+    (core/business_cash.py: a charge out of pattern, a payment late, a month heading short) after his inventions'
+    needs (core/inventions.findings), then feed running low
     (core/feed_runway.py),
     a confirmed build's materials gone short (core/project_ripple.gone_short), then each flock's eggs: each {kind, title, text, key (naming the period it's said once in)}; a record that can't be
     read leaves its check out."""
@@ -156,6 +160,12 @@ def findings(context, today: date) -> list[dict]:
                         "key": f"spend-{f['category'].lower()}-{today:%Y-%m}"})  # once a month
     except Exception:  # noqa: BLE001 - the budget that can't be read never stops the rest
         log.exception("Unusual: the budget couldn't be read")
+    try:  # his inventions (core/inventions.findings): a tank low, a system gone quiet, a coop door open at night
+        from core import inventions
+
+        out.extend(inventions.findings(context, datetime.combine(today, datetime.now().time())))
+    except Exception:  # noqa: BLE001
+        log.exception("Unusual: the inventions couldn't be read")
     try:  # the business's money (core/business_cash.py): odd charges, payments late, a month heading short
         from core import business_cash
 

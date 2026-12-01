@@ -34,6 +34,8 @@ here from core/tech_blocks.py, and the model only phrases it.
 - **Connected to MIA** (`connect`, POST /api/inventions/connect): each reading made a Lab sensor of his own, so the
   Lab graphs it and its findings notice it; the keys shown once in a secrets.h to paste, never kept; the firmware
   then sends each reading once a minute (`REPORT`).
+- **Said when it needs him** (`findings`, through the daily check `unusual`): a tank low, a system gone quiet, a
+  coop door still open at night, each once a day (the door once a night).
 - **Its own screen** (`panel`): once connected, a live panel laid out from its blocks: each reading in words with its
   last day as a trend line, the cover's and the door's state, whether it's been heard from, and what needs him (a
   tank low, gone quiet). Every system built here gets one the same way.
@@ -738,8 +740,8 @@ def _said(label: str, unit: str, value: float) -> str:
 def panel(context, inv, now: Optional[datetime] = None) -> Optional[dict]:
     """A connected invention's live panel, laid out from its blocks: each reading's latest value in words, when it
     came, and the last day's values for a trend line (from the Lab series its sensors feed); whether it's been heard
-    from in `STALE_MINUTES`; and anything needing him (a tank low, a door open after dark). None when it isn't
-    connected or the Lab isn't here."""
+    from in `STALE_MINUTES`; and anything needing him (a tank low; gone quiet, then only that, since its last readings
+    are old). None when it isn't connected or the Lab isn't here."""
     from core.web_lab import resolve_series
 
     logger = getattr(context, "data_logger", None)
@@ -764,10 +766,41 @@ def panel(context, inv, now: Optional[datetime] = None) -> Optional[dict]:
         if r["label"].startswith("tank") and last.value < 0.5:
             needs.append(f"{r['label'].capitalize()} is low: refill it.")
     quiet = newest is None or (now - newest) > timedelta(minutes=STALE_MINUTES)
-    if quiet and newest is not None:
-        needs.insert(0, f"Not heard from since {newest:%b %d %H:%M}: check its power and Wi-Fi.")
+    if quiet and newest is not None:  # its last readings are old: only that it's quiet is said, never a stale low
+        needs = [f"Not heard from since {newest:%b %d %H:%M}: check its power and Wi-Fi."]
     return {"readings": rows, "heard": newest.isoformat(timespec="minutes") if newest else "", "quiet": quiet,
             "needs": needs}
+
+
+NIGHT_HOURS = (22, 5)  # from 10 pm to 5 am, a coop door reading open is said
+
+
+def findings(context, now: Optional[datetime] = None) -> list[dict]:
+    """What his connected inventions need, for the daily check `unusual` (core/unusual.findings): each panel's needs
+    (a tank low, gone quiet) and a coop door still reading open at night, as {kind, title, text, key}; each key names
+    its day (a night for the door), so the gate says it once, not every check."""
+    book = getattr(context, "inventions", None)
+    if book is None:
+        return []
+    now = now or datetime.now()
+    out = []
+    for inv in book.inventions:
+        got = panel(context, inv, now)
+        if not got:
+            continue
+        for need in got["needs"]:
+            kind = "quiet" if need.startswith("Not heard from") else "tank" if "refill" in need else "need"
+            out.append({"kind": "invention", "title": f"{inv.name}: needs you", "text": f"{inv.name}: {need}",
+                        "key": f"inv-{inv.invention_id}-{kind}-{now:%Y-%m-%d}"})
+        door = next((r for r in got["readings"] if r["label"] == "door open"), None)
+        night = now.hour >= NIGHT_HOURS[0] or now.hour < NIGHT_HOURS[1]
+        if door and door["value"] is not None and door["value"] >= 0.5 and night and not got["quiet"]:
+            dusk = (now - timedelta(hours=12)) if now.hour < NIGHT_HOURS[1] else now
+            out.append({"kind": "invention", "title": f"{inv.name}: the coop door is open",
+                        "text": f"{inv.name} says the coop door is still open at {now:%H:%M}: check it shut and "
+                                "every hen is in.",
+                        "key": f"inv-{inv.invention_id}-door-{dusk:%Y-%m-%d}"})
+    return out
 
 
 def page(context) -> dict:

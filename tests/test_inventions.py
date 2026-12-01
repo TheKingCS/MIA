@@ -10,7 +10,8 @@ model; kept, changed and put on his bench through the actions; connected to MIA 
 shown once, only its own person's old sensors removed, a reading added later not reported until reconnected); its
 own live panel; the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
 power-up, and a cover shut at power-up; a design that can't be built safely refused, and rules held to their range;
-many plants sharing the board's six soil sensors; and by voice.
+many plants sharing the board's six soil sensors; what his inventions need said once a day through the daily
+check (a coop door open at night, a quiet system's stale readings never said as fact); and by voice.
 """
 
 from __future__ import annotations
@@ -280,3 +281,30 @@ def test_a_connected_invention_gets_its_own_live_panel_from_its_blocks():
     later = inventions.panel(context, inv, datetime(2026, 11, 30, 19, 0))
     assert later["quiet"] and later["needs"][0].startswith("Not heard from since Nov 30 17:58")
     assert inventions.panel(context, Invention("p2", "Unconnected", blocks={"soil_moisture": 1})) is None
+
+
+def test_what_his_inventions_need_is_said_once_a_day_and_an_open_coop_door_at_night():
+    from datetime import datetime
+
+    inv = Invention("d1", "Coop", blocks={"daylight": 1, "coop_door": 1, "tank_level": 1, "controller": 1,
+                                          "power_12v": 1}, sensor_ids=["s"], connected_keys=["SENSOR_KEY_LIGHT0"])
+    logged = {"Coop light": [E(value=2.0, timestamp="2026-12-01T22:55:00")],
+              "Coop tank": [E(value=0.0, timestamp="2026-12-01T22:55:00")],
+              "Coop door open": [E(value=1.0, timestamp="2026-12-01T22:55:00")]}
+    context = E(data_logger=E(list_series=lambda: list(logged), readings_for=lambda s: logged.get(s, [])),
+                inventions=E(inventions=[inv]))
+    found = inventions.findings(context, datetime(2026, 12, 1, 23, 0))
+    assert [f["text"] for f in found] == ["Coop: Tank is low: refill it.",
+                                          "Coop says the coop door is still open at 23:00: check it shut and every "
+                                          "hen is in."]
+    keys = [f["key"] for f in found]
+    for series in logged.values():  # still reporting after midnight
+        series.append(E(value=series[-1].value, timestamp="2026-12-02T00:28:00"))
+    after_midnight = inventions.findings(context, datetime(2026, 12, 2, 0, 30))
+    assert after_midnight[-1]["key"] == keys[-1]  # the same night: said once
+    quiet = inventions.findings(context, datetime(2026, 12, 2, 3, 0))  # nothing heard since 00:28
+    assert quiet[0]["text"].startswith("Coop: Not heard from since") and len(quiet) == 1  # a quiet door isn't trusted
+    logged["Coop door open"] = [E(value=1.0, timestamp="2026-12-01T12:55:00")]
+    logged["Coop light"] = [E(value=80.0, timestamp="2026-12-01T12:55:00")]
+    logged["Coop tank"] = [E(value=1.0, timestamp="2026-12-01T12:55:00")]
+    assert inventions.findings(context, datetime(2026, 12, 1, 13, 0)) == []  # open by day: as it should be
