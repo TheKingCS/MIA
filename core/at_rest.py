@@ -248,6 +248,8 @@ PUBLIC: dict[str, str] = {
     "vocab.json": "a model's vocabulary card, not about anyone",
     "quote_followups.json": "which quotes had a follow-up drafted and when: ids and dates, never a name or a word of "
                             "the email (the drafts are sealed in his own folder)",
+    "posts.json": "which posts he marked posted or skipped and when: build and recipe ids and dates, never a word of "
+                  "a post",
     "customer_care.json": "when orders were delivered and which had a review request or note drafted: ids and "
                           "dates, never a name or a word of the email",
     "meaning.json": "a cache of example sentences' vectors for matching words, not his records",

@@ -22,6 +22,8 @@ on Etsy is changed.
 - **Where the file comes from** (`latest_download`): the newest Etsy orders file in his Downloads folder (its name as
   Etsy gives it, "EtsySoldOrderItems..." or "EtsySoldOrders..."), so "import my Etsy orders" works by voice; the
   Printer page takes the file too.
+- **An order once it's in** (`is_etsy`, `sold_on`): whether a book order came from Etsy (Etsy took its payment and
+  asks for its reviews), and the day it sold, from its notes, never the day it was brought in.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ import csv
 import io
 import math
 import re
+from datetime import date, datetime
 from pathlib import Path
 from typing import Optional
 
@@ -66,6 +69,33 @@ def _money(text) -> float:
     from core.filament import amount
 
     return amount(text) or 0.0
+
+
+def is_etsy(order) -> bool:
+    """Pure logic. Whether a business-book order came from Etsy (brought in here: titled "Etsy #...", noted "Etsy
+    order ..."): Etsy took its payment, and Etsy asks its buyers for reviews itself."""
+    return str(getattr(order, "title", "") or "").startswith("Etsy #") or \
+        str(getattr(order, "notes", "") or "").startswith("Etsy order")
+
+
+def sold_on(order) -> Optional[date]:
+    """Pure logic. The day an order sold: an Etsy order's sale date from its notes ("sold 11/03/2026", as Etsy gives
+    it), else the day it was made in the book; None when neither reads. Bringing in a year of Etsy's history at once
+    makes every order that day, so what sold when comes from here, never from created_at alone."""
+    import re
+
+    found = re.search(r"\bsold (\S+)", str(getattr(order, "notes", "") or ""))
+    if found:
+        text = found.group(1).rstrip(".,")
+        for shape in ("%m/%d/%Y", "%Y-%m-%d", "%m/%d/%y", "%d/%m/%Y"):
+            try:
+                return datetime.strptime(text, shape).date()
+            except ValueError:
+                continue
+    try:
+        return date.fromisoformat(str(getattr(order, "created_at", "") or "")[:10])
+    except ValueError:
+        return None
 
 
 def read(text: str) -> list[dict]:

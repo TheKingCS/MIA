@@ -309,6 +309,21 @@ def _business_morning(context, arguments: dict) -> str:
     return business_morning.say(context, clock.today(context))
 
 
+def _posts_ready(context, arguments: dict) -> str:
+    """Tool posts_ready: the posts waiting for him to share (core/post_queue.py); with `skip` or `posted` naming one,
+    that one marked (post.skip, post.done)."""
+    from core import post_queue
+
+    words = str(arguments.get("skip") or arguments.get("posted") or "").lower().strip()
+    if not words:
+        return post_queue.say(context)
+    said = [w for w in words.replace("'s", "").split() if w not in ("the", "my", "a", "post", "about", "one", "that")]
+    found = [p for p in post_queue.queue(context) if said and all(w in p["name"].lower().split() for w in said)]
+    if not found:
+        return f"No post about {words} is waiting."
+    return _run(context, "post.skip" if arguments.get("skip") else "post.done", {"source": found[0]["source"]})
+
+
 def _ready_to_buy(context, arguments: dict) -> str:
     """Tool ready_to_buy: repeat customers due for another order, each scored with why and the next offer
     (core/ready_to_buy.py)."""
@@ -336,7 +351,8 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     """Registers check_my_prices (products selling under their materials and time at his rate,
     core/product_pricing.py), business_morning (what came in yesterday and what's waiting on him,
     core/business_morning.py), business_cash (the business's money against its usual, core/business_cash.py),
-    ready_to_buy (repeat customers due for another order, scored, core/ready_to_buy.py),
+    ready_to_buy (repeat customers due for another order, scored, core/ready_to_buy.py), posts_ready (posts to
+    share from his finished builds, core/post_queue.py),
     best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
@@ -396,6 +412,12 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          ("business this morning", "business update", "business doing", "how's the business",
           "how is the business", "came in to the business", "came into the business", "waiting on me in the business",
           "business briefing", "business rundown", "state of the business", "business do yesterday"))
+    tool("posts_ready", "Posts drafted from his finished builds and products, waiting for him to share; or one "
+         "skipped or marked posted, by its name.",
+         {"skip": {**s, "description": "the build or product whose post to skip"},
+          "posted": {**s, "description": "the build or product whose post he's put up"}}, [], _posts_ready,
+         ("posts ready", "post to share", "posts to share", "anything to post", "skip the post", "skip that post",
+          "i posted", "marked posted"))
     tool("ready_to_buy", "Repeat customers due for another order: a score out of 100 from their usual gap between "
          "orders and how long it's been, with why, and what they order most.", {}, [], _ready_to_buy,
          ("ready to buy", "ready to order", "due for another order", "customers due", "who might order"))

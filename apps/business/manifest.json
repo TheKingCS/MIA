@@ -62,7 +62,8 @@
       "ask_for_review",
       "write_to_quiet_customers",
       "business_cash",
-      "ready_to_buy"
+      "ready_to_buy",
+      "posts_ready"
     ],
     "actions": [
       "customer.add",
@@ -85,7 +86,9 @@
       "quote.send",
       "quote.followup",
       "order.review_request",
-      "customer.winback"
+      "customer.winback",
+      "post.done",
+      "post.skip"
     ],
     "tiers": {
       "get_business": "observe",
@@ -133,7 +136,10 @@
       "order.review_request": "act_within_grant",
       "customer.winback": "act_within_grant",
       "business_cash": "observe",
-      "ready_to_buy": "observe"
+      "ready_to_buy": "observe",
+      "posts_ready": "act_within_grant",
+      "post.done": "act_within_grant",
+      "post.skip": "act_within_grant"
     },
     "outside": []
   },

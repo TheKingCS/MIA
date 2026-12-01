@@ -12,8 +12,9 @@ business money?").
   category's usual charge (the median of that category's earlier charges, at least `ODD_HISTORY` of them) and at
   least `ODD_MARGIN` over it. Once for each charge.
 - **A payment late** (`late_payments`): a delivered order with money still owed on it, delivered at least
-  `LATE_DAYS` ago (from the day core/customer_care.py first saw it delivered; its due date when that's later). Once a
-  week for each order, while it's owed.
+  `LATE_DAYS` ago (from the day core/customer_care.py first saw it delivered; its due date when that's later; an
+  order delivered before that first look counts from its due date alone, or not at all). Never an Etsy order: Etsy
+  took its payment. Once a week for each order, while it's owed.
 - **A month heading short** (`month_short`): from the `SHORT_FROM_DAY`th of the month on, what's come in so far, at
   the month's pace, would finish below `SHORT_SHARE` of a usual month (the average of the last three full months that
   had revenue, at least two of them). Once a month.
@@ -51,13 +52,15 @@ def _day(text: str):
 
 def odd_charges(expenses: list, today: date) -> list[dict]:
     """Pure logic. Expenses of the last `ODD_WITHIN_DAYS` far past their category's usual charge: each {entry,
-    usual}, the largest first. `expenses` are ledger ExpenseEntry records."""
+    usual}, the largest first. `expenses` are ledger ExpenseEntry records; one with no category is compared with
+    the others that have none."""
     out = []
     for entry in expenses:
         when = _day(entry.date)
         if when is None or not (today - timedelta(days=ODD_WITHIN_DAYS) <= when <= today):
             continue
-        earlier = [float(e.amount or 0) for e in expenses if e.category == entry.category and e is not entry
+        earlier = [float(e.amount or 0) for e in expenses if (e.category or "") == (entry.category or "")
+                   and e is not entry
                    and (_day(e.date) or today) < when and float(e.amount or 0) > 0]
         if len(earlier) < ODD_HISTORY:
             continue
@@ -69,9 +72,9 @@ def odd_charges(expenses: list, today: date) -> list[dict]:
 
 
 def late_payments(context, today: date) -> list[dict]:
-    """Delivered orders with money still owed, delivered `LATE_DAYS` ago or more: each {order, owed, days}, the
-    longest first."""
-    from core import customer_care
+    """Delivered orders with money still owed, delivered `LATE_DAYS` ago or more (see the module docstring): each
+    {order, owed, days}, the longest first."""
+    from core import customer_care, etsy_orders
     from core.business_actions import _paid
 
     book = getattr(context, "business", None)
@@ -80,8 +83,8 @@ def late_payments(context, today: date) -> list[dict]:
     delivered = customer_care._kept(context)["delivered"]
     out = []
     for order in book.orders:
-        if order.status != "Delivered" or float(order.price or 0) <= 0:
-            continue
+        if order.status != "Delivered" or float(order.price or 0) <= 0 or etsy_orders.is_etsy(order):
+            continue  # Etsy took an Etsy order's payment: nothing is owed to him on it
         owed = round(float(order.price) - _paid(context, order), 2)
         if owed <= 0:
             continue
@@ -119,8 +122,8 @@ def month_short(revenue: list, today: date):
 
 
 def findings(context, today: date) -> list[dict]:
-    """Every business money finding today, as core/unusual.py's: {kind, title, text, key}; a record that can't be read
-    leaves its check out."""
+    """Every business money finding today, as core/unusual.py's: {kind, title, text, key} (a charge with no category
+    said as "Other"); a record that can't be read leaves its check out."""
     from core.region import money
 
     out = []
@@ -129,11 +132,12 @@ def findings(context, today: date) -> list[dict]:
         try:
             for f in odd_charges(ledger.all_expenses(), today):
                 e = f["entry"]
-                what = e.description or e.category
-                out.append({"kind": "business_charge", "title": f"A {e.category.lower()} charge out of pattern",
+                kind = e.category or "Other"
+                what = e.description or kind
+                out.append({"kind": "business_charge", "title": f"A {kind.lower()} charge out of pattern",
                             "text": (f"The business paid {money(float(e.amount))} for {what} on "
                                      f"{_day(e.date).strftime('%B')} {_day(e.date).day}; a usual "
-                                     f"{e.category.lower()} charge is about {money(f['usual'])}. Worth a look that "
+                                     f"{kind.lower()} charge is about {money(f['usual'])}. Worth a look that "
                                      "it's right."),
                             "key": f"business-charge-{e.entry_id}"})
         except Exception:  # noqa: BLE001 - the ledger that can't be read never stops the rest

@@ -42,7 +42,8 @@ def _path(context) -> Path:
 
 
 def drafted(context) -> dict:
-    """Each quote's follow-ups drafted so far: {quote_id: [ISO dates]} ({} at first)."""
+    """Each quote's follow-ups drafted so far: {quote_id: [ISO dates]} ({} at first), with the daily check's
+    "offered:<quote id>:<step>" notes beside them (`_offered`)."""
     path = _path(context)
     try:
         got = json.loads(open_text(path)) if path.exists() else {}
@@ -56,6 +57,21 @@ def _note(context, quote_id: str, today: date) -> None:
     """Notes a follow-up drafted for a quote today."""
     got = drafted(context)
     got.setdefault(quote_id, []).append(today.isoformat())
+    path = _path(context)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(path, json.dumps(got, indent=1))
+
+
+def _offered(context, quote_id: str, step: str) -> bool:
+    """Whether the daily check already offered this step for this quote (kept beside the drafts, under
+    "offered:<quote id>:<step>", so a card he turned down or let expire isn't offered every day)."""
+    return f"offered:{quote_id}:{step}" in drafted(context)
+
+
+def _note_offered(context, quote_id: str, step: str, today: date) -> None:
+    """Notes a step offered for a quote today."""
+    got = drafted(context)
+    got[f"offered:{quote_id}:{step}"] = [today.isoformat()]
     path = _path(context)
     path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(path, json.dumps(got, indent=1))
@@ -146,7 +162,8 @@ def draft(context, quote_id: str, today: Optional[date] = None) -> str:
 
 def offer(context, now: datetime) -> list:
     """The daily check "quote_followups": each follow-up due proposed as MIA's own card for his yes (never drafted on
-    her own), and one message through the gate naming them and the quotes she's letting go."""
+    her own), and one message through the gate naming them and the quotes she's letting go; each step offered once
+    for each quote (`_offered`), so one he turned down isn't offered again (he can still ask for it)."""
     from core.communication_gate import AMBIENT, Candidate
 
     rows = due(context, now.date())
@@ -156,13 +173,17 @@ def offer(context, now: datetime) -> list:
     actions = getattr(context, "actions", None)
     for row in rows:
         quote = row["quote"]
+        if _offered(context, quote.quote_id, row["step"]):
+            continue
         if row["step"] == "let_go":
             letting.append(f"{quote.title} ({row['days']} days)")
+            _note_offered(context, quote.quote_id, "let_go", now.date())
             continue
         if actions is not None:
             try:
                 actions.propose(context, "quote.followup", {"quote_id": quote.quote_id}, proposed_by="mia")
                 proposed.append(quote.title)
+                _note_offered(context, quote.quote_id, row["step"], now.date())
             except Exception:  # noqa: BLE001 - one that can't be proposed is said, never stops the rest
                 log.exception("Couldn't propose a follow-up for %s", quote.title)
     parts = []

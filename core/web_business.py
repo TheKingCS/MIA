@@ -72,7 +72,7 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
     does. A customer's `quiet` says they're a regular gone quiet with no note yet (core/customer_care.quiet), for the
     page's Write A Note; its `ready` ({score, why, offer}, or None) how due they are for another order
     (core/ready_to_buy.ranked). `cash_watch`: the business's money findings (core/business_cash.findings), each {title,
-    text}. Not available without a business book."""
+    text}. `posts`: posts waiting for him to share (core/post_queue.queue). Not available without a business book."""
     from core.business_actions import CUSTOMER, ORDER, QUOTE, quote_figures
     from core.record_actions import record_form
     from core.web_craft import craft_section
@@ -169,8 +169,13 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
         watch = [{"title": f["title"], "text": f["text"]} for f in business_cash.findings(context, today)]
     except Exception:  # noqa: BLE001 - the page shows without the money watch
         watch = []
+    try:
+        from core import post_queue
+        posts = post_queue.queue(context, today)
+    except Exception:  # noqa: BLE001 - the page shows without the posts
+        posts = []
     return {
-        "available": True, "as_of": today.isoformat(), "cash_watch": watch,
+        "available": True, "as_of": today.isoformat(), "cash_watch": watch, "posts": posts,
         "orders": orders, "quotes": quotes, "customers": customers, "portfolio": portfolio,
         "counts": {"open_orders": sum(1 for o in orders if o["open"]), "open_quotes": sum(1 for q in quotes if q["open"]),
                    "customers": len(customers), "owed": _money(owed)},

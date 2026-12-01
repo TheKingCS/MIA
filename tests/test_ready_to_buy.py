@@ -4,7 +4,8 @@ tests.test_ready_to_buy
 
 Ready to buy more (core/ready_to_buy.py; BUSINESS_DESK plan step 6): a repeat customer's score climbs through their
 usual gap between orders, peaks as it passes and fades to nothing at twice it; an open order means they're buying
-now; two orders are held below certainty; said with why and what they order most, on the page and by voice.
+now; two orders are held below certainty; an Etsy order counts from the day it sold; said with why and what they
+order most, on the page and by voice.
 """
 
 from __future__ import annotations
@@ -47,6 +48,17 @@ def shop(tmp_path, monkeypatch):
         world.business.update_order(order.order_id, status="Delivered")
         world.business.get_order(order.order_id).created_at = day + "T09:00:00"
     return world
+
+
+def test_an_etsy_order_counts_from_the_day_it_sold_not_the_day_it_came_in():
+    from types import SimpleNamespace as E
+
+    from core.etsy_orders import sold_on
+
+    brought_in = "2026-11-30T09:00:00"
+    assert sold_on(E(notes="Etsy order 9, sold 09/14/2026", created_at=brought_in)) == date(2026, 9, 14)
+    assert sold_on(E(notes="", created_at=brought_in)) == date(2026, 11, 30)
+    assert sold_on(E(notes="sold someday", created_at="")) is None
 
 
 def test_a_due_customer_is_said_with_why_and_the_next_offer_on_the_page_and_by_voice(shop):

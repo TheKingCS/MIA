@@ -37,7 +37,8 @@ missions, and the specialists (another session is building them).
 6. **Ready to buy more** (built 2026-11-30, core/ready_to_buy.py): a customer's repeat orders and how recent,
    said as a score with why, and the next offer; on the Business page's customers and by voice ("who's ready
    to buy again?").
-7. **Posts drafted** from his finished builds and products, kept in a queue for his yes.
+7. **Posts drafted** (built 2026-11-30, core/post_queue.py) from his finished builds and products, kept in a queue
+   for his yes: one post a build, or a recipe's first; he copies it, posts it, and marks it posted or skips it.
 
 ## 2. A sharper local model (distillation)
 

@@ -4,7 +4,7 @@ tests.test_quote_followups
 
 Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a
 follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends;
-the daily check proposes them as MIA's cards, never drafting on her own; by voice and on the page too.
+the daily check proposes them as MIA's cards, each once, never drafting on her own; by voice and on the page too.
 """
 
 from __future__ import annotations
@@ -72,3 +72,11 @@ def test_a_quote_not_sent_has_no_follow_up_and_by_voice_one_is_drafted(shop):
         ACTION_TYPES["quote.followup"].describe(shop, {"quote_id": shop.quote.quote_id})
     shop.business.update_quote(shop.quote.quote_id, status="Sent")
     assert _action_follow_up_quote(shop, {"quote": "sarah"}).startswith("Drafted a follow-up for 12 by 16 deck")
+
+
+def test_each_follow_up_is_offered_once_and_letting_go_said_once(shop):
+    day = lambda n: datetime.combine(SENT + timedelta(days=n), datetime.min.time())  # noqa: E731
+    assert quote_followups.offer(shop, day(8))
+    assert quote_followups.offer(shop, day(9)) == []  # turned down or let expire: not every day
+    assert quote_followups.offer(shop, day(22))[0].message.startswith("No answer in three weeks")
+    assert quote_followups.offer(shop, day(23)) == []

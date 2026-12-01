@@ -161,9 +161,15 @@
         buttons(c.quiet ? btn("Write A Note", "btn-ghost btn-small", () => act({ kind: "customer.winback", params: { customer_id: c.id } })) : null,
           btn("Edit", "btn-ghost btn-small", () => edit("customer", c, c.name)), btn("Delete", "btn-ghost btn-small", () => del("customer", c))))))
         : el("p", { class: "empty" }, "No customers yet.")),
-    portfolio: () => section("Portfolio", null,
+    portfolio: () => [(page.posts || []).length ? section("Posts To Share", null, el("div", { class: "rows" },
+      page.posts.map((p) => el("div", { class: "row" }, el("div", {}, el("div", { class: "row-title" }, p.name),
+        el("div", { class: "row-sub" }, "Finished " + day(p.finished)), el("p", { class: "post-text" }, p.text)),
+        buttons(btn("Copy", "btn-amber btn-small", () => { MIAShell.copy(p.text); MIAShell.say("Copied the post about " + p.name + "."); }),
+          btn("Mark Posted", "btn-ghost btn-small", () => act({ kind: "post.done", params: { source: p.source } })),
+          btn("Skip", "btn-ghost btn-small", () => act({ kind: "post.skip", params: { source: p.source } }))))))) : null,
+      section("Portfolio", null,
       page.portfolio.length ? el("div", { class: "craft-grid" }, page.portfolio.map(portfolioCard))
-        : el("p", { class: "empty" }, "Finished builds show here with their photos. Feature your best ones.")),
+        : el("p", { class: "empty" }, "Finished builds show here with their photos. Feature your best ones."))],
   };
 
   function draw() {

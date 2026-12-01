@@ -7,8 +7,9 @@ more, a score from 0 to 100 of how due they are for their next one, with why, an
 ordered most), all from his own business book.
 
 How it's worked out (`score`, pure logic): their usual gap is the median of the days between their orders. The score
-is how far through that gap they are now, peaking at 100 when the gap has just passed and falling away after twice
-it (by then they're a regular gone quiet, core/customer_care.py's). An order still open means they're buying now: 0.
+is how far through that gap they are now, peaking at 100 when the gap has just passed, falling to 40 by twice it, and
+0 past that (by then they're a regular gone quiet, core/customer_care.py's). An order's day is the day it sold
+(core/etsy_orders.sold_on: an Etsy order's sale date, never the day it was brought in). An order still open means they're buying now: 0.
 More orders make the gap surer: with two orders the score is held to `TWO_ORDER_CAP`.
 
 `ranked` lists those `READY_FROM` or over, highest first; on the Business page (a customer's "ready to buy" with why)
@@ -24,14 +25,6 @@ from typing import Optional
 
 READY_FROM = 60
 TWO_ORDER_CAP = 80
-
-
-def _day(text: str):
-    """A record's YYYY-MM-DD as a date, or None."""
-    try:
-        return date.fromisoformat(str(text or "")[:10])
-    except ValueError:
-        return None
 
 
 def score(days: list, today: date, still_open: bool = False) -> Optional[dict]:
@@ -60,7 +53,9 @@ def score(days: list, today: date, still_open: bool = False) -> Optional[dict]:
 
 def ranked(context, today: Optional[date] = None) -> list[dict]:
     """Customers ready to buy more, highest score first: each {customer_id, name, score, gap, since, orders, offer,
-    why}; [] without the business book."""
+    why}, each order dated by the day it sold (core/etsy_orders.sold_on); [] without the business book."""
+    from core.etsy_orders import sold_on
+
     book = getattr(context, "business", None)
     if book is None:
         return []
@@ -69,7 +64,7 @@ def ranked(context, today: Optional[date] = None) -> list[dict]:
     for customer in book.customers:
         orders = [o for o in book.orders if o.customer_id == customer.customer_id and o.status != "Cancelled"]
         still_open = any(o.status in ("Open", "Building", "Ready") for o in orders)
-        found = score([_day(o.created_at) for o in orders], today, still_open)
+        found = score([sold_on(o) for o in orders], today, still_open)
         if not found or found["score"] < READY_FROM:
             continue
         offer = Counter(o.title for o in orders).most_common(1)[0][0]

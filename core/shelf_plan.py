@@ -6,7 +6,8 @@ Sales teach the shelf (docs/future/JARVIS_BRAINSTORM.md round 20): how many of e
 from what actually sold, so "print for stock" prints what sells (core/goods.demand does the same for market days).
 
 How it's worked out (`plan`, pure logic): the pieces of each printed recipe sold on orders (Etsy's and his own, not
-cancelled) in the last `WINDOW_DAYS`, as a weekly rate; enough for `COVER_WEEKS` at that rate is the shelf to keep,
+cancelled) in the last `WINDOW_DAYS` (by the day each sold, core/etsy_orders.sold_on, never the day it was brought
+in), as a weekly rate; enough for `COVER_WEEKS` at that rate is the shelf to keep,
 rounded up; less what's on hand (its product's stock) is what to print, in whole prints (a print makes `makes`
 pieces). An order's quantity for a printed recipe is its prints (core/print_queue.py), so its pieces are quantity ×
 makes. A product with no sales in the window isn't suggested: nothing teaches it yet.
@@ -36,21 +37,22 @@ def plan(sold: float, on_hand: float, makes: float) -> dict:
 
 
 def for_shop(context, today: Optional[date] = None) -> list[dict]:
-    """Each printed product that sold in the window, with its shelf (see the module docstring), the most short
-    first; [] without the business book or printed recipes."""
+    """Each printed product that sold in the window (by the day each order sold, core/etsy_orders.sold_on), with its
+    shelf (see the module docstring), the most short first; [] without the business book or printed recipes."""
+    from core.etsy_orders import sold_on
     from core.print_queue import recipes_printed
 
     book = getattr(context, "business", None)
     if book is None:
         return []
     today = today or date.today()
-    since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
+    since = today - timedelta(days=WINDOW_DAYS)
     products = getattr(context, "products", None)
     out = []
     for recipe in recipes_printed(context):
         makes = float(recipe.makes or 1)
         sold = sum(float(o.quantity or 0) * makes for o in book.orders
-                   if o.recipe_id == recipe.recipe_id and o.status != "Cancelled" and (o.created_at or "")[:10] >= since)
+                   if o.recipe_id == recipe.recipe_id and o.status != "Cancelled" and (sold_on(o) or date.min) >= since)
         if sold <= 0:
             continue
         product = products.get_product(recipe.product_id) if products is not None and recipe.product_id else None

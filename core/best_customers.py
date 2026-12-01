@@ -28,7 +28,7 @@ SHOW = 5
 
 
 def ranked(context, today: Optional[date] = None) -> list[dict]:
-    """Every customer with orders: {name, orders, paid (each ledger entry once), last (YYYY-MM-DD), quiet (none open)},
+    """Every customer with orders: {customer_id, name, orders, paid (each ledger entry once), last (YYYY-MM-DD), quiet (none open)},
     best first; [] without the book."""
     book = getattr(context, "business", None)
     if book is None:
@@ -57,7 +57,8 @@ def ranked(context, today: Optional[date] = None) -> list[dict]:
         still_open = any(o.status in ("Open", "Building", "Ready") for o in orders)
         quiet = (len(orders) >= 2 and bool(last) and not still_open
                  and last < (today - timedelta(days=QUIET_DAYS)).isoformat())
-        out.append({"name": customer.name, "orders": len(orders), "paid": paid, "last": last, "quiet": quiet})
+        out.append({"customer_id": customer.customer_id, "name": customer.name, "orders": len(orders), "paid": paid,
+                    "last": last, "quiet": quiet})
     return sorted(out, key=lambda c: (-c["paid"], -c["orders"], c["name"]))
 
 

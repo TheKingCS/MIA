@@ -3,9 +3,9 @@ tests.test_customer_care
 ==========================
 
 Reviews and win-backs (core/customer_care.py; BUSINESS_DESK plan step 4): a delivered order gets a review request
-drafted three days after its delivery was noticed, once, never for Etsy's own orders; a regular gone quiet gets a short
-note, once in half a year; the daily check proposes each as MIA's card and never drafts on her own; on the page and by
-voice too.
+drafted three days after its delivery was noticed, once, never for Etsy's own orders nor for one already delivered
+when she first looked; a regular gone quiet (found by id, never by a shared name) gets a short note, once in half a
+year; the daily check proposes each as MIA's card once and never drafts on her own; on the page and by voice too.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ TODAY = date(2026, 11, 30)
 @pytest.fixture
 def shop(tmp_path, monkeypatch):
     """The engine's world with the business book, email drafts, Sarah's delivered planter and Tom, a regular with two
-    old delivered orders."""
+    old delivered orders, and the record watching since before they were delivered."""
     from core.actions import ActionCenter
     from core.business_book import BusinessBook
     from core.email_drafts import EmailDrafts
@@ -41,6 +41,7 @@ def shop(tmp_path, monkeypatch):
         world.business.update_order(order.order_id, status="Delivered")
         world.business.get_order(order.order_id).created_at = "2026-01-10T09:00:00"
     world.tom = tom
+    customer_care._keep(world, {"started": "2026-01-01"})  # watching since before these were delivered
     return world
 
 
@@ -83,6 +84,28 @@ def test_the_daily_check_proposes_cards_and_never_drafts_on_her_own(shop):
     assert shop.email_drafts.count() == 0  # cards, not drafts
     kinds = sorted(p.kind for p in [p for pid in {getattr(q, "profile_id", None) for q in shop.actions._proposals.values()} for p in shop.actions.pending(pid)])
     assert "customer.winback" in kinds and "order.review_request" in kinds
+
+
+def test_the_first_look_leaves_out_orders_already_delivered(shop):
+    customer_care._keep(shop, {})  # never looked before
+    customer_care.notice_deliveries(shop, TODAY)
+    assert customer_care.review_due(shop, TODAY + timedelta(days=30)) == []
+    late = shop.business.add_order("Egg rack", customer_id=shop.order.customer_id)
+    shop.business.update_order(late.order_id, status="Delivered")
+    customer_care.notice_deliveries(shop, TODAY + timedelta(days=1))  # delivered after the first look: known
+    assert [o.title for o in customer_care.review_due(shop, TODAY + timedelta(days=4))] == ["Egg rack"]
+
+
+def test_a_card_is_offered_once_and_never_again_after_he_lets_it_go(shop):
+    customer_care.notice_deliveries(shop, TODAY - timedelta(days=4))
+    assert customer_care.offer(shop, datetime.combine(TODAY, datetime.min.time()))
+    assert customer_care.offer(shop, datetime.combine(TODAY + timedelta(days=1), datetime.min.time())) == []
+
+
+def test_a_quiet_regular_is_found_by_id_never_by_a_shared_name(shop):
+    other = shop.business.add_customer("Tom Reed", email="other.tom@example.com")
+    shop.business.add_order("Seed pots", customer_id=other.customer_id)  # an open order: not quiet
+    assert [c.customer_id for c in customer_care.quiet(shop, TODAY)] == [shop.tom.customer_id]
 
 
 def test_the_actions_refuse_what_isnt_ready_and_voice_drafts_them(shop):

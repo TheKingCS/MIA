@@ -73,7 +73,7 @@ REGISTRY: dict[str, Retention] = {
         workout_sessions.json workout_templates.json world_map.json game.json good_news_following.json
         data_logger_readings.json mission_proposals.json capture_proposals.json decided.json
         requirements.json homestead_snapshots.json part_specs.json bench_builds.json condition_watches.json standing_reports.json
-        print_queue.json quote_followups.json customer_care.json""",
+        print_queue.json quote_followups.json customer_care.json posts.json""",
             "record", _RECORD, True),
     **_many("""life_events.jsonl inbox_reading.jsonl corrections.jsonl memory_corrections.jsonl sureness.jsonl
         skill_xp_log.json component_usage_log.json inventory_usage_log.json material_usage_log.json

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1995 files, 422,263 lines; 1995 files describe themselves; 22,798 of 22,944 classes and functions are documented.
+1997 files, 422,685 lines; 1997 files describe themselves; 22,825 of 22,971 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-775 files, 225,724 lines; 11,104 of 11,182 classes and functions documented
+776 files, 226,018 lines; 11,120 of 11,198 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -496,6 +496,7 @@
 - `core/play_actions.py`: Recreation (core/recreation.py, DEC-0098) through the action contract (core/actions.py): `play.log` (a game or sport played) and `play.delete`. The log writes through atomic_write_text, so "undo that" takes it back. Children play too: both are child-safe.
 - `core/port_scanner.py`: Pure-Python TCP connect-scan port scanner — docs/ROADMAP.md milestone 11.5, Field Kit's Security/Network Toolkit. Deliberately doesn't wrap `nmap`: `nmap` isn't installed in this dev sandbox and can't be added without sudo (the same "no sudo" wall as every other missing system package this project h
 - `core/portal_pictures.py`: The picture inside each portal in the Nexus, chosen by the person (DEC-0140's "portal pictures painted by MIA"; since DEC-0153 the Nexus's portals are the person's Living Worlds stories, core/web_nexus.worlds, and the word "area" in the setting and the action means a portal's id).
+- `core/post_queue.py`: Posts drafted (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 7): his finished builds and products as short posts for him to share, kept in a queue for his yes. Nothing is posted by MIA: he copies one and posts it himself, then marks it posted, or skips it.
 - `core/power_actions.py`: Power's changes on the web (DEC-0113 canvas, DEC-0125 parity: Power had no phone screen). Energy sources (solar, a generator, propane, a battery bank) are added, renamed and removed through the shared record kinds (`energy_source.add` / `.edit` / `.delete`, core/record_actions.py), and a reading is 
 - `core/power_manager.py`: Power monitoring — docs/ROADMAP.md milestone 7.2. Defines a small backend-agnostic interface (`PowerBackend`, same shape as core/llm_manager.py's `LLMBackend` and core/voice_manager.py's `STTBackend`/`TTSBackend`), with one concrete implementation, `PsutilBatteryBackend`, using psutil's cross-platfo
 - `core/power_picture.py`: The whole property's power (Zac, 2026-11-24: "will manage ... my power systems"; docs/future/SMART_AG_PLAN.md phase A3): what has to keep running, how long the battery carries it, what the solar has been making, and the generator's days on the fuel in his records.
@@ -1074,7 +1075,7 @@
 
 ## tests/: the test suite: what each part must do
 
-807 files, 113,407 lines; 9,317 of 9,385 classes and functions documented
+808 files, 113,529 lines; 9,328 of 9,396 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1147,7 +1148,7 @@
 - `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
-- `tests/test_business_cash.py`: The business's money watched (core/business_cash.py; BUSINESS_DESK plan step 5): a charge far past its category's usual, money owed two weeks after delivery, and a month heading well short of usual, each judged against his own ledger; offered through the daily check `unusual`, on the Business page a
+- `tests/test_business_cash.py`: The business's money watched (core/business_cash.py; BUSINESS_DESK plan step 5): a charge far past its category's usual, money owed two weeks after delivery (never on an Etsy order: Etsy took its payment), and a month heading well short of usual, each judged against his own ledger; an expense with n
 - `tests/test_business_morning.py`: The business part of his morning (core/business_morning, the business desk's step 1): yesterday's sales and payments, new orders and customers; quotes a week past when they were sent with no answer (an expired one said as expired), orders due today or late and not delivered, money owed on delivered 
 - `tests/test_business_report.py`: Unit tests for core.business_report — no Qt, no manager instances, same shape as tests/test_budget_nudges.py. Asserts on the literal returned HTML string's real content rather than just "it doesn't crash."
 - `tests/test_business_tagging.py`: Sorting bank charges to businesses (core/business_tagging.py): learning from the owner's choices, auto-tagging after a sync, the review list, the voice tools and the review dialog.
@@ -1212,7 +1213,7 @@
 - `tests/test_cross_routes.py`: The cross-route review of 2026-11-26: sentences two routes reached for, sent where they belong. A reminder's task never ends on a dangling word, a store's sale or the truck's gas is never a homestead watch, a bill paid is never a stray expense, a dozen cutting boards is never the eggs' price, a comm
 - `tests/test_cross_routes2.py`: The cross-route review's "falls to the model" sentences, answered in code: spending on a thing in any period, when he last paid rent or the truck, reports asked indirectly, and "remind me every month to ...".
 - `tests/test_curriculum.py`: MIA's curriculum (core/curriculum.py, DEC-0107): the tracks are whole and point at real files, mastery is counted from the nights' lessons, the next objective takes the tracks in turn, security lessons carry their rules, a night of school sets one lesson for it, and it all runs on the same learning-
-- `tests/test_customer_care.py`: Reviews and win-backs (core/customer_care.py; BUSINESS_DESK plan step 4): a delivered order gets a review request drafted three days after its delivery was noticed, once, never for Etsy's own orders; a regular gone quiet gets a short note, once in half a year; the daily check proposes each as MIA's 
+- `tests/test_customer_care.py`: Reviews and win-backs (core/customer_care.py; BUSINESS_DESK plan step 4): a delivered order gets a review request drafted three days after its delivery was noticed, once, never for Etsy's own orders nor for one already delivered when she first looked; a regular gone quiet (found by id, never by a sh
 - `tests/test_cut_back.py`: "Where can I cut back?" from his own records (core/money_periods.cut_back, the money-stress conversation check 2026-11-26): what he chooses this month against his usual, then his recurring bills, never a fixed cost.
 - `tests/test_daily_occasions.py`: Unit tests for core.daily_occasions' pure decision logic — no Qt, no real clock, no manager instances needed.
 - `tests/test_daily_reminder.py`: A reminder every day goes on the calendar (core/assistant_turn._daily_reminder_reply; the eleventh review: "remind me every morning to give the dog his meds" had nowhere to go): a daily event from today, at the time said ("every night at 9" is 21:00), undoable through add_calendar_event; the calenda
@@ -1555,6 +1556,7 @@
 - `tests/test_planting_now.py`: What to plant now and when to plant one crop (core/planting_now.py), from his last spring frost: each crop's next step (start indoors, transplant or sow) and its date, a step just past still fine, a window long past said so, the coming spring used once this one is well behind (a date saved with its 
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c
 - `tests/test_portal_pictures.py`: Portal Pictures (core/portal_pictures.py, DEC-0140; the Nexus's portals are the person's stories since DEC-0153): the person puts one of their own paintings in a story's portal in the Nexus, or has MIA paint one for it, and can put it back to the original; each person's Nexus is their own. Uses the 
+- `tests/test_post_queue.py`: Posts drafted (core/post_queue.py; BUSINESS_DESK plan step 7): a build he finished in the last month is a post waiting for him, a recipe counted once however many times it's built, in words from his records only; he marks one posted or skips it, and nothing is posted by MIA; by voice too.
 - `tests/test_power_manager.py`: Unit tests for core.power_manager. should_warn_low_battery() is tested directly with constructed PowerStatus objects (pure, deterministic — no psutil or real battery involved). PsutilBatteryBackend/PowerManager are tested against monkeypatched psutil.sensors_battery(), same approach as test_system_h
 - `tests/test_power_module.py`: Unit tests for modules.power.module's pure formatting functions — no Qt event loop needed. Same shape as tests/test_system_health.py's format_system_health test.
 - `tests/test_power_picture.py`: The homestead's power (core/power_picture.py): the essentials a day (his own, else typical and said so), the battery's hours on them, his solar's last 30 days in kWh against them, the generator's line, a load he says kept or taken off, and the questions reaching the tools; and the project picture re
@@ -1590,14 +1592,14 @@
 - `tests/test_question_plans.py`: Question plans (DEC-0052 step 2a, core/question_plans.py): the right plan for a question, lookups gathered by code onto a marked sheet, and an answer that never states a number MIA didn't look up; and the weekend's plan with each day's forecast, reached only by a weekend ahead; and the winter plan w
 - `tests/test_questlines.py`: Questlines and seasons (DEC-0028): linked chapters, each one a mission; finishing a chapter opens the next with MIA's line for it; seasons follow the date and the hemisphere; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_quick_capture.py`: Quick capture (core/quick_capture.py, gui/quick_capture_dialog.py), 2026-10-01: type anything, MIA files it; nothing is ever lost.
-- `tests/test_quote_followups.py`: Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends; the daily check proposes them as MIA's cards, never drafting on h
+- `tests/test_quote_followups.py`: Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends; the daily check proposes them as MIA's cards, each once, never dr
 - `tests/test_rain_catchment.py`: Water off a roof (core/rain_catchment.py): a roof's square feet read from words, gallons an inch kept after gutters and the first flush, what his logged rain would have caught, his beds' monthly need (4.33 weeks) set against it, and the question reaching the tool.
 - `tests/test_rain_gauge.py`: His rain gauge (core/weather_watch.py `rain_inches`, `rain_this_week`, tool log_rain): rainfall read as he says it (inches, fractions, "a quarter of an inch", millimeters, a bare number), kept in the data logger in inches, the last seven days added up, and the watering answer led by the week's real 
 - `tests/test_rarity.py`: Unit tests for core.rarity's pure functions.
 - `tests/test_read_back.py`: Tests for the generic read-back after a change (DEC-0218, LS-05, core/read_back.py): the files a change wrote still hold what it left, and the records its history names still resolve, unless it removed them.
 - `tests/test_readiness.py`: Tests for FW-04's readiness and watchdog (core/sd_notify.py, core/runtime.py), the self-test's refusal of a folder with anything in it (core/self_test.py), and the image's health checks and night updates (os/files/): staged at night, applied when he restarts, never by a restart of her own.
 - `tests/test_ready_kit.py`: The 72-hour kit (core/ready_kit.py): Ready.gov's basic kit checked against his inventory and pantry by whole words (a headlamp is a light; a car battery, Atlas mason jars, MAP-Pro gas and lighter fluid are nothing), its 14 basic things counted and the additional supplies said apart, water and food a
-- `tests/test_ready_to_buy.py`: Ready to buy more (core/ready_to_buy.py; BUSINESS_DESK plan step 6): a repeat customer's score climbs through their usual gap between orders, peaks as it passes and fades to nothing at twice it; an open order means they're buying now; two orders are held below certainty; said with why and what they 
+- `tests/test_ready_to_buy.py`: Ready to buy more (core/ready_to_buy.py; BUSINESS_DESK plan step 6): a repeat customer's score climbs through their usual gap between orders, peaks as it passes and fades to nothing at twice it; an open order means they're buying now; two orders are held below certainty; an Etsy order counts from th
 - `tests/test_real_estate_manager.py`: Unit tests for core.real_estate_manager. Isolates _DATA_DIR _PROPERTIES_FILE (and core.budget_manager's own data files, since rental income/expenses are real Budget entries this manager filters) into a tmp_path scratch area, same monkeypatch pattern as test_budget_manager.py's isolated_paths.
 - `tests/test_real_estate_module.py`: Unit tests for modules.real_estate.module's pure formatters — no Qt event loop needed, same shape as tests/test_property_module.py.
 - `tests/test_recall_index.py`: Recall by meaning: refs and vectors only, every hit re-read from its store (core/recall_index.py, DEC-0210).
@@ -1886,7 +1888,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,037 lines
+126 files, 24,043 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

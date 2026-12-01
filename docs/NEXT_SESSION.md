@@ -5,7 +5,35 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-30 (Opus on the PC: adventures, then the 3D print business)*
+*Last updated: 2026-11-30 (Opus on the PC: adventures, the 3D print business, the business desk)*
+
+**2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
+according to spec sheets and brainstorm how to make MIA more Jarvis like ... and finish out the 3d printing set up").
+Each is drafted for his press or said through the gate; nothing sends or buys on its own:
+- Business desk steps 3 to 6 (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md):
+  - quote follow-ups at one and two weeks, let go at three (core/quote_followups.py);
+  - review requests three days after delivery, and notes to regulars gone quiet (core/customer_care.py);
+  - the business's money watched: an odd charge, money owed late, a month heading short (core/business_cash.py,
+    through the daily check `unusual`, and the Business page's Money Watch);
+  - a "ready to buy" score for repeat customers, with why and what they order most (core/ready_to_buy.py);
+  - posts drafted from his finished builds, kept for him to copy, mark posted or skip (core/post_queue.py).
+- A review of these found six problems, all fixed: Etsy orders were counted as owed (Etsy took the payment); the
+  first look would have flooded him with every old delivered order; a card he turned down came back daily (each is
+  offered once now, quote follow-ups too); a quiet regular was matched by name; Etsy history brought in at once was
+  dated the day it came in (now the day it sold, core/etsy_orders.sold_on); a docstring that said the score fades.
+- Jarvis round 20 (docs/future/JARVIS_BRAINSTORM.md):
+  - a need said in his words becomes the catalog part at his size;
+  - filament running low said once a week;
+  - "print another egg rack";
+  - his printer's real time said beside Bambu's;
+  - a failed print's codes explained, with what to check (core/print_failure.py);
+  - how many of each printed product to keep in stock, from what sold (core/shelf_plan.py).
+- A reminder for "on Monday" said on a Monday is now next Monday.
+- Waiting on Zac, unchanged: the printer's LAN setup (0zv), an Etsy app and Connect To Etsy (0zz), his figures
+  (0zx), what each file makes (0zy), whether connecting counts as his yes to keep the books (0zz2).
+- Next: the print's progress on the glasses (waits on their display step), Bambu's wiki in the offline library for
+  exact codes, and the business desk's learning loops (loop_coverage "todo": which follow-ups, reviews and posts
+  work).
 
 **2026-11-30, later: the 3D print business** (Zac: "MIA running and controlling all aspects of a 3D print business
 ... connect with my printer and make prints and watch them (Bambu Lab P1P) ... order materials, set up the store, get

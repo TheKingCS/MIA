@@ -568,6 +568,10 @@
   "check:customer_care": {
    "status": "todo",
    "why": "which review requests get a review and which notes bring a regular back should tune when and to whom she writes; the drafts and the orders that follow are the record it needs"
+  },
+  "action:post": {
+   "status": "todo",
+   "why": "which posts he marks posted and which he skips should tune what she drafts (which builds, which words); the marks in posts.json are the record it needs"
   }
  }
 }
