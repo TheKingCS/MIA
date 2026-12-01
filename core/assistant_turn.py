@@ -588,7 +588,7 @@ def _weekly_reminder_reply(context, prompt: str):
         return None
 
 
-def _reminder_reply(context, prompt: str):
+def _reminder_reply(context, prompt: str, titled: bool = False):
     """"Remind me to check the oil Saturday", in code (live sweep, 2026-11-25: offered the alarms, the model called no
     tool and said "You've been reminded"): what and the day his words name (and a time, when said) go on his calendar
     through add_calendar_event, so it's undoable like any change of hers. A time with no day stays the alarms'; a
@@ -603,7 +603,9 @@ def _reminder_reply(context, prompt: str):
     Fable review). A task ending on "before", "by", "and" or "or" is a deadline, the model's ("order feed before
     Friday": the cross-route review, 2026-11-26). A part of the day with no hour ("Saturday morning", "tonight") is
     that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
-    A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday"."""
+    A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
+    "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
+    `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that"."""
     first = _REMIND_FIRST.match(prompt.replace("’", "'"))
     day_words = None
     if first:
@@ -615,6 +617,10 @@ def _reminder_reply(context, prompt: str):
     if day_words is None:  # the day said after the task, never one inside it ("send the invoice by Friday on Monday")
         day_words = prompt.replace("’", "'")[found.end(1):]
     what = found.group(1).strip().rstrip(",")
+    if not titled and (re.fullmatch(r"(?:do |look into |check on |deal with |get to |work on |start on )?(?:that|it|"
+                                    r"this)", what, re.I) or (what.lower() == "do" and re.search(r"\bdo this\b",
+                                                                                                prompt, re.I))):
+        return None  # "remind me to do that Saturday": what "that" is is the conversation's (_then_reply)
     if re.search(r"\b(?:before|by|until|till|after|and|or|on|for)$", what, re.I):
         return None  # "order feed before Friday" is a deadline, not an event called "Order feed before" (cross-route review)
     args = with_his_day("add_calendar_event", {"title": what[:1].upper() + what[1:]}, day_words)
@@ -3169,6 +3175,10 @@ def _why_reply(context, conversation, prompt: str):
         return None
 
 
+_QUESTION = re.compile(r"^\s*(?:hey mia,? )?(?:what|how|when|where|which|who|why|should|can|could|would|is|are|do|does|"
+                       r"will)\b.{6,}", re.I)
+
+
 def _then_reply(context, conversation, prompt: str):
     """What comes after one of her code answers, from that answer (core/follow_on, the eleventh live sweep): "how much
     would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" or "add
@@ -3176,7 +3186,9 @@ def _then_reply(context, conversation, prompt: str):
     materials on its needs list (start_plan_project; never the grocery list), only after a build she really priced
     (cost_reply, never an iPad or a recipe). The question it follows is his last one that wasn't itself a follow-on,
     and a project she already started in this conversation is said as started, never made twice. None when his words
-    aren't one of those, or the question isn't one it follows (the model has it)."""
+    aren't one of those, or the question isn't one it follows (the model has it). Also (the twelfth sweep): a generator's or a solar array's cost; "how much should I sell it for?" after a
+    part she just made; "what should I preserve from that?" after the food plan; "remind me to do that Saturday",
+    titled from his last real question and made by `_reminder_reply` with its own day and time handling."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3198,6 +3210,27 @@ def _then_reply(context, conversation, prompt: str):
         if want == "cost":
             found = _own_tool_for(context, last)
             return follow_on.cost(context, found[0], last) if found else None
+        if want == "preserve":
+            found = _own_tool_for(context, last)
+            if found and found[0] == "food_plan":
+                from core import food_plan
+
+                return food_plan.say_preserve(context, last)
+            return None
+        if want == "price":
+            said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
+                              or []) if getattr(m, "role", "") == "assistant"), "")
+            return follow_on.print_price(context, said_last) if said_last.startswith("Made ") else None
+        if want == "remind":
+            # the question "that" is: his last real question, never a thanks or an earlier reminder (the review)
+            topic = next((q for q in reversed(asked) if _QUESTION.match(q) and not re.search(r"\bremind me\b", q, re.I)),
+                         None)
+            if topic is None:
+                return None
+            when = follow_on.REMIND_ASK.match(prompt).group("when")
+            subject = re.sub(r"\s+", " ", topic.strip().rstrip("?.! "))[:70]
+            # the reminder route keeps its own day and time handling (a time, "tonight", next week's same weekday)
+            return _reminder_reply(context, f"remind me to follow up on: {subject}, {when}", titled=True)
         from core.assistant_plan_actions import cost_reply
 
         priced = cost_reply(context, last)  # only a build she really priced: never an iPad, a recipe or a repair

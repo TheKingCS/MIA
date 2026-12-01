@@ -14,7 +14,11 @@ course). Each follow-on uses the question that was answered, never a guess at wh
   (its materials onto the project's needs list, his buying list for it). Each cost is read from the answer it follows
   (its own pounds of hay, its own does and bucks), so the two never disagree.
 
-`kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list"); core/assistant_turn._then_reply
+- **More** (the twelfth sweep): a generator's and a solar array's cost from their sized answers; "how much should I
+  sell it for?" after a part she made (`print_price`); "what should I preserve from that?" after the food plan; and
+  "remind me to do that Saturday", titled from the question it follows.
+
+`kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind"); core/assistant_turn._then_reply
 finds the question it follows and runs it.
 """
 
@@ -35,6 +39,18 @@ LIST_ASK = re.compile(r"^\s*(?:ok,? |okay,? |great,? )?(?:add|put) (?:those|the|
                       r"(?:materials|supplies|things|items|stuff|lumber)? ?(?:to|on) (?:my|the|a) (?:shopping|buying|"
                       r"hardware|materials)? ?list\s*[.!]?\s*$", re.I)
 
+PRICE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much should (?:i|we) (?:sell|charge for) (?:it|that|them|those|one)"
+                       r"(?: for)?|what should (?:i|we) (?:charge|sell (?:it|them|that) for)|what(?:'s| is) a good price "
+                       r"for (?:it|that|them|one))\s*[?.!]*\s*$", re.I)
+PRESERVE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?what (?:should|do) (?:i|we) (?:preserve|can|put (?:up|by)) (?:from|of|out of) "
+                          r"(?:that|it|this|those)\s*[?.!]*\s*$", re.I)
+REMIND_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? )?(?:hey mia,? )?(?:please |can you |could you )?remind me (?:to )?(?:do (?:that|it|this)|about (?:that|it|this)|(?:look "
+                        r"into|check on|deal with|get to|work on|start on) (?:that|it|this)) (?P<when>.+?)\s*[.!]?\s*$",
+                        re.I)
+GENERATOR = {"portable": (400.0, 1100.0), "large": (700.0, 1500.0), "switch": (150.0, 500.0)}  # to ~4,500 W,
+# to ~10,000 W, and an interlock kit or a manual transfer switch with its inlet
+STANDBY = ((3500.0, 7000.0), (8000.0, 15000.0))  # a 10 to 26 kW standby: the unit, then installed with its switch
+SOLAR_WATT = {"diy": (1.0, 1.75), "installed": (2.5, 3.5)}  # panels and inverter a watt, typical late 2026
 HAY_BALE = {"small": (8.0, 15.0), "round": (60.0, 100.0)}  # a typical late-2026 bale, varies a lot by region
 RABBIT = {"breeder": (40.0, 75.0), "cage": (60.0, 120.0), "feeder_waterer": 25.0}
 TREE_BAREROOT = (35.0, 60.0)
@@ -43,7 +59,8 @@ HIVE_MORE = (350.0, 500.0)  # each hive after it: the gear (veil, smoker, tool) 
 
 
 def kind(prompt: str) -> str:
-    """Pure logic. Which follow-on his words ask for: "cost", "project", "list", or ""."""
+    """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind", or
+    ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -51,6 +68,12 @@ def kind(prompt: str) -> str:
         return "project"
     if LIST_ASK.match(said):
         return "list"
+    if PRICE_ASK.match(said):
+        return "price"
+    if PRESERVE_ASK.match(said):
+        return "preserve"
+    if REMIND_ASK.match(said):
+        return "remind"
     return ""
 
 
@@ -62,7 +85,9 @@ def _money(value: float) -> str:
 
 
 def cost(context, tool: str, asked: str) -> Optional[str]:
-    """The cost of what one of her code answers worked out (`tool` answered `asked`), or None when it has none here."""
+    """The cost of what one of her code answers worked out (`tool` answered `asked`: the hay, the rabbits, the fruit
+    trees, the hives, a generator or a solar array, each read from that answer's own figures), or None when it has
+    none here (a solar answer that asked for his usage first has nothing to price)."""
     if tool == "hay_needed":
         from core import homestead_sums
 
@@ -106,6 +131,43 @@ def cost(context, tool: str, asked: str) -> Optional[str]:
                 f"{_money(n * TREE_BAREROOT[0])} to {_money(n * TREE_BAREROOT[1])}, typical late-2026 nursery prices, "
                 "plus stakes, trunk guards and mulch. A nursery's potted trees cost more; bare-root goes in early "
                 "spring.")
+    if tool == "generator_size":
+        from core import homestead_estimates
+
+        answer = homestead_estimates.generator_size(context, asked)
+        found = re.search(r"rated about ([\d,]+) running", answer)
+        if not found:
+            return None
+        watts = float(found.group(1).replace(",", ""))
+        slo, shi = GENERATOR["switch"]
+        switch = (f", plus an interlock kit or a transfer switch, about {_money(slo)} to {_money(shi)}, and an "
+                  "electrician's time to put it in")
+        if watts > 10000:
+            (ulo, uhi), (ilo, ihi) = STANDBY
+            return (f"A {watts / 1000:g} kW standby generator: about {_money(ulo)} to {_money(uhi)} for the unit, about "
+                    f"{_money(ilo)} to {_money(ihi)} installed with its automatic transfer switch and fuel line. Typical "
+                    "late-2026 prices; a large portable and an interlock costs a fraction of that.")
+        lo, hi = GENERATOR["portable" if watts <= 4500 else "large"]
+        return (f"A portable generator around {watts:,.0f} running watts: about {_money(lo)} to {_money(hi)} "
+                f"(inverter models cost more and run quieter and cleaner for electronics){switch}. Typical late-2026 "
+                "prices. Never a backfeed cord.")
+    if tool == "size_solar":
+        from core import solar_size
+
+        try:
+            answer = solar_size.say(context, asked)
+        except Exception:  # noqa: BLE001 - its own words differ: the model has it
+            return None
+        found = re.search(r"about ([\d.]+) kW of panels", answer)
+        if not found:
+            return None  # she asked for his usage first: nothing sized to price yet
+        watts = float(found.group(1)) * 1000
+        dlo, dhi = SOLAR_WATT["diy"]
+        ilo, ihi = SOLAR_WATT["installed"]
+        return (f"For about {watts / 1000:g} kW of panels: about {_money(watts * dlo)} to {_money(watts * dhi)} for the "
+                f"panels, inverter and mounts if you put them up yourself, or about {_money(watts * ilo)} to "
+                f"{_money(watts * ihi)} installed; check what credits or utility rebates apply where you are. A "
+                "battery is on top of that: ask \"how much battery storage do I need?\". Typical late-2026 prices.")
     if tool == "hives_for_honey":
         from core import more_sums
 
@@ -130,3 +192,46 @@ def project_args(asked: str) -> Optional[dict]:
     if not calc or calc == "house":
         return None
     return {"name": calc.replace("_", " "), "size": asked, "structure": asked}
+
+
+def print_price(context, said_before: str) -> Optional[str]:
+    """For "how much should I sell it for?" after a catalog part was made (her own words for it: its grams and its
+    print time): the plastic at a typical spool price, the printer's time at a typical rate, and the price that
+    covers them with packaging at his margin, in person and on Etsy (core/print_shop.price_for)."""
+    from core import print_shop
+
+    grams = re.search(r"about (\d+(?:\.\d+)?) g of filament", said_before) or \
+        re.search(r"\((\d+(?:\.\d+)?) g (?:of \w+ )?solid", said_before)
+    if not grams:
+        return None
+    minutes = 0.0
+    hours = re.search(r"about (?:(\d+)h ?)?(\d+)m to print", said_before)
+    if hours:
+        minutes = float(hours.group(1) or 0) * 60 + float(hours.group(2))
+    grams_n = float(grams.group(1))
+    plastic = grams_n / 1000 * 20.0
+    rate = print_shop._number(print_shop._setting(context, "printshop.machine_rate"))  # his own figures first
+    machine = minutes / 60 * (0.30 if rate is None else rate)
+    packaging = print_shop._number(print_shop._setting(context, "printshop.packaging"))
+    packaging = 0.50 if packaging is None else packaging
+    cost = plastic + machine + packaging
+    margin = print_shop._number(print_shop._setting(context, "printshop.margin"))
+    margin = print_shop.DEFAULT_MARGIN if margin is None else margin
+    local = print_shop.price_for(cost, "local", margin)
+    etsy = print_shop.price_for(cost, "etsy", margin)
+    parts = [f"{_money_cents(plastic)} of plastic (a typical spool price)"]
+    if machine:
+        parts.append(f"{_money_cents(machine)} of printer time")
+    parts.append(f"{_money_cents(packaging)} packaging")
+    return (f"It costs about {_money_cents(cost)} to make: " + ", ".join(parts) + ". Your own spool and time go in "
+            f"once you choose what the file makes on the Printer page. At your {margin:g}% margin: "
+            f"{_money_cents(local)} in person, {_money_cents(etsy)} on Etsy after its fees."
+            + (" Small parts sell best in sets: price a pack of 6 or 12." if grams_n < 60 else ""))
+
+
+def _money_cents(value: float) -> str:
+    """Money with its cents (a small part's price)."""
+    from core.region import money
+
+    return money(value)
+

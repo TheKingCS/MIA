@@ -827,7 +827,7 @@ def _build_context() -> AppContext:
     """A context with every store the golden cases use (the life-event history too), on temporary data, and the real
     model.
     The greenhouse link is there too, on its own temporary folder.
-    His learning paths are there too, on a temporary folder."""
+    His learning paths are there too, on a temporary folder, and the household folder's files (his prints)."""
     config = ConfigManager()
     events = EventBus()
     context = AppContext(config=config, events=events)
@@ -908,6 +908,9 @@ def _build_context() -> AppContext:
     app_stub.module_manager = module_manager
     MIAApplication._register_assistant_actions(app_stub)
 
+    # files kept in the household's folder (a print part's STL and slice: core/print_parts._folder) go to the
+    # temporary folder too, never his real data/prints (a live check, 2026-12-01, made a seed pot there)
+    context.home_dir = _TEMP_DATA_DIR
     return context
 
 

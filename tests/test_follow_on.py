@@ -5,7 +5,8 @@ tests.test_follow_on
 What comes after one of her code answers, from that answer (core/follow_on.py and core/assistant_turn._then_reply, an
 eleventh live sweep in one conversation, 2026-12-01): "how much would that cost?" after the hay, the rabbits, the
 fruit trees or the hives is its cost; "make it a project" after a structure's cost starts its project at his size;
-"add those materials to my list" then says they're on its needs list already, never the grocery list.
+"add those materials to my list" then says they're on its needs list already, never the grocery list. And a
+twelfth's: a generator's cost, what to preserve from the food plan, a part's price, "remind me to do that Saturday".
 """
 
 from __future__ import annotations
@@ -78,3 +79,57 @@ def test_a_project_only_follows_a_build_she_priced():
 def test_a_cost_after_a_chat_is_never_hers():
     assert assistant_turn._then_reply(E(assistant_actions=None), _convo("I had a rough day", "how much would that cost?"),
                                       "how much would that cost?") is None
+
+
+def test_the_twelfth_sweeps_follow_ons(monkeypatch):
+    """A generator's cost from its sized answer, what to preserve from the food plan, a part's price from what she
+    just made, and "remind me to do that Saturday" titled from the question it follows."""
+    context = E(assistant_actions=None)
+    said = assistant_turn._then_reply(context, _convo("what size generator do I need?", "how much would that cost?"),
+                                      "how much would that cost?")
+    assert said.startswith("A portable generator around 2,000 running watts: about $400 to $1,100")
+    said = assistant_turn._then_reply(context, _convo("how much should I plant to feed my family of 4?",
+                                                      "what should I preserve from that?"),
+                                      "what should I preserve from that?")
+    assert said.startswith("To put by a year's worth for 4 people")
+    made = E(messages=[E(role="user", content="make me a seed starting pot"),
+                       E(role="assistant", content="Made seed-starting-pot.stl: about 36m to print and about 19 g of "
+                                                   "filament (6.5 m)."),
+                       E(role="user", content="how much should I sell it for?")])
+    said = assistant_turn._then_reply(context, made, "how much should I sell it for?")
+    assert said.startswith("It costs about $1.06 to make: $0.38 of plastic (a typical spool price), $0.18 of "
+                           "printer time")
+    ran = []
+
+    class Actions:
+        _actions = {"add_calendar_event": 1}
+
+        def execute(self, c, name, args):
+            ran.append((name, args))
+            return "added"
+
+    assistant_turn._then_reply(E(assistant_actions=Actions()), _convo("what should I plant this month?",
+                                                                     "remind me to do that saturday"),
+                               "remind me to do that saturday")
+    assert ran[0][1]["title"] == "Follow up on: what should I plant this month" and ran[0][1]["date"]
+    assert assistant_turn._reminder_reply(E(), "remind me to do that saturday") is None
+
+
+def test_a_reminder_about_that_keeps_its_time_and_follows_a_real_question():
+    """The review (2026-12-01): "Saturday at 3pm" keeps its time, "ok thanks" is never what "that" is."""
+    ran = []
+
+    class Actions:
+        _actions = {"add_calendar_event": 1}
+
+        def execute(self, c, name, args):
+            ran.append(args)
+            return "added"
+
+    context = E(assistant_actions=Actions())
+    assistant_turn._then_reply(context, _convo("what should I plant this month?", "ok thanks",
+                                               "remind me to do that saturday at 3pm"),
+                               "remind me to do that saturday at 3pm")
+    assert ran[0]["title"] == "Follow up on: what should I plant this month" and ran[0]["time"] == "15:00"
+    assert assistant_turn._then_reply(context, _convo("ok thanks", "remind me to do that saturday"),
+                                      "remind me to do that saturday") is None
