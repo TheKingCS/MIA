@@ -23,8 +23,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   them; his battery's hours, size and charge too (e3567f72); a third sweep: meat rabbits and chickens, selling
   prints, cutting the electric bill, homestead spending, what to preserve (1ebe97f7); a fourth: butchering age, hay,
   flock feed cost, the cheapest heat with his fuel prices (8c63471c); then pricing his goods from his recipe
-  (core/goods_price.py) and the acres self-sufficiency takes (core/land_need.py). Still to do from it: savings to
-  quit his job (needs his living costs: a runway from his budget's spending and savings).
+  (core/goods_price.py), the acres self-sufficiency takes (core/land_need.py) and what quitting his job takes
+  (core/quit_runway.py, 85123550). Have a fresh reviewer try everyday sentences on these last three's routes.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
