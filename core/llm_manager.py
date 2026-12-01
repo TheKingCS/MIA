@@ -542,7 +542,8 @@ class LLMManager:
     def _ask_unlocked(self, call):
         """_ask's work, with no store lock held: the home computer, else this device's model, else the next smaller
         one (`_fall_back`). Ollama is woken only when its server doesn't answer; a model that fails on a running
-        server, or again after a wake, goes to the smaller one."""
+        server, or again after a wake, goes to the smaller one. Its `level` says when the chosen model ran on the
+        processor (`_on_processor`)."""
         from core.home_link import HOME_PC
 
         if self.home is not None and self.home_reach.up():
@@ -569,8 +570,32 @@ class LLMManager:
                     failed = again
             if not retried:
                 return self._fall_back(call, failed)
-        self.level = self._local_level()
+        self.level = self._local_level() + self._on_processor(self._backend)
         return result
+
+    def _on_processor(self, backend) -> str:
+        """", on the processor (the graphics card isn't in use)" when this computer's Ollama ran the chosen model with
+        none of it on the graphics card (REQ-HW-012), else "": asked at most once a minute, and logged as a warning
+        once a run (found 2026-12-01: a failed Ollama update had left every model on the processor, answers taking 100
+        to 300 seconds, and nothing said so for the chosen model, only for the smaller fallback)."""
+        import time
+
+        if not isinstance(backend, OllamaBackend) or self.home is not None:
+            return ""
+        asked, share = getattr(self, "_gpu_seen", (float("-inf"), None))
+        if time.monotonic() - asked > 60:
+            try:
+                share = backend.on_gpu()
+            except Exception:  # noqa: BLE001 - a status word, never a failed turn
+                share = None
+            self._gpu_seen = (time.monotonic(), share)
+        if share != 0:
+            return ""
+        if not getattr(self, "_cpu_warned", False):
+            self._cpu_warned = True
+            log.warning("The model %s is running on the processor, not the graphics card: answers will be slow. "
+                        "Ollama's own log (server.log) says whether it found the graphics card.", backend._model)
+        return ", on the processor (the graphics card isn't in use)"
 
     def _fall_back(self, call, failed: Exception):
         """The chosen model failed or timed out (REQ-AI-013): the next local model it has from `llm.fallback_models`

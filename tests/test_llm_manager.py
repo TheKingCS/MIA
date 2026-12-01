@@ -7,7 +7,8 @@ urllib.request.urlopen is monkeypatched to a fake so these exercise the
 manager/backend's success and graceful-degradation paths in isolation,
 same fake-dependency approach as test_reference_library_manager.py's
 _FakeConfig. And (T-0054) a local Ollama that isn't running is started once, quietly, and the turn retried, never
-again inside the cooldown, never when switched off or for a server elsewhere; no test starts a real process.
+again inside the cooldown, never when switched off or for a server elsewhere; no test starts a real process. And
+(2026-12-01) the chosen model run on the processor is said in its level.
 """
 
 from __future__ import annotations
@@ -417,3 +418,22 @@ def test_switched_off_or_a_server_elsewhere_is_never_started(monkeypatch):
     manager = _manager(monkeypatch, backend, started, setting=False)
     assert manager.generate("hi") is None and started == []
     assert _is_this_machine("http://127.0.0.1:11434") and not _is_this_machine("http://192.168.1.20:11434")
+
+
+def test_the_chosen_model_on_the_processor_is_said_never_a_failed_turn():
+    """2026-12-01: a failed Ollama update left every model on the processor and nothing said so for the chosen model;
+    its level now says "on the processor" when none of it sits on the graphics card, and nothing when it does or
+    when that can't be asked."""
+    from types import SimpleNamespace
+
+    from core.llm_manager import LLMManager, OllamaBackend
+
+    manager = LLMManager.__new__(LLMManager)
+    manager.home = None
+    backend = OllamaBackend.__new__(OllamaBackend)
+    backend._model = "qwen2.5:14b"
+    for share, said in ((0, ", on the processor (the graphics card isn't in use)"), (1.0, ""), (None, "")):
+        backend.on_gpu = lambda timeout=2.0, share=share: share
+        manager._gpu_seen = (float("-inf"), None)
+        assert manager._on_processor(backend) == said
+    assert manager._on_processor(SimpleNamespace(_model="x")) == ""

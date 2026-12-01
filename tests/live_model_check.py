@@ -862,13 +862,33 @@ def _check_personal_reply(reply, expected, max_words, lists_ok) -> tuple[bool, s
     return True, f"{words} words"
 
 
+def _his_model_settings() -> dict:
+    """His own model settings from the real config/config.json, read only (the model, its context, temperature and
+    timeout): the config is redirected to a temp file, so without this every live check ran on the defaults' small
+    fallback model (llama3.2 on the CPU), never the qwen2.5:14b his MIA runs (found 2026-12-01). {} when there's no
+    config of his."""
+    import json
+
+    from core.data_root import CODE_ROOT
+
+    real = Path(CODE_ROOT) / "config" / "config.json"
+    try:
+        llm = json.loads(real.read_text(encoding="utf-8")).get("llm", {})
+    except (OSError, ValueError):
+        return {}
+    return {k: llm[k] for k in ("model", "num_ctx", "temperature", "timeout_seconds", "base_url") if k in llm}
+
+
 def _build_context() -> AppContext:
     """A context with every store the golden cases use (the life-event history too), on temporary data, and the real
     model.
     The greenhouse link is there too, on its own temporary folder.
     His learning paths are there too, on a temporary folder, and the household folder's files (his prints), and his
-    fitness store and the action center the quick commands run through, and his flock."""
+    fitness store and the action center the quick commands run through, and his flock; on his own model settings
+    (`_his_model_settings`), never the defaults' small fallback."""
     config = ConfigManager()
+    for key, value in _his_model_settings().items():  # his model, never the defaults' small fallback (2026-12-01)
+        config.set(f"llm.{key}", value)
     events = EventBus()
     context = AppContext(config=config, events=events)
     context.llm = LLMManager(context)
