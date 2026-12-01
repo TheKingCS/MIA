@@ -70,7 +70,8 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
     business yet); the customers stay everyone's. What's paid on an order is `business_actions._paid` (its payments
     and a sale on its build), and "owed" counts every order not cancelled, delivered ones too, as "who owes me"
     does. A customer's `quiet` says they're a regular gone quiet with no note yet (core/customer_care.quiet), for the
-    page's Write A Note. `cash_watch`: the business's money findings (core/business_cash.findings), each {title,
+    page's Write A Note; its `ready` ({score, why, offer}, or None) how due they are for another order
+    (core/ready_to_buy.ranked). `cash_watch`: the business's money findings (core/business_cash.findings), each {title,
     text}. Not available without a business book."""
     from core.business_actions import CUSTOMER, ORDER, QUOTE, quote_figures
     from core.record_actions import record_form
@@ -134,6 +135,11 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
         quiet_ids = {c.customer_id for c in customer_care.quiet(context, today or date.today())}
     except Exception:  # noqa: BLE001 - the page shows without the quiet flags
         quiet_ids = set()
+    try:
+        from core import ready_to_buy
+        ready = {r["customer_id"]: r for r in ready_to_buy.ranked(context, today)}
+    except Exception:  # noqa: BLE001 - the page shows without the ready scores
+        ready = {}
     for c in sorted(book.customers, key=lambda c: c.name.lower()):
         theirs = [o for o in orders if o["values"]["customer_id"] == c.customer_id]
         spent = sum(revenue[i].amount for o in book.orders if o.customer_id == c.customer_id
@@ -141,6 +147,8 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
         customers.append({"id": c.customer_id, "name": c.name, "phone": c.phone, "email": c.email, "notes": c.notes,
                           "orders": len(theirs), "open_orders": sum(1 for o in theirs if o["open"]),
                           "spent": _money(spent) if spent else "", "quiet": c.customer_id in quiet_ids,
+                          "ready": ({"score": ready[c.customer_id]["score"], "why": ready[c.customer_id]["why"],
+                                     "offer": ready[c.customer_id]["offer"]} if c.customer_id in ready else None),
                           "values": {f.name: getattr(c, f.name) for f in CUSTOMER.fields}})
 
     portfolio = []

@@ -309,6 +309,14 @@ def _business_morning(context, arguments: dict) -> str:
     return business_morning.say(context, clock.today(context))
 
 
+def _ready_to_buy(context, arguments: dict) -> str:
+    """Tool ready_to_buy: repeat customers due for another order, each scored with why and the next offer
+    (core/ready_to_buy.py)."""
+    from core import ready_to_buy
+
+    return ready_to_buy.say(context)
+
+
 def _business_cash(context, arguments: dict) -> str:
     """Tool business_cash: the business's money watched (core/business_cash.py): odd charges, payments late, the
     month's pace."""
@@ -328,6 +336,7 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     """Registers check_my_prices (products selling under their materials and time at his rate,
     core/product_pricing.py), business_morning (what came in yesterday and what's waiting on him,
     core/business_morning.py), business_cash (the business's money against its usual, core/business_cash.py),
+    ready_to_buy (repeat customers due for another order, scored, core/ready_to_buy.py),
     best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
@@ -387,6 +396,9 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          ("business this morning", "business update", "business doing", "how's the business",
           "how is the business", "came in to the business", "came into the business", "waiting on me in the business",
           "business briefing", "business rundown", "state of the business", "business do yesterday"))
+    tool("ready_to_buy", "Repeat customers due for another order: a score out of 100 from their usual gap between "
+         "orders and how long it's been, with why, and what they order most.", {}, [], _ready_to_buy,
+         ("ready to buy", "ready to order", "due for another order", "customers due", "who might order"))
     tool("business_cash", "The business's money watched against its own usual: a charge out of pattern, money owed "
          "late on delivered orders, and whether this month's sales are on pace.", {}, [], _business_cash,
          ("business money", "business's money", "business cash", "money in the business", "business on pace",

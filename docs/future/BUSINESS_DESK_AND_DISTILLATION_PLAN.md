@@ -34,7 +34,9 @@ missions, and the specialists (another session is building them).
 5. **Business cash watched** (built 2026-11-30, core/business_cash.py): a charge out of the business's pattern, a
    payment late, a month heading short, each against his own ledger; through the daily check `unusual`, the
    Business page's Money Watch and by voice ("how's the business money?").
-6. **Ready to buy more**: a customer's repeat orders and how recent, said as a score with why, and the next offer.
+6. **Ready to buy more** (built 2026-11-30, core/ready_to_buy.py): a customer's repeat orders and how recent,
+   said as a score with why, and the next offer; on the Business page's customers and by voice ("who's ready
+   to buy again?").
 7. **Posts drafted** from his finished builds and products, kept in a queue for his yes.
 
 ## 2. A sharper local model (distillation)

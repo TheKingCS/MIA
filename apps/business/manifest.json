@@ -61,7 +61,8 @@
       "follow_up_quote",
       "ask_for_review",
       "write_to_quiet_customers",
-      "business_cash"
+      "business_cash",
+      "ready_to_buy"
     ],
     "actions": [
       "customer.add",
@@ -131,7 +132,8 @@
       "write_to_quiet_customers": "act_within_grant",
       "order.review_request": "act_within_grant",
       "customer.winback": "act_within_grant",
-      "business_cash": "observe"
+      "business_cash": "observe",
+      "ready_to_buy": "observe"
     },
     "outside": []
   },

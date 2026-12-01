@@ -155,7 +155,9 @@
       page.customers.length ? el("div", { class: "rows" }, page.customers.map((c) => el("div", { class: "row money-row" },
         el("div", {}, el("div", { class: "row-title" }, c.name),
           el("div", { class: "row-sub" }, [c.phone, c.email, c.orders ? c.orders + (c.orders === 1 ? " order" : " orders") : null,
-            c.spent ? "paid " + c.spent : null, c.quiet ? "gone quiet" : null].filter(Boolean).join(" · "))),
+            c.spent ? "paid " + c.spent : null, c.quiet ? "gone quiet" : null].filter(Boolean).join(" · ")),
+          c.ready ? el("div", { class: "row-sub" }, "Ready to buy, " + c.ready.score + "/100: " + c.ready.why
+            + ". Most often: " + c.ready.offer) : null),
         buttons(c.quiet ? btn("Write A Note", "btn-ghost btn-small", () => act({ kind: "customer.winback", params: { customer_id: c.id } })) : null,
           btn("Edit", "btn-ghost btn-small", () => edit("customer", c, c.name)), btn("Delete", "btn-ghost btn-small", () => del("customer", c))))))
         : el("p", { class: "empty" }, "No customers yet.")),
