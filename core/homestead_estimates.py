@@ -114,14 +114,15 @@ def plants_for_canning(context, words: str = "") -> str:
 
 
 def generator_size(context, words: str = "") -> str:
-    """The generator his essentials take running together, with headroom and the biggest motor's start."""
+    """The generator his essentials take running together, or the one load his words name
+    (core/power_picture.load_named), with headroom and the biggest motor's start."""
     from core import power_picture
 
     rows, mine = power_picture.loads(context)
     if not rows:
         return "Tell me what it has to run, like \"the well pump draws 1000 watts\"."
     said = str(words or "").lower()
-    named = [r for r in rows if r["name"].lower() in said or r["name"].lower().split()[-1] in said.split()]
+    named = power_picture.loads_named(rows, said)  # "my freezer and well pump": both
     if named and not re.search(r"\b(?:house|home|homestead|everything|essentials)\b", said):
         rows = named  # "for my freezer": that load alone
     running = sum(r["watts"] for r in rows)

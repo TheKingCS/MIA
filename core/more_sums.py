@@ -21,6 +21,8 @@ each figure said as the usual extension figure it is:
   unfed (bass and bluegill: it holds more, but takes only that much a year to stay balanced), about 1,000 fed (catfish),
   about 2,000 fed and aerated; the surface it takes for the pounds a year his words want, never under a quarter acre
   (`MIN_POND_ACRES`), 8 ft deep in part, for a pond that keeps itself.
+- **The garden's water** (`garden_water`): an inch a week on the beds he names or his garden plan's, in gallons
+  (0.623 a square foot an inch), against his logged rain.
 - **Numbers in words** (`number_in`): "two hundred pounds", "a hundred lb", as well as figures.
 """
 
@@ -175,7 +177,8 @@ def _tool(fn):
 
 
 def register_more_sum_actions(registry) -> None:
-    """Registers fruit_trees, hives_for_honey, compost_needed and fish_pond: read only, his own words."""
+    """Registers fruit_trees, hives_for_honey, compost_needed, fish_pond and garden_water: read only, his own
+    words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -188,6 +191,64 @@ def register_more_sum_actions(registry) -> None:
             ("compost_needed", "today", compost_needed, "How much compost his beds need a year.",
              ("how much compost", "compost do i need", "yards of compost")),
             ("fish_pond", "today", fish_pond, "How big a pond for the fish he wants.",
-             ("pond for fish", "fish pond", "how big a pond", "how big of a pond"))):
+             ("pond for fish", "fish pond", "how big a pond", "how big of a pond")),
+            ("garden_water", "today", garden_water, "How much water his garden needs a week, in gallons.",
+             ("how much water does my garden", "water my garden needs", "gallons for my garden"))):
         registry.register(AssistantAction(name=name, domain=domain, description=description, parameters=words,
                                           handler=_tool(fn), prompt_arg="question", trigger_phrases=phrases))
+
+
+GALLONS_AN_INCH_SQFT = 0.623
+
+
+def _bed_area(said: str) -> Optional[float]:
+    """Pure logic. Square feet from "a 20 by 30 garden", "20 ft by 30 ft", "10 feet x 20 feet", "two 4x8 beds", "3
+    beds 4 by 8" (beds counted), or None."""
+    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)", said)
+    if not found:
+        return None
+    area = float(found.group(1)) * float(found.group(2))
+    beds = re.search(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:\d+\s*(?:x|by)\s*\d+\s+)?(?:raised\s+)?"
+                     r"beds\b", said)
+    if beds:
+        area *= number_in(beds.group(1)) or 1
+    return area
+
+
+def garden_water(context, words: str = "") -> str:
+    """For "how much water does my garden need?": an inch a week on the beds his words give or his garden plan's, in
+    gallons a week and a day, less the rain he's logged this week."""
+    from datetime import date, timedelta
+
+    said = str(words or "").lower()
+    sqft = _number_before(said, r"sq\.? ?ft\.?|square feet|square foot|sqft")
+    where = "those"
+    if sqft is None:
+        sqft = _bed_area(said)
+    if sqft is None:
+        try:
+            book = getattr(context, "project_plans", None)
+            plans = sorted((p for p in (book.plans.values() if book is not None else [])
+                            if p.kind == "garden" and p.status != "dropped" and p.beds),
+                           key=lambda p: p.created_at or "", reverse=True)
+            if plans:
+                sqft = sum(b["length_ft"] * b["width_ft"] for b in plans[0].beds)
+                where = "your garden plan's"
+        except Exception:  # noqa: BLE001
+            log.exception("Garden water: the garden plan couldn't be read")
+    if not sqft:
+        return ("About an inch of water a week, rain included. Tell me the beds' size (\"a 20 by 30 garden\") or plan "
+                "them on the Planner and I'll say it in gallons.")
+    week = sqft * GALLONS_AN_INCH_SQFT
+    said_out = (f"For {where} {sqft:,.0f} square feet, an inch a week is about {week:,.0f} gallons a week, "
+                f"{week / 7:,.0f} a day, rain included; more in heat and wind, and for sandy soil.")
+    try:
+        from core import rain_catchment
+
+        rain = rain_catchment._rain_30(context, date.today())
+        if rain:
+            said_out += (f" Your gauge logged {rain:g} inches in the last 30 days (about {rain / 4.3:.1f} a week): "
+                         "water only the difference.")
+    except Exception:  # noqa: BLE001
+        pass
+    return said_out + " Push a finger in 1 to 2 inches: water when it's dry there."

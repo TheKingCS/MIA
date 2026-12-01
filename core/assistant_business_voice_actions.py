@@ -32,6 +32,13 @@ DONE_ORDERS = ("Delivered", "Cancelled")
 WORDS = ("quotes", "commission", "commissions")
 
 
+def _customers_this_month(context, arguments: dict) -> str:
+    """Tool customers_this_month: this month's orders and customers (core/business_book.say_customers)."""
+    from core.business_book import say_customers
+
+    return say_customers(context)
+
+
 def _book(context):
     """The business book, or None."""
     return getattr(context, "business", None)
@@ -348,7 +355,8 @@ def _best_customers(context, arguments: dict) -> str:
 
 
 def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
-    """Registers check_my_prices (products selling under their materials and time at his rate,
+    """Registers customers_this_month (core/business_book.say_customers), check_my_prices (products selling under
+    their materials and time at his rate,
     core/product_pricing.py), business_morning (what came in yesterday and what's waiting on him,
     core/business_morning.py), business_cash (the business's money against its usual, core/business_cash.py),
     ready_to_buy (repeat customers due for another order, scored, core/ready_to_buy.py), posts_ready (posts to
@@ -368,6 +376,12 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
             "required": ["order"]},
         handler=_action_ask_for_review,
         trigger_phrases=("ask for a review", "review request", "ask them for a review"),
+    ))
+    registry.register(AssistantAction(
+        name="customers_this_month", domain="business",
+        description="How many customers and orders he had this month, how many new, against last month.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_customers_this_month,
+        trigger_phrases=("customers did i have", "customers this month", "new customers this month"),
     ))
     registry.register(AssistantAction(
         name="write_to_quiet_customers", domain="business",

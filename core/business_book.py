@@ -15,6 +15,8 @@ business loop on top of crafting recipes (core/craft_recipes.py), builds
   workshop ledger; **Start Build** makes the recipe's build and ties the
   payments to it, so the build's profit counts what the customer paid.
 - **Portfolio**: finished builds with their photos, featured ones first.
+- **Customers a month** (`customers_in`, `say_customers`): "how many customers did I have this month?", the orders,
+  the customers and how many are new, against last month.
 - **Market days** (DEC-0036): a day at the stand or the market, with
   how many of each recipe's goods you took. Its sales are the Ledger's,
   noted with the day (core/goods.py's market_tag), so the day's tally is
@@ -377,3 +379,56 @@ class BusinessBook:
             self.label[name] = str(value or "").strip()
         self._save()
         return dict(self.label)
+
+
+def customers_in(context, today=None, back: int = 0) -> dict:
+    """Pure-ish. A month's customers from his business book (`back` months ago, 0 this one): {orders, customers,
+    new (whose first order it is), names}; an order counts in the month it sold (an Etsy order's sale day, never the
+    day its history was brought in), and a cancelled, declined or refunded one never counts."""
+    from datetime import date as _date
+
+    today = today or _date.today()
+    y, m = today.year, today.month - back
+    while m < 1:
+        y, m = y - 1, m + 12
+    month = f"{y:04d}-{m:02d}"
+    book = getattr(context, "business", None)
+
+    def made(o) -> str:
+        """The month an order sold: an Etsy order's sale day (core/etsy_orders.sold_on), else when it was made."""
+        try:
+            from core.etsy_orders import sold_on
+
+            day = sold_on(o)
+            return day.isoformat()[:7] if day else str(o.created_at or "")[:7]
+        except Exception:  # noqa: BLE001
+            return str(getattr(o, "created_at", "") or "")[:7]
+
+    live = [o for o in (getattr(book, "orders", []) or [])
+            if str(getattr(o, "status", "") or "").lower() not in ("cancelled", "canceled", "declined", "refunded")
+            and made(o)]
+    orders = [o for o in live if made(o) == month]
+    ids = {o.customer_id for o in orders if o.customer_id}
+    first = {}
+    for o in sorted(live, key=made):
+        first.setdefault(o.customer_id, made(o))
+    get = getattr(book, "get_customer", None)
+    names = [getattr(get(c), "name", "") for c in ids] if get is not None else []
+    return {"orders": len(orders), "customers": len(ids), "new": sum(1 for c in ids if first.get(c) == month),
+            "names": [n for n in names if n], "month": month}
+
+
+def say_customers(context, today=None) -> str:
+    """For "how many customers did I have this month?": this month's orders and customers, how many are new, against
+    last month, from his business book."""
+    now, before = customers_in(context, today), customers_in(context, today, 1)
+    if not now["orders"] and not before["orders"]:
+        return ("No orders in your business book this month or last: an order you take (or an Etsy order brought in) "
+                "counts its customer here.")
+    said = (f"This month: {now['orders']} order{'s' if now['orders'] != 1 else ''} from {now['customers']} "
+            f"customer{'s' if now['customers'] != 1 else ''}, {now['new']} of them new")
+    if now["names"]:
+        said += " (" + ", ".join(sorted(now["names"])[:5]) + ")"
+    return said + (f". Last month: {before['orders']} order{'s' if before['orders'] != 1 else ''} from "
+                   f"{before['customers']} customer{'s' if before['customers'] != 1 else ''}. Ask \"who should I "
+                   "follow up with?\" for the ones gone quiet.")

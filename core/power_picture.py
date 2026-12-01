@@ -21,6 +21,8 @@ days, against what the essentials take. Without readings in kWh it says so.
 its newest charge reading (a "Battery Bank" energy source's % meter) and the sun's average day, with the outage when
 one is on.
 
+**One load's cost** (`say_load_cost`): "how much does it cost to run my freezer?", a month and a year at his rate.
+
 **The biggest loads** (`say_biggest`): "what's using the most power?", the essentials by kWh a day, most first.
 
 **The generator** (core/power_ready.py): its days on the fuel in his records, as "how prepared am I?" says it.
@@ -231,3 +233,79 @@ def say_battery_hours(context, today: Optional[date] = None) -> str:
         said += " Tell me your own loads and it's your number, not a typical one."
     return said
 
+
+GENERIC = {"pump", "pumps", "heater", "lights", "light", "fan", "motor"}  # a word many loads share
+
+
+def _named(r: dict, said: set) -> int:
+    """Pure logic. How well one load is named: 0 unless its last word is said (plural or not), and for a generic last
+    word ("pump", "heater") another of its words too; else how many of its words are said."""
+    import re
+
+    name = re.findall(r"[a-z]+", r["name"].lower())
+    if not name:
+        return 0
+    said_word = lambda w: w in said or w + "s" in said or w.rstrip("s") in said  # noqa: E731
+    if not said_word(name[-1]):
+        return 0
+    hits = sum(1 for w in name if said_word(w))
+    if name[-1] in GENERIC and len(name) > 1 and hits < 2:
+        return 0  # "the pool pump" is never the well pump, "the water heater" never the water pump
+    return hits
+
+
+def _said(words: str) -> set:
+    """Pure logic. His words as a set, with the usual other names (fridge for refrigerator)."""
+    import re
+
+    said = set(re.findall(r"[a-z]+", str(words or "").lower()))
+    return said | {full for short, full in (("fridge", "refrigerator"), ("lamps", "lights"), ("light", "lights"))
+                   if short in said}
+
+
+def load_named(rows: list, words: str):
+    """Pure logic. The load his words name: its own last word said ("the freezer", "the well pump"), and for a
+    generic one ("pump") another of its words too, so "the pool pump" is never the well pump and "the water heater"
+    never the aquaponics water pump; the most words said wins. None when none is."""
+    said = _said(words)
+    scored = [(_named(r, said), -len(r["name"]), r) for r in rows]
+    scored = [x for x in scored if x[0]]
+    return max(scored, key=lambda x: (x[0], x[1]))[2] if scored else None
+
+
+def loads_named(rows: list, words: str) -> list:
+    """Pure logic. Every load his words name ("the freezer and the well pump"), by `load_named`'s rule."""
+    said = _said(words)
+    return [r for r in rows if _named(r, said)]
+
+
+def say_load_cost(context, words: str = "") -> str:
+    """For "how much does it cost to run my freezer?": the load his words name (his own figures, or the typical
+    homestead's said as typical), its kWh a day, and a month and a year at his rate (from his bill and meter, else a
+    typical 17 cents a kWh, said as typical)."""
+    from core.region import money
+
+    said = str(words or "").lower()
+    rows, mine = loads(context)
+    found = load_named(rows, said)
+    if found is None:
+        return ("Which one? Tell me what it draws, like \"the freezer draws 150 watts for 8 hours a day\", and I'll "
+                "price it.")
+    rate, his_rate = 0.17, False
+    try:
+        from core import utility_bills
+
+        budget = getattr(context, "budget", None)
+        bills = utility_bills.monthly(budget.all_expenses() if budget is not None else [], "electric")
+        if bills:
+            latest = max(bills)
+            used = utility_bills.kwh_used(context, latest)
+            if used and utility_bills.RATE_SENSE[0] <= bills[latest] / used <= utility_bills.RATE_SENSE[1]:
+                rate, his_rate = bills[latest] / used, True
+    except Exception:  # noqa: BLE001 - the typical rate stands
+        log.exception("Load cost: his rate couldn't be read")
+    month = found["kwh_day"] * 30 * rate
+    return (f"The {found['name']} ({found['watts']:g} W for {found['hours']:g} h a day"
+            + ("" if mine else ", a typical one's") + f"): {found['kwh_day']:g} kWh a day, about {money(month)} a month "
+            f"and {money(month * 12)} a year at {money(rate)} a kWh" + ("" if his_rate else " (a typical rate)")
+            + ". A plug-in watt meter for a day shows what yours really draws.")

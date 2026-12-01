@@ -1757,6 +1757,24 @@ _OWN_TOOLS = (
      True),
     ("chickens_an_acre", re.compile(r"^\s*(?:hey mia,? )?how many chickens (?:(?:can|could|should) (?:i|we|you) (?:keep|raise|"
                                     r"have|run) )?(?:on|per) (?:(?:an?|one|1) )?acre\s*[?.!]*\s*$", re.I), False),
+    # the seventh live sweep (2026-12-01): customers "The business I don't have...", taxes "check with a professional",
+    # the freezer's running cost "I don't have anything about a freezer", the garden's water in no gallons
+    ("customers_this_month", re.compile(r"^\s*(?:hey mia,? )?how many (?:new )?(?:customers|orders|buyers) (?:did|have|do) "
+                                        r"(?:i|we) (?:had|have|get|got|gotten)(?: this month| so far this month)?"
+                                        r"\s*[?.!]*\s*$", re.I), False),
+    ("tax_set_aside", re.compile(r"^\s*(?:hey mia,? )?how much (?:do|will|would|should) (?:i|we) (?:owe|pay) (?:in|for) "
+                                 r"(?:taxes|tax)(?: on (?:my|the) (?:business|shop|side business|profit))?(?: (?:this|"
+                                 r"next|for the) (?:quarter|year))?\s*[?.!]*\s*$", re.I), False),
+    # only for one of his loads (the gate in _own_tool_for): never the car, the business or an ad
+    ("load_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much|what) (?:does|do|will) it cost to run (?:my|the|our|a|an) "
+                             r"[a-z ]{2,30}|what does (?:my|the|our|a) [a-z ]{2,30} cost to run|how much (?:does|do) (?:my|"
+                             r"the|our|a) [a-z ]{2,30} cost to run)(?: (?:a|per|each) (?:month|year|day))?"
+                             r"\s*[?.!]*\s*$", re.I), True),
+    ("garden_water", re.compile(r"^\s*(?:hey mia,? )?(?:how much water|how many gallons(?: of water)?) (?:does|do|will) "
+                                r"(?:my|the|our|a) (?:\d+(?:\.\d+)? ?(?:ft |feet )?(?:by|x) ?\d+(?:\.\d+)? ?(?:ft |feet )?)?"
+                                r"(?:garden|beds|vegetable garden|raised beds) need(?: a week| each week| a day)?"
+                                r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how much should (?:i|we) water (?:my|the|our) garden"
+                                r"\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -2787,7 +2805,8 @@ def _own_tool_reply(context, prompt: str):
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
-    it or says "my invention", pricing goods only when one of his recipes is named), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
+    it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
+    his loads is), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
     asks it which answer a "why?" follows."""
     actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
@@ -2804,6 +2823,11 @@ def _own_tool_for(context, said: str):
                 continue  # "how's my X doing?" is an invention's only when he has one
             if not re.search(r"\bmy inventions?\b", said, re.I) and book.named(said) is None:
                 continue  # "how's my garden doing?", "the invention of the printing press": not his invention
+        if name == "load_cost":
+            from core import power_picture as _pp
+
+            if _pp.load_named(_pp.loads(context)[0], said) is None:
+                continue  # the car, the business, an ad: the model's, never one of his loads
         if name == "price_my_goods":
             from core import goods_price as _gp
 

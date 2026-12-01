@@ -90,6 +90,13 @@ def _action_log_energy_reading(context, arguments: dict) -> str:
     return f"{done.result} (Say “undo that” to take it back.)"
 
 
+def _load_cost(context, arguments: dict) -> str:
+    """Tool load_cost: what one of his loads costs to run (core/power_picture.say_load_cost)."""
+    from core import power_picture
+
+    return power_picture.say_load_cost(context, str(arguments.get("question") or ""))
+
+
 def _battery_hours(context, arguments: dict) -> str:
     """Tool battery_hours: how long his battery bank carries the essentials (core/power_picture.say_battery_hours)."""
     from core import power_picture
@@ -123,10 +130,18 @@ def _set_power_load(context, arguments: dict) -> str:
 
 def register_energy_actions(registry: AssistantActionRegistry) -> None:
     """Registers the get_energy and log_energy_reading tools, and the homestead's power picture: power_picture and
-    set_power_load and battery_hours (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
+    set_power_load, battery_hours and load_cost (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
     set_power_load is reached by watts or amps with a time ("watts for"), never a bare "draws" ("the dog draws
     attention").
     set_power_load is given his words, so 0 watts takes a load off only when he says to."""
+    registry.register(AssistantAction(
+        name="load_cost", domain="power",
+        description="What one of his loads (the freezer, the well pump) costs to run a month and a year at his rate.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_load_cost, prompt_arg="question",
+        trigger_phrases=("cost to run my freezer", "cost to run the freezer", "cost to run my well pump",
+                         "cost to run the well pump", "cost to run my fridge", "cost to run the fridge"),
+    ))
     registry.register(AssistantAction(
         name="battery_hours", domain="power",
         description="How long his homestead battery bank carries the essentials: from its size, its newest charge "

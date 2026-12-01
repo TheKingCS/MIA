@@ -64,7 +64,8 @@
       "business_cash",
       "ready_to_buy",
       "posts_ready",
-      "price_my_goods"
+      "price_my_goods",
+      "customers_this_month"
     ],
     "actions": [
       "customer.add",
@@ -141,7 +142,8 @@
       "posts_ready": "act_within_grant",
       "post.done": "act_within_grant",
       "post.skip": "act_within_grant",
-      "price_my_goods": "observe"
+      "price_my_goods": "observe",
+      "customers_this_month": "observe"
     },
     "outside": []
   },

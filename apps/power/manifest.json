@@ -49,7 +49,8 @@
       "generator_size",
       "battery_size",
       "cords_a_winter",
-      "propane_tank"
+      "propane_tank",
+      "load_cost"
     ],
     "actions": [
       "energy.reading",
@@ -80,7 +81,8 @@
       "generator_size": "observe",
       "battery_size": "observe",
       "cords_a_winter": "observe",
-      "propane_tank": "observe"
+      "propane_tank": "observe",
+      "load_cost": "observe"
     },
     "outside": []
   },

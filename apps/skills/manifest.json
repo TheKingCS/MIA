@@ -59,7 +59,8 @@
       "fish_pond",
       "plants_for_canning",
       "pig_cost",
-      "well_cost"
+      "well_cost",
+      "garden_water"
     ],
     "actions": [
       "homestead.mission",
@@ -94,7 +95,8 @@
       "fish_pond": "observe",
       "plants_for_canning": "observe",
       "pig_cost": "observe",
-      "well_cost": "observe"
+      "well_cost": "observe",
+      "garden_water": "observe"
     },
     "outside": []
   },
