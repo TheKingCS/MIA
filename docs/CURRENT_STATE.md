@@ -5,6 +5,20 @@
 session. Last updated: 2026-11-30 (Opus at the PC: adventures, the 3D print business, the business desk), by
 claude.*
 
+**2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
+homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
+- What the homestead made this month and what it's worth (core/production.py): eggs, harvest, jars, prints, builds,
+  fish, against last month; valued only at his own store prices; on My Homestead and by voice.
+- Grow a year's food (core/food_plan.py): plants of each staple for his household, the beds, the yield, the jars.
+- Next year's beds, rotated by plant family (core/crop_rotation.py).
+- Off-grid water and power, a course (core/offgrid_path.py), its tank check passed from his logged tank levels.
+- A burst or frozen pipe and a flooding basement in fixed safety words before the model (core/home_urgent.py).
+- Said when it needs him: his inventions (a tank low, gone quiet, a coop door open at night) and a monthly bill that
+  hasn't come (core/unusual.py).
+- Every answer sheet's "also touches" (core/also_touches.py), the character sheet's guilds and titles, measured
+  carpentry checks, gardening checks from his records, the greenhouse's schedule and modes in simulation.
+- Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
+
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
 according to spec sheets and brainstorm how to make MIA more Jarvis like ... and finish out the 3d printing set up").
 Each is drafted for his press or said through the gate; nothing sends or buys on its own:
