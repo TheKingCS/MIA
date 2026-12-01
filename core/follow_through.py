@@ -20,6 +20,10 @@ follow-up stays a debt question ("and the mortgage?" is what he owes on it).
 
 - a count for a count (the fifteenth sweep): "what about 4 goats?" after the hay for 2 goats, "for 6 people" after
   a household answer (added when the question named none), "twice a week" for its "once a week" (`_count_swap`).
+- a number and unit for its own (the twenty-sixth sweep, `_unit_swap`): "what about 20 inches?" after a log's board
+  feet, "what if we use 900 kWh a month?" after the off-grid cost ("what if" leads only what he uses or has,
+  `_IF_LEAD`); a thing for one of its kind (`_kind_swap`): "what about a cow?" after a goat's milk, "and jam?" after
+  honey's price; and "and we already have a well?" said with the off-grid cost question only (`_HAS`).
 
 `thread(asked, x)` follows a conversation's thread (brainstorm round 18): the question his follow-ups lean on, each
 follow-up since folded in turn ("how much did I spend on gas last month?", "what about this month?", "and
@@ -60,7 +64,7 @@ _THING_ASKS = (
 # A follow-up's words that are a sentence of his, never a thing to swap in ("and the truck needs gas", "and add milk
 # to the list", "and remind me to get gas": the Fable review, 2026-11-26)
 _NOT_A_THING = re.compile(r"\b(?:i|i'm|im|we|you|he|she|it|they|me|needs?|is|are|was|were|hate|love|want|wants|make|"
-                          r"making|get|getting|got|add|remind|log|put|then|record|please|thanks?)\b", re.I)
+                          r"making|get|getting|got|add|remind|log|put|then|record|please|thanks?|if|so|not)\b", re.I)
 _MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
                 "november", "december")
 _SIZE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:by|x)\s*\d+(?:\.\d+)?\b", re.I)
@@ -84,9 +88,15 @@ def thread(asked: list, x: str) -> Optional[str]:
 
 
 def follow_on(text: str) -> Optional[str]:
-    """Pure logic. The new words of a short follow-up ("what about this month?" -> "this month"), or None."""
-    found = _LEAD.match(text or "")
+    """Pure logic. The new words of a short follow-up ("what about this month?" -> "this month"), or None. "What if"
+    and "and if" lead one only when what follows is what he uses or has ("what if we use 900 kWh a month?" -> "we use
+    900 kWh a month", `_IF_LEAD`): "what if it rains?" or "what if I want to build a coop?" is never one."""
+    found = _LEAD.match(text or "") or _IF_LEAD.match(text or "")
     return found.group("x").strip() if found else None
+
+
+_IF_LEAD = re.compile(r"^\s*(?:and |but |so )?(?:what if|and if|if)\s+(?P<x>(?:we|i) (?:already )?(?:use|used|have|had|own|"
+                      r"got) [^?]{1,40}?)\s*[?.!]*\s*$", re.I)
 
 
 _COUNT = r"(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty)"
@@ -150,7 +160,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     its crop; never a "before ..." or
     "that"; a sentence of his, `_NOT_A_THING`, never), a bare month as a period, a voltage for its one voltage ("and on 12 volts?", his unit kept), or a size for the thing's
     own (the last) size; None when they can't be joined or his last words weren't a
-    question. A count, people or how often swapped for its own (`_count_swap`).
+    question. A number and unit for its own (`_unit_swap`), an animal or a farm good for its own kind
+    (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
+    swapped for its own (`_count_swap`).
     """
     from core.money_periods import _PERIOD_WORDS, only_period
 
@@ -175,6 +187,15 @@ def merged(prev: str, x: str) -> Optional[str]:
     if size and _SIZE.search(prev):  # "and a 10 by 12?" after "the square footage of a 12 by 16 shed?"
         last = list(_SIZE.finditer(prev))[-1]  # the thing's size, never a lumber size before it ("2 by 4 studs")
         return prev[:last.start()] + size.group(1) + prev[last.end():]
+    unit = _unit_swap(prev, x)  # "what about 20 inches?" after a 16 inch log (the twenty-sixth sweep)
+    if unit is not None:
+        return unit
+    kind = _kind_swap(prev, x)  # "what about a cow?" after a goat's milk, "and jam?" after honey's price
+    if kind is not None:
+        return kind
+    has = _HAS.fullmatch(x)  # "and we already have a well?" after the off-grid cost: said with the question
+    if has:  # only there: the off-grid cost reads the clause; anywhere else it would be re-read as a new count
+        return prev.rstrip(" ?.!") + f", {x}?" if _OFF_GRID_COST.search(prev) and _OFF_GRID_PART.search(x) else None
     counted = _count_swap(prev, x)  # "what about 4 goats?", "for 6 people?", "twice a week?" (the fifteenth sweep)
     if counted is not None:
         return counted or None  # "" is people a question can't take: nothing to merge
@@ -200,3 +221,81 @@ def merged(prev: str, x: str) -> Optional[str]:
                 return f"How much do I owe on my {thing}?"  # "and the mortgage?" after a loan: still a debt question
             return f"{found.group('ask')}{thing}{end}"
     return None
+
+
+# a number and its unit, by kind: one swapped for the question's own of the same kind ("what about 20 inches?" after
+# "a 16 inch log 10 feet long"; "we use 900 kWh a month" after the off-grid cost, said with it when it had none)
+_UNITS = (("inch", r"(?:inch(?:es)?|in\b|\")"), ("foot", r"(?:feet|foot|ft\b|')"),
+          ("kwh", r"kwh(?:\s*(?:a|per|/)\s*(?:month|day))?"), ("acre", r"acres?"), ("gallon", r"gallons?"),
+          ("hour", r"hours?"))
+_NUMBER_UNIT = r"(\d[\d,]*(?:\.\d+)?)\s*-?\s*"
+_HAS = re.compile(r"(?:we|i) (?:already )?(?:have|own|use|got) [a-z0-9' ,-]{2,40}", re.I)
+_OFF_GRID_COST = re.compile(r"\b(?:cost|price|run)\b.*\boff(?: the)?[- ]grid\b|\boff(?: the)?[- ]grid\b.*\bcost\b", re.I)
+_OFF_GRID_PART = re.compile(r"\b(?:well|solar|panels|generator|wood ?stove|wood burner|kwh)\b", re.I)
+# the kinds a thing is swapped within: animals, and the goods core/farm_prices prices
+_ANIMALS = r"goats?|cows?|cattle|steers?|sheep|ewes?|pigs?|hogs?|horses?|chickens?|hens?|rabbits?|ducks?|turkeys?"
+
+
+def _unit_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A number with its unit in place of the question's own of that unit, the number only, his unit word
+    kept ("20 inches" makes "a 16 inch log" "a 20 inch log"); with a qualifier ("20 inches long", "wide", "thick"),
+    only the figure the question gives with it; never a guess between two of the same unit ("a 12 foot by 16 foot
+    shed"). Kilowatt hours a month or a day ("we use 900 kWh a month") are added to the off-grid cost question when
+    it had none. None when the follow-up is more than a number and unit, or the question has no one place for it."""
+    for kind, unit in _UNITS:
+        said = re.search(_NUMBER_UNIT + unit, x, re.I)
+        if not said:
+            continue
+        rest = (x[:said.start()] + x[said.end():]).strip(" ,?.!")
+        if rest and not re.fullmatch(r"(?:(?:if )?(?:we|i) (?:use|used|had|have)|a|an|it'?s|it is)?\s*(?:long|wide|"
+                                     r"across|in diameter|thick|high|tall|deep)?", rest, re.I):
+            return None  # more than a number and its unit ("20 inches of rain last week"): the model's
+        qualifier = re.search(r"\b(long|wide|across|in diameter|thick|high|tall|deep)\b", rest, re.I)
+        own = list(re.finditer(_NUMBER_UNIT + unit, prev, re.I))
+        if qualifier:  # "20 inches long": only a figure the question gives as long
+            own = [m for m in own if re.match(rf"\s*{qualifier.group(1)}\b", prev[m.end():], re.I)]
+        if len(own) == 1:  # never a guess between two figures of the same unit ("a 12 foot by 16 foot shed")
+            found = own[0]
+            return prev[:found.start(1)] + said.group(1) + prev[found.end(1):]  # his unit word kept: "a 20 inch log"
+        if own:
+            return None
+        if kind == "kwh" and re.search(r"\b(?:a|per|/)\s*(?:month|day)\b", said.group(0), re.I) \
+                and _OFF_GRID_COST.search(prev):
+            return prev.rstrip(" ?.!") + f", we use {said.group(0)}?"
+        return None
+    return None
+
+
+def _kind_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A thing in place of the question's own thing of the same kind: an animal for its one animal ("a
+    cow" for "a goat", its article dropped after "my"), or a counted one for the same animal ("4 goats" for "2 goats"
+    beside a horse); a farm good for its good in a price question only ("jam" for "a jar of honey"); None when the
+    follow-up names no such thing, the question has none or two, or nothing would change."""
+    from core.farm_prices import GOODS
+
+    thing = re.sub(r"^(?:the|my|our)\s+", "", x.strip(" ?.!"), flags=re.I)
+    if len(thing.split()) > 3 or _NOT_A_THING.search(thing):
+        return None
+    out = None
+    animal = rf"(?:(?:a|an|one|\d+|two|three|four|five|six) )?(?:{_ANIMALS})"
+    if re.fullmatch(animal, thing, re.I):
+        found = list(re.finditer(rf"\b{animal}\b", prev, re.I))
+        counted = re.match(r"(?:\d+|one|two|three|four|five|six)\b", thing, re.I)
+        same = [m for m in found if _stem(m.group(0).split()[-1]) == _stem(thing.split()[-1])]
+        if same and counted:  # "4 goats" for "2 goats" in "2 goats and a horse"; "a horse" there is unclear
+            out = prev[:same[0].start()] + thing + prev[same[0].end():]
+        elif len(found) == 1 and not same:  # "a cow" for the question's one animal
+            start = found[0].start()
+            if re.search(r"\b(?:my|our|the|his|her)\s+$", prev[:start], re.I):
+                thing = re.sub(r"^(?:a|an|one)\s+", "", thing, flags=re.I)  # "my a cow" never
+            out = prev[:start] + thing + prev[found[0].end():]
+    else:
+        goods = "|".join(pattern for pattern, _units, _note in GOODS.values())
+        if re.fullmatch(rf"(?:(?:a|an) )?(?:{goods})", thing, re.I) \
+                and re.search(r"\b(?:worth|sells? for|selling for|go for|goes for|charge|price|going rate)\b", prev, re.I):
+            found = list(re.finditer(rf"\b(?:(?:a|an) )?(?:(?:jar|pound|pint|quart|bar|loaf|dozen) of )?(?:{goods})\b",
+                                     prev, re.I))  # only in a price question: the goods farm_prices answers
+            if found:
+                last = found[-1]
+                out = prev[:last.start()] + thing + prev[last.end():]
+    return out if out and out.strip().lower() != prev.strip().lower() else None  # the same question is no follow-up
