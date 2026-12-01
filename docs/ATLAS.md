@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2065 files, 437,286 lines; 2065 files describe themselves; 23,465 of 23,611 classes and functions are documented.
+2065 files, 437,341 lines; 2065 files describe themselves; 23,468 of 23,614 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-807 files, 236,647 lines; 11,503 of 11,581 classes and functions documented
+807 files, 236,684 lines; 11,505 of 11,583 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1106,7 +1106,7 @@
 
 ## tests/: the test suite: what each part must do
 
-844 files, 117,177 lines; 9,585 of 9,653 classes and functions documented
+844 files, 117,195 lines; 9,586 of 9,654 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1355,7 +1355,7 @@
 - `tests/test_freedom.py`: Freedom (DEC-0038): the fund that covers the gap between a month of living and what the homestead earns, plus the builds; the estimated day; progress by period; what a shift buys. Every number from the person's own records, or their own number, and it says which (and what it is: Fact, Calculation or
 - `tests/test_gamification.py`: Unit tests for core.gamification.grant_xp() — the shared "credit XP credits + raise a real notification" helper every routine-completion hook (Workout/Kitchen/Maintenance/Budget) calls through. No Qt needed; fakes stand in for context.profiles/context.notifications/context.skills, same shape as test
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
-- `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how often upkeep, and a wood stove's size.
+- `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how often upkeep, and a wood stove's size; and the garden's year and this
 - `tests/test_garden_thread.py`: The garden conversation check's fixes (2026-11-26): "my last frost is April 20" kept (her own suggested words had kept nothing), a bare date after her frost ask kept too, undoable, never a frost that happened or a date out of its season; and "and peppers?" after "when should I start tomatoes?", neve
 - `tests/test_garden_week.py`: This week in the garden (core/garden_week.py): his confirmed garden plans' steps in the next seven days, said once a week through the gate, with their days; nothing said when nothing's due; and asked, whether no plan is confirmed or the confirmed ones have nothing this week. *(1 undocumented)*
 - `tests/test_gardening_path.py`: The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is passed from the weights in his harvest log, never from his say-so; his p

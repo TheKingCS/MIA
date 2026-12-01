@@ -14,7 +14,8 @@ a year" for best quality. That date is about quality, not safety: what makes a j
 signs of spoiling, so the shelf's answer always says to throw such a jar out without tasting it. Nothing here is the
 model's: the dates and counts are worked out in code and only phrased. What he said is read in code too:
 `food_of` (the food without its count and jar words), `size_of` (the jar size, whole words only) and `count_of`
-(a number or a spoken one, "a dozen").
+(a number or a spoken one, "a dozen"). `this_year` answers "how many jars did I can this year?" from the
+batches put up this year still on the shelf.
 """
 
 from __future__ import annotations
@@ -149,6 +150,22 @@ def _jars(n) -> str:
     """Pure logic. A jar count in words: "1 jar", "7 jars", "2.5 jars" as said."""
     n = int(n) if float(n).is_integer() else n
     return f"{n} jar" if n == 1 else f"{n} jars"
+
+
+def this_year(context, today: Optional[date] = None) -> str:
+    """For "how many jars did I can this year?": the jars still on the shelf that were put up this year, by batch, and
+    how many batches; the ones eaten aren't counted (the shelf keeps what's left)."""
+    today = today or date.today()
+    kitchen = getattr(context, "kitchen", None)
+    batches = [b for b in shelf(kitchen.all_pantry_items() if kitchen is not None else [], today)
+               if str(b.get("put_up") or "").startswith(str(today.year))]
+    if not batches:
+        return (f"Nothing put up in {today.year} is on the canning shelf. Tell me when you can (\"I put up 7 quarts of "
+                "tomatoes\") and I'll keep each batch.")
+    total = sum(b["jars"] for b in batches)
+    return (f"{_jars(total)} put up in {today.year} still on the shelf, in {len(batches)} batch"
+            f"{'es' if len(batches) != 1 else ''}: " + "; ".join(f"{b['name']} ({_jars(b['jars'])})" for b in batches)
+            + ". The jars already eaten aren't counted: the shelf keeps what's left.")
 
 
 def say(context, today: Optional[date] = None) -> str:

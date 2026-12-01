@@ -64,7 +64,8 @@
       "meat_cure",
       "canning_time",
       "whats_in_the_freezer",
-      "canned_life"
+      "canned_life",
+      "canned_this_year"
     ],
     "actions": [
       "cooking.back",
@@ -160,7 +161,8 @@
       "meat_cure": "observe",
       "canning_time": "observe",
       "whats_in_the_freezer": "observe",
-      "canned_life": "observe"
+      "canned_life": "observe",
+      "canned_this_year": "observe"
     },
     "outside": []
   },

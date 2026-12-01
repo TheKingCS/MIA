@@ -4,7 +4,7 @@ tests.test_garden_facts
 
 Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each
 went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how
-often upkeep, and a wood stove's size.
+often upkeep, and a wood stove's size; and the garden's year and this year's jars.
 """
 
 from __future__ import annotations
@@ -89,3 +89,21 @@ def test_the_review_s_cases_another_machine_s_oil_a_bed_s_plants_and_a_pie():
         assert _route(words) is None, words
     assert "dig new potatoes" in garden_facts.harvest_when(None, "when do I harvest potatoes?")
     assert "pull when most tops have fallen over" in garden_facts.harvest_when(None, "when do I harvest onions?")
+
+
+def test_the_garden_s_year_and_this_year_s_jars_reach_their_answers(monkeypatch):
+    """A sweep (2026-12-01): "how much did the garden produce this year?" had the project picture and "how many jars
+    did I can this year?" the model; now the harvest's year and the jars put up this year still on the shelf."""
+    from core import assistant_turn, canning_shelf
+
+    def first(words):
+        """The first own-tool route his words take, or None."""
+        return next((n for n, p, _ in assistant_turn._OWN_TOOLS if p.search(words)), None)
+
+    assert first("how much did the garden produce this year?") == "harvest_this_year"
+    assert first("how many jars did I can this year?") == "canned_this_year"
+    monkeypatch.setattr(canning_shelf, "shelf", lambda items, today: [
+        {"name": "Tomatoes, quarts, Aug 2026", "jars": 7, "put_up": "2026-08-10"},
+        {"name": "Beans, quarts, Sep 2025", "jars": 3, "put_up": "2025-09-01"}])
+    said = canning_shelf.this_year(E(kitchen=E(all_pantry_items=lambda: [])), date(2026, 12, 1))
+    assert said.startswith("7 jars put up in 2026 still on the shelf, in 1 batch: Tomatoes, quarts, Aug 2026")

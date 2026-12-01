@@ -632,6 +632,13 @@ def _action_put_up_jars(context: AppContext, arguments: dict) -> str:
             f"I'll say when it nears a year.")
 
 
+def _action_canned_this_year(context: AppContext, arguments: dict) -> str:
+    """Assistant tool `canned_this_year`: the jars put up this year still on the shelf (core/canning_shelf.this_year)."""
+    from core import canning_shelf
+
+    return canning_shelf.this_year(context)
+
+
 def _action_canning_shelf(context: AppContext, arguments: dict) -> str:
     """Assistant tool `canning_shelf`: what's on the canning shelf, oldest first, the ones past or nearing a year
     said first (core/canning_shelf.say)."""
@@ -1238,6 +1245,12 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
                          "date": _s("YYYY-MM-DD if not today.")}, ["food", "jars"]),
         handler=_action_put_up_jars,
         trigger_phrases=("i put up", "we put up", "i canned", "we canned", "jars of"),
+    ))
+    registry.register(AssistantAction(
+        name="canned_this_year", domain="groceries",
+        description="How many jars he put up this year, still on the canning shelf, by batch.",
+        parameters=_NO_PARAMS, handler=_action_canned_this_year,
+        trigger_phrases=("jars did i can", "canned this year", "put up this year"),
     ))
     registry.register(AssistantAction(
         name="canning_shelf", domain="groceries",
