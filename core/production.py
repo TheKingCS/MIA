@@ -24,6 +24,7 @@ with the last twelve months' food and sales against its costs.
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 from typing import Optional
 
@@ -82,18 +83,33 @@ def made(context, today: date, back: int = 0, to_day: int = 0) -> dict:
     return out
 
 
+# a ledger line that's the homestead's food sold, or feed bought (the review, 2026-12-01: eggs sold were counted as
+# food he didn't buy and again as a sale; feed in both books twice)
+_FOOD_SOLD = re.compile(r"\b(?:eggs?|dozen|jams?|jars?|jelly|pickles?|salsa|produce|vegetables?|veggies|honey|"
+                        r"tomato(?:es)?|potato(?:es)?|squash|beans|harvest)\b", re.I)
+_FEED = re.compile(r"\b(?:feed|layer pellets?|scratch|chicken feed|fish feed)\b", re.I)
+
+
 def money(context, today: date, back: int = 0) -> dict:
-    """A month's money around what was made: {sold, feed, workshop_spent}."""
+    """A month's money around what was made: {sold, food_sold (the part of sold that was homestead food: eggs, jars,
+    produce, by the sale's words), feed (the flock book's, else the ledger's feed lines), workshop_spent (the ledger's
+    other costs)}."""
     start, end = _bounds(today, back)
     ledger = getattr(context, "ledger", None)
-    sold = sum(float(r.amount or 0) for r in (ledger.all_revenue() if ledger is not None else [])
-               if start <= str(r.date or "")[:10] < end)  # a refund (negative) takes its sale back
-    spent = sum(float(e.amount or 0) for e in (ledger.all_expenses() if ledger is not None else [])
-                if start <= str(e.date or "")[:10] < end)
+    rows = [r for r in (ledger.all_revenue() if ledger is not None else []) if start <= str(r.date or "")[:10] < end]
+    sold = sum(float(r.amount or 0) for r in rows)  # a refund (negative) takes its sale back
+    food_sold = sum(float(r.amount or 0) for r in rows
+                    if not getattr(r, "product_id", "") and
+                    _FOOD_SOLD.search(f"{getattr(r, 'description', '')} {getattr(r, 'notes', '')}"))
+    costs = [e for e in (ledger.all_expenses() if ledger is not None else []) if start <= str(e.date or "")[:10] < end]
+    ledger_feed = sum(float(e.amount or 0) for e in costs if _FEED.search(f"{getattr(e, 'category', '')} {getattr(e, 'description', '')}"))
+    spent = sum(float(e.amount or 0) for e in costs) - ledger_feed
     book = getattr(context, "flock", None)
     feed = sum(float(e.cost or 0) for e in (getattr(book, "entries", []) or [])
                if e.kind == "feed" and start <= str(e.date or "")[:10] < end)
-    return {"sold": round(sold, 2), "feed": round(feed, 2), "workshop_spent": round(spent, 2)}
+    feed = feed or ledger_feed  # the same bag in both books is counted once
+    return {"sold": round(sold, 2), "food_sold": round(max(food_sold, 0.0), 2), "feed": round(feed, 2),
+            "workshop_spent": round(spent, 2)}
 
 
 def prices(context) -> dict:
@@ -254,25 +270,28 @@ def why(context, question: str = "") -> str:
 
 
 def year(context, today: Optional[date] = None) -> dict:
-    """The last twelve months together: {made (each kind's total), worth (at his store prices), unpriced, sold, feed,
-    workshop_spent, net}: what the homestead gave and earned against what it cost, from the same records as a month."""
+    """The last twelve full months (this one, not over yet, left out, so a year is never short on the 1st or long on
+    the 30th): {made (each kind's total), worth (at his store prices, less the food he sold, which counts once, at what it
+    sold for), unpriced, sold, food_sold, feed, workshop_spent, net}: what the homestead gave and earned against what
+    it cost, from the same records as a month."""
     today = today or date.today()
     total = {"eggs": 0.0, "harvest_lb": 0.0, "jars": 0.0, "prints": 0, "builds": 0, "fish": 0}
-    cash = {"sold": 0.0, "feed": 0.0, "workshop_spent": 0.0}
-    for back in range(12):
+    cash = {"sold": 0.0, "food_sold": 0.0, "feed": 0.0, "workshop_spent": 0.0}
+    for back in range(1, 13):
         for k, v in made(context, today, back).items():
             total[k] += v
         for k, v in money(context, today, back).items():
             cash[k] += v
     value, unpriced = worth(total, prices(context))
+    value = round(max(value - cash["food_sold"], 0.0), 2)  # sold food is in "sold" already
     net = round(value + cash["sold"] - cash["feed"] - cash["workshop_spent"], 2)
     return {"made": total, "worth": value, "unpriced": unpriced, **{k: round(v, 2) for k, v in cash.items()},
             "net": net}
 
 
 def paying(context, today: Optional[date] = None) -> str:
-    """For "is the homestead paying for itself?": the last twelve months' food at his store prices and sales, against
-    the feed and the workshop's costs, and what that leaves; what isn't counted said plainly (his time, costs not
+    """For "is the homestead paying for itself?": the last twelve full months' food he kept at his store prices and
+    his sales (food sold counted once, at what it sold for), against the feed and the workshop's costs, and what that leaves; what isn't counted said plainly (his time, costs not
     logged, food with no store price)."""
     from core.region import money as cash
 
@@ -283,8 +302,8 @@ def paying(context, today: Optional[date] = None) -> str:
         return ("Nothing to weigh yet: log eggs in the flock book, harvests by weight, sales in the workshop ledger and "
                 "the feed you buy, and tell me what eggs and produce cost at the store, and I'll say whether it pays.")
     verdict = "it's ahead" if got["net"] > 0 else "it's behind" if got["net"] < 0 else "it's even"
-    said = (f"Over the last twelve months, {verdict} by {cash(abs(got['net']))}: {cash(got['worth'])} of food at your "
-            f"store prices and {cash(got['sold'])} in sales, against {cash(got['feed'])} of feed and "
+    said = (f"Over the last twelve full months, {verdict} by {cash(abs(got['net']))}: {cash(got['worth'])} of food you kept, "
+            f"at your store prices, and {cash(got['sold'])} in sales, against {cash(got['feed'])} of feed and "
             f"{cash(got['workshop_spent'])} of workshop costs.")
     if got["unpriced"]:
         said += " Not valued: " + ", ".join(got["unpriced"]) + " (tell me the store price)."

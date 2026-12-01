@@ -45,7 +45,7 @@ def test_next_years_beds_come_from_the_newest_plan_and_a_repeat_is_named():
 def test_with_no_garden_plan_it_says_how_to_make_one_and_a_crop_named_gets_its_rule():
     assert crop_rotation.say(E(project_plans=E(plans={}))).startswith("No garden plan with beds yet")
     said = crop_rotation.say(E(project_plans=E(plans={})), "can I plant tomatoes where they were last year?")
-    assert said.startswith("Better not: tomatoes are fruiting crops") and "early blight" in said
+    assert said.startswith("Better not: tomatoes are in the fruiting family") and "early blight" in said
 
 
 def test_beds_with_the_same_next_family_are_said_together():

@@ -1417,6 +1417,9 @@ _AREA_WORDS = (r"grow(?:ing)? food|garden(?:ing)?|greenhouse|aquaponics|animals|
 # his homestead's own answers, which the model passed over (the live sweep, 2026-11-25): each read-only tool by the
 # words that are its whole question
 _OWN_TOOLS = (
+    # first: "what should I build next for the homestead?" is a structure, never a course (homestead_next's words
+    # would take it too: the second live sweep)
+    ("build_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) build next\b.*$", re.I), False),
     # the self-reliance map (core/self_reliance): how far along, and what next on the homestead (a bare "what should
     # I work on next?" stays the progress plan's and her course's)
     ("my_homestead", re.compile(r"^\s*(?:hey mia,? )?(?:how self[- ]?(?:sufficient|reliant) (?:am i|are we)|(?:show "
@@ -1522,33 +1525,53 @@ _OWN_TOOLS = (
     # "how much solar do I need?": the sizing in code, never the model's "not enough information" (a live check)
     # the homestead's money (a live check: "is the homestead paying for itself?" got its water use, "how do I make
     # more money from the homestead?" three courses to start)
+    # a second live sweep (2026-12-01): "what should I build next" got courses, "help me plan my week" a learning path,
+    # "what's using the most power?" a rental property's heating, and starting off-grid "I'm not something you start"
+    ("homestead_start", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|would|should) (?:i|we) (?:start|get started (?:with|on)|"
+                                   r"begin)(?: an?)? (?:off[- ]?grid|self[- ]?(?:sufficient|reliant)|homestead)\w*\b.*$",
+                                   re.I), False),
+    ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
+                                 r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
+    ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
+     False),
     ("market_offer", re.compile(r"^\s*(?:hey mia,? )?what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
-                                r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b.*$", re.I), False),
+                                r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b(?![- ]up).*$", re.I), False),
     ("earnings_per_hour", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the most profitable thing (?:i|we) (?:make|"
                                      r"build|sell)|what (?:makes|earns) (?:me|us) the most(?: money)?|what(?:'s| is) my "
-                                     r"best money ?maker)\s*[?.!]*\s*$", re.I), True),
+                                     r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
-                                    r"for itself|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
-                                    r"profit)|profitable)\b.*$", re.I), False),
+                                    r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
+                                    r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
+                                    r"profit)|profitable)(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
     ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"
                                r"(?:money|income))(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
-    ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
+    ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar(?: power| panels?| capacity)? (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
                               r"solar (?:system|array|setup) (?:do|would) (?:i|we) need|how many solar panels (?:do|would|"
                               r"will) (?:i|we) need|size (?:my|a) solar (?:system|array|setup))\b.*$", re.I), True),
-    ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:how (?:should|do) i rotate (?:my |the )?(?:beds|crops|"
+    # "what should I plant this month?" (the review, 2026-12-01): what's due now from his last frost; "this week" is
+    # the garden week's, and a crop named goes to the model with its crop
+    ("what_to_plant", re.compile(r"^\s*(?:hey mia,? )?what (?:can|should) (?:i|we) (?:plant|sow|be planting)(?: (?:right )?now|"
+                                 r"| this month| in the garden(?: now| this month)?)\s*[?.!]*\s*$", re.I), False),
+    ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:(?:how (?:should|do)|should) (?:i|we) rotate (?:my |the |our )?(?:beds|crops|"
                                  r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
-                                 r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow) (?:\w+ ){1,2}where "
-                                 r"(?:they|it) (?:were|was|grew) last year|next year'?s beds)\s*[?.!]*\s*$", re.I), True),
-    ("food_plan", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many \w+) should (?:i|we) (?:plant|grow)|how (?:big|large) "
+                                 r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow|put) (?:\w+ ){1,2}where "
+                                 r"(?:they|it|(?:the |my )?\w+(?: \w+)?) (?:were|was|grew)(?: last year)?|next year'?s beds)\s*[?.!]*\s*$", re.I), True),
+    # "how much should I plant" whole or for food, a year, his people; never "how much should I grow my business" or
+    # "how deep should I plant tomatoes" (the review, 2026-12-01)
+    ("food_plan", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:food )?should (?:i|we) (?:plant|grow)(?=\s*[?.!]*\s*$|"
+                             r"\s+(?:to (?:feed|eat|last|live)|for (?:a |the |my |our )?(?:year|family|household|winter|"
+                             r"\d+|\w+ (?:people|of us))|(?:this|next) year))|how (?:big|large) (?:a |of a )?garden "
+                             r"(?:for|to feed)|how (?:big|large) "
                              r"(?:a|of a|should my) garden (?:do|would|should) (?:i|we) (?:need|have)|how much (?:garden|"
                              r"space) (?:do|would) (?:i|we) need|what should (?:i|we) (?:plant|grow) to feed|how (?:do|can) "
                              r"(?:i|we) grow (?:all|most|a year) of (?:our|my) (?:own )?food|make (?:it|that) "
                              r"(?:my|our|a|into a|into my) garden plan)\b.*$", re.I), True),
     # "produce" for anyone, "make" only with the homestead as the subject: "what did I make this month?" is money
-    ("homestead_production", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|has) (?:the homestead|the farm|my homestead|"
-                                        r"we|i) produced?(?: this month)?|what (?:did|has) (?:the homestead|the farm|my "
+    ("homestead_production", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|has|have) (?:the homestead|the farm|my homestead|"
+                                        r"we|i|(?:my|the|our) (?:chickens|hens|flock|garden|animals)) produced?(?: this "
+                                        r"month)?|what (?:did|has) (?:the homestead|the farm|my "
                                         r"homestead) (?:made|make)(?: this month)?|what(?:'s| has) the homestead "
                                         r"(?:produced|made)(?: this month)?|how(?:'s| is) (?:the homestead'?s?|our) "
                                         r"production)\s*[?.!]*\s*$", re.I), False),
@@ -1942,7 +1965,8 @@ def _own_tool_reply(context, prompt: str):
     keeps and owns (core/side_hustle), "what do I need for the chili?" a saved recipe's missing
     ingredients (core/assistant_domain_actions.needs_for; anything not a recipe of his is the model's), "tell me when..." a watch from his whole sentence
     when core/condition_watch can read it (watch_condition) and "what are you watching?" every watch (list_watches),
-    "what do I need for my trip?" tomorrow's trip before he goes (core/trip_eve). None otherwise."""
+    "what do I need for my trip?" tomorrow's trip before he goes (core/trip_eve). Which of `_OWN_TOOLS` answers is
+    `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
         from core import homestead_health
@@ -2518,23 +2542,40 @@ def _own_tool_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't start the course for %s", subject)
                 return None
+    found = _own_tool_for(context, said)
+    if found is None:
+        return None
+    name, words = found
+    try:
+        return actions.execute(context, name, {"question": said} if words else {})
+    except Exception:
+        log.exception("Couldn't run %s", name)
+        return None
+
+
+def _own_tool_for(context, said: str):
+    """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
+    own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
+    it or says "my invention"), and that's registered; None for the model. `_own_tool_reply` runs it and `_why_reply`
+    asks it which answer a "why?" follows."""
+    actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
-        if name == "invention_ideas" and pattern.search(said):
+        if not pattern.search(said):
+            continue
+        if name == "invention_ideas":
             from core import inventions as _inv
 
             if not _inv.brainstorm(said)["blocks"]:
                 continue  # "an idea for a birthday party" is the model's: none of her blocks answers it
-        if name == "invention_design" and not getattr(getattr(context, "inventions", None), "inventions", None):
-            continue  # "how's my X doing?" is an invention's only when he has one
-        if name == "invention_design" and not re.search(r"\binvention", said, re.I) and \
-                context.inventions.named(said) is None:
-            continue  # "how's my garden doing?" isn't an invention's unless one is named that
-        if pattern.search(said) and name in getattr(actions, "_actions", {name: 1}):
-            try:
-                return actions.execute(context, name, {"question": said} if words else {})
-            except Exception:
-                log.exception("Couldn't run %s", name)
-                return None
+        if name == "invention_design":
+            book = getattr(context, "inventions", None)
+            if not getattr(book, "inventions", None):
+                continue  # "how's my X doing?" is an invention's only when he has one
+            if not re.search(r"\bmy inventions?\b", said, re.I) and book.named(said) is None:
+                continue  # "how's my garden doing?", "the invention of the printing press": not his invention
+        if actions is not None and name not in getattr(actions, "_actions", {name: 1}):
+            continue
+        return name, words
     return None
 
 
@@ -2601,7 +2642,9 @@ def _why_tools() -> dict:
 def _why_reply(context, conversation, prompt: str):
     """"Why?" (or "how did you work that out?") right after one of her code answers: that answer's own reasons, from
     its module (`_why_tools`: the figures, the rule, the records it read), never a justification the model makes
-    up. None when the last question wasn't one of those (the model has it)."""
+    up. Which answer it follows is asked of `_own_tool_for`, the same gate that answered it, so a brainstorm the model
+    had ("an idea for a birthday party") isn't given her reasons. None when the last question wasn't one of those
+    (the model has it)."""
     if conversation is None or not _WHY.match(prompt or ""):
         return None
     asked = [str(getattr(m, "content", "") or "") for m in getattr(conversation, "messages", []) or []
@@ -2612,14 +2655,14 @@ def _why_reply(context, conversation, prompt: str):
         return None
     last = asked[-1]
     whys = _why_tools()
-    for name, pattern, _words in _OWN_TOOLS:
-        if name in whys and pattern.search(last):
-            try:
-                return whys[name](context, last)
-            except Exception:
-                log.exception("Couldn't say why for %s", name)
-                return None
-    return None
+    found = _own_tool_for(context, last)  # the same gate that answered it: a brainstorm the model had isn't hers
+    if found is None or found[0] not in whys:
+        return None
+    try:
+        return whys[found[0]](context, last)
+    except Exception:
+        log.exception("Couldn't say why for %s", found[0])
+        return None
 
 
 def _follow_through_reply(context, conversation, prompt: str):

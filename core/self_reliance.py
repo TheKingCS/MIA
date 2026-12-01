@@ -34,6 +34,9 @@ hold it, never kept twice:
 - **This month** (`month`, `make_month_mission`; the action `homestead.month`): the areas in season now with their
   next steps, his own records' items for the month (the garden's dates, his upkeep: core/homestead_year) and the
   season's usual work, together; made one mission ("December on the homestead") on his press.
+- **What to build next** (`build_next`, `say_build_next`): the structures on the land, one under way first, then one
+  planned, then the next to come in the areas his next steps put first; and **getting started** (`getting_started`):
+  skills, water, food, money in, power last, each with what MIA does for it.
 - **The screen** (`screen`): the areas with their tiers (a radar of the nine), the land (every structure: built,
   being built, or still to come), the next steps, and the timeline of what he's done (courses started, stages
   finished, unlocks, dated, from the history).
@@ -807,3 +810,49 @@ def _register_month() -> None:
 
 
 _register_month()
+
+
+def build_next(context, today: Optional[date] = None, many: int = 3) -> list[dict]:
+    """What to build next on the land, best first: one being built first (finish it), then one planned, then the next
+    still to come in the areas his next steps put first: [{area, icon, name, verb, state}]."""
+    from core.assistant_plan_actions import structure_for
+
+    states = areas(context)
+    order = [s["area"] for s in next_steps(context, today, 9, states)]  # the areas his next steps put first
+    ranked = sorted(states, key=lambda a: order.index(a["id"]) if a["id"] in order else len(order))
+    out = []
+    for rank in ("building", "planned", ""):
+        for a in ranked:
+            for s in a["structures"]:
+                if s["state"] == rank and len(out) < many:
+                    out.append({"area": a["name"], "icon": a["icon"], "name": s["name"], "verb": s["verb"],
+                                "state": rank, "priced": bool(structure_for(s["name"]))})
+    return out
+
+
+def say_build_next(context, today: Optional[date] = None) -> str:
+    """For "what should I build next for the homestead?": the structures to build next, best first, never a course."""
+    got = build_next(context, today)
+    if not got:
+        return "Everything on the homestead's list is built. Ask \"what's next for my homestead?\" for what to grow into."
+    parts = []
+    for n, s in enumerate(got, 1):
+        doing = {"building": "finish it, it's under way", "planned": "it's planned in the Workshop"}.get(s["state"], "")
+        parts.append(f"{n}. {s['verb']} {s['name']} for {s['area']}" + (f" ({doing})" if doing else ""))
+    priced = next((s for s in got if s["priced"]), None)
+    tail = (f" Ask \"what would {s['name']} cost to build?\" with its size and I'll price it." if priced else "")
+    return "To build next: " + "; ".join(parts) + "." + tail
+
+
+def getting_started(context, today: Optional[date] = None) -> str:
+    """For "how do I start an off-grid homestead with no money?": the order that costs least and pays first (skills,
+    then water, then food, power last), each with what MIA can do for it, then his own next steps; general guidance,
+    said as that."""
+    steps = [s["title"] for s in next_steps(context, today, 3)]
+    return ("Start where it costs least and pays back first. 1. Skills, free: the courses (\"teach me about off grid "
+            "solar\", gardening, carpentry) cost nothing but time. 2. Water: catch rain off a roof you already have "
+            "into barrels (\"how much rain could I catch off a 400 square foot roof?\"). 3. Food: a garden from seed "
+            "and a few hens, the cheapest calories there are (\"how much should I plant to feed my family?\"). "
+            "4. Money in before money out: sell what you make (\"how do I make more money from the homestead?\"). "
+            "5. Power last, it costs the most: size it to the essentials first (\"how much solar do I need?\"). "
+            + ("Your own next steps: " + "; ".join(steps) + "." if steps else ""))

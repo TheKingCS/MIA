@@ -47,8 +47,8 @@ def test_paying_for_itself_weighs_a_years_food_and_sales_against_its_costs(monke
     monkeypatch.setattr(production, "prices", lambda c: {"eggs": 5.0, "harvest": None, "jars": None})
     said = production.paying(E(), TODAY)
     # 12 months x 10 dozen at $5 = $600 of food, $120 sold, $360 of feed
-    assert said.startswith("Over the last twelve months, it's ahead by $360.00: $600.00 of food at your store prices "
-                           "and $120.00 in sales, against $360.00 of feed")
+    assert said.startswith("Over the last twelve full months, it's ahead by $360.00: $600.00 of food you kept, at your "
+                           "store prices, and $120.00 in sales, against $360.00 of feed")
     assert said.endswith("Not counted: your time, and any cost you haven't logged (seed, fencing, fuel).")
 
 

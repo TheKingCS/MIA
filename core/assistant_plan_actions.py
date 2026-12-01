@@ -358,13 +358,21 @@ _COST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did|s
                        r"to build|what(?:'s| is) the cost (?:of|to build))\b", re.I)
 
 
+# a cost that isn't building it new: repairing, painting, heating, feeding, tearing down, running power to, a kit
+# (the review, 2026-12-01: "how much would it cost to repair a 10x12 deck" got a new deck's materials)
+_NOT_BUILDING = re.compile(r"\b(?:(?:repair|fix|paint|stain|heat|cool|feed|tear|demolish|remove|wire|insure|clean|"
+                           r"maintain|rent)(?:s|es|ing)?|run (?:power|electricity|water|a line)|running (?:power|"
+                           r"electricity|water)|kits?)\b", re.I)
+
+
 def cost_reply(context, words: str) -> Optional[str]:
     """"How much would it cost to build a 10 by 12 chicken coop?" in code (a live check, 2026-12-01: it took 90 s and
     the model said there was nothing to price): the calculator's list at his size priced by core/build_cost.say (his
     own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
-    size asked for; None when the words aren't a build's cost or name nothing she works out."""
+    size asked for; None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
+    running power to one, a kit: `_NOT_BUILDING`) or name nothing she works out."""
     said = str(words or "")
-    calc = structure_for(said) if _COST_ASK.search(said) else ""
+    calc = structure_for(said) if _COST_ASK.search(said) and not _NOT_BUILDING.search(said) else ""
     if not calc or calc == "house" or _NOT_MATERIALS.search(said):
         return None
     if not size_words(said):

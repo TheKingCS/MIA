@@ -17,7 +17,8 @@ where a family grows year after year; that's what rotating breaks.
 A bed's family is the one with the most room in it. `rotation(context)` is the plan (each bed: had, family, next);
 `repeats(context)` the beds whose newest plan repeats the family they had in the plan before; `say` answers "how
 should I rotate my beds next year?" (beds going the same way said together, `_beds_said`), and for a crop he names,
-its family's rule first (`crop_rule`: "can I plant tomatoes where they were last year?"); `why` gives the rule
+its family's rule first (`crop_rule`: "can I plant tomatoes where they were last year?", "garlic where the
+tomatoes were?": the crop before "where" is the one moved, read by `crop_in`); `why` gives the rule
 behind it when he asks "why?".
 """
 
@@ -108,25 +109,88 @@ def repeats(context) -> list[dict]:
             if fam and before.get(bed, ("", []))[0] == fam]
 
 
-TROUBLE = {"fruiting": "early blight and other soil-borne diseases (tomatoes, peppers and potatoes share them)",
-           "brassicas": "clubroot and cabbage pests", "legumes": "root rots", "roots": "root maggots and nematodes"}
+TROUBLE = {"fruiting": "the soil-borne diseases and pests that family shares", "brassicas": "clubroot and cabbage pests",
+           "legumes": "root rots", "roots": "root maggots and nematodes"}
+# what builds up for a fruiting crop in particular (they aren't all one family botanically)
+CROP_TROUBLE = {"tomato": "early blight and verticillium wilt (tomatoes, peppers, eggplant and potatoes share them)",
+                "pepper": "early blight and verticillium wilt (tomatoes, peppers, eggplant and potatoes share them)",
+                "eggplant": "early blight and verticillium wilt (tomatoes, peppers, eggplant and potatoes share them)",
+                "potato": "early blight and scab (potatoes, tomatoes, peppers and eggplant share them)",
+                "cucumber": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "zucchini": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "winter_squash": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "pumpkin": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "melon": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "watermelon": "squash bugs, cucumber beetles and wilt that overwinter in the soil",
+                "corn": "corn rootworm"}
+# the words he'd use for each crop: (crop id, what it's called in a reply, pattern)
+_CROP_WORDS = (
+    ("bean_pole", "pole beans", r"pole beans?"), ("bean_bush", "beans", r"(?:bush |green |dry )?beans?"),
+    ("peas", "peas", r"peas?"), ("sweet_potato", "sweet potatoes", r"sweet potato(?:es)?"),
+    ("potato", "potatoes", r"potato(?:es)?"), ("tomato", "tomatoes", r"tomato(?:es)?"),
+    ("pepper", "peppers", r"peppers?"), ("eggplant", "eggplant", r"eggplants?"), ("okra", "okra", r"okra"),
+    ("watermelon", "watermelons", r"watermelons?"), ("melon", "melons", r"(?:musk)?melons?|cantaloupes?"),
+    ("cucumber", "cucumbers", r"cucumbers?|cukes?"), ("zucchini", "zucchini", r"zucchinis?|summer squash"),
+    ("pumpkin", "pumpkins", r"pumpkins?"), ("winter_squash", "squash", r"(?:winter )?squash"),
+    ("corn", "corn", r"(?:sweet )?corn"), ("cauliflower", "cauliflower", r"cauliflowers?"),
+    ("cabbage", "cabbage", r"cabbages?"), ("kale", "kale", r"kale"), ("broccoli", "broccoli", r"broccoli"),
+    ("turnip", "turnips", r"turnips?"), ("radish", "radishes", r"radish(?:es)?"),
+    ("carrot", "carrots", r"carrots?"), ("beet", "beets", r"beets?"), ("onion", "onions", r"onions?"),
+    ("leek", "leeks", r"leeks?"), ("garlic", "garlic", r"garlic"),
+)
+FAMILY_OF_GARLIC = "roots"  # an allium, rotated with the onions
+
+
+def _family_of(crop_id: str) -> str:
+    """Pure logic. A crop's rotation family (garlic goes with the onions)."""
+    return FAMILY.get(crop_id) or (FAMILY_OF_GARLIC if crop_id == "garlic" else "")
+
+
+def crop_in(text: str) -> Optional[tuple]:
+    """Pure logic. The first crop his words name, by where it comes in them: (id, name), or None."""
+    import re
+
+    best = None
+    for cid, name, pattern in _CROP_WORDS:
+        m = re.search(r"\b(?:" + pattern + r")\b", text, re.I)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), cid, name)
+    return (best[1], best[2]) if best else None
 
 
 def crop_rule(question: str) -> str:
-    """Pure logic. For "can I plant tomatoes where they were last year?": the family rule for the crop his words
-    name, or "" when none is named."""
-    from core.garden_plans import CROPS
+    """Pure logic. For "can I plant tomatoes where they were last year?" or "garlic where the tomatoes were?": the
+    crop being moved is the one named before "where", the one that grew there the one after (or the same crop for
+    "they"/"it"); the same family is "better not" with what builds up, a different one is fine, said with the usual
+    order. "" when no crop is named."""
+    import re
 
     text = str(question or "").lower()
-    crop = next((c for c in CROPS.values() if c.id in FAMILY and (c.name.lower().split(" (")[0] in text or
-                                                              c.id.replace("_", " ") in text)), None)
-    if crop is None:
+    head, _sep, tail = text.partition(" where ")
+    moved = crop_in(head)
+    if moved is None:
         return ""
-    fam = FAMILY[crop.id]
+    cid, name = moved
+    fam = _family_of(cid)
+    if not fam:
+        return ""
+    before = crop_in(tail) if _sep and not re.search(r"\b(?:they|it)\b", tail) else None
+    verb = "is" if name in ("corn", "kale", "broccoli", "cabbage", "cauliflower", "okra", "eggplant", "garlic",
+                            "zucchini", "squash") else "are"
+    if before is not None and before[0] != cid:
+        bfam = _family_of(before[0])
+        if bfam and bfam != fam:
+            order = (" That's the usual order, too." if next_family(bfam) == fam else "")
+            return (f"Yes: {name} {verb} in the {fam} family and {before[1]} the {bfam}, so a different family "
+                    f"follows and nothing that built up there carries over.{order}")
+        name_too = (f"{name} and {before[1]} are both in the {fam} family" if bfam == fam
+                    else f"{name} {verb} in the {fam} family")
+    else:
+        name_too = f"{name} {verb} in the {fam} family"
     nxt = next_family(fam)
-    return (f"Better not: {crop.name.lower().split(' (')[0]} are {fam} crops, and the same family in the same bed "
-            f"builds up {TROUBLE[fam]}. Give that bed {WHAT[nxt]} next ({WHY[nxt]}), and put the "
-            f"{crop.name.lower().split(' (')[0]} where a different family grew.")
+    return (f"Better not: {name_too}, and the same family in the same bed builds up "
+            f"{CROP_TROUBLE.get(cid, TROUBLE[fam])}. Give that bed {WHAT[nxt]} next ({WHY[nxt]}), and put the "
+            f"{name} where a different family grew.")
 
 
 def _beds_said(names: list) -> str:

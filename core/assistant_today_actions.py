@@ -18,6 +18,28 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.today import describe, today_items
 
 
+def _action_build_next(context, arguments: dict) -> str:
+    """Tool build_next: the structures to build next on the homestead (core/self_reliance.say_build_next)."""
+    from core import self_reliance
+
+    return self_reliance.say_build_next(context)
+
+
+def _action_getting_started(context, arguments: dict) -> str:
+    """Tool homestead_start: how to start a self-reliant or off-grid homestead, cheapest first
+    (core/self_reliance.getting_started)."""
+    from core import self_reliance
+
+    return self_reliance.getting_started(context)
+
+
+def _action_biggest_loads(context, arguments: dict) -> str:
+    """Tool biggest_loads: what's using the most power (core/power_picture.say_biggest)."""
+    from core import power_picture
+
+    return power_picture.say_biggest(context)
+
+
 def _action_market_offer(context, arguments: dict) -> str:
     """Tool market_offer: what he has to sell at a market, from his records (core/market_offer.say)."""
     from core import market_offer
@@ -428,7 +450,8 @@ _WATER_A_CROP = tuple(f"{verb} {crop}" for crop in GARDEN_CROPS
 
 
 def register_today_actions(registry: AssistantActionRegistry) -> None:
-    """Registers market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
+    """Registers build_next and homestead_start (core/self_reliance), biggest_loads (core/power_picture),
+    market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
     itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
@@ -514,6 +537,26 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
                          "too hot for the chickens", "too cold for the chickens", "hens' water", "need to cover",
                          "rain tomorrow", "rain mess", "rain on the", "rain for the build", "pipes freeze",
                          "pipes to freeze", "frozen pipes", "pipes from freezing", "pipes going to freeze"),
+    ))
+    registry.register(AssistantAction(
+        name="build_next", domain="today",
+        description="What to build next on the homestead: the structures, one under way first, then planned, then the "
+                    "next to come.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_action_build_next,
+        trigger_phrases=("build next for the homestead", "next thing to build"),
+    ))
+    registry.register(AssistantAction(
+        name="homestead_start", domain="today",
+        description="How to start a self-reliant or off-grid homestead, cheapest first: skills, water, food, money in, "
+                    "power last.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_action_getting_started,
+        trigger_phrases=("start an off grid", "start a homestead", "get started homesteading", "with no money"),
+    ))
+    registry.register(AssistantAction(
+        name="biggest_loads", domain="today",
+        description="What's using the most power: his essential loads by kWh a day, most first.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_action_biggest_loads,
+        trigger_phrases=("using the most power", "uses the most power", "most electricity", "biggest power draw"),
     ))
     registry.register(AssistantAction(
         name="market_offer", domain="today",

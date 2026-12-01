@@ -49,7 +49,7 @@ def test_the_month_is_counted_from_each_record_alone_and_valued_at_his_prices(ho
     assert got["made"] == {"eggs": 120.0, "harvest_lb": 0.0, "jars": 6.0, "prints": 2, "builds": 1, "fish": 0}
     assert got["last"]["eggs"] == 150.0 and got["last"]["prints"] == 0  # last month to the 20th only
     assert got["worth"] == 50.0 and got["unpriced"] == ["jars"]  # 10 dozen at $5; jars have no price yet
-    assert got["money"] == {"sold": 45.0, "feed": 22.0, "workshop_spent": 12.5}
+    assert got["money"] == {"sold": 45.0, "food_sold": 0, "feed": 22.0, "workshop_spent": 12.5}
     said = production.say(home, TODAY)
     assert said.startswith("This month: 120 eggs (10.0 dozen), 6 jars put up, 2 prints finished, 1 build finished.")
     assert "30 eggs fewer than last month by this day." in said and "about $50.00 of food you didn't buy" in said

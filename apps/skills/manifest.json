@@ -46,7 +46,10 @@
       "crop_rotation",
       "homestead_paying",
       "money_moves",
-      "market_offer"
+      "market_offer",
+      "build_next",
+      "homestead_start",
+      "biggest_loads"
     ],
     "actions": [
       "homestead.mission",
@@ -68,7 +71,10 @@
       "crop_rotation": "observe",
       "homestead_paying": "observe",
       "money_moves": "observe",
-      "market_offer": "observe"
+      "market_offer": "observe",
+      "build_next": "observe",
+      "homestead_start": "observe",
+      "biggest_loads": "observe"
     },
     "outside": []
   },

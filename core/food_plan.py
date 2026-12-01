@@ -81,11 +81,14 @@ _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
 
 
 def people_in(words: str) -> Optional[int]:
-    """Pure logic. How many people his words say ("for 4 people", "a family of five", "the two of us", "just me"),
-    or None; a number that isn't said as people (a date's "April 20") never counts."""
+    """Pure logic. How many people his words say ("for 4 people", "a family of five", "the two of us", "just me",
+    "me and my wife" is two), or None; a number that isn't said as people (a date's "April 20") never counts."""
     import re
 
     text = str(words or "").lower()
+    partner = r"(?:wife|husband|partner|spouse|girlfriend|boyfriend|fianc[eé]e?)"
+    if re.search(r"\b(?:me|myself|i) and my " + partner + r"\b|\bmy " + partner + r" and (?:me|myself|i)\b", text):
+        return 2  # a couple ("for me and my wife", "my husband and I"), never one for the "me" in it
     if re.search(r"\bjust (?:me|myself)\b|\bfor me\b|\bmyself\b", text):
         return 1
     # only a number said as people: never a date's ("last frost April 20" isn't twenty people)

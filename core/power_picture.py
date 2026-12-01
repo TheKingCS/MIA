@@ -17,6 +17,8 @@ essentials with no sun.
 **The solar** (core/energy_manager.py): the kilowatt-hours a day his solar sources' readings show over the last 30
 days, against what the essentials take. Without readings in kWh it says so.
 
+**The biggest loads** (`say_biggest`): "what's using the most power?", the essentials by kWh a day, most first.
+
 **The generator** (core/power_ready.py): its days on the fuel in his records, as "how prepared am I?" says it.
 
 Read-only but for the settings he says. Sensor feeds (an inverter, a charge controller) come later (the plan's
@@ -135,3 +137,18 @@ def say(context, today: Optional[date] = None) -> str:
         log.exception("The power picture couldn't read the generator")
     parts.append("The greenhouse's own battery and load-shedding are the greenhouse node's; this is the house side.")
     return " ".join(p for p in parts if p)
+
+
+def say_biggest(context) -> str:
+    """For "what's using the most power?": the essentials by what they take a day, most first (his own figures, or
+    the typical homestead's said as typical)."""
+    rows, mine = loads(context)
+    rows = sorted(rows, key=lambda r: -r["kwh_day"])
+    if not rows:
+        return "No loads to compare: tell me one, like \"the well pump draws 1000 watts for an hour a day\"."
+    top = "; ".join(f"{r['name']} {r['kwh_day']:g} kWh a day ({r['watts']:g} W for {r['hours']:g} h)" for r in rows[:3])
+    said = f"The most power a day: {top}."
+    if not mine:
+        said += (" These are a typical homestead's figures, not yours: tell me your own (\"the freezer draws 150 watts for "
+                 "8 hours a day\") and I'll use them; a plug-in watt meter shows what each one really draws.")
+    return said
