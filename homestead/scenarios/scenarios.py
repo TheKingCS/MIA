@@ -3968,6 +3968,154 @@ def scenario_mia_command_sets_the_greenhouse_air_and_humidity():
     ]
 
 
+def _remove_override(conn, cell_id, param):
+    """Takes an active target override away (as ending an experiment or a person on the node would): the control loop
+    falls back to its configured value."""
+    conn.execute("DELETE FROM target_overrides WHERE cell_id = ? AND param_name = ? AND active = 1", (cell_id, param))
+    conn.commit()
+
+
+def scenario_mia_command_sets_the_irrigation_interval():
+    """The irrigation interval (core/irrigation.py reads it from an override since 2026-12-01): a bed flooded 90
+    minutes ago isn't due on the configured 2 hours; MIA's 60 minutes, applied with approval mia, makes it due and it
+    floods; 10 and 600 minutes are refused; with the override removed the configured 2 hours count again."""
+    from datetime import datetime, timedelta
+
+    from core.irrigation import IrrigationScheduler
+
+    conn, registry, sim, cell_id = fresh_system()
+    commands = _mia_commands(conn, "mia")
+    sched = IrrigationScheduler.from_config(str(Path(__file__).parent.parent / "config" / "irrigation_schedules.yaml"),
+                                            conn)
+    mine = [s for s in sched.schedules if s["cell_id"] == cell_id]
+    if not mine:
+        return [("the demo cell has an irrigation schedule", False)]
+    configured = commands._current(cell_id, "irrigation_interval_minutes")
+
+    def flooded_minutes_ago(minutes):
+        """Moves the bed's latest flood back to `minutes` ago."""
+        conn.execute("UPDATE actuator_events SET timestamp = ? WHERE id = (SELECT MAX(id) FROM actuator_events "
+                     "WHERE action = 'pulse')",
+                     ((datetime.utcnow() - timedelta(minutes=minutes)).isoformat(sep=" ", timespec="seconds"),))
+        conn.commit()
+
+    sched.check_scheduled_irrigation()  # never flooded: floods now
+    flooded_minutes_ago(90)
+    before = sched.check_scheduled_irrigation()
+    too_short = commands.submit(_direction(commands, cell_id, "irrigation_interval_minutes", 10))
+    too_long = commands.submit(_direction(commands, cell_id, "irrigation_interval_minutes", 600))
+    applied = commands.submit(_direction(commands, cell_id, "irrigation_interval_minutes", 60))
+    with_override = sched.check_scheduled_irrigation()
+    status = sched.get_status()[0]["interval_minutes"]
+    flooded_minutes_ago(90)
+    _remove_override(conn, cell_id, "irrigation_interval_minutes")
+    after_removal = sched.check_scheduled_irrigation()
+    return [
+        ("the configured interval is the current value MIA sees (2 hours)", configured == mine[0]["interval_minutes"]),
+        ("90 minutes after a flood, the configured interval isn't due", before == []),
+        ("an interval under 30 minutes is refused", too_short["state"] == "refused" and "outside" in too_short["reason"]),
+        ("an interval over 6 hours is refused", too_long["state"] == "refused"),
+        ("60 minutes inside the limits is applied", applied["state"] == "applied"),
+        ("with the override the bed is due and floods", len(with_override) == 1),
+        ("the scheduler reports the override as its interval", status == 60),
+        ("with the override removed, 90 minutes isn't due again", after_removal == []),
+        ("and the configured interval is back",
+         commands._current(cell_id, "irrigation_interval_minutes") == mine[0]["interval_minutes"]),
+    ]
+
+
+def scenario_mia_command_sets_the_grow_light_hours():
+    """The grow light's hours (modules/climate_control.py reads light_hours from an override since 2026-12-01): at
+    23:00 with low lux and the configured 24 hours the light is on; MIA's 14 hours (06:00-20:00), applied, turns it off
+    at 23:00 and on again at noon; 4 and 30 hours are refused; with the override removed it's on at 23:00 again."""
+    from datetime import datetime
+
+    conn, registry, sim, cell_id = fresh_system()
+    climate = next((m for m in registry.modules.values() if type(m).__name__ == "ClimateControl"
+                    and getattr(m, "cell_id", None) == cell_id), None)
+    if climate is None:
+        return [("the demo cell has a climate module", False)]
+    cur = conn.execute("INSERT INTO sensors (cell_id, type, unit, active) VALUES (?, 'light', 'lux', 1)", (cell_id,))
+    conn.execute("INSERT INTO actuators (cell_id, type, name, safe_default_state) "
+                 "VALUES (?, 'grow_light', 'greenhouse_grow_light', 'off')", (cell_id,))
+    conn.commit()
+    sim.sensors["light"] = cur.lastrowid
+    sim.state["light"] = 2000.0  # well under the 5000 lux target
+    commands = _mia_commands(conn, "mia")
+
+    def light():
+        """The grow light's latest command."""
+        return get_last_actuator_action(conn, "greenhouse_grow_light")
+
+    climate._clock = lambda: datetime(2026, 12, 1, 23, 0)
+    run_cycles(registry, sim, n=4)
+    night_default = light()
+    configured = commands._current(cell_id, "light_hours")
+    too_few = commands.submit(_direction(commands, cell_id, "light_hours", 4))
+    too_many = commands.submit(_direction(commands, cell_id, "light_hours", 30))
+    applied = commands.submit(_direction(commands, cell_id, "light_hours", 14))
+    run_cycles(registry, sim, n=1)
+    night_override = light()
+    climate._clock = lambda: datetime(2026, 12, 1, 12, 0)
+    run_cycles(registry, sim, n=4)
+    noon_override = light()
+    climate._clock = lambda: datetime(2026, 12, 1, 23, 0)
+    run_cycles(registry, sim, n=1)
+    night_again = light()
+    _remove_override(conn, cell_id, "light_hours")
+    run_cycles(registry, sim, n=4)
+    return [
+        ("the configured 24 hours run the low-lux light at 23:00", configured == 24 and night_default == "on"),
+        ("4 hours is refused", too_few["state"] == "refused" and "outside" in too_few["reason"]),
+        ("30 hours is refused", too_many["state"] == "refused"),
+        ("14 hours inside the limits is applied", applied["state"] == "applied"),
+        ("with 14 hours from 06:00 the light is off at 23:00", night_override == "off"),
+        ("and on at noon, inside its window", noon_override == "on"),
+        ("and off at 23:00 again", night_again == "off"),
+        ("with the override removed it's back to 24 hours: on at 23:00",
+         light() == "on" and climate._current_targets()["light_hours"] == 24),
+    ]
+
+
+def scenario_mia_command_sets_the_cells_mode():
+    """The aquaponics cell's mode (modules/aquaponics_cell.py reads it from an override since 2026-12-01): a pH-up dose
+    1.5 times its minimum interval after the last is allowed in normal mode; MIA's conservative mode (1), applied,
+    doubles the interval and holds it; 0.5 and 2 are refused; with the override removed it's allowed again."""
+    from datetime import datetime, timedelta
+
+    conn, registry, sim, cell_id = fresh_system()
+    cell = next((m for m in registry.modules.values() if type(m).__name__ == "AquaponicsCell"
+                 and getattr(m, "cell_id", None) == cell_id), None)
+    limit = conn.execute("SELECT min_interval_minutes FROM dosing_limits WHERE cell_id = ? AND dose_type = 'ph_up'",
+                         (cell_id,)).fetchone()
+    if cell is None or limit is None:
+        return [("the demo cell has an aquaponics module and a pH-up limit", False)]
+    last = datetime.utcnow() - timedelta(minutes=limit[0] * 1.5)
+    conn.execute("INSERT INTO dosing_events (cell_id, timestamp, dose_type, triggered_by) VALUES (?, ?, 'ph_up', 'auto_control')",
+                 (cell_id, last.isoformat(sep=" ", timespec="seconds")))
+    conn.commit()
+    commands = _mia_commands(conn, "mia")
+    configured = commands._current(cell_id, "mode")
+    normal = cell._within_dosing_interval("ph_up")
+    half = commands.submit(_direction(commands, cell_id, "mode", 0.5))
+    two = commands.submit(_direction(commands, cell_id, "mode", 2))
+    applied = commands.submit(_direction(commands, cell_id, "mode", 1))
+    conservative = cell._within_dosing_interval("ph_up")
+    held = conn.execute("SELECT COUNT(*) FROM alerts WHERE message LIKE '%doubled: conservative mode%'").fetchone()[0]
+    _remove_override(conn, cell_id, "mode")
+    after_removal = cell._within_dosing_interval("ph_up")
+    return [
+        ("the configured mode is normal (0)", configured == 0),
+        ("in normal mode a dose 1.5 intervals after the last is allowed", normal is True),
+        ("a mode of 0.5 is refused (only 0 or 1)", half["state"] == "refused" and "isn't one of" in half["reason"]),
+        ("a mode of 2 is refused", two["state"] == "refused"),
+        ("conservative mode (1) is applied", applied["state"] == "applied"),
+        ("in conservative mode the same dose is held", conservative is False),
+        ("and the hold says the interval is doubled", held == 1),
+        ("with the override removed the dose is allowed again", after_removal is True),
+    ]
+
+
 SCENARIOS = {
     "stale_sensor_freeze": scenario_stale_sensor_freeze,
     "ph_crash_response": scenario_ph_crash_response,
@@ -4070,6 +4218,9 @@ SCENARIOS = {
     "mia_command_nan_huge_and_odd_types_are_refused_not_raised": scenario_mia_command_nan_huge_and_odd_types_are_refused_not_raised,
     "mia_command_outcomes_and_targets_are_in_the_export_mia_reads": scenario_mia_command_outcomes_and_targets_are_in_the_export_mia_reads,
     "mia_command_sets_the_greenhouse_air_and_humidity": scenario_mia_command_sets_the_greenhouse_air_and_humidity,
+    "mia_command_sets_the_irrigation_interval": scenario_mia_command_sets_the_irrigation_interval,
+    "mia_command_sets_the_grow_light_hours": scenario_mia_command_sets_the_grow_light_hours,
+    "mia_command_sets_the_cells_mode": scenario_mia_command_sets_the_cells_mode,
 }
 
 

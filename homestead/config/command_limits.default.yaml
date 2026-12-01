@@ -28,3 +28,14 @@ parameters:
   temp_min: {low: 40, high: 75, pair: temp_max, min_band: 5}
   temp_max: {low: 70, high: 95, pair: temp_min, min_band: 5}
   humidity_max: {low: 60, high: 90}
+  # Added 2026-12-01, once the control loop read them from an override:
+  # How often a flood/drain bed floods, in minutes (core/irrigation.py; every schedule on the cell). Never under 30:
+  # the valve opens for 5 minutes and the bed needs to drain between floods. Never over 360 (6 h): the roots in the
+  # media would dry out.
+  irrigation_interval_minutes: {low: 30, high: 360}
+  # The grow light's daily window, in hours from light_on_hour (modules/climate_control.py). At least 8 (enough
+  # supplemental light to matter); 24 is no dark period, how the light ran before the window, so it stays reachable.
+  light_hours: {low: 8, high: 24}
+  # The aquaponics cell's mode: 0 normal, 1 conservative (every dosing minimum interval doubled, never shortened).
+  # values: the only values allowed (anything in between is refused).
+  mode: {low: 0, high: 1, values: [0, 1]}

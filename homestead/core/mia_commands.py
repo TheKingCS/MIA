@@ -10,7 +10,7 @@ never overwrites; until one exists, the shipped `config/command_limits.default.y
 2. the cell is a whole number, the values are finite numbers (never NaN, infinity, a bool or text), the value is
    inside the parameter's hard low/high, and it keeps its band against the other end (a new minimum stays at least
    `min_band` below the maximum, and the other way round; a missing other end refuses; a lone limit with no `pair`,
-   like humidity_max, has no band);
+   like humidity_max, has no band), and when the parameter lists `values` (like mode: 0 or 1) it's one of them;
 3. the value MIA believed was current is the real current target (else it's refused as stale);
 4. nothing for that parameter or its other end is waiting for approval (two staged changes can't cross each other),
    and no change to that parameter on that cell in the last `min_minutes_between_changes`.
@@ -120,12 +120,18 @@ class MiaCommands(Describable):
             pair = spec.get("pair")
             if low is None or high is None or band is None or low > high or (pair is not None and not isinstance(pair, str)):
                 continue  # a parameter whose limits aren't clear isn't adjustable
-            params[str(name)] = {"low": low, "high": high, "min_band": band, "pair": pair}
+            values = spec.get("values")
+            if values is not None:  # only these exact values (a mode): a list of numbers inside low-high, else unclear
+                values = [_number(v) for v in values] if isinstance(values, list) else []
+                if not values or any(v is None or not low <= v <= high for v in values):
+                    continue
+            params[str(name)] = {"low": low, "high": high, "min_band": band, "pair": pair, "values": values}
         return {"approval": approval if approval in APPROVALS else "node",
                 "min_minutes": minutes if minutes is not None and minutes >= 0 else 60.0, "parameters": params}
 
     def _current(self, cell_id: int, param: str) -> float | None:
-        """The real current target (an active override, else config/modules.yaml), as the cell itself reads it."""
+        """The real current target (an active override, else config/modules.yaml, or for the irrigation interval
+        config/irrigation_schedules.yaml), as the control loop itself reads it."""
         return self.experiments._current_target(cell_id, param, str(MODULES))
 
     def _record(self, row: dict, state: str, reason: str, proposal_id: int | None = None) -> dict:
@@ -152,6 +158,8 @@ class MiaCommands(Describable):
             return f"there's no cell {cell_id}"
         if not (spec["low"] <= value <= spec["high"]):
             return f"{value:g} is outside {param}'s limits ({spec['low']:g}-{spec['high']:g})"
+        if spec.get("values") is not None and not any(abs(value - v) < 1e-9 for v in spec["values"]):
+            return f"{value:g} isn't one of {param}'s values ({', '.join(f'{v:g}' for v in spec['values'])})"
         current = self._current(cell_id, param)
         if current is None or abs(current - believed) > 1e-6:
             return "stale: the current value isn't what MIA believed"
@@ -255,8 +263,10 @@ class MiaCommands(Describable):
             module_id="mia_commands",
             display_name="MIA's Directions (the node's check)",
             purpose=("Checks a target change MIA directs (DEC-0185) against this node's own command limits: "
-                     "whitelisted parameter, finite values inside hard limits, band kept, current value as MIA "
-                     "believed, nothing else waiting, one change an hour; then stages it for approval here, or "
+                     "whitelisted parameter (the pH/EC bands, the air band and humidity, the irrigation interval, "
+                     "the grow light's hours, the cell's mode), finite values inside hard limits (one of the "
+                     "listed values for a mode), band kept, current value as MIA believed, nothing else waiting, "
+                     "one change an hour; then stages it for approval here, or "
                      "applies it through the experiment approval path, which checks it again."),
             data_produced=["a mia_commands row per direction (staged, applied or refused, with why)",
                            "a parameter_change_proposals row for each direction that passes"],
@@ -284,6 +294,9 @@ class MiaCommands(Describable):
                 "scenarios.py::scenario_mia_command_nan_huge_and_odd_types_are_refused_not_raised",
                 "scenarios.py::scenario_mia_command_outcomes_and_targets_are_in_the_export_mia_reads",
                 "scenarios.py::scenario_mia_command_sets_the_greenhouse_air_and_humidity",
+                "scenarios.py::scenario_mia_command_sets_the_irrigation_interval",
+                "scenarios.py::scenario_mia_command_sets_the_grow_light_hours",
+                "scenarios.py::scenario_mia_command_sets_the_cells_mode",
             ],
         )
 

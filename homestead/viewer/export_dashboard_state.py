@@ -38,12 +38,13 @@ def sparkline_points(conn: sqlite3.Connection, sensor_id: int, limit: int = 8) -
 
 
 ADJUSTABLE = ("ph_target_min", "ph_target_max", "ec_target_min", "ec_target_max", "temp_min", "temp_max",
-              "humidity_max")
+              "humidity_max", "irrigation_interval_minutes", "light_hours", "mode")
 
 
 def mia_directions(conn) -> dict:
     """What MIA reads back about her directions (DEC-0185, docs/MIA_COMMAND_INTERFACE.md step 3): each cell's current
-    adjustable targets (as the cell reads them: an active override, else config/modules.yaml), so she sends the value
+    adjustable targets (as the cell reads them: an active override, else config/modules.yaml or, for the irrigation
+    interval, config/irrigation_schedules.yaml; None where nothing on that cell has it), so she sends the value
     she believes from what the node says; and her latest directions with what became of each (staged, applied or
     refused, why, and its proposal's status once someone approved or denied it), so she reports a change only once
     she sees it applied here. Nothing from before the table existed: empty."""

@@ -56,8 +56,8 @@ signed approval applies at once or waits for his press on the node differs (one 
    scenarios (`mia_command_*`): inside the limits it's staged for the node (or applied with approval `mia`, reaching
    the cell's targets), outside it's refused, a stale current value is refused, a second change within the hour is
    refused, anything off the list (a dose, a pump) or crowding its band or unapproved is refused. 262 scenarios pass
-   (the three rsync ones fail on Windows only), self_audit's coverage is 41/41. Water temperature, irrigation
-   intervals, light hours and modes join the list once the control loop reads them from an override.
+   (the three rsync ones fail on Windows only), self_audit's coverage is 41/41. The irrigation interval, light hours
+   and mode joined the list on 2026-12-01 (see the end of this file); water temperature hasn't (below).
 2. **Built 2026-11-24.** The signed endpoint on the export server: `POST /mia/command` only (everything else still
    refused), with `--db`; `core/command_auth.py` checks a timestamp within 5 minutes, a one-time nonce (kept in
    `mia_command_nonces`) and an HMAC-SHA256 signature over both and the body, with the key in
@@ -98,6 +98,34 @@ signed approval applies at once or waits for his press on the node differs (one 
 **Widened 2026-11-24:** the air's temperature band (`temp_min` 40-75 °F, `temp_max` 70-95 °F, 5 °F apart) and
 `humidity_max` (60-90 %, a lone limit with no band), which modules/climate_control.py already reads from
 target_overrides. Scenario `mia_command_sets_the_greenhouse_air_and_humidity`; MIA says "set the greenhouse air
-temperature maximum to 82". Irrigation intervals, light hours and modes wait until the loop reads them from an
-override. Live run the same day (main.py cycling): the air maximum 85 °F to 80 °F and back, each approved on the node
+temperature maximum to 82". Live run the same day (main.py cycling): the air maximum 85 °F to 80 °F and back, each approved on the node
 and read back as applied.
+
+**Widened 2026-12-01 (schedules and modes, in simulation):** the control loop now reads three more values from an
+active `target_overrides` row first, falling back to its config as before, and they're on the whitelist
+(`config/command_limits.default.yaml`):
+
+- `irrigation_interval_minutes` (30-360): how often a flood/drain bed floods. core/irrigation.py's
+  `interval_minutes()` reads the cell's override every check and applies it to every schedule on that cell; with no
+  override it's the schedule's own interval in config/irrigation_schedules.yaml (which is also the current value the
+  node reports and checks against; a cell whose schedules have different intervals reports none, so a direction for
+  it is refused as stale). Which valve, how long it opens and whether a bed is scheduled stay in that file.
+- `light_hours` (8-24): the grow light's daily window, from `light_on_hour` (config/modules.yaml, default 6, the node's
+  local clock). modules/climate_control.py switches the light off outside the window whatever the lux reads; 24 (the
+  default) is no dark period, how the light ran before the window existed, so nothing changes until it's set.
+- `mode` (0 normal or 1 conservative; `values: [0, 1]`, a new optional key in the limits that core/mia_commands.py
+  checks, so 0.5 is refused): modules/aquaponics_cell.py's dosing. Conservative doubles every dosing_limits minimum
+  interval (a correction still happens, at most half as often) and changes nothing else.
+
+Every safety behaviour is unchanged: an override only moves a setpoint inside the node's hard limits, a stale sensor
+still drops a module to its safety state (the light off whatever its hours), and MIA still never doses or switches a
+pump or valve: the irrigation valve still opens only when the scheduler finds a bed due. Scenarios
+`mia_command_sets_the_irrigation_interval`, `mia_command_sets_the_grow_light_hours` and
+`mia_command_sets_the_cells_mode` prove each: an in-range value applied (approval `mia`) reaches the module's
+behaviour, out-of-range is refused, and removing the override returns to the default. 318 passed (the three rsync
+scenarios fail on Windows only); self_audit's coverage 41/41. A node that already has its own
+`config/command_limits.yaml` doesn't get the three until a person adds them there (a push never touches that copy).
+
+**Not on the list: water temperature.** The water heater's range is the stocked species' documented range
+(species_profiles via tanks.species), not a setpoint the cell holds, so there's no override for MIA to move yet;
+making it one (and its fish-safe limits per species) is a design choice for Zac, not done here.

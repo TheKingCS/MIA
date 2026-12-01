@@ -4,8 +4,10 @@ core.greenhouse_adjust
 
 MIA adjusting the greenhouse's targets (DEC-0185; Zac, 2026-11-16: "MIA absolutely should be able to adjust
 greenhouse controllers"; homestead/docs/MIA_COMMAND_INTERFACE.md step 4, MIA's side). Targets only: the pH and EC
-bands, and the air's temperature band (°F) and humidity limit, as the node lists them in its command limits. Never a dose, a pump, a valve or the safety MCU: those aren't things
-she can ask the node for at all, and the node checks everything again itself.
+bands, the air's temperature band (°F) and humidity limit, and (2026-12-01) the irrigation interval (minutes), the
+grow light's daily hours and the cell's mode (normal or conservative), as the node lists them in its command limits.
+Never a dose, a pump, a valve or the safety MCU: those aren't things she can ask the node for at all, and the node
+checks everything again itself.
 
 **Asking** (`parse`, `plan`, `reply`): "set the greenhouse pH minimum to 6.4" (or "EC max to 1600", "lower the pH
 ceiling to 7.0") reads the node fresh (core/greenhouse_link.fetch), takes the cell's current value from its export
@@ -51,32 +53,51 @@ COMMAND_PATH = "/mia/command"
 _WHICH = re.compile(r"\b(ph|ec|(?:air )?temp(?:erature)?|heat(?:ing)?)\b[\s\w]*?\b(min(?:imum)?|low(?:er (?:end|limit|"
                     r"bound))?|floor|bottom|max(?:imum)?|high(?:er (?:end|limit|bound))?|ceiling|top)\b")
 _HUMID = re.compile(r"\bhumidity\b")
-_THING = r"(?:ph|ec|temp(?:erature)?|heat(?:ing)?|humidity)"
+_THING = r"(?:ph|ec|temp(?:erature)?|heat(?:ing)?|humidity|irrigation|watering|flood(?:ing)?|lights?|mode)"
+_IRRIGATION = re.compile(r"\b(?:irrigation|watering|flood(?:ing)?)\b")
+_LIGHT_HOURS = re.compile(r"\blights?\b.*\bhours?\b|\bhours? of (?:grow )?light\b")
+_MODE = re.compile(r"\b(conservative|normal)\b(?:\s+mode)?|\bmode\b.*\bto\s+(conservative|normal)\b")
+_IN_HOURS = re.compile(r"\bto\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?)\b")
 _ASK = re.compile(rf"\b(?:set|change|raise|lower|move|put|make|adjust)\b.*\bgreenhouse\b.*\b{_THING}\b|"
                   rf"\b(?:set|change|raise|lower|move|put|make|adjust)\b.*\b{_THING}\b.*\bgreenhouse\b")
 _TO = re.compile(r"\bto\s+(\d+(?:\.\d+)?)\b")
 _YES = re.compile(r"^\s*yes,? set it[.!]*\s*$")
 WORDS = {"ph_target_min": "pH minimum", "ph_target_max": "pH maximum", "ec_target_min": "EC minimum",
          "ec_target_max": "EC maximum", "temp_min": "air temperature minimum",
-         "temp_max": "air temperature maximum", "humidity_max": "humidity maximum"}
+         "temp_max": "air temperature maximum", "humidity_max": "humidity maximum",
+         "irrigation_interval_minutes": "irrigation interval", "light_hours": "grow light hours", "mode": "mode"}
 UNITS = {"ec_target_min": " uS/cm", "ec_target_max": " uS/cm", "temp_min": " °F", "temp_max": " °F",
-         "humidity_max": "%"}
+         "humidity_max": "%", "irrigation_interval_minutes": " minutes", "light_hours": " hours"}
+# A parameter that takes only named values (the node's `values` in its limits): value -> what he calls it.
+CHOICES = {"mode": {0.0: "normal", 1.0: "conservative"}}
 
 
 def _v(param: str, value: float) -> str:
-    """Pure logic. A value with its unit: "80 °F", "70%", "6.4"."""
+    """Pure logic. A value with its unit: "80 °F", "70%", "6.4", "90 minutes"; a named choice by its name
+    ("conservative")."""
+    if param in CHOICES and float(value) in CHOICES[param]:
+        return CHOICES[param][float(value)]
     return f"{value:g}{UNITS.get(param, '')}"
 
 
 def parse(text: str) -> Optional[tuple[str, float]]:
     """Pure logic. (parameter, value) from "set the greenhouse pH minimum to 6.4", "the greenhouse air temperature
-    maximum to 82" or "the greenhouse humidity to 70", or None when it isn't one."""
+    maximum to 82", "the greenhouse humidity to 70", "the greenhouse irrigation interval to 90" (minutes; "to 2
+    hours" is 120), "the greenhouse light hours to 16" or "put the greenhouse in conservative mode" ("the greenhouse
+    mode to normal"), or None when it isn't one."""
     said = (text or "").lower()
     if not _ASK.search(said):
         return None
+    mode = _MODE.search(said) if re.search(r"\bmode\b", said) else None
+    if mode:  # a named choice, no number
+        return "mode", (1.0 if (mode.group(1) or mode.group(2)) == "conservative" else 0.0)
     to = _TO.search(said)
     if to is None:
         return None
+    if _IRRIGATION.search(said):  # how often a flood/drain bed floods, in minutes
+        return "irrigation_interval_minutes", float(to.group(1)) * (60 if _IN_HOURS.search(said) else 1)
+    if _LIGHT_HOURS.search(said):  # the grow light's daily window
+        return "light_hours", float(to.group(1))
     if _HUMID.search(said):  # one limit only: venting above it
         return "humidity_max", float(to.group(1))
     which = _WHICH.search(said)
@@ -118,16 +139,24 @@ def _link(context):
 
 def plan(context, param: str, value, cell: str = "", get: Optional[Callable] = None) -> dict:
     """What would be sent, read fresh from the node: {param, value, cell_id, cell, current}; ActionError when it
-    can't be (no node, not a target she may set, outside the shipped limits, no such cell, the node unreadable).
-    A value outside the shipped limits is said with its unit."""
+    can't be (no node, not a target she may set, outside the shipped limits or not one of a mode's values, no such
+    cell, the node unreadable). A value outside the shipped limits is said with its unit; a mode may be given by
+    name ("conservative")."""
     from core.greenhouse_link import LinkError, fetch
 
     if param not in WORDS:
-        raise ActionError("I can only set the greenhouse's pH or EC minimum or maximum.")
+        raise ActionError("I can only set the greenhouse's pH, EC or air temperature minimum or maximum, its humidity "
+                          "maximum, irrigation interval, grow light hours or mode.")
+    if param in CHOICES and isinstance(value, str):  # "conservative" from the page's form or the tool
+        named = {name: v for v, name in CHOICES[param].items()}
+        value = named.get(value.strip().lower(), value)
     try:
         value = float(value)
     except (TypeError, ValueError):
         raise ActionError("To what value?") from None
+    if param in CHOICES and value not in CHOICES[param]:
+        raise ActionError(f"The {WORDS[param]} is " + " or ".join(f"{name} ({v:g})" for v, name in
+                                                                  CHOICES[param].items()) + ".")
     limits = shipped_limits().get(param)
     if limits and not (limits["low"] <= value <= limits["high"]):
         raise ActionError(f"The node won't take a {WORDS[param]} of {_v(param, value)}: its limits are "
@@ -256,13 +285,15 @@ def against_targets(state: dict) -> list[str]:
 
 def node_card(context) -> dict:
     """The Greenhouse page's node card, from the node's last read (no network on a page load): {linked, cells
-    [{id, name, targets {param: value}}], recent [{param, value, outcome, reason}], params {param: words}}."""
+    [{id, name, targets {param: value}}], recent [{param, value, outcome, reason}], params {param: words}}. A target
+    the node reports as None (nothing on that cell has it, like the pilot's grow light hours) is left out."""
     link = getattr(context, "greenhouse_link", None)
     state = getattr(link, "state", None) or {}
     directions = state.get("mia_directions") or {}
     names = {str(c.get("id")): c.get("name", "") for c in state.get("cells") or []}
     return {"linked": bool(link is not None and link.url and directions.get("targets")),
-            "cells": [{"id": i, "name": names.get(i) or f"cell {i}", "targets": t}
+            "cells": [{"id": i, "name": names.get(i) or f"cell {i}",
+                       "targets": {k: v for k, v in (t or {}).items() if v is not None}}
                       for i, t in (directions.get("targets") or {}).items()],
             "recent": [{"param": WORDS.get(r.get("param_name"), r.get("param_name")), "value": r.get("value"),
                         "outcome": r.get("outcome", ""), "reason": r.get("reason", "") if r.get("outcome") == "refused"
@@ -287,9 +318,11 @@ def _execute(context, params) -> str:
 
 
 ADJUST_ACTIONS = {k.kind: k for k in (
-    ActionType("greenhouse.adjust", "Set Target", {"param": "ph_target_min, ph_target_max, ec_target_min or "
-                                                   "ec_target_max", "value": "the new value", "cell": "which cell "
-                                                   "(optional with one)"}, _describe, _execute),
+    ActionType("greenhouse.adjust", "Set Target", {"param": "ph_target_min, ph_target_max, ec_target_min, "
+                                                   "ec_target_max, temp_min, temp_max, humidity_max, "
+                                                   "irrigation_interval_minutes, light_hours or mode",
+                                                   "value": "the new value (a mode: 0 normal, 1 conservative)",
+                                                   "cell": "which cell (optional with one)"}, _describe, _execute),
 )}
 ACTION_TYPES.update(ADJUST_ACTIONS)
 
@@ -345,13 +378,17 @@ def register_greenhouse_adjust_actions(registry) -> None:
     """Registers adjust_greenhouse."""
     registry.register(AssistantAction(
         name="adjust_greenhouse", domain="development",
-        description="Change one of the greenhouse node's targets: its pH or EC minimum or maximum (never a dose or a "
-                    "pump). Says the exact change and waits for his \"yes, set it\"; the node checks it again.",
+        description="Change one of the greenhouse node's targets: its pH, EC or air temperature minimum or maximum, "
+                    "humidity maximum, irrigation interval (minutes), grow light hours or mode (0 normal, 1 "
+                    "conservative) (never a dose or a pump). Says the exact change and waits for his \"yes, set "
+                    "it\"; the node checks it again.",
         parameters={"type": "object", "properties": {
-            "param": {"type": "string", "description": "ph_target_min, ph_target_max, ec_target_min or ec_target_max"},
-            "value": {"type": "number", "description": "the new value"},
+            "param": {"type": "string", "description": "ph_target_min, ph_target_max, ec_target_min, ec_target_max, "
+                      "temp_min, temp_max, humidity_max, irrigation_interval_minutes, light_hours or mode"},
+            "value": {"type": "number", "description": "the new value (mode: 0 normal, 1 conservative)"},
             "cell": {"type": "string", "description": "which cell, only if there's more than one"}},
             "required": ["param", "value"]},
         handler=_tool, trigger_phrases=("greenhouse ph", "greenhouse ec", "greenhouse target", "greenhouse's ph",
-                                        "greenhouse's ec"),
+                                        "greenhouse's ec", "greenhouse irrigation", "greenhouse light hours",
+                                        "greenhouse mode"),
     ))

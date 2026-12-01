@@ -303,7 +303,13 @@ class ExperimentManager(Describable):
         modules/aquaponics_cell.py's own _current_targets() uses. A
         proposed experiment's baseline_value must be the REAL current
         target, not a guess — logging the wrong baseline would make the
-        eventual before/after comparison meaningless."""
+        eventual before/after comparison meaningless.
+
+        `irrigation_interval_minutes` (2026-12-01) isn't a module param:
+        its baseline is the cell's schedules in irrigation_schedules.yaml
+        (beside config_path), the same value core/irrigation.py falls
+        back to; None when the cell has no schedule, or schedules with
+        different intervals (no one value can be named as current)."""
         row = self.db.execute(
             "SELECT value FROM target_overrides WHERE cell_id = ? AND param_name = ? AND active = 1",
             (cell_id, param_name),
@@ -312,6 +318,12 @@ class ExperimentManager(Describable):
             return row[0]
         import yaml
         from pathlib import Path
+        if param_name == "irrigation_interval_minutes":
+            path = Path(config_path).parent / "irrigation_schedules.yaml"
+            raw = yaml.safe_load(path.read_text()) if path.exists() else None
+            intervals = {s.get("interval_minutes") for s in ((raw or {}).get("schedules") or [])
+                         if isinstance(s, dict) and s.get("cell_id") == cell_id}
+            return intervals.pop() if len(intervals) == 1 else None
         raw = yaml.safe_load(Path(config_path).read_text())
         for entry in raw.get("modules", []):
             if entry.get("cell_id") == cell_id and param_name in entry.get("params", {}):

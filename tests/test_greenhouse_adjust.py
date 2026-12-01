@@ -10,6 +10,7 @@ And the pH and EC said against their targets, read only.
 And a dropped link said plainly, nothing claimed.
 And the air temperature and humidity read from his words.
 And each value said with its unit.
+And the irrigation interval, the grow light's hours and the mode (2026-12-01) read from his words and said by name.
 """
 
 from __future__ import annotations
@@ -195,3 +196,43 @@ def test_each_value_is_said_with_its_unit():
     said = ga.say_plan({"param": "temp_max", "value": 80.0, "current": 85.0, "cell": "Cell A"})
     assert "air temperature maximum on Cell A from 85 °F to 80 °F" in said
     assert ga._v("humidity_max", 70) == "70%" and ga._v("ph_target_min", 6.4) == "6.4"
+
+
+def test_the_irrigation_interval_light_hours_and_mode_are_read_from_his_words():
+    """The schedule and mode the node reads from an override since 2026-12-01: minutes (hours turned to minutes), hours
+    of light, and a mode by name; asking about them never sets anything; all three are in the shipped limits."""
+    assert ga.parse("set the greenhouse irrigation interval to 90") == ("irrigation_interval_minutes", 90.0)
+    assert ga.parse("change the greenhouse watering interval to 2 hours") == ("irrigation_interval_minutes", 120.0)
+    assert ga.parse("set the greenhouse grow light hours to 16") == ("light_hours", 16.0)
+    assert ga.parse("put the greenhouse in conservative mode") == ("mode", 1.0)
+    assert ga.parse("set the greenhouse mode to normal") == ("mode", 0.0)
+    assert ga.parse("what mode is the greenhouse in") is None
+    assert ga.parse("set the greenhouse grow light to on") is None
+    assert {"irrigation_interval_minutes", "light_hours", "mode"} <= set(ga.shipped_limits())
+    assert ga.shipped_limits()["irrigation_interval_minutes"] == {"low": 30.0, "high": 360.0}
+
+
+def test_a_mode_is_said_by_name_and_only_its_two_values_are_planned(linked):
+    """"from normal to conservative", 90 minutes and 16 hours with their units; a mode of 0.5 is refused before
+    anything is sent, and "conservative" from the page's form is taken as 1."""
+    said = ga.say_plan({"param": "mode", "value": 1.0, "current": 0.0, "cell": "Cell A"})
+    assert "mode on Cell A from normal to conservative" in said
+    assert ga._v("irrigation_interval_minutes", 90) == "90 minutes" and ga._v("light_hours", 16) == "16 hours"
+    context, link = linked
+    state = _state()
+    state["mia_directions"]["targets"]["1"].update(mode=0, light_hours=24, irrigation_interval_minutes=120)
+    get = lambda url: json.dumps(state).encode()  # noqa: E731
+    with pytest.raises(ActionError, match="normal"):
+        ga.plan(context, "mode", 0.5, get=get)
+    assert ga.plan(context, "mode", "conservative", get=get)["value"] == 1.0
+    p = ga.plan(context, "light_hours", 16, get=get)
+    assert p["current"] == 24.0 and p["value"] == 16.0
+
+
+def test_a_target_the_node_reports_as_none_is_left_off_the_page_card(linked):
+    """The pilot has no grow light, so the node reports its light hours as None: the card shows only what's set."""
+    context, link = linked
+    link.state = _state()
+    link.state["mia_directions"]["targets"]["1"].update(light_hours=None, mode=0)
+    targets = ga.node_card(context)["cells"][0]["targets"]
+    assert "light_hours" not in targets and targets["mode"] == 0

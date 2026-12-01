@@ -120,7 +120,7 @@
         : el("p", { class: "dim" }, "No readings yet."));
   }
 
-  // The greenhouse node's targets (DEC-0185, core/greenhouse_adjust.py): what MIA may set (pH and EC bands only, never a
+  // The greenhouse node's targets (DEC-0185, core/greenhouse_adjust.py): what MIA may set (its targets, schedule and mode, never a
   // dose or a pump), Set Target on an approval card (greenhouse.adjust), and what became of her latest directions.
   function nodeCard() {
     const n = page.node;

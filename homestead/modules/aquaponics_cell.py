@@ -10,7 +10,20 @@ Placeholder target ranges are passed in via config/modules.yaml — tune
 these once fish/plant species are finalized. Tilapia + leafy greens is
 a forgiving starting combo (pH 6.6-7.2, EC 800-1500 uS/cm is a
 reasonable general range, not species-specific gospel).
+
+Mode (2026-12-01, the smart ag plan's phase B): `mode` is 0 (normal) or
+1 (conservative), a live target like the pH/EC bands (an active
+target_overrides row wins over config/modules.yaml, so MIA's checked
+direction changes it with no restart). Conservative only ever makes the
+cell dose less: every dosing_limits.min_interval_minutes is doubled, so
+a correction still happens, at most half as often. Nothing else changes:
+the targets, the consistency gate, alerts, the water heater and the
+stale-sensor fallback are the same in both modes.
 """
+
+MODE_NORMAL = 0
+MODE_CONSERVATIVE = 1
+CONSERVATIVE_INTERVAL_FACTOR = 2  # conservative mode: each dose type waits twice its configured minimum interval
 
 import logging
 from datetime import datetime, timedelta
@@ -69,16 +82,19 @@ class AquaponicsCell(MiaHomesteadModule):
         ph_target_max: float,
         ec_target_min: float,
         ec_target_max: float,
+        mode: float = MODE_NORMAL,
         notifier=None,
         force_read_fn=None,
         recovery_log_fn=None,
     ):
+        """Config targets from config/modules.yaml; mode 0 normal, 1 conservative (see the module docstring)."""
         super().__init__(module_id, cell_id, db_conn, notifier=notifier,
                           force_read_fn=force_read_fn, recovery_log_fn=recovery_log_fn)
         self.ph_target_min = ph_target_min
         self.ph_target_max = ph_target_max
         self.ec_target_min = ec_target_min
         self.ec_target_max = ec_target_max
+        self.mode = mode
         # Rolling readings buffer used to require N-consistent-readings
         # before triggering a dose (see SAFETY_SPEC.md).
         self._ph_history: list[float] = []
@@ -149,6 +165,7 @@ class AquaponicsCell(MiaHomesteadModule):
         targets = {
             "ph_target_min": self.ph_target_min, "ph_target_max": self.ph_target_max,
             "ec_target_min": self.ec_target_min, "ec_target_max": self.ec_target_max,
+            "mode": self.mode,
         }
         rows = self.db.execute(
             "SELECT param_name, value FROM target_overrides WHERE cell_id = ? AND active = 1",
@@ -482,6 +499,15 @@ class AquaponicsCell(MiaHomesteadModule):
             triggered_by=TriggerSource.AUTO_CONTROL,
         )
 
+    def _conservative(self) -> bool:
+        """Whether the cell is in conservative mode now: the live `mode` target (an active override first, read
+        fresh), 1. Any other value, or none, is normal."""
+        row = self.db.execute(
+            "SELECT value FROM target_overrides WHERE cell_id = ? AND param_name = 'mode' AND active = 1",
+            (self.cell_id,),
+        ).fetchone()
+        return (row[0] if row else self.mode) == MODE_CONSERVATIVE
+
     def _within_dosing_interval(self, dose_type: str) -> bool:
         """Enforces dosing_limits.min_interval_minutes — the Pi-side
         half of SAFETY_SPEC.md's two-tier dosing safety (the Safety MCU
@@ -535,6 +561,8 @@ class AquaponicsCell(MiaHomesteadModule):
             )
             return False
         min_interval_minutes = limit_row[0]
+        if self._conservative():  # only ever longer, never shorter
+            min_interval_minutes = min_interval_minutes * CONSERVATIVE_INTERVAL_FACTOR
 
         last = self.db.execute(
             "SELECT timestamp FROM dosing_events WHERE cell_id = ? AND dose_type = ? "
@@ -560,8 +588,8 @@ class AquaponicsCell(MiaHomesteadModule):
             self._raise_alert(
                 "warning",
                 f"{self.module_id}: {dose_type} dose blocked — waiting for the minimum "
-                f"interval ({min_interval_minutes} min) since the last dose "
-                f"(SAFETY_SPEC.md: prevents an oscillation/overcorrection loop)",
+                f"interval ({min_interval_minutes} min{', doubled: conservative mode' if self._conservative() else ''}) "
+                f"since the last dose (SAFETY_SPEC.md: prevents an oscillation/overcorrection loop)",
             )
             return False
         return True
@@ -659,7 +687,11 @@ class AquaponicsCell(MiaHomesteadModule):
                 "actuate. Never attempts to cool a high reading regardless of hardware — "
                 "no chiller is built, and forcing the heater off in that case prevents it "
                 "from making an already-hot tank worse. On total sensor loss, the water "
-                "heater is explicitly forced off (stuck-on fire/fish-boil hazard)."
+                "heater is explicitly forced off (stuck-on fire/fish-boil hazard). Mode "
+                f"({'conservative' if self.mode == MODE_CONSERVATIVE else 'normal'} by config) is a live "
+                "target: conservative doubles every dosing minimum interval, never shortens one, and "
+                "changes nothing else; an approved target override (e.g. MIA's checked direction) can "
+                "set it."
             ),
             example_questions=[
                 "How's the pH in Cell A?", "Has it been dosing much lately?",
@@ -708,6 +740,9 @@ class AquaponicsCell(MiaHomesteadModule):
                 "heater off, never on",
                 "scenarios.py::scenario_temp_water_heater_safety_fallback — confirmed total "
                 "sensor loss forces a configured water heater off",
+                "scenarios.py::scenario_mia_command_sets_the_cells_mode — confirmed an approved "
+                "conservative-mode override blocks a dose the normal interval would allow, a mode "
+                "other than 0 or 1 is refused, and removing the override returns to normal dosing",
             ],
         )
 

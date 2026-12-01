@@ -79,21 +79,38 @@ class IrrigationScheduler(Describable):
                     sched["grow_bed_name"], sched["actuator_name"], sched["cell_id"],
                 )
                 continue
+            interval = self.interval_minutes(sched)
             last = self._last_pulse_time(actuator_id)
-            due = last is None or (datetime.utcnow() - last) >= timedelta(minutes=sched["interval_minutes"])
+            due = last is None or (datetime.utcnow() - last) >= timedelta(minutes=interval)
             if not due:
                 continue
             self._pulse(actuator_id, sched["pulse_seconds"])
             watered.append({"grow_bed_name": sched["grow_bed_name"], "cell_id": sched["cell_id"]})
             from core.action_log import log_action
+            override_note = "" if interval == sched["interval_minutes"] else " (an approved override)"
             age = "first pulse ever" if last is None else \
                 f"last pulse {(datetime.utcnow() - last).total_seconds() / 60:.0f} min ago"
             log_action(
                 self.db, "irrigation_scheduler", "scheduled_watering",
                 f"Pulsed {sched['actuator_name']} for {sched['grow_bed_name']} "
-                f"({sched['pulse_seconds']}s) — {sched['interval_minutes']} min interval, {age}",
+                f"({sched['pulse_seconds']}s) — {interval:g} min interval{override_note}, {age}",
             )
         return watered
+
+    def interval_minutes(self, sched: dict) -> float:
+        """The interval this schedule runs on now: an active target_overrides row for its cell
+        (`irrigation_interval_minutes`, set through the experiment/approval path, e.g. a direction from MIA
+        that the node checked against config/command_limits.yaml) wins over the configured one, read fresh
+        every check so an approved change needs no restart and removing it returns to the configured interval.
+        The override applies to every schedule on that cell. Only the interval: which valve, how long it opens
+        and whether the bed is scheduled at all stay in config/irrigation_schedules.yaml."""
+        row = self.db.execute(
+            "SELECT value FROM target_overrides WHERE cell_id = ? AND param_name = 'irrigation_interval_minutes' "
+            "AND active = 1", (sched["cell_id"],),
+        ).fetchone()
+        if row and row[0] is not None and row[0] > 0:
+            return row[0]
+        return sched["interval_minutes"]
 
     def _actuator_id(self, cell_id: int, actuator_name: str):
         row = self.db.execute(
@@ -130,7 +147,8 @@ class IrrigationScheduler(Describable):
             out.append({
                 "grow_bed_name": sched["grow_bed_name"],
                 "cell_id": sched["cell_id"],
-                "interval_minutes": sched["interval_minutes"],
+                "interval_minutes": self.interval_minutes(sched),
+                "configured_interval_minutes": sched["interval_minutes"],
                 "actuator_configured": actuator_id is not None,
                 "last_pulse": last.isoformat() if last else None,
             })
@@ -157,7 +175,9 @@ class IrrigationScheduler(Describable):
                 "scheduled half is real. Which beds get scheduled irrigation is config-driven "
                 "(config/irrigation_schedules.yaml), never inferred from grow_beds.media_type. "
                 "A schedule referencing an actuator that doesn't exist is skipped with a logged "
-                "warning, never a crash."
+                "warning, never a crash. The interval can be changed live by an approved "
+                "irrigation_interval_minutes target override (e.g. MIA's direction, checked against the "
+                "node's command limits); nothing else about the schedule can."
             ),
             example_questions=["Has Bed A1 been watered today?", "When was the grow bed last flooded?"],
             verification_evidence=[
@@ -167,6 +187,9 @@ class IrrigationScheduler(Describable):
                 "is correctly skipped until its interval elapses",
                 "scenarios.py::scenario_irrigation_missing_actuator — confirmed a misconfigured "
                 "schedule (actuator that doesn't exist) is skipped with a logged warning, not a crash",
+                "scenarios.py::scenario_mia_command_sets_the_irrigation_interval — confirmed an approved "
+                "irrigation_interval_minutes override changes when the bed is next due, an out-of-range one "
+                "is refused, and removing the override returns to the configured interval",
             ],
         )
 

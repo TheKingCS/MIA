@@ -35,6 +35,16 @@ so injection is a short, cooldown-limited PULSE (dosing-pump style,
 never a continuous "on"), and a reading at/above OSHA's 5000ppm PEL
 raises a critical alert and refuses to inject further, regardless of
 how low it was trending before.
+
+Grow-light hours (2026-12-01, the smart ag plan's phase B): the
+supplemental light may run only inside a daily window of `light_hours`
+hours starting at `light_on_hour` (the node's local clock); outside it
+the light is switched off whatever the lux reads, so plants get their
+dark period. `light_hours` is a live target like temp_min/temp_max (a
+target_overrides row wins over config/modules.yaml, so MIA's checked
+direction changes it with no restart); 24 means no dark period, which is
+how the light behaved before the window existed. The stale-sensor
+fallback still forces the light off regardless of the window.
 """
 
 import logging
@@ -87,15 +97,23 @@ class ClimateControl(MiaHomesteadModule):
         temp_min: float,
         temp_max: float,
         humidity_max: float,
+        light_hours: float = 24.0,
+        light_on_hour: float = 6.0,
         notifier=None,
         force_read_fn=None,
         recovery_log_fn=None,
     ):
+        """Config targets from config/modules.yaml; light_hours/light_on_hour set the grow light's daily window
+        (24 hours = no dark period, the behaviour before the window existed)."""
         super().__init__(module_id, cell_id, db_conn, notifier=notifier,
                           force_read_fn=force_read_fn, recovery_log_fn=recovery_log_fn)
         self.temp_min = temp_min
         self.temp_max = temp_max
         self.humidity_max = humidity_max
+        self.light_hours = light_hours
+        self.light_on_hour = light_on_hour
+        # The node's local clock, for the light window; a scenario swaps it for a fixed time.
+        self._clock = datetime.now
         self._temp_history: list[float] = []
         self._humidity_history: list[float] = []
         self._light_history: list[float] = []
@@ -145,7 +163,7 @@ class ClimateControl(MiaHomesteadModule):
         defaults this module was constructed with, no restart needed."""
         targets = {
             "temp_min": self.temp_min, "temp_max": self.temp_max,
-            "humidity_max": self.humidity_max,
+            "humidity_max": self.humidity_max, "light_hours": self.light_hours,
         }
         rows = self.db.execute(
             "SELECT param_name, value FROM target_overrides WHERE cell_id = ? AND active = 1",
@@ -205,6 +223,10 @@ class ClimateControl(MiaHomesteadModule):
                         f"{self.module_id}: no light reading available at all "
                         f"(sensor missing or producing zero data) — grow light held at current state",
                     )
+            elif not self._in_light_window():
+                # The dark period: off whatever the lux reads, and the lux history starts fresh at dawn.
+                self._light_history = []
+                commands += self._set_actuator("grow_light", "off")
             else:
                 light_needed = self._evaluate_light(light_reading)
                 if light_needed is not None:
@@ -268,6 +290,17 @@ class ClimateControl(MiaHomesteadModule):
             return False
 
         return avg > self._targets["humidity_max"]
+
+    def _in_light_window(self) -> bool:
+        """Whether now (the node's local clock) is inside the grow light's daily window: `light_hours` (the live
+        target, an override first) from `light_on_hour`, wrapping past midnight. 24 or more hours is always
+        inside."""
+        hours = getattr(self, "_targets", {}).get("light_hours", self.light_hours)
+        if hours >= 24:
+            return True
+        now = self._clock()
+        since_on = (now.hour + now.minute / 60 + now.second / 3600 - self.light_on_hour) % 24
+        return since_on < hours
 
     def _evaluate_light(self, reading: SensorReading) -> bool | None:
         self._light_history.append(reading.value)
@@ -461,7 +494,11 @@ class ClimateControl(MiaHomesteadModule):
                 "CO2 injection is deliberately withheld entirely (not forced to any state) since "
                 "injecting blind risks pushing an already-elevated reading into danger unseen. "
                 "Light/CO2 are both opt-in per cell — a cell with neither sensor configured "
-                "raises nothing about either, ever."
+                "raises nothing about either, ever. The grow light only runs inside a daily window of "
+                f"{self.light_hours:g} hours from {self.light_on_hour:g}:00 (24 = no dark period); outside "
+                "it the light is off whatever the lux. temp_min/temp_max/humidity_max/light_hours are "
+                "live targets an approved target override (e.g. MIA's checked direction) can change "
+                "inside the node's command limits."
             ),
             example_questions=[
                 "Is the heater on?", "How humid is it in the greenhouse?",
@@ -489,6 +526,9 @@ class ClimateControl(MiaHomesteadModule):
                 "(cooldown enforced)",
                 "scenarios.py::scenario_climate_control_co2_danger_no_inject — confirmed a "
                 "reading at/above the OSHA PEL raises a critical alert and never injects",
+                "scenarios.py::scenario_mia_command_sets_the_grow_light_hours — confirmed an approved "
+                "light_hours override turns a low-lux grow light off outside its window and on inside it, "
+                "an out-of-range one is refused, and removing the override returns to the configured hours",
             ],
         )
 

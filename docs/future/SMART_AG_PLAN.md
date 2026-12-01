@@ -58,8 +58,14 @@ so the things that keep fish and plants alive come first.
 Zac, WAITING_ON 0zu).* **Built and proven 2026-11-24:** the node's check and its signed endpoint (hardened after a
 security review), the outcome in its export, MIA's side (core/greenhouse_adjust.py: said, confirmed, signed, read
 back; "set it back" as another adjustment), scenarios for every refusal, a test for a dropped link, and live runs
-against the real control loop (6.6 to 6.4 and back). Left: 0zu, and the schedule and mode parameters once the control
-loop reads them from an override.
+against the real control loop (6.6 to 6.4 and back). **Schedules and modes built 2026-12-01 (in simulation):** the
+control loop reads the irrigation interval (30-360 minutes), the grow light's daily hours (8-24; 24, no dark period,
+stays the default) and the aquaponics cell's mode (normal, or conservative: dosing at most half as often) from an
+override first, all three are on the node's whitelist, and MIA can ask for them ("set the greenhouse irrigation
+interval to 90", "set the greenhouse light hours to 16", "set the greenhouse mode to conservative"); a scenario each
+proves an in-range value reaches the module, out-of-range is refused and removing the override returns to the default.
+Left: 0zu, a live run of the three against the simulator, and water temperature, which is the stocked species' range
+rather than a setpoint, so making it one is his call.
 
 1. **The node's command interface** (DEC-0185). Set a target, a schedule or a mode, through a signed, local-only
    channel. The node checks each command against its limits, the MCU may refuse, and the node confirms what it

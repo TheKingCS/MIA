@@ -155,6 +155,19 @@ docs/            everything else - see index below
 
 ## Current state (honest summary)
 
+**MIA may also set the irrigation interval, the grow light's hours and the cell's mode (2026-12-01, smart ag plan
+phase B):** the control loop reads each from an active target_overrides row first, its config otherwise:
+core/irrigation.py's `interval_minutes()` (per cell, every schedule on it; the default is
+config/irrigation_schedules.yaml, which `ExperimentManager._current_target` now also falls back to),
+modules/climate_control.py's `light_hours` (a daily window from `light_on_hour`, the node's local clock; outside it the
+light is off whatever the lux; 24, the default, is no dark period, as before) and modules/aquaponics_cell.py's `mode`
+(1 conservative doubles every dosing minimum interval, nothing else changes). On the whitelist with hard ranges
+(30-360 min, 8-24 h, mode 0 or 1 through a new optional `values` key core/mia_commands.py checks); the export's
+`mia_directions.targets` reports them (None where nothing on the cell has one). Three scenarios
+(`mia_command_sets_the_irrigation_interval`, `_grow_light_hours`, `_cells_mode`); 318 passed, the three rsync
+scenarios fail on Windows only; self_audit coverage 41/41. Water temperature isn't on the list: it's the stocked
+species' range, not a setpoint (docs/MIA_COMMAND_INTERFACE.md).
+
 **MIA may also set the greenhouse air (2026-11-24):** `config/command_limits.default.yaml` adds `temp_min`, `temp_max`
 (°F, 5 °F apart) and `humidity_max` (a lone limit: `pair` is optional now in core/mia_commands.py), the targets
 modules/climate_control.py already reads from target_overrides. One scenario; 293 passed (the three rsync scenarios
