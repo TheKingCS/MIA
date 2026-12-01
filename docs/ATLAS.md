@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2069 files, 438,823 lines; 2069 files describe themselves; 23,534 of 23,680 classes and functions are documented.
+2070 files, 439,240 lines; 2070 files describe themselves; 23,550 of 23,696 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-808 files, 237,759 lines; 11,540 of 11,618 classes and functions documented
+808 files, 238,065 lines; 11,549 of 11,627 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1107,7 +1107,7 @@
 
 ## tests/: the test suite: what each part must do
 
-847 files, 117,602 lines; 9,617 of 9,685 classes and functions documented
+848 files, 117,713 lines; 9,624 of 9,692 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1842,6 +1842,7 @@
 - `tests/test_turn_trace.py`: Turn traces (DEC-0067, core/turn_trace.py): one line per turn, how it was answered and how long it took; never a private turn, never a password.
 - `tests/test_twentieth_sweep.py`: The twentieth live sweep (2026-12-01): "I want to save $5000 by summer" is a savings goal and "how much a week is that?" its week (core/savings_goals); a freezer making a noise or going warm is fixed steps, the meat first (core/home_trouble); winter eggs and their light are code even with no flock l
 - `tests/test_twenty_first_sweep.py`: The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar panels to run a chest freezer?" sizes the freezer alone (core/solar_s
+- `tests/test_twenty_fourth_sweep.py`: A sweep (2026-12-01) of the flock, money and haying: eggs on hand straight to get_eggs; what to do with extra eggs and how many hens an egg profit takes (core/egg_sales); when to cut hay by the forecast's dry days (core/homestead_sums.hay_cut); feed spending counting the flock book's feed (the budge
 - `tests/test_twenty_second_sweep.py`: A sweep of everyday homestead, money and food questions (2026-12-01) that went to the model, now in code: what he made from one thing ("selling eggs this year", core/money_periods.made), a year's food storage and his days of food (core/preparedness), what a dairy goat or a family cow gives and meat 
 - `tests/test_twenty_third_sweep.py`: A sweep (2026-12-01) of questions that went to the model or to a plan that didn't fit, now in code: when his fruit trees bear from their planting dates (core/orchard.say_bearing), one crop's year put by with its jars on the shelf (core/food_plan.crop_row), what firewood sells for and what a cord pay
 - `tests/test_two_step.py`: Two-step sign-in (core/two_step.py, docs/SECURITY.md step 4): the codes are RFC 6238's, a clock a step off still works, a used code never works twice, and the authenticator link carries the secret and MIA's name.

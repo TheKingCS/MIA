@@ -15,7 +15,9 @@ the arithmetic is code's and the model only phrases it. An order with no price s
 owe yet) and is named so he can price it. A delivered order with money still on it is the one to chase first, so it
 says so. Nothing here changes a record; the next step it offers is the invoice draft he already has (draft_invoice).
 "Send them a reminder" after it (`chase`, core/follow_on) puts an invoice draft for each delivered order still unpaid
-up for his yes, at most three; with nobody to chase it says so.
+up for his yes, at most three; with nobody to chase it says so. Past the 5th of a month, a rental that paid in the
+months before with no rent logged yet this month is named too (core/rent_collected.quiet_this_month; a sweep,
+2026-12-01: his tenants' rent is money owed him as much as an order).
 """
 
 from __future__ import annotations
@@ -79,14 +81,15 @@ def to_chase(lines: list) -> list:
 def say(context, today: Optional[date] = None) -> str:
     """For "who owes me?": the total, then each unpaid order oldest due first (a delivered one said as delivered and
     unpaid; one past its date and not delivered yet said as that, never as money overdue), the delivered one longest
-    past due named to chase (`to_chase`), and orders with no price yet ("and N more" past three)."""
+    past due named to chase (`to_chase`), orders with no price yet ("and N more" past three), and a rental with no
+    rent logged yet this month (`_rent_not_in`)."""
     from core.business_actions import _paid
     from core.region import money
 
     today = today or date.today()
     book = getattr(context, "business", None)
     if book is None:
-        return "There are no orders here yet."
+        return "There are no orders here yet." + _rent_not_in(context, today)
     customers = {c.customer_id: c.name for c in getattr(book, "customers", [])}
     got = owed(list(book.orders), lambda o: _paid(context, o), today, customers)
     fmt = lambda a: money(a, ",.2f")  # noqa: E731
@@ -102,7 +105,22 @@ def say(context, today: Optional[date] = None) -> str:
     if got["unpriced"]:
         more = len(got["unpriced"]) - 3
         said += " No price set yet on " + ", ".join(got["unpriced"][:3]) + (f" and {more} more" if more > 0 else "") + "."
-    return said
+    return said + _rent_not_in(context, today)
+
+
+def _rent_not_in(context, today: date) -> str:
+    """" Rent not logged yet this month from Maple St, which paid in the months before." past the 5th of the month
+    (core/rent_collected.quiet_this_month), or ""."""
+    if today.day <= 5:
+        return ""
+    try:
+        from core.rent_collected import quiet_this_month
+
+        quiet = quiet_this_month(context, today)
+    except Exception:  # noqa: BLE001 - the orders' answer stands
+        return ""
+    return (f" Rent not logged yet this month from {', '.join(quiet)}, which paid in the months before." if quiet
+            else "")
 
 
 def chase(context, today: Optional[date] = None) -> str:

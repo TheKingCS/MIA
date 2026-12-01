@@ -30,6 +30,8 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   (`HAY_LB_A_DAY`: a standard goat or a sheep about 4, a mini goat 2, a horse 20, a cow 25, a donkey 8, from the usual
   1.5 to 2.5% of body weight a day; or his own rate, "4 lb a day"), the days his words say (`hay_days`; a winter is 150
   unless said), 15% more for what's wasted, in 50 lb small squares and 1,000 lb round bales.
+- **When to cut hay** (`hay_cut`): the plant's stage, the dry days curing takes, and the first 3 dry days in his
+  forecast (a sweep, 2026-12-01: it went to the model).
 
 Each is a read-only tool that takes his own words (`prompt_arg`, core/tool_loop.his_words) and is said as it is
 (core/tool_loop.SAID_AS_IS). Nothing is kept.
@@ -354,7 +356,8 @@ def _hens_tool(context, arguments: dict) -> str:
 
 
 def register_homestead_sum_actions(registry) -> None:
-    """Registers water_to_store, generator_runtime, hens_for_eggs, meat_animals and hay_needed: read only, his own words
+    """Registers water_to_store, generator_runtime, hens_for_eggs, meat_animals, hay_needed and hay_cut: read only, his
+    own words
     (`prompt_arg`)."""
     from core.assistant_actions import AssistantAction
 
@@ -392,4 +395,54 @@ def register_homestead_sum_actions(registry) -> None:
         description="How much hay goats, sheep, horses or cattle need for a winter or a number of days or months.",
         parameters=words, handler=_hay_tool, prompt_arg="question",
         trigger_phrases=("how much hay", "bales of hay", "hay for the winter", "hay do i need")))
+    registry.register(AssistantAction(
+        name="hay_cut", domain="flock",
+        description="When to cut hay: the plant's stage, the dry days curing takes, and the first 3 dry days in his "
+                    "forecast.",
+        parameters=words, handler=lambda c, a: hay_cut(c, str(a.get("question") or "")), prompt_arg="question",
+        trigger_phrases=("cut hay", "cut my hay", "mow hay", "hay window", "time to cut hay")))
 
+
+
+def hay_cut(context, words: str = "", today=None) -> str:
+    """For "when should I cut hay?": the stage to cut at (grass at boot to early head, alfalfa and clover at early
+    bloom), the dry days curing takes (4 for alfalfa his words name, else 3), and the first run of them in his forecast
+    from today on (core/weather's card, a wet day by question_plans.is_wet), only in the haying months (April to
+    September); out of season, when the first cutting comes; a forecast still loading said as that."""
+    from datetime import date as _date
+
+    from core.build_sequence import _day_name, _forecast
+    from core.question_plans import is_wet
+
+    today = today or _date.today()
+    need = 4 if re.search(r"\b(?:alfalfa|lucerne|clover)\b", str(words or ""), re.I) else 3
+    rule = ("Cut grass hay when the heads are just coming out (boot to early head) and alfalfa or clover at early bloom "
+            "(about a tenth of the plants flowering): later is more bales but less feed. It needs about 3 dry days to "
+            "cure (4 for alfalfa or heavy hay): cut in the morning once the dew is off, ted or rake to turn it, and "
+            "bale when a stem snaps instead of bending, around 15 to 18% moisture. Baled too wet it molds and can heat "
+            "enough to catch fire.")
+    if not 4 <= today.month <= 9:
+        return rule + " It isn't haying season now: the first cutting comes in late spring, when the grass heads out."
+    days, _unit = _forecast(context)
+    days = [d for d in days if str(d.get("date")) >= today.isoformat()]  # never a day already gone
+    if not days:
+        try:
+            from core.weather import card
+
+            got = card(context) or {}
+        except Exception:  # noqa: BLE001 - the rule still stands
+            got = {}
+        if got.get("loading"):
+            return rule + " Your forecast is still loading: ask me again in a minute for the dry stretch."
+        return rule + " Set your town in Weather and I'll find the dry stretch in your forecast."
+    run = []
+    for day in days:
+        if is_wet(day):
+            run = []
+            continue
+        run.append(day)
+        if len(run) == need:
+            break
+    if len(run) >= need:
+        return rule + f" Your forecast has {need} dry days from {_day_name(str(run[0]['date']), today)}: that's your window."
+    return rule + f" Your forecast ({len(days)} days) has no {need} dry days in a row yet: wait for one."

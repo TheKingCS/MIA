@@ -2208,6 +2208,28 @@ _OWN_TOOLS = (
                               r"today|yesterday))?|how many calories (?:have|did) i (?:had|have|eaten|eat)(?: (?:today|so "
                               r"far|so far today|yesterday))?|how much protein (?:have|did) i (?:had|have|eaten|eat|got|"
                               r"get)(?: (?:today|so far|so far today|yesterday))?)\s*[?.!]*\s*$", re.I), True),
+    # when to cut hay, by the forecast's dry days in the haying months (a sweep, 2026-12-01: the model had it)
+    ("hay_cut", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:should|do|can|is (?:a )?good (?:time|day) to) (?:(?:i|we) )?(?:cut|"
+                           r"mow|make|bale|put up) (?:my |our |the )?hay|is (?:it|this week|now) (?:a )?good (?:time|"
+                           r"week|day) to (?:cut|mow|make|bale) (?:my |our |the )?hay|when(?:'s| is) (?:my |the |a )?(?:good )?"
+                           r"(?:hay|haying) (?:window|weather|time))(?: this (?:week|year|summer))?\s*[?.!]*\s*$", re.I),
+     False),
+    # what to do with extra eggs, and the egg business's sums (a sweep, 2026-12-01: the "next dollar" plan and the model)
+    ("extra_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|do) (?:i|we) do with (?:all (?:of )?)?(?:my |our |the |"
+                              r"these )?(?:extra|surplus|spare|excess) eggs|what (?:should|can|do) (?:i|we) do with all "
+                              r"(?:my |our |the |these )?eggs|(?:i|we) have (?:too many|so many|a lot of|way too many|tons "
+                              r"of) eggs(?:,? what (?:should|can|do) (?:i|we) do(?: with them)?)?|how (?:do|can|should) "
+                              r"(?:i|we) (?:use up|store|preserve|keep) (?:all )?(?:my |our |the )?(?:extra|surplus|spare|"
+                              r"excess) eggs(?: long[- ]term| for winter)?|how (?:do|can|should) (?:i|we) (?:use up|preserve) "
+                              r"(?:all )?(?:my |our |the )?eggs(?: long[- ]term| for winter)?)\s*[?.!]*\s*$", re.I), False),
+    ("hens_for_profit", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:chickens|hens|layers|laying hens) (?:do|would|should) "
+                                   r"(?:i|we) need to (?:make|earn) (?:money|a profit|\$?\s?[\d,]+(?: dollars)? (?:a|per) "
+                                   r"(?:month|year|week))(?: (?:selling|from|with) eggs)?(?: at \$?\s?\d+(?:\.\d+)? (?:a|per) "
+                                   r"dozen)?|how many (?:chickens|hens|layers) (?:do|would) (?:i|we) need to sell eggs (?:for "
+                                   r"(?:a )?profit|to make money)|(?:can|could) (?:i|we) make (?:money|a living|a profit) "
+                                   r"(?:selling|with|from) eggs|is (?:selling eggs|an egg business) (?:profitable|worth it)|"
+                                   r"how much (?:money )?(?:can|could|does|do) (?:a|one|each) (?:hen|chicken|laying hen) "
+                                   r"(?:make|earn|bring in)(?: (?:a|per) year)?)\s*[?.!]*\s*$", re.I), True),
     # the eighteenth live sweep (2026-12-01): starting to sell his eggs (it was "add eggs to the grocery list?"), and
     # the hens a number of eggs takes, which only the model could reach
     ("start_selling_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we) (?:want|would like|'d like|wanna|plan|am going|'m "
@@ -2318,7 +2340,10 @@ _OWN_TOOLS = (
     # where they were (tests/test_code_routes_corpus.py)
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:are|is|'s) (?:my|the|our) (?:hens|chickens|layers|flock|girls|"
                             r"birds)(?: doing| laying)?|how(?:'s| is) (?:the |my |our )?flock(?: doing)?)(?: today| lately| "
-                            r"this week)?\s*[?.!]*\s*$", re.I), False),
+                            r"this week)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?|cartons(?: "
+                            r"of eggs)?) (?:do|have) (?:i|we) (?:got|have)?\s*(?:on hand|left|in the fridge|to sell|"
+                            r"stored|saved up|now|right now)?\s*[?.!]*\s*$", re.I), False),
+    # (the second form: eggs on hand, loose and in cartons; a sweep, 2026-12-01: it went to the model)
     ("list_debts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:do|does) (?:i|we) owe(?: in total| altogether| all told)?|"
                               r"what (?:do|does) (?:i|we) owe(?: in total| altogether)?|what are (?:my|our) debts|how much "
                               r"debt (?:do|does) (?:i|we) have|what(?:'s| is) my (?:total )?debt)\s*[?.!]*\s*$", re.I), False),
@@ -3511,7 +3536,7 @@ def _own_tool_for(context, said: str):
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
     a harvest or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
-    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by), and
+    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3545,6 +3570,9 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "get_eggs" and re.match(r"\s*(?:hey mia,? )?how many (?:eggs|dozens?|cartons)\b", said, re.I) \
+                and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
+            continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"
         if name == "what_to_preserve" and re.search(r"\b(?:jars|quarts|pints) of\b|\bhow much (?:[a-z]+ )?[a-z]+ (?:do|"
                                                     r"should|would) (?:i|we)\b", said, re.I):  # one crop's form
             from core import food_plan
@@ -4095,7 +4123,9 @@ def _spent_on_reply(context, prompt: str):
     words name no category, or there's no budget.
     "Am I over budget anywhere?" is his budgets, each spent against its target (budget_left, `_OVER_BUDGET`).
     A period it can't read ("last week") or two things are the model's; "so far" is all of it. A thing no category
-    names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said."""
+    names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said.
+    Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
+    2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book)."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
         try:
             return context.assistant_actions.execute(context, "budget_left", {})
@@ -4132,9 +4162,45 @@ def _spent_on_reply(context, prompt: str):
     except Exception:
         log.exception("Couldn't total his spending")
         return None
-    if not spent:
+    flock = 0.0
+    if category == "Animals & Feed":  # the flock book's feed bags Money doesn't have, a bag logged in both counted once
+        flock = _flock_feed_not_in_budget(context, book, start.isoformat() if start else "", end.isoformat())
+    if not spent and not flock:
         return f"Nothing logged under {category} {said}."
+    if flock:
+        return (f"{money(spent + flock)} on {category} {said}: {money(spent)} in your budget and {money(flock)} more "
+                "in feed logged in the flock book.")
     return f"{money(spent)} on {category} {said}, from what you've logged."
+
+
+def _flock_feed_not_in_budget(context, book, since: str, until: str) -> float:
+    """The flock book's feed bags between the days (ISO) that Money doesn't have: a bag counts as already in the
+    budget only when an Animals & Feed expense of the same amount is within 3 days of it (each expense matched once),
+    so a vet bill there never hides the flock book's feed."""
+    from datetime import date as _d
+
+    entries = getattr(getattr(context, "flock", None), "entries", None) or []
+    bags = [x for x in entries if getattr(x, "kind", "") == "feed" and float(getattr(x, "cost", 0) or 0) > 0
+            and since <= str(getattr(x, "date", "") or "")[:10] <= until]
+    pool = [e for e in (book.all_expenses() if hasattr(book, "all_expenses") else [])
+            if getattr(e, "category", "") == "Animals & Feed" and not getattr(e, "entity_id", "")]
+    def day(value):
+        """An ISO date, or None."""
+        try:
+            return _d.fromisoformat(str(value or "")[:10])
+        except ValueError:
+            return None
+
+    extra = 0.0
+    for bag in bags:
+        cost, on = round(float(bag.cost), 2), day(bag.date)
+        match = next((e for e in pool if round(float(e.amount or 0), 2) == cost and on is not None
+                      and day(e.date) is not None and abs((day(e.date) - on).days) <= 3), None)
+        if match is not None:
+            pool.remove(match)
+        else:
+            extra += cost
+    return round(extra, 2)
 
 
 _GENERIC = {"gear", "stuff", "things", "supplies", "equipment", "items", "the", "my", "our", "a", "some", "new"}

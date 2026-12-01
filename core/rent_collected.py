@@ -7,7 +7,8 @@ from his records (core/real_estate_manager.py income_for_property), for this mon
 he names (`span_of`, a follow-up's own words first), with the total, and the properties that paid in the months
 before but have nothing logged yet in this one. Read-only; nothing guessed. Before, only recording rent had a tool,
 and "how much rent did I collect?" went to the month's money plan, which said it didn't know (live check through the
-whole turn, 2026-11-24).
+whole turn, 2026-11-24). `quiet_this_month` names the properties with no rent logged yet this month that paid
+before, for "who owes me?" (core/receivables).
 """
 
 from __future__ import annotations
@@ -45,7 +46,8 @@ def span_of(words: str, today: date) -> tuple:
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
-    """The answer (see the module's opening)."""
+    """The answer (see the module's opening); the quiet properties are `quiet_this_month`'s, the same rule as "who
+    owes me?"."""
     from core.region import money
 
     today = today or date.today()
@@ -61,11 +63,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         if got:
             lines.append(f"{p.name} {money(got)}")
             total += got
-        elif label == "so far this month":
-            before = estate.income_for_property(p.property_id, (first - timedelta(days=92)).isoformat(),
-                                                (first - timedelta(days=1)).isoformat())
-            if before:
-                quiet.append(p.name)
+    if label == "so far this month":
+        quiet = quiet_this_month(context, today)  # one rule with "who owes me?"
     if not lines:
         out = f"No rent logged {label}."
     else:
@@ -73,6 +72,31 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
                                                          f", from {lines[0]}") + "."
     if quiet:
         out += f" Nothing logged yet this month from {', '.join(quiet)}, which paid in the months before."
+    return out
+
+
+def quiet_this_month(context, today: Optional[date] = None) -> list[str]:
+    """The properties still rented out (never sold, vacant, for sale or lived in) that paid rent in the three months
+    before this one but have nothing logged since the last days of last month (rent paid a few days early counts for
+    this one), by name; only entries with money in them count; [] without Real Estate."""
+    today = today or date.today()
+    estate = getattr(context, "real_estate", None)
+    first = today.replace(day=1)
+
+    def paid(p, start: date, end: date) -> bool:
+        """Whether rent with money in it was logged for the property between the days."""
+        return any(float(getattr(e, "amount", 0) or 0) > 0
+                   for e in estate.income_for_property(p.property_id, start.isoformat(), end.isoformat()))
+
+    out = []
+    for p in (list(estate.all_properties()) if estate is not None else []):
+        if getattr(p, "sale_date", "") or getattr(p, "status", "") in ("Sold", "Vacant", "For Sale", "Owner Occupied",
+                                                                      "Under Contract"):  # real_estate_manager.is_sold
+            continue
+        if paid(p, first - timedelta(days=5), today):
+            continue
+        if paid(p, first - timedelta(days=92), first - timedelta(days=6)):
+            out.append(p.name)
     return out
 
 
