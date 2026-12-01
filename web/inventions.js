@@ -116,9 +116,22 @@
         if (v) MIAShell.act({ kind: "invention.update", params: { invention_id: inv.id, rules: v } });
       }),
       d.notes.length ? el("div", {}, el("h4", {}, "Good to know"), el("ul", {}, d.notes.map((n) => el("li", {}, n)))) : null,
+      d.prints && d.prints.length ? el("div", {}, el("h4", {}, "Print these"), el("div", { class: "rows" }, d.prints.map((p) => el("div", { class: "row" },
+        el("div", {}, el("div", { class: "row-title" }, p.name + (p.count > 1 ? " × " + p.count : "")), el("div", { class: "row-sub" }, p.why)),
+        btn("Make It", "btn-ghost btn-small", () => MIAShell.act({ kind: "printcatalog.make", params: { item: p.item, sizes: p.sizes } })))))) : null,
       el("h4", {}, "Build it"), el("ol", {}, d.steps.map((s) => el("li", {}, s))),
       el("details", {}, el("summary", {}, "The firmware (ESP32)"), el("pre", { class: "inv-code" }, d.firmware)),
+      el("p", { class: "dim" }, d.connected ? "Sends " + d.readings.map((r) => r.label).join(", ") + " to MIA once a minute (the Lab graphs them)."
+        : d.readings.length ? "Connect it and the firmware sends " + d.readings.map((r) => r.label).join(", ") + " to MIA." : ""),
       el("div", { class: "row-buttons" },
+        d.readings.length ? btn(d.connected ? "Reconnect (New Keys)" : "Connect To MIA", "btn-ghost btn-small", async () => {
+          try {
+            const got = await MIA.inventionConnect(inv.id);
+            MIAShell.copy(got.secrets_h);
+            MIAShell.say("Made " + got.sensors.length + " Lab sensors. Their keys are copied as secrets.h: paste it into src/secrets.h now, with your Wi-Fi. They're shown only this once.");
+            MIAShell.refresh();
+          } catch (e) { MIAShell.say(e.message); }
+        }) : null,
         btn("Copy The Firmware", "btn-ghost btn-small", () => { MIAShell.copy(d.firmware); MIAShell.say("Copied " + inv.name + "'s firmware."); }),
         btn("Put On My Bench", "btn-amber btn-small", () => MIAShell.act({ kind: "invention.bench", params: { invention_id: inv.id } }))));
   }

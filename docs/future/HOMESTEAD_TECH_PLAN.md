@@ -44,13 +44,20 @@ line, an ESP32 and 12 V power. For four plants, about $126 in parts at typical p
 (never from a low tank), feeds 20 ml once a week during a watering (never from a low fertilizer tank), and rolls the
 cover open over 27 °C and shut under 22 °C.
 
+Also built the same day:
+- **Connect To MIA** (inventions.connect): each reading made a Lab sensor of his, the keys shown once as a secrets.h
+  to paste; the firmware then sends each reading once a minute, so the Lab graphs them.
+- **Print these** (inventions.printables): the board's box and standoffs, the DHT22's box, the cover's film clips,
+  each at sizes the print catalog takes, made with its Make It.
+- **More blocks**: daylight (a photoresistor), a coop door on a linear actuator (open at dawn, shut 25 minutes after
+  dusk, shut at power-up so a power cut at night never leaves it open), and a 12 V fan.
+
 ## Next
 
-- Each reading sent to MIA as its own sensor (core/sensors.py), so the Lab graphs them and MIA notices a dry plant or
-  a tank running low; per-plant watering (a valve per plant) when the blocks allow it.
-- The cover's track and rollers, the tower's pots and the sensor caps as printed parts (core/print_catalog.py) at his
-  sizes.
-- More blocks as ideas need them: a coop door on light and time, a tank level in liters (ultrasonic), a frost cloth
-  on a timer, a fan, a heat mat, a camera on a plant; and checks of each design in the ESP32 simulator
-  (core/esp32_sim.py) before it's built.
+- MIA noticing from those readings (a plant drying faster than the others, a tank falling, a door that didn't close)
+  through the gate; per-plant watering (a valve per plant) when the blocks allow it.
+- The cover's track and rollers and the tower's pots as new printed parts at his sizes.
+- More blocks as ideas need them: a tank level in liters (a waterproof ultrasonic sensor), a frost cloth on a timer,
+  a camera on a plant; heat mats stay a ready-made thermostat (MIA's designs never wire mains). Checks of each design
+  in the ESP32 simulator (core/esp32_sim.py) before it's built, and a compile on the PC once PlatformIO is installed.
 - Sketches by voice and on the glasses: "look at this idea" opening the sketch flow from Talk.

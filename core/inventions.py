@@ -21,13 +21,22 @@ here from core/tech_blocks.py, and the model only phrases it.
   design that doesn't fit one board is said), the wiring, the power budget (`power_budget`: amps on each rail and
   whether the supply covers them, the watt-hours a day for solar), the firmware (`firmware`: a whole sketch with the
   rules in it), what to know, and the build steps.
-- **The rules** (`RULES`, his numbers in `Invention.rules`): water a zone when its soil is under `water_below`% for
+- **The rules** (`RULES`, his numbers in `Invention.rules`): the fan on over `fan_above` °C; the coop door open
+  when daylight passes `door_open_light`% and shut `door_close_delay_minutes` after it falls under
+  `door_close_light`% (so the late hens are in), and shut at power-up (after a power cut at night the door's place
+  isn't known, and shut is the safe one); water a zone when its soil is under `water_below`% for
   `water_seconds`, at most every `water_gap_minutes`, never with the water tank low; feed `dose_ml` during a watering
   every `dose_days`, never with the fertilizer tank low; open the cover over `open_above` °C and close it under
   `close_below`. Relays switch through RELAY_ON and RELAY_OFF (LOW and HIGH for most relay boards), each pin set off
   before it's made an output, so nothing switches on at power-up.
 - **On the bench** (`project_files`): the design as a PlatformIO project (platformio.ini, src/main.cpp,
   src/secrets.h left for his Wi-Fi), the way core/esp32_lab.py writes a lab; flashing stays his to do.
+- **Connected to MIA** (`connect`, POST /api/inventions/connect): each reading made a Lab sensor of his own, so the
+  Lab graphs it and its findings notice it; the keys shown once in a secrets.h to paste, never kept; the firmware
+  then sends each reading once a minute (`REPORT`).
+- **Printed parts** (`PRINTS`, `printables`): the print catalog's items at the sizes a design needs (the board's
+  box and standoffs, the sensor's box, the cover's film clips), each made with the catalog's Make It
+  (printcatalog.make).
 """
 
 from __future__ import annotations
@@ -49,14 +58,16 @@ log = get_logger(__name__)
 
 STAGES = ("idea", "designing", "building", "running")
 RULES = {"water_below": 35, "water_seconds": 60, "water_gap_minutes": 120, "dose_days": 7, "dose_ml": 20,
-         "open_above": 27, "close_below": 22}
+         "open_above": 27, "close_below": 22, "fan_above": 30, "door_open_light": 30, "door_close_light": 10,
+         "door_close_delay_minutes": 25}
 HOURS_A_DAY_ON = {"water_valve": 0.5, "water_pump": 0.5, "dosing_pump": 0.05, "vent_servo": 0.1, "track_motor": 0.05,
-                  "controller": 24.0}
+                  "controller": 24.0, "coop_door": 0.02, "fan": 4.0}
 
 
 @dataclass
 class Invention:
-    """One idea of his on its way to running on the homestead (see the module docstring)."""
+    """One idea of his on its way to running on the homestead (see the module docstring): where it came from
+    (`made_from`), and once connected to MIA the Lab sensors its readings feed (`sensor_ids`)."""
     invention_id: str
     name: str
     need: str = ""
@@ -68,6 +79,7 @@ class Invention:
     notes: str = ""
     created_at: str = ""
     made_from: str = "words"  # "sketch" or "words": where the idea came from
+    sensor_ids: list = field(default_factory=list)  # the Lab sensors its readings feed, once connected
 
 
 class InventionBook:
@@ -129,7 +141,8 @@ class InventionBook:
         return inv
 
     def update(self, invention_id: str, **fields) -> Invention:
-        """Changes an invention's fields (blocks and rules checked). ValueError for one not there or a bad value."""
+        """Changes an invention's fields (blocks and rules checked; its sensors set by `connect`). ValueError for one
+        not there or a bad value."""
         inv = self.get(invention_id)
         if inv is None:
             raise ValueError("That invention isn't there.")
@@ -145,7 +158,8 @@ class InventionBook:
         if "stage" in fields and fields["stage"] not in STAGES:
             raise ValueError(f"A stage is one of {', '.join(STAGES)}.")
         for key, value in fields.items():
-            if key in ("name", "need", "notes", "stage", "blocks", "rules", "sketch_words", "sketch_file"):
+            if key in ("name", "need", "notes", "stage", "blocks", "rules", "sketch_words", "sketch_file",
+                       "sensor_ids"):
                 setattr(inv, key, value)
         self._save()
         return inv
@@ -161,7 +175,8 @@ class InventionBook:
 
 def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
     """Pure logic. {blocks {id: count}, alternatives [{use, instead_of, why}], questions} from his words and his
-    sketch's (see the module docstring)."""
+    sketch's (see the module docstring): a fan or a cover brings the air's temperature, a coop door brings daylight,
+    and daylight alone (driving nothing) is left out."""
     plants = max(1, int(plants or 1))
     found = blocks_for(f"{need} {sketch_words}")
     chosen = [b for b in found if b not in ("wax_opener", "water_pump")]  # offered, not assumed
@@ -171,8 +186,13 @@ def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
         for need_too in ("soil_moisture", "tank_level", "drip_line"):
             if need_too not in chosen:
                 chosen.append(need_too)
-    if any(b in chosen for b in ("track_motor", "vent_servo")) and "air_temp" not in chosen:
+    if any(b in chosen for b in ("track_motor", "vent_servo", "fan")) and "air_temp" not in chosen:
         chosen.append("air_temp")
+    if "coop_door" in chosen and "daylight" not in chosen:
+        chosen.append("daylight")
+    if "daylight" in chosen and "coop_door" not in chosen and not any(
+            b in chosen for b in ("track_motor", "vent_servo")):
+        chosen.remove("daylight")  # light alone drives nothing yet
     if any(BLOCKS[b].needs for b in chosen):
         chosen += ["controller", "power_12v"]
     counts = {}
@@ -244,7 +264,9 @@ def parts_list(inv: Invention) -> list[dict]:
 
 
 def design(inv: Invention) -> dict:
-    """The whole design (see the module docstring). ValueError when it won't fit one board."""
+    """The whole design (see the module docstring), with its readings and whether they're connected to MIA (then the
+    firmware reports them), and the parts his printer can make for it (`printables`). ValueError when it won't fit
+    one board."""
     units = _units(inv)
     pins = allocate([(f"{b}:{n}", BLOCKS[b].needs) for b, n in units])
     rows = parts_list(inv)
@@ -261,8 +283,39 @@ def design(inv: Invention) -> dict:
                         "the pump and the motor together, or use a 10 A supply.")
     return {"name": inv.name, "parts": rows, "cost": round(sum(r["total"] for r in rows), 2),
             "prices_as_of": PRICES_AS_OF, "pins": {k: v for k, v in pins.items()}, "wiring": wiring,
-            "power": budget, "rules": rules_of(inv), "firmware": firmware(inv, pins), "notes": notes,
+            "power": budget, "rules": rules_of(inv), "firmware": firmware(inv, pins, bool(inv.sensor_ids)),
+            "notes": notes, "readings": readings_of(inv), "connected": bool(inv.sensor_ids),
+            "prints": printables(inv),
             "steps": build_steps(inv)}
+
+
+# The parts his printer can make for a design (core/print_catalog.py's items at these sizes): block -> (item, sizes,
+# how many: "one", or "per" of the block's count times the number, why).
+PRINTS = {
+    "controller": (("enclosure", {"length": 110, "width": 75, "height": 40}, ("one", 1),
+                    "a box for the ESP32 and the relay board (cable glands drilled where the wires come in)"),
+                   ("spacer", {"height": 8, "diameter": 7}, ("one", 4), "standoffs to lift the boards off the box's "
+                                                                          "floor")),
+    "track_motor": (("film-clip", {"pipe": 23.4, "width": 25, "wall": 3, "opening": 100}, ("one", 6),
+                     "clips holding the cover's plastic to a 3/4 in EMT hoop (change the pipe size to yours)"),),
+    "air_temp": (("enclosure", {"length": 40, "width": 30, "height": 25}, ("one", 1),
+                  "a small box for the DHT22: drill vent holes on the sides and keep it out of direct sun"),),
+}
+
+
+def printables(inv: Invention) -> list[dict]:
+    """Pure logic. What his printer can make for it, from the print catalog: [{item, name, sizes, count, why}]."""
+    from core.print_catalog import BY_ID
+
+    out = []
+    for b, rows in PRINTS.items():
+        if b not in inv.blocks:
+            continue
+        for item_id, sizes, (_how, many), why in rows:
+            item = BY_ID.get(item_id)
+            if item is not None:
+                out.append({"item": item_id, "name": item.name, "sizes": dict(sizes), "count": many, "why": why})
+    return out
 
 
 def build_steps(inv: Invention) -> list[str]:
@@ -290,9 +343,47 @@ def _code(block, n: int, pins: list) -> tuple[str, str]:
     return block.code_globals.format(**fill), block.code_setup.format(**fill)
 
 
-def firmware(inv: Invention, pins: dict) -> str:
+REPORT = """#include <WiFi.h>
+#include <HTTPClient.h>
+#include "secrets.h"   // WIFI_NAME, WIFI_PASSWORD, MIA_URL and each reading's SENSOR_KEY_...: from Connect To MIA
+
+unsigned long lastReport[16] = {0};
+
+void reportToMia(int slot, const char* key, float value) {   // each reading at most once a minute
+  if (isnan(value)) return;
+  if (lastReport[slot] != 0 && millis() - lastReport[slot] < 60000) return;
+  lastReport[slot] = millis();
+  if (WiFi.status() != WL_CONNECTED) return;
+  HTTPClient http;
+  http.setConnectTimeout(2000);   // a PC that's off never holds up the rules for long
+  http.setTimeout(2000);
+  http.begin(MIA_URL);
+  http.addHeader("Content-Type", "application/json");
+  http.addHeader("X-Sensor-Key", key);
+  http.POST(String("{\\"value\\": ") + String(value, 1) + "}");
+  http.end();
+}
+"""
+
+
+def readings_of(inv: Invention) -> list[dict]:
+    """Pure logic. Each reading its firmware makes: [{var, label, unit, key}], in the firmware's order: `var` the
+    sketch's variable (soil0), `label` the Lab series' words ("soil 1"), `key` its secrets.h name."""
+    out = []
+    for b, n in _units(inv):
+        block = BLOCKS[b]
+        if block.reading:
+            many = inv.blocks.get(b, 0) > 1
+            out.append({"var": f"{block.reading_name}{n}",
+                        "label": block.reading_name + (f" {n + 1}" if many else ""),
+                        "unit": block.unit, "key": f"SENSOR_KEY_{block.reading_name.upper()}{n}"})
+    return out[:16]
+
+
+def firmware(inv: Invention, pins: dict, report: bool = False) -> str:
     """Pure logic. The whole ESP32 sketch: each block's globals and setup, its readings printed every 10 s, and the
-    rules (see the module docstring)."""
+    rules (see the module docstring); with `report`, Wi-Fi joined in setup and each reading sent to MIA as its own
+    Lab sensor once a minute (`REPORT`, the keys in his secrets.h from Connect To MIA)."""
     rules = rules_of(inv)
     units = _units(inv)
     includes, head, setup, readings = ["#include <Arduino.h>"], [], [], []
@@ -310,6 +401,8 @@ def firmware(inv: Invention, pins: dict) -> str:
     zones = inv.blocks.get("water_valve", 0) or inv.blocks.get("water_pump", 0)
     soils = inv.blocks.get("soil_moisture", 0)
     tanks = inv.blocks.get("tank_level", 0)
+    if report:
+        includes.append(REPORT.rstrip())
     lines = includes + [""] + head + [
                     "", f"// {inv.name}: made by MIA from its blocks (core/inventions.py). Change the numbers below.",
                     "const int RELAY_ON = LOW;    // most relay boards switch on LOW; if yours is the other way, swap",
@@ -322,6 +415,12 @@ def firmware(inv: Invention, pins: dict) -> str:
                     f"const float OPEN_ABOVE = {rules['open_above']:g};   // degrees C",
                     f"const float CLOSE_BELOW = {rules['close_below']:g};",
                     "const unsigned long TRAVEL_MS = 20000UL;   // the cover's longest travel: time yours",
+                    f"const float FAN_ABOVE = {rules['fan_above']:g};   // degrees C",
+                    f"const float DOOR_OPEN_LIGHT = {rules['door_open_light']:g};   // % daylight",
+                    f"const float DOOR_CLOSE_LIGHT = {rules['door_close_light']:g};",
+                    f"const unsigned long DOOR_CLOSE_DELAY = {int(rules['door_close_delay_minutes'] * 60000)}UL;",
+                    "const unsigned long DOOR_MS = 30000UL;   // the actuator's full stroke and a little more",
+                    "bool doorOpen = false;", "unsigned long darkSince = 0;",
                     "unsigned long lastWater[8] = {0};", "unsigned long lastDose = 0;", "bool coverOpen = false;", ""]
     lines += ["bool tankOk(int tank) {   // tank 0 the water, tank 1 the fertilizer; true with no float switch"]
     lines += [f"  if (tank == {t}) return digitalRead(TANK_PIN_{t}) == LOW;" for t in range(tanks)]
@@ -339,14 +438,20 @@ def firmware(inv: Invention, pins: dict) -> str:
     if "vent_servo" in inv.blocks:
         lines += ["void moveCover(bool open) {", "  servo_0.write(open ? 90 : 0);", "  coverOpen = open;",
                   "  Serial.println(open ? \"MIA VENT OPEN\" : \"MIA VENT CLOSED\");", "}", ""]
-    lines += ["void setup() {", "  Serial.begin(115200);"] + setup + ["}", "", "void loop() {",
-                                                                          "  static unsigned long lastSaid = 0;"]
+    joins = ["  WiFi.mode(WIFI_STA);", "  WiFi.begin(WIFI_NAME, WIFI_PASSWORD);"] if report else []
+    if "coop_door" in inv.blocks:  # after a power cut the door's place isn't known: shut is the safe one
+        setup += ["  digitalWrite(DOOR_CLOSE_0, HIGH);   // shut at power-up (its limit switch stops it); dawn opens it",
+                  "  delay(DOOR_MS);", "  digitalWrite(DOOR_CLOSE_0, LOW);"]
+    lines += ["void setup() {", "  Serial.begin(115200);"] + joins + setup + ["}", "", "void loop() {",
+                                                                              "  static unsigned long lastSaid = 0;"]
     for b, n, expr, name, unit in readings:
         lines.append(f"  float {name}{n} = {expr};")
     lines += ["  if (millis() - lastSaid > 10000) {", "    lastSaid = millis();"]
     for b, n, expr, name, unit in readings:
         lines += [f"    Serial.print(\"MIA {name.upper()}{n} \");", f"    Serial.println({name}{n});"]
     lines.append("  }")
+    if report:
+        lines += [f"  reportToMia({slot}, {r['key']}, {r['var']});" for slot, r in enumerate(readings_of(inv))]
     if soils and zones:
         for z in range(min(zones, 8)):
             mine = [i for i in range(soils) if i % zones == z]
@@ -369,6 +474,18 @@ def firmware(inv: Invention, pins: dict) -> str:
                           "      digitalWrite(DOSE_PIN_0, RELAY_OFF);",
                           "    }"]
             lines += ["    delay(WATER_MS);", f"    digitalWrite({pin}, RELAY_OFF);", "  }"]
+    if "fan" in inv.blocks and "air_temp" in inv.blocks:
+        lines += ["  if (!isnan(air0)) digitalWrite(FAN_PIN_0, air0 > FAN_ABOVE ? RELAY_ON : RELAY_OFF);"]
+    if "coop_door" in inv.blocks and "daylight" in inv.blocks:
+        lines += ["  if (!doorOpen && light0 > DOOR_OPEN_LIGHT) {",
+                  "    digitalWrite(DOOR_OPEN_0, HIGH); delay(DOOR_MS); digitalWrite(DOOR_OPEN_0, LOW);",
+                  "    doorOpen = true; darkSince = 0;", "    Serial.println(\"MIA DOOR OPEN\");", "  }",
+                  "  if (doorOpen && light0 < DOOR_CLOSE_LIGHT) {",
+                  "    if (darkSince == 0) darkSince = millis();",
+                  "    if (millis() - darkSince > DOOR_CLOSE_DELAY) {",
+                  "      digitalWrite(DOOR_CLOSE_0, HIGH); delay(DOOR_MS); digitalWrite(DOOR_CLOSE_0, LOW);",
+                  "      doorOpen = false;", "      Serial.println(\"MIA DOOR CLOSED\");", "    }",
+                  "  } else if (light0 >= DOOR_CLOSE_LIGHT) {", "    darkSince = 0;", "  }"]
     if ("track_motor" in inv.blocks or "vent_servo" in inv.blocks) and "air_temp" in inv.blocks:
         lines += ["  if (!isnan(air0)) {",
                   "    if (!coverOpen && air0 > OPEN_ABOVE) moveCover(true);",
@@ -388,7 +505,8 @@ def libraries(inv: Invention) -> list[str]:
 
 
 def project_files(inv: Invention) -> dict:
-    """The design as a PlatformIO project: {path: text} for platformio.ini and src/main.cpp (secrets.h is his)."""
+    """The design as a PlatformIO project: {path: text} for platformio.ini and src/main.cpp (secrets.h is his); once
+    it's connected to MIA, the firmware sends its readings."""
     got = design(inv)
     libs = libraries(inv)
     ini = ("[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nmonitor_speed = 115200\n"
@@ -585,6 +703,41 @@ def _delete(context, params) -> str:
     inv = _one(context, params)
     _book(context).delete(inv.invention_id)
     return f"Took {inv.name} off your inventions."
+
+
+def connect(context, profile_id: str, invention_id: str, mia_url: str = "") -> dict:
+    """Connect To MIA: one Lab sensor for each of its readings ("Per-plant greenhouse soil 1"), made for this person
+    (core/sensors.SensorStore.add: adding it is his say-so for every reading it sends), any it had before removed so
+    their keys stop working; the invention keeps their ids, and its firmware reports from then on. Returns
+    {sensors, secrets_h}: the keys are in secrets_h only, shown this once and never kept. ValueError when it can't."""
+    store = getattr(context, "sensors", None)
+    if store is None:
+        raise ValueError("Sensors aren't on this MIA.")
+    inv = _one(context, {"invention_id": invention_id})
+    readings = readings_of(inv)
+    if not readings:
+        raise ValueError(f"{inv.name} has no readings to send: add a sensor block first.")
+    for old in list(inv.sensor_ids):
+        try:
+            store.remove(old)
+        except ValueError:
+            pass  # already gone
+    made, keys = [], []
+    try:
+        for r in readings:
+            sensor, key = store.add(profile_id, f"{inv.name} {r['label']}"[:60], "lab",
+                                    {"series": f"{inv.name} {r['label']}"[:60], "unit": r["unit"]})
+            made.append(sensor)
+            keys.append((r["key"], key))
+    except ValueError:
+        for sensor in made:  # all or none
+            store.remove(sensor["id"])
+        raise
+    _book(context).update(inv.invention_id, sensor_ids=[s["id"] for s in made])
+    url = mia_url or "http://YOUR-PC-ADDRESS:8000/api/sensors/reading"
+    secrets_h = "\n".join(['#pragma once', '#define WIFI_NAME "your wifi name"', '#define WIFI_PASSWORD "your wifi password"',
+                           f'#define MIA_URL "{url}"'] + [f'#define {name} "{key}"' for name, key in keys]) + "\n"
+    return {"sensors": made, "secrets_h": secrets_h}
 
 
 def bench_folder(inv) -> Path:

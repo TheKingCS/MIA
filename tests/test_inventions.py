@@ -6,7 +6,9 @@ Homestead tech from his own ideas (core/inventions.py, core/tech_blocks.py): a s
 with cheaper choices and the questions to decide; a design's parts are priced, its pins safe with Wi-Fi on and never
 used twice, its power budgeted, and its firmware whole (every pin filled, relays off at power-up, a low water tank
 never watered from, a low fertilizer tank never dosed from); a sketch is kept by its content and read by the vision
-model; kept, changed and put on his bench through the actions; and by voice.
+model; kept, changed and put on his bench through the actions; connected to MIA (a Lab sensor a reading, its key
+shown once); the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
+power-up; and by voice.
 """
 
 from __future__ import annotations
@@ -134,3 +136,60 @@ def test_by_voice_an_idea_is_brainstormed_then_kept(home, monkeypatch):
     assert voice._invention_design(home, {}).startswith("You haven't kept any inventions yet")
     monkeypatch.setattr("core.actions.run_as_tool", lambda context, kind, params: f"ran {kind} {params['name']}")
     assert voice._keep_invention(home, {"name": "Tomato waterer", "idea": "auto water"}) == "ran invention.add Tomato waterer"
+
+
+def test_connect_to_mia_makes_a_lab_sensor_a_reading_and_the_firmware_reports_them(home, tmp_path):
+    from core.sensors import SensorStore
+
+    home.sensors = SensorStore(home, data_dir=tmp_path)
+    inv = home.inventions.add("Bed waterer", need="water 2 plants from the tank", plants=2)
+    got = inventions.connect(home, "p1", inv.invention_id, "http://pc:8000/api/sensors/reading")
+    names = [s["name"] for s in got["sensors"]]
+    assert names == ["Bed waterer soil 1", "Bed waterer soil 2", "Bed waterer tank"]
+    assert '#define MIA_URL "http://pc:8000/api/sensors/reading"' in got["secrets_h"]
+    keys = [line.split('"')[1] for line in got["secrets_h"].splitlines() if "SENSOR_KEY_" in line]
+    assert len(keys) == 3 and all(home.sensors.by_key(k) for k in keys)
+    assert "key" not in json_of(tmp_path / "inventions.json")  # never kept with the invention
+    fw = inventions.design(home.inventions.get(inv.invention_id))["firmware"]
+    assert "reportToMia(0, SENSOR_KEY_SOIL0, soil0);" in fw and "WiFi.begin(WIFI_NAME, WIFI_PASSWORD);" in fw
+    again = inventions.connect(home, "p1", inv.invention_id)  # new keys: the old ones stop working
+    assert not any(home.sensors.by_key(k) for k in keys) and len(home.sensors.sensors) == 3
+    assert again["secrets_h"].count("SENSOR_KEY_") == 3
+    lid = home.inventions.add("Lid", need="a vent lid")
+    lid = home.inventions.update(lid.invention_id, blocks={"wax_opener": 1})
+    with pytest.raises(ValueError, match="no readings to send"):
+        inventions.connect(home, "p1", lid.invention_id)
+
+
+def json_of(path) -> str:
+    """The text of a store's file, sealed or not (core/at_rest.open_text)."""
+    from core.at_rest import open_text
+
+    return open_text(path)
+
+
+def test_a_design_names_the_parts_his_printer_can_make_at_sizes_the_catalog_takes():
+    from core import print_catalog
+
+    inv = Invention("i4", "Per-plant greenhouse", blocks=inventions.brainstorm("", SKETCH, 4)["blocks"])
+    prints = inventions.design(inv)["prints"]
+    assert [p["item"] for p in prints] == ["enclosure", "spacer", "film-clip", "enclosure"]
+    for p in prints:  # every size inside the item's own range, so Make It never refuses it
+        item = print_catalog.BY_ID[p["item"]]
+        for size in item.sizes:
+            assert size.least <= p["sizes"][size.key] <= size.most, (p["item"], size.key)
+
+
+def test_a_coop_door_opens_at_dawn_shuts_after_dusk_and_at_power_up():
+    idea = inventions.brainstorm("an automatic chicken coop door that opens at dawn and closes at dusk, and a fan "
+                                 "when it's too hot")
+    assert idea["blocks"] == {"air_temp": 1, "daylight": 1, "coop_door": 1, "fan": 1, "controller": 1, "power_12v": 1}
+    got = inventions.design(Invention("c1", "Coop", blocks=idea["blocks"]))
+    fw = got["firmware"]
+    assert got["pins"]["daylight:0"] == [34] and fw.count("{") == fw.count("}")
+    setup = fw[fw.index("void setup()"):fw.index("void loop()")]
+    assert "digitalWrite(DOOR_CLOSE_0, HIGH);" in setup  # a known, safe place after a power cut
+    assert "if (millis() - darkSince > DOOR_CLOSE_DELAY)" in fw and "if (!doorOpen && light0 > DOOR_OPEN_LIGHT)" in fw
+    assert "digitalWrite(FAN_PIN_0, air0 > FAN_ABOVE ? RELAY_ON : RELAY_OFF);" in fw
+    assert fw.index("digitalWrite(FAN_PIN_0, RELAY_OFF);") < fw.index("pinMode(FAN_PIN_0, OUTPUT);")
+    assert inventions.brainstorm("a light for the shed")["blocks"] == {}  # light alone drives nothing yet

@@ -88,6 +88,13 @@ BLOCKS: dict[str, Block] = {b.id: b for b in (
           "(digitalRead(TANK_PIN_{n}) == LOW ? 1 : 0)", "tank", "ok",
           ("Mount it at the level you want to hear about; a float switch has no wear part to calibrate.",),
           per="tank"),
+    Block("daylight", "Daylight (photoresistor)", "sense",
+          "How bright it is outside, 0 (dark) to 100 (full sun): for a door at dawn and dusk.",
+          (("photoresistor (LDR)", 0.5), ("10k resistor", 0.25)), ("analog",), "3V3", 0.001,
+          ("the LDR from 3V3 to GPIO {pin0}, the 10k from GPIO {pin0} to GND",),
+          "const int LIGHT_PIN_{n} = {pin0};\n", "", "map(analogRead(LIGHT_PIN_{n}), 0, 4095, 0, 100)", "light", "%",
+          ("Face it at the sky, away from a porch light: a light at night reads as dawn.",
+           "Watch a week of its readings at dusk before trusting the door's numbers.")),
     # ---- acting
     Block("water_valve", "Water valve (12 V solenoid, zero pressure)", "act",
           "Opens the water line to the drip emitters for as long as the rules say.",
@@ -145,6 +152,27 @@ BLOCKS: dict[str, Block] = {b.id: b for b in (
           "  pinMode(AT_OPEN_{n}, INPUT_PULLUP);\n  pinMode(AT_CLOSED_{n}, INPUT_PULLUP);\n", "", "", "",
           ("The switches stop it, and a time limit (TRAVEL_MS) stops it if a switch fails.",
            "Wind can push a cover: a gear motor that holds when stopped (a worm gear) won't be blown open.")),
+    Block("coop_door", "Coop door (12 V linear actuator)", "act",
+          "Opens the coop's pop door at dawn and closes it at dusk: a linear actuator pushes it, its own limit "
+          "switches stop it at each end.",
+          (("12 V linear actuator, 8 in stroke, with built-in limit switches", 30.0), ("BTS7960 motor driver", 8.0)),
+          ("output", "output"), "12V", 3.0,
+          ("driver RPWM to GPIO {pin0}, LPWM to GPIO {pin1}, R_EN and L_EN to 3V3, its VCC to 3V3, GND to GND",
+           "driver B+ and B- to 12 V, M+ and M- to the actuator"),
+          "const int DOOR_OPEN_{n} = {pin0};\nconst int DOOR_CLOSE_{n} = {pin1};\n",
+          "  pinMode(DOOR_OPEN_{n}, OUTPUT);\n  pinMode(DOOR_CLOSE_{n}, OUTPUT);\n", "", "", "",
+          ("A sliding door in a track is safest: a hen under a closing door is pushed, never pinned, when the "
+           "actuator's force is under its weight (pick a 35 lb actuator, not a 200 lb one).",
+           "Close it 20 to 30 minutes after dusk reads dark, so the late hens are in: DOOR_CLOSE_DELAY.",
+           "A latch or a door that's heavy shut keeps a raccoon from lifting it.")),
+    Block("fan", "Ventilation fan (12 V)", "act",
+          "Moves hot air out when it's too warm inside.",
+          (("12 V 120 mm fan", 8.0), ("relay channel", 2.0), ("1N4007 diode", 0.1)), ("output",), "12V", 0.3,
+          ("relay IN to GPIO {pin0}", "12 V + through the relay to the fan's red wire, its black to GND",
+           "the 1N4007 across the fan, stripe to +"),
+          "const int FAN_PIN_{n} = {pin0};\n",
+          "  digitalWrite(FAN_PIN_{n}, RELAY_OFF);\n  pinMode(FAN_PIN_{n}, OUTPUT);\n", "", "", "",
+          ("Pull air out high and let it in low: one fan and a vent across from it.",)),
     Block("wax_opener", "Automatic vent opener (wax cylinder, no power)", "passive",
           "A wax cylinder that pushes a vent or lid open as it warms (from about 17 to 25 °C) and lets it close as it "
           "cools: no power, no board, nothing to fail.",
@@ -188,6 +216,9 @@ WORDS: dict[str, tuple] = {
     "track_motor": ("track", "rollers", "roller", "slide", "retract", "collapsible", "roll"),
     "wax_opener": ("vent", "lid", "open", "auto open", "temp", "temperature"),
     "drip_line": ("water", "watering", "drip", "per plant", "each plant", "tower", "h2o"),
+    "daylight": ("dawn", "dusk", "sunrise", "sunset", "daylight", "light", "dark", "coop", "door"),
+    "coop_door": ("coop", "pop door", "chicken door", "door", "hens", "chickens", "dusk", "dawn"),
+    "fan": ("fan", "ventilation", "ventilate", "airflow", "exhaust", "too hot", "stuffy"),
 }
 
 

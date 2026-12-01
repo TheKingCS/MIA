@@ -650,6 +650,7 @@
     // Inventions (core/inventions.py): his homestead tech ideas, sketch to design.
     inventions: () => demo ? Promise.resolve({ available: true, inventions: [], blocks: [], rules: {}, stages: [] })
       : call("GET", "/api/inventions"),
+    inventionConnect: (id) => demo ? demoOnly() : call("POST", "/api/inventions/connect", { invention_id: id }),
     // A course's labs (web/course.html, core/lab_page.py): the course, the lab chosen and the board; reading the
     // board checks the lab. (Not the Data Logger's Lab above, MIA.lab.)
     course: (course, lesson, board) => read("/api/labs/" + encodeURIComponent(course || "esp32") +

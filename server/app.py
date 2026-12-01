@@ -671,7 +671,7 @@ def create_app(context: AppContext) -> FastAPI:
     /api/sensors/reading with their own key (core/sensors.py), and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -1991,6 +1991,21 @@ def create_app(context: AppContext) -> FastAPI:
             return inventions.read_sketch(view_for(context, profile_id), data)
         except ValueError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from problem
+
+    @app.post("/api/inventions/connect")
+    def inventions_connect(body: dict, request: Request, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Connect To MIA (core/inventions.connect): a Lab sensor for each of an invention's readings, made for the
+        person pressing it, and their keys in a secrets.h shown this once (never an action: keys are secrets, and
+        actions are logged, the same as /api/sensors)."""
+        from core import inventions
+
+        url = str(request.base_url).rstrip("/") + "/api/sensors/reading"
+        try:
+            with app.state.turn_lock:
+                return inventions.connect(view_for(context, profile_id), profile_id,
+                                          str((body or {}).get("invention_id") or ""), url)
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
 
     @app.get("/api/inventions/sketch/{name}")
     def inventions_sketch_file(name: str, profile_id: str = Depends(require_profile_id)):

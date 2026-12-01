@@ -39,7 +39,8 @@ def _delete_last(context, arguments: dict) -> str:
 
 def _invention_ideas(context, arguments: dict) -> str:
     """Tool invention_ideas: the blocks his idea needs, the cheaper or simpler choices, and the questions only he can
-    answer (core/inventions.brainstorm), from his words; nothing kept until he says (keep_invention)."""
+    answer (core/inventions.brainstorm), from his words; nothing kept until he says (keep_invention). With no block
+    for it, the blocks there are, named from core/tech_blocks.BLOCKS."""
     from core import inventions
     from core.region import money
     from core.tech_blocks import BLOCKS
@@ -49,9 +50,8 @@ def _invention_ideas(context, arguments: dict) -> str:
         return "Tell me the idea: what it should do, and for how many plants or animals."
     idea = inventions.brainstorm(words, "", inventions.need_plants(words))
     if not idea["blocks"]:
-        return ("I don't have blocks for that yet: I can build from soil moisture, air temperature, tank level, "
-                "water valves and pumps, fertilizer dosing, a servo vent, a cover on a track, a wax-cylinder "
-                "opener, drip line, and mains or solar power.")
+        return ("I don't have blocks for that yet. I can build from: "
+                + "; ".join(b.name.lower() for b in BLOCKS.values()) + ".")
     cost = sum(BLOCKS[b].cost(c) for b, c in idea["blocks"].items())
     said = ("For that I'd use " + ", ".join(f"{BLOCKS[b].name}{' x' + str(c) if c > 1 else ''}"
                                             for b, c in idea["blocks"].items())
