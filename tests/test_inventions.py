@@ -10,7 +10,7 @@ model; kept, changed and put on his bench through the actions; connected to MIA 
 shown once, only its own person's old sensors removed, a reading added later not reported until reconnected); its
 own live panel; the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
 power-up, and a cover shut at power-up; a design that can't be built safely refused, and rules held to their range;
-many plants sharing the board's six soil sensors; its build made a mission once; what his inventions need said once a day through the daily
+many plants sharing the board's six soil sensors; its build made a mission once; an idea in his words brainstormed in code (one no block answers goes on); what his inventions need said once a day through the daily
 check (a coop door open at night, a quiet system's stale readings never said as fact); and by voice.
 """
 
@@ -326,3 +326,16 @@ def test_an_invention_is_built_step_by_step_as_a_mission_once(tmp_path, monkeypa
     assert world.inventions.get(inv.invention_id).stage == "building"
     with pytest.raises(ActionError, match="already in your Missions"):
         ACTION_TYPES["invention.mission"].execute(world, {"invention_id": inv.invention_id})
+
+
+def test_an_idea_in_his_words_is_brainstormed_in_code_and_one_no_block_answers_goes_on():
+    from core import assistant_turn
+    from core.parity import desktop_registry
+
+    context = E(assistant_actions=desktop_registry(), inventions=None)
+    door = assistant_turn._own_tool_reply(context, "how could I automate the chicken coop door")
+    assert door.startswith("For that I'd use Coop door (12 V linear actuator), Daylight") and "plants" not in door
+    assert "keep it as an invention" in door
+    assert assistant_turn._own_tool_reply(context, "I have an idea for a better birthday party") is None
+    planter = assistant_turn._own_tool_reply(context, "I have an idea for a self-watering planter for 6 tomato plants")
+    assert "Soil moisture (capacitive) x6" in planter and "How many plants" not in planter

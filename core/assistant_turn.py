@@ -1532,6 +1532,11 @@ _OWN_TOOLS = (
                                         r"homestead) (?:made|make)(?: this month)?|what(?:'s| has) the homestead "
                                         r"(?:produced|made)(?: this month)?|how(?:'s| is) (?:the homestead'?s?|our) "
                                         r"production)\s*[?.!]*\s*$", re.I), False),
+    # an idea for homestead tech: her brainstorm in her own words, never the model's "I'll keep it" when nothing was
+    # kept (a live check, 2026-12-01); only when her blocks answer it (the tool says when they don't)
+    ("invention_ideas", re.compile(r"^\s*(?:hey mia,? )?(?:i(?:'ve| have)(?: got)? an idea (?:for|to)|here'?s an idea(?: for)?"
+                                   r"|how (?:could|can|would|do) i (?:automate|auto-?water|build an automatic|make an "
+                                   r"automatic))\s+.+$", re.I), True),
     ("invention_design", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is| are) (?:my|the) .+ (?:doing|going|holding up)|"
                                     r"(?:how(?:'s| is) )?(?:my|the) invention\b.*|(?:show|tell) me (?:about )?my inventions?)"
                                     r"\s*[?.!]*\s*$", re.I), True),
@@ -1858,7 +1863,8 @@ def _own_tool_reply(context, prompt: str):
     tomatoes where they were last year?"), "how big a garden do I need for 4 people?" and "make it my garden plan"
     (core/food_plan), "what did the homestead produce this month?" (core/production; "what did I make" is money,
     never this), "how's my bed waterer doing?" (an invention's live panel), "teach me about off grid solar" her course
-    started with his words (`_TEACH_ABOUT`), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
+    started with his words (`_TEACH_ABOUT`), "I have an idea for a self-watering planter" her brainstorm (only when one
+    of her blocks answers it: a birthday party is the model's), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
     kit, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
@@ -2484,6 +2490,11 @@ def _own_tool_reply(context, prompt: str):
                 log.exception("Couldn't start the course for %s", subject)
                 return None
     for name, pattern, words in _OWN_TOOLS:
+        if name == "invention_ideas" and pattern.search(said):
+            from core import inventions as _inv
+
+            if not _inv.brainstorm(said)["blocks"]:
+                continue  # "an idea for a birthday party" is the model's: none of her blocks answers it
         if name == "invention_design" and not getattr(getattr(context, "inventions", None), "inventions", None):
             continue  # "how's my X doing?" is an invention's only when he has one
         if name == "invention_design" and not re.search(r"\binvention", said, re.I) and \

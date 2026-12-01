@@ -39,13 +39,14 @@ def _delete_last(context, arguments: dict) -> str:
 
 def _invention_ideas(context, arguments: dict) -> str:
     """Tool invention_ideas: the blocks his idea needs, the cheaper or simpler choices, and the questions only he can
-    answer (core/inventions.brainstorm), from his words; nothing kept until he says (keep_invention). With no block
+    answer (core/inventions.brainstorm), from his words (`idea`, or the whole `question` when a turn's code route
+    sends it); nothing kept until he says (keep_invention). With no block
     for it, the blocks there are, named from core/tech_blocks.BLOCKS."""
     from core import inventions
     from core.region import money
     from core.tech_blocks import BLOCKS
 
-    words = str(arguments.get("idea") or "")
+    words = str(arguments.get("idea") or arguments.get("question") or "")
     if not words.strip():
         return "Tell me the idea: what it should do, and for how many plants or animals."
     idea = inventions.brainstorm(words, "", inventions.need_plants(words))
@@ -57,7 +58,8 @@ def _invention_ideas(context, arguments: dict) -> str:
                                             for b, c in idea["blocks"].items())
             + f": about {money(cost)} in parts at typical prices.")
     for alt in idea["alternatives"][:2]:
-        said += f" Or {BLOCKS[alt['use']].name.lower()}: {alt['why']}."
+        name = BLOCKS[alt['use']].name
+        said += f" Or {name[:1].lower() + name[1:]}: {alt['why']}."
     if idea["questions"]:
         said += " To design it: " + " ".join(idea["questions"][:3])
     return said + " Say \"keep it as an invention\" and I'll make the full design."

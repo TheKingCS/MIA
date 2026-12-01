@@ -237,7 +237,8 @@ class InventionBook:
 
 def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
     """Pure logic. {blocks {id: count}, alternatives [{use, instead_of, why}], questions} from his words and his
-    sketch's (see the module docstring): a fan or a cover brings the air's temperature, a coop door brings daylight,
+    sketch's (see the module docstring); how many plants is asked only when plants are in it and he didn't say: a
+    fan or a cover brings the air's temperature, a coop door brings daylight,
     dosing brings a water valve, daylight alone (driving nothing) is left out, each count held to `MAX_COUNT`, and soil
     sensors to the board's analog pins left (with a question saying how many plants each one watches)."""
     plants = max(1, int(plants or 1))
@@ -278,7 +279,8 @@ def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
     if "power_12v" in counts:
         alternatives.append({"use": "power_solar", "instead_of": "power_12v",
                              "why": "solar where there's no outlet: the power budget says if a 20 W panel covers it"})
-    questions = ["How many plants (or zones) does it cover?"]
+    questions = ["How many plants (or zones) does it cover?"] if any(
+        BLOCKS[b].per == "plant" for b in counts) and plants == 1 else []  # only when plants are in it and unsaid
     if "soil_moisture" in counts and plants > counts["soil_moisture"]:
         questions.append(f"One board reads {counts['soil_moisture']} soil sensors: for {plants} plants, one sensor "
                          f"watches about {math.ceil(plants / counts['soil_moisture'])} plants in the same bed. "
