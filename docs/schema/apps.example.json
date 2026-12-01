@@ -515,6 +515,22 @@
           "favorite": false,
           "status": "working",
           "status_why": []
+        },
+        {
+          "id": "printer",
+          "name": "Printer",
+          "icon": "🖨️",
+          "tagline": "Print it. Watch it. Sell it.",
+          "description": "His Bambu Lab 3D printer on his own network: start a sliced print, watch it, pause or stop it, and hear when it's done.",
+          "page": "printer.html",
+          "on_web": true,
+          "shown": true,
+          "can_hide": true,
+          "ask": "",
+          "tools": [],
+          "favorite": false,
+          "status": "working",
+          "status_why": []
         }
       ]
     },

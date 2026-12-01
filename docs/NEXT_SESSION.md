@@ -5,7 +5,26 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-30 (Opus on the PC: adventures)*
+*Last updated: 2026-11-30 (Opus on the PC: adventures, then the 3D print business)*
+
+**2026-11-30, later: the 3D print business** (Zac: "MIA running and controlling all aspects of a 3D print business
+... connect with my printer and make prints and watch them (Bambu Lab P1P) ... order materials, set up the store, get
+sales, basically everything but package and ship"). The plan and its status: docs/future/PRINT_BUSINESS_PLAN.md.
+Built, with two Fable reviews' findings fixed:
+- The P1P on his own network (core/bambu.py, no new library: MQTT, FTPS and the camera over TLS, one kept-open link,
+  commands confirmed, certificates pinned), with a simulated P1P for tests (core/bambu_sim.py).
+- The Printer page (Money & business): status, pause, resume, stop, light, speed, the camera, files, the queue, filament,
+  the shop and setup. Voice tools, and a glasses card.
+- The print queue (core/print_queue.py): orders into prints, counted into the books, and ready to pack.
+- Filament with days left and a reorder list priced from each spool's page (core/filament.py).
+- The store (core/print_shop.py): cost, price, listings for Etsy and Shopify, posts to share, and the print shop in the
+  morning briefing.
+- Waiting on Zac: WAITING_ON 0zv (LAN Only mode, Developer Mode, IP, access code, serial: then Add And Test), 0zw (the
+  shop), 0zx (his figures), 0zy (what each file makes). The first test against the real printer will show whether the
+  FTPS upload and the camera behave as the simulator does: watch for "couldn't put the file on the printer".
+- Next: orders arriving from the shop's emails (waits on core/email_inbox.py), the business desk's follow-ups for
+  printed products, listing photos from the camera, and per-entry undo for the queue.
+
 
 **2026-11-30: adventures** (docs/MISSION_SYSTEM.md section 1, roadmap item 4; core/adventures.py). Built and
 Fable-reviewed, its 14 findings fixed:

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Printer — MIA</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-app="printer" class="mod-printer" data-say="How's the print going?">
+  <!--
+    Printer (claude, 2026-11-30; docs/future/PRINT_BUSINESS_PLAN.md step 1): his
+    Bambu Lab printer on his own network. What it's doing, pause, resume and
+    stop, the light and speed, the camera, his sliced files to print, and
+    setting it up. From MIA.printer() (core/printer.py).
+  -->
+  <div class="layout" id="app" hidden>
+    <nav class="side" aria-label="Apps"></nav>
+    <main class="layout-main">
+      <header class="hero">
+        <h1><span aria-hidden="true">🖨️</span> <span>Printer</span></h1>
+        <p class="tagline">Start a print, watch it, and hear when it's done.</p>
+      </header>
+      <section class="strip" id="strip" aria-label="Status"></section>
+      <div id="panel"></div>
+    </main>
+  </div>
+  <script src="mia.js"></script>
+  <script src="icons.js"></script>
+  <script src="sound.js"></script>
+  <script src="places-watch.js"></script>
+  <script src="shell.js"></script>
+  <script src="printer.js"></script>
+</body>
+</html>

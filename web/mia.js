@@ -629,6 +629,18 @@
     skills: () => read("/api/skills", "skills"),
     // The achievements log (core/achievement_cards.py), and the unlocks not yet shown as a card (web/cards.js).
     achievements: () => read("/api/achievements", "achievements"),
+    // His 3D printer (core/printer.py): the page, setting it up (the access code goes only here, never an action),
+    // forgetting it, and the camera's frame (an image URL).
+    printer: () => demo ? Promise.resolve({ printer: null, status: { state: "offline", problem: "The demo has no printer." },
+      said: "The demo has no printer.", busy: false, free: false, files: [], snapshot: false, folder: "", queue: [], next: null,
+      orders: [], recipes: [], history: [], filament: { spools: [], reorder: { rows: [], total: null, total_text: "", unknown: [] } },
+      shop: { platform: "", platforms: [], products: [] } })
+      : call("GET", "/api/printer"),
+    printerSetup: (form) => demo ? demoOnly() : call("POST", "/api/printer/setup", form),
+    printerForget: () => demo ? demoOnly() : call("POST", "/api/printer/forget", {}),
+    filamentPrices: () => demo ? demoOnly() : call("POST", "/api/printer/filament/prices", {}),
+    etsySheet: (recipeId) => demo ? demoOnly() : call("GET", "/api/printer/shop/etsy/" + encodeURIComponent(recipeId)),
+    shopPost: (recipeId) => demo ? demoOnly() : call("GET", "/api/printer/shop/post/" + encodeURIComponent(recipeId)),
     // My Homestead, the self-reliance map (core/self_reliance.py).
     growth: () => read("/api/growth", "growth"),
     // A course's labs (web/course.html, core/lab_page.py): the course, the lab chosen and the board; reading the

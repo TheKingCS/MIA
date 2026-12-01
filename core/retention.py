@@ -72,7 +72,8 @@ REGISTRY: dict[str, Retention] = {
         vocab.json waypoints.json why_checkpoints.json work_dungeon.json workout_exercises.json
         workout_sessions.json workout_templates.json world_map.json game.json good_news_following.json
         data_logger_readings.json mission_proposals.json capture_proposals.json decided.json
-        requirements.json homestead_snapshots.json part_specs.json bench_builds.json condition_watches.json standing_reports.json""",
+        requirements.json homestead_snapshots.json part_specs.json bench_builds.json condition_watches.json standing_reports.json
+        print_queue.json""",
             "record", _RECORD, True),
     **_many("""life_events.jsonl inbox_reading.jsonl corrections.jsonl memory_corrections.jsonl sureness.jsonl
         skill_xp_log.json component_usage_log.json inventory_usage_log.json material_usage_log.json
@@ -87,7 +88,7 @@ REGISTRY: dict[str, Retention] = {
         turn_traces.jsonl phone_link.json module_usage.json page_usage.json vapid_keys.json update_manifest.json
         auth.json data_key.json greenhouse_link.json dashboard_state.json status.json youtube_key.json
         files.json manifest.json index.json card.json conversation_cases.json engineering_bench.json
-        user_sync_cases.json changes.jsonl capability_states.json queue.json""",
+        user_sync_cases.json changes.jsonl capability_states.json queue.json printers.json printer_watch.json""",
             "device", _DEVICE, False),
     **_many("""activity.jsonl agents.json council.jsonl doc_baseline.json inspections.json known_failures.json
         loop_coverage.json night_school.json parity.json review_lessons.json

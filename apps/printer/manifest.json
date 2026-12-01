@@ -1,0 +1,103 @@
+{
+  "manifest_version": 1,
+  "id": "printer",
+  "name": "Printer",
+  "icon": "🖨️",
+  "tagline": "Print it. Watch it. Sell it.",
+  "description": "His Bambu Lab 3D printer on his own network: start a sliced print, watch it, pause or stop it, and hear when it's done.",
+  "version": "1.0.0",
+  "group": "Money & business",
+  "area": "workshop",
+  "order": 57,
+  "retired": false,
+  "ask": "How's the print going?",
+  "domains": [
+    "printer"
+  ],
+  "entry": "web:printer.html",
+  "components": {
+    "interface": {
+      "web": [
+        "printer.html"
+      ],
+      "qt": [],
+      "glasses": []
+    },
+    "services": [],
+    "data": [],
+    "agents": [],
+    "workflows": [],
+    "integrations": [
+      "bambu_lan"
+    ]
+  },
+  "capabilities": {
+    "tools": [
+      "printer_status",
+      "print_files",
+      "printer_print",
+      "printer_control",
+      "print_queue",
+      "filament",
+      "print_shop",
+      "filament_prices"
+    ],
+    "actions": [
+      "printer.print",
+      "printer.pause",
+      "printer.resume",
+      "printer.stop",
+      "printer.light",
+      "printer.speed",
+      "printqueue.order",
+      "printqueue.recipe",
+      "printqueue.file",
+      "printqueue.remove",
+      "printqueue.next",
+      "recipe.print_file",
+      "printshop.settings",
+      "printshop.product",
+      "printqueue.printed"
+    ],
+    "tiers": {
+      "printer_status": "observe",
+      "print_files": "observe",
+      "printer_print": "act_with_approval",
+      "printer_control": "act_with_approval",
+      "printer.print": "act_with_approval",
+      "printer.pause": "act_within_grant",
+      "printer.resume": "act_with_approval",
+      "printer.stop": "act_with_approval",
+      "printer.light": "act_within_grant",
+      "printer.speed": "act_within_grant",
+      "print_queue": "act_with_approval",
+      "printqueue.order": "act_within_grant",
+      "printqueue.recipe": "act_within_grant",
+      "printqueue.file": "act_within_grant",
+      "printqueue.remove": "act_within_grant",
+      "printqueue.next": "act_with_approval",
+      "recipe.print_file": "act_within_grant",
+      "filament": "observe",
+      "print_shop": "act_within_grant",
+      "printshop.settings": "act_within_grant",
+      "printshop.product": "act_within_grant",
+      "printqueue.printed": "act_within_grant",
+      "filament_prices": "act_within_grant"
+    },
+    "outside": []
+  },
+  "uses": [],
+  "permissions": [],
+  "dependencies": [],
+  "runtime": {
+    "devices": {
+      "pc": "full",
+      "phone": "full",
+      "glasses": "view",
+      "voice": true
+    },
+    "background": [
+      "printer"
+    ]
+  }
+}

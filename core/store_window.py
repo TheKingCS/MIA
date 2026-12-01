@@ -17,8 +17,8 @@ folder>/stores`), so it never collides with her open browser and keeps only the 
   nothing else is clicked, typed or bought. `forget_lowes_store` lets a store go (it didn't take, or he named
   another); `state_code` reads a state's name or code.
 
-`StoreWindow(context)` is used as `with StoreWindow(context) as window: window.read(url)`; tests give it a driver
-factory.
+`StoreWindow(context)` is used as `with StoreWindow(context) as window: window.read(url)` (and `window.structured()`
+for the page's own structured data: a filament spool's price, core/filament.py); tests give it a driver factory.
 """
 
 from __future__ import annotations
@@ -133,6 +133,12 @@ class StoreWindow:
     def links(self) -> list:
         """Every link's address on the page now."""
         return list(self.driver.links())
+
+    def structured(self) -> str:
+        """The page's structured data (its JSON-LD and price meta tags), for a price the page itself states; "" from a
+        driver that can't read it."""
+        read = getattr(self.driver, "structured", None)
+        return str(read()) if read is not None else ""
 
     def press(self, page, name: str) -> bool:
         """Presses the button whose name is exactly `name` on the page (by its role and name where the driver can,

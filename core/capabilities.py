@@ -79,6 +79,7 @@ LIMITS = {
     "property": "Folded into Real Estate.",
     "workshop": "Cups compare to pounds only for materials on MIA's density table (flour, sugars, honey, oils, salt, glycerin...).",
     "business": "",
+    "printer": "A Bambu Lab printer on your own network (LAN mode, never Bambu's cloud); MIA starts, resumes or stops a print only on your yes, and can't clear the plate or load filament.",
     "insurance": "MIA compares the quotes you collect; she never shops or buys for you.",
     "security": "Cameras need a local stream (no cloud-only cameras).",
     "power": "Readings come by hand or from sensors you add (the Sensors page); MIA never switches anything.",
@@ -116,7 +117,7 @@ AREAS = (
                            "classroom")),
     ("Your days and people", ("calendar", "relationships", "notes", "life_notes", "inbox", "observations", "vault",
                               "memories", "closet")),
-    ("Making things", ("workshop", "lab", "field_kit", "toolbox")),
+    ("Making things", ("workshop", "printer", "lab", "field_kit", "toolbox")),
     ("Outdoors", ("expeditions", "maps", "navigation", "knowledge")),
     ("Everyday", ("music", "good_news", "sight", "files", "passwords")),
 )
@@ -155,7 +156,7 @@ OVERVIEW_SKIP = {"web_home", "assistant", "module_browser", "settings", "diagnos
 # Each app in a few words, for the overview.
 GIST = {
     "budget": "bills, income, spending and debts", "insurance": "your policies and quotes compared",
-    "compliance": "tax deadlines, permits and renewals", "business": "quotes, orders and what customers owe",
+    "compliance": "tax deadlines, permits and renewals", "business": "quotes, orders and what customers owe", "printer": "3D printing",
     "real_estate": "property values and rental income", "kitchen": "recipes, the pantry and the grocery list",
     "household": "chores and routines", "greenhouse": "the garden and greenhouse", "flock": "your chickens and eggs",
     "garage": "vehicle and equipment upkeep", "security": "your home cameras", "power": "battery and energy",
@@ -167,7 +168,7 @@ GIST = {
     "observations": "what I notice over time", "vault": "your phone's photos",
     "memories": "trip recaps", "workshop": "builds, materials and goods you sell",
     "lab": "sensor experiments", "field_kit": "connected devices and scripts",
-    "toolbox": "unit conversion and calculators", "expeditions": "trips, routes and gear",
+    "toolbox": "units and calculators", "expeditions": "trips, routes and gear",
     "maps": "offline maps and trail maps", "navigation": "waypoints, distances and sun and moon times",
     "knowledge": "offline reference", "music": "your music", "files": "your files",
     "passwords": "a password vault I never see into",

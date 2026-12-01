@@ -97,6 +97,9 @@ The free build (web/bench.html): GET /api/bench, POST /api/bench/check, /api/ben
 and /api/bench/draft (core/free_build.py, core/part_specs.py). A course's labs (web/course.html), with the simulator at POST /api/labs/{course}/sim and Ask MIA at
 POST /api/labs/{course}/ask (core/lab_ask.py): GET /api/labs/{course} (core/lab_page.py) and POST /api/labs/{course}/read (LabReadRequest: his
 board's serial output read and the lab checked from it, core/esp32_lab.py).
+His 3D printer (core/printer.py): GET /api/printer, POST /api/printer/setup (PrinterSetupRequest: the access code goes
+only here, never an action) and /forget, GET /api/printer/snapshot, POST /api/printer/filament/prices,
+GET /api/printer/shop.csv, /api/printer/shop/etsy/{recipe_id} and /api/printer/shop/post/{recipe_id}.
 YouTube in Music: GET /api/music/youtube/search and POST /api/music/youtube/key (YouTubeKeyRequest); the
 Content-Security-Policy allows YouTube's privacy-enhanced player and its thumbnails, nothing else from outside.
 """
@@ -483,6 +486,14 @@ class MusicPlayRequest(BaseModel):
     at: int = Field(0, ge=0, le=499)
 
 
+class PrinterSetupRequest(BaseModel):
+    """His 3D printer (core/printer.setup): its name, address, serial and access code (empty keeps the one kept)."""
+    name: str = Field("", max_length=40)
+    host: str = Field(..., max_length=253)
+    serial: str = Field(..., max_length=32)
+    access_code: str = Field("", max_length=32)
+
+
 class YouTubeKeyRequest(BaseModel):
     """His YouTube Data API key for search (core/youtube_music.set_key); empty removes it."""
     key: str = Field("", max_length=100)
@@ -675,6 +686,11 @@ def create_app(context: AppContext) -> FastAPI:
     /api/growth serves My Homestead, the self-reliance map (core/self_reliance.py).
     /api/music/youtube/search and /api/music/youtube/key are YouTube in Music's (core/youtube_music.py).
     /api/music/youtube/next and /next/played hand MIA's pick by voice to the frame's small player.
+    His 3D printer (core/printer.py): GET /api/printer, POST /api/printer/setup and /forget (the device's first
+    account), GET /api/printer/snapshot (?fresh=1 takes a new frame), POST /api/printer/filament/prices (the low
+    spools' prices read from their pages), GET /api/printer/shop.csv (Shopify's import file) and
+    /api/printer/shop/etsy/{recipe_id} (a listing to copy into Etsy) and /api/printer/shop/post/{recipe_id} (a post to
+    share); printing and pausing are actions.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
     /api/labs/{course}/read.
@@ -3423,6 +3439,100 @@ def create_app(context: AppContext) -> FastAPI:
         from core import clock, self_reliance
 
         return _screen(profile_id, "skills", lambda view: self_reliance.screen(view, clock.today(view)))
+
+    def _printer_view(profile_id: str):
+        """The person's view, for the Printer page: no store lock (the printer can take seconds to answer, and only
+        its own device files are written), and never for an account without the app."""
+        from core.child_accounts import ASK_A_PARENT, app_allowed
+
+        view = view_for(context, profile_id)
+        if not app_allowed(view, "printer"):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, ASK_A_PARENT)
+        return view
+
+    @app.get("/api/printer")
+    def web_printer(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Printer page (core/printer.page): the printer (never its access code), what it's doing, his files."""
+        from core import printer
+
+        return printer.page(_printer_view(profile_id))
+
+    @app.post("/api/printer/setup")
+    def web_printer_setup(body: PrinterSetupRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Keeps his printer and tests it (core/printer.setup), never as an action: a proposal would show and keep the
+        access code. Only the device's first account sets it (it's this computer's printer)."""
+        from core import printer
+        from core.person_settings import _is_first_account
+
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner sets up its printer.")
+        try:
+            return {"said": printer.setup(_printer_view(profile_id), body.name, body.host, body.serial,
+                                          body.access_code)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.post("/api/printer/forget")
+    def web_printer_forget(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Lets his printer go, its access code with it (the device's first account only)."""
+        from core import printer
+        from core.person_settings import _is_first_account
+
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner sets up its printer.")
+        return {"said": printer.forget(_printer_view(profile_id))}
+
+    @app.post("/api/printer/filament/prices")
+    def web_printer_filament_prices(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Reads each low spool's product page for its price, in her price check window (core/filament.check_prices:
+        reads only, nothing put in a cart), kept in the person's price book."""
+        from core import filament
+
+        return {"said": filament.check_prices(_printer_view(profile_id))}
+
+    @app.get("/api/printer/shop.csv")
+    def web_printer_shop_csv(profile_id: str = Depends(require_profile_id)):
+        """His printed products as Shopify's product import file (core/print_shop.shopify_csv), each a draft."""
+        from fastapi.responses import Response
+
+        from core import print_shop
+
+        return Response(print_shop.shopify_csv(_printer_view(profile_id)), media_type="text/csv",
+                        headers={"Content-Disposition": "attachment; filename=printed-products.csv"})
+
+    @app.get("/api/printer/shop/etsy/{recipe_id}")
+    def web_printer_etsy(recipe_id: str, profile_id: str = Depends(require_profile_id)) -> dict:
+        """One printed product's listing laid out to copy into Etsy (core/print_shop.etsy_sheet)."""
+        from core import print_shop
+
+        try:
+            return {"text": print_shop.etsy_sheet(_printer_view(profile_id), recipe_id)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, str(problem)) from None
+
+    @app.get("/api/printer/shop/post/{recipe_id}")
+    def web_printer_post(recipe_id: str, profile_id: str = Depends(require_profile_id)) -> dict:
+        """A post about one printed product for him to share (core/print_shop.post: drafted, never sent)."""
+        from core import print_shop
+
+        try:
+            return {"text": print_shop.post(_printer_view(profile_id), recipe_id)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, str(problem)) from None
+
+    @app.get("/api/printer/snapshot")
+    def web_printer_snapshot(fresh: bool = False, profile_id: str = Depends(require_profile_id)):
+        """The printer camera's latest frame (a new one taken with ?fresh=1), as JPEG; 404 with none."""
+        from fastapi.responses import Response
+
+        from core import printer
+
+        view = _printer_view(profile_id)
+        path = printer.take_snapshot(view) if fresh else None
+        path = path or printer.snapshot_path(view)
+        if not path.exists():
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "No picture from the printer's camera yet.")
+        return Response(path.read_bytes(), media_type="image/jpeg", headers={"Cache-Control": "no-store"})
 
     @app.get("/api/achievements/new")
     def web_achievements_new(profile_id: str = Depends(require_profile_id)) -> dict:

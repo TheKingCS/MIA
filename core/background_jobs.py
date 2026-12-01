@@ -88,6 +88,7 @@ JOBS: tuple[tuple[str, int, str], ...] = (
     ("self_repair", 300, "_check_self_repair"),  # she restarts Ollama, reloads her model, re-runs a stuck job (DEC-0222)
     ("activity_watch", 30, "_check_activity_watch"),  # the app and title in front of him, when he allows it (DEC-0197)
     ("recall_index", 600, "_check_recall_index"),  # his records embedded for recall by meaning (DEC-0210)
+    ("printer", 60, "_check_printer"),  # his 3D printer: a print finishing, failing or stopping (core/printer.watch)
 )
 
 # The once-a-day checks, in the order they run: (name, the method). Each has its own "already ran today" gate.
@@ -207,6 +208,13 @@ class BackgroundJobs:
     def _check_alarms(self) -> None:
         """Every 20 seconds: rings any alarm that's due now."""
         self.context.alarms.check_due(datetime.now())
+
+    def _check_printer(self) -> None:
+        """Every minute: one look at his 3D printer through its kept-open link (no network wait; nothing without one set
+        up), saying a print finishing, failing or stopping (core/printer.watch)."""
+        from core import printer
+
+        printer.watch(self.context)
 
     def _check_power(self) -> None:
         """Periodic: warns about a low battery (a direct notification, like alarms)."""

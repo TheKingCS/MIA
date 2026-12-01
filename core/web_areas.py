@@ -173,7 +173,7 @@ AREAS: tuple[Area, ...] = (
          shortcuts=("skills",)),
     # ---- Finances' subdashboard
     Area("businesses", "Businesses", "business", "Each business: its money, its work, its customers.",
-         ("real_estate", "workshop", "business", LABELS, SHOWOFF), hue="#7f95ff", parent="finances",
+         ("real_estate", "workshop", "business", "printer", LABELS, SHOWOFF), hue="#7f95ff", parent="finances",
          shortcuts=("compliance",), page="businesses.html"),  # a quick view of each business (core/web_businesses.py)
     # ---- Settings' subdashboards
     Area("security", "Security", "security", "Passwords, IDs and who signed in.", ("passwords", WALLET, SIGNINS),

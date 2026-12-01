@@ -66,6 +66,7 @@ from core.assistant_email_actions import register_email_actions
 from core.assistant_energy_actions import register_energy_actions
 from core.assistant_focus_actions import register_focus_actions
 from core.assistant_game_actions import register_game_actions
+from core.assistant_printer_actions import register_printer_actions
 from core.assistant_goods_actions import register_goods_actions
 from core.assistant_health_actions import register_health_actions
 from core.assistant_homestead_actions import register_homestead_actions
@@ -243,7 +244,7 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
+        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
         put the post hole digger", "what did I miss?", "we bought the house" as a property: never "where is my wife?" or
         "what's new in the news": tests/test_everyday_phrasing_routing.py; "what phase is the moon tonight?" and "when's
@@ -373,6 +374,7 @@ class AssistantTools:
         register_ual_actions(self.context.assistant_actions)  # the Universal Action Layer: actions on what is given (DEC-0165)
         register_creation_actions(self.context.assistant_actions)  # screens MIA made for you, by voice (DEC-0091)
         register_game_actions(self.context.assistant_actions)  # boss battles and questlines by voice (DEC-0028)
+        register_printer_actions(self.context.assistant_actions)  # his 3D printer (docs/future/PRINT_BUSINESS_PLAN.md)
         register_loop_actions(self.context.assistant_actions)  # the loop: when things happen (DEC-0047)
         register_checkin_actions(self.context.assistant_actions)  # the Sunday check-in (DEC-0047)
         register_failure_actions(self.context.assistant_actions)  # the Fix-It Log (DEC-0049)

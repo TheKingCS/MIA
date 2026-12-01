@@ -544,6 +544,14 @@
   "action:homestead": {
    "status": "todo",
    "why": "an area's next tier made a mission (core/self_reliance): the loop to build is which of these missions he finishes or abandons, so the next one sizes its marks and objectives to what he actually gets done"
+  },
+  "action:printer": {
+   "status": "none",
+   "why": "printer.* only carries out what he pressed or said on his own printer (print, pause, resume, stop, the light, the speed); whether a print came out well is the print queue's to learn (PRINT_BUSINESS_PLAN step 2)"
+  },
+  "action:printqueue": {
+   "status": "todo",
+   "why": "the print queue should learn from its own history which files fail and how long prints really take against Bambu's estimate, for the quotes and the next print (PRINT_BUSINESS_PLAN step 2's history is the record it needs)"
   }
  }
 }

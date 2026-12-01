@@ -125,7 +125,8 @@ def key(name: str) -> str:
 class CraftRecipe:
     """One crafting recipe, the person's own shop card: what it needs (one material per line), dimensions, cut list,
     tools, steps, hours, price each (0: not for sale), the product its builds make, and for a batch how many it makes,
-    of what, how long it keeps, and what its label says (net amount, allergens, ingredients).
+    of what, how long it keeps, and what its label says (net amount, allergens, ingredients); and the sliced file one
+    build prints from (core/print_queue.py: `makes` is then the pieces one print makes).
     """
     recipe_id: str
     name: str
@@ -140,6 +141,9 @@ class CraftRecipe:
     price: float = 0.0  # what one sells for (0: not for sale)
     notes: str = ""
     product_id: str = ""  # the finished-goods product its builds make
+    # 2026-11-30 (core/print_queue.py): the sliced file in his prints folder one build prints from ("" none); `makes`
+    # is how many pieces one print makes
+    print_file: str = ""
     # DEC-0036 (batches): one build or batch makes this many ("12" "jars"),
     # keeps this many days (0: it keeps), and its label's parts.
     makes: float = 1.0

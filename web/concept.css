@@ -1898,5 +1898,8 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .sc-todo .sc-plant, .sc-todo .sc-canopy { fill: none; stroke: rgba(var(--rgb-accent), 0.22); }
 .gr-month { margin: 0 0 10px; padding-left: 18px; }
 .gr-month li { margin: 0 0 6px; }
+/* The Printer page (web/printer.js): the camera's frame, and the setup form's rows. */
+.pr-camera { display: block; width: 100%; max-width: 640px; border-radius: var(--radius); margin: 0 0 10px; }
+.pr-setup .form-row { display: grid; gap: 4px; margin: 0 0 10px; }
 .gr-scene * { vector-effect: non-scaling-stroke; }
 .gr-scene .sc-todo > * { stroke: rgba(var(--rgb-accent), 0.35); }

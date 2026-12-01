@@ -4,16 +4,36 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-11-24*
+*Last updated: 2026-11-30*
 
 ## Zac
+
+### The 3D print business (2026-11-30, `docs/future/PRINT_BUSINESS_PLAN.md`)
+
+0zv. [ ] **Put the P1P on LAN Only mode and give MIA its details.** On the printer: Settings, Network, turn on
+   **LAN Only** mode, and **Developer Mode** where it's offered (newer firmware takes commands from other programs only
+   with it on; MIA says so if a command is refused). Copy the **IP address** and the **Access Code**; the **serial
+   number** is on the device information screen. Then on MIA's Printer page (Money & business), Add Your Printer and
+   press Add And Test. LAN Only mode stops Bambu's phone app reaching the printer through the cloud; Bambu Studio
+   still reaches it on your network. When MIA last listened (2026-11-30), she didn't hear the printer announce itself
+   on the network: it may have been off, or Windows may be blocking it.
+0zw. [ ] **Pick your shop.** Etsy (an audience already shopping; about 9.5% plus 45 cents a sale), Shopify (your own
+   store; 2.9% plus 30 cents a card payment and a monthly plan), or local only. Say "I sell on Etsy" or press Shop
+   Settings. Recommended: Etsy first, for the buyers already there; Shopify's import file is ready when you want your
+   own store too.
+0zx. [ ] **Your figures for prices.** Your printer's cost an hour (power and wear), packaging a piece, and your margin
+   (30% until you say). Each spool's cost per gram, and its product page as its supplier so MIA can check its price.
+0zy. [ ] **Name what each sliced file makes.** On the Printer page, a file's Makes chooses its recipe (a Workshop
+   recipe: the product, how many a print makes, its filament line like "34.6 g PLA white"). Then Make It A Product,
+   Draft Listing, and Copy For Etsy (or Export For Shopify).
 
 ### The hub and the engineer (2026-11-24, `docs/future/HUB_AND_ENGINEER_PLAN.md`)
 
 0zq. [ ] **May MIA find what's on your home network?** Read-only, your network only: she'd list your devices by make
    and model (the device fabric's first layer, DEC-0128, still a proposal). Nothing is changed or controlled.
    Recommended: yes, read-only first.
-0zr. [ ] **Your printer and devices.** Which 3D printer, smart plugs, ESP32 or Tasmota devices you have or will buy.
+0zr. [x] **Your printer and devices.** (The printer answered 2026-11-30: a Bambu Lab P1P, on your own network; plugs
+   and boards still to say.) Which 3D printer, smart plugs, ESP32 or Tasmota devices you have or will buy.
    Recommended: a printer with a local connection (Klipper or Moonraker, OctoPrint, or a Bambu in LAN mode), and
    devices that talk MQTT or ESPHome on your network, not through a company's cloud.
 0zs. [ ] **The order.** Recommended: finding and listening to your devices first (read-only), the 3D printer

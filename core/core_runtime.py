@@ -149,6 +149,7 @@ from core.assistant_taught_skill_actions import register_taught_skill_actions
 from core.assistant_ual_actions import register_ual_actions
 from core.assistant_creation_actions import register_creation_actions
 from core.assistant_game_actions import register_game_actions
+from core.assistant_printer_actions import register_printer_actions
 from core.failure_actions import register_failure_actions
 from core.budget_manager import BudgetManager
 from core.intent_manager import IntentManager
@@ -347,7 +348,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     """Registers Core's curated Assistant action subset — see this module's docstring (the inventory look-up hears
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes the read
     tools
-    for Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, the Security
+    for Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
     cameras, the energy sources read and logged, and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
@@ -439,6 +440,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_ual_actions(registry)  # the Universal Action Layer: actions on what is given (DEC-0165)
     register_creation_actions(registry)  # screens MIA made for you, by voice (DEC-0091)
     register_game_actions(registry)  # boss battles and questlines by voice (DEC-0028)
+    register_printer_actions(registry)  # his 3D printer (docs/future/PRINT_BUSINESS_PLAN.md)
     register_loop_actions(registry)  # the loop: when things happen (DEC-0047)
     register_checkin_actions(registry)  # the Sunday check-in (DEC-0047)
     register_failure_actions(registry)  # the Fix-It Log (DEC-0049)

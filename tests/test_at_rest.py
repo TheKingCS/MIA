@@ -335,6 +335,8 @@ SEALED_READERS = [
     ("core.why_graph", "load_checkpoints", "why_checkpoints.json", "context"),
     ("core.sync", "SyncState.game", "game.json", "folder"),
     ("core.youtube_music", "key_in", "youtube_key.json", "path"),
+    ("core.bambu", "load", "printers.json", "path"),
+    ("core.print_queue", "entries_in", "print_queue.json", "path"),
 ]
 
 

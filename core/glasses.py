@@ -1025,6 +1025,25 @@ def _lab_latest(context, today):
                   "No readings yet. Log one in the Lab.")
 
 
+def _printer_now(context, today):
+    """Panel: what the printer is doing (amber when it needs him: paused, failed, unreachable mid-print) and what's next
+    in the print queue, from core/printer.page; a readout."""
+    from core.printer import page
+
+    got = page(context)
+    if got["printer"] is None:
+        return _panel("Printer", [], "No printer set up yet.")
+    s = got["status"]
+    tone = "attention" if s["state"] in ("paused", "failed", "offline") else ""
+    lines = [_line(s["state"].capitalize(), got["said"], tone)]
+    if got["next"]:
+        lines.append(_line("Next", f"{got['next']['name']} · {got['next']['printed'] + 1} of {got['next']['plates']}"))
+    low = [r["name"] for r in got["filament"]["spools"] if r["low"]]
+    if low:
+        lines.append(_line("Filament low", ", ".join(low), "attention"))
+    return _panel("Printer", lines, "")
+
+
 def _power_levels(context, today):
     """Panel: the battery, then each energy source's meters (amber when low), from core/web_power.py; a readout."""
     from core.web_power import power_page
@@ -1223,6 +1242,7 @@ PANELS: dict[str, tuple[tuple[str, str, Panel], ...]] = {
     "observations": (("noticed", "What MIA Noticed", _noticed),),
     "lab": (("latest", "Latest Readings", _lab_latest),),
     "power": (("levels", "Levels", _power_levels),),
+    "printer": (("now", "The Print", _printer_now),),
     "notes": (("latest", "Latest Notes", _journal_latest),),
     "field_kit": (("devices", "Plugged In", _field_devices),),
     "navigation": (("waypoints", "Waypoints", _waypoint_list),),

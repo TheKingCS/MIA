@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1962 files, 413,443 lines; 1962 files describe themselves; 22,298 of 22,444 classes and functions are documented.
+1975 files, 418,441 lines; 1975 files describe themselves; 22,587 of 22,733 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-759 files, 219,258 lines; 10,729 of 10,807 classes and functions documented
+766 files, 223,011 lines; 10,958 of 11,036 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -80,6 +80,7 @@
 - `core/assistant_plan_actions.py`: The Library's plans by voice (core/plan_library.py): "do we have plans for a chicken coop?", "what do I need for a 10 by 12 shed?", "make me a cut list for a 4 by 8 raised bed", "what do I still need to buy for the fence?", "where can I get free barn plans?", "start the shed as a project". The numbe
 - `core/assistant_playlist_actions.py`: Playlists by voice (DEC-0125, 2026-11-08): Music could play a playlist out loud but not make or change one; the screen's five playlist kinds had no voice twin. Five tools, each through the screen's own action (core/assistant_correction_actions.py `_run`, so "undo that" works):
 - `core/assistant_price_actions.py`: Prices and comparisons by voice (Procurement P2, DEC-0172, DEC-0125): "Lowe's has 2x4 studs at $3.98" (`record_price`). "Is $3.98 a good price for 2x4 studs?" (`check_price`): against the prices seen, never a guess. "Compare prices for the greenhouse fans" (`compare_need`): each store's latest price
+- `core/assistant_printer_actions.py`: His 3D printer by voice (docs/future/PRINT_BUSINESS_PLAN.md step 1; DEC-0125: every feature both ways), on the same code as the Printer page (core/printer.py):
 - `core/assistant_progress_actions.py`: Her game layer by voice (DEC-0125, full use both ways): the Character, Skills and Reward Shop screens had nothing to say when asked. Four tools, each phrased from the same data its screen draws (core/web_progress.py, core/game_layer.py), so voice and screen never disagree:
 - `core/assistant_project_plan_actions.py`: Plans made together, by voice (core/project_plans.py, T-0060): "let's plan a 4 by 8 raised bed", "plan my garden: tomatoes and peppers in bed one", "make it 10 by 12", "leave out the materials stage", "confirm the plan". Drafting and changing a draft write only the draft (undoable); confirming makes
 - `core/assistant_proposal_actions.py`: Mission ideas and field recordings by voice (DEC-0125; the screens are the Missions page's idea card and the Journal's From the Field, core web_proposals.py). "Suggest a mission" asks the model for one idea (checked in code before it's kept); "accept it" / "set it aside" decide it. "Any field record
@@ -111,6 +112,8 @@
 - `core/avatar_manager.py`: Companion-avatar camera source for the Home Dashboard's Companion Avatar widget (gui/home_dashboard.py, gui/widgets/avatar_camera_widget.py). Built for VMagicMirror (https://malaybaku.github.io/VMagicMirror/), a separately-running, Windows-only Unity/VRM avatar app the user has been running alongsid
 - `core/background_jobs.py`: Everything MIA does on a schedule, with no window needed (the MIA Runtime, DEC-0155; steps 1 and 3 of `docs/mia_os/preliminary/MIA_OS_INITIAL_IMPLEMENTATION_PLAN.md`).
 - `core/backup_manager.py`: Export/import MIA's config + data directory as a single backup file, per docs/ROADMAP.md milestone 2.7. Optionally passphrase-encrypted via core/secrets_manager.py.
+- `core/bambu.py`: His Bambu Lab printer, on his own network (docs/future/PRINT_BUSINESS_PLAN.md step 1; Zac, 2026-11-30: "connect with my printer and make prints and watch them (it's the Bambu Lab P1P)"). Never through Bambu's cloud: the printer's own local protocol, with nothing but Python's standard library.
+- `core/bambu_sim.py`: A Bambu Lab P1P that lives in a test (docs/future/PRINT_BUSINESS_PLAN.md step 1): it speaks the printer's own local protocol (core/bambu.py) over a socket pair, so the real client code runs end to end with no printer and no network.
 - `core/bench_builds.py`: His builds on My Bench, kept (brainstorm round 13, idea 5; 2026-11-25): a free build or one of MIA's designs saved by name with its board, parts, wires and sketch, opened on the bench again later, and marked built, which takes its parts out of his Component DB's counts (core/component_manager.py). K
 - `core/bench_designs.py`: "Build me a ..." on My Bench (brainstorm round 13, idea 2; Zac, 2026-11-25): he names a goal, MIA puts a design for it on his board: the parts (checked against his Component DB: what he has and what he'd need), the wiring for his board, and a sketch; the bench's checker (core/free_build.py) judges t
 - `core/benchmarks.py`: The weekly benchmarks (build plan step 5, DEC-0094): Zac's 112-question Intelligence Benchmark on this PC's model and the person's real records, the golden conversation corpus on the glasses and the phone, and the routing audit. `tools/weekly_bench.py` runs them (Night School starts it once a week, 
@@ -257,6 +260,7 @@
 - `core/failure_log.py`: Where MIA stumbles, so it gets fixed (DEC-0049; Zac, 2026-10-27): "a log that you can be sent to audit the users interactions with MIA, see when she fails, why she fails, when the user runs into an issue and then use that information to fix her ... nearly self developing in a way that doesnt break h
 - `core/feed_mix.py`: Mixing two feeds to a target protein, the Pearson square (Jarvis brainstorm, round 5: homestead). "How do I mix 16% layer feed and a 32% supplement to get 20%?" says how many parts of each, the share of each, and, given a batch size, the pounds of each; worked out in code, the model only says it.
 - `core/feed_runway.py`: How long the hens' feed will last (Jarvis brainstorm round 2; Zac, 2026-11-23: "homestead skills ... aware"), from his flock log (core/flock.py): the last bag bought, how much his flock really eats (from his own purchases over time, at least two weeks of them), else the usual quarter pound a hen a d
+- `core/filament.py`: Filament: how much he has, how long it lasts, and what to reorder at what price (docs/future/PRINT_BUSINESS_PLAN.md step 3; Zac, 2026-11-30: "help me order materials").
 - `core/finance_manager.py`: Watched-folder ingestion for MIA Home's external financial snapshot exports — the Kraken trading agent and the real estate portfolio dashboard (both built as separate projects, per `docs/VISION.md`'s "MIA Home's expanded scope" section), each producing the same shared JSON export shape documented th
 - `core/finance_summary.py`: Finance #4 (2026-09-28): "money on your phone". One read-only snapshot of the owner's finances, as plain JSON-ready data, served by server/app.py's /api/finance/summary to the phone web app and the Android app.
 - `core/findings.py`: Findings (DEC-0052 step 3; docs/REASONING_PLAN.md section 4): what MIA notices by putting two apps together, worked out in code, never by the model. Each one says what it noticed, the records it came from (`refs`, "kind:id"), why it matters, one suggested next step, how sure it is (REAL from records
@@ -499,6 +503,9 @@
 - `core/price_actions.py`: Prices on the action contract (Procurement P2, DEC-0172; core/price_book.py): proposed in plain words, approved, run, undoable.
 - `core/price_book.py`: Prices MIA has seen, and what a thing really costs (Procurement P2, DEC-0172; the proposal's section 5).
 - `core/print_parts.py`: Parts to 3D print, made in code (Zac, 2026-11-24: "help me design the devices too ... 3d printing assistant"; docs/future/HUB_AND_ENGINEER_PLAN.md part 2, step 2). The first parts need no CAD program: MIA writes them as STL files (`stl`), the format every slicer opens (Bambu Studio is on his PC), fr
+- `core/print_queue.py`: The print queue (docs/future/PRINT_BUSINESS_PLAN.md step 2): orders turned into prints, each print started on his press, and a finished print counted into the books, so an order says "ready to pack" by itself.
+- `core/print_shop.py`: The store for his printed products (docs/future/PRINT_BUSINESS_PLAN.md step 4; Zac, 2026-11-30: "set up the store"): what a printed piece really costs, the price that covers it, and its listing written out, for the shop he picks.
+- `core/printer.py`: His 3D printer in MIA (docs/future/PRINT_BUSINESS_PLAN.md step 1): the Printer page's data, his print files, the watcher and the actions, on top of the printer's own protocol and its kept-open link (core/bambu.py).
 - `core/private_journal.py`: The encrypted private journal — slice A ("Talk it out") of docs/COGNITIVE_EXTENSION_PROPOSAL.md. Conversations the user journals with MIA are saved here, one entry per journaling session, organized (title, mood, themes, summary) and kept encrypted at rest. Separate from core/journal_manager.py (the 
 - `core/product_manager.py`: MIA Home's finished-goods products — the third slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section, `core/material_manager.py`'s docstring for the first slice, and `core/job_manager.py`'s for the second), adapted to this project's persisted-JSON-ma
 - `core/product_pricing.py`: Which products are priced below what they take (Jarvis brainstorm round 8, 2026-11-24; his businesses): "which products should I raise prices on?", "am I charging enough?". The products, the jobs that made them and his own quoting rate read together.
@@ -770,7 +777,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,062 lines; 66 of 66 classes and functions documented
+2 files, 5,172 lines; 67 of 67 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1058,7 +1065,7 @@
 
 ## tests/: the test suite: what each part must do
 
-791 files, 111,579 lines; 9,194 of 9,262 classes and functions documented
+796 files, 112,455 lines; 9,253 of 9,321 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1267,6 +1274,7 @@
 - `tests/test_feed_mix.py`: Two feeds mixed to a target protein, the Pearson square (core/feed_mix.py): the parts and shares of each, a batch's pounds of each, the three percentages and the batch read from what he said ("percent", "a 50-lb bag", the target after want or get, a calcium figure never a feed), and a target outside
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
+- `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan
 - `tests/test_file_operations.py`: Unit tests for modules.files_mod.file_operations. All filesystem operations run against pytest's tmp_path, never real project or user files.
 - `tests/test_finance_manager.py`: Unit tests for core.finance_manager. parse_snapshot_content() is tested directly (pure, no filesystem I/O). FinanceManager itself is tested against a real tmp_path watched folder (isolating both the persisted-storage _DATA_DIR/_SNAPSHOTS_FILE, same monkeypatch pattern as test_journal_manager.py's is
 - `tests/test_finance_summary.py`: Finance #4, money on the phone: core/finance_summary.py's numbers, the /api/finance/summary endpoint, and the phone's money.js drawing the real Python output (under Node, skipped without it).
@@ -1540,6 +1548,9 @@
 - `tests/test_preparedness.py`: How ready he is (core/preparedness.py, brainstorm 4.3): days of drinking water from his pantry at a gallon a person a day against his target (the ways water is really stored: sized bottles, gallon jugs, ounces; never coconut water or a filter), days of food from the staples by weight and their calor *(1 undocumented)*
 - `tests/test_presence.py`: What matters now across every app, with why (core/presence.py): it feeds every turn so MIA answers knowing the person's world. The five-places frame it came with (DEC-0044) was undone by Zac, 2026-10-24; the apps are the layout again.
 - `tests/test_print_parts.py`: Parts to 3D print made in code (core/print_parts.py): a binary STL every slicer reads, an enclosure whose inside is the size asked and whose lid's lip clears the walls, a spacer, sizes read in millimetres or inches, the files kept in his prints folder, and the request reaching the tool. Mounting pos
+- `tests/test_print_queue.py`: The print queue (core/print_queue.py; docs/future/PRINT_BUSINESS_PLAN.md step 2): an order's prints queued as its build, started on his press through the printer's own action, each finished print counted by the watcher, the build finished into stock and the order marked Ready when the last plate is 
+- `tests/test_print_shop.py`: The store for printed products (core/print_shop.py; docs/future/PRINT_BUSINESS_PLAN.md step 4): what a piece costs from his own figures (each part named, a missing figure said as not counted), the price that covers it after a shop's fees at his margin, the listing from his records within Etsy's limi
+- `tests/test_printer.py`: His Bambu printer (core/bambu.py, core/printer.py, core/assistant_printer_actions.py; docs/future/PRINT_BUSINESS_PLAN.md step 1), end to end against the simulated P1P (core/bambu_sim.py), which speaks the printer's own protocol over a socket pair: nothing here reaches a network. With the Fable revie
 - `tests/test_private_budget.py`: A private budget (core/personal_data.py, 2026-10-01): one person keeps their money apart from the household's; everyone else keeps the shared budget; switching back keeps the private one. *(1 undocumented)*
 - `tests/test_private_journal.py`: The encrypted private journal (core/private_journal.py).
 - `tests/test_private_journal_panel.py`: The Private Journal tab (gui/private_journal_panel.py) and the desktop chat surfaces' safety-floor path, offscreen.
@@ -1649,6 +1660,7 @@
 - `tests/test_sensors.py`: tests/test_sensors.py — sensors that send their own readings (core/sensors.py): a sensor added by a person gets a key shown once and kept as a hash; its readings go through its app's own reading action (the Lab, Power, the Greenhouse) as that person; a key does nothing else, a reading must be a numb
 - `tests/test_server_app.py`: Unit tests for server.app (the Sign-ins page's chain check among them, WP-05) — exercised via FastAPI's TestClient, a real in-process HTTP client that needs no running server, no real network, and no HTTPS (see the Mobile Phase 1 plan's verification section for why this is a legitimate, complete way
 - `tests/test_server_game_layer.py`: The game layer's routes on the real server (server/app.py): the Achievements page and the cards not yet seen, a card closed (POST /api/achievements/seen, refused with no ids), YouTube search without a key saying how to get one, the key refused when it can't be one and never echoed back, and the page
+- `tests/test_server_printer.py`: The Printer page's routes on the real server (server/app.py; core/printer.py): the page with no printer set up says so, a setup with a bad address is refused, a good one is kept (its access code never sent back, by the page or the setup's answer), the camera's picture is 404 before there is one, and
 - `tests/test_service_map.py`: What MIA runs on (core/service_map.py, T-0007): each service's dependencies as derived DEPENDS_ON links, what stops when one does (through a chain: the vision model with Ollama), what each needs, the words that name each, checks that only look, and her answers in a turn.
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.
@@ -1854,7 +1866,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-125 files, 23,687 lines
+126 files, 23,946 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -1944,6 +1956,7 @@
 - `web/player.js`: player.js — the one music player every page shares (claude, 2026-11-10; Zac: a song has to keep playing with the Music app closed and while moving through the other apps). A song used to live in the Music page's own <audio>, so it stopped the moment another page opened. Now whoever can keep playing 
 - `web/portals.js`: portals.js — Portal Pictures (claude, 2026-11-08, DEC-0140 / DEC-0130). Renders MIA.portals() (core/portal_pictures.py): each area's portal in the Nexus with the picture it shows (your painting, the original, or none yet), and three ways to change it: Paint One (MIA paints it on the PC's graphics ca
 - `web/power.js`: power.js — Power (claude, 2026-11-07, DEC-0125; the design canvas's Power, DEC-0113). Renders MIA.power() (core/web_power.py): the outage clock on top (core/outage.py: The Power's Out The Power's Back, and what it means for the food, the generator, fish, hens and water), Energy Sources (each with it
+- `web/printer.js`: printer.js — the Printer page (claude, 2026-11-30; docs/future/PRINT_BUSINESS_PLAN.md step 1). Renders MIA.printer() (core/printer.py): what his Bambu printer is doing, pause, resume and stop, the light and the speed, the print queue (Print Next, Remove), orders waiting to be queued, the camera's fr
 - `web/profile.js`: profile.js — the Profile screen (claude, 2026-10-07; Zac: the gear's Profile). Renders MIA.profile() (core/web_account.py) as the design canvas has it (DEC-0113): your name, email, country, what MIA helps with, the password and the recovery code; no household (DEC-0119). Name, email, country and int
 - `web/projects.js`: projects.js — Projects (claude, 2026-11-07; DEC-0125: projects and their tasks were voice-only). Renders MIA.projects() (core/web_projects.py): underway first, each with its status, due date, budget, spent and left (a meter, amber when over), what the money went on, tools bought, the reason it serve
 - `web/real-estate.js`: real-estate.js — the Real Estate screen (claude, 2026-10-06, DEC-0017/0018). Renders MIA.realEstate() (core/web_screens.py): each property with its status, where it is, rent, what's owed, equity and cash flow, its upkeep (its own Maintenance asset, opened on asset.html) and related missions. Since Z

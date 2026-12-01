@@ -484,6 +484,9 @@ import core.business_use_actions  # noqa: E402,F401  (business use of a tool, lo
 import core.saga_actions  # noqa: E402,F401  (the moments kept for the Chronicles, marked from the page, 2026-11-09)
 import core.mission_projects  # noqa: E402,F401  (a mission made part of a project, DEC-0152)
 import core.adventures  # noqa: E402,F401  (mission.adventure: a day's project, event or words as an adventure)
+import core.printer  # noqa: E402,F401  (his 3D printer: print, pause, resume, stop, light, speed)
+import core.print_queue  # noqa: E402,F401  (the print queue: orders and stock queued, the next print started)
+import core.print_shop  # noqa: E402,F401  (the print shop: its settings, a printed recipe made a product)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)
@@ -746,7 +749,9 @@ class ActionCenter:
         """Steps 2 to 5: the person said yes. Executes through the store,
         which records the history; the change is kept for undo, with the
         approved sentence as its description in the lasting history
-        (core/change_history.py). While she's
+        (core/change_history.py), unless the kind is irreversible
+        (core/action_effects.py: a print started, a file deleted), whose
+        Undo would restore files and leave what it did standing. While she's
         being shown a skill ("watch me", core/taught_skills.py), the change
         is noted as one of its steps; and a tool running inside a taught
         skill can't approve a kind that always asks (taught_skills.guard).
@@ -825,6 +830,12 @@ class ActionCenter:
             proposal.status = EXECUTED
             _read_back(context, proposal, change)
             undo = getattr(context, "undo", None)
+            from core.action_effects import effect_of
+
+            # What reaches a device, the system or outside can't be put back by restoring files (a print started, a
+            # message sent): no Undo is offered for it, even when it also wrote a record (core/action_effects.py).
+            if undo is not None and change.files and effect_of(proposal.kind)[1] == "irreversible":
+                undo = None
             if undo is not None and change.files:
                 change.by = "mia" if proposal.proposed_by == "mia" else "person"
                 change.summary = proposal.summary or ""

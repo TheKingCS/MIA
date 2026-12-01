@@ -64,9 +64,10 @@ A held step the person declines is let go at once (`drop_pending`, through brows
 one that waits past PENDING_MINUTES expires; either way a routine run waiting on it ends, saying why (UI-1,
 core/runs.py).
 
-Store price checks (DEC-0295, core/store_window.py) use the same `EdgeDriver` in a real window of its own, with three
-more of its calls: `minimize` (out of his way unless he watches), `links` (every address on a page, read only) and
-`press_named` (a button by its name, for the one press he approved: a store's "Set as My Store").
+Store price checks (DEC-0295, core/store_window.py) use the same `EdgeDriver` in a real window of its own, with four
+more of its calls: `minimize` (out of his way unless he watches), `links` (every address on a page, read only),
+`structured` (a page's own JSON-LD and price meta tags, read only: core/filament.py's prices) and `press_named` (a
+button by its name, for the one press he approved: a store's "Set as My Store").
 """
 
 from __future__ import annotations
@@ -171,6 +172,23 @@ class Pending:
                 "select": f"choose \"{shown}\" in \"{name}\"",
                 "type": f"type \"{shown}\" into \"{name}\""}.get(self.kind, f"{self.kind} \"{name}\"")
         return f"On {site}, {what} ({self.why})"
+
+
+_STRUCTURED_JS = """() => {
+  const out = [];
+  for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+    out.push('<script type="application/ld+json">' + s.textContent + '</script>');
+  }
+  for (const m of document.querySelectorAll('meta[content]')) {
+    const name = m.getAttribute('property') || m.getAttribute('itemprop') || m.getAttribute('name') || '';
+    if (/price/i.test(name)) out.push('<meta property="' + name.replace(/"/g, '') + '" content="' +
+      String(m.getAttribute('content')).replace(/"/g, '') + '">');
+  }
+  for (const m of document.querySelectorAll('[itemprop="price"][content]')) {
+    out.push('<meta itemprop="price" content="' + String(m.getAttribute('content')).replace(/"/g, '') + '">');
+  }
+  return out.join("\\n");
+}"""
 
 
 class Driver:
@@ -537,6 +555,11 @@ class EdgeDriver(Driver):
     def links(self) -> list:
         """Every link's address on the page now (a store directory lists more than the controls kept); read only."""
         return self.worker.call(lambda w: self._page(w).evaluate("() => Array.from(document.links).map(a => a.href)"))
+
+    def structured(self) -> str:
+        """The page's own structured data, read only: its JSON-LD blocks and its price meta tags, as markup
+        (core/filament.page_price reads a price only from these, never from the page's words)."""
+        return str(self.worker.call(lambda w: self._page(w).evaluate(_STRUCTURED_JS)) or "")
 
     def close(self) -> None:
         """Closes Edge."""

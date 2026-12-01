@@ -54,7 +54,8 @@ KEY = "mia.stop_everything"  # the person's setting: {"since", "until"} while a 
 # watching the connection (which is how "remind me when I'm back online" works).
 JOBS_THAT_WAIT = frozenset({"recall_index", "activity_watch", "world_intel", "mission_auto_assignment", "inbox", "inbox_mail", "finance_snapshots",
                             "homestead_snapshots", "lite_captures"})
-JOBS_THAT_RUN = frozenset({"alarms", "power", "daily_occasions", "online", "self_repair"})
+JOBS_THAT_RUN = frozenset({"alarms", "power", "daily_occasions", "online", "self_repair",
+                           "printer"})  # a print running is a heater on: it's watched whatever else stops
 # Daily checks (DAILY_CHECKS) that wait: her own work, things she makes or changes, and anything that goes online.
 # The rest only notice something and offer a message, which the gate holds until he resumes.
 CHECKS_THAT_WAIT = frozenset({"workflows", "night_school", "good_news", "chronicle", "chronicle_issue",

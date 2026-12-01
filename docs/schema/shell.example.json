@@ -468,6 +468,15 @@
       "page": "apps.html",
       "group": "Knowledge, tools & system",
       "ask": ""
+    },
+    {
+      "id": "printer",
+      "name": "Printer",
+      "icon": "🖨️",
+      "tagline": "Print it. Watch it. Sell it.",
+      "page": "printer.html",
+      "group": "Money & business",
+      "ask": ""
     }
   ],
   "on_pc_only": [

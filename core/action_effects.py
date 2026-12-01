@@ -53,6 +53,14 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     "library.fetch": ("device", "compensable", "downloads reference packs into her offline library; each can be deleted"),
     # device: can't be put back
     "myfile.delete": ("device", "irreversible", "deletes one of his files or folders for good"),
+    # his 3D printer (core/printer.py): plastic laid down can't be taken back
+    "printer.print": ("device", "irreversible", "starts a print on his 3D printer: what it lays down stays laid down"),
+    "printer.stop": ("device", "irreversible", "stops the print for good; a stopped print can't be resumed"),
+    "printer.pause": ("device", "compensable", "pauses the print; resuming it carries on"),
+    "printer.resume": ("device", "compensable", "resumes a paused print; pausing it again stops it moving"),
+    "printer.light": ("device", "compensable", "turns the printer's light on or off; the other press turns it back"),
+    "printer.speed": ("device", "compensable", "sets the print's speed; another speed sets it back"),
+    "printqueue.next": ("device", "irreversible", "starts the queue's next print on his 3D printer"),
     "track.delete": ("device", "irreversible", "deletes a music file from the disk"),
     "esplab.flash": ("device", "compensable", "writes a lab's sketch to his ESP32; flashing another sketch replaces it"),
     "security.picture_delete": ("device", "irreversible", "deletes a camera picture file"),

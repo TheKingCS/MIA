@@ -2,7 +2,27 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-11-30 (Opus at the PC: adventures), by claude.*
+session. Last updated: 2026-11-30 (Opus at the PC: adventures, then the 3D print business), by claude.*
+
+**2026-11-30, later: the 3D print business** (docs/future/PRINT_BUSINESS_PLAN.md; Zac's goal: MIA running all of a 3D
+print business but packing and shipping). Built and Fable-reviewed:
+- **His Bambu Lab P1P, on his own network**:
+  - one kept-open link (MQTT over TLS) and a watcher;
+  - prints started only on his yes, and commands counted only once the printer confirms them;
+  - certificates pinned, and the access code sealed;
+  - a simulated P1P for every test.
+- **The Printer page, voice tools and a glasses card.**
+- **The print queue**: an order's prints, each counted into the books as MIA's own undoable change, and the order made
+  Ready to pack.
+- **Filament**: grams, days left, a reorder list, and prices read from each spool's own page.
+- **The store**: what a piece costs, the price that covers the shop's fees at his margin, listings for Etsy (to copy)
+  and Shopify (an import file), and posts to share.
+- **The morning briefing** carries the print shop.
+- Nothing has run against the real printer yet: that waits on his LAN-mode setup (WAITING_ON 0zv), and so does
+  picking the shop (0zw).
+- Also: no action that reaches a device or outside (core/action_effects.py "irreversible") offers Undo any more,
+  since restoring files can't take back a print or a send.
+
 
 **2026-11-30: adventures** (docs/MISSION_SYSTEM.md section 1; core/adventures.py). A project he started, a one-off
 event today that names something to build, or his words ("today I'm building a bench") become a mission named for its

@@ -154,7 +154,7 @@ def briefing(context, now: datetime) -> str:
     business. The day is followed by the quest log (`quest_line`: the missions closest to done, each one's next step,
     and an adventure in view offered: core/adventures.morning_line),
     then the business (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
-    something joined it, so it isn't said every morning); a holiday in the next
+    something joined it, so it isn't said every morning) and the print shop (core/print_shop.morning_line); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
     (core/homestead_health.low_line)."""
     parts = []
@@ -172,6 +172,14 @@ def briefing(context, now: datetime) -> str:
     except Exception:  # noqa: BLE001 - never stops the briefing
         log.exception("Morning briefing: the business couldn't be read")
         business = ""
+    try:
+        from core.print_shop import morning_line
+
+        shop = morning_line(context)  # the print shop: ready to pack, the queue, the printer, filament
+    except Exception:  # noqa: BLE001 - never stops the briefing
+        log.exception("Morning briefing: the print shop couldn't be read")
+        shop = ""
+    business = f"{business} {shop}".strip()
     try:
         quests = quest_line(context)  # the morning quest log: the missions closest to done, each one's next step
     except Exception:  # noqa: BLE001 - never stops the briefing
