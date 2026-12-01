@@ -328,8 +328,18 @@ def take_snapshot(context, keep_as: str = "") -> Optional[Path]:
     return path
 
 
+def _why(got: bambu.Status) -> str:
+    """Pure logic. A paused or failed print's codes explained (core/print_failure.explain), with a space before it;
+    "" when none is known."""
+    from core import print_failure
+
+    told = print_failure.explain(got.errors)
+    return f" {told}" if told else ""
+
+
 def say_status(got: bambu.Status) -> str:
-    """Pure logic. What the printer is doing, in a sentence or two."""
+    """Pure logic. What the printer is doing, in a sentence or two; a paused or failed print's codes with what part of
+    the printer they're from and what to check (`_why`)."""
     if got.state in ("offline", "connecting"):
         return got.problem or ("Connecting to the printer…" if got.state == "connecting" else "I can't reach the "
                                                                                                "printer.")
@@ -341,13 +351,13 @@ def say_status(got: bambu.Status) -> str:
         left = f", about {said_time((got.minutes_left or 0) * 60)} left" if got.minutes_left else ""
         said = f"It's {'warming up for' if got.state == 'preparing' else 'printing'} {name}: {far}{layer}{left}."
     elif got.state == "paused":
-        said = f"{big} is paused" + (f" ({', '.join(got.errors)})" if got.errors else "") + "."
+        said = f"{big} is paused" + (f" ({', '.join(got.errors)})" if got.errors else "") + "." + _why(got)
     elif got.state == "finished":
         said = f"{big} finished. Clear the plate before the next print."
     elif got.state == "failed" and got.stopped_here:
         said = f"{big} was stopped."
     elif got.state == "failed":
-        said = f"{big} didn't finish" + (f" ({', '.join(got.errors)})" if got.errors else "") + "."
+        said = f"{big} didn't finish" + (f" ({', '.join(got.errors)})" if got.errors else "") + "." + _why(got)
     elif got.state == "idle":
         said = "It's idle."
     else:
@@ -578,7 +588,8 @@ def _count_print(context, ended: dict, now: datetime) -> str:
 
 def _transition(context, live: str, got: bambu.Status, name: str, now: datetime, state: dict) -> list[tuple]:
     """What a change from the last live state to this one says: (title, message, level, the frame's kind). A print
-    that ended is counted first (`_book`)."""
+    that ended is counted first (`_book`); a failed or paused one says what its codes are about and what to check
+    (`_why`)."""
     queue = ""
     if got.state in ("finished", "failed") and live in BUSY:
         stopped = got.state == "failed" and (_recently(context, "stop", now) or got.stopped_here)
@@ -597,12 +608,13 @@ def _transition(context, live: str, got: bambu.Status, name: str, now: datetime,
         if got.stopped_here:
             return [("Print stopped", f"\"{name}\" was stopped at the printer.{queue}", "info", "stopped")]
         why = f": {', '.join(got.errors)}" if got.errors else ""
-        return [("Print failed", f"\"{name}\" didn't finish{why}. A picture from the camera is on the Printer page."
-                                 f"{queue}", "warning", "failed")]
+        return [("Print failed", f"\"{name}\" didn't finish{why}.{_why(got)} A picture from the camera is on the "
+                                 f"Printer page.{queue}", "warning", "failed")]
     if got.state == "paused" and live in ("printing", "preparing") and not _recently(context, "pause", now):
         if got.errors:
-            return [("Print paused", f"The printer paused \"{name}\" ({', '.join(got.errors)}): it may need you "
-                                     f"(filament, a clog). Resume it on the Printer page.", "warning", "paused")]
+            told = _why(got) or " It may need you (filament, a clog)."
+            return [("Print paused", f"The printer paused \"{name}\" ({', '.join(got.errors)}).{told} Resume it on "
+                                     "the Printer page.", "warning", "paused")]
         return [("Print paused", f"\"{name}\" was paused at the printer.", "info", "paused")]
     return []
 

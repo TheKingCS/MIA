@@ -41,7 +41,8 @@
       "filament",
       "print_shop",
       "filament_prices",
-      "print_catalog"
+      "print_catalog",
+      "shelf_plan"
     ],
     "actions": [
       "printer.print",
@@ -90,7 +91,8 @@
       "printshop.import_orders": "act_within_grant",
       "printshop.etsy_draft": "act_with_approval",
       "print_catalog": "act_within_grant",
-      "printcatalog.make": "act_within_grant"
+      "printcatalog.make": "act_within_grant",
+      "shelf_plan": "observe"
     },
     "outside": []
   },

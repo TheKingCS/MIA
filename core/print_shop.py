@@ -217,12 +217,19 @@ def listing(context, recipe) -> dict:
 
 def page(context) -> dict:
     """The shop section of the Printer page: the shop picked (or not), and each printed product's listing, with the
-    product's listings so far."""
+    product's listings so far and its `shelf` (core/shelf_plan.for_shop: how many to keep from what sold, None
+    without sales)."""
     shop = platform(context)
     products = getattr(context, "products", None)
+    try:
+        from core import shelf_plan
+        shelves = {r["recipe_id"]: r for r in shelf_plan.for_shop(context)}
+    except Exception:  # noqa: BLE001 - the shop shows without its shelf
+        shelves = {}
     rows = []
     for recipe in printed_products(context):
-        row = {"recipe_id": recipe.recipe_id, "name": recipe.name, **listing(context, recipe)}
+        row = {"recipe_id": recipe.recipe_id, "name": recipe.name, **listing(context, recipe),
+               "shelf": shelves.get(recipe.recipe_id)}
         product = products.get_product(recipe.product_id) if products is not None and recipe.product_id else None
         row["product_id"] = product.product_id if product is not None else ""
         row["listed"] = [{"platform": lst.platform, "price": lst.price, "status": lst.status}

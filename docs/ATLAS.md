@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1991 files, 421,990 lines; 1991 files describe themselves; 22,786 of 22,932 classes and functions are documented.
+1995 files, 422,263 lines; 1995 files describe themselves; 22,798 of 22,944 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-773 files, 225,538 lines; 11,097 of 11,175 classes and functions documented
+775 files, 225,724 lines; 11,104 of 11,182 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -507,6 +507,7 @@
 - `core/price_actions.py`: Prices on the action contract (Procurement P2, DEC-0172; core/price_book.py): proposed in plain words, approved, run, undoable.
 - `core/price_book.py`: Prices MIA has seen, and what a thing really costs (Procurement P2, DEC-0172; the proposal's section 5).
 - `core/print_catalog.py`: What MIA can print, homestead first (Zac, 2026-11-30: "I want to be able to see a catalog of parts and things she can print too. Especially prints that would be useful for the homestead."). Each item is a part made in code at his sizes, like core/print_parts.py's enclosure and spacer, written as an 
+- `core/print_failure.py`: A failure explained (docs/future/JARVIS_BRAINSTORM.md round 20): the error codes his Bambu printer raises (core/bambu.read_status: "print error 0x0300400C", "HMS_0300_1000_0002_0001") turned into which part of the printer it's about, how serious the printer calls it and what to check first, in code;
 - `core/print_parts.py`: Parts to 3D print, made in code (Zac, 2026-11-24: "help me design the devices too ... 3d printing assistant"; docs/future/HUB_AND_ENGINEER_PLAN.md part 2, step 2). The first parts need no CAD program: MIA writes them as STL files (`stl`), the format every slicer opens (Bambu Studio is on his PC), fr
 - `core/print_queue.py`: The print queue (docs/future/PRINT_BUSINESS_PLAN.md step 2): orders turned into prints, each print started on his press, and a finished print counted into the books, so an order says "ready to pack" by itself.
 - `core/print_shop.py`: The store for his printed products (docs/future/PRINT_BUSINESS_PLAN.md step 4; Zac, 2026-11-30: "set up the store"): what a printed piece really costs, the price that covers it, and its listing written out, for the shop he picks.
@@ -600,6 +601,7 @@
 - `core/service_map.py`: What MIA runs on, and what depends on what (T-0007; the personality and ecosystem plan's phase 3, docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md section C; beside core/self_knowledge.py, which says what she is, this says what she runs on), so she can answer "if Ollama stops, what breaks?", "what does the b
 - `core/shelf.py`: The shelf (UI-4; prompt 23's review, G1; Zac's answer to Q-43, 2026-11-16: "only what is sent"): a short-lived place for things the person captured and chose to keep, to look at together, combine and send on. The "universal clipboard", without watching the clipboard: something goes on the shelf only
 - `core/shelf_actions.py`: The shelf's changes (UI-4, core/shelf.py) on the action contract in core/actions.py:
+- `core/shelf_plan.py`: Sales teach the shelf (docs/future/JARVIS_BRAINSTORM.md round 20): how many of each printed product to keep ready, from what actually sold, so "print for stock" prints what sells (core/goods.demand does the same for market days).
 - `core/show_off.py`: Show-off mode (DEC-0031): "MIA, show off for my friends" starts a short narrated tour of what MIA can do, on the person's **real** profile, in front of other people. So the tour is built here, in code, from a filtered copy of the person's data, and the screens it shows are its own cards, never the r
 - `core/show_source.py`: "Show me where it says that" (Jarvis brainstorm 3.2; Zac, 2026-11-22: "really good at reading through these references and talking naturally but factually about what knowledge they contain"): after she answers from her offline library, the page she read opens on the Knowledge page, at that article, 
 - `core/side_hustle.py`: "What's a good side hustle for me?" (the live sweep, 2026-11-26: the model guessed, from a fishing mission and an overdue bill), answered from what he already has and does, each idea with the one next step:
@@ -1072,7 +1074,7 @@
 
 ## tests/: the test suite: what each part must do
 
-805 files, 113,323 lines; 9,312 of 9,380 classes and functions documented
+807 files, 113,407 lines; 9,317 of 9,385 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1561,6 +1563,7 @@
 - `tests/test_preparedness.py`: How ready he is (core/preparedness.py, brainstorm 4.3): days of drinking water from his pantry at a gallon a person a day against his target (the ways water is really stored: sized bottles, gallon jugs, ounces; never coconut water or a filter), days of food from the staples by weight and their calor *(1 undocumented)*
 - `tests/test_presence.py`: What matters now across every app, with why (core/presence.py): it feeds every turn so MIA answers knowing the person's world. The five-places frame it came with (DEC-0044) was undone by Zac, 2026-10-24; the apps are the layout again.
 - `tests/test_print_catalog.py`: The print catalog (core/print_catalog.py): every item builds at its default sizes and fits the printer's bed, a size out of its range is said and never stretched, a part too big for the bed is refused, making one writes its STL files in his prints folder without overwriting an earlier one (the slice
+- `tests/test_print_failure.py`: A failure explained (core/print_failure.py; Jarvis brainstorm round 20): a printer code is said with the part of the printer it's from, how serious the printer calls it and what to check first; a code it can't place is said plainly; in the printer's status sentence and its notification.
 - `tests/test_print_parts.py`: Parts to 3D print made in code (core/print_parts.py): a binary STL every slicer reads, an enclosure whose inside is the size asked and whose lid's lip clears the walls, a spacer, sizes read in millimetres or inches, the files kept in his prints folder, and the request reaching the tool. Mounting pos
 - `tests/test_print_queue.py`: The print queue (core/print_queue.py; docs/future/PRINT_BUSINESS_PLAN.md step 2): an order's prints queued as its build, started on his press through the printer's own action, each finished print counted by the watcher, the build finished into stock and the order marked Ready when the last plate is 
 - `tests/test_print_shop.py`: The store for printed products (core/print_shop.py; docs/future/PRINT_BUSINESS_PLAN.md step 4): what a piece costs from his own figures (each part named, a missing figure said as not counted), the price that covers it after a shop's fees at his margin, the listing from his records within Etsy's limi
@@ -1679,6 +1682,7 @@
 - `tests/test_server_printer.py`: The Printer page's routes on the real server (server/app.py; core/printer.py): the page with no printer set up says so, a setup with a bad address is refused, a good one is kept (its access code never sent back, by the page or the setup's answer), the camera's picture is 404 before there is one, and
 - `tests/test_service_map.py`: What MIA runs on (core/service_map.py, T-0007): each service's dependencies as derived DEPENDS_ON links, what stops when one does (through a chain: the vision model with Ollama), what each needs, the words that name each, checks that only look, and her answers in a turn.
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
+- `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.
 - `tests/test_show_source.py`: "Show me where it says that" (core/show_source.py, brainstorm 3.2): the sources her library lookups named are kept for the person for a while, and asking to see one opens it on the Knowledge page (refs with spaces kept whole, PDF pages as numbered); with nothing read lately, or words that name a top
 - `tests/test_side_hustle.py`: "What's a good side hustle for me?" (core/side_hustle.py, the live sweep 2026-11-26): ideas from what he already sells, keeps, learns and owns, each with its next step; nothing guessed.
@@ -1882,7 +1886,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,034 lines
+126 files, 24,037 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

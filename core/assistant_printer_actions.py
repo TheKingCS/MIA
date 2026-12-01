@@ -30,6 +30,13 @@ from __future__ import annotations
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
 
 
+def _shelf_plan(context, arguments: dict) -> str:
+    """Tool shelf_plan: what to print for stock from what sold (core/shelf_plan.py)."""
+    from core import shelf_plan
+
+    return shelf_plan.say(context)
+
+
 def _printer_status(context, arguments: dict) -> str:
     """Tool printer_status: what the printer is doing, in words (core/printer.say_status)."""
     from core import printer
@@ -245,7 +252,8 @@ def _print_catalog(context, arguments: dict) -> str:
 
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
     """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices,
-    print_shop and print_catalog (its trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
+    print_shop, shelf_plan (what to print for stock from what sold, core/shelf_plan.py) and print_catalog (its
+    trigger phrases reach "import my Etsy orders" too, and its draft_on_etsy puts up a card)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
         description="What his 3D printer is doing: printing (how far, the layer, the time left), paused, finished, "
@@ -336,6 +344,14 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         handler=_print_shop,
         trigger_phrases=("print shop", "printed products", "price my prints", "sell on etsy", "my margin",
                          "what should i charge for", "etsy orders", "import my orders"),
+    ))
+    registry.register(AssistantAction(
+        name="shelf_plan", domain="printer",
+        description="What to print for stock: each printed product's sales over eight weeks, how many to keep on the "
+                    "shelf, what's on hand and how many prints are short.",
+        parameters={"type": "object", "properties": {}},
+        handler=_shelf_plan,
+        trigger_phrases=("print for stock", "for the shelf", "keep on the shelf", "print for the shelf"),
     ))
     registry.register(AssistantAction(
         name="print_catalog", domain="printer",

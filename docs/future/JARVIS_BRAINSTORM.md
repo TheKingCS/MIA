@@ -359,14 +359,16 @@ unprompted words through the gate; his press for anything that prints, buys or p
   point, or with under two weeks at his pace, said once a week through the gate with what to buy and its price.
 - **The shop in the morning** (built, core/print_shop.morning_line): ready to pack, the queue, the printer needing him,
   low filament. Next: Etsy sales since yesterday named in it once the shop is connected (core/etsy_api.sync keeps them).
-- **A failure explained** (to build, S): a failed print's HMS code looked up in her offline library when it has Bambu's
-  wiki, with what to check, and the camera's frame beside it; until then, the code said plainly (as now).
+- **A failure explained** (built, core/print_failure.explain): a paused or failed print's codes said with the part of
+  the printer each is from, how serious the printer calls it and what to check first, most likely first, with the
+  camera's frame on the Printer page. Next: Bambu's wiki in her offline library, its page for the exact code first.
 - **The print's shape on the glasses** (to build, S, waits on the glasses' display step): the progress line and the
   next print's name as a glance, like the printer card on the phone.
 - **"Print one of those again"** (built, core/print_queue.again): the last thing he printed, or the last of a
   product, queued by name from the history ("print another egg rack").
-- **Sales teach the shelf** (to build, M): which printed products sell, from the Etsy orders, so "print for stock"
-  suggests how many of each to keep on the shelf (core/goods.demand already does this for market days).
+- **Sales teach the shelf** (built, core/shelf_plan.for_shop): each printed product's sales over eight weeks (Etsy's
+  orders and his own), two weeks of them kept on the shelf, less what's on hand, as whole prints; on the Printer
+  page's shop (Print For Stock for what's short) and by voice ("what should I print for stock?").
 - **Real times against Bambu's** (built, core/print_queue.real_time): how long his printer really took for a file is
   said beside Bambu's estimate when he starts it again. Next: quotes and the queue's "done by" from it.
 

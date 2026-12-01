@@ -158,12 +158,15 @@
         el("div", { class: "row-sub" }, "Costs " + r.cost_text + " a piece" + (r.price_text ? " · " + r.price_text + " covers it on " + r.shop : "") +
           (r.his_price_text ? " · yours " + r.his_price_text + (r.his_margin != null ? " (" + r.his_margin + "%)" : "") : "") +
           (r.cost.not_counted.length ? " · not counted: " + r.cost.not_counted.map((n) => n.split(" (")[0]).join(", ") : "") +
-          (r.listed.length ? " · listed on " + r.listed.map((l) => l.platform).join(", ") : ""))),
+          (r.listed.length ? " · listed on " + r.listed.map((l) => l.platform).join(", ") : "")),
+        r.shelf ? el("div", { class: "row-sub" }, r.shelf.sold + " sold in 8 weeks · keep " + r.shelf.keep + " on the shelf, " +
+          r.shelf.on_hand + " on hand" + (r.shelf.plates ? " · print " + r.shelf.plates + " for " + r.shelf.pieces + " pieces" : " · covered")) : null),
       el("div", { class: "row-buttons" },
         r.product_id ? btn("Draft Listing", "btn-ghost btn-small", () => act("listing.add", { product_id: r.product_id, platform: r.shop,
           price: r.his_price || r.price, status: "Inactive" }))
           : btn("Make It A Product", "btn-ghost btn-small", () => act("printshop.product", { recipe_id: r.recipe_id })),
         page.etsy && page.etsy.connected ? btn("Draft On Etsy", "btn-amber btn-small", () => act("printshop.etsy_draft", { recipe_id: r.recipe_id })) : null,
+        r.shelf && r.shelf.plates ? btn("Print For Stock", "btn-amber btn-small", () => act("printqueue.recipe", { recipe_id: r.recipe_id, plates: r.shelf.plates })) : null,
         btn("Copy For Etsy", "btn-ghost btn-small", () => copyEtsy(r)),
         btn("Copy A Post", "btn-ghost btn-small", async () => {
           try { MIAShell.copy((await MIA.shopPost(r.recipe_id)).text); MIAShell.say("Copied a post about " + r.name + " to share."); }
