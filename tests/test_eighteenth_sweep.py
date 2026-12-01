@@ -6,7 +6,8 @@ The eighteenth live sweep (2026-12-01): "I want to start selling eggs" from his 
 (core/egg_sales.py), the hens a number of eggs takes reached in code, "sold 3 dozen eggs for $15" kept as egg sales
 when there's no egg good, "got paid $1200" kept as income, "how much money did I make this month?" and "where did it
 come from?" from all he took in (core/money_periods.made), and "what can I make with what's in my pantry?" as his
-recipes, never the products plan. Placeholder numbers only (DEC-0002).
+recipes, never the products plan; and a sale said with its buyer ("to Sarah") kept. Placeholder numbers only
+(DEC-0002).
 """
 
 from __future__ import annotations
@@ -96,3 +97,11 @@ def test_the_review_s_cases_units_flocks_paychecks_and_the_products_plan():
     assert _route("how many hens do I need for 50 eggs to hatch") is None
     assert not question_plans._not_for("products", "Which of my product recipes makes the most profit?")
     assert not question_plans._not_for("products", "What products could I make from what I have?")
+
+
+def test_a_sale_said_with_its_buyer_is_kept_and_the_flock_s_month_reaches_the_feed_cost():
+    """A sweep (2026-12-01): "I sold 2 dozen eggs to Sarah for $10" had gone to the model ("to Sarah"), and "how much
+    does my flock cost me a month?" to the tools' costs."""
+    found = assistant_turn._SOLD_ONE.match("I sold 2 dozen eggs to Sarah for $10")
+    assert found and found.group("n") == "dozen eggs" and found.group("who") == "Sarah"
+    assert _route("how much does my flock cost me a month?") == "feed_cost"

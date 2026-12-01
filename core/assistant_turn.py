@@ -1463,7 +1463,8 @@ _HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|m
                        r"opossum|weasel|bobcat) (?:got|killed|took) (?:one of (?:the|my|our) (?:hens|chickens)|(?:a|my|"
                        r"our|the) (?:hen|chicken))"
                        r"(?: last night| today| overnight)?\s*[.!]?\s*$", re.I)
-_SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?) for "
+_SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?)"
+                       r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for "
                        r"\$\s?(?P<a>\d+(?:\.\d{1,2})?)(?: (?:at|on) (?:the )?(?:market|farmers market|etsy|stand))?"
                        r"\s*[.!]?\s*$", re.I)
 # "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money)
@@ -1537,11 +1538,12 @@ def _egg_goods(context) -> list:
     return out
 
 
-def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str = ""):
+def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str = "", who: str = ""):
     """"sold 3 dozen eggs for $15" (the eighteenth live sweep: it was "No homestead goods on hand"): his egg good's
     sale (`sell_goods`) in the good's own unit (dozens, half dozens, eggs; the review), the good his words name when
     he has several ("duck eggs"), else asked which; with no egg good, the money kept as income (`add_income`, Egg
-    sales) with how to count the cartons too; None when neither tool is here."""
+    sales, with `who` bought them when he said: "to Sarah") with how to count the cartons too; None when neither tool
+    is here."""
     from core.units import convert, kind
 
     goods = _egg_goods(context)
@@ -1570,8 +1572,9 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
     dozens = eggs / 12
     if not has("add_income"):
         return None
+    to = f" to {who[:1].upper() + who[1:]}" if who else ""  # who bought them, kept with the sale
     kept = actions.execute(context, "add_income", {"amount": amount, "category": "Other",
-                                                   "description": f"Egg sales: {dozens:g} dozen"})
+                                                   "description": f"Egg sales: {dozens:g} dozen{to}"})
     if not str(kept).startswith("Recorded"):
         return kept
     return (f"{kept} Kept as egg sales ({dozens:g} dozen). To count the cartons too, make an egg good in the Workshop "
@@ -1587,7 +1590,8 @@ def _told_reply(context, prompt: str):
     collected
     (`_EGGS_LAID`: log_eggs; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
     takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
-    record_sale for a product, sell_goods for a batch good, by its own name) and cords of firewood cut or bought
+    record_sale for a product, sell_goods for a batch good, by its own name; "to Sarah" read, said back when a product
+    sale can't keep who bought it) and cords of firewood cut or bought
     (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales).
@@ -1645,12 +1649,17 @@ def _told_reply(context, prompt: str):
             if egg and (egg.group("k") or "").lower() not in ("chocolate", "easter", "plastic", "deviled", "scotch"):
                 if name.lower() != "dozen" or list(getattr(getattr(context, "flock", None), "flocks", None) or []):
                     return _eggs_sold(context, actions, has, qty * 12 if "dozen" in name.lower() else qty, amount,
-                                      (egg.group("k") or "").lower())
+                                      (egg.group("k") or "").lower(), (found.group("who") or "").strip())
             products = getattr(context, "products", None)
             product = by_name(products.all_products(), name) if products is not None else None
             if product is not None and has("record_sale"):  # its own name: "shelves" is the Shelf
-                return actions.execute(context, "record_sale", {"product_name": product.name, "quantity": qty,
+                done = actions.execute(context, "record_sale", {"product_name": product.name, "quantity": qty,
                                                                 "amount": amount})
+                who = (found.group("who") or "").strip()
+                if who and str(done).startswith("Recorded"):  # a product sale keeps no buyer: said, never dropped unsaid
+                    done += (f" Who bought it isn't kept with a product sale: add {who.title()} in Business, Customers, "
+                             "to follow their orders.")
+                return done
             book = getattr(context, "craft_recipes", None)
             recipe = by_name(book.all_recipes(), name) if book is not None else None
             if recipe is not None and has("sell_goods"):
@@ -1986,8 +1995,9 @@ _OWN_TOOLS = (
                               r"through)\b).*$", re.I), True),
     # "what's my feed cost per dozen" stays the eggs' own answer (get_eggs)
     ("feed_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|is) it cost (?:me )?to feed (?:my|the|our) "
-                             r"(?:chickens|hens|flock|birds)|what (?:does|do) (?:my|the|our) (?:chickens|hens|flock) cost"
-                             r"(?: (?:me|to feed))?(?: a month)?)\s*[?.!]*\s*$", re.I), False),
+                             r"(?:chickens|hens|flock|birds)|(?:what|how much) (?:does|do) (?:my|the|our) (?:chickens|hens|"
+                             r"flock|layers) cost(?: (?:me|us|to feed|to keep))?(?: (?:a|per|each) (?:month|week|year))?)"
+                             r"\s*[?.!]*\s*$", re.I), False),
     # his own fuel price, said plainly, for the heat comparison ("propane is at 60%" stays a tank reading)
     ("set_heat_price", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the )?(?:propane|heating oil|fuel oil|natural gas|firewood|wood|"
                                   r"pellets|electricity|power|a cord(?: of (?:fire)?wood)?|a ton of pellets) (?:is|are|"
