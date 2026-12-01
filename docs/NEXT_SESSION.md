@@ -83,8 +83,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   his next payday), a sale "to Sarah" kept, a status report any time (the morning briefing's words), and the live
   harness's log in its temp folder. To find what a sweep can't see, ask question_plans.match_scored with real
   embeddings (the nomic model answers on the processor fine; scratchpad where.py does both). Then when to harvest,
-  a crop's plants for his household, how often upkeep, a wood stove's size (a34d36ad). Next: more multi-turn
-  sweeps.
+  a crop's plants for his household, how often upkeep, a wood stove's size (a34d36ad); the garden's year and this
+  year's jars (1fa0405c); what one product keeps, what to make next, the filament left (224a3bbd); his to-do list
+  and next lesson (bb4a0e05). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
+  Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
