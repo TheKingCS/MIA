@@ -192,9 +192,16 @@ def _water_level(context, arguments: dict) -> str:
 
 
 def _catchment(context, arguments: dict) -> str:
-    """Tool rain_catchment: a roof's gallons from rain, his logged rain and his beds' needs (core/rain_catchment)."""
-    from core import rain_catchment
+    """Tool rain_catchment: a roof's gallons from rain, his logged rain and his beds' needs (core/rain_catchment); his
+    words saying his yearly rain ("we get 40 inches of rain a year") keep it first."""
+    from core import person_settings, rain_catchment
 
+    yearly = rain_catchment.rain_a_year_said(str(arguments.get("question") or ""))
+    if yearly is not None:
+        try:
+            person_settings.put(context, rain_catchment.YEAR_KEY, yearly)
+        except AttributeError:
+            pass
     try:
         beds = float(arguments["beds_sqft"]) if arguments.get("beds_sqft") not in (None, "") else None
     except (TypeError, ValueError):
@@ -224,7 +231,8 @@ def register_project_plan_actions(registry) -> None:
     """Registers plan_with_me, change_plan (a draft's sizes, beds, crops, frosts, stages and notes; its build is
     chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget
     and log_water_level (the property's water, core/water_budget.py),
-    orchard_this_month and fruit_tree_facts (the orchard, core/orchard.py), rain_catchment (a
+    orchard_this_month and fruit_tree_facts (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
+    named, and his yearly rain kept when he says it; a
     roof's gallons, core/rain_catchment.py), log_harvest and
     harvest_this_year (harvests by voice and what the garden produced,
     core/harvest_log.py; reached by "harvested" and the garden's words, never a bare "harvest" or "dug up"),
@@ -345,9 +353,11 @@ def register_project_plan_actions(registry) -> None:
         description="How much rainwater a roof would catch: gallons an inch for its footprint, what his logged rain "
                     "in the last 30 days would have given, and against his beds' watering when he gives their size.",
         parameters={"type": "object", "properties": {
-            "roof": {"type": "string", "description": "the roof's footprint: '400 square feet' or '12 by 20'"},
+            "roof": {"type": "string", "description": "the roof's footprint: '400 square feet' or '12 by 20'; empty "
+                                                       "for his catchment roof"},
+            "question": {"type": "string", "description": "his words, when he says his yearly rain"},
             "beds_sqft": {"type": "number", "description": "square feet of beds it would water, if he said"}},
-            "required": ["roof"]},
+            "required": []},
         handler=_catchment, trigger_phrases=("rain catchment", "catch off", "catch from the roof", "off the roof",
                                              "off a roof", "off my roof", "collect rain", "catch rain",
                                              "rainwater", "rain barrels", "how much rain could"),

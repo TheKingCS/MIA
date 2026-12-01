@@ -1067,8 +1067,9 @@ _TIME_ON = (
 )
 _HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked)\s+(?:in\s+)?"
                         r"(?:into|on|in)\s+(?P<p>.+?)\s*\??\s*$", re.I)
-_WORKED_ASK = re.compile(r"^\s*what (?:did|have) i (?:work|been working) on\s+(?P<when>today|yesterday|this week|last week)"
-                         r"\s*\??\s*$", re.I)
+_WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|how (?:many hours|much|long) (?:did|have) i "
+                         r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects)?)\s+(?P<when>today|yesterday|this "
+                         r"week|last week)\s*\??\s*$", re.I)
 
 
 def _project_time_reply(context, prompt: str):
@@ -1076,7 +1077,7 @@ def _project_time_reply(context, prompt: str):
     been a maintenance reading, and "what did I work on yesterday?" read as his workouts): "log 2 hours on the shed",
     "I spent 3 hours on the deck yesterday" or "I worked on the coop for an hour" run log_project_time, only for a
     project of his (core/project_time.project_named); "how many hours have I put into the shed?" and "what did I work
-    on this week?" run project_hours. "Log 2 hours on" something that's neither a project nor one of his machines is
+    on this week?" (or "how many hours did I work this week?", the fifth sweep) run project_hours. "Log 2 hours on" something that's neither a project nor one of his machines is
     said as no such project, with his projects' names, only when the words say it's a project ("the shed build"); a
     machine's ("the mower") stays its engine hours, and an oven timer or guitar practice is never one. A day it
     doesn't read is the model's (the Fable review). Money in the project's words ("the shed and $40 on screws") is
@@ -1715,6 +1716,12 @@ _OWN_TOOLS = (
                              r"should (?:my|our|a|the) fish pond be|how (?:big|large) (?:of )?an? (?:fish )?pond)(?: for "
                              r"(?:fish|(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of fish)| to (?:raise|grow) fish)?(?: a year)?"
                              r"\s*[?.!]*\s*$", re.I), True),
+    # "how much rainwater can I collect?" off his own roof, at his own yearly rain (the fifth sweep: an inch a month
+    # assumed); and his yearly rain said, kept
+    ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
+                                  r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:my|our|the) roof)?(?: (?:a|each|per) "
+                                  r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
+                                  r"(?:fall)? (?:a|per|each) year(?: here)?)\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),

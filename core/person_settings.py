@@ -23,6 +23,7 @@ from typing import Any, Optional
 PERSONAL_SETTINGS = (
     "communication.daily_budget",
     "money.savings",  # what he's said he has saved (core/quit_runway.py)
+    "water.rain_inches_a_year",  # his place's yearly rain (core/rain_catchment.py)
     # his own heating fuel prices (core/heat_cost.py)
     "heat.price.natural_gas", "heat.price.propane", "heat.price.heating_oil", "heat.price.electric",
     "heat.price.heat_pump", "heat.price.wood", "heat.price.pellets",

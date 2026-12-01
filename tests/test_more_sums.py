@@ -5,7 +5,7 @@ tests.test_more_sums
 A fifth live sweep's homestead sums, in code (core/more_sums.py, 2026-12-01): fruit trees for his household (never
 fewer than four, so two kinds can each have a partner), beehives for the honey he wants (two at the least), compost an
 inch or two a year for the beds he names, and a fish pond's surface for the pounds a year he wants; and his words reach
-each, never a lost hive or a compost pile.
+each, never a lost hive or a compost pile; and rain off his own roof at his yearly rain, and his hours worked.
 """
 
 from __future__ import annotations
@@ -69,3 +69,18 @@ def test_the_reviews_sentences_and_sizes():
     assert "96 square feet" in more_sums.compost_needed(E(), "3 beds that are 4 by 8")
     assert more_sums.compost_needed(E(), "a 4x8 bed 12 inches deep").startswith("To fill 32 square feet 12 inches deep")
     assert more_sums.hives_for_honey(E(), "two hundred pounds of honey").startswith("For 200 lb of honey a year, 5 hives")
+
+
+def test_rain_a_year_off_his_own_roof_and_hours_worked_reach_code(monkeypatch):
+    """The fifth sweep's last two: "how much rainwater can I collect?" off his catchment roof at his yearly rain, and
+    "how many hours did I work this week?" reaching his project hours."""
+    from core import person_settings, rain_catchment
+
+    monkeypatch.setattr(person_settings, "get",
+                        lambda c, k, d=None: {"prepared.roof_sqft": 400, "water.rain_inches_a_year": 40}.get(k, d))
+    said = rain_catchment.say(E(), "")
+    assert said.startswith("A 400 square foot roof keeps about 199.4 gallons") and "about 7,974 gallons a year" in said
+    assert rain_catchment.rain_a_year_said("we get 40 inches of rain a year") == 40.0
+    first = next((n for n, p, _w in assistant_turn._OWN_TOOLS if p.search("how much rainwater can I collect?")), None)
+    assert first == "rain_catchment"
+    assert assistant_turn._WORKED_ASK.match("how many hours did I work this week?")
