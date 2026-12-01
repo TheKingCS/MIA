@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2075 files, 439,939 lines; 2075 files describe themselves; 23,582 of 23,728 classes and functions are documented.
+2077 files, 440,396 lines; 2077 files describe themselves; 23,607 of 23,753 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-810 files, 238,558 lines; 11,564 of 11,642 classes and functions documented
+811 files, 238,903 lines; 11,577 of 11,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -293,6 +293,7 @@
 - `core/free_build.py`: The free build: his own parts, wired to his board as he likes, checked by what each part's spec says (Zac, 2026-11-25: "tell what hardware I have and simulate connecting it"). Where a lab's circuit is judged against its own build (core/esp32_sim.py), here there's no build to follow: each part is jud
 - `core/freedom.py`: Freedom (DEC-0038; Life Runway, slice E of docs/COGNITIVE_EXTENSION_PROPOSAL.md): the way out of the job you're saving to leave, in numbers. The person's own plan, never a child's. Every figure says what it is (`figure_kind`: Fact, Calculation or Missing, DEC-0113).
 - `core/freedom_actions.py`: Freedom's actions (DEC-0038, core/freedom.py) on the action contract: proposed in plain words, approved, run.
+- `core/fuel_log.py`: Fill-ups and gas mileage (a sweep, 2026-12-01: "what's my gas mileage?" went to the model with nothing to read, and "when is my truck due for an oil change?" had no miles logged). One sentence does three things it used to take three screens for:
 - `core/game_actions.py`: The game layer's changes (DEC-0028, docs/GAME_LAYER.md), on the action contract in core/actions.py.
 - `core/game_layer.py`: The game layer's screens (DEC-0028, docs/GAME_LAYER.md). Built in order:
 - `core/game_master.py`: MIA as Game Master (DEC-0046): the real day's trouble, reframed as the game the person is playing, without pretending the trouble isn't real.
@@ -1109,7 +1110,7 @@
 
 ## tests/: the test suite: what each part must do
 
-851 files, 117,919 lines; 9,641 of 9,709 classes and functions documented
+852 files, 118,031 lines; 9,653 of 9,721 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1356,6 +1357,7 @@
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 
 - `tests/test_freedom.py`: Freedom (DEC-0038): the fund that covers the gap between a month of living and what the homestead earns, plus the builds; the estimated day; progress by period; what a shift buys. Every number from the person's own records, or their own number, and it says which (and what it is: Fact, Calculation or
+- `tests/test_fuel_log.py`: Fill-ups and gas mileage (core/fuel_log.py; a sweep, 2026-12-01: "what's my gas mileage?" went to the model with nothing to read): a fill-up said once keeps the gallons on the vehicle's Fuel meter, the odometer on its mileage upkeep, and the money as a Transportation expense tagged to it; the mileag
 - `tests/test_gamification.py`: Unit tests for core.gamification.grant_xp() — the shared "credit XP credits + raise a real notification" helper every routine-completion hook (Workout/Kitchen/Maintenance/Budget) calls through. No Qt needed; fakes stand in for context.profiles/context.notifications/context.skills, same shape as test
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
 - `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how often upkeep, and a wood stove's size; and the garden's year and this

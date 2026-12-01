@@ -762,8 +762,18 @@ def _spent_reply(context, prompt: str):
     mother, the kids) are people. Anything left it can't read whole (`_NOT_WHOLE`: another day, a debt, a
     retraction) is the model's (the Fable review). Money paid for one of his bills ("I paid $85 for propane") is that
     bill's to mark paid, never a stray expense (the cross-route review). A second thing after "and" ("...and 2 hours
-    on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s."""
+    on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s.
+    Gas bought by the gallon for one of his vehicles ("I bought 10 gallons of gas for $35") is a fill-up
+    (core/fuel_log: the gallons and odometer kept with the money)."""
     said = prompt.replace("’", "'").strip()
+    actions = getattr(context, "assistant_actions", None)
+    try:
+        from core import fuel_log
+
+        if actions is not None and "?" not in said and fuel_log.parse(said) is not None                 and fuel_log.vehicle_named(context, said)[0] is not None:
+            return actions.execute(context, "log_fill_up", {"question": said})
+    except Exception:
+        log.exception("Couldn't keep the fill-up")
     found = _SPENT.match(said) or _BOUGHT.match(said)
     if not found or "?" in said:
         return None
@@ -1602,7 +1612,8 @@ def _told_reply(context, prompt: str):
     sale can't keep who bought it) and cords of firewood cut or bought
     (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
-    add_income, Salary, or Other with what it was for, eggs as Egg sales).
+    add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
+    the odometer for its mileage upkeep and the gas money, core/fuel_log).
     None otherwise, or when the record it needs isn't there (the model has it)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
@@ -1610,6 +1621,11 @@ def _told_reply(context, prompt: str):
     said = prompt.replace("’", "'")
     has = lambda name: name in getattr(actions, "_actions", {name: 1})  # noqa: E731
     try:
+        from core import fuel_log  # "filled up the truck with 15 gallons for $52 at 52,300 miles" (core/fuel_log)
+
+        if has("log_fill_up") and fuel_log.parse(said) is not None and getattr(context, "maintenance", None) is not None \
+                and fuel_log.vehicle_named(context, said) != (None, None):  # no vehicle, or the boat's: the model's
+            return actions.execute(context, "log_fill_up", {"question": said})
         found = _HARVESTED.match(said)
         if found and has("log_harvest") and getattr(context, "grow_lab", None) is not None and \
                 _is_crop(context, found.group("c")):
@@ -2447,6 +2463,12 @@ _OWN_TOOLS = (
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
                                      r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
+    # his gas mileage from his fill-ups (core/fuel_log; a sweep, 2026-12-01: the model had nothing to read)
+    ("gas_mileage", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the|our) (?:[a-z]+ )?(?:'s )?(?:gas mileage|mileage|"
+                               r"mpg|fuel economy)|how (?:many|much) (?:miles|mpg) (?:a|per) gallon (?:am i|is (?:my|the|our) "
+                               r"[a-z]+|does (?:my|the|our) [a-z]+) (?:getting|get)|how(?:'s| is) (?:my|the|our) (?:[a-z]+ )?"
+                               r"(?:gas mileage|mileage|mpg)|what (?:mileage|mpg) (?:am i|is (?:my|the|our) [a-z]+) getting)"
+                               r"(?: lately| these days| now)?\s*[?.!]*\s*$", re.I), True),
     # what firewood sells for (a sweep, 2026-12-01: the model had it); his own firewood product's price stays
     # price_my_goods' (earlier), and "how much firewood do I need" the winter's
     ("firewood_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|does|do|would|could|can) (?:a |one |my |our )?"
