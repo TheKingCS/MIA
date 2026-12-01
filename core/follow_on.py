@@ -40,7 +40,7 @@ import re
 from typing import Optional
 
 COST_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |so )?(?:how much (?:would|will|does|did|is) (?:that|it|those|this|they) "
-                      r"(?:cost|run(?: me)?|be)|what would (?:that|it|those|they) (?:cost|run me)|what(?:'s| is| would "
+                      r"(?:cost|run(?: me)?|be)|what (?:would|will|does) (?:that|it|those|they) (?:cost|run me)|what(?:'s| is| would "
                       r"be) the cost(?: of that)?|what(?:'s| is) (?:that|it) going to cost)(?: to (?:set up|start|get "
                       r"started|buy|build))?(?: me)?\s*[?.!]*\s*$", re.I)
 PROJECT_ASK = re.compile(r"^\s*(?:ok,? |okay,? |great,? |good,? |let'?s )?(?:make (?:it|that|this) (?:a|my|into a) project|"

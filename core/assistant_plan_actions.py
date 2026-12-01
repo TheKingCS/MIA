@@ -20,6 +20,8 @@ them.
 - `plan_shopping_list`: a plan's materials against the workshop's stock.
 - `forget_plan`: lets a kept plan go (the plan page's `plan.delete`).
 - `plan_sources`, `keep_plan`, `start_plan_project`.
+- `cost_reply` and `build_wanted_reply`: "how much would a 10 by 12 shed cost?" and "I want to build a 10 by 12
+  shed" (a build he plans, with its size: its cost and what to do next; the twenty-first live sweep).
 
 Tools travel in three domains: `plans` for asking, `plan_buying` only on
 buying words, and `plan_saving` (keep a plan, start a project) only when
@@ -384,6 +386,45 @@ def cost_reply(context, words: str) -> Optional[str]:
     except TypeError:
         return "What size? Give me the length and width (and height where it matters) in feet."
     return build_cost.say(context, result) + " Ask for its materials and I'll give you the whole list and the cuts."
+
+
+# "I want to build a 10 by 12 shed": a build he's planning, said with its size (the twenty-first live sweep: the
+# project picture had answered with a month of no money, and "what will it cost?" with the money sheet again)
+_BUILD_WANT = re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we)(?: (?:want|need|plan|am going|are going|would like|hope)|'d like|"
+                         r"'m going|'re going|'m planning|'m thinking about|'re planning) to build|i'?m (?:planning|"
+                         r"thinking) (?:on|about|of) building|(?:i|we) (?:will|'ll) build) (?:a|an|my|our|the) (?P<what>[^?]{3,60}?)"
+                         r"(?: (?:this|next) (?:spring|summer|fall|year|month|week)| soon)?\s*[.!]?\s*$", re.I)
+
+
+_SIZED_THING = re.compile(r"\d+(?:\.\d+)?\s*(?:'|ft|foot|feet)?\s*(?:x|by)\s*\d+(?:\.\d+)?\s*(?:'|ft|foot|feet)?"
+                          r"(?:\s*(?:x|by)\s*\d+(?:\.\d+)?\s*(?:'|ft|foot|feet)?)?\s+[a-z][a-z -]{1,30}", re.I)
+
+
+def build_wanted_reply(context, words: str) -> Optional[str]:
+    """For "I want to build a 10 by 12 shed": its cost at his size (`cost_reply`), with how to get its materials or
+    make it a project; None when his words don't plan a build she works out with its size (no size: the model's or
+    the project picture's)."""
+    found = _BUILD_WANT.match(str(words or ""))
+    if not found:
+        return None
+    # the build alone: a clause after it ("for under 1500", "on a slab", "in 3 weeks", "and a fence", "but...") is
+    # never read as a size or another structure (the review: "for under 1500" had been a 1500 ft tall shed)
+    what = re.split(r"\s+(?:for|with|on|in|and|but|next to|like|to|under|over|so|because|that|which|before|after|"
+                    r"near|behind|beside|using|out of|from)\b", found.group("what"), maxsplit=1)[0].strip(" ,")
+    if not _SIZED_THING.fullmatch(what) or not structure_for(what) or _NOT_BUILDING.search(what):
+        return None
+    said = cost_reply(context, f"how much would it cost to build a {what}")
+    if not said or said.startswith(("Tell me its size", "What size")) or "No price for" in said:
+        return None  # a list mostly unpriced (a hoop house's bows and plastic) is no figure to plan on
+    return said[: -len(" Ask for its materials and I'll give you the whole list and the cuts.")] \
+        if said.endswith(" Ask for its materials and I'll give you the whole list and the cuts.") else said
+
+
+def build_wanted_tail() -> str:
+    """What to say after a planned build's cost: only what's answered in code after it ("make it a project", and its
+    materials asked with its size)."""
+    return (" Say \"make it a project\" to plan the steps with its materials on the list, or ask for its materials "
+            "(\"materials for a 10 by 12 shed\") for the whole list and the cuts.")
 
 
 def materials_reply(context, words: str) -> Optional[str]:

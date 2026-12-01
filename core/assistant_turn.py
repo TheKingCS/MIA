@@ -3487,7 +3487,8 @@ def _then_reply(context, conversation, prompt: str):
     coop is, for the hens the conversation named; and (the eighteenth) "where did it come from?" after what he took
     in, each source (core/money_periods.made); and (the nineteenth) "when are they ready?" after pigs, their weeks
     to butcher weight (core/homestead_estimates.pig_plan); and (the twentieth) "how much a week is that?" after a
-    savings goal (core/savings_goals.per_week)."""
+    savings goal (core/savings_goals.per_week); and (the twenty-first) "what will it cost?" after "I want to build a
+    10 by 12 shed" (core/assistant_plan_actions.build_wanted_reply)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3510,6 +3511,11 @@ def _then_reply(context, conversation, prompt: str):
             found = _own_tool_for(context, last)
             if found:
                 return follow_on.cost(context, found[0], last)
+            from core.assistant_plan_actions import build_wanted_reply
+
+            planned = build_wanted_reply(context, last)  # "what will it cost?" after "I want to build a 10x12 shed"
+            if planned:
+                return planned
             if re.search(r"\bhow (?:big|large) (?:of )?an? (?:chicken )?coop\b", last, re.I) and \
                     re.search(r"\bbuild\b", prompt, re.I):
                 if re.search(r"\b(?:meat birds?|broilers?|cornish|ducks?|turkeys?|geese|goats?)\b", last, re.I):
@@ -3609,6 +3615,10 @@ def _then_reply(context, conversation, prompt: str):
         from core.assistant_plan_actions import cost_reply
 
         priced = cost_reply(context, last)  # only a build she really priced: never an iPad, a recipe or a repair
+        if not priced:
+            from core.assistant_plan_actions import build_wanted_reply
+
+            priced = build_wanted_reply(context, last)  # "I want to build a 10 by 12 shed" (the twenty-first sweep)
         if not priced or not priced.startswith("Materials for"):
             return None
         msgs = list(getattr(conversation, "messages", []) or [])
@@ -3888,10 +3898,14 @@ def _spent_by_words(book, what: str, when: str, today):
 
 def _build_cost_reply(context, prompt: str):
     """"How much would it cost to build a 10 by 12 chicken coop?" in code (core/assistant_plan_actions.cost_reply: the
-    calculator's list priced by core/build_cost); None otherwise."""
-    from core.assistant_plan_actions import cost_reply
+    calculator's list priced by core/build_cost), and "I want to build a 10 by 12 shed" (build_wanted_reply: its
+    cost and what to do next); None otherwise."""
+    from core.assistant_plan_actions import build_wanted_reply, build_wanted_tail, cost_reply
 
     try:
+        planned = build_wanted_reply(context, prompt)  # "I want to build a 10 by 12 shed" (the twenty-first sweep)
+        if planned:
+            return planned + build_wanted_tail()
         return cost_reply(context, prompt)
     except Exception:
         log.exception("Couldn't price the build")

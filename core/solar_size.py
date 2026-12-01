@@ -10,7 +10,8 @@ array and battery worked out in code (core/eng_calcs.py `solar_array`), from his
   a day's under); a bill in dollars alone can't say kWh, so he's
   asked for the kWh on it.
 - **The essentials** (`what` = essentials, core/power_picture.loads): the loads that must keep running, his own or
-  the typical ones said as typical, sized off-grid with two days of battery.
+  the typical ones said as typical, sized off-grid with two days of battery; only the loads his words name when he
+  names some ("to run a chest freezer", then "and a well pump?": both).
 
 "Do I have enough solar?" is about what he has, so it's answered by core/power_picture.say (`HAVE_ENOUGH`), even
 when the model brings it here. Peak sun hours: the ones he gives, else 4, said as an assumption (much of the US gets about 4 to 5 a day over a year,
@@ -54,9 +55,11 @@ def _number(words, pattern: str) -> Optional[float]:
 
 def say(context, what: str = "", words: str = "") -> str:
     """The answer (see the module's opening); a question about the solar he has goes to the power picture.
-    A follow-up's own words decide its figures and whether it's the house or the essentials."""
+    A follow-up's own words decide its figures and whether it's the house or the essentials; for the essentials, only
+    the loads his words (and the question they follow) name, when they name some."""
     from core import eng_calcs, power_picture
 
+    asked = str(words or "").split(" (after:")[0]  # his own words, never the tool's "essentials" label
     words = f"{what} {words}"
     if HAVE_ENOUGH.search(words):  # about the solar he has: the power picture's answer (live check 2026-11-24)
         return power_picture.say(context)
@@ -78,11 +81,21 @@ def say(context, what: str = "", words: str = "") -> str:
         inputs["panel"] = f"{panel:g} W"
     if essentials:
         rows, mine = power_picture.loads(context)
+        # the loads his words name, the question it follows's too ("a chest freezer", then "and a well pump?"): only
+        # those; none named, all his essentials (the twenty-first sweep: a freezer alone had been sized as all of them)
+        named = _loads_meant(rows, asked or own, words)
+        if named:
+            rows = named
         daily = sum(r["kwh_day"] for r in rows)
         inputs.update({"daily": f"{daily:g} kWh", "days": str(ESSENTIAL_DAYS)})
-        source = (f"your essentials ({daily:.3g} kWh a day: " + ", ".join(r["name"] for r in rows) + ")" if mine else
-                  f"typical homestead essentials ({daily:.3g} kWh a day: " + ", ".join(r["name"] for r in rows)
-                  + "; tell me yours, like \"the well pump draws 1000 watts for an hour a day\")")
+        names = ", ".join(r["name"] for r in rows)
+        ask = "; tell me yours, like \"the well pump draws 1000 watts for an hour a day\")"
+        if named:
+            source = (f"your {names} ({daily:.3g} kWh a day)" if mine else
+                      f"a typical {names} ({daily:.3g} kWh a day" + ask)
+        else:
+            source = (f"your essentials ({daily:.3g} kWh a day: {names})" if mine else
+                      f"typical homestead essentials ({daily:.3g} kWh a day: {names}" + ask)
     else:
         month = _number(own, r"kwh\s*(?:a|per|each)?\s*month")
         day = _number(own, r"kwh\s*(?:a|per|each)\s*day")
@@ -112,6 +125,46 @@ def say(context, what: str = "", words: str = "") -> str:
                 "4 peak sun hours, an assumption: much of the US gets about 4 to 5 a day over a year, less in winter, "
                 "and NREL's PVWatts gives your own site's")
     return (f"From {source}, at {sun_said}: {result['said']} " + result["caveat"])
+
+
+_ALL = re.compile(r"\b(?:all|every|everything|whole|essentials|the rest|everything else|backup system)\b", re.I)
+_LEFT_OUT = re.compile(r"\b(?:not counting|without|except(?: for)?|other than|besides|minus|leaving out|but not)\s+"
+                       r"(?:the |my |our )?(?P<what>[a-z ]{2,40}?)(?=[,.?!]|\s+(?:and|or|for|to|on)\b|$)", re.I)
+
+
+def _loads_meant(rows: list, own: str, words: str) -> list:
+    """Pure logic. The loads his words mean, [] for all of them: the ones his own words name, best match only ("the
+    freezer in the shop" is the shop freezer, not every freezer); with none named, the ones the question it follows
+    named, unless his words widen it again ("and all my essentials?", "everything else"), and added to them on "and
+    a well pump?"; never one he leaves out
+    ("not counting the freezer"), and "keep the lights on" is an outage, never the lights alone (the review)."""
+    from core.power_picture import _named, _said
+
+    def best(text):
+        """The loads a text names, only those with the best score."""
+        text = re.sub(r"\bkeep(?:ing)? the lights on\b", " ", text, flags=re.I)
+        text = _LEFT_OUT.sub(" ", text)
+        said = _said(text)
+        scored = [(_named(r, said), r) for r in rows]
+        top = max((s for s, _r in scored), default=0)
+        return [r for s, r in scored if s and s == top]
+
+    if re.search(r"\b(?:essentials|backup|everything)\s+(?:like|such as|including)\b", own, re.I):
+        own = re.split(r"\b(?:like|such as|including)\b", own, maxsplit=1, flags=re.I)[0]  # examples: all of them
+    left_out = [m.group("what") for m in _LEFT_OUT.finditer(own)]
+    out_rows = [r for w in left_out for r in rows if _named(r, _said(w))]
+    mine = best(own)
+    before = best(words.split(" (after:", 1)[1]) if " (after:" in words else []
+    if mine and before and re.match(r"\s*(?:and|plus|also|add|with)\b", own, re.I):
+        mine = before + [r for r in mine if r not in before]  # "and a well pump?" after the freezer: both
+    if not mine and not _ALL.search(own):
+        mine = before
+    if _ALL.search(own) and not mine:
+        mine = []
+    if out_rows:
+        base = mine or rows
+        return [r for r in base if r not in out_rows]
+    return mine
 
 
 def _tool(context, arguments: dict) -> str:
