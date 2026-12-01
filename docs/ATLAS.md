@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2027 files, 429,540 lines; 2027 files describe themselves; 23,134 of 23,280 classes and functions are documented.
+2029 files, 429,729 lines; 2029 files describe themselves; 23,143 of 23,289 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-790 files, 230,989 lines; 11,315 of 11,393 classes and functions documented
+791 files, 231,130 lines; 11,320 of 11,398 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -307,6 +307,7 @@
 - `core/good_news.py`: Good News Radio (DEC-0096, build plan step 13; Zac, 2026-11-06: AI that reads credible outlets daily and gathers good news, healing, technology, medicine, renewable energy, societies improving, "heard through AI radio personalities matched to mood"; sources by Claude's recommendation, approved, and 
 - `core/goods.py`: Homestead goods on hand (DEC-0036): what's made and not yet sold, batch by batch. No store of its own: a batch is a finished build (core/job_manager.py, with its recipe and `finished_at`), what it made is its products_produced, what sold is the Ledger's sales tagged with the batch (`job_id`), and wh
 - `core/goods_actions.py`: Homestead goods' actions (DEC-0036), on the action contract in core/actions.py: proposed in plain words, approved, run, undoable.
+- `core/goods_price.py`: "How do I price my jam?" from his own recipe (a live sweep, 2026-12-01: the model gave a generic list of what to count; Zac's goal: making money and producing things). For a homestead good he makes in batches (jam, soap, bread, candles, salsa: a Workshop recipe, core/craft_recipes.py), one piece's c
 - `core/goods_starters.py`: Starter recipes for homestead goods (DEC-0037): a cutting board, a planter, spice and herb blends, mixes in a jar, eggs, microgreens and plant starts, to copy into Workshop → Recipes and change to your own. Generic on purpose: no prices (yours to set), quantities a common starting point, allergens f
 - `core/gps_tracks.py`: Tracks (build plan step 14, DEC-0099): a walk, a ride or a drive as points with times, from a GPX file (what phones, watches and GPS units export). Worked out in code (`stats()`): distance (haversine, between successive points), climb and descent (changes under `CLIMB_NOISE` metres ignored, as GPS e
 - `core/grant_actions.py`: Taking a grant back, on the action contract (DEC-0156; core/grants.py): proposed in plain words, approved by the person, run, undoable.
@@ -1089,7 +1090,7 @@
 
 ## tests/: the test suite: what each part must do
 
-823 files, 115,089 lines; 9,442 of 9,510 classes and functions documented
+824 files, 115,137 lines; 9,446 of 9,514 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1345,6 +1346,7 @@
 - `tests/test_glasses_screens.py`: The numbers on an app's glasses screen, a vehicle's own page, "I Made This", Home's line and its tone, and the live workout's one big number (the canvas's GlassesHome and GlassesTraining, DEC-0113).
 - `tests/test_glasses_voice.py`: Talking to MIA through the glasses (core/glasses_voice.py): "open Kitchen" switches the glasses to that app, anything else is a Talk turn, and the glasses hear about it through their feed. A phone linked to the home computer sends the words there first. "What am I looking at?" asks the phone for a p
 - `tests/test_good_news.py`: Good News Radio (DEC-0096, core/good_news.py): good news judged in code, each story saying how it's known (confirmed by two outlets, from the source itself, or one outlet, each with its tag), its caveats kept, four personalities, on only when switched on, and stories called misleading counted by sou
+- `tests/test_goods_price.py`: "How do I price my jam?" from his own Workshop recipe (core/goods_price.py, a live sweep 2026-12-01): a jar's cost from the recipe's priced lines and his time over the jars a batch makes, the price that covers it in person and on Etsy at his margin, and his own price's real margin; with no recipe, h
 - `tests/test_goods_voice.py`: Saying it to MIA (core/assistant_goods_actions.py): eggs, goods on hand, a sale, deadlines and freedom, through the same code as their screens.
 - `tests/test_gps_tracks.py`: Tracks (build plan step 14, core/gps_tracks.py): a GPX walk read in code: distance, climb past GPS jitter, moving time, start and end grids; kept in the person's folder; a line in the TAK package.
 - `tests/test_grant_doubt.py`: Learned, then asked (core/corrections._doubt, brainstorm round 17): his second correction within a week of a kind she makes on her own offers, through the gate, to ask him first again; she never takes his yes back herself, and "ask me first for grocery" finds that standing yes (core/grants.find).

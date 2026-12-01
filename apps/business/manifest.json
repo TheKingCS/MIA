@@ -63,7 +63,8 @@
       "write_to_quiet_customers",
       "business_cash",
       "ready_to_buy",
-      "posts_ready"
+      "posts_ready",
+      "price_my_goods"
     ],
     "actions": [
       "customer.add",
@@ -139,7 +140,8 @@
       "ready_to_buy": "observe",
       "posts_ready": "act_within_grant",
       "post.done": "act_within_grant",
-      "post.skip": "act_within_grant"
+      "post.skip": "act_within_grant",
+      "price_my_goods": "observe"
     },
     "outside": []
   },

@@ -1662,6 +1662,13 @@ _OWN_TOOLS = (
                              r"oil|natural gas)|is (?:a heat pump|wood|propane|pellets|electric heat) cheaper than "
                              r"(?:propane|wood|pellets|electric(?:ity| heat)?|heating oil|natural gas|a heat pump))"
                              r"\s*[?.!]*\s*$", re.I), False),
+    # "how do I price my jam?" from his own recipe (the fourth sweep): a thing of his, never "my time", "my house", a
+    # build (price_build's) or eggs (no recipe)
+    ("price_my_goods", re.compile(r"^(?!.*\b(?:time|house|home|labor|services?|hourly|truck|car|build|job|quote|work|"
+                                  r"eggs?)\b)\s*(?:hey mia,? )?(?:how "
+                                  r"(?:do|should) (?:i|we) price (?:my|our)|what should (?:i|we) charge for (?:my|our)|how "
+                                  r"much should (?:i|we) (?:sell|charge for) (?:my|our)) [a-z][\w' -]{1,30}?"
+                                  r"(?: (?:for|at) (?:the )?(?:market|farmers market|etsy))?\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
