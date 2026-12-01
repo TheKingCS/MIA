@@ -49,7 +49,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - Her model is slow right now: Ollama has run on the processor since a failed update on 2026-11-30 (WAITING_ON 0zz9,
   reinstall Ollama); her answers say so. The live checks now use his own model settings.
 - Livestock in code: pasture per animal and how many fit his acres, water a day, a steer's cost
-  (core/livestock_sums.py); planting depth, honey ready and canned food's life (core/garden_facts.py).
+  (core/livestock_sums.py); planting depth, honey ready and canned food's life (core/garden_facts.py); what to make
+  and sell from wood (core/wood_sell.py), with the small builds' typical prices fixed.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely

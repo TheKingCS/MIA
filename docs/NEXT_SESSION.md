@@ -77,7 +77,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   per animal and how many fit his acres (hens in square feet), water a day, a steer's cost; hay a day; "when do I
   need to start my tomatoes?". A stubbed-model sweep (review21/probe.py in the scratchpad) finds what falls to the
   model fast while Ollama is slow. Then planting depth, honey ready and canned food's life (core/garden_facts.py).
-  Still the model's: what to make from wood, the weekend's plan. Next: more multi-turn sweeps.
+  Then "what can I make and sell from wood?" (core/wood_sell.py) and typical prices fixed (concrete blocks had been a
+  yard of concrete, a cold frame's screws a box each). The weekend stays the question plan's (K-0513: a stubbed
+  sweep can't see plans matched by meaning). Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
