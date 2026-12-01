@@ -15,7 +15,8 @@ sheet's words). From his own records:
   don't have last month's spending").
 - `best_sellers`: his products by units sold in the period (this year when none is said), from the ledger's sales
   tied to a product, with the money each brought in (the live sweep, 2026-11-26: "what's my best-selling product?"
-  had been judged by what's in stock).
+  had been judged by what's in stock). `best_seller_id` is the top one this year, and `make_more` answers "make more
+  of those" after it: a build of the recipe that makes it, put up for his yes.
 - `cut_back`: "where can I cut back?" (the money-stress conversation check, 2026-11-26: the model had read out the
   bills due): the categories he chooses (never rent, insurance, taxes or a debt) this month against his usual, the
   biggest first, and the recurring bills he could look at again; from his records, no advice made up.
@@ -189,6 +190,45 @@ def compare(context, category: str = "", today: Optional[date] = None) -> str:
             f"{c} ({'up' if now.get(c, 0) > then.get(c, 0) else 'down'} {_money(abs(now.get(c, 0) - then.get(c, 0)))})"
             for c in moved) + "."
     return head
+
+
+def best_seller_id(context, today: Optional[date] = None) -> Optional[str]:
+    """His best-selling product this year by units (as `best_sellers` counts them), or None."""
+    today = today or date.today()
+    ledger = getattr(context, "ledger", None)
+    if ledger is None:
+        return None
+    s, e = today.replace(month=1, day=1).isoformat(), today.isoformat()
+    units: dict = {}
+    for entry in ledger.all_revenue():
+        if entry.product_id and (entry.quantity_sold or 0) > 0 and s <= (entry.date or "")[:10] <= e:
+            units[entry.product_id] = units.get(entry.product_id, 0) + (entry.quantity_sold or 0)
+    return max(units, key=units.get) if units else None
+
+
+def make_more(context, today: Optional[date] = None) -> str:
+    """For "make more of those" after his best seller: a build of the recipe that makes it (`craft.start`) put up for
+    his yes, with what's short for it; or why it can't (no recipe makes it)."""
+    from core.actions import ActionError
+
+    pid = best_seller_id(context, today)
+    if pid is None:
+        return "No sales tied to a product this year, so I don't know which to make more of: name it."
+    book, actions = getattr(context, "craft_recipes", None), getattr(context, "actions", None)
+    recipe = next((r for r in (book.all_recipes() if book is not None else []) if r.product_id == pid), None)
+    products = getattr(context, "products", None)
+    product = products.get_product(pid) if products is not None and hasattr(products, "get_product") else None
+    name = getattr(product, "name", "") or "your best seller"
+    if recipe is None:
+        return (f"No Workshop recipe makes {name} yet: save one (its materials, hours and what a batch makes) and "
+                "I'll start a build of it, with what you're short.")
+    if actions is None:
+        return f"Start a build of {recipe.name} on its Workshop page."
+    try:
+        card = actions.propose(context, "craft.start", {"recipe_id": recipe.recipe_id, "times": 1})
+    except ActionError as problem:
+        return str(problem)
+    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
 
 
 def best_sellers(context, words: str = "", today: Optional[date] = None) -> str:

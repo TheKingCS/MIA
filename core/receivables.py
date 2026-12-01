@@ -14,6 +14,8 @@ How: `owed(orders, paid_of, today)` is pure: it takes the orders and a function 
 the arithmetic is code's and the model only phrases it. An order with no price set isn't counted (there's nothing to
 owe yet) and is named so he can price it. A delivered order with money still on it is the one to chase first, so it
 says so. Nothing here changes a record; the next step it offers is the invoice draft he already has (draft_invoice).
+"Send them a reminder" after it (`chase`, core/follow_on) puts an invoice draft for each delivered order still unpaid
+up for his yes, at most three; with nobody to chase it says so.
 """
 
 from __future__ import annotations
@@ -101,3 +103,38 @@ def say(context, today: Optional[date] = None) -> str:
         more = len(got["unpriced"]) - 3
         said += " No price set yet on " + ", ".join(got["unpriced"][:3]) + (f" and {more} more" if more > 0 else "") + "."
     return said
+
+
+def chase(context, today: Optional[date] = None) -> str:
+    """For "send them a reminder" after "who owes me?": an invoice email drafted for each delivered order still unpaid
+    (`to_chase`, longest past due first, at most three), each a card waiting for his yes (`order.invoice`: MIA only
+    drafts, he presses Send); with nobody to chase, says so (never a reminder made up for someone)."""
+    from core.actions import ActionError
+    from core.business_actions import _paid
+
+    today = today or date.today()
+    book, actions = getattr(context, "business", None), getattr(context, "actions", None)
+    if book is None:
+        return "There are no orders here yet, so there's nobody to remind."
+    customers = {c.customer_id: c.name for c in getattr(book, "customers", [])}
+    got = owed(list(book.orders), lambda o: _paid(context, o), today, customers)
+    lines = to_chase(got["lines"])
+    if not lines:
+        if got["lines"]:
+            return ("Nobody to remind yet: what's owed is on orders not delivered, due when you deliver them.")
+        return "Nobody owes you anything on your orders right now, so there's no one to remind."
+    if actions is None:
+        return "I can't draft them from here: it's on the Business page, Orders, Email Invoice."
+    cards = []
+    for line in lines[:3]:
+        order = next((o for o in book.orders if o.title == line["title"] and o.status != "Cancelled"), None)
+        if order is None:
+            continue
+        try:
+            cards.append(actions.propose(context, "order.invoice", {"order_id": order.order_id}).summary)
+        except ActionError as problem:
+            cards.append(str(problem))
+    more = f" ({len(lines) - 3} more after these)" if len(lines) > 3 else ""
+    return ("For your yes, " + "; ".join(cards) + f"{more}. Each waits for Approve; nothing is sent until you press "
+            "Send.")
+

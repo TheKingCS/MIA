@@ -2280,7 +2280,8 @@ _MONTH_VS = re.compile(r"^\s*(?:hey mia,? )?(?=.*\b(?:spend|spent|spending)\b)(?
                        r"(?:my )?(?P<cat2>[\w&' -]{2,30}?)(?: spending)? this month (?:vs\.?|versus|compared (?:to|with)) "
                        r"last month\s*[?.!]*\s*$", re.I)
 _BEST_SELLER = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my )?(?:best[- ]sell(?:ing|er)s?|top[- ]sell(?:ing|er)s?)"
-                          r"(?: products?| items?)?|what (?:sells|sold) (?:the )?best|which (?:of my )?products? (?:sells?|sold) "
+                          r"(?: products?| items?)?|what (?:sells|sold) (?:the )?(?:best|most)|what did (?:i|we) sell (?:the )?most(?: "
+                          r"of)?|which (?:of my )?products? (?:sells?|sold) "
                           r"(?:the )?(?:best|most))(?P<when> this (?:year|month|week)| last (?:year|month|week)| in (?:january|february|"
                           r"march|april|may|june|july|august|september|october|november|december)(?: \d{4})?)?"
                           r"\s*[?.!]*\s*$", re.I)
@@ -3195,7 +3196,9 @@ def _then_reply(context, conversation, prompt: str):
     part she just made; "what should I preserve from that?" after the food plan; "remind me to do that Saturday",
     titled from his last real question and made by `_reminder_reply` with its own day and time handling. And (the
     thirteenth): a winter's heat after the heat comparison, "how many 55 gallon barrels is that?" after an answer in
-    gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free)."""
+    gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free), and "send
+    them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes, never sent), and "make
+    more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3228,6 +3231,18 @@ def _then_reply(context, conversation, prompt: str):
             said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
                               or []) if getattr(m, "role", "") == "assistant"), "")
             return follow_on.print_price(context, said_last) if said_last.startswith("Made ") else None
+        if want == "more":
+            if not re.search(r"\b(?:sold|sells|sell) (?:the )?(?:most|best)|best[- ]sell", last, re.I):
+                return None  # "make more" after anything else is the model's
+            from core import money_periods
+
+            return money_periods.make_more(context)
+        if want == "chase":
+            if not re.search(r"\b(?:owes?|owed|unpaid|hasn'?t paid|haven'?t paid|outstanding)\b", last, re.I):
+                return None  # "send them a reminder" after anything else is the model's
+            from core import receivables
+
+            return receivables.chase(context)
         if want == "winter":
             found = _own_tool_for(context, last)
             return follow_on.heat_winter(context) if found and found[0] == "heat_cost" else None

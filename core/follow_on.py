@@ -22,8 +22,11 @@ course). Each follow-on uses the question that was answered, never a guess at wh
   barrels is that?" after any answer in gallons (`containers`), and "what if I paid $200 more a month?" after a debt
   question (core/debt_math.say_debt_free).
 
+And "send them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes), and "make
+more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes).
+
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
-"winter", "containers", "debt_extra"); core/assistant_turn._then_reply
+"winter", "containers", "debt_extra", "chase", "more"); core/assistant_turn._then_reply
 finds the question it follows and runs it.
 """
 
@@ -52,6 +55,11 @@ PRESERVE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?what (?:should|do) (?:i|we) (
 REMIND_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? )?(?:hey mia,? )?(?:please |can you |could you )?remind me (?:to )?(?:do (?:that|it|this)|about (?:that|it|this)|(?:look "
                         r"into|check on|deal with|get to|work on|start on) (?:that|it|this)) (?P<when>.+?)\s*[.!]?\s*$",
                         re.I)
+MORE_ASK = re.compile(r"^\s*(?:ok,? |okay,? |then |great,? )?(?:make|build) (?:more|another batch|some more|a batch|"
+                      r"another)(?: of (?:those|them|that|it))?\s*[.!]?\s*$", re.I)
+CHASE_ASK = re.compile(r"^\s*(?:ok,? |okay,? |then )?(?:send (?:them|him|her|those|each of them) (?:a |an )?(?:reminders?|"
+                       r"invoices?|a nudge|a note)|remind (?:them|him|her)(?: to pay)?|chase (?:them|him|her) (?:up|"
+                       r"down)?|send (?:out )?(?:the )?(?:reminders|invoices))\s*[.!]?\s*$", re.I)
 WINTER_ASK = re.compile(r"^\s*(?:and |so )?(?:how much (?:would|will) (?:that|it) (?:be|cost|run me) (?:for|over|in) (?:the |a )?"
                         r"(?:winter|heating season)|what would (?:a|the) winter cost)\s*[?.!]*\s*$", re.I)
 CONTAINERS_ASK = re.compile(r"^\s*(?:and |so )?how many (?P<n>\d+(?:\.\d+)?)[- ]?(?:gallon|gal) (?:barrels|drums|totes|jugs|"
@@ -76,7 +84,7 @@ HIVE_MORE = (350.0, 500.0)  # each hive after it: the gear (veil, smoker, tool) 
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -92,6 +100,10 @@ def kind(prompt: str) -> str:
         return "remind"
     if WINTER_ASK.match(said):
         return "winter"
+    if CHASE_ASK.match(said):
+        return "chase"
+    if MORE_ASK.match(said):
+        return "more"
     if CONTAINERS_ASK.match(said):
         return "containers"
     if DEBT_EXTRA_ASK.match(said):

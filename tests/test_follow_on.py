@@ -7,7 +7,8 @@ eleventh live sweep in one conversation, 2026-12-01): "how much would that cost?
 fruit trees or the hives is its cost; "make it a project" after a structure's cost starts its project at his size;
 "add those materials to my list" then says they're on its needs list already, never the grocery list. And a
 twelfth's: a generator's cost, what to preserve from the food plan, a part's price, "remind me to do that Saturday".
-And a thirteenth's: debt-free in code, a winter's heat, barrels from gallons, more a month on his debts.
+And a thirteenth's: debt-free in code, a winter's heat, barrels from gallons, more a month on his debts, "send them
+a reminder" (invoice drafts for his yes) and "make more of those" (a build for his yes).
 """
 
 from __future__ import annotations
@@ -178,3 +179,39 @@ def test_more_on_his_debts_only_follows_her_debt_free_answer_and_never_a_lump_su
                       E(role="assistant", content="400 gallons of propane runs it about 800 hours."),
                       E(role="user", content="how many 55 gallon drums is that?")])
     assert assistant_turn._then_reply(E(assistant_actions=None), gen, "how many 55 gallon drums is that?") is None
+
+
+def test_send_them_a_reminder_and_make_more_of_those():
+    """"Send them a reminder" after "who owes me?" puts an invoice draft up for each delivered unpaid order (never
+    sent; nobody owing says so), and "make more of those" after his best seller a build of its recipe for his yes;
+    "what sold the most" is counted from his sales, never the model's guess."""
+    from datetime import date
+
+    from core import money_periods, receivables
+
+    assert receivables.chase(E(business=None)).startswith("There are no orders here yet")
+    cards = []
+
+    class Actions:
+        def propose(self, context, kind, params):
+            cards.append((kind, params))
+            return E(summary=f"Draft the invoice for {params}")
+
+    order = E(order_id="o1", title="Walnut table", status="Delivered", price=400.0, due_date="2026-11-01",
+              customer_id="")
+    book = E(orders=[order], customers=[])
+    import core.business_actions as ba
+
+    old = ba._paid
+    ba._paid = lambda c, o: 0.0
+    try:
+        said = receivables.chase(E(business=book, actions=Actions()), date(2026, 12, 1))
+    finally:
+        ba._paid = old
+    assert cards == [("order.invoice", {"order_id": "o1"})] and said.endswith("nothing is sent until you press Send.")
+    ledger = E(all_revenue=lambda: [E(product_id="p1", quantity_sold=3, amount=120.0, date="2026-06-01")])
+    recipe = E(recipe_id="r1", product_id="p1", name="Cutting Board")
+    more = money_periods.make_more(E(ledger=ledger, craft_recipes=E(all_recipes=lambda: [recipe]), products=None,
+                                     actions=Actions()), date(2026, 12, 1))
+    assert cards[-1] == ("craft.start", {"recipe_id": "r1", "times": 1}) and "waiting for your yes" in more
+    assert assistant_turn._BEST_SELLER.match("what sold the most this year?")
