@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2012 files, 426,089 lines; 2012 files describe themselves; 22,967 of 23,113 classes and functions are documented.
+2012 files, 426,095 lines; 2012 files describe themselves; 22,968 of 23,114 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-783 files, 228,396 lines; 11,219 of 11,297 classes and functions documented
+783 files, 228,397 lines; 11,219 of 11,297 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1082,7 +1082,7 @@
 
 ## tests/: the test suite: what each part must do
 
-815 files, 114,260 lines; 9,371 of 9,439 classes and functions documented
+815 files, 114,265 lines; 9,372 of 9,440 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1326,7 +1326,7 @@
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
 - `tests/test_garden_thread.py`: The garden conversation check's fixes (2026-11-26): "my last frost is April 20" kept (her own suggested words had kept nothing), a bare date after her frost ask kept too, undoable, never a frost that happened or a date out of its season; and "and peppers?" after "when should I start tomatoes?", neve
 - `tests/test_garden_week.py`: This week in the garden (core/garden_week.py): his confirmed garden plans' steps in the next seven days, said once a week through the gate, with their days; nothing said when nothing's due; and asked, whether no plan is confirmed or the confirmed ones have nothing this week. *(1 undocumented)*
-- `tests/test_gardening_path.py`: The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is passed from the weights in his harvest log, never from his say-so.
+- `tests/test_gardening_path.py`: The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is passed from the weights in his harvest log, never from his say-so; his p
 - `tests/test_geo_grid.py`: Grid references and TAK (build plan step 14, DEC-0099): MGRS worked out in code (checked against pyproj and the mgrs package: 4,000 random points agreed to the metre, 2026-11-06; the reference outputs are pinned here), and MIA's waypoints as a TAK data package of Cursor on Target events and KML.
 - `tests/test_glasses.py`: The glasses' app cards and quick action menus (Zac 2026-10-16, H-0041 Phase 2; core/glasses.py): the person's own apps as cards, each with a menu; a panel's lines carry only glasses-safe actions, and money stays readouts; a change goes Propose -> Approve like everywhere else. Every ask reaches one o
 - `tests/test_glasses_cards.py`: The glasses cards for the apps that only had an ask (core/glasses_cards.py, 2026-11-08): every one builds a panel without a store and in a real household, shows the page assembler's facts in at most five short lines, flags what needs the person in amber and only what's broken in red, and lets the gl

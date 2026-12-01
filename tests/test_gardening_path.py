@@ -4,7 +4,7 @@ tests.test_gardening_path
 
 The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged
 readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is
-passed from the weights in his harvest log, never from his say-so.
+passed from the weights in his harvest log, never from his say-so; his plain words ("learn to garden") find it.
 """
 
 from __future__ import annotations
@@ -36,3 +36,8 @@ def test_the_first_harvest_is_passed_from_his_harvest_log(tmp_path, monkeypatch)
     assert not paths.check_records(context, gardening_path.PROGRAM, check)["passed"]  # nothing weighed yet
     weighed["lb"] = 2.5
     assert paths.check_records(context, gardening_path.PROGRAM, check)["passed"]
+
+
+def test_his_plain_words_for_gardening_find_the_course():
+    for words in ("learn to garden", "how to garden in raised beds", "start a garden this spring"):
+        assert paths.find_program(None, words).id == "gardening", words
