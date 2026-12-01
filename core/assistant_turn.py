@@ -1465,6 +1465,11 @@ _HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|m
 _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?) for "
                        r"\$\s?(?P<a>\d+(?:\.\d{1,2})?)(?: (?:at|on) (?:the )?(?:market|farmers market|etsy|stand))?"
                        r"\s*[.!]?\s*$", re.I)
+# "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money)
+_GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
+                       r"(?: (?P<d>today|this morning|yesterday))?(?: (?:for|to) (?:the |my |some )?(?P<f>[a-z0-9][a-z0-9' -]"
+                       r"{1,40}?))?(?: (?P<d2>today|yesterday))?(?:,? (?:but|and) [^?]{2,60})?\s*[.!]?\s*$", re.I)
+_PAY_PERIOD = re.compile(r"^(?:last |this |the |my )?(?:week|month|two weeks|pay ?period|paycheck|shift|overtime)$", re.I)
 _CORDS_CUT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:cut|bought|got|picked up) (?P<n>\d{1,2}|a|one|two|three|four|"
                         r"five|six) (?:full )?cords? of (?:fire)?wood(?: today| this week)?\s*[.!]?\s*$", re.I)
 _NUMBER = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
@@ -1512,6 +1517,66 @@ def _said_number(word: str) -> float:
     return float(_NUMBER[word]) if word in _NUMBER else float(word)
 
 
+def _egg_goods(context) -> list:
+    """His egg goods: each flock's cartons good, else a Workshop good named for eggs ("Eggs", "Farm Eggs")."""
+    book = getattr(context, "craft_recipes", None)
+    if book is None:
+        return []
+    recipes = list(book.all_recipes())
+    ids = [f.egg_recipe_id for f in (getattr(getattr(context, "flock", None), "flocks", None) or [])
+           if getattr(f, "egg_recipe_id", "")]
+    goods = [r for r in recipes if r.recipe_id in ids]
+    if not goods:
+        goods = [r for r in recipes if re.fullmatch(r"(?:[a-z]+ )?eggs?(?: \(?(?:dozen|doz)\)?)?", r.name.strip(), re.I)]
+    seen, out = set(), []
+    for r in goods:
+        if r.recipe_id not in seen:
+            seen.add(r.recipe_id)
+            out.append(r)
+    return out
+
+
+def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str = ""):
+    """"sold 3 dozen eggs for $15" (the eighteenth live sweep: it was "No homestead goods on hand"): his egg good's
+    sale (`sell_goods`) in the good's own unit (dozens, half dozens, eggs; the review), the good his words name when
+    he has several ("duck eggs"), else asked which; with no egg good, the money kept as income (`add_income`, Egg
+    sales) with how to count the cartons too; None when neither tool is here."""
+    from core.units import convert, kind
+
+    goods = _egg_goods(context)
+    if len(goods) > 1:
+        named = [g for g in goods if said_kind and said_kind in g.name.lower()]
+        if len(named) != 1:
+            from core.region import money
+
+            return (f"Which eggs were those: {' or '.join(g.name for g in goods[:3])}? Say it with the name, like "
+                    f"\"sold 3 dozen {goods[0].name.lower()} for {money(amount)}\".")
+        goods = named
+    if goods and has("sell_goods"):
+        good = goods[0]
+        unit = getattr(good, "makes_unit", "") or "dozen"
+        plain = " ".join(unit.lower().replace("-", " ").split())
+        if plain in ("egg", "eggs"):
+            qty = eggs
+        elif plain in ("half dozen", "half dozens", "half a dozen"):
+            qty = eggs / 6
+        else:
+            qty = convert(eggs, "", unit) if kind(unit) == "count" else None
+        if not qty:
+            return None  # a "flat" or a "carton" of eggs: the model asks how many
+        return actions.execute(context, "sell_goods", {"item": good.name, "quantity": round(qty, 3),
+                                                       "amount": amount})
+    dozens = eggs / 12
+    if not has("add_income"):
+        return None
+    kept = actions.execute(context, "add_income", {"amount": amount, "category": "Other",
+                                                   "description": f"Egg sales: {dozens:g} dozen"})
+    if not str(kept).startswith("Recorded"):
+        return kept
+    return (f"{kept} Kept as egg sales ({dozens:g} dozen). To count the cartons too, make an egg good in the Workshop "
+            "and choose it in Flock: then each sale comes off what's on hand.")
+
+
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
@@ -1522,7 +1587,9 @@ def _told_reply(context, prompt: str):
     (`_EGGS_LAID`: log_eggs; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
     takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
     record_sale for a product, sell_goods for a batch good, by its own name) and cords of firewood cut or bought
-    (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted).
+    (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted),
+    and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
+    add_income, Salary, or Other with what it was for, eggs as Egg sales).
     None otherwise, or when the record it needs isn't there (the model has it)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
@@ -1573,6 +1640,11 @@ def _told_reply(context, prompt: str):
             from core.assistant_tools import by_name
 
             name, qty, amount = found.group("n").strip(), _said_number(found.group("q")), float(found.group("a"))
+            egg = re.fullmatch(r"(?:dozen (?:of )?)?(?:(?P<k>[a-z]+) )?eggs?|dozen", name, re.I)
+            if egg and (egg.group("k") or "").lower() not in ("chocolate", "easter", "plastic", "deviled", "scotch"):
+                if name.lower() != "dozen" or list(getattr(getattr(context, "flock", None), "flocks", None) or []):
+                    return _eggs_sold(context, actions, has, qty * 12 if "dozen" in name.lower() else qty, amount,
+                                      (egg.group("k") or "").lower())
             products = getattr(context, "products", None)
             product = by_name(products.all_products(), name) if products is not None else None
             if product is not None and has("record_sale"):  # its own name: "shelves" is the Shelf
@@ -1582,7 +1654,25 @@ def _told_reply(context, prompt: str):
             recipe = by_name(book.all_recipes(), name) if book is not None else None
             if recipe is not None and has("sell_goods"):
                 return actions.execute(context, "sell_goods", {"item": recipe.name, "quantity": qty, "amount": amount})
-            return None
+            if re.fullmatch(r"(?:dozen (?:of )?)?(?:farm |fresh )?eggs?|dozen", name, re.I):
+                    return None
+        found = _GOT_PAID.match(said)
+        if found and has("add_income") and getattr(context, "budget", None) is not None:
+            for_what = (found.group("f") or "").strip()
+            wage = not for_what or bool(_PAY_PERIOD.match(for_what))
+            paid = float(found.group("a").replace(",", ""))
+            if wage and has("mark_income_received"):  # his tracked paycheck, by its amount: marked, never twice
+                sources = [src for src in context.budget.all_income_sources()
+                           if not getattr(src, "entity_id", "") and getattr(src, "expected_amount", 0)
+                           and abs(float(src.expected_amount) - paid) <= 0.01 * float(src.expected_amount)]
+                if len(sources) == 1:
+                    return actions.execute(context, "mark_income_received", {"name": sources[0].name, "amount": paid})
+            eggs = bool(re.search(r"\beggs?\b", for_what, re.I))
+            args = {"amount": paid, "category": "Salary" if wage else "Other",
+                    "description": "Egg sales" if eggs else "Paid" if wage else for_what[:1].upper() + for_what[1:]}
+            if "yesterday" in ((found.group("d") or "") + (found.group("d2") or "")).lower():
+                args["date"] = "yesterday"
+            return actions.execute(context, "add_income", args)
         found = _CORDS_CUT.match(said)
         if found and getattr(context, "inventory", None) is not None:
             cords = int(_said_number(found.group("n")))
@@ -1774,9 +1864,13 @@ _OWN_TOOLS = (
                                   r"(?:customers?|clients?|buyers?)|(?:show me |list )?(?:my|our) (?:best|top|biggest) "
                                   r"(?:customers?|clients?)|who (?:buys|spends|orders) the most(?: from me| with me| from "
                                   r"us| with us)?)\s*[?.!]*\s*$", re.I), False),
-    ("suggest_recipes", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:make|cook|have|eat) (?:for "
-                                   r")?(?:dinner|supper|lunch|tonight)|what'?s for (?:dinner|supper)|(?:any )?(?:dinner|"
-                                   r"supper) ideas|what can (?:i|we) make with what (?:i|we) have)\s*[?.!]*\s*$", re.I), False),
+    # and from his pantry (the eighteenth sweep: the products plan had "what can I make with what's in my pantry?")
+    ("suggest_recipes", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:make|cook|have|eat|fix) "
+                                   r"(?:for )?(?:dinner|supper|lunch|breakfast|tonight)(?: tonight)?|what'?s for (?:dinner|"
+                                   r"supper)(?: tonight)?|(?:any )?(?:dinner|supper) ideas|what (?:can|could|should) (?:i|we) "
+                                   r"(?:make|cook|fix) (?:with|from) (?:what (?:i|we) (?:have|got)(?: on hand)?|what(?:'s| is) "
+                                   r"in (?:my|our|the) (?:pantry|kitchen|fridge)|(?:my|our|the) pantry))\s*[?.!]*\s*$",
+                                   re.I), False),
     # his own prices and hourly earnings (a question plan had answered from a sheet without them, 2026-11-26)
     ("check_my_prices", re.compile(r"^\s*(?:hey mia,? )?(?:should i (?:raise|up|increase) my prices|am i charging enough|"
                                    r"are my prices (?:too low|right|ok|okay)|check my prices)\s*[?.!]*\s*$", re.I), False),
@@ -2072,6 +2166,29 @@ _OWN_TOOLS = (
                               r"today|yesterday))?|how many calories (?:have|did) i (?:had|have|eaten|eat)(?: (?:today|so "
                               r"far|so far today|yesterday))?|how much protein (?:have|did) i (?:had|have|eaten|eat|got|"
                               r"get)(?: (?:today|so far|so far today|yesterday))?)\s*[?.!]*\s*$", re.I), True),
+    # the eighteenth live sweep (2026-12-01): starting to sell his eggs (it was "add eggs to the grocery list?"), and
+    # the hens a number of eggs takes, which only the model could reach
+    ("start_selling_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we) (?:want|would like|'d like|wanna|plan|am going|'m "
+                                      r"going|need|ought|should) to (?:start )?sell(?:ing)? (?:my |our |the |some |farm "
+                                      r"|fresh )?eggs|i'?m (?:thinking (?:about|of)|planning on|going to start) "
+                                      r"sell(?:ing)? (?:my |our |the |some )?eggs|how (?:do|would|can|should) (?:i|we) "
+                                      r"(?:start |go about )?sell(?:ing)? (?:my |our |the |some |farm )?eggs|should (?:i|we) "
+                                      r"(?:start )?sell(?:ing)? (?:my |our |the |some )?eggs|help me (?:start )?sell(?:ing)? "
+                                      r"(?:my |our )?eggs)(?: (?:to (?:neighbou?rs|people|friends)|locally|from home|"
+                                      r"at (?:the|a) (?:farm stand|market)))?\s*[?.!]*\s*$", re.I), False),
+    ("hens_for_eggs", re.compile(r"^(?!.*\bhatch)\s*(?:hey mia,? )?how many (?:laying )?(?:hens|chickens|layers|birds) (?:do|would|will|"
+                                 r"should|could) (?:i|we) need (?:to (?:get|have|sell|produce|make|lay|keep up with) |for |"
+                                 r"if (?:i|we) want )?(?:about |around )?(?:\d+(?:\.\d+)?|a|one|two|three|half a) "
+                                 r"(?:dozen|eggs)[\w ]{0,30}\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many (?:laying )?(?:hens|"
+                                 r"chickens|layers) (?:for|to get|to sell) (?:about |around )?(?:\d+(?:\.\d+)?|a|one|two|"
+                                 r"three|half a) (?:dozen|eggs)[\w ]{0,30}\s*[?.!]*\s*$", re.I), True),
+    # everything he took in, household income and the shop (the business plan had said only the business's $0.00);
+    # never "what did I make this month?", which may be what he built or cooked (tests/test_code_routes_corpus.py)
+    ("money_made", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:did|have) (?:i|we) (?:make|made|earn|earned|"
+                              r"bring in|brought in|take in|taken in)|what did (?:i|we) (?:earn|bring in|take in)|how "
+                              r"much (?:money )?(?:came|has come) in)(?: (?:this|last) (?:month|week|year)| (?:so far )?this "
+                              r"(?:month|week|year)| in (?:january|february|march|april|may|june|july|august|september|"
+                              r"october|november|december)| today| so far)?\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
@@ -3275,7 +3392,8 @@ def _then_reply(context, conversation, prompt: str):
     them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes, never sent), and "make
     more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes); and "what
     about next month?" after what to plant, "how can I cut that?" after his loads, and a coop's cost after how big a
-    coop is, for the hens the conversation named."""
+    coop is, for the hens the conversation named; and (the eighteenth) "where did it come from?" after what he took
+    in, each source (core/money_periods.made)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -3330,6 +3448,13 @@ def _then_reply(context, conversation, prompt: str):
             from core import planting_now
 
             return planting_now.say_next_month(context)  # its dates, the days counted from today
+        if want == "source":
+            found = _own_tool_for(context, last)
+            if not found or found[0] != "money_made":
+                return None
+            from core import money_periods
+
+            return money_periods.made(context, last, every=True)
         if want == "cut":
             found = _own_tool_for(context, last)
             if not found or found[0] not in ("biggest_loads", "load_cost"):

@@ -1542,7 +1542,8 @@ NOT_FOR = {
                            r"\b(?:build|make) next\b.{0,20}\b(?:shop|sell|business)\b|"
                            r"\b(?:build|make|sell)\b.{0,20}\bfor the shop\b", re.I),  # never "my projects for the shop"
     # his net worth is get_net_worth's, not what his products are worth (live sweep 2026-11-25)
-    "products": re.compile(r"\bnet worth\b|\bam i worth\b", re.I),
+    "products": re.compile(r"\bnet worth\b|\bam i worth\b|\bpantry\b|\bkitchen\b|\bfridge\b|\bcook\b|\bfor (?:dinner|"
+                           r"lunch|breakfast|supper)\b|\bto eat\b", re.I),
     "money month": re.compile(r"\b(more|less) than (normal|usual)\b|\bunusual\b|\brent(al)?\b|\bwater\b", re.I),
     # a weekend gone is a conversation or recall; a shop's hours, a meal or a meeting on a weekend day isn't the plan
     "weekend": re.compile(r"\b(was|were|did|went|go|last|spent|happened|open|close[sd]?|hours|dinner|lunch|breakfast|"

@@ -828,7 +828,7 @@ def _build_context() -> AppContext:
     model.
     The greenhouse link is there too, on its own temporary folder.
     His learning paths are there too, on a temporary folder, and the household folder's files (his prints), and his
-    fitness store and the action center the quick commands run through."""
+    fitness store and the action center the quick commands run through, and his flock."""
     config = ConfigManager()
     events = EventBus()
     context = AppContext(config=config, events=events)
@@ -879,6 +879,9 @@ def _build_context() -> AppContext:
 
     context.actions = ActionCenter()
     context.fitness = FitnessManager(context, data_dir=_TEMP_DATA_DIR)
+    from core.flock import FlockBook
+
+    context.flock = FlockBook(context, data_dir=_TEMP_DATA_DIR)  # his hens, in the temp folder (2026-12-01)
     context.relationships = RelationshipsManager(context)
     context.classroom = ClassroomManager(context)
     context.textbooks = textbook_manager_module.TextbookManager(context)

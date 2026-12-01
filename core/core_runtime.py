@@ -111,6 +111,8 @@ from core.utility_bills import register_utility_bill_actions
 from core.heat_cost import register_heat_cost_actions
 from core.weight_said import register_weight_said_actions
 from core.meals_said import register_meals_said_actions
+from core.egg_sales import register_egg_sales_actions
+from core.money_periods import register_money_made_actions
 from core.goods_price import register_goods_price_actions
 from core.land_need import register_land_need_actions
 from core.quit_runway import register_quit_runway_actions
@@ -424,6 +426,8 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_land_need_actions(registry)  # the land self-sufficiency takes
     register_weight_said_actions(registry)  # his weight goal, calories and trend
     register_meals_said_actions(registry)  # what he ate, said, and his day of food
+    register_egg_sales_actions(registry)  # starting to sell his eggs
+    register_money_made_actions(registry)  # everything he took in for a period
     register_quit_runway_actions(registry)  # what quitting his job takes
     register_more_sum_actions(registry)  # fruit trees, hives, compost, a pond
     register_estimate_actions(registry)  # generator, battery, canning, pig, well...

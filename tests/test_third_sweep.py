@@ -30,9 +30,11 @@ def test_his_words_reach_each_answer_in_code():
     assert _first("how can I cut my electric bill?") == "cut_electric_bill"
     assert _first("what did I spend on the homestead this year?") == "homestead_spent"
     assert _first("what should I preserve this fall?") == "what_to_preserve"
-    for words in ("how many rabbits do I have", "how much water should I store if the well fails and the tank is low",
-                  "how many chickens do I need for a dozen eggs a week?"):
+    for words in ("how many rabbits do I have", "how much water should I store if the well fails and the tank is low"):
         assert _first(words) is None, words
+    # the hens for a number of eggs is code now (the eighteenth sweep: the model had said 0.4 hens for 10 dozen a
+    # week), never the meat birds' answer
+    assert _first("how many chickens do I need for a dozen eggs a week?") == "hens_for_eggs"
 
 
 def test_a_family_of_four_eating_rabbit_weekly_takes_three_does(monkeypatch):

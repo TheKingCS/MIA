@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2049 files, 434,465 lines; 2049 files describe themselves; 23,349 of 23,495 classes and functions are documented.
+2051 files, 434,863 lines; 2051 files describe themselves; 23,363 of 23,509 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-800 files, 234,641 lines; 11,441 of 11,519 classes and functions documented
+801 files, 234,936 lines; 11,449 of 11,527 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -243,6 +243,7 @@
 - `core/drills.py`: Scenario drills: the simulator for a course without a board (docs/future/INTERACTIVE_LABS_PLAN.md, step 4; Zac, 2026-11-25: the ESP32 labs "could be used as a standard for other teaching areas", and what he liked most was trying it in a simulator first). A drill puts him in a situation and asks a fe
 - `core/dungeon_actions.py`: The Dungeon's actions (DEC-0046, core/work_dungeon.py) on the action contract: proposed in plain words with the loot they bring, approved, run, undoable.
 - `core/dungeon_master.py`: Living Worlds Phase 2 (DEC-0134): a playable turn. The player says what they do; the **model proposes** narrative and the state changes it implies; **authoritative code validates and commits** them; MIA narrates the committed result. This is the spec's hardest rule (§9.1) made real — the language mo
+- `core/egg_sales.py`: "I want to start selling eggs", answered from his own flock in code (the eighteenth live sweep, 2026-12-01: it was the model asking "Should I add eggs to the grocery list?"): what his hens laid this week and how many dozen that is, what a dozen costs him in feed and a carton (his floor price, never 
 - `core/email_drafts.py`: Email drafts (2026-10-01, accounts stage 3): the Assistant can write an email for you, and you choose what happens to it: **Send** (only when you press Send, from your own address, core/mail_send.py), **Copy** it, or open it in your mail app** (a mailto: link). MIA never sends anything by herself; n
 - `core/energy_manager.py`: Manual energy/utility source tracking — 2026-09-09, the last of four "Field Manual" brainstorm items the user picked this session. Original seed: "Solar, generator, propane are currently just Maintenance usage logs by convention — could be a real Power/Energy expansion once real monitoring hardware 
 - `core/eng_bench.py`: "Can this model do engineering for MIA?" measured, not assumed (the local specialists plan, S0a; DEC-0197). The existing model bench (core/model_bench.py) only measures whether a model picks the right tool in conversation; this one measures engineering answers.
@@ -1099,7 +1100,7 @@
 
 ## tests/: the test suite: what each part must do
 
-835 files, 116,362 lines; 9,531 of 9,599 classes and functions documented
+836 files, 116,465 lines; 9,537 of 9,605 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1288,6 +1289,7 @@
 - `tests/test_dungeon_master.py`: Living Worlds Phase 2 (core/dungeon_master.py, DEC-0134): a playable turn where the model proposes and code validates/commits. The model's intents only change state when they pass their check; a quest, item or skill is committed to the store; the turn records a fictional event (DEC-0137), never real
 - `tests/test_eggs_pay.py`: "Are the eggs paying for the feed?" is the flock's own numbers (get_eggs, the egg conversation check 2026-11-26: the spending pace had said "I need two months of your spending").
 - `tests/test_eggs_span.py`: "How many eggs last week?" (core/assistant_goods_actions.py get_eggs): last week, this month and last month read from his words (a follow-up's own first) and counted from the flock's log, both ends counted.
+- `tests/test_eighteenth_sweep.py`: The eighteenth live sweep (2026-12-01): "I want to start selling eggs" from his flock in code (core/egg_sales.py), the hens a number of eggs takes reached in code, "sold 3 dozen eggs for $15" kept as egg sales when there's no egg good, "got paid $1200" kept as income, "how much money did I make this
 - `tests/test_eighth_sweep.py`: An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the predator, one of his products sold to the ledger, cords of firewood to 
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.

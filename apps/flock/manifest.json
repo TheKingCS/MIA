@@ -51,7 +51,8 @@
       "winter_eggs",
       "chickens_an_acre",
       "hen_lost",
-      "hens_added"
+      "hens_added",
+      "start_selling_eggs"
     ],
     "actions": [
       "flock.add",
@@ -92,7 +93,8 @@
       "winter_eggs": "observe",
       "chickens_an_acre": "observe",
       "hen_lost": "act_within_grant",
-      "hens_added": "act_within_grant"
+      "hens_added": "act_within_grant",
+      "start_selling_eggs": "observe"
     },
     "outside": []
   },

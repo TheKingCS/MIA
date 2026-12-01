@@ -22,6 +22,9 @@ sheet's words). From his own records:
   biggest first, and the recurring bills he could look at again; from his records, no advice made up.
 - `afford`: a purchase once against this month's logged income, spending and what's still due (never a bank
   balance: none is linked).
+- `made`: everything he took in for the period (this month when none is said), his household income by where it
+  came from and the shop's sales (the eighteenth live sweep, 2026-12-01: the business plan had said only the
+  business's $0.00, and "where did it come from?" was "not available"); registered as money_made.
 
 `period(words, today)` reads "today", "yesterday", "this week", "last week", "this month", "last month", "this year",
 "last year" and a month by name ("in October": the latest one not after today; "in March 2025" that year, said in
@@ -145,6 +148,52 @@ def shop_made(context, words: str, today: Optional[date] = None) -> str:
     net = revenue - expenses
     return (f"The shop {label}: {_money(revenue)} in sales, {_money(expenses)} in costs, "
             + (f"{_money(net)} profit." if net >= 0 else f"{_money(-net)} behind."))
+
+
+def _sources(context, start: date, end: date) -> list:
+    """(source, amount) of the money he took in between the days, largest first: his household income by category
+    (an "Other" line by what it was, "Egg sales: 3 dozen" as Egg sales) and the shop's sales."""
+    got: dict = {}
+    budget = getattr(context, "budget", None)
+    if budget is not None:
+        s, e = start.isoformat(), end.isoformat()
+        for entry in budget.all_income():
+            if entry.entity_id or not (s <= str(entry.date)[:10] <= e):
+                continue
+            name = entry.category or "Other"
+            if name == "Other" and entry.description:
+                name = entry.description.split(":")[0].strip()[:40] or name
+            got[name] = got.get(name, 0.0) + float(entry.amount or 0)
+    ledger = getattr(context, "ledger", None)
+    if ledger is not None:
+        revenue = ledger.total_revenue(start.isoformat(), end.isoformat())
+        if revenue:
+            got["the shop's sales"] = got.get("the shop's sales", 0.0) + revenue
+    return sorted(((k, v) for k, v in got.items() if v), key=lambda kv: -kv[1])
+
+
+def made(context, words: str = "", today: Optional[date] = None, every: bool = False) -> str:
+    """For "how much money did I make this month?": everything he took in for the period (this month when none is
+    said), household income and the shop's sales, with where the most came from (`every`: each source, for "where did
+    it come from?")."""
+    today = today or date.today()
+    start, end, label = period(words, today) or (today.replace(day=1), today, "this month")
+    rows = _sources(context, start, end)
+    if not rows:
+        return (f"Nothing logged as coming in {label}: no income and no sales. Tell me as it comes (\"got paid "
+                f"{_money(1200)}\", \"sold 3 dozen eggs for {_money(15)}\") and I'll keep count.")
+    total = sum(v for _k, v in rows)
+    shown = rows if every else rows[:3]
+    out = (f"You took in {_money(total)} {label}" if not every else f"Where the {_money(total)} {label} came from") \
+        + ": " + ", ".join(f"{k} {_money(v)}" for k, v in shown)
+    if not every and len(rows) > 3:
+        out += f", and {len(rows) - 3} more"
+    return out + ". That's what's logged; money that came in without being told to me isn't in it."
+
+
+def _made_tool(context, arguments: dict) -> str:
+    """Tool money_made: what he took in for the period his words say."""
+    return made(context, str(arguments.get("question") or ""))
 
 
 def compare(context, category: str = "", today: Optional[date] = None) -> str:
@@ -384,3 +433,19 @@ def afford(context, amount: Optional[float], today: Optional[date] = None) -> st
 def _household(records: list) -> list:
     """Only the household's own records (entity_id ""): a business's bills, income and debts are its own."""
     return [r for r in records if not getattr(r, "entity_id", "")]
+
+
+def register_money_made_actions(registry) -> None:
+    """Registers money_made (what he took in for a period, read only)."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="money_made", domain="budget",
+        description="How much money he took in for a period (this month by default): household income and the shop's "
+                    "sales, by where it came from.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=_made_tool, prompt_arg="question",
+        trigger_phrases=("how much money did i make", "how much did i make", "how much did i earn",
+                         "how much came in"),
+    ))

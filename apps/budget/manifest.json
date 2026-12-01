@@ -89,7 +89,8 @@
       "quit_runway",
       "business_miles",
       "money_leaks",
-      "debt_free"
+      "debt_free",
+      "money_made"
     ],
     "actions": [
       "bill.add",
@@ -193,7 +194,8 @@
       "quit_runway": "act_within_grant",
       "business_miles": "observe",
       "money_leaks": "observe",
-      "debt_free": "observe"
+      "debt_free": "observe",
+      "money_made": "observe"
     },
     "outside": [
       "get_receipt"

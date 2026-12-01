@@ -88,9 +88,15 @@ HIVE_FIRST_YEAR = (500.0, 700.0)  # the first hive: boxes and frames, a package 
 HIVE_MORE = (350.0, 500.0)  # each hive after it: the gear (veil, smoker, tool) is bought once
 
 
+# "where did it come from?" after what he took in (the eighteenth sweep: the plan said "it's not available")
+SOURCE_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:where did (?:it|that|that money|the money|all that) come from|what (?:was|"
+                        r"is) (?:it|that) from|break (?:it|that) down(?: for me)?|what were the sources)\s*[?.!]*\s*$",
+                        re.I)
+
+
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", or ""."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -118,6 +124,8 @@ def kind(prompt: str) -> str:
         return "containers"
     if DEBT_EXTRA_ASK.match(said):
         return "debt_extra"
+    if SOURCE_ASK.match(said):
+        return "source"
     return ""
 
 
