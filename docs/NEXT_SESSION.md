@@ -46,7 +46,13 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   logged by name with calories only as said or from his recipe, and his day of food (core/meals_said.py), all on
   the existing fitness store; "my goal weight is 190" is no longer a weigh-in. The live harness now has
   context.fitness and context.actions (not the undo log: its history writes real files). Open: calorie estimates
-  for meals said would need an eaten-food table (core/food_table.py is for raw recipe ingredients). Next: more
+  for meals said would need an eaten-food table (core/food_table.py is for raw recipe ingredients). An eighteenth:
+  starting to sell eggs from his flock (core/egg_sales.py), the hens a number of eggs takes, egg sales kept (his egg
+  good in its own unit, else as income), "got paid $X" kept (his paycheck marked received when it's its amount),
+  "how much did I make this month?" and "where did it come from?" (money_periods.made), his pantry's recipes. The
+  harness has context.flock. The communication_log.json write seen during a sweep was his running app, not the
+  harness (checked). Open: "ok I did the first one" after "what should I do today?" (the model said it was paid
+  without marking it); "will it last the winter?" after "how much wood do I have" (lumber, by design). Next: more
   multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).

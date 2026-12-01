@@ -39,6 +39,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   with its time at a steady pace, calorie and protein targets kept, "how many calories should I eat?" from his
   target or a rough rule said as rough, his weight's trend, "why?" as the rule (core/weight_said.py); meals said
   logged by name, calories only as he says them or from his own recipe, and his day of food (core/meals_said.py).
+  Then (the eighteenth) selling eggs from his flock (core/egg_sales.py), egg sales and pay kept, what he took in and
+  where it came from (core/money_periods.made), and his pantry's recipes.
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
