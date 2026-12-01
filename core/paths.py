@@ -151,7 +151,8 @@ def _builtins() -> None:
     (core/arduino_path.py), Money basics (core/money_path.py), Small business basics (core/business_path.py) and
     Fishing basics (core/fishing_path.py) and Soldering and the meter (core/soldering_path.py); Greenhouse growing,
     Backyard chickens and Food preservation (core/greenhouse_path.py, core/chickens_path.py,
-    core/preserving_path.py: the self-reliance skills, 2026-11-29), and Homestead crafts (core/crafts_path.py)."""
+    core/preserving_path.py: the self-reliance skills, 2026-11-29), Homestead crafts (core/crafts_path.py), and
+    Off-grid water and power (core/offgrid_path.py, 2026-12-01)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -168,6 +169,7 @@ def _builtins() -> None:
     import core.chickens_path  # noqa: F401  (Backyard chickens, 2026-11-29)
     import core.preserving_path  # noqa: F401  (Food preservation, 2026-11-29)
     import core.crafts_path  # noqa: F401  (Homestead crafts, 2026-11-29)
+    import core.offgrid_path  # noqa: F401  (Off-grid water and power, 2026-12-01)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:
@@ -723,7 +725,20 @@ SOURCES: dict[str, Source] = {
     "sales": Source("sales in the workshop's ledger", "sales", lambda c, since: (
         None if getattr(c, "ledger", None) is None else float(sum(
             1 for r in c.ledger.all_revenue() if (r.amount or 0) > 0 and str(r.date or "")[:10] >= since[:10])))),
+    # his tanks' levels, logged with log_water_level (core/water_budget.py's `water:<tank>` series), for Off-grid
+    # water and power (core/offgrid_path.py, 2026-12-01)
+    "water_levels": Source("tank levels you've logged", "readings", lambda c, since: _water_levels(c, since)),
 }
+
+
+def _water_levels(context, since: str) -> Optional[float]:
+    """How many tank levels he's logged on or after `since` (the data logger's `water:` series); None without the
+    data logger."""
+    logger = getattr(context, "data_logger", None)
+    if logger is None:
+        return None
+    return float(sum(1 for series in logger.list_series() if series.startswith("water:")
+                     for r in logger.readings_for(series) if str(r.timestamp or "")[:10] >= since[:10]))
 
 
 def measure(context, path_id: str, check: Check) -> Optional[float]:

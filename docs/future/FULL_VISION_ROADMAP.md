@@ -42,7 +42,9 @@ By voice: "how self-sufficient am I?", "what's next for my homestead?", "make th
    - A goat or small-livestock course, once its sources are picked.
    - Beekeeping, one of IDEAS 6 to 11.
    - Small engines.
-   - Water and power's own course (rain catchment, a solar sizing course from core/power_picture.py).
+   - Water and power's own course: *built 2026-12-01, Off-grid water and power (core/offgrid_path.py): what the
+     place uses, catching and storing water (passed from his logged tank levels), sizing solar and a battery, and
+     the generator kept safely; the Water and power area's first course on My Homestead.*
 3. **Seasons as a year plan.** The homestead year (core/homestead_year) and each area's season together: what this
    month is for across the nine areas, offered as the month's missions.
 
