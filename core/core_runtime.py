@@ -118,6 +118,7 @@ from core.side_start import register_side_start_actions
 from core.week_fit import register_week_fit_actions
 from core.livestock_sums import register_livestock_actions
 from core.garden_facts import register_garden_fact_actions
+from core.offgrid_cost import register_offgrid_cost_actions
 from core.wood_sell import register_wood_sell_actions
 from core.morning_briefing import register_briefing_actions
 from core.product_pricing import register_product_margin_actions
@@ -368,7 +369,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     """Registers Core's curated Assistant action subset — see this module's docstring (the inventory look-up hears
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes the read
     tools
-    for Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
+    for what going off grid costs (core/offgrid_cost), Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
     cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), what quitting his job takes (core/quit_runway.py), fruit trees, hives, compost and a fish pond (core/more_sums.py), a generator's and a battery's size, canning plants, a pig, a well and more (core/homestead_estimates.py), where his money leaks (core/money_leaks.py), his upkeep's last and next (core/maintenance_said.py), and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
@@ -441,6 +442,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_week_fit_actions(registry)  # his week fitted to his free hours
     register_livestock_actions(registry)  # livestock's land, water and a steer
     register_garden_fact_actions(registry)  # planting depth, honey, canned food's life
+    register_offgrid_cost_actions(registry)  # what going off grid costs
     register_wood_sell_actions(registry)  # what to make and sell from wood
     register_briefing_actions(registry)  # a status report, any time
     register_product_margin_actions(registry)  # what one product keeps

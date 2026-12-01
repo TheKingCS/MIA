@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2065 files, 437,495 lines; 2065 files describe themselves; 23,474 of 23,620 classes and functions are documented.
+2067 files, 437,787 lines; 2067 files describe themselves; 23,490 of 23,636 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-807 files, 236,787 lines; 11,508 of 11,586 classes and functions documented
+808 files, 236,984 lines; 11,514 of 11,592 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -473,6 +473,7 @@
 - `core/obligations.py`: Tax and compliance obligations (DEC-0040; the Business OS spec's first increment, docs/BUSINESS_OS_AUDIT.md): every filing, payment, permit, licence, registration, inspection and renewal the household has to keep, in one list with one calendar.
 - `core/observations_web.py`: Observations' web screen (web/observations.html): what MIA has noticed, in two kinds, read only, as on the desktop:
 - `core/ocr.py`: Reading text out of photos and scanned pages (2026-09-28), so a phone photo of a paper receipt or a scanned manual/textbook works in the document inbox (core/inbox_manager.py) and the textbook tutor (core/textbook_manager.py).
+- `core/offgrid_cost.py`: "What would it cost to go fully off grid?" added up in code (a sweep, 2026-12-01: it went to the model, which can only guess). Each part is one MIA already works out, priced at typical late-2026 figures and said as typical:
 - `core/offgrid_path.py`: Off-grid water and power, a learning program on core/paths.py's method (docs/future/FULL_VISION_ROADMAP.md, the self-reliance layer's "water and power's own course"; Zac's goal, 2026-12-01: "self sufficiency and off grid living"). Four stages: know what you use, catch and store water, make and store
 - `core/offline_library.py`: Her offline library, chosen and fetched (Zac, 2026-11-22: "add as many offline resources as you think would help her to be the most useful offline assistant for all the use cases we have talked about"). The packs are Kiwix ZIM files, read by core/reference_library_manager.py; this module says which 
 - `core/offline_maps.py`: Vector offline maps (build plan step 14; Zac's OK for the outside code, 2026-11-06): an area of OpenStreetMap cut from the Protomaps daily world build into one small file (PMTiles), kept on this PC in `data/maps/`, and drawn by MapLibre on the web's Maps page (`web/vendor/`). Unlike the topo tiles (
@@ -1106,7 +1107,7 @@
 
 ## tests/: the test suite: what each part must do
 
-844 files, 117,246 lines; 9,589 of 9,657 classes and functions documented
+845 files, 117,341 lines; 9,599 of 9,667 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1564,6 +1565,7 @@
 - `tests/test_observations_web.py`: Observations' web screen (core/observations_web.py): findings across apps, and the open insights by source, each with its card (kind, the apps it used, where to settle it: DEC-0113).
 - `tests/test_ocr.py`: Reading photos and scans (core/ocr.py) and how the inbox and the textbook tutor use it. Most tests use a stand-in engine so they run anywhere; the ones marked `needs_tesseract` run the real program when it's installed.
 - `tests/test_offered_phrase.py`: A plain go-ahead to her own offer runs the words she said to say (core/conversation_state.offered_phrase, the live sweep 2026-11-26): only an offer she'd carry out, only one, never an undo, stop or delete. *(1 undocumented)*
+- `tests/test_offgrid_cost.py`: "What would it cost to go fully off grid?" in code (core/offgrid_cost.py; a sweep, 2026-12-01: it went to the model): the route takes the cost questions and leaves the next step and a load's running cost to theirs; the power is sized from his words' kWh, else his essentials said as only those; a par
 - `tests/test_offgrid_path.py`: Off-grid water and power (core/offgrid_path.py): the course is whole and his words find it; its tank check passes from the tank levels he's logged (the data logger's water: series), never his say-so; its safety lines are in its lessons; and it's the Water and power area's course on My Homestead.
 - `tests/test_offline_library.py`: Her offline library (core/offline_library.py, core/pack_index.py; Zac, 2026-11-22): the chosen packs and their sets, Kiwix's catalog read, a download resumed and checked against Kiwix's own hash (a wrong one never installed), one runner at a time, the older version replaced, her own index for packs 
 - `tests/test_offline_library_fallback.py`: With no packs or nothing matching (the live sweep, 2026-11-25), the offline library's look-up tells the model to answer from what it knows, never a sentence about "her library" said to him as the answer. And "what should I plant in the spring?", which the model had answered from nothing, is what's d

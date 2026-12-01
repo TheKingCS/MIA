@@ -51,7 +51,8 @@
       "cords_a_winter",
       "propane_tank",
       "load_cost",
-      "stove_size"
+      "stove_size",
+      "offgrid_cost"
     ],
     "actions": [
       "energy.reading",
@@ -84,7 +85,8 @@
       "cords_a_winter": "observe",
       "propane_tank": "observe",
       "load_cost": "observe",
-      "stove_size": "observe"
+      "stove_size": "observe",
+      "offgrid_cost": "observe"
     },
     "outside": []
   },

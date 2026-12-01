@@ -85,7 +85,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   embeddings (the nomic model answers on the processor fine; scratchpad where.py does both). Then when to harvest,
   a crop's plants for his household, how often upkeep, a wood stove's size (a34d36ad); the garden's year and this
   year's jars (1fa0405c); what one product keeps, what to make next, the filament left (224a3bbd); his to-do list
-  and next lesson (bb4a0e05). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  and next lesson (bb4a0e05); whether the garden pays for itself (56b360d4); what going fully off grid costs
+  (core/offgrid_cost.py: power and battery for his kWh or his essentials, backup, a well, a wood stove, totalled,
+  leaving out what he says he has; K-0514). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

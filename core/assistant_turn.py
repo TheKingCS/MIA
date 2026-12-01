@@ -2359,6 +2359,19 @@ _OWN_TOOLS = (
     ("get_learning_progress", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) my next lesson|what am i learning|where am i "
                                          r"(?:in|on) my (?:lessons|courses)|how(?:'s| is) my learning going|what lesson "
                                          r"(?:is|am i on) next)\s*[?.!]*\s*$", re.I), False),
+    # what going fully off grid would cost, added up in code (a sweep, 2026-12-01: it went to the model); never "what's
+    # my next step to go off grid" (offgrid_next), "what would it take to go off grid?" (what he needs, not its price)
+    # or a load's running cost
+    ("offgrid_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what (?:would|will|does|do|did) it (?:cost|run)|how much (?:would|"
+                                r"will|does|do|did) it (?:cost|take|run)) "
+                                r"(?:me |us )?to (?:go|get|be|live|take (?:the|my|our) (?:house|place|homestead)) (?:fully |"
+                                r"completely |totally |all the way |100% )?off(?: the)?[- ]grid|(?:what|how much) (?:would|will|"
+                                r"does) (?:going|getting|living) (?:fully |completely |totally )?off(?: the)?[- ]grid cost(?: "
+                                r"me| us)?|what(?:'s| is| would be) the (?:total )?cost (?:of|to) (?:going|go|get|getting) "
+                                r"(?:fully |completely )?off(?: the)?[- ]grid)(?: (?:here|for (?:the|my|our) (?:house|place|"
+                                r"homestead)))?(?:,? (?:if|when|since) (?:we|i) (?:use|(?:already )?(?:have|own|got)) "
+                                r"[^?.!]{1,60}|,? (?:we|i) (?:use|(?:already )?(?:have|own|got)) [^?.!]{1,60})?"
+                                r"\s*[?.!]*\s*$", re.I), True),
     ("how_prepared", re.compile(r"^(?!.*\b(?:fridge|freezer|power|outage)\b)\s*(?:hey mia,? )?how long (?:will|would|could|can) "
                                 r"(?:my|our|the) (?:food|pantry|food storage|stored food|food supply|water and food|"
                                 r"food and water) last(?: (?:us|me))?\s*[?.!]*\s*$", re.I), False),
