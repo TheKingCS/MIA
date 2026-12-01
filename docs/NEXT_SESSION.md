@@ -24,7 +24,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   prints, cutting the electric bill, homestead spending, what to preserve (1ebe97f7); a fourth: butchering age, hay,
   flock feed cost, the cheapest heat with his fuel prices (8c63471c); then pricing his goods from his recipe
   (core/goods_price.py), the acres self-sufficiency takes (core/land_need.py) and what quitting his job takes
-  (core/quit_runway.py, 85123550), each reviewed and fixed (1fb95f5b). Next: another live sweep.
+  (core/quit_runway.py, 85123550), each reviewed and fixed (1fb95f5b); a fifth sweep: fruit trees, hives, compost,
+  a fish pond (core/more_sums.py, 46c17032). Open from it: "how much rainwater can I collect?" (rain_catchment needs
+  his roof and his town's yearly rain) and "how many hours did I work this week?". Next: another live sweep.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
