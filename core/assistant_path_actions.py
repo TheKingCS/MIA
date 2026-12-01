@@ -241,12 +241,13 @@ def _action_check(context, arguments: dict) -> str:
 
 
 def _action_progress(context, arguments: dict) -> str:
-    """Tool learning_progress: how each path (or the one named) is going, and what's next."""
+    """Tool learning_progress: how each path (or the one named, by `path` or in his own words, `question`) is going,
+    and what's next."""
     book = _book(context)
     if book is None:
         return "Learning paths aren't on this MIA."
     paths.ensure_homework(context)
-    words = str(arguments.get("path") or "")
+    words = str(arguments.get("path") or arguments.get("question") or "")
     chosen = _which(context, book, words) if words else None
     programs = [chosen] if chosen else [paths.program_of(context, p) for p in book.started()]
     programs = [p for p in programs if p is not None]

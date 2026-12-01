@@ -14,6 +14,8 @@ calories a gram, and "how's my weight going?" was "I don't have any information 
 - **Calories** (`calories`): his plan's number and today's total when he has one; else a rough start from his last
   weigh-in (14 to 16 calories a pound to hold, about 500 a day less to lose a pound a week, never under 1,500 without
   a doctor), said as rough, his weigh-ins being the real check.
+- **Protein** (`protein`): his plan's protein target and today's; else 0.7 to 1 g a pound of his last weigh-in when
+  he trains or is losing fat, the RDA's 0.36 the floor (a sweep, 2026-12-01: it went to the model).
 - **The trend** (`trend_said`): his last weigh-in, the 7-day average, the weekly rate, the change since he started,
   and when he's on track to reach his goal.
 
@@ -251,6 +253,41 @@ def calories(context, today: Optional[date] = None) -> str:
                   f"calories to {pick:,}\" to keep one.")
 
 
+PROTEIN_G_PER_LB = (0.7, 1.0)  # active, lifting or losing fat while keeping muscle (sports-nutrition guidance)
+PROTEIN_RDA_G_PER_LB = 0.36  # the RDA, 0.8 g a kilogram: the floor for anyone
+
+
+def protein(context, today: Optional[date] = None) -> str:
+    """For "how much protein should I eat?": his plan's protein target and today's, else a range from his last
+    weigh-in (0.7 to 1 g a pound when he trains or is losing fat, the RDA's 0.36 the floor), said as guidance."""
+    today = today or date.today()
+    fit = _fit(context)
+    if fit is None:
+        return "Fitness isn't on this MIA."
+    targets = fit.plan.get("targets") or {}
+    try:
+        eaten = fit.day_totals(today.isoformat())["totals"].get("protein_g")
+    except Exception:  # noqa: BLE001 - today's total is one part
+        eaten = None
+    today_said = f" Today so far: {round(eaten)} g." if eaten else ""
+    if targets.get("protein_g"):
+        return f"Your target is {targets['protein_g']:g} g of protein a day.{today_said}"
+    from core.fitness_manager import convert
+
+    units = fit.plan.get("units") or "lb"
+    latest = fit.weight_trend(today).get("latest")
+    if latest is None:
+        return ("Tell me your weight (\"I weigh 212\") and I'll work out your protein: about 0.7 to 1 g a pound when "
+                "you train or are losing fat.")
+    pounds = convert(latest, units, "lb")
+    low, high = round(pounds * PROTEIN_G_PER_LB[0] / 5) * 5, round(pounds * PROTEIN_G_PER_LB[1] / 5) * 5
+    floor = round(pounds * PROTEIN_RDA_G_PER_LB / 5) * 5
+    return (f"At your last weigh-in ({_num(latest)} {units}): about {low} to {high} g of protein a day if you train or "
+            f"are losing fat and want to keep muscle; {floor} g is the minimum anyone needs (the RDA). Spread it over "
+            f"your meals: eggs (6 g each), chicken or beef (about 25 g in 4 oz), beans (15 g a cup).{today_said} "
+            "Kidney trouble changes this: check with your doctor.")
+
+
 def trend_said(context, today: Optional[date] = None) -> str:
     """For "how's my weight going?": his last weigh-in, the 7-day average, the weekly rate, the change since he
     started, and when he's on track for his goal."""
@@ -358,8 +395,8 @@ def _target_tool(context, arguments: dict) -> str:
 
 
 def register_weight_said_actions(registry) -> None:
-    """Registers set_weight_goal and set_fitness_target (kept in his plan, undoable), calories_to_eat and
-    weight_trend (read only)."""
+    """Registers set_weight_goal and set_fitness_target (kept in his plan, undoable), calories_to_eat,
+    protein_to_eat and weight_trend (read only)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -386,6 +423,13 @@ def register_weight_said_actions(registry) -> None:
         parameters={"type": "object", "properties": {}, "required": []},
         handler=lambda c, a: calories(c),
         trigger_phrases=("how many calories should", "calories should i eat", "how many calories do i need"),
+    ))
+    registry.register(AssistantAction(
+        name="protein_to_eat", domain="workout",
+        description="How much protein he should eat a day: his plan's target and today's, or a range from his weight.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=lambda c, a: protein(c),
+        trigger_phrases=("how much protein", "protein should i eat", "protein do i need", "grams of protein"),
     ))
     registry.register(AssistantAction(
         name="weight_trend", domain="workout",

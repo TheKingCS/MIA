@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2077 files, 440,463 lines; 2077 files describe themselves; 23,611 of 23,757 classes and functions are documented.
+2078 files, 440,581 lines; 2078 files describe themselves; 23,616 of 23,762 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-811 files, 238,948 lines; 11,579 of 11,657 classes and functions documented
+811 files, 239,013 lines; 11,580 of 11,658 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1110,7 +1110,7 @@
 
 ## tests/: the test suite: what each part must do
 
-852 files, 118,053 lines; 9,655 of 9,723 classes and functions documented
+853 files, 118,106 lines; 9,659 of 9,727 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1845,6 +1845,7 @@
 - `tests/test_turn_harness.py`: Turns through the real engine with a scripted model (roadmap 2.8, 2026-11-10): the server built on the real headless context (build_core_context), the real model manager with a backend that replies from a script, and the real tools. Each test says what was asked, what the model "chose", and checks w
 - `tests/test_turn_trace.py`: Turn traces (DEC-0067, core/turn_trace.py): one line per turn, how it was answered and how long it took; never a private turn, never a password.
 - `tests/test_twentieth_sweep.py`: The twentieth live sweep (2026-12-01): "I want to save $5000 by summer" is a savings goal and "how much a week is that?" its week (core/savings_goals); a freezer making a noise or going warm is fixed steps, the meat first (core/home_trouble); winter eggs and their light are code even with no flock l
+- `tests/test_twenty_eighth_sweep.py`: A sweep (2026-12-01) of everyday life questions that went to the model: protein from his plan or his weight (core/weight_said.protein) and how a learning path of his is going ("how far along am I in my guitar practice?", the learning_progress tool by his own words, only for a path he's started). Pla
 - `tests/test_twenty_fifth_sweep.py`: A sweep (2026-12-01) of making money and producing: a log's board feet by the three log rules and what a sawmill costs and earns (core/log_scale.py), and what homestead goods sell for (core/farm_prices.py), each of which went to the model. Placeholder figures only.
 - `tests/test_twenty_first_sweep.py`: The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar panels to run a chest freezer?" sizes the freezer alone (core/solar_s
 - `tests/test_twenty_fourth_sweep.py`: A sweep (2026-12-01) of the flock, money and haying: eggs on hand straight to get_eggs; what to do with extra eggs and how many hens an egg profit takes (core/egg_sales); when to cut hay by the forecast's dry days (core/homestead_sums.hay_cut); feed spending counting the flock book's feed (the budge

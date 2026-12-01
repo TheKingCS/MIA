@@ -2204,6 +2204,11 @@ _OWN_TOOLS = (
                                       r"kcal|cals?|g|grams?)?(?: (?:a|per) day)?\s*[.!]?\s*$|^\s*(?:hey mia,? )?my (?:daily "
                                       r")?(?:calorie|protein) (?:target|goal) is \d[\d,]{1,5} ?(?:calories|kcal|g|grams?)?"
                                       r"(?: (?:a|per) day)?\s*[.!]?\s*$", re.I), True),
+    # protein from his plan or his weight (a sweep, 2026-12-01: it went to the model)
+    ("protein_to_eat", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many grams of) protein (?:should|do|can) (?:i|we) "
+                                  r"(?:eat|have|need|get|be eating)(?: (?:a|per|each) day)?(?: to (?:build|gain|keep) "
+                                  r"muscle| to lose (?:weight|fat))?|what(?:'s| is) my protein (?:target|goal)|am i "
+                                  r"(?:eating|getting) enough protein)\s*[?.!]*\s*$", re.I), False),
     ("calories_to_eat", re.compile(r"^\s*(?:hey mia,? )?(?:how many calories (?:(?:should|can) (?:i|we) (?:eat|have|need|"
                                    r"be eating|get)|do (?:i|we) need|do i eat)(?: (?:a|per) day| each day)?(?: to (?:lose|drop|cut|gain) "
                                    r"(?:weight|fat|\d{1,3} ?(?:lbs?|pounds?|kgs?)))?|what should my calories be|"
@@ -2417,6 +2422,14 @@ _OWN_TOOLS = (
     ("get_learning_progress", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) my next lesson|what am i learning|where am i "
                                          r"(?:in|on) my (?:lessons|courses)|how(?:'s| is) my learning going|what lesson "
                                          r"(?:is|am i on) next)\s*[?.!]*\s*$", re.I), False),
+    # how a learning path of his is going (core/paths; a sweep, 2026-12-01: "how far along am I in my guitar practice?"
+    # went to the model); only for a path he's started (the gate)
+    ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?(?:how far (?:along )?am i (?:in|on|with) (?:my )?[a-z0-9' -]{3,30}?"
+                                     r"|how am i (?:doing|coming along|getting on) (?:on|with|at) (?:my )?[a-z0-9' -]{3,30}?"
+                                     r"|how(?:'s| is) (?:my )?[a-z0-9' -]{3,30}? (?:going|coming along|practice going)"
+                                     r"|where am i (?:at )?(?:in|on|with) (?:my )?[a-z0-9' -]{3,30}?)"
+                                     r"(?: (?:practice|practicing|lessons?|course|learning|path))?(?: so far)?\s*[?.!]*\s*$",
+                                     re.I), True),
     # what going fully off grid would cost, added up in code (a sweep, 2026-12-01: it went to the model); never "what's
     # my next step to go off grid" (offgrid_next), "what would it take to go off grid?" (what he needs, not its price)
     # or a load's running cost
@@ -3580,7 +3593,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows), and
+    good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3614,6 +3627,13 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "learning_progress":
+            from core import paths
+
+            book = getattr(context, "paths", None)
+            program = paths.find_program(context, said)
+            if book is None or program is None or program.id not in book.started():
+                continue  # "how's my day going?", "how's the truck coming along?": never a learning path's
         if name == "farm_price":
             from core import farm_prices
 

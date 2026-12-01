@@ -104,8 +104,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   "3 dozen" for "a dozen", sun hours on solar, "and peppers?" after tomato plants, and garlic's harvest (K-0520).
   Then fill-ups and gas mileage (core/fuel_log.py): "filled up the truck with 15 gallons for $52 at 52,300 miles"
   keeps the gallons, the odometer (so the oil change can come due) and the money; "what's my gas mileage?" (K-0521).
-  Not done: a bank import still double-counts a said fill-up (as every said expense; match imports on date and
-  amount within Transportation). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  A bank statement's line he'd already said (the same amount up to 3 days before it posted) is kept once, named in
+  the import's summary (c357dee2). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
