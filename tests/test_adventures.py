@@ -119,6 +119,7 @@ def test_the_morning_offers_a_project_just_started_then_todays_event_and_it_mean
     assert "Build the chicken coop (on your calendar today)" in adventures.morning_line(world, TODAY)
     project = world.projects.add_project("Spice rack", status="Active")
     world.projects.update_project(project.project_id, status="Active")
+    project.created_at = f"{TODAY.isoformat()}T08:00:00"  # started on the test's day, whatever the real one is
     line = adventures.morning_line(world, TODAY)
     assert line.startswith("An adventure in view: Spice rack (a project you just started)")
     said = adventures.make(world, words="make it an adventure")  # "it": the one in view
@@ -240,7 +241,8 @@ def test_the_morning_offers_only_an_event_that_names_something_to_build(world):
 def test_an_offer_alone_never_makes_a_silent_morning_speak(world):
     from core import morning_briefing
 
-    world.projects.add_project("Spice rack", status="Active")
+    project = world.projects.add_project("Spice rack", status="Active")
+    project.created_at = f"{TODAY.isoformat()}T08:00:00"  # started on the test's day, whatever the real one is
     assert adventures.in_view(world, TODAY) is not None
     assert morning_briefing.briefing(world, datetime(2026, 11, 30, 7)) == ""
 

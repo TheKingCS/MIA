@@ -1615,7 +1615,7 @@ def composed_with(plan: Plan, prompt: str) -> list[Plan]:
 
 def gather(context, plan: Plan, prompt: str, today: Optional[date] = None, also: tuple = ()) -> Sheet:
     """Fills a sheet for a plan (and any plans composed onto it) by running their gatherers; a gatherer that fails is
-    logged and the rest still run.
+    logged and the rest still run. Then what it also touches elsewhere (core/also_touches.add_to).
     """
     sheet = Sheet(plan.name, plan.title)
     for each in (plan, *also):
@@ -1626,6 +1626,12 @@ def gather(context, plan: Plan, prompt: str, today: Optional[date] = None, also:
     if also:
         sheet.title = " and ".join([plan.title, *(p.title for p in also)])
         sheet.composed = [p.name for p in also]
+    try:  # the one or two facts from elsewhere in his life it connects to (UNIFIED_INTELLIGENCE step 4)
+        from core import also_touches
+
+        also_touches.add_to(context, sheet, today or date.today())
+    except Exception:
+        log.exception("Also touches failed for %s", plan.name)
     return sheet
 
 

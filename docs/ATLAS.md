@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2003 files, 424,935 lines; 2003 files describe themselves; 22,916 of 23,062 classes and functions are documented.
+2005 files, 425,130 lines; 2005 files describe themselves; 22,927 of 23,073 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-779 files, 227,595 lines; 11,187 of 11,265 classes and functions documented
+780 files, 227,730 lines; 11,193 of 11,271 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -21,6 +21,7 @@
 - `core/adventures.py`: Adventures (docs/MISSION_SYSTEM.md section 1; roadmap item 4 in docs/future/FULL_VISION_ROADMAP.md): "anything outside the norm, built from that day's project". Three things become one: **a project started**, **a calendar event that isn't routine** (one that doesn't repeat), or **his words**, "today
 - `core/agent_activity.py`: The Dashboard's Agent Activity (DEC-0153, Zac 2026-11-11: "All of these"): what MIA did on her own and what the agents that build her are doing, in one card, each line opening where it came from.
 - `core/alarm_manager.py`: Backs the Alarm tool (modules/toolbox/tools/alarm_tool.py) — persisted to data/alarms.json, same durability pattern as core.calendar_manager.CalendarManager.
+- `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
@@ -1078,7 +1079,7 @@
 
 ## tests/: the test suite: what each part must do
 
-810 files, 113,923 lines; 9,352 of 9,420 classes and functions documented
+811 files, 113,983 lines; 9,357 of 9,425 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1102,6 +1103,7 @@
 - `tests/test_adventures.py`: Adventures (core/adventures.py; docs/MISSION_SYSTEM.md section 1): a project started, a one-off event today or his words ("today I'm building a bench") made a mission named for its guild and his rank, its objectives the real steps; a project's tasks ticking themselves (the project_task measure), one
 - `tests/test_alarm_manager.py`: Unit tests for core.alarm_manager. Isolates _DATA_DIR/_ALARMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths). check_due() takes `now` as a plain datetime rather than reading the real clock, so firing behavior is tested with fixed timestamps 
 - `tests/test_alarm_tool.py`: Unit test for modules.toolbox.tools.alarm_tool.format_alarm_row — pure formatting logic, no Qt event loop needed.
+- `tests/test_also_touches.py`: Every sheet has "also touches" (core/also_touches.py; UNIFIED_INTELLIGENCE step 4): a money answer gets what the business is still owed and the quotes out, a repair gets the orders due this week, the business gets filament running low, the homestead gets an invention that needs him; each from the re
 - `tests/test_ambient.py`: MIA's ambient view for the second monitor, flowing to one monitor when the other goes (core/ambient.py, gui/ambient_screens.py, DEC-0231, Zac's Q-80).
 - `tests/test_answer_compare.py`: How MIA answers (DEC-0138): offering an answer two ways, the facts checked, the picks and the screen, and the voice tools that run the same style.* actions.
 - `tests/test_answer_ratings.py`: Rating her answers (DEC-0067, core/answer_ratings.py): a 👍 is kept as a rating, a 👎 is kept and still reaches the Fix-It Log, and each person's ratings are their own.

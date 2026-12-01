@@ -85,6 +85,7 @@ def test_a_business_with_nothing_in_it_says_nothing_in_the_morning(shop):  # noq
 def test_in_the_briefing_what_waits_is_said_mondays_or_when_its_new(shop):  # noqa: F811
     book = _book(shop)
     order = book.add_order("Chairs", status="Ready", due_date="2026-11-28", price=0)
+    order.created_at = "2026-11-20T09:00:00"  # made well before, whatever the real day is: never "new yesterday"
     assert bm.line(shop, TODAY, weekly=True) == ""  # late since last week, nothing new: not today
     assert "Chairs (due Nov 28) past due" in bm.line(shop, date(2026, 11, 30), weekly=True)  # a Monday
     assert "past due" in bm.line(shop, date(2026, 11, 29), weekly=True)  # late since yesterday: new
