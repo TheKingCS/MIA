@@ -136,6 +136,32 @@
         btn("Put On My Bench", "btn-amber btn-small", () => MIAShell.act({ kind: "invention.bench", params: { invention_id: inv.id } }))));
   }
 
+  // A trend line of the last day's values, drawn from core's numbers.
+  function trend(values) {
+    if (!values || values.length < 2) return null;
+    const lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
+    const pts = values.map((v, i) => (i * 100 / (values.length - 1)).toFixed(1) + "," + (28 - ((v - lo) / span) * 24).toFixed(1)).join(" ");
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 30");
+    svg.setAttribute("class", "inv-trend");
+    svg.setAttribute("aria-hidden", "true");
+    const line = document.createElementNS(NS, "polyline");
+    line.setAttribute("points", pts);
+    svg.appendChild(line);
+    return svg;
+  }
+
+  function livePanel(inv) {
+    const p = inv.panel;
+    if (!p) return null;
+    return el("div", { class: "glass inv-panel" },
+      el("h4", {}, p.quiet ? "Live · not heard from lately" : "Live · heard " + (p.heard || "").replace("T", " ")),
+      p.needs.length ? el("ul", { class: "warn" }, p.needs.map((n) => el("li", {}, n))) : null,
+      el("div", { class: "inv-tiles" }, p.readings.map((r) => el("div", { class: "inv-tile" },
+        el("div", { class: "row-title" }, r.said), trend(r.trend), el("div", { class: "dim" }, r.at ? r.at.replace("T", " ") : "")))));
+  }
+
   function card(inv) {
     const pic = inv.sketch_file ? el("img", { class: "inv-sketch", alt: inv.name + ", your sketch", loading: "lazy" }) : null;
     if (pic) MIA.image("/api/inventions/sketch/" + inv.sketch_file).then((src) => { if (src) pic.src = src; });
@@ -144,7 +170,7 @@
         el("p", { class: "dim" }, [inv.stage, inv.design ? "about " + dollars(inv.design.cost) : null].filter(Boolean).join(" · "))),
         el("select", { "aria-label": "Stage", onchange: (e) => MIAShell.act({ kind: "invention.update", params: { invention_id: inv.id, stage: e.target.value } }, { quick: true }) },
           page.stages.map((s) => el("option", { value: s, selected: s === inv.stage ? "" : null }, s)))),
-      pic, inv.need ? el("p", {}, inv.need) : null,
+      livePanel(inv), pic, inv.need ? el("p", {}, inv.need) : null,
       el("h4", {}, "Building blocks"), blockRows(inv), alternatives(inv),
       inv.questions.length ? el("div", {}, el("h4", {}, "To decide"), el("ul", {}, inv.questions.map((q) => el("li", {}, q)))) : null,
       designPart(inv),

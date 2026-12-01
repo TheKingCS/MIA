@@ -2474,3 +2474,8 @@ body.sel-card { background: var(--bg); color: var(--text); margin: 0; font-famil
 .inv-sketch { max-width: 100%; max-height: 320px; border-radius: var(--radius); border: 1px solid var(--line); margin: 8px 0; }
 .inv-read, .inv-code { font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; overflow-x: auto; max-height: 360px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+.inv-panel { padding: 10px 12px; margin: 8px 0; }
+.inv-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.inv-tile { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.inv-trend { width: 100%; height: 30px; }
+.inv-trend polyline { fill: none; stroke: rgba(var(--rgb-accent), 0.9); stroke-width: 1.5; }

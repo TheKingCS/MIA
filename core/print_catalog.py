@@ -199,6 +199,20 @@ def _pipe_clip(s: dict) -> dict:
     return _done([("clip", shape.tris)], (2 * tab, outer + 4, width), shape.volume)
 
 
+def _cross_clamp(s: dict) -> dict:
+    """Half of a hoop house cross connector: a sleeve that snaps round the pipe (open 100 degrees at the front) on a
+    square back plate as tall as the sleeve, so it prints standing, nothing in the air. Two halves bolted back to back
+    through the plate's four corners, one turned a quarter turn, hold a hoop and a purlin crossed at 90 degrees (the
+    plate is square, so the holes meet either way)."""
+    inner = s["pipe"] + 0.4  # a sliding fit: the bolts do the clamping
+    wall = s["wall"]
+    outer = inner + 2 * wall
+    side = outer + 24  # room for a bolt outside the sleeve at each corner
+    shape = _Shape().arc(0, 0, 0, side, outer, inner, 90 + 50, 450 - 50)
+    shape.box(-side / 2, -outer / 2 - 5, 0, side / 2, -outer / 2 + 2, side)  # the plate, overlapping the sleeve 2 mm
+    return _done([("clamp", shape.tris)], (side, outer + 5, side), shape.volume)
+
+
 def _hook(s: dict) -> dict:
     """A plate to screw on, an arm out, and a lip at the end so a tool's handle stays on: its profile drawn flat and
     as thick as the hook is wide, so it prints on its side with nothing hanging in the air."""
@@ -258,6 +272,14 @@ ITEMS = (
           Size("width", "Clip width", 15, 8, 40)),
          PETG, "As it's made, its profile flat on the bed (no supports); drill the screw holes, or add them in the "
                "slicer."),
+    Item("cross-clamp", "Hoop house cross connector (half)", "greenhouse",
+         "Joins a ridge purlin to each hoop at 90 degrees: print two halves, turn one a quarter turn, and bolt them back "
+         "to back through the four corners (1/4 in or M6 bolts and nylock nuts). For a purlin a different size from "
+         "the hoops, print one half at each size.",
+         (Size("pipe", "Pipe's outside diameter (3/4 in EMT 23.4, 1 in EMT 29.5, 1/2 in EMT 17.9, 3/4 in PVC 26.7)",
+               23.4, 12, 60), Size("wall", "Wall", 4, 3, 6)),
+         PETG, "Standing on its plate's edge as it's made (no supports); 5 walls and 40% infill: it takes wind load. "
+               "Drill the four corner holes 1/4 in (6.5 mm), 7 mm in from each corner."),
     Item("hook", "Tool hook", "workshop", "Screws to a wall or a post: hangs a rake, hose or tool by its handle.",
          (Size("width", "Width", 20, 12, 50), Size("reach", "Reach", 40, 20, 100), Size("height", "Plate height", 50,
                                                                                          30, 120)),
@@ -274,6 +296,7 @@ ITEMS = (
 BY_ID = {item.id: item for item in ITEMS}
 _MAKERS = {"film-clip": _film_clip, "seed-pot": _seed_pot, "label": _label, "winder": _winder, "dibber": _dibber,
            "egg-rack": _egg_rack, "pipe-clip": _pipe_clip, "hook": _hook, "enclosure": _enclosure,
+           "cross-clamp": _cross_clamp,
            "spacer": _spacer}
 
 
@@ -411,6 +434,8 @@ def named(words: str) -> Optional[Item]:
 # What he might say he needs, and the part that answers it (Jarvis round 20: "the hose keeps falling off the post"
 # is a pipe clip at the hose's size). Each a pattern over his words, the most particular first.
 NEEDS = (
+    (r"\b(?:purlins?|cross ?connectors?|pipe connectors?|connect(?:or|ing)? (?:the )?(?:hoops|pipes))\b|"
+     r"\b(?:hoop ?house|greenhouse|high tunnel)\b.*\bconnect\w*\b", "cross-clamp"),
     (r"\b(?:greenhouse|hoop ?house|high tunnel)\b.*\b(?:plastic|film|cover|sheeting)\b|\b(?:plastic|film|cover|"
      r"sheeting)\b.*\b(?:greenhouse|hoop ?house|hoops?)\b", "film-clip"),
     (r"\b(?:hose|pipe|drip ?line|irrigation|water line|pex|pvc)\b", "pipe-clip"),
@@ -440,14 +465,15 @@ TRADE_SIZES = (
 def suggest(words: str) -> Optional[dict]:
     """Pure logic. The part his need calls for (Jarvis round 20): {item, sizes, why}, from what he says is wrong or
     wanted ("the hose keeps falling off the post", "the greenhouse plastic blows loose", "my seedlings get mixed up"),
-    with a pipe or hose's trade size read as its outside diameter; None when no part answers it."""
+    with a pipe or hose's trade size read as its outside diameter for any part sized by its pipe (the clips and the
+    hoop house cross connector); None when no part answers it."""
     import re
 
     said = " ".join(str(words or "").lower().replace("’", "'").split())
     for pattern, item_id in NEEDS:
         if re.search(pattern, said):
             item, sizes = BY_ID[item_id], {}
-            if item_id in ("pipe-clip", "film-clip"):
+            if any(size.key == "pipe" for size in item.sizes):  # any part sized by its pipe
                 diameter = next((mm for p, mm in TRADE_SIZES if re.search(p, said)), None)
                 if diameter is not None:
                     sizes["pipe"] = diameter

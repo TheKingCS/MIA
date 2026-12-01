@@ -668,7 +668,8 @@ SECURITY_HEADERS = {
 
 def create_app(context: AppContext) -> FastAPI:
     """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), sensors send their readings to
-    /api/sensors/reading with their own key (core/sensors.py), and the phone's autofill asks /api/passwords/autofill
+    /api/sensors/reading with their own key (core/sensors.py), a sketch sent to /api/inventions/sketch is read in
+    pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
     core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
@@ -1983,10 +1984,23 @@ def create_app(context: AppContext) -> FastAPI:
     async def inventions_sketch(request: Request, profile_id: str = Depends(require_profile_id)) -> dict:
         """His sketch of an idea (core/inventions.read_sketch): kept in the household's inventions folder and read
         by this PC's vision model; answers {title, words, file, plants, idea} for the page to keep with Keep It
-        (invention.add). Nothing leaves the PC."""
+        (invention.add). Read in pieces and refused at 15 MB as it comes in (never held whole first). Nothing leaves
+        the PC."""
         from core import inventions
 
-        data = await request.body()
+        try:
+            declared = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            declared = 0
+        if declared > inventions.SKETCH_MAX:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "That picture is over 15 MB.")
+        chunks, size = [], 0
+        async for chunk in request.stream():  # read in pieces, stopped at the limit whatever the header said
+            size += len(chunk)
+            if size > inventions.SKETCH_MAX:
+                raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "That picture is over 15 MB.")
+            chunks.append(chunk)
+        data = b"".join(chunks)
         try:
             return inventions.read_sketch(view_for(context, profile_id), data)
         except ValueError as problem:

@@ -5,7 +5,8 @@ tests.test_print_catalog
 The print catalog (core/print_catalog.py): every item builds at its default sizes and fits the printer's bed, a size
 out of its range is said and never stretched, a part too big for the bed is refused, making one writes its STL files in
 his prints folder without overwriting an earlier one (the slicer stood in for), each has a picture in the theme's own
-colour, and his words name the right item, homestead parts first.
+colour, and his words name the right item, homestead parts first; the hoop house cross connector's plate is square
+so two halves bolt crossed, and his words size it.
 """
 
 from __future__ import annotations
@@ -76,3 +77,14 @@ def test_his_words_name_the_item_and_by_voice_it_is_listed_and_made(home):
     assert _print_catalog(home, {"item": "pipe clip", "sizes": {"pipe": 26.7}}).startswith("Made pipe-wall-clip.stl")
     assert ACTION_TYPES["printcatalog.make"].describe(home, {"item": "label"}).startswith(
         "Make a plant label stake (25 x 120 x 2.4 mm)")
+
+
+def test_a_hoop_house_cross_connector_is_square_so_two_halves_bolt_either_way_and_his_words_size_it():
+    from core import print_catalog
+
+    got = print_catalog._MAKERS["cross-clamp"]({"pipe": 23.4, "wall": 4})
+    width, depth, height = got["outside"]
+    assert width == height == 23.8 + 8 + 24  # the plate square: a quarter turn lines the corner holes up
+    found = print_catalog.suggest("I need hoop house pipe connectors for the purlin on 3/4 inch EMT")
+    assert found["item"].id == "cross-clamp" and found["sizes"] == {"pipe": 23.4}
+    assert print_catalog.suggest("the greenhouse plastic blows loose on 1 inch emt hoops")["sizes"] == {"pipe": 29.5}

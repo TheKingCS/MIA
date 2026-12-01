@@ -52,6 +52,18 @@ Also built the same day:
 - **More blocks**: daylight (a photoresistor), a coop door on a linear actuator (open at dawn, shut 25 minutes after
   dusk, shut at power-up so a power cut at night never leaves it open), and a 12 V fan.
 
+Then, from a review of all of it (12 findings, each fixed): the cover shut at power-up as the door is; every
+motor driver's enable held low until the board is ready; a design refused that can't be built safely (a valve and a
+pump both, a pump with no tank float, dosing with nothing to dose into, two ways to move one cover, more of a block
+than one design holds); every rule held to a sensible range and the open and close numbers kept apart; many plants
+sharing the board's six soil sensors; "feed" and a bare "door" no longer pick a fertilizer pump or a coop door; only
+the readings that have keys reported; a sketch's upload stopped at 15 MB as it comes in; and Connect never removing
+another person's sensors. And **its own screen**: once connected, a live panel laid out from its blocks (each
+reading in words with its last day as a trend line, the cover's and door's state, anything needing him).
+
+The print catalog gained a **hoop house cross connector**: two halves bolted crossed hold a purlin to each hoop,
+sized from his words ("pipe connectors for the purlin on 3/4 inch EMT").
+
 ## Next
 
 - MIA noticing from those readings (a plant drying faster than the others, a tank falling, a door that didn't close)

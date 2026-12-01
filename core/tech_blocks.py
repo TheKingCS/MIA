@@ -142,25 +142,33 @@ BLOCKS: dict[str, Block] = {b.id: b for b in (
           "Rolls a cover open and shut along a track (rollers on the hoop): runs until it touches the open or the "
           "closed switch.",
           (("12 V geared DC motor, 30 to 60 rpm", 12.0), ("BTS7960 motor driver", 8.0), ("2 limit switches", 2.0),
-           ("2 rollers and a track (printed or bought)", 6.0)), ("output", "output", "input", "input"), "12V", 2.0,
-          ("driver RPWM to GPIO {pin0}, LPWM to GPIO {pin1}, R_EN and L_EN to 3V3, its VCC to 3V3, GND to GND",
+           ("2 rollers and a track (printed or bought)", 6.0)), ("output", "output", "input", "input", "output"),
+          "12V", 2.0,
+          ("driver RPWM to GPIO {pin0}, LPWM to GPIO {pin1}, R_EN and L_EN together to GPIO {pin4} (held low until "
+           "the board is ready, so the motor never twitches at power-up), its VCC to 3V3, GND to GND",
            "driver B+ and B- to 12 V, M+ and M- to the motor",
            "the open switch between GPIO {pin2} and GND, the closed switch between GPIO {pin3} and GND"),
           "const int TRACK_OPEN_{n} = {pin0};\nconst int TRACK_CLOSE_{n} = {pin1};\nconst int AT_OPEN_{n} = {pin2};\n"
-          "const int AT_CLOSED_{n} = {pin3};\n",
-          "  pinMode(TRACK_OPEN_{n}, OUTPUT);\n  pinMode(TRACK_CLOSE_{n}, OUTPUT);\n"
-          "  pinMode(AT_OPEN_{n}, INPUT_PULLUP);\n  pinMode(AT_CLOSED_{n}, INPUT_PULLUP);\n", "", "", "",
+          "const int AT_CLOSED_{n} = {pin3};\nconst int TRACK_EN_{n} = {pin4};\n",
+          "  digitalWrite(TRACK_EN_{n}, LOW);\n  pinMode(TRACK_EN_{n}, OUTPUT);\n"
+          "  digitalWrite(TRACK_OPEN_{n}, LOW);\n  pinMode(TRACK_OPEN_{n}, OUTPUT);\n"
+          "  digitalWrite(TRACK_CLOSE_{n}, LOW);\n  pinMode(TRACK_CLOSE_{n}, OUTPUT);\n"
+          "  pinMode(AT_OPEN_{n}, INPUT_PULLUP);\n  pinMode(AT_CLOSED_{n}, INPUT_PULLUP);\n"
+          "  digitalWrite(TRACK_EN_{n}, HIGH);\n", "", "", "",
           ("The switches stop it, and a time limit (TRAVEL_MS) stops it if a switch fails.",
            "Wind can push a cover: a gear motor that holds when stopped (a worm gear) won't be blown open.")),
     Block("coop_door", "Coop door (12 V linear actuator)", "act",
           "Opens the coop's pop door at dawn and closes it at dusk: a linear actuator pushes it, its own limit "
           "switches stop it at each end.",
           (("12 V linear actuator, 8 in stroke, with built-in limit switches", 30.0), ("BTS7960 motor driver", 8.0)),
-          ("output", "output"), "12V", 3.0,
-          ("driver RPWM to GPIO {pin0}, LPWM to GPIO {pin1}, R_EN and L_EN to 3V3, its VCC to 3V3, GND to GND",
-           "driver B+ and B- to 12 V, M+ and M- to the actuator"),
-          "const int DOOR_OPEN_{n} = {pin0};\nconst int DOOR_CLOSE_{n} = {pin1};\n",
-          "  pinMode(DOOR_OPEN_{n}, OUTPUT);\n  pinMode(DOOR_CLOSE_{n}, OUTPUT);\n", "", "", "",
+          ("output", "output", "output"), "12V", 3.0,
+          ("driver RPWM to GPIO {pin0}, LPWM to GPIO {pin1}, R_EN and L_EN together to GPIO {pin2} (held low until "
+           "the board is ready), its VCC to 3V3, GND to GND", "driver B+ and B- to 12 V, M+ and M- to the actuator"),
+          "const int DOOR_OPEN_{n} = {pin0};\nconst int DOOR_CLOSE_{n} = {pin1};\nconst int DOOR_EN_{n} = {pin2};\n",
+          "  digitalWrite(DOOR_EN_{n}, LOW);\n  pinMode(DOOR_EN_{n}, OUTPUT);\n"
+          "  digitalWrite(DOOR_OPEN_{n}, LOW);\n  pinMode(DOOR_OPEN_{n}, OUTPUT);\n"
+          "  digitalWrite(DOOR_CLOSE_{n}, LOW);\n  pinMode(DOOR_CLOSE_{n}, OUTPUT);\n"
+          "  digitalWrite(DOOR_EN_{n}, HIGH);\n", "", "", "",
           ("A sliding door in a track is safest: a hen under a closing door is pushed, never pinned, when the "
            "actuator's force is under its weight (pick a 35 lb actuator, not a 200 lb one).",
            "Close it 20 to 30 minutes after dusk reads dark, so the late hens are in: DOOR_CLOSE_DELAY.",
@@ -211,23 +219,29 @@ WORDS: dict[str, tuple] = {
     "air_temp": ("temperature", "temp", "heat", "hot", "cold", "frost", "humidity", "greenhouse"),
     "tank_level": ("tank", "h2o", "reservoir", "barrel", "refill"),
     "water_valve": ("water", "watering", "irrigate", "irrigation", "drip", "h2o", "valve"),
-    "dosing_pump": ("fertilizer", "fertilize", "fertiliser", "nutrient", "nutrients", "feed", "dose"),
+    "dosing_pump": ("fertilizer", "fertilize", "fertiliser", "nutrient", "nutrients", "liquid feed", "dose"),
     "vent_servo": ("vent", "lid", "flap", "open", "close", "open/close"),
     "track_motor": ("track", "rollers", "roller", "slide", "retract", "collapsible", "roll"),
     "wax_opener": ("vent", "lid", "open", "auto open", "temp", "temperature"),
     "drip_line": ("water", "watering", "drip", "per plant", "each plant", "tower", "h2o"),
-    "daylight": ("dawn", "dusk", "sunrise", "sunset", "daylight", "light", "dark", "coop", "door"),
-    "coop_door": ("coop", "pop door", "chicken door", "door", "hens", "chickens", "dusk", "dawn"),
+    "daylight": ("dawn", "dusk", "sunrise", "sunset", "daylight", "dark"),
+    "coop_door": ("coop door", "pop door", "chicken door", "hen door", "coop's door"),
     "fan": ("fan", "ventilation", "ventilate", "airflow", "exhaust", "too hot", "stuffy"),
 }
 
 
 def blocks_for(words: str) -> list[str]:
-    """Pure logic. The blocks his words point to (`WORDS`), in `BLOCKS` order, each once."""
+    """Pure logic. The blocks his words point to (`WORDS`), in `BLOCKS` order, each once; a coop door also when a
+    coop (or chickens, hens) and a door are both said, apart ("a door for the chicken coop")."""
     import re
 
     text = " " + re.sub(r"[^a-z0-9/+ ]+", " ", (words or "").lower()) + " "
-    return [b for b in BLOCKS if any(f" {w} " in text for w in WORDS.get(b, ()))]
+    found = [b for b in BLOCKS if any(f" {w} " in text for w in WORDS.get(b, ()))]
+    coop = re.search(r" (?:coop|chickens?|hens?) ", text) and re.search(r" doors? ", text)
+    if coop and "coop_door" not in found:  # "a door for the chicken coop": a coop and a door, said apart
+        found.insert(list(BLOCKS).index("coop_door") - sum(1 for b in found if list(BLOCKS).index(b) >
+                                                            list(BLOCKS).index("coop_door")), "coop_door")
+    return found
 
 
 # ESP32 DevKit pins safe with Wi-Fi on (see the module docstring), in the order they're handed out.

@@ -7,8 +7,10 @@ with cheaper choices and the questions to decide; a design's parts are priced, i
 used twice, its power budgeted, and its firmware whole (every pin filled, relays off at power-up, a low water tank
 never watered from, a low fertilizer tank never dosed from); a sketch is kept by its content and read by the vision
 model; kept, changed and put on his bench through the actions; connected to MIA (a Lab sensor a reading, its key
-shown once); the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
-power-up; and by voice.
+shown once, only its own person's old sensors removed, a reading added later not reported until reconnected); its
+own live panel; the parts his printer can make for it; a coop door that opens at dawn, shuts after dusk and at
+power-up, and a cover shut at power-up; a design that can't be built safely refused, and rules held to their range;
+many plants sharing the board's six soil sensors; and by voice.
 """
 
 from __future__ import annotations
@@ -74,7 +76,7 @@ def test_a_passive_opener_needs_no_board_and_a_design_too_big_is_said():
     got = inventions.design(lid)
     assert got["pins"] == {} and got["cost"] == 56.0 and got["power"]["rails"] == {}
     big = Invention("i3", "Big bed", blocks={"soil_moisture": 7, "controller": 1})
-    with pytest.raises(ValueError, match="more pins"):
+    with pytest.raises(ValueError, match="holds at most 6"):
         inventions.design(big)
 
 
@@ -149,7 +151,8 @@ def test_connect_to_mia_makes_a_lab_sensor_a_reading_and_the_firmware_reports_th
     assert '#define MIA_URL "http://pc:8000/api/sensors/reading"' in got["secrets_h"]
     keys = [line.split('"')[1] for line in got["secrets_h"].splitlines() if "SENSOR_KEY_" in line]
     assert len(keys) == 3 and all(home.sensors.by_key(k) for k in keys)
-    assert "key" not in json_of(tmp_path / "inventions.json")  # never kept with the invention
+    kept = json_of(tmp_path / "inventions.json")
+    assert not any(k in kept for k in keys)  # the keys are never kept with the invention, only their names
     fw = inventions.design(home.inventions.get(inv.invention_id))["firmware"]
     assert "reportToMia(0, SENSOR_KEY_SOIL0, soil0);" in fw and "WiFi.begin(WIFI_NAME, WIFI_PASSWORD);" in fw
     again = inventions.connect(home, "p1", inv.invention_id)  # new keys: the old ones stop working
@@ -193,3 +196,87 @@ def test_a_coop_door_opens_at_dawn_shuts_after_dusk_and_at_power_up():
     assert "digitalWrite(FAN_PIN_0, air0 > FAN_ABOVE ? RELAY_ON : RELAY_OFF);" in fw
     assert fw.index("digitalWrite(FAN_PIN_0, RELAY_OFF);") < fw.index("pinMode(FAN_PIN_0, OUTPUT);")
     assert inventions.brainstorm("a light for the shed")["blocks"] == {}  # light alone drives nothing yet
+
+
+def test_a_design_that_cant_be_built_safely_is_refused_and_rules_stay_in_their_range(home):
+    inv = home.inventions.add("Bed", need="water 4 plants from the tank", plants=4)
+    refused = {
+        "A valve or a pump": {**inv.blocks, "water_pump": 1},
+        "never runs dry": {"water_pump": 1, "soil_moisture": 1, "controller": 1},
+        "dosed into the water": {"dosing_pump": 1, "tank_level": 1, "controller": 1},
+        "not both": {"track_motor": 1, "vent_servo": 1, "air_temp": 1, "controller": 1},
+        "at most 1 of": {"track_motor": 2, "air_temp": 1, "controller": 1},
+    }
+    for said, blocks in refused.items():
+        with pytest.raises(ValueError, match=said):
+            home.inventions.update(inv.invention_id, blocks=blocks)
+    with pytest.raises(ValueError, match="Each block's count"):
+        home.inventions.update(inv.invention_id, blocks={"soil_moisture": "lots"})
+    for rules, said in (({"water_seconds": -60}, "goes from 5"), ({"dose_days": 60}, "goes from 1"),
+                        ({"open_above": 22, "close_below": 22}, "at least 2"), ({"water_below": "inf"}, "goes from")):
+        with pytest.raises(ValueError, match=said):
+            home.inventions.update(inv.invention_id, rules=rules)
+    inv.rules = {"water_seconds": -60, "dose_days": 99}  # a record written before the checks: held to its range
+    assert inventions.rules_of(inv)["water_seconds"] == 5 and inventions.rules_of(inv)["dose_days"] == 30
+
+
+def test_the_cover_shuts_at_power_up_and_motor_drivers_wait_for_the_board(home):
+    inv = Invention("c2", "Cover", blocks={"track_motor": 1, "air_temp": 1, "controller": 1, "power_12v": 1})
+    fw = inventions.design(inv)["firmware"]
+    setup = fw[fw.index("void setup()"):fw.index("void loop()")]
+    assert "moveCover(false);" in setup  # after a power cut on a cold night, never left open
+    assert setup.index("digitalWrite(TRACK_EN_0, LOW);") < setup.index("pinMode(TRACK_OPEN_0, OUTPUT);") < \
+        setup.index("digitalWrite(TRACK_EN_0, HIGH);") < setup.index("moveCover(false);")
+
+
+def test_many_plants_share_the_boards_six_soil_sensors_and_the_words_pick_the_right_blocks():
+    idea = inventions.brainstorm("water 12 plants from the tank", "", 12)
+    assert idea["blocks"]["soil_moisture"] == 6 and inventions.design(Invention("b", "Bed", blocks=idea["blocks"]))
+    assert any("one sensor watches about 2 plants" in q for q in idea["questions"])
+    assert inventions.boards_needed({"soil_moisture": 7}) == 2
+    assert "coop_door" not in inventions.brainstorm("open the greenhouse door when it's hot")["blocks"]
+    assert "dosing_pump" not in inventions.brainstorm("feed the chickens and fill their water tank")["blocks"]
+    assert "coop_door" in inventions.brainstorm("a door for the chicken coop that shuts at dusk")["blocks"]
+
+
+def test_a_reading_added_after_connecting_is_not_reported_until_reconnected(home, tmp_path):
+    from core.sensors import SensorStore
+
+    home.sensors = SensorStore(home, data_dir=tmp_path)
+    inv = home.inventions.add("Bed", need="water 2 plants from the tank", plants=2)
+    inventions.connect(home, "p1", inv.invention_id)
+    home.inventions.update(inv.invention_id, blocks={**inv.blocks, "air_temp": 1})
+    got = inventions.design(home.inventions.get(inv.invention_id))
+    assert "SENSOR_KEY_AIR0" not in got["firmware"] and "SENSOR_KEY_SOIL0" in got["firmware"]
+    assert got["notes"][0].startswith("Reconnect it to MIA to send air too")
+
+
+def test_connecting_never_removes_another_persons_sensors(home, tmp_path):
+    from core.sensors import SensorStore
+
+    home.sensors = SensorStore(home, data_dir=tmp_path)
+    inv = home.inventions.add("Bed", need="water 2 plants from the tank", plants=2)
+    first = inventions.connect(home, "p1", inv.invention_id)
+    inventions.connect(home, "p2", inv.invention_id)  # someone else in the house connects it too
+    assert all(home.sensors.get(s["id"]) for s in first["sensors"])  # p1's keep working
+
+
+def test_a_connected_invention_gets_its_own_live_panel_from_its_blocks():
+    from datetime import datetime
+
+    inv = Invention("p1", "Bed", blocks={"soil_moisture": 1, "tank_level": 1, "water_valve": 1, "air_temp": 1,
+                                         "track_motor": 1, "controller": 1, "power_12v": 1},
+                    sensor_ids=["s1"], connected_keys=["SENSOR_KEY_SOIL0"])
+    now = datetime(2026, 11, 30, 18, 0)
+    logged = {"Bed soil": [E(value=40.0, timestamp="2026-11-30T17:00:00"), E(value=33.0, timestamp="2026-11-30T17:58:00")],
+              "Bed tank": [E(value=0.0, timestamp="2026-11-30T17:58:00")],
+              "Bed cover open": [E(value=1.0, timestamp="2026-11-30T17:58:00")]}
+    context = E(data_logger=E(list_series=lambda: list(logged), readings_for=lambda s: logged.get(s, [])))
+    got = inventions.panel(context, inv, now)
+    said = [r["said"] for r in got["readings"]]
+    assert said == ["Soil 33%", "Air: no reading yet", "Tank low: refill it", "Cover open"]
+    assert got["readings"][0]["trend"] == [40.0, 33.0] and not got["quiet"]
+    assert got["needs"] == ["Tank is low: refill it."]
+    later = inventions.panel(context, inv, datetime(2026, 11, 30, 19, 0))
+    assert later["quiet"] and later["needs"][0].startswith("Not heard from since Nov 30 17:58")
+    assert inventions.panel(context, Invention("p2", "Unconnected", blocks={"soil_moisture": 1})) is None

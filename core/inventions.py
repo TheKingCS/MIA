@@ -34,6 +34,9 @@ here from core/tech_blocks.py, and the model only phrases it.
 - **Connected to MIA** (`connect`, POST /api/inventions/connect): each reading made a Lab sensor of his own, so the
   Lab graphs it and its findings notice it; the keys shown once in a secrets.h to paste, never kept; the firmware
   then sends each reading once a minute (`REPORT`).
+- **Its own screen** (`panel`): once connected, a live panel laid out from its blocks: each reading in words with its
+  last day as a trend line, the cover's and the door's state, whether it's been heard from, and what needs him (a
+  tank low, gone quiet). Every system built here gets one the same way.
 - **Printed parts** (`PRINTS`, `printables`): the print catalog's items at the sizes a design needs (the board's
   box and standoffs, the sensor's box, the cover's film clips), each made with the catalog's Make It
   (printcatalog.make).
@@ -45,7 +48,7 @@ import json
 import math
 import uuid
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
@@ -60,6 +63,55 @@ STAGES = ("idea", "designing", "building", "running")
 RULES = {"water_below": 35, "water_seconds": 60, "water_gap_minutes": 120, "dose_days": 7, "dose_ml": 20,
          "open_above": 27, "close_below": 22, "fan_above": 30, "door_open_light": 30, "door_close_light": 10,
          "door_close_delay_minutes": 25}
+# The most of each block one design holds (one board, one set of rules): a cover, a door, a fan and a dosing pump are
+# each one; soil sensors are bounded by the board's six ADC1 pins (`ANALOG_PINS`).
+MAX_COUNT = {"track_motor": 1, "vent_servo": 1, "coop_door": 1, "fan": 1, "dosing_pump": 1, "air_temp": 1,
+             "daylight": 1, "controller": 1, "power_12v": 1, "power_solar": 1, "tank_level": 2, "water_valve": 8,
+             "water_pump": 8, "soil_moisture": 6, "drip_line": 64, "wax_opener": 64}
+# Each rule's sensible range: never a negative time, a dose too long for the board's clock, or an impossible number.
+RULE_LIMITS = {"water_below": (5, 90), "water_seconds": (5, 900), "water_gap_minutes": (10, 1440),
+               "dose_days": (1, 30), "dose_ml": (1, 500), "open_above": (5, 45), "close_below": (0, 40),
+               "fan_above": (10, 50), "door_open_light": (5, 95), "door_close_light": (1, 80),
+               "door_close_delay_minutes": (0, 120)}
+
+
+def check(blocks: dict, rules: dict) -> None:
+    """Pure logic. ValueError for a design that can't be built safely: an unknown block, more of one than a design
+    holds (`MAX_COUNT`), more analog sensors than the board's six ADC1 pins, a valve and a pump both (the firmware
+    drives one), a pump with no tank float (it would run dry), dosing with nothing to dose into, a track motor and a
+    servo both (one cover), a rule out of its range (`RULE_LIMITS`), or a pair of rules that would chase each other
+    (open at or below close, the door's light levels crossed)."""
+    unknown = [k for k in blocks if k not in BLOCKS]
+    if unknown:
+        raise ValueError(f"No block called {', '.join(unknown)}.")
+    for b, c in blocks.items():
+        if c > MAX_COUNT.get(b, 8):
+            raise ValueError(f"One design holds at most {MAX_COUNT.get(b, 8)} of {BLOCKS[b].name.lower()}.")
+    analog = sum(c for b, c in blocks.items() if "analog" in BLOCKS[b].needs)
+    if analog > 6:
+        raise ValueError("One ESP32 reads six analog sensors at most: let one soil sensor watch two or three plants "
+                         "in the same bed, or use a second board.")
+    if blocks.get("water_valve") and blocks.get("water_pump"):
+        raise ValueError("A valve or a pump waters it, not both: a valve from a tank above the plants, a pump from "
+                         "one below.")
+    if blocks.get("water_pump") and not blocks.get("tank_level"):
+        raise ValueError("A pump needs a tank float, so it never runs dry: add Tank low (float switch).")
+    if blocks.get("dosing_pump") and not (blocks.get("water_valve") or blocks.get("water_pump")):
+        raise ValueError("The fertilizer is dosed into the water as it runs: add a water valve or pump.")
+    if blocks.get("track_motor") and blocks.get("vent_servo"):
+        raise ValueError("One cover moves one way: a track motor or a servo, not both.")
+    for key, value in (rules or {}).items():
+        low, high = RULE_LIMITS.get(key, (None, None))
+        if low is not None and not (low <= value <= high):
+            raise ValueError(f"{key.replace('_', ' ').capitalize()} goes from {low:g} to {high:g}.")
+    merged = {**RULES, **(rules or {})}
+    if merged["open_above"] < merged["close_below"] + 2:
+        raise ValueError("Open above must be at least 2 °C over close below, or the cover would open and shut all day.")
+    if merged["door_open_light"] < merged["door_close_light"] + 5:
+        raise ValueError("The door's open light must be at least 5 over its close light, or it would open and shut "
+                         "at dusk.")
+
+
 HOURS_A_DAY_ON = {"water_valve": 0.5, "water_pump": 0.5, "dosing_pump": 0.05, "vent_servo": 0.1, "track_motor": 0.05,
                   "controller": 24.0, "coop_door": 0.02, "fan": 4.0}
 
@@ -80,6 +132,7 @@ class Invention:
     created_at: str = ""
     made_from: str = "words"  # "sketch" or "words": where the idea came from
     sensor_ids: list = field(default_factory=list)  # the Lab sensors its readings feed, once connected
+    connected_keys: list = field(default_factory=list)  # their secrets.h names: only these are reported
 
 
 class InventionBook:
@@ -141,25 +194,30 @@ class InventionBook:
         return inv
 
     def update(self, invention_id: str, **fields) -> Invention:
-        """Changes an invention's fields (blocks and rules checked; its sensors set by `connect`). ValueError for one
-        not there or a bad value."""
+        """Changes an invention's fields (blocks and rules checked by `check`; its sensors set by `connect`).
+        ValueError for one not there or a bad value."""
         inv = self.get(invention_id)
         if inv is None:
             raise ValueError("That invention isn't there.")
         if "blocks" in fields:
-            blocks = {str(k): int(v) for k, v in dict(fields["blocks"]).items() if int(v) > 0}
-            unknown = [k for k in blocks if k not in BLOCKS]
-            if unknown:
-                raise ValueError(f"No block called {', '.join(unknown)}.")
+            try:
+                blocks = {str(k): int(v) for k, v in dict(fields["blocks"]).items() if int(v) > 0}
+            except (TypeError, ValueError, OverflowError):
+                raise ValueError("Each block's count is a whole number.") from None
             fields["blocks"] = blocks
         if "rules" in fields:
-            rules = {k: float(v) for k, v in dict(fields["rules"]).items() if k in RULES}
+            try:
+                rules = {k: float(v) for k, v in dict(fields["rules"]).items() if k in RULES}
+            except (TypeError, ValueError):
+                raise ValueError("Each rule is a number.") from None
             fields["rules"] = {**inv.rules, **rules}
+        if "blocks" in fields or "rules" in fields:
+            check(fields.get("blocks", inv.blocks), fields.get("rules", inv.rules))
         if "stage" in fields and fields["stage"] not in STAGES:
             raise ValueError(f"A stage is one of {', '.join(STAGES)}.")
         for key, value in fields.items():
             if key in ("name", "need", "notes", "stage", "blocks", "rules", "sketch_words", "sketch_file",
-                       "sensor_ids"):
+                       "sensor_ids", "connected_keys"):
                 setattr(inv, key, value)
         self._save()
         return inv
@@ -176,14 +234,15 @@ class InventionBook:
 def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
     """Pure logic. {blocks {id: count}, alternatives [{use, instead_of, why}], questions} from his words and his
     sketch's (see the module docstring): a fan or a cover brings the air's temperature, a coop door brings daylight,
-    and daylight alone (driving nothing) is left out."""
+    dosing brings a water valve, daylight alone (driving nothing) is left out, each count held to `MAX_COUNT`, and soil
+    sensors to the board's analog pins left (with a question saying how many plants each one watches)."""
     plants = max(1, int(plants or 1))
     found = blocks_for(f"{need} {sketch_words}")
     chosen = [b for b in found if b not in ("wax_opener", "water_pump")]  # offered, not assumed
     if "track_motor" in chosen and "vent_servo" in chosen:
         chosen.remove("vent_servo")  # a cover on a track is the track motor's
     if any(b in chosen for b in ("water_valve", "dosing_pump")):
-        for need_too in ("soil_moisture", "tank_level", "drip_line"):
+        for need_too in ("water_valve", "soil_moisture", "tank_level", "drip_line"):
             if need_too not in chosen:
                 chosen.append(need_too)
     if any(b in chosen for b in ("track_motor", "vent_servo", "fan")) and "air_temp" not in chosen:
@@ -199,7 +258,10 @@ def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
     tanks = 1 + (1 if "dosing_pump" in chosen else 0)
     for b in chosen:
         per = BLOCKS[b].per
-        counts[b] = plants if per == "plant" else tanks if per == "tank" else 1
+        counts[b] = min(plants if per == "plant" else tanks if per == "tank" else 1, MAX_COUNT.get(b, 8))
+    if "soil_moisture" in counts:  # the board's six ADC1 pins, less any other analog sensor
+        others = sum(c for b, c in counts.items() if b != "soil_moisture" and "analog" in BLOCKS[b].needs)
+        counts["soil_moisture"] = min(counts["soil_moisture"], 6 - others)
     alternatives = []
     if "track_motor" in counts or "vent_servo" in counts:
         alternatives.append({"use": "wax_opener", "instead_of": "track_motor" if "track_motor" in counts else "vent_servo",
@@ -213,6 +275,10 @@ def brainstorm(need: str, sketch_words: str = "", plants: int = 1) -> dict:
         alternatives.append({"use": "power_solar", "instead_of": "power_12v",
                              "why": "solar where there's no outlet: the power budget says if a 20 W panel covers it"})
     questions = ["How many plants (or zones) does it cover?"]
+    if "soil_moisture" in counts and plants > counts["soil_moisture"]:
+        questions.append(f"One board reads {counts['soil_moisture']} soil sensors: for {plants} plants, one sensor "
+                         f"watches about {math.ceil(plants / counts['soil_moisture'])} plants in the same bed. "
+                         "Enough, or a second board?")
     if "water_valve" in counts:
         questions.append("Will the water tank sit above the plants (gravity, a valve) or below them (a pump)?")
     if "power_12v" in counts:
@@ -231,8 +297,17 @@ def _units(inv: Invention) -> list[tuple[str, int]]:
 
 
 def rules_of(inv: Invention) -> dict:
-    """Pure logic. The rules' numbers: his over RULES."""
-    return {**RULES, **{k: v for k, v in (inv.rules or {}).items() if k in RULES}}
+    """Pure logic. The rules' numbers: his over RULES, each held to its range (`RULE_LIMITS`), so even a record
+    written before the checks never makes a negative time or a clock overflow."""
+    out = dict(RULES)
+    for k, v in (inv.rules or {}).items():
+        if k in RULES:
+            try:
+                low, high = RULE_LIMITS[k]
+                out[k] = min(max(float(v), low), high)
+            except (TypeError, ValueError):
+                pass
+    return out
 
 
 def power_budget(inv: Invention) -> dict:
@@ -266,7 +341,8 @@ def parts_list(inv: Invention) -> list[dict]:
 def design(inv: Invention) -> dict:
     """The whole design (see the module docstring), with its readings and whether they're connected to MIA (then the
     firmware reports them), and the parts his printer can make for it (`printables`). ValueError when it won't fit
-    one board."""
+    one board, or can't be built safely (`check`)."""
+    check(inv.blocks, {})
     units = _units(inv)
     pins = allocate([(f"{b}:{n}", BLOCKS[b].needs) for b, n in units])
     rows = parts_list(inv)
@@ -277,6 +353,10 @@ def design(inv: Invention) -> dict:
         label = block.name + (f" {n + 1}" if inv.blocks[b] > 1 else "")
         wiring += [f"{label}: " + line.format(**fill) for line in block.wiring]
     notes = [note for b in BLOCKS if b in inv.blocks for note in BLOCKS[b].notes]
+    new = [r["label"] for r in readings_of(inv) if inv.sensor_ids and r["key"] not in (inv.connected_keys or [])]
+    if new:
+        notes.insert(0, f"Reconnect it to MIA to send {', '.join(new)} too: until then the firmware sends only the "
+                        "readings it has keys for.")
     budget = power_budget(inv)
     if not budget["supply_ok"]:
         notes.insert(0, "Everything at once draws more than the 12 V 5 A supply or the 3 A buck: the rules never run "
@@ -368,7 +448,8 @@ void reportToMia(int slot, const char* key, float value) {   // each reading at 
 
 def readings_of(inv: Invention) -> list[dict]:
     """Pure logic. Each reading its firmware makes: [{var, label, unit, key}], in the firmware's order: `var` the
-    sketch's variable (soil0), `label` the Lab series' words ("soil 1"), `key` its secrets.h name."""
+    sketch's variable or expression (soil0), `label` the Lab series' words ("soil 1"), `key` its secrets.h name; then
+    the states its rules keep (the cover open, the door open: 1 or 0, unit "state")."""
     out = []
     for b, n in _units(inv):
         block = BLOCKS[b]
@@ -377,13 +458,18 @@ def readings_of(inv: Invention) -> list[dict]:
             out.append({"var": f"{block.reading_name}{n}",
                         "label": block.reading_name + (f" {n + 1}" if many else ""),
                         "unit": block.unit, "key": f"SENSOR_KEY_{block.reading_name.upper()}{n}"})
+    if ("track_motor" in inv.blocks or "vent_servo" in inv.blocks) and "air_temp" in inv.blocks:
+        out.append({"var": "(coverOpen ? 1 : 0)", "label": "cover open", "unit": "state", "key": "SENSOR_KEY_COVER"})
+    if "coop_door" in inv.blocks and "daylight" in inv.blocks:
+        out.append({"var": "(doorOpen ? 1 : 0)", "label": "door open", "unit": "state", "key": "SENSOR_KEY_DOOR"})
     return out[:16]
 
 
 def firmware(inv: Invention, pins: dict, report: bool = False) -> str:
     """Pure logic. The whole ESP32 sketch: each block's globals and setup, its readings printed every 10 s, and the
-    rules (see the module docstring); with `report`, Wi-Fi joined in setup and each reading sent to MIA as its own
-    Lab sensor once a minute (`REPORT`, the keys in his secrets.h from Connect To MIA)."""
+    rules (see the module docstring); a cover and a coop door shut at power-up; with `report`, Wi-Fi joined in setup
+    and each reading that has a key (`connected_keys`) sent to MIA as its own Lab sensor once a minute (`REPORT`, the
+    keys in his secrets.h from Connect To MIA)."""
     rules = rules_of(inv)
     units = _units(inv)
     includes, head, setup, readings = ["#include <Arduino.h>"], [], [], []
@@ -439,6 +525,9 @@ def firmware(inv: Invention, pins: dict, report: bool = False) -> str:
         lines += ["void moveCover(bool open) {", "  servo_0.write(open ? 90 : 0);", "  coverOpen = open;",
                   "  Serial.println(open ? \"MIA VENT OPEN\" : \"MIA VENT CLOSED\");", "}", ""]
     joins = ["  WiFi.mode(WIFI_STA);", "  WiFi.begin(WIFI_NAME, WIFI_PASSWORD);"] if report else []
+    if ("track_motor" in inv.blocks or "vent_servo" in inv.blocks) and "air_temp" in inv.blocks:
+        setup += ["  moveCover(false);   // shut at power-up: after a power cut its place isn't known, and shut keeps "
+                  "the frost out"]
     if "coop_door" in inv.blocks:  # after a power cut the door's place isn't known: shut is the safe one
         setup += ["  digitalWrite(DOOR_CLOSE_0, HIGH);   // shut at power-up (its limit switch stops it); dawn opens it",
                   "  delay(DOOR_MS);", "  digitalWrite(DOOR_CLOSE_0, LOW);"]
@@ -451,7 +540,9 @@ def firmware(inv: Invention, pins: dict, report: bool = False) -> str:
         lines += [f"    Serial.print(\"MIA {name.upper()}{n} \");", f"    Serial.println({name}{n});"]
     lines.append("  }")
     if report:
-        lines += [f"  reportToMia({slot}, {r['key']}, {r['var']});" for slot, r in enumerate(readings_of(inv))]
+        sent = set(inv.connected_keys or [])
+        lines += [f"  reportToMia({slot}, {r['key']}, {r['var']});" for slot, r in enumerate(readings_of(inv))
+                  if r["key"] in sent]
     if soils and zones:
         for z in range(min(zones, 8)):
             mine = [i for i in range(soils) if i % zones == z]
@@ -539,6 +630,11 @@ def need_plants(words: str) -> int:
     return max(1, min(64, int(found.group(1)))) if found else 1
 
 
+def analog_needed(blocks: dict) -> int:
+    """Pure logic. How many analog (ADC1) pins those blocks need."""
+    return sum(c for b, c in blocks.items() if b in BLOCKS and "analog" in BLOCKS[b].needs)
+
+
 def pins_needed(blocks: dict) -> int:
     """Pure logic. How many pins those blocks need in all (I2C counted once)."""
     total = sum(len([k for k in BLOCKS[b].needs if k != "i2c"]) * c for b, c in blocks.items() if b in BLOCKS)
@@ -546,8 +642,9 @@ def pins_needed(blocks: dict) -> int:
 
 
 def boards_needed(blocks: dict) -> int:
-    """Pure logic. ESP32 boards for that many pins (16 usable a board here)."""
-    return max(1, math.ceil(pins_needed(blocks) / 16))
+    """Pure logic. ESP32 boards for those blocks: by all their pins (16 usable a board) and by their analog ones (six
+    ADC1 pins a board), whichever needs more."""
+    return max(1, math.ceil(pins_needed(blocks) / 16), math.ceil(analog_needed(blocks) / 6))
 
 
 # ------------------------------------------------------------------ his sketch
@@ -626,9 +723,57 @@ def read_sketch(context, image: bytes, ask=None) -> dict:
 # ------------------------------------------------------------------ the page and the actions
 
 
+STALE_MINUTES = 10  # a connected invention not heard from in this long is said to be quiet
+
+
+def _said(label: str, unit: str, value: float) -> str:
+    """Pure logic. One reading in words: a state as what it means, a tank as full enough or low, else the number."""
+    if unit == "state":
+        return f"{label.replace(' open', '').capitalize()} {'open' if value >= 0.5 else 'shut'}"
+    if label.startswith("tank"):
+        return f"{label.capitalize()} {'full enough' if value >= 0.5 else 'low: refill it'}"
+    return f"{label.capitalize()} {value:g}{'' if unit in ('', 'ok') else ' ' + unit if unit != '%' else '%'}"
+
+
+def panel(context, inv, now: Optional[datetime] = None) -> Optional[dict]:
+    """A connected invention's live panel, laid out from its blocks: each reading's latest value in words, when it
+    came, and the last day's values for a trend line (from the Lab series its sensors feed); whether it's been heard
+    from in `STALE_MINUTES`; and anything needing him (a tank low, a door open after dark). None when it isn't
+    connected or the Lab isn't here."""
+    from core.web_lab import resolve_series
+
+    logger = getattr(context, "data_logger", None)
+    if not inv.sensor_ids or logger is None:
+        return None
+    now = now or datetime.now()
+    series_ids = logger.list_series()
+    rows, newest, needs = [], None, []
+    for r in readings_of(inv):
+        series = resolve_series(series_ids, f"{inv.name} {r['label']}"[:60])
+        got = sorted(logger.readings_for(series), key=lambda x: x.timestamp or "") if series in series_ids else []
+        if not got:
+            rows.append({"label": r["label"], "unit": r["unit"], "said": f"{r['label'].capitalize()}: no reading yet",
+                         "value": None, "at": "", "trend": []})
+            continue
+        last = got[-1]
+        at = datetime.fromisoformat(last.timestamp[:19]) if last.timestamp else None
+        newest = max(newest, at) if newest and at else (at or newest)
+        day = [g.value for g in got if g.timestamp and g.timestamp[:19] >= (now - timedelta(days=1)).isoformat()]
+        rows.append({"label": r["label"], "unit": r["unit"], "said": _said(r["label"], r["unit"], last.value),
+                     "value": last.value, "at": last.timestamp[:16], "trend": day[-96:]})
+        if r["label"].startswith("tank") and last.value < 0.5:
+            needs.append(f"{r['label'].capitalize()} is low: refill it.")
+    quiet = newest is None or (now - newest) > timedelta(minutes=STALE_MINUTES)
+    if quiet and newest is not None:
+        needs.insert(0, f"Not heard from since {newest:%b %d %H:%M}: check its power and Wi-Fi.")
+    return {"readings": rows, "heard": newest.isoformat(timespec="minutes") if newest else "", "quiet": quiet,
+            "needs": needs}
+
+
 def page(context) -> dict:
-    """The Inventions page: each invention with its choices (alternatives, questions) and design (or why it won't
-    fit one board), the blocks to choose from, the rules' defaults and the stages."""
+    """The Inventions page: each invention with its choices (alternatives, questions), design (or why it won't fit
+    one board) and, once connected, its live panel (`panel`), the blocks to choose from, the rules' defaults and the
+    stages."""
     book = getattr(context, "inventions", None)
     if book is None:
         return {"available": False}
@@ -641,6 +786,14 @@ def page(context) -> dict:
             row["design"], row["problem"] = design(inv), ""
         except ValueError as problem:
             row["design"], row["problem"] = None, str(problem)
+        except Exception:  # noqa: BLE001 - one record that can't be designed never takes the page down
+            log.exception("Couldn't design %s", inv.name)
+            row["design"], row["problem"] = None, "Its design couldn't be worked out: change its blocks or rules."
+        try:
+            row["panel"] = panel(context, inv)
+        except Exception:  # noqa: BLE001 - the page shows without its live panel
+            log.exception("Couldn't read %s's readings", inv.name)
+            row["panel"] = None
         rows.append(row)
     blocks = [{"id": b.id, "name": b.name, "role": b.role, "about": b.about, "cost": b.cost(), "per": b.per}
               for b in BLOCKS.values()]
@@ -709,7 +862,9 @@ def connect(context, profile_id: str, invention_id: str, mia_url: str = "") -> d
     """Connect To MIA: one Lab sensor for each of its readings ("Per-plant greenhouse soil 1"), made for this person
     (core/sensors.SensorStore.add: adding it is his say-so for every reading it sends), any it had before removed so
     their keys stop working; the invention keeps their ids, and its firmware reports from then on. Returns
-    {sensors, secrets_h}: the keys are in secrets_h only, shown this once and never kept. ValueError when it can't."""
+    {sensors, secrets_h}: the keys are in secrets_h only, shown this once and never kept. Only this person's own
+    earlier sensors are removed (the household shares inventions, never each other's sensors), and the invention
+    holds no sensors while the new ones are made, so it never points at dead keys. ValueError when it can't."""
     store = getattr(context, "sensors", None)
     if store is None:
         raise ValueError("Sensors aren't on this MIA.")
@@ -718,10 +873,10 @@ def connect(context, profile_id: str, invention_id: str, mia_url: str = "") -> d
     if not readings:
         raise ValueError(f"{inv.name} has no readings to send: add a sensor block first.")
     for old in list(inv.sensor_ids):
-        try:
+        found = store.get(old)
+        if found is not None and found.get("profile_id") == profile_id:  # never another person's sensor
             store.remove(old)
-        except ValueError:
-            pass  # already gone
+    _book(context).update(inv.invention_id, sensor_ids=[], connected_keys=[])  # none, until the new ones are made
     made, keys = [], []
     try:
         for r in readings:
@@ -733,7 +888,7 @@ def connect(context, profile_id: str, invention_id: str, mia_url: str = "") -> d
         for sensor in made:  # all or none
             store.remove(sensor["id"])
         raise
-    _book(context).update(inv.invention_id, sensor_ids=[s["id"] for s in made])
+    _book(context).update(inv.invention_id, sensor_ids=[s["id"] for s in made], connected_keys=[k for k, _ in keys])
     url = mia_url or "http://YOUR-PC-ADDRESS:8000/api/sensors/reading"
     secrets_h = "\n".join(['#pragma once', '#define WIFI_NAME "your wifi name"', '#define WIFI_PASSWORD "your wifi password"',
                            f'#define MIA_URL "{url}"'] + [f'#define {name} "{key}"' for name, key in keys]) + "\n"
