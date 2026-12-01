@@ -309,6 +309,14 @@ def _business_morning(context, arguments: dict) -> str:
     return business_morning.say(context, clock.today(context))
 
 
+def _business_cash(context, arguments: dict) -> str:
+    """Tool business_cash: the business's money watched (core/business_cash.py): odd charges, payments late, the
+    month's pace."""
+    from core import business_cash
+
+    return business_cash.say(context)
+
+
 def _best_customers(context, arguments: dict) -> str:
     """Tool best_customers: his customers by what they've paid, and the regulars gone quiet (core/best_customers)."""
     from core import best_customers
@@ -319,7 +327,8 @@ def _best_customers(context, arguments: dict) -> str:
 def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     """Registers check_my_prices (products selling under their materials and time at his rate,
     core/product_pricing.py), business_morning (what came in yesterday and what's waiting on him,
-    core/business_morning.py), best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
+    core/business_morning.py), business_cash (the business's money against its usual, core/business_cash.py),
+    best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
     passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote, order_status,
@@ -378,6 +387,10 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          ("business this morning", "business update", "business doing", "how's the business",
           "how is the business", "came in to the business", "came into the business", "waiting on me in the business",
           "business briefing", "business rundown", "state of the business", "business do yesterday"))
+    tool("business_cash", "The business's money watched against its own usual: a charge out of pattern, money owed "
+         "late on delivered orders, and whether this month's sales are on pace.", {}, [], _business_cash,
+         ("business money", "business's money", "business cash", "money in the business", "business on pace",
+          "business month", "odd charges"))
     tool("best_customers", "His customers ranked by what they've paid on their orders, each one's share, and the "
          "regulars who haven't ordered in six months.", {}, [], _best_customers,
          ("best customers", "top customers", "biggest customers", "best clients", "top clients",

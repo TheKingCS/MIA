@@ -70,7 +70,8 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
     business yet); the customers stay everyone's. What's paid on an order is `business_actions._paid` (its payments
     and a sale on its build), and "owed" counts every order not cancelled, delivered ones too, as "who owes me"
     does. A customer's `quiet` says they're a regular gone quiet with no note yet (core/customer_care.quiet), for the
-    page's Write A Note. Not available without a business book."""
+    page's Write A Note. `cash_watch`: the business's money findings (core/business_cash.findings), each {title,
+    text}. Not available without a business book."""
     from core.business_actions import CUSTOMER, ORDER, QUOTE, quote_figures
     from core.record_actions import record_form
     from core.web_craft import craft_section
@@ -155,8 +156,13 @@ def business_page(context, today: Optional[date] = None, business: Optional[str]
     portfolio.sort(key=lambda p: (not p["featured"], book.featured.index(p["id"]) if p["featured"] else 0))
 
     owed = sum(o["left_value"] for o in orders if o["status"] != "Cancelled")  # delivered and unpaid is owed too
+    try:
+        from core import business_cash
+        watch = [{"title": f["title"], "text": f["text"]} for f in business_cash.findings(context, today)]
+    except Exception:  # noqa: BLE001 - the page shows without the money watch
+        watch = []
     return {
-        "available": True, "as_of": today.isoformat(),
+        "available": True, "as_of": today.isoformat(), "cash_watch": watch,
         "orders": orders, "quotes": quotes, "customers": customers, "portfolio": portfolio,
         "counts": {"open_orders": sum(1 for o in orders if o["open"]), "open_quotes": sum(1 for q in quotes if q["open"]),
                    "customers": len(customers), "owed": _money(owed)},

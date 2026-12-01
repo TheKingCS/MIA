@@ -140,7 +140,10 @@
   const VIEWS = {
     orders: () => {
       const open = page.orders.filter((o) => o.open), done = page.orders.filter((o) => !o.open);
-      return [section("Orders", btn("Add Order", "btn-amber", () => add("order", "Add An Order")),
+      const watch = (page.cash_watch || []).length ? section("Money Watch", null, el("div", { class: "rows" },
+        page.cash_watch.map((w) => el("div", { class: "row" }, el("div", {}, el("div", { class: "row-title" }, w.title),
+          el("div", { class: "row-sub" }, w.text)))))) : null;
+      return [watch, section("Orders", btn("Add Order", "btn-amber", () => add("order", "Add An Order")),
         open.length ? el("div", { class: "craft-grid" }, open.map(orderCard))
           : el("p", { class: "empty" }, "No open orders. Accept a quote, or add an order someone placed.")),
       done.length ? section("Done", null, el("div", { class: "craft-grid" }, done.map(orderCard))) : null].filter(Boolean);

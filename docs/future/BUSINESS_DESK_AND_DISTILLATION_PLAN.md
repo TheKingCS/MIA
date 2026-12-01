@@ -31,7 +31,9 @@ missions, and the specialists (another session is building them).
 4. **Reviews and win-backs** (built 2026-11-30, core/customer_care.py): an order delivered gets a review request
    drafted three days on (not Etsy's own orders: Etsy asks its buyers itself); a regular gone quiet (already found)
    gets a note drafted, once in half a year; each a card for his yes, and he presses Send.
-5. **Business cash watched**: a charge out of the business's pattern, a payment late, a month heading short.
+5. **Business cash watched** (built 2026-11-30, core/business_cash.py): a charge out of the business's pattern, a
+   payment late, a month heading short, each against his own ledger; through the daily check `unusual`, the
+   Business page's Money Watch and by voice ("how's the business money?").
 6. **Ready to buy more**: a customer's repeat orders and how recent, said as a score with why, and the next offer.
 7. **Posts drafted** from his finished builds and products, kept in a queue for his yes.
 

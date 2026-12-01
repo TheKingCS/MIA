@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1987 files, 421,529 lines; 1987 files describe themselves; 22,764 of 22,910 classes and functions are documented.
+1989 files, 421,816 lines; 1989 files describe themselves; 22,777 of 22,923 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-771 files, 225,225 lines; 11,085 of 11,163 classes and functions documented
+772 files, 225,428 lines; 11,092 of 11,170 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -138,6 +138,7 @@
 - `core/bushcraft.py`: Survival and bushcraft, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Survival bushcraft"): priorities and the kit, fire and water, shelter and navigation. Stages of lessons with why and what to watch for, checks said, counted or read from his own records (a GPS track for
 - `core/business_actions.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C, core/business_book.py) on the action contract: proposed in plain words, approved, run, undoable.
 - `core/business_book.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): the business loop on top of crafting recipes (core/craft_recipes.py), builds (Jobs) and the workshop ledger, never beside them.
+- `core/business_cash.py`: The business's money watched (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 5): three checks over his workshop ledger (core/ledger_manager.py) and business book (core/business_book.py), each judged against his own history, never a fixed number from somewhere else. They're offered through t
 - `core/business_morning.py`: The business part of his morning (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md, step 1, from the AI-run business video Zac sent 2026-11-29: "every morning there's one page of what came in"). Read from his records, worked out in code, nothing sent or changed:
 - `core/business_path.py`: Small business basics, a learning program on core/paths.py's method (Zac's goal: "my businesses skills"; brainstorm round 13: a market-day drill): knowing your numbers, keeping the business's money apart, customers and their terms, and growing what sells. Stages of lessons with why and what to watch
 - `core/business_report.py`: Pure, Qt-free composition of a household + real estate "Business Report" HTML document — 2026-09-08, at the user's explicit request: "I want this to be something I can do business reports with my wife from." Same split as core/budget_nudges.py: this module never touches BudgetManager/RealEstateManag
@@ -1070,7 +1071,7 @@
 
 ## tests/: the test suite: what each part must do
 
-803 files, 113,180 lines; 9,302 of 9,370 classes and functions documented
+804 files, 113,261 lines; 9,308 of 9,376 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1143,6 +1144,7 @@
 - `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
+- `tests/test_business_cash.py`: The business's money watched (core/business_cash.py; BUSINESS_DESK plan step 5): a charge far past its category's usual, money owed two weeks after delivery, and a month heading well short of usual, each judged against his own ledger; offered through the daily check `unusual`, on the Business page a
 - `tests/test_business_morning.py`: The business part of his morning (core/business_morning, the business desk's step 1): yesterday's sales and payments, new orders and customers; quotes a week past when they were sent with no answer (an expired one said as expired), orders due today or late and not delivered, money owed on delivered 
 - `tests/test_business_report.py`: Unit tests for core.business_report — no Qt, no manager instances, same shape as tests/test_budget_nudges.py. Asserts on the literal returned HTML string's real content rather than just "it doesn't crash."
 - `tests/test_business_tagging.py`: Sorting bank charges to businesses (core/business_tagging.py): learning from the owner's choices, auto-tagging after a sync, the review list, the voice tools and the review dialog.
@@ -1878,7 +1880,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 24,029 lines
+126 files, 24,032 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

@@ -60,7 +60,8 @@
       "tax_set_aside",
       "follow_up_quote",
       "ask_for_review",
-      "write_to_quiet_customers"
+      "write_to_quiet_customers",
+      "business_cash"
     ],
     "actions": [
       "customer.add",
@@ -129,7 +130,8 @@
       "ask_for_review": "act_within_grant",
       "write_to_quiet_customers": "act_within_grant",
       "order.review_request": "act_within_grant",
-      "customer.winback": "act_within_grant"
+      "customer.winback": "act_within_grant",
+      "business_cash": "observe"
     },
     "outside": []
   },
