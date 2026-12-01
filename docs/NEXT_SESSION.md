@@ -19,8 +19,10 @@ Built, with two Fable reviews' findings fixed:
 - Filament with days left and a reorder list priced from each spool's page (core/filament.py).
 - The store (core/print_shop.py): cost, price, listings for Etsy and Shopify, posts to share, and the print shop in the
   morning briefing.
-- Waiting on Zac: WAITING_ON 0zv (LAN Only mode, Developer Mode, IP, access code, serial: then Add And Test), 0zw (the
-  shop), 0zx (his figures), 0zy (what each file makes). The first test against the real printer will show whether the
+- Then: Zac picked Etsy (DEC-0297, the default shop now), and Etsy's own orders file brings sales in as orders
+  (core/etsy_orders.py: the Printer page's Bring In Etsy Orders, or "import my Etsy orders" from his Downloads).
+- Waiting on Zac: WAITING_ON 0zv (LAN Only mode, Developer Mode, IP, access code, serial: then Add And Test; his
+  printer wasn't on when asked), 0zx (his figures), 0zy (what each file makes), and opening the Etsy shop. The first test against the real printer will show whether the
   FTPS upload and the camera behave as the simulator does: watch for "couldn't put the file on the printer".
 - Next: orders arriving from the shop's emails (waits on core/email_inbox.py), the business desk's follow-ups for
   printed products, listing photos from the camera, and per-entry undo for the queue.

@@ -70,7 +70,7 @@ def test_the_listing_is_from_his_records_within_etsys_limits(shop):
     assert "Printed in PLA." in got["description"] and "Made 2 at a time" in got["description"]
     assert got["tags"][:3] == ["mini planter", "planters", "3d printed"]
     assert len(got["tags"]) <= 13 and all(len(t) <= 20 for t in got["tags"])
-    assert got["shop"] == "Etsy"  # until he picks, Etsy's fees
+    assert got["shop"] == "Etsy"  # his shop (DEC-0297)
 
 
 def test_shopify_gets_its_import_file_and_etsy_a_sheet_to_copy(shop):
@@ -97,7 +97,7 @@ def test_bad_settings_are_refused_and_by_voice_the_prices_are_said(shop):
     with pytest.raises(ActionError, match="margin is a number from 1 to 80"):
         ACTION_TYPES["printshop.settings"].describe(shop, {"margin": 120})
     said = _print_shop(shop, {})
-    assert said.startswith("You haven't picked a shop yet, so these use Etsy's fees. Mini planter: costs $0.34 a piece")
+    assert said.startswith("Mini planter: costs $0.34 a piece")  # Etsy, his shop (DEC-0297), by default
     assert "not counted yet: printer time, packaging" in said
     assert _print_shop(shop, {"platform": "shopify", "margin": 40}).startswith("Done. Mini planter: costs")
 

@@ -487,6 +487,7 @@ import core.adventures  # noqa: E402,F401  (mission.adventure: a day's project, 
 import core.printer  # noqa: E402,F401  (his 3D printer: print, pause, resume, stop, light, speed)
 import core.print_queue  # noqa: E402,F401  (the print queue: orders and stock queued, the next print started)
 import core.print_shop  # noqa: E402,F401  (the print shop: its settings, a printed recipe made a product)
+import core.etsy_orders  # noqa: E402,F401  (his Etsy sales brought in as orders, DEC-0297)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)

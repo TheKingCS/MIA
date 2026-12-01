@@ -17,7 +17,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    press Add And Test. LAN Only mode stops Bambu's phone app reaching the printer through the cloud; Bambu Studio
    still reaches it on your network. When MIA last listened (2026-11-30), she didn't hear the printer announce itself
    on the network: it may have been off, or Windows may be blocking it.
-0zw. [ ] **Pick your shop.** Etsy (an audience already shopping; about 9.5% plus 45 cents a sale), Shopify (your own
+0zw. [x] **Pick your shop.** (Answered 2026-11-30: Etsy, DEC-0297. Open the Etsy shop and approve each listing.) Etsy (an audience already shopping; about 9.5% plus 45 cents a sale), Shopify (your own
    store; 2.9% plus 30 cents a card payment and a monthly plan), or local only. Say "I sell on Etsy" or press Shop
    Settings. Recommended: Etsy first, for the buyers already there; Shopify's import file is ready when you want your
    own store too.

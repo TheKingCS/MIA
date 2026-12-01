@@ -4218,3 +4218,15 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   every transfer stays his press until he says otherwise (Q-0021's choice 1).
 - Record: core/paycheck_plan.py (now from his logged income); the bank side waits on the Plaid work
 - Related: DEC-0295
+
+### DEC-0297: His printed products sell on Etsy first
+- Status: APPROVED (Zac, 2026-11-30: chose "Etsy (Recommended)" when asked which shop MIA should set up his 3D print
+  store on)
+- Proposed by: claude (Opus), 2026-11-30, docs/future/PRINT_BUSINESS_PLAN.md step 4 (WAITING_ON 0zw)
+- Decision: The print shop sells on Etsy: prices are worked out after Etsy's fees, each printed product's listing is
+  laid out to copy into Etsy (it has no import for new listings), and Etsy's own orders file brings sales in as
+  orders. Shopify's import file stays available for a store of his own later. MIA drafts; he opens the account and
+  approves each listing.
+- Record: config/default_config.json (`printshop.platform`), core/print_shop.py, core/etsy_orders.py
+- Related: DEC-0295
+

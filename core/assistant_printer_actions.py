@@ -13,7 +13,8 @@ code as the Printer page (core/printer.py):
   speed at once.
 - filament (core/filament.py): "how much filament do I have?", "do I need to order filament?", "check filament
   prices" (each low spool's page read for its price; nothing bought);
-- print_shop (core/print_shop.py): "what should I charge for my prints?", "I sell on Etsy", "my margin is 40%";
+- print_shop (core/print_shop.py): "what should I charge for my prints?", "I sell on Etsy", "my margin is 40%",
+  "import my Etsy orders" (core/etsy_orders.py: his newest Etsy orders download, brought in as orders);
 - print_queue (core/print_queue.py): "what's in the print queue?" (what's waiting, what's next, orders not queued),
   "queue the prints for Sarah's order", "print 4 mini planters for stock" (records, at once, undoable), and "print
   the next one" (a card: it starts the printer).
@@ -186,6 +187,8 @@ def _print_shop(context, arguments: dict) -> str:
     from core.actions import run_as_tool
 
     arguments = arguments or {}
+    if arguments.get("import_orders"):  # "import my Etsy orders": his newest Etsy orders download
+        return run_as_tool(context, "printshop.import_orders", {})
     if arguments.get("post"):
         recipe = _named(print_shop.printed_products(context), lambda r: r.name, str(arguments["post"]))
         if recipe is None:
@@ -200,7 +203,7 @@ def _print_shop(context, arguments: dict) -> str:
 
 def register_printer_actions(registry: AssistantActionRegistry) -> None:
     """Registers printer_status, print_files, printer_print, printer_control, print_queue, filament, filament_prices
-    and print_shop."""
+    and print_shop (its trigger phrases reach "import my Etsy orders" too)."""
     registry.register(AssistantAction(
         name="printer_status", domain="printer",
         description="What his 3D printer is doing: printing (how far, the layer, the time left), paused, finished, "
@@ -275,14 +278,17 @@ def register_printer_actions(registry: AssistantActionRegistry) -> None:
         description="His 3D printed products' cost a piece (material, printer time, his time, packaging) and the "
                     "price that covers it after the shop's fees at his margin; or set where he sells (etsy, shopify, "
                     "local), his printer's hourly rate, his margin or packaging a piece; or draft a post about one "
-                    "product for him to share (post=its name).",
+                    "product for him to share (post=its name); or bring in his Etsy sales from the orders file he "
+                    "downloaded (import_orders=true).",
         parameters={"type": "object", "properties": {
             "platform": {"type": "string", "description": "etsy, shopify or local"},
             "machine_rate": {"type": "number", "description": "the printer's cost an hour"},
             "margin": {"type": "number", "description": "margin in percent"},
             "packaging": {"type": "number", "description": "packaging cost a piece"},
-            "post": {"type": "string", "description": "a product to draft a post about, as he named it"}}},
+            "post": {"type": "string", "description": "a product to draft a post about, as he named it"},
+            "import_orders": {"type": "boolean", "description": "true to bring in his Etsy sales from the orders "
+                                                                "file he downloaded"}}},
         handler=_print_shop,
         trigger_phrases=("print shop", "printed products", "price my prints", "sell on etsy", "my margin",
-                         "what should i charge for"),
+                         "what should i charge for", "etsy orders", "import my orders"),
     ))

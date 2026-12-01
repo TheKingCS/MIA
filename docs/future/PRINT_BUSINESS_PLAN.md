@@ -60,10 +60,15 @@ Built, each step reviewed by Fable and its findings fixed:
    him.
 4. **The store**: core/print_shop.py. Cost a piece from his figures, the price that covers the shop's fees at his
    margin, the listing within Etsy's limits, Etsy's sheet to copy, Shopify's import file.
-5. **Sales**: a post drafted from a product's records to share, and the print shop in the morning briefing.
+5. **Sales**: a post drafted from a product's records to share, the print shop in the morning briefing, and his
+   Etsy sales brought in as orders from Etsy's own orders file (core/etsy_orders.py: from the Printer page, or "import
+   my Etsy orders" from his newest download), ready to queue.
+
+**The shop is Etsy** (DEC-0297, Zac, 2026-11-30): prices are after Etsy's fees by default.
 
 Next:
-- Orders arriving by themselves from the shop's order emails, once core/email_inbox.py lands (another session's).
+- Orders arriving by themselves from Etsy's sale emails, once core/email_inbox.py lands (another session's); until
+  then, Etsy's orders file brings them in.
 - The business desk's follow-ups, review requests and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md
   steps 3 to 6), for printed products too.
 - Photos for listings from the camera's frame of a finished print.

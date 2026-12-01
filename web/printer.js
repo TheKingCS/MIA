@@ -173,6 +173,14 @@
         s.platforms.find((p) => p.id === s.platform).fees + "." : "Pick where you sell; until then prices use Etsy's fees."),
       rows.length ? el("div", { class: "rows" }, rows) : el("p", { class: "dim" }, "Choose what a sliced file makes (Makes, above) and it shows here with its cost and price."),
       el("div", { class: "row-buttons" }, btn("Shop Settings", "btn-ghost", settings),
+        // His Etsy sales (core/etsy_orders.py): the orders file he downloaded from Etsy, brought in as orders.
+        rows.length ? el("label", { class: "btn btn-ghost" }, "Bring In Etsy Orders",
+          el("input", { type: "file", accept: ".csv,text/csv", hidden: "", onchange: async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 1000000) { MIAShell.say("That file is too big to be an Etsy orders file."); return; }
+            act("printshop.import_orders", { text: await file.text() });
+          } })) : null,
         rows.length ? el("a", { class: "btn btn-ghost", href: "#", onclick: async (e) => {
           e.preventDefault();
           try {

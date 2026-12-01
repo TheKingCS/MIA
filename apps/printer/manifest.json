@@ -57,7 +57,8 @@
       "recipe.print_file",
       "printshop.settings",
       "printshop.product",
-      "printqueue.printed"
+      "printqueue.printed",
+      "printshop.import_orders"
     ],
     "tiers": {
       "printer_status": "observe",
@@ -82,7 +83,8 @@
       "printshop.settings": "act_within_grant",
       "printshop.product": "act_within_grant",
       "printqueue.printed": "act_within_grant",
-      "filament_prices": "act_within_grant"
+      "filament_prices": "act_within_grant",
+      "printshop.import_orders": "act_within_grant"
     },
     "outside": []
   },

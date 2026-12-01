@@ -18,8 +18,9 @@ print business but packing and shipping). Built and Fable-reviewed:
 - **The store**: what a piece costs, the price that covers the shop's fees at his margin, listings for Etsy (to copy)
   and Shopify (an import file), and posts to share.
 - **The morning briefing** carries the print shop.
-- Nothing has run against the real printer yet: that waits on his LAN-mode setup (WAITING_ON 0zv), and so does
-  picking the shop (0zw).
+- **Etsy is his shop** (DEC-0297): prices are after Etsy's fees, and Etsy's orders file brings his sales in as orders
+  (core/etsy_orders.py).
+- Nothing has run against the real printer yet: that waits on his LAN-mode setup (WAITING_ON 0zv).
 - Also: no action that reaches a device or outside (core/action_effects.py "irreversible") offers Undo any more,
   since restoring files can't take back a print or a send.
 

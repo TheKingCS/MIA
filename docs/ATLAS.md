@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-1975 files, 418,441 lines; 1975 files describe themselves; 22,587 of 22,733 classes and functions are documented.
+1977 files, 418,764 lines; 1977 files describe themselves; 22,604 of 22,750 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-766 files, 223,011 lines; 10,958 of 11,036 classes and functions documented
+767 files, 223,257 lines; 10,971 of 11,049 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -249,6 +249,7 @@
 - `core/esp32_path.py`: Build With ESP32, MIA's first interactive lab course (Zac, 2026-11-25: "an interactive environment made for learning how to build with esp32's ... this could be used as a standard for other teaching areas"; the standard is docs/future/INTERACTIVE_LABS_PLAN.md). A learning path (core/paths.py: stages
 - `core/esp32_sim.py`: The ESP32 lab simulator (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; Zac, 2026-11-25: build and test the hardware in a simulator, and MIA walking him through building alongside it). Pure logic: no board, no network, nothing kept.
 - `core/estate_actions.py`: Every change the Real Estate screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py: properties (add, edit, delete, with the concept's status, rent and location), recording rent received and an expense against a property (both land in Money, tagged to it), "trac
+- `core/etsy_orders.py`: His Etsy sales brought in as orders (docs/future/PRINT_BUSINESS_PLAN.md step 5; DEC-0297: his printed products sell on Etsy first). Etsy lets a seller download what sold as a CSV file (Shop Manager, Settings, Options, Download Data: "Orders" and "Order Items"); MIA reads that file, never his Etsy ac
 - `core/evening_wrap.py`: The evening wrap (DEC-0292; Zac, 2026-11-23: "Yes"): once an evening, two sentences: what got done today, then tomorrow's first thing and tomorrow's weather. Everything from his records, worked out in code: today's wins from the history (core/life_events.py), tomorrow's list (core/today.py, overdue 
 - `core/event_bus.py`: A minimal publish/subscribe event bus.
 - `core/event_catalog.py`: The event catalogue (build plan step 7, the module contract's first piece; Part 1's gap: "no catalogue of the events modules emit and consume"). Read from the code itself, never written by hand: every event a file publishes on the event bus (core/event_bus.py: `events.publish("x", ...)`, or core's `
@@ -1065,7 +1066,7 @@
 
 ## tests/: the test suite: what each part must do
 
-796 files, 112,455 lines; 9,253 of 9,321 classes and functions documented
+797 files, 112,524 lines; 9,257 of 9,325 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1257,6 +1258,7 @@
 - `tests/test_esp32_lab.py`: The ESP32 lab bench (core/esp32_lab.py): a lab's PlatformIO project written (its libraries, its sketch, a Wi-Fi secrets file with placeholders he fills in himself), never flashed with the placeholders still there or without PlatformIO or a board; a flash runs pio's upload on the board's port; the bo
 - `tests/test_esp32_path.py`: Build With ESP32 (core/esp32_path.py): the course has a sound shape, every lab its parts and a sketch that prints the marker its check reads, the check passes from what the board said (seen, a mark, a spread, a range), a pass is kept as an attempt on his path, and "I want to learn ESP32" finds it. A
 - `tests/test_esp32_sim.py`: The ESP32 lab simulator (core/esp32_sim.py): a circuit judged the way it would behave (an LED backwards, with no resistor, or with the resistor on its other side; a short; 5 V on the pot; a sensor on the wrong pin; an input-only pin asked to drive), the build along with MIA (steps ticked, a resistor
+- `tests/test_etsy_orders.py`: His Etsy sales brought in as orders (core/etsy_orders.py; DEC-0297): Etsy's own order items file read by its column names, each item matched to the printed product whose listing title it begins with, a new sale becoming an order of enough prints for the pieces sold for its buyer, a sale brought in b
 - `tests/test_evening_noticed.py`: What she noticed today in the evening wrap (core/evening_wrap.noticed_today, brainstorm round 18): the first unusual finding the gate sent today, named once, from the gate's own log; never one held back.
 - `tests/test_evening_wrap.py`: The evening wrap (core/evening_wrap.py, DEC-0292): today's wins, tomorrow's first thing and its weather in two sentences, from his hour on, once a day through the gate; nothing when there's nothing to say; an alarm is never tomorrow's first thing, and one of a thing is said singular. *(1 undocumented)*
 - `tests/test_event_bus.py`: Unit tests for core.event_bus.EventBus.
@@ -1866,7 +1868,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-126 files, 23,946 lines
+126 files, 23,954 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
