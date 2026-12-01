@@ -52,8 +52,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   "how much did I make this month?" and "where did it come from?" (money_periods.made), his pantry's recipes. The
   harness has context.flock. The communication_log.json write seen during a sweep was his running app, not the
   harness (checked). Open: "ok I did the first one" after "what should I do today?" (the model said it was paid
-  without marking it); "will it last the winter?" after "how much wood do I have" (lumber, by design). Next: more
-  multi-turn sweeps.
+  without marking it: fixed in c0adefdb, `_did_that_reply`); "will it last the winter?" after "how much wood do I
+  have" (lumber, by design). A nineteenth: "move the oil change to Saturday" had moved the Doctor Appointment
+  (calendar_move.which fell back to the newest event for a title it couldn't find: now nothing moves and an upkeep
+  task is said as that); the garden plan for "grow all our vegetables"; seed-starting dates from his frost; raising
+  pigs (feed, weeks, cost, "when are they ready?"); maple syrup (core/maple_syrup.py); making or raising something
+  is never the project picture unless a build is said. Next: more multi-turn sweeps.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
