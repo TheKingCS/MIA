@@ -32,7 +32,8 @@ is left to the Maintenance screen. And (the eighty-fifth) "remind me when it's t
 (`planting_reminder`): that crop's next step on his calendar on its day. And (the eighty-sixth) "add that to my
 shopping list" after a feed, hay or seed amount (`shopping_items`): what to buy, onto the grocery list. And (the
 eighty-seventh) "save up for that" after something she priced (`savings_args`): a savings goal at its dearer end,
-only for a figure the answer marks as the whole (`priced_total`).
+only for a figure the answer marks as the whole (`priced_total`). "Remind me when it's time" also takes garlic from
+his first frost and a tree's pruning window from his last (`prune_reminder`).
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
 "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "schedule"); core/assistant_turn._then_reply
@@ -290,20 +291,73 @@ def schedule_args(context, asked: str, answer: str, prompt: str):
     return {"asset_name": asset.name, "title": title, "interval_days": days}
 
 
+def _garlic_reminder(context, today):
+    """Garlic's reminder (core/planting_now.say_garlic's window: his first fall frost to four weeks after): on his
+    first frost while it's ahead, "it's time now" inside the window, next fall's first frost once it's gone by; his
+    first frost asked for when he hasn't said it."""
+    from datetime import timedelta
+
+    from core import planting_now
+
+    first = planting_now._first_frost(context, today)
+    if first is None:
+        return ("Tell me your first fall frost (\"my first frost is October 15\") and I'll put garlic on your calendar "
+                "for it.")
+    end = first + timedelta(days=28)
+    if first <= today <= end:
+        return f"It's time now: garlic goes in until about {end:%b} {end.day}, before the ground freezes."
+    if today > end:
+        try:
+            first = first.replace(year=first.year + 1)
+        except ValueError:  # Feb 29 never is a frost date here, but a date saved oddly is never a crash
+            first = first + timedelta(days=365)
+    return {"title": "Garlic: plant the cloves (until about 4 weeks after your first frost)", "date": first.isoformat()}
+
+
+def prune_reminder(context, asked: str, today=None):
+    """For "remind me when it's time" after "when should I prune my apple trees?": the add_calendar_event arguments
+    for the start of that kind's pruning window from his last frost, as core/orchard.prune_when says it (pome fruit 8
+    to 4 weeks before it, stone fruit 2 weeks either side), or a sentence instead: his last frost asked for, "it's
+    time now" inside the window, which tree when none is named. Raspberries and blackberries (no frost-dated window)
+    are None, the model's; a window gone by this year is next year's."""
+    from datetime import date as _date, timedelta
+
+    from core import orchard
+
+    today = today or _date.today()
+    if re.search(r"\b(?:raspberr\w*|blackberr\w*|brambles?)\b", asked or "", re.I):
+        return None
+    kind = orchard.kind_in(orchard.without_prune(asked))
+    if kind is None:
+        return "Which trees? Say \"remind me to prune the apple trees when it's time\"."
+    frost = orchard._last_frost(context, today)
+    if frost is None:
+        return ("Tell me your last spring frost (\"my last frost is April 20\") and I'll put the pruning on your "
+                "calendar.")
+    start, end = ((frost - timedelta(weeks=2), frost + timedelta(weeks=2)) if kind.stone else
+                  (frost - timedelta(weeks=8), frost - timedelta(weeks=4)))
+    if start <= today <= end:
+        return f"It's time now: prune the {kind.name} trees until about {end:%b} {end.day}."
+    if today > end:  # next year's window, the same days (never a leap year's day short)
+        start, end = start.replace(year=start.year + 1), end.replace(year=end.year + 1)
+    return {"title": f"Prune the {kind.name} trees (until about {end:%b} {end.day})", "date": start.isoformat()}
+
+
 def planting_reminder(context, crop_words: str, today=None):
     """For "remind me when it's time" after "when should I start my tomato seeds?" (`crop_words`, what came after the
     verb): the add_calendar_event arguments for that crop's next step on its day, from his last frost
     (core/planting_now.window: "Tomatoes: start indoors" on its date), or a sentence to say instead: his frost date
     asked for, its window gone by, a step due today or gone by within its window (do it now; one a day or two ahead
-    goes on the calendar), or one sown again and again that can still be sown, as she said. Garlic and a crop she has no dates for are
-    None (the model's)."""
+    goes on the calendar), or one sown again and again that can still be sown, as she said. Garlic is fall's, from
+    his first frost as core/planting_now.say_garlic says it (`_garlic_reminder`). A crop she has no dates for is None
+    (the model's)."""
     from datetime import date as _date
 
     from core import planting_now
 
     today = today or _date.today()
-    if re.search(r"\bgarlic\b", crop_words, re.I):
-        return None
+    if re.search(r"\bgarlic\b(?!\s+(?:chives|mustard))", crop_words, re.I):
+        return _garlic_reminder(context, today)
     crop = planting_now.crop_named(crop_words)
     if crop is None:
         return None

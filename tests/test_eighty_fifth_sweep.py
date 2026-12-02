@@ -5,7 +5,7 @@ tests.test_eighty_fifth_sweep
 An interconnection sweep (2026-12-02): after she says when to start or plant a crop from his last frost, "remind me
 when it's time" puts that crop's next step on his calendar on its day (core/follow_on.planting_reminder through
 core/assistant_turn._then_reply and add_calendar_event); with no frost date she asks for it, a window gone by is
-said, a step due now is said as now, and garlic or a crop she has no dates for stays the model's. And its fresh
+said, a step due now is said as now, and a crop she has no dates for stays the model's (garlic, fall's, from his first frost; a tree's pruning, its window from his last). And its fresh
 review's cases: his real task titles found again by core/maintenance_said.task_named, more ways of saying it, never
 after a planting question she didn't answer, and still the crop's with his frost date said in between.
 """
@@ -66,14 +66,13 @@ def test_a_crop_step_goes_on_its_day():
 
 
 def test_no_frost_a_window_gone_now_and_others():
-    """No frost date asks for it; a window past or due now is said; garlic, a crop she hasn't got, or after anything
-    but a planting date, never hers."""
+    """No frost date asks for it; a window past or due now is said; a crop she hasn't got, or after anything but a
+    planting date, never hers."""
     assert follow_on.planting_reminder(_context(None), "tomatoes").startswith("When's your last spring frost?")
     late = follow_on.planting_reminder(_context("April 20"), "tomatoes", today=date(2026, 6, 15))
     assert late == "The spring window for tomatoes has passed: it was Apr 27."
     again = follow_on.planting_reminder(_context("April 20"), "radishes", today=date(2026, 7, 20))
     assert again.startswith("It's time now: radishes can still be sown")  # as she said, never next spring
-    assert follow_on.planting_reminder(_context(), "garlic") is None
     assert follow_on.planting_reminder(_context(), "my unicorn plants") is None
     context = _context()
     assert assistant_turn._then_reply(context, _convo("how big a coop for 6 hens?", "About 24 square feet.",
@@ -123,3 +122,37 @@ def test_his_frost_date_said_in_between():
                    "Kept: April 20.", "remind me when it's time")
     out = assistant_turn._then_reply(context, convo, "remind me when it's time")
     assert out.startswith("On your calendar") and context.assistant_actions.ran[0][1]["title"].startswith("Tomatoes")
+
+
+def test_garlic_is_falls_from_his_first_frost():
+    """Garlic goes on his first fall frost while it's ahead, is "time now" in the four weeks after, next fall's once
+    gone by; without his first frost she asks for it (core/follow_on._garlic_reminder)."""
+    from types import SimpleNamespace
+
+    settings = {"garden.first_frost": "October 15"}
+    context = SimpleNamespace(config=SimpleNamespace(get=lambda key, default="": settings.get(key, default)))
+    ahead = follow_on.planting_reminder(context, "garlic", today=date(2026, 8, 1))
+    assert ahead == {"title": "Garlic: plant the cloves (until about 4 weeks after your first frost)",
+                     "date": "2026-10-15"}
+    assert follow_on.planting_reminder(context, "garlic", today=date(2026, 10, 20)).startswith("It's time now: garlic")
+    assert follow_on.planting_reminder(context, "garlic", today=date(2026, 12, 2))["date"] == "2027-10-15"
+    assert follow_on.planting_reminder(_context(), "garlic").startswith("Tell me your first fall frost")
+
+
+def test_a_trees_pruning_goes_on_its_window():
+    """After "when should I prune my apple trees?", the start of the apples' window (8 to 4 weeks before his last
+    frost) goes on the calendar; a peach inside its window is "time now"; a window gone by is next year's, the same
+    days; no frost asks for it; raspberries stay the model's (core/follow_on.prune_reminder)."""
+    context = _context()
+    apple = follow_on.prune_reminder(context, "when should I prune my apple trees?", date(2027, 1, 5))
+    assert apple == {"title": "Prune the apple trees (until about Mar 23)", "date": "2027-02-23"}
+    peach = follow_on.prune_reminder(context, "when do I prune peach trees?", date(2027, 5, 1))
+    assert peach == "It's time now: prune the peach trees until about May 4."
+    later = follow_on.prune_reminder(context, "when should I prune my apple trees?", date(2027, 5, 1))
+    assert later == {"title": "Prune the apple trees (until about Mar 23)", "date": "2028-02-23"}
+    assert follow_on.prune_reminder(_context(None), "when should I prune my apple trees?").startswith("Tell me your last")
+    assert follow_on.prune_reminder(context, "when should I prune my raspberries?") is None
+    context.assistant_actions._actions = {"add_calendar_event": 1, "prune_when": 1}
+    said = assistant_turn._then_reply(context, _convo("when should I prune my apple trees?", "...",
+                                                      "remind me when it's time"), "remind me when it's time")
+    assert said.startswith("On your calendar") and context.assistant_actions.ran[0][1]["title"].startswith("Prune")

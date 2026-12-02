@@ -5140,7 +5140,8 @@ def _then_reply(context, conversation, prompt: str):
     answer to that question (core/follow_on.shopping_items) onto the grocery list; after a day's hay, how long
     first; and (the eighty-seventh) "save up for that" after something she priced, a savings goal at the top of her
     price (core/follow_on.savings_args), never after what he'd charge or sell for, the price worked out again in
-    code and said back with where it came from."""
+    code and said back with where it came from. "Remind me when it's time" also follows garlic's fall date and a
+    tree's pruning window (core/follow_on.prune_reminder)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5219,6 +5220,12 @@ def _then_reply(context, conversation, prompt: str):
             # only after a planting date she said: his last question, or the one before his frost date ("my last frost
             # is April 20" said in between: the review)
             found = _PLANT_WHEN.match(last)
+            pruned = _own_tool_for(context, last) if not found else None
+            if pruned and pruned[0] == "prune_when":  # a tree's pruning window (core/orchard.prune_when)
+                args = follow_on.prune_reminder(context, last)
+                if not isinstance(args, dict):
+                    return args
+                return actions.execute(context, "add_calendar_event", args) if actions is not None else None
             if not found and base > 0 and re.search(r"\bfrost\b", last, re.I) and re.search(
                     r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2}/\d{1,2}\b",
                     last, re.I):  # his frost date given, never "will frost kill my tomatoes?" (the review)
