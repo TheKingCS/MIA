@@ -22,7 +22,9 @@ each figure said as the usual extension figure it is:
 - **A fish pond** (`fish_pond`): what a pond gives to harvest a year (`POND_LB_AN_ACRE`): about 25 to 50 lb an acre
   unfed (bass and bluegill: it holds more, but takes only that much a year to stay balanced), about 1,000 fed (catfish),
   about 2,000 fed and aerated; the surface it takes for the pounds a year his words want, never under a quarter acre
-  (`MIN_POND_ACRES`), 8 ft deep in part, for a pond that keeps itself.
+  (`MIN_POND_ACRES`), 8 ft deep in part, for a pond that keeps itself. An aquaponics tank instead (`tank_numbers`):
+  its gallons from its size, the fish it carries (a pound for every 5 to 10 gallons) and its grow bed (1 to 2 times its
+  volume), as rules of thumb.
 - **The garden's water** (`garden_water`): an inch a week on the beds he names or his garden plan's, in gallons
   (0.623 a square foot an inch), against his logged rain.
 - **Numbers in words** (`number_in`): "two hundred pounds", "a hundred lb", as well as figures.
@@ -227,8 +229,46 @@ def compost_needed(context, words: str = "") -> str:
             "bags; your own pile of manure, bedding and leaves is free.")
 
 
+GALLONS_A_CUBIC_FOOT = 7.48
+TANK_GALLONS_A_LB = (5, 10)  # aquaponics rule of thumb: a pound of fish at harvest for every 5 to 10 gallons
+BED_TO_TANK = (1, 2)  # media grow bed volume to fish tank volume, 1:1 to 2:1
+
+
+def tank_numbers(words: str) -> str:
+    """Pure logic. An aquaponics tank's gallons from its size (feet: "a 4 by 8 tank 2 feet deep"), the fish it
+    carries at the rule of thumb (`TANK_GALLONS_A_LB`, a tilapia about a pound at harvest), and the grow bed it feeds
+    (`BED_TO_TANK`), for the gallons said or worked out; said as rules of thumb (a sweep, 2026-12-02)."""
+    said = str(words or "")
+    gallons = _number_before(said, r"gal|gallons?")
+    size = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?"
+                     r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?)|[^?]*?\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)\s*deep)", said, re.I)
+    head = ""
+    if gallons is None and size:
+        depth = float(size.group(3) or size.group(4))
+        cubic = float(size.group(1)) * float(size.group(2)) * depth
+        gallons = cubic * GALLONS_A_CUBIC_FOOT
+        head = (f"A {size.group(1)} by {size.group(2)} tank {depth:g} ft deep holds about {gallons:,.0f} gallons "
+                f"({cubic:g} cubic feet at 7.48 a cubic foot; fill it to about 90%). ")
+    if gallons is None:
+        return ("The rule of thumb: about a pound of fish at harvest (about one tilapia) for every 5 to 10 gallons of "
+                "tank, and a media grow bed 1 to 2 times the tank's volume. Tell me the tank's gallons, or its size in "
+                "feet (\"a 4 by 8 tank 2 feet deep\"), and I'll work out yours.")
+    fish = (gallons / TANK_GALLONS_A_LB[1], gallons / TANK_GALLONS_A_LB[0])
+    beds = (gallons * BED_TO_TANK[0] / GALLONS_A_CUBIC_FOOT, gallons * BED_TO_TANK[1] / GALLONS_A_CUBIC_FOOT)
+    return (head + f"For {gallons:,.0f} gallons of fish tank: about {fish[0]:,.0f} to {fish[1]:,.0f} lb of fish at "
+            f"harvest (a pound for every 5 to 10 gallons; that many tilapia at about a pound each, start with the low "
+            f"end), and a media grow bed of about {beds[0]:,.0f} to {beds[1]:,.0f} cubic feet (1 to 2 times the tank's "
+            "volume; a 12 inch deep bed that's the same in square feet). Tilapia reach about a pound in 6 to 9 months in "
+            "75 to 85 F water. Rules of thumb: your plants, your feed and your water tests say whether the system "
+            "carries more.")
+
+
 def fish_pond(context, words: str = "") -> str:
-    """The pond surface it takes for the pounds of fish a year his words want, unfed, fed and aerated."""
+    """The pond surface it takes for the pounds of fish a year his words want, unfed, fed and aerated; an
+    aquaponics tank's gallons, fish and grow bed are `tank_numbers`."""
+    if re.search(r"\b(?:tank|aquaponics?|grow bed|tilapia)\b", str(words or ""), re.I) and \
+            not re.search(r"\bpond\b", str(words or ""), re.I):
+        return tank_numbers(words)
     wanted = _number_before(words, r"lb|lbs|pounds?")
 
     def size(small: float, big: float) -> str:
