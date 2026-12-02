@@ -121,6 +121,7 @@ from core.weather_calls import register_weather_call_actions
 from core.making_facts import register_making_fact_actions
 from core.garden_trouble import register_garden_trouble_actions
 from core.water_system import register_water_system_actions
+from core.kitchen_swaps import register_kitchen_swap_actions
 from core.animal_facts import register_animal_fact_actions
 from core.bills_said import register_bills_said_actions
 from core.nutrition_said import register_nutrition_actions
@@ -290,7 +291,7 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; what going off grid costs, core/offgrid_cost.py; what homestead goods sell for, core/farm_prices.py; a log's board feet and a sawmill's sums, core/log_scale.py; fill-ups and gas mileage, core/fuel_log.py; the jars a bushel makes, core/canning_yield.py; a soap batch's lye, core/soap_said.py; the pieces a board gives, core/cut_yield.py; meat yields, smoking and hanging, core/butchering.py; buy a tool or rent it, core/buy_or_rent.py; paint, stain, candle wax, a cutting board's finish, two-stroke mix and wire size, core/shop_sums.py; drywall, gravel, block, shingles and a house's rules of thumb, core/house_sums.py; arithmetic, markup, interest, a loan's payoff, savings growth and the sales a target takes, core/money_math.py; safe cooking temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk and honey from a frame, core/kitchen_sums.py; a battery's runtime, a charge controller, an inverter and a bank's amp-hours, core/power_sums.py; dripping the faucets tonight from the forecast, pipes and the well kept from freezing, propane's days and banking a stove, core/winter_house.py; pilot holes, joist spans and the shop's rules of thumb, core/shop_facts.py; tongue weight, towing, payload, loads, hitch balls, trailer tires, greasing a tractor, jump-starting, core/truck_facts.py; his money on hand and what he's ahead for a period, core/money_now.py; what work burns, water a day, sleep and exercise, core/body_sums.py; frost tonight, the next freeze and rain, burning brush, spraying and the hens tonight from the forecast, core/weather_calls.py; wine's sugar, a sourdough starter, mushrooms on logs, saving seed, beeswax and lard, core/making_facts.py; the garden's pests and problems, the gentlest way first, core/garden_trouble.py; a well's and a house's water system, core/water_system.py; livestock facts (gestation and due dates, breeding age, litters, lifespans), core/animal_facts.py; a bill by name, his subscriptions and his rate, core/bills_said.py; calories and protein in a food, core/nutrition_said.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
+        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; what going off grid costs, core/offgrid_cost.py; what homestead goods sell for, core/farm_prices.py; a log's board feet and a sawmill's sums, core/log_scale.py; fill-ups and gas mileage, core/fuel_log.py; the jars a bushel makes, core/canning_yield.py; a soap batch's lye, core/soap_said.py; the pieces a board gives, core/cut_yield.py; meat yields, smoking and hanging, core/butchering.py; buy a tool or rent it, core/buy_or_rent.py; paint, stain, candle wax, a cutting board's finish, two-stroke mix and wire size, core/shop_sums.py; drywall, gravel, block, shingles and a house's rules of thumb, core/house_sums.py; arithmetic, markup, interest, a loan's payoff, savings growth and the sales a target takes, core/money_math.py; safe cooking temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk and honey from a frame, core/kitchen_sums.py; a battery's runtime, a charge controller, an inverter and a bank's amp-hours, core/power_sums.py; dripping the faucets tonight from the forecast, pipes and the well kept from freezing, propane's days and banking a stove, core/winter_house.py; pilot holes, joist spans and the shop's rules of thumb, core/shop_facts.py; tongue weight, towing, payload, loads, hitch balls, trailer tires, greasing a tractor, jump-starting, core/truck_facts.py; his money on hand and what he's ahead for a period, core/money_now.py; what work burns, water a day, sleep and exercise, core/body_sums.py; frost tonight, the next freeze and rain, burning brush, spraying and the hens tonight from the forecast, core/weather_calls.py; wine's sugar, a sourdough starter, mushrooms on logs, saving seed, beeswax and lard, core/making_facts.py; the garden's pests and problems, the gentlest way first, core/garden_trouble.py; a well's and a house's water system, core/water_system.py; a cup's weight and kitchen substitutions, core/kitchen_swaps.py; livestock facts (gestation and due dates, breeding age, litters, lifespans), core/animal_facts.py; a bill by name, his subscriptions and his rate, core/bills_said.py; calories and protein in a food, core/nutrition_said.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
         put the post hole digger", "what did I miss?", "we bought the house" as a property: never "where is my wife?" or
         "what's new in the news": tests/test_everyday_phrasing_routing.py; "what phase is the moon tonight?" and "when's
@@ -424,6 +425,7 @@ class AssistantTools:
         register_making_fact_actions(self.context.assistant_actions)  # wine, sourdough, mushrooms, seed, wax, lard
         register_garden_trouble_actions(self.context.assistant_actions)  # pests and problems, gentlest first
         register_water_system_actions(self.context.assistant_actions)  # pressure tank, switch, pipe, pump, well
+        register_kitchen_swap_actions(self.context.assistant_actions)  # a cup's weight, substitutions
         register_animal_fact_actions(self.context.assistant_actions)  # gestation, breeding age, litters, lifespans
         register_bills_said_actions(self.context.assistant_actions)  # a bill by name, subscriptions, his rate
         register_nutrition_actions(self.context.assistant_actions)  # calories and protein in a food
@@ -2877,7 +2879,8 @@ class AssistantTools:
     def _action_convert_units(context: AppContext, arguments: dict) -> str:
         """Assistant tool `convert_units`: converts a value between units, trying each category of the unit converter (core/unit_conversion.py, shared with the web Toolbox) until both units are recognized in the same one. Returns the reply in words (a missing or unknown name says so, nothing changes).
         A result of 1,000 or more is said with commas, never in scientific notation.
-        The value is said plainly too, and a division by zero is said, never raised."""
+        The value is said plainly too, and a division by zero is said, never raised. One of a unit is said
+        singular ("1 US Cup", "1 Foot")."""
         from core.unit_conversion import UNIT_CATEGORIES, convert, resolve_unit_key
 
         from_text = str(arguments.get("from_unit", "")).strip()
@@ -2902,7 +2905,23 @@ class AssistantTools:
                     """A number said plainly: commas from 1,000 (999.99 is "999.99", never "1000")."""
                     return f"{n:,.2f}".rstrip("0").rstrip(".") if abs(n) >= 999.995 else f"{n:.4g}"
 
-                return f"{plain(value)} {from_key} = {plain(result)} {to_key}"  # never 6.336e+04 (the Fable review)
+                def said(n, key):
+                    """A unit's name for the amount: "1 US Cup (cup)", never "1 US Cups" (a sweep, 2026-12-02)."""
+                    if plain(n) not in ("1", "-1"):
+                        return key
+                    name, _, rest = key.partition(" (")
+                    # "Calories" is a Calorie and "Celsius" stays Celsius
+                    for plural, single in (("Feet", "Foot"), ("Inches", "Inch")):
+                        if name.endswith(plural):
+                            name = name[: -len(plural)] + single
+                            break
+                    else:
+                        if name.endswith("s") and not name.endswith(("ss", "us")):
+                            name = name[:-1]
+                    return name + (" (" + rest if rest else "")
+
+                # never 6.336e+04 (the Fable review)
+                return f"{plain(value)} {said(value, from_key)} = {plain(result)} {said(result, to_key)}"
         return f"I don't recognize '{from_text}' and/or '{to_text}' as units I can convert between."
 
     @staticmethod

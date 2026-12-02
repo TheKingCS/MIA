@@ -1830,3 +1830,15 @@ def test_scan_ports_stays_on_your_own_network(context, monkeypatch):
     monkeypatch.setattr(application_module, "scan_ports", lambda *a, **k: called.append(a))
     result = MIAApplication._action_scan_ports(context, {"host": "8.8.8.8"})
     assert "isn't on your own network" in result and called == []
+
+
+def test_one_of_a_unit_is_said_singular_and_many_plural(context):
+    """"1 US Cup (cup) = 16 US Tablespoons (tbsp)", never "1 US Cups" (a sweep, 2026-12-02)."""
+    result = MIAApplication._action_convert_units(context, {"value": 1, "from_unit": "cup", "to_unit": "tablespoons"})
+    assert result.startswith("1 US Cup (cup) = 16 US Tablespoons")
+    result = MIAApplication._action_convert_units(context, {"value": 1, "from_unit": "foot", "to_unit": "inches"})
+    assert result == "1 Foot (ft) = 12 Inches (in)"
+    result = MIAApplication._action_convert_units(context, {"value": 1, "from_unit": "kilocalories", "to_unit": "calories"})
+    assert result.startswith("1 Kilocalorie (kcal) = 1,000 Calories")
+    result = MIAApplication._action_convert_units(context, {"value": 1, "from_unit": "celsius", "to_unit": "kelvin"})
+    assert result.startswith("1 Celsius")

@@ -3018,6 +3018,20 @@ _OWN_TOOLS = (
                              r"is) )?(?:the )?safe (?:internal )?temp(?:erature)? (?:for|of|to cook) [^?]{2,40}?|how (?:hot|done) "
                              r"(?:does|should|do) [^?]{2,40}? (?:need to be|have to be|be)(?: inside)?)\s*[?.!]*\s*$",
                              re.I), True),
+    # a cup's weight and a kitchen substitution (core/kitchen_swaps, a sweep 2026-12-02)
+    ("cup_weight", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:grams?|g|ounces?|oz) (?:are |is )?(?:in|of) (?:a|one|1) cup "
+                              r"of [^?]{2,40}?|how (?:much|heavy) (?:does|is) (?:a|one|1) cup of [^?]{2,40}?(?: weigh)?|"
+                              r"what does (?:a|one|1) cup of [^?]{2,40}? weigh|how many cups (?:are |is )?(?:in|of) (?:an? "
+                              r")?(?:one |\d+(?:\.\d+)? ?)?[- ]?(?:pounds?|lbs?|kilos?|kilograms?|kg)(?: bag)? of [^?]{2,40}?)"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    ("kitchen_swap", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:use|substitute) (?:instead of|"
+                                r"in place of|for) [^?]{2,40}?|(?:what(?:'s| is) )?(?:an? |the )?(?:good )?(?:substitute|"
+                                r"replacement|sub) (?:for|of) [^?]{2,40}?|[^?]{2,30}? (?:substitute|replacement)(?: for "
+                                r"[^?]{2,30}?)?|can (?:i|we) (?:use|substitute) [^?]{2,30}? (?:instead of|for|in place of) "
+                                r"[^?]{2,30}?|(?:i'?m (?:all )?|i (?:ran|am) )out of [^?]{2,30}?,? what (?:can|do|should) "
+                                r"(?:i|we) use(?: instead)?|how (?:do|can|would) (?:i|you|we) make (?:my own |homemade |"
+                                r"a )?(?:buttermilk|self[- ]rising flour|cake flour|brown sugar|powdered sugar|"
+                                r"confectioners'? sugar|icing sugar))\s*[?.!]*\s*$", re.I), True),
     ("kraut_salt", re.compile(r"^\s*(?:hey mia,? )?how much salt (?:do (?:i|we) (?:need|use) )?(?:for|in|to make|per) [^?]{0,30}?"
                               r"\b(?:sauerkraut|kraut|cabbage)\b[^?]{0,20}?\s*[?.!]*\s*$", re.I), True),
     ("jerky_time", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:long|many hours) (?:does it take to|do (?:i|you|we)|should (?:i|you|"
@@ -4363,6 +4377,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name in ("cup_weight", "kitchen_swap"):
+            from core import kitchen_swaps as _kw
+
+            if (_kw.cup_weight if name == "cup_weight" else _kw.kitchen_swap)(context, said) is None:
+                continue  # an ingredient its tables know, never "I don't have any money"
         if name == "water_rule":
             from core import water_system as _ws
 

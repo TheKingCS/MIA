@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2151 files, 451,428 lines; 2151 files describe themselves; 24,076 of 24,222 classes and functions are documented.
+2153 files, 451,749 lines; 2153 files describe themselves; 24,087 of 24,233 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-833 files, 246,415 lines; 11,793 of 11,871 classes and functions documented
+834 files, 246,658 lines; 11,798 of 11,876 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -384,6 +384,7 @@
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
+- `core/kitchen_swaps.py`: A kitchen's weights and substitutions, in code (a kitchen sweep, 2026-12-02: each went to the model). `cup_weight` answers "how many grams in a cup of flour?" or "how many cups in a pound of sugar?" from `CUP_GRAMS` (the usual weight of a cup of each ingredient, spooned and levelled); `kitchen_swap`
 - `core/lab_actions.py`: The development lab's changes as action kinds (DEC-0058, core/dev_lab.py): start a proposal (lab, write, check), approve one into the running MIA, reject one. Grown-ups only, never from the glasses; the long steps (the coder, the test suite) run in the background and say when they're done. "Approve"
 - `core/lab_ask.py`: Ask MIA, on a course's page (Zac, 2026-11-25: "an ask MIA button or text bar where I can get more detailed info or ask why something is done the way she says"). His question goes to the model with what he's looking at, assembled here from core's own records, never from the page: the lab (why, steps,
 - `core/lab_page.py`: The course page (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; web/course.html): one frame for every course on MIA's learning paths, the first Build With ESP32 (core/esp32_path.py).
@@ -1132,7 +1133,7 @@
 
 ## tests/: the test suite: what each part must do
 
-904 files, 121,540 lines; 9,906 of 9,974 classes and functions documented
+905 files, 121,618 lines; 9,912 of 9,980 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1811,6 +1812,7 @@
 - `tests/test_sight.py`: Sight (build plan step 15, core/sight.py): a photo and a question, answered on the PC: reading tries Tesseract first (its words are exactly what's printed), the vision model's judgment is said as one, a person is never identified, and only the kind and timing of each look are kept. And a part in a p
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
+- `tests/test_sixty_eighth_sweep.py`: A kitchen sweep (2026-12-02): a cup's weight and the cups in a pound (core/kitchen_swaps.cup_weight), the usual substitutions (kitchen_swap), each where the model had answered; the converter saying "1 US Cup" and knowing "a foot"; and what's never these (buttermilk biscuits, "I'm out of milk" for th
 - `tests/test_sixty_fifth_sweep.py`: A producing sweep (2026-12-02): maple sap to syrup and taps per tree (core/maple_syrup, its route widened), a sheep's wool "from a sheep" (core/livestock_sums), and a gallon of wine's sugar, a sourdough starter's days, mushrooms on logs, saving seed, a hive's beeswax and a hog's lard (core/making_fa
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_sixty_fourth_sweep.py`: A preparedness sweep (2026-12-02): hooking a generator to the house (a transfer switch or interlock, never a backfeeding cord) and how much food to keep for an emergency (core/house_sums.RULES); how long a generator runs with no fuel said, storing gasoline and how much to keep on hand (core/homestea

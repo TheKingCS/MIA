@@ -79,7 +79,9 @@
       "dried_life",
       "root_cellar",
       "making_rule",
-      "canned_this_year"
+      "canned_this_year",
+      "cup_weight",
+      "kitchen_swap"
     ],
     "actions": [
       "cooking.back",
@@ -190,7 +192,9 @@
       "dried_life": "observe",
       "root_cellar": "observe",
       "making_rule": "observe",
-      "canned_this_year": "observe"
+      "canned_this_year": "observe",
+      "cup_weight": "observe",
+      "kitchen_swap": "observe"
     },
     "outside": []
   },

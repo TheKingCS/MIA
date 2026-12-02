@@ -217,4 +217,5 @@ def resolve_unit_key(units: dict, text: str) -> Optional[str]:
 # what people say for a unit that the names don't hold ("f" and "c" for the temperatures)
 _ALIASES = {"f": "fahrenheit", "degrees f": "fahrenheit", "deg f": "fahrenheit", "c": "celsius", "degrees c": "celsius",
             "deg c": "celsius", "centigrade": "celsius", "k": "kelvin", "gram": "grams", "g": "grams", "lb": "pounds",
-            "lbs": "pounds", "pound": "pounds", "ounce": "ounces"}
+            "lbs": "pounds", "pound": "pounds", "ounce": "ounces", "foot": "feet", "inch": "inches",
+            "square foot": "square feet"}  # "foot" was no unit (a sweep, 2026-12-02)
