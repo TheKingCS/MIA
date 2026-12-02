@@ -1,0 +1,150 @@
+"""
+core.crop_growing
+===================
+
+How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each
+went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
+tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
+when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
+together and what to keep from tomatoes.
+
+The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
+a crop's days and depth are core/garden_facts'. Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+_GROW = r"\b(?:how (?:do|can|should|would) (?:i|we|you) (?:grow|plant|raise|start)|growing|grow(?:ing)? guide|tips for growing)\b"
+
+# (what his words ask, the answer), checked in order, the most exact first; each needs its crop
+RULES = (
+    (r"\bsweet potato", None),  # not these: sweet potatoes are their own crop (slips, heat), the model's for now
+    (_GROW + r"[^?]*\bpotato(?:es)?\b",
+     "Potatoes: plant certified seed potatoes (cut to 2 oz pieces with 2 eyes, dried a day) 4 in deep and a foot apart "
+     "in rows 30 in apart, 2 to 4 weeks before your last frost, in loose soil with a pH about 5.5 to 6.5 (no fresh "
+     "manure or wood ash: they bring scab). Hill soil or straw up around the stems as they grow so no tuber sees light "
+     "(green is poison), water evenly about an inch a week, and watch for Colorado potato beetles (hand-pick them and "
+     "their orange eggs). New potatoes 2 to 3 weeks after flowering; storage potatoes 2 weeks after the vines die."),
+    (_GROW + r"[^?]*\btomato(?:es)?\b",
+     "Tomatoes: start seed indoors 6 to 8 weeks before your last frost, harden them off a week, and plant out when "
+     "nights stay above 50 F, deep, burying the stem up to the first leaves (it roots). Full sun, 18 to 36 in apart, "
+     "staked or caged; compost in the hole and a little lime or eggshell if your soil's acid. Water deeply and evenly "
+     "(uneven water brings blossom end rot and splitting), mulch, and keep water off the leaves. Pinch suckers on "
+     "staked vines; pick at first blush and let them finish indoors if birds find them."),
+    (_GROW + r"[^?]*\b(?:peppers?|chiles?|chilies|jalapen\w*)\b",
+     "Peppers: start seed indoors 8 to 10 weeks before your last frost on heat (they want 80 F soil to sprout), plant "
+     "out 2 weeks after the frost when nights stay above 55 F, 18 in apart in full sun. Warm soil matters more than "
+     "anything (black plastic or wait); even water, a stake for heavy plants, and go easy on nitrogen or you'll get "
+     "leaves, not peppers. Hot peppers are hotter with a little drought stress near harvest."),
+    (_GROW + r"[^?]*\bcarrots?\b",
+     "Carrots: sow seed 1/4 in deep straight in the garden (they don't transplant) from 2 to 3 weeks before your last "
+     "frost, in loose, stone-free soil with no fresh manure. Keep the top moist until they're up (1 to 3 weeks: a board "
+     "or burlap over the row helps), thin to 2 to 3 in apart, and sow a row every 3 weeks for a steady crop. Hill soil "
+     "over green shoulders; a fall sowing sweetens after frost."),
+    (_GROW + r"[^?]*\bonions?\b",
+     "Onions from seed: start indoors 10 to 12 weeks before your last frost, 4 to 6 seeds a cell, and give them a haircut "
+     "to 3 to 4 in whenever they flop. Plant out 4 weeks before the frost, 4 in apart, shallow. Pick the right day "
+     "length: long-day kinds in the north, short-day in the south, intermediate between (the bulb starts when the days "
+     "reach its length). Weed often (they hate competition), water evenly, and stop watering once the tops start to "
+     "fall."),
+    (_GROW + r"[^?]*\bstrawberr\w*\b|\b(?:how far apart|spacing)\b[^?]*\bstrawberr\w*\b",
+     "Strawberries: plant crowns in early spring, 12 to 18 in apart in rows 3 to 4 ft apart (they fill in with "
+     "runners), the crown right at the soil line, in full sun and well-drained soil with a pH about 5.5 to 6.5. "
+     "June-bearers: pick off the first year's flowers for big plants and a big crop the next June; everbearers and "
+     "day-neutrals: pinch flowers until July, then let them fruit. Mulch with straw (that's the name) and renew the bed "
+     "every 3 to 4 years."),
+    (r"\b(?:ph|acid\w*|soil)\b[^?]*\bblueberr\w*\b|\bblueberr\w*\b[^?]*\b(?:ph|acid\w*)\b",
+     "Blueberries need acid soil, pH about 4.5 to 5.5: test first, and lower it with elemental sulfur worked in a year "
+     "ahead (about 1 lb per 100 sq ft drops sandy soil about one point, clay needs more), peat moss in the planting "
+     "hole, and pine bark or needle mulch. Never lime or wood ash near them. Yellow leaves with green veins mean the pH "
+     "is too high."),
+    (_GROW + r"[^?]*\bblueberr\w*\b",
+     "Blueberries: acid soil is everything (pH 4.5 to 5.5: ask \"what pH do blueberries need?\"), full sun, plants 4 to "
+     "6 ft apart, two or more varieties for better crops (highbush in the north, rabbiteye in the south). Plant at the "
+     "depth they grew, mulch 3 to 4 in of pine bark or sawdust, water an inch a week (shallow roots), and pick off the "
+     "flowers the first two years. Net them against birds. Full crops from year 4 to 6, for decades."),
+    (_GROW + r"[^?]*\b(?:raspberr\w*|blackberr\w*)\b",
+     "Raspberries: plant canes in early spring, 2 to 3 ft apart in rows 6 to 8 ft apart, in full sun and well-drained "
+     "soil (never where tomatoes, potatoes or peppers grew: wilt), with a T-trellis or wires to hold them. Mulch, an "
+     "inch of water a week, and a little compost each spring. Fall-bearing kinds are the easiest: mow them to the ground "
+     "in late winter. Ask \"when do I prune raspberries?\" for the summer-bearers' pruning."),
+    (r"\b(?:when|how soon|how long)\b[^?]*\b(?:harvest|cut|pick)\b[^?]*\basparagus\b|\basparagus\b[^?]*\b(?:harvest|cut|pick)\b",
+     "Asparagus: don't cut it the first year after planting crowns; the second year, a couple of weeks; from the third, "
+     "6 to 8 weeks each spring, cutting every spear 6 to 8 in tall at the soil line, every day or two. Stop when spears "
+     "come up pencil-thin, and let the ferns grow all summer: they feed next year's crop. Cut the brown ferns in late "
+     "fall or early spring."),
+    (_GROW + r"[^?]*\basparagus\b",
+     "Asparagus: a 20-year crop, so pick its spot well (full sun, well-drained, weed-free, pH about 6.5 to 7). Plant "
+     "1-year crowns in early spring in a trench 6 to 8 in deep, 12 to 18 in apart, roots spread, covered with 2 in of "
+     "soil and filled in as the shoots grow. Weed it hard (it can't compete), mulch, and wait: a light cut the second "
+     "year, full harvests from the third. About 10 to 20 crowns a person."),
+    (r"\bcarrots?\b[^?]*\b(?:fork\w*|split\w*|twist\w*|stubby|hairy|deformed|misshapen)\b",
+     "Forked or twisted carrots come from the soil: stones, clods, hard layers or fresh manure (too much nitrogen) push "
+     "the root aside. Loosen the bed a foot deep, sift out stones, use only well-rotted compost, and sow them where they "
+     "grow (transplanting forks them too). Hairy carrots mean too much nitrogen; stubby ones, heavy soil (try short "
+     "kinds like Danvers or Chantenay)."),
+    (r"\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit)|not (?:setting|fruiting)|flowers? "
+     r"(?:fall|drop)\w*|dropping (?:flowers|blossoms))\b",
+     "Peppers not setting fruit: heat (they drop blossoms above about 90 F days or 75 F nights) or cold under 60 F "
+     "nights, too much nitrogen (all leaves), uneven water, or too little sun. Wait out a heat wave (they set again when "
+     "it cools), water deeply and evenly, mulch, and feed with something lower in nitrogen. A gentle shake of the "
+     "plants at midday helps pollination."),
+    (r"\b(?:squash|zucchini|cucumbers?|pumpkins?|melons?)\b[^?]*\b(?:flowers?|blossoms?)\b[^?]*\b(?:fall\w*|drop\w*|"
+     r"wither\w*)\b|\b(?:squash|zucchini|cucumbers?|pumpkins?)\b[^?]*\b(?:not (?:setting|producing)|no fruit|fruit (?:rots|"
+     r"shrivels|falls off))\b",
+     "Squash flowers falling is normal at first: the first ones are male (no tiny fruit behind the flower), and they "
+     "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
+     "rain or heat. Hand-pollinate in the morning: pick a male flower, peel its petals and dab its pollen onto the "
+     "female's center. Plant flowers nearby for bees and skip insecticides while they bloom."),
+    (r"\b(?:seedlings?|starts|transplants)\b[^?]*\b(?:leggy|stretch\w*|tall and thin|spindly|floppy)\b|\bleggy\b",
+     "Leggy seedlings want more light: a shop light or LED grow light 2 to 4 in above them, on 14 to 16 hours a day, "
+     "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
+     "across them daily or run a fan to make them sturdy, and don't start them too early. Bury leggy tomatoes deeper at "
+     "transplant; other leggy ones can be potted up a little deeper."),
+    (r"\b(?:shouldn'?t|should not|not|never|don'?t|bad to)\b[^?]*\b(?:plant|grow)\b[^?]*\b(?:next to|near|with|beside)\b[^?]*"
+     r"\btomato(?:es)?\b|\bbad companions?\b[^?]*\btomato\w*\b",
+     "Keep from tomatoes: potatoes, peppers and eggplant in the same spot year to year (they share blight and wilt: "
+     "rotate the family on a 3 to 4 year cycle), corn (the same worm, the earworm), fennel, brassicas like cabbage and "
+     "broccoli, and black walnut trees (their roots poison tomatoes). Good with them: basil, marigolds, carrots, onions, "
+     "lettuce and borage."),
+    (r"\b(?:what|which)\b[^?]*\b(?:plant|grow)\w*\b[^?]*\btogether\b|\bcompanion plant\w*\b|\bgood companions?\b",
+     "Good neighbors in the garden: tomatoes with basil, marigolds, carrots and onions; the three sisters, corn, pole "
+     "beans and squash; carrots with onions and leeks; cabbage family with dill, onions and nasturtiums; beans and peas "
+     "near nearly anything but onions and garlic. Keep apart: onions and garlic from beans and peas, the tomato family "
+     "from fennel and walnut trees, and potatoes from tomatoes. Most of it is helping bees and confusing pests; "
+     "rotation matters more."),
+)
+
+
+def grow_rule(context, words: str = "") -> Optional[str]:
+    """Pure logic. The growing guidance or trouble his words ask about (`RULES`, the first that matches; a row with
+    no answer stops, leaving the words to the model), or None."""
+    said = str(words or "")
+    for pattern, answer in RULES:
+        if re.search(pattern, said, re.I):
+            return answer
+    return None
+
+
+def register_crop_growing_actions(registry) -> None:
+    """Registers grow_rule (the Knowledge app's, in its project_plans domain): read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="grow_rule", domain="project_plans",
+        description="How to grow a crop (potatoes, tomatoes, peppers, carrots, onions from seed, strawberries, "
+                    "blueberries and their pH, raspberries, asparagus) and common troubles (forked carrots, peppers "
+                    "not setting, squash flowers falling, leggy seedlings), companions and tomatoes' bad neighbors.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: grow_rule(c, str(a.get("question") or "")) or (
+            "Which crop? I know potatoes, tomatoes, peppers, carrots, onions, strawberries, blueberries, raspberries "
+            "and asparagus, and the common troubles."),
+        prompt_arg="question", trigger_phrases=("how do i grow", "companion plant", "leggy seedlings")))

@@ -88,7 +88,8 @@
       "compost_time",
       "fertilizer_homemade",
       "crop_plants_for",
-      "land_rule"
+      "land_rule",
+      "grow_rule"
     ],
     "actions": [
       "library.fetch",
@@ -154,7 +155,8 @@
       "compost_time": "observe",
       "fertilizer_homemade": "observe",
       "crop_plants_for": "observe",
-      "land_rule": "observe"
+      "land_rule": "observe",
+      "grow_rule": "observe"
     },
     "outside": []
   },

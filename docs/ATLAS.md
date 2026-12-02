@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2168 files, 454,383 lines; 2168 files describe themselves; 24,163 of 24,309 classes and functions are documented.
+2170 files, 454,621 lines; 2170 files describe themselves; 24,168 of 24,314 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-841 files, 248,530 lines; 11,833 of 11,911 classes and functions documented
+842 files, 248,714 lines; 11,835 of 11,913 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -211,6 +211,7 @@
 - `core/creation_sources.py`: What MIA's screens may show besides their own record sets (ACAF step 2, DEC-0088; `docs/ACAF_REVIEW.md` section 3.3). A catalogue, not free queries: each source is a kind of history MIA already keeps (core/life_events.py), read through `events_for()`, so it follows the same rules every screen does: 
 - `core/creation_spec.py`: What a screen MIA makes may say, and what it shows (DEC-0088/0091; ACAF, `docs/ACAF_REVIEW.md` sections 3.2 to 4). A screen is a specification: a title, the record set it shows (core/record_sets.py) and a list of blocks** from a fixed catalogue. It holds no HTML, script or free formula: values are a
 - `core/creations.py`: What MIA has made for a person, and every version of it (DEC-0091; ACAF, `docs/ACAF_REVIEW.md` section 5). A personal store (PERSONAL_STORES): a person's creations are theirs, even when the records they show are the household's.
+- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes, tomatoes, peppers, carrots, onions from seed, strawberries, blueber
 - `core/crop_rotation.py`: Next year's beds, rotated (the gardening course's "plan next year's beds so no family grows where it grew this year", core/gardening_path.py; Zac's goal of growing his own food): from his garden plans' beds and what grew in each (core/project_plans' garden plans, laid out by core/garden_plans.layout
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
 - `core/customer_care.py`: Reviews and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 4): an order he delivered gets a review request drafted, and a regular who's gone quiet a short note, each a draft he sends (core/email_drafts.py); nothing is sent by MIA.
@@ -1140,7 +1141,7 @@
 
 ## tests/: the test suite: what each part must do
 
-913 files, 122,380 lines; 9,953 of 10,021 classes and functions documented
+914 files, 122,434 lines; 9,956 of 10,024 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1816,6 +1817,7 @@
 - `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
 - `tests/test_seventy_fourth_sweep.py`: A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and the small place's best bets, each where the model had answered; "se
 - `tests/test_seventy_second_sweep.py`: A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, fruit trees' spacing (from core/orchard's kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_bat
+- `tests/test_seventy_seventh_sweep.py`: A growing sweep (2026-12-02): how to grow potatoes, tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and when to cut it); forked carrots, peppers not setting, squash flowers falling and leggy seedlings; companions and tomatoes' bad ne
 - `tests/test_seventy_sixth_sweep.py`: A house sweep (2026-12-02): the everyday fixes (core/house_fixes: a toilet running, weak or clogged, a clogged drain, a dripping faucet, a tripped or tripping breaker, a GFCI, drywall, a squeaky or sticking door, a water heater, a pilot light, a furnace, a roof leak, a drafty window, mold, mice, ant
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:

@@ -238,7 +238,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   temperatures, hooves, vaccines, heat, pregnancy, bottle kids, flies, predators, fences, poisons).
   Its review: "kid" is a child unless a goat word is said (K-0528). Then the house's fixes (core/house_fixes.py:
   toilets, drains, faucets, breakers, GFCIs, drywall, doors, water heater, pilot, furnace, roof, drafts, mold, mice,
-  ants, dryer vent, disposal, weak shower).
+  ants, dryer vent, disposal, weak shower). Its review: heat at the electrics first; one guard for not-the-house.
+  Then growing (core/crop_growing.py: potatoes, tomatoes, peppers, carrots, onions, strawberries, blueberries,
+  raspberries, asparagus, troubles, companions); raspberries' pruning (orchard.BRAMBLES, "prune" never plums).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
