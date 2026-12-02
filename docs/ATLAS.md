@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2147 files, 451,006 lines; 2147 files describe themselves; 24,063 of 24,209 classes and functions are documented.
+2149 files, 451,179 lines; 2149 files describe themselves; 24,068 of 24,214 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-831 files, 246,123 lines; 11,788 of 11,866 classes and functions documented
+832 files, 246,251 lines; 11,790 of 11,868 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -308,6 +308,7 @@
 - `core/gap_actions.py`: Capability gaps (core/capability_gaps.py, build plan step 9) through the action contract (core/actions.py): `gap.build` (the person says yes to a new ability being built: a development task naming the gap, never their words) and `gap.dismiss` (not wanted: never offered again).
 - `core/garden_facts.py`: Three small facts asked often, answered in code (a stubbed sweep, 2026-12-01: each went to the model), from the extension guides, said as rules of thumb:
 - `core/garden_plans.py`: A garden worked out in code (T-0060; Zac, 2026-11-22: "auto generated missions for plans we confirm together for different builds or gardens"), the way core/build_calcs.py works out lumber: never by the model.
+- `core/garden_trouble.py`: The garden's common pests and problems, each named and answered the least harmful way first, as the Gardening course teaches it (core/gardening_path's "Pests and disease" lesson: know the pest, pick, block and encourage the insects that eat it, and only then the least-toxic treatment that names it, 
 - `core/garden_week.py`: This week in the garden (Jarvis brainstorm, round 2; Zac, 2026-11-23: "homestead skills ... aware"): what his confirmed garden plans say is due in the next seven days (start indoors, transplant or sow, ready to harvest), said once a week through the communication gate, so a seed-starting date never 
 - `core/gardening_path.py`: Gardening and homesteading, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Gardening homesteading"): soil, seeds and transplants, growing through the season, and putting food by. Stages of lessons with why and what to watch for, checks said, counted (a seed packet's germin
 - `core/generate_worker.py`: Runs a single `AppContext.llm.generate()` call off the GUI thread — same reasoning as `core/chat_worker.py`, a separate class only because `generate()` and `chat_with_tools()` have different signatures/return types (`Optional[str]` vs `Optional[ChatReply]`), not because the threading concern itself 
@@ -1130,7 +1131,7 @@
 
 ## tests/: the test suite: what each part must do
 
-902 files, 121,410 lines; 9,898 of 9,966 classes and functions documented
+903 files, 121,455 lines; 9,901 of 9,969 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1813,6 +1814,7 @@
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_sixty_fourth_sweep.py`: A preparedness sweep (2026-12-02): hooking a generator to the house (a transfer switch or interlock, never a backfeeding cord) and how much food to keep for an emergency (core/house_sums.RULES); how long a generator runs with no fuel said, storing gasoline and how much to keep on hand (core/homestea
 - `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
+- `tests/test_sixty_sixth_sweep.py`: A garden troubles sweep (2026-12-02): the common pests and problems (aphids, squash bugs, hornworms, Japanese beetles, cabbage worms, flea beetles, slugs, powdery mildew, blossom end rot, splitting and yellowing tomatoes, deer, rabbits, groundhogs), each answered the least harmful way first as the G
 - `tests/test_sixty_third_sweep.py`: A weather sweep (2026-12-02): frost tonight and what to cover, the next freeze, the next rain, whether today suits burning brush or spraying, and whether the hens need bringing in, each from his town's forecast in its own unit (core/weather_calls), where the model had answered; his town asked for wi
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
 - `tests/test_skill_manager.py`: Unit tests for core.skill_manager.SkillManager — isolates _DATA_DIR _SKILL_DEFINITIONS_FILE/_SKILL_PROGRESS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file. Definitions are written directly to the isolated file per test (not the real seeded data/skill_def
