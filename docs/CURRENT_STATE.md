@@ -149,6 +149,17 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   The reviews caught: "kid" read as a goat when it meant a child (K-0528), sausage salt 2 to 4 times too much,
   chest pain sent to "a doctor's, today" instead of 911, a fire-building exception that quieted real fires (K-0529),
   and many lookalikes (a tomato business, moldy hay, a car door): all fixed and tested.
+- Still 2026-12-02 (sweeps 82 to 88): crafts and the homestead's machines (core/craft_rules.py,
+  core/equipment_rules.py), then answers joined to doing, each in core/follow_on.py and reviewed fresh:
+  - "add that to my maintenance schedule" after an upkeep interval: a repeating task on the thing he names;
+  - "remind me when it's time" after a planting date, garlic or a tree's pruning: the step on his calendar;
+  - "add that to my shopping list" after feed, hay or seed potatoes: what to buy on the grocery list (which now says
+    the amount it added);
+  - "save up for that" after a price worked out in code: a savings goal at the whole figure.
+  And a flock's feed for the hens he says or has (animal_facts.feed_for), his own maintenance tasks found by their
+  words, not one shared word, and what a purchase costs (a cow, chicks, bees, a tractor, a generator by its watts,
+  keeping hens) from a table (core/buying_prices.py). The lesson the reviews kept finding is K-0530: a follow-on that
+  acts works from its question's answer, worked out again in code, and takes only a figure marked as the whole.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
