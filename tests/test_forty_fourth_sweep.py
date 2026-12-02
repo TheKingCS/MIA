@@ -1,0 +1,40 @@
+"""
+tests.test_forty_fourth_sweep
+===============================
+
+A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I
+get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through
+core/region), "how close am I to being self sufficient?" to the self-reliance map, and "what should I build this
+winter?" to what to build next.
+"""
+
+from __future__ import annotations
+
+from core import animal_facts, assistant_turn
+
+
+def _route(words):
+    """The first own-tool route his words take, or None."""
+    return next((name for name, pattern, _ in assistant_turn._OWN_TOOLS if pattern.search(words)), None)
+
+
+def test_animals_side_by_side_in_his_order_and_what_to_start_with():
+    """Goats then pigs as said, each with its start, its year's feed, the work, the room and the catch."""
+    said = animal_facts.say(None, "should I get goats or pigs?")
+    assert said.startswith("Goats: milk") and said.index("Goats:") < said.index("Pigs:")
+    assert "Starting: $500 to $1,000 for two does" in said and "feed a year: $250 a pig" in said
+    assert said.endswith("say \"what animals should I start with?\" for an order.")
+    assert animal_facts.say(None, "should I get meat rabbits?").startswith("Rabbits: meat (about 13 fryers")
+    assert animal_facts.say(None, "what animals should I start with?").startswith("Start with chickens")
+    assert animal_facts.say(None, "how long are goats pregnant?").startswith("A goat carries")
+
+
+def test_the_decision_routes_and_a_truck_left_alone():
+    """Each to its answer; buying a truck stays the model's."""
+    for words, name in (("should I get goats or pigs?", "animal_facts"),
+                        ("should I get meat rabbits?", "animal_facts"),
+                        ("what animals should I start with?", "animal_facts"),
+                        ("how close am I to being self sufficient?", "my_homestead"),
+                        ("what should I build this winter?", "build_next")):
+        assert _route(words) == name, words
+    assert _route("should I get a new truck?") is None

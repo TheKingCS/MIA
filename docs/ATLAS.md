@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2108 files, 444,906 lines; 2108 files describe themselves; 23,802 of 23,948 classes and functions are documented.
+2109 files, 445,023 lines; 2109 files describe themselves; 23,806 of 23,952 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-819 files, 241,962 lines; 11,661 of 11,739 classes and functions documented
+819 files, 242,039 lines; 11,662 of 11,740 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1118,7 +1118,7 @@
 
 ## tests/: the test suite: what each part must do
 
-875 files, 119,471 lines; 9,764 of 9,832 classes and functions documented
+876 files, 119,511 lines; 9,767 of 9,835 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1366,6 +1366,7 @@
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
+- `tests/test_forty_fourth_sweep.py`: A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through core/region), "how close am I to being self sufficient?" to the self-r
 - `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the
 - `tests/test_forty_third_sweep.py`: A garden sweep (2026-12-01): a crop's days to harvest asked as "how long do tomatoes take to grow?" (the harvest answer), a plant's yield from the food plan's own figures, seed potatoes for a row, how long seeds keep, a raised bed's depth and its soil, and his frost date asked plainly (core/garden_f
 - `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 

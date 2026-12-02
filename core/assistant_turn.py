@@ -1851,7 +1851,8 @@ _LAND = r"(?:half an? acre|an? acre|one acre|acre|\d+(?:\.\d+)? acres?)(?: of (?
 _OWN_TOOLS = (
     # first: "what should I build next for the homestead?" is a structure, never a course (homestead_next's words
     # would take it too: the second live sweep)
-    ("build_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) build next\b.*$", re.I), False),
+    ("build_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) build next\b.*|what should (?:i|we) build "
+                              r"(?:this|next) (?:winter|spring|summer|fall|autumn|month|year)\s*[?.!]*\s*)$", re.I), False),
     # livestock facts (core/animal_facts; a sweep of animal care, 2026-12-01): before the flock's own routes, since
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
     ("animal_facts", re.compile(
@@ -1885,7 +1886,13 @@ _OWN_TOOLS = (
         r"wean|"
         r"how much (?:does|do) (?:a |an |my |the )?(?:goats?|sheep|pigs?|rabbits?|cows?|chickens?|hens?) weigh|"
         r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|how big "
-        r"(?:a|of a) (?:cage|hutch) (?:does|do) (?:a |my )?rabbits? need"
+        r"(?:a|of a) (?:cage|hutch) (?:does|do) (?:a |my )?rabbits? need|"
+        # which animal to get (a sweep of decisions, 2026-12-01): side by side, and what to start with
+        r"should (?:i|we) (?:get|raise|keep|buy|start(?: with)?) (?:some |a |an |meat |dairy |laying |a family )?"
+        r"(?:chickens?|hens|layers|ducks?|rabbits?|pigs?|hogs?|goats?|cows?)(?: or (?:some |a |an |meat |dairy |laying )?"
+        r"(?:chickens?|hens|layers|ducks?|rabbits?|pigs?|hogs?|goats?|cows?))?(?: first)?|(?:what|which) (?:animals?|"
+        r"livestock) should (?:i|we) (?:start with|get first|begin with|start|get)(?: first)?|(?:are|is) (?:chickens|"
+        r"ducks|rabbits|pigs|goats) or (?:chickens|ducks|rabbits|pigs|goats) better(?: for (?:me|us|a beginner))?"
         r")\s*[?.!]*\s*$", re.I), True),
     # the self-reliance map (core/self_reliance): how far along, and what next on the homestead (a bare "what should
     # I work on next?" stays the progress plan's and her course's)
@@ -1893,7 +1900,8 @@ _OWN_TOOLS = (
                                 r"(?:me )?|what'?s |what is )?my (?:homestead|self[- ]?(?:sufficiency|reliance)) "
                                 r"(?:progress|map|level)|"
                                 r"how (?:developed|far along) is my homestead|how far along am i on (?:the|my) "
-                                r"homestead)\s*[?.!]*\s*$", re.I), False),
+                                r"homestead|how close (?:am i|are we) to (?:being )?self[- ]?(?:sufficient|reliant))"
+                                r"\s*[?.!]*\s*$", re.I), False),
     # an area named (never "make the house build a mission", the house build's, or a framing sim's "make it a mission")
     ("homestead_mission", re.compile(r"^\s*(?:hey mia,? )?(?:make (?:my |the )?(?:" + _AREA_WORDS + r") (?:area )?"
                                      r"(?:into )?a (?:homestead )?mission|(?:give|set) me a mission for (?:my |the )?(?:"

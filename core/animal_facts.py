@@ -15,6 +15,9 @@ land-grant extension guides, said as typical:
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
+- **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
+  through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
+  the order to start in.
 
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
@@ -125,6 +128,60 @@ WORMING = ("Worm goats by need, not by the calendar: check their eyelids with th
            "your vet advises; worming the whole herd on a schedule breeds resistant worms. Rotating pasture and not "
            "grazing below 4 inches cuts worms the most.")
 
+# which animal to get (a sweep of decisions, 2026-12-01: "should I get goats or pigs?" went to the model): what each
+# gives, what starting costs, its year's feed, the daily work, the room, and the catch; typical late-2026 figures
+PROFILE = {
+    # animal: (what it gives, starting (low, high, what), the year's feed (low, high, for what), the daily work, the
+    # room, the catch)
+    "chicken": ("eggs (about 5 a week a hen) and meat from extra roosters", (300, 1500, "for a coop and 6 hens"),
+                (150, 250, "for 6 hens"), "10 minutes a day: feed, water, eggs, shut the door at dusk",
+                "4 square feet a hen inside, 10 in the run", "predators: the coop must be tight"),
+    "rabbit": ("meat (about 13 fryers a year a doe, lean white meat) and manure that goes straight on the garden",
+               (200, 500, "for 2 does, a buck and their hutches"), (150, 250, "for the trio's pellets and hay"),
+               "10 minutes a day; butchering is small and quiet", "a hutch about 30 by 36 inches each",
+               "heat over 85 F is hard on them: shade and cool water"),
+    "pig": ("about 130 lb of pork a pig from spring to fall", (75, 150, "a feeder pig, plus fence and a shelter"),
+            (250, 250, "a pig, its 725 lb of feed"), "15 minutes a day, for about 6 months, then done",
+            "about 50 square feet a pig, or rotated pasture with electric fence",
+            "strong fence (they root under and out); buy two, they do better together"),
+    "goat": ("milk (about 1,800 lb a doe over 10 months), kids to sell or raise, brush cleared",
+             (500, 1000, "for two does, plus fence and a shelter"), (300, 575, "a doe"),
+             "milking twice a day, every day, for 10 months of the year",
+             "15 to 20 square feet each inside, 200 or more outside",
+             "fence: 4 to 5 feet and tight, or they're out; and worms"),
+    "duck": ("eggs (many breeds out-lay hens, and lay through winter) and meat", (300, 1000, "for a house and 6 ducks"),
+             (175, 275, "for 6"), "10 minutes a day, plus clean water to dunk in",
+             "4 to 6 square feet inside, 10 to 15 outside", "wet and messy: water spilled everywhere"),
+    "cow": ("milk (4 to 6 gallons a day at the peak) or a year's beef", (1500, 3000, "plus fence, shelter and hay "
+                                                                              "storage"),
+            (1200, 2100, "mostly hay"), "milking twice a day, or feeding and water for beef",
+            "1.5 to 2 acres of good pasture", "the most money and the most milk: plan where it all goes"),
+}
+START_WITH = ("Start with chickens: the cheapest to begin, 10 minutes a day, eggs within months, and the coop teaches "
+              "you predators and fencing. Then meat birds or rabbits (meat in weeks, small and quiet to butcher), then "
+              "a pair of pigs for a season (strong fence, done by fall). Goats and a cow come last: milking is twice a "
+              "day, every day. Build the shelter and fence before any animal comes home.")
+
+
+def compare(names: list) -> str:
+    """Pure logic. The animals his words name side by side (what each gives, the start, the year's feed, the daily work,
+    the room, the catch), and what decides between them."""
+    from core.region import money
+
+    def span(low: float, high: float) -> str:
+        """"$300 to $1,500", or one figure when they're the same."""
+        return money(low, ",.0f") if low == high else f"{money(low, ',.0f')} to {money(high, ',.0f')}"
+
+    parts = []
+    for name in names:
+        gives, (s_low, s_high, s_what), (f_low, f_high, f_what), work, room, catch = PROFILE[name]
+        parts.append(f"{name.capitalize()}s: {gives}. Starting: {span(s_low, s_high)} {s_what}; feed a year: "
+                     f"{span(f_low, f_high)} {f_what}; {work}; {room}. The catch: {catch}.")
+    tail = (" Which fits is what you want most (eggs, meat, milk), the time you have each day, and whether the fence "
+            "and shelter are built: say \"what animals should I start with?\" for an order.")
+    return " ".join(parts) + tail
+
+
 _YOUNG = {"kids": "goat", "kid": "goat", "kits": "rabbit", "kit": "rabbit", "piglets": "pig", "piglet": "pig",
           "lambs": "sheep", "lamb": "sheep", "calves": "cow", "calf": "cow", "chicks": "chicken", "ducklings": "duck"}
 
@@ -204,9 +261,21 @@ def due_date(animal: str, bred: date, today: date) -> str:
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
-    young, then the rest."""
+    young, then the rest; "should I get goats or pigs?" side by side (`compare`) and "what animals should I start
+    with?" (`START_WITH`) first."""
     today = today or date.today()
     said = str(words or "")
+    if re.search(r"\b(?:what|which) (?:animals?|livestock)\b[^?]*\b(?:start|first|begin)\b|\bstart with\b[^?]*\b"
+                 r"(?:animals?|livestock)\b", said, re.I):
+        return START_WITH
+    if re.search(r"\bshould (?:i|we) (?:get|raise|keep|buy|start)\b|\b(?:better|worth it)\b|\bor\b", said, re.I):
+        pattern = {k: (r"chickens?|hens?|layers?" if k == "chicken" else r"ducks?" if k == "duck"
+                       else GESTATION[k][0],) for k in PROFILE}
+        plain = re.sub(r"\bdoes\s+(?=(?:a|an|my|the|it)\b)", "", said)
+        hits = [(m.start(), k) for k, (p,) in pattern.items() for m in [re.search(rf"\b(?:{p})\b", plain, re.I)] if m]
+        found = [k for _at, k in sorted(hits)]  # in the order he said them ("goats or pigs": goats first)
+        if found and re.search(r"\bshould (?:i|we) (?:get|raise|keep|buy|start)\b|\bor\b", said, re.I):
+            return compare(found[:3])
     if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
         return WORMING
     if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
