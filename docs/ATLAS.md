@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2130 files, 448,486 lines; 2130 files describe themselves; 23,949 of 24,095 classes and functions are documented.
+2131 files, 448,590 lines; 2131 files describe themselves; 23,953 of 24,099 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-824 files, 244,368 lines; 11,731 of 11,809 classes and functions documented
+824 files, 244,422 lines; 11,731 of 11,809 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1123,7 +1123,7 @@
 
 ## tests/: the test suite: what each part must do
 
-892 files, 120,645 lines; 9,841 of 9,909 classes and functions documented
+893 files, 120,695 lines; 9,845 of 9,913 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1350,6 +1350,7 @@
 - `tests/test_fifty_first_sweep.py`: A kitchen sweep (2026-12-02): whole tomatoes' water-bath time from the USDA's table (sauce, juice, stewed and raw-packed without liquid still none), safe cooking temperatures, sauerkraut's salt, jerky, bread's yeast, butter and cheese from milk, and honey from a frame, each in code (core/canning_tim
 - `tests/test_fifty_fourth_sweep.py`: A selling sweep (2026-12-02): firewood delivered priced as firewood (never a firewood rack's size asked), duck eggs, honey by the pound and raw milk at the market's usual prices (core/farm_prices, raw milk with its legal note), his own eggs still priced from his costs, and how many of a thing to sel
 - `tests/test_fifty_second_sweep.py`: An off-grid sweep (2026-12-02): a battery's runtime from its amp-hours and a load's watts, a charge controller for so many watts of panels, an inverter for the loads said, a bank's amp-hours for a day's use (core/power_sums); the seeds a hole "for corn", a roof's catch said "from a 1000 sq ft roof",
+- `tests/test_fifty_sixth_sweep.py`: A seasons sweep (2026-12-02): the homestead's work asked by season ("in winter", "before winter", "get the homestead ready for winter", "in spring") to core/homestead_year.this_month with the season's month, the winter's own work (the well house and generator, feed stored, a winter kit, tools, pruni
 - `tests/test_fifty_third_sweep.py`: A livestock and production sweep (2026-12-02): a counted flock's eggs a week, a bird's eggs a day, when chicks start laying, one meat chicken's cost, a hen's feed, how long a goat milks, a plant's pounds "per plant", and the fryers so many does raise a year (a rabbit's doe never a goat), each in cod
 - `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan
 - `tests/test_file_operations.py`: Unit tests for modules.files_mod.file_operations. All filesystem operations run against pytest's tmp_path, never real project or user files.

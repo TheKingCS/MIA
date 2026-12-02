@@ -142,6 +142,17 @@ SEASON = (
     ((9, 10), "get the coop ready for cold", "flock"),
     ((11,), "drain and store the hoses and mulch the beds for winter", ""),
     ((11,), "check the flock's lights and water for the short, cold days", "flock"),
+    # a sweep, 2026-12-02: the winter's own work beyond the garden and the flock
+    ((10, 11), "insulate the well house and any exposed pipes, and run the generator with fresh, stabilized fuel", ""),
+    ((10, 11), "get winter's feed in and stored dry, safe from rats", "flock"),
+    ((11, 12, 1, 2), "keep a winter kit ready: snow shovel, salt or sand, lights and batteries, water and a week of "
+                     "food", ""),
+    ((12, 1, 2), "sharpen, oil and fix the tools and the chainsaw while the garden sleeps", ""),
+    ((1, 2), "prune the fruit trees while they're dormant, and start onions and leeks indoors in late winter", ""),
+    ((3, 4, 5), "walk the fences and gates after winter, and fix what the snow and frost heaved", ""),
+    ((3, 4), "test the soil and work compost into the beds before planting", ""),
+    ((6, 7, 8), "weed every week before anything sets seed, and look under the leaves for pests early", ""),
+    ((9, 10), "save seed from the best plants, and clean and oil the garden tools before they're put away", ""),
 )
 MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december")

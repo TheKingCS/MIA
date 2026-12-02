@@ -13,7 +13,8 @@ land-grant extension guides, said as typical:
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
-  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`), **the hens' water in a freeze** (`WATER_FROZEN`), **when to order chicks**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -123,6 +124,19 @@ HEN_FEED = ("A laying hen eats about 1/4 lb (4 oz) of layer feed a day, about 7 
 GOAT_MILKING = ("A dairy goat milks about 10 months after kidding (305 days is the standard lactation), peaking 4 to "
                 "8 weeks in and tapering after; dried off about 2 months before her next kidding. Some keep milking "
                 "through a second year without rebreeding, at less.")
+# the winter's and the spring's own questions (a sweep, 2026-12-02: each went to the model)
+WATER_FROZEN = ("Keeping the hens' water open in a freeze: a heated base under a metal waterer, or a heated plastic "
+                "waterer, on a GFCI outlet with the cord out of their reach; or two waterers swapped morning and "
+                "evening, the frozen one thawing inside. A black rubber pan in the sun thaws first. Never a heat lamp "
+                "for it: they start coop fires.")
+ORDER_CHICKS = ("Order chicks in January or February: hatcheries sell out of the popular breeds early. Chicks arriving "
+                "in March to May are feathered and outside by early summer and laying by fall (about 18 to 24 weeks); "
+                "have the brooder set up and at 95 F the day before they come.")
+BEES_WINTER = ("Getting bees ready for winter, in late summer and fall: treat for varroa mites by late August, leave "
+               "them about 60 to 90 lb of honey (more where winters are long; feed thick 2:1 syrup in early fall if "
+               "they're light), narrow the entrance and put on a mouse guard, give the top a vent or a moisture board "
+               "so they stay dry, and set a windbreak. After that, don't open the hive below about 50 F: heft the back "
+               "to judge their stores, and add fondant or sugar on top in late winter if it's light.")
 RABBIT_LITTERS_A_YEAR = (4, 5)  # bred back about 2 to 4 weeks after kindling
 RABBIT_RAISED_A_LITTER = (6, 7)  # of 6 to 8 born, the kits raised to fryers
 RABBIT_DRESSED_LB = (2, 2.5)  # a meat breed's fryer at 10 to 12 weeks
@@ -290,7 +304,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
-    all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat."""
+    all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
+    water in a freeze, when to order chicks and bees through winter by their own words."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
@@ -318,6 +333,13 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
         return PIG_FEED
+    if re.search(r"\b(?:chickens?|hens?|flock|coop)\b", said, re.I) and re.search(r"\bwater\w*\b[^?]*\bfreez\w*|"
+                                                                                r"\bfreez\w*\b[^?]*\bwater", said, re.I):
+        return WATER_FROZEN
+    if re.search(r"\b(?:order|buy|get)\b[^?]*\bchicks\b", said, re.I) and re.search(r"\bwhen\b", said, re.I):
+        return ORDER_CHICKS
+    if re.search(r"\b(?:bees?|hives?|beehives?)\b", said, re.I) and re.search(r"\bwinter\w*\b", said, re.I):
+        return BEES_WINTER
     if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
         return HEN_FEED
