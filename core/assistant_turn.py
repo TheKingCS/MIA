@@ -3219,6 +3219,32 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table
+    # decides, so a route here only needs an animal and a care question's shape
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:(?:why (?:is|are|does|do|did|has|have|won'?t) |my |our |the |what (?:do|"
+                               r"should|can) (?:i|we) do (?:if|when|for|about) (?:my |a |an |the )?)?(?:my |the |our |a |an |baby |\d+ )?(?:chickens?|hens?|roosters?|birds?|ducks?|goats?|kids?|baby goats?|goat kids?|does?|bucks?|sheep|lambs?|ewes?|cows?|cattle|calf|calves|heifers?|steers?|pigs?|hogs?|piglets?|sows?|rabbits?|bunn(?:y|ies)|horses?|animals?|livestock|flock)[^?]{0,40}?"
+                               r"(?:sneez\w*|cough\w*|wheez\w*|bloat\w*|egg[- ]?bound|losing (?:its |their |her |his )?"
+                               r"feathers|not eating|won'?t eat|stopped eating|off (?:its |her |his |their )?feed|lethargic|"
+                               r"sick|won'?t get up|has (?:a )?(?:snot|diarrh\w*|head tilt))(?:,? what (?:do|should|can) "
+                               r"(?:i|we) do)?|what(?:'s| is) (?:a |an |the )?(?:normal|healthy) (?:body )?temp(?:erature)? "
+                               r"(?:for|of) (?:a |an )?(?:my |the |our |a |an |baby |\d+ )?(?:chickens?|hens?|roosters?|birds?|ducks?|goats?|kids?|baby goats?|goat kids?|does?|bucks?|sheep|lambs?|ewes?|cows?|cattle|calf|calves|heifers?|steers?|pigs?|hogs?|piglets?|sows?|rabbits?|bunn(?:y|ies)|horses?|animals?|livestock|flock)|what(?:'s| is) (?:a |an )?(?:my |the |our |a |an |baby |\d+ )?(?:chickens?|hens?|roosters?|birds?|ducks?|goats?|kids?|baby goats?|goat kids?|does?|bucks?|sheep|lambs?|ewes?|cows?|cattle|calf|calves|heifers?|steers?|pigs?|hogs?|piglets?|sows?|rabbits?|bunn(?:y|ies)|horses?|animals?|livestock|flock)(?:'s|s'?) "
+                               r"normal (?:body )?temp(?:erature)?|how (?:do|should|can|often) (?:i|we|do (?:i|we)) trim "
+                               r"(?:my |the |our )?(?:goats?'?s?|sheep'?s?) ?(?:hoo(?:f|ves)|feet)|how often (?:do|should) "
+                               r"(?:goats?|sheep) (?:need|get|have) (?:their )?hoo(?:f|ves) trimmed|what vaccines? (?:do|"
+                               r"should) (?:my |the |our )?(?:goats?|kids?|sheep) (?:need|get|have)|how (?:do|can) (?:i|you|we) "
+                               r"tell (?:if|when) (?:a |my |the |our )?(?:cow|heifer|goat|doe) is (?:in heat|pregnant)|how "
+                               r"(?:do|should|can) (?:i|we) bottle[- ]?(?:feed|raise) (?:a |my |the |our )?(?:baby goats?|goat "
+                               r"kids?|kids?|lambs?)|how much milk (?:does|do|should) (?:a |my |the )?(?:baby goats?|goat kids?|"
+                               r"bottle kids?|kids?|lambs?) (?:need|get|drink)(?: (?:a|per) day)?|how (?:do|can) (?:i|we) "
+                               r"(?:keep|get rid of|control) (?:the )?flies (?:off|away from|in|out of) (?:my |the |our )?"
+                               r"(?:animals?|goats?|cows?|cattle|horses?|chickens?|barn|coop|livestock|pigs?)|what (?:kills?|"
+                               r"is killing|ate|got|took) (?:my )?(?:chickens?|hens?|ducks?)(?: at night| in the night)?|how "
+                               r"(?:high|tall) (?:should|does|do) (?:a |my |the )?goat fence(?:s)? (?:be|need to be)|can "
+                               r"(?:chickens?|hens?) and ducks? (?:live|be kept|stay|share a coop) together|can ducks? and "
+                               r"(?:chickens?|hens?) (?:live|be kept|stay|share a coop) together|what (?:can'?t|shouldn'?t) "
+                               r"(?:chickens?|hens?) eat|what (?:plants?|trees?|weeds?) (?:are|is) (?:poisonous|toxic|bad) "
+                               r"(?:to|for) (?:goats?|sheep)|how (?:do|can) (?:i|you|we) tell (?:if|when) (?:my |a |the |our )?"
+                               r"(?:rabbit|bunny|chicken|hen|goat|pig|sheep|cow|duck) is sick)\s*[?.!]*\s*$", re.I), True),
     # what an enterprise makes, and the best bets (core/enterprise_sums, a sweep 2026-12-02: each went to the model)
     ("enterprise_sums", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:can|could|would|will|do) (?:i|we|you|people|"
                                    r"farmers) (?:make|earn|net|clear) (?:a year |per year |per acre |an acre )?(?:from|with|on|"
@@ -4524,6 +4550,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "animal_care":
+            from core import animal_care as _ac
+
+            if _ac.care_rule(context, said) is None:
+                continue  # a care question its table has, with its animal
         if name == "enterprise_sums":
             from core import enterprise_sums as _en
 

@@ -173,14 +173,19 @@ CHECK = ("Worth checking yourself: eggs laid somewhere new (under bushes, in cor
 
 
 def say(context, today: Optional[date] = None) -> str:
-    """The answer for each flock (see the module's opening)."""
+    """The answer for each flock (see the module's opening); with no flock in, the usual reasons, most common first."""
     from core import weather
 
     today = today or date.today()
     book = getattr(context, "flock", None)
     flocks = list(getattr(book, "flocks", []) or []) if book is not None else []
     if not flocks:
-        return "No flock in MIA yet: add it under Apps → Chickens, and I'll work out why from their log."
+        # the usual causes said now, his flock's own once it's in (a sweep, 2026-12-02: it had said only "add it")
+        return ("The usual reasons hens stop laying, most common first: short days (under about 14 hours of light, "
+                "fall and winter), the molt (late summer and fall, 8 to 12 weeks), age (fewer each year after 2 or 3), "
+                "a broody hen, stress (a move, a predator, new birds, heat over about 90 F), feed that isn't layer feed "
+                "(16% protein, calcium on the side), and parasites. " + CHECK + " Add your flock under Apps → "
+                "Chickens and log eggs, and I'll work out which it is from their own numbers.")
     parts = []
     for flock in flocks:
         rates = _rates(context, flock, today)

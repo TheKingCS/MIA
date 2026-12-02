@@ -53,13 +53,14 @@ def test_the_answer_puts_a_flock_change_first_and_says_the_light(monkeypatch):
 
 
 def test_young_pullets_and_no_flock(monkeypatch):
-    """A flock that came 12 weeks ago is said as that, never as its age; no flock says how to add one."""
+    """A flock that came 12 weeks ago is said as that, never as its age; no flock says the usual reasons and how to add
+    one."""
     monkeypatch.setattr(weather, "place", lambda context: None)
     monkeypatch.setattr(weather, "card", lambda context: {})
     said = hl.say(_context([], started="2026-09-01"), date(2026, 11, 24))
     assert "they came about 12 weeks ago; if they came as chicks" in said and "weeks old" not in said
     assert "Tell me your town" in said
-    assert hl.say(SimpleNamespace(flock=None)).startswith("No flock in MIA yet")
+    assert hl.say(SimpleNamespace(flock=None)).startswith("The usual reasons hens stop laying")  # 2026-12-02
 
 
 

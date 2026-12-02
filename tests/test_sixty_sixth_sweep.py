@@ -37,11 +37,14 @@ def test_each_trouble_by_its_name():
 
 
 def test_the_troubles_route_and_their_lookalikes_do_not():
-    """Each to garden_trouble; a pet rabbit, deer meat, procrastinating and the hens' laying never."""
+    """Each to garden_trouble; a pet rabbit's sneeze the animals' care, and deer meat, procrastinating and the hens'
+    laying never the garden's."""
     for words in ("how do I get rid of aphids?", "why are my tomato leaves turning yellow?",
                   "how do I keep deer out of my garden?", "what causes blossom end rot?"):
         assert _route(words) == ("garden_trouble", True), words
-    for words in ("why is my rabbit sneezing?", "how do I keep deer meat fresh?", "how do I stop procrastinating?"):
+    # a pet rabbit's sneeze is the animals' care now (core/animal_care, 2026-12-02), never the garden's
+    assert _route("why is my rabbit sneezing?") == ("animal_care", True)
+    for words in ("how do I keep deer meat fresh?", "how do I stop procrastinating?"):
         assert _route(words) is None, words
     assert (_route("why are my chickens not laying?") or ("",))[0] != "garden_trouble"
 

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2164 files, 453,731 lines; 2164 files describe themselves; 24,150 of 24,296 classes and functions are documented.
+2166 files, 454,027 lines; 2166 files describe themselves; 24,156 of 24,302 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-839 files, 248,044 lines; 11,828 of 11,906 classes and functions documented
+840 files, 248,279 lines; 11,831 of 11,909 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -23,6 +23,7 @@
 - `core/alarm_manager.py`: Backs the Alarm tool (modules/toolbox/tools/alarm_tool.py) — persisted to data/alarms.json, same durability pattern as core.calendar_manager.CalendarManager.
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
+- `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
 - `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical:
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
@@ -1138,7 +1139,7 @@
 
 ## tests/: the test suite: what each part must do
 
-911 files, 122,214 lines; 9,945 of 10,013 classes and functions documented
+912 files, 122,275 lines; 9,948 of 10,016 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1810,6 +1811,7 @@
 - `tests/test_service_map.py`: What MIA runs on (core/service_map.py, T-0007): each service's dependencies as derived DEPENDS_ON links, what stops when one does (through a chain: the vision model with Ollama), what each needs, the words that name each, checks that only look, and her answers in a turn.
 - `tests/test_seventh_sweep.py`: A seventh live sweep's misses, answered in code (2026-12-01): this month's customers from his business book (core/business_book.say_customers), taxes owed reaching tax_set_aside, what one load costs to run (core/power_picture.say_load_cost, the load named by the most of its words: core/power_picture
 - `tests/test_seventieth_sweep.py`: A sweep of hard times (2026-12-02): a generator or small engine that won't start, a smoking wood stove, keeping warm without power, boiling and storing water, a first aid kit (core/fix_rules), how cold or hot is too much for each animal (core/animal_facts COLD and HEAT), and a well pump that won't s
+- `tests/test_seventy_fifth_sweep.py`: An animal sweep (2026-12-02): first steps when an animal is off (bloat, an egg-bound hen, a sneezing chicken, feather loss, a goat, pig or rabbit off its feed), normal temperatures, goat hooves and vaccines, a cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens, a goat 
 - `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
 - `tests/test_seventy_fourth_sweep.py`: A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and the small place's best bets, each where the model had answered; "se
 - `tests/test_seventy_second_sweep.py`: A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, fruit trees' spacing (from core/orchard's kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_bat

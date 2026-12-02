@@ -67,7 +67,8 @@
       "hang_time",
       "livestock_yield",
       "broiler_cost",
-      "best_layers"
+      "best_layers",
+      "animal_care"
     ],
     "actions": [
       "flock.add",
@@ -124,7 +125,8 @@
       "hang_time": "observe",
       "livestock_yield": "observe",
       "broiler_cost": "observe",
-      "best_layers": "observe"
+      "best_layers": "observe",
+      "animal_care": "observe"
     },
     "outside": []
   },

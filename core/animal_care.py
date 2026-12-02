@@ -1,0 +1,195 @@
+"""
+core.animal_care
+==================
+
+The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went
+to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the
+urgent first): a bloated goat or cow (a vet's emergency, said first), an egg-bound hen, a sneezing chicken, feather
+loss, a goat, pig or rabbit off its feed, the normal temperatures (`TEMPS`), trimming goat hooves, goats' vaccines, a
+cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens at night, a goat fence, chickens and
+ducks together, what chickens shouldn't eat, and plants poisonous to goats.
+
+First steps and usual figures, said as such and never a diagnosis: a sick animal's real answer is a vet's, and where
+an hour matters the answer says so first. Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+_VET = "If it isn't better within the day, or it's getting worse, call a vet."
+
+# animal: its normal rectal temperature in F (the Merck Veterinary Manual's ranges)
+TEMPS = {
+    "goat": (r"goats?|kids?", "101.5 to 103.5"),
+    "sheep": (r"sheep|lambs?|ewes?", "102 to 103.5"),
+    "cow": (r"cows?|cattle|calf|calves|heifers?|steers?", "100.5 to 102.5"),
+    "pig": (r"pigs?|hogs?|piglets?|sows?", "101.5 to 103"),
+    "rabbit": (r"rabbits?|bunn(?:y|ies)", "101 to 103"),
+    "chicken": (r"chickens?|hens?|roosters?|birds?", "105 to 107"),
+    "horse": (r"horses?|ponies|pony|mares?", "99 to 101"),
+    "dog": (r"dogs?|pupp(?:y|ies)", "101 to 102.5"),
+}
+
+# (what his words ask, the answer), checked in order, the urgent first; each needs its animal and its subject
+RULES = (
+    (r"\b(?:bloat\w*)\b[^?]*\b(?:goats?|cows?|cattle|sheep|calf|steer|heifer|kid|lamb)\b|\b(?:goats?|cows?|cattle|sheep|calf|"
+     r"steer|heifer|kid|lamb)\b[^?]*\bbloat\w*\b",
+     "Bloat can kill within hours: call a vet now. A tight, swollen left side, distress, kicking at the belly or "
+     "grinding teeth are the signs. While you wait: keep the animal standing and walking, head uphill; for frothy bloat "
+     "(after lush legumes or grain), a drench of about 100 ml of vegetable or mineral oil for a goat (about a pint for a "
+     "cow) or a bloat product like poloxalene; never let it lie flat on its side. A vet passes a stomach tube for gas "
+     "bloat, and keeps it from happening again: hay before pasture, legumes slowly."),
+    (r"\begg[- ]?bound\b|\bstuck egg\b|\begg (?:is )?stuck\b",
+     "An egg-bound hen (straining, tail pumping, standing like a penguin, no egg): soak her lower half in a warm water "
+     "bath for 15 to 20 minutes, dry her and put her somewhere dark and quiet; a calcium dose (a crushed calcium tablet "
+     "or liquid calcium) helps the muscles push, and a little lubricant at the vent. Never break the egg inside her. "
+     "If it hasn't passed in a day, or the vent is prolapsed (tissue out), she needs a vet."),
+    (r"\b(?:chickens?|hens?|roosters?|birds?|flock)\b[^?]*\b(?:sneez\w*|cough\w*|wheez\w*|rattl\w*|bubbl\w* eyes?|runny "
+     r"nose|nasal discharge|swollen (?:face|eyes?))\b|\b(?:sneez\w*|cough\w*|wheez\w*)\b[^?]*\b(?:chickens?|hens?|"
+     r"roosters?)\b",
+     "A sneezing or wheezing chicken is most often a respiratory infection (mycoplasma, infectious bronchitis, coryza) "
+     "or ammonia and dust from the coop. Separate her now, look for bubbles in the eyes, a swollen face or a smell, "
+     "and fix the coop's air (more ventilation high up, fresh dry bedding). Many of these stay in a flock for life, so "
+     "the state poultry lab or a vet can tell you which it is (cheap, often free), and don't sell birds or hatching "
+     "eggs until you know. " + _VET),
+    (r"\b(?:chickens?|hens?|roosters?|flock)\b[^?]*\b(?:losing|lost|missing|pulling|pecking (?:out )?)\s*(?:their |her |his )?"
+     r"feathers?\b|\bfeathers?\b[^?]*\b(?:falling out|missing|bald)\b[^?]*\b(?:chickens?|hens?)\b|\bbald (?:spots?|backs?)\b"
+     r"[^?]*\b(?:chickens?|hens?)\b",
+     "Feather loss, by what it looks like: all over in late summer or fall, the molt (8 to 12 weeks; more protein, "
+     "about 18 to 20%, helps); bare backs and the backs of heads, a rooster mating (a hen saddle fixes it); around the "
+     "vent and under the wings with crawling specks or eggs at the feather base, mites or lice (dust the birds and the "
+     "coop); pecked patches with blood, boredom or crowding (more space, things to scratch in, and pull a bleeding "
+     "bird out: chickens pick at red)."),
+    (r"\b(?:goats?|kids?)\b[^?]*\b(?:not eating|won'?t eat|stopped eating|off (?:its |her |his )?feed|lethargic|down|"
+     r"won'?t get up)\b",
+     "A goat off its feed is serious: goats hide being sick. Take its temperature (normal 101.5 to 103.5 F): over 104 "
+     "is a fever, under 100 is worse. Then: a swollen left side (bloat), no cud or no gut sounds, pale eyelids (barber "
+     "pole worms: check them on the FAMACHA chart), anything it got into (grain, a poisonous plant), and kidding or "
+     "milk fever in a doe. Offer fresh water and good hay, nothing rich. A goat down or not eating for a day needs a "
+     "vet that day."),
+    (r"\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\b(?:not eating|won'?t eat|stopped eating|off (?:its |her |his )?feed|"
+     r"lethargic|won'?t get up)\b",
+     "A pig off its feed: take its temperature (normal about 101.5 to 103 F), and check its water first (a pig without "
+     "water stops eating, and salt poisoning follows), then heat (shade and a wallow over about 80 F), its droppings "
+     "(hard, or scours), coughing, skin color, and a sow near farrowing. A pig that won't get up, or with a high "
+     "fever, needs a vet that day."),
+    (r"\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\b(?:sick|not eating|won'?t eat|stopped eating|no (?:poops?|droppings)|"
+     r"lethargic|head tilt|snot|sneez\w*|diarrh\w*)\b|\b(?:sick|ill)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b",
+     "A rabbit that stops eating or pooping for 12 hours is an emergency (gut stasis): a vet today, and meanwhile hay, "
+     "water and gentle belly massage, never anything sugary. Other signs to act on: a runny nose and sneezing "
+     "(snuffles: separate it), a head tilt, diarrhea or a soiled bottom, sitting hunched and still, grinding teeth. "
+     "Check its teeth: overgrown teeth stop many from eating."),
+    (r"\b(?:normal|healthy|regular)\b[^?]*\btemp(?:erature)?\b|\btemp(?:erature)?\b[^?]*\b(?:normal|should be)\b", None),
+    (r"\b(?:trim\w*|cut\w*)\b[^?]*\b(?:goats?'?s?|sheep'?s?) ?(?:hoo(?:f|ves)|feet)\b|\bhoo(?:f|ves)\b[^?]*\b(?:goats?|"
+     r"sheep)\b[^?]*\b(?:trim\w*|how often)\b|\b(?:goats?|sheep)\b[^?]*\bhoo(?:f|ves)\b[^?]*\btrim\w*\b",
+     "Trim goat hooves every 4 to 8 weeks (soft, wet ground grows them faster). With hoof shears, clean out the dirt, "
+     "cut the overgrown outer wall down level with the sole, trim the heel so the hoof sits flat and parallel to the "
+     "hairline, and stop when the sole turns pink (blood is next). A little blood: pressure and blood stop powder. "
+     "A smell or rot between the toes is foot rot or scald: a zinc or copper soak, and separate the goat."),
+    (r"\bvaccin\w*\b[^?]*\b(?:goats?|kids?|sheep)\b|\b(?:goats?|sheep)\b[^?]*\bvaccin\w*\b|\bcd ?& ?t\b|\bcdt\b",
+     "Goats' one standard vaccine is CD&T (overeating disease and tetanus): grown goats once a year, does about 4 weeks "
+     "before kidding so the kids get it in the colostrum, and kids at about 4 to 6 weeks with a booster 3 to 4 weeks "
+     "later. Keep tetanus antitoxin on hand for disbudding and banding. Rabies, pneumonia and CLA vaccines are by "
+     "region and herd: ask a vet who knows goats."),
+    (r"\b(?:cows?|heifers?|cattle)\b[^?]*\bin heat\b|\bheat\b[^?]*\b(?:cows?|heifers?)\b",
+     "A cow in heat: the sure sign is standing still while others mount her (standing heat, about 12 to 18 hours); "
+     "before it, she's restless, bawling, mounting others, with clear stringy mucus and a swollen, red vulva. Heats "
+     "come about every 21 days. Bred by AI about 12 hours after standing heat starts (the AM-PM rule); with a bull, he "
+     "knows. A little blood a day or two after means the heat has passed."),
+    (r"\b(?:tell|know|check|test|sure)\b[^?]*\b(?:goats?|does?|nann(?:y|ies))\b[^?]*\bpregnan\w*\b|\bpregnan\w*\b[^?]*\b(?:goats?|"
+     r"does?)\b",
+     "Is a doe pregnant: she doesn't come back into heat 18 to 21 days after breeding (the first hint, not proof); a "
+     "blood test (like BioPRYN, mailed to a lab) is reliable from about 30 days after breeding; a vet's ultrasound from "
+     "about 30 to 45 days. A tight belly on the right side and a filling udder come in the last month or two. She's "
+     "due about 150 days after breeding."),
+    (r"\b(?:bottle[- ]?feed\w*|bottle[- ]?rais\w*)\b[^?]*\b(?:goats?|kids?|lambs?)\b|\b(?:how much|how often)\b[^?]*\bmilk\b"
+     r"[^?]*\b(?:baby goats?|goat kids?|kids?|bottle (?:kid|baby)|lambs?)\b",
+     "Bottle-feeding a kid: colostrum first, within the first hours (about 10% of its weight in the first day: about 8 "
+     "to 16 oz split into 3 or 4 feeds for a newborn). Then goat milk, or whole cow's milk, or a kid milk replacer (not "
+     "lamb or calf replacer), warmed to about 100 F: about 10 to 20% of its weight a day, starting with 3 to 4 oz 4 or 5 "
+     "times a day and working up to about 16 to 20 oz 3 times a day by 3 or 4 weeks. Never overfeed (bloat and scours "
+     "come from too much at once); hay and water from the first week, weaned at about 8 to 12 weeks."),
+    (r"\b(?:flies|fly)\b[^?]*\b(?:animals?|goats?|cows?|cattle|horses?|chickens?|barn|coop|livestock|pigs?)\b",
+     "Flies, by their source: clean the manure and wet bedding out at least weekly (that's where they breed), fly "
+     "predators (tiny wasps, released monthly from spring), sticky traps and jug traps, fans in the barn, and a "
+     "feed-through larvicide for cattle or horses. On the animals, only a spray or pour-on labeled for that species "
+     "(a cattle product can be wrong for goats), and never on dairy animals without checking the milk withdrawal."),
+    (r"\b(?:what|who)\b[^?]*\b(?:kill\w*|ate|eating|taking|getting)\b[^?]*\b(?:chickens?|hens?|birds?|ducks?)\b",
+     "Reading what got the birds: head gone and the body left inside the run, a raccoon (they reach through wire) or "
+     "an owl; many killed with bites at the neck and little eaten, a weasel or mink (they get in through a 1 inch gap) "
+     "or a dog; one bird gone with a few feathers, a fox (dawn and dusk), a coyote or a hawk (by day); eggs gone with "
+     "shells left, a raccoon, a skunk or a rat. The cure for most is the same: lock the coop at dusk and 1/2 in "
+     "hardware cloth, never chicken wire, buried or aproned a foot out."),
+    (r"\b(?:how (?:high|tall)|what (?:kind|type|size))\b[^?]*\bfenc\w*\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\bfenc\w*\b[^?]*"
+     r"\b(?:how (?:high|tall)|height)\b|\bgoat fenc\w*\b",
+     "A goat fence: at least 4 ft, 5 ft for bucks and jumpers, of woven wire with 4 by 4 in openings (horned goats "
+     "catch their heads in bigger squares) or cattle panels, tight, with a strand of electric inside about a foot off "
+     "the ground at nose height to keep them off it. Gates latched goat-proof; nothing near the fence to climb on."),
+    (r"\b(?:chickens?|hens?)\b[^?]*\b(?:and|with)\b[^?]*\bducks?\b[^?]*\b(?:live|together|share|same|coop)\b|\bducks?\b"
+     r"[^?]*\b(?:and|with)\b[^?]*\b(?:chickens?|hens?)\b[^?]*\b(?:live|together|share|same|coop)\b",
+     "Chickens and ducks can live together with a few changes: ducks sleep on the floor (give them a corner away from "
+     "the roosts) and make everything wet, so a dry floor and separate water helps; keep drakes away from hens (they "
+     "can injure or drown them); ducks need water deep enough to dip their whole heads; and a feed for both (an "
+     "all-flock feed with oyster shell on the side, with niacin for ducklings)."),
+    (r"\b(?:can'?t|cannot|shouldn'?t|should not|never|not)\b[^?]*\b(?:chickens?|hens?)\b[^?]*\beat\b|\b(?:poison\w*|toxic|bad)"
+     r"\b[^?]*\b(?:for|to) (?:chickens?|hens?)\b|\bwhat (?:can'?t|shouldn'?t) (?:chickens?|hens?) eat\b",
+     "Keep from chickens: avocado skin and pit, raw or dried beans (cook them first), green potato skins and peels, "
+     "chocolate, coffee grounds, moldy or spoiled food, very salty food, rhubarb leaves, onions in quantity, and "
+     "anything with alcohol. Most kitchen scraps are fine in moderation, under about a tenth of their diet, so they "
+     "still eat their layer feed."),
+    (r"\b(?:poison\w*|toxic|deadly|bad)\b[^?]*\b(?:plants?|trees?|shrubs?|weeds?|leaves)\b[^?]*\b(?:goats?|sheep)\b|\b(?:goats?|"
+     r"sheep)\b[^?]*\b(?:poison\w*|toxic)\b[^?]*\b(?:plants?|trees?|shrubs?|weeds?)\b|\b(?:plants?|trees?|weeds?)\b[^?]*\b(?:poison\w*|toxic)\b[^?]*\b(?:goats?|sheep)\b",
+     "Plants poisonous to goats, the worst first: azalea and rhododendron, mountain laurel, yew (a few mouthfuls "
+     "kill), oleander, wilted wild cherry leaves (cyanide), lily of the valley, water and poison hemlock, nightshades, "
+     "milkweed and bracken fern. Walk the fence lines and pull them before the goats go in, and never toss landscaping "
+     "clippings over the fence. A goat that ate one: call a vet now; for azalea or rhododendron, the vet may give "
+     "activated charcoal."),
+)
+
+
+def _temp(said: str) -> Optional[str]:
+    """Pure logic. The normal temperature of the animal his words name (`TEMPS`), or None."""
+    for name, (pattern, normal) in TEMPS.items():
+        if re.search(rf"\b(?:{pattern})\b", said, re.I):
+            return (f"A {name}'s normal temperature is about {normal} F, taken rectally with a digital thermometer (a "
+                    "minute in, lubricated). A degree or more over or under that, with the animal off its feed or "
+                    "dull, is worth a vet's call.")
+    return None
+
+
+def care_rule(context, words: str = "") -> Optional[str]:
+    """Pure logic. The first steps or usual figure his words ask about (`RULES`; a normal temperature by the animal,
+    `TEMPS`), or None."""
+    said = str(words or "")
+    for pattern, answer in RULES:
+        if re.search(pattern, said, re.I):
+            if answer is None:
+                found = _temp(said)
+                if found:
+                    return found
+                continue
+            return answer
+    return None
+
+
+def register_animal_care_actions(registry) -> None:
+    """Registers animal_care (the Flock app's): read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="animal_care", domain="flock",
+        description="First steps and usual figures for the animals' care: bloat (a vet now), an egg-bound hen, a "
+                    "sneezing chicken, feather loss, an animal off its feed, normal temperatures, goat hooves and "
+                    "vaccines, a cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, predators, a goat fence, "
+                    "chickens with ducks, what chickens and goats shouldn't eat.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: care_rule(c, str(a.get("question") or "")) or (
+            "Which animal, and what's going on? For a sick animal that's getting worse, call a vet."),
+        prompt_arg="question", trigger_phrases=("egg bound", "goat is bloated", "hoof trim")))
