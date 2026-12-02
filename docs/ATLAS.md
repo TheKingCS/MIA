@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2172 files, 454,944 lines; 2172 files describe themselves; 24,175 of 24,321 classes and functions are documented.
+2173 files, 455,075 lines; 2173 files describe themselves; 24,182 of 24,328 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-843 files, 248,930 lines; 11,837 of 11,915 classes and functions documented
+843 files, 249,006 lines; 11,839 of 11,917 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1142,7 +1142,7 @@
 
 ## tests/: the test suite: what each part must do
 
-915 files, 122,541 lines; 9,961 of 10,029 classes and functions documented
+916 files, 122,596 lines; 9,966 of 10,034 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1818,6 +1818,7 @@
 - `tests/test_seventy_fifth_sweep.py`: An animal sweep (2026-12-02): first steps when an animal is off (bloat, an egg-bound hen, a sneezing chicken, feather loss, a goat, pig or rabbit off its feed), normal temperatures, goat hooves and vaccines, a cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens, a goat 
 - `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
 - `tests/test_seventy_fourth_sweep.py`: A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and the small place's best bets, each where the model had answered; "se
+- `tests/test_seventy_ninth_sweep.py`: What MIA knows about a topic (2026-12-02): "what do you know about goats?" and "what can you tell me about canning?" list what her own tools answer, from their descriptions (core/capabilities.know_about), said to him ("your shelf", never "his shelf"); "about goats" had asked which person, "about can
 - `tests/test_seventy_second_sweep.py`: A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, fruit trees' spacing (from core/orchard's kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_bat
 - `tests/test_seventy_seventh_sweep.py`: A growing sweep (2026-12-02): how to grow potatoes, tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and when to cut it); forked carrots, peppers not setting, squash flowers falling and leggy seedlings; companions and tomatoes' bad ne
 - `tests/test_seventy_sixth_sweep.py`: A house sweep (2026-12-02): the everyday fixes (core/house_fixes: a toilet running, weak or clogged, a clogged drain, a dripping faucet, a tripped or tripping breaker, a GFCI, drywall, a squeaky or sticking door, a water heater, a pilot light, a furnace, a roof leak, a drafty window, mold, mice, ant

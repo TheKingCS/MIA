@@ -242,7 +242,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then growing (core/crop_growing.py: potatoes, tomatoes, peppers, carrots, onions, strawberries, blueberries,
   raspberries, asparagus, troubles, companions); raspberries' pruning (orchard.BRAMBLES, "prune" never plums).
   Then preserving and making (core/kitchen_making.py: lids, seals, pickles' time, bacon's cure dose, ham, smoker
-  temps, chickens, aging beef, deer, sausage, yogurt, butter, cheese, vinegar, dehydrating).
+  temps, chickens, aging beef, deer, sausage, yogurt, butter, cheese, vinegar, dehydrating). Its review: sausage
+  salt was 2 to 4 times too much by the spoon (fixed), cure #2 for dry sausage. Then "what do you know about
+  goats?" lists what her own tools answer (core/capabilities.know_about). Open: "what do you know about me?" asks
+  which person (an older plan's answer; should be her memories of him).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

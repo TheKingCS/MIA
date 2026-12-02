@@ -3221,6 +3221,12 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
+    # goats" had asked which person)
+    ("know_about", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|else do) you know about|what can you tell me about|what "
+                              r"(?:can|could) you help (?:me )?with (?:on|for|about|in)(?: the| my| our)?|what (?:all )?do you "
+                              r"have (?:on|about|for)) (?![^?]*\b(?:why|how|what|when|where|and|or)\b)[a-z' -]{3,30}?"
+                              r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
@@ -4593,6 +4599,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "know_about":
+            from core.capabilities import know_about as _know
+
+            if _know(context, said) is None:
+                continue  # a topic her tools answer, never "what do you know about me" (her memory's)
         if name == "making_food":
             from core import kitchen_making as _km
 

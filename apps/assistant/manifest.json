@@ -115,7 +115,8 @@
       "what_can_you_do",
       "what_i_cant_change",
       "what_i_put_right",
-      "whats_on_my_shelf"
+      "whats_on_my_shelf",
+      "know_about"
     ],
     "actions": [
       "activity.erase",
@@ -246,7 +247,8 @@
       "what_can_you_do": "observe",
       "what_i_cant_change": "observe",
       "what_i_put_right": "observe",
-      "whats_on_my_shelf": "observe"
+      "whats_on_my_shelf": "observe",
+      "know_about": "observe"
     },
     "outside": [
       "look_up_online"

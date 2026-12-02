@@ -35,7 +35,8 @@ Phase 2B, docs/INTELLIGENCE_AUDIT.md). Never a hand-written brochure:
   gap decided and not built), never a planned one said as working.
 
 `capability_map()` gathers it; `overview()`, `introduction()`,
-`specialties()`, `status_summary()` and `can_i()` say it.
+`specialties()`, `status_summary()`, `can_i()` and `know_about()` (what her tools answer on one topic: "what do you
+know about goats?") say it.
 The overview can be said for the areas his words name (`focus_areas`, AREA_WORDS): "on the homestead", "for my
 woodworking business".
 """
@@ -479,6 +480,51 @@ def _stem(word: str) -> str:
 def _words(text: str) -> set[str]:
     """Pure logic. A text's words, stemmed, the little ones left out."""
     return {_stem(w) for w in _WORD.findall(text.lower()) if w not in _SKIP}
+
+
+_ABOUT = re.compile(r"\b(?:know|tell me|help me|help|answer)\b[^?]*?\b(?:about|with|on|for|in)\b\s+(?:the |my |our |a |an "
+                    r"|raising |keeping |growing |making |doing )*(?P<topic>[^?]+?)\s*[?.!]*\s*$", re.I)
+_NOT_A_TOPIC = {"thing", "stuff", "anything", "everything", "this", "that", "it", "today", "life", "me"}
+
+
+def know_about(context, words: str = "") -> Optional[str]:
+    """For "what do you know about goats?" or "what can you tell me about canning?": the tools whose own names and
+    descriptions match the topic (`_words`' stems), up to five, each its own description, so the answer is what she
+    actually answers in code, said to him (a sweep, 2026-12-02: "about goats" had asked which person, "about canning" went to the
+    model); None when the words name no topic or nothing matches."""
+    found = _ABOUT.search(str(words or ""))
+    if not found:
+        return None
+    topic = found.group("topic").strip()
+    if re.fullmatch(r"(?:the |my |our )?(?:homestead|home|land|house|money|business|outdoors|finances?|work|life|"
+                    r"farm)", topic, re.I):
+        return None  # a whole area is the overview's, app by app (`overview`)
+    want = _words(topic) - _NOT_A_TOPIC
+    if not want:
+        return None
+    registry = getattr(context, "assistant_actions", None)
+    actions = getattr(registry, "_actions", {}) if registry is not None else {}
+    scored = []
+    for action in actions.values():
+        if getattr(action, "domain", "") == "system":
+            continue
+        name_words = _words(action.name.replace("_", " "))
+        hit = 3 * len(want & name_words) + len(want & _words(action.description or ""))
+        if hit:
+            scored.append((hit, action.name, action.description.rstrip(".")))
+    if not scored:
+        return None
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    def to_him(text: str) -> str:
+        """A tool's description said to him: "his shelf" is "your shelf", "he put up" is "you put up"."""
+        text = re.sub(r"\bhis\b", "your", text)
+        text = re.sub(r"\bhe's\b", "you're", text)
+        text = re.sub(r"\bhe\b", "you", text)
+        return re.sub(r"\bhim\b", "you", text)
+
+    lines = [f"- {to_him(description)}." for _hit, _name, description in scored[:5]]
+    return (f"About {topic}, here's what I answer from my own tables and your records:\n" + "\n".join(lines) +
+            "\nAsk me any of it in your own words.")
 
 
 def can_i(context, thing: str) -> str:
