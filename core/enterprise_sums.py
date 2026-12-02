@@ -1,0 +1,187 @@
+"""
+core.enterprise_sums
+======================
+
+What a homestead enterprise usually brings in, less its usual costs, in code (a money sweep, 2026-12-02: "how much can
+I make raising pigs?", "...from honey?", "...with meat chickens?", "how much does hay sell for?" each went to the
+model, which can only guess). `enterprise(context, words)` says the one his words name (`ENTERPRISES`, each a function
+of the money formatter so every figure goes through core.region.money), or None; `best_bets` answers "what are the most
+profitable crops (or animals)?" for a small place.
+
+Typical late-2026 US figures, said as such: prices swing by region and year, the first year earns least, and his own
+records (core/goods_price, the Business app) come first once he has them. Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Callable, Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+
+def _meat_chickens(m: Callable) -> str:
+    """Pure logic. A batch of 50 broilers' usual sums."""
+    return (f"Meat chickens, a batch of 50 Cornish Cross over 8 weeks: chicks about {m(2)} to {m(3)} each, about 15 lb "
+            f"of feed a bird (about {m(6)} to {m(8)}), and processing yourself or about {m(4)} to {m(6)} a bird at a "
+            f"custom plant: about {m(12)} to {m(17)} a bird all in. A 5 lb dressed bird sells for about {m(20)} to "
+            f"{m(30)} at {m(4)} to {m(6)} a pound, so about {m(5)} to {m(15)} a bird clear, {m(250)} to {m(750)} a "
+            "batch if every bird sells. Plan on a few losses, check your state's poultry exemption (often up to 1,000 "
+            "birds a year sold from the farm), and sell them before you raise them.")
+
+
+def _pigs(m: Callable) -> str:
+    """Pure logic. A feeder pig raised to 250 lb and sold by the half."""
+    return (f"Pigs, a feeder raised to about 250 lb in about 6 months: the piglet about {m(75)} to {m(150)}, about 700 lb "
+            f"of feed (about {m(250)} to {m(350)}), and fencing, water and a little bedding. Sold by the half at about "
+            f"{m(3.5)} to {m(5.5)} a pound hanging (about 180 lb), a pig brings about {m(630)} to {m(990)}, the buyers "
+            f"paying the butcher: about {m(150)} to {m(450)} a pig clear, more with free feed (whey, spent grain, "
+            "garden waste) and less in your first year. Two at a time is no more work than one.")
+
+
+def _honey(m: Callable) -> str:
+    """Pure logic. An established hive's honey year."""
+    return (f"Honey, an established hive: about 40 lb to take a year (none the first year, 60 or more in a good one), "
+            f"sold at about {m(10)} to {m(16)} a pound jar, so about {m(400)} to {m(640)} a hive, less about {m(50)} to "
+            f"{m(100)} for jars, labels and mite treatment: about {m(300)} to {m(550)} a hive clear once it's going. "
+            f"Starting a hive costs about {m(400)} to {m(700)}, so it pays back in its second or third year; wax, "
+            "nucs and pollination fees add to it.")
+
+
+def _garlic(m: Callable) -> str:
+    """Pure logic. Garlic by the 100 ft bed."""
+    return (f"Garlic, by the 100 ft bed planted 4 rows 6 in apart: about 750 to 800 cloves from about 25 to 30 lb of seed "
+            f"garlic ({m(250)} to {m(450)} the first year; save your biggest heads after that). Sold at about {m(1.5)} "
+            f"to {m(3)} a head or {m(10)} to {m(16)} a pound, a bed brings about {m(1000)} to {m(2000)}, and about "
+            f"{m(800)} to {m(1800)} clear from the second year on. An acre is about 40 such beds, but harvest and "
+            "curing take hands; most small growers start with one or two.")
+
+
+def _market_garden(m: Callable) -> str:
+    """Pure logic. A small market garden's usual range."""
+    return (f"A market garden: experienced growers on a quarter acre of intensive beds often gross about {m(15000)} to "
+            f"{m(40000)} a season, and a first year a fraction of that while the soil, the customers and the systems "
+            f"come together. Costs run about a third (seed, compost, irrigation, market fees, packaging), and the "
+            "work is the most of it. The money is in quick, high-value crops sold direct: salad greens, herbs, "
+            "tomatoes, garlic, cut flowers. Start small, at one market or a CSA of 10 to 20 shares.")
+
+
+def _hay(m: Callable) -> str:
+    """Pure logic. Hay's yield and price."""
+    return (f"Hay: a good grass or grass-mix field gives about 2 to 4 tons an acre a year in 2 or 3 cuttings (about 100 to "
+            f"200 small square bales of 40 to 50 lb an acre a cutting). Small squares sell for about {m(5)} to {m(12)} a "
+            f"bale, rounds about {m(40)} to {m(100)}, about {m(150)} to {m(300)} a ton, more in a drought. Making it "
+            f"costs about {m(80)} to {m(150)} an acre a cutting in fuel, twine and wear, or custom work at about "
+            f"{m(20)} to {m(35)} an acre to cut and {m(1)} to {m(2)} a bale to bale. Many fields are hayed on "
+            "shares: half the bales to the landowner, half to whoever makes it.")
+
+
+def _timber(m: Callable) -> str:
+    """Pure logic. An acre of standing timber."""
+    return (f"Standing timber varies more than anything here: about {m(500)} to {m(5000)} an acre or more, by the "
+            "species (white oak, walnut and cherry top it), the trees' size and quality, the volume and how easy it is "
+            "to log. Before selling, have a consulting forester cruise it and put it to sealed bids: landowners who "
+            "do often get far more than a logger's first offer, and the forester writes a contract that protects the "
+            "land. Your state forestry agency has lists.")
+
+
+def _cow_calf(m: Callable) -> str:
+    """Pure logic. A cow-calf herd's year."""
+    return (f"Cow-calf: each cow raises a calf a year sold at about 500 to 600 lb at weaning; at about {m(2.5)} to "
+            f"{m(3.5)} a pound (cattle prices swing hard, and are high now) a calf brings about {m(1250)} to {m(2100)}. "
+            f"A cow costs about {m(700)} to {m(1200)} a year to keep (hay most of all, then minerals, vet and the "
+            f"bull's share), so about {m(200)} to {m(900)} a cow clear in good years and little in bad ones. It "
+            "takes about 1.5 to 2 acres of good pasture a pair, and buying the cows is the big cost.")
+
+
+def _plants(m: Callable) -> str:
+    """Pure logic. Selling vegetable and flower starts."""
+    return (f"Plant starts: a 4-pack or a 4 in pot of vegetables or herbs sells for about {m(3)} to {m(6)}, costing about "
+            f"{m(0.50)} to {m(1)} in soil, pot and seed, so about {m(2)} to {m(5)} each clear. A greenhouse bench or "
+            f"two in spring can bring {m(1000)} to {m(5000)}; tomatoes, peppers and herbs sell first. Most states "
+            "need a nursery license to sell plants; it's usually cheap.")
+
+
+def _wood_goods(m: Callable) -> str:
+    """Pure logic. Small woodworking goods' usual prices."""
+    return (f"Woodworking goods usually sell for: cutting boards about {m(30)} to {m(80)} (end-grain {m(80)} to "
+            f"{m(200)}), serving boards and charcuterie boards {m(40)} to {m(120)}, birdhouses {m(20)} to {m(50)}, "
+            f"rustic shelves {m(40)} to {m(150)}, benches and stools {m(80)} to {m(250)}, live-edge slab tables "
+            f"{m(400)} to {m(1500)} or more. Price from your wood and hours first (ask \"how do I price my crafts?\" "
+            "once a recipe's in Crafting): a board that takes 3 hours wants more than its wood.")
+
+
+# (what his words name, the sums), the most exact first
+ENTERPRISES = (
+    (r"\b(?:meat chickens?|broilers?|cornish cross|meat birds?)\b", _meat_chickens),
+    (r"\b(?:pigs?|hogs?|feeder pigs?|pork)\b", _pigs),
+    (r"\b(?:honey|bees?|bee ?hives?|hives?|beekeeping)\b", _honey),
+    (r"\bgarlic\b", _garlic),
+    (r"\bmarket gardens?\b|\b(?:vegetables?|veggies|produce) (?:farm|garden)\b", _market_garden),
+    (r"\bhay\b", _hay),
+    (r"\b(?:timber|standing trees|woodlot)\b", _timber),
+    (r"\bcow[- ]?calf\b|\bbeef cattle\b|\bcalves\b", _cow_calf),
+    (r"\b(?:plants|plant starts|seedlings|starts|transplants)\b", _plants),
+    (r"\b(?:woodworking|cutting boards?|charcuterie boards?|wood (?:items|goods|crafts|products)|slab tables?)\b",
+     _wood_goods),
+)
+_NOT_THESE = re.compile(r"\b(?:stock|stocks|crypto|bitcoin|my job|a job|an hour|per hour|salary|youtube|online)\b", re.I)
+
+
+def enterprise(context, words: str = "") -> Optional[str]:
+    """For "how much can I make raising pigs?": the enterprise his words name, its usual income less its usual costs
+    (`ENTERPRISES`), every figure through core.region.money; None for one it doesn't have, or a job or stocks."""
+    from core.region import money
+
+    said = str(words or "")
+    if _NOT_THESE.search(said):
+        return None
+
+    def m(v: float) -> str:
+        """A figure as money: whole above ten, cents below."""
+        return money(v, ",.2f") if v < 10 and v != int(v) else money(v, ",.0f")
+
+    for pattern, sums in ENTERPRISES:
+        if re.search(pattern, said, re.I):
+            return sums(m)
+    return None
+
+
+def best_bets(context, words: str = "") -> str:
+    """For "what are the most profitable crops / animals?": the small place's usual best earners per acre and per
+    hour, as a short list said as typical, and his own records' answer once he logs sales against costs."""
+    if re.search(r"\b(?:animals?|livestock|critters)\b", str(words or ""), re.I):
+        return ("For a small place, the animals that most often pay: laying hens for steady egg sales (small, but "
+                "weekly), meat chickens (8 weeks to cash), pigs (6 months, sold by the half before they're raised), "
+                "bees (honey and wax once established), and rabbits where people will buy them. Cattle and goats pay "
+                "on more land and over years. Ask \"how much can I make raising pigs?\" for any one's sums.")
+    return ("For a small place, the crops that most often earn the most per bed or acre: salad greens and microgreens "
+            "(fast and repeated), garlic (high value, stores), cut flowers, herbs, cherry and heirloom tomatoes, and "
+            "plant starts in spring. What sells is what your customers want, so ask at your market and grow toward "
+            "it. Ask \"how much can I make growing garlic?\" for one's sums; once you log sales against costs, the "
+            "Business app shows your own best.")
+
+
+def register_enterprise_sum_actions(registry) -> None:
+    """Registers enterprise_sums and best_bets (the Business app's): read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    registry.register(AssistantAction(
+        name="enterprise_sums", domain="business",
+        description="What a homestead enterprise usually makes, less its costs: meat chickens, pigs, honey, garlic, "
+                    "a market garden, hay, timber, cow-calf, plant starts, woodworking goods.",
+        parameters=words,
+        handler=lambda c, a: enterprise(c, str(a.get("question") or "")) or (
+            "Which one? I know meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant "
+            "starts and woodworking goods."),
+        prompt_arg="question", trigger_phrases=("make raising pigs", "make from honey", "make with meat chickens",
+                                                "make growing garlic")))
+    registry.register(AssistantAction(
+        name="best_bets", domain="business",
+        description="The crops or animals that most often pay best on a small place.",
+        parameters=words, handler=lambda c, a: best_bets(c, str(a.get("question") or "")),
+        prompt_arg="question", trigger_phrases=("most profitable crops", "most profitable animal")))

@@ -3219,6 +3219,20 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # what an enterprise makes, and the best bets (core/enterprise_sums, a sweep 2026-12-02: each went to the model)
+    ("enterprise_sums", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:can|could|would|will|do) (?:i|we|you|people|"
+                                   r"farmers) (?:make|earn|net|clear) (?:a year |per year |per acre |an acre )?(?:from|with|on|"
+                                   r"selling|raising|growing|cutting|keeping|making) (?:a |an |my |some )?[a-z' -]{3,40}?"
+                                   r"(?: (?:a|per) (?:year|acre|hive|bird|pig|cow|bed))?|how much (?:does|do|is) (?:a |an )?"
+                                   r"(?:bale of |ton of )?hay (?:sell for|go for|cost|worth)|how much hay (?:can|do|will) (?:i|"
+                                   r"we|you) (?:get|make|cut) (?:from|off|per|on) (?:an?|one|each|the) acre|how much (?:is|are) "
+                                   r"(?:an acre of |my )?(?:standing )?timber worth|how much (?:do|does) (?:a )?(?:cutting boards?|"
+                                   r"charcuterie boards?|woodworking (?:items|projects|goods)|wood (?:crafts|items|goods)) sell "
+                                   r"for)\s*[?.!]*\s*$", re.I), True),
+    ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the )?(?:most profitable|best paying|best money) "
+                             r"(?:small )?(?:farm |homestead )?(?:crops?|animals?|livestock|things to grow|things to raise)"
+                             r"(?: to (?:grow|raise|sell))?(?: on (?:a )?(?:small (?:farm|place|acreage)|homestead|a few "
+                             r"acres))?)\s*[?.!]*\s*$", re.I), True),
     # the land's rules of thumb (core/land_rules, a sweep 2026-12-02: each went to the model)
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:wood |fire ?place |stove )?ash(?:es)? (?:can|should|do) (?:i|we) "
                              r"(?:put|use|spread|add) (?:on|in|to) (?:my |the |our )?(?:garden|beds?|soil|lawn)|(?:can|should) "
@@ -4510,6 +4524,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "enterprise_sums":
+            from core import enterprise_sums as _en
+
+            if _en.enterprise(context, said) is None:
+                continue  # an enterprise its table has, never stocks or a job's pay
         if name == "land_rule":
             from core import land_rules as _lr
 

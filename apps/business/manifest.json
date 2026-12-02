@@ -71,7 +71,9 @@
       "farm_price",
       "firewood_price",
       "product_margin",
-      "service_rate"
+      "service_rate",
+      "enterprise_sums",
+      "best_bets"
     ],
     "actions": [
       "customer.add",
@@ -155,7 +157,9 @@
       "farm_price": "observe",
       "firewood_price": "observe",
       "product_margin": "observe",
-      "service_rate": "observe"
+      "service_rate": "observe",
+      "enterprise_sums": "observe",
+      "best_bets": "observe"
     },
     "outside": []
   },

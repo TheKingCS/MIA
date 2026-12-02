@@ -231,6 +231,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   charcoal, biochar, tanning, candles, tomato sauce). Still to the model: a 4x4's load, the strongest joint.
   Then the land (core/land_rules.py: ash, soil tests, lime, cover crops, fruit trees, grafting, swales, ponds, a
   greenhouse's size, keeping the harvest), a panel for a battery, and a generator's own watts against a load.
+  Then the body's numbers (heart rate, blood pressure with 911, steps, sets, running, sleep), a flat tire, and
+  what an enterprise makes (core/enterprise_sums.py: meat chickens, pigs, honey, garlic, a market garden, hay,
+  timber, cow-calf, starts, woodworking) with the best bets. Still to the model: a food truck, selling online.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

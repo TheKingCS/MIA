@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2162 files, 453,446 lines; 2162 files describe themselves; 24,133 of 24,279 classes and functions are documented.
+2164 files, 453,706 lines; 2164 files describe themselves; 24,149 of 24,295 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-838 files, 247,827 lines; 11,815 of 11,893 classes and functions documented
+839 files, 248,037 lines; 11,828 of 11,906 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -255,6 +255,7 @@
 - `core/energy_manager.py`: Manual energy/utility source tracking — 2026-09-09, the last of four "Field Manual" brainstorm items the user picked this session. Original seed: "Solar, generator, propane are currently just Maintenance usage logs by convention — could be a real Power/Energy expansion once real monitoring hardware 
 - `core/eng_bench.py`: "Can this model do engineering for MIA?" measured, not assumed (the local specialists plan, S0a; DEC-0197). The existing model bench (core/model_bench.py) only measures whether a model picks the right tool in conversation; this one measures engineering answers.
 - `core/eng_calcs.py`: MIA's engineering calculators (the local specialists plan, S2 first part; DEC-0197): where a specialist's numbers come from.
+- `core/enterprise_sums.py`: What a homestead enterprise usually brings in, less its usual costs, in code (a money sweep, 2026-12-02: "how much can I make raising pigs?", "...from honey?", "...with meat chickens?", "how much does hay sell for?" each went to the model, which can only guess). `enterprise(context, words)` says the
 - `core/environment.py`: The real-vs-fictional boundary (DEC-0137): *shared intelligence, not shared authority.* MIA reuses the same primitives — entities, events, goals, progression — across real domains (missions, the garage, the homestead) and fictional ones (Living Worlds). This module is the one guarantee that keeps th
 - `core/equipment_actions.py`: Every change the Garage, Property, Greenhouse and Maintenance screens can make (2026-10-06, DEC-0017), as action kinds on the contract in core/actions.py, from one table (core/record_actions.py): assets (add, edit, delete), maintenance tasks (add, edit, delete), and logging a reading, on a task's me
 - `core/esp32_lab.py`: The lab bench for Build With ESP32 (core/esp32_path.py; the standard is docs/future/INTERACTIVE_LABS_PLAN.md): MIA builds a lab's sketch, flashes it to his board on his yes, and reads what the board says to check the lab.
@@ -1137,7 +1138,7 @@
 
 ## tests/: the test suite: what each part must do
 
-910 files, 122,146 lines; 9,941 of 10,009 classes and functions documented
+911 files, 122,196 lines; 9,944 of 10,012 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1810,6 +1811,7 @@
 - `tests/test_seventh_sweep.py`: A seventh live sweep's misses, answered in code (2026-12-01): this month's customers from his business book (core/business_book.say_customers), taxes owed reaching tax_set_aside, what one load costs to run (core/power_picture.say_load_cost, the load named by the most of its words: core/power_picture
 - `tests/test_seventieth_sweep.py`: A sweep of hard times (2026-12-02): a generator or small engine that won't start, a smoking wood stove, keeping warm without power, boiling and storing water, a first aid kit (core/fix_rules), how cold or hot is too much for each animal (core/animal_facts COLD and HEAT), and a well pump that won't s
 - `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
+- `tests/test_seventy_fourth_sweep.py`: A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and the small place's best bets, each where the model had answered; "se
 - `tests/test_seventy_second_sweep.py`: A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, fruit trees' spacing (from core/orchard's kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_bat
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
