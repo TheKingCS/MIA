@@ -2603,6 +2603,14 @@ _OWN_TOOLS = (
     # what going fully off grid would cost, added up in code (a sweep, 2026-12-01: it went to the model); never "what's
     # my next step to go off grid" (offgrid_next), "what would it take to go off grid?" (what he needs, not its price)
     # or a load's running cost
+    # solar or a generator, side by side for his essentials (core/offgrid_cost.solar_or_generator; a sweep of decisions,
+    # 2026-12-01): its own entry, so the off-grid cost's pattern stays as it was
+    ("offgrid_cost", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:get|go with|buy|put in|install) (?:solar(?: "
+                                r"panels)?|a generator) or (?:a generator|solar(?: panels)?)|(?:is|are) (?:solar(?: panels)?|"
+                                r"a generator) (?:better|cheaper|worth more) (?:than|or) (?:a generator|solar(?: panels)?)|"
+                                r"(?:solar|solar panels) (?:or|vs\.?|versus) (?:a )?generator|(?:a )?generator (?:or|vs\.?|"
+                                r"versus) solar(?: panels)?)(?: for (?:backup|the house|my essentials|off grid|power "
+                                r"outages|outages))?\s*[?.!]*\s*$", re.I), True),
     ("offgrid_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what (?:would|will|does|do|did) it (?:cost|run)|how much (?:would|"
                                 r"will|does|do|did) it (?:cost|take|run)) "
                                 r"(?:me |us )?to (?:go|get|be|live|take (?:the|my|our) (?:house|place|homestead)) (?:fully |"
@@ -2796,7 +2804,12 @@ _OWN_TOOLS = (
                                   r"(?:should|can|could) (?:i|we) (?:sell|charge for) (?:a cord of )?(?:fire ?wood|a cord|a "
                                   r"face cord)(?: for)?|what(?:'s| is) (?:the )?(?:going )?(?:price|rate) (?:of|for) "
                                   r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
-                                  r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it|how much (?:money )?"
+                                  r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it|"
+                                  # sell it or burn it (a sweep of decisions, 2026-12-01)
+                                  r"should (?:i|we) (?:sell|burn|use|keep) (?:my |our |the )?(?:fire ?wood|wood|cords?)"
+                                  r"(?: or (?:sell|burn|use|keep)(?: it| them)?(?: myself| ourselves)?)|is it better to "
+                                  r"(?:sell|burn) (?:my |our )?(?:fire ?wood|wood)(?: or (?:sell|burn|use) it)|"
+                                  r"how much (?:money )?"
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),

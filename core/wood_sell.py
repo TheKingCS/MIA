@@ -16,7 +16,8 @@ model). One answer across the parts that each know some of it, nothing guessed:
 How to price ends it: materials plus his hours at his rate, which the Workshop works out once a build is logged.
 `firewood_price` answers "how much is a cord of firewood worth?": typical prices a cord, a face cord and a
 bundle, what a cord pays an hour of his work against his rate, and the cords he has past his winter's figure
-(core/firewood) priced (a sweep, 2026-12-01: it went to the model).
+(core/firewood) priced (a sweep, 2026-12-01: it went to the model). `sell_or_burn` answers "should I sell firewood
+or burn it?": a cord sold against the heat it replaces, fuel by fuel at his own prices (core/heat_cost).
 Read only.
 """
 
@@ -108,9 +109,12 @@ CORD_FUEL = (15.0, 30.0)  # a cord's saw gas, bar oil and chain wear
 def firewood_price(context, words: str = "") -> str:
     """For "how much is a cord of firewood worth?" or "what should I sell firewood for?": typical prices a cord, a
     face cord and a bundle (said as typical, and to check locally), and what a cord pays an hour at his own pace
-    against his rate (`workshop.labor_rate_per_hour`), after the saw's fuel."""
+    against his rate (`workshop.labor_rate_per_hour`), after the saw's fuel; "sell it or burn it?" is `sell_or_burn`."""
     from core.region import money
 
+    if re.search(r"\b(?:sell|selling)\b[^?]*\bor\b[^?]*\b(?:burn|use|keep|heat)\w*\b|\b(?:burn|use|keep)\w*\b[^?]*\bor\b"
+                 r"[^?]*\bsell\w*\b", str(words or ""), re.I):
+        return sell_or_burn(context, words)
     m = lambda v: money(v, ",.0f")  # noqa: E731
     c, f, b = CORD_PRICE["cord"], CORD_PRICE["face cord"], CORD_PRICE["bundle"]
     out = (f"Seasoned hardwood sells for about {m(c[0])} to {m(c[1])} a full cord (4 by 4 by 8 feet, 128 cubic feet), "
@@ -135,6 +139,38 @@ def firewood_price(context, words: str = "") -> str:
         out += f", against your {money(rate)} an hour"
     out += " (more with a log splitter, and your own trees cost nothing but the work). Bundles bring the most a cord."
     return out + _spare_cords(context)
+
+
+def sell_or_burn(context, words: str = "") -> str:
+    """For "should I sell firewood or burn it?": what a cord fetches sold (`CORD_PRICE`) against what it saves in the
+    heat it replaces, a cord's 20 million BTU at an EPA stove's 70% (core/heat_cost), for each fuel at his own price
+    where he's given one, else the typical; and so which pays more, his heat said first when he names it."""
+    from core import heat_cost
+    from core.region import money
+
+    delivered = 20_000_000 * 0.70 / 1_000_000  # million BTU of heat a cord gives in an EPA stove
+    low, high = CORD_PRICE["cord"]
+    rows = []
+    for fuel in heat_cost.FUELS:
+        if fuel.id in ("wood", "pellets"):
+            continue
+        mine = heat_cost._his_price(context, fuel) if context is not None else None
+        price = mine or fuel.price
+        saved = heat_cost.cost_per_mmbtu(fuel, price) * delivered
+        rows.append((fuel, saved, mine is not None))
+    said = str(words or "").lower()
+    named = next((r for r in rows if re.search(rf"\b{r[0].id.replace('_', ' ')}\b", said)), None)
+    out = [f"Sold, a seasoned cord brings about {money(low, ',.0f')} to {money(high, ',.0f')}. Burned instead, its heat "
+           f"(about {delivered:g} million BTU in an EPA stove) saves what that heat costs you otherwise:"]
+    for fuel, saved, mine in ([named] if named else []) + [r for r in rows if r is not named]:
+        verdict = "burn it" if saved > high else "sell it" if saved < low else "about even"
+        out.append(f"{fuel.name.split(' (')[0]}, about {money(saved, ',.0f')} a cord"
+                   f"{' at your price' if mine else ' at a typical price'} ({verdict});")
+    tail = (" So if you heat with propane, oil or plain electric, burning your own wood is usually worth more than "
+            "selling it; with natural gas or a heat pump, selling pays more. Either way the cutting is the same work; "
+            f"selling adds the delivery. Tell me your fuel's price (\"propane is {money(2.5)} a gallon\") and it's your "
+            "number.")
+    return " ".join(out).rstrip(";") + "." + tail
 
 
 def _spare_cords(context) -> str:

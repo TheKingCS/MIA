@@ -4,8 +4,9 @@ tests.test_forty_fourth_sweep
 
 A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I
 get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through
-core/region), "how close am I to being self sufficient?" to the self-reliance map, and "what should I build this
-winter?" to what to build next.
+core/region), "how close am I to being self sufficient?" to the self-reliance map, "what should I build this
+winter?" to what to build next; firewood sold or burned (core/wood_sell.sell_or_burn) and solar or a generator
+(core/offgrid_cost.solar_or_generator).
 """
 
 from __future__ import annotations
@@ -38,3 +39,23 @@ def test_the_decision_routes_and_a_truck_left_alone():
                         ("what should I build this winter?", "build_next")):
         assert _route(words) == name, words
     assert _route("should I get a new truck?") is None
+
+
+def test_firewood_sold_or_burned_and_solar_or_a_generator():
+    """A cord's sale against the heat it replaces, fuel by fuel and his first; both power sources sized for his
+    essentials with the generator's gas a day and solar's payback, money said through core/region."""
+    from core import offgrid_cost, wood_sell
+
+    said = wood_sell.sell_or_burn(None, "should I sell firewood or burn it?")
+    assert said.startswith("Sold, a seasoned cord brings about $250 to $450.")
+    assert "propane, about $451 a cord at a typical price (burn it)" in said and "(sell it)" in said
+    assert "  " not in said
+    assert wood_sell.firewood_price(None, "should I sell my wood or use it?").startswith("Sold, a seasoned cord")
+    power = offgrid_cost.solar_or_generator(None, "should I get solar or a generator?")
+    assert "a generator with a transfer switch is about $550 to $2,000" in power
+    assert "at $0.17 a kWh" in power and "paying for itself in about" in power
+    assert offgrid_cost.say(None, "solar vs generator?").startswith("For typical homestead essentials")
+    for words, name in (("should I sell firewood or burn it?", "firewood_price"),
+                        ("should I get solar or a generator?", "offgrid_cost"),
+                        ("solar vs generator for backup?", "offgrid_cost")):
+        assert _route(words) == name, words

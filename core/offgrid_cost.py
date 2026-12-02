@@ -15,7 +15,9 @@ guess). Each part is one MIA already works out, priced at typical late-2026 figu
 - **Heat**: a wood stove with its chimney and hearth.
 
 A part he says he already has ("we already have a well") is left out of the total. The total runs from doing it
-yourself to having it installed. Read only.
+yourself to having it installed. "Should I get solar or a generator?" is `solar_or_generator`: both sized for his
+essentials, the generator's gas a day (`GEN_KWH_A_GALLON`, `GAS_PRICE` or his own fuel price) and solar's payback at
+his electric rate. Read only.
 """
 
 from __future__ import annotations
@@ -107,12 +109,16 @@ def daily_use(context, words: str = "") -> tuple[Optional[float], str, bool]:
 
 
 def say(context, words: str = "") -> str:
-    """The answer (see the module's opening): each part priced, the parts he has left out, and the total."""
+    """The answer (see the module's opening): each part priced, the parts he has left out, and the total; solar or a
+    generator asked, that comparison (`solar_or_generator`)."""
     from core import eng_calcs
     from core.follow_on import GENERATOR, SOLAR_WATT
     from core.homestead_estimates import WELL_DEPTH, WELL_FOOT, WELL_PUMP
 
     words = str(words or "")
+    if re.search(r"\bsolar\b[^?]*\b(?:or|vs\.?|versus|than)\b[^?]*\bgenerator\b|\bgenerator\b[^?]*\b(?:or|vs\.?|"
+                 r"versus|than)\b[^?]*\bsolar\b", words, re.I):
+        return solar_or_generator(context, words)  # which of the two (a sweep of decisions, 2026-12-01)
     have = has(words)
     daily, source, house = daily_use(context, words)
     sun = _number(words, r"(?:(?:peak\s*)?sun\s*hours?|hours?\s*of\s*(?:peak\s*)?sun)") or SUN_HOURS
@@ -164,6 +170,55 @@ def say(context, words: str = "") -> str:
                                            "and it's the whole house.")
     return ("Going off grid, at typical late-2026 prices:\n- " + "\n- ".join(lines) + "\n" + total
             + "Check what tax credits or rebates apply where you are." + whole)
+
+
+GEN_KWH_A_GALLON = 7.0  # a portable gasoline generator at a moderate load: about 6 to 8 kWh a gallon
+GAS_PRICE = 3.20  # a typical late-2026 gallon of gasoline, when he hasn't said his
+
+
+def solar_or_generator(context, words: str = "") -> str:
+    """For "should I get solar or a generator?": both sized for his essentials' kWh a day (`daily_use`): the
+    generator and its switch, with its gasoline a day of running them; solar panels and battery for two sunless days,
+    and what they save a year at his electric rate (core/heat_cost's, else typical), so the years to pay back; and
+    which suits what."""
+    from core import eng_calcs, heat_cost, person_settings
+    from core.follow_on import GENERATOR, SOLAR_WATT
+    from core.region import money
+
+    daily, source, _house = daily_use(context, words)
+    if not daily:
+        return ("What has to run? Tell me your essentials (\"the well pump draws 1000 watts for an hour a day\") or "
+                "your bill's kWh a month, and I'll size both.")
+    electric = next(f for f in heat_cost.FUELS if f.id == "electric")
+    rate = (heat_cost._his_price(context, electric) if context is not None else None) or electric.price
+    try:
+        gas = float(person_settings.get(context, "procurement.fuel_price", 0) or 0) or GAS_PRICE
+    except (AttributeError, TypeError, ValueError):
+        gas = GAS_PRICE
+    try:
+        sized = eng_calcs.calculate("solar_array", {"daily": f"{daily:g} kWh", "sun": f"{SUN_HOURS:g} h",
+                                                    "days": str(DAYS)})
+    except eng_calcs.CalcError as problem:
+        return str(problem)
+    watts = sized["values"]["array"].si
+    battery = sized["values"]["battery"].si / 3.6e6
+    solar = (watts * SOLAR_WATT["diy"][0] + battery * BATTERY_KWH["diy"][0],
+             watts * SOLAR_WATT["installed"][1] + battery * BATTERY_KWH["installed"][1])
+    gen = (GENERATOR["portable"][0] + GENERATOR["switch"][0], GENERATOR["large"][1] + GENERATOR["switch"][1])
+    fuel_day = daily / GEN_KWH_A_GALLON * gas
+    saved_year = daily * 365 * rate
+    payback = (solar[0] / saved_year, solar[1] / saved_year) if saved_year else None
+    out = (f"For {source}: a generator with a transfer switch is about {_money(gen[0])} to {_money(gen[1])}, then about "
+           f"{daily / GEN_KWH_A_GALLON:.1f} gallons of gas ({_money(fuel_day)}) for each day it runs them, loud, with "
+           "fuel to store and rotate. Solar for the same, about "
+           f"{watts / 1000:.1f} kW of panels and {battery:.0f} kWh of battery for {DAYS} sunless days, is about "
+           f"{_money(solar[0])} (yourself) to {_money(solar[1])} (installed), then nothing a day; run every day, it "
+           f"saves about {_money(saved_year)} a year at {money(rate)} a kWh")
+    if payback:
+        out += f", paying for itself in about {payback[0]:.0f} to {payback[1]:.0f} years"
+    return (out + ". A generator suits power outages a few days a year; solar suits running off grid every day, and "
+            "most off-grid homesteads keep a small generator too, for the dark weeks. Typical late-2026 prices; check "
+            "the tax credits where you are.")
 
 
 def register_offgrid_cost_actions(registry) -> None:
