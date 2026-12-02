@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-01 (the homestead OS sweeps: off-grid costs, farm prices, follow-ups, fill-ups), by
+session. Last updated: 2026-12-01 (the homestead OS sweeps, through the forty-first), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -66,6 +66,21 @@ homestead and for my life ... self sufficiency and off grid living and making mo
     said expense once (core/imports.py);
   - protein from his plan or weight, a learning path's progress by his words.
   About 200 everyday questions are now answered in code. Lessons: K-0514 to K-0521.
+- Then, the same evening (sweeps 29 to 41, two fresh reviews, each round through the full suite):
+  - making and producing: a bushel's jars, a soap batch's lye (to the gram, refusing an oil it can't work out) and a
+    bar's cure, a board's pieces and board feet, meat yields, smoking (and the woods) and hanging, paint and stain,
+    candle wax, a cutting board's finish (core/shop_sums.py), a chicken run's own calculator, mulch for the beds;
+  - money: saving for a thing, buy or rent a tool, his savings rate (household income only), microgreens' income,
+    what the eggs made, what to sell, a good with no recipe of his at the market's price;
+  - the homestead: a house's wood by its size and a cord's weeks, seasoning, panels' room, a turkey's cost, a dairy
+    goat's or cow's year, starting bees, fresh eggs' keeping (never boiled or cracked eggs), a roof's gallons, a
+    water line's depth, seeds a cell, pickles' vinegar to the preserving lesson;
+  - his own records asked plainly: the next oil change with no vehicle named, the propane left from his readings;
+  - off grid: food in a freezer without power, stored gasoline's keeping, batteries for his solar, a day's water;
+  - follow-ups to all of these made whole ("3 of them", "a cow", "a face cord", "2500").
+  The reviews found answers that took questions they shouldn't (K-0522, K-0524); tests/test_route_anchors.py now
+  fails on any route that doesn't end at the end of his words (K-0523). Still the model's: a market garden's income,
+  sun hours in a month (needs NREL data for his place).
 - Waiting on Zac (docs/WAITING_ON.md): reinstall Ollama (0zz9), the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely

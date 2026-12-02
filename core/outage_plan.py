@@ -10,7 +10,9 @@ happens (core/outage.py: "the power went out" starts it) and the drill that prac
 
 How: `reply(context, words)` answers the question asked ahead ("what do I do if the power goes out for a week?",
 "if we lose power for a few days...", "how do I prepare for a power outage?"), never the power going out now (the
-outage clock's, core/outage.py) or his power bill, a solar panel or a power tool. Read-only.
+outage clock's, core/outage.py) or his power bill, a solar panel or a power tool. "How long will food last in the
+freezer without power?" is `food_without_power`: the freezer's and fridge's safe hours (core/outage's figures), or
+the clock's own when the power is out now (a sweep, 2026-12-01). Read-only.
 """
 
 from __future__ import annotations
@@ -41,10 +43,37 @@ _NOT = re.compile(r"\b(?:bill|bills|rate|rates|company'?s? number|solar panels?|
                   r"out|legs?|arms?|scream|sump pump|truck|cabin|inverter|again tonight)\b", re.I)
 
 
+# "how long will food last in the freezer without power?" (a sweep, 2026-12-01: it went to the model)
+_FOOD_ASK = re.compile(r"^\s*(?:hey mia,? )?how long (?:will|does|do|can|would|is|are)\b"
+                       r"(?=[^?]*\b(?:freezer|fridge|refrigerator)\b)"
+                       r"(?=[^?]*\b(?:without|no|lose|losing|loses|outage|goes out)\b[^?]*\b(?:power|electricity|"
+                       r"outage)\b|[^?]*\boutage\b)[^?]{0,80}?\s*[?.!]*\s*$", re.I)
+
+
+def food_without_power(context) -> str:
+    """For "how long will food last in the freezer without power?": FoodSafety.gov's times (core/outage's), what to do
+    to stretch them and how to tell after; with the power out now, the clock's own (core/outage.status)."""
+    from core import outage
+
+    try:
+        if outage.since(context) is not None:
+            return outage.status(context)
+    except Exception:  # noqa: BLE001 - the fixed times stand
+        log.exception("The outage clock couldn't be read")
+    return (f"Kept shut, a full freezer holds food safe about {outage.FREEZER_FULL_HOURS} hours and a half-full one "
+            f"about {outage.FREEZER_HALF_HOURS}; a closed fridge about {outage.FRIDGE_HOURS}. Don't open them; jugs of "
+            "water frozen ahead fill a freezer's gaps and stretch it, and a cooler with ice takes the fridge's milk and "
+            "meat after 4 hours. " + outage.AFTER + " When it goes out, say \"the power went out\" and I'll keep the "
+            "clock.")
+
+
 def reply(context, words: str) -> Optional[str]:
     """The first things to do with the power out, then his own readiness (core/preparedness.say), then the drill;
-    None for anything else (see the module's opening)."""
+    the freezer's and fridge's safe hours for "how long will food last without power?" (`food_without_power`); None
+    for anything else (see the module's opening)."""
     said = str(words or "")
+    if _FOOD_ASK.match(said):
+        return food_without_power(context)
     if not _ASKED.search(said) or _NOT.search(said):
         return None
     from core import preparedness

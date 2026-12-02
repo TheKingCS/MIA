@@ -2167,9 +2167,20 @@ _OWN_TOOLS = (
     ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
                                   r"generator (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to run) (?:the |my |our )?(?:house|home|"
                                   r"essentials|well pump|freezer|homestead))?\s*[?.!]*\s*$", re.I), True),
-    ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big (?:of )?an? "
-                                r"battery(?: bank)?|how many kwh of batter(?:y|ies)) (?:do|would|should) (?:i|we) need"
-                                r"(?: for (?:\d+ days?|the house|my essentials|off grid|backup))?\s*[?.!]*\s*$", re.I),
+    ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big "
+                                r"(?:of )?an? battery(?: bank)?|how many kwh of batter(?:y|ies)|how many batteries) (?:do|"
+                                r"would|should) (?:i|we) need(?: for (?:\d+ days?|the house|my essentials|off grid|backup|"
+                                r"(?:my|the|our) solar))?|how many batteries for (?:my|the|our) (?:solar|house|essentials|"
+                                r"cabin|off grid(?: setup)?))\s*[?.!]*\s*$", re.I),
+     True),
+    # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
+    ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
+                                     r"generator run (?:on|with|for) [^?]{2,40}?|how long (?:does|do|will|can) (?:stored "
+                                     r"|my |the )?(?:gas|gasoline|diesel|fuel|petrol)(?: in (?:a|the) (?:can|tank))? "
+                                     r"(?:last|keep|stay good|go bad)(?: in storage| in (?:a|the) can| stored)?)"
+                                     r"\s*[?.!]*\s*$", re.I), True),
+    ("water_to_store", re.compile(r"^\s*(?:hey mia,? )?how much (?:drinking )?water (?:does|do) (?:a|my|our|the) (?:family|"
+                                  r"household|person|people)(?: of \d+)? need (?:a|per|each|every) day\s*[?.!]*\s*$", re.I),
      True),
     ("cords_a_winter", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:fire)?wood (?:does|will) (?:a|my|the) wood ?stove burn"
                                   r"(?: (?:a|in a|per) (?:winter|year))?|how many cords (?:of (?:fire)?wood )?(?:does it "

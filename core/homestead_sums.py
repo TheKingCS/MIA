@@ -118,17 +118,26 @@ def people_in(words: str) -> Optional[int]:
 
 
 def water_to_store(context, words: str) -> str:
-    """The water to store for the days and people his words give (or his settings), at a gallon a person a day."""
+    """The water to store for the days and people his words give (or his settings), at a gallon a person a day; asked
+    "per day", the day's need first and then his target's store."""
     days = days_in(words)
     target = days is None
     days = days if days is not None else _setting(context, "prepared.target_days", 14)
     said_people = people_in(words)
     people = said_people or int(_setting(context, "prepared.people", 1))
-    gallons = GALLON_A_PERSON_A_DAY * people * days
     who = f"{people} {'person' if people == 1 else 'people'}"
     whose = "" if said_people else " (if there are more of you, say how many)"
-    span = f"{days:g} days" + (" (your preparedness target)" if target else "")
-    return (f"Store {gallons:g} gallons: a gallon a person a day, for {who}{whose}, for {span}. That's FEMA's and the "
+    if target and re.search(r"\b(?:a|per|each|every) day\b|\bdaily\b", str(words or ""), re.I):
+        # "how much water does a family need per day?" (a sweep, 2026-12-01): a day's, then his target's store
+        return (f"A gallon a person a day, FEMA's and the Red Cross's figure for drinking and washing: "
+                f"{GALLON_A_PERSON_A_DAY * people:g} gallon{'' if GALLON_A_PERSON_A_DAY * people == 1 else 's'} a day "
+                f"for {who}{whose}, more in hot weather and for "
+                f"anyone nursing or sick, plus pets. For your {days:g}-day target that's "
+                f"{GALLON_A_PERSON_A_DAY * people * days:g} gallons to store. A household uses far more with running "
+                "water (about 80 gallons a person a day in the US).")
+    gallons = GALLON_A_PERSON_A_DAY * people * days
+    span = f"{days:g} day{'' if days == 1 else 's'}" + (" (your preparedness target)" if target else "")
+    return (f"Store {gallons:g} gallon{'' if gallons == 1 else 's'}: a gallon a person a day, for {who}{whose}, for {span}. That's FEMA's and the "
             "Red Cross's figure, for drinking and washing. Store more in hot weather, for anyone nursing or sick, and "
             "for pets. Keep it in food-grade containers, sealed, in a cool dark place; replace stored tap water every "
             "6 months.")
@@ -159,8 +168,20 @@ def fuel_in(words: str) -> Optional[tuple]:
     return amount, f"{amount:g} gallons"
 
 
+FUEL_KEEPS = ("Gasoline keeps about 3 to 6 months in a sealed can (ethanol blends go stale and draw water sooner); with a "
+              "fuel stabilizer added when it's fresh, 1 to 2 years, and ethanol-free gas with stabilizer the longest. "
+              "Diesel keeps about a year, longer with a biocide and kept full and cool. Propane doesn't go bad. Rotate "
+              "stored gas into the truck or mower every few months and refill; run a generator dry or with stabilized "
+              "fuel before storing it. Store fuel in approved cans, away from the house and any flame.")
+
+
 def generator_runtime(context, words: str) -> str:
-    """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate)."""
+    """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate); "how
+    long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`)."""
+    if re.search(r"\bhow long (?:does|do|will|can|is)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b[^?]*\b(?:last|"
+                 r"keep|good|stay good|go bad|store)\b", str(words or ""), re.I) and \
+            not re.search(r"\b(?:generator|run|runs|running|tank of)\b", str(words or ""), re.I):
+        return FUEL_KEEPS
     fuel = fuel_in(words)
     if fuel is None:
         return "How much fuel? Say it in gallons, or pounds of propane, like \"5 gallons\"."

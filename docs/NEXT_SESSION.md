@@ -128,6 +128,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then follow-ups to the day's answers made whole ("3 of them", "a cow", "a face cord", "2500": core/follow_through).
   Then the workshop's sums (core/shop_sums.py: paint and stain, candle wax, a cutting board's finish), a 2x6x8's
   board feet, a soap bar's cure, firewood bundles; a build's cost with no size now asks in his own structure's words.
+  Then food in a freezer without power (core/outage_plan), how long stored gasoline keeps, a generator's hours on his
+  fuel, batteries for his solar, a family's water a day.
   Still to the
   model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
