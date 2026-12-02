@@ -17,7 +17,8 @@ names its figures as the usual extension or trade figures they are, and uses his
   said), with the inverter's loss (`INVERTER`, about 10%), over the share a battery can give (`USABLE`: about 90% for
   lithium iron phosphate, 50% for lead-acid).
 - **A wood stove's winter** (`cords_a_winter`): a house's heat a winter (40 to 80 million BTU) over a seasoned
-  hardwood cord's 20 million at an EPA stove's 70%: about 3 to 6 cords.
+  hardwood cord's 20 million at an EPA stove's 70%: about 3 to 6 cords; for a house's square feet, 20,000 to 40,000
+  BTU a square foot (`HEAT_BTU_A_SQFT`); and the weeks a cord lasts at his own cords a winter (`_cord_lasts`).
 - **A propane tank** (`propane_tank`): filled to 80%, its gallons at 91,500 BTU and an 80 to 95% furnace, against a
   house's winter heat; a tank under 100 gallons (a grill's or a heater's) in burner hours instead; and his generator's
   hours only when it burns propane (`prepared.generator_fuel`) at his burn rate (`prepared.generator_gph`).
@@ -166,8 +167,44 @@ def battery_size(context, words: str = "") -> str:
             + ("" if mine else " Tell me your own loads and it's your number."))
 
 
+HEAT_BTU_A_SQFT = (20_000, 40_000)  # a house's winter heat a square foot: mild and tight to cold and drafty
+WINTER_DAYS = 150
+
+
+def _cord_lasts(words: str, mine: Optional[float]) -> str:
+    """For "how long does a cord of wood last?": the weeks his cords (one unless said; a face cord a third) heat the
+    house at his own cords a winter (`prepared.firewood_cords`) over a 150-day winter, else the typical 3 to 6."""
+    said = str(words or "").lower()
+    count = re.search(r"\b(\d+(?:\.\d+)?)\s+(?:full |face )?cords?\b", said)
+    cords = float(count.group(1)) if count else 1.0
+    face = bool(re.search(r"\bface cords?\b", said))
+    burned = cords / 3 if face else cords
+    what = f"{cords:g} face cord{'s' if cords != 1 else ''}" if face else f"{cords:g} cord{'s' if cords != 1 else ''}"
+    lasts = "lasts" if cords == 1 else "last"
+    if mine:
+        weeks = WINTER_DAYS * burned / mine / 7
+        return (f"At your {mine:g} cords a winter, {what} {lasts} about {weeks:.0f} weeks of steady burning (a winter "
+                f"counted as {WINTER_DAYS} days); colder weeks burn it faster.")
+    low, high = (WINTER_DAYS * burned / n / 7 for n in (6, 3))
+    return (f"Heating the whole house full time, {what} {lasts} about {low:.0f} to {high:.0f} weeks (a house burns 3 to "
+            f"6 cords over a {WINTER_DAYS}-day winter); as extra heat on evenings and weekends, much longer. Tell me "
+            "yours (\"I burn 4 cords a winter\") and it's your number.")
+
+
 def cords_a_winter(context, words: str = "") -> str:
-    """The cords a wood stove burns heating a house a winter."""
+    """The cords a wood stove burns heating a house a winter: for the square feet his words give (20,000 to 40,000
+    BTU a square foot a winter), else a typical house's; "how long does a cord last?" in weeks (`_cord_lasts`)."""
+    said = str(words or "")
+    mine = _setting(context, "prepared.firewood_cords")
+    if re.search(r"\bhow long (?:does|will|would|do)\b.*\bcords?\b", said, re.I):
+        return _cord_lasts(said, mine)
+    sqft = _num(said, r"sq\.? ?ft\.?|square[- ]f(?:oo|ee)t|sqft")
+    if sqft:
+        low, high = (sqft * b / (CORD_BTU * STOVE_EFF) for b in HEAT_BTU_A_SQFT)
+        out = (f"For a {sqft:,.0f} square foot house: about {low:.0f} to {high:.0f} cords of seasoned hardwood a winter "
+               f"in an EPA stove. A house takes about 20,000 to 40,000 BTU a square foot a winter (mild and tight to cold "
+               "and drafty), and a cord gives about 20 million, 70% of it in the stove; softwood or wet wood, more.")
+        return out + (f" Your own figure is {mine:g} cords a winter." if mine else "")
     low, high = (m * 1_000_000 / (CORD_BTU * STOVE_EFF) for m in HOUSE_MMBTU)
     return (f"Heating a whole house with a wood stove takes about {low:.0f} to {high:.0f} cords a winter: a house uses "
             "40 to 80 million BTU, and a cord of seasoned hardwood gives about 20 million, 70% of it in an EPA stove "

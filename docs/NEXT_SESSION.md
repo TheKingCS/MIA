@@ -113,7 +113,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   thing by a date or pace, buy or rent a tool (core/buy_or_rent.py), his savings rate; chicken feed, cold and chick
   heat to their lessons, crop spacing, when to prune, firewood by species. A fresh review of those found 17
   answers wrong in ways that matter (soap lye rounded to a tenth of a pound, an unknown oil left out, "does" as deer,
-  potato salad's keeping, a 120 V outlet as the bank's volts, transfers as income): fixed, each tested (K-0522). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  potato salad's keeping, a 120 V outlet as the bank's volts, transfers as income): fixed, each tested (K-0522). Then a house's wood by its size and a cord's weeks, the room
+  panels take, a turkey's cost, the wood for smoking a meat, firewood income, a hive's honey, rabbits for "my family"
+  (asking how many), and a good with no recipe of his at the market's price. Still to the model: sun hours in a
+  month (needs his place), how deep to bury a water line. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

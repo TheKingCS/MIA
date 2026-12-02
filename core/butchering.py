@@ -12,7 +12,8 @@ figures from extension meat-science guides, said as typical, never as his animal
   meat is boned out. These agree with the steer's and the pig's costs (core/livestock_sums.STEER,
   core/homestead_estimates.PIG).
 - **Smoking** (`smoke_time`): each cut's pit temperature, its hours a pound (for the weight his words give) and the
-  internal temperature it's done at, which is what decides it.
+  internal temperature it's done at, which is what decides it; "what's the best wood for smoking pork?" the woods
+  that meat takes (`smoke_wood`, `WOODS`) and the ones never to burn for food.
 - **Hanging** (`hang_time`): how long a carcass ages and at what temperature, and what to do when it's too warm.
 """
 
@@ -107,10 +108,32 @@ def _named(table: dict, words: str) -> Optional[str]:
     return best
 
 
+# the woods each meat takes well (the cut's or the meat's name), from the same guides
+WOODS = (
+    (r"pork|butts?|shoulders?|ribs|ham|bacon|sausages?|brats?", "hickory, apple or cherry (hickory strongest)"),
+    (r"beef|briskets?|steaks?|venison|deer|elk", "oak or hickory, with mesquite only in small amounts (it turns bitter)"),
+    (r"chickens?|turkeys?|ducks?|birds?|poultry", "apple, cherry or pecan, light woods that don't overpower it"),
+    (r"salmon|trout|fish", "alder, or apple"),
+)
+
+
+def smoke_wood(words: str = "") -> str:
+    """Pure logic. The woods for the meat his words name, and the woods never to burn for food."""
+    said = str(words or "")
+    good = next((woods for pattern, woods in WOODS if re.search(rf"\b(?:{pattern})\b", said, re.I)), None)
+    head = (f"For that: {good}." if good else "Pork: hickory, apple or cherry. Beef: oak or hickory. Poultry: apple or "
+            "cherry. Fish: alder.")
+    return (head + " Any seasoned fruit or nut hardwood works; never pine, cedar or other softwoods (resin and soot), "
+            "and never treated, painted or moldy wood. Chunks for a long smoke, chips for a short one, and thin blue "
+            "smoke, not thick white.")
+
+
 def smoke_time(context, words: str = "") -> str:
     """For "how long do I smoke a pork butt?": its pit temperature, hours (a pound, for the weight his words give, a
-    comma'd one read whole, or whole) and the internal temperature it's done at."""
+    comma'd one read whole, or whole) and the internal temperature it's done at; "what wood?" is `smoke_wood`."""
     said = str(words or "")
+    if re.search(r"\bwoods?\b", said, re.I):
+        return smoke_wood(said)
     cut = _named(SMOKE, said)
     if cut is None:
         return "Which cut? I have " + ", ".join(SMOKE) + "."

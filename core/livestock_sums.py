@@ -17,7 +17,8 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
   butcher's kill fee and cut and wrap by hanging weight, and the beef to take home a pound; for the count he says.
 - **What they give** (`yield_of`): a dairy goat's and a family cow's milk a day and a year, a sheep's fleece; and **meat
   chickens' cost** (`broiler_cost`): the chick, the breed's feed, bedding and processing, a bird, a pound and a batch
-  (a sweep, 2026-12-01: both went to the model).
+  (a sweep, 2026-12-01: both went to the model); a turkey's the same way (`turkey_cost`, `TURKEY`: a broad-breasted
+  poult to about 18 weeks on about 80 lb of feed).
 - **The best layers** (`best_layers`): the common laying breeds, eggs a year, egg color and what each is good for.
 - **What a bird lays** (`lay_rate`): a duck's, a hen's, quail's, a turkey's, a goose's or a guinea's eggs a year.
 
@@ -277,13 +278,43 @@ BROILER = {"chick": (2.5, 4.5), "feed_lb": (0.35, 0.55), "other": (0.5, 1.5), "p
 _BIRDS = re.compile(r"\b(\d{1,4})\s+(?:\w+\s+){0,2}(?:chickens?|birds?|broilers?|chicks?|cornish|rangers?)\b", re.I)
 
 
+TURKEY = {"poult": (8.0, 15.0), "feed_lb": 80, "other": (2.0, 5.0), "processor": (15.0, 30.0), "dressed": 20.0}
+
+
+def turkey_cost(words: str = "") -> str:
+    """For "how much does it cost to raise a turkey?": a broad-breasted bird to about 18 weeks, its poult, about 80
+    lb of feed at the broiler's feed price, bedding, and processing, a pound of the meat, and the flock's for the
+    count his words say (one unless said)."""
+    from core.region import money
+
+    found = re.search(r"\b(\d{1,3})\s+(?:\w+\s+){0,2}turkeys?\b", str(words or ""), re.I)
+    birds = int(found.group(1)) if found else 1
+    t, feed = TURKEY, BROILER["feed_lb"]
+    low = t["poult"][0] + t["feed_lb"] * feed[0] + t["other"][0]
+    high = t["poult"][1] + t["feed_lb"] * feed[1] + t["other"][1]
+    m = lambda v: money(v, ",.2f")  # noqa: E731
+    out = (f"A broad-breasted turkey raised to about 18 weeks: the poult {m(t['poult'][0])} to {m(t['poult'][1])}, "
+           f"about {t['feed_lb']} lb of feed ({m(t['feed_lb'] * feed[0])} to {m(t['feed_lb'] * feed[1])}), bedding: "
+           f"about {m(low)} to {m(high)} a bird if you process it yourself, {m(low + t['processor'][0])} to "
+           f"{m(high + t['processor'][1])} at a processor, about {m(low / t['dressed'])} to "
+           f"{m((high + t['processor'][1]) / t['dressed'])} a pound for about {t['dressed']:g} lb dressed.")
+    if birds > 1:
+        out += f" For {birds}: about {money(low * birds, ',.0f')} to {money((high + t['processor'][1]) * birds, ',.0f')}."
+    return out + (" Heritage breeds take 6 to 7 months and more feed for a smaller bird. Poults need a 95 F brooder "
+                  "the first week and more protein than chicks (a 28% starter). Typical late-2026 prices; your feed "
+                  "bag's price is the biggest part.")
+
+
 def broiler_cost(context, words: str = "") -> str:
     """For "how much does it cost to raise chickens for meat?": a bird's chick, feed (the breed's pounds, from
     core/broiler_batch.BREEDS), bedding and processing, done yourself or by a processor, a pound of the meat, and the
-    batch's for the count his words say (25 unless said)."""
+    batch's for the count his words say (25 unless said); a turkey's is `turkey_cost`."""
     from core.broiler_batch import BREEDS, breed_of
     from core.homestead_sums import BROILER_DRESSED_LB
     from core.region import money
+
+    if re.search(r"\bturkeys?\b", str(words or ""), re.I):
+        return turkey_cost(words)
 
     breed = breed_of(words) or "cornish cross"
     weeks, feed_lb, _heat = BREEDS[breed]

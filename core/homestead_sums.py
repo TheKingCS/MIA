@@ -228,9 +228,13 @@ def meals_a_week(words: str) -> float:
 
 def meat_animals(context, words: str) -> str:
     """Rabbits or meat chickens for his household for a year: the animals a year from the meals a week and the
-    people (his words, else his household, `prepared.people`), and for rabbits the breeding stock that raises them."""
+    people (his words, else his household, `prepared.people`), and for rabbits the breeding stock that raises them.
+    "My family" with no count in his words or settings is worked for one, and he's asked how many."""
     said = str(words or "").lower()
-    people = people_in(words) or int(_setting(context, "prepared.people", 1))
+    people = people_in(words) or int(_setting(context, "prepared.people", 0) or 0)
+    unknown = not people and bool(re.search(r"\b(?:family|household|us|we|kids)\b", said))
+    people = people or 1
+    ask = (" That's for one: how many of you are there? (\"for a family of 4\")" if unknown else "")
     meals = meals_a_week(words)
     a_year = math.ceil(52 * meals * people / PEOPLE_A_MEAL)  # one feeds four: one or two of you share it
     often = {1: "once a week", 2: "twice a week"}.get(meals) or (f"{meals:g} times a week" if meals >= 1 else
@@ -245,7 +249,7 @@ def meat_animals(context, words: str) -> str:
                 f"(New Zealand or Californian) raises about {RABBIT_LITTERS_A_YEAR} litters of "
                 f"{RABBIT_KITS_RAISED} a year at an easy pace. Keep one more doe than that, for a missed breeding or "
                 "a poor mother. Each needs her own cage or hutch, about 30 by 36 inches, plus grow-out space for the "
-                "litters.")
+                "litters." + ask)
     if re.search(r"\b(?:chickens?|broilers?|meat birds?|cornish)\b", said):
         batches = max(1, math.ceil(a_year / 50))  # up to 50 a batch, a backyard brooder's
         return (f"For {who} eating chicken {often}: about {a_year} meat birds a year, {a_year * BROILER_DRESSED_LB:g} lb "
@@ -254,7 +258,7 @@ def meat_animals(context, words: str) -> str:
                 f"{', spring and fall' if batches == 2 else ', a few weeks apart from spring to fall' if batches > 2 else ''}"
                 f", and plan the freezer: about {a_year * BROILER_DRESSED_LB / 25:.0f} cubic feet for the "
                 "year's birds (25 lb a cubic foot). Slower breeds (Freedom Rangers) take 10 to 12 weeks and forage "
-                "more.")
+                "more." + ask)
     return "Rabbits or meat chickens? Tell me which, like \"how many rabbits for meat for a family of 4?\"."
 
 

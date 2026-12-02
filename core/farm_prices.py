@@ -108,14 +108,15 @@ def product_good(product_name: str) -> Optional[str]:
 
 
 def say(context, words: str = "") -> str:
-    """The good's typical ranges, its note, his own product's price by that name, and the cost-floor question."""
+    """The good's typical ranges, each said price first ("$8.00 to $12.00 a loaf"), its note, his own product's price
+    by that name, and the cost-floor question."""
     from core.region import money
 
     name = named(words)
     if name is None:
         return "Which good? I have typical prices for " + ", ".join(GOODS) + "."
     _pattern, units, note = GOODS[name]
-    lines = "; ".join(f"{unit} {money(low)} to {money(high)}" for unit, low, high in units)
+    lines = "; ".join(f"{money(low)} to {money(high)} {unit}" for unit, low, high in units)  # "$8.00 to $12.00 a loaf"
     verb = "sell" if name.endswith("s") else "sells"  # "Eggs usually sell", "Honey usually sells"
     out = f"{name.capitalize()} usually {verb} for about {lines}" + (f": {note}" if note else "") + "."
     products = getattr(context, "products", None)

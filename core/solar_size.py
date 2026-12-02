@@ -15,11 +15,16 @@ array and battery worked out in code (core/eng_calcs.py `solar_array`), from his
 
 "Do I have enough solar?" is about what he has, so it's answered by core/power_picture.say (`HAVE_ENOUGH`), even
 when the model brings it here. Peak sun hours: the ones he gives, else 4, said as an assumption (much of the US gets about 4 to 5 a day over a year,
-less in winter; NREL's PVWatts gives his own site's). Panels of 400 W unless he names a size. Read-only.
+less in winter; NREL's PVWatts gives his own site's). Panels of 400 W unless he names a size.
+
+"How many square feet of solar panels for 5 kW?" (`panel_area`, a sweep, 2026-12-01: it asked his power use) is the
+room an array takes: its panels at about 21.5 square feet each (a 400 W panel, about 6.7 by 3.4 feet), and on the
+ground about half again for rows that don't shade each other. Read-only.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from datetime import date
 from typing import Optional
@@ -53,13 +58,45 @@ def _number(words, pattern: str) -> Optional[float]:
     return float(got.group(1).replace(",", "")) if got else None
 
 
+PANEL_W, PANEL_SQFT, GROUND_SPACING = 400, 21.5, 1.5  # a 400 W panel's face; ground rows set apart against shade
+_AREA = re.compile(r"\b(?:square (?:feet|foot)|sq\.? ?ft|space|room|area)\b", re.I)
+
+
+def panel_area(words: str) -> str:
+    """Pure logic. The room the array his words give takes (its kW, its watts or its panels: "5 kw", "12 panels"),
+    at `PANEL_SQFT` a panel, on a roof and on the ground; asks for its size when his words don't give one."""
+    said = str(words or "")
+    kw = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:kw|kilowatts?)\b", said, re.I)
+    watts = re.search(r"\b(\d[\d,]*)\s*(?:w|watts?)\b(?!\s*(?:solar\s*)?panels?)", said, re.I)
+    count = re.search(r"\b(\d{1,3})\s+(?:solar\s+)?panels?\b", said, re.I)
+    size = re.search(r"\b(\d{3})\s*(?:w|watts?)\s*(?:solar\s*)?panels?\b", said, re.I)
+    each = float(size.group(1)) if size else PANEL_W
+    if count:
+        panels = int(count.group(1))
+    elif kw or watts:
+        system = float(kw.group(1)) * 1000 if kw else float(watts.group(1).replace(",", ""))
+        panels = math.ceil(system / each)
+    else:
+        return ("How big an array? Say its kilowatts (\"5 kW\") or panels (\"12 panels\"), or ask \"how much solar do I "
+                "need?\" and I'll size it from your use first.")
+    face = panels * PANEL_SQFT * each / PANEL_W
+    return (f"{panels} panels of {each:g} W ({panels * each / 1000:g} kW) take about {face:,.0f} square feet of panel "
+            f"(about {PANEL_SQFT * each / PANEL_W:.1f} each, a {PANEL_W} W panel being about 6.7 by 3.4 feet). On a "
+            f"roof, add a foot or two of clearance at the edges (fire code often wants 18 to 36 inches); on the ground, "
+            f"rows set apart so they don't shade each other take about {face * GROUND_SPACING:,.0f} square feet. A "
+            "south-facing roof or rack is best; east or west gives about 15% less.")
+
+
 def say(context, what: str = "", words: str = "") -> str:
-    """The answer (see the module's opening); a question about the solar he has goes to the power picture.
-    A follow-up's own words decide its figures and whether it's the house or the essentials; for the essentials, only
-    the loads his words (and the question they follow) name, when they name some."""
+    """The answer (see the module's opening); a question about the solar he has goes to the power picture, and one
+    about the room panels take to `panel_area`. A follow-up's own words decide its figures and whether it's the
+    house or the essentials; for the essentials, only the loads his words (and the question they follow) name, when
+    they name some."""
     from core import eng_calcs, power_picture
 
     asked = str(words or "").split(" (after:")[0]  # his own words, never the tool's "essentials" label
+    if _AREA.search(asked) and not re.search(r"\bkwh\b", asked, re.I):
+        return panel_area(asked)
     words = f"{what} {words}"
     if HAVE_ENOUGH.search(words):  # about the solar he has: the power picture's answer (live check 2026-11-24)
         return power_picture.say(context)

@@ -42,9 +42,10 @@ def test_a_farm_good_is_named_and_never_a_verb_a_child_or_a_store_price():
 
 
 def test_a_good_s_price_with_his_own_beside_it():
+    """A good's typical prices, the price before its unit (a sweep: "about a loaf $8.00" read badly), with his own."""
     context = E(products=E(all_products=lambda: [E(name="Wildflower Honey 1 lb", base_price=14.0)]))
     said = farm_prices.say(context, "how much is a jar of honey worth?")
-    assert said.startswith("Honey usually sells for about a 1 lb jar $10.00 to $16.00; a quart (3 lb) $30.00 to $45.00")
+    assert said.startswith("Honey usually sells for about $10.00 to $16.00 a 1 lb jar; $30.00 to $45.00 a quart (3 lb)")
     assert "Yours: Wildflower Honey 1 lb at $14.00." in said
 
 
