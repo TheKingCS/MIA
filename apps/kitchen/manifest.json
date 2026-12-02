@@ -68,6 +68,7 @@
       "store_life",
       "canning_yield",
       "soap_lye_said",
+      "candle_wax",
       "canned_this_year"
     ],
     "actions": [
@@ -168,6 +169,7 @@
       "store_life": "observe",
       "canning_yield": "observe",
       "soap_lye_said": "observe",
+      "candle_wax": "observe",
       "canned_this_year": "observe"
     },
     "outside": []

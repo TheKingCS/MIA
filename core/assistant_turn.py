@@ -2654,6 +2654,24 @@ _OWN_TOOLS = (
                                 r")?(?:am i|do i) sav(?:e|ing))(?: (?:this|last) (?:month|year)| so far(?: this year)?)?"
                                 r"\s*[?.!]*\s*$", re.I), True),
     # the pieces a board gives (a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?")
+    # the workshop's sums in his words (a sweep of making things, 2026-12-01: each went to the model): a board's board
+    # feet ("a 2x6x8"), never a log's (log_board_feet); paint and stain; candle wax; a cutting board's finish
+    ("calculate_board_feet", re.compile(r"^(?!.*\blogs?\b)(?=.*\d\s*(?:x|by)\s*\d)\s*(?:hey mia,? )?(?:how many board "
+                                        r"(?:feet|foot)|board feet) (?:are |is |would be )?(?:in|for) [^?]{3,40}?"
+                                        r"\s*[?.!]*\s*$", re.I), True),
+    ("paint_needed", re.compile(r"^(?=.*\b(?:room|rooms|walls?|bedroom|kitchen|bathroom|living room|office|fence|deck)\b)"
+                                r"\s*(?:hey mia,? )?(?:how (?:much|many gallons of) (?:paint|stain)(?: (?:do|will|would) (?:i|"
+                                r"we) need)? (?:for|to (?:paint|stain|cover|do)) [^?]{3,60}?)\s*[?.!]*\s*$", re.I), True),
+    ("candle_wax", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:soy |bees|paraffin |coconut )?wax (?:(?:do|will|would) "
+                              r"(?:i|we) need )?(?:for|to make|to pour) [^?]{0,40}?\bcandles?\b[^?]{0,20}?)\s*[?.!]*\s*$",
+                              re.I), True),
+    ("food_safe_finish", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the |a )?(?:best |good |safe |food[- ]safe )?"
+                                    r"(?:finish|oil) (?:for|to use on) (?:a |my |the )?(?:cutting boards?|butcher block|"
+                                    r"chopping boards?|wooden (?:spoons?|bowls?|utensils?))|what (?:finish|oil) (?:should|do|"
+                                    r"can) (?:i|we) (?:use|put) on (?:a |my |the )?(?:cutting boards?|butcher block|chopping "
+                                    r"boards?|wooden (?:spoons?|bowls?|utensils?))|how (?:do|should) (?:i|we) (?:finish|oil|"
+                                    r"seal) (?:a |my |the )?(?:cutting boards?|butcher block|chopping boards?))\s*[?.!]*\s*$",
+                                    re.I), False),
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
                              r"of|from) (?:a|an|one|my|the) [^?]{0,30}?(?:board|plank|1x\d{1,2}(?:x\d{1,2})?|2x\d{1,2}"
@@ -2672,7 +2690,11 @@ _OWN_TOOLS = (
                                  r"pints|jars))\s*[?.!]*\s*$", re.I), True),
     ("soap_lye_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much lye (?:do|would|should|will) (?:i|we) (?:need|use)|how "
                                  r"much lye (?:for|goes in|in)|what(?:'s| is) (?:a|the) (?:lye|soap) (?:calculation|recipe)"
-                                 r"(?: for)?|work out (?:the |my )?lye(?: for)?|lye calculation for)[^?]{0,120}\s*[?.!]*"
+                                 r"(?: for)?|work out (?:the |my )?lye(?: for)?|lye calculation for|"
+                                 # a bar's cure (a sweep, 2026-12-01: it went to the model)
+                                 r"how long (?:do|does|should|will|to) (?:i |my |the |homemade |cold process )?(?:soap|soap "
+                                 r"bars|bars of soap|bars|let (?:my |the )?soap) (?:need to |have to |take to |to )?cure)"
+                                 r"[^?]{0,120}\s*[?.!]*"
                                  r"\s*$", re.I), True),
     # his gas mileage from his fill-ups (core/fuel_log; a sweep, 2026-12-01: the model had nothing to read)
     ("gas_mileage", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the|our) (?:[a-z]+ )?(?:'s )?(?:gas mileage|mileage|"
@@ -2693,7 +2715,8 @@ _OWN_TOOLS = (
                                   r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
                                   r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it|how much (?:money )?"
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
-                                  r"(?:fire ?wood|cords?(?: of (?:fire ?)?wood)?))\s*[?.!]*\s*$", re.I), True),
+                                  r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
+                                  r"wood)?))\s*[?.!]*\s*$", re.I), True),
     ("farm_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are) (?:a |an |one )?(?:jar|pound|pint|quart|bar|loaf|"
                               r"dozen|bouquet|head|tray|clamshell)?s? ?(?:of )?[a-z' ]{3,30}? (?:worth|selling for|going "
                               r"for)(?: at (?:the |a )?(?:farmers )?market)?|how much (?:do|does|can|could|would|will) "

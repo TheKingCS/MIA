@@ -387,14 +387,19 @@ def cost_reply(context, words: str) -> Optional[str]:
     """"How much would it cost to build a 10 by 12 chicken coop?" in code (a live check, 2026-12-01: it took 90 s and
     the model said there was nothing to price): the calculator's list at his size priced by core/build_cost.say (his
     own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
-    size asked for; None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
+    size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
     running power to one, a kit: `_NOT_BUILDING`) or name nothing she works out."""
     said = str(words or "")
     calc = structure_for(said) if _COST_ASK.search(said) and not _NOT_BUILDING.search(said) else ""
     if not calc or calc == "house" or _NOT_MATERIALS.search(said):
         return None
     if not size_words(said):
-        return "Tell me its size and I'll price it, like \"a 10 by 12 chicken coop\"."
+        name = next((n for names, c in STRUCTURES if c == calc for n in names if n in said.lower()), "")
+        name = name or next(names[0] for names, c in STRUCTURES if c == calc)  # his own word: "a shed", never a coop
+        if calc in ("chicken_coop", "chicken_run"):
+            return (f"Tell me its size or how many hens it's for and I'll price it, like \"a 6 by 8 {name}\" or \"a "
+                    f"{name} for 8 hens\".")
+        return f"Tell me its size and I'll price it, like \"a 10 by 12 {name}\"."
     from core import build_cost
 
     try:

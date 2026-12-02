@@ -126,6 +126,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   fresh review of sweeps 34 to 38 found nine answers taking questions they shouldn't (yolks and cracked eggs given
   fresh eggs' keeping, a smoking time losing its done temperature to the woods list...): fixed, each tested (K-0524).
   Then follow-ups to the day's answers made whole ("3 of them", "a cow", "a face cord", "2500": core/follow_through).
+  Then the workshop's sums (core/shop_sums.py: paint and stain, candle wax, a cutting board's finish), a 2x6x8's
+  board feet, a soap bar's cure, firewood bundles; a build's cost with no size now asks in his own structure's words.
   Still to the
   model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,

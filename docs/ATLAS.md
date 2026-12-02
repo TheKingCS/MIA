@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2099 files, 443,486 lines; 2099 files describe themselves; 23,749 of 23,895 classes and functions are documented.
+2101 files, 443,753 lines; 2101 files describe themselves; 23,760 of 23,906 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-816 files, 240,955 lines; 11,635 of 11,713 classes and functions documented
+817 files, 241,152 lines; 11,641 of 11,719 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -637,6 +637,7 @@
 - `core/shelf.py`: The shelf (UI-4; prompt 23's review, G1; Zac's answer to Q-43, 2026-11-16: "only what is sent"): a short-lived place for things the person captured and chose to keep, to look at together, combine and send on. The "universal clipboard", without watching the clipboard: something goes on the shelf only
 - `core/shelf_actions.py`: The shelf's changes (UI-4, core/shelf.py) on the action contract in core/actions.py:
 - `core/shelf_plan.py`: Sales teach the shelf (docs/future/JARVIS_BRAINSTORM.md round 20): how many of each printed product to keep ready, from what actually sold, so "print for stock" prints what sells (core/goods.demand does the same for market days).
+- `core/shop_sums.py`: The workshop's everyday sums, in code (a sweep of making things, 2026-12-01: each went to the model):
 - `core/show_off.py`: Show-off mode (DEC-0031): "MIA, show off for my friends" starts a short narrated tour of what MIA can do, on the person's **real** profile, in front of other people. So the tour is built here, in code, from a filtered copy of the person's data, and the screens it shows are its own cards, never the r
 - `core/show_source.py`: "Show me where it says that" (Jarvis brainstorm 3.2; Zac, 2026-11-22: "really good at reading through these references and talking naturally but factually about what knowledge they contain"): after she answers from her offline library, the page she read opens on the Knowledge page, at that article, 
 - `core/side_hustle.py`: "What's a good side hustle for me?" (the live sweep, 2026-11-26: the model guessed, from a fishing mission and an overdue bill), answered from what he already has and does, each idea with the one next step:
@@ -1115,7 +1116,7 @@
 
 ## tests/: the test suite: what each part must do
 
-869 files, 119,069 lines; 9,737 of 9,805 classes and functions documented
+870 files, 119,139 lines; 9,742 of 9,810 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1360,6 +1361,7 @@
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card. A count, people or how often for its own (the fifteenth sweep).
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
+- `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 

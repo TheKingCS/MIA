@@ -64,12 +64,22 @@ def unknown_oils(words: str) -> list[str]:
     return out
 
 
+CURE = ("Cold-process soap cures 4 to 6 weeks: on a rack, in a dry room with air moving, turned now and then. It's "
+        "safe to handle in a day or two once firm, but the water leaves and the bar hardens and mellows over those "
+        "weeks. Check a cured bar with pH strips (about 9 to 10 is right); higher, or a bar with white crystals or "
+        "a greasy, crumbly feel, may be lye-heavy, so don't sell or use it. Hot-process soap is "
+        "usable in a few days, and better after 2 weeks. Castile (all olive) improves for 6 months or more.")
+
+
 def say(context, words: str = "") -> str:
     """The lye and water for his oils at his superfat (5% unless said), in his unit with its grams; a starter lard
-    bar when he names no oils; with an oil the calculator doesn't know among them, that it can't, never part of it."""
+    bar when he names no oils; with an oil the calculator doesn't know among them, that it can't, never part of it;
+    "how long do soap bars need to cure?" the cure (`CURE`)."""
     from core import eng_calcs
 
     said = str(words or "")
+    if re.search(r"\bhow long\b[^?]*\bcure", said, re.I):
+        return CURE
     others = unknown_oils(said)
     if others:  # never the lye for part of a recipe: a fat left out changes it
         return (f"I can only work out olive, coconut, lard, tallow and castor, and {', '.join(others)} changes the lye: "

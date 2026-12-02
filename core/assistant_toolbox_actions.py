@@ -24,10 +24,16 @@ def _num(arguments: dict, name: str, default=None):
 
 
 def _board_feet(context, arguments: dict) -> str:
-    """Tool calculate_board_feet: board feet for some boards of a size."""
+    """Tool calculate_board_feet: board feet for some boards of a size, from its arguments or his words ("a 2x6x8",
+    "5 2x4x10s": core/shop_sums.board_feet_said)."""
+    from core.shop_sums import board_feet_said
     from core.toolbox_calcs import board_feet
 
     t, w, length = _num(arguments, "thickness_in"), _num(arguments, "width_in"), _num(arguments, "length_ft")
+    said = board_feet_said(str(arguments.get("question") or "")) if None in (t, w, length) else None
+    if said:
+        t, w, length = said[:3]
+        arguments = {**arguments, "count": arguments.get("count") or said[3]}
     if None in (t, w, length):
         return "I need the board's thickness and width in inches and its length in feet, like 2 by 6, 8 feet."
     try:

@@ -43,6 +43,8 @@
       "buy_or_rent",
       "sawmill_economics",
       "calculate_concrete",
+      "paint_needed",
+      "food_safe_finish",
       "calculate_ohms_law",
       "convert_units"
     ],
@@ -58,6 +60,8 @@
       "buy_or_rent": "observe",
       "sawmill_economics": "observe",
       "calculate_concrete": "observe",
+      "paint_needed": "observe",
+      "food_safe_finish": "observe",
       "calculate_ohms_law": "observe",
       "convert_units": "observe",
       "alarm.add": "act_within_grant",
