@@ -116,7 +116,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   potato salad's keeping, a 120 V outlet as the bank's volts, transfers as income): fixed, each tested (K-0522). Then a house's wood by its size and a cord's weeks, the room
   panels take, a turkey's cost, the wood for smoking a meat, firewood income, a hive's honey, rabbits for "my family"
   (asking how many), and a good with no recipe of his at the market's price. Still to the model: sun hours in a
-  month (needs his place), how deep to bury a water line. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  month (needs his place), how deep to bury a water line. Then fresh eggs' keeping (never boiled eggs or egg salad),
+  firewood's seasoning, a roof's gallons from the size he says, a dairy goat's or family cow's year, starting bees.
+  Still to the model: microgreens and a market garden's income, straw for a bed, seeds a cell, vinegar for
+  pickles (safety: a tested recipe), wire for a run. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

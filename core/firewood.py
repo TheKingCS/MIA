@@ -15,7 +15,8 @@ answering her own question for it ("about 4", "maybe 5 cords" after "How many co
 `answer_to_ask`, brainstorm round 19; the model had taken "about 4 cords" for wood stored, and kept nothing).
 
 `say_species` answers "how many BTUs in a cord of oak?", "how much does a cord weigh?" and "what's the best firewood?"
-from `SPECIES` (the usual extension tables: heat and seasoned weight a cord; a sweep, 2026-12-01).
+from `SPECIES` (the usual extension tables: heat and seasoned weight a cord; a sweep, 2026-12-01), and "how long does
+firewood take to season?" (`season_time`: dense woods in `SLOW_TO_SEASON` take a year or two).
 """
 
 from __future__ import annotations
@@ -197,11 +198,31 @@ def species_named(words: str) -> Optional[str]:
     return best
 
 
+SLOW_TO_SEASON = ("red oak", "white oak", "osage orange", "hickory", "black locust")  # dense: a year or two
+
+
+def season_time(name: Optional[str] = None) -> str:
+    """Pure logic. How long firewood (the species named, or any) takes to season, how to speed it, and how to know."""
+    if name in SLOW_TO_SEASON:
+        head = f"{name.capitalize()} is dense and slow: 1 to 2 years split and stacked."
+    elif name:
+        head = f"{name.capitalize()}: about 6 to 12 months split and stacked."
+    else:
+        head = "Most hardwood: 6 to 12 months split and stacked; oak and other dense woods 1 to 2 years; softwood 6 months."
+    return (head + " It only dries once split: stack it off the ground in single rows, bark up, in sun and wind, "
+            "covered on top and open on the sides; cut and split in late winter or spring to burn the next winter. "
+            "It's ready under 20% moisture: a $25 moisture meter on a fresh split face tells you, or the ends crack, "
+            "it's lighter, and two pieces knocked together ring rather than thud. Wet wood burns cool and lines the "
+            "chimney with creosote, the usual cause of a chimney fire.")
+
+
 def say_species(context, words: str = "") -> str:
     """For "how many BTUs in a cord of oak?", "how much does a cord of wood weigh?" or "what's the best firewood?": the
     wood his words name (its heat a cord against red oak's, its seasoned weight), else the best few by heat and what a
-    seasoned cord of hardwood weighs."""
+    seasoned cord of hardwood weighs; "how long does firewood take to season?" its months (`season_time`)."""
     name = species_named(words)
+    if re.search(r"\b(?:season\w*|dry(?: out)?)\b", str(words or ""), re.I):
+        return season_time(name)
     if name is None:
         best = sorted(SPECIES.items(), key=lambda kv: -kv[1][1])[:6]
         listed = "; ".join(f"{n} {btu:g} million BTU a cord" for n, (_p, btu, _lb) in best)

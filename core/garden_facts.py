@@ -18,7 +18,8 @@ extension guides, said as rules of thumb:
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
 - **How far apart** (`spacing`): each crop's spacing from the Planner's plants a square foot, and its rows.
 - **How long a crop keeps** (`store_life`, `STORE`): potatoes, onions, squash and the rest, where and how
-  (a sweep, 2026-12-01).
+  (a sweep, 2026-12-01); fresh eggs in the shell, washed or not (`EGGS_KEEP`, `fresh_eggs`: never a dish of them,
+  hatching or laying).
 - **How long compost takes** (`compost_time`) and **making his own fertilizer** (`fertilizer_homemade`): a hot pile
   1 to 3 months, a cold one 6 to 12; compost, aged manure (the USDA organic rule's 90 and 120 days), comfrey tea, wood
   ash only where the soil's acid, and a soil test first (a sweep, 2026-12-01: both went to the model).
@@ -242,10 +243,32 @@ STORE = {
 }
 
 
+EGGS_KEEP = ("Fresh eggs, unwashed, keep about 2 weeks on the counter (cool room) and 3 months or more in the fridge: "
+             "the bloom on the shell keeps bacteria out. Once washed, or once refrigerated, they stay in the fridge at "
+             "40 F or below (washed ones about 2 months), since a cold egg sweats on the counter. Wash just before "
+             "using, in water warmer than the egg, never soaking; store them pointy end down, and gather daily. "
+             "Crack an old one into a separate bowl first: a bad egg smells; floating means it's old, not that it's "
+             "unsafe. Usual extension guidance (in the EU and UK, eggs are sold unwashed for this reason).")
+
+
+_EGG_DISH = re.compile(r"\b(?:salad|boiled|deviled|cooked|scrambled|pickled|frozen|dish|casserole|quiche|batter|dough|"
+                       r"leftovers?|hatch\w*|incubat\w*|lay|laying|laid|hens?|chicks?|freeze|powdered|dehydrated|"
+                       r"water ?glass\w*|lime)\b", re.I)
+
+
+def fresh_eggs(words: str) -> bool:
+    """Pure logic. Whether his words ask about fresh eggs in the shell, never a dish of them (a boiled egg keeps a
+    week, a salad 3 to 5 days), hatching, laying or preserved eggs."""
+    said = str(words or "")
+    return bool(re.search(r"\beggs?\b", said, re.I)) and not _EGG_DISH.search(said)
+
+
 def store_life(context, words: str = "") -> str:
     """For "how long can I store potatoes?": how long a crop keeps fresh and where and how (`STORE`); the canned and
-    the root cellar's own figures, never a guess for a crop not in it."""
+    the root cellar's own figures, never a guess for a crop not in it; fresh eggs, washed or not (`EGGS_KEEP`)."""
     said = str(words or "")
+    if fresh_eggs(said):
+        return EGGS_KEEP
     best, longest = None, 0
     for name, (pattern, _life, _how) in STORE.items():
         found = re.search(rf"\b(?:{pattern})\b", said, re.I)

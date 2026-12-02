@@ -13,7 +13,7 @@ each figure said as the usual extension figure it is:
   take (`TREE_SQFT`, 15 ft apart).
 - **Bees** (`hives_for_honey`): an established hive gives about 40 lb of honey to take a year (`HIVE_LB`, cautious;
   much more in a good year, and often none the first), for the pounds his words want, and never fewer than two hives
-  (`MIN_HIVES`), so one can help the other.
+  (`MIN_HIVES`), so one can help the other; and what starting them costs (`hive_start_cost`, `HIVE_START`).
 - **Compost** (`compost_needed`): an inch or two a year on the beds (`COMPOST_INCHES`), in cubic yards and in 1 cubic
   foot bags, for the square feet his words give ("a 4.5 by 8 bed", "3 beds that are 4 by 8", "200 sq ft", "20' by
   30'"), or his newest garden plan's beds; a depth said ("12 inches deep") is the fill for that depth.
@@ -88,8 +88,35 @@ def fruit_trees(context, words: str = "") -> str:
             "spacing.")
 
 
+# starting bees, late-2026 typical prices: (low, high) each
+HIVE_START = {"hive": (200, 350), "bees": (150, 250), "gear": (75, 150), "tools": (50, 80)}
+
+
+def hive_start_cost(words: str = "") -> str:
+    """Pure logic. What starting bees costs: the hive, the bees, the suit and the tools, for the hives his words say
+    (two unless said), the suit and tools bought once."""
+    found = re.search(r"\b(\d{1,2})\s+(?:bee ?)?hives?\b", str(words or ""), re.I)
+    hives = int(found.group(1)) if found else MIN_HIVES
+    from core.region import money
+
+    h = HIVE_START
+    each = (h["hive"][0] + h["bees"][0], h["hive"][1] + h["bees"][1])
+    once = (h["gear"][0] + h["tools"][0], h["gear"][1] + h["tools"][1])
+    m = lambda v: money(v, ",.0f")  # noqa: E731
+    return (f"Starting {hives} hive{'s' if hives != 1 else ''}: each a 10-frame Langstroth with two deep boxes and a "
+            f"honey super ({m(h['hive'][0])} to {m(h['hive'][1])}) and its bees, a package or a nucleus colony "
+            f"({m(h['bees'][0])} to {m(h['bees'][1])}, ordered in winter for spring); once, a veil or suit and gloves "
+            f"({m(h['gear'][0])} to {m(h['gear'][1])}) and a smoker and hive tool ({m(h['tools'][0])} to "
+            f"{m(h['tools'][1])}): about {m(each[0] * hives + once[0])} to {m(each[1] * hives + once[1])} in all. "
+            "An extractor can be borrowed or rented from a local club the first years, and expect little honey the "
+            "first year. Typical late-2026 prices; a local beekeeping club often sells nucs and mentors new keepers.")
+
+
 def hives_for_honey(context, words: str = "") -> str:
-    """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive."""
+    """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive; what starting
+    them costs when his words ask that (`hive_start_cost`)."""
+    if re.search(r"\b(?:cost|costs|price|spend|expensive|budget)\b", str(words or ""), re.I):
+        return hive_start_cost(words)
     wanted = _number_before(words, r"lb|lbs|pounds?")
     if wanted:
         hives = max(MIN_HIVES, math.ceil(wanted / HIVE_LB))

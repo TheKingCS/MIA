@@ -15,6 +15,8 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
   else said as each one's; and a month of it.
 - **A steer** (`steer_cost`): a weaned calf to about 1,150 lb on grass and hay in 12 to 14 months, its hay, the
   butcher's kill fee and cut and wrap by hanging weight, and the beef to take home a pound; for the count he says.
+  A dairy goat's or a family cow's year (`dairy_keep`, `DAIRY`: hay, grain on the milk stand, minerals and the vet,
+  breeding) is the same tool's (a sweep, 2026-12-01: "how much does a dairy goat cost to keep?" went to the model).
 - **What they give** (`yield_of`): a dairy goat's and a family cow's milk a day and a year, a sheep's fleece; and **meat
   chickens' cost** (`broiler_cost`): the chick, the breed's feed, bedding and processing, a bird, a pound and a batch
   (a sweep, 2026-12-01: both went to the model); a turkey's the same way (`turkey_cost`, `TURKEY`: a broad-breasted
@@ -197,10 +199,51 @@ def water_for(context, words: str = "") -> str:
     return out + f". More in the heat{extra}; keep it from freezing in winter. Typical figures, from extension guides."
 
 
+# a dairy animal's year: (hay lb a year, grain lb a year on the milk stand, grain price a lb (low, high), minerals,
+# worming, hooves and the vet (low, high), breeding (low, high), buying one (low, high)); extension figures
+DAIRY = {
+    "dairy goat": (1_400, 300, (0.30, 0.45), (75, 200), (50, 100), (250, 500)),
+    "family cow": (8_000, 1_800, (0.25, 0.40), (200, 500), (75, 150), (1_500, 3_000)),
+}
+
+
+def dairy_keep(words: str = "") -> str:
+    """Pure logic. A dairy goat's or a family cow's year (the one his words name): hay (on dry lot, less on pasture),
+    grain on the milk stand, minerals and the vet, breeding, at the steer's hay prices; for the count his words say.
+    Goats are said in pairs: one alone cries and frets."""
+    from core.region import money
+
+    said = str(words or "")
+    kind = "family cow" if re.search(r"\b(?:cows?|heifers?|jerseys?)\b", said, re.I) else "dairy goat"
+    hay_lb, grain_lb, grain_price, care, breed, buy = DAIRY[kind]
+    many = count_in(said, "cow" if kind == "family cow" else "goat") or 1
+    hay = (hay_lb / 2000 * STEER["hay_ton"][0], hay_lb / 2000 * STEER["hay_ton"][1])
+    grain = (grain_lb * grain_price[0], grain_lb * grain_price[1])
+    low, high = hay[0] + grain[0] + care[0] + breed[0], hay[1] + grain[1] + care[1] + breed[1]
+    m = lambda v: money(v, ",.0f")  # noqa: E731
+    out = (f"A {kind} a year: about {hay_lb:,} lb of hay ({m(hay[0])} to {m(hay[1])}; pasture or browse half the year "
+           f"cuts it near half), {grain_lb:,} lb of grain on the milk stand ({m(grain[0])} to {m(grain[1])}), minerals, "
+           f"worming, hooves and the vet ({m(care[0])} to {m(care[1])}), and breeding ({m(breed[0])} to {m(breed[1])}): "
+           f"about {m(low)} to {m(high)} a year, {m(low / 12)} to {m(high / 12)} a month.")
+    if many > 1:
+        out += f" For {many}: about {m(low * many)} to {m(high * many)} a year."
+    if kind == "dairy goat":
+        out += (f" Buying a doe runs {m(buy[0])} to {m(buy[1])}; keep two at least, since a lone goat frets. A good "
+                "doe gives about 1,800 lb (210 gallons) over a 10-month lactation.")
+    else:
+        out += (f" Buying one runs {m(buy[0])} to {m(buy[1])}; a Jersey gives 4 to 6 gallons a day at her peak, so "
+                "plan for what you can't drink (a calf, pigs, cheese, butter).")
+    return out + " Typical late-2026 prices; your hay's price is the biggest part."
+
+
 def steer_cost(context, words: str = "") -> str:
     """For "how much does it cost to raise a steer?": a weaned calf to about 1,150 lb, its hay, the butcher, and the
-    beef to take home a pound, for the count he says, at typical prices said as typical."""
+    beef to take home a pound, for the count he says, at typical prices said as typical; a dairy goat's or a family
+    cow's year to keep is `dairy_keep`."""
     from core.region import money
+
+    if re.search(r"\b(?:dairy|milk(?:ing)?|goats?|family cow|jerseys?|keep)\b", str(words or ""), re.I):
+        return dairy_keep(words)
 
     s = STEER
     many = count_in(words, "cow") or 1
@@ -382,8 +425,8 @@ def yield_of(context, words: str = "") -> str:
 
 
 def register_livestock_actions(registry) -> None:
-    """Registers livestock_land, livestock_water, steer_cost, livestock_yield, lay_rate, best_layers and broiler_cost
-    (read only)."""
+    """Registers livestock_land, livestock_water, steer_cost (a dairy animal's year too), livestock_yield, lay_rate,
+    best_layers and broiler_cost (a turkey's too) (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -393,8 +436,8 @@ def register_livestock_actions(registry) -> None:
          ("acres for a cow", "acres for cows", "how many goats on", "how many cows on", "how much land for")),
         ("livestock_water", water_for, "How much water his animals drink a day and a month.",
          ("water does a cow", "water do cows", "water does a goat", "water do chickens", "water do goats")),
-        ("steer_cost", steer_cost, "What raising a steer for beef costs, and the beef a pound.",
-         ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer")),
+        ("steer_cost", steer_cost, "What raising a steer for beef costs, and the beef a pound; or keeping a dairy goat or family cow a year.",
+         ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer", "cost to keep a dairy goat")),
         ("livestock_yield", yield_of, "How much milk a dairy goat or a family cow gives, or a sheep's wool a year.",
          ("milk does a goat", "milk does a cow", "milk do goats", "wool does a sheep")),
         ("lay_rate", lay_rate, "How many eggs a duck, hen, quail, turkey, goose or guinea lays a year and a week.",

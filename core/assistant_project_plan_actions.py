@@ -221,10 +221,12 @@ def _water_level(context, arguments: dict) -> str:
 
 def _catchment(context, arguments: dict) -> str:
     """Tool rain_catchment: a roof's gallons from rain, his logged rain and his beds' needs (core/rain_catchment); his
-    words saying his yearly rain ("we get 40 inches of rain a year") keep it first."""
+    words saying his yearly rain ("we get 40 inches of rain a year") keep it first, and a roof's size in his words
+    ("a 1000 sq ft roof") is the roof when none is passed."""
     from core import person_settings, rain_catchment
 
-    yearly = rain_catchment.rain_a_year_said(str(arguments.get("question") or ""))
+    question = str(arguments.get("question") or "")
+    yearly = rain_catchment.rain_a_year_said(question)
     if yearly is not None:
         try:
             person_settings.put(context, rain_catchment.YEAR_KEY, yearly)
@@ -234,7 +236,8 @@ def _catchment(context, arguments: dict) -> str:
         beds = float(arguments["beds_sqft"]) if arguments.get("beds_sqft") not in (None, "") else None
     except (TypeError, ValueError):
         beds = None
-    return rain_catchment.say(context, str(arguments.get("roof") or ""), beds)
+    roof = str(arguments.get("roof") or "") or (question if rain_catchment.roof_sqft(question) else "")
+    return rain_catchment.say(context, roof, beds)
 
 
 def _log_harvest(context, arguments: dict) -> str:

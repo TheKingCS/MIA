@@ -2100,7 +2100,12 @@ _OWN_TOOLS = (
                                    r"(?:bee ?hives|hives|bees|colonies) (?:(?:do|should|would) (?:i|we) (?:need|get|have|"
                                    r"keep)(?: to get)? ?)?(?:for )?(?:(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of )?(?:honey)?"
                                    r"(?: a year)?|how much honey (?:does|will|can|do|would) (?:a|one|each|my|the) "
-                                   r"(?:bee ?)?hive (?:make|produce|give|yield)(?: a year| in a year| each year)?)"
+                                   r"(?:bee ?)?hive (?:make|produce|give|yield)(?: a year| in a year| each year)?|"
+                                   # starting bees (a sweep, 2026-12-01: it went to the model)
+                                   r"how much (?:does|do|would|will) (?:it cost to )?(?:start|get into|get started (?:in|"
+                                   r"with)) (?:beekeeping|bees|a (?:bee ?)?hive)(?: cost)?|how much (?:does|do|would|will) "
+                                   r"(?:a |an |one |two |\d+ )?(?:bee ?hives?|hives? of bees|beekeeping) cost(?: to start| "
+                                   r"to get started| to set up)?)"
                                    r"\s*[?.!]*\s*$", re.I), True),
     # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
     ("compost_needed", re.compile(r"^\s*(?:hey mia,? )?(?:how much compost (?:(?:do|should|would|will) (?:i|we) need(?: to buy)?|"
@@ -2121,7 +2126,14 @@ _OWN_TOOLS = (
     ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
                                   r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:my|our|the) roof)?(?: (?:a|each|per) "
                                   r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
-                                  r"(?:fall)? (?:a|per|each) year(?: here)?)\s*[?.!]*\s*$", re.I), True),
+                                  r"(?:fall)? (?:a|per|each) year(?: here)?|"
+                                  # a roof's size said (a sweep, 2026-12-01: "how many gallons does a 1000 sq ft roof
+                                  # collect?" went to the model)
+                                  r"how (?:many gallons(?: of (?:rain ?)?water)?|much (?:rain ?)?water) (?:does|will|would|"
+                                  r"can|could) (?:a|an|my|our|the) (?:\d[\d,]* ?(?:sq\.? ?ft\.?|square[- ]f(?:oo|ee)t|sqft) |"
+                                  r"\d+ ?(?:x|by) ?\d+ )?(?:roof|barn roof|shed roof|metal roof)(?: of \d[\d,]* ?(?:sq\.? ?ft"
+                                  r"\.?|square feet))? (?:collect|catch|give|yield|get|shed|make)(?: (?:a|each|per) (?:year|"
+                                  r"month|inch of rain))?)\s*[?.!]*\s*$", re.I), True),
     # the sixth live sweep (2026-12-01): canning plants asked "which asset?", a generator's size asked for fuel, battery
     # storage had no answer, a pig got the pricing template; each question whole
     ("plants_for_canning", re.compile(r"^\s*(?:hey mia,? )?how many (?:tomato|paste tomato|roma|bean|green bean|cucumber|pickling "
@@ -2360,7 +2372,13 @@ _OWN_TOOLS = (
     ("steer_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does it|would it|will it) cost to raise (?:a|one|two|three|"
                               r"\d+) (?:steers?|beef (?:steers?|cows?)|calf|calves|cows? for beef)|how much (?:does|do) (?:a steer|"
                               r"steers|beef cattle) cost to raise|is (?:raising a steer|it worth (?:it )?(?:to )?rais(?:e|ing) "
-                              r"(?:a|my own) (?:steer|beef))(?: worth it)?)\s*[?.!]*\s*$", re.I), True),
+                              r"(?:a|my own) (?:steer|beef))(?: worth it)?|"
+                              # a dairy goat's or a family cow's year (a sweep, 2026-12-01: it went to the model)
+                              r"how much (?:does|do|would|will) (?:a |an |one |two |\d+ )?(?:dairy goats?|milk(?:ing)? "
+                              r"goats?|goats? for milk|family cows?|milk cows?|dairy cows?|jerseys?) cost(?: (?:me|us))? "
+                              r"(?:to keep|to feed|a year|a month|per year|each year)|how much (?:does|would|will) it cost "
+                              r"(?:me |us )?to keep (?:a |an |one |two |\d+ )?(?:dairy goats?|milk(?:ing)? goats?|family "
+                              r"cows?|milk cows?|dairy cows?|jerseys?)(?: (?:a|per) (?:year|month))?)\s*[?.!]*\s*$", re.I), True),
     # planting depth, honey ready, canned food's life (a stubbed sweep, 2026-12-01: each went to the model)
     ("planting_depth", re.compile(r"^(?!.*\b(?:stakes?|cages?|bins?|posts?|trellis|fence|beds?|box(?:es)?|towers?|poles?|"
                                   r"hoops?|tunnels?|tubs?|pots?)\b)\s*(?:hey mia,? )?how deep (?:should|do|can|would|to) "
@@ -2521,13 +2539,21 @@ _OWN_TOOLS = (
                               r"long (?:do|does) (?:chicken|duck|turkey|goose|quail|guinea) eggs take)\s*[?.!]*\s*$",
                               re.I), True),
     # never cooked, prepared or fresh-only food: potato salad or green onions are never a root cellar's months
-    ("store_life", re.compile(r"^(?!.*\b(?:food|pantry|water|batter(?:y|ies)|fuel|propane|feed|gas|money|savings|wood|"
+    ("store_life", re.compile(r"^(?:"
+                              # fresh eggs, washed or not (a sweep, 2026-12-01: it went to the model); never a dish
+                              # of them, hatching or laying
+                              r"(?=.*\beggs?\b)(?=.*\b(?:keep|last|good|store|stored|stay|refrigerat\w*|counter|fridge|"
+                              r"unwashed|washed)\b)(?!.*\b(?:salad|boiled|deviled|cooked|scrambled|pickled|frozen|dish|"
+                              r"casserole|quiche|batter|dough|leftovers?|hatch\w*|incubat\w*|lay|laying|laid|hens?|"
+                              r"chicks?|freeze)\b)\s*(?:hey mia,? )?how long (?:do|does|will|can|should|are|is) "
+                              r"[^?]{0,40}|"
+                              r"(?!.*\b(?:food|pantry|water|batter(?:y|ies)|fuel|propane|feed|gas|money|savings|wood|"
                               r"firewood|hay|salad|mashed|cooked|baked|fried|roasted|soup|pie|juice|cider|sauce|"
                               r"leftovers?|summer squash|zucchini|green onions?|scallions?|fridge|freezer|frozen|canned|"
                               r"jars?|sliced|cut|peeled)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
                               r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the )?(?:root cellar|cellar|basement|garage|"
                               r"storage))?|how long (?:do|does|will) (?:my |the |our )?[a-z ]{3,25}? (?:keep|last|store)"
-                              r"(?: in (?:the )?(?:root cellar|cellar|basement|storage))?)\s*[?.!]*\s*$", re.I), True),
+                              r"(?: in (?:the )?(?:root cellar|cellar|basement|storage))?))\s*[?.!]*\s*$", re.I), True),
     # meat from an animal, smoking a cut, hanging a carcass (core/butchering; a sweep, 2026-12-01: the model had them)
     ("meat_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|beef|pork|venison|lamb|chevon) (?:will|would|do|does|"
                               r"can|could) (?:i|we|you)? ?(?:get|take home|end up with|have)? ?(?:from|out of|off) (?:a|an|"
@@ -2565,7 +2591,13 @@ _OWN_TOOLS = (
                                     r"|green )?[a-z ]{2,25}? weigh|what(?:'s| is| are) (?:the )?best (?:fire ?wood|wood to "
                                     r"burn|wood for (?:heating|a wood stove|burning))|is [a-z ]{3,25}? (?:good|bad|ok|okay) "
                                     r"(?:fire ?wood|to burn|for (?:firewood|burning|heating))|which (?:wood|firewood) "
-                                    r"(?:burns|gives) (?:the )?(?:hottest|longest|most heat))\s*[?.!]*\s*$", re.I), True),
+                                    r"(?:burns|gives) (?:the )?(?:hottest|longest|most heat)|"
+                                    # seasoning it (a sweep, 2026-12-01: it went to the model)
+                                    r"how long (?:does it take |do (?:i|you) need |should (?:i|you) |will it take |to )?"
+                                    r"(?:to )?(?:season|dry)(?: out)? (?:my |the )?(?:fire ?wood|wood|[a-z ]{3,20}? ?(?:fire ?)?"
+                                    r"wood|oak|maple|ash|hickory|cherry|birch|pine)|how long (?:does|do|should|will) (?:my |the )?"
+                                    r"(?:fire ?wood|wood|[a-z ]{3,20}? (?:fire ?)?wood|oak|maple|ash|hickory|birch|pine) "
+                                    r"(?:need to |have to |take to )?(?:season|dry)(?: out)?)\s*[?.!]*\s*$", re.I), True),
     # buy a tool or rent it, and his savings rate (a sweep, 2026-12-01: the first had been the finds for his projects,
     # the second the model's); "how much could I save growing my own vegetables?" buy or grow's
     ("buy_or_rent", re.compile(r"^(?!.*\b(?:grow|growing|food|vegetables|veggies|produce|eggs|meat|house|home|car|truck)\b)"
@@ -3726,7 +3758,8 @@ def _own_tool_for(context, said: str):
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
-    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
+    core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
+    eggs (never boiled eggs or egg salad), a good with no recipe of his at the market's price, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
     a firewood's heat only with a wood, a cord or burning said, a learning path only with a lesson word or its name),
     and
     that's
@@ -3785,7 +3818,10 @@ def _own_tool_for(context, said: str):
         if name == "store_life":
             from core import garden_facts
 
-            if not any(re.search(rf"\b(?:{p})\b", said, re.I) for p, _l, _h in garden_facts.STORE.values()):
+            if re.search(r"\beggs?\b", said, re.I) and not garden_facts.fresh_eggs(said):
+                continue  # boiled eggs, egg salad, hatching: never fresh eggs' keeping
+            if not any(re.search(rf"\b(?:{p})\b", said, re.I) for p, _l, _h in garden_facts.STORE.values()) and \
+                    not garden_facts.fresh_eggs(said):  # fresh eggs in the shell are the route's own
                 continue  # "how long do canned goods last?", "how long will my battery last?": never a crop's keeping
         if name in ("meat_yield", "smoke_time", "hang_time"):
             from core import butchering
