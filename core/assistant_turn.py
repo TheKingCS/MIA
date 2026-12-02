@@ -3221,6 +3221,29 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # the woods, the wild and the hunt (core/woods_rules, a sweep 2026-12-02: each went to the model); the table decides,
+    # the route needs the subject's own word
+    # specific shapes only: "how many rabbits do I have" or "my apple trees" are their own (the suite)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:safely )?(?:fell|cut down|drop) "
+                              r"(?:a|the|this|that|my) (?:big |dead |leaning )?tree(?: safely)?|which way (?:will|does|is) (?:a|"
+                              r"the|this|that|my) tree (?:going to )?fall|how (?:do|can|should) (?:i|we) (?:manage|improve|thin|"
+                              r"take care of) (?:my|the|our|a) (?:woodlot|woods|forest|timber|wood ?land)|how many cords (?:are |"
+                              r"is )?(?:per|an|in an|in a|each|to an|to the) acre(?: of [a-z ]{3,20}?)?|when(?:'s| is) the (?:best|"
+                              r"right|good) time to (?:cut|fell|split) (?:fire ?)?wood|when (?:should|do) (?:i|we) cut (?:my )?"
+                              r"(?:fire ?)?wood|how (?:do|can|should) (?:i|we|you) tap (?:a|my|the|our) maple(?: trees?)?|what "
+                              r"wild (?:plants|greens|foods?|edibles?|berries) (?:can|are|is) (?:i |we |you )?(?:eat|safe to eat|"
+                              r"edible)|how (?:do|can|should) (?:i|we) (?:start )?forag\w*(?: for [a-z ]{3,20}?)?|when (?:do|does|"
+                              r"are) ramps (?:come up|in season|ready|grow)|where do ramps grow|how (?:do|can) (?:i|we|you) make "
+                              r"dandelion (?:tea|coffee)|how (?:do|can|should) (?:i|we|you) (?:clean|dress|skin|gut|butcher|"
+                              r"process) (?:a|my|the) (?:wild )?(?:rabbit|squirrel)|how (?:do|can|should) (?:i|we|you) field "
+                              r"dress (?:a|my|the) (?:deer|elk|buck|doe)|what (?:caliber|calibre|cartridge|rifle)(?: is best)? "
+                              r"(?:for|should i use for|do i need for) (?:a )?(?:deer|elk|hogs?|bear)|when (?:is|does) (?:deer|"
+                              r"turkey|duck|elk|bear|hunting) season(?: open| start| begin)?|how (?:do|can|should) (?:i|we|you) "
+                              r"sharpen (?:a|my|the) (?:knife|knives|axe|hatchet|machete|blade)|how (?:do|can|should) (?:i|we|you) "
+                              r"store (?:my )?(?:ammo|ammunition)|how (?:do|can|should) (?:i|we|you) (?:trap|snare|catch) (?:a |an )?"
+                              r"(?:wild )?(?:rabbits?|squirrels?|raccoons?|coons?)|how (?:do|can) (?:i|we|you) set (?:a|up a) "
+                              r"snare|how long can (?:you|a person|someone|i|people|we) (?:survive|live|go|last) without (?:water|"
+                              r"food))\s*[?.!]*\s*$", re.I), True),
     # off-grid systems (core/offgrid_rules, a sweep 2026-12-02: each went to the model); the table decides, the route
     # needs the system's own word
     ("offgrid_rule", re.compile(r"^(?=[^?]*\b(?:compost(?:ing)? toilets?|bucket toilets?|humanure|gr[ae]y ?water|rain ?water|"
@@ -4608,6 +4631,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "woods_rule":
+            from core import woods_rules as _wr
+
+            if _wr.woods_rule(context, said) is None:
+                continue  # a subject its table has (never a mushroom identified from words)
         if name == "offgrid_rule":
             from core import offgrid_rules as _og
 

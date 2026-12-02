@@ -90,7 +90,8 @@
       "crop_plants_for",
       "land_rule",
       "grow_rule",
-      "offgrid_rule"
+      "offgrid_rule",
+      "woods_rule"
     ],
     "actions": [
       "library.fetch",
@@ -158,7 +159,8 @@
       "crop_plants_for": "observe",
       "land_rule": "observe",
       "grow_rule": "observe",
-      "offgrid_rule": "observe"
+      "offgrid_rule": "observe",
+      "woods_rule": "observe"
     },
     "outside": []
   },

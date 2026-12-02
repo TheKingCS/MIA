@@ -248,7 +248,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   back his own memories (question_plans._person). Its review: People & Pets, his own things and times left alone;
   every topic word must match; newest memories. Then off grid (core/offgrid_rules.py: composting toilets,
   humanure, greywater, rainwater, wood stoves, batteries, wiring, net metering, heat and cold, spring house, root
-  cellar, solar oven, rocket stove, cheap building, shed permits).
+  cellar, solar oven, rocket stove, cheap building, shed permits). Its review: the cheapest build a dwelling's only,
+  a kitchen stove never a wood stove's. Then the woods (core/woods_rules.py: felling, woodlots, maples, foraging,
+  rabbits and deer, cartridges, seasons, knives, ammunition, trapping, the rule of threes); "build a fire in the
+  rain" was the fire emergency's, now bushcraft's (first_aid_floor._FIGURE).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

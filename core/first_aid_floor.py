@@ -265,7 +265,13 @@ _HAPPENING = re.compile(r"\bright now\b|\bhelp\b|!|\b(?:he|she|they)(?:'s| is| a
 _PAST = re.compile(r"\bin (?:19|20)\d\d\b|\b(?:years?|months?|weeks?) ago\b|\blast (?:year|month|week)\b|"
                    r"\bwhen (?:i|he|she) was (?:a )?(?:kid|young|little|child)\b", re.I)
 # A figure of speech: "I'm drowning in work", "choking on all this paperwork", "almost had a heart attack".
-_FIGURE = re.compile(r"\b(?:i'm|i am|we're|you're|they're|you are)\s+on fire\s+(?:today|lately|"
+_FIGURE = re.compile(r"\b(?:how (?:do|can|should|would) (?:i|we|you) |how to |tips (?:for|on) )?(?:build|start|make|light|"
+                     # building a fire on purpose is bushcraft's (a sweep, 2026-12-02: "how do I build a fire in the
+                     # rain?" got "get out now"); only these words come out, so a real fire said beside them still counts
+                     r"keep)(?:ing)? (?:a |the |my )?(?:camp ?|cook(?:ing)? )?fire(?: going)?(?: (?:in|on) the (?:rain|snow|"
+                     r"wind|woods|cold|wet|fire ?pit|fireplace|wood ?stove)| when it'?s (?:wet|raining|snowing|windy)| with "
+                     r"wet wood| without (?:matches|a lighter))?\b|"
+                     r"\b(?:i'm|i am|we're|you're|they're|you are)\s+on fire\s+(?:today|lately|"
                      r"this (?:week|month|season|year))\b|\bfire[- ](?:roasted|grilled|cooked|baked|pit|place|works?|"
                      r"wood|starter|drill)\b|\b(?:camp|bon)fires?\b|\bburning (?:question|sensation|desire|calories|"
                      r"daylight|the midnight oil)\b|\bdrowning in\b(?!\s+(?:[\w']+\s+){0,3}(?:pool|lake|pond|river|creek|water|ocean|sea|tub|"
