@@ -2838,6 +2838,17 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # the body's figures (core/body_sums, a sweep 2026-12-02); work's burn only for an activity it knows
+    ("work_burn", re.compile(r"^\s*(?:hey mia,? )?(?:how many calories (?:does|do|will|would) [^?]{3,60}? burn|how many calories "
+                             r"(?:do|does|will|would|did) (?:i|you|a person|we) burn (?:by |when |while |from |in |doing )?"
+                             r"[^?]{3,60}?|how many calories (?:in|for|from) (?:an?|one|\d+(?:\.\d+)?|half an?) (?:hours?|"
+                             r"minutes?|mins?) of [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:water|fluid) (?:should|do) (?:i|you|a person|we) (?:drink|need)"
+                             r"(?: (?:a|per|each|every) day)?(?: (?:in the heat|working outside|when it'?s hot))?|how much sleep "
+                             r"(?:do|should) (?:i|you|a person|adults?|we) (?:need|get)|how many hours of sleep (?:do|should) "
+                             r"(?:i|you|adults?|we) (?:need|get)|how often should (?:i|you|we) (?:work ?out|exercise|train)|how "
+                             r"much (?:exercise|working out) (?:do|should) (?:i|you|we) (?:need|get|do)(?: (?:a|per) week)?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # his money now (core/money_now, a sweep 2026-12-02)
     ("money_have", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money|cash) (?:do (?:i|we) (?:have|got)|have (?:i|we) got)(?: (?:right "
                               r"now|now|in the bank|saved|in total|altogether))?|what(?:'s| is) (?:my|our) (?:cash|money) "
@@ -3167,7 +3178,8 @@ _OWN_TOOLS = (
                               r"what(?:'s| is) (?:my|our) (?:hourly|labor|labour) rate|how much do (?:i|we) charge "
                               r"(?:an|per) hour)\s*[?.!]*\s*$", re.I), True),
     # a food's nutrition and his next appointment (a life sweep, 2026-12-01: both went to the model)
-    ("nutrition_in", re.compile(r"^(?!.*\b(?:my|today|yesterday|diet|meals?|lunch|dinner|breakfast|plan|that|this)\b)\s*"
+    ("nutrition_in", re.compile(r"^(?!.*\b(?:my|today|yesterday|diet|meals?|lunch|dinner|breakfast|plan|that|this|hours?|"
+                                r"minutes?|mins?|burn\w*)\b)\s*"
                                 r"(?:hey mia,? )?(?:how many (?:calories|kcal|carbs|grams of (?:protein|fat|carbs))|how "
                                 r"much (?:protein|fat|carbs?)|what(?:'s| is| are) the (?:calories|nutrition|macros)) "
                                 r"(?:are |is )?in (?:a |an |one |\d|half|two|three|four|five|six)[^?]{2,40}?\s*[?.!]*\s*$",
@@ -4240,7 +4252,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -4287,6 +4299,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "work_burn":
+            from core import body_sums as _bs
+
+            if _bs.work_burn(None, said) is None:
+                continue  # an activity it knows, never a food's calories
         if name == "freezer_life":
             from core import kitchen_sums as _ks
 

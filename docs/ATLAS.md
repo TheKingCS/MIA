@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2140 files, 449,948 lines; 2140 files describe themselves; 24,017 of 24,163 classes and functions are documented.
+2142 files, 450,141 lines; 2142 files describe themselves; 24,024 of 24,170 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-828 files, 245,355 lines; 11,761 of 11,839 classes and functions documented
+829 files, 245,507 lines; 11,765 of 11,843 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -123,6 +123,7 @@
 - `core/bills_said.py`: His own bills asked plainly, in code (a money sweep, 2026-12-01: "how much is my car payment?", "what subscriptions do I have?", "how much do I pay for insurance?", "what's my biggest bill?" and "what's my hourly rate?" went to the model, which had none of his figures). Read from his records only:
 - `core/blueprints.py`: The blueprints MIA builds screens from (DEC-0090; `blueprints/README.md`): versioned JSON in the repo, with fields named by role (`$title`, `$date`, `$group`, `$number`, `$all`, `$details`). `fill()` turns one into blocks for a particular record set, leaving out what has no field to show.
 - `core/boards.py`: The boards MIA's labs are built on (docs/future/INTERACTIVE_LABS_PLAN.md; Zac, 2026-11-25: "I also have an arduino ELEGOO MEGA R3 kit and a bunch of arduino nanos that she should be able to teach me with"). Pure data, read by the bench (core/esp32_lab.py: building, flashing, reading), the simulator 
+- `core/body_sums.py`: His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model):
 - `core/boot_sound.py`: Six to choose from** (2026-11-07, Zac: "an odd ping... sample some sounds and I will pick"): `startup_samples()` makes each of core/startup_sounds.py's choices (a warm chord, rising chimes, a reactor power-up, a soft swell, a ready tone, and the original below); Settings plays and picks one (`sound.
 - `core/boot_sound_worker.py`: Plays the boot sound off the GUI thread — same reasoning as core/tts_worker.py: `VoiceManager.play()`'s `sd.wait()` blocks for the whole sound's duration, which would otherwise freeze core/application.py's own `QTimer`-chained boot steps for that long.
 - `core/boss_battles.py`: Boss battles (DEC-0028, the game layer's third piece): big goals with an HP bar.
@@ -1127,7 +1128,7 @@
 
 ## tests/: the test suite: what each part must do
 
-898 files, 121,120 lines; 9,879 of 9,947 classes and functions documented
+899 files, 121,161 lines; 9,882 of 9,950 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1807,6 +1808,7 @@
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
+- `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
 - `tests/test_skill_manager.py`: Unit tests for core.skill_manager.SkillManager — isolates _DATA_DIR _SKILL_DEFINITIONS_FILE/_SKILL_PROGRESS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file. Definitions are written directly to the isolated file per test (not the real seeded data/skill_def
 - `tests/test_skill_patterns.py`: Unit tests for core.skill_patterns — isolates _DATA_DIR for profile/skill/insight files into a tmp_path scratch area, same monkeypatch pattern as test_mission_patterns.py's own isolated_paths.

@@ -195,6 +195,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   has (linked accounts, savings goals, or this month's in and out), his profit or what he's ahead for a period;
   "am I on budget?" to his budgets. Its review: a card's debt said as owed (never money he has), a goal as his own
   count, a negative month in words, an empty month said so, a bare "am I behind" or "my net" left to the model.
+  Then the body (core/body_sums.py): what an hour of splitting wood, shoveling snow or other work burns at his
+  weight, water a day, sleep, how much exercise.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

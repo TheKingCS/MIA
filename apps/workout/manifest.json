@@ -52,6 +52,8 @@
       "get_workout_summary",
       "log_meal_eaten",
       "nutrition_in",
+      "work_burn",
+      "body_rule",
       "log_sleep",
       "log_workout",
       "set_fitness_target",
@@ -154,7 +156,9 @@
       "set_fitness_target": "act_within_grant",
       "food_today": "observe",
       "log_meal_eaten": "act_within_grant",
-      "nutrition_in": "observe"
+      "nutrition_in": "observe",
+      "work_burn": "observe",
+      "body_rule": "observe"
     },
     "outside": []
   },

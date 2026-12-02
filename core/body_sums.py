@@ -1,0 +1,131 @@
+"""
+core.body_sums
+================
+
+His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model):
+
+- **What work burns** (`work_burn`): an hour of the homestead's work or exercise at its MET from the Compendium of
+  Physical Activities (`METS`: splitting wood, shoveling snow, stacking it, digging, mowing, fencing, walking...),
+  times his weight from his last weigh-in (else 180 lb, said as assumed), for the hours or minutes said (an hour
+  unless said).
+- **Rules of thumb** (`body_rule`, `RULES`): water a day (the National Academies' figures, and in the heat), sleep
+  (seven or more hours, the CDC's), how much exercise a week (the CDC's 150 minutes and two strength days).
+
+Usual guidance, said as that, never a diagnosis. Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+LB_A_KG = 2.2046
+ASSUMED_LB = 180
+# (what his words name, the activity as said, its MET), checked in order, the most exact first
+METS = (
+    (r"\b(?:split\w*|chop\w*)\b[^?]*\b(?:wood|logs?|firewood)\b|\b(?:wood|firewood)\b[^?]*\b(?:split\w*|chop\w*)\b",
+     "splitting wood by hand", 6.3),
+    (r"\bstack\w*\b[^?]*\b(?:wood|firewood)\b|\b(?:carry|haul)\w*\b[^?]*\b(?:wood|firewood)\b",
+     "stacking or carrying firewood", 5.0),
+    (r"\bshovel\w*\b[^?]*\bsnow\b|\bsnow\b[^?]*\bshovel\w*\b", "shoveling snow", 5.3),
+    (r"\b(?:chain ?saw|cutting wood|bucking)\b", "cutting wood with a chainsaw", 4.5),
+    (r"\b(?:fenc\w*|post hole|digging post|driving (?:t-?)?posts?)\b", "fencing and digging post holes", 6.0),
+    (r"\b(?:dig\w*|shovel\w*|spad\w*)\b", "digging and shoveling", 5.0),
+    (r"\b(?:push mow\w*|mowing with a push|push mower|mow\w*)\b", "mowing with a push mower", 5.5),
+    (r"\b(?:weed\w*|planting|gardening|garden work)\b", "gardening and weeding", 3.8),
+    (r"\b(?:bal\w* hay|stack\w* hay|hay(?:ing)?|throwing bales)\b", "loading and stacking hay bales", 7.0),
+    (r"\b(?:muck\w*|clean\w* (?:the )?(?:stalls?|barn|coop))\b", "mucking stalls", 6.0),
+    (r"\b(?:roof\w*|framing|carpentry|building)\b", "framing and building", 5.0),
+    (r"\b(?:hik\w*)\b", "hiking", 6.0),
+    (r"\b(?:run\w*|jog\w*)\b", "running at about 6 mph", 9.8),
+    (r"\b(?:bik\w*|cycl\w*)\b", "cycling at a moderate pace", 6.8),
+    (r"\b(?:swim\w*)\b", "swimming laps", 7.0),
+    (r"\b(?:walk\w*)\b", "walking briskly", 3.5),
+)
+
+
+def _weight_lb(context) -> tuple[float, bool]:
+    """His last weigh-in in pounds and True, else `ASSUMED_LB` and False."""
+    try:
+        from core.fitness_manager import convert
+
+        fit = getattr(context, "fitness", None) or getattr(context, "workout", None)
+        latest = fit.weight_trend(date.today()).get("latest") if fit is not None else None
+        if latest:
+            return float(convert(latest, fit.plan.get("units") or "lb", "lb")), True
+    except Exception:  # noqa: BLE001
+        log.info("Work burn: no weigh-in to read")
+    return float(ASSUMED_LB), False
+
+
+def work_burn(context, words: str = "") -> Optional[str]:
+    """For "how many calories does chopping wood burn?": the activity's MET (`METS`) times his weight in kg times the
+    hours his words give (an hour unless said); None when no activity it knows is named."""
+    said = str(words or "")
+    found = next(((name, met) for pattern, name, met in METS if re.search(pattern, said, re.I)), None)
+    if found is None:
+        return None
+    name, met = found
+    hours = 1.0
+    span = re.search(r"\b(\d+(?:\.\d+)?|an?|half an?)\s*(hours?|hrs?|minutes?|mins?)\b", said, re.I)
+    if span:
+        amount = {"a": 1.0, "an": 1.0, "half a": 0.5, "half an": 0.5}.get(span.group(1).lower()) or float(span.group(1))
+        hours = amount / 60 if span.group(2).lower().startswith("m") else amount
+    pounds, his = _weight_lb(context)
+    kcal = met * pounds / LB_A_KG * hours
+    span_said = (f"{hours * 60:.0f} minutes" if hours < 1 else f"{hours:g} hour{'s' if hours != 1 else ''}")
+    who = f"at your {pounds:.0f} lb" if his else f"for a {ASSUMED_LB} lb person (tell me your weight for yours)"
+    return (f"{name.capitalize()} burns about {kcal:,.0f} calories in {span_said} {who}, at the usual {met:g} MET; "
+            "harder work, a heavier load or the cold burns more. Drink as you go.")
+
+
+# (what his words ask, the answer), checked in order
+RULES = (
+    (r"\b(?:water|fluids?)\b[^?]*\b(?:drink|need)\b|\b(?:drink|need)\b[^?]*\b(?:water|fluids?)\b",
+     "About 3.7 liters (15 cups) of fluid a day for a man and 2.7 (11 cups) for a woman, all drinks and food together "
+     "(the National Academies' figure); about 80% of that from drinks. Working outside in heat, about a cup every 15 "
+     "to 20 minutes, and pale urine is the check. Don't wait for thirst in the heat or the cold."),
+    (r"\b(?:how much|how many hours of|enough)\b[^?]*\bsleep\b|\bsleep\b[^?]*\b(?:do i need|should i get)\b",
+     "Adults need 7 or more hours of sleep a night (the CDC's guidance), most do best at 7 to 9; the same bedtime "
+     "and wake time every day helps more than catching up on weekends. Loud snoring or waking tired after enough hours "
+     "is worth a doctor's look."),
+    (r"\bhow (?:often|much|many days)\b[^?]*\b(?:work ?out|exercise|train)\b|\b(?:work ?out|exercise)\b[^?]*\bhow "
+     r"(?:often|much)\b",
+     "The CDC's guidance for adults: at least 150 minutes of moderate activity a week (brisk walking, steady chores) "
+     "or 75 of hard (running, splitting wood fast), and strength work for every major muscle group on 2 or more days. "
+     "Heavy homestead days count; a rest day after a hard one helps you recover."),
+)
+
+
+def body_rule(words: str) -> Optional[str]:
+    """Pure logic. The rule of thumb his words ask about (`RULES`), or None."""
+    said = str(words or "")
+    for pattern, answer in RULES:
+        if re.search(pattern, said, re.I):
+            return answer
+    return None
+
+
+def register_body_sum_actions(registry) -> None:
+    """Registers work_burn and body_rule (the Workout app's): read only."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, fn, description, phrases in (
+        ("work_burn", lambda c, w: work_burn(c, w) or "Which work, and for how long? Like \"an hour of splitting "
+                                                      "wood\".",
+         "The calories an hour of homestead work or exercise burns at his weight.",
+         ("calories does", "calories burned", "calories do i burn")),
+        ("body_rule", lambda c, w: body_rule(w) or "Which one? I know water a day, sleep and how much to exercise.",
+         "A body rule of thumb: water a day, sleep, how much exercise.", ("how much sleep", "how much water should i "
+                                                                          "drink")),
+    ):
+        registry.register(AssistantAction(name=name, domain="workout", description=description, parameters=words,
+                                          handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),
+                                          prompt_arg="question", trigger_phrases=phrases))
