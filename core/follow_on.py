@@ -83,8 +83,9 @@ WHEN_TIME_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |sure,? )?
                            r"(?:(?:remind me|let me know|give me a heads up)(?: (?:when it's|when its|when it is) "
                            r"(?:time|due)| then| on that day| that day| when to)|tell me when it's time|tell me when to "
                            r"(?:plant|start|sow|transplant|set out|put out) (?:it|them))"
-                           r"(?: (?:to )?(?:do (?:it|that)|(?:plant|start|sow|transplant|set out|put out)(?: (?:it|them|"
-                           r"the (?:seeds?|plants?)))?))?(?:,? (?:thanks|thank you|please))?\s*[?.!]*\s*$", re.I)
+                           r"(?: (?:to )?(?:do (?:it|that)|(?:plant|start|sow|transplant|set out|put out|prune)(?: (?:it|"
+                           r"them|the (?:seeds?|plants?|trees?)))?))?(?:,? (?:thanks|thank you|please))?\s*[?.!]*\s*$",
+                           re.I)
 # "add that to my shopping list" after a feed, hay or seed amount she worked out (the eighty-sixth sweep, 2026-12-02)
 SHOP_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,? )?(?:hey mia,? )?(?:please |can you |"
                       r"could you )?(?:add|put) (?:that|it|this|them|those|the (?:feed|hay|bales|bags|seed(?: potatoes)?))"
@@ -315,11 +316,13 @@ def _garlic_reminder(context, today):
 
 
 def prune_reminder(context, asked: str, today=None):
-    """For "remind me when it's time" after "when should I prune my apple trees?": the add_calendar_event arguments
-    for the start of that kind's pruning window from his last frost, as core/orchard.prune_when says it (pome fruit 8
-    to 4 weeks before it, stone fruit 2 weeks either side), or a sentence instead: his last frost asked for, "it's
-    time now" inside the window, which tree when none is named. Raspberries and blackberries (no frost-dated window)
-    are None, the model's; a window gone by this year is next year's."""
+    """For "remind me when it's time" after "when should I prune my apple trees?": a list of add_calendar_event
+    arguments, one for the start of each kind's pruning window from his last frost, as core/orchard.prune_when says
+    it (pome fruit 8 to 4 weeks before it, stone fruit 2 weeks either side; "my fruit trees" his own trees' kinds, as
+    prune_when takes them), or a sentence instead: his last frost asked for, "it's time now" when every window is open,
+    which trees when none is named or his. Raspberries and blackberries (no frost-dated window) are None, the
+    model's. A window gone by this year is worked out again from next year's frost (never a Feb 29 replaced into a
+    year without one: the review)."""
     from datetime import date as _date, timedelta
 
     from core import orchard
@@ -328,19 +331,35 @@ def prune_reminder(context, asked: str, today=None):
     if re.search(r"\b(?:raspberr\w*|blackberr\w*|brambles?)\b", asked or "", re.I):
         return None
     kind = orchard.kind_in(orchard.without_prune(asked))
-    if kind is None:
-        return "Which trees? Say \"remind me to prune the apple trees when it's time\"."
+    kinds = [kind] if kind is not None else list(dict.fromkeys(t["kind"] for t in orchard.trees(context)))
+    if not kinds:
+        return "Which trees? Ask me \"when should I prune my apple trees?\" and then say \"remind me when it's time\"."
     frost = orchard._last_frost(context, today)
     if frost is None:
         return ("Tell me your last spring frost (\"my last frost is April 20\") and I'll put the pruning on your "
                 "calendar.")
-    start, end = ((frost - timedelta(weeks=2), frost + timedelta(weeks=2)) if kind.stone else
-                  (frost - timedelta(weeks=8), frost - timedelta(weeks=4)))
-    if start <= today <= end:
-        return f"It's time now: prune the {kind.name} trees until about {end:%b} {end.day}."
-    if today > end:  # next year's window, the same days (never a leap year's day short)
-        start, end = start.replace(year=start.year + 1), end.replace(year=end.year + 1)
-    return {"title": f"Prune the {kind.name} trees (until about {end:%b} {end.day})", "date": start.isoformat()}
+
+    def window(k, last_frost):
+        """The kind's pruning window from that last frost."""
+        return ((last_frost - timedelta(weeks=2), last_frost + timedelta(weeks=2)) if k.stone else
+                (last_frost - timedelta(weeks=8), last_frost - timedelta(weeks=4)))
+
+    events, now = [], []
+    for k in kinds:
+        start, end = window(k, frost)
+        if start <= today <= end:
+            now.append(f"prune the {k.name} trees until about {end:%b} {end.day}")
+            continue
+        if today > end:  # next year's frost, the window worked out again from it
+            try:
+                start, end = window(k, frost.replace(year=frost.year + 1))
+            except ValueError:  # a frost on Feb 29
+                start, end = window(k, frost + timedelta(days=365))
+        events.append({"title": f"Prune the {k.name} trees (until about {end:%b} {end.day})",
+                       "date": start.isoformat()})
+    if now and not events:
+        return "It's time now: " + "; ".join(now) + "."
+    return events
 
 
 def planting_reminder(context, crop_words: str, today=None):

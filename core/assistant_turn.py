@@ -5141,7 +5141,8 @@ def _then_reply(context, conversation, prompt: str):
     first; and (the eighty-seventh) "save up for that" after something she priced, a savings goal at the top of her
     price (core/follow_on.savings_args), never after what he'd charge or sell for, the price worked out again in
     code and said back with where it came from. "Remind me when it's time" also follows garlic's fall date and a
-    tree's pruning window (core/follow_on.prune_reminder)."""
+    tree's pruning window (core/follow_on.prune_reminder, one event a kind of his), each still found past his frost
+    date given in between, a "remind me" before it or not."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5219,17 +5220,21 @@ def _then_reply(context, conversation, prompt: str):
         if want == "when_time":
             # only after a planting date she said: his last question, or the one before his frost date ("my last frost
             # is April 20" said in between: the review)
-            found = _PLANT_WHEN.match(last)
-            pruned = _own_tool_for(context, last) if not found else None
-            if pruned and pruned[0] == "prune_when":  # a tree's pruning window (core/orchard.prune_when)
-                args = follow_on.prune_reminder(context, last)
-                if not isinstance(args, dict):
-                    return args
-                return actions.execute(context, "add_calendar_event", args) if actions is not None else None
-            if not found and base > 0 and re.search(r"\bfrost\b", last, re.I) and re.search(
+            subject = last
+            if base > 0 and re.search(r"\bfrost\b", last, re.I) and re.search(
                     r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2}/\d{1,2}\b",
-                    last, re.I):  # his frost date given, never "will frost kill my tomatoes?" (the review)
-                found = _PLANT_WHEN.match(asked[base - 1])
+                    last, re.I):  # his frost date given, never "will frost kill my tomatoes?" (the review): the
+                # question before it that wasn't a follow-on ("remind me when it's time" may sit between)
+                subject = next((asked[i] for i in range(base - 1, -1, -1) if not before[i]), last)
+            found = _PLANT_WHEN.match(subject)
+            pruned = _own_tool_for(context, subject) if not found else None
+            if pruned and pruned[0] == "prune_when":  # a tree's pruning window (core/orchard.prune_when)
+                args = follow_on.prune_reminder(context, subject)
+                if not isinstance(args, list):
+                    return args
+                if actions is None:
+                    return None
+                return " ".join(actions.execute(context, "add_calendar_event", one) for one in args)
             if not found or (re.match(r"\s*(?!spring\b|string\b)\w+ing\b", found.group("rest"))
                              and not re.match(r"\s*(?:my|the|our)\b", found.group("rest"))):
                 return None  # "when should I start selling tomatoes?" had no date of hers (_garden_kit_reply's gate)
