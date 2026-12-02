@@ -108,6 +108,14 @@ RULES = (
      "its gas). Start the good one, wait a few minutes, start the dead one, then take the clamps off in the reverse "
      "order. A swollen, cracked or frozen battery: don't jump it. An old tractor may be 6-volt or positive-ground: "
      "check its battery before jumping it from a 12-volt truck."),
+    # a flat tire changed (a sweep, 2026-12-02: it went to the model); never a bike's
+    (r"^(?![^?]*\b(?:bike|bicycle|wheelbarrow|mower|tractor|trailer)\b)[^?]*?(?:\b(?:fix|change|chang\w*|deal with|patch|"
+     r"plug)\b[^?]*\bflat(?: tire| tyre)?\b|\bflat (?:tire|tyre)\b[^?]*\b(?:fix|change|what do|how)\b)",
+     "A flat on the road: pull well off on level ground, hazards on, parking brake set, everyone out on the side away "
+     "from traffic. Loosen the lug nuts a half turn while the tire's still down, jack at the frame point the manual "
+     "shows (never under you), take the nuts off, swap on the spare, snug the nuts in a star pattern, lower it, then "
+     "tighten them hard in the star. A small spare: 50 mph and to a shop. A nail in the tread can be plugged or "
+     "patched; a cut in the sidewall means a new tire. Check the lug nuts again after 50 miles."),
     (r"\b(?:what|which|kind of|type of)\b[^?]*\boil\b[^?]*\b(?:small engine|mower|lawn ?mower|tiller|generator|"
      r"snow ?blower|splitter|pressure washer)\b",
      "Most four-stroke small engines take SAE 30 in warm weather and 10W-30 when it's cool or the temperature swings "

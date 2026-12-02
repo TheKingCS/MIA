@@ -144,6 +144,41 @@ RULES = (
      "The CDC's guidance for adults: at least 150 minutes of moderate activity a week (brisk walking, steady chores) "
      "or 75 of hard (running, splitting wood fast), and strength work for every major muscle group on 2 or more days. "
      "Heavy homestead days count; a rest day after a hard one helps you recover."),
+    # the body's next rules of thumb (a sweep, 2026-12-02: each went to the model)
+    (r"\b(?:normal|healthy|good|resting|target)\b[^?]*\bheart ?rate\b|\bheart ?rate\b[^?]*\b(?:normal|healthy|should|"
+     r"too (?:high|low)|range|zone)\b",
+     "A resting heart rate of 60 to 100 beats a minute is normal for adults (the American Heart Association), and a "
+     "fit person's can sit at 40 to 60. Take it sitting still in the morning, 30 seconds times two. Exercise's target "
+     "zone is about 50 to 85% of 220 minus your age. A resting rate over 100 or under 50 with dizziness, fainting, "
+     "chest pain or shortness of breath is a doctor's, today."),
+    (r"\b(?:normal|healthy|good|high|low|ideal)\b[^?]*\bblood pressure\b|\bblood pressure\b[^?]*\b(?:normal|healthy|should "
+     r"be|range|numbers?|mean)\b",
+     "Blood pressure (the American Heart Association's numbers): under 120 over under 80 is normal; 120 to 129 over "
+     "under 80 elevated; 130 to 139 or 80 to 89 high, stage 1; 140 or more, or 90 or more, stage 2. Above 180 over "
+     "120 is a crisis: with chest pain, shortness of breath, weakness, vision or speech trouble, call 911. Take it "
+     "seated, rested 5 minutes, arm at heart height, a few mornings running; one reading isn't the answer."),
+    (r"\bhow many steps\b|\bsteps (?:a|per|each) day\b",
+     "About 7,000 to 10,000 steps a day is where the health benefit levels off for most adults (fewer still helps: "
+     "every 1,000 more lowers the risk); a day on the homestead's chores often gets there without trying. Start from "
+     "your usual and add about 1,000 a day each week or two."),
+    (r"\b(?:rest|break)\w*\b[^?]*\bbetween sets\b|\bbetween sets\b[^?]*\b(?:rest|how long)\b",
+     "Rest between sets by the goal: 2 to 3 minutes for heavy strength work (5 or fewer reps), about 60 to 90 seconds "
+     "for building muscle (8 to 12 reps), 30 to 60 seconds for endurance and circuits. Rest long enough that the next "
+     "set's form is as good as the first."),
+    (r"\bhow many (?:push ?-?ups|pull ?-?ups|sit ?-?ups|squats)\b",
+     "There's no magic number: start with 3 sets of as many good ones as you can do with clean form (stop a rep or two "
+     "before failing), 2 or 3 days a week with a day between, and add a rep or two each week. Knees down or hands on "
+     "a bench for push-ups until the full ones are clean."),
+    (r"\b(?:start|begin|get into|getting into)\w*\b[^?]*\brunning\b|\bbeginner\b[^?]*\brunn\w*\b",
+     "Starting to run: walk-run intervals, like 1 minute running and 2 walking for 20 to 30 minutes, 3 days a week "
+     "with a rest day between; each week a little more running, the whole week's total up no more than about 10%. "
+     "Easy enough that you can talk (that's the right pace), good shoes, and a few weeks of it before any speed. A "
+     "couch-to-5K plan follows the same idea over about 9 weeks."),
+    (r"\b(?:better|more|deeper|good) sleep\b|\bsleep better\b|\b(?:can'?t|cannot|trouble|hard to) (?:fall |stay )?(?:a)?sleep\b",
+     "Sleeping better: the same bedtime and wake time every day, weekends too; a dark, quiet, cool room (about 65 F); "
+     "screens off and lights low the last hour; caffeine done by about noon and alcohol not close to bed (it breaks "
+     "sleep later); daylight and work outside in the morning; a short nap before 3 if any. If you snore loudly, stop "
+     "breathing in your sleep or wake tired after 8 hours, see a doctor."),
 )
 
 

@@ -153,7 +153,7 @@ _FUEL = re.compile(rf"\b{_NUM}\s*(gallons?|gal|lbs?|pounds?|liters?|litres?)\b(?
 def fuel_in(words: str) -> Optional[tuple]:
     """Pure logic. (gallons, what was said) for the fuel his words give: gallons or liters, cans of a size ("two
     5-gallon cans"), or pounds of propane (about 4.24 lb a gallon); None for none.
-    Said as containers, whatever they are."""
+    Said as containers, whatever they are; one of a unit said singular ("1 gallon")."""
     from core.power_ready import PROPANE_LB_A_GALLON
 
     cans = re.search(rf"\b{_NUM}\s*(?:x\s*)?(\d+(?:\.\d+)?)[\s-]*(?:gallon|gal)\b", str(words or ""), re.I)
@@ -167,8 +167,8 @@ def fuel_in(words: str) -> Optional[tuple]:
     if unit.startswith(("lb", "pound")):
         return amount / PROPANE_LB_A_GALLON, f"{amount:g} lb of propane"
     if unit.startswith("lit"):
-        return amount / 3.785, f"{amount:g} liters"
-    return amount, f"{amount:g} gallons"
+        return amount / 3.785, f"{amount:g} liter{'' if amount == 1 else 's'}"
+    return amount, f"{amount:g} gallon{'' if amount == 1 else 's'}"  # "1 gallon", never "1 gallons" (a sweep)
 
 
 FUEL_KEEPS = ("Gasoline keeps about 3 to 6 months in a sealed can (ethanol blends go stale and draw water sooner); with a "

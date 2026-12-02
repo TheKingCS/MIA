@@ -2297,7 +2297,9 @@ _OWN_TOOLS = (
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
-                                     r"generator run(?: (?:on|with|for) [^?]{2,40}?)?|how (?:do|should|can) (?:i|we) store "
+                                     # "a 2000 watt generator ... on a gallon" (a sweep, 2026-12-02: it went to the model)
+                                     r"(?:\d[\d,]* ?-?(?:watts?|w) )?(?:inverter |portable )?generator run(?: (?:on|with|for) "
+                                     r"[^?]{2,40}?)?|how (?:do|should|can) (?:i|we) store "
                                      r"(?:gas|gasoline|diesel|fuel|propane)(?: long[- ]term| for (?:a long time|years|"
                                      r"emergencies))?|how much (?:gas|gasoline|fuel|diesel|propane) should (?:i|we) (?:keep|have|"
                                      r"store)(?: on hand)?(?: (?:around|for (?:emergencies|the generator|an outage)))?|how long "
@@ -2945,7 +2947,16 @@ _OWN_TOOLS = (
                              r"(?:do|should) (?:i|you|a person|adults?|we) (?:need|get)|how many hours of sleep (?:do|should) "
                              r"(?:i|you|adults?|we) (?:need|get)|how often should (?:i|you|we) (?:work ?out|exercise|train)|how "
                              r"much (?:exercise|working out) (?:do|should) (?:i|you|we) (?:need|get|do)(?: (?:a|per) week)?|how "
-                             r"much (?:exercise|working out) (?:is|do i need|should i do)(?: enough)?)"
+                             r"much (?:exercise|working out) (?:is|do i need|should i do)(?: enough)?|"
+                             # the body's next (a sweep, 2026-12-02: each went to the model)
+                             r"what(?:'s| is) (?:a |the )?(?:normal|healthy|good|ideal) (?:resting )?(?:heart ?rate|blood "
+                             r"pressure)(?: for (?:a |an )?(?:man|woman|adult|my age|\d+ year old))?|what (?:should|is) (?:my|a|"
+                             r"the) (?:resting )?(?:heart ?rate|blood pressure) (?:be|supposed to be)|how many steps (?:a|per|each) "
+                             r"day(?: should (?:i|you|we) (?:walk|take|get|do))?|how many steps should (?:i|you|we) (?:walk|take|"
+                             r"get|do)(?: (?:a|per|each) day)?|how long should (?:i|you|we) rest between sets|how many (?:push "
+                             r"?-?ups|pull ?-?ups|sit ?-?ups|squats) should (?:i|you|we) do(?: (?:a|per|each) day)?|how (?:do|"
+                             r"can|should) (?:i|we) (?:start|begin|get into) running|how (?:do|can) (?:i|we) (?:get (?:better|"
+                             r"more) sleep|sleep better))"
                              r"\s*[?.!]*\s*$", re.I), True),
     # his money now (core/money_now, a sweep 2026-12-02)
     ("money_have", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money|cash) (?:do (?:i|we) (?:have|got)|have (?:i|we) got)(?: (?:right "
@@ -2976,7 +2987,11 @@ _OWN_TOOLS = (
                               r"the |our )?(?:tractor|loader|bush ?hog|implements?)|how (?:do|should|can) (?:i|you|we) jump[- ]?start "
                               r"(?:a |my |the |our )?(?:truck|car|tractor|vehicle|battery)|what (?:kind of |type of )?oil (?:does|"
                               r"do|should) (?:a |my |the )?(?:small engine|lawn ?mower|mower|tiller|generator|snow ?blower|"
-                              r"splitter|pressure washer) (?:take|use|need))\s*[?.!]*\s*$", re.I), True),
+                              r"splitter|pressure washer) (?:take|use|need)|"
+                              # a flat tire (a sweep, 2026-12-02)
+                              r"how (?:do|should|can) (?:i|you|we) (?:fix|change|deal with|patch|plug) (?:a |my |the )?flat"
+                              r"(?: tire| tyre)?(?: on (?:my|the|a) (?:car|truck))?|what (?:do|should) (?:i|we) do (?:with|about|"
+                              r"if (?:i|we) (?:have|get)) a flat(?: tire)?)\s*[?.!]*\s*$", re.I), True),
     # the shop's reference facts (core/shop_facts, a sweep 2026-12-02)
     ("pilot_hole", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size )?(?:drill )?bit|what size (?:pilot )?hole|how big (?:a|of a) (?:pilot )?"
                               r"hole|what(?:'s| is) the pilot hole|what size pilot)(?: (?:do i need|should i use|to use|size))? "
@@ -3136,7 +3151,8 @@ _OWN_TOOLS = (
     ("house_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how deep (?:should|do|does) (?:i |we )?(?:set |put |bury |dig )?(?:a |"
                               r"my |the )?(?:fence |gate |corner )?posts?(?: holes?)?(?: (?:be|go))?(?: (?:set|buried|in the "
                               r"ground))?(?: for [^?]{3,30}?)?|what (?:pressure|psi) (?:should|do) (?:my |the )?tires? (?:be|"
-                              r"have)(?: at)?|what(?:'s| is| should be) (?:the |my )?tire pressure(?: be)?|how many (?:outlets|"
+                              r"have)(?: at)?|what(?:'s| is| should be) (?:the |my )?tire pressure(?: be)?|how (?:do|should|can) (?:i|you|we) "
+                              r"check (?:my |the |our )?tire pressure|how many (?:outlets|"
                               r"receptacles|plugs) (?:can|should) (?:i|we|you) (?:put|have) on (?:a|one) \d{2} ?(?:-)?amp "
                               r"circuit|how much (?:attic )?insulation (?:do|should) (?:i|we) (?:need|have|put) (?:for|in) "
                               r"(?:my|the|our|an) attic|what r-?value (?:for|should) (?:my |the |an )?attic(?: be)?|"
