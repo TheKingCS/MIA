@@ -82,6 +82,7 @@
       "seed_starting",
       "planting_depth",
       "harvest_when",
+      "crop_spacing",
       "compost_time",
       "fertilizer_homemade",
       "crop_plants_for"
@@ -144,6 +145,7 @@
       "seed_starting": "observe",
       "planting_depth": "observe",
       "harvest_when": "observe",
+      "crop_spacing": "observe",
       "compost_time": "observe",
       "fertilizer_homemade": "observe",
       "crop_plants_for": "observe"

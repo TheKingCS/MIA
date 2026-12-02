@@ -2530,6 +2530,22 @@ _OWN_TOOLS = (
                              r"chickens?|birds?) (?:hang|age|rest|sit)|how long (?:should|do|can|to) (?:i |we )?(?:hang|"
                              r"age) (?:a|an|my|the|our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|"
                              r"carcass))\s*[?.!]*\s*$", re.I), True),
+    # a crop's spacing, when to prune a fruit tree, a firewood's heat and weight (a sweep, 2026-12-01: the model's)
+    ("crop_spacing", re.compile(r"^\s*(?:hey mia,? )?(?:how far apart (?:should|do|can) (?:i|we) (?:plant|space|put|set|sow) "
+                                r"(?:my |the |our )?[a-z ,]{3,40}?|how (?:close|far apart) (?:can|should|do) (?:i|we) "
+                                r"(?:plant|space) (?:my |the |our )?[a-z ,]{3,40}?|what(?:'s| is) the (?:spacing|plant "
+                                r"spacing) (?:for|of) (?:my |the )?[a-z ,]{3,40}?|how (?:much|far) apart (?:do|should) "
+                                r"[a-z ,]{3,40}? (?:go|be|need to be))(?: (?:apart|plants))?\s*[?.!]*\s*$", re.I), True),
+    ("prune_when", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:should|do|can) (?:i|we) prune (?:my |the |our )?[a-z ]{3,30}?"
+                              r"(?:trees?)?|when(?:'s| is) the (?:best )?time to prune (?:my |the |our )?[a-z ]{3,30}?"
+                              r"(?:trees?)?|how (?:and when|do i|should i) prune (?:my |the |our )?[a-z ]{3,30}? trees?)"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    ("firewood_species", re.compile(r"^\s*(?:hey mia,? )?(?:how many btus? (?:are |is )?(?:in|from) (?:a |one )?(?:cord of "
+                                    r")?[a-z ]{3,25}?|how much (?:does|do) (?:a |one )?(?:cord|face cord) of (?:seasoned "
+                                    r"|green )?[a-z ]{2,25}? weigh|what(?:'s| is| are) (?:the )?best (?:fire ?wood|wood to "
+                                    r"burn|wood for (?:heating|a wood stove|burning))|is [a-z ]{3,25}? (?:good|bad|ok|okay) "
+                                    r"(?:fire ?wood|to burn|for (?:firewood|burning|heating))|which (?:wood|firewood) "
+                                    r"(?:burns|gives) (?:the )?(?:hottest|longest|most heat))\s*[?.!]*\s*$", re.I), True),
     # buy a tool or rent it, and his savings rate (a sweep, 2026-12-01: the first had been the finds for his projects,
     # the second the model's); "how much could I save growing my own vegetables?" buy or grow's
     ("buy_or_rent", re.compile(r"^(?!.*\b(?:grow|growing|food|vegetables|veggies|produce|eggs|meat|house|home|car|truck)\b)"
@@ -3684,7 +3700,8 @@ def _own_tool_for(context, said: str):
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
-    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows), and
+    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree),
+    and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3718,6 +3735,16 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "crop_spacing":
+            from core.garden_facts import crops_named
+
+            if not crops_named(said):
+                continue  # "how far apart should I put the fence posts?": never a crop's spacing
+        if name == "prune_when":
+            from core.orchard import kind_in, without_prune
+
+            if kind_in(without_prune(said)) is None and not re.search(r"\bfruit trees?\b", said, re.I):
+                continue  # "when should I prune my roses?", "the lilacs": never a fruit tree's
         if name == "buy_or_rent":
             from core.buy_or_rent import tool_in
 

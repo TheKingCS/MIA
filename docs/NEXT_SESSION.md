@@ -110,7 +110,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (core/soap_said.py, on eng_calcs' soap_lye), a product's profit, the homestead in the status report, and the
   pieces a board gives (core/cut_yield.py); meat yields, smoking and hanging (core/butchering.py); what a bird lays,
   eggs to hatch, a crop's keeping; a load's watts, sap for syrup, a battery bank's charging time; saving for a
-  thing by a date or pace, buy or rent a tool (core/buy_or_rent.py), his savings rate. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  thing by a date or pace, buy or rent a tool (core/buy_or_rent.py), his savings rate; chicken feed, cold and chick
+  heat to their lessons, crop spacing, when to prune, firewood by species. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

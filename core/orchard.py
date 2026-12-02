@@ -23,7 +23,8 @@ date it says so and asks, never assumes one.
 **What it says** (`say_month`, the tool `orchard_this_month`): the orchard's jobs in the next 30 days for the kinds
 he has, with their dates and which trees, and a kind that needs a pollination partner he doesn't have (one variety
 alone). `say_kind` (the tool `fruit_tree_facts`): one kind's needs. `say_bearing` (the tool `fruit_bearing`):
-when his trees should start bearing, from each one's planting date (a sweep, 2026-12-01). Read-only.
+when his trees should start bearing, from each one's planting date (a sweep, 2026-12-01). `prune_when`: when to
+prune each kind, dated from his last frost. Read-only.
 """
 
 from __future__ import annotations
@@ -279,3 +280,36 @@ def say_bearing(context, words: str = "", today: Optional[date] = None) -> str:
     return (" ".join(lines) + " Pick off the first blossoms for a year or two so the roots and branches come first; "
             "full sun, a pollinator where it needs one and no heavy nitrogen bring it sooner. Usual figures; the "
             "variety's tag or nursery comes first.")
+
+
+def without_prune(words: str) -> str:
+    """Pure logic. His words without the verb prune ("prune", "pruning", "pruned"), which `kind_in` would read as
+    prunes, the plums."""
+    return re.sub(r"\bprun(?:e|es|ed|ing)\b(?=\s+(?:my|the|our|a|an|it|them|this|that|back|fruit|apple|pear|peach|plum|"
+                  r"cherry|apricot|fig)\b|\s*$)", " ", str(words or ""), flags=re.I)
+
+
+def prune_when(context, words: str = "", today: Optional[date] = None) -> str:
+    """For "when should I prune my apple trees?": the kind his words name (else his trees' kinds), pome fruit while
+    dormant in late winter (about 8 to 4 weeks before his last frost) and stone fruit near bloom (about 2 weeks either
+    side of it), with dates from his frost when he's set one, and how: dead, damaged and crossing wood first, never
+    more than a quarter a year."""
+    today = today or date.today()
+    kind = kind_in(without_prune(words))  # the verb "prune" is never the plums' "prunes"
+    kinds = [kind] if kind is not None else list(dict.fromkeys(t["kind"] for t in trees(context)))
+    if not kinds:
+        return "Which fruit? Like \"when should I prune my apple trees?\"."
+    frost = _last_frost(context, today)
+    lines = []
+    for k in kinds:
+        if k.stone:
+            when, note = "near bloom in dry weather", " (late winter cuts invite disease in stone fruit)"
+            span = (frost - timedelta(weeks=2), frost + timedelta(weeks=2)) if frost else None
+        else:
+            when, note = "while dormant in late winter, before the buds break", ""
+            span = (frost - timedelta(weeks=8), frost - timedelta(weeks=4)) if frost else None
+        dated = f", about {span[0]:%b} {span[0].day} to {span[1]:%b} {span[1].day} from your last frost" if span else ""
+        lines.append(f"{k.name.capitalize()} trees: prune {when}{dated}{note}.")
+    tail = "" if frost else " Tell me your last spring frost (\"my last frost is April 20\") and I'll put dates on it."
+    return (" ".join(lines) + " Take out dead, damaged and crossing branches first, then open the center to light; "
+            "never more than a quarter of the tree in a year. Summer is for pulling water sprouts." + tail)

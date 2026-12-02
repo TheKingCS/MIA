@@ -157,7 +157,10 @@ ASKS: dict[tuple, re.Pattern] = {
                                       r"bluebirds?|wrens?|bats?|songbirds?)\b)|\broost\w*\b(?=.*\b(?:chickens?|hens?|"
                                       r"coop)\b)|\bbuild\s+(?:a\s+)?(?:chicken\s+)?coop\b|\b(?:space|room)\b.{0,20}\b"
                                       r"(?:chickens?|hens)\b|\bhow many (?:chickens|hens)\b.{0,20}\bcoop\b|\bvent\w*\s+"
-                                      r"(?:a\s+|the\s+|my\s+)?(?:chicken\s+)?coop\b"),
+                                      r"(?:a\s+|the\s+|my\s+)?(?:chicken\s+)?coop\b|\b(?:too )?cold\b.{0,25}\b(?:chickens?|"
+                                      r"hens?|coop|flock)\b|\bfrostbite\b|\b(?:heat lamp|heater)\b.{0,20}\bcoop\b"),
+    ("chickens", "feed"): re.compile(r"\b(?:feed|eat)\b.{0,20}\b(?:chickens?|hens?|layers?|flock)\b|\b(?:chickens?|hens?|"
+                                     r"layers?|flock)\b.{0,20}\b(?:feed|eat)\b|\blayer feed\b|\boyster shells?\b"),
     ("chickens", "brooder"): re.compile(r"\bbrooder\b|\b(?:raise|raising|care for|keep)\s+(?:baby\s+)?chicks\b|"
                                         r"\bchicks?\b.{0,20}\b(?:warm|heat|temperature)\b|\b(?:temperature|heat)\b.{0,20}"
                                         r"\bchicks?\b"),
@@ -216,13 +219,17 @@ _HOWTO = re.compile(r"\b(?:should (?:i|we) (?:form|start|get|set up|be|become) (
                     r"teach me (?:how )?to|show me how to|what(?:'s| is) a good|what should i (?:make|build) "
                     r"(?:as|for) (?:a|my)|what(?:'s| is) (?:the|a) (?:right |good |best |usual |typical |fair )?"
                     r"(?:markup|mark-up|margin)|how much (?:markup|margin)|what should i (?:feed|give|do about)|"
-                    r"how (?:can|do) i tell if)\b")
+                    r"how (?:can|do) i tell if|when (?:do|should|does|can) (?:my |the |baby )?chicks?|how much "
+                    r"(?:should|do|does|will) (?:i|we|a hen|a chicken|my (?:hens|chickens)) (?:feed|eat)|(?:too|how) "
+                    r"cold (?:for|is too cold for)|is it too cold for)\b")
 _NOT_BENCH_SOLDER = (r"\b(?:pipes?|copper|plumbing|sweat\w*|fittings?|stained glass|jewel\w*|water lines?|"
                      r"valves?|sink|gas lines?|junction box|mains|18650|battery tabs|battery packs?|cells|radiators?|"
                      r"gutters?|rings?|silver|flashing|roof)\b")
 # What a lesson's words also mean but it doesn't teach (the sixth review): a fire pit or fire insurance, the tank's or
 # the aquaponics' water, a seed company
 NOT_ASKS = {
+    # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
+    ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
     # soap scum or a dispenser, and wax to get off a car, a carpet or skis, are no craft lessons (2026-11-29)
     ("crafts", "lye_safe"): re.compile(r"\bsoap\s+(?:scum|dispenser|dish|residue|stain)\w*|\b(?:drain|oven)\b"),
     ("crafts", "melt_pour"): re.compile(r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"

@@ -51,7 +51,7 @@ def test_the_savings_rate_and_never_one_without_spending():
     assert "no spending is logged" in money_periods.savings_rate(E(budget=none, ledger=None), "", date(2026, 12, 1))
 
 
-def test_the_routes():
+def test_each_route_takes_its_own_question():
     for words, name in (("should I buy or rent a tiller?", "buy_or_rent"),
                         ("is it worth buying a log splitter?", "buy_or_rent"),
                         ("what's my savings rate?", "savings_rate"),

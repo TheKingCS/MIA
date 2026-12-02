@@ -13,6 +13,9 @@ whose amount it can't read is named, never guessed. `say(context)` compares and 
 "I burn about 4 cords a winter" is kept in code (`reply`, from core/quick_commands.py), and so is a bare number
 answering her own question for it ("about 4", "maybe 5 cords" after "How many cords does a winter take you?":
 `answer_to_ask`, brainstorm round 19; the model had taken "about 4 cords" for wood stored, and kept nothing).
+
+`say_species` answers "how many BTUs in a cord of oak?", "how much does a cord weigh?" and "what's the best firewood?"
+from `SPECIES` (the usual extension tables: heat and seasoned weight a cord; a sweep, 2026-12-01).
 """
 
 from __future__ import annotations
@@ -159,3 +162,58 @@ def say(context) -> str:
     if unread:
         parts.append("I couldn't read how much is in " + ", ".join(unread[:3]) + " (give it in cords or face cords).")
     return " ".join(parts)
+
+
+# species: (the words that name it, million BTU a cord seasoned, lb a seasoned cord); the usual extension tables
+SPECIES = {
+    "osage orange": (r"osage(?: orange)?|hedge(?: ?apple)?", 32.9, 4730),
+    "hickory": (r"(?:shagbark )?hickory", 27.7, 4330),
+    "black locust": (r"(?:black )?locust", 27.9, 3890),
+    "white oak": (r"white oak", 29.1, 4200),
+    "red oak": (r"red oak|oak", 24.6, 3530),
+    "beech": (r"beech", 27.5, 3760),
+    "sugar maple": (r"sugar maple|hard maple|rock maple|maple", 25.5, 3760),
+    "ash": (r"(?:white )?ash", 23.6, 3690),
+    "black walnut": (r"(?:black )?walnut", 22.2, 3190),
+    "birch": (r"(?:yellow |paper |white )?birch", 20.8, 3190),
+    "cherry": (r"(?:black )?cherry", 20.4, 2930),
+    "elm": (r"(?:american )?elm", 20.0, 2870),
+    "red maple": (r"red maple|soft maple", 18.6, 2700),
+    "douglas fir": (r"douglas fir|doug fir", 21.7, 2970),
+    "white pine": (r"(?:white )?pine", 15.9, 2240),
+    "cottonwood": (r"cottonwood", 15.8, 2270),
+    "aspen": (r"aspen|poplar", 14.7, 2160),
+}
+
+
+def species_named(words: str) -> Optional[str]:
+    """Pure logic. The wood his words name, the longest words winning ("red maple" over maple, "white oak" over
+    oak), or None."""
+    best, longest = None, 0
+    for name, (pattern, _btu, _lb) in SPECIES.items():
+        found = re.search(rf"\b(?:{pattern})\b", str(words or ""), re.I)
+        if found and len(found.group(0)) > longest:
+            best, longest = name, len(found.group(0))
+    return best
+
+
+def say_species(context, words: str = "") -> str:
+    """For "how many BTUs in a cord of oak?", "how much does a cord of wood weigh?" or "what's the best firewood?": the
+    wood his words name (its heat a cord against red oak's, its seasoned weight), else the best few by heat and what a
+    seasoned cord of hardwood weighs."""
+    name = species_named(words)
+    if name is None:
+        best = sorted(SPECIES.items(), key=lambda kv: -kv[1][1])[:6]
+        listed = "; ".join(f"{n} {btu:g} million BTU a cord" for n, (_p, btu, _lb) in best)
+        return (f"The hottest firewood, seasoned: {listed}. Oak, maple, ash and beech are the everyday best: hot, easy "
+                "to split (ash splits and burns soonest), and common. Pine and poplar burn fast and cooler: good for "
+                "kindling and shoulder seasons. A seasoned cord of hardwood weighs about 3,000 to 4,500 lb (green, half "
+                "again). Burn it under 20% moisture: split and stacked off the ground, covered on top, 6 to 12 months "
+                "(oak 1 to 2 years).")
+    _pattern, btu, lb = SPECIES[name]
+    oak = SPECIES["red oak"][1]
+    vs = "" if name == "red oak" else (f", {abs(btu - oak) / oak * 100:.0f}% {'more' if btu > oak else 'less'} than "
+                                         "red oak" if abs(btu - oak) >= 0.5 else ", about the same as red oak")
+    return (f"A seasoned cord of {name}: about {btu:g} million BTU{vs}, and about {lb:,} lb (green, about "
+            "half again). Season it 6 to 12 months split and stacked (oak 1 to 2 years) to burn under 20% moisture. "
+            "Usual extension figures.")

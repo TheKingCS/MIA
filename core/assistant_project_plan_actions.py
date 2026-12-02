@@ -176,6 +176,20 @@ def _fruit_facts(context, arguments: dict) -> str:
     return orchard.say_kind(str(arguments.get("fruit") or ""))
 
 
+def _prune_when(context, arguments: dict) -> str:
+    """Tool prune_when: when and how to prune his fruit trees (core/orchard.prune_when)."""
+    from core import orchard
+
+    return orchard.prune_when(context, str(arguments.get("question") or ""))
+
+
+def _firewood_species(context, arguments: dict) -> str:
+    """Tool firewood_species: a wood's heat and weight a cord, or the best firewood (core/firewood.say_species)."""
+    from core import firewood
+
+    return firewood.say_species(context, str(arguments.get("question") or ""))
+
+
 def _fruit_bearing(context, arguments: dict) -> str:
     """Tool fruit_bearing: when his fruit trees should bear (core/orchard.say_bearing)."""
     from core import orchard
@@ -260,7 +274,8 @@ def register_project_plan_actions(registry) -> None:
     sizes, beds, crops, frosts, stages and notes; its build is
     chosen when drafted), design_print_part (an enclosure or spacer as STL files, core/print_parts.py), water_budget,
     cistern_size and log_water_level (the property's water, core/water_budget.py),
-    orchard_this_month, fruit_tree_facts and fruit_bearing (the orchard, core/orchard.py), rain_catchment (his catchment roof when none is
+    orchard_this_month, fruit_tree_facts, fruit_bearing and prune_when (the orchard, core/orchard.py), firewood_species
+    (core/firewood.say_species), rain_catchment (his catchment roof when none is
     named, and his yearly rain kept when he says it; a
     roof's gallons, core/rain_catchment.py), log_harvest,
     harvest_this_year and buy_or_grow (harvests by voice and what the garden produced,
@@ -374,6 +389,21 @@ def register_project_plan_actions(registry) -> None:
                          "prune the peach", "prune the pear", "prune the plum", "prune the cherry", "prune my fruit trees",
                          "prune the fruit trees", "spray the trees",
                          "dormant oil", "thin the fruit", "thin the apples", "thin the peaches"),
+    ))
+    registry.register(AssistantAction(
+        name="prune_when", domain="orchard",
+        description="When to prune his fruit trees (pome fruit dormant in late winter, stone fruit near bloom), dated "
+                    "from his last frost, and how.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_prune_when, prompt_arg="question",
+        trigger_phrases=("when should i prune", "when to prune", "prune my apple", "prune my fruit trees"),
+    ))
+    registry.register(AssistantAction(
+        name="firewood_species", domain="power",
+        description="A firewood's heat a cord and seasoned weight, or the best firewood by heat.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []}, handler=_firewood_species, prompt_arg="question",
+        trigger_phrases=("btus in a cord", "best firewood", "cord of wood weigh", "good firewood"),
     ))
     registry.register(AssistantAction(
         name="fruit_bearing", domain="orchard",

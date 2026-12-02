@@ -16,6 +16,7 @@ extension guides, said as rules of thumb:
 - **How long canned food lasts** (`canned_life`): home-canned best within a year for quality (the National Center for
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
+- **How far apart** (`spacing`): each crop's spacing from the Planner's plants a square foot, and its rows.
 - **How long a crop keeps** (`store_life`, `STORE`): potatoes, onions, squash and the rest, where and how
   (a sweep, 2026-12-01).
 - **How long compost takes** (`compost_time`) and **making his own fertilizer** (`fertilizer_homemade`): a hot pile
@@ -79,6 +80,26 @@ def depth(context, words: str = "") -> str:
         return ("Seeds go about two to three times as deep as they're wide, so tiny ones barely covered. Name the crop "
                 "(\"how deep do I plant beans?\") and I'll say its depth.")
     return " ".join(f"{c.name}: {DEPTH[c.id]}." for c in crops) + " Firm the soil over them and water them in."
+
+
+def spacing(context, words: str = "") -> str:
+    """For "how far apart should I plant tomatoes?": each crop's spacing from the Planner's own plants a square foot
+    (core/garden_plans.CROPS `per_sqft`, the square-foot method's figures): one a foot is 12 inches apart, four a
+    foot 6, nine 4, sixteen 3, and one in four square feet 24; with how far apart rows go for row planting."""
+    import math
+
+    crops = crops_named(words)
+    if not crops:
+        return "Which crop? Like \"how far apart should I plant tomatoes?\"."
+    out = []
+    for c in crops:
+        apart = 12 / math.sqrt(c.per_sqft)
+        rows = "3 to 4 feet" if apart >= 18 else "2 to 3 feet" if apart >= 9 else "12 to 18 inches"
+        out.append(f"{c.name.split(' (')[0]}: about {apart:.0f} inches apart in a bed ({c.per_sqft:g} a square foot"
+                   if c.per_sqft >= 1 else
+                   f"{c.name.split(' (')[0]}: about {apart:.0f} inches apart (one to {1 / c.per_sqft:.0f} square feet")
+        out[-1] += f"); in rows, that apart with rows {rows} apart" + (f" ({c.note})." if c.note else ".")
+    return " ".join(out) + " Closer means smaller plants and more disease; thin seedlings to the spacing once they're up."
 
 
 # crop id: how to tell it's ready (the extension guides' signs); its days come from core/garden_plans.CROPS
@@ -263,8 +284,8 @@ def fertilizer_homemade(context, words: str = "") -> str:
 
 
 def register_garden_fact_actions(registry) -> None:
-    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready, canned_life, store_life, compost_time
-    and fertilizer_homemade (read only)."""
+    """Registers harvest_when, crop_plants_for, planting_depth, crop_spacing, honey_ready, canned_life, store_life,
+    compost_time and fertilizer_homemade (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -282,6 +303,8 @@ def register_garden_fact_actions(registry) -> None:
         ("canned_life", canned_life, "kitchen", "How long canned food lasts, home-canned and store-bought, and his "
                                                 "shelf's oldest batch.",
          ("canned goods last", "canned food last", "how long do canned", "home canned last")),
+        ("crop_spacing", spacing, "project_plans", "How far apart to plant a crop, in a bed and in rows.",
+         ("how far apart", "spacing for", "plant spacing", "how close can i plant")),
         ("store_life", store_life, "kitchen", "How long a crop keeps in storage, and where and how (potatoes, onions, "
                                               "squash, carrots...).",
          ("how long can i store", "how long do potatoes keep", "how long will potatoes keep", "root cellar")),

@@ -23,7 +23,10 @@ STAGES: tuple[Stage, ...] = (
             "Inside the coop about 3 to 4 sq ft a bird; in the run about 8 to 10 sq ft a bird.",
             "8 to 10 in of roost per bird, higher than the nest boxes (or they'll sleep in the nests).",
             "One nest box about 12 in square for every 4 to 5 hens, low and dark.",
-            "Ventilation high under the roof, above the birds' heads, so moisture leaves without a draft on them."),
+            "Ventilation high under the roof, above the birds' heads, so moisture leaves without a draft on them.",
+            "Cold: grown hens handle well below freezing (cold-hardy breeds near 0 F and lower) in a dry, draft-free "
+            "coop; damp air and drafts bring frostbite, not the cold alone. Skip heat lamps in the coop: they start "
+            "fires and the birds can't acclimate. Keep their water from freezing."),
             "Crowded birds peck each other and get sick; a damp coop breeds disease and frostbite.",
             ("Roosts lower than the nest boxes.", "Sealing the coop tight for winter.")),
         Lesson("predators", "Keeping predators out", (
@@ -70,7 +73,9 @@ STAGES: tuple[Stage, ...] = (
             "forage).",
             "Fresh, clean water every day; in freezing weather, a heated base or swapping waterers morning and "
             "evening.",
-            "Scraps and treats no more than about a tenth of what they eat."),
+            "Scraps and treats no more than about a tenth of what they eat.",
+            "How much: a laying hen eats about 1/4 lb (4 oz) of feed a day, more in cold weather; a 50 lb bag feeds "
+            "about 6 hens a month."),
             "Layer feed is balanced; too many treats make thin shells and fewer eggs.",
             ("Feeding layer feed to growing chicks: its calcium can harm their kidneys.",)),
         Lesson("eggs", "Eggs", (
