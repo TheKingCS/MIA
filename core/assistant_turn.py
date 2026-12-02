@@ -3219,6 +3219,15 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # the house's everyday fixes (core/house_fixes, a sweep 2026-12-02: each went to the model); the table decides
+    # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
+    ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
+                             r"drywall|sheetrock|doors?|hinges?|water heater|pilot|furnace|heat|roofs?|windows?|mo(?:ld|uld)|"
+                             r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer)\b)"
+                             r"\s*(?:hey mia,? )?(?:(?:how (?:do|can|should) (?:i|we|you) (?:fix|unclog|unstick|stop|reset|"
+                             r"patch|repair|relight|light|clean|get rid of|keep|deal with)|why (?:is|does|won'?t|are|do|"
+                             r"isn'?t|doesn'?t) (?:my |the |our )?|what (?:do|should|can) (?:i|we) do (?:about|if|when|with) "
+                             r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
     # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table
     # decides, so a route here only needs an animal and a care question's shape
     ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:(?:why (?:is|are|does|do|did|has|have|won'?t) |my |our |the |what (?:do|"
@@ -4550,6 +4559,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "house_fix":
+            from core import house_fixes as _hf
+
+            if _hf.house_fix(context, said) is None:
+                continue  # a fix its table has, never any "how do I fix ..."
         if name == "animal_care":
             from core import animal_care as _ac
 

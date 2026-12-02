@@ -236,6 +236,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   timber, cow-calf, starts, woodworking) with the best bets. Still to the model: a food truck, selling online.
   Then the animals' care (core/animal_care.py: bloat first to a vet, egg-bound, sneezing, feathers, off feed,
   temperatures, hooves, vaccines, heat, pregnancy, bottle kids, flies, predators, fences, poisons).
+  Its review: "kid" is a child unless a goat word is said (K-0528). Then the house's fixes (core/house_fixes.py:
+  toilets, drains, faucets, breakers, GFCIs, drywall, doors, water heater, pilot, furnace, roof, drafts, mold, mice,
+  ants, dryer vent, disposal, weak shower).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

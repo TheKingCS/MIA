@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2166 files, 454,070 lines; 2166 files describe themselves; 24,157 of 24,303 classes and functions are documented.
+2168 files, 454,323 lines; 2168 files describe themselves; 24,162 of 24,308 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-840 files, 248,299 lines; 11,831 of 11,909 classes and functions documented
+841 files, 248,494 lines; 11,833 of 11,911 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -360,6 +360,7 @@
 - `core/homestead_sums.py`: Three everyday homestead sums worked out in code, never from the model's memory (live sweep, 2026-11-25: each was answered from memory, "around 2 chickens" for a dozen eggs a week among them):
 - `core/homestead_year.py`: The homestead's year at a glance (Jarvis brainstorm 4.4; Zac, 2026-11-23: "homestead skills"): the next twelve months, month by month, from his own records, never a generic calendar:
 - `core/hourly_earnings.py`: What his work really makes an hour (Jarvis brainstorm round 7, 2026-11-24; his businesses): "what do I really make an hour?", "is the workshop worth my time?". The jobs, the ledger and the materials read together.
+- `core/house_fixes.py`: The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). `house_fix` answers by what his words ask (`RULES`, each needing its own subject, with the danger said first where there is one): a running or weak toilet, a clogged drain or toilet, a dripping faucet, a tripped
 - `core/house_sums.py`: A house's and a yard's everyday materials sums and rules of thumb, in code (a house and garage sweep, 2026-12-02: each went to the model, and "how many sheets of drywall for a 12 by 12 room?" had been answered as a stud wall):
 - `core/household_manager.py`: Households (2026-10-01, docs/ROADMAP.md "People and ownership"): MIA is built for anyone, so nothing is shared between people unless they choose it. Every new account starts in a household of its own. Two people share the household things (calendar, kitchen, budget, maintenance, builds, inventory, t
 - `core/household_routines.py`: The Household's web screen (web/household.html; the design canvas's Household, DEC-0113): the household's routines (recurring-mission templates in the "Household" category: laundry, dishes, the trash), each with its current occurrence (today's, or this week's for a weekly one), how far along it is a
@@ -1139,7 +1140,7 @@
 
 ## tests/: the test suite: what each part must do
 
-912 files, 122,298 lines; 9,949 of 10,017 classes and functions documented
+913 files, 122,356 lines; 9,952 of 10,020 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1815,6 +1816,7 @@
 - `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
 - `tests/test_seventy_fourth_sweep.py`: A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden, hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and the small place's best bets, each where the model had answered; "se
 - `tests/test_seventy_second_sweep.py`: A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, fruit trees' spacing (from core/orchard's kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_bat
+- `tests/test_seventy_sixth_sweep.py`: A house sweep (2026-12-02): the everyday fixes (core/house_fixes: a toilet running, weak or clogged, a clogged drain, a dripping faucet, a tripped or tripping breaker, a GFCI, drywall, a squeaky or sticking door, a water heater, a pilot light, a furnace, a roof leak, a drafty window, mold, mice, ant
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.

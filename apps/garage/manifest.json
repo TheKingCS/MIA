@@ -58,7 +58,8 @@
       "tongue_weight",
       "truck_rule",
       "water_rule",
-      "fix_rule"
+      "fix_rule",
+      "house_fix"
     ],
     "actions": [
       "asset.add",
@@ -115,7 +116,8 @@
       "tongue_weight": "observe",
       "truck_rule": "observe",
       "water_rule": "observe",
-      "fix_rule": "observe"
+      "fix_rule": "observe",
+      "house_fix": "observe"
     },
     "outside": []
   },
