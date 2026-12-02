@@ -486,8 +486,11 @@ _TOPIC: list[tuple[str, re.Pattern]] = [
 ]
 # A how-to whose words aren't first aid (the sixth review): bleeding a radiator or maple trees, burning stumps or a CD,
 # choking a chainsaw or up on a bat, a spring wound up
-_NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+)?(?:radiators?|brakes?|lines?|air|maples?|trees?|"
-                            r"sap|syrup|hydraulics?|injectors?|fuel|system)\b|\bburn\w*\s+(?:the\s+|a\s+|my\s+|off\s+)?"
+_NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+|an\s+)?(?:radiators?|brakes?|lines?|air|maples?|trees?|"
+                            # an engine or a heating system bled of air (a sweep, 2026-12-02: "how do I bleed a diesel
+                            # engine?" got "press hard on the wound")
+                            r"sap|syrup|hydraulics?|injectors?|fuel|system|diesel|engines?|motors?|tractors?|pumps?|"
+                            r"clutch|coolant|boilers?|baseboards?|heaters?|water heater)\b|\bburn\w*\s+(?:the\s+|a\s+|my\s+|off\s+)?"
                             r"(?:stumps?|brush|piles?|cds?|dvds?|discs?|calories|fat|wood|trash|leaves|fields?|"
                             r"rubber|clutch|in\b)|\bchok\w*\s+up\b|\bchok\w*\s+(?:the\s+|a\s+|my\s+)?(?:chainsaw|saw|"
                             r"engine|motor|mower|carb\w*)\b|\bwound up\b|\bwind(?:ing)? up\b|"

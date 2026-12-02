@@ -2986,7 +2986,7 @@ _OWN_TOOLS = (
                               r"(?:fire ?)?wood weigh in (?:a|my|the) (?:truck|pickup|bed)|what (?:size )?(?:hitch )?ball (?:do "
                               r"(?:i|we) need|should (?:i|we) (?:get|use)|for [^?]{3,40}?)|what (?:tire|tyre) pressure (?:for|"
                               r"should) (?:a |my |the )?trailer(?: tires?)?(?: be)?|how often (?:should|do) (?:i|we) grease (?:my |"
-                              r"the |our )?(?:tractor|loader|bush ?hog|implements?)|how (?:do|should|can) (?:i|you|we) jump[- ]?start "
+                              r"the |our )?(?:tractor|loader|bush ?hog|implements?)|how (?:do|should|can) (?:i|you|we) jump(?:[- ]?start)? "
                               r"(?:a |my |the |our )?(?:truck|car|tractor|vehicle|battery)|what (?:kind of |type of )?oil (?:does|"
                               r"do|should) (?:a |my |the )?(?:small engine|lawn ?mower|mower|tiller|generator|snow ?blower|"
                               r"splitter|pressure washer) (?:take|use|need)|"
@@ -3221,6 +3221,26 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # the homestead's machines (core/equipment_rules, a sweep 2026-12-02: each went to the model): specific shapes only
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size tractor (?:do|should) (?:i|we) (?:need|get|buy)(?: for "
+                                  r"[^?]{3,30}?)?|how (?:big|much horsepower|many horsepower) (?:of )?(?:a )?(?:tractor )?(?:do|"
+                                  r"should) (?:i|we) (?:need|get) (?:for (?:a |my )?[^?]{3,30}?)?|what (?:attachments|implements) "
+                                  r"(?:should|do) (?:i|we) (?:get|buy|need) for (?:my |a |the )?tractor|how (?:do|should|can) "
+                                  r"(?:i|we|you) grease (?:my |a |the )?(?:tractor|loader|mower|equipment)|why (?:is|does) (?:my |"
+                                  r"the )?(?:tractor|diesel|truck|engine) (?:smoking|smoke|blowing) white(?: smoke)?|why is (?:my "
+                                  r"|the )?diesel hard to start(?: in (?:the )?(?:cold|winter))?|what(?:'s| is) the difference "
+                                  r"between (?:gas|gasoline) and diesel|how (?:do|can|should) (?:i|we|you) bleed (?:a |my |the )?"
+                                  r"(?:diesel(?: engine)?|fuel (?:system|lines?|filter)|injectors?)|how (?:do|should|can) (?:i|we) "
+                                  r"(?:store|winterize) (?:a |my |the )?(?:lawn ?mower|mower|tiller|small engine|chain ?saw|"
+                                  r"generator)(?: for (?:the )?winter)?|how (?:do|can|should) (?:i|we|you) sharpen (?:a |my |the )?"
+                                  r"(?:lawn ?)?mower blades?|what(?:'s| is) (?:the )?(?:best )?bar (?:and chain )?oil(?: for (?:a |"
+                                  r"my )?chain ?saw)?|how much (?:weight )?can (?:a |my |the )?(?:3|three)[- ]point (?:hitch )?lift|"
+                                  r"what(?:'s| is) (?:the )?pto (?:horsepower|hp)|how (?:do|can) (?:i|we|you) check (?:my |the )?"
+                                  r"transmission fluid|(?:why is|what does) (?:my |the |a )?check engine light (?:on|mean)|how "
+                                  r"(?:do|can) (?:i|we|you) (?:replace|change) (?:a |my |the )?serpentine belt|how (?:do|can) (?:i|"
+                                  r"we|you) (?:change|do) (?:my |the |our )?(?:own )?oil|how (?:do|can) (?:i|we|you) (?:change|fix) "
+                                  r"(?:a |my |the )?(?:flat )?tire on (?:a |my |the )?tractor|how (?:do|can) (?:i|we|you) (?:fix|"
+                                  r"find|stop) (?:a |my |the )?hydraulic leak)\s*[?.!]*\s*$", re.I), True),
     # crafts and trades (core/craft_rules, a sweep 2026-12-02: each went to the model): specific shapes only
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get started|start|begin|get into) "
                               r"(?:in |with )?blacksmith\w*|what (?:do|will) (?:i|we|you) need (?:for|to (?:build|make|start)) "
@@ -4652,6 +4672,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "equipment_rule":
+            from core import equipment_rules as _eq
+
+            if _eq.equipment_rule(context, said) is None:
+                continue  # a machine's rule its table has
         if name == "craft_rule":
             from core import craft_rules as _cr
 

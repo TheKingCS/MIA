@@ -193,6 +193,21 @@ TYPICAL = (
     (r"\bwater heater\b|\bhot water (?:heater|tank)\b", None,
      "A tank water heater: flushed once a year (twice with hard water), the anode rod checked every 3 to 5 years, and "
      "the relief valve tested once a year." + _ADD),
+    # a vehicle's fluids and parts asked with no vehicle named (a sweep, 2026-12-02: "which job on which thing?")
+    (r"\bbrake fluid\b", None,
+     "Brake fluid: flushed every 2 to 3 years (it soaks up water, which lowers its boiling point and rusts the lines), "
+     "whatever the miles; the manual's interval and the fluid type (DOT 3, 4 or 5.1, never mixed with DOT 5) rule." + _ADD),
+    (r"\b(?:coolant|antifreeze)\b", None,
+     "Coolant (antifreeze): long-life coolant every 5 years or 100,000 to 150,000 miles, the older green kind every 2 to "
+     "3 years; checked cold at the overflow tank, never opened hot. A tractor's often every 2 years or 1,000 to 2,000 "
+     "hours." + _ADD),
+    (r"\bserpentine belt\b|\btiming belt\b", None,
+     "A serpentine belt: every 60,000 to 100,000 miles, or sooner if it's cracked, glazed or squealing; a timing belt "
+     "(where the engine has one) by the manual, often 60,000 to 105,000 miles, before it breaks (on many engines a "
+     "broken one wrecks the valves)." + _ADD),
+    (r"\bspark plugs?\b", None,
+     "Spark plugs: iridium or platinum plugs in a car every 60,000 to 100,000 miles, copper ones every 20,000 to 30,000; "
+     "a mower's or small engine's every season or about 100 hours." + _ADD),
     (r"\btires?\b", r"\brotat",
      "Tires: rotated every 5,000 to 7,500 miles, handily at each oil change; the pressure checked once a month." + _ADD),
     (r"\bsmoke (?:alarms?|detectors?)\b", None,

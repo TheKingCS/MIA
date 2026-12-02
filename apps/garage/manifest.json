@@ -59,7 +59,8 @@
       "truck_rule",
       "water_rule",
       "fix_rule",
-      "house_fix"
+      "house_fix",
+      "equipment_rule"
     ],
     "actions": [
       "asset.add",
@@ -117,7 +118,8 @@
       "truck_rule": "observe",
       "water_rule": "observe",
       "fix_rule": "observe",
-      "house_fix": "observe"
+      "house_fix": "observe",
+      "equipment_rule": "observe"
     },
     "outside": []
   },

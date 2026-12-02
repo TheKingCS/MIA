@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2179 files, 456,010 lines; 2179 files describe themselves; 24,204 of 24,350 classes and functions are documented.
+2181 files, 456,276 lines; 2181 files describe themselves; 24,209 of 24,355 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-846 files, 249,664 lines; 11,848 of 11,926 classes and functions documented
+847 files, 249,868 lines; 11,850 of 11,928 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -261,6 +261,7 @@
 - `core/enterprise_sums.py`: What a homestead enterprise usually brings in, less its usual costs, in code (a money sweep, 2026-12-02: "how much can I make raising pigs?", "...from honey?", "...with meat chickens?", "how much does hay sell for?" each went to the model, which can only guess). `enterprise(context, words)` says the
 - `core/environment.py`: The real-vs-fictional boundary (DEC-0137): *shared intelligence, not shared authority.* MIA reuses the same primitives — entities, events, goals, progression — across real domains (missions, the garage, the homestead) and fictional ones (Living Worlds). This module is the one guarantee that keeps th
 - `core/equipment_actions.py`: Every change the Garage, Property, Greenhouse and Maintenance screens can make (2026-10-06, DEC-0017), as action kinds on the contract in core/actions.py, from one table (core/record_actions.py): assets (add, edit, delete), maintenance tasks (add, edit, delete), and logging a reading, on a task's me
+- `core/equipment_rules.py`: The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). `equipment_rule` answers by what his words ask (`RULES`, each needing its subject, safety first where a machine can hurt): a tractor's size for the acres and its attachments, a brush hog's horsepower, PTO hor
 - `core/esp32_lab.py`: The lab bench for Build With ESP32 (core/esp32_path.py; the standard is docs/future/INTERACTIVE_LABS_PLAN.md): MIA builds a lab's sketch, flashes it to his board on his yes, and reads what the board says to check the lab.
 - `core/esp32_path.py`: Build With ESP32, MIA's first interactive lab course (Zac, 2026-11-25: "an interactive environment made for learning how to build with esp32's ... this could be used as a standard for other teaching areas"; the standard is docs/future/INTERACTIVE_LABS_PLAN.md). A learning path (core/paths.py: stages
 - `core/esp32_sim.py`: The ESP32 lab simulator (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; Zac, 2026-11-25: build and test the hardware in a simulator, and MIA walking him through building alongside it). Pure logic: no board, no network, nothing kept.
@@ -1145,7 +1146,7 @@
 
 ## tests/: the test suite: what each part must do
 
-919 files, 122,873 lines; 9,979 of 10,047 classes and functions documented
+920 files, 122,935 lines; 9,982 of 10,050 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1343,6 +1344,7 @@
 - `tests/test_eightieth_sweep.py`: An off-grid sweep (2026-12-02): composting toilets and humanure, greywater, rainwater to drink, a wood stove's reach, its clearances and installing one, lithium or lead-acid, series or parallel, net metering, heat and cold food without power, a spring house, building a root cellar (never the lesson 
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
 - `tests/test_eighty_second_sweep.py`: A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods, spinning, felting, knitting, a button, a quilt, a basket, soap without ly
+- `tests/test_eighty_third_sweep.py`: An equipment sweep (2026-12-02): a tractor's size and attachments, implement and PTO horsepower, a 3-point hitch's lift, greasing, a diesel's white smoke, cold starts and bleeding, gas or diesel, storing a mower, a mower blade, bar oil, transmission fluid, a check engine light, an oil change, a serp
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.
 - `tests/test_eng_bench.py`: The engineering bench (core/eng_bench.py, DEC-0197): each task's answer comes from MIA's own calculator, a reply is judged right, wrong, guessed, asked or unreadable, and a model is measured alone and with the calculators; a thinking model's working is left out, and only a readable value for a missi

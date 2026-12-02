@@ -251,7 +251,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   cellar, solar oven, rocket stove, cheap building, shed permits). Its review: the cheapest build a dwelling's only,
   a kitchen stove never a wood stove's. Then the woods (core/woods_rules.py: felling, woodlots, maples, foraging,
   rabbits and deer, cartridges, seasons, knives, ammunition, trapping, the rule of threes); "build a fire in the
-  rain" was the fire emergency's, now bushcraft's (first_aid_floor._FIGURE).
+  rain" was the fire emergency's, now bushcraft's (first_aid_floor._FIGURE). Its review: that exception had quieted
+  real fires (fixed, narrow on both sides: K-0529). Then crafts (core/craft_rules.py) and machines
+  (core/equipment_rules.py: tractors, implements, PTO, diesels, mowers, fluids, the check engine light, oil, belts,
+  tires, hydraulic leaks); "bleed a diesel" had got the bleeding first aid (fixed).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
