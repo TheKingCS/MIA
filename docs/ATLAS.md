@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2081 files, 440,939 lines; 2081 files describe themselves; 23,631 of 23,777 classes and functions are documented.
+2081 files, 440,994 lines; 2081 files describe themselves; 23,633 of 23,779 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-813 files, 239,296 lines; 11,590 of 11,668 classes and functions documented
+813 files, 239,330 lines; 11,591 of 11,669 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1112,7 +1112,7 @@
 
 ## tests/: the test suite: what each part must do
 
-854 files, 118,181 lines; 9,664 of 9,732 classes and functions documented
+854 files, 118,202 lines; 9,665 of 9,733 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1851,7 +1851,7 @@
 - `tests/test_twenty_fifth_sweep.py`: A sweep (2026-12-01) of making money and producing: a log's board feet by the three log rules and what a sawmill costs and earns (core/log_scale.py), and what homestead goods sell for (core/farm_prices.py), each of which went to the model. Placeholder figures only.
 - `tests/test_twenty_first_sweep.py`: The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar panels to run a chest freezer?" sizes the freezer alone (core/solar_s
 - `tests/test_twenty_fourth_sweep.py`: A sweep (2026-12-01) of the flock, money and haying: eggs on hand straight to get_eggs; what to do with extra eggs and how many hens an egg profit takes (core/egg_sales); when to cut hay by the forecast's dry days (core/homestead_sums.hay_cut); feed spending counting the flock book's feed (the budge
-- `tests/test_twenty_ninth_sweep.py`: A sweep of making and producing (2026-12-01): the jars a bushel makes and the bushels his jars take, from the USDA guide's yields (core/canning_yield.py), a soap batch's lye from the oils he says, worked out by the soap lye calculator (core/soap_said.py, core/eng_calcs), and "what's my profit on a c
+- `tests/test_twenty_ninth_sweep.py`: A sweep of making and producing (2026-12-01): the jars a bushel makes and the bushels his jars take, from the USDA guide's yields (core/canning_yield.py), a soap batch's lye from the oils he says, worked out by the soap lye calculator (core/soap_said.py, core/eng_calcs), "what's my profit on a cutti
 - `tests/test_twenty_second_sweep.py`: A sweep of everyday homestead, money and food questions (2026-12-01) that went to the model, now in code: what he made from one thing ("selling eggs this year", core/money_periods.made), a year's food storage and his days of food (core/preparedness), what a dairy goat or a family cow gives and meat 
 - `tests/test_twenty_seventh_sweep.py`: A multi-turn sweep (2026-12-01) of the older code answers' follow-ups (core/follow_through): a bare count for the question's one animal ("what about 2?" after a steer), a count for "a dozen", sun hours on a solar question, one crop for another ("and peppers?" after tomato plants); and garlic's harve
 - `tests/test_twenty_sixth_sweep.py`: Follow-ups to the newer code answers (a stubbed multi-turn sweep, 2026-12-01: each went to the model): a number and unit for its own ("what about 20 inches?" after a log's board feet; "what if we use 900 kWh a month?" after the off-grid cost), a thing for one of its kind ("what about a cow?" after a

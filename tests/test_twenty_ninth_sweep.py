@@ -4,7 +4,8 @@ tests.test_twenty_ninth_sweep
 
 A sweep of making and producing (2026-12-01): the jars a bushel makes and the bushels his jars take, from the USDA
 guide's yields (core/canning_yield.py), a soap batch's lye from the oils he says, worked out by the soap lye
-calculator (core/soap_said.py, core/eng_calcs), and "what's my profit on a cutting board?" to the product's margin.
+calculator (core/soap_said.py, core/eng_calcs), "what's my profit on a cutting board?" to the product's margin, and
+the briefing's homestead line (core/morning_briefing.homestead_line).
 Placeholder figures only.
 """
 
@@ -48,3 +49,23 @@ def test_the_routes_take_them_and_leave_a_drain_s_lye_and_his_jars_on_hand():
                         ("what's my profit on a cutting board?", "product_margin")):
         assert _route(words) == name, words
     assert _route("how many jars do I have?") != "canning_yield"
+
+
+def test_the_briefing_says_the_homestead_s_day(monkeypatch):
+    """The status report and morning briefing (a sweep, 2026-12-01: it said his list and missions, nothing of the
+    homestead): what tonight's weather means for what's planted and kept, and the hens' week of eggs."""
+    from datetime import datetime
+
+    from core import morning_briefing
+
+    monkeypatch.setattr("core.weather.card", lambda context, fetch=None: {"text": "kept"})
+    monkeypatch.setattr("core.weather_watch.watch", lambda context, today=None, fetch=None, forecast=None: [
+        {"text": "Frost tonight (31°F): cover the tomatoes."}])
+    monkeypatch.setattr("core.egg_sales.flock_numbers", lambda context, today=None: (6, 38.0, 150.0, 20.0))
+    assert morning_briefing.homestead_line(None, datetime(2026, 5, 1, 7)) == \
+        "Frost tonight (31°F): cover the tomatoes. The hens laid 38 eggs in the last 7 days."
+    monkeypatch.setattr("core.weather.card", lambda context, fetch=None: {})
+    monkeypatch.setattr("core.egg_sales.flock_numbers", lambda context, today=None: (0, 0, 0, 0))
+    assert morning_briefing.homestead_line(None, datetime(2026, 5, 1, 7)) == ""
+    monkeypatch.setattr("core.weather.card", lambda context, fetch=None: {"text": "kept"})
+    assert morning_briefing.homestead_line(None, datetime(2026, 5, 1, 7), weather_too=False) == ""

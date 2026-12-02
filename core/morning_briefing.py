@@ -6,7 +6,8 @@ The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-2
 and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his
 day, worked out in code from his records like the evening wrap (core/evening_wrap.py): the forecast kept
 (core/weather.card, never fetched for this), today's list (core/today.py: how many things, and the first, a timed one
-with its time), and the quest log (`quest_line`: the missions closest to done and each one's next step). Through the communication gate like any of her messages (paced, mutable from the message itself).
+with its time), the quest log (`quest_line`: the missions closest to done and each one's next step), and the
+homestead (`homestead_line`: the weather's concerns for his garden, flock and builds, and the hens' week of eggs). Through the communication gate like any of her messages (paced, mutable from the message itself).
 
 Off until he asks (`morning_briefing.hour` unset): "every morning at 7, tell me the weather and my day" sets it
 (`asked`, `set_hour`), "stop the morning briefing" clears it. `briefing(context, now)` is the words; `offer(context,
@@ -150,14 +151,16 @@ def quest_line(context) -> str:
     return f"On your missions: {said}."
 
 
-def briefing(context, now: datetime) -> str:
+def briefing(context, now: datetime, asked: bool = True) -> str:
     """The briefing's words; "" when there's no weather, nothing on the list, no mission on the go and nothing of the
     business. The day is followed by the quest log (`quest_line`: the missions closest to done, each one's next step,
     and an adventure in view offered: core/adventures.morning_line),
     then the business (core/business_morning.line: what came in yesterday; what's waiting on him on Mondays or when
     something joined it, so it isn't said every morning) and the print shop (core/print_shop.morning_line); a holiday in the next
     three days is named at its end (core/holidays.coming_line), and anything of the homestead's at a week or under
-    (core/homestead_health.low_line). Greeted for the hour it's said at (good morning, afternoon or evening), since a
+    (core/homestead_health.low_line), then the homestead's day (`homestead_line`: what tonight's weather means for
+    what's planted and kept, and the hens' week of eggs; the weather's part only when he asks, `asked`, since
+    unprompted the weather watch sends its own, core/weather_watch.offer). Greeted for the hour it's said at (good morning, afternoon or evening), since a
     status report can be asked for any time (`now_said`)."""
     parts = []
     for read, name in ((lambda: weather_today(context), "weather"), (lambda: day_today(context, now.date()), "day")):
@@ -220,17 +223,48 @@ def briefing(context, now: datetime) -> str:
         low = ""
     if low:
         said += f" {low}"
+    yard = homestead_line(context, now, weather_too=asked)  # unprompted, the weather watch says its own
+    if yard:
+        said += f" {yard}"
     return said
 
 
+def homestead_line(context, now: datetime, weather_too: bool = True) -> str:
+    """The homestead in the briefing: what the kept forecast means for what's planted and kept (core/weather_watch:
+    a frost on crops in the ground, heat or a frozen waterer for the flock, rain on a build in progress; at most three;
+    only with `weather_too`),
+    and the hens' last seven days of eggs (core/egg_sales.flock_numbers); "" when there's neither. The forecast already
+    kept, as the rest of the briefing reads it: it never waits on the network."""
+    parts = []
+    try:
+        from core import weather
+        from core.weather_watch import watch
+
+        kept = weather.card(context)  # what's kept (a stale one refreshes on its own thread): never waits on the network
+        found = watch(context, now.date(), forecast=kept) if weather_too and kept and kept.get("text") else []
+        parts += [c["text"] for c in found[:3]]
+    except Exception:  # noqa: BLE001 - never stops the briefing
+        log.exception("Morning briefing: the weather's concerns couldn't be read")
+    try:
+        from core.egg_sales import flock_numbers
+
+        _hens, week, _month, _feed = flock_numbers(context, now.date())
+        if week:
+            parts.append(f"The hens laid {week:g} eggs in the last 7 days.")
+    except Exception:  # noqa: BLE001 - never stops the briefing
+        log.exception("Morning briefing: the flock couldn't be read")
+    return " ".join(parts)
+
+
 def offer(context, now: datetime) -> list:
-    """The daily check's message: only when he asked for it, from his hour on, once a day, TIMELY until noon."""
+    """The daily check's message: only when he asked for it, from his hour on, once a day, TIMELY until noon; the
+    weather's concerns left to the weather watch's own message (`briefing(..., asked=False)`)."""
     from core.communication_gate import TIMELY, Candidate
 
     at = hour(context)
     if at is None or now.hour < at or now.hour >= 12:
         return []
-    said = briefing(context, now)
+    said = briefing(context, now, asked=False)  # the daily message: the weather watch says its own
     if not said:
         return []
     noon = datetime.combine(now.date(), datetime.min.time()) + timedelta(hours=12)

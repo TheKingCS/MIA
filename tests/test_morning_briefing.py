@@ -39,7 +39,7 @@ def test_the_words_are_the_weather_and_his_day(monkeypatch):
 
 
 def test_it_comes_only_when_asked_from_his_hour_until_noon(monkeypatch):
-    monkeypatch.setattr(mb, "briefing", lambda context, now: "Good morning.")
+    monkeypatch.setattr(mb, "briefing", lambda context, now, asked=True: "Good morning.")
     monkeypatch.setattr(mb, "hour", lambda context: None)
     assert mb.offer(SimpleNamespace(), datetime(2026, 11, 26, 8, 0)) == []
     monkeypatch.setattr(mb, "hour", lambda context: 7)
