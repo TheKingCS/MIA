@@ -5137,7 +5137,8 @@ def _then_reply(context, conversation, prompt: str):
     step on his calendar on its day (core/follow_on.planting_reminder), never after a planting question she didn't
     answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate), also with his frost date said in
     between (a line giving the date, never "will frost kill my tomatoes?"); and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
-    answer to that question (core/follow_on.shopping_items) onto the grocery list."""
+    answer to that question (core/follow_on.shopping_items) onto the grocery list; after a day's hay, how long
+    first."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5233,7 +5234,9 @@ def _then_reply(context, conversation, prompt: str):
                       and str(getattr(m, "content", "") or "").strip() == last.strip()), default=None)
             answered = next((str(getattr(m, "content", "") or "") for m in msgs[at + 1:]
                              if getattr(m, "role", "") == "assistant"), "") if at is not None else ""
-            items = follow_on.shopping_items(answered)  # her answer to that question, never whatever she said since
+            items = follow_on.shopping_items(answered, last)  # her answer to that question, never whatever she said since
+            if isinstance(items, str):
+                return items  # a day's hay: how long, first
             if not items and want == "shop":
                 return None
             if items:

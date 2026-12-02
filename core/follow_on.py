@@ -315,11 +315,12 @@ def _number(said: str) -> float:
     return float(said.replace(",", ""))
 
 
-def shopping_items(answer: str) -> Optional[list]:
+def shopping_items(answer: str, asked: str = ""):
     """Pure logic. What to buy from one of her worked-out amounts (`answer`, her reply to the question it follows),
     as grocery-list phrases: a flock's month of layer feed (core/animal_facts.feed_for) and pigs' feed to butcher
     weight (core/homestead_estimates.pig_plan) in whole 50 lb bags, the hay's small square bales (core/livestock_sums), seed potatoes' pounds; None for
-    an answer with no amount to buy, or an amount of 0."""
+    an answer with no amount to buy, or an amount of 0. After a day's hay asked (`asked`: "how much hay does a cow eat
+    a day?"), a sentence asking how long, never the winter's bales her answer also gave (the review)."""
     said = str(answer or "")
     found = re.search(r"of layer feed a day, ([\d,]+(?:\.\d+)?) lb a month\b", said)
     if found:  # the month's pounds in whole bags, rounded up (8 hens' 60 lb is 2 bags: the review)
@@ -331,6 +332,10 @@ def shopping_items(answer: str) -> Optional[list]:
         n = math.ceil(_number(found.group(1)) / 50)
         return [f"{n} bag{'s' if n > 1 else ''} of hog feed (50 lb)"]
     found = re.search(r"\b([\d,]+) small square bales at 50 lb\b", said)  # "1,725" whole (the review)
+    if found and re.search(r"\b(?:a|per|each) day\b|\bdaily\b", asked, re.I) and not re.search(
+            r"\bwinter|\bseason|\byear|\bmonths?\b|\b\d+ (?:days|weeks)\b", asked, re.I):
+        return ("That was a day's hay. Say for how long (\"hay for 2 cows for the winter\") and I'll put the bales "
+                "on the list.")
     if found and re.search(r"\bhay\b", said, re.I) and _number(found.group(1)) > 0:
         return [f"{found.group(1)} small square bales of hay"]
     found = re.search(r"\babout ([\d,]+(?:\.\d+)?) lb of seed potatoes\b", said)

@@ -8,7 +8,7 @@ own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, and pigs to but
 hay or seed amount puts it on the grocery list, read from her answer to that question (core/follow_on.shopping_items
 through core/assistant_turn._then_reply), never from whatever she said since, and a build's materials stay the
 project's. And its fresh review's cases: "add it to my grocery list", bags rounded up, thousands of bales, nothing
-of 0, one pig, the number he says first.
+of 0, one pig, the number he says first; a day's hay asks how long, and the list says the amount it added.
 """
 
 from __future__ import annotations
@@ -118,3 +118,16 @@ def test_the_review_of_the_feed_round():
         said = assistant_turn._then_reply(context, convo("when should I start my tomato seeds?", "x", between, "y",
                                                          "remind me when it's time"), "remind me when it's time")
         assert bool(context.assistant_actions.ran) == made and (said is not None) == made, between
+
+
+def test_a_days_hay_and_the_amount_said_back():
+    """After a day's hay, "add that" asks how long, never the 150-day winter her answer also gave; the winter's hay
+    still goes on; the grocery list says the amount it added (core/assistant_domain_actions, the review)."""
+    day = ("About 25 lb of hay a day (1 cow at 25 lb a day). For a 150-day winter: about 4,312 lb with 15% added for "
+           "what's wasted, 86 small square bales at 50 lb or 4.3 round bales at 1,000 lb.")
+    assert follow_on.shopping_items(day, "how much hay does a cow eat a day?").startswith("That was a day's hay")
+    assert follow_on.shopping_items(day, "how much hay for a cow for the winter?") == ["86 small square bales of hay"]
+    context = E(assistant_actions=_Actions())
+    ask = "how much hay does a cow eat a day?"
+    out = assistant_turn._then_reply(context, _convo(ask, day, "add it to my shopping list"), "add it to my shopping list")
+    assert out.startswith("That was a day's hay") and not context.assistant_actions.ran

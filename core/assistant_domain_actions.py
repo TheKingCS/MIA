@@ -496,7 +496,7 @@ def _action_add_grocery_item(context: AppContext, arguments: dict) -> str:
     """Assistant tool `add_grocery_item`: adds items to the grocery list from phrases ("2 lb ground beef"), skipping ones already on it (said as already on the grocery list when nothing was added). Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
     Given his words, it asks before adding when they don't ask for the list ("I want to start selling eggs").
     Only a sentence clearly about something else (selling, a price, a recipe) asks first; "milk too" and "yes" are
-    the list's."""
+    the list's. An item said with its amount is said back with it ("Added 2 bags of layer feed")."""
     items = _as_list(arguments.get("items")) or _as_list(arguments.get("name"))
     if not items:
         return "What should I add to the grocery list?"
@@ -518,7 +518,8 @@ def _action_add_grocery_item(context: AppContext, arguments: dict) -> str:
             continue
         context.kitchen.add_grocery_item(name, quantity=quantity, unit=unit)
         open_names.add(name.lower())
-        added.append(name)
+        # an amount said goes into the reply too ("2 bags of layer feed", never just "layer feed": a review)
+        added.append(line.strip() if re.match(r"\s*\d", line) else name)
     reply = f"Added {', '.join(added)} to the grocery list." if added else ""
     if skipped:
         names = ", ".join(skipped)
