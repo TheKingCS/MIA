@@ -2838,6 +2838,28 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)
+    # "is it going to freeze tonight?" stays the forecast's own answer (the everyday corpus): frost, covering, killing
+    ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?frost(?: tonight| overnight)?|is "
+                                 r"(?:there|it) (?:a )?(?:frost|freeze) (?:tonight|coming tonight|warning tonight)|(?:should|do) "
+                                 r"(?:i|we) (?:need to )?cover (?:my |the |our )?(?:plants|garden|tomatoes|peppers|beds|crops)(?: "
+                                 r"tonight)?|is it (?:going to be )?cold enough (?:tonight )?to (?:kill|hurt|frost) (?:my |the )?"
+                                 r"(?:plants|garden|tomatoes))\s*[?.!]*\s*$", re.I), True),
+    ("next_freeze", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| will)? (?:the )?next (?:freeze|frost|hard freeze)(?: be)?|when "
+                               r"(?:is|will) it (?:freeze|frost) next)\s*[?.!]*\s*$", re.I), True),
+    ("next_rain", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is it|will it|'s it) (?:going to |gonna )?rain(?: next)?|when(?:'s| is| "
+                             r"will)? (?:the )?next rain(?: be)?|is (?:there )?(?:any )?rain (?:coming|in the forecast)(?: this "
+                             r"week)?)\s*[?.!]*\s*$", re.I), True),
+    ("burn_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) (?:a )?(?:good|safe|ok|okay) (?:day )?to burn (?:brush|the brush pile|"
+                           r"(?:my |the |a )?(?:brush )?pile|leaves|trash|slash)(?: today)?|can (?:i|we) burn (?:brush|the brush "
+                           r"pile|(?:my |the |a )?(?:brush )?pile|leaves|slash) today)\s*[?.!]*\s*$", re.I), True),
+    ("spray_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) too windy to spray|is (?:it|today) (?:a )?(?:good|ok|okay) (?:day )?"
+                            r"to spray(?: (?:the |my )?(?:garden|weeds|trees|orchard|field|fruit trees))?(?: today)?|can (?:i|we) "
+                            r"spray (?:the |my )?(?:garden|weeds|trees|orchard|field|fruit trees) today)\s*[?.!]*\s*$", re.I),
+     True),
+    ("hens_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:should|do) (?:i|we) (?:need to )?(?:bring|put|keep) (?:the |my |our )?"
+                                r"(?:chickens|hens|flock|birds) (?:in|inside)(?: tonight| for the night)?(?:,? (?:it'?s|is it) "
+                                r"(?:too )?cold)?\s*[?.!]*\s*$", re.I), True),
     # the body's figures (core/body_sums, a sweep 2026-12-02); work's burn only for an activity it knows
     ("work_burn", re.compile(r"^\s*(?:hey mia,? )?(?:how many calories (?:does|do|will|would) [^?]{3,60}? burn|how many calories "
                              r"(?:do|does|will|would|did) (?:i|you|a person|we) burn (?:by |when |while |from |in |doing )?"

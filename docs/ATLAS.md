@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2142 files, 450,218 lines; 2142 files describe themselves; 24,026 of 24,172 classes and functions are documented.
+2144 files, 450,527 lines; 2144 files describe themselves; 24,042 of 24,188 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-829 files, 245,559 lines; 11,766 of 11,844 classes and functions documented
+830 files, 245,809 lines; 11,777 of 11,855 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -757,6 +757,7 @@
 - `core/waypoint_actions.py`: Waypoints (core/waypoint_manager.py) through the action contract (core/actions.py), for the web's Maps and Navigation pages: `waypoint.add` (a name and where: from a tap on the map, or typed), `waypoint.edit` (its name, kind and notes; where it is stays) and `waypoint.delete`. The store writes throu
 - `core/waypoint_manager.py`: Backs the Navigation module's waypoint list (modules/navigation/module.py) — docs/ROADMAP.md milestone 10.1. Same persisted-JSON pattern as core/inventory_manager.py: data/waypoints.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
 - `core/weather.py`: The weather on the Dashboard (DEC-0153, Zac 2026-11-11: "yes", she may fetch it online). MIA had no weather source; this is it.
+- `core/weather_calls.py`: The homestead's weather calls from his town's forecast, in code (a weather sweep, 2026-12-02: "will it frost tonight?", "should I cover my plants?", "is it a good day to burn brush?", "is it too windy to spray?", "when is it going to rain next?" and "when is the next freeze?" went to the model):
 - `core/weather_watch.py`: The forecast read against what he's actually got going (brainstorm 2.2, `docs/future/JARVIS_BRAINSTORM.md`; Zac, 2026-11-23: "aware"): a frost tonight against the crops his confirmed garden plans have in the ground, seedlings out hardening off on a cold night, heat and a freezing waterer against his
 - `core/web_about.py`: About MIA (web/about.html, DEC-0142): what MIA can honestly say about herself, on one page, every line from the facts and never from the model: what she is and her real scale (the system map, DEC-0139: files of code, tools, improvement loops, decisions on record, what's sealed on disk, what she's le
 - `core/web_account.py`: The web's Profile and Settings screens (2026-10-07, Zac: the gear's Profile and Settings). Profile is who you are: name, email, country, what MIA helps with, household, password and recovery code. Settings is how MIA behaves for you: the person's own settings from the PC app's Settings (core/person_
@@ -1128,7 +1129,7 @@
 
 ## tests/: the test suite: what each part must do
 
-899 files, 121,186 lines; 9,883 of 9,951 classes and functions documented
+900 files, 121,245 lines; 9,888 of 9,956 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1809,6 +1810,7 @@
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
+- `tests/test_sixty_third_sweep.py`: A weather sweep (2026-12-02): frost tonight and what to cover, the next freeze, the next rain, whether today suits burning brush or spraying, and whether the hens need bringing in, each from his town's forecast in its own unit (core/weather_calls), where the model had answered; his town asked for wi
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
 - `tests/test_skill_manager.py`: Unit tests for core.skill_manager.SkillManager — isolates _DATA_DIR _SKILL_DEFINITIONS_FILE/_SKILL_PROGRESS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file. Definitions are written directly to the isolated file per test (not the real seeded data/skill_def
 - `tests/test_skill_patterns.py`: Unit tests for core.skill_patterns — isolates _DATA_DIR for profile/skill/insight files into a tmp_path scratch area, same monkeypatch pattern as test_mission_patterns.py's own isolated_paths.
