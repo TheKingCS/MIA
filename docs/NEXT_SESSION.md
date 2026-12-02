@@ -188,7 +188,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   sheet's weight, sandpaper. Its review: grit only for wood or drywall, a machine screw or bolt never a wood screw's
   pilot, a header/rafter/deck span pointed to its own table, 16d sinkers 3 1/4 in, the IRC's drain slopes, A153.
   Then trucks and the tractor (core/truck_facts.py): tongue weight, towing and payload, gravel and firewood by the
-  load, hitch balls, trailer tires, greasing, jump-starting, a small engine's oil.
+  load, hitch balls, trailer tires, greasing, jump-starting, a small engine's oil. "How much does a cord of wood
+  weigh?" now leads with the weight (core/firewood). The truck round's review: tongue weight from the weight said
+  with its unit (never "16 ft" or "2 axle"), kg and tons; a ball joint, a tow truck, "carry over", jumping a fence
+  never a hitch's answer; an old tractor's 6 volts warned of.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
