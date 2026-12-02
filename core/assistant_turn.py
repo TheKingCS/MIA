@@ -2843,9 +2843,13 @@ _OWN_TOOLS = (
                               r"now|now|in the bank|saved|in total|altogether))?|what(?:'s| is) (?:my|our) (?:cash|money) "
                               r"(?:on hand|situation)|how much (?:do (?:i|we) have|is) in (?:the bank|my accounts?|savings))"
                               r"\s*[?.!]*\s*$", re.I), True),
-    ("money_ahead_by", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| was) (?:my|our) (?:profit|net|bottom line)(?: (?:for )?(?:this|"
-                                  r"last) (?:year|month)| so far(?: this (?:year|month))?)?|(?:am|are) (?:i|we) (?:ahead|in the "
-                                  r"black|making money|in the red|behind)(?: (?:this|last) (?:year|month)| so far)?|did (?:i|we) "
+    # a bare "am I behind" may be a schedule's, a bare "my net" a net worth's (the review): a period or a money word said
+    ("money_ahead_by", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| was) (?:my|our) (?:profit|bottom line)(?: (?:for )?(?:this|"
+                                  r"last) (?:year|month)| so far(?: this (?:year|month))?)?|what(?:'s| is| was) (?:my|our) net (?:for "
+                                  r")?(?:this|last) (?:year|month)|(?:am|are) (?:i|we) (?:in the black|making money|in the red)(?: "
+                                  r"(?:this|last) (?:year|month)| so far)?|(?:am|are) (?:i|we) (?:ahead|behind)(?: on money| "
+                                  r"financially)?(?: (?:this|last) (?:year|month)| so far(?: this (?:year|month))?)|(?:am|are) "
+                                  r"(?:i|we) (?:ahead|behind) (?:on money|financially)|did (?:i|we) "
                                   r"(?:come out ahead|make money) (?:this|last) (?:year|month))\s*[?.!]*\s*$", re.I), True),
     # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
     ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
@@ -4946,7 +4950,7 @@ def _holiday_reply(context, prompt: str):
 
 
 _OVER_BUDGET = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:am i|are we|is anything|anything)\s+(?:over|under|on|within|staying "
-                          r"on|staying within|keeping to|sticking to)\s+(?:my\s+|our\s+|the\s+)?budgets?|how am i doing on "
+                          r"on|staying within|keeping to|sticking to)\s+(?:my\s+|our\s+|the\s+)?budgets?|how (?:am i|are we) doing on "
                           r"(?:my\s+|our\s+|the\s+)?budgets?)"
                           r"(?:\s+(?:anywhere|on anything|at all|this month|yet|so far))?\s*\??\s*$", re.I)
 
