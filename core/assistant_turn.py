@@ -2905,6 +2905,15 @@ _OWN_TOOLS = (
                               r"(?:biggest|largest|highest|most expensive) bill|which bill (?:is|costs) (?:the )?most|"
                               r"what(?:'s| is) (?:my|our) (?:hourly|labor|labour) rate|how much do (?:i|we) charge "
                               r"(?:an|per) hour)\s*[?.!]*\s*$", re.I), True),
+    # a food's nutrition and his next appointment (a life sweep, 2026-12-01: both went to the model)
+    ("nutrition_in", re.compile(r"^(?!.*\b(?:my|today|yesterday|diet|meals?|lunch|dinner|breakfast|plan|that|this)\b)\s*"
+                                r"(?:hey mia,? )?(?:how many (?:calories|kcal|carbs|grams of (?:protein|fat|carbs))|how "
+                                r"much (?:protein|fat|carbs?)|what(?:'s| is| are) the (?:calories|nutrition|macros)) "
+                                r"(?:are |is )?in (?:a |an |one |\d|half|two|three|four|five|six)[^?]{2,40}?\s*[?.!]*\s*$",
+                                re.I), True),
+    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our) next (?:appointment|event|"
+                                        r"meeting)|what(?:'s| is) (?:my|our) next (?:appointment|event|meeting))"
+                                        r"\s*[?.!]*\s*$", re.I), True),
     ("set_hourly_rate", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:hourly |labor |labour |shop )?rate is \$?\s?\d{1,4}"
                                    r"(?:\.\d{1,2})?\s*(?:dollars?|bucks)?\s*(?:an|per|a|/)\s*(?:hour|hr))\s*[?.!]*\s*$",
                                    re.I), True),

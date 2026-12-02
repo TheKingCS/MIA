@@ -88,7 +88,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None) -> str:
     "Friday", "this week"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
     nothing then and the next one coming up; with no day named, what's coming up from today (never what's past), the
     soonest first.
-    "This week", "next week", the weekends and "next Friday" are their own days (`_range`)."""
+    "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
+    appointment?" the soonest one alone."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -107,6 +108,12 @@ def listing(events: list, words: str = "", today: Optional[date] = None) -> str:
     ahead = _coming(events, today)
     if not ahead:
         return "Nothing coming up on your calendar."
+    if re.search(r"\bnext (?:appointment|event|meeting|thing)\b", str(words or ""), re.I):
+        # "when's my next appointment?" (a life sweep, 2026-12-01): the soonest one alone
+        first_day, first = ahead[0]
+        when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
+            first_day.strftime("%A, %B ") + str(first_day.day)
+        return f"Your next one: {_line(first, first_day).lstrip('- ')} ({when})."
     return "Coming up on your calendar:\n" + "\n".join(_line(e, d) for d, e in ahead[:10])
 
 

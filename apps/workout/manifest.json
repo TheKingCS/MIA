@@ -51,6 +51,7 @@
       "get_wallet",
       "get_workout_summary",
       "log_meal_eaten",
+      "nutrition_in",
       "log_sleep",
       "log_workout",
       "set_fitness_target",
@@ -152,7 +153,8 @@
       "set_weight_goal": "act_within_grant",
       "set_fitness_target": "act_within_grant",
       "food_today": "observe",
-      "log_meal_eaten": "act_within_grant"
+      "log_meal_eaten": "act_within_grant",
+      "nutrition_in": "observe"
     },
     "outside": []
   },

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2110 files, 445,331 lines; 2110 files describe themselves; 23,815 of 23,961 classes and functions are documented.
+2112 files, 445,487 lines; 2112 files describe themselves; 23,822 of 23,968 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-819 files, 242,237 lines; 11,665 of 11,743 classes and functions documented
+820 files, 242,342 lines; 11,668 of 11,746 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -478,6 +478,7 @@
 - `core/night_school.py`: Night School (DEC-0100; Zac, 2026-11-06: "MIAs night school module where she spends time every night with Claude learning how to build herself into the best version of herself, doing tests, building her skills and proving her capabilities. I want that happening asap."). The full design is `docs/NIGH
 - `core/notification_manager.py`: A system-wide notification service any module can raise an alert through — low battery, backup complete, a medication reminder, a weather warning, etc. — without needing to know anything about how notifications are displayed.
 - `core/nutrition.py`: A recipe's nutrition facts per serving (DEC-0020): what the person typed into the recipe wins, nutrient by nutrient; the rest is worked out from its ingredients with MIA's built-in food table (core/food_table.py). Each answer says where it came from, so a screen can show "from your recipe" or "worke
+- `core/nutrition_said.py`: "How many calories in a dozen eggs?" and "how much protein in a chicken breast?" from MIA's own food table (core/food_table: USDA FoodData Central, offline), in code (a life sweep, 2026-12-01: both went to the model, which would guess). His words give the amount ("a dozen", "2", "a pound of", "100 g
 - `core/obligation_actions.py`: Obligations' actions (DEC-0040, core/obligations.py) on the action contract: proposed in plain words, approved, run, undoable. Grown-ups only (money and legal matters).
 - `core/obligations.py`: Tax and compliance obligations (DEC-0040; the Business OS spec's first increment, docs/BUSINESS_OS_AUDIT.md): every filing, payment, permit, licence, registration, inspection and renewal the household has to keep, in one list with one calendar.
 - `core/observations_web.py`: Observations' web screen (web/observations.html): what MIA has noticed, in two kinds, read only, as on the desktop:
@@ -1118,7 +1119,7 @@
 
 ## tests/: the test suite: what each part must do
 
-877 files, 119,621 lines; 9,773 of 9,841 classes and functions documented
+878 files, 119,672 lines; 9,777 of 9,845 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1365,6 +1366,7 @@
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
+- `tests/test_forty_fifth_sweep.py`: A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my next appointment?" as the soonest event alone (core/calendar_move.lis
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
 - `tests/test_forty_fourth_sweep.py`: A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through core/region), "how close am I to being self sufficient?" to the self-r
 - `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the

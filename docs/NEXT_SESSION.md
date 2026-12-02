@@ -143,6 +143,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   a tractor bought or rented, what to charge to build a coop or shed for someone (materials, his hours, a margin).
   A fresh review of the decisions and bills found eight misreadings ("car" matching a Carpet bill, "3 days at 8
   hours" as 8, any "or" turning an animal question into a comparison...): fixed, each tested.
+  Then a food's calories and protein from the USDA food table (core/nutrition_said.py), his next appointment, and
+  "plan my day" as an example of the today plan.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
