@@ -3,15 +3,19 @@ core.making_facts
 ===================
 
 Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the
-model). `making_rule` answers by what his words ask (`RULES`): a gallon of wine's sugar, a sourdough starter's days,
-mushrooms on logs, how many plants to save seed from, a hive's beeswax, a hog's lard. Maple syrup's sap and taps are
-core/maple_syrup's, a sheep's wool core/livestock_sums'.
+model). `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
+gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days, mushrooms on logs, how many plants to save
+seed from, a hive's beeswax, a hog's lard. Each row asks for its own subject with a quantity or how-to word, so "are
+the mushrooms on my firewood poisonous?" (a safety question), "lard vs butter", "beeswax wraps" or "is there sugar in
+wine?" are never these answers (the review, 2026-12-02). Maple syrup's sap and taps are core/maple_syrup's, a sheep's
+wool core/livestock_sums'.
 
 Usual figures, said as such. Read only.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Optional
 
@@ -19,33 +23,78 @@ from core.logger import get_logger
 
 log = get_logger(__name__)
 
-# (what his words ask, the answer), checked in order
+SUGAR_POINTS_A_LB = 46  # gravity points a pound of sugar adds to a gallon
+_GALLONS = re.compile(r"\b(\d+(?:\.\d+)?|a|one|two|three|four|five|six|ten)\s*(?:-\s*)?gallons?\b", re.I)
+_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10}
+
+
+def _gallons(said: str) -> float:
+    """Pure logic. The gallons his words give ("5 gallons", "a gallon"), 1 when none."""
+    found = _GALLONS.search(said)
+    if not found:
+        return 1.0
+    word = found.group(1).lower()
+    return float(_WORDS.get(word) or word)
+
+
+def _lb(value: float) -> str:
+    """Pure logic. Pounds as said: "1.5", "8", "12.5"."""
+    return f"{value:.1f}".rstrip("0").rstrip(".")
+
+
+def brew_sugar(words: str) -> Optional[str]:
+    """Pure logic. For "how much sugar for 5 gallons of wine?": hard cider's (juice alone, at most about half a pound
+    a gallon more), mead's honey (about 3 lb a gallon for a dry one) or fruit wine's sugar (about 1 1/2 to 2 lb a gallon
+    with the fruit, for a starting gravity near 1.085 to 1.095, each pound adding about 46 points), scaled to the
+    gallons said; None unless a batch is asked about."""
+    said = str(words or "")
+    if not re.search(r"\bhow much (?:sugar|honey)\b[^?]*\b(?:for|to make|per|a|in (?:a |my )?(?:batch|gallon|\d))\b",
+                     said, re.I) or re.search(r"\b(?:glass|bottle|serving|calories|is there)\b", said, re.I):
+        return None
+    gallons = _gallons(said)
+    many = f"{gallons:g} gallon{'s' if gallons != 1 else ''}"
+    if re.search(r"\bcider\b", said, re.I):
+        return (f"Hard cider is usually just the juice: good apple juice ferments to about 5 to 7% alone (a starting "
+                f"gravity of about 1.045 to 1.060). For a stronger one, up to about {_lb(0.5 * gallons)} lb of sugar for "
+                f"{many} (about half a pound a gallon, to about 8%); much more makes apple wine.")
+    if re.search(r"\b(?:mead|honey)\b", said, re.I):
+        return (f"Mead: about {_lb(3 * gallons)} lb of honey for {many} for a dry one (about 3 lb a gallon), "
+                f"{_lb(3.5 * gallons)} to {_lb(4 * gallons)} lb for a sweeter one; check it with a hydrometer.")
+    if not re.search(r"\b(?:wine|wines)\b", said, re.I):
+        return None
+    return (f"For {many} of fruit wine at about 11 to 12%: about {_lb(1.5 * gallons)} to {_lb(2 * gallons)} lb of sugar "
+            f"with the fruit (about 1 1/2 to 2 lb a gallon), aiming for a starting gravity near 1.085 to 1.095 on a "
+            f"hydrometer; the fruit's own sugar counts, so measure the must first and add sugar to reach it (each pound "
+            f"in a gallon adds about {SUGAR_POINTS_A_LB} points). Past about 1.110 most wine yeasts stall.")
+
+
+# (what his words ask, the answer), checked in order; each asks for its subject with a quantity or how-to word
 RULES = (
-    (r"\bsugar\b[^?]*\b(?:wine|mead|cider)\b|\b(?:wine|mead|cider)\b[^?]*\bsugar\b|\bhoney\b[^?]*\bmead\b",
-     "For a gallon of fruit wine at about 11 to 12% alcohol: about 2 to 2 1/2 lb of sugar with 3 to 5 lb of fruit "
-     "(a starting gravity near 1.090 on a hydrometer, which is the real measure: sweeter fruit needs less). Mead: about "
-     "3 lb of honey a gallon for a dry one. Dissolve it in, add the yeast, and let it ferment out under an airlock."),
-    (r"\bsourdough\b[^?]*\bstarter\b|\bstarter\b[^?]*\bsourdough\b",
-     "A sourdough starter takes about 5 to 7 days to be ready, sometimes up to two weeks: equal weights of flour and "
-     "water, fed once or twice a day (discard all but a spoonful or so, then feed), at room temperature. It's ready when "
-     "it doubles within 4 to 8 hours of a feeding and smells pleasantly sour. Whole wheat or rye flour gets it going "
-     "faster."),
-    (r"\bmushrooms?\b[^?]*\blogs?\b|\blogs?\b[^?]*\bmushrooms?\b|\bshiitake\b|\boyster mushrooms?\b",
+    (r"(?![^?]*\b(?:poison\w*|safe|edible|eat|identify|toxic|wild)\b)(?:\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b[^?]*"
+     r"\bmushrooms?\b|\bmushrooms?\b[^?]*\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b|\bgrow\w* (?:shiitake|oyster mushrooms?)\b)",
      "Mushrooms on logs (shiitake the easiest): fresh-cut hardwood, oak best, 3 to 6 in across and 3 to 4 ft long, cut "
      "in late winter and inoculated within a few weeks. Drill holes 5/16 in (or the plug's size) about 6 in apart in "
      "rows 2 to 3 in apart, staggered; tap in plug spawn and seal each with wax. Stack them in shade, keep them moist "
      "(soak a dry log a day); they fruit in 6 to 18 months, then for 3 to 5 years. Oyster mushrooms prefer poplar or "
-     "willow and come sooner."),
-    (r"\b(?:save|saving|saved)\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\b(?:save|saving)\b",
+     "willow and come sooner. Eat only what you grew from known spawn."),
+    (r"\b(?:how long|how many days)\b[^?]*\bsourdough\b[^?]*\bstarter\b|\bsourdough starter\b[^?]*\b(?:how long|days|"
+     r"ready)\b",
+     "A sourdough starter takes about 5 to 7 days to be ready, sometimes up to two weeks: equal weights of flour and "
+     "water, fed once or twice a day (discard all but a spoonful or so, then feed), at room temperature. It's ready when "
+     "it doubles within 4 to 8 hours of a feeding and smells pleasantly sour. Whole wheat or rye flour gets it going "
+     "faster."),
+    (r"(?![^?]*\b(?:packets?|store|storing|where)\b)\bhow many (?:plants|seeds)\b[^?]*\bsave\b|\bsave seeds? from how many\b",
      "How many plants to save seed from: for self-pollinators (tomatoes, beans, peas, lettuce) a few good plants keep "
      "the variety; for crops that cross by wind or insects, more: squash 5 or more and kept apart from other squash of "
-     "the same species, and corn 100 plants or more or it weakens. Save from the best plants, never the first or last "
-     "fruit alone, and dry seed well before storing it cool and dark."),
-    (r"\bbees ?wax\b",
+     "the same species, and corn 100 plants or more or it weakens. Hybrids (F1) don't come true from seed, so save "
+     "from open-pollinated kinds; biennials (carrots, beets, cabbage, onions) only set seed in their second year. Save "
+     "from the best plants and dry seed well before storing it cool and dark."),
+    (r"(?![^?]*\b(?:wraps?|candles?|polish|lip|balm)\b)\bhow much (?:bees ?)?wax\b[^?]*\b(?:hives?|colony|bees)\b",
      "A hive gives about 1 to 2 lb of beeswax a year, mostly from the cappings cut off at harvest (about 1 to 2 lb "
      "of wax for every 100 lb of honey) and old comb rendered down. Melt it in water, strain it through cloth, and "
      "let it set into a block."),
-    (r"\blard\b|\b(?:render\w*)\b[^?]*\b(?:fat|tallow)\b|\btallow\b",
+    (r"(?![^?]*\b(?:vs|versus|or butter|instead of|candles?|soap)\b)\bhow much lard\b|\bhow (?:do|can|should) (?:i|we) "
+     r"render (?:lard|fat|leaf fat|pork fat)\b",
      "A 250 lb hog gives about 20 to 30 lb of fat to render (more from a lard breed like a Mangalitsa or Berkshire), "
      "about 15 to 25 lb of lard: the leaf fat around the kidneys (2 to 4 lb) makes the finest, for pastry; back fat "
      "the rest. Render it slowly over low heat, strain it, and keep it cool; beef suet renders to tallow the same way."),
@@ -53,8 +102,12 @@ RULES = (
 
 
 def making_rule(words: str) -> Optional[str]:
-    """Pure logic. The figure his words ask about (`RULES`), or None."""
+    """Pure logic. The figure his words ask about: a batch's sugar (`brew_sugar`), else the first of `RULES` that
+    matches; None otherwise."""
     said = str(words or "")
+    brewed = brew_sugar(said)
+    if brewed:
+        return brewed
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer
@@ -62,15 +115,16 @@ def making_rule(words: str) -> Optional[str]:
 
 
 def register_making_fact_actions(registry) -> None:
-    """Registers making_rule (the Kitchen's, beside canning and soap): read only."""
+    """Registers making_rule (the Kitchen's, beside canning and soap; wine, mead and cider by the batch): read only."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="making_rule", domain="kitchen",
-        description="Making things on the homestead: wine's sugar, a sourdough starter, mushrooms on logs, saving seed, "
-                    "a hive's beeswax, a hog's lard.",
+        description="Making things on the homestead: wine's, mead's or cider's sugar, a sourdough starter, mushrooms "
+                    "on logs, saving seed, a hive's beeswax, a hog's lard.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: making_rule(str(a.get("question") or "")) or (
-            "Which one? I know wine's sugar, a sourdough starter, mushrooms on logs, saving seed, beeswax and lard."),
+            "Which one? I know wine's, mead's and cider's sugar, a sourdough starter, mushrooms on logs, saving seed, "
+            "beeswax and lard."),
         prompt_arg="question", trigger_phrases=("sourdough starter", "mushrooms on logs", "how much lard")))

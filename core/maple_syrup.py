@@ -12,6 +12,8 @@ water's boiling point (about 219 F at sea level).
 
 - `say(context, words)`: for "I want to make maple syrup", "how many trees do I need for a gallon?": the taps and
   trees for the gallons his words want (one when none is said), when to tap, what it takes, and how to finish it.
+- `taps_for(words)`: for "how many taps per tree?" or "on a 20 inch tree": a maple's taps by its diameter at chest
+  height (`TAPS_BY_DIAMETER`: under 10 inches none, 10 to 17 one, 18 to 24 two, 25 and up three).
 
 Read only. Nothing here is his record; it's the rule of thumb, said as that.
 """
@@ -46,9 +48,33 @@ def gallons_wanted(words: str) -> Optional[float]:
     return many / SAP_TO_SYRUP if found.group("sap") else many  # "40 gallons of sap" is a gallon of syrup
 
 
+# a tree's taps by its trunk's diameter at chest height: (up to inches, taps), the usual conservative guidance
+TAPS_BY_DIAMETER = ((9, 0), (17, 1), (24, 2), (999, 3))
+
+
+def taps_for(words: str) -> str:
+    """Pure logic. For "how many taps per tree?": a maple's taps by its diameter at chest height (`TAPS_BY_DIAMETER`),
+    for the inches his words give, else the whole rule."""
+    found = re.search(r"\b(\d{1,2})\s*(?:-\s*)?(?:inch(?:es)?|in\b|\")", str(words or ""), re.I)
+    rule = ("under 10 inches across at chest height, none yet; 10 to 17 inches, one tap; 18 to 24, two; 25 and up, "
+            "three, never more")
+    if found:
+        inches = int(found.group(1))
+        taps = next(t for top, t in TAPS_BY_DIAMETER if inches <= top)
+        said = "no taps yet (let it grow)" if taps == 0 else f"{taps} tap{'s' if taps != 1 else ''}"
+        return (f"A {inches} inch maple: {said}. The rule: {rule}. Each tap gives about 10 gallons of sap a season, "
+                "about a quart of syrup; move the hole a few inches each year.")
+    return (f"Taps by the tree's diameter at chest height: {rule}. Each tap gives about 10 gallons of sap a season, "
+            "about a quart of syrup; move the hole a few inches each year.")
+
+
 def say(context, words: str = "") -> str:
     """The taps and trees for the syrup his words want (a gallon when none is said), when to tap, what it takes and
-    how to finish it; "when do I tap?" leads with when."""
+    how to finish it; "when do I tap?" leads with when; "how many taps per tree?" a tree's taps by its size
+    (`taps_for`)."""
+    if re.search(r"\bhow many taps\b[^?]*\btrees?\b|\btaps (?:per|on|in|for) (?:a |each )?(?:\d+ ?(?:inch|in)\w* )?"
+                 r"(?:maple )?tree\b", str(words or ""), re.I):
+        return taps_for(words)
     when = ("Tap in late winter, when days thaw above freezing after nights below it; the run lasts 4 to 6 weeks, and "
             "it's over when the buds swell (the syrup turns bitter). ")
     if re.search(r"\bwhen\b", str(words or ""), re.I):
@@ -57,13 +83,14 @@ def say(context, words: str = "") -> str:
 
 
 def _amounts(gallons: float, when: str = "") -> str:
-    """Pure logic. The sap, taps and trees for `gallons` of syrup, `when` to tap, what it takes and the finish."""
+    """Pure logic. The sap, taps and trees for `gallons` of syrup (a tree 10 to 17 inches one tap, 18 to 24 two:
+    `TAPS_BY_DIAMETER`), `when` to tap, what it takes and the finish."""
     sap = gallons * SAP_TO_SYRUP
     taps = max(1, math.ceil(sap / SAP_A_TAP))
     amount = f"{gallons:g} gallon{'s' if gallons != 1 else ''}"
     return (f"For {amount} of syrup: about {sap:g} gallons of sap (it's about 2% sugar, so 40 to 1), and at about "
-            f"10 gallons a tap a season, about {taps} tap{'s' if taps != 1 else ''}; a sugar maple 10 to 12 inches "
-            "across at chest height takes one tap, about 18 to 20 inches two, so that's about "
+            f"10 gallons a tap a season, about {taps} tap{'s' if taps != 1 else ''}; a sugar maple 10 to 17 inches "
+            "across at chest height takes one tap, 18 to 24 inches two, so that's about "
             f"{taps} tree{'s' if taps != 1 else ''} of the smaller size (red and black maples work too, a little less "
             f"sweet). {when}You need spiles (taps), buckets or tubing, and a way to boil a lot of water outdoors: the steam is "
             "too much for a kitchen. Keep the sap cold and boil it within a day or two; it's syrup at 7 degrees F "

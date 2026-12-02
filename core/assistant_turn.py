@@ -2496,7 +2496,7 @@ _OWN_TOOLS = (
                                r"syrup)?|"
                                # a sweep, 2026-12-02: these went to the model
                                r"how much sap (?:to make|for|makes) (?:a|one|\d+) (?:gallons?|quarts?)(?: of (?:maple )?syrup)?|"
-                               r"how many taps (?:per|on|in|can (?:i|we) put (?:in|on)) (?:a |one |each |my )?(?:maple )?tree)"
+                               r"how many taps (?:per|on|in|for|can (?:i|we) put (?:in|on)) [^?]{0,25}?\btrees?\b[^?]{0,25}?)"
                                r"\s*[?.!]*\s*$", re.I), True),
     # a side business from what he has (the twentieth sweep: the business plan had asked what his skills were)
     # (with no money said, "what side business could I start?" is core/side_hustle's, which this builds on)
@@ -2689,8 +2689,8 @@ _OWN_TOOLS = (
                                 r"\s*[?.!]*\s*$", re.I), True),
     # what a dairy goat, a family cow or a sheep gives; how long compost takes; making his own fertilizer (a sweep,
     # 2026-12-01: each went to the model); never "how much milk do I have" (the pantry) or "how much compost do I need"
-    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:milk|wool) (?:from|off|per) (?:a|an|one|each) (?:dairy )?"
-                                   r"(?:goat|cow|sheep|ewe)\s*[?.!]*\s*$)|^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
+    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:milk|wool) (?:from|off|per) (?:a |an |one |each )?(?:dairy )?"
+                                   r"(?:goat|cow|sheep|ewe)(?: (?:a|per|each) (?:day|year))?\s*[?.!]*\s*$)|^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
                                    r"my|our|\d{1,2}|two|three|four|five|six) (?:(?:dairy|milk|family|jersey|nubian|"
                                    r"nigerian dwarf|alpine|lamancha) )?(?:goats?|does|cows?|sheep|ewes?) (?:give|make|"
                                    r"produce)(?: (?:a|per) (?:day|year))?\s*[?.!]*\s*$", re.I), True),
@@ -2850,12 +2850,13 @@ _OWN_TOOLS = (
                                  r"\s*[?.!]*\s*$", re.I), True),
     # making things (core/making_facts, a sweep 2026-12-02), only when its table has the figure
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:sugar|honey) (?:for|in|to make|do (?:i|you|we) (?:need|use) "
-                               r"for) (?:a|one|\d+|five) (?:gallons?|batch) of (?:wine|mead|cider|fruit wine)|how (?:long|many "
+                               r"for) (?:a|one|\d+(?:\.\d+)?|two|three|five|six|ten) (?:gallons?|batch) of (?:wine|mead|"
+                               r"cider|hard cider|fruit wine)|how (?:long|many "
                                r"days) (?:does it take to|to|does a|before a) (?:make|start|get) (?:a )?sourdough starter(?: "
                                r"(?:going|ready|takes?))?|how long does (?:a )?sourdough starter take(?: to (?:get going|be "
                                r"ready))?|how (?:do|can|should) (?:i|we) grow (?:shiitake |oyster )?mushrooms on logs|how many "
                                r"(?:plants|seeds) should (?:i|we) save(?: seeds? from)?|how many plants (?:do|should) (?:i|we) "
-                               r"save seeds? from|how much (?:bees ?wax|wax) (?:from|does|do|will|can) (?:a|one|my|each) hives?"
+                               r"save seeds? from|how much (?:bees ?wax|wax) (?:from|does|do|will|can) (?:a|one|my|each) (?:bee )?hives?"
                                r"(?: (?:give|make|produce))?|how much lard (?:from|does|do|will|can) (?:a|one|my|the) (?:\d+ "
                                r"lb )?(?:pig|hog)(?: (?:give|make|produce))?)\s*[?.!]*\s*$", re.I), True),
     # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)

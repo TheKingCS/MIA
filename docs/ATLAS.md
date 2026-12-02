@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2147 files, 450,900 lines; 2147 files describe themselves; 24,058 of 24,204 classes and functions are documented.
+2147 files, 451,006 lines; 2147 files describe themselves; 24,063 of 24,209 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-831 files, 246,041 lines; 11,784 of 11,862 classes and functions documented
+831 files, 246,123 lines; 11,788 of 11,866 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -423,7 +423,7 @@
 - `core/maintenance_manager.py`: Backs the Maintenance module (modules/maintenance/module.py) — recurring upkeep tracking for anything the user owns that needs it: vehicles, power equipment (mower, e-bike), appliances, the property itself, and tools. Same persisted-JSON pattern as core.journal_manager.JournalManager core.calendar_m
 - `core/maintenance_said.py`: His upkeep, asked in his words and answered from his maintenance records (a sixteenth live sweep, 2026-12-01: "when did I last change the truck's oil?" was "nothing about it in our conversations", "what maintenance is due?" asked him what kind he meant; and "I need to change the oil in the truck" ha
 - `core/make_next.py`: "What should I make next?" (Jarvis brainstorm, round 11: his businesses, from his own records): the workshop's products that sell, against what's on the shelf and what each one earns an hour, so the next build is the one that both runs out soonest and pays best.
-- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). `making_rule` answers by what his words ask (`RULES`): a gallon of wine's sugar, a sourdough starter's days, mushrooms on logs, how many plants to save seed from, a hive's beeswax, a
+- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days
 - `core/map_share_actions.py`: Showing MIA's places on TAK apps on the local network (build plan step 14, DEC-0099; `docs/MAPS_AND_COMMS.md`), through the action contract (core/actions.py): `map.tak_share` sends each waypoint once as a Cursor on Target event over UDP multicast with a one-hop limit, so it never leaves the network 
 - `core/map_tile_cache.py`: Disk-backed cache for real basemap tiles — the actual "offline maps" imagery gui/widgets/tile_map_view.py renders, unlike gui/widgets/waypoint_map_canvas.py's schematic waypoint plot (which has no basemap imagery at all, by design — see that module's docstring).
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
@@ -1130,7 +1130,7 @@
 
 ## tests/: the test suite: what each part must do
 
-902 files, 121,386 lines; 9,897 of 9,965 classes and functions documented
+902 files, 121,410 lines; 9,898 of 9,966 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
