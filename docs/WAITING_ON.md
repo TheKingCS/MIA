@@ -16,6 +16,10 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    XTX. To fix: quit MIA and Ollama (the llama in the system tray: Quit Ollama), download the current installer from
    ollama.com and run it, then start Ollama and MIA again. Her answers say "on the processor (the graphics card isn't
    in use)" while it's still happening.
+   Found 2026-12-01 in Ollama's own logs: the update couldn't replace `lib\ollama\ggml-base.dll` (in use), aborted,
+   and its rollback left the AMD library folder (`lib\ollama\rocm_v7_1`) deleted, so the card isn't found. The 0.40.19
+   installer is already downloaded at `%LOCALAPPDATA%\Ollama\OllamaSetup.exe`: with every Ollama window and the tray
+   app quit (Task Manager: no ollama.exe or llama-server.exe left), run it. Then `ollama ps` should say "100% GPU".
 
 ### The homestead's records (2026-12-01)
 
