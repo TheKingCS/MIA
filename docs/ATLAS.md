@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2121 files, 447,179 lines; 2121 files describe themselves; 23,891 of 24,037 classes and functions are documented.
+2123 files, 447,492 lines; 2123 files describe themselves; 23,903 of 24,049 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-822 files, 243,510 lines; 11,704 of 11,782 classes and functions documented
+823 files, 243,754 lines; 11,711 of 11,789 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -381,6 +381,7 @@
 - `core/kitchen_actions.py`: Every change the Kitchen screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py, from the shared table in core/record_actions.py: recipes (add, edit, delete, their ingredients written one per line), the pantry (add, edit, delete), the grocery list (add, check of
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
+- `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
 - `core/lab_actions.py`: The development lab's changes as action kinds (DEC-0058, core/dev_lab.py): start a proposal (lab, write, check), approve one into the running MIA, reject one. Grown-ups only, never from the glasses; the long steps (the coder, the test suite) run in the background and say when they're done. "Approve"
 - `core/lab_ask.py`: Ask MIA, on a course's page (Zac, 2026-11-25: "an ask MIA button or text bar where I can get more detailed info or ask why something is done the way she says"). His question goes to the model with what he's looking at, assembled here from core's own records, never from the page: the lab (why, steps,
 - `core/lab_page.py`: The course page (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; web/course.html): one frame for every course on MIA's learning paths, the first Build With ESP32 (core/esp32_path.py).
@@ -1121,7 +1122,7 @@
 
 ## tests/: the test suite: what each part must do
 
-885 files, 120,196 lines; 9,810 of 9,878 classes and functions documented
+886 files, 120,265 lines; 9,815 of 9,883 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1344,6 +1345,7 @@
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
 - `tests/test_fiftieth_sweep.py`: A money sweep (2026-12-02): plain arithmetic said in words, a markup from two prices, interest on a sum, how long a balance takes to pay off and what saving a month comes to, each worked out in code (core/money_math) where the local model had been trusted with the arithmetic; and lookalikes ("what i
+- `tests/test_fifty_first_sweep.py`: A kitchen sweep (2026-12-02): whole tomatoes' water-bath time from the USDA's table (sauce, juice, stewed and raw-packed without liquid still none), safe cooking temperatures, sauerkraut's salt, jerky, bread's yeast, butter and cheese from milk, and honey from a frame, each in code (core/canning_tim
 - `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan
 - `tests/test_file_operations.py`: Unit tests for modules.files_mod.file_operations. All filesystem operations run against pytest's tmp_path, never real project or user files.
 - `tests/test_finance_manager.py`: Unit tests for core.finance_manager. parse_snapshot_content() is tested directly (pure, no filesystem I/O). FinanceManager itself is tested against a real tmp_path watched folder (isolating both the persisted-storage _DATA_DIR/_SNAPSHOTS_FILE, same monkeypatch pattern as test_journal_manager.py's is

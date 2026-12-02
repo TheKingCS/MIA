@@ -159,7 +159,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   fence around so many acres (core/more_sums.py). A fresh review of those found 23 misreadings (a comma read as 0,
   "3 walls" as a ceiling, epoxy as two-stroke mix, a car's air filter as a furnace's...): fixed, each tested (K-0526).
   Then plain arithmetic, a markup, interest, a loan's payoff and savings growth worked out in code
-  (core/money_math.py), never by the model.
+  (core/money_math.py), never by the model. Then the kitchen: whole tomatoes' water-bath time (USDA), safe cooking
+  temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk, honey from a frame
+  (core/kitchen_sums.py).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

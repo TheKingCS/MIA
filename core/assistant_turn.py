@@ -2007,7 +2007,10 @@ _OWN_TOOLS = (
     ("canning_time", re.compile(r"^(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|beans|corn|tomatoes|peaches|"
                                 r"pickles|salsa|jam|jelly|sauce|carrots|beets|peppers|meat|chicken|venison|soup|stock|broth|"
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
-                                r" )?can\b|\s*how long (?:do|should) (?:i|you) (?:pressure |water[- ]bath )?(?:can|process)\b)",
+                                r" )?can\b|\s*how long (?:do|should) (?:i|you) (?:pressure |water[- ]bath )?(?:can|process)\b|"
+                                # a kitchen sweep, 2026-12-02: "how long to water bath tomatoes?" reached the model
+                                r"\s*how long (?:do|should) (?:i|you|we) (?:pressure can|water[- ]?bath)\b|\s*how long (?:to|"
+                                r"does it take to) (?:pressure can|water[- ]?bath|process|can)\b)",
                                 re.I), True),
     # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
     # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention
@@ -2813,6 +2816,28 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # the kitchen's figures (core/kitchen_sums, a sweep 2026-12-02); a safe temperature only with a food it knows
+    ("safe_temp", re.compile(r"^(?!.*\b(?:smoke|smoker|smoking|oven|fry|fryer|oil|dehydrat\w*|can|canner|canning|freezer|"
+                             r"fridge|outside|weather|water|room|house|coop|brooder)\b)\s*(?:hey mia,? )?(?:what (?:internal "
+                             r")?temp(?:erature)? (?:is|should|does|do|for|to cook)(?: (?:a|my|the))? [^?]{2,40}?|(?:what(?:'s| "
+                             r"is) )?(?:the )?safe (?:internal )?temp(?:erature)? (?:for|of|to cook) [^?]{2,40}?|how (?:hot|done) "
+                             r"(?:does|should|do) [^?]{2,40}? (?:need to be|have to be|be)(?: inside)?)\s*[?.!]*\s*$",
+                             re.I), True),
+    ("kraut_salt", re.compile(r"^\s*(?:hey mia,? )?how much salt (?:do (?:i|we) (?:need|use) )?(?:for|in|to make|per) [^?]{0,30}?"
+                              r"\b(?:sauerkraut|kraut|cabbage)\b[^?]{0,20}?\s*[?.!]*\s*$", re.I), True),
+    ("jerky_time", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:long|many hours) (?:does it take to|do (?:i|you|we)|should (?:i|you|"
+                              r"we)|to) (?:dehydrate|dry|make) (?:\w+ )?jerky(?: in (?:a|the|my) (?:dehydrator|oven))?|how "
+                              r"long does (?:\w+ )?jerky take(?: to (?:dry|dehydrate|make))?)\s*[?.!]*\s*$", re.I), True),
+    ("bread_yeast", re.compile(r"^\s*(?:hey mia,? )?how much yeast (?:do (?:i|we) (?:need|use) )?(?:for|in|per|to make) (?:a|one|"
+                               r"\d+|two|three|four) (?:loaf|loaves)(?: of bread)?\s*[?.!]*\s*$", re.I), True),
+    ("from_milk", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:butter|cheese|mozzarella|ricotta|cheddar) (?:can (?:i|we) "
+                             r"(?:make|get) |do (?:i|you) get |does |will )?(?:from|out of|with) (?:a|one|\d+(?:\.\d+)?) (?:gallons?|"
+                             r"quarts?) of (?:milk|cream|heavy cream|goat milk|whole milk|raw milk)(?: make)?|how much milk "
+                             r"(?:does it take |do (?:i|you) need )?(?:to make|for) (?:a|one|\d+) (?:pound|lbs?) of (?:cheese|"
+                             r"cheddar|mozzarella|ricotta))\s*[?.!]*\s*$", re.I), True),
+    ("honey_a_frame", re.compile(r"^\s*(?:hey mia,? )?how much honey (?:is |do (?:i|you) get |does |comes? )?(?:from|in|per|out of|"
+                                 r"on) (?:a|one|each|\d+|two|three|four|five|ten) (?:full |capped |deep |medium |shallow )*"
+                                 r"frames?(?: of honey)?(?: hold| have| give| make)?\s*[?.!]*\s*$", re.I), True),
     # sums and money math said in words (core/money_math, a sweep 2026-12-02), each gated on its parse
     ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is)|how much is|calculate|compute|work out) [\d$(.\-]"
                               r"[^?]{0,80}?|what (?:percent|percentage) (?:is|of) \d[^?]{0,40}?|\d[\d,.]* (?:is|out of) what "
@@ -4038,7 +4063,8 @@ def _own_tool_for(context, said: str):
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
-    a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a sum or a
+    a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a sum or a
     loan's payoff only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
@@ -4078,6 +4104,12 @@ def _own_tool_for(context, said: str):
 
             if product_named(context, said) is None:
                 continue  # "am I making money on rentals?", a product he doesn't have: never a product's margin
+        if name == "safe_temp":
+            from core import kitchen_sums as _ks
+
+            if not any(re.search(p, said, re.I) for p, _f, _t in _ks.SAFE_TEMPS) and not re.search(
+                    r"\b(?:bear|boar|wild hog|meat)\b", said, re.I):
+                continue  # "what temperature is the greenhouse": never a food's
         if name in ("arithmetic", "markup", "interest", "loan_payoff", "savings_growth"):
             from core import money_math as _mm
 

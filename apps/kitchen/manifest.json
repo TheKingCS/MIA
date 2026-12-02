@@ -69,6 +69,12 @@
       "canning_yield",
       "soap_lye_said",
       "candle_wax",
+      "safe_temp",
+      "kraut_salt",
+      "jerky_time",
+      "bread_yeast",
+      "from_milk",
+      "honey_a_frame",
       "canned_this_year"
     ],
     "actions": [
@@ -170,6 +176,12 @@
       "canning_yield": "observe",
       "soap_lye_said": "observe",
       "candle_wax": "observe",
+      "safe_temp": "observe",
+      "kraut_salt": "observe",
+      "jerky_time": "observe",
+      "bread_yeast": "observe",
+      "from_milk": "observe",
+      "honey_a_frame": "observe",
       "canned_this_year": "observe"
     },
     "outside": []

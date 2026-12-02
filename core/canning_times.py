@@ -22,7 +22,9 @@ before pressure. Read-only.
 (nchfp.uga.edu/how/can/...: each food's page, all 16 tables and both gauge tables matched). Their notes kept here:
 potatoes, beets, dried beans, ground meat and stock are hot pack only; the fish time is tested only for fatty fish
 (salmon, trout, steelhead, mackerel, bluefish), so a lean fish like bass or catfish gets no time; never white-flesh
-peaches in a water bath; crushed tomatoes always acidified.
+peaches in a water bath; crushed tomatoes always acidified, and whole or halved tomatoes packed in water too (added
+2026-12-02 from the same guide; tomatoes packed raw without liquid or in their own juice, sauce, juice and stewed
+tomatoes have other times and get none here).
 Foods are matched as whole words, a near miss of a tested food gets no time (NOT_THESE), and a bare number is an
 altitude only when his town's elevation isn't known (`bare_feet`).
 """
@@ -54,6 +56,11 @@ PRESSURE = {
 WATER_BATH = {
     "crushed tomatoes": (("crushed tomato",), {"pints": (35, 40, 45, 50), "quarts": (45, 50, 55, 60)},
                          "crushed, with 1 tablespoon bottled lemon juice a pint (2 a quart)"),
+    # whole or halved, packed in water (a kitchen sweep, 2026-12-02: "how long to water bath tomatoes?" had no time)
+    "whole tomatoes": (("whole tomato", "halved tomato", "tomato"), {"pints": (40, 45, 50, 55),
+                                                                      "quarts": (45, 50, 55, 60)},
+                       "whole or halved, packed in water, raw or hot pack, with 1 tablespoon bottled lemon juice a "
+                       "pint (2 a quart)"),
     "peaches": (("peach",), {"pints": (20, 25, 30, 35), "quarts": (25, 30, 35, 40)},
                 "yellow, hot pack in syrup or water; never white-flesh peaches"),
     "applesauce": (("applesauce", "apple sauce"), {"pints": (15, 20, 20, 25), "quarts": (20, 25, 30, 35)},
@@ -64,7 +71,8 @@ WATER_BATH = {
 # 110, whole tomatoes the crushed ones'): never a time; the tested-recipe answer instead.
 NOT_THESE = re.compile(r"\b(sweet potato\w*|yams?|acorn|butternut|squash|pumpkins?|split peas?|black.?eyed|"
                        r"field peas?|cream.?style|corned|smoked|soups?|chili|salsa|pie filling|jams?|jelly|pickl\w*|"
-                       r"ground cherr\w*)\b", re.I)
+                       r"ground cherr\w*|tomato (?:sauce|juice|paste)|stewed|ketchup|green tomato\w*|"
+                       r"(?:raw|packed|pack) without liquid|in (?:their own )?juice)\b", re.I)
 BANDS = ((1000, "up to 1,000 ft"), (3000, "1,001 to 3,000 ft"), (6000, "3,001 to 6,000 ft"), (None, "above 6,000 ft"))
 DIAL = ((2000, 11), (4000, 12), (6000, 13), (8000, 14))
 
@@ -84,12 +92,14 @@ def band(feet: float) -> int:
 def food_in(words: str) -> Optional[tuple]:
     """Pure logic. ("pressure" or "water", the food's name) for the food his words name first (a follow-up's own words
     first: "and corn? (after: ...green beans?)"), as whole words, the longer name where two start together ("chicken
-    stock" over "chicken"); None for a food not in the table or a near miss of one (`NOT_THESE`)."""
+    stock" over "chicken", "crushed tomatoes" over whole); None for a food not in the table, a near miss of one
+    (`NOT_THESE`), or whole tomatoes packed raw without water (their 85 minutes aren't in the table)."""
     text = str(words or "").lower()
     own, _sep, before = text.partition(" (after:")
     for said in (own, before):
-        if NOT_THESE.search(said) or ("tomato" in said and "crushed" not in said):
-            return None  # a near miss of a tested food (or tomatoes not crushed): no time from this table
+        if NOT_THESE.search(said) or ("tomato" in said and re.search(r"\braw[- ]?pack|\bpacked raw\b", said)
+                                      and "water" not in said):  # raw-packed without liquid is 85 minutes: not here
+            return None  # a near miss of a tested food (tomato sauce, juice, stewed): no time from this table
         found = []
         for how, table in (("water", WATER_BATH), ("pressure", PRESSURE)):
             for name, (ws, *_rest) in table.items():
@@ -157,12 +167,13 @@ def say(context, words: str) -> str:
     """The answer for what he said (see the module's opening).
     A lean fish (bass, catfish) isn't in the USDA's tested fish time, so it gets the tested-recipe answer, never 100
     minutes.
-    The altitude: one he said with its unit, else his town's, else a bare number."""
+    The altitude: one he said with its unit, else his town's, else a bare number. A food it has no time for gets
+    the list of the foods it has (whole tomatoes in water among them)."""
     found = food_in(words)
     if found is None:
         return ("I only give processing times I have from the USDA's tested tables (green beans, corn, carrots, "
                 "potatoes, beets, green peas, dried beans or peas, meat, chicken, stock, salmon or trout, crushed "
-                "tomatoes, peaches, applesauce). "
+                "tomatoes, whole tomatoes in water, peaches, applesauce). "
                 "For anything else, use a tested recipe from the National Center for Home Food Preservation; never "
                 "guess a time.")
     how, name = found
