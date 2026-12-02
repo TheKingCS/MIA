@@ -1882,7 +1882,9 @@ _OWN_TOOLS = (
         r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our )?(?:pigs?|hogs?|feeder pigs?) eat(?: (?:a|per|each) "
         r"day)?|"
         r"how (?:do|can|should) (?:i|we) keep (?:my |the |our )?(?:chickens'?|hens'?|flock'?s?|coop'?s?) water(?:ers?)? "
-        r"from freezing|(?:when|what month) (?:should|do|can) (?:i|we) (?:order|buy|get) (?:my |our |the |baby |new )?chicks|"
+        r"from freezing|(?:my |our |the )?(?:chickens'?|hens'?|flock'?s?) water(?:ers?)? (?:keeps |is |are )?(?:freezing|"
+        r"frozen)(?:,? what (?:do|should|can) (?:i|we) do)?|(?:when|what month) (?:should|do|can) (?:i|we) (?:order|buy|"
+        r"get) (?:my |our |the |baby |new |meat |laying )*chicks|"
         r"how (?:do|should|can) (?:i|we) (?:winterize|get) (?:my |the |our )?(?:bees|hives?|beehives?)(?: ready)?(?: for "
         r"winter)?|when (?:should|do) (?:i|we) put (?:my |the |our )?bees to bed(?: for (?:the )?winter)?|"
         r"how many (?:meat )?(?:rabbits|kits|fryers) (?:can|will|would|do|could) (?:i|we|they) (?:raise|get|produce|have)"
@@ -2836,6 +2838,28 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # the house through a freeze (core/winter_house, a sweep 2026-12-02)
+    ("drip_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:drip|let drip|leave dripping) (?:the |my |our )?(?:faucets?|"
+                                r"taps?|pipes|water)(?: (?:tonight|overnight))?|(?:will|are) (?:my |the |our )?pipes (?:going to |"
+                                r"gonna )?freeze tonight|do (?:i|we) need to drip (?:the |my |our )?(?:faucets?|taps?)(?: "
+                                r"tonight)?|is it cold enough (?:tonight )?to drip (?:the |my )?(?:faucets?|taps?))\s*[?.!]*\s*$",
+                                re.I), True),
+    ("keep_pipes", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:keep|stop|prevent) (?:my |the |our )?(?:water "
+                              r")?pipes (?:from )?freezing(?: (?:this winter|in (?:the )?winter|tonight))?\s*[?.!]*\s*$", re.I),
+     True),
+    ("keep_well", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:keep|stop) (?:my |the |our )?(?:well(?: pump)?|"
+                             r"well house|pump house|pressure tank|well (?:pipes?|lines?)) from freezing\s*[?.!]*\s*$", re.I),
+     True),
+    ("freeze_point", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|at what) temp(?:erature)? (?:do|will|does|can) (?:water )?pipes "
+                                r"freeze(?: at)?|how cold (?:does it have to get|before) (?:for )?(?:the )?pipes (?:to )?freeze)"
+                                r"\s*[?.!]*\s*$", re.I), True),
+    ("propane_lasts", re.compile(r"^\s*(?:hey mia,? )?how long (?:will|would|does|do|should) (?:a |an |my |the |our )?(?:\d[\d,.]* ?"
+                                 r"(?:gallons?|gal|lbs?|pounds?) (?:of )?)?(?:propane|lp)(?: tank)?(?: of)? (?:last|run|go)"
+                                 r"[^?]{0,40}?\s*[?.!]*\s*$", re.I), True),
+    ("bank_stove", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) bank (?:a |my |the |our )?(?:wood ?stove|stove|"
+                              r"fire)(?: (?:overnight|for the night|at night))?|how (?:do|can) (?:i|we) (?:make|keep) (?:a |my |the |"
+                              r"our )?(?:wood ?stove|stove|fire) (?:burn|going|last) (?:all night|overnight|through the night))"
+                              r"\s*[?.!]*\s*$", re.I), True),
     # off-grid power's sizing (core/power_sums, a sweep 2026-12-02), the runtime and controller gated on their parse
     ("battery_run", re.compile(r"^(?=[^?]*\b\d+\s*-?\s*(?:ah|amp ?hours?)\b)(?=[^?]*\b\d+\s*-?\s*(?:w|watts?)\b)\s*(?:hey "
                                r"mia,? )?how (?:long|many hours) [^?]{5,90}?\s*[?.!]*\s*$", re.I), True),
@@ -3399,12 +3423,19 @@ _HOMESTEAD_MONTH = re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:be
                               r"december))\s*[?.!]*\s*$|"
                               # a season said (a sweep, 2026-12-02: "what should I do on the homestead in winter?" and
                               # "what needs doing before winter?" went to the model)
-                              r"^\s*(?:hey mia,? )?(?:(?:what should (?:i|we) (?:be )?(?:doing|do|work on|get done)|what(?:'s| is) "
-                              r"there to do|what needs doing|what are the chores)(?: (?:on|around) (?:the |my |our )?(?:homestead|"
-                              r"farm|place|land|property))? (?:in|for|before|this) (?P<season>winter|spring|summer|fall|autumn)|"
+                              # the homestead named, except "what needs doing" and "get done before" (the review: a bare
+                              # "what should I do this summer?" may be a vacation or a workout)
+                              r"^\s*(?:hey mia,? )?(?:(?:(?:what should (?:i|we) (?:be )?(?:doing|do|work on)|what(?:'s| is) "
+                              r"there to do|what are the chores) (?:on|around) (?:the |my |our )?(?:homestead|farm|place|land|"
+                              r"property)|what needs doing(?: (?:on|around) (?:the |my |our )?(?:homestead|farm|place|land|"
+                              r"property))?|what should (?:i|we) get done(?: (?:on|around) (?:the |my |our )?(?:homestead|farm|"
+                              r"place|land|property))?) (?:in|for|before|this) (?P<season>winter|spring|summer|fall|autumn)|"
                               r"how (?:do|should|can) (?:i|we) (?:get|ready) (?:the |my |our )?(?:homestead|farm|place|land|"
                               r"property) (?:ready )?for (?P<season2>winter|spring|summer|fall))\s*[?.!]*\s*$", re.I)
 _SEASON_MONTH = {"winter": "december", "spring": "april", "summer": "july", "fall": "october", "autumn": "october"}
+# the month before a season, for "before winter" and "ready for spring" (the review: only winter's had been)
+_BEFORE_MONTH = {"winter": "october", "spring": "march", "summer": "may", "fall": "august", "autumn": "august"}
+_IN_SEASON = {"winter": (12, 1, 2), "spring": (3, 4, 5), "summer": (6, 7, 8), "fall": (9, 10, 11), "autumn": (9, 10, 11)}
 _MONEY_PULSE = re.compile(r"^\s*(?:(?:give me |what's |what is )?(?:my |the )?(?:money pulse|weekly money check)|"
                           r"how(?:'s| is) (?:my )?money (?:this week|(?:looking|doing)(?: this week)?)|"
                           r"how(?:'s| is) my money this week looking|how are my finances this week|how am i doing "
@@ -3529,7 +3560,8 @@ def _own_tool_reply(context, prompt: str):
     (core/today.overdue_said), "what has the shed cost me?" its money and hours
     (core/project_status.whole_cost), or a machine's costs ("the truck": get_tool_costs), "how's the shed coming along?" that project's picture
     (core/project_status, only for a project his words name whole), "what should I be doing on the homestead this
-    month?" (or "in march", or a season: "in winter" its month, "before winter" fall's) that month's items and the
+    month?" (or "in march", or a season on the homestead: "in winter" its month, "before spring" the month before it,
+    "already here" said when it is) that month's items and the
     season's usual work (core/homestead_year.this_month), "what should be in my truck's
     emergency kit?" Ready.gov's car kit against his records (core/ready_kit.say_vehicle), "what's a good side
     hustle for me?" from what he already sells,
@@ -4037,14 +4069,16 @@ def _own_tool_reply(context, prompt: str):
         try:
             season = month_asked.group("season") or month_asked.group("season2") or ""
             month = month_asked.group("month") or month_asked.group("month2") or ""
-            if season:  # "before winter" is fall's work; "in winter" winter's (its own month when it's winter now)
+            here = ""
+            if season:  # "before winter" is the month before; "in winter" winter's (its own month when it's winter now)
                 before = re.search(r"\bbefore\b|\bready for\b", said, re.I)
-                month = ("october" if season.lower() == "winter" and before else _SEASON_MONTH[season.lower()])
-                in_season = {"winter": (12, 1, 2), "spring": (3, 4, 5), "summer": (6, 7, 8),
-                             "fall": (9, 10, 11), "autumn": (9, 10, 11)}[season.lower()]
-                if not before and datetime.now().month in in_season:
-                    month = ""  # this winter's own month
-            return homestead_year.this_month(context, month=month)
+                month = (_BEFORE_MONTH if before else _SEASON_MONTH)[season.lower()]
+                if datetime.now().month in _IN_SEASON[season.lower()]:
+                    month = ""  # this season's own month
+                    if before:
+                        here = f"{season.capitalize()} is already here, so this month's work: "
+            said_month = homestead_year.this_month(context, month=month)
+            return here + said_month if here else said_month
         except Exception:
             log.exception("Couldn't say the homestead's month")
             return None

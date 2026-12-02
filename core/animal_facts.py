@@ -305,7 +305,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
-    water in a freeze, when to order chicks and bees through winter by their own words."""
+    water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
@@ -338,7 +338,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         return WATER_FROZEN
     if re.search(r"\b(?:order|buy|get)\b[^?]*\bchicks\b", said, re.I) and re.search(r"\bwhen\b", said, re.I):
         return ORDER_CHICKS
-    if re.search(r"\b(?:bees?|hives?|beehives?)\b", said, re.I) and re.search(r"\bwinter\w*\b", said, re.I):
+    if re.search(r"\b(?:bees?|hives?|beehives?)\b", said, re.I) and re.search(r"\bwinter\w*\b|\bto bed\b", said, re.I):
         return BEES_WINTER
     if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):

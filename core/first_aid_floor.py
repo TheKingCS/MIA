@@ -454,9 +454,14 @@ def library_floor(prompt: str, answer: str, where=None) -> str:
 _TOPIC: list[tuple[str, re.Pattern]] = [
     ("choking", re.compile(r"\bchok\w*|\bheimlich\b|\babdominal thrusts?\b")),
     ("bleeding", re.compile(r"\btourniquets?\b|\bbleed\w*|\b(?:deep|bad) cuts?\b|\bwounds?\b|"
-                            # a tool's cut (a sweep, 2026-12-02: "how do I treat a chainsaw cut?" reached the model)
-                            r"\b(?:chain ?saw|saw|axe|hatchet|machete|knife|blade|mower|grinder) (?:cuts?|gash\w*|"
-                            r"lacerations?|injur(?:y|ies))\b")),
+                            # a tool's cut on a person, treated (a sweep, 2026-12-02: "how do I treat a chainsaw cut?"
+                            # reached the model; the review: never "a clean saw cut" or "an uneven mower cut")
+                            r"\b(?:treat|treating|dress|dressing|bandage|clean (?:out|up)|stitch|care for|heal|stop the "
+                            r"bleeding (?:from|of|on))\b[^?]{0,25}\b(?:chain ?saw|saw|axe|hatchet|machete|knife|blade|"
+                            r"mower|grinder) (?:cuts?|gash\w*|lacerations?|injur(?:y|ies)|wounds?)\b|"
+                            r"\b(?:chain ?saw|saw|axe|hatchet|machete|knife|blade|grinder) (?:cuts?|gash\w*|lacerations?|"
+                            r"wounds?) (?:on|to|in|across) (?:my|his|her|their|your|the|a) (?:\w+ )?(?:leg|arm|hand|"
+                            r"finger|thumb|foot|thigh|knee|shin|wrist|palm|face|head|neck)s?\b")),
     ("cpr", re.compile(r"\bcpr\b|\bchest compressions?\b")),
     ("anaphylaxis", re.compile(r"\banaphyla\w*|\bepi-?pens?\b|\ballergic reactions?\b")),
     ("heat", re.compile(r"\b(?:heat|sun)[\s-]?stroke\b|\bheat exhaustion\b")),

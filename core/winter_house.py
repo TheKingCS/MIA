@@ -1,0 +1,151 @@
+"""
+core.winter_house
+===================
+
+The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
+
+- **Drip tonight?** (`drip_tonight`): tonight's low from his town's forecast (core/weather.card: the lower of today's
+  and tomorrow's lows), against the point where pipes in unheated places are at risk (`RISK_F`, 20 F, the Red Cross's
+  and the insurers' rule of thumb): yes, and what else to do, or no; asks for his town when there's no forecast.
+- **Keeping pipes from freezing** (`keep_pipes`) and **the well's pump** (`keep_well`): the usual steps, safe ones only
+  (heat tape and well-house heaters rated for it, never an open flame or a bare heat lamp near wood).
+- **When pipes freeze** (`freeze_point`): water at 32 F, a pipe in an unheated space at risk from about 20 F outside.
+- **Propane's days** (`propane_lasts`): so many gallons (91,500 BTU each) at a house's usual winter burn (3 to 6
+  gallons a day for a furnace in cold weather) or a grill's or heater's hours; the tank filled to 80%.
+- **Banking a wood stove** (`bank_stove`): an overnight burn, safely.
+
+Typical figures, said as such. Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+RISK_F = 20
+BTU_A_GALLON = 91_500
+HOUSE_GALLONS_A_DAY = (3, 6)
+
+
+def _f(value: float, unit: str) -> float:
+    """Pure logic. A temperature in Fahrenheit, from his forecast's unit."""
+    return value * 9 / 5 + 32 if str(unit).upper().lstrip("°").startswith("C") else value
+
+
+def drip_tonight(context, words: str = "") -> str:
+    """For "should I drip my faucets tonight?": tonight's low from his forecast against `RISK_F`, with what to do;
+    asks for his town without a forecast."""
+    from core import weather
+
+    try:
+        got = weather.card(context) or {}
+    except Exception:  # noqa: BLE001
+        log.exception("Drip tonight: no forecast")
+        got = {}
+    lows = [d for d in (got.get("low"), (got.get("tomorrow") or {}).get("low") if isinstance(got.get("tomorrow"), dict)
+                        else None) if isinstance(d, (int, float))]
+    if not lows:
+        return ("I don't have tonight's forecast: tell me your town (\"my town is ...\") and I'll check it. The rule: "
+                f"drip the faucets on outside walls when it's going below about {RISK_F} F.")
+    unit = str(got.get("unit") or "°F")  # the forecast's own sign, "°F" or "°C"
+    low = min(lows)
+    low_f = _f(low, unit)
+    said_low = f"{low:g}{unit if unit.startswith('°') else '°' + unit}"
+    if low_f <= RISK_F:
+        return (f"Yes: tonight's low is about {said_low}. Let the faucets on outside walls drip (hot and cold), open "
+                "the cabinet doors under the sinks, keep the heat at 55 F or more, and make sure the well house or "
+                "crawl space heat is on.")
+    if low_f <= 32:
+        return (f"Tonight's low is about {said_low}: freezing, but above the {RISK_F} F where pipes in unheated places "
+                "are at risk. Dripping isn't needed unless a pipe has frozen before at this temperature; disconnect the "
+                "hoses outside.")
+    return f"No: tonight's low is about {said_low}, above freezing."
+
+
+def keep_pipes(context=None, words: str = "") -> str:
+    """For "how do I keep my pipes from freezing?": the usual steps, cheapest first."""
+    return ("Keeping pipes from freezing: disconnect and drain the hoses and shut off the outside faucets from inside; "
+            "insulate pipes in the crawl space, attic, garage and outside walls with foam sleeves, and seal the drafts "
+            "near them; on the coldest nights (about 20 F and below) drip the faucets on outside walls and open the "
+            "cabinet doors under the sinks; keep the house at 55 F or more even when you're away. For a run that "
+            "always freezes, heat tape (self-regulating, UL-listed, on a GFCI outlet) under the insulation. Know where "
+            "your main shut-off is before you need it.")
+
+
+def keep_well(context=None, words: str = "") -> str:
+    """For "how do I keep my well pump from freezing?": the well house or pit, its heat and the pressure tank."""
+    return ("Keeping the well's pump and lines from freezing: a submersible pump is safe below the frost line; it's "
+            "the pressure tank, the pressure switch and the pipe from the well to the house that freeze. Insulate the "
+            "well house or pit (rigid foam on the walls and lid, the gaps sealed), and give it heat on a thermostat: a "
+            "well-house heater or a heat lamp fixture rated for it, kept clear of wood and bedding, or heat tape on the "
+            "exposed pipe. A thermometer inside tells you; the lines from the well need to run below your frost depth.")
+
+
+def freeze_point(context=None, words: str = "") -> str:
+    """For "what temperature do pipes freeze?": water at 32 F; a pipe in an unheated place is at risk from about
+    `RISK_F` outside."""
+    return (f"Water freezes at 32 F, but pipes in an unheated crawl space, attic or outside wall are at risk when it's "
+            f"about {RISK_F} F or colder outside, sooner with wind or a few nights in a row. Pipes inside the heated "
+            "house rarely freeze.")
+
+
+def propane_lasts(context, words: str = "") -> str:
+    """For "how long will 100 gallons of propane last?": the days at a house's usual winter burn
+    (`HOUSE_GALLONS_A_DAY`), and the hours a grill or heater of so many BTU runs, when one is named."""
+    said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?|lb|lbs|pounds?)\b", said, re.I)
+    if not found:
+        return ("How many gallons? A gallon of propane holds about 91,500 BTU; a house's furnace burns about 3 to 6 "
+                "gallons a day in cold weather.")
+    amount = float(found.group(1))
+    gallons = amount / 4.24 if re.search(r"\b(?:lb|lbs|pounds?)\b", found.group(0), re.I) else amount
+    btu = gallons * BTU_A_GALLON
+    rated = re.search(r"\b(\d[\d.]*)\s*(k)?\s*btu\b", said, re.I)
+    if rated:
+        per_hour = float(rated.group(1)) * (1000 if rated.group(2) else 1)
+        if per_hour > 0:
+            return (f"{gallons:,.1f} gallons hold about {btu:,.0f} BTU: about {btu / per_hour:,.0f} hours at "
+                    f"{per_hour:,.0f} BTU an hour on high, longer turned down.")
+    low, high = HOUSE_GALLONS_A_DAY
+    tank = ""
+    if re.search(r"\btank\b", said, re.I) and gallons >= 100:
+        tank = (f" If that's the tank's size, it's filled to 80%, about {gallons * 0.8:,.0f} gallons: about "
+                f"{gallons * 0.8 / high:,.0f} to {gallons * 0.8 / low:,.0f} days.")
+    return (f"{gallons:,.0f} gallons of propane last a house's furnace about {gallons / high:,.0f} to "
+            f"{gallons / low:,.0f} days in cold weather (3 to 6 gallons a day; more for a big, drafty house or a "
+            f"hard cold snap, much longer in mild weather).{tank} Log the tank's percentage now and then and I'll say "
+            "your own rate.")
+
+
+def bank_stove(context=None, words: str = "") -> str:
+    """For "how do I bank a wood stove overnight?": an overnight burn, safely."""
+    return ("Banking a wood stove for the night: rake the coals toward the front, load big, dry splits tight together "
+            "on top (oak and other dense hardwood last longest), let them burn hot for 15 to 30 minutes until they're "
+            "charred and the flue is hot, then turn the air down, not shut. A fire smothered on wet or green wood makes "
+            "creosote fast. Keep the smoke and CO alarms working, and never leave the door open.")
+
+
+def register_winter_house_actions(registry) -> None:
+    """Registers drip_tonight, keep_pipes, keep_well, freeze_point, propane_lasts and bank_stove (Power's and the
+    house's): read only."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, fn, description, phrases in (
+        ("drip_tonight", drip_tonight, "Whether to drip the faucets tonight, from tonight's forecast low.",
+         ("drip my faucets", "drip the faucets", "pipes freeze tonight")),
+        ("keep_pipes", keep_pipes, "How to keep pipes from freezing.", ("keep my pipes from freezing",)),
+        ("keep_well", keep_well, "How to keep a well pump and its lines from freezing.", ("well pump from freezing",)),
+        ("freeze_point", freeze_point, "At what temperature pipes freeze.", ("temperature do pipes freeze",)),
+        ("propane_lasts", propane_lasts, "How long so many gallons of propane last a house or an appliance.",
+         ("how long will propane last", "gallons of propane last")),
+        ("bank_stove", bank_stove, "How to bank a wood stove for an overnight burn.", ("bank a wood stove",)),
+    ):
+        registry.register(AssistantAction(name=name, domain="power", description=description, parameters=words,
+                                          handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),
+                                          prompt_arg="question", trigger_phrases=phrases))

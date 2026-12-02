@@ -175,6 +175,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   cents as dollars): fixed, each tested; older too, a firewood shed priced as a rack and a $40 rack said as "$0".
   Then the seasons: "what should I do on the homestead in winter / before winter / in spring" to the season's month
   (homestead_year, its SEASON list fuller), the hens' water in a freeze, when to order chicks, bees through winter.
+  Its review: a bare season ("this summer") no longer means chores, "before" works for every season, and a tool's
+  cut is first aid only when treated or on a body part. Then the winter house (core/winter_house.py): drip the
+  faucets tonight from the forecast's low, keep pipes and the well from freezing, when pipes freeze, propane's days,
+  banking a stove.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
