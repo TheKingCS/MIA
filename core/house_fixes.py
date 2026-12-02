@@ -25,7 +25,7 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
-    (r"\btoilet\b[^?]*\b(?:keeps? running|runs? (?:all the time|constantly|on and off)|won'?t stop running|running)\b|"
+    (r"\btoilet\b(?! paper)[^?]*\b(?:keeps? running|runs? (?:all the time|constantly|on and off)|won'?t stop running|running)\b|"
      r"\brunning toilet\b",
      "A running toilet is almost always the flapper or the fill valve. Lift the tank lid: if water trickles into the "
      "overflow tube, lower the float (screw or clip on the fill valve) until the water stops about an inch below the "
@@ -43,11 +43,13 @@ RULES = (
      "15 minutes; then a toilet auger for anything stuck. Never chemical drain cleaner in a toilet. On a septic "
      "system, a toilet that clogs often can mean the tank needs pumping."),
     (r"\bunclog\w*\b[^?]*\b(?:drains?|sinks?|tubs?|showers?)\b|\b(?:drains?|sinks?|tubs?|showers?)\b[^?]*\b(?:clogged|clog|"
-     r"slow|backed up|won'?t drain|draining slow\w*)\b",
+     r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*)\b",
      "A clogged drain, gentlest first: pull the stopper and hair out (a cheap plastic barbed strip does a tub or "
      "bathroom sink), then a plunger with the overflow hole covered, then a hand snake (drain auger) down the pipe. "
-     "Under a sink, a bucket under the P-trap and unscrew it to clean it out. Boiling water helps grease in a kitchen "
-     "sink (not in PVC or a toilet). Skip chemical drain cleaners on a septic system: they hurt it and the pipes. "
+     "Under a sink, a bucket under the P-trap and unscrew it to clean it out. Very hot tap water and dish soap help "
+     "grease in a kitchen sink (never boiling: it can soften PVC and crack porcelain). Skip chemical drain cleaners, "
+     "above all on a septic system; if one's already in the pipe, don't plunge or snake it (it splashes back and "
+     "burns): goggles and gloves, never mix cleaners, and tell a plumber what's in there. "
      "Every drain in the house slow at once is the main line or the septic: a plumber."),
     (r"\b(?:leak\w*|drip\w*)\b[^?]*\bfaucets?\b|\bfaucets?\b[^?]*\b(?:leak\w*|drip\w*)\b",
      "A dripping faucet: shut the valves under the sink, plug the drain, and take the handle off (a screw under the "
@@ -68,8 +70,8 @@ RULES = (
      "A GFCI outlet that won't reset: it may have no power (another GFCI upstream, often in a bathroom, garage, "
      "outdoors or the kitchen, controls it: reset that one first, and check the breaker). If it has power and trips "
      "the moment it's reset, something plugged in or wet on the circuit has a ground fault: unplug everything and try "
-     "again. Old GFCIs fail after 10 to 15 years; replacing one is a breaker-off job, or an electrician's if you're "
-     "not sure of the wiring."),
+     "again. Old GFCIs fail after 10 to 15 years; replacing one is a breaker-off job (confirm it's dead with a "
+     "tester), or an electrician's if you're not sure of the wiring."),
     (r"\b(?:patch|fix|repair)\w*\b[^?]*\b(?:hole|crack|dent)\b[^?]*\b(?:drywall|wall|sheetrock)\b|\bdrywall\b[^?]*\b(?:hole|"
      r"patch)\b",
      "Patching drywall: a nail hole takes spackle and a putty knife, sanded flush once dry. Up to about 4 in: a "
@@ -80,12 +82,13 @@ RULES = (
      "A squeaky door: tap each hinge pin up and out with a nail and a hammer (one at a time, door closed), wipe it, "
      "coat it with white lithium grease or petroleum jelly, and tap it back. A spray of silicone lubricant works in a "
      "pinch; skip WD-40 alone, which wears off and collects dust."),
-    (r"\bdoors?\b[^?]*\b(?:stick\w*|rub\w*|won'?t (?:close|latch|shut))\b|\b(?:sticking|stuck|swollen) doors?\b",
+    (r"\bdoors?\b(?! sticker| seal)[^?]*\b(?:stick(?:s|ing|y)?|stuck|rubs|rubbing|won'?t (?:close|latch|shut))\b|\b(?:sticking|stuck|swollen) doors?\b",
      "A sticking door: tighten every hinge screw first (a loose top hinge makes it sag and rub); a stripped hole takes "
      "a 3 in screw into the stud. Rubbing at the top latch side: a longer screw in the top hinge pulls it back. Swelled "
      "in damp weather: sand or plane the rubbing edge a little and seal it with paint. Won't latch: move the strike "
      "plate or file its opening."),
-    (r"\bwater heater\b[^?]*\b(?:no hot water|not (?:making|heating|getting)|won'?t heat|cold|lukewarm)\b|\bno hot water\b",
+    (r"\bwater heater\b[^?]*\b(?:no hot water|not (?:making|heating|getting)|won'?t heat|cold|lukewarm)\b|\b(?:no hot water)\b"
+     r"(?! in (?:the |my )?(?:dishwasher|washer|camper|rv))",
      "No hot water: electric, check its breaker (a double one), then the reset button behind the upper access panel "
      "(power off first); if it trips again, an element or thermostat has failed. Gas, check the pilot light through "
      "its window and relight it by the label's steps; a pilot that won't stay lit is usually the thermocouple. "
@@ -97,53 +100,61 @@ RULES = (
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
      "won't stay lit, the thermocouple is the usual part; a gas line or valve is a pro's."),
     (r"\bfurnace\b[^?]*\b(?:not (?:turning on|working|coming on|heating)|won'?t (?:turn on|start|come on|heat)|no heat)\b|"
-     r"\bno heat\b",
+     r"\b(?:house|home|my place)\b[^?]*\bno heat\b|\bno heat\b[^?]*\b(?:in|at) (?:the |my |our )?(?:house|home)\b",
      "A furnace that won't come on, in order: the thermostat (set to HEAT, a few degrees above the room, fresh "
      "batteries), the furnace's switch (a light switch on or near it) and its breaker, the filter (a clogged one shuts "
      "it down on heat), the front panel seated (a safety switch), and on gas, the pilot or the igniter and the gas "
      "valve on. Blinking lights on the board are a code: the chart is inside the panel. " + _GAS + " Past that, an HVAC "
      "tech. Keep the house from freezing meanwhile (drip the faucets, safe heat only)."),
     (r"\b(?:leak\w*)\b[^?]*\broofs?\b|\broofs?\b[^?]*\b(?:leak\w*|drip\w*)\b",
-     "A leaking roof: inside, a bucket and poke a small hole in a bulging ceiling to drain it. Find it from the attic "
+     "A leaking roof: if water is near a light, an outlet or wiring, shut that circuit's breaker first and don't touch "
+     "the fixture. Inside, a bucket and poke a small hole in a bulging ceiling to drain it. Find it from the attic "
      "in daylight or with a flashlight, following the water stain uphill (water runs along rafters): the usual spots "
      "are around a chimney, vent pipes (cracked rubber boots), skylights and valleys, and missing or lifted shingles. "
      "A tarp over it until a dry day; roofing cement and a new shingle or boot for a small spot. Work on a roof only "
      "dry, with a harness on a steep one, or call a roofer."),
-    (r"\b(?:drafty|draft\w*|cold air)\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:draft\w*|cold air|air leak\w*)\b",
+    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
+     r"(?! (?:the|a|my) (?:letter|essay|email|paper))",
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
      "the trim and the siding and inside around the trim; weatherstripping (foam or V-strip) where the sash closes; "
      "rope caulk on cracks you won't open till spring. For winter, a shrink-film kit inside the frame stops most of "
      "it, and heavy curtains at night help more than you'd think."),
     # a house's mold, never a loaf's or a jar's (a sweep, 2026-12-02)
-    (r"^(?![^?]*\b(?:bread|cheese|food|fruit|jam|jelly|jars?|canned|compost|soil|plants?|garden|seeds?|syrup|honey|leftovers|fridge food)\b)[^?]*?\bmo(?:ld|uld)\b",
+    (r"^(?![^?]*\b(?:bread|cheese|food|fruit|jam|jelly|jars?|canned|compost|soil|plants?|garden|seeds?|syrup|honey|leftovers|fridge food|"
+     r"hay|feed|silage|grain|starter|sourdough|hive|bees?|coop|coffee|firewood|soap|candle|concrete|silicone|resin|pavers?|"
+     r"chocolate|cake|ice|cast|casting|mold for)\b)[^?]*?\bmo(?:ld|uld)\b",
      "Mold: fix the water first (a leak, condensation, humidity over about 60%: a dehumidifier and fans), or it comes "
      "back. Small patches on hard surfaces: scrub with detergent and water, dry it fully (bleach isn't needed and "
      "never mix it with ammonia). Moldy drywall, insulation or carpet gets cut out and bagged. More than about 10 "
      "square feet, mold in the HVAC, or anyone with asthma or a weak immune system in the house: a mold pro (EPA "
      "guidance). An N95 and gloves while cleaning."),
-    (r"\b(?:get rid of|keep out|kill|trap\w*|stop)\b[^?]*\b(?:mice|mouse|rats?|rodents?)\b|\b(?:mice|mouse|rats?)\b[^?]*\bin "
+    (r"\b(?:get rid of|keep out|kill|trap\w*)\b[^?]*\b(?:mice|rats|rodents?)\b|\b(?:get rid of|trap\w*) (?:a |the )?(?:mouse|rat)\b|\b(?:mice|mouse|rats?)\b[^?]*\bin "
      r"(?:the|my|our) (?:house|home|kitchen|walls?|attic|basement|garage|pantry)\b",
      "Mice: seal the way in first (a mouse fits through a dime-sized gap): steel wool and caulk or foam around pipes, "
      "vents and the foundation, door sweeps. Snap traps baited with peanut butter, set along walls where you see "
      "droppings, a few every few feet, checked daily; skip poison inside (they die in the walls, and pets and owls eat "
      "them). Store feed and food in metal or thick plastic. Clean droppings wet, never swept or vacuumed dry "
-     "(hantavirus): spray with disinfectant, wait 5 minutes, wipe with gloves on."),
-    (r"\b(?:get rid of|kill|stop|keep out)\b[^?]*\bants?\b|\bants?\b[^?]*\bin (?:the|my|our) (?:house|home|kitchen|bathroom)\b",
+     "(hantavirus): air the room out 30 minutes first, then spray with disinfectant or 1 part bleach to 10 of water, "
+     "wait 5 minutes, and wipe up with gloves on (the CDC's steps)."),
+    (r"^(?![^?]*\b(?:garden|beds?|compost|hive|beehive|peon\w*|plants?|yard|lawn|feeder|feed|trees?|orchard|"
+     r"outside|outdoors)\b)[^?]*?\b(?:get rid of|kill|stop|keep out)\b[^?]*\bants?\b|\bants?\b[^?]*\bin (?:the|my|our) (?:house|home|kitchen|bathroom)\b",
      "Ants inside: wipe their trail with soapy water or vinegar (it carries their scent), keep food sealed and "
      "crumbs up, and set slow bait stations (borax or the store kind) where they travel so they carry it home: it "
      "takes a week or two, so don't spray the trail. Seal where they come in. Big black ants inside in spring, with "
      "sawdust, are carpenter ants, a sign of damp wood: find it."),
-    (r"\bdryer vents?\b|\b(?:clean\w*)\b[^?]*\bdryer\b",
+    (r"\bdryer vents?\b|\b(?:clean\w*)\b[^?]*\b(?:clothes dryer|dryer (?:duct|lint|hose))\b|\b(?:clean\w*)\b[^?]*\bthe dryer\b",
      "Cleaning a dryer vent, once a year (lint is a fire risk): unplug the dryer (and shut the gas valve on a gas "
      "one), pull it out, take the duct off the back, and run a dryer-vent brush kit (on a drill) through the duct "
      "and from outside through the wall hood; vacuum the lint trap's slot. Replace foil or vinyl duct with rigid or "
      "semi-rigid metal, as short and straight as it can go. Clothes taking two cycles is the sign it's due."),
-    (r"\b(?:garbage disposal|disposal|disposer)\b",
+    (r"\b(?:garbage disposal|disposer)\b|\bdisposal\b(?! (?:of|options|site|area|fee))[^?]*\b(?:jam\w*|hum\w*|stuck|"
+     r"leak\w*|reset|won'?t|isn'?t|not working|broken)\b|\b(?:fix|unjam|reset)\w*\b[^?]*\b(?:the |my )?disposal\b(?! of)",
      "A garbage disposal that hums but won't turn is jammed: power off (unplug it under the sink or flip its "
      "breaker), put the hex wrench in the hole on the bottom center and work it back and forth until it turns freely, "
      "pull out anything stuck with tongs (never a hand), then press the red reset button on the bottom and try it. "
      "Silent: the reset button and the breaker. Leaking from the bottom: the unit's cracked, replace it."),
-    (r"\bshowers?\b[^?]*\b(?:low|weak|bad|poor)\b[^?]*\bpressure\b|\b(?:low|weak|bad|poor)\b[^?]*\bpressure\b[^?]*\bshowers?\b",
+    (r"^(?![^?]*\bblood pressure\b)[^?]*?(?:\bshowers?\b[^?]*\b(?:low|weak|bad|poor)\b[^?]*\bpressure\b|\b(?:low|weak|"
+     r"bad|poor)\b[^?]*\bpressure\b[^?]*\bshowers?\b)",
      "Weak pressure at one shower: soak the showerhead in a bag of white vinegar overnight (mineral scale clogs it) "
      "and clean its screen; many have a flow restrictor behind the screen, which you can check. Both hot and cold weak "
      "is that, or the valve's cartridge; only hot weak, the water heater's sediment or its valve. The whole house "
@@ -151,9 +162,34 @@ RULES = (
 )
 
 
+# never the house's: a vehicle, an appliance's own door, an animal or its gear, feed, a craft's mold, a camper, a
+# generator's breaker, a body (the review, 2026-12-02: a car door, moldy hay, a soap mold, the brooder's heat, the
+# disposal of a dead goat had each got a house answer)
+_NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
+                        r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
+                        r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
+                        r"goat|cow|pig|horse|bird bath|hair dryer|grain dryer|food dryer|blow dryer|toilet paper|"
+                        r"blood pressure|roof of (?:my|the) mouth|roof rack|drain field|septic field|hydrant|hose "
+                        r"(?:faucet|bib)|outdoor faucet|spigot|disposal of)\b", re.I)
+# heat, smoke or sparks at the electrics come first, whatever the question (the review)
+_HOT_ELECTRIC = re.compile(r"\b(?:breakers?|outlets?|gfci|gfi|plugs?|switch(?:es)?|panel|wires?|wiring)\b[^?]*\b(?:burn\w*|"
+                           r"smok\w*|melt\w*|spark\w*|scorch\w*|hot|warm|buzz\w*|crackl\w*)\b|\b(?:burn\w*|smok\w*|melt\w*|"
+                           r"spark\w*|scorch\w*)\b[^?]*\b(?:breakers?|outlets?|gfci|gfi|plugs?|panel|wires?|wiring)\b", re.I)
+HOT_ELECTRIC = ("Heat, burning smells, sparks or a melted outlet are a fire starting: leave that breaker off (or switch it "
+                "off if you can reach the panel from a dry floor), unplug what's on it, and don't reset it. Smoke or "
+                "heat in a wall or the panel, or a smell that keeps coming: get out and call 911. Then an electrician "
+                "before that circuit's used again.")
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
-    """Pure logic. The usual first fix his words ask about (`RULES`), or None."""
+    """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
+    own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
+    said first (`HOT_ELECTRIC`)."""
     said = str(words or "")
+    if _HOT_ELECTRIC.search(said):
+        return HOT_ELECTRIC
+    if _NOT_HOUSE.search(said):
+        return None
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer
