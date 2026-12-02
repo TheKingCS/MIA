@@ -138,9 +138,14 @@ def hive_start_cost(words: str = "") -> str:
 
 
 def hives_for_honey(context, words: str = "") -> str:
-    """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive; what starting
+    """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive; the bees in a
+    hive when that is asked; what starting
     them costs when his words ask that (`hive_start_cost`), for the hives his honey takes when he says both."""
     wanted = _number_before(words, r"lb|lbs|pounds?")
+    if re.search(r"\bhow many bees\b[^?]*\b(?:in|live in)\b", str(words or ""), re.I):  # a sweep, 2026-12-02
+        return ("A strong hive in summer holds about 40,000 to 60,000 bees: one queen, a few hundred drones, the rest "
+                "workers, each living about 6 weeks in summer. It shrinks to about 10,000 to 20,000 over winter, "
+                "clustered around the queen, and a package or a nucleus colony starts with about 10,000.")
     if re.search(r"\b(?:cost|costs|price|spend|expensive|budget)\b", str(words or ""), re.I):
         if not wanted:
             return hive_start_cost(words)
@@ -150,6 +155,10 @@ def hives_for_honey(context, words: str = "") -> str:
     if wanted:
         hives = max(MIN_HIVES, math.ceil(wanted / HIVE_LB))
         head = f"For {wanted:g} lb of honey a year, {hives} hives"
+    elif re.search(r"\bhow much honey\b", str(words or ""), re.I):  # a hive's honey asked: that first (a sweep)
+        return (f"An established hive gives about {HIVE_LB} lb of honey to take a year once it's left enough to winter "
+                "on (60 lb or more in a good year, and often none the first year while the colony builds). Start with "
+                "two hives, so one can lend the other brood or a queen.")
     else:
         hives = MIN_HIVES
         head = f"Start with {hives} hives"

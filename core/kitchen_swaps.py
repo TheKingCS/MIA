@@ -25,6 +25,18 @@ GRAMS_AN_OUNCE = 28.35
 # (what his words name, its name, grams in a US cup), most exact first, so bread flour is never plain flour and brown
 # sugar never white
 CUP_GRAMS = (
+    # what the plainer rows would take wrongly (the review, 2026-12-02): its own row, or None for one it doesn't know
+    (r"\b(?:rice|almond|oat|soy|coconut|cashew|evaporated) milk\b|\brice vinegar\b|\bsea salt\b|\bsugar[- ]free\b|"
+     r"\bmilk replacer\b|\bbutternut\b", None, None),
+    (r"\b(?:peanut|almond|nut|cashew|sunflower) butter\b", "peanut or nut butter", 258),
+    (r"\bcream cheese\b", "cream cheese", 232),
+    (r"\b(?:cottage cheese|ricotta)\b", "cottage cheese or ricotta", 225),
+    (r"\b(?:powdered|dry|dried|nonfat dry) milk\b", "powdered milk", 68),
+    (r"\b(?:sweetened )?condensed milk\b", "sweetened condensed milk", 306),
+    (r"\bcooked rice\b", "cooked rice", 158),
+    (r"\b(?:brown |white )?rice flour\b", "rice flour", 158),
+    (r"\boat flour\b", "oat flour", 92),
+    (r"\bcoconut flour\b", "coconut flour", 112),
     (r"\bwhole[- ]wheat flour\b", "whole wheat flour", 120),
     (r"\bbread flour\b", "bread flour", 127),
     (r"\bcake flour\b", "cake flour", 114),
@@ -55,18 +67,26 @@ CUP_GRAMS = (
 
 # a cup's weight asked one way or the other
 _GRAMS_IN = re.compile(r"\b(?P<unit>grams?|g|ounces?|oz)\b[^?]*\b(?:in|is) (?:a|one|1) cup\b|\b(?:a|one|1) cup of\b[^?]*\b"
-                       r"(?:weigh|in (?:grams?|ounces?))\b|\bhow (?:much|heavy) (?:does|is) (?:a|one|1) cup\b", re.I)
+                       r"(?:weigh|in (?:grams?|ounces?))\b|\bhow (?:much does|heavy (?:does|is)) (?:a|one|1) cup\b", re.I)
+# ("how much is a cup of rice?" may be its price: never this, the review)
 _CUPS_IN = re.compile(r"\bcups?\b[^?]*\bin (?:an? )?(?P<count>one|\d+(?:\.\d+)?)?[- ]?(?P<unit>pounds?|lbs?|kilos?|kilograms?|"
                       r"kg)\b", re.I)
 # a flour, a sugar or the like, levelled in the cup; a liquid or butter is never "scooped from the bag"
-_DRY = ("flour", "cornmeal", "sugar", "oats", "rice", "beans", "cocoa", "salt", "chips", "cheese")
+_DRY = ("flour", "cornmeal", "sugar", "oats", "rice", "beans", "cocoa", "salt", "chips", "shredded cheese",
+        "powdered milk")
+_WET = ("cooked",)  # cooked rice is never levelled from a bag (the review)
+
+
+def _dry(name: str) -> bool:
+    """Pure logic. Whether a cup of it is spooned and levelled (`_DRY`), never cooked rice or cream cheese."""
+    return any(word in name for word in _DRY) and not any(word in name for word in _WET)
 
 
 def _ingredient(said: str):
-    """The (name, grams a cup) his words name from `CUP_GRAMS`, or None."""
+    """The (name, grams a cup) his words name from `CUP_GRAMS`, or None (also for one it knows not to answer)."""
     for pattern, name, grams in CUP_GRAMS:
         if re.search(pattern, said, re.I):
-            return name, grams
+            return (name, grams) if name else None
     return None
 
 
@@ -77,7 +97,8 @@ def _plain(n: float) -> str:
 
 def cup_weight(context, words: str = "") -> Optional[str]:
     """For "how many grams in a cup of flour?" or "how many cups in a pound of sugar?": the usual weight of a cup of
-    it, from `CUP_GRAMS`, or None when no ingredient or no weight is named."""
+    it, from `CUP_GRAMS`, or None when no ingredient or no weight is named, or for one it knows
+    not to answer (rice milk, sea salt); a liquid, butter or cooked rice is never "levelled"."""
     said = str(words or "")
     found = _ingredient(said)
     if not found:
@@ -93,24 +114,28 @@ def cup_weight(context, words: str = "") -> Optional[str]:
         weight = many * (1000 if kilos else GRAMS_A_POUND)
         each = "kilogram" if kilos else "pound"
         amount = f"{_plain(many)} {each}s" if many != 1 else f"a {each}"
-        levelled = " Spooned and levelled; a scale is the sure way." if any(word in name for word in _DRY) else ""
+        levelled = " Spooned and levelled; a scale is the sure way." if _dry(name) else ""
         return (f"About {_plain(weight / grams)} cups of {name} in {amount} (a cup is about {grams} g, "
                 f"{_plain(ounces)} oz).{levelled}")
     if _GRAMS_IN.search(said):
-        if any(word in name for word in _DRY):
+        if _dry(name):
             return (f"A cup of {name} is about {grams} g ({_plain(ounces)} oz), spooned into the cup and levelled; "
                     f"scooped straight from the bag it can be 15 to 20% more. A scale is the sure way.")
         return f"A cup of {name} is about {grams} g ({_plain(ounces)} oz)."
     return None
 
 
-# (his words, the answer), checked in order; each names its ingredient
+# (his words, the answer), checked in order; each names its ingredient. The first row is what the plainer rows would
+# take wrongly (the review, 2026-12-02): nut butters, plant milks, egg whites, sugar-free, yeast nutrient, never
+# answered with a baking swap
 SWAPS = (
+    (r"\b(?:peanut|almond|nut|cashew|sunflower|apple) butter\b|\b(?:coconut|almond|oat|soy|rice|condensed|evaporated) "
+     r"milk\b|\begg ?whites?\b|\begg yolks?\b|\bsugar[- ]free\b|\byeast nutrient\b|\bnutritional yeast\b", None),
     (r"\bbuttermilk\b",
      "For a cup of buttermilk: 1 tablespoon of white vinegar or lemon juice in a measuring cup, topped up with milk to "
      "1 cup; let it sit 5 to 10 minutes until it curdles. Plain yogurt or sour cream thinned with milk (3/4 cup to 1/4 "
      "cup) works too."),
-    (r"\begg(?:s)?\b(?![^?]*\b(?:wash|whites? only)\b)",
+    (r"\beggs?\b",
      "For one egg in baking: 1 tablespoon of ground flax (or chia) stirred into 3 tablespoons of water and left 5 "
      "minutes; or 1/4 cup of applesauce or mashed banana (sweet things); or 3 tablespoons of aquafaba (the liquid from "
      "a can of chickpeas). Up to 2 eggs swap well; a recipe built on eggs (custard, quiche, a souffle) won't."),
@@ -133,7 +158,8 @@ SWAPS = (
     (r"\bsour cream\b",
      "For sour cream: plain whole-milk yogurt, cup for cup (Greek yogurt is closest)."),
     (r"\bheavy cream\b",
-     "For a cup of heavy cream in cooking or baking: 3/4 cup of milk and 1/4 cup of melted butter (it won't whip)."),
+     "For a cup of heavy cream in cooking or baking: 2/3 cup of whole milk and 1/3 cup of melted butter (it won't "
+     "whip)."),
     (r"\bbutter\b",
      "For a cup of butter in baking: 7/8 cup of lard or 3/4 cup of oil (oil makes it denser), or a cup of shortening; "
      "in quick breads and brownies, half applesauce works too."),
@@ -141,8 +167,8 @@ SWAPS = (
      "For 1 tablespoon of cornstarch to thicken: 2 tablespoons of flour (cook it a minute longer), or 1 tablespoon of "
      "arrowroot or potato starch."),
     (r"^(?:white |granulated |cane )?sugar\b",
-     "For a cup of sugar: 3/4 cup of honey or maple syrup, with 1/4 cup less of the recipe's liquid and the oven 25 F "
-     "lower (it browns faster)."),
+     "For a cup of white sugar: packed brown sugar cup for cup (a little moister and deeper tasting), or 3/4 cup of "
+     "honey or maple syrup, with 1/4 cup less of the recipe's liquid and the oven 25 F lower (it browns faster)."),
     (r"\bhoney\b",
      "For a cup of honey: 1 1/4 cups of sugar and 1/4 cup more of the recipe's liquid; or maple syrup cup for cup. "
      "Using honey for sugar the other way: 3/4 cup for each cup, 1/4 cup less liquid, and the oven 25 F lower."),
@@ -152,28 +178,41 @@ SWAPS = (
     (r"\b(?:yeast)\b",
      "Instant and active dry yeast swap one for one (active dry wants proofing in warm water first and rises a little "
      "slower); for a packet, 2 1/4 teaspoons. A cup of active sourdough starter can stand in for a packet: take about "
-     "1/2 cup of flour and 1/2 cup of water out of the recipe and give it longer to rise."),
+     "3/4 to 1 cup of flour and 1/2 cup of water out of the recipe and give it longer to rise."),
 )
 
 # what he's out of: the words after "instead of", "substitute for", "out of", "don't have" or "no"
 _MISSING = re.compile(r"\b(?:substitut\w* (?:for|of)|instead of|in place of|replacement for|replace|swap(?: out| for)?|"
                       r"stand[- ]in for|out of|don'?t have(?: any)?|ran out of|have no|no)\s+(?:any |the |my |a |an )?"
                       r"(?P<what>[^?]+)", re.I)
+# an animal's food or a thing, never the kitchen's (the review, 2026-12-02)
+_NOT_KITCHEN = re.compile(r"\b(?:hummingbirds?|bees?|beehives?|hives?|feeders?|calf|calves|lambs?|kids?|chicks?|piglets?|"
+                          r"puppy|puppies|kittens?|dogs?|cats?|chickens?|hens?|goats?|pigs?|horses?|cows?|incubators?|"
+                          r"cartons?|filters?|paint|jugs?|lids?|pails?|churns?|dish|extractors?|sunburn|skin|hair|face|"
+                          r"clean\w*|replacer|wash|soap|garden|plants?|compost|fertili[sz]\w*|bait|trap)\b", re.I)
 _SWAP_ASKED = re.compile(r"\b(?:substitut\w*|instead of|in place of|replace\w*|swap|stand[- ]in|out of|don'?t have|"
                          r"ran out|have no|no)\b", re.I)
 
 
 def kitchen_swap(context, words: str = "") -> Optional[str]:
     """For "what can I use instead of buttermilk?": the usual kitchen substitution for the ingredient he's out of
-    (`SWAPS`, matched first on the words after "instead of", "out of" and the like, so "honey instead of sugar" is
-    sugar's), or None."""
+    (`SWAPS`, matched on the words after "instead of", "out of" and the like, so "honey instead of sugar" is sugar's
+    and "butter instead of oil" nobody's, or on the word before "substitute"), or None; never for an animal's food or
+    a thing (`_NOT_KITCHEN`: a hummingbird feeder, milk replacer, an egg incubator)."""
     said = str(words or "")
     if not _SWAP_ASKED.search(said) and not re.search(r"\bhow (?:do|can|would) (?:i|you|we) make\b[^?]*\b(?:buttermilk|"
                                                       r"self[- ]rising|cake flour|brown sugar|powdered sugar|"
                                                       r"confectioners'? sugar|icing sugar)\b", said, re.I):
         return None
+    if _NOT_KITCHEN.search(said):
+        return None  # a hummingbird's feeder, a calf's milk replacer, an egg incubator: never a baking swap (the review)
     missing = _MISSING.search(said)
-    for text in ((missing.group("what").strip(),) if missing else ()) + (said,):
+    # what he's out of, when said, is the only place looked: "butter instead of oil" is never butter's (the review)
+    texts = [missing.group("what").strip() if missing else said]
+    named = re.search(r"\b([a-z' -]{2,30}?) (?:substitute|replacement)\b", said, re.I)
+    if missing and named:  # "egg substitute for baking": the egg's, named before the word
+        texts.append(named.group(1))
+    for text in texts:
         for pattern, answer in SWAPS:
             if re.search(pattern, text, re.I):
                 return answer

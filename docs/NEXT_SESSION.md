@@ -217,6 +217,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   pipe, a pump for a well's lift, shocking and testing a well, a hose's flow, weak pressure.
   Its review: a stove's, toilet's or heater's pipe never a water line's, "well" only as a noun, blood and tire
   pressure never, a shock from the well a ground fault, the switch's 240 V and shocking's safety said.
+  Then the kitchen's weights and swaps (core/kitchen_swaps.py): a cup's grams, cups in a pound or bag, and
+  substitutions read by what he's out of; the converter says "1 US Cup" and knows "a foot".
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

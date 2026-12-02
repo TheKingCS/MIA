@@ -87,12 +87,19 @@ SEEDS_A_CELL = ("Two or three seeds a cell for most crops, then snip all but the
                 "squash, cucumbers and melons 3 or 4 a hill, thinned to 2.")
 
 
+GARLIC_DEPTH = ("Garlic: separate the cloves just before planting and set each pointed end up, 2 inches deep (3 to 4 "
+                "where winters are hard), 6 inches apart in rows a foot apart. Once the ground starts to freeze, mulch "
+                "4 to 6 inches of straw over them, pulled back a little in spring.")
+
+
 def depth(context, words: str = "") -> str:
-    """For "how deep should I plant potatoes?" (or "peas and carrots"): each crop's depth, else the rule of thumb;
-    "how many seeds per cell?" the seeds a cell or hole (`SEEDS_A_CELL`)."""
+    """For "how deep should I plant potatoes?" (or "peas and carrots"): each crop's depth, else garlic's
+    (`GARLIC_DEPTH`), else the rule of thumb; "how many seeds per cell?" the seeds a cell or hole (`SEEDS_A_CELL`)."""
     if re.search(r"\bhow many seeds\b", str(words or ""), re.I):
         return SEEDS_A_CELL
     crops = [c for c in crops_named(words) if c.id in DEPTH]
+    if not crops and re.search(r"\bgarlic\b", str(words or ""), re.I):
+        return GARLIC_DEPTH  # garlic isn't one of the garden plan's crops (a sweep, 2026-12-02: it went to the model)
     if not crops:
         return ("Seeds go about two to three times as deep as they're wide, so tiny ones barely covered. Name the crop "
                 "(\"how deep do I plant beans?\") and I'll say its depth.")

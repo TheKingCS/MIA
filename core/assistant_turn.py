@@ -1898,7 +1898,10 @@ _OWN_TOOLS = (
         r"[a-z]{3,10}|how long (?:does it take )?(?:for )?(?:a |the )?(?:calf|calves|kids?|piglets?|lambs?|kits?) (?:to )?"
         r"wean|"
         r"how much (?:does|do) (?:a |an |my |the )?(?:goats?|sheep|pigs?|rabbits?|cows?|chickens?|hens?) weigh|"
-        r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|how big "
+        r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|"
+        # the square feet a bird or beast (a sweep, 2026-12-02: it went to the model)
+        r"how many (?:square feet|sq\.? ?ft) (?:per|a|for each|for a|does a|do|does) (?:chickens?|hens?|ducks?|"
+        r"rabbits?|goats?|pigs?|sheep)(?: need)?(?: in (?:the|a|my) (?:coop|run|pen|barn|hutch))?|how big "
         r"(?:a|of a) (?:cage|hutch) (?:does|do) (?:a |my )?rabbits? need|"
         # which animal to get (a sweep of decisions, 2026-12-01): side by side, and what to start with
         r"should (?:i|we) (?:get|raise|keep|buy|start(?: with)?) (?:some |a |an |meat |dairy |laying |a family )?"
@@ -2193,6 +2196,10 @@ _OWN_TOOLS = (
                                    r"keep)(?: to get)? ?)?(?:for )?(?:(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of )?(?:honey)?"
                                    r"(?: a year)?|how much honey (?:does|will|can|do|would) (?:a|one|each|my|the) "
                                    r"(?:bee ?)?hive (?:make|produce|give|yield)(?: a year| in a year| each year)?|"
+                                   # from one hive, and the bees in one (a sweep, 2026-12-02: it went to the model)
+                                   r"how much honey (?:can|will|do|would) (?:i|we|you) (?:get|take|harvest) (?:from|off|out "
+                                   r"of) (?:a|one|each|my|the) (?:bee ?)?hive(?: a year| in a year| each year)?|how many "
+                                   r"bees (?:are )?(?:in|live in) (?:a|one|the|my) (?:bee ?)?(?:hive|colony)|"
                                    # starting bees (a sweep, 2026-12-01: it went to the model)
                                    r"how much (?:does|do|would|will) (?:it cost to )?(?:start|get into|get started (?:in|"
                                    r"with)) (?:beekeeping|bees|a (?:bee ?)?hive)(?: cost)?|how much (?:does|do|would|will) "
@@ -2204,7 +2211,9 @@ _OWN_TOOLS = (
                                   r"does (?:my|the|our) (?:garden|beds?) need)|how many (?:cubic )?yards of compost (?:do|"
                                   r"should|would|will) (?:i|we) need|how much compost)(?: for (?:my|the|our) (?:garden|"
                                   r"beds|raised beds|vegetable garden)| for (?:an? )?\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'?"
-                                  r" (?:garden|bed|plot)| for \d+ (?:raised )?beds(?: (?:that are |of )?\d+ ?(?:x|by) "
+                                  # a raised bed, its depth said (a sweep, 2026-12-02: it went to the model)
+                                  r" (?:raised )?(?:garden|bed|plot)(?:,? \d+(?:\.\d+)? ?(?:inches|inch|in) deep)?| for \d+ "
+                                  r"(?:raised )?beds(?: (?:that are |of )?\d+ ?(?:x|by) "
                                   r"?\d+)?| for \d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft))?(?: a year| this year)?"
                                   r"\s*[?.!]*\s*$|"
                                   # mulch for the beds (a sweep, 2026-12-01: "how much straw for a 4x8 bed?" went to
@@ -2607,14 +2616,19 @@ _OWN_TOOLS = (
                                   r"(?:from|off|per|on) (?:(?:one|a|each|1) )?(?:plant|vine|hill)|how much (?:do|does|will) "
                                   r"(?:a|one|each) [a-z ]{3,20}? plant (?:produce|yield|give|make)|how (?:much|many (?:lbs?|"
                                   r"pounds) of) seed potato(?:es)? (?:do|would|will|should) (?:i|we) (?:need|plant|buy)"
-                                  r"(?: for [^?]{1,30}?)?|how many seed potatoes (?:do|for|should) [^?]{1,40}?|how long "
+                                  r"(?: for [^?]{1,30}?)?|how many seed potatoes (?:do|for|should) [^?]{1,40}?|"
+                                  # "per 100 feet" (a sweep, 2026-12-02: it went to the model)
+                                  r"how (?:much|many (?:lbs?|pounds)(?: of)?) seed potato(?:es)? (?:per|for|in) (?:a |an )?"
+                                  r"\d[\d,]* ?(?:feet|foot|ft)(?: of row| row)?|how long "
                                   r"(?:do|does|will|can) (?:garden |vegetable |my |old |the )?(?:[a-z]+ )?seeds? (?:last|keep|"
                                   r"stay good|stay viable|be good)|how deep (?:should|does|do|must) (?:a|my|the|our) raised "
                                   r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
                                   r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
                                   r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
-                                   r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of \d{1,2}|\d{1,2} people|my family|"
+                                   # "a family of four" in words too (a sweep, 2026-12-02: it went to the model)
+                                   r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of (?:\d{1,2}|[a-z]+)|\d{1,2} "
+                                   r"people|my family|"
                                    r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
     ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:(?:should|do|must) (?:i|we) (?:need to )?(?:change|"
                                          r"service|replace|rotate|flush|sharpen|clean|pump|sweep|inspect) (?:the |my |"
@@ -2800,10 +2814,10 @@ _OWN_TOOLS = (
                                     r"(?:burns|gives) (?:the )?(?:hottest|longest|most heat)|"
                                     # seasoning it (a sweep, 2026-12-01: it went to the model)
                                     r"how long (?:does it take |do (?:i|you) need |should (?:i|you) |will it take |to )?"
-                                    r"(?:to )?(?:season|dry)(?: out)? (?:my |the )?(?:fire ?wood|wood|[a-z ]{3,20}? ?(?:fire ?)?"
+                                    r"(?:to )?(?:season|dry|cure)(?: out)? (?:my |the )?(?:fire ?wood|wood|[a-z ]{3,20}? ?(?:fire ?)?"
                                     r"wood|oak|maple|ash|hickory|cherry|birch|pine)|how long (?:does|do|should|will) (?:my |the )?"
                                     r"(?:fire ?wood|wood|[a-z ]{3,20}? (?:fire ?)?wood|oak|maple|ash|hickory|birch|pine) "
-                                    r"(?:need to |have to |take to )?(?:season|dry)(?: out)?)\s*[?.!]*\s*$", re.I), True),
+                                    r"(?:need to |have to |take to )?(?:season|dry|cure)(?: out)?)\s*[?.!]*\s*$", re.I), True),
     # buy a tool or rent it, and his savings rate (a sweep, 2026-12-01: the first had been the finds for his projects,
     # the second the model's); "how much could I save growing my own vegetables?" buy or grow's
     ("buy_or_rent", re.compile(r"^(?!.*\b(?:grow|growing|food|vegetables|veggies|produce|eggs|meat|house|home|car|truck)\b)"
@@ -3020,7 +3034,7 @@ _OWN_TOOLS = (
                              re.I), True),
     # a cup's weight and a kitchen substitution (core/kitchen_swaps, a sweep 2026-12-02)
     ("cup_weight", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:grams?|g|ounces?|oz) (?:are |is )?(?:in|of) (?:a|one|1) cup "
-                              r"of [^?]{2,40}?|how (?:much|heavy) (?:does|is) (?:a|one|1) cup of [^?]{2,40}?(?: weigh)?|"
+                              r"of [^?]{2,40}?|how (?:much does|heavy (?:does|is)) (?:a|one|1) cup of [^?]{2,40}?(?: weigh)?|"
                               r"what does (?:a|one|1) cup of [^?]{2,40}? weigh|how many cups (?:are |is )?(?:in|of) (?:an? "
                               r")?(?:one |\d+(?:\.\d+)? ?)?[- ]?(?:pounds?|lbs?|kilos?|kilograms?|kg)(?: bag)? of [^?]{2,40}?)"
                               r"\s*[?.!]*\s*$", re.I), True),
@@ -4546,7 +4560,7 @@ def _own_tool_for(context, said: str):
         if name == "planting_depth":
             from core.planting_now import crop_named
 
-            if crop_named(said) is None and not re.search(r"\bhow many\b", said, re.I):
+            if crop_named(said) is None and not re.search(r"\bhow many\b|\bgarlic\b", said, re.I):
                 continue  # "how deep should I plant a fence post?": never a seed's depth (seeds a cell need no crop)
         if name == "log_meal_eaten":
             from core.meals_said import meal_said

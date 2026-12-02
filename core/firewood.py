@@ -223,10 +223,11 @@ def say_species(context, words: str = "") -> str:
     """For "how many BTUs in a cord of oak?", "how much does a cord of wood weigh?" or "what's the best firewood?": the
     wood his words name (its heat a cord against red oak's, its seasoned weight), else the best few by heat and what a
     seasoned cord of hardwood weighs (the weight first when that is asked, a face cord a third of it); "how long does
-    firewood take to season?" its months (`season_time`), only for "how long" (a seasoned cord's weight is the
+    firewood take to season?" its months (`season_time`, "cure" said for it too), only for "how long" (a seasoned cord's weight is the
     weight)."""
     name = species_named(words)
-    if re.search(r"\bhow long\b[^?]*\b(?:season\w*|dry(?: out)?)\b", str(words or ""), re.I):  # never "seasoned oak"
+    # never "seasoned oak"; "cure" said for it too (a sweep, 2026-12-02)
+    if re.search(r"\bhow long\b[^?]*\b(?:season\w*|dry(?: out)?|cure)\b", str(words or ""), re.I):
         return season_time(name)
     if name is None and re.search(r"\bweigh\w*\b|\bweight\b", str(words or ""), re.I):
         # the weight asked, the weight first (a sweep, 2026-12-02: it had led with the hottest woods)
