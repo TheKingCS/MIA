@@ -259,6 +259,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   repeating task (core/follow_on.schedule_args; miles or hours left to the Maintenance screen, never twice). And
   after "when should I start my tomato seeds?", "remind me when it's time" puts the step on his calendar on its day
   (core/follow_on.planting_reminder). One shared word no longer names his task (maintenance_said.task_named).
+  A flock's feed for the hens said or his own (animal_facts.feed_for), and "add that to my shopping list" after
+  feed, hay or seed potatoes puts what to buy on the grocery list (follow_on.shopping_items).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

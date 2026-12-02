@@ -1879,8 +1879,8 @@ _OWN_TOOLS = (
         # the rest of the sweep (2026-12-01): worming, the coop's cleaning, a pig's feed, weaning, a weight, the space
         r"(?:when|how often) (?:should|do|can) (?:i|we) (?:de)?worm (?:my |the |our )?(?:goats?|sheep)|"
         r"how (?:often|do|should|can)(?: should| do| can)? (?:i|we) clean (?:out )?(?:the|my|our) (?:chicken )?coop|"
-        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our )?(?:pigs?|hogs?|feeder pigs?) eat(?: (?:a|per|each) "
-        r"day)?|"
+        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our )?(?:pigs?|hogs?|feeder pigs?) eat(?: (?:a|per|"
+        r"each) day| to (?:butcher|slaughter|market)(?: weight)?)?|"
         r"how (?:do|can|should) (?:i|we) keep (?:my |the |our )?(?:chickens'?|hens'?|flock'?s?|coop'?s?) water(?:ers?)? "
         r"from freezing|(?:my |our |the )?(?:chickens'?|hens'?|flock'?s?) water(?:ers?)? (?:keeps |is |are )?(?:freezing|"
         r"frozen)(?:,? what (?:do|should|can) (?:i|we) do)?|(?:when|what month) (?:should|do|can) (?:i|we) (?:order|buy|"
@@ -1890,7 +1890,7 @@ _OWN_TOOLS = (
         r"how many (?:meat )?(?:rabbits|kits|fryers) (?:can|will|would|do|could) (?:i|we|they) (?:raise|get|produce|have)"
         r"(?: (?:a|per|each) year)? (?:from|with|out of) (?:\d{1,3}|one|two|three|four|five|six|ten|a|my) (?:\w+ )?does?"
         r"(?: (?:a|per|each) year)?|"
-        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our |\d{1,3} )?(?:chickens?|hens?|layers?|laying hens?) "
+        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our |\d{1,3} )?(?:chickens?|hens?|layers?|laying hens?|flock) "
         r"eat(?: (?:a|per|each) (?:day|week|month|year))?|how long (?:do|does|will|can) (?:a |my |the |our )?(?:dairy )?goats? "
         r"(?:give milk|milk|stay in milk|lactate)|"
         r"(?:when|how old|at what age) (?:do|should|can|are|is) (?:i |we )?(?:wean )?(?:my |the |our )?(?:kids|kits|piglets|"
@@ -2509,7 +2509,8 @@ _OWN_TOOLS = (
                             r"(?:to )?(?:rais(?:e|ing)|get(?:ting)?) (?:some |a couple of |a few |\d+ |two |three )?(?:feeder )?"
                             r"(?:pigs|hogs)|(?:i|we)(?: (?:want|would like|plan)|'d like|'d love) to (?:raise|get) (?:some |a couple of |"
                             r"a few |\d+ |two |three )?(?:feeder )?(?:pigs|hogs)|how much (?:feed )?(?:will|does|do|would) "
-                            r"(?:a|one|two|three|four|\d+|my|the|our) (?:feeder )?(?:pigs?|hogs?) (?:eat|need)|how long "
+                            r"(?:a|one|two|three|four|\d+|my|the|our) (?:feeder )?(?:pigs?|hogs?) (?:eat|need)(?: in all| to "
+                            r"(?:butcher|slaughter|market)(?: weight)?)?|how long "
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
@@ -5134,7 +5135,9 @@ def _then_reply(context, conversation, prompt: str):
     (core/maintenance_said.typical), never from whatever she said since; when she'd answered from his own task, that
     it's there already; and (the eighty-fifth) "remind me when it's time" after a planting date, that crop's next
     step on his calendar on its day (core/follow_on.planting_reminder), never after a planting question she didn't
-    answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate)."""
+    answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate), also with his frost date said in
+    between; and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
+    answer to that question (core/follow_on.shopping_items) onto the grocery list."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5210,7 +5213,11 @@ def _then_reply(context, conversation, prompt: str):
                 return args  # its own sentence: a meter, his task already, or which of his things
             return actions.execute(context, "add_maintenance_task", args) if actions is not None else None
         if want == "when_time":
-            found = _PLANT_WHEN.match(last)  # only after a planting date she said
+            # only after a planting date she said: his last question, or the one before his frost date ("my last frost
+            # is April 20" said in between: the review)
+            found = _PLANT_WHEN.match(last)
+            if not found and base > 0 and re.search(r"\bfrost\b", last, re.I):
+                found = _PLANT_WHEN.match(asked[base - 1])
             if not found or (re.match(r"\s*(?!spring\b|string\b)\w+ing\b", found.group("rest"))
                              and not re.match(r"\s*(?:my|the|our)\b", found.group("rest"))):
                 return None  # "when should I start selling tomatoes?" had no date of hers (_garden_kit_reply's gate)
@@ -5218,6 +5225,18 @@ def _then_reply(context, conversation, prompt: str):
             if not isinstance(args, dict):
                 return args
             return actions.execute(context, "add_calendar_event", args) if actions is not None else None
+        if want in ("shop", "list"):  # "add that to my shopping list" after feed or hay, before a build's materials
+            msgs = list(getattr(conversation, "messages", []) or [])
+            at = max((i for i, m in enumerate(msgs) if getattr(m, "role", "") == "user"
+                      and str(getattr(m, "content", "") or "").strip() == last.strip()), default=None)
+            answered = next((str(getattr(m, "content", "") or "") for m in msgs[at + 1:]
+                             if getattr(m, "role", "") == "assistant"), "") if at is not None else ""
+            items = follow_on.shopping_items(answered)  # her answer to that question, never whatever she said since
+            if not items and want == "shop":
+                return None
+            if items:
+                return actions.execute(context, "add_grocery_item", {"items": items, "question": prompt}) \
+                    if actions is not None else None
         if want == "week":
             from core import savings_goals
 

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2183 files, 456,812 lines; 2183 files describe themselves; 24,235 of 24,381 classes and functions are documented.
+2184 files, 457,009 lines; 2184 files describe themselves; 24,248 of 24,394 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-847 files, 250,096 lines; 11,855 of 11,933 classes and functions documented
+847 files, 250,194 lines; 11,860 of 11,938 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1146,7 +1146,7 @@
 
 ## tests/: the test suite: what each part must do
 
-922 files, 123,243 lines; 10,003 of 10,071 classes and functions documented
+923 files, 123,342 lines; 10,011 of 10,079 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1346,6 +1346,7 @@
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
 - `tests/test_eighty_fourth_sweep.py`: An interconnection sweep (2026-12-02): after she says how often a thing needs upkeep ("Brake fluid: flushed every 2 to 3 years"), "add that to my maintenance schedule for the truck" puts it on his maintenance as a task repeating by days (core/follow_on.schedule_args through core/assistant_turn._then
 - `tests/test_eighty_second_sweep.py`: A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods, spinning, felting, knitting, a button, a quilt, a basket, soap without ly
+- `tests/test_eighty_sixth_sweep.py`: A feed and buying sweep (2026-12-02): "how much feed do 10 chickens eat a month?" had been one hen's figures and "how much will 3 pigs eat to butcher weight?" the model's; now a flock's feed is worked out for the number said, or his own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, an
 - `tests/test_eighty_third_sweep.py`: An equipment sweep (2026-12-02): a tractor's size and attachments, implement and PTO horsepower, a 3-point hitch's lift, greasing, a diesel's white smoke, cold starts and bleeding, gas or diesel, storing a mower, a mower blade, bar oil, transmission fluid, a check engine light, an oil change, a serp
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.

@@ -29,7 +29,8 @@ after his biggest loads or a load's cost (core/utility_bills.cut), and a coop's 
 hens the conversation named (`coop_cost`). And (the eighty-fourth sweep) "add that to my maintenance schedule" after
 an upkeep interval she said (`schedule_args`): a repeating task on the thing he named, by days; one by miles or hours
 is left to the Maintenance screen. And (the eighty-fifth) "remind me when it's time" after a planting date
-(`planting_reminder`): that crop's next step on his calendar on its day.
+(`planting_reminder`): that crop's next step on his calendar on its day. And (the eighty-sixth) "add that to my
+shopping list" after a feed, hay or seed amount (`shopping_items`): what to buy, onto the grocery list.
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
 "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "schedule"); core/assistant_turn._then_reply
@@ -81,6 +82,10 @@ WHEN_TIME_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |sure,? )?
                            r"(?:plant|start|sow|transplant|set out|put out) (?:it|them))"
                            r"(?: (?:to )?(?:do (?:it|that)|(?:plant|start|sow|transplant|set out|put out)(?: (?:it|them|"
                            r"the (?:seeds?|plants?)))?))?(?:,? (?:thanks|thank you|please))?\s*[?.!]*\s*$", re.I)
+# "add that to my shopping list" after a feed, hay or seed amount she worked out (the eighty-sixth sweep, 2026-12-02)
+SHOP_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,? )?(?:hey mia,? )?(?:please |can you |"
+                      r"could you )?(?:add|put) (?:that|it|this|them|those|the (?:feed|hay|bales|bags|seed(?: potatoes)?))"
+                      r" (?:to|on|onto) (?:my|the|our) (?:shopping|grocery|buying) list(?: please)?\s*[?.!]*\s*$", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -130,7 +135,7 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", or "". "schedule" never with a day, a time or
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", "shop", or "". "schedule" never with a day, a time or
     someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`). "remind me to do it when it's time"
     is "when_time", never a reminder with "when it's time" for its day; a phone's curly apostrophe is read as one."""
     said = str(prompt or "").replace("\u2019", "'")  # a phone's curly apostrophe ("it\u2019s time")
@@ -153,6 +158,8 @@ def kind(prompt: str) -> str:
         return "schedule"
     if WHEN_TIME_ASK.match(said):
         return "when_time"
+    if SHOP_ASK.match(said):
+        return "shop"
     if WINTER_ASK.match(said):
         return "winter"
     if CHASE_ASK.match(said):
@@ -300,6 +307,38 @@ def planting_reminder(context, crop_words: str, today=None):
     if w["days"] <= 0:  # due today or gone by within LATE_DAYS (one ahead goes on the calendar: the review)
         return f"It's time now: {crop.name.lower()}, {w['step']} (it was due {w['on']:%b} {w['on'].day})."
     return {"title": f"{crop.name}: {w['step']}", "date": w["on"].isoformat()}
+
+
+def _whole_bags(said: str) -> int:
+    """Pure logic. Whole bags to buy from "half a 50 lb bag", "one 50 lb bag" or "1 1/2 bags of 50 lb" (rounded up)."""
+    if said.startswith("half") or said.startswith("one"):
+        return 1
+    found = re.match(r"(\d+)( 1/2)?", said)
+    return int(found.group(1)) + (1 if found.group(2) else 0) if found else 1
+
+
+def shopping_items(answer: str) -> Optional[list]:
+    """Pure logic. What to buy from one of her worked-out amounts (`answer`, her reply to the question it follows),
+    as grocery-list phrases: a flock's month of layer feed (core/animal_facts.feed_for) and pigs' feed to butcher
+    weight (core/homestead_estimates.pig_plan) in whole 50 lb bags, the hay's small square bales (core/livestock_sums), seed potatoes' pounds; None for
+    an answer with no amount to buy."""
+    said = str(answer or "")
+    bags = r"(half a 50 lb bag|one 50 lb bag|\d+(?: 1/2)? bags of 50 lb)"
+    found = re.search(r"of layer feed a day, [\d,]+ lb a month \(about " + bags + r"\)", said)
+    if found:
+        n = _whole_bags(found.group(1))
+        return [f"{n} bag{'s' if n > 1 else ''} of layer feed (50 lb, a month's)"]
+    found = re.search(r"\beat about ([\d,]+) lb of hog feed in all\b", said)  # core/homestead_estimates.pig_plan
+    if found:
+        n = math.ceil(int(found.group(1).replace(",", "")) / 50)
+        return [f"{n} bags of hog feed (50 lb)"]
+    found = re.search(r"\b(\d+) small square bales at 50 lb\b", said)
+    if found and re.search(r"\bhay\b", said, re.I):
+        return [f"{found.group(1)} small square bales of hay"]
+    found = re.search(r"\babout (\d+(?:\.\d+)?) lb of seed potatoes\b", said)
+    if found:
+        return [f"{found.group(1)} lb seed potatoes"]
+    return None
 
 
 def _money(value: float) -> str:

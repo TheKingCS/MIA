@@ -13,7 +13,7 @@ land-grant extension guides, said as typical:
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
-  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`), **the hens' water in a freeze** (`WATER_FROZEN`), **when to order chicks**
+  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **when to order chicks**
   (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
@@ -121,6 +121,44 @@ PIG_FEED = ("A growing pig eats about 4 to 7 lb of feed a day (about 3% of its w
 HEN_FEED = ("A laying hen eats about 1/4 lb (4 oz) of layer feed a day, about 7 to 8 lb a month and 90 lb a year, more "
             "in cold weather and less when she free-ranges; 12 hens go through a 50 lb bag in about 2 1/2 weeks. Layer "
             "feed at 16% protein, oyster shell on the side, and grit when they eat more than feed.")
+HEN_FEED_LB_DAY = 0.25  # a laying hen's layer feed a day (HEN_FEED)
+FEED_BAG_LB = 50
+
+
+def _bags(x: float) -> str:
+    """Pure logic. 50 lb bags to the nearest half: "half a 50 lb bag", "one 50 lb bag", "1 1/2 bags of 50 lb"."""
+    halves = max(1, round(x * 2))
+    if halves <= 2:
+        return "half a 50 lb bag" if halves == 1 else "one 50 lb bag"
+    whole, half = divmod(halves, 2)
+    return f"{whole}{' 1/2' if half else ''} bags of 50 lb"
+
+
+def _my_hens(context) -> int:
+    """His hens across his flocks (core/flock.py), 0 when none are in."""
+    book = getattr(context, "flock", None)
+    try:
+        return sum(int(getattr(f, "hens", 0) or 0) for f in (getattr(book, "flocks", []) or [])) if book else 0
+    except (TypeError, ValueError):
+        return 0
+
+
+def feed_for(said: str) -> Optional[str]:
+    """Pure logic. For "how much feed do 10 chickens eat a month?": the layer feed for the number of hens his words
+    name (HEN_FEED_LB_DAY a hen a day), in pounds and 50 lb bags; None when no number is said (one hen's figure is
+    then said). A number of pigs is core/homestead_estimates.pig_plan's."""
+    found = re.search(r"\b(\d{1,3}) (?:laying )?(?:chickens|hens|layers|birds)\b", said, re.I)
+    if found is None or int(found.group(1)) < 2:
+        return None
+    n = int(found.group(1))
+    day = n * HEN_FEED_LB_DAY
+    month, year = day * 30, day * 365
+    lasts = FEED_BAG_LB / day
+    return (f"For {n} laying hens: about {day:g} lb of layer feed a day, {month:,.0f} lb a month (about "
+            f"{_bags(month / FEED_BAG_LB)}) and {year:,.0f} lb a year; a 50 lb bag lasts them about "
+            f"{lasts:.0f} days. More in cold weather, less when they free-range; oyster shell on the side.")
+
+
 GOAT_MILKING = ("A dairy goat milks about 10 months after kidding (305 days is the standard lactation), peaking 4 to "
                 "8 weeks in and tapering after; dried off about 2 months before her next kidding. Some keep milking "
                 "through a second year without rebreeding, at less.")
@@ -349,7 +387,7 @@ def due_date(animal: str, bred: date, today: date) -> str:
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
-    feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
+    feed by their words, a flock's feed for the hens said or his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
@@ -408,7 +446,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         return BEES_WINTER
     if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
-        return HEN_FEED
+        mine = _my_hens(context) if re.search(r"\b(?:my|our) (?:flock|hens|chickens|layers)\b", said, re.I) else 0
+        fed = feed_for(said if not mine else f"{mine} hens")
+        return (fed.replace(f"For {mine} laying hens", f"For your {mine} hens", 1) if fed and mine else fed) or HEN_FEED
     if re.search(r"\bgoats?\b", said, re.I) and re.search(r"\bhow long (?:do|does|will|can|should)\b[^?]*\b(?:give|"
                                                              r"milk|in milk|lactate)\b", said, re.I):
         return GOAT_MILKING

@@ -7,7 +7,7 @@ when it's time" puts that crop's next step on his calendar on its day (core/foll
 core/assistant_turn._then_reply and add_calendar_event); with no frost date she asks for it, a window gone by is
 said, a step due now is said as now, and garlic or a crop she has no dates for stays the model's. And its fresh
 review's cases: his real task titles found again by core/maintenance_said.task_named, more ways of saying it, never
-after a planting question she didn't answer.
+after a planting question she didn't answer, and still the crop's with his frost date said in between.
 """
 
 from __future__ import annotations
@@ -114,3 +114,12 @@ def test_the_review_of_the_reminder_round(tmp_path):
         assert not context.assistant_actions.ran
     soon = follow_on.planting_reminder(_context(), "my tomato seeds", today=date(2026, 2, 28))
     assert soon == {"title": "Tomatoes: start indoors", "date": "2026-03-02"}
+
+
+def test_his_frost_date_said_in_between():
+    """She asked for his frost; he gave it; "remind me when it's time" is still the crop's (the review's gap)."""
+    context = _context()
+    convo = _convo("when should I start my tomato seeds?", "When's your last spring frost?", "my last frost is April 20",
+                   "Kept: April 20.", "remind me when it's time")
+    out = assistant_turn._then_reply(context, convo, "remind me when it's time")
+    assert out.startswith("On your calendar") and context.assistant_actions.ran[0][1]["title"].startswith("Tomatoes")
