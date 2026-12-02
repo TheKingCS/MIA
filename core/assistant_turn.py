@@ -2493,7 +2493,11 @@ _OWN_TOOLS = (
                                r"sap (?:for|to make|does it take (?:for|to make)|do (?:i|we) need for) (?:a|one|\d+) "
                                r"(?:gallons?|quarts?)(?: of (?:maple )?syrup)?|how much sap (?:do|does|"
                                r"would) (?:i|we|it) (?:need|take) (?:for|to make) (?:a|one|\d+) (?:gallons?|quarts?)(?: of "
-                               r"syrup)?)\s*[?.!]*\s*$", re.I), True),
+                               r"syrup)?|"
+                               # a sweep, 2026-12-02: these went to the model
+                               r"how much sap (?:to make|for|makes) (?:a|one|\d+) (?:gallons?|quarts?)(?: of (?:maple )?syrup)?|"
+                               r"how many taps (?:per|on|in|can (?:i|we) put (?:in|on)) (?:a |one |each |my )?(?:maple )?tree)"
+                               r"\s*[?.!]*\s*$", re.I), True),
     # a side business from what he has (the twentieth sweep: the business plan had asked what his skills were)
     # (with no money said, "what side business could I start?" is core/side_hustle's, which this builds on)
     ("side_business_start", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i(?:'ve| have)?|we(?:'ve| have)?) (?:got )?(?:about |around )?"
@@ -2685,7 +2689,8 @@ _OWN_TOOLS = (
                                 r"\s*[?.!]*\s*$", re.I), True),
     # what a dairy goat, a family cow or a sheep gives; how long compost takes; making his own fertilizer (a sweep,
     # 2026-12-01: each went to the model); never "how much milk do I have" (the pantry) or "how much compost do I need"
-    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
+    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:milk|wool) (?:from|off|per) (?:a|an|one|each) (?:dairy )?"
+                                   r"(?:goat|cow|sheep|ewe)\s*[?.!]*\s*$)|^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
                                    r"my|our|\d{1,2}|two|three|four|five|six) (?:(?:dairy|milk|family|jersey|nubian|"
                                    r"nigerian dwarf|alpine|lamancha) )?(?:goats?|does|cows?|sheep|ewes?) (?:give|make|"
                                    r"produce)(?: (?:a|per) (?:day|year))?\s*[?.!]*\s*$", re.I), True),
@@ -2843,6 +2848,16 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # making things (core/making_facts, a sweep 2026-12-02), only when its table has the figure
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:sugar|honey) (?:for|in|to make|do (?:i|you|we) (?:need|use) "
+                               r"for) (?:a|one|\d+|five) (?:gallons?|batch) of (?:wine|mead|cider|fruit wine)|how (?:long|many "
+                               r"days) (?:does it take to|to|does a|before a) (?:make|start|get) (?:a )?sourdough starter(?: "
+                               r"(?:going|ready|takes?))?|how long does (?:a )?sourdough starter take(?: to (?:get going|be "
+                               r"ready))?|how (?:do|can|should) (?:i|we) grow (?:shiitake |oyster )?mushrooms on logs|how many "
+                               r"(?:plants|seeds) should (?:i|we) save(?: seeds? from)?|how many plants (?:do|should) (?:i|we) "
+                               r"save seeds? from|how much (?:bees ?wax|wax) (?:from|does|do|will|can) (?:a|one|my|each) hives?"
+                               r"(?: (?:give|make|produce))?|how much lard (?:from|does|do|will|can) (?:a|one|my|the) (?:\d+ "
+                               r"lb )?(?:pig|hog)(?: (?:give|make|produce))?)\s*[?.!]*\s*$", re.I), True),
     # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)
     # "is it going to freeze tonight?" stays the forecast's own answer (the everyday corpus): frost, covering, killing
     ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?frost(?: tonight| overnight)?|is "
@@ -4286,7 +4301,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -4333,6 +4348,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "making_rule":
+            from core import making_facts as _mf
+
+            if _mf.making_rule(said) is None:
+                continue  # a figure only when its table has one
         if name == "body_rule":
             from core import body_sums as _bs
 

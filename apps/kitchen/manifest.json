@@ -78,6 +78,7 @@
       "freezer_life",
       "dried_life",
       "root_cellar",
+      "making_rule",
       "canned_this_year"
     ],
     "actions": [
@@ -188,6 +189,7 @@
       "freezer_life": "observe",
       "dried_life": "observe",
       "root_cellar": "observe",
+      "making_rule": "observe",
       "canned_this_year": "observe"
     },
     "outside": []
