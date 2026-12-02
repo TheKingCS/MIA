@@ -37,12 +37,13 @@ def test_market_prices_for_duck_eggs_honey_raw_milk_and_firewood_delivered():
 
 
 def test_how_many_to_sell_to_make_a_sum():
-    """The price and cost said, a period carried through, a farm good's usual range, none without a target."""
+    """The price and cost said, a period carried through, a farm good's usual range said with its own unit ("13 to
+    20 dozen"), none without a target."""
     assert money_math.sales_needed(None, "how many cutting boards do I need to sell to make 500 at 40 each costing "
                                          "12").startswith("18 cutting boards at $40 each ($28 kept a piece")
     assert money_math.sales_needed(None, "how many birdhouses would I have to sell to make 300 a month at 25 "
                                          "each") == "12 birdhouses a month at $25 each to make $300 a month."
     assert money_math.sales_needed(None, "how many dozen eggs do I need to sell to make 100 a week").startswith(
-        "At the usual $5 to $8 a dozen of eggs, about 13 to 20 a week")
+        "Eggs at the usual $5 to $8 a dozen: about 13 to 20 dozen a week")
     assert money_math.sales_needed(None, "how many dozen eggs do I need to sell to pay for feed?") is None
     assert _route("how many cutting boards do I need to sell to make 500?") == ("sales_needed", True)

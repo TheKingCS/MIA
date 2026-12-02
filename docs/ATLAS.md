@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2128 files, 448,317 lines; 2128 files describe themselves; 23,939 of 24,085 classes and functions are documented.
+2130 files, 448,486 lines; 2130 files describe themselves; 23,949 of 24,095 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-824 files, 244,292 lines; 11,727 of 11,805 classes and functions documented
+824 files, 244,368 lines; 11,731 of 11,809 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1123,7 +1123,7 @@
 
 ## tests/: the test suite: what each part must do
 
-890 files, 120,552 lines; 9,835 of 9,903 classes and functions documented
+892 files, 120,645 lines; 9,841 of 9,909 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1346,6 +1346,7 @@
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
 - `tests/test_fiftieth_sweep.py`: A money sweep (2026-12-02): plain arithmetic said in words, a markup from two prices, interest on a sum, how long a balance takes to pay off and what saving a month comes to, each worked out in code (core/money_math) where the local model had been trusted with the arithmetic; and lookalikes ("what i
+- `tests/test_fifty_fifth_sweep.py`: A first-aid sweep (2026-12-02): "how do I treat a chainsaw cut?" gets the floor's own bleeding steps (the Red Cross's and the AHA's) with the number to call, never the model's, while sharpening a chainsaw, a saw cut in lumber and an animal's cut stay where they were (core/first_aid_floor's `_TOPIC`)
 - `tests/test_fifty_first_sweep.py`: A kitchen sweep (2026-12-02): whole tomatoes' water-bath time from the USDA's table (sauce, juice, stewed and raw-packed without liquid still none), safe cooking temperatures, sauerkraut's salt, jerky, bread's yeast, butter and cheese from milk, and honey from a frame, each in code (core/canning_tim
 - `tests/test_fifty_fourth_sweep.py`: A selling sweep (2026-12-02): firewood delivered priced as firewood (never a firewood rack's size asked), duck eggs, honey by the pound and raw milk at the market's usual prices (core/farm_prices, raw milk with its legal note), his own eggs still priced from his costs, and how many of a thing to sel
 - `tests/test_fifty_second_sweep.py`: An off-grid sweep (2026-12-02): a battery's runtime from its amp-hours and a load's watts, a charge controller for so many watts of panels, an inverter for the loads said, a bank's amp-hours for a day's use (core/power_sums); the seeds a hole "for corn", a roof's catch said "from a 1000 sq ft roof",
@@ -1753,6 +1754,7 @@
 - `tests/test_review_of_the_kitchen_power_and_money.py`: A fresh review of the kitchen, off-grid power and money sweeps (2026-12-02) found unsafe answers and misreadings: raw-packed tomatoes and tomato mixtures given the in-water canning times, ground poultry given ground beef's 160 F, an incubator's or an oven's temperature answered with a meat's, an ove
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_of_the_life_and_aquaponics.py`: A fresh review of the life and aquaponics rounds (2026-12-02) found: a 24 inch deep tank read as 24 feet; "a 12 oz steak" as one whole one; coffee matched to a soymilk coffee, a hamburger to McDonald's, 80/20 ground beef to the 93% lean and a cup of rice to the dry grain; "tomorrow", "Sarah" or "coo
+- `tests/test_review_of_the_selling_round.py`: A fresh review of the selling round (2026-12-02) found the firewood-delivery fix refusing real builds ("a split rail fence", "a woodshed for 4 cords", "a shed delivered"), "for 3 months" read as a price of $3, "10 grand" as $10, eggs at 6 a dozen counted one by one, 50 cents as $50, a cost said "12 
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
 - `tests/test_rewards_manager.py`: Unit tests for core.rewards_manager. Isolates every real manager's own file constants into a tmp_path scratch area, same monkeypatch pattern as tests/test_kitchen_manager.py's own isolated_paths. The homestead stats (produce, eggs, jars) are among every stat listed; their own tests are tests/test_ac

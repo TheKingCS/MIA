@@ -204,7 +204,10 @@ def _stock(context) -> list:
 
 
 def _round(amount: float, to: int = 100) -> float:
-    """An estimate rounded (to the nearest hundred by default): cents would claim a precision it hasn't got."""
+    """An estimate rounded (to the nearest hundred by default): cents would claim a precision it hasn't got; a small
+    one (under the step, like a $40 rack) to the nearest $5 instead, never "$0" (the review, 2026-12-02)."""
+    if 0 < amount < to:
+        return max(5, round(amount / 5) * 5)
     return round(amount / to) * to
 
 

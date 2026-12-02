@@ -339,32 +339,85 @@ def savings_growth(context, words: str = "") -> Optional[str]:
 
 _SELL_ASK = re.compile(r"\bhow many (?P<what>[a-z' ]{2,40}?) (?:do|would|will|should|must) (?:i|we) (?:need to |have to )?"
                        r"sell\b", re.I)
+_PER_UNIT = r"(?:each|apiece|a piece|a (?:dozen|pound|lb|jar|bar|loaf|pint|quart|gallon|bundle|cord|bag|bunch|bouquet))"
+_MONEY_SAID = r"(?:\$?(\d+(?:\.\d+)?|\.\d+)\s*(cents?|c\b)?)"
+_SCALE = {"k": 1e3, "grand": 1e3, "thousand": 1e3, "m": 1e6, "mil": 1e6, "million": 1e6}
+
+
+def _money_said(number: str, cents: Optional[str]) -> float:
+    """Pure logic. A price as said: "6" is $6, ".50" 50 cents, "50 cents" 50 cents."""
+    value = float(number)
+    return value / 100 if cents else value
+
+
+def _price_said(said: str) -> Optional[tuple[float, str]]:
+    """Pure logic. (the price, its unit: "each" or "a dozen"...) his words give: "at 40 each", "for 6 a dozen", "at 50
+    cents each", "at .50", "at 40"; never "for 3 months", "for 4 weeks" or "at 2 markets" (the review, 2026-12-02)."""
+    for found in re.finditer(rf"\b(?:at|for)\s+{_MONEY_SAID}\s*({_PER_UNIT})?", said):
+        after = said[found.end():found.end() + 12]
+        if not found.group(3) and re.match(r"\s*(?:months?|weeks?|days?|years?|markets?|hours?|people|customers|%|"
+                                           r"percent|times)\b", after):
+            continue
+        if not found.group(3) and found.group(0).lstrip().startswith("for") and not found.group(2):
+            continue  # "for 40" alone is too often something else; "at 40" or "for 40 each" is a price
+        return _money_said(found.group(1), found.group(2)), (found.group(3) or "each")
+    return None
+
+
+def _cost_said(said: str) -> Optional[float]:
+    """Pure logic. What each costs him, however said: "costing 12", "that cost 12", "they cost me 12", "12 in
+    materials", "after 12 dollars of wood"."""
+    found = (re.search(rf"\b(?:cost(?:s|ing)?(?: me| us)?|they cost(?: me)?)\s+{_MONEY_SAID}", said)
+             or re.search(rf"{_MONEY_SAID}\s*(?:dollars?\s*)?(?:in|of|for)\s+(?:materials?|wood|parts|supplies|feed|"
+                          r"ingredients|lumber|costs?)\b", said)
+             or re.search(rf"\bafter\s+{_MONEY_SAID}\s*(?:dollars?\s*)?(?:of|in)\s+\w+", said))
+    return _money_said(found.group(1), found.group(2)) if found else None
+
+
+def _target_said(said: str) -> Optional[float]:
+    """Pure logic. The sum to make: "to make 500", "to make 10 grand", "to clear 5k", "to pay for a 1500 table saw";
+    None for a percent ("20% profit") or nothing."""
+    found = re.search(r"\bto (?:make|earn|net|clear|bring in|cover|pay for)\s+(?:a |an |the )?\$?(\d+(?:\.\d+)?)\s*"
+                      r"(k|grand|thousand|m|mil|million)?\b(?!\s*%|\s*percent)", said)
+    if not found:
+        return None
+    return float(found.group(1)) * _SCALE.get((found.group(2) or "").lower(), 1)
 
 
 def sales_needed(context, words: str = "") -> Optional[str]:
     """For "how many cutting boards do I need to sell to make 500?": the sales a target takes, by what each keeps: the
-    price (and cost) his words give ("at 40 each", "that cost 12"), else his own product's price less its materials
-    (core/product_pricing), else a farm good's typical price (core/farm_prices) as a range, said as gross; "a month"
-    or "a week" carried through; None without a target or a thing to sell."""
+    price his words give (each, or a dozen, a pound...; cents read as cents) less the cost said however it's said,
+    else his own product's price less its materials (core/product_pricing; the whole price said as such when no
+    build logged its materials), else a farm good's typical price (core/farm_prices) as a range; "a month" or "a week"
+    carried through; a loss each said as a loss; None without a target, with a target of nothing, or a thing to
+    sell."""
     said = str(words or "").lower().replace(",", "")
     asked = _SELL_ASK.search(said)
-    target = re.search(r"\bto (?:make|earn|net|clear|bring in|cover|pay for)\s+\$?(\d+(?:\.\d+)?)\s*(k)?\b", said)
-    if not asked or not target:
+    goal = _target_said(said)
+    if not asked or not goal:
         return None
-    goal = float(target.group(1)) * (1000 if target.group(2) else 1)
-    per = re.search(r"\b(?:a|per|each|every) (week|month|year)\b", said[target.end():])
+    target_at = re.search(r"\bto (?:make|earn|net|clear|bring in|cover|pay for)\b", said)
+    per = re.search(r"\b(?:a|per|each|every) (week|month|year)\b", said[target_at.end():]) if target_at else None
     period = f" a {per.group(1)}" if per else ""
     what = re.sub(r"^(?:of )?(?:my |the |our )", "", asked.group("what")).strip()
-    price = re.search(r"\b(?:at|for)\s+\$?(\d+(?:\.\d+)?)\s*(?:each|apiece|a piece|a dozen|a pound|a jar|a bar|a loaf)?",
-                      said[asked.end():])
-    cost = re.search(r"\b(?:cost(?:s)?(?: me)?|costing)\s+\$?(\d+(?:\.\d+)?)", said)
-    if price and float(price.group(1)) > 0:
-        each = float(price.group(1)) - (float(cost.group(1)) if cost else 0.0)
+    priced = _price_said(said[asked.end():])
+    cost = _cost_said(said)
+    if priced is not None:
+        price, unit = priced
+        if price <= 0:
+            return "At nothing each, no number sold makes money: what's your price?"
+        each = price - (cost or 0.0)
+        unit_word = re.sub(r"^a\s+", "", unit) if unit not in ("each", "apiece", "a piece") else ""
         if each <= 0:
-            return f"At {_money(float(price.group(1)))} each they cost as much as they bring: no number sold makes {_money(goal)}."
+            loss = f"a loss of {_money(-each)}" if each < 0 else "nothing"
+            return (f"At {_money(price)} {unit} and {_money(cost or 0)} of cost, each makes {loss}: no number sold "
+                    f"makes {_money(goal)}. Price it above its cost first.")
         n = math.ceil(goal / each)
-        return (f"{n:,} {what}{period} at {_money(float(price.group(1)))} each"
-                + (f" ({_money(each)} kept a piece after {_money(float(cost.group(1)))} of cost)" if cost else "")
+        counted = (f"{n:,} {unit_word} {what}" if unit_word and unit_word not in what
+                   else f"{n:,} {what if n != 1 else what.rstrip('s')}")
+        return (counted + f"{period} at {_money(price)} {unit}"
+                + (f" ({_money(each)} kept {'a ' + unit_word if unit_word else 'a piece'} after {_money(cost)} of "
+                   "cost)" if cost else "")
                 + f" to {'keep' if cost else 'make'} {_money(goal)}{period}.")
     from core import product_pricing
 
@@ -372,27 +425,33 @@ def sales_needed(context, words: str = "") -> Optional[str]:
     if product is not None and float(product.base_price or 0) > 0:
         piece = product_pricing.per_piece(context).get(product.product_id) or {}
         price_each = float(product.base_price)
-        keeps = price_each - float(piece.get("materials") or 0)
+        keeps = price_each - float(cost if cost is not None else (piece.get("materials") or 0))
         if keeps <= 0:
-            return f"{product.name} sells for less than its materials, so selling more makes no money: price it up first."
+            return f"{product.name} sells for less than it costs, so selling more makes no money: price it up first."
         n = math.ceil(goal / keeps)
+        name = what if n != 1 else what.rstrip("s")
         hours = float(piece.get("hours") or 0) * n
-        if not piece:
-            return (f"{n:,} {what}{period} at your {_money(price_each)} price to bring in {_money(goal)}{period}; no "
+        if not piece and cost is None:
+            return (f"{n:,} {name}{period} at your {_money(price_each)} price to bring in {_money(goal)}{period}; no "
                     "finished build of it has its materials logged, so that counts the whole price. Log the next "
                     "build's materials in the Workshop and I'll count what each keeps.")
-        return (f"{n:,} {what}{period}: each sells at {_money(price_each)} and keeps about {_money(keeps)} after "
-                f"materials" + (f", about {hours:,.0f} hours of work" if hours else "") + f" to make {_money(goal)}"
+        return (f"{n:,} {name}{period}: each sells at {_money(price_each)} and keeps about {_money(keeps)} after "
+                f"its cost" + (f", about {hours:,.0f} hours of work" if hours else "") + f" to make {_money(goal)}"
                 f"{period}.")
     from core import farm_prices
 
     good = farm_prices.named(what) or farm_prices.named(f"how much do {what} sell for")
     if good:
-        _pattern, units, _note = farm_prices.GOODS[good]
+        _pattern, units, note = farm_prices.GOODS[good]
         unit, low, high = units[0]
-        return (f"At the usual {_money(low)} to {_money(high)} {unit} of {good}, about {math.ceil(goal / high):,} to "
-                f"{math.ceil(goal / low):,}{period} to bring in {_money(goal)}{period} before costs. Say your price and "
-                "cost (\"at 6 a dozen, costing 3\") and I'll count what you keep.")
+        unit = unit.split(",")[0]  # "a pound, heirloom": a pound
+        noun = re.sub(r"^an?\s+", "", unit)
+        many = noun if noun.endswith("dozen") else noun + "s"
+        legal = f" ({note})" if good == "raw milk" else ""
+        return (f"{good.capitalize()} at the usual {_money(low)} to {_money(high)} {unit}: about "
+                f"{math.ceil(goal / high):,} to {math.ceil(goal / low):,} {many}{period} to bring in "
+                f"{_money(goal)}{period} before costs{legal}. Say your price and cost (\"at 8 {unit}, costing 3\") and "
+                "I'll count what you keep.")
     return (f"At what price, and what does each cost you? Like \"how many {what} to make {_money(goal)} at 40 each, "
             "costing 12\".")
 

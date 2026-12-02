@@ -169,7 +169,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   and mixed tomatoes timed, ground poultry at 160 F, an incubator answered with 165 F, an overflow crash): fixed,
   each tested (K-0527). Then selling: firewood delivered, duck eggs, honey by the pound, raw milk (with its legal
   note) at the market's prices, and how many to sell to make a sum (money_math.sales_needed); bales for the garden
-  as straw.
+  as straw. Then "how do I treat a chainsaw cut?" to the first-aid floor's bleeding steps (a tool's cut in
+  `first_aid_floor._TOPIC`). A fresh review of the selling round found 11 problems (the firewood fix had refused a
+  split rail fence's and a delivered shed's quotes, "for 3 months" read as $3, eggs by the dozen counted singly,
+  cents as dollars): fixed, each tested; older too, a firewood shed priced as a rack and a $40 rack said as "$0".
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

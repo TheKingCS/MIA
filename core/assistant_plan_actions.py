@@ -83,11 +83,14 @@ UPRIGHT = ("shelving", "bookshelf", "firewood_rack")  # a size said for these is
 
 def structure_for(words: str) -> str:
     """Pure logic. The calculator a structure's name means; "" for one MIA can't work out. "A run for 12 chickens" is
-    a chicken run."""
+    a chicken run; "a firewood shed" or "a lean-to for firewood" the building named, never a firewood rack."""
     text = (words or "").lower()
     if re.search(r"\brun for (?:\d+|my|the|our)\s+(?:\w+\s+)?(?:hens|chickens|birds|layers|ducks)\b", text):
         return "chicken_run"
-    return next((calc for names, calc in STRUCTURES if any(n in text for n in names)), "")
+    found = [calc for names, calc in STRUCTURES if any(n in text for n in names)]
+    if len(found) > 1 and found[0] == "firewood_rack" and "rack" not in text:
+        return found[1]  # "a firewood shed", "a lean-to for firewood": the building, never a rack (the review)
+    return found[0] if found else ""
 
 
 def _number(value) -> Optional[float]:
@@ -386,11 +389,12 @@ _COST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did|s
 # (the review, 2026-12-01: "how much would it cost to repair a 10x12 deck" got a new deck's materials)
 _NOT_BUILDING = re.compile(r"\b(?:(?:repair|fix|paint|stain|heat|cool|feed|tear|demolish|remove|wire|insure|clean|"
                            r"maintain|rent)(?:s|es|ing)?|run (?:power|electricity|water|a line)|running (?:power|"
-                           r"electricity|water)|kits?|"
-                           # firewood sold, never a firewood shed built (a sweep, 2026-12-02: "charge for firewood
-                           # delivery" was asked "a 10 by 12 firewood's" size)
-                           r"deliver(?:y|ed|ing)?|split|cords?|bundles?|fire ?wood(?! ?(?:racks?|sheds?|shelters?|"
-                           r"storage|holders?|boxe?s?)))\b", re.I)
+                           r"electricity|water)|kits?)\b", re.I)
+# firewood itself, never a place to keep it (a sweep, 2026-12-02: "charge for firewood delivery" was asked "a 10 by 12
+# firewood's" size; the review: only when no structure is named, so a woodshed "for 4 cords" or a shed "delivered"
+# keeps its quote)
+_FIREWOOD_STORE = re.compile(r"\b(?:racks?|sheds?|lean-?tos?|bins?|carts?|box(?:es)?|holders?|shelters?|storage|"
+                             r"store|stack(?:er)?s?|cribs?)\b", re.I)
 
 
 def cost_reply(context, words: str) -> Optional[str]:
@@ -399,10 +403,13 @@ def cost_reply(context, words: str) -> Optional[str]:
     own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
     size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); what to charge to build it
     for someone (`charge_for`, "should I charge": the word "charge" alone let past the past-job words); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
-    running power to one, a kit: `_NOT_BUILDING`) or name nothing she works out."""
+    running power to one, a kit: `_NOT_BUILDING`), for firewood itself with no rack, shed or lean-to named
+    (`_FIREWOOD_STORE`: "charge for firewood delivery"), or name nothing she works out."""
     said = str(words or "")
     charging = bool(_CHARGE_ASK.search(said))  # building it for someone else: materials, his hours, a margin
     calc = structure_for(said) if (_COST_ASK.search(said) or charging) and not _NOT_BUILDING.search(said) else ""
+    if calc == "firewood_rack" and not _FIREWOOD_STORE.search(said):
+        return None  # firewood itself (sold, delivered, split), never a rack to build
     # charging: only the word "charge" passes; a post count, "around" or a perimeter still don't (the review)
     if not calc or calc == "house" or _NOT_MATERIALS.search(re.sub(r"\bcharge\b", "", said, flags=re.I) if charging
                                                            else said):

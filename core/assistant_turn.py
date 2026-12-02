@@ -2883,7 +2883,8 @@ _OWN_TOOLS = (
                                r"it take (?:me |us )?to|does it take to|until (?:i|we)) pay (?:off|down|back) (?:a |an |my |the )?"
                                r"\$?\d[^?]{3,80}?\s*[?.!]*\s*$", re.I), True),
     ("sales_needed", re.compile(r"^\s*(?:hey mia,? )?how many [a-z' ]{2,40}? (?:do|would|will|should|must) (?:i|we) (?:need to "
-                                r"|have to )?sell (?:to|in order to) (?:make|earn|net|clear|bring in|cover|pay for) \$?\d[^?]{0,60}?"
+                                r"|have to )?sell(?: (?:each|a|per|every) (?:week|month|day))? (?:to|in order to) (?:make|earn|net|"
+                                r"clear|bring in|cover|pay for) (?:a |an |the )?\$?\d[^?]{0,60}?"
                                 r"\s*[?.!]*\s*$", re.I), True),
     ("savings_growth", re.compile(r"^\s*(?:hey mia,? )?(?:if (?:i|we) (?:save|put away|put aside|invest|set aside) \$?\d[^?]{3,40}?"
                                   r",? how much will (?:i|we|it) (?:have|be|grow to)[^?]{0,40}?|how much will (?:i|we) have if "
@@ -2956,7 +2957,7 @@ _OWN_TOOLS = (
                                   r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
                                   r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it|"
                                   # delivered (a sweep, 2026-12-02: "charge for firewood delivery" went to the model)
-                                  r"how much (?:should|can|do|could) (?:i|we) charge (?:for|to deliver) (?:a |one )?(?:full |face )?"
+                                  r"how much (?:(?:should|can|do|could) (?:i|we) |to )charge (?:for|to deliver) (?:a |one )?(?:full |face )?"
                                   r"(?:cord (?:of )?(?:fire ?)?wood|fire ?wood|cord)(?: split)?(?: and)?(?: delivery| delivered)?|"
                                   # sell it or burn it (a sweep of decisions, 2026-12-01)
                                   r"should (?:i|we) (?:sell|burn|use|keep) (?:my |our |the )?(?:fire ?wood|wood|cords?)"
@@ -2977,13 +2978,16 @@ _OWN_TOOLS = (
                               r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?|"
                               # a sweep, 2026-12-02: "how much to charge for a dozen duck eggs?", "how much is honey per
                               # pound?" went to the model
-                              # his own eggs' price stays the egg pricing's floor from his costs
-                              r"(?!how much (?:should (?:i|we) |do (?:i|we) |to )?charge for (?:a |one )?(?:dozen )?(?:of )?"
-                              r"(?:farm |fresh |chicken |pastured |my |our )?eggs\s*[?.!]*\s*$)(?![^?]*\b(?:my|our)\b)"
-                              r"how much (?:should (?:i|we) |do (?:i|we) |can (?:i|we) |to )?(?:charge|ask|get|sell) (?:for )?"
+                              # his own goods (and plain eggs, in any words) stay their pricing from his costs; a grocery
+                              # staple's price per pound is a store's, never the farm table's (the review, 2026-12-02)
+                              r"(?![^?]*(?<!duck )(?<!quail )(?<!goose )(?<!turkey )\beggs\b)(?![^?]*\b(?:my|our)\b)"
+                              r"(?:how much (?:should (?:i|we) |do (?:i|we) |can (?:i|we) |to )?(?:charge|ask|get|sell) (?:for )?"
                               r"(?:a |an |one )?(?:(?:jar|pound|pint|quart|gallon|half gallon|bar|loaf|dozen|bouquet|head)s? "
-                              r"(?:of )?)?[a-z' ]{3,30}?|how much (?:is|are|does|do) (?:a |an )?[a-z' ]{3,30}? (?:per|a) "
-                              r"(?:pound|lb|dozen|jar|pint|quart|gallon|bar|loaf)(?: (?:go for|sell for|cost))?|"
+                              r"(?:of )?)?[a-z' ]{3,30}?|(?![^?]*\b(?:beef|pork|chicken|steak|bacon|ham|tomato\w*|garlic|"
+                              r"potato\w*|bread|gas|gasoline|diesel|butter|cheese|flour|sugar|coffee)\b)how much (?:is|are|does|do) "
+                              r"(?:a |an )?(?:(?:jar|pound|pint|quart|gallon|half gallon|bar|loaf|dozen)s? of )?[a-z' ]{3,30}?"
+                              r"(?: (?:per|a) (?:pound|lb|dozen|jar|pint|quart|gallon|bar|loaf))?(?: (?:go for|sell for|"
+                              r"cost))?)|"
                               # what growing microgreens brings (a sweep, 2026-12-01: it went to the model)
                               r"how much (?:money )?(?:can|could|do|does|would|will) (?:i |we |you |one )?(?:make|earn|net)"
                               r"(?: from| with| selling| growing| on)? (?:micro ?greens)(?: (?:a|per|each) (?:week|month|tray|"
