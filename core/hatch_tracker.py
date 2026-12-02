@@ -15,7 +15,8 @@ the action `hatch.start` (act_within_grant, undoable like any mission) makes the
 he does them, and keeps the bird and the day set in the settings (`MAP_KEY`, saved inside the change, so "undo that"
 takes both back; a finished hatch's entry is dropped) so `say` can count the days. A day set is read looking back
 (`set_day`: "yesterday", "Sunday" is the last one, "3 days ago"); a hatch that would be long over is refused.
-`MISSION_PREFIX` marks the mission.
+`MISSION_PREFIX` marks the mission. `hatch_days` answers "how long does it take duck eggs to hatch?" from `BIRDS`:
+the days, when to candle and lock down, the incubator's temperature and humidity, and his hatch under way.
 """
 
 from __future__ import annotations
@@ -218,6 +219,20 @@ def say(context, today: Optional[date] = None) -> str:
                          f"mission done when they're out.")
     return " ".join(lines) if lines else ("No eggs in the incubator that I know of. Tell me when you set some (\"I set "
                                           "12 chicken eggs today\") and I'll keep the dates.")
+
+
+def hatch_days(context, words: str = "", today: Optional[date] = None) -> str:
+    """For "how long does it take for duck eggs to hatch?": the bird his words name (chicken unless said), its days
+    to hatch, when to candle and lock down (`BIRDS`, `LOCKDOWN_BEFORE`), the incubator's temperature and humidity; and
+    any hatch of his under way (`say`)."""
+    bird = bird_of(words) or "chicken"
+    days, (first, second) = BIRDS[bird]
+    out = (f"{bird.capitalize()} eggs hatch in about {days} days: candle at day {first} and {second}, then lock down at "
+           f"day {days - LOCKDOWN_BEFORE} (stop turning, humidity up to 65 to 70%). Incubate at 99.5 F in a forced-air "
+           "incubator (about 101.5 F at the top of the eggs in a still-air one), 45 to 55% humidity until lockdown, "
+           "turning at least 3 times a day.")
+    mine = say(context, today)
+    return out + ("" if mine.startswith("No eggs in the incubator") else f" Yours: {mine}")
 
 
 ACTION_TYPES["hatch.start"] = ActionType(

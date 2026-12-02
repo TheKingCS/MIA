@@ -16,6 +16,8 @@ extension guides, said as rules of thumb:
 - **How long canned food lasts** (`canned_life`): home-canned best within a year for quality (the National Center for
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
+- **How long a crop keeps** (`store_life`, `STORE`): potatoes, onions, squash and the rest, where and how
+  (a sweep, 2026-12-01).
 - **How long compost takes** (`compost_time`) and **making his own fertilizer** (`fertilizer_homemade`): a hot pile
   1 to 3 months, a cold one 6 to 12; compost, aged manure (the USDA organic rule's 90 and 120 days), comfrey tea, wood
   ash only where the soil's acid, and a soil test first (a sweep, 2026-12-01: both went to the model).
@@ -199,6 +201,43 @@ def canned_life(context, words: str = "", today: Optional[date] = None) -> str:
     return out
 
 
+# a crop's keeping: (the words that name it, how long, where and how); extension storage guides
+STORE = {
+    "potatoes": (r"potato(?:es)?", "4 to 6 months", "dark, 38 to 40 F and humid (about 90%): cure them 2 weeks at 50 to "
+                                                     "60 F first; never with apples or onions, and never where light "
+                                                     "greens them"),
+    "sweet potatoes": (r"sweet potato(?:es)?", "4 to 6 months", "55 to 60 F, never in the fridge, after curing 10 days "
+                                                               "warm (80 to 85 F)"),
+    "onions": (r"onions?", "6 to 8 months", "cool (32 to 40 F) and dry, in mesh or braids, after curing 2 to 3 weeks"),
+    "garlic": (r"garlic", "6 to 8 months", "cool and dry, airy, after curing; softnecks keep longer than hardnecks"),
+    "carrots": (r"carrots?", "4 to 6 months", "32 to 35 F and humid, tops off, in damp sand or sawdust"),
+    "beets": (r"beets?", "3 to 5 months", "32 to 35 F and humid, tops off, in damp sand"),
+    "winter squash": (r"(?:winter )?squash|butternut|acorn squash|pumpkins?", "3 to 6 months",
+                      "50 to 55 F and dry, after curing 10 days warm; butternut keeps longest"),
+    "cabbage": (r"cabbages?", "3 to 4 months", "32 F and humid, outer leaves on, away from the house (it smells)"),
+    "apples": (r"apples?", "2 to 6 months", "32 to 35 F and humid, away from vegetables (their gas sprouts potatoes); "
+                                             "late keepers last longest"),
+    "turnips": (r"turnips?|rutabagas?", "4 to 5 months", "32 F and humid, in damp sand"),
+}
+
+
+def store_life(context, words: str = "") -> str:
+    """For "how long can I store potatoes?": how long a crop keeps fresh and where and how (`STORE`); the canned and
+    the root cellar's own figures, never a guess for a crop not in it."""
+    said = str(words or "")
+    best, longest = None, 0
+    for name, (pattern, _life, _how) in STORE.items():
+        found = re.search(rf"\b(?:{pattern})\b", said, re.I)
+        if found and len(found.group(0)) > longest:
+            best, longest = name, len(found.group(0))
+    if best is None:
+        return "Which crop? I have " + ", ".join(STORE) + "."
+    _pattern, life, how = STORE[best]
+    verb = "keep" if best.endswith("s") else "keeps"
+    return (f"{best.capitalize()} {verb} about {life} stored {how}. Check them every couple of weeks and use any going "
+            "soft first: one rotten one spoils its neighbors.")
+
+
 def compost_time(context, words: str = "") -> str:
     """For "how long does compost take?": a hot pile and a cold one, how to tell it's done, and what speeds it."""
     return ("A hot pile, built about 3 feet each way with roughly 3 parts browns (leaves, straw, cardboard) to 1 part "
@@ -224,8 +263,8 @@ def fertilizer_homemade(context, words: str = "") -> str:
 
 
 def register_garden_fact_actions(registry) -> None:
-    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready, canned_life, compost_time and
-    fertilizer_homemade (read only)."""
+    """Registers harvest_when, crop_plants_for, planting_depth, honey_ready, canned_life, store_life, compost_time
+    and fertilizer_homemade (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -243,6 +282,9 @@ def register_garden_fact_actions(registry) -> None:
         ("canned_life", canned_life, "kitchen", "How long canned food lasts, home-canned and store-bought, and his "
                                                 "shelf's oldest batch.",
          ("canned goods last", "canned food last", "how long do canned", "home canned last")),
+        ("store_life", store_life, "kitchen", "How long a crop keeps in storage, and where and how (potatoes, onions, "
+                                              "squash, carrots...).",
+         ("how long can i store", "how long do potatoes keep", "how long will potatoes keep", "root cellar")),
         ("compost_time", compost_time, "project_plans", "How long compost takes, hot pile or cold, and how to tell "
                                                         "it's done.",
          ("compost take", "compost to be ready", "compost is ready", "compost done")),

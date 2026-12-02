@@ -2478,6 +2478,23 @@ _OWN_TOOLS = (
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
                                      r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
+    # what a bird lays, how long eggs take to hatch, how long a crop keeps (a sweep, 2026-12-01: "how many eggs does a
+    # duck lay?" had been his flock's count, the others the model's)
+    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:does|do|will|would|can) (?:a|an|one|my|the|\d{1,2}) "
+                            r"(?:laying )?(?:ducks?|duck hens?|quail|coturnix|turkeys?|geese|goose|guineas?|guinea fowl|"
+                            r"guinea hens?|(?:laying )?hens?|chickens?) (?:lay|give|produce)(?: (?:a|per|each) (?:day|"
+                            r"week|month|year))?\s*[?.!]*\s*$", re.I), True),
+    ("hatch_days", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does it take |do |does |will )?(?:for )?(?:an? |the |"
+                              r"my )?(?:chicken |duck |turkey |goose |geese |quail |guinea |muscovy |bobwhite )?eggs? "
+                              r"(?:take )?(?:to )?hatch|how many days (?:do|does|for|until) (?:an? |the |my )?(?:chicken |"
+                              r"duck |turkey |goose |geese |quail |guinea |muscovy )?eggs? (?:take )?(?:to )?hatch|how "
+                              r"long (?:do|does) (?:chicken|duck|turkey|goose|quail|guinea) eggs take)\s*[?.!]*\s*$",
+                              re.I), True),
+    ("store_life", re.compile(r"^(?!.*\b(?:food|pantry|water|batter(?:y|ies)|fuel|propane|feed|gas|money|savings|wood|"
+                              r"firewood|hay)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
+                              r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the )?(?:root cellar|cellar|basement|garage|"
+                              r"storage))?|how long (?:do|does|will) (?:my |the |our )?[a-z ]{3,25}? (?:keep|last|store)"
+                              r"(?: in (?:the )?(?:root cellar|cellar|basement|storage))?)\s*[?.!]*\s*$", re.I), True),
     # meat from an animal, smoking a cut, hanging a carcass (core/butchering; a sweep, 2026-12-01: the model had them)
     ("meat_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|beef|pork|venison|lamb|chevon) (?:will|would|do|does|"
                               r"can|could) (?:i|we|you)? ?(?:get|take home|end up with|have)? ?(?:from|out of|off) (?:a|an|"
@@ -3636,7 +3653,7 @@ def _own_tool_for(context, said: str):
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
-    core/butchering knows), and
+    core/butchering knows, a crop's keeping only for a crop it has), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3670,6 +3687,11 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "store_life":
+            from core import garden_facts
+
+            if not any(re.search(rf"\b(?:{p})\b", said, re.I) for p, _l, _h in garden_facts.STORE.values()):
+                continue  # "how long do canned goods last?", "how long will my battery last?": never a crop's keeping
         if name in ("meat_yield", "smoke_time", "hang_time"):
             from core import butchering
 

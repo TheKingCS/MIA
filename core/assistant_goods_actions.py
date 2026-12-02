@@ -364,6 +364,13 @@ def _action_when_to_butcher(context, arguments: dict) -> str:
     return broiler_batch.say_when(context, str(arguments.get("question") or ""))
 
 
+def _action_hatch_days(context, arguments: dict) -> str:
+    """Tool hatch_days: how long a bird's eggs take to hatch, and his hatch under way (core/hatch_tracker.hatch_days)."""
+    from core import hatch_tracker
+
+    return hatch_tracker.hatch_days(context, str(arguments.get("question") or ""))
+
+
 def _action_hatch_status(context, arguments: dict) -> str:
     """Tool hatch_status: what day each hatch is on and what's next (core/hatch_tracker.say)."""
     from core import hatch_tracker
@@ -375,7 +382,7 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
     """Registers the flock, goods, freedom and compliance tools: get_eggs, log_eggs, hens_added and hen_lost (the
     count up or down, undoable),
     feed_cost (core/flock.say_feed_cost),
-    when_to_butcher (core/broiler_batch.say_when), list_goods_on_hand,
+    when_to_butcher (core/broiler_batch.say_when), hatch_days (core/hatch_tracker.hatch_days), list_goods_on_hand,
     sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (never "what's overdue?"
     alone, his whole list's: core/today.overdue_said); get_eggs is also reached by asking about the feed ("how long
     will the feed last?": its answer says how long the feed lasts, core/feed_runway.py) and what the eggs cost ("do the
@@ -446,6 +453,15 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []}, handler=_action_when_to_butcher, prompt_arg="question",
         trigger_phrases=("when should i butcher", "when to process meat", "how old to butcher", "butcher age"),
+    ))
+    registry.register(AssistantAction(
+        name="hatch_days", domain="flock",
+        description="How long eggs of a bird take to hatch, when to candle and lock down, the incubator's temperature "
+                    "and humidity, and his own hatch under way.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=_action_hatch_days, prompt_arg="question",
+        trigger_phrases=("take to hatch", "eggs to hatch", "days to hatch", "incubate eggs"),
     ))
     registry.register(AssistantAction(
         name="hatch_status", domain="flock",

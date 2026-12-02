@@ -65,6 +65,7 @@
       "canning_time",
       "whats_in_the_freezer",
       "canned_life",
+      "store_life",
       "canning_yield",
       "soap_lye_said",
       "canned_this_year"
@@ -164,6 +165,7 @@
       "canning_time": "observe",
       "whats_in_the_freezer": "observe",
       "canned_life": "observe",
+      "store_life": "observe",
       "canning_yield": "observe",
       "soap_lye_said": "observe",
       "canned_this_year": "observe"

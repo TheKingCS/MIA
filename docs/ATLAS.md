@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2085 files, 441,400 lines; 2085 files describe themselves; 23,651 of 23,797 classes and functions are documented.
+2086 files, 441,569 lines; 2086 files describe themselves; 23,659 of 23,805 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-815 files, 239,651 lines; 11,601 of 11,679 classes and functions documented
+815 files, 239,778 lines; 11,605 of 11,683 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1114,7 +1114,7 @@
 
 ## tests/: the test suite: what each part must do
 
-856 files, 118,287 lines; 9,673 of 9,741 classes and functions documented
+857 files, 118,329 lines; 9,677 of 9,745 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1831,6 +1831,7 @@
 - `tests/test_theme_picture.py`: Appearance phase A7's first part (prompt 24 §9, DEC-0184): a theme from a picture, read in code (core/theme_picture.py), and the theme in use nudged by plain words (core/theme_design.adjust). The reference picture gives a blue glass close to Aquatic; a sunset's orange never becomes the accent (it co
 - `tests/test_themes.py`: Themes (DEC-0136, core/themes.py): a theme is data checked against what a theme may change, so no theme can restyle a warning or inject anything; each person picks theirs in Settings or by voice, and every page gets it with the shell. The Theme Studio builds a theme from a few choices, refuses warni
 - `tests/test_third_sweep.py`: A third live sweep's misses, answered in code (2026-12-01): meat rabbits and meat chickens for a household (core/homestead_sums.meat_animals; the model had said "2-3 rabbits" for a family of four), the water to store reached in code, what to make and sell from his printer (core/print_sell.py), cutti
+- `tests/test_thirtieth_sweep.py`: A sweep (2026-12-01): what a bird lays (core/livestock_sums.lay_rate; "how many eggs does a duck lay?" had been his flock's count), how long a bird's eggs take to hatch with when to candle and lock down (core/hatch_tracker.hatch_days), and how long a crop keeps in storage (core/garden_facts.store_li
 - `tests/test_today.py`: Today (core/today.py), 2026-10-01: one list of what needs you today, across every app; on Home, on the phone, and from the Assistant.
 - `tests/test_tool_args.py`: A tool's arguments as he could have said them (core/tool_args.py, the Fable audit 2026-11-25): placeholders go, for a change a time that isn't one, a negative amount and an update's zero go, and a date in words becomes its YYYY-MM-DD; the tools the audit found saving them now ask instead. Its second
 - `tests/test_tool_call_as_text.py`: A tool call the model writes out as its answer is never said (live sweep, 2026-11-25: '{"name": "draft_email", "parameters": {..."\$$X"...}}' reached him, invalid JSON, so it was neither caught nor retried): its opening is enough to be caught (core/llm_manager._looks_like_malformed_tool_call, so the

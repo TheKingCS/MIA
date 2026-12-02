@@ -19,6 +19,7 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
   chickens' cost** (`broiler_cost`): the chick, the breed's feed, bedding and processing, a bird, a pound and a batch
   (a sweep, 2026-12-01: both went to the model).
 - **The best layers** (`best_layers`): the common laying breeds, eggs a year, egg color and what each is good for.
+- **What a bird lays** (`lay_rate`): a duck's, a hen's, quail's, a turkey's, a goose's or a guinea's eggs a year.
 
 Read only.
 """
@@ -231,6 +232,35 @@ LAYERS = (
 )
 
 
+# a bird's eggs a year (low, high) and how they come; hatchery and extension figures
+LAYS = {
+    "duck": (r"ducks?", (150, 340), "a Khaki Campbell or a Runner near the top, a Pekin about 150 to 200; ducks lay "
+                                    "early in the morning and keep on through winter better than hens"),
+    "chicken": (r"chickens?|hens?", (200, 300), "a good layer's first two years; less each year after and in short "
+                                               "winter days"),
+    "quail": (r"quail|coturnix", (250, 300), "coturnix, laying from about 7 weeks old"),
+    "turkey": (r"turkeys?", (80, 100), "mostly spring and summer"),
+    "goose": (r"geese|goose", (30, 60), "in spring only"),
+    "guinea": (r"guineas?|guinea fowl|guinea hens?", (80, 100), "spring to fall, often in hidden nests"),
+}
+
+
+def lay_rate(context, words: str = "") -> str:
+    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); typical
+    figures, never his flock's (his own are get_eggs')."""
+    said = str(words or "")
+    best, longest = None, 0
+    for name, (pattern, _rate, _note) in LAYS.items():
+        found = re.search(rf"\b(?:{pattern})\b", said, re.I)
+        if found and len(found.group(0)) > longest:
+            best, longest = name, len(found.group(0))
+    if best is None:
+        return "Which bird? I know a duck's, a hen's, quail's, a turkey's, a goose's and a guinea's."
+    _pattern, (low, high), note = LAYS[best]
+    return (f"A laying {best} gives about {low} to {high} eggs a year, about {low / 52:.0f} to {high / 52:.0f} a week: "
+            f"{note}. Typical figures from hatcheries and extension guides.")
+
+
 def best_layers(context, words: str = "") -> str:
     """For "what's the best breed of chicken for eggs?": the common laying breeds, eggs a year and what each is good
     for, the most first, with how to choose (cold winters, selling eggs, a bird that lasts)."""
@@ -321,8 +351,8 @@ def yield_of(context, words: str = "") -> str:
 
 
 def register_livestock_actions(registry) -> None:
-    """Registers livestock_land, livestock_water, steer_cost, livestock_yield, best_layers and broiler_cost (read
-    only)."""
+    """Registers livestock_land, livestock_water, steer_cost, livestock_yield, lay_rate, best_layers and broiler_cost
+    (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -336,6 +366,8 @@ def register_livestock_actions(registry) -> None:
          ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer")),
         ("livestock_yield", yield_of, "How much milk a dairy goat or a family cow gives, or a sheep's wool a year.",
          ("milk does a goat", "milk does a cow", "milk do goats", "wool does a sheep")),
+        ("lay_rate", lay_rate, "How many eggs a duck, hen, quail, turkey, goose or guinea lays a year and a week.",
+         ("eggs does a duck lay", "eggs do ducks lay", "eggs does a quail lay", "eggs does a turkey lay")),
         ("best_layers", best_layers, "The best laying chicken breeds: eggs a year, egg color and what each is good "
                                      "for.",
          ("best breed for eggs", "best laying hens", "best egg layers", "best chickens for eggs")),
