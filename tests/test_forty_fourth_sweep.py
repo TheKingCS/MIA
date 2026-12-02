@@ -6,7 +6,7 @@ A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in
 get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through
 core/region), "how close am I to being self sufficient?" to the self-reliance map, "what should I build this
 winter?" to what to build next; firewood sold or burned (core/wood_sell.sell_or_burn) and solar or a generator
-(core/offgrid_cost.solar_or_generator).
+(core/offgrid_cost.solar_or_generator), and a tractor bought or rented (core/buy_or_rent).
 """
 
 from __future__ import annotations
@@ -59,3 +59,16 @@ def test_firewood_sold_or_burned_and_solar_or_a_generator():
                         ("should I get solar or a generator?", "offgrid_cost"),
                         ("solar vs generator for backup?", "offgrid_cost")):
         assert _route(words) == name, words
+
+
+def test_a_tractor_bought_or_rented_and_his_own_price_read():
+    """A compact tractor's rent and price, his days a year weighed, and "buy a tractor for $12,000" as his price."""
+    from core import buy_or_rent
+
+    assert buy_or_rent.say(None, "should I buy a tractor?").startswith(
+        "A tractor rents for about $150 to $300 a day and costs about $20,000 to $35,000 new")
+    assert "At 20 days a year" in buy_or_rent.say(None, "should I buy or rent a tractor if I would use it 20 days a year?")
+    assert "costs about $12,000" in buy_or_rent.say(None, "should I buy a tractor for $12,000?")
+    assert buy_or_rent.say(None, "a log splitter rents for $85 a day, should I buy one?").startswith(
+        "A log splitter rents for about $85 a day and costs about $1,200 to $2,500")
+    assert _route("should I buy a tractor?") == "buy_or_rent"

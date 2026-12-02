@@ -139,7 +139,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   "my rate is $35 an hour" kept). A fresh review of sweeps 40 to 43 found eleven misreadings ("does" as a goat, a 2 ft
   bed as 2 inches, a planned breeding as past due, 8 oz candles as eight...): fixed, each tested (K-0525).
   Then decisions: "should I get goats or pigs?" side by side, "what animals should I start with?", how close he is
-  to self-sufficient, what to build this winter; firewood sold or burned (his fuel prices), solar or a generator.
+  to self-sufficient, what to build this winter; firewood sold or burned (his fuel prices), solar or a generator,
+  a tractor bought or rented.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

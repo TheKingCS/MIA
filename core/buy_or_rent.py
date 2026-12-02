@@ -32,12 +32,18 @@ TOOLS = {
     "floor sander": (r"floor sanders?|drum sanders?", (60, 100), (1500, 3000), ""),
     "generator": (r"generators?", (60, 100), (500, 1500), "a portable one; it also covers outages, renting never "
                                                            "does when they come"),
+    # a sweep of decisions (2026-12-01): "should I buy a tractor?" had gone to the model
+    "tractor": (r"(?:compact |sub-?compact |small |used )?tractors?", (150, 300), (20000, 35000),
+                "a 25 hp compact with a loader new, a used one about half; it does many jobs (mowing, moving "
+                "dirt and hay, snow, a tiller or post auger on it), so count every job's days, and a used one plus its "
+                "upkeep often beats both"),
 }
 _DAYS = re.compile(r"(\d{1,3}|one|two|three|four|five|six|ten)\s*(?:days?|times)\s*(?:a|per|each|every)\s*year", re.I)
 _WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10}
 _RENT = re.compile(r"rent(?:s|ing|al)?[^$\d]{0,20}\$?\s?(\d[\d,]*)(?: dollars)?\s*(?:a|per|/)\s*day", re.I)
-_BUY = re.compile(r"(?:buy(?: one| it)?(?: new)?(?: for)?|costs?|price is|pay)\s*\$\s?(\d[\d,]*)|\$\s?(\d[\d,]*)\s*new",
-                  re.I)  # never "rents for $85"
+_BUY = re.compile(r"(?:buy(?: one| it)?(?: new)?(?: for)?|costs?|price is|pay)\s*\$\s?(\d[\d,]*)|\$\s?(\d[\d,]*)\s*new|"
+                  r"\bbuy (?:a|an|the|one)\b[^$?]{1,30}?\bfor\s*\$\s?(\d[\d,]*)",
+                  re.I)  # never "rents for $85"; "buy a tractor for $12,000" (2026-12-01)
 
 
 def tool_in(words: str) -> Optional[str]:
@@ -51,7 +57,8 @@ def tool_in(words: str) -> Optional[str]:
 
 
 def say(context, words: str = "") -> str:
-    """The answer (see the module's opening)."""
+    """The answer (see the module's opening); his own rent or price read from his words ("rents for $85 a day",
+    "buy a tractor for $12,000")."""
     from core.region import money
 
     said = str(words or "")
@@ -62,7 +69,7 @@ def say(context, words: str = "") -> str:
     his_rent = _RENT.search(said)
     his_buy = _BUY.search(said)
     rent = (float(his_rent.group(1).replace(",", "")),) * 2 if his_rent else rent
-    buy = (float((his_buy.group(1) or his_buy.group(2)).replace(",", "")),) * 2 if his_buy else buy
+    buy = (float((his_buy.group(1) or his_buy.group(2) or his_buy.group(3)).replace(",", "")),) * 2 if his_buy else buy
     m = lambda v: money(v, ",.0f")  # noqa: E731
     span = lambda pair: m(pair[0]) if pair[0] == pair[1] else f"{m(pair[0])} to {m(pair[1])}"  # noqa: E731
     even = (buy[0] / rent[1], buy[1] / rent[0])
