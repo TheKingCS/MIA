@@ -1852,6 +1852,27 @@ _OWN_TOOLS = (
     # first: "what should I build next for the homestead?" is a structure, never a course (homestead_next's words
     # would take it too: the second live sweep)
     ("build_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) build next\b.*$", re.I), False),
+    # livestock facts (core/animal_facts; a sweep of animal care, 2026-12-01): before the flock's own routes, since
+    # "how old do pullets start laying?" had reached "why aren't my hens laying?"
+    ("animal_facts", re.compile(
+        r"^\s*(?:hey mia,? )?(?:"
+        r"how long (?:are|is|do|does) (?:a |an |my |the |our )?(?:goats?|sheep|ewes?|pigs?|sows?|gilts?|rabbits?|cows?|"
+        r"heifers?|horses?|mares?|dogs?|cats?|does) (?:pregnant|in kid|carry(?: (?:their|her) young)?|gestate)|"
+        r"(?:what(?:'s| is) (?:the )?)?gestation(?: period)? (?:of|for) (?:a |an )?[a-z]{3,10}|"
+        r"(?=[^?]*\bbred\b)(?=[^?]*\bdue\b)[^?]{5,100}?|"
+        r"when (?:can|should|do) (?:i|we) (?:first )?breed (?:my|a|the|our) (?:doe|goat|ewe|sheep|gilt|sow|pig|rabbit|"
+        r"heifer|cow|mare)s?|how old (?:should|does|do|must) (?:a|an|my|the) [a-z]{3,10} be (?:to breed|to be bred|before "
+        r"(?:breeding|i breed (?:her|them)))|"
+        r"how many (?:kits|piglets|kids|lambs|calves|puppies|kittens|babies|young) (?:are )?(?:in (?:a|one|each) litter|"
+        r"(?:does|do|will) (?:a |an |my )?[a-z]{3,10} (?:have|has))|how many (?:rabbits|pigs|goats|baby [a-z]+) (?:are )?in "
+        r"a litter|(?:what(?:'s| is) )?(?:a |the )?(?:rabbit|pig|goat|sow|doe)'?s? (?:average )?litter size|"
+        r"how long (?:do|does|will|can) (?:a |an |my |the |our )?(?:chickens?|hens?|ducks?|goats?|sheep|pigs?|rabbits?|"
+        r"cows?|horses?|turkeys?|geese|goose) live|"
+        r"how many hens (?:per|for|to) (?:a |one |each )?rooster|how many hens (?:does|can|should) (?:a|one) rooster "
+        r"(?:have|need|handle|cover)|"
+        r"(?:how old|what age|when) (?:do|does|will|should|are|is) (?:my |the |our )?(?:pullets?|hens?|chickens?|chicks?|"
+        r"pullet) (?:start|begin|when they start) (?:laying|to lay)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the self-reliance map (core/self_reliance): how far along, and what next on the homestead (a bare "what should
     # I work on next?" stays the progress plan's and her course's)
     ("my_homestead", re.compile(r"^\s*(?:hey mia,? )?(?:how self[- ]?(?:sufficient|reliant) (?:am i|are we)|(?:show "
@@ -2591,7 +2612,11 @@ _OWN_TOOLS = (
                               r"my )?(?:chicken |duck |turkey |goose |geese |quail |guinea |muscovy |bobwhite )?eggs? "
                               r"(?:take )?(?:to )?hatch|how many days (?:do|does|for|until) (?:an? |the |my )?(?:chicken |"
                               r"duck |turkey |goose |geese |quail |guinea |muscovy )?eggs? (?:take )?(?:to )?hatch|how "
-                              r"long (?:do|does) (?:chicken|duck|turkey|goose|quail|guinea) eggs take)\s*[?.!]*\s*$",
+                              r"long (?:do|does) (?:chicken|duck|turkey|goose|quail|guinea) eggs take|"
+                              # the bird as the subject (a sweep, 2026-12-01): "how long do ducks take to hatch?"
+                              r"how long (?:do|does|will) (?:it take )?(?:for )?(?:ducks?|ducklings?|chickens?|chicks?|"
+                              r"turkeys?|poults?|geese|goose|goslings?|quail|guineas?|keets?) (?:eggs )?(?:take )?(?:to )?"
+                              r"hatch)\s*[?.!]*\s*$",
                               re.I), True),
     # never cooked, prepared or fresh-only food: potato salad or green onions are never a root cellar's months
     ("store_life", re.compile(r"^(?:"
@@ -3845,7 +3870,8 @@ def _own_tool_for(context, said: str):
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, his tank's level only for a source he tracks that his words
+    good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has,
+    his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
     core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
@@ -3937,6 +3963,11 @@ def _own_tool_for(context, said: str):
             if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
                     or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)):
                 continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about
+        if name == "animal_facts":  # only for an animal its tables have ("how long are llamas pregnant?": the model's)
+            from core import animal_facts
+
+            if animal_facts.say(context, said).startswith("Which animal?"):
+                continue
         if name == "get_energy":  # only when he tracks the source his words name ("propane"); else the model's
             store = getattr(context, "energy", None)
             try:

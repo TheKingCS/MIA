@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2102 files, 443,868 lines; 2102 files describe themselves; 23,765 of 23,911 classes and functions are documented.
+2104 files, 444,152 lines; 2104 files describe themselves; 23,774 of 23,920 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-817 files, 241,213 lines; 11,642 of 11,720 classes and functions documented
+818 files, 241,438 lines; 11,647 of 11,725 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -23,6 +23,7 @@
 - `core/alarm_manager.py`: Backs the Alarm tool (modules/toolbox/tools/alarm_tool.py) — persisted to data/alarms.json, same durability pattern as core.calendar_manager.CalendarManager.
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
+- `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical:
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
 - `core/app_context.py`: Defines AppContext: a small bundle of shared services (config, logger factory, event bus) that gets handed to every module and every GUI component.
@@ -1116,7 +1117,7 @@
 
 ## tests/: the test suite: what each part must do
 
-871 files, 119,193 lines; 9,746 of 9,814 classes and functions documented
+872 files, 119,252 lines; 9,750 of 9,818 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1363,6 +1364,7 @@
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
+- `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the
 - `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
 - `tests/test_free_build.py`: My Bench (core/free_build.py, core/part_specs.py): his own parts wired as he likes, checked by each part's spec and the board's limits (the HC-SR04's 5 V echo into a 3.3 V pin, a 3.3 V-only BME280 on 5 V, I2C off its pins, an analog output with no ADC, a pot across VIN, an LED without its resistor, 
