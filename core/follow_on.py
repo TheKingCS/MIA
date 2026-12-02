@@ -31,7 +31,8 @@ an upkeep interval she said (`schedule_args`): a repeating task on the thing he 
 is left to the Maintenance screen. And (the eighty-fifth) "remind me when it's time" after a planting date
 (`planting_reminder`): that crop's next step on his calendar on its day. And (the eighty-sixth) "add that to my
 shopping list" after a feed, hay or seed amount (`shopping_items`): what to buy, onto the grocery list. And (the
-eighty-seventh) "save up for that" after something she priced (`savings_args`): a savings goal at its dearer end.
+eighty-seventh) "save up for that" after something she priced (`savings_args`): a savings goal at its dearer end,
+only for a figure the answer marks as the whole (`priced_total`).
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
 "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "schedule"); core/assistant_turn._then_reply
@@ -90,10 +91,11 @@ SHOP_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,?
 # "save up for that" after something she priced (the eighty-seventh sweep, 2026-12-02: a price said, then no way on
 # to it)
 SAVE_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,? |alright,? )?(?:hey mia,? )?(?:let'?s |"
-                      r"i (?:want|need|'d like|would like) to |help me |can you help me |i'?ll |please )?(?:save (?:up )?for "
-                      r"(?:that|it|this|one)|start saving (?:up )?for (?:that|it|this|one)|make (?:that|it|this) a savings "
-                      r"goal|set (?:up )?a savings goal for (?:that|it|this))(?P<by> (?:by|in|before|within) [a-z0-9 ,]+?)?"
-                      r"(?: please)?\s*[?.!]*\s*$", re.I)
+                      r"i (?:want|need|'d like|would like) to |help me |(?:can|could|would) you (?:help me )?|please )?"
+                      r"(?:save (?:up )?for (?:that|it|this|one)|start saving (?:up )?for (?:that|it|this|one)|make (?:that|"
+                      r"it|this) a savings goal|(?:set up|start|make) a savings goal for (?:that|it|this))"
+                      r"(?P<by>,? (?:by|in|before|within|over|this|next) [a-z0-9 ,/.-]+?)?(?: instead)?(?: please)?"
+                      r"\s*[?.!]*\s*$", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -354,59 +356,95 @@ def shopping_items(answer: str, asked: str = ""):
     return None  # an amount of 0 is nothing to buy
 
 
-# a money figure said ("$1,200", "$30 to $60", "about 800 to 1,500 dollars"), its top kept
-_PRICE = re.compile(r"[$\u00a3\u20ac]\s?(?P<low>\d[\d,]*(?:\.\d\d)?)(?:\s?(?:to|-|\u2013)\s?[$\u00a3\u20ac]?\s?"
-                    r"(?P<high>\d[\d,]*(?:\.\d\d)?))?")
-# what he'd charge, sell for or make: no savings goal
-_NOT_SPENDING = re.compile(r"\b(?:charge|sell|selling|sold|make|earn|worth|pay me|bring in|profit)\b", re.I)
+_C = r"[$\u00a3\u20ac]"  # a currency sign money() writes ($, pound, euro)
+_RANGE = _C + r"\s?(?P<low>\d[\d,]*(?:\.\d\d)?)(?:\s?(?:to|-|\u2013)\s?" + _C + r"?\s?(?P<high>\d[\d,]*(?:\.\d\d)?))?"
+# what he'd charge, sell for or earn: no savings goal ("make" alone is spending too: "make a raised bed")
+_NOT_SPENDING = re.compile(r"\b(?:charge|sell|selling|sold|earn|earning|pay me|bring in|profit|make (?:money|a profit|"
+                           r"a living))\b", re.I)
+
+
+def _top(found) -> float:
+    """Pure logic. The dearer end of a price range found by `_RANGE` (its only figure when it's one)."""
+    return float((found.group("high") or found.group("low")).replace(",", ""))
 
 
 def _goal_name(asked: str) -> str:
-    """Pure logic. What a savings goal is for, from the question she priced ("how much would a 10 by 12 chicken coop
-    cost to build?" is "10 by 12 chicken coop"); "" when nothing's left."""
+    """Pure logic. What a savings goal is for, from the question she priced when her answer names nothing better
+    ("how many rabbits do I need to feed a family of 4?" is "rabbits to feed a family of 4"); the question words, "do
+    I need", a second question after "and how" left out, cut at a whole word; "" when nothing's left."""
     said = str(asked or "").strip().rstrip("?.! ")
-    said = re.sub(r"^(?:hey mia,? )?(?:so |and |ok,? )?how much (?:would|will|does|do|is|are|should|did)\s+", "", said,
-                  flags=re.I)
-    said = re.sub(r"^(?:it )?cost (?:me |us )?(?:to (?:build|buy|get|make|set up|put in|install) )?", "", said, flags=re.I)
+    said = re.sub(r",? and (?:how|what|when|where|why|is|are|can|should|will)\b.*$", "", said, flags=re.I)
+    said = re.sub(r"^(?:hey mia,? )?(?:so |and |ok,? )?(?:(?:how (?:much|many)|what(?: size| kind of)?|which)\s+)?"
+                  r"(?:(?:would|will|does|do|is|are|should|did|'s)\s+)?", "", said, flags=re.I)
+    said = re.sub(r"^(?:it )?(?:cost|costs) (?:me |us )?(?:to )?", "", said, flags=re.I)
     said = re.sub(r"\s+(?:cost|costs|run|be)(?: (?:me|us))?(?: to (?:build|buy|get|make|set up|put in|install|run))?$",
                   "", said, flags=re.I)
-    said = re.sub(r"\b(?:do|will|would) (?:i|we) need\b", "", said, flags=re.I)
-    said = re.sub(r"^how (?:much|many)\s+", "", said, flags=re.I)  # "how much hay do I need for 2 goats"
-    said = re.sub(r"^(?:what(?:'s| is) the )?price of\s+", "", said, flags=re.I)
+    said = re.sub(r"\b(?:do|will|would|should) (?:i|we) (?:need|get|buy|start with|have)\b", "", said, flags=re.I)
+    said = re.sub(r"^(?:the )?(?:cost|price) of\s+", "", " ".join(said.split()), flags=re.I)
+    said = re.sub(r"^(?:to )?(?:build|buy|get|make|set up|put in|install)\s+", "", said, flags=re.I)
     said = re.sub(r"^(?:a|an|the|my|our)\s+", "", " ".join(said.split()), flags=re.I)
-    return said[:50].strip(" ,")
+    if len(said) > 50:
+        said = said[:50].rsplit(" ", 1)[0]
+    return said.strip(" ,")
 
 
-def _total_price(text: str):
-    """Pure logic. The first price in her answer that's a whole cost, never a unit's ("$8 to $15 each", "$5 a bale",
-    "$0.35 a pound" are passed over for the "$224 to $420" after them); None when there's none."""
-    for found in _PRICE.finditer(text):
-        if not re.match(r"\s*(?:each|apiece|a |an |per |/)", text[found.end():found.end() + 12], re.I):
-            return found
+def priced_total(text: str):
+    """Pure logic. The whole cost one of her priced answers gives, and what it's for when the answer names it: (amount,
+    name or "") or None. Only a figure the answer marks as the whole is taken, its dearer end: a build's figure with
+    its contingency ("Materials for the 10 x 12 ft gable shed: ... or $2,300 with a 10% contingency"; never a build
+    with "No price for:" in it, which is only part priced), an installed price ("about $24,675 to $34,545 installed"),
+    a start-up's ("$625 to $1,100 to start"), a total after a unit's price ("$35 to $60 each: $140 to $240",
+    "$8 to $15 each is $224 to $420"), a generator with its transfer switch added (the review, 2026-12-02: a cage's
+    $120 had been the rabbits' goal, a greenhouse's bows unpriced, a standby's unit without its install)."""
+    said = str(text or "")
+    build = re.match(r"Materials for (?:the |a |an )?(?P<what>[^:]+):", said)
+    if build:
+        if "No price for:" in said:
+            return None
+        found = re.search(r"\bor (" + _C + r"\s?\d[\d,]*(?:\.\d\d)?) with a \d+% contingency", said)
+        if not found:
+            return None
+        return float(re.sub(r"[^\d.]", "", found.group(1))), build.group("what").strip()
+    found = re.search(_RANGE + r" installed\b", said)
+    if found:
+        kw = re.search(r"\bFor about ([\d.]+ kW) of panels\b", said)
+        kind = re.search(r"\b(standby|portable) generator\b", said, re.I)
+        return _top(found), (f"{kw.group(1)} of solar panels, installed" if kw else
+                             f"a {kind.group(1).lower()} generator, installed" if kind else "")
+    gen = re.match(r"A (?P<kind>portable|standby) generator around (?P<w>[\d,]+) running watts: about " + _RANGE, said)
+    if gen:
+        total = _top(gen)
+        switch = re.search(r"\binterlock kit or a transfer switch, about " + _RANGE, said)
+        total += _top(switch) if switch else 0
+        return total, (f"a {gen.group('kind')} generator ({gen.group('w')} W) and its transfer switch" if switch else
+                       f"a {gen.group('kind')} generator ({gen.group('w')} W)")
+    found = re.search(_RANGE + r" to start\b", said) or re.search(r"\beach(?::| is) " + _RANGE, said)
+    if found:
+        return _top(found), ""
     return None
 
 
 def savings_args(asked: str, answers: list, prompt: str):
     """Pure logic. For "save up for that" after something she priced in code (`answers`, the priced text worked out
-    again: core/assistant_turn._then_reply): the add_savings_goal arguments (what it's for, from his question; the
-    figure with its contingency when the answer gives one, else the top of its first price, so the goal covers the
-    dearer end; the date his words add, "by June"), or a sentence to say instead (no price in it: how much); None
-    when his question was what he'd charge, sell for or make (no goal)."""
+    again: core/assistant_turn._then_reply): the add_savings_goal arguments (what it's for, from her answer when it
+    names it, else his question; the whole cost `priced_total` reads, its dearer end; the date his words add, "by
+    June"), or a sentence to say instead (no whole cost in it, or a build only part priced: how much, in his
+    currency); None when his question was what he'd charge, sell for or earn (no goal)."""
+    from core.region import money
+
     if _NOT_SPENDING.search(asked or ""):
         return None
-    found = next((p for a in reversed(answers) for p in
-                  [re.search(r"or (?P<low>[$\u00a3\u20ac]?\s?\d[\d,]*(?:\.\d\d)?) with a \d+% contingency", a or "")
-                   or _total_price(a or "")] if p), None)
-    name = _goal_name(asked) or "that"
+    found = next((t for a in reversed(answers) for t in [priced_total(a)] if t), None)
+    name = (found[1] if found and found[1] else _goal_name(asked)) or "that"
     if found is None:
-        return f"How much do you want to save for {name}? Say it (\"save $1,500 for {name}\")."
-    amount = float(re.sub(r"[^\d.]", "", found.groupdict().get("high") or found.group("low")))
-    if amount < 1:
+        return (f"I didn't work out a whole price for {name}, so say how much (\"I want to save "
+                f"{money(1500, ',.0f')} for {name}\").")
+    if found[0] < 1:
         return None
-    args = {"name": name, "amount": amount}
+    args = {"name": name, "amount": found[0]}
     by = SAVE_ASK.match(prompt or "")
     if by and by.group("by"):
-        args["by"] = by.group("by").strip()
+        args["by"] = re.sub(r"^over\b", "in", by.group("by").strip(" ,"))  # "over 6 months" is in 6 months
     return args
 
 

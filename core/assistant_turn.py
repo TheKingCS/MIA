@@ -5139,7 +5139,8 @@ def _then_reply(context, conversation, prompt: str):
     between (a line giving the date, never "will frost kill my tomatoes?"); and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
     answer to that question (core/follow_on.shopping_items) onto the grocery list; after a day's hay, how long
     first; and (the eighty-seventh) "save up for that" after something she priced, a savings goal at the top of her
-    price (core/follow_on.savings_args), never after what he'd charge or sell for."""
+    price (core/follow_on.savings_args), never after what he'd charge or sell for, the price worked out again in
+    code and said back with where it came from."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5241,7 +5242,13 @@ def _then_reply(context, conversation, prompt: str):
             args = follow_on.savings_args(last, [priced], prompt)
             if not isinstance(args, dict):
                 return args
-            return actions.execute(context, "add_savings_goal", args) if actions is not None else None
+            if actions is None:
+                return None
+            from core.region import money as _money
+
+            said = actions.execute(context, "add_savings_goal", args)
+            # where the figure came from, since "that" may have been answered in pounds or watts (the review)
+            return f"From the price I worked out ({_money(args['amount'], ',.0f')} for {args['name']}): {said}"
         if want in ("shop", "list"):  # "add that to my shopping list" after feed or hay, before a build's materials
             msgs = list(getattr(conversation, "messages", []) or [])
             at = max((i for i, m in enumerate(msgs) if getattr(m, "role", "") == "user"
