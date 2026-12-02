@@ -23,10 +23,11 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
     (r"\b(?:start\w*|begin\w*|get(?:ting)? (?:started|into))\b[^?]*\b(?:blacksmith\w*|forg(?:e|ing))\b|\bblacksmith\w*\b[^?]*\b(?:start|"
-     r"begin|need)\b",
+     r"begin|need)\b|\bneed\w*\b[^?]*\bblacksmith\w*\b",
      "Starting blacksmithing: a forge (coal, or a two-burner propane forge is the easy start), an anvil or a block of "
      "steel at knuckle height, a 2 to 2 1/2 lb cross-peen hammer, tongs that fit your stock, a quench bucket, and "
-     "safety glasses, cotton or wool clothes (never synthetics), leather apron and boots. Start with mild steel: hooks, "
+     "safety glasses, cotton or wool clothes (never synthetics), leather apron and boots. Never heat galvanized "
+     "(zinc-coated) steel: its fumes cause metal fume fever. Start with mild steel: hooks, "
      "S-hooks, a fire poker, then tongs. Work outdoors or with real ventilation (propane and coal both give off carbon "
      "monoxide), keep water and an extinguisher near, and find a local blacksmith guild (ABANA lists them) for a class."),
     (r"\bneed\w*\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:need|build|make|parts|for)\b|\b(?:build|make)\w*\b[^?]*\bforge\b",
@@ -36,21 +37,23 @@ RULES = (
      "outdoors or under a hood with a chimney (carbon monoxide), on a non-combustible base, and the ceramic wool needs "
      "a coating so its fibers don't get breathed."),
     (r"\b(?:harden\w*|heat treat\w*|quench\w*)\b[^?]*\b(?:knife|knives|blade|steel|chisel|tool)\b|\b(?:knife|blade)\b[^?]*\bharden\w*\b",
-     "Hardening a knife of carbon steel (1084 or 1095 are forgiving): heat the blade evenly to just past non-magnetic "
+     "Hardening a knife of carbon steel (1084 is the forgiving one; 1095 wants a fast quench oil): heat the blade evenly to just past non-magnetic "
      "(a magnet stops sticking, a cherry red), hold it a moment, and quench it edge first and straight down in canola or "
      "a quenching oil warmed to about 120 F (water cracks most steels). A file should skate off it. Then temper it at "
      "once (it's brittle as glass): ask \"how do I temper steel?\". Do it outside, with a lid for the oil (it can "
      "flash), gloves and a face shield."),
     (r"\btemper\w*\b[^?]*\b(?:steel|knife|blade|chisel|spring)\b|\b(?:steel|knife|blade)\b[^?]*\btemper\w*\b",
      "Tempering hardened steel: right after the quench, bake it in a kitchen oven at about 400 F (a pale straw color "
-     "on polished steel) for an hour, cool, and do it again; a little lower for a tougher-than-sharp chisel edge, "
-     "about 450 to 500 F (bronze to purple) for a spring that has to flex. Check the oven with its own thermometer: "
+     "on polished steel) for an hour, cool, and do it again. Hotter is tougher and softer: about 450 to 500 F (bronze) "
+     "for a chisel or a punch that gets struck, about 550 to 600 F (blue) for a spring that has to flex (a spring left "
+     "too hard can snap and fly). Check the oven with its own thermometer: "
      "the dial often runs 25 degrees off."),
     (r"\b(?:bark|vegetable|veg)[- ]?tan\w*\b|\btan\w*\b[^?]*\b(?:with|using) (?:bark|tannins?|oak)\b",
      "Bark tanning (vegetable tanning): a hide fleshed and dehaired (soaked in lime or wood-ash water until the hair "
      "slips), then soaked for weeks to months in tannin liquor made from steeping chopped oak, hemlock or chestnut bark "
      "in water, stronger and stronger as it goes, until a cut edge shows it tanned all the way through. Then rinse, "
-     "oil it (neatsfoot), and work it as it dries. It makes firm leather for belts and sheaths. Gloves for the lime."),
+     "oil it (neatsfoot), and work it as it dries. It makes firm leather for belts and sheaths. Gloves and goggles "
+     "for the lime or ash water: it's caustic to skin and eyes."),
     (r"\b(?:sew|stitch)\w*\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:sew|stitch)\w*\b",
      "Sewing leather by hand: the saddle stitch, the strongest. Mark a line about 1/8 to 3/16 in from the edge, punch "
      "the holes with a pricking iron or awl, and sew with waxed thread and two blunt harness needles, one on each end, "
@@ -73,8 +76,9 @@ RULES = (
     (r"\b(?:oil|finish|wax|treat)\w*\b[^?]*\bcutting boards?\b|\bcutting boards?\b[^?]*\b(?:oil|finish|wax)\w*\b",
      "A cutting board's finish: food-grade mineral oil, flooded on and wiped off after 20 minutes, several coats, then "
      "monthly; a board butter of mineral oil and beeswax (about 4 to 1) over it. Pure tung or raw linseed oil also cure "
-     "food-safe if fully cured. Never olive or vegetable oil (they go rancid), never varnish (it chips into food). Wash "
-     "by hand, never soak it."),
+     "food-safe once fully cured (raw linseed takes weeks to months). Never olive or vegetable oil (they go rancid), "
+     "never varnish (it chips into food). Rags soaked in tung or linseed oil can catch fire on their own as they dry: "
+     "lay them flat outside or keep them in a metal can of water. Wash the board by hand, never soak it."),
     (r"\b(?:carv|mak)\w*\b[^?]*\b(?:wooden |wood )?spoons?\b",
      "Carving a spoon: green (fresh-cut) wood carves easiest: birch, cherry, maple, or a fruitwood, split from a branch "
      "about 3 in across with no pith in the spoon. Rough the shape with a hatchet, then a straight knife for the outside "
@@ -89,7 +93,7 @@ RULES = (
      "from the roving, let the spinning spindle twist it, and wind the yarn onto the shaft as it grows; then ply two "
      "strands together the other way so it doesn't kink. A local fiber guild or a wheel class saves months. Your own "
      "sheep's or goats' fleece needs skirting, washing in hot water and soap, and carding first."),
-    (r"\bfelt\w*\b[^?]*\b(?:wool|fleece)\b|\bwet felt\w*\b|\bneedle felt\w*\b",
+    (r"\bfelt\w*\b[^?]*\b(?:wool|fleece|yarn|roving)\b|\bwet felt\w*\b|\bneedle felt\w*\b",
      "Felting wool: wet felting lays thin layers of wool roving crosswise, wets them with hot soapy water, and rubs and "
      "rolls them (in bubble wrap or a bamboo mat) until the fibers lock, then shocks it in hot and cold water to shrink "
      "it firm. Needle felting stabs loose wool with a barbed needle into shapes: careful, the needles are sharp. Only "
@@ -123,17 +127,20 @@ RULES = (
      "thin pulp. Dip a mould and deckle (a screen in a frame) into a tub of the pulp, lift it level so an even layer "
      "settles, flip the sheet onto a cloth (couching), press out the water between boards, and let the sheets dry "
      "flat."),
-    (r"\bbraz\w*\b",
+    (r"^(?![^?]*\b(?:alumin\w*|sister|brother)\b)[^?]*?\bbraz\w*\b",
      "Brazing joins metal with a filler rod (brass or silver alloy) that melts below the metal itself: clean the joint "
      "bright, fit it close, flux it (unless the rod is flux-coated), heat the parts (not the rod) with an oxy-acetylene "
-     "or MAPP torch until the rod flows into the joint by itself, then let it cool and wash off the flux. Ventilation "
-     "(zinc fumes from brass), gloves and shaded goggles."),
+     "or MAPP torch until the rod flows into the joint by itself, then let it cool and wash off the flux. Use a "
+     "cadmium-free rod (check the label: cadmium fumes can kill), grind off any galvanizing first and never braze over "
+     "it, and work with real ventilation (zinc from brass and the flux's fumes are harmful too), gloves and shaded "
+     "goggles. Aluminum is its own process with its own rod and flux."),
     (r"\b(?:solder|sweat)\w*\b[^?]*\b(?:copper|pipe|fittings?)\b|\b(?:copper|pipe)\b[^?]*\bsolder\w*\b",
      "Sweating copper pipe: the water off and the line drained (a wet pipe won't take solder; a bit of bread in it "
      "stops a trickle). Cut it square, deburr it, clean the pipe end and the fitting inside to bright copper with emery "
      "or a wire brush, brush on flux, push it together, then heat the fitting (not the solder) with a propane or MAPP "
-     "torch until lead-free solder touched to the joint is drawn in all around. Wipe it, let it cool undisturbed. A "
-     "heat shield behind it near wood, and a fire extinguisher at hand."),
+     "torch until lead-free solder touched to the joint is drawn in all around (flux and solder rated for drinking "
+     "water). Wipe it, let it cool undisturbed. A heat shield behind it near wood, a fire extinguisher at hand, and "
+     "check the joint and the wall behind it for smoldering for 30 minutes or more afterwards."),
 )
 
 

@@ -5,7 +5,8 @@ tests.test_eighty_second_sweep
 A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing
 leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods,
 spinning, felting, knitting, a button, a quilt, a basket, soap without lye (all true soap is made with lye; never
-the lye-safety lesson), paper, brazing and sweating copper pipe (core/craft_rules), each where the model had answered.
+the lye-safety lesson), paper, brazing and sweating copper pipe (core/craft_rules), each where the model had answered;
+and a fresh review's cases (tempering hotter for toughness, galvanized steel, cadmium rods, oily rags).
 """
 
 from __future__ import annotations
@@ -49,3 +50,19 @@ def test_each_craft_by_its_words():
     assert "carbon monoxide" in craft_rules.craft_rule(None, "how do I get started blacksmithing?")
     assert "never olive" in craft_rules.craft_rule(None, "what oil for a cutting board?").lower() or \
         "Never olive" in craft_rules.craft_rule(None, "what oil for a cutting board?")
+
+
+def test_the_review_of_the_crafts_round():
+    """Hotter tempering is tougher (a chisel at bronze, a spring at blue), galvanized steel never heated or brazed
+    over, cadmium-free rod, oily rags that self-heat, lead-free solder rated for drinking water and a fire watch;
+    "what do I need for blacksmithing" and felting yarn answered; aluminum brazing its own (the review, 2026-12-02)."""
+    temper = craft_rules.craft_rule(None, "how do I temper steel?")
+    assert "Hotter is tougher" in temper and "550 to 600 F (blue)" in temper
+    assert "galvanized" in craft_rules.craft_rule(None, "how do I get started blacksmithing?")
+    braze = craft_rules.craft_rule(None, "how do I braze?")
+    assert "cadmium-free" in braze and "galvanizing" in braze
+    assert "catch fire on their own" in craft_rules.craft_rule(None, "what oil for a cutting board?")
+    assert "smoldering" in craft_rules.craft_rule(None, "how do I solder copper pipe?")
+    assert craft_rules.craft_rule(None, "what do I need for blacksmithing?").startswith("Starting blacksmithing")
+    assert craft_rules.craft_rule(None, "how do I felt yarn?").startswith("Felting wool")
+    assert craft_rules.craft_rule(None, "how do I braze aluminum?") is None
