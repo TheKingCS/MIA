@@ -191,7 +191,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   load, hitch balls, trailer tires, greasing, jump-starting, a small engine's oil. "How much does a cord of wood
   weigh?" now leads with the weight (core/firewood). The truck round's review: tongue weight from the weight said
   with its unit (never "16 ft" or "2 axle"), kg and tons; a ball joint, a tow truck, "carry over", jumping a fence
-  never a hitch's answer; an old tractor's 6 volts warned of.
+  never a hitch's answer; an old tractor's 6 volts warned of. Then his money now (core/money_now.py): how much he
+  has (linked accounts, savings goals, or this month's in and out), his profit or what he's ahead for a period;
+  "am I on budget?" to his budgets.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

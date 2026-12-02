@@ -2838,6 +2838,15 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # his money now (core/money_now, a sweep 2026-12-02)
+    ("money_have", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money|cash) (?:do (?:i|we) (?:have|got)|have (?:i|we) got)(?: (?:right "
+                              r"now|now|in the bank|saved|in total|altogether))?|what(?:'s| is) (?:my|our) (?:cash|money) "
+                              r"(?:on hand|situation)|how much (?:do (?:i|we) have|is) in (?:the bank|my accounts?|savings))"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    ("money_ahead_by", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| was) (?:my|our) (?:profit|net|bottom line)(?: (?:for )?(?:this|"
+                                  r"last) (?:year|month)| so far(?: this (?:year|month))?)?|(?:am|are) (?:i|we) (?:ahead|in the "
+                                  r"black|making money|in the red|behind)(?: (?:this|last) (?:year|month)| so far)?|did (?:i|we) "
+                                  r"(?:come out ahead|make money) (?:this|last) (?:year|month))\s*[?.!]*\s*$", re.I), True),
     # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
     ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
                                  r"[^?]{3,50}?)?|how much tongue weight [^?]{0,50}?)\s*[?.!]*\s*$", re.I), True),
@@ -4936,8 +4945,10 @@ def _holiday_reply(context, prompt: str):
         return None
 
 
-_OVER_BUDGET = re.compile(r"^\s*(?:am i|are we|is anything|anything)\s+(?:over|under)\s+(?:my\s+|our\s+|the\s+)?budgets?"
-                          r"(?:\s+(?:anywhere|on anything|at all|this month|yet))?\s*\??\s*$", re.I)
+_OVER_BUDGET = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:am i|are we|is anything|anything)\s+(?:over|under|on|within|staying "
+                          r"on|staying within|keeping to|sticking to)\s+(?:my\s+|our\s+|the\s+)?budgets?|how am i doing on "
+                          r"(?:my\s+|our\s+|the\s+)?budgets?)"
+                          r"(?:\s+(?:anywhere|on anything|at all|this month|yet|so far))?\s*\??\s*$", re.I)
 
 
 def _spent_on_reply(context, prompt: str):

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2138 files, 449,677 lines; 2138 files describe themselves; 23,998 of 24,144 classes and functions are documented.
+2140 files, 449,900 lines; 2140 files describe themselves; 24,016 of 24,162 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-827 files, 245,197 lines; 11,755 of 11,833 classes and functions documented
+828 files, 245,326 lines; 11,760 of 11,838 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -465,6 +465,7 @@
 - `core/money_leaks.py`: "Where am I losing money?", "what's my biggest waste of money?" from his own records (a live sweep, 2026-12-01: the model guessed his product materials, then "you can't say for sure"; Zac's goal: money and his position). Built on core/money_periods.cut_back (his spending against its usual by this da
 - `core/money_math.py`: Arithmetic and money sums said in his words, worked out in code (a money sweep, 2026-12-02: "what is 15% of 2400?", "how long to pay off a 5000 dollar loan at 200 a month?", "the interest on 10000 at 5% for 3 years", "if I save 500 a month how much will I have in 5 years?" all went to the model, and
 - `core/money_moves.py`: "How do I make more money from the homestead?" answered from his own records (Zac's goal, 2026-12-01: "making money and producing things"; a live check: the model listed three courses to start). Each line is a lever his records already show, worked out by the module that keeps it, most money first; 
+- `core/money_now.py`: His money right now, asked plainly, from his own records (a records sweep, 2026-12-02: "how much money do I have?" and "what's my profit this year?" went to the model):
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
@@ -1126,7 +1127,7 @@
 
 ## tests/: the test suite: what each part must do
 
-897 files, 121,007 lines; 9,866 of 9,934 classes and functions documented
+898 files, 121,101 lines; 9,879 of 9,947 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1805,6 +1806,7 @@
 - `tests/test_sight.py`: Sight (build plan step 15, core/sight.py): a photo and a question, answered on the PC: reading tries Tesseract first (its words are exactly what's printed), the vision model's judgment is said as one, a person is never identified, and only the kind and timing of each look are kept. And a part in a p
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
+- `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
 - `tests/test_skill_manager.py`: Unit tests for core.skill_manager.SkillManager — isolates _DATA_DIR _SKILL_DEFINITIONS_FILE/_SKILL_PROGRESS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file. Definitions are written directly to the isolated file per test (not the real seeded data/skill_def
 - `tests/test_skill_patterns.py`: Unit tests for core.skill_patterns — isolates _DATA_DIR for profile/skill/insight files into a tmp_path scratch area, same monkeypatch pattern as test_mission_patterns.py's own isolated_paths.
