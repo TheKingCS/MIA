@@ -141,13 +141,18 @@ RULES = (
      "Sandpaper: 60 to 80 grit to shape or take off old finish, 100 to 120 to smooth, 150 to 180 before a stain or "
      "finish, 220 to 320 lightly between finish coats. Don't skip more than one step, and sand with the grain."),
     # the shop's next rules (a making sweep, 2026-12-02: each went to the model)
-    (r"\b(?:what size|how big|what kind of|which|what)\b[^?]*\bwelders?\b(?![^?]*\b(?:helmet|gloves?|rod|wire|jacket)\b)",
+    # a welder's size, never a welder's salary, cleaning one, or aluminum and stainless (another kind: the review)
+    (r"^(?![^?]*\b(?:salary|pay|paid|make a year|clean\w*|alumin\w*|stainless|cast iron|best brand)\b)[^?]*?\b(?:what "
+     r"size|how big|what kind of|which|what)\b[^?]*\bwelders?\b(?![^?]*\b(?:helmet|gloves?|rod|wire|jacket)\b)",
      "A welder by what you'll weld: a 120 V flux-core or MIG welder handles up to about 3/16 to 1/4 in steel in one "
      "pass, enough for most farm repairs, gates and trailers' light work; a 240 V MIG or stick welder (140 to 225 amps) "
      "for 3/8 to 1/2 in, heavy equipment and anything structural. Stick works outside in the wind and on rusty steel; "
      "MIG is easier to learn and cleaner indoors. A welding helmet, leather gloves and a jacket, and nothing that "
      "burns nearby."),
-    (r"\b(?:what|which)\b[^?]*\b(?:welding )?rods?\b[^?]*\b(?:steel|weld\w*|farm|rust\w*|beginners?)\b|\b(?:6011|6013|7018)\b",
+    # a welding rod named as one, never a fishing rod; mild steel's only (the review, 2026-12-02)
+    (r"^(?![^?]*\b(?:fish\w*|trout|bass|pond|lake|lightning|curtain|stainless|alumin\w*|cast iron)\b)[^?]*?(?:\b(?:what|"
+     r"which)\b[^?]*\b(?:welding|stick) rods?\b|\b(?:what|which)\b[^?]*\brods?\b[^?]*\b(?:weld\w*|steel)\b|"
+     r"\b(?:6011|6013|7018)\b)",
      "Stick rods for mild steel: 6011 for dirty, rusty or painted farm steel and welding in any position (it digs in "
      "deep); 6013 for thin, clean steel and the easiest to start; 7018 for the strongest, cleanest welds on clean steel "
      "(keep it dry: a sealed tube or a rod oven). 1/8 in rods at about 90 to 130 amps cover most farm work."),
@@ -161,34 +166,40 @@ RULES = (
      r"mailbox)\b",
      "A post hole about three times the post's width and a third of its length deep (plus 6 in of gravel at the "
      "bottom): a 4x4 in a 10 in hole 3 ft deep takes about 1.4 cubic feet of concrete, about 2 1/2 bags of 80 lb (3 to "
-     "be safe) or 4 of 50 lb; a 6x6 in a 12 in hole 3 ft deep about 4 bags of 80 lb. Slope the top away from the post."),
-    (r"\bhow long\b[^?]*\b(?:lumber|boards?|wood|slabs?|planks?)\b[^?]*\b(?:air[- ]?dry|dry|season)\b(?![^?]*\b(?:fire ?wood|"
-     r"burn\w*|stove)\b)",
+     "be safe) or 4 of 50 lb; a 6x6 in a 12 in hole 3 ft deep about 3 bags of 80 lb (4 to be safe). Slope the top "
+     "away from the post."),
+    (r"^(?![^?]*\b(?:glue|stain|paint\w*|finish\w*|poly\w*|rain|wet|fire ?wood|burn\w*|stove)\b)[^?]*?\bhow long\b[^?]*"
+     r"\b(?:lumber|boards?|wood|slabs?|planks?)\b[^?]*\b(?:air[- ]?dry|dry|season)\b",
      "Air-drying lumber: about a year for each inch of thickness, stacked flat on level supports with stickers (dry "
      "3/4 in sticks) every 16 to 24 in, ends sealed with wax or paint against checking, off the ground, covered on top "
      "and open to the air on the sides. Outdoors it reaches about 12 to 15% moisture; for furniture, finish it "
      "indoors (or a kiln) to 6 to 8%. A moisture meter tells you."),
-    (r"\b(?:weigh|weight)\b[^?]*\b(?:2x4|2 ?by ?4|2x6|2 ?by ?6|4x4|2x8|2x10|2x12)s?\b|\b(?:2x4|2 ?by ?4|2x6|4x4|2x8|2x10|"
-     r"2x12)s?\b[^?]*\b(?:weigh|weight)\b",
+    # a board's own weight, never what it holds or a wall's (the review)
+    (r"^(?![^?]*\b(?:hold|holds|support\w*|carry|carries|bear\w*|load|walls?|span)\b)[^?]*?(?:\b(?:weigh|weight)\b[^?]*"
+     r"\b(?:2x4|2 ?by ?4|2x6|2 ?by ?6|4x4|2x8|2x10|2x12)s?\b|\b(?:2x4|2 ?by ?4|2x6|4x4|2x8|2x10|2x12)s?\b[^?]*\b(?:weigh|"
+     r"weight)\b)",
      "Kiln-dried pine or SPF framing lumber, an 8 ft board: a 2x4 about 9 to 10 lb, a 2x6 about 14, a 2x8 about 19, a "
      "2x10 about 24, a 2x12 about 29, a 4x4 about 18. Pressure-treated, still wet, about half again more; green "
      "rough-sawn hardwood more still."),
     (r"\b(?:how far apart|spacing|on cent(?:er|re))\b[^?]*\b(?:deck )?joists?\b|\bjoists?\b[^?]*\b(?:apart|spacing|on "
      r"cent(?:er|re))\b",
-     "Deck joists go 16 in on center for wood decking laid square to them, 12 in for decking laid on a diagonal and "
-     "for most composite boards (its maker's spacing rules); floor joists in a house are 16 in usually. The joist's "
+     "Deck joists go 16 in on center for decking laid square to them, wood or most composites (by the maker's spacing "
+     "rules), and 12 in for decking laid on a diagonal; floor joists in a house are 16 in usually. The joist's "
      "size for its span: ask \"what size joist for a 12 foot span?\""),
     (r"\bhow (?:do|can|should) (?:i|you|we) (?:calculate|figure|work out|measure)\b[^?]*\bboard (?:feet|foot)\b|\bboard "
      r"(?:feet|foot)\b[^?]*\b(?:formula|calculat\w*|figured)\b",
      "Board feet: thickness in inches times width in inches times length in feet, divided by 12 (a board foot is 12 by "
      "12 by 1 in). A 2x4 8 ft long is 2 x 4 x 8 / 12 = about 5.3 board feet; rough lumber is figured on its rough "
      "size, planed lumber on its named size. Ask \"how many board feet in a 2x6x10?\" for one."),
-    (r"^(?![^?]*\b(?:phone|laptop|ebike|e-bike|drill|tool|watch|ev|tesla)\b)[^?]*?(?:\bhow long\b[^?]*\bcharg\w*\b[^?]*"
-     r"\bbatter(?:y|ies)\b|\bhow long\b[^?]*\bbatter(?:y|ies)\b[^?]*\bcharg\w*\b)",
+    # a vehicle's 12 V battery named as one, never a phone's, an electric car's or a golf cart's (the review)
+    (r"^(?![^?]*\b(?:phone|laptop|ebike|e-bike|drill|tool|watch|ev|tesla|electric car|golf cart|airpods|ipad|solar)\b)"
+     r"[^?]*?(?:\bhow long\b[^?]*\bcharg\w*\b[^?]*\b(?:car|truck|tractor|12 ?v(?:olt)?|lead[- ]acid|deep[- ]cycle) "
+     r"batter(?:y|ies)\b|\bhow long\b[^?]*\b(?:car|truck|tractor|12 ?v(?:olt)?|lead[- ]acid|deep[- ]cycle) "
+     r"batter(?:y|ies)\b[^?]*\bcharg\w*\b)",
      "A flat car battery on a 10 amp charger takes about 4 to 8 hours, on a 2 amp trickle charger a day or more (a "
      "typical one holds about 50 amp-hours; a deep-cycle one more, so longer). Charge it in the open with the caps "
-     "off a flooded battery (it gives off hydrogen), clamps on before the charger's plugged in, and a battery that "
-     "won't hold a charge after that is done."),
+     "off a flooded battery (it gives off hydrogen), clamps on before the charger's plugged in, never a frozen battery "
+     "(let it thaw first: it can burst), and a battery that won't hold a charge after that is done."),
 )
 
 

@@ -25,8 +25,10 @@ _CO = ("Never run a generator, a grill, a camp stove or a charcoal anything insi
        "carbon monoxide kills without a smell. A battery carbon monoxide alarm is worth having before the outage.")
 
 # a battery power station, a standby generator or an electric tool is never a gas engine's checklist (the review)
-_NOT_GAS = (r"^(?![^?]*\b(?:solar|standby|whole[- ]house|home backup|backup power|electric|battery|cordless|robot\w*|"
-            r"inverter generator app|ego|greenworks|ryobi 40v)\b)")
+# the machine's own kind, never a gas engine's electric start or its battery (the review, 2026-12-02)
+_NOT_GAS = (r"^(?![^?]*\b(?:solar|standby|whole[- ]house|home backup|backup power|robot\w*|ego|greenworks|ryobi 40v|"
+            r"(?:battery|electric|cordless)[- ](?:powered |operated )?(?:lawn ?mower|mower|chain ?saw|trimmer|weed ?eater|"
+            r"leaf blower|blower|snow ?blower|generator|tiller|pressure washer))\b)")
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (

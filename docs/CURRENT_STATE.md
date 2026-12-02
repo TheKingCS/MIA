@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-02 (the homestead OS sweeps, through the sixty-third), by
+session. Last updated: 2026-12-02 (the homestead OS sweeps, through the seventy-first), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -125,6 +125,20 @@ homestead and for my life ... self sufficiency and off grid living and making mo
     hens (core/weather_calls.py).
   The reviews found about 90 problems across these, a few unsafe (an incubator answered with a meat's temperature,
   ground poultry at 160 F, raw-packed tomatoes timed, a heat lamp in the well house): all fixed and tested.
+- Still 2026-12-02 (sweeps 64 to 71, each reviewed fresh and fixed, each through the full suite):
+  - the garden's troubles, gentlest first (core/garden_trouble.py), and a well's and house's water system
+    (core/water_system.py);
+  - the kitchen's cup weights and substitutions, read by what he's out of (core/kitchen_swaps.py); the converter
+    says "1 US Cup";
+  - money: a side job's usual rates (core/service_rates.py), an emergency fund from his own spending, 50/30/20,
+    side income's tax by his country, selling eggs, baked goods, raw milk and firewood (core/money_rules.py), a pig's
+    and lumber's prices;
+  - hard times: an engine that won't start, a smoking stove, warmth without power, water, a first aid kit
+    (core/fix_rules.py), each animal's cold and heat, a well pump that won't stop;
+  - making: welders and rods, concrete, lumber drying and weights, joists, board feet, a car battery (shop_facts);
+    charcoal, biochar, tanning, lard, candles, tomato sauce (making_facts).
+  The reviews again found unsafe ones (honey for a hummingbird feeder, baking milk for a calf's replacer, a sump pump
+  told to switch off, treated wood "cured" like firewood, a house sale given self-employment tax): all fixed and tested.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

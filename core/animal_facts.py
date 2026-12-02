@@ -354,7 +354,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
     water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
-    is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation)."""
+    is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
+    bees and the coop go on to their own)."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
@@ -388,9 +389,11 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         animal = animal or (_YOUNG.get(young.group(1).lower()) if young else None)  # "lambs": the sheep's
         if animal:
             return table[animal]
-        # a dog's or a horse's never falls through to its gestation (the review, 2026-12-02)
-        return ("I know how much cold and heat chickens, ducks, goats, sheep, pigs, rabbits and cattle take; for "
-                "that one, ask your vet.")
+        # a dog's or a horse's never falls through to its gestation (the review, 2026-12-02); bees and the coop go on
+        # to their own answers below
+        if not re.search(r"\b(?:bees?|hives?|beehives?|coop|deep litter)\b", said, re.I):
+            return ("I know how much cold and heat chickens, ducks, goats, sheep, pigs, rabbits and cattle take; for "
+                    "that one, ask your vet.")
     if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
         return COOP_CLEANING
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(

@@ -226,6 +226,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Its review: a house, car or stocks sold never side income's tax; store lumber never the farm table's.
   Then hard times (core/fix_rules.py: an engine that won't start, a smoking stove, warmth without power, boiling
   and storing water, a first aid kit), each animal's cold and heat (animal_facts COLD/HEAT), a pump that won't stop.
+  Its review: a sump pump never told to switch off, a solar or electric machine never the gas checklist.
+  Then making (shop_facts: welders, rods, concrete, lumber, joists, board feet, a car battery; making_facts:
+  charcoal, biochar, tanning, candles, tomato sauce). Still to the model: a 4x4's load, the strongest joint.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

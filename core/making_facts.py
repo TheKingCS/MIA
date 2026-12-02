@@ -93,8 +93,8 @@ RULES = (
      "A hive gives about 1 to 2 lb of beeswax a year, mostly from the cappings cut off at harvest (about 1 to 2 lb "
      "of wax for every 100 lb of honey) and old comb rendered down. Melt it in water, strain it through cloth, and "
      "let it set into a block."),
-    (r"(?![^?]*\b(?:vs|versus|or butter|instead of|candles?|soap)\b)\bhow much lard\b|\bhow (?:do|can|should) (?:i|we) "
-     r"render (?:lard|fat|leaf fat|pork fat)\b",
+    (r"(?![^?]*\b(?:vs|versus|or butter|instead of|candles?|soap)\b)\bhow much lard\b|\bhow (?:do|can|should) (?:i|we|you) "
+     r"(?:make|render) (?:lard|tallow|fat|leaf fat|pork fat|suet)\b",
      "A 250 lb hog gives about 20 to 30 lb of fat to render (more from a lard breed like a Mangalitsa or Berkshire), "
      "about 15 to 25 lb of lard: the leaf fat around the kidneys (2 to 4 lb) makes the finest, for pastry; back fat "
      "the rest. Render it slowly over low heat, strain it, and keep it cool; beef suet renders to tallow the same way."),
@@ -105,12 +105,16 @@ RULES = (
      "Crush it, and charge it before it goes in the garden (soak it in compost tea or urine, or mix it into the "
      "compost for a few weeks): fresh, it soaks up nutrients the plants need. About 5 to 10% of the soil's volume. "
      "Check for burn bans, and keep water and a shovel by it."),
-    (r"\b(?:make|making|made)\b[^?]*\bcharcoal\b|\bcharcoal\b[^?]*\b(?:make|making|how)\b",
+    # charcoal made from wood, never a drawing or the grill's briquets (the review)
+    (r"^(?![^?]*\b(?:draw\w*|sketch\w*|art|pencils?|grill\w*|briquet\w*|filter|face mask|activated)\b)[^?]*?(?:\b(?:make|"
+     r"making|made)\b[^?]*\bcharcoal\b|\bcharcoal\b[^?]*\b(?:make|making|how)\b)",
      "Charcoal is wood heated without air: pack dry hardwood pieces into a steel drum or can with a small hole or two "
      "in the lid, set it in a hot fire, and when the smoke and gas jetting from the holes burns out (a few hours), "
      "pull it, plug the holes and let it cool shut overnight before opening (opened hot, it bursts into flame). Do it "
      "outside, away from buildings and with burn bans checked; the gas is flammable and the smoke is carbon monoxide."),
-    (r"\b(?:tan|tanning|tanned)\b[^?]*\b(?:hides?|skins?|pelts?|deer ?skin|leather)\b|\b(?:hides?|pelts?|deer ?skin)\b[^?]*"
+    # a hide's, never his own skin in the sun (the review, 2026-12-02)
+    (r"^(?![^?]*\b(?:sun\w*|tanning bed|my skin|face|legs|spray|lotion|tan lines?)\b)[^?]*?\b(?:tan|tanning|tanned)\b"
+     r"[^?]*\b(?:hides?|skins?|pelts?|deer ?skin|leather)\b|\b(?:hides?|pelts?|deer ?skin)\b[^?]*"
      r"\b(?:tan|tanning)\b",
      "Tanning a hide, in outline: flesh it (scrape every bit of fat and meat off on a beam), then either salt it to "
      "keep while you gather what you need, or go on: for buckskin, take the hair and grain off, soak it in a brain or "
@@ -121,8 +125,9 @@ RULES = (
      "Let candles cure before burning: soy wax about 1 to 2 weeks (scented ones throw their scent best after 2), "
      "paraffin about 3 days, beeswax a day or two (it's ready once it's fully set and cooled). Keep them covered and "
      "out of the sun while they cure."),
-    (r"\b(?:how many|how much)\b[^?]*\btomato(?:es)?\b[^?]*\b(?:quarts?|pints?|jars?)\b[^?]*\bsauce\b|\b(?:how many|how "
-     r"much)\b[^?]*\btomato(?:es)?\b[^?]*\bsauce\b",
+    # the tomatoes for a jar of sauce, never the sauce for spaghetti or in a can (the review)
+    (r"\b(?:how many|how much)\b[^?]*\b(?:pounds?|lbs?|bushels?) of tomato(?:es)?\b[^?]*\bsauce\b|\b(?:how many|how "
+     r"much)\b[^?]*\btomato(?:es)?\b[^?]*\b(?:for|to make|per|in) (?:a|one|each) (?:quart|pint|jar)\b[^?]*\bsauce\b",
      "For canned tomato sauce (the National Center for Home Food Preservation): about 5 lb of tomatoes a quart for a "
      "thin sauce and about 6 1/2 lb a quart for a thick one, cooked down by a third to a half; a bushel (53 lb) makes "
      "about 10 to 12 quarts of thin. Paste tomatoes like Roma cook down fastest. Add 2 tablespoons of bottled lemon "

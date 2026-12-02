@@ -1901,7 +1901,7 @@ _OWN_TOOLS = (
         r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|"
         # how cold or hot is too much (a sweep, 2026-12-02: it went to the model)
         r"how (?:cold|hot) is too (?:cold|hot) for (?:my |the |our |baby )?(?:chickens?|hens?|chicks|ducks?|goats?|goat kids|"
-        r"sheep|lambs|pigs?|piglets|rabbits?|cows?|cattle|calves)|is it too (?:cold|hot) (?:out )?for (?:my |the |our )?"
+        r"sheep|lambs|pigs?|piglets|rabbits?|cows?|cattle|calves)|is it too (?:cold|hot) (?:out(?:side)? )?for (?:my |the |our )?"
         r"(?:chickens?|hens?|ducks?|goats?|sheep|pigs?|rabbits?|cows?|cattle)(?: (?:today|tonight|now))?|"
         # the square feet a bird or beast (a sweep, 2026-12-02: it went to the model)
         r"how many (?:square feet|sq\.? ?ft) (?:per|a|for each|for a|does a|do|does) (?:chickens?|hens?|ducks?|"
@@ -2894,7 +2894,7 @@ _OWN_TOOLS = (
                                r"lb )?(?:pig|hog)(?: (?:give|make|produce))?|"
                                # the making sweep's next (2026-12-02: each went to the model)
                                r"how (?:do|can|should) (?:i|you|we) (?:make|render) (?:lard|tallow|charcoal|biochar)|how "
-                               r"(?:do|can|should) (?:i|you|we) tan (?:a |an |my )?(?:deer ?)?(?:hide|skin|pelt|deerskin)|how long "
+                               r"(?:do|can|should) (?:i|you|we) tan (?:a |an |my )?(?:deer ?(?:hide|skin)|hide|pelt|deerskin|rabbit (?:hide|pelt|skin)|goat ?(?:hide|skin))|how long "
                                r"(?:do|does|should) (?:soy |beeswax |paraffin |homemade )?candles? (?:need to |have to )?(?:cure|"
                                r"set|sit)|how many (?:pounds|lbs?) of tomato(?:es)? (?:for|to make|in|per) (?:a|one) (?:quart|"
                                r"pint|jar) of (?:tomato )?sauce)\s*[?.!]*\s*$", re.I), True),
@@ -2992,7 +2992,8 @@ _OWN_TOOLS = (
                              r"much (?:does|do) (?:an? )?(?:8 ?(?:ft|foot) )?(?:2x4|2x6|4x4|2x8|2x10|2x12)s? weigh|how far apart "
                              r"(?:should|do|are) (?:the |my )?(?:deck |floor )?joists(?: be| go)?|how (?:do|can|should) (?:i|you|we) "
                              r"(?:calculate|figure|work out) board (?:feet|foot)|how long (?:does it take |will it take )?"
-                             r"(?:to charge|does) (?:a |my |the )?(?:car |truck |tractor |dead |flat )?battery(?: take to charge)?)"
+                             r"(?:to charge|does) (?:a |my |the )?(?:dead |flat )?(?:car|truck|tractor|12 ?v(?:olt)?) battery(?: take to "
+                             r"charge)?)"
                              r"\s*[?.!]*\s*$", re.I), True),
     # keeping food (core/kitchen_sums, a sweep 2026-12-02)
     ("freezer_life", re.compile(r"^(?!.*\b(?:ice ?cream|power|outage|went out|thaw\w*|refr[eo]z\w*|left out)\b)\s*(?:hey mia,? )?"
