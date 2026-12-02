@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2081 files, 440,994 lines; 2081 files describe themselves; 23,633 of 23,779 classes and functions are documented.
+2083 files, 441,161 lines; 2083 files describe themselves; 23,641 of 23,787 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-813 files, 239,330 lines; 11,591 of 11,669 classes and functions documented
+814 files, 239,455 lines; 11,595 of 11,673 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -208,6 +208,7 @@
 - `core/crop_rotation.py`: Next year's beds, rotated (the gardening course's "plan next year's beds so no family grows where it grew this year", core/gardening_path.py; Zac's goal of growing his own food): from his garden plans' beds and what grew in each (core/project_plans' garden plans, laid out by core/garden_plans.layout
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
 - `core/customer_care.py`: Reviews and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 4): an order he delivered gets a review request drafted, and a regular who's gone quiet a short note, each a draft he sends (core/email_drafts.py); nothing is sent by MIA.
+- `core/cut_yield.py`: How many pieces a board gives (a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?" went to the model; it's the first sum of any batch he makes to sell). From his words: the board's length ("an 8 foot board", "a 1x10x8", "96 inches") and its width (a nominal size read as i
 - `core/daily_occasions.py`: Pure decision logic for `core/background_jobs.py`'s daily-occasion-check timer — 2026-07-14 aesthetic pass part 5, at the user's explicit request: "know and celebrate the user's birthday, remind them of anniversaries, check in with them and see how they are doing." Split out as pure functions (no Qt
 - `core/dashboard_telemetry.py`: Pure telemetry math for the redesigned Home dashboard's gauges (2026-07-18 design handoff, CCH.zip's Dashboard console) — no Qt, no psutil calls of its own, testable in isolation (see tests/test_dashboard_telemetry.py). `gui/home_dashboard.py` owns the actual `core.system_health.read_system_health()
 - `core/dashboard_widgets.py`: The Home dashboard's widget registry — 2026-07-15, "framework first" per the widget/dashboard-customization conversation (`docs/VISION.md`'s companion-philosophy update names weather/trading-bot/music/current project widgets; this is the generic mechanism underneath all of them, built before any spe
@@ -1112,7 +1113,7 @@
 
 ## tests/: the test suite: what each part must do
 
-854 files, 118,202 lines; 9,665 of 9,733 classes and functions documented
+855 files, 118,244 lines; 9,669 of 9,737 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1254,6 +1255,7 @@
 - `tests/test_curriculum.py`: MIA's curriculum (core/curriculum.py, DEC-0107): the tracks are whole and point at real files, mastery is counted from the nights' lessons, the next objective takes the tracks in turn, security lessons carry their rules, a night of school sets one lesson for it, and it all runs on the same learning-
 - `tests/test_customer_care.py`: Reviews and win-backs (core/customer_care.py; BUSINESS_DESK plan step 4): a delivered order gets a review request drafted three days after its delivery was noticed, once, never for Etsy's own orders nor for one already delivered when she first looked; a regular gone quiet (found by id, never by a sh
 - `tests/test_cut_back.py`: "Where can I cut back?" from his own records (core/money_periods.cut_back, the money-stress conversation check 2026-11-26): what he chooses this month against his usual, then his recurring bills, never a fixed cost.
+- `tests/test_cut_yield.py`: How many pieces a board gives (core/cut_yield.py; a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?" went to the model): the board's length and real width from his words, an inch trimmed off the ends, a saw kerf between pieces, rips across the width, and a question back 
 - `tests/test_daily_occasions.py`: Unit tests for core.daily_occasions' pure decision logic — no Qt, no real clock, no manager instances needed.
 - `tests/test_daily_reminder.py`: A reminder every day goes on the calendar (core/assistant_turn._daily_reminder_reply; the eleventh review: "remind me every morning to give the dog his meds" had nowhere to go): a daily event from today, at the time said ("every night at 9" is 21:00), undoable through add_calendar_event; the calenda
 - `tests/test_dashboard_module.py`: Unit tests for modules.dashboard.module's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).

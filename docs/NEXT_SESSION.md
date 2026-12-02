@@ -107,7 +107,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   A bank statement's line he'd already said (the same amount up to 3 days before it posted) is kept once, named in
   the import's summary (c357dee2). Then protein, a learning path's progress, one thing's spending for a period ("the
   truck this year"), the jars a bushel makes (core/canning_yield.py), a soap batch's lye in his words
-  (core/soap_said.py, on eng_calcs' soap_lye) and a product's profit. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  (core/soap_said.py, on eng_calcs' soap_lye), a product's profit, the homestead in the status report, and the
+  pieces a board gives (core/cut_yield.py). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

@@ -39,6 +39,7 @@
     "tools": [
       "calculate_board_feet",
       "log_board_feet",
+      "cut_yield",
       "sawmill_economics",
       "calculate_concrete",
       "calculate_ohms_law",
@@ -52,6 +53,7 @@
     "tiers": {
       "calculate_board_feet": "observe",
       "log_board_feet": "observe",
+      "cut_yield": "observe",
       "sawmill_economics": "observe",
       "calculate_concrete": "observe",
       "calculate_ohms_law": "observe",

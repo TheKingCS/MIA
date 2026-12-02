@@ -2478,6 +2478,13 @@ _OWN_TOOLS = (
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
                                      r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
+    # the pieces a board gives (a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?")
+    ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
+                             r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
+                             r"of|from) (?:a|an|one|my|the) [^?]{0,30}?(?:board|plank|1x\d{1,2}(?:x\d{1,2})?|2x\d{1,2}"
+                             r"(?:x\d{1,2})?)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting "
+                             r"boards?|blanks?|lengths?|parts?|slats?) (?:out of|from) (?:a|an|one|my|the) [^?]{0,30}?"
+                             r"(?:board|plank|1x\d{1,2}(?:x\d{1,2})?|2x\d{1,2}(?:x\d{1,2})?)\s*[?.!]*\s*$", re.I), True),
     # the jars a bushel makes, and a soap batch's lye (a sweep, 2026-12-01: both went to the model)
     ("canning_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:quarts|pints|jars)(?: of [a-z ]{3,20}?)? (?:does|will|"
                                  r"would|can) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? (?:of [a-z ]{3,20}? )?"
