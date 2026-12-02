@@ -5,7 +5,8 @@ tests.test_seventy_ninth_sweep
 What MIA knows about a topic (2026-12-02): "what do you know about goats?" and "what can you tell me about canning?"
 list what her own tools answer, from their descriptions (core/capabilities.know_about), said to him ("your shelf",
 never "his shelf"); "about goats" had asked which person, "about canning" had gone to the model; "about me" and a topic
-no tool answers stay with their own answers.
+no tool answers stay with their own answers; and "what do you know about me?" reads back his own memories, never
+"which person?".
 """
 
 from __future__ import annotations
@@ -53,3 +54,19 @@ def test_the_route_takes_a_topic():
                   "what can you help me with on the homestead?", "what do you have on bees"):
         assert pattern.search(words), words
     assert not pattern.search("what do you know about goats and why are they sick?")
+
+
+def test_what_you_know_about_me_is_his_own_memories():
+    """"What do you know about me?" reads back what he's told her, never "which person?"; with none, how to tell her
+    (a sweep, 2026-12-02)."""
+    from core import question_plans
+
+    memories = SimpleNamespace(all_memories=lambda: [SimpleNamespace(text="I work nights", category="Work")])
+    sheet = question_plans.Sheet("person", "about me")
+    question_plans._person(SimpleNamespace(user_memories=memories), sheet, "what do you know about me?", None)
+    said = " ".join(f.text for f in sheet.facts)
+    assert "You told MIA: I work nights" in said and "Which person" not in said
+    empty = question_plans.Sheet("person", "about me")
+    question_plans._person(SimpleNamespace(user_memories=SimpleNamespace(all_memories=lambda: [])), empty,
+                           "what do you remember about me?", None)
+    assert "remember that" in " ".join(f.text for f in empty.facts)

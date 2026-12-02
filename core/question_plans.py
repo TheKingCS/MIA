@@ -1042,10 +1042,22 @@ def _named_person(context, prompt: str):
 
 
 def _person(context, sheet, prompt, today):
-    """E13: what they've told MIA about someone: their People & Pets record, the memories that name them, and the
+    """E13: what they've told MIA about someone (about themselves: their own memories, newest last): their People &
+    Pets record, the memories that name them, and the
     promises, decisions and ideas that involve them."""
     from core.life_notes import describe
 
+    if re.search(r"\babout (?:me|myself)\b|\bremember (?:of )?me\b", prompt or "", re.I):
+        # him: what he's told her, newest last, never "which person?" (a sweep, 2026-12-02)
+        memories = getattr(context, "user_memories", None)
+        mine = list(memories.all_memories() if memories is not None else [])
+        for m in mine[-12:]:
+            sheet.add(FACT, f"You told MIA: {m.text}", f"Memories ({m.category})" if getattr(m, "category", "")
+                      else "Memories")
+        if not mine:
+            sheet.add(MISSING, "You haven't told me anything to keep about yourself yet: say \"remember that ...\" "
+                               "and I'll keep it.", "Memories")
+        return
     person = _named_person(context, prompt)
     if person is None:
         sheet.add(MISSING, "Which person? Say their name (or what they are to you, like \"my sister\"), and they "
