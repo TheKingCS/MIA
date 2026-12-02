@@ -163,7 +163,8 @@ def _mulch_said(kind: str, sqft: float, where: str) -> str:
 
 def compost_needed(context, words: str = "") -> str:
     """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's; straw, wood
-    chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`)."""
+    chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`); soil to fill a raised
+    bed at the depth said, its third number in inches, or 12 inches said as assumed."""
     said = str(words or "").lower()
     found = _MULCH.search(said) if "compost" not in said else None
     mulch = None
@@ -182,11 +183,18 @@ def compost_needed(context, words: str = "") -> str:
             beds = re.search(r"\b(\d+)\s+(?:raised\s+)?beds\b", said)
             if beds:
                 sqft *= float(beds.group(1))
+    soil = re.search(r"\b(?:soil|dirt|topsoil|fill|raised bed mix)\b", said) and not mulch
+    assumed = ""
+    if soil and sqft and not depth:  # "soil for a 4x8 raised bed": its third number in inches, else 12 said as such
+        third = re.search(r"\d+(?:\.\d+)?\s*'?\s*(?:x|by)\s*\d+(?:\.\d+)?\s*'?\s*(?:x|by)\s*(\d+(?:\.\d+)?)", said)
+        inches = float(third.group(1)) if third and float(third.group(1)) <= 36 else 12.0
+        depth = re.search(r"(\d+(?:\.\d+)?)", f"{inches:g}")
+        assumed = "" if third else " (12 inches, the usual; say yours)"
     if sqft and depth and not mulch:
         cuft = sqft * float(depth.group(1)) / 12
-        return (f"To fill {sqft:,.0f} square feet {float(depth.group(1)):g} inches deep: {cuft:,.0f} cubic feet, "
-                f"{cuft / 27:.1f} cubic yards. For raised beds, a mix of about a third compost to topsoil is usual: "
-                f"{cuft / 3 / 27:.1f} yards of compost.")
+        return (f"To fill {sqft:,.0f} square feet {float(depth.group(1)):g} inches deep{assumed}: {cuft:,.0f} cubic "
+                f"feet, {cuft / 27:.1f} cubic yards (about {math.ceil(cuft / 1.5)} bags of 1.5 cubic feet). For raised "
+                f"beds, a mix of about a third compost to topsoil is usual: {cuft / 3 / 27:.1f} yards of compost.")
     if sqft is None:
         try:
             book = getattr(context, "project_plans", None)

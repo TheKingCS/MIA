@@ -18,6 +18,9 @@ extension guides, said as rules of thumb:
   Home Food Preservation), safe while the seal holds and nothing shows spoiling; store-bought high-acid 12 to 18
   months and low-acid 2 to 5 years (USDA); and his own shelf's oldest batch (core/canning_shelf.shelf).
 - **How far apart** (`spacing`): each crop's spacing from the Planner's plants a square foot, and its rows.
+- **The garden's numbers** (`garden_numbers`, a garden sweep 2026-12-01): a plant's yield (`plant_yield`, from the
+  food plan's own figures), seed potatoes for a row (`SEED_POTATO_LB_A_FOOT`), how long seeds keep (`SEED_YEARS`), a
+  raised bed's depth, and his frost date as he gave it, or how to find it.
 - **How long a crop keeps** (`store_life`, `STORE`): potatoes, onions, squash and the rest, where and how
   (a sweep, 2026-12-01); fresh eggs in the shell, washed or not (`EGGS_KEEP`, `fresh_eggs`: never a dish of them,
   hatching or laying).
@@ -254,6 +257,78 @@ STORE = {
 }
 
 
+# a garden sweep (2026-12-01): a plant's yield, seed potatoes for a row, how long seeds keep, a raised bed's depth and
+# his frost dates; each went to the model
+SEED_YEARS = {"onion": 1, "leek": 1, "parsnip": 1, "corn": 2, "pepper": 2, "spinach": 2, "carrot": 3, "bean": 3,
+              "pea": 3, "lettuce": 3, "beet": 4, "squash": 4, "pumpkin": 4, "tomato": 4, "cabbage": 4, "kale": 4,
+              "broccoli": 3, "cucumber": 5, "melon": 5, "radish": 5}  # kept cool, dark and dry (extension tables)
+SEED_POTATO_LB_A_FOOT = 0.1  # pieces about 2 oz with two eyes, 12 inches apart: about a pound every 10 feet
+
+
+def plant_yield(words: str) -> Optional[str]:
+    """Pure logic. A plant's usual yield for the crop his words name, from the food plan's own figures
+    (core/food_plan.PER_PERSON), or None."""
+    from core.food_plan import PER_PERSON
+
+    crops = crops_named(words)
+    by_id = {s.crop: s for s in PER_PERSON}
+    for c in crops:
+        staple = by_id.get(c.id) or next((s for k, s in by_id.items() if k.startswith(c.id) or c.id.startswith(k)),
+                                         None)
+        if staple:
+            name = c.name.split(" (")[0].lower().split(" and ")[0]  # "zucchini and summer squash": a zucchini plant
+            name = name[:-2] if name.endswith("oes") else name[:-1] if name.endswith("s") and not name.endswith("ss") \
+                else name  # "a potato plant", never "a potatoes plant"
+            extra = " (6 to 10 potatoes)" if c.id == "potato" else ""
+            return (f"A {name} plant gives about {staple.yield_lb:g} lb{extra} in a home garden: more in a good year "
+                    "and rich soil, half in a poor one.")
+    return None
+
+
+def garden_numbers(context, words: str = "") -> str:
+    """For a plant's yield, seed potatoes for a row, how long seeds keep, how deep a raised bed should be, or his
+    frost date, whichever his words ask (see the module's opening)."""
+    said = str(words or "")
+    if re.search(r"\bseed potato(?:es)?\b", said, re.I):
+        feet = re.search(r"(\d[\d,]*)\s*(?:'|ft|foot|feet)\b", said, re.I)
+        if feet:
+            length = float(feet.group(1).replace(",", ""))
+            lb = length * SEED_POTATO_LB_A_FOOT
+            return (f"For {length:,.0f} feet of row: about {lb:,.0f} lb of seed potatoes, cut to pieces about 2 oz with "
+                    "two eyes each, set 12 inches apart, 4 inches deep, rows 30 to 36 inches apart; let the cut pieces "
+                    f"dry a day or two first. Expect about {lb * 10:,.0f} lb back in a fair year.")
+        return "How long a row? Like \"seed potatoes for 100 feet\": about a pound every 10 feet."
+    if re.search(r"\bseeds?\b", said, re.I) and re.search(r"\bhow long\b[^?]*\b(?:last|keep|good|viable)\b", said, re.I):
+        named = [k for k in SEED_YEARS if re.search(rf"\b{k}e?s?\b", said, re.I)]
+        if named:
+            return " ".join(f"{k.capitalize()} seed keeps about {SEED_YEARS[k]} year{'s' if SEED_YEARS[k] != 1 else ''}."
+                            for k in named) + " Kept cool, dark and dry; a sealed jar in the fridge doubles it."
+        short = ", ".join(k for k, y in SEED_YEARS.items() if y == 1)
+        long = ", ".join(k for k, y in SEED_YEARS.items() if y >= 5)
+        return (f"Most vegetable seed keeps 3 to 4 years kept cool, dark and dry (a sealed jar in the fridge is best). "
+                f"Short-lived: {short} (buy fresh each year). Long-lived: {long} (5 years or more). Unsure? Roll 10 in "
+                "a damp paper towel for a week: the number that sprout is the share that will.")
+    if re.search(r"\bhow deep\b[^?]*\braised beds?\b|\braised beds?\b[^?]*\bhow deep\b", said, re.I):
+        return ("Most vegetables do well in 10 to 12 inches of good soil in a raised bed over loosened ground below; "
+                "carrots, parsnips and potatoes like 12 to 18; salad greens and herbs get by in 6 to 8. Over concrete, "
+                "rock or bad soil, go 18 to 24. Ask \"how much soil for a 4 by 8 bed 12 inches deep?\" for the fill.")
+    if re.search(r"\b(?:last|first) (?:spring |fall )?frost\b", said, re.I):
+        config = getattr(context, "config", None)
+        last = str(config.get("garden.last_frost", "") if config is not None else "")
+        first = str(config.get("garden.first_frost", "") if config is not None else "")
+        which = "first" if re.search(r"\bfirst\b|\bfall\b", said, re.I) else "last"
+        mine = first if which == "first" else last
+        if mine:
+            return f"Your {which} frost is about {mine}, the date you gave me; I work the planting dates from it."
+        return (f"I don't have your {which} frost date yet. Your county extension office or a frost-date lookup by zip "
+                f"code has it (a 10% chance of frost after it is the usual date). Tell me (\"my {which} frost is "
+                f"{'October 15' if which == 'first' else 'April 20'}\") and I'll plan the garden from it.")
+    yielded = plant_yield(said)
+    if yielded:
+        return yielded
+    return "Which crop? Like \"how many potatoes from one plant?\""
+
+
 EGGS_KEEP = ("Fresh eggs, unwashed, keep about 2 weeks on the counter (cool room) and 3 months or more in the fridge: "
              "the bloom on the shell keeps bacteria out. Once washed, or once refrigerated, they stay in the fridge at "
              "40 F or below (washed ones about 2 months), since a cold egg sweats on the counter. Wash just before "
@@ -321,7 +396,7 @@ def fertilizer_homemade(context, words: str = "") -> str:
 
 def register_garden_fact_actions(registry) -> None:
     """Registers harvest_when, crop_plants_for, planting_depth, crop_spacing, honey_ready, canned_life, store_life,
-    compost_time and fertilizer_homemade (read only)."""
+    compost_time, fertilizer_homemade and garden_numbers (read only)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -334,6 +409,9 @@ def register_garden_fact_actions(registry) -> None:
          ("plants for a family", "plants do i need", "how many tomato plants")),
         ("planting_depth", depth, "project_plans", "How deep to plant a crop's seed (or seed potatoes, onion sets).",
          ("how deep to plant", "how deep should i plant", "how deep do i plant", "planting depth")),
+        ("garden_numbers", garden_numbers, "project_plans", "A plant's yield, seed potatoes for a row, how long seeds "
+                                                            "keep, a raised bed's depth, and his frost dates.",
+         ("from one plant", "seed potatoes for", "how long do seeds last", "last frost")),
         ("honey_ready", honey_ready, "today", "How to tell when honey is ready to harvest, and what to leave the bees.",
          ("honey ready", "harvest honey", "when to harvest honey")),
         ("canned_life", canned_life, "kitchen", "How long canned food lasts, home-canned and store-bought, and his "

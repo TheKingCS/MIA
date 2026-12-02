@@ -133,6 +133,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then livestock facts (core/animal_facts.py: gestation and a due date from the breeding date, breeding age,
   litters, lifespans, hens to a rooster, when pullets lay, weaning, weights, space, a pig's feed, the coop's
   cleaning, worming goats by need), a duck's hatch, the chicks' heat lamp.
+  Then the garden's numbers (a crop's days to harvest, a plant's yield, seed potatoes, seeds' keeping, a raised
+  bed's depth and soil, his frost date: core/garden_facts.garden_numbers).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

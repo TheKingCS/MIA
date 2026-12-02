@@ -2171,7 +2171,12 @@ _OWN_TOOLS = (
                                   r"should|would|will) (?:i|we) need )?(?:for|to (?:cover|mulch)) (?:my |the |our |an? )?"
                                   r"(?:\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'? ?(?:garden|beds?|plot)|\d+ (?:raised )?beds"
                                   r"(?: (?:that are |of )?\d+ ?(?:x|by) ?\d+)?|\d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft)(?: "
-                                  r"of (?:garden|beds?))?|garden|beds|raised beds|vegetable garden))\s*[?.!]*\s*$", re.I), True),
+                                  r"of (?:garden|beds?))?|garden|beds|raised beds|vegetable garden)|"
+                                  # soil to fill a raised bed (a garden sweep, 2026-12-01)
+                                  r"how much (?:soil|dirt|garden soil|topsoil|fill|raised bed mix) (?:(?:do|will|would) (?:i|"
+                                  r"we) need )?(?:for|to fill) (?:a |an |my |the |our )?\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?"
+                                  r"'?(?: ?(?:x|by) ?\d+(?:\.\d+)?)? (?:raised )?(?:garden )?beds?(?: \d+ (?:inches|inch|in) "
+                                  r"deep)?)\s*[?.!]*\s*$", re.I), True),
     # fish only, never ducks, swimming or irrigation (the review)
     ("fish_pond", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:big|large) (?:of )?an? (?:fish )?pond (?:do|would|should) (?:i|we) "
                              r"(?:need|dig)|what size (?:fish )?pond (?:do|would|should) (?:i|we) need|how (?:big|large) "
@@ -2515,6 +2520,23 @@ _OWN_TOOLS = (
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
                                 r"(?:do|can) (?:i|we) (?:tell|know) (?:when|if) (?:my |the |our )?)(?:my |the |our )?"
                                 r"[a-z ]{3,30}?(?: (?:are|is) ready(?: to (?:harvest|pick|dig))?)?\s*[?.!]*\s*$", re.I), True),
+    # a garden sweep (2026-12-01): a crop's days to harvest, its yield a plant, seed potatoes, how long seeds keep, a
+    # raised bed's depth, his frost date; each went to the model
+    ("harvest_when", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|does|will|until|till|before) (?:my |the |our )?"
+                                r"[a-z ]{3,25}? (?:take to (?:grow|mature|be ready|harvest)|(?:are|is|be) ready(?: to "
+                                r"(?:harvest|pick|dig))?)|how many days (?:to|until|till) (?:harvest|maturity) (?:for|on) "
+                                r"(?:my |the )?[a-z ]{3,25}?|how long (?:does it take )?(?:for )?(?:my |the )?[a-z ]{3,20}? "
+                                r"to (?:grow|mature))\s*[?.!]*\s*$", re.I), True),
+    ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:how many [a-z ]{3,20}? (?:(?:do|does|will|can) (?:i|you|we) get )?"
+                                  r"(?:from|off|per|on) (?:one|a|each|1) (?:plant|vine|hill)|how much (?:do|does|will) "
+                                  r"(?:a|one|each) [a-z ]{3,20}? plant (?:produce|yield|give|make)|how (?:much|many (?:lbs?|"
+                                  r"pounds) of) seed potato(?:es)? (?:do|would|will|should) (?:i|we) (?:need|plant|buy)"
+                                  r"(?: for [^?]{1,30}?)?|how many seed potatoes (?:do|for|should) [^?]{1,40}?|how long "
+                                  r"(?:do|does|will|can) (?:garden |vegetable |my |old |the )?(?:[a-z]+ )?seeds? (?:last|keep|"
+                                  r"stay good|stay viable|be good)|how deep (?:should|does|do|must) (?:a|my|the|our) raised "
+                                  r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
+                                  r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
+                                  r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
                                    r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of \d{1,2}|\d{1,2} people|my family|"
                                    r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
@@ -3882,7 +3904,8 @@ def _own_tool_for(context, said: str):
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has,
+    good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
+    garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
@@ -3975,6 +3998,11 @@ def _own_tool_for(context, said: str):
             if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
                     or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)):
                 continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about
+        if name == "garden_numbers":  # only for a crop the food plan has ("how many apples from one tree": the model's)
+            from core import garden_facts as _gf
+
+            if _gf.garden_numbers(context, said).startswith("Which crop?"):
+                continue
         if name == "animal_facts":  # only for an animal its tables have ("how long are llamas pregnant?": the model's)
             from core import animal_facts
 
