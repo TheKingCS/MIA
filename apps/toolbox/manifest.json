@@ -56,7 +56,8 @@
       "span_for",
       "shop_rule",
       "calculate_ohms_law",
-      "convert_units"
+      "convert_units",
+      "craft_rule"
     ],
     "actions": [
       "alarm.add",
@@ -86,7 +87,8 @@
       "convert_units": "observe",
       "alarm.add": "act_within_grant",
       "alarm.delete": "act_with_approval",
-      "alarm.switch": "act_within_grant"
+      "alarm.switch": "act_within_grant",
+      "craft_rule": "observe"
     },
     "outside": []
   },

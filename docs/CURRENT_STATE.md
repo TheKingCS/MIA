@@ -139,6 +139,16 @@ homestead and for my life ... self sufficiency and off grid living and making mo
     charcoal, biochar, tanning, lard, candles, tomato sauce (making_facts).
   The reviews again found unsafe ones (honey for a hummingbird feeder, baking milk for a calf's replacer, a sump pump
   told to switch off, treated wood "cured" like firewood, a house sale given self-employment tax): all fixed and tested.
+- Still 2026-12-02 (sweeps 72 to 81, each reviewed fresh and fixed, each through the full suite):
+  - the land and power (core/land_rules.py, a panel for a battery, a generator's own watts), the body's numbers and a
+    flat tire, what an enterprise makes (core/enterprise_sums.py), the animals' care (core/animal_care.py), the
+    house's fixes (core/house_fixes.py), growing each crop (core/crop_growing.py), preserving and making
+    (core/kitchen_making.py), off-grid systems (core/offgrid_rules.py), the woods and the hunt (core/woods_rules.py);
+  - "what do you know about goats?" lists what her own tools answer (core/capabilities.know_about), and "about me"
+    reads back his newest memories.
+  The reviews caught: "kid" read as a goat when it meant a child (K-0528), sausage salt 2 to 4 times too much,
+  chest pain sent to "a doctor's, today" instead of 911, a fire-building exception that quieted real fires (K-0529),
+  and many lookalikes (a tomato business, moldy hay, a car door): all fixed and tested.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

@@ -3221,6 +3221,27 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # crafts and trades (core/craft_rules, a sweep 2026-12-02: each went to the model): specific shapes only
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get started|start|begin|get into) "
+                              r"(?:in |with )?blacksmith\w*|what (?:do|will) (?:i|we|you) need (?:for|to (?:build|make|start)) "
+                              r"(?:a |my )?(?:forge|blacksmith\w*)|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a |my )?"
+                              r"(?:propane |coal |gas )?forge|how (?:do|can|should) (?:i|we|you) (?:harden|heat treat|quench) "
+                              r"(?:a |my |the )?(?:knife|blade|steel|chisel)|how (?:do|can|should) (?:i|we|you) temper (?:a |my "
+                              r"|the )?(?:steel|knife|blade|chisel|spring)|how (?:do|can|should) (?:i|we|you) (?:bark|veg|"
+                              r"vegetable)[- ]?tan(?: (?:a |my )?(?:hide|leather|deer ?skin))?|how (?:do|can|should) (?:i|we|you) "
+                              r"tan (?:a |my )?(?:hide|leather|deer ?skin) with (?:bark|tannins?|oak)|how (?:do|can|should) (?:i|"
+                              r"we|you) (?:sew|stitch|hand sew|hand stitch) leather|what(?:'s| is) the best leather for (?:a )?"
+                              r"belts?|what leather (?:should i use )?for (?:a )?belts?|how (?:do|can|should) (?:i|we|you) "
+                              r"(?:build|make) (?:a |my )?work ?bench|what(?:'s| is) the best wood for (?:a )?cutting boards?|"
+                              r"what (?:oil|finish|wax) (?:for|on|should i use (?:for|on)) (?:a |my )?cutting boards?|how "
+                              r"(?:do|can) (?:i|we|you) (?:make|carve) (?:a )?wooden spoons?|what(?:'s| is) the best wood for "
+                              r"(?:carving|whittling)|how (?:do|can) (?:i|we|you) (?:spin|felt) (?:wool|yarn|fleece)|how (?:do|"
+                              r"can) (?:i|we|you) (?:learn to )?knit|how (?:do|can) (?:i|we|you) sew (?:on )?a button|how (?:do|"
+                              r"can) (?:i|we|you) (?:make|sew) (?:a |my first )?quilt|how (?:do|can) (?:i|we|you) (?:weave|make) "
+                              r"a basket|how (?:do|can) (?:i|we|you) make soap without lye|how (?:do|can) (?:i|we|you) make "
+                              r"(?:my own |homemade )?paper|how (?:do|can) (?:i|we|you) braze(?: [a-z ]{3,25}?)?|how (?:do|can) "
+                              r"(?:i|we|you) (?:solder|sweat) (?:a )?copper (?:pipe|fittings?|joint))\s*[?.!]*\s*$", re.I),
+     True),
     # the woods, the wild and the hunt (core/woods_rules, a sweep 2026-12-02: each went to the model); the table decides,
     # the route needs the subject's own word
     # specific shapes only: "how many rabbits do I have" or "my apple trees" are their own (the suite)
@@ -4631,6 +4652,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "craft_rule":
+            from core import craft_rules as _cr
+
+            if _cr.craft_rule(context, said) is None:
+                continue  # a craft its table has
         if name == "woods_rule":
             from core import woods_rules as _wr
 
