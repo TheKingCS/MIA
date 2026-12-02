@@ -54,7 +54,9 @@
       "update_maintenance_asset",
       "maintenance_last_done",
       "maintenance_due",
-      "maintenance_how_often"
+      "maintenance_how_often",
+      "tongue_weight",
+      "truck_rule"
     ],
     "actions": [
       "asset.add",
@@ -107,7 +109,9 @@
       "maintenance_task.edit": "act_within_grant",
       "maintenance_last_done": "observe",
       "maintenance_due": "observe",
-      "maintenance_how_often": "observe"
+      "maintenance_how_often": "observe",
+      "tongue_weight": "observe",
+      "truck_rule": "observe"
     },
     "outside": []
   },

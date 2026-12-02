@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2136 files, 449,370 lines; 2136 files describe themselves; 23,989 of 24,135 classes and functions are documented.
+2138 files, 449,610 lines; 2138 files describe themselves; 23,995 of 24,141 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-826 files, 244,978 lines; 11,751 of 11,829 classes and functions documented
+827 files, 245,163 lines; 11,754 of 11,832 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -726,6 +726,7 @@
 - `core/trip_manager.py`: Backs the Expeditions module (modules/expeditions/module.py) — docs/ROADMAP.md milestone 12.1, Expedition Mode. A Trip is one outing — a hike, paddle, ride, fishing trip, etc. (see `ACTIVITY_TYPES`) — always belonging to a core.expedition_manager.Expedition via the required `expedition_id`. It ties 
 - `core/trip_packing.py`: A trip's packing list from the last one (brainstorm round 17, 2026-11-25): when he adds a trip, the last trip of the same kind (core/trip_manager.py, by start date, else when it was made) that had a packing list is named with its list, and "copy the packing list" puts its items on the new trip, unpa
 - `core/trip_route.py`: A trip's route and checkpoints on every device (DEC-0125; docs/WEB_PARITY.md Expeditions "not yet: route, splits"). The desktop's trip dialog plans a route from saved waypoints and logs "arrived here" at each one (core/trip_manager.py: `waypoint_ids`, `record_split`, `leg_summaries`); the web and vo
+- `core/truck_facts.py`: Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12-02: each went to the model):
 - `core/tts_worker.py`: Runs `VoiceManager.synthesize()` + `.play()` off the GUI thread — docs/ROADMAP.md milestone 5.3. Same reasoning as `core/chat_worker.py`: `play()`'s `sd.wait()` blocks for the full duration of the spoken reply, which scales with reply length and would freeze the GUI thread for that whole time otherw
 - `core/turn_trace.py`: One line per Assistant turn: how MIA got to what she said (DEC-0067, choice 4: native traces before Langfuse; phase 2 of docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md). The route that answered (a fixed reply, a plain-word command, a question plan, the model), what was asked and said, the tools offered and
 - `core/two_step.py`: Two-step sign-in (docs/SECURITY.md step 4; Zac, 2026-11-08: "fortify our security measures to industry standards and beyond"): signing in from another device asks, after the password, for the 6-digit code an authenticator app shows (Google Authenticator, Microsoft Authenticator, Authy, a password ma
@@ -1125,7 +1126,7 @@
 
 ## tests/: the test suite: what each part must do
 
-896 files, 120,919 lines; 9,861 of 9,929 classes and functions documented
+897 files, 120,974 lines; 9,864 of 9,932 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1803,6 +1804,7 @@
 - `tests/test_side_hustle.py`: "What's a good side hustle for me?" (core/side_hustle.py, the live sweep 2026-11-26): ideas from what he already sells, keeps, learns and owns, each with its next step; nothing guessed.
 - `tests/test_sight.py`: Sight (build plan step 15, core/sight.py): a photo and a question, answered on the PC: reading tries Tesseract first (its words are exactly what's printed), the vision model's judgment is said as one, a person is never identified, and only the kind and timing of each look are kept. And a part in a p
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
+- `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
 - `tests/test_skill_manager.py`: Unit tests for core.skill_manager.SkillManager — isolates _DATA_DIR _SKILL_DEFINITIONS_FILE/_SKILL_PROGRESS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file. Definitions are written directly to the isolated file per test (not the real seeded data/skill_def
 - `tests/test_skill_patterns.py`: Unit tests for core.skill_patterns — isolates _DATA_DIR for profile/skill/insight files into a tmp_path scratch area, same monkeypatch pattern as test_mission_patterns.py's own isolated_paths.

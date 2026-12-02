@@ -185,7 +185,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   that freeze poorly said so, cooked and cured meats their own times, dairy before meat, breast milk, freeze-dried
   food; a food without a figure (coffee, ice) left to the model. Then the shop's facts (core/shop_facts.py): pilot
   holes, joist spans from build_calcs' own table, studs, framing nails, deck screws, screw length, drain slope, a
-  sheet's weight, sandpaper.
+  sheet's weight, sandpaper. Its review: grit only for wood or drywall, a machine screw or bolt never a wood screw's
+  pilot, a header/rafter/deck span pointed to its own table, 16d sinkers 3 1/4 in, the IRC's drain slopes, A153.
+  Then trucks and the tractor (core/truck_facts.py): tongue weight, towing and payload, gravel and firewood by the
+  load, hitch balls, trailer tires, greasing, jump-starting, a small engine's oil.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

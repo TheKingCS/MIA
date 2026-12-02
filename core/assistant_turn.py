@@ -2838,11 +2838,29 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
+    ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
+                                 r"[^?]{3,50}?)?|how much tongue weight [^?]{0,50}?)\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:weight )?can (?:my |a |the |our )?(?:[a-z0-9/ -]{0,20}?)?(?:truck|"
+                              r"pickup) (?:tow|pull|carry|haul)(?: [^?]{0,30}?)?|how much (?:weight|gravel|dirt|wood|firewood) "
+                              r"can (?:a|my|the|our) (?:half[- ]ton |3/4[- ]ton |three[- ]quarter[- ]ton |one[- ]ton |1[- ]ton )?"
+                              r"(?:truck|pickup)? ?(?:carry|haul|hold)|how much weight can (?:a|my|the) (?:half[- ]ton|3/4[- ]ton|"
+                              r"one[- ]ton|1[- ]ton)(?: truck| pickup)? (?:carry|haul|hold)|how (?:many|much) (?:yards?|tons?) of "
+                              r"(?:gravel|stone|dirt|topsoil|sand|mulch) (?:fit|can (?:i|you|we) (?:put|haul|carry)|will fit) in "
+                              r"(?:a|my|the) [^?]{0,20}?(?:truck|pickup|bed)|how much (?:does|do) (?:a )?(?:full |face )?cord of "
+                              r"(?:fire ?)?wood weigh in (?:a|my|the) (?:truck|pickup|bed)|what (?:size )?(?:hitch )?ball (?:do "
+                              r"(?:i|we) need|should (?:i|we) (?:get|use)|for [^?]{3,40}?)|what (?:tire|tyre) pressure (?:for|"
+                              r"should) (?:a |my |the )?trailer(?: tires?)?(?: be)?|how often (?:should|do) (?:i|we) grease (?:my |"
+                              r"the |our )?(?:tractor|loader|bush ?hog|implements?)|how (?:do|should|can) (?:i|you|we) jump[- ]?start "
+                              r"(?:a |my |the |our )?(?:truck|car|tractor|vehicle|battery)|what (?:kind of |type of )?oil (?:does|"
+                              r"do|should) (?:a |my |the )?(?:small engine|lawn ?mower|mower|tiller|generator|snow ?blower|"
+                              r"splitter|pressure washer) (?:take|use|need))\s*[?.!]*\s*$", re.I), True),
     # the shop's reference facts (core/shop_facts, a sweep 2026-12-02)
     ("pilot_hole", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size )?(?:drill )?bit|what size (?:pilot )?hole|how big (?:a|of a) (?:pilot )?"
                               r"hole|what(?:'s| is) the pilot hole|what size pilot)(?: (?:do i need|should i use|to use|size))? "
                               r"(?:for|on) (?:a |an )?(?:#\s?\d{1,2} |no\.? ?\d{1,2} |\d{1,2} gauge |(?:1/4|5/16|3/8|1/2)\s*(?:\"|"
-                              r"in(?:ch)?)?\s*)?(?:wood |deck |lag |cabinet )?(?:screws?|lags?|lag bolts?)(?: in [a-z ]{3,20}?)?"
+                              r"in(?:ch)?)?\s*(?:x\s*\d[\d/ ]*\s*(?:\"|in(?:ch)?)?\s*)?)?(?:wood |deck |lag |cabinet )?(?:screws?|"
+                              r"lags?|lag bolts?)(?: in [a-z ]{3,20}?)?"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("span_for", re.compile(r"^\s*(?:hey mia,? )?(?:how far (?:can|will|does|do) (?:a |an )?(?:2 ?x ?(?:6|8|10|12)|floor joists?|"
                             r"joists?)(?: joists?)? span|what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
@@ -4209,7 +4227,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -4261,6 +4279,11 @@ def _own_tool_for(context, said: str):
 
             if not _ks.freezer_known(said):
                 continue  # coffee, ice, a food it has no figure for: never the meat list (the review)
+        if name == "truck_rule":
+            from core import truck_facts as _tf
+
+            if _tf.truck_rule(said) is None:
+                continue  # a rule of thumb only when the table has one
         if name == "shop_rule":
             from core import shop_facts as _sf
 

@@ -29,12 +29,19 @@ SCREW_PILOTS = {6: ("5/64", "3/32"), 8: ("3/32", "7/64"), 10: ("7/64", "1/8"), 1
 LAG_PILOTS = {"1/4": ("5/32", "3/16"), "5/16": ("3/16", "7/32"), "3/8": ("1/4", "9/32"), "1/2": ("5/16", "3/8")}
 
 
+_NOT_WOOD_SCREW = re.compile(r"\bmachine screws?\b|\b\d{1,2}-\d{2}\b|\b1/4-20\b|\btap\b|\bbolts?\b|\bdrywall screws?\b|"
+                             r"\bself[- ]tapping\b|\bsheet metal\b|\bconcrete\b|\bmasonry\b|\btapcons?\b|\b(?:flag)?stone\b|"
+                             r"\bbrick\b|\bblock\b|\bmetal\b|\bsteel\b", re.I)
+
+
 def pilot_hole(context, words: str = "") -> str:
     """For "what size pilot hole for a #8 screw?" or "what drill bit for a 1/4 inch lag screw?": the bit in softwood
-    and hardwood (`SCREW_PILOTS`, `LAG_PILOTS`); the chart when the size isn't one of them."""
+    and hardwood (`SCREW_PILOTS`, `LAG_PILOTS`), lags by the whole word only ("flagstone" isn't one); a machine screw,
+    a bolt, a drywall or masonry screw said as needing something else, never a wood screw's pilot (the review,
+    2026-12-02); the chart when the size isn't one of them."""
     said = str(words or "").lower()
     lag = re.search(r"\b(1/4|5/16|3/8|1/2)\s*(?:\"|in(?:ch)?)?\s*(?:x\s*\d[\d/ ]*\s*(?:\"|in(?:ch)?)?\s*)?lags?\b", said)
-    if lag or "lag" in said:
+    if lag or re.search(r"\blag(?:s| screws?| bolts?)?\b", said):
         size = lag.group(1) if lag else None
         if size in LAG_PILOTS:
             soft, hard = LAG_PILOTS[size]
@@ -43,6 +50,10 @@ def pilot_hole(context, words: str = "") -> str:
                     "head, and drive it with a wrench or impact on low so it doesn't strip.")
         return ("Lag screw pilots (softwood / hardwood): 1/4 in: 5/32 / 3/16; 5/16: 3/16 / 7/32; 3/8: 1/4 / 9/32; "
                 "1/2: 5/16 / 3/8. The piece being fastened gets a clearance hole the lag's own size.")
+    if _NOT_WOOD_SCREW.search(said):
+        return ("That isn't a wood screw's pilot: a machine screw takes a tap drill for its thread (8-32 a #29 bit, "
+                "10-24 a #25, 1/4-20 a #7), a bolt a clearance hole about 1/16 in over its size, a drywall screw no "
+                "pilot at all, and a masonry screw the carbide bit its box names.")
     gauge = re.search(r"#\s*(\d{1,2})\b|\bno\.?\s*(\d{1,2})\b|\b(\d{1,2})\s*(?:gauge|ga)\b", said)
     number = int(next(g for g in gauge.groups() if g)) if gauge else None
     if number in SCREW_PILOTS:
@@ -51,16 +62,28 @@ def pilot_hole(context, words: str = "") -> str:
                 "flat head). Near an end or in brittle wood, go up a size; self-drilling construction screws need none "
                 "in softwood.")
     return ("Wood screw pilots (softwood / hardwood): #6: 5/64 / 3/32; #8: 3/32 / 7/64; #10: 7/64 / 1/8; #12: 1/8 / "
-            "9/64. Hold the bit against the screw: it should hide the shank, not the threads.")
+            "9/64; #14: 9/64 / 5/32. Hold the bit against the screw: it should hide the shank, not the threads.")
 
 
 def span_for(context, words: str = "") -> str:
     """For "how far can a 2x8 span?": the floor joist span core/build_calcs uses for the size (16 in on center, 40 psf
-    live load, below the weakest common species), with its code note; every size when none is named."""
+    live load, below the weakest common species), with its code note; every size when none is named; a header, beam,
+    rafter, deck joist or 24 in spacing pointed to its own table with no number, and a 2x4 or a beam's "12x8" never
+    read as a joist (the review, 2026-12-02)."""
     from core.build_calcs import CODE_NOTE, JOIST_SPANS
 
-    said = str(words or "").lower().replace(" ", "")
-    size = next((name for name, _span in JOIST_SPANS if name in said), None)
+    said = str(words or "").lower()
+    other = re.search(r"\b(header|beam|girder|rafter|ridge|deck joist|deck|ledger|lintel|purlin|truss)s?\b", said)
+    if other or re.search(r"\b24\s*(?:in(?:ch(?:es)?)?|\")?\s*(?:o\.?c\.?|on cent(?:er|re))\b", said):
+        what = {"deck": "a deck joist", "deck joist": "a deck joist"}.get(other.group(1), f"a {other.group(1)}") if other \
+            else "a joist at 24 in on center"
+        return (f"{what[0].upper() + what[1:]} has its own span table (the IRC's tables for headers and beams, rafters, "
+                "and deck joists and beams are each different from a floor's), by its load, species and grade, so I "
+                f"won't give a floor joist's number for it. {CODE_NOTE}")
+    found = re.search(r"(?<![\d.])2\s*x\s*(4|6|8|10|12)\b", said)
+    if found and found.group(1) == "4":
+        return "A 2x4 isn't sized as a floor joist: the smallest the floor table has is a 2x6. " + CODE_NOTE
+    size = f"2x{found.group(1)}" if found else None
     spans = dict(JOIST_SPANS)
     feet = lambda value: f"{int(value)} ft" + (f" {round((value % 1) * 12)} in" if value % 1 else "")  # noqa: E731
     if size:
@@ -72,33 +95,49 @@ def span_for(context, words: str = "") -> str:
             f"spacing less, and a deck, a rafter or a header is its own table. {CODE_NOTE}")
 
 
-# (what his words ask, the answer), checked in order
+# (what his words ask, the answer), checked in order; each row asks for its own subject, so a grinder's grit, a
+# machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
+_NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
     (r"\b(?:how far apart|spacing|on cent(?:er|re))\b[^?]*\bstuds?\b|\bstuds?\b[^?]*\b(?:apart|spacing|on cent(?:er|re))\b",
      "Studs go 16 in on center, the usual for walls (sheet goods and drywall break on them every 4 ft); 24 in on center "
      "is allowed for 2x6 walls and many non-bearing ones. Doubled at corners, kings and jacks at openings."),
-    (r"\b(?:size|kind|what|which)\b[^?]*\bnails?\b[^?]*\bfram\w*|\bfram\w*\b[^?]*\bnails?\b",
-     "Framing: 16d nails (3 1/2 in: commons, or sinkers for a nail gun) through a stud into another and face-nailing "
-     "plates; 10d (3 in) for toenailing studs and nailing two 2x together face to face; 8d (2 1/2 in) for sheathing, "
-     "every 6 in on the edges and 12 in in the field. Galvanized outdoors and in treated lumber."),
-    (r"\b(?:screws?|fasteners?|nails?)\b[^?]*\b(?:decks?|treated|pressure[- ]treated|ground contact)\b|"
-     r"\b(?:decks?|treated lumber)\b[^?]*\b(?:screws?|fasteners?)\b",
-     "Deck screws: exterior-rated, coated or stainless, 2 1/2 in for 5/4 deck boards and 3 in for 2x boards, two per "
-     "joist. Treated lumber eats plain steel: its hangers, nails and screws hot-dip galvanized (G185) or stainless, and "
-     "stainless near salt water or for cedar and redwood."),
-    (r"\bhow long\b[^?]*\bscrews?\b|\bscrews?\b[^?]*\bhow long\b|\blength of (?:a |the )?screws?\b",
+    (r"\b(?:size|kind|what|which)\b[^?]*\bnails?\b[^?]*\b(?:fram\w*|decks?)\b|\bfram\w*\b[^?]*\bnails?\b",
+     "Framing: 16d nails (3 1/2 in commons, or 3 1/4 in sinkers for a nail gun) through a stud into another and "
+     "face-nailing plates; 10d (3 in) for toenailing studs and nailing two 2x together face to face; 8d (2 1/2 in) for "
+     "sheathing, every 6 in on the edges and 12 in in the field. Hot-dip galvanized outdoors, on a deck and in treated "
+     "lumber."),
+    (r"\bdrywall\b[^?]*\bscrews?\b[^?]*\b(?:long|length|size)\b|\b(?:long|length|size)\b[^?]*\bscrews?\b[^?]*\bdrywall\b",
+     "Drywall screws: 1 1/4 in coarse-thread for 1/2 in board on wood studs, 1 5/8 in for 5/8 in; fine-thread on metal "
+     "studs. Every 12 in on ceilings and 16 in on walls, the heads just dimpled below the paper, not torn through."),
+    (r"(?![^?]*\b(?:machine|tap|bolt|metal|steel|last)\b)\bhow long\b[^?]*\bscrews?\b|"
+     r"(?![^?]*\b(?:machine|tap|bolt|metal|steel|last)\b)\bscrews?\b[^?]*\bhow long\b|"
+     r"(?![^?]*\b(?:machine|tap|bolt|metal|steel)\b)\blength of (?:a |the )?screws?\b",
      "A screw long enough to go through the piece being fastened and at least 1 in (or two-thirds of its length) into "
-     "the one behind: 3/4 in plywood to framing takes 1 5/8 to 2 in; a 2x to a 2x, 3 in; never so long it pokes "
-     "through."),
+     "the one behind: 3/4 in plywood to framing takes 1 5/8 to 2 in; a 2x to a 2x, 3 in; deck boards 2 1/2 in (5/4) or "
+     "3 in (2x); never so long it pokes through."),
+    (r"(?![^?]*\b(?:last|how long)\b)\b(?:screws?|fasteners?)\b[^?]*\b(?:decks?|treated|pressure[- ]treated|ground "
+     r"contact)\b|(?![^?]*\b(?:last|how long)\b)\b(?:decks?|treated lumber)\b[^?]*\b(?:screws?|fasteners?)\b",
+     "Deck screws: exterior-rated, coated or stainless, 2 1/2 in for 5/4 deck boards and 3 in for 2x boards, two per "
+     "joist. Treated lumber eats plain steel: nails and screws hot-dip galvanized (ASTM A153) or stainless, hangers and "
+     "connectors G185 or stainless, and stainless near salt water or for cedar and redwood."),
     (r"\b(?:slope|fall|pitch|grade)\b[^?]*\b(?:drains?|sewer|waste|drain ?pipes?|plumbing)\b|\b(?:drains?|sewer|waste|"
      r"drain ?pipes?)\b[^?]*\b(?:slope|fall|pitch|grade)\b",
-     "A drain pipe falls 1/4 in per foot for pipes 3 in and smaller, at least 1/8 in per foot for 4 in and larger (the "
-     "plumbing code's minimums); much steeper isn't better, the water outruns the solids."),
-    (r"\b(?:weigh|weight)\b[^?]*\b(?:plywood|osb|drywall|sheetrock)\b|\b(?:plywood|osb|drywall|sheetrock)\b[^?]*\b(?:weigh|"
-     r"weight)\b",
+     "A drain pipe falls 1/4 in per foot for pipes 2 1/2 in and smaller and at least 1/8 in per foot for 3 in and "
+     "larger under the IRC (the UPC wants 1/4 in for 3 in too, so 1/4 in is the safe choice); much steeper isn't "
+     "better, the water outruns the solids."),
+    (r"(?![^?]*\b(?:bag|bags|bucket|mud|compound|box)\b)\b(?:weigh|weight)\b[^?]*\b(?:plywood|osb|drywall|sheetrock)\b|"
+     r"(?![^?]*\b(?:bag|bags|bucket|mud|compound|box)\b)\b(?:plywood|osb|drywall|sheetrock)\b[^?]*\b(?:weigh|weight)\b",
      "A 4x8 sheet weighs about: 3/4 in plywood 60 to 70 lb, 1/2 in plywood 40 to 50, 7/16 in OSB about 50, 3/4 in OSB "
      "about 75, 1/2 in drywall about 55, 5/8 in drywall about 70. Two people for anything over about 50 lb up a ladder."),
-    (r"\b(?:grit|sandpaper|sanding)\b",
+    (r"\b(?:grit|sandpaper|sanding)\b[^?]*\b(?:drywall|sheetrock|mud|joint compound|plaster)\b|\b(?:drywall|sheetrock|"
+     r"mud|joint compound)\b[^?]*\b(?:grit|sandpaper|sanding)\b",
+     "Drywall mud: 120 to 150 grit (or a fine sanding sponge), light pressure, just to knock down the ridges between "
+     "coats; 220 for the last pass before primer. Coarser tears the paper face."),
+    (_NOT_WOOD + r"\b(?:grit|sandpaper)\b[^?]*\b(?:wood|finish\w*|stain\w*|furniture|cutting boards?|table|cabinets?|"
+     r"deck|floors?|boards?|pine|oak|walnut|maple|smooth\w*|between coats|polyurethane|poly|varnish)\b|" + _NOT_WOOD +
+     r"\bsand(?:ing)? (?:wood|a table|furniture|a cutting board|a deck|floors?|cabinets?)\b|" + _NOT_WOOD +
+     r"^\s*(?:hey mia,? )?what grit(?: sandpaper)?\s*[?.!]*\s*$",
      "Sandpaper: 60 to 80 grit to shape or take off old finish, 100 to 120 to smooth, 150 to 180 before a stain or "
      "finish, 220 to 320 lightly between finish coats. Don't skip more than one step, and sand with the grain."),
 )
