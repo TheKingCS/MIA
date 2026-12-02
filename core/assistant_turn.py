@@ -2275,10 +2275,14 @@ _OWN_TOOLS = (
                                   r"generator (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to run) (?:the |my |our )?(?:house|home|"
                                   r"essentials|well pump|freezer|homestead))?|"
                                   # a generator's own watts: will it run a load, how long (a sweep, 2026-12-02)
+                                  # its fuel's hours are generator_runtime's: "run on a gallon" (the review)
+                                  r"(?![^?]*\bon (?:a|one|the|my|half a|\d+) (?:gallon|tank|full tank|liter|litre|can)s?\b)"
                                   r"(?:can|will|would) (?:a|an|my|the|our) \d[\d,]* ?-?(?:watts?|w) (?:inverter |portable )?"
-                                  r"generator (?:run|handle|power|start) (?:the |my |our |a |an )?[a-z ]{3,30}?|how long "
-                                  r"(?:will|can|would|does) (?:a|an|my|the|our) \d[\d,]* ?-?(?:watts?|w) (?:inverter |"
-                                  r"portable )?generator run (?:the |my |our |a |an )?[a-z ]{3,30}?)\s*[?.!]*\s*$", re.I), True),
+                                  r"generator (?:run|handle|power|start) (?:the |my |our |a |an )?(?:\d+ ?v(?:olt)? )?[a-z ]{3,30}?|"
+                                  r"(?![^?]*\bon (?:a|one|the|my|half a|\d+) (?:gallon|tank|full tank|liter|litre|can)s?\b)"
+                                  r"how long (?:will|can|would|does) (?:a|an|my|the|our) \d[\d,]* ?-?(?:watts?|w) (?:inverter |"
+                                  r"portable )?generator run (?:the |my |our |a |an )?(?:\d+ ?v(?:olt)? )?[a-z ]{3,30}?)"
+                                  r"\s*[?.!]*\s*$", re.I), True),
     # a panel to charge a battery (core/power_sums, a sweep 2026-12-02: it went to the model or the house's panels)
     ("panel_for_battery", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts? of|how many) "
                                      r"(?:solar )?panels? (?:do (?:i|we) need )?(?:to charge|for|to keep up|to top up) (?:an? |my |"
@@ -3205,7 +3209,7 @@ _OWN_TOOLS = (
                              r"(?:i|we) (?:put|use|spread) (?:wood |fire ?place |stove )?ash(?:es)? (?:on|in) (?:my |the |our )?"
                              r"(?:garden|beds?|soil|lawn|compost)|how (?:do|can|should) (?:i|we) test (?:my |the |our )?"
                              r"(?:garden(?:'s)? )?soil(?:'s)?(?: ph)?|how much lime (?:do|should|does) (?:i|we|my garden|the "
-                             r"garden) (?:need|put down|add|use)(?: (?:for|on) (?:my |the |our )?(?:garden|lawn|pasture))?|"
+                             r"garden) (?:need|put down|add|use) (?:for|on) (?:my |the |our )?(?:garden|lawn|pasture|soil|beds)|"
                              r"what(?:'s| is| are) (?:the |a )?(?:best|good) (?:winter |fall )?cover ?crops?(?: for (?:winter|"
                              r"fall|my garden|the garden))?|when (?:should|do) (?:i|we) (?:plant|sow) (?:a |my |the )?(?:winter )?"
                              r"cover ?crops?|how far apart (?:should|do) (?:i|we) (?:plant )?(?:apple|pear|peach|plum|"
@@ -3213,7 +3217,7 @@ _OWN_TOOLS = (
                              r"cherry|apricot|fig|fruit) trees (?:be|go)(?: planted)?|how (?:do|can|should) (?:i|we) graft (?:a |an |my )?(?:apple |"
                              r"pear |fruit )?trees?|how (?:do|can|should) (?:i|we) (?:make|dig|build) (?:a )?swales?|how deep "
                              r"should (?:a|my|the|our) (?:fish |farm )?pond be(?: for fish)?|how many (?:fish|bass|bluegill|"
-                             r"catfish) (?:can|should) (?:i|we) (?:put|stock) in (?:my|a|the|our) (?:\w+ )?pond|how (?:big|"
+                             r"catfish) (?:can|should) (?:i|we) (?:put|stock) in (?:my|a|the|our) (?:new |farm |fish |stock )?pond|how (?:big|"
                              r"large) should (?:a|my|the|our) greenhouse be|what size greenhouse (?:do|should) (?:i|we) "
                              r"(?:get|build|need)|"
                              # keeping the harvest (a sweep, 2026-12-02)

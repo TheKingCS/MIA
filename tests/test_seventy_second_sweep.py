@@ -6,7 +6,8 @@ A land and power sweep (2026-12-02): wood ash, a soil test, lime, cover crops, f
 kinds), grafting, a swale, a pond's depth and stocking, a greenhouse's size and keeping the harvest
 (core/land_rules); a panel to recharge a battery (core/power_sums.panel_for_battery); a generator's own watts against
 a load, and how long it runs one (core/homestead_estimates.generator_can), each where the model had answered (or a
-lesson on drying herbs, for storing potatoes).
+lesson on drying herbs, for storing potatoes); and a fresh review's cases (a 1,200 watt generator's
+false "No", a 0 watt one, "keep" as "store", a koi pond, a loved one's ashes, a 12.8 V battery).
 """
 
 from __future__ import annotations
@@ -61,15 +62,46 @@ def test_a_panel_for_a_battery():
 
 
 def test_a_generator_s_own_watts():
-    """Running and starting against its rating; how long a light load runs it; a load to name."""
+    """Running and starting against its rating; how long a light load runs it; a load it doesn't know asked for."""
     pump = [{"name": "well pump", "watts": 1000.0}]
     assert homestead_estimates.generator_can(3500, pump, False, "can a 3500 watt generator run my well pump").startswith("Yes")
     assert homestead_estimates.generator_can(2500, pump, False, "can a 2500 watt generator run my well pump").startswith(
         "Running, yes")
-    assert homestead_estimates.generator_can(1000, pump, False, "can a 1000 watt generator run my well pump").startswith("No")
+    assert homestead_estimates.generator_can(900, pump, False, "can a 900 watt generator run my well pump").startswith("No")
     freezer = [{"name": "chest freezer", "watts": 80.0}]
     assert "light load" in homestead_estimates.generator_can(2000, freezer, False,
                                                              "how long will a 2000 watt generator run a chest freezer")
-    assert homestead_estimates.generator_can(2000, [], False, "can a 2000 watt generator run it").startswith("Which load")
+    assert homestead_estimates.generator_can(2000, [], False, "can a 2000 watt generator run it").startswith("I don't know")
     for words in ("can a 3500 watt generator run my well pump?", "how long will a 2000 watt generator run a chest freezer?"):
         assert _route(words) == ("generator_size", True), words
+
+
+def test_the_review_of_the_land_and_power_round():
+    """A 1,200 watt generator runs a 1,000 watt pump (its start the question), a 0 watt one is asked for, an unknown
+    load's watts asked for, the house its essentials, more than it gives said so; "keep" as good as "store"; a koi
+    pond, a loved one's ashes and a bare "how much lime" never these; potatoes at 40 to 45 F, acorn squash uncured;
+    a 12.8 V battery 12 V, deep cycle lead-acid (the review, 2026-12-02)."""
+    pump = [{"name": "well pump", "watts": 1000.0}]
+    assert homestead_estimates.generator_can(1200, pump, False, "can a 1200 watt generator run my well pump").startswith(
+        "Running, yes")
+    assert homestead_estimates.generator_can(1100, [{"name": "space heater", "watts": 1000.0}], True,
+                                             "can it run my space heater").startswith("Just")
+    assert homestead_estimates.generator_can(0, pump, False, "how long will a 0 watt generator run it").startswith("How many")
+    assert homestead_estimates.generator_can(2000, [], False, "can a 2000 watt generator run my microwave").startswith(
+        "I don't know that load's watts")
+    assert homestead_estimates.generator_can(1000, pump + [{"name": "refrigerator", "watts": 150.0}], False,
+                                             "how long will a 1000 watt generator run my well pump and fridge"
+                                             ).startswith("It can't run it")
+    assert homestead_estimates.generator_size(None, "can a 2000 watt generator run my house").startswith("Running, yes")
+    assert _route("will a 3500 watt generator run a 240v well pump") == ("generator_size", True)
+    assert _route("how long will a 2000 watt generator run on a gallon") != ("generator_size", True)
+    for words in ("where should I keep my apples", "how do I keep sweet potatoes", "how do I keep my carrots over winter"):
+        assert _route(words) == ("land_rule", True), words
+    for words in ("how many fish can I put in my koi pond", "can we spread ashes in our garden?", "how much lime do I need?"):
+        assert _route(words) is None, words
+    potatoes = land_rules.land_rule(None, "how do I store potatoes")
+    assert "40 to 45 F" in potatoes and "38" not in potatoes
+    assert "acorn squash skips the cure" in land_rules.land_rule(None, "how do I store squash")
+    assert "12 V" in power_sums.panel_for_battery(None, "what size panel for a 100ah 12.8v lithium battery")
+    assert "lead-acid" in power_sums.panel_for_battery(None, "what size panel for a 100ah deep cycle battery")
+    assert power_sums.panel_for_battery(None, "what size panel for a 0ah battery").startswith("How big")

@@ -23,9 +23,12 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
-    (r"\b(?:wood |fire ?place |stove )?ash(?:es)?\b[^?]*\b(?:garden|beds?|soil|plants?|lawn|compost)\b|\b(?:garden|beds?|"
+    # wood ash, never a loved one's or a pet's ashes (the review, 2026-12-02)
+    (r"^(?![^?]*\b(?:spread\w*|scatter\w*|bury\w*|urn|cremat\w*|remains|dog|cat|mom|dad|mother|father|husband|wife|"
+     r"grand\w*)\b)[^?]*?(?:\b(?:wood |fire ?place |stove )ash(?:es)?\b[^?]*\b(?:garden|beds?|soil|plants?|lawn|compost)\b|"
+     r"\bash\b[^?]*\b(?:garden|beds?|soil|plants?|lawn|compost)\b)|\b(?:garden|beds?|"
      r"soil)\b[^?]*\b(?:wood |fire ?place |stove )ash(?:es)?\b",
-     "Wood ash raises the soil's pH like lime and adds potash: about 5 to 10 lb (a 5 gallon bucket is about 10) per "
+     "Wood ash raises the soil's pH like lime and adds potash: about 5 to 10 lb (a 5 gallon bucket is about 10 to 15) per "
      "1,000 square feet a year at most, and only where a soil test says the pH is below about 6.5. Never on potatoes "
      "(it brings scab) or blueberries, never from treated or painted wood or charcoal briquets, spread thin and worked "
      "in, not in clumps. A little sprinkled through the compost pile is fine."),
@@ -70,24 +73,25 @@ RULES = (
      "of that. Let them spawn a year or two before fishing it, and take bass out by the rules your state's fish and "
      "game agency gives."),
     # keeping the harvest (a sweep, 2026-12-02: "the best way to store potatoes" got a lesson on drying herbs)
-    (r"\bstor\w*\b[^?]*\b(?:sweet potato(?:es)?|yams?)\b",
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:sweet potato(?:es)?|yams?)\b",
      "Sweet potatoes: cure them first, about 10 days at 80 to 85 F and humid (near a woodstove or furnace, in a box "
      "with a damp towel), then keep them at 55 to 60 F, never in the fridge or below 50 (they go hard and bitter). "
      "They keep 6 to 10 months that way."),
-    (r"\bstor\w*\b[^?]*\b(?:potato(?:es)?|spuds)\b",
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:potato(?:es)?|spuds)\b",
      "Potatoes: cure them about two weeks at 50 to 60 F in the dark with good air, so the skins toughen and nicks heal, "
-     "then keep them at 38 to 40 F, humid (85 to 95%) and dark, in crates or burlap, never washed. Away from apples "
-     "and onions (they sprout them), never in light (it greens them: green is poison, cut it off), and not below 38 F "
-     "(they turn sweet). They keep 4 to 8 months; pick out any soft one as you go."),
-    (r"\bstor\w*\b[^?]*\b(?:winter squash|butternut|acorn squash|pumpkins?|squash)\b",
+     "then keep them at 40 to 45 F, humid (85 to 95%) and dark, in crates or burlap, never washed. Away from apples "
+     "and onions (they sprout them), never in light (it greens them: green is poison, cut it off), and not much "
+     "below 40 F (they turn sweet). They keep 4 to 8 months; pick out any soft one as you go."),
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:winter squash|butternut|acorn squash|pumpkins?|squash)\b",
      "Winter squash and pumpkins: cure them in the sun or a warm room (80 to 85 F) for about 10 days, stems on, then "
-     "keep them at 50 to 55 F and dry, not touching, off concrete. Butternut keeps 6 months or more, acorn 1 to 2."),
-    (r"\bstor\w*\b[^?]*\b(?:carrots|beets|parsnips|turnips|root vegetables)\b",
+     "keep them at 50 to 55 F and dry, not touching, off concrete (acorn squash skips the cure: heat spoils it). "
+     "Butternut keeps 6 months or more, acorn 1 to 2. Summer squash just goes in the fridge, about a week."),
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:carrots|beets|parsnips|turnips|root vegetables)\b",
      "Carrots, beets, parsnips and turnips: cut the tops to an inch, don't wash them, and keep them just above freezing "
      "(32 to 40 F) and very humid (90 to 95%): in damp sand, sawdust or leaves in a bucket in a root cellar or cold "
      "garage, or in the fridge's crisper in bags with holes. Or leave carrots and parsnips in the ground under a foot "
      "of straw and dig them all winter. 4 to 6 months."),
-    (r"\bstor\w*\b[^?]*\bapples\b",
+    (r"\b(?:stor|keep)\w*\b[^?]*\bapples\b",
      "Apples: only unbruised ones, kept just above freezing (30 to 35 F) and humid, wrapped in newspaper or in a single "
      "layer, away from potatoes (they give off ethylene, which sprouts them). Late keepers like Fuji, Granny Smith and "
      "Arkansas Black keep 3 to 6 months; check them and use any bruised one first."),

@@ -41,8 +41,10 @@ def _clean(words: str) -> str:
 
 
 def _volts(said: str) -> Optional[float]:
-    """Pure logic. The battery's voltage his words give ("24 volt", "48v", a 6 V golf-cart battery), or None."""
-    found = re.search(r"\b(6|8|12|24|36|48)\s*-?\s*(?:v|volts?)\b", said, re.I)
+    """Pure logic. The battery's voltage his words give ("24 volt", "48v", a 6 V golf-cart battery, a 12.8 V lithium
+    one as 12), or None."""
+    # "12.8v" is a 12 V lithium battery, never 8 V (the review, 2026-12-02)
+    found = re.search(r"(?<![\d.])(6|8|12|24|36|48)(?:\.\d)?\s*-?\s*(?:v|volts?)\b", said, re.I)
     return float(found.group(1)) if found else None
 
 
@@ -74,8 +76,11 @@ _PAST = re.compile(r"\b(?:did|has been|have been|had|was|were|yesterday|last nig
 
 
 def _chemistry(said: str) -> str:
-    """Pure logic. "lead" for lead-acid, AGM, gel or flooded batteries, else "lithium"."""
-    return "lead" if re.search(r"\b(?:lead|agm|gel|flooded|deep cycle lead|golf cart|wet cell)\b", said, re.I) else \
+    """Pure logic. "lead" for lead-acid, AGM, gel, flooded or deep-cycle batteries (unless lithium is said too),
+    else "lithium"."""
+    # "deep cycle" alone is usually lead-acid (the review, 2026-12-02)
+    return "lead" if re.search(r"\b(?:lead|agm|gel|flooded|deep[- ]cycle|golf cart|wet cell)\b", said, re.I) and not \
+        re.search(r"\b(?:lithium|lifepo4?)\b", said, re.I) else \
         "lithium"
 
 
@@ -122,13 +127,14 @@ PANEL_DERATE = 0.75  # a panel's real output against its rating: heat, angle, wi
 def panel_for_battery(context, words: str = "") -> Optional[str]:
     """For "what size solar panel to charge a 100ah battery?": the panel watts that refill its usable charge (lead
     50%, lithium 90%) in one day of `SUN_HOURS` at `PANEL_DERATE`, and the smaller one that does it in two; None
-    without the amp-hours (a sweep, 2026-12-02: it went to the model, or to the house's own panels)."""
+    without the amp-hours (or 0 of them) asked for with a typical one's range (a sweep, 2026-12-02: it went to the
+    model, or to the house's own panels)."""
     said = _clean(words)
     ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
     volts = _volts(said) or 12.0
-    if not ah:
-        return ("How big is the battery? Its amp-hours and volts, like \"a 100Ah 12V battery\"; a 100 to 200 W panel "
-                "suits a typical 100Ah 12 V one.")
+    if not ah or float(ah.group(1)) <= 0:
+        return ("How big is the battery? Its amp-hours and volts, like \"a 100Ah 12V battery\"; a typical 100Ah 12 V "
+                "one takes about 200 W of panel (lead-acid) to 400 W (lithium) to refill in a sunny day.")
     kind = _chemistry(said)
     wh = float(ah.group(1)) * volts * USABLE[kind]
     one_day = wh / (SUN_HOURS * PANEL_DERATE)
@@ -138,7 +144,8 @@ def panel_for_battery(context, words: str = "") -> Optional[str]:
             f"{size(one_day):,} W of panel refills it in one sunny day ({SUN_HOURS:g} full-sun hours, panels giving about "
             f"{PANEL_DERATE:.0%} of their rating), about {size(one_day / 2):,} W in two. Add a charge controller "
             "between them (ask \"what size charge controller for ...\"); short winter days take more."
-            + ("" if re.search(r"\b(?:lithium|lifepo4?|lead|agm|flooded|gel|wet cell|golf cart)\b", said, re.I)
+            + ("" if re.search(r"\b(?:lithium|lifepo4?|lead|agm|flooded|gel|wet cell|golf cart|deep[- ]cycle)\b", said,
+                         re.I)
                else " (I took lithium; say lead-acid if yours is, and it's about half that.)"))
 
 

@@ -272,7 +272,7 @@ NOT_ASKS = {
                                            r"\b(?:temperature|temp|humidity|how (?:cold|warm|humid))\b[^?]*\broot cellar\b|"
                                            # one crop's keeping is core/land_rules' (a sweep, 2026-12-02: "store
                                            # potatoes" got the lesson's herbs first)
-                                           r"\bstor\w*\b[^?]*\b(?:potato\w*|carrots|beets|parsnips|turnips|squash|"
+                                           r"\b(?:stor(?:e|ed|es|ing|age)|keep\w*)\b[^?]*\b(?:potato\w*|carrots|beets|parsnips|turnips|squash|"
                                            r"butternut|pumpkins|apples|root vegetables)\b"),
     ("bushcraft", "knots"): re.compile(r"\b(?:hooks?|lures?|swivels?|fishing|braid|fluoro\w*|mono\w*|balancer|necktie|"
                                        r"tie for)\b|\bchicken run\b"),
