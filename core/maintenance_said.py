@@ -49,22 +49,33 @@ def _words(text: str) -> set:
     return out
 
 
+# the words of a question about a task that name no job ("how often should I", "when did I last ... ago")
+_ASKING = {"how", "often", "should", "what", "when", "need", "does", "long", "much", "time", "ago", "again", "next",
+           "due", "every", "about", "today", "yesterday", "week", "month", "year", "any", "can", "could", "would",
+           "will", "get", "got", "this", "that", "out", "from", "new", "old", "all", "you", "your", "there", "here",
+           "and", "one", "ever", "mine", "our", "its", "they", "them", "say", "said", "know", "tell", "want", "add"}
+# one part said two ways ("the furnace filter" is his Replace HVAC Filter)
+_SAME_PART = {"hvac": "furnace"}
+
+
 def task_named(context, words: str):
     """(task, asset) his words name: the task whose title and its thing's name share the most words with his, one
-    clear match; (None, None) otherwise. His words must hold the title's own words (all but one of a title of three or
-    more): one shared word is never the task (the review, 2026-12-02: "brake fluid" had been his Brake Pads, "furnace
-    filter" his truck's Air Filter)."""
+    clear match; (None, None) otherwise. A task is never his words' when he said a job word its title hasn't AND its
+    title has a word he didn't say (the review, 2026-12-02: "brake fluid" had been his Brake Pads, "furnace filter" his
+    truck's Air Filter), while a title's extra word alone is fine ("change the oil" is his Change Oil and Filter,
+    "rotate the tires" his Tire Rotation: the second review); "hvac" and "furnace" are one part."""
     maint = getattr(context, "maintenance", None)
     if maint is None:
         return None, None
-    said = _words(words)
+    said = {_SAME_PART.get(w, w) for w in _words(words)}
     best, score, tie = (None, None), 0, False
     for asset in maint.all_assets():
         for task in maint.tasks_for_asset(asset.asset_id) if hasattr(maint, "tasks_for_asset") else []:
-            own = _words(task.title) - {"and"}
+            own = {_SAME_PART.get(w, w) for w in _words(task.title)} - {"and"}
             hits = len(said & own)
-            if own and hits < len(own) - (1 if len(own) >= 3 else 0):
-                continue  # a word of the title he didn't say: another job on the same part
+            extra = said - own - _words(asset.name) - _ASKING
+            if extra and own - said:
+                continue  # "brake fluid" against Brake Pads: another job on the same part
             thing = len(said & _words(asset.name))
             got = hits * 2 + thing if hits else 0
             if got > score:

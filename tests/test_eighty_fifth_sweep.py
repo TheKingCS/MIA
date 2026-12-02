@@ -5,7 +5,9 @@ tests.test_eighty_fifth_sweep
 An interconnection sweep (2026-12-02): after she says when to start or plant a crop from his last frost, "remind me
 when it's time" puts that crop's next step on his calendar on its day (core/follow_on.planting_reminder through
 core/assistant_turn._then_reply and add_calendar_event); with no frost date she asks for it, a window gone by is
-said, a step due now is said as now, and garlic or a crop she has no dates for stays the model's.
+said, a step due now is said as now, and garlic or a crop she has no dates for stays the model's. And its fresh
+review's cases: his real task titles found again by core/maintenance_said.task_named, more ways of saying it, never
+after a planting question she didn't answer.
 """
 
 from __future__ import annotations
@@ -77,3 +79,38 @@ def test_no_frost_a_window_gone_now_and_others():
     assert assistant_turn._then_reply(context, _convo("how big a coop for 6 hens?", "About 24 square feet.",
                                                       "remind me when it's time"), "remind me when it's time") is None
     assert not context.assistant_actions.ran
+
+
+def test_the_review_of_the_reminder_round(tmp_path):
+    """The fresh review's cases (2026-12-02): his real task titles found again ("change the oil" is his Change Oil and
+    Filter, "rotate the tires" his Tire Rotation, the furnace filter his Replace HVAC Filter) while brake fluid is never
+    his Brake Pads; a curly apostrophe, "to plant" and "thanks" said; "tell me then" never; no reminder after a planting
+    question she didn't answer ("start selling tomatoes"); a step two days ahead goes on the calendar."""
+    from core import maintenance_said
+    from tests.test_eighty_fourth_sweep import _context as upkeep
+
+    for i, (title, words) in enumerate((("Change oil and filter", "when did I last change the oil?"),
+                                        ("Engine oil and filter change", "when did I change the oil?"),
+                                        ("Tire Rotation", "how often should I rotate my tires?"),
+                                        ("Wiper blades", "when did I last replace the wipers?"),
+                                        ("Replace HVAC filter", "when did I last change the furnace filter?"))):
+        context = upkeep(tmp_path / str(i), "Ford Truck")
+        truck = context.maintenance.all_assets()[0]
+        context.maintenance.add_task(asset_id=truck.asset_id, title=title, interval_days=90)
+        assert maintenance_said.task_named(context, words)[0].title == title, words
+    context = upkeep(tmp_path / "pads", "Ford Truck")
+    context.maintenance.add_task(asset_id=context.maintenance.all_assets()[0].asset_id, title="Brake Pads",
+                                 interval_days=365)
+    assert maintenance_said.task_named(context, "how often should I flush the truck's brake fluid?") == (None, None)
+    for words in ("remind me when it’s time", "remind me when it's time to plant", "remind me when to plant",
+                  "remind me when it's time, thanks", "remind me to do it when it's time"):
+        assert follow_on.kind(words) == "when_time", words
+    for words in ("tell me then", "ok, tell me then", "tell me when to plant tomatoes"):
+        assert follow_on.kind(words) != "when_time", words
+    for ask in ("when should I start selling tomatoes?", "when should I start harvesting potatoes?"):
+        context = _context()
+        assert assistant_turn._then_reply(context, _convo(ask, "...", "remind me when it's time"),
+                                          "remind me when it's time") is None, ask
+        assert not context.assistant_actions.ran
+    soon = follow_on.planting_reminder(_context(), "my tomato seeds", today=date(2026, 2, 28))
+    assert soon == {"title": "Tomatoes: start indoors", "date": "2026-03-02"}

@@ -76,9 +76,11 @@ _SCHEDULE_NOT = re.compile(r"\b(?:me|us|him|her|them|now|later|today|tonight|tom
 # "remind me when it's time" after a planting date she said (the eighty-fifth sweep, 2026-12-02: a date answered,
 # then nothing kept of it)
 WHEN_TIME_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |sure,? )?(?:hey mia,? )?(?:please |can you |could you )?"
-                           r"(?:remind me|let me know|tell me|give me a heads up)(?: (?:when it's|when its|when it is) "
-                           r"(?:time|due)| then| on that day| that day| when to)(?: (?:to )?(?:do (?:it|that)|plant (?:it|them)|"
-                           r"start (?:it|them)|sow (?:it|them)))?(?: please)?\s*[?.!]*\s*$", re.I)
+                           r"(?:(?:remind me|let me know|give me a heads up)(?: (?:when it's|when its|when it is) "
+                           r"(?:time|due)| then| on that day| that day| when to)|tell me when it's time|tell me when to "
+                           r"(?:plant|start|sow|transplant|set out|put out) (?:it|them))"
+                           r"(?: (?:to )?(?:do (?:it|that)|(?:plant|start|sow|transplant|set out|put out)(?: (?:it|them|"
+                           r"the (?:seeds?|plants?)))?))?(?:,? (?:thanks|thank you|please))?\s*[?.!]*\s*$", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -129,8 +131,9 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
     "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", or "". "schedule" never with a day, a time or
-    someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`)."""
-    said = str(prompt or "")
+    someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`). "remind me to do it when it's time"
+    is "when_time", never a reminder with "when it's time" for its day; a phone's curly apostrophe is read as one."""
+    said = str(prompt or "").replace("\u2019", "'")  # a phone's curly apostrophe ("it\u2019s time")
     if COST_ASK.match(said):
         return "cost"
     if PROJECT_ASK.match(said):
@@ -141,7 +144,10 @@ def kind(prompt: str) -> str:
         return "price"
     if PRESERVE_ASK.match(said):
         return "preserve"
-    if REMIND_ASK.match(said):
+    remind = REMIND_ASK.match(said)
+    if remind and re.fullmatch(r"(?:when it'?s time|then|when it'?s due)", remind.group("when").strip(), re.I):
+        return "when_time"  # "remind me to do it when it's time": the day is the answer's, never words to read
+    if remind:
         return "remind"
     if SCHEDULE_ASK.match(said) and not _SCHEDULE_NOT.search(said):
         return "schedule"
@@ -268,7 +274,8 @@ def planting_reminder(context, crop_words: str, today=None):
     """For "remind me when it's time" after "when should I start my tomato seeds?" (`crop_words`, what came after the
     verb): the add_calendar_event arguments for that crop's next step on its day, from his last frost
     (core/planting_now.window: "Tomatoes: start indoors" on its date), or a sentence to say instead: his frost date
-    asked for, its window gone by, or a step due within two days (do it now). Garlic and a crop she has no dates for are
+    asked for, its window gone by, a step due today or gone by within its window (do it now; one a day or two ahead
+    goes on the calendar), or one sown again and again that can still be sown, as she said. Garlic and a crop she has no dates for are
     None (the model's)."""
     from datetime import date as _date
 
@@ -290,7 +297,7 @@ def planting_reminder(context, crop_words: str, today=None):
     w = planting_now.window(crop, frost, today)
     if w["step"] == "past":
         return f"The spring window for {crop.name.lower()} has passed: it was {w['on']:%b} {w['on'].day}."
-    if w["days"] <= 2:
+    if w["days"] <= 0:  # due today or gone by within LATE_DAYS (one ahead goes on the calendar: the review)
         return f"It's time now: {crop.name.lower()}, {w['step']} (it was due {w['on']:%b} {w['on'].day})."
     return {"title": f"{crop.name}: {w['step']}", "date": w["on"].isoformat()}
 

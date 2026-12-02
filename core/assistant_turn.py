@@ -5133,7 +5133,8 @@ def _then_reply(context, conversation, prompt: str):
     named, never one he already has), the interval read again from his question's usual answer
     (core/maintenance_said.typical), never from whatever she said since; when she'd answered from his own task, that
     it's there already; and (the eighty-fifth) "remind me when it's time" after a planting date, that crop's next
-    step on his calendar on its day (core/follow_on.planting_reminder)."""
+    step on his calendar on its day (core/follow_on.planting_reminder), never after a planting question she didn't
+    answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5210,8 +5211,9 @@ def _then_reply(context, conversation, prompt: str):
             return actions.execute(context, "add_maintenance_task", args) if actions is not None else None
         if want == "when_time":
             found = _PLANT_WHEN.match(last)  # only after a planting date she said
-            if not found:
-                return None
+            if not found or (re.match(r"\s*(?!spring\b|string\b)\w+ing\b", found.group("rest"))
+                             and not re.match(r"\s*(?:my|the|our)\b", found.group("rest"))):
+                return None  # "when should I start selling tomatoes?" had no date of hers (_garden_kit_reply's gate)
             args = follow_on.planting_reminder(context, found.group("rest"))
             if not isinstance(args, dict):
                 return args
