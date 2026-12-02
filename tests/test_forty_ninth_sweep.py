@@ -20,7 +20,8 @@ def _route(words):
 
 
 def test_each_question_reaches_its_own_answer():
-    """Bales for a cow, a garden's water, an acre's trees, manure and an acre's fence."""
+    """Bales for a cow, a garden's water, an acre's trees, manure and an acre's fence (bales for the garden are
+    straw's since the fifty-third sweep)."""
     for words, name in (("how many bales of hay for a cow for the winter?", "hay_needed"),
                         ("how many bales for 2 horses for the winter?", "hay_needed"),
                         ("how much rain does my garden need a week?", "garden_water"),
@@ -33,7 +34,7 @@ def test_each_question_reaches_its_own_answer():
                         ("how much fence for 5 acres?", "fence_for_acres"),
                         ("how much barbed wire for 5 acres?", "fence_for_acres")):
         assert _route(words) == (name, True), words
-    for words in ("how many bales for my garden?", "how much does a manure spreader cost?"):
+    for words in ("how many bales for a dog?", "how much does a manure spreader cost?"):
         assert _route(words) is None, words
 
 

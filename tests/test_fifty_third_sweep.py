@@ -5,7 +5,7 @@ tests.test_fifty_third_sweep
 A livestock and production sweep (2026-12-02): a counted flock's eggs a week, a bird's eggs a day, when chicks start
 laying, one meat chicken's cost, a hen's feed, how long a goat milks, a plant's pounds "per plant", and the fryers so
 many does raise a year (a rabbit's doe never a goat), each in code where the model had answered or the general
-answer ignored the count.
+answer ignored the count; and "how many bales for my garden?" as straw to mulch it.
 """
 
 from __future__ import annotations
@@ -49,3 +49,13 @@ def test_the_production_questions_route():
                         ("how much does it cost to raise a meat chicken?", "broiler_cost"),
                         ("how many pounds of tomatoes per plant?", "garden_numbers")):
         assert _route(words) == (name, True), words
+
+
+def test_bales_for_the_garden_are_straw_s():
+    """"How many bales for my garden?" is straw to mulch it, by its size or asked for; hay for animals stays hay's."""
+    from core import more_sums
+
+    assert _route("how many bales for my garden?") == ("compost_needed", True)
+    assert more_sums.compost_needed(None, "how many bales for a 20 by 40 garden?").startswith(
+        "For those 800 square feet: about 11 small square bales of straw")
+    assert _route("how many bales of hay for my goats?") == ("hay_needed", True)

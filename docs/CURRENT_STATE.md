@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-02 (the homestead OS sweeps, through the forty-fifth), by
+session. Last updated: 2026-12-02 (the homestead OS sweeps, through the fifty-third), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -94,6 +94,23 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   - follow-ups to the day's choices made whole ("what about rabbits?", "a log splitter", "24").
   The reviews found misread numbers and names ("does" as a goat, a 2 ft bed as 2 inches, 8 oz candles as eight, "car"
   matching a carpet bill: K-0525) and branches taking other questions; all fixed and tested.
+- Later on 2026-12-02 (sweeps 46 to 53, two more fresh reviews, each round through the full suite):
+  - the house and garage: upkeep intervals when he keeps no task (furnace filter, septic, a tractor's or mower's oil,
+    a chainsaw's chain), two-stroke mix, copper or aluminum wire for a circuit (core/shop_sums.py); a room's drywall,
+    a driveway's gravel, a block wall or foundation, a roof's shingles and a house's rules of thumb
+    (core/house_sums.py);
+  - the land: winter bales "for a cow", a garden's gallons and a sprinkler's time, an acre's orchard, manure and its
+    use, an acre's fence, bales of straw for the garden (core/more_sums.py);
+  - money in code, never the model's arithmetic: sums said in words, markup, interest, a loan's payoff, savings
+    growth (core/money_math.py);
+  - the kitchen: whole tomatoes' USDA water-bath time, safe cooking temperatures, sauerkraut, jerky, yeast, butter
+    and cheese from milk, honey from a frame (core/kitchen_sums.py);
+  - off-grid power: a battery's runtime, a charge controller, an inverter, a bank's amp-hours (core/power_sums.py);
+  - livestock counts: a flock's eggs a week, when chicks lay, a hen's feed, a goat's lactation, a meat chicken's cost,
+    the fryers does raise.
+  The reviews found 42 problems, some unsafe (raw-packed tomatoes timed, ground poultry at 160 F, an overflow crash),
+  all fixed and tested (K-0526: a route needs the thing named, not a shared word; K-0527: safety tables most exact
+  row first, a refusal for every lookalike). About 400 everyday questions are now answered in code.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

@@ -2208,6 +2208,10 @@ _OWN_TOOLS = (
                                   r"(?:\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'? ?(?:garden|beds?|plot)|\d+ (?:raised )?beds"
                                   r"(?: (?:that are |of )?\d+ ?(?:x|by) ?\d+)?|\d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft)(?: "
                                   r"of (?:garden|beds?))?|garden|beds|raised beds|vegetable garden)|"
+                                  # bales for the garden, straw's (a sweep, 2026-12-02: it went to the model)
+                                  r"how many bales (?:(?:do|should|would|will) (?:i|we) need )?(?:for|to (?:cover|mulch)) "
+                                  r"(?:my |the |our |an? )?(?:\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'? )?(?:garden|beds?|raised "
+                                  r"beds?|vegetable garden)|"
                                   # soil to fill a raised bed (a garden sweep, 2026-12-01)
                                   r"how much (?:soil|dirt|garden soil|topsoil|fill|raised bed mix) (?:(?:do|will|would) (?:i|"
                                   r"we) need )?(?:for|to fill) (?:a |an |my |the |our )?\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?"

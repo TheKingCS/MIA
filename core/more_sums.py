@@ -188,13 +188,15 @@ def compost_needed(context, words: str = "") -> str:
     """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's; straw, wood
     chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`); soil to fill a raised
     bed at the depth said, its third number (in feet when said so or 1 to 4, else inches), or 12 inches said as
-    assumed; compost worked into soil stays compost."""
+    assumed; compost worked into soil stays compost; bales for the garden with no kind named are straw's."""
     said = str(words or "").lower()
     found = _MULCH.search(said) if "compost" not in said else None
     mulch = None
     if found:
         word = found.group(1).lower()
         mulch = ("straw" if word in ("straw", "mulch") else "leaves" if word.startswith("lea") else "wood chips")
+    elif "compost" not in said and re.search(r"\bbales?\b", said):
+        mulch = "straw"  # "how many bales for my garden?": bales of straw to mulch it (a sweep, 2026-12-02)
     if re.search(r"\d\s*(?:m|meters?|metres?)\b", said):
         return "In feet, please: like \"a 20 by 30 garden\" or \"200 square feet\"."
     sqft = _number_before(said, r"sq\.? ?ft\.?|square feet|square foot|sqft")
