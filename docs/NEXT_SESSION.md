@@ -211,6 +211,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   lookalikes never answered, taps by the tree's size (core/maple_syrup.taps_for), milk per day.
   Then the garden's troubles (core/garden_trouble.py): aphids, squash bugs, hornworms, beetles, slugs, mildew,
   blossom end rot, splitting and yellow tomatoes, deer, rabbits, groundhogs, the gentlest way first.
+  Its review: each row needs its subject in the garden over the whole question (a pet rabbit not eating,
+  tomato sauce, aquarium snails, slugs for the hens never), Bt, iron phosphate and sulfur said accurately.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
