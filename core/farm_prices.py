@@ -75,7 +75,7 @@ GOODS = {
 }
 MADE =("honey", "jam", "salsa", "microgreens", "sourdough", "maple syrup", "soap", "candles")  # made from a recipe
 _NOT_A_SALE = re.compile(r"(?<!farm )\bstores?\b|\b(?:walmart|costco|grocery|aldi|kroger|supermarket|safeway|target|whole "
-                         r"foods|trader joe'?s|publix|wegmans|retail|in stores|stocks|shares|bitcoin|car|truck|house)\b",
+                         r"foods|trader joe'?s|publix|wegmans|retail|in stores|stocks|shares|bitcoin|car|truck|house|home depot|lowe'?s|menards|lumber ?yards?|hardware stores?|84 lumber|for a fence|for a deck)\b",
                          re.I)  # "a farm store" is a sale; "breeding stock" is the rabbits'
 # the words a good's name may follow ("a jar of honey", "raw local honey"), and the ones that may follow it ("worth",
 # "sell for"): anything else makes the word describe another thing ("air fryer", "goat feed", "honey extractor")

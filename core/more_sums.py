@@ -197,7 +197,9 @@ def compost_needed(context, words: str = "") -> str:
     """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's; straw, wood
     chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`); soil to fill a raised
     bed at the depth said, its third number (in feet when said so or 1 to 4, else inches), or 12 inches said as
-    assumed (a third of it compost); compost at a depth on a garden, or under 6 inches, all of it compost; compost worked into soil stays compost; bales for the garden with no kind named are straw's."""
+    assumed (a third of it compost); compost at a depth on a garden at any depth, or a bed under 6 inches, all of it
+    compost (cubic yards with commas, never in scientific notation); compost worked into soil stays compost; bales for
+    the garden with no kind named are straw's."""
     said = str(words or "").lower()
     found = _MULCH.search(said) if "compost" not in said else None
     mulch = None
@@ -237,12 +239,17 @@ def compost_needed(context, words: str = "") -> str:
         inches = float(depth.group(1))
         cuft = sqft * inches / 12
         deep = f"{inches:g} inch{'' if inches == 1 else 'es'} deep"
-        bags = f"{cuft:,.0f} cubic feet, {cuft / 27:.2g} cubic yards (about {math.ceil(cuft / 1.5)} bags of 1.5 cubic feet)"
-        filling = soil or inches >= 6  # a bed's depth, never a layer (6 inches or more of compost is a bed's fill)
+        def yards(cubic_feet: float) -> str:
+            """Cubic yards as said: two places under one, one above, never 1.2e+02 (the review)."""
+            return f"{cubic_feet / 27:,.2f}" if cubic_feet < 27 else f"{cubic_feet / 27:,.1f}"  # under a yard: two places
+
+        bags = f"{cuft:,.0f} cubic feet, {yards(cuft)} cubic yards (about {math.ceil(cuft / 1.5):,} bags of 1.5 cubic feet)"
+        # a bed 6 inches or more deep is filled; a garden's compost at any depth is all compost (the review)
+        filling = soil or (re.search(r"\bbeds?\b|\bfill\b", said) and inches >= 6)
         if not filling:  # "2 inches of compost on a 20x30 garden": all of it compost (the review, 2026-12-02)
             return f"A layer of compost over {sqft:,.0f} square feet {deep}: {bags}."
         return (f"To fill {sqft:,.0f} square feet {deep}{assumed}: {bags}. For raised beds, a mix of about a third "
-                f"compost to topsoil is usual: {cuft / 3 / 27:.2g} cubic yards of compost.")
+                f"compost to topsoil is usual: {yards(cuft / 3)} cubic yards of compost.")
     if sqft is None:
         try:
             book = getattr(context, "project_plans", None)

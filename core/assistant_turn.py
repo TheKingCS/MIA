@@ -1899,6 +1899,10 @@ _OWN_TOOLS = (
         r"wean|"
         r"how much (?:does|do) (?:a |an |my |the )?(?:goats?|sheep|pigs?|rabbits?|cows?|chickens?|hens?) weigh|"
         r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|"
+        # how cold or hot is too much (a sweep, 2026-12-02: it went to the model)
+        r"how (?:cold|hot) is too (?:cold|hot) for (?:my |the |our |baby )?(?:chickens?|hens?|chicks|ducks?|goats?|goat kids|"
+        r"sheep|lambs|pigs?|piglets|rabbits?|cows?|cattle|calves)|is it too (?:cold|hot) (?:out )?for (?:my |the |our )?"
+        r"(?:chickens?|hens?|ducks?|goats?|sheep|pigs?|rabbits?|cows?|cattle)(?: (?:today|tonight|now))?|"
         # the square feet a bird or beast (a sweep, 2026-12-02: it went to the model)
         r"how many (?:square feet|sq\.? ?ft) (?:per|a|for each|for a|does a|do|does) (?:chickens?|hens?|ducks?|"
         r"rabbits?|goats?|pigs?|sheep)(?: need)?(?: in (?:the|a|my) (?:coop|run|pen|barn|hutch))?|how big "
@@ -3165,6 +3169,26 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # troubleshooting and hard times (core/fix_rules, a sweep 2026-12-02: each went to the model)
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:(?:what (?:do|should|can) (?:i|we) do |what(?:'s| is) wrong )?(?:if |when |"
+                            r"with )?(?:why )?(?:(?:won'?t|doesn'?t|isn'?t|is|does|will) )?)?(?:my |the |our )?(?:[a-z ]{0,15}?)"
+                            r"(?:generator|chain ?saw|mower|lawn ?mower|weed ?eater|string trimmer|tiller|leaf blower|small "
+                            r"engine|log splitter|pressure washer|snow ?blower|four[- ]wheeler|atv)(?: is| keeps)? "
+                            r"(?:won'?t|will not|doesn'?t|not) (?:start|run|turn over|fire|stay running|idle)(?:,? what "
+                            r"(?:do|should|can) (?:i|we) do)?|why (?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z ]{0,15}?)"
+                            r"(?:generator|chain ?saw|mower|lawn ?mower|tiller|small engine|snow ?blower|weed ?eater|"
+                            r"pressure washer|log splitter)(?: start| run|ing| starting| running)?|why (?:is|does) (?:my |the |"
+                            r"our )?(?:wood ?stove|stove|fireplace|chimney) (?:smoking|smoke|back ?drafting|puffing)(?: into "
+                            r"the (?:house|room|cabin))?|(?:my |the |our )?(?:wood ?stove|fireplace) (?:is |keeps )?(?:smoking|"
+                            r"back ?drafting)(?: into the (?:house|room|cabin))?(?:,? what (?:do|should|can) (?:i|we) do)?|"
+                            r"how (?:do|can|should) (?:i|we) (?:keep|stay) (?:my |the |our )?(?:house |home |family |cabin )?"
+                            r"warm (?:without (?:power|electricity|heat)|(?:if|when) the power (?:goes|is) out|in a power "
+                            r"outage)|how long (?:should|do|does|must) (?:i|you|we) (?:need to )?boil (?:the )?water(?: to "
+                            r"(?:make it safe|purify it|drink it|kill (?:germs|bacteria)))?(?: for)?|how long (?:does|will|can) "
+                            r"(?:stored|bottled|emergency|tap) water (?:last|keep|be good)|how long can (?:i|you|we) (?:store|"
+                            r"keep) water|does (?:stored |bottled )?water (?:go bad|expire)|what (?:should|goes|do (?:i|we) "
+                            r"need) (?:be )?in (?:a|my|the|our) (?:first ?aid|first-aid|medical) kit)\s*[?.!]*\s*$", re.I),
+     True),
     # money's rules of thumb (core/money_rules, a sweep 2026-12-02: each went to the model)
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|big|many months)(?: of expenses)? (?:should|do) (?:i|we) "
                               r"(?:have|keep|save|need|put)(?: aside| away)? (?:in|for|as) (?:an? |my |our )?(?:(?:emergency|"
@@ -4412,6 +4436,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "fix_rule":
+            from core import fix_rules as _fx
+
+            if _fx.fix_rule(context, said) is None:
+                continue  # a check its table has, never "why won't my car start" (the garage's own)
         if name == "money_rule":
             from core import money_rules as _mr
 
@@ -4571,6 +4600,9 @@ def _own_tool_for(context, said: str):
 
             if farm_prices.named(said) is None:
                 continue  # "how much is my truck worth?", "what do stocks sell for": never a farm good's price
+            if re.search(r"\bcost (?:to|of) (?:feed\w*|butcher\w*|process\w*|rais\w*|keep\w*|hous\w*|slaughter\w*|"
+                         r"winter\w*|vaccinat\w*|breed\w*)\b", said, re.I):
+                continue  # "the cost to feed a pig" is never what a pig sells for (the review, 2026-12-02)
         if name == "get_eggs" and re.match(r"\s*(?:hey mia,? )?how many (?:eggs|dozens?|cartons)\b", said, re.I) \
                 and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
             continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"

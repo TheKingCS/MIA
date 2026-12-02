@@ -85,7 +85,7 @@ def test_the_review_of_the_last_round():
     deer nobody's (the review, 2026-12-02)."""
     said = more_sums.compost_needed(None, "how much compost for a 20x30 garden, 2 inches deep?")
     assert said.startswith("A layer of compost") and "3.7 cubic yards" in said
-    assert "0.4 cubic yards of compost" in more_sums.compost_needed(None, "how much compost for a 4x8 raised bed 12 inches deep?")
+    assert "0.40 cubic yards of compost" in more_sums.compost_needed(None, "how much compost for a 4x8 raised bed 12 inches deep?")
     assert "1 inch deep" in more_sums.compost_needed(None, "how much compost for a 4x8 raised bed 1 inch deep?")
     assert animal_facts.say(None, "how many sq ft per goat?").startswith("A goat needs")
     for words in ("how long does polyurethane on wood take to cure?", "how long does pressure treated wood take to cure?",

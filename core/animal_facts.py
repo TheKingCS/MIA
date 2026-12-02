@@ -163,6 +163,53 @@ COOP_CLEANING = ("Two ways, both fine: clean out the bedding every week or two, 
                  "fall; it composts in place and warms the coop in winter. Either way, scrape the roosts and droppings "
                  "board weekly, keep it dry and smelling of nothing (ammonia means it's time), and the old litter goes "
                  "to the compost, aged before the garden.")
+# how cold and how hot is too much, by animal (a sweep, 2026-12-02: "how cold is too cold for goats?" and "how hot is
+# too hot for chickens?" went to the model); dry, out of the wind and with open water is most of it
+COLD = {
+    "chicken": "Grown, feathered hens handle well below freezing, even below 0 F, if the coop is dry, draft-free at "
+               "roost height and vented up high (damp air is what frostbites combs). Chicks need a brooder until "
+               "they're feathered, about 6 weeks. Watch big combs below about 10 F (a dab of petroleum jelly helps) and "
+               "keep the water open.",
+    "duck": "Ducks handle cold better than hens, down well below 0 F, with dry straw, shelter from the wind and open "
+            "water to dip their heads in; their feet can frostbite on bare ice, so straw over the run.",
+    "goat": "Healthy grown goats with a winter coat handle 0 F and below if they're dry and out of the wind: a "
+            "three-sided shelter facing away from the wind, deep dry bedding, extra hay (digesting it warms them) and "
+            "unfrozen water. Rain and drafts are harder on them than cold. Newborn kids are the ones at risk: dried off "
+            "and kept out of the wind, a kid coat or a safe heat source below about 20 F, and up nursing fast.",
+    "sheep": "Sheep in full wool handle far below 0 F if dry and out of the wind; wet and windy is what chills them. "
+             "Newborn lambs below about 20 F need drying off, a jug out of the wind and to nurse within the hour; "
+             "freshly shorn sheep need shelter for a few weeks.",
+    "pig": "Pigs feel cold more than most: below about 40 F they need a draft-free shelter with deep straw to burrow in "
+           "(several pigs pile together), and more feed. Piglets need about 85 to 95 F at first, a heat lamp or mat "
+           "fixed well out of reach of the bedding.",
+    "rabbit": "Rabbits handle cold far better than heat, down to about 0 F in a hutch out of the wind and wet, with "
+              "extra hay to burrow in and water that's kept from freezing (swap bottles twice a day). Newborn kits need "
+              "a well-bedded nest box; a kit out of the nest chills fast.",
+    "cow": "Cattle with a dry winter coat handle 0 F and well below, with a windbreak and more hay (each degree below "
+           "about 20 F wants more feed). Wet coats lose most of that, and newborn calves below about 20 F need "
+           "drying off and shelter, and colostrum fast.",
+}
+HEAT = {
+    "chicken": "Hens start to suffer above about 85 F and above 95 F it can kill: panting, wings held out and pale "
+               "combs are the signs. Shade, cool water in several places (ice in it), air moving through the coop, and "
+               "frozen treats or a shallow pan to stand in; no scratch grains on hot days, they add heat. Big, heavy "
+               "breeds suffer most.",
+    "duck": "Ducks handle heat if they have shade and water to get into: a kiddie pool in the shade and fresh water to "
+            "drink. Panting and holding the wings out mean they're too hot.",
+    "goat": "Goats handle heat better than cold wet, but above about 90 F they need shade, air moving and plenty of "
+            "cool water; heavy panting, drooling or a goat that won't get up is heat stress (cool water on the legs "
+            "and belly, and call the vet). Don't move or handle them in the heat of the day.",
+    "sheep": "Sheep in full wool suffer above about 80 F: shade, water and shearing before summer; panting with the "
+             "mouth open is heat stress.",
+    "pig": "Pigs can't sweat, so above about 80 F they need shade and a wallow or a mister to stay wet; heat kills "
+           "pigs faster than most. Panting and lying still are the signs; cool them with water, never ice cold.",
+    "rabbit": "Rabbits suffer above about 85 F and can die of heat: shade, air moving, a frozen water bottle to lie "
+              "against, and cool water. Panting, wet noses and lying stretched out are the signs; cool their ears with "
+              "a damp cloth and call the vet.",
+    "cow": "Cattle feel heat above about 80 F when it's humid: shade, plenty of water (they drink twice as much), "
+           "and working them only early in the morning. Panting with the mouth open is serious.",
+}
+
 WORMING = ("Worm goats by need, not by the calendar: check their eyelids with the FAMACHA chart (pale pink to white "
            "means barber pole worm anemia) every 2 to 4 weeks in warm months, and have a fecal egg count done (your vet "
            "or a kit) before and after a wormer to see it worked. Dose only the ones that need it, by weight, with what "
@@ -305,7 +352,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
-    water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words."""
+    water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
+    is too much (`COLD`, `HEAT`) by the animal or its young."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
@@ -328,6 +376,16 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
             return compare(found[:3])
     if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
         return WORMING
+    weather = re.search(r"\bhow (cold|hot)\b[^?]*\btoo (?:cold|hot)\b|\btoo (cold|hot) for\b", said, re.I)
+    if weather:
+        table = COLD if (weather.group(1) or weather.group(2)).lower() == "cold" else HEAT
+        animal = animal_in(said, {k: (r"chickens?|hens?|chicks?|flock" if k == "chicken" else r"ducks?" if k == "duck"
+                                      else r"cows?|cattle|calves|calf" if k == "cow" else GESTATION[k][0],)
+                                  for k in table})
+        young = re.search(r"\b(" + "|".join(_YOUNG) + r")\b", said, re.I)
+        animal = animal or (_YOUNG.get(young.group(1).lower()) if young else None)  # "lambs": the sheep's
+        if animal:
+            return table[animal]
     if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
         return COOP_CLEANING
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(

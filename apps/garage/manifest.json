@@ -57,7 +57,8 @@
       "maintenance_how_often",
       "tongue_weight",
       "truck_rule",
-      "water_rule"
+      "water_rule",
+      "fix_rule"
     ],
     "actions": [
       "asset.add",
@@ -113,7 +114,8 @@
       "maintenance_how_often": "observe",
       "tongue_weight": "observe",
       "truck_rule": "observe",
-      "water_rule": "observe"
+      "water_rule": "observe",
+      "fix_rule": "observe"
     },
     "outside": []
   },

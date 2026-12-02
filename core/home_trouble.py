@@ -13,7 +13,8 @@ basement", "water's pouring from the ceiling", "my pipes are frozen", "the basem
 anything else, a question about the topic ("how do I keep pipes from freezing?") included, which is the library's or
 the model's. Written from the American Red Cross's flood safety, FEMA's Ready.gov, and plumbers' and insurers' common
 burst-pipe steps. And no water from the well ("the well pump quit"): the water on hand first, then the breaker, the
-pressure gauge and switch (never opened live), and when it's a well pro's job. And a freezer failing or noisy (the
+pressure gauge and switch (never opened live), and when it's a well pro's job; a pump that won't stop, its own (the
+leak, the gauge, a waterlogged tank). And a freezer failing or noisy (the
 meat in it first: the door kept shut, USDA's 48 and 24 hours, then the fans, the coils and the compressor).
 """
 
@@ -57,6 +58,17 @@ TROUBLE = (
      "carry sewage and hide what's under it. Then find the source: a burst pipe (shut off the main), a sump pump (check "
      "its breaker and float), or water coming in from outside (move what you can up high). Take photos for insurance "
      "before you clean up."),
+    # a pump that won't stop, its own: there's water, and a pump running dry or nonstop burns out (a sweep, 2026-12-02:
+    # it had been told to fill jugs from the tank as if the water were gone)
+    ("well_running", re.compile(r"(?:\b(?:the|my|our) well(?: pump)?|\bwell pump|\bthe pump)\b.{0,20}\b(?:keeps? (?:running|"
+                                r"cycling|clicking|kicking on)|won'?t (?:shut off|stop|turn off)|runs? (?:all the time|"
+                                r"nonstop|constantly|and runs)|never (?:shuts|turns) off)\b"),
+     "A pump that won't stop can burn itself out, so if no one's using water and it runs on, switch off its breaker "
+     "(a double breaker marked well or pump) and look. Then, in order: a leak (a running toilet, an outside hose, a "
+     "wet spot in the yard over the line); the pressure gauge by the tank (if it never reaches the cut-out, often 50 or "
+     "60 psi, the pump is worn or the well is drawing down); a pump that clicks on and off at every glass is a "
+     "waterlogged pressure tank (check its pre-charge, power off and drained). The pressure switch's box is live: "
+     "never opened with the breaker on. A pump down the well, or a well running dry, is a well pro's job."),
     # no water from the well (the ninth live sweep, 2026-12-01: "the well pump quit" got "do you have a backup plan?")
     ("well", re.compile(r"(?:\b(?:the|my|our) well(?: pump)?|\bwell pump)\b.{0,20}\b(?:quit|died|stopped|isn'?t working|not working|won'?t (?:turn on|run|"
                         r"start|kick on|shut off)|keeps? (?:running|cycling|clicking)|failed|is out|went out)\b|\bno water"

@@ -223,6 +223,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then money (core/service_rates.py: a side job's usual rate; core/money_rules.py: an emergency fund from his own
   spending, 50/30/20, side income's tax by country, selling eggs, baked goods, raw milk, firewood; a pig's and
   lumber's prices in core/farm_prices). Still to the model: a freezer's hours on a generator.
+  Its review: a house, car or stocks sold never side income's tax; store lumber never the farm table's.
+  Then hard times (core/fix_rules.py: an engine that won't start, a smoking stove, warmth without power, boiling
+  and storing water, a first aid kit), each animal's cold and heat (animal_facts COLD/HEAT), a pump that won't stop.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

@@ -42,27 +42,35 @@ RATES = (
     (r"\bhandy ?man\b|\bodd jobs\b|\bhome repairs?\b",
      "handyman work", ((40, 90, "an hour"),),
      "materials billed on top; a licensed electrician or plumber charges more, and wiring and gas work need one"),
-    (r"\bweld\w*\b",
+    (r"\bwelding(?! (?:rods?|wire|supplies|machine|helmet))\b|\bweld(?:ing)? (?:jobs?|work|repairs?)\b",
      "welding", ((60, 125, "an hour, mobile"),), "a shop minimum of an hour is usual"),
     (r"\bsmall engine\w*\b|\bmower repair\b|\bchainsaw repair\b",
      "small engine repair", ((50, 100, "an hour"),), "plus parts; a flat tune-up price draws customers"),
-    (r"\bhaul\w*\b|\bdump runs?\b|\bjunk removal\b",
+    (r"\bhaul\w* (?:off|away|junk|trash|brush|scrap|stuff to the dump)\b|\bdump runs?\b|\bjunk removal\b",
      "hauling and dump runs", ((75, 150, "a pickup load"),), "plus the dump's own fee"),
-    (r"\b(?:fenc\w*)\b",
+    (r"\b(?:build\w*|put\w* up|install\w*|stretch\w*) (?:a |the |some )?(?:wire |barbed wire |woven wire |field )?fenc\w*\b|"
+     r"\bfenc(?:e|ing) (?:building|installation|work|jobs?)\b",
      "fence building", ((3, 8, "a foot of wire fence, labor only"),), "posts, wire and gates billed on top"),
 )
 
+# a part, a permit or a thing to buy, never a job's rate (the review, 2026-12-02: fence posts, welding rod, hay)
+_NOT_A_JOB = re.compile(r"\b(?:permits?|posts?|rods?|supplies|hay|gravel|a car|a truck|cattle|livestock)\b", re.I)
 # a rate asked: "how much (should I|can I|do people) charge", "what's the going rate"
 _ASKED = re.compile(r"\b(?:charge\w*|going rate|rate for|per hour|an hour for|pay (?:someone|somebody|a guy))\b", re.I)
 
 
 def rate(context, words: str = "") -> Optional[str]:
     """For "how much can I charge for mowing a lawn?": the job his words name, its usual rates (`RATES`), or None
-    when no rate is asked or the job isn't in the table."""
-    from core.region import money
+    when no rate is asked, the words ask about a part or a permit (`_NOT_A_JOB`), or the job isn't in the table; said
+    as US figures where his country isn't the US (the review, 2026-12-02)."""
+    from core.region import country_of, money
 
     said = str(words or "")
-    if not _ASKED.search(said):
+    try:
+        where = "typical US figures" if country_of(context) != "US" else "typical figures that vary by region"
+    except Exception:  # noqa: BLE001  no settings: the default region's
+        where = "typical figures that vary by region"
+    if not _ASKED.search(said) or _NOT_A_JOB.search(said):
         return None
     for pattern, name, rates, note in RATES:
         if re.search(pattern, said, re.I):
@@ -70,7 +78,7 @@ def rate(context, words: str = "") -> Optional[str]:
                 """A rate as money: whole dollars, or cents under ten."""
                 return money(v, ",.2f") if v < 10 and v != int(v) else money(v, ",.0f")
             ranges = "; ".join(f"{m(low)} to {m(high)} {unit}" for low, high, unit in rates)
-            return (f"For {name}, people usually charge about {ranges}: typical figures that vary by region; {note}. "
+            return (f"For {name}, people usually charge about {ranges}: {where}; {note}. "
                     "Price from your own costs and time, and check what others near you ask.")
     return None
 
