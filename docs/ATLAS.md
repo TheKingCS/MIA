@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2144 files, 450,626 lines; 2144 files describe themselves; 24,048 of 24,194 classes and functions are documented.
+2145 files, 450,702 lines; 2145 files describe themselves; 24,052 of 24,198 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-830 files, 245,878 lines; 11,782 of 11,860 classes and functions documented
+830 files, 245,909 lines; 11,782 of 11,860 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1129,7 +1129,7 @@
 
 ## tests/: the test suite: what each part must do
 
-900 files, 121,275 lines; 9,889 of 9,957 classes and functions documented
+901 files, 121,320 lines; 9,893 of 9,961 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1809,6 +1809,7 @@
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
+- `tests/test_sixty_fourth_sweep.py`: A preparedness sweep (2026-12-02): hooking a generator to the house (a transfer switch or interlock, never a backfeeding cord) and how much food to keep for an emergency (core/house_sums.RULES); how long a generator runs with no fuel said, storing gasoline and how much to keep on hand (core/homestea
 - `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
 - `tests/test_sixty_third_sweep.py`: A weather sweep (2026-12-02): frost tonight and what to cover, the next freeze, the next rain, whether today suits burning brush or spraying, and whether the hens need bringing in, each from his town's forecast in its own unit (core/weather_calls), where the model had answered; his town asked for wi
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.

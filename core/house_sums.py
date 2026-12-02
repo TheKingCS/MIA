@@ -21,7 +21,7 @@ A fresh review (2026-12-02) found numbers read from the wrong place; commas, inc
 and a foundation are now read as said (tests/test_review_of_the_house_and_land_sweeps.py).
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
-  burns a day.
+  burns a day; hooking a generator to the house and an emergency's food.
 
 Figures are the usual trade figures, said as such. Read only.
 """
@@ -248,6 +248,16 @@ def shingles_needed(context, words: str = "") -> str:
 
 # the rules of thumb, each by what his words ask (checked in order)
 RULES = (
+    (r"\b(?:transfer switch|interlock)\b|\b(?:hook|tie|wire|connect|plug)\w*\s+(?:up\s+)?(?:a |my |the |our )?generator\b[^?]*"
+     r"\b(?:house|home|panel|cabin|breaker box)\b|\bbackfeed\w*\b",
+     "Connect a generator to the house only through a transfer switch or a breaker-panel interlock with an inlet box, "
+     "put in by an electrician to code; never a cord into a dryer or wall outlet (a \"suicide cord\"): it backfeeds "
+     "the line and can kill a lineman or burn the house. Without one, run extension cords from the generator to the "
+     "things themselves. Always outside, 20 ft from the house, exhaust away from windows, with CO alarms inside."),
+    (r"\bhow much (?:food|water and food|food and water)\b[^?]*\b(?:emergenc\w*|disaster|outage|storm|prepp\w*|hand)\b",
+     "For an emergency, at least 3 days of food and water for everyone in the house (Ready.gov's minimum), 2 weeks if you "
+     "can; for a homestead, a month is a good next step, then a year. Water: a gallon a person a day. Ask \"how much food "
+     "should I store for a year?\" for your household's year."),
     (r"\b(?:gallons|water)\b.*\b(?:a|one|each|per) (?:person|people)\b",
      "Water a person a day: 1 gallon for drinking and cooking (the emergency figure; 2 in heat or hard work), about 5 "
      "to 10 more for frugal washing and dishes, 20 to 30 with a low-flow shower and toilet; a typical house on the "

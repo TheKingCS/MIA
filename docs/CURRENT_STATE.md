@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-02 (the homestead OS sweeps, through the fifty-third), by
+session. Last updated: 2026-12-02 (the homestead OS sweeps, through the sixty-third), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -111,6 +111,20 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   The reviews found 42 problems, some unsafe (raw-packed tomatoes timed, ground poultry at 160 F, an overflow crash),
   all fixed and tested (K-0526: a route needs the thing named, not a shared word; K-0527: safety tables most exact
   row first, a refusal for every lookalike). About 400 everyday questions are now answered in code.
+- Still 2026-12-02 (sweeps 54 to 63, every round reviewed fresh and fixed, each through the full suite):
+  - selling: firewood delivered, duck eggs, honey, raw milk (with its legal note), how many to sell to make a sum
+    (core/money_math.sales_needed); bales for the garden as straw; a chainsaw cut to the first-aid floor;
+  - the seasons' work on the homestead and winter's animal questions (core/homestead_year, core/animal_facts);
+  - the house through a freeze: drip the faucets from tonight's low, pipes and the well, propane's days, banking a
+    stove (core/winter_house.py); keeping food: the freezer's USDA times, dried and freeze-dried food, a root cellar;
+  - the shop's facts (pilot holes, spans from build_calcs' own table, nails, screws, drain slope, grit:
+    core/shop_facts.py) and trucks and the tractor (tongue weight, towing, payload, loads: core/truck_facts.py);
+  - his money now: what he has (debts said as owed, goals as his own count) and what he's ahead (core/money_now.py);
+  - the body: what an hour of the homestead's work burns at his weight, water, sleep, exercise (core/body_sums.py);
+  - the weather's calls from his town's forecast: frost tonight, the next freeze and rain, burning, spraying, the
+    hens (core/weather_calls.py).
+  The reviews found about 90 problems across these, a few unsafe (an incubator answered with a meat's temperature,
+  ground poultry at 160 F, raw-packed tomatoes timed, a heat lamp in the well house): all fixed and tested.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

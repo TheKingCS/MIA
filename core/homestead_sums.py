@@ -178,16 +178,29 @@ FUEL_KEEPS = ("Gasoline keeps about 3 to 6 months in a sealed can (ethanol blend
               "fuel before storing it. Store fuel in approved cans, away from the house and any flame.")
 
 
+GAS_ON_HAND = ("For outages, keep enough to run the generator 8 to 12 hours a day for 3 to 7 days: its gallons an "
+               "hour times those hours (a mid-size portable burns about half a gallon an hour at half load, so 15 to 40 "
+               "gallons). Stabilize it, rotate it into the vehicles every few months, and keep it in approved cans away "
+               "from the house; many towns cap home storage at about 25 gallons, so check yours.")
+
+
 def generator_runtime(context, words: str) -> str:
-    """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate); "how
-    long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`)."""
-    if re.search(r"\bhow long (?:does|do|will|can|is)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b[^?]*\b(?:last|"
-                 r"keep|good|stay good|go bad|store)\b", str(words or ""), re.I) and \
-            not re.search(r"\b(?:generator|run|runs|running|tank of)\b", str(words or ""), re.I):
+    """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate, with
+    the usual tank's hours); "how long does gasoline last?" or storing it is how long stored fuel keeps
+    (`FUEL_KEEPS`), and how much to keep on hand its own (`GAS_ON_HAND`, a sweep 2026-12-02)."""
+    said = str(words or "")
+    if re.search(r"\b(?:how much|how many gallons)\b[^?]*\b(?:gas|gasoline|fuel|diesel)\b[^?]*\b(?:on hand|keep|store|"
+                 r"stock ?pile|have)\b", said, re.I):
+        return GAS_ON_HAND
+    if (re.search(r"\bhow long (?:does|do|will|can|is)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b[^?]*\b(?:last|"
+                  r"keep|good|stay good|go bad|store)\b", said, re.I)
+            or re.search(r"\bstor(?:e|ing|age)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b", said, re.I)) and \
+            not re.search(r"\b(?:generator|run|runs|running|tank of)\b", said, re.I):
         return FUEL_KEEPS
     fuel = fuel_in(words)
     if fuel is None:
-        return "How much fuel? Say it in gallons, or pounds of propane, like \"5 gallons\"."
+        return ("How much fuel? Say it in gallons, or pounds of propane, like \"5 gallons\". As a rule, a portable "
+                "generator runs about 8 to 12 hours on its own tank at half load, less near full.")
     gallons, said = fuel
     gph = _setting(context, "prepared.generator_gph", 0) or None
     if gph is None:

@@ -2269,7 +2269,10 @@ _OWN_TOOLS = (
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
-                                     r"generator run (?:on|with|for) [^?]{2,40}?|how long (?:does|do|will|can) (?:stored "
+                                     r"generator run(?: (?:on|with|for) [^?]{2,40}?)?|how (?:do|should|can) (?:i|we) store "
+                                     r"(?:gas|gasoline|diesel|fuel)(?: long[- ]term| for (?:a long time|years|emergencies))?|"
+                                     r"how much (?:gas|gasoline|fuel|diesel) should (?:i|we) (?:keep|have|store)(?: on hand| "
+                                     r"around| for (?:emergencies|the generator|an outage))?|how long (?:does|do|will|can) (?:stored "
                                      r"|my |the )?(?:gas|gasoline|diesel|fuel|petrol)(?: in (?:a|the) (?:can|tank))? "
                                      r"(?:last|keep|stay good|go bad)(?: in storage| in (?:a|the) can| stored)?)"
                                      r"\s*[?.!]*\s*$", re.I), True),
@@ -3038,6 +3041,11 @@ _OWN_TOOLS = (
                               r"receptacles|plugs) (?:can|should) (?:i|we|you) (?:put|have) on (?:a|one) \d{2} ?(?:-)?amp "
                               r"circuit|how much (?:attic )?insulation (?:do|should) (?:i|we) (?:need|have|put) (?:for|in) "
                               r"(?:my|the|our|an) attic|what r-?value (?:for|should) (?:my |the |an )?attic(?: be)?|"
+                              r"(?:do|should) (?:i|we) (?:need|get) (?:a )?(?:transfer switch|interlock)(?: for (?:a |my |the |"
+                              r"our )?generator)?|how (?:do|should|can) (?:i|we) (?:hook|tie|wire|connect) (?:up )?(?:a |my |the "
+                              r"|our )?generator (?:up )?to (?:my |the |our )?(?:house|home|panel|cabin)|how much (?:food|food "
+                              r"and water) should (?:i|we) (?:have|keep|store) for (?:an )?(?:emergenc(?:y|ies)|outages?|"
+                              r"disasters?)|"
                               r"how (?:many gallons(?: of water)?|much water) (?:does|do|should|will) (?:a|one|each) (?:person|"
                               r"people) (?:need|use|drink)(?: (?:a|per|each) day)?|how much (?:fire)?wood (?:does|will|would) "
                               r"(?:a|my|the|our) (?:wood ?stove|stove|fire ?place) (?:burn|use|go through)(?: (?:a|per|in a) "
