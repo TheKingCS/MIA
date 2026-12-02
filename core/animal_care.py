@@ -24,22 +24,33 @@ log = get_logger(__name__)
 
 _VET = "If it isn't better within the day, or it's getting worse, call a vet."
 
-# animal: its normal rectal temperature in F (the Merck Veterinary Manual's ranges)
+# animal: its normal rectal temperature in F (the Merck Veterinary Manual's ranges; a "kid" is a goat only with a goat
+# word said: `_CHILD`)
 TEMPS = {
-    "goat": (r"goats?|kids?", "101.5 to 103.5"),
-    "sheep": (r"sheep|lambs?|ewes?", "102 to 103.5"),
-    "cow": (r"cows?|cattle|calf|calves|heifers?|steers?", "100.5 to 102.5"),
-    "pig": (r"pigs?|hogs?|piglets?|sows?", "101.5 to 103"),
-    "rabbit": (r"rabbits?|bunn(?:y|ies)", "101 to 103"),
-    "chicken": (r"chickens?|hens?|roosters?|birds?", "105 to 107"),
-    "horse": (r"horses?|ponies|pony|mares?", "99 to 101"),
-    "dog": (r"dogs?|pupp(?:y|ies)", "101 to 102.5"),
+    "goat": (r"goats?", "101.5 to 103.5"),
+    "sheep": (r"sheep|lambs?|ewes?", "100.9 to 103.8"),
+    "cow": (r"cows?|cattle|calf|calves|heifers?|steers?", "98 to 102.4"),
+    "pig": (r"pigs?|hogs?|piglets?|sows?", "101.6 to 103.6"),
+    "rabbit": (r"rabbits?|bunn(?:y|ies)", "101.5 to 104"),
+    "chicken": (r"chickens?|hens?|roosters?", "105 to 109.4"),
+    "horse": (r"horses?|ponies|pony|mares?", "99 to 101.5"),
+    "dog": (r"dogs?|pupp(?:y|ies)", "100.2 to 103.8"),
 }
+# "kid" with no goat word said is a child, never a goat (the review, 2026-12-02: "my kid won't get up" had got a goat's
+# first aid, and a child's 102 F a goat's normal)
+_CHILD = re.compile(r"\bkids?'?s?\b", re.I)
+_GOAT_WORD = re.compile(r"\b(?:goats?|does|bucks?|nann(?:y|ies)|wethers?|kidding|bottle (?:kid|baby)|kid goats?)\b", re.I)
 
 # (what his words ask, the answer), checked in order, the urgent first; each needs its animal and its subject
 RULES = (
-    (r"\b(?:bloat\w*)\b[^?]*\b(?:goats?|cows?|cattle|sheep|calf|steer|heifer|kid|lamb)\b|\b(?:goats?|cows?|cattle|sheep|calf|"
-     r"steer|heifer|kid|lamb)\b[^?]*\bbloat\w*\b",
+    (r"\b(?:bloat\w*)\b[^?]*\b(?:calf|calves|lambs?|kids?|baby goats?|bottle (?:kid|baby|calf|lamb)s?)\b|\b(?:calf|"
+     r"calves|lambs?|kids?|baby goats?|bottle (?:kid|baby|calf|lamb)s?)\b[^?]*\bbloat\w*\b",
+     "A bloated calf, lamb or kid on milk is a vet's emergency now: in a young one it's usually the milk stomach "
+     "(abomasum), and the grown animal's oil drench doesn't fit it. Stop all milk until the vet's seen it, keep it "
+     "warm and quiet, and call. Afterwards: smaller, more frequent feeds at the same warmth, and never cold milk or a "
+     "big feed after a missed one."),
+    (r"\b(?:bloat\w*)\b[^?]*\b(?:goats?|cows?|cattle|sheep|steer|heifer)\b|\b(?:goats?|cows?|cattle|sheep|calf|"
+     r"steer|heifer)\b[^?]*\bbloat\w*\b",
      "Bloat can kill within hours: call a vet now. A tight, swollen left side, distress, kicking at the belly or "
      "grinding teeth are the signs. While you wait: keep the animal standing and walking, head uphill; for frothy bloat "
      "(after lush legumes or grain), a drench of about 100 ml of vegetable or mineral oil for a goat (about a pint for a "
@@ -50,14 +61,15 @@ RULES = (
      "bath for 15 to 20 minutes, dry her and put her somewhere dark and quiet; a calcium dose (a crushed calcium tablet "
      "or liquid calcium) helps the muscles push, and a little lubricant at the vent. Never break the egg inside her. "
      "If it hasn't passed in a day, or the vent is prolapsed (tissue out), she needs a vet."),
-    (r"\b(?:chickens?|hens?|roosters?|birds?|flock)\b[^?]*\b(?:sneez\w*|cough\w*|wheez\w*|rattl\w*|bubbl\w* eyes?|runny "
+    (r"\b(?:chickens?|hens?|roosters?|flock)\b[^?]*\b(?:sneez\w*|cough\w*|wheez\w*|rattl\w*|bubbl\w* eyes?|runny "
      r"nose|nasal discharge|swollen (?:face|eyes?))\b|\b(?:sneez\w*|cough\w*|wheez\w*)\b[^?]*\b(?:chickens?|hens?|"
      r"roosters?)\b",
      "A sneezing or wheezing chicken is most often a respiratory infection (mycoplasma, infectious bronchitis, coryza) "
      "or ammonia and dust from the coop. Separate her now, look for bubbles in the eyes, a swollen face or a smell, "
      "and fix the coop's air (more ventilation high up, fresh dry bedding). Many of these stay in a flock for life, so "
      "the state poultry lab or a vet can tell you which it is (cheap, often free), and don't sell birds or hatching "
-     "eggs until you know. " + _VET),
+     "eggs until you know. Sudden deaths, or a swollen or purple comb and wattles, can be bird flu: report it to the "
+     "state veterinarian or USDA (1-866-536-7593) right away. " + _VET),
     (r"\b(?:chickens?|hens?|roosters?|flock)\b[^?]*\b(?:losing|lost|missing|pulling|pecking (?:out )?)\s*(?:their |her |his )?"
      r"feathers?\b|\bfeathers?\b[^?]*\b(?:falling out|missing|bald)\b[^?]*\b(?:chickens?|hens?)\b|\bbald (?:spots?|backs?)\b"
      r"[^?]*\b(?:chickens?|hens?)\b",
@@ -66,7 +78,7 @@ RULES = (
      "vent and under the wings with crawling specks or eggs at the feather base, mites or lice (dust the birds and the "
      "coop); pecked patches with blood, boredom or crowding (more space, things to scratch in, and pull a bleeding "
      "bird out: chickens pick at red)."),
-    (r"\b(?:goats?|kids?)\b[^?]*\b(?:not eating|won'?t eat|stopped eating|off (?:its |her |his )?feed|lethargic|down|"
+    (r"^(?![^?]*\b(?:baby|babies|newborn|bottle)\b)[^?]*?\bgoats?\b[^?]*\b(?:not eating|won'?t eat|stopped eating|off (?:its |her |his )?feed|lethargic|down|"
      r"won'?t get up)\b",
      "A goat off its feed is serious: goats hide being sick. Take its temperature (normal 101.5 to 103.5 F): over 104 "
      "is a fever, under 100 is worse. Then: a swollen left side (bloat), no cud or no gut sounds, pale eyelids (barber "
@@ -93,7 +105,7 @@ RULES = (
      "hairline, and stop when the sole turns pink (blood is next). A little blood: pressure and blood stop powder. "
      "A smell or rot between the toes is foot rot or scald: a zinc or copper soak, and separate the goat."),
     (r"\bvaccin\w*\b[^?]*\b(?:goats?|kids?|sheep)\b|\b(?:goats?|sheep)\b[^?]*\bvaccin\w*\b|\bcd ?& ?t\b|\bcdt\b",
-     "Goats' one standard vaccine is CD&T (overeating disease and tetanus): grown goats once a year, does about 4 weeks "
+     "Goats' and sheep's one standard vaccine is CD&T (overeating disease and tetanus): grown ones once a year, does and ewes about 4 weeks "
      "before kidding so the kids get it in the colostrum, and kids at about 4 to 6 weeks with a booster 3 to 4 weeks "
      "later. Keep tetanus antitoxin on hand for disbudding and banding. Rabies, pneumonia and CLA vaccines are by "
      "region and herd: ask a vet who knows goats."),
@@ -108,11 +120,17 @@ RULES = (
      "blood test (like BioPRYN, mailed to a lab) is reliable from about 30 days after breeding; a vet's ultrasound from "
      "about 30 to 45 days. A tight belly on the right side and a filling udder come in the last month or two. She's "
      "due about 150 days after breeding."),
-    (r"\b(?:bottle[- ]?feed\w*|bottle[- ]?rais\w*)\b[^?]*\b(?:goats?|kids?|lambs?)\b|\b(?:how much|how often)\b[^?]*\bmilk\b"
-     r"[^?]*\b(?:baby goats?|goat kids?|kids?|bottle (?:kid|baby)|lambs?)\b",
+    (r"\b(?:bottle[- ]?feed\w*|bottle[- ]?rais\w*)\b[^?]*\blambs?\b|\b(?:how much|how often)\b[^?]*\bmilk\b[^?]*\blambs?\b",
+     "Bottle-feeding a lamb: colostrum first, within the first hours (about 10% of its weight in the first day, split "
+     "into 3 or 4 feeds). Then a lamb milk replacer (richer than kid or calf replacer; cow's milk alone is too thin), "
+     "warmed to about 100 F: about 2 to 4 oz 4 or 5 times a day at first, working up to about 16 oz 3 or 4 times a day "
+     "by 3 or 4 weeks, never more than about 20% of its weight a day. Never overfeed (bloat and scours come from too "
+     "much at once); hay, creep feed and water from the first week, weaned at about 8 weeks."),
+    (r"\b(?:bottle[- ]?feed\w*|bottle[- ]?rais\w*)\b[^?]*\b(?:goats?|kids?)\b|\b(?:how much|how often)\b[^?]*\bmilk\b"
+     r"[^?]*\b(?:baby goats?|goat kids?|kids?|bottle (?:kid|baby))\b",
      "Bottle-feeding a kid: colostrum first, within the first hours (about 10% of its weight in the first day: about 8 "
-     "to 16 oz split into 3 or 4 feeds for a newborn). Then goat milk, or whole cow's milk, or a kid milk replacer (not "
-     "lamb or calf replacer), warmed to about 100 F: about 10 to 20% of its weight a day, starting with 3 to 4 oz 4 or 5 "
+     "to 16 oz split into 3 or 4 feeds for a newborn). Then goat milk, or whole cow's milk, or a kid milk replacer "
+     "(not a calf replacer), warmed to about 100 F: about 10 to 20% of its weight a day, starting with 3 to 4 oz 4 or 5 "
      "times a day and working up to about 16 to 20 oz 3 times a day by 3 or 4 weeks. Never overfeed (bloat and scours "
      "come from too much at once); hay and water from the first week, weaned at about 8 to 12 weeks."),
     (r"\b(?:flies|fly)\b[^?]*\b(?:animals?|goats?|cows?|cattle|horses?|chickens?|barn|coop|livestock|pigs?)\b",
@@ -165,8 +183,10 @@ def _temp(said: str) -> Optional[str]:
 
 def care_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The first steps or usual figure his words ask about (`RULES`; a normal temperature by the animal,
-    `TEMPS`), or None."""
+    `TEMPS`), or None; None too for a "kid" with no goat word said (`_CHILD`: a child)."""
     said = str(words or "")
+    if _CHILD.search(said) and not _GOAT_WORD.search(said):
+        return None  # a child's, never a goat's
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             if answer is None:
