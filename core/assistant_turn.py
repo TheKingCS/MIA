@@ -2271,9 +2271,20 @@ _OWN_TOOLS = (
                                       r"cucumber) plants? (?:(?:do|should|would) (?:i|we) (?:need|plant|grow) )?(?:for|to) "
                                       r"(?:canning|can|put up|pickles|pickling|make (?:sauce|pickles))(?: (?:\d+ (?:quarts|jars)|a "
                                       r"year))?(?: for (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me))?\s*[?.!]*\s*$", re.I), True),
-    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
                                   r"generator (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to run) (?:the |my |our )?(?:house|home|"
-                                  r"essentials|well pump|freezer|homestead))?\s*[?.!]*\s*$", re.I), True),
+                                  r"essentials|well pump|freezer|homestead))?|"
+                                  # a generator's own watts: will it run a load, how long (a sweep, 2026-12-02)
+                                  r"(?:can|will|would) (?:a|an|my|the|our) \d[\d,]* ?-?(?:watts?|w) (?:inverter |portable )?"
+                                  r"generator (?:run|handle|power|start) (?:the |my |our |a |an )?[a-z ]{3,30}?|how long "
+                                  r"(?:will|can|would|does) (?:a|an|my|the|our) \d[\d,]* ?-?(?:watts?|w) (?:inverter |"
+                                  r"portable )?generator run (?:the |my |our |a |an )?[a-z ]{3,30}?)\s*[?.!]*\s*$", re.I), True),
+    # a panel to charge a battery (core/power_sums, a sweep 2026-12-02: it went to the model or the house's panels)
+    ("panel_for_battery", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts? of|how many) "
+                                     r"(?:solar )?panels? (?:do (?:i|we) need )?(?:to charge|for|to keep up|to top up) (?:an? |my |"
+                                     r"the |our )?(?:\d+(?:\.\d+)? ?-?(?:ah|amp ?hours?) )?(?:\d+ ?v(?:olt)? )?(?:\d+(?:\.\d+)? ?-?"
+                                     r"(?:ah|amp ?hours?) )?(?:lithium |lead[- ]acid |agm |deep[- ]cycle )?(?:battery|batteries)"
+                                     r"\s*[?.!]*\s*$", re.I), True),
     ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big "
                                 r"(?:of )?an? battery(?: bank)?|how many kwh of batter(?:y|ies)|how many batteries) (?:do|"
                                 r"would|should) (?:i|we) need(?: for (?:\d+ days?|the house|my essentials|off grid|backup|"
@@ -3188,6 +3199,29 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # the land's rules of thumb (core/land_rules, a sweep 2026-12-02: each went to the model)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:wood |fire ?place |stove )?ash(?:es)? (?:can|should|do) (?:i|we) "
+                             r"(?:put|use|spread|add) (?:on|in|to) (?:my |the |our )?(?:garden|beds?|soil|lawn)|(?:can|should) "
+                             r"(?:i|we) (?:put|use|spread) (?:wood |fire ?place |stove )?ash(?:es)? (?:on|in) (?:my |the |our )?"
+                             r"(?:garden|beds?|soil|lawn|compost)|how (?:do|can|should) (?:i|we) test (?:my |the |our )?"
+                             r"(?:garden(?:'s)? )?soil(?:'s)?(?: ph)?|how much lime (?:do|should|does) (?:i|we|my garden|the "
+                             r"garden) (?:need|put down|add|use)(?: (?:for|on) (?:my |the |our )?(?:garden|lawn|pasture))?|"
+                             r"what(?:'s| is| are) (?:the |a )?(?:best|good) (?:winter |fall )?cover ?crops?(?: for (?:winter|"
+                             r"fall|my garden|the garden))?|when (?:should|do) (?:i|we) (?:plant|sow) (?:a |my |the )?(?:winter )?"
+                             r"cover ?crops?|how far apart (?:should|do) (?:i|we) (?:plant )?(?:apple|pear|peach|plum|"
+                             r"cherry|apricot|fig|fruit) trees(?: be)?|how far apart (?:should|do) (?:apple|pear|peach|plum|"
+                             r"cherry|apricot|fig|fruit) trees (?:be|go)(?: planted)?|how (?:do|can|should) (?:i|we) graft (?:a |an |my )?(?:apple |"
+                             r"pear |fruit )?trees?|how (?:do|can|should) (?:i|we) (?:make|dig|build) (?:a )?swales?|how deep "
+                             r"should (?:a|my|the|our) (?:fish |farm )?pond be(?: for fish)?|how many (?:fish|bass|bluegill|"
+                             r"catfish) (?:can|should) (?:i|we) (?:put|stock) in (?:my|a|the|our) (?:\w+ )?pond|how (?:big|"
+                             r"large) should (?:a|my|the|our) greenhouse be|what size greenhouse (?:do|should) (?:i|we) "
+                             r"(?:get|build|need)|"
+                             # keeping the harvest (a sweep, 2026-12-02)
+                             r"(?:what(?:'s| is) the best way to|how (?:do|should|can) (?:i|we)|where (?:do|should) "
+                             r"(?:i|we)) (?:store|keep) (?:my |the |our )?(?:sweet potato(?:es)?|potato(?:es)?|winter "
+                             r"squash|butternut(?: squash)?|acorn squash|squash|pumpkins|carrots|beets|parsnips|turnips|"
+                             r"root vegetables|apples)(?: for (?:the )?winter| over (?:the )?winter| long term)?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # troubleshooting and hard times (core/fix_rules, a sweep 2026-12-02: each went to the model)
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:(?:what (?:do|should|can) (?:i|we) do |what(?:'s| is) wrong )?(?:if |when |"
                             r"with )?(?:why )?(?:(?:won'?t|doesn'?t|isn'?t|is|does|will) )?)?(?:my |the |our )?(?:[a-z ]{0,15}?)"
@@ -3274,8 +3308,8 @@ _OWN_TOOLS = (
                                r"the best (?:egg[- ]?layers|laying (?:hens|breeds?|chickens)))\s*[?.!]*\s*$", re.I), False),
     # when his fruit trees bear, from their planting dates (a sweep, 2026-12-01: the products plan had it)
     ("fruit_bearing", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:until|till|before|for) (?:my |our |the |an? )?(?:[a-z]+ )?"
-                                 r"(?:fruit )?trees? (?:(?:will )?(?:produce|bears?|fruits?|start (?:producing|bearing|"
-                                 r"to bear|to produce))|give fruit)|when (?:will|do|should) (?:my |our |the )?(?:[a-z]+ )?"
+                                 r"(?:fruit )?trees? (?:(?:will )?(?:produces?|bears?|fruits?|start (?:producing|bearing|"
+                                 r"to bear|to produce))(?: fruit)?|gives? fruit)|when (?:will|do|should) (?:my |our |the )?(?:[a-z]+ )?"
                                  r"(?:fruit )?trees? (?:start )?(?:produce|producing|bear|bearing|fruit|fruiting|give "
                                  r"fruit)|how (?:many|long) years? (?:until|till|before|for) (?:my |our |an? |the )?"
                                  r"(?:[a-z]+ )?(?:fruit )?trees? (?:to )?(?:bears?|produces?|fruits?)|how long (?:does it "
@@ -4456,6 +4490,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "land_rule":
+            from core import land_rules as _lr
+
+            if _lr.land_rule(context, said) is None:
+                continue  # a rule its table has
         if name == "fix_rule":
             from core import fix_rules as _fx
 

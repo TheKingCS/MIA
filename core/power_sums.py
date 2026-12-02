@@ -14,6 +14,8 @@ Off-grid power's everyday sizing said in his words, in code (an off-grid sweep, 
   takes (about three times its running watts); asked for the loads when there are none.
 - **A battery bank's amp-hours** (`amp_hours_needed`): a day's watt-hours (or kWh) said, over the battery's voltage
   and its usable share, for the days of autonomy said (1 unless said).
+- **A panel for a battery** (`panel_for_battery`): the panel watts that refill a battery's usable charge in one
+  sunny day (`SUN_HOURS` at `PANEL_DERATE`), and in two; lithium taken and said so unless lead-acid is said.
 
 Figures are the usual rules of thumb, said as such. Read only.
 """
@@ -113,6 +115,33 @@ def battery_run(context, words: str = "") -> Optional[str]:
             f"for {load:g} W.{tail}")
 
 
+SUN_HOURS = 4.0  # a usual day's full-sun hours, the year round in much of the US (NREL's maps give his own)
+PANEL_DERATE = 0.75  # a panel's real output against its rating: heat, angle, wiring, the controller
+
+
+def panel_for_battery(context, words: str = "") -> Optional[str]:
+    """For "what size solar panel to charge a 100ah battery?": the panel watts that refill its usable charge (lead
+    50%, lithium 90%) in one day of `SUN_HOURS` at `PANEL_DERATE`, and the smaller one that does it in two; None
+    without the amp-hours (a sweep, 2026-12-02: it went to the model, or to the house's own panels)."""
+    said = _clean(words)
+    ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
+    volts = _volts(said) or 12.0
+    if not ah:
+        return ("How big is the battery? Its amp-hours and volts, like \"a 100Ah 12V battery\"; a 100 to 200 W panel "
+                "suits a typical 100Ah 12 V one.")
+    kind = _chemistry(said)
+    wh = float(ah.group(1)) * volts * USABLE[kind]
+    one_day = wh / (SUN_HOURS * PANEL_DERATE)
+    size = lambda w: max(50, math.ceil(w / 50) * 50)  # noqa: E731  panels come in about 50 W steps
+    chem = "lithium, about 90% used" if kind == "lithium" else "lead-acid, used to half"
+    return (f"A {float(ah.group(1)):g} Ah {volts:g} V battery ({chem}) holds about {wh:,.0f} Wh to refill: about "
+            f"{size(one_day):,} W of panel refills it in one sunny day ({SUN_HOURS:g} full-sun hours, panels giving about "
+            f"{PANEL_DERATE:.0%} of their rating), about {size(one_day / 2):,} W in two. Add a charge controller "
+            "between them (ask \"what size charge controller for ...\"); short winter days take more."
+            + ("" if re.search(r"\b(?:lithium|lifepo4?|lead|agm|flooded|gel|wet cell|golf cart)\b", said, re.I)
+               else " (I took lithium; say lead-acid if yours is, and it's about half that.)"))
+
+
 def charge_controller(context, words: str = "") -> Optional[str]:
     """For "what size charge controller for 1200 watts of panels?": an MPPT controller's amps at the bank's voltage
     (watts over volts plus 25%), at 12, 24 and 48 V when it isn't said, the panels counted ("four 300 watt
@@ -200,7 +229,7 @@ def amp_hours_needed(context, words: str = "") -> str:
 
 
 def register_power_sum_actions(registry) -> None:
-    """Registers battery_run, charge_controller, inverter_size and amp_hours_needed (Power's): read only."""
+    """Registers battery_run, charge_controller, inverter_size, amp_hours_needed and panel_for_battery (Power's): read only."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -214,6 +243,8 @@ def register_power_sum_actions(registry) -> None:
          ("what size inverter", "inverter do i need"), ""),
         ("amp_hours_needed", amp_hours_needed, "A battery bank's amp-hours for a day's use.",
          ("how many amp hours", "amp hours do i need"), ""),
+        ("panel_for_battery", panel_for_battery, "The solar panel watts that recharge a battery of so many amp-hours.",
+         ("solar panel to charge", "panel for a battery"), ""),
     ):
         registry.register(AssistantAction(name=name, domain="power", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn, ask=ask: fn(c, str(a.get("question") or "")) or ask,

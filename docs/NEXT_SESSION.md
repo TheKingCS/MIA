@@ -229,6 +229,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Its review: a sump pump never told to switch off, a solar or electric machine never the gas checklist.
   Then making (shop_facts: welders, rods, concrete, lumber, joists, board feet, a car battery; making_facts:
   charcoal, biochar, tanning, candles, tomato sauce). Still to the model: a 4x4's load, the strongest joint.
+  Then the land (core/land_rules.py: ash, soil tests, lime, cover crops, fruit trees, grafting, swales, ponds, a
+  greenhouse's size, keeping the harvest), a panel for a battery, and a generator's own watts against a load.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

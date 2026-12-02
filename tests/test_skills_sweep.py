@@ -16,7 +16,7 @@ from core.response_composer import without_sheet_words
 def test_the_new_lessons_are_found():
     assert lesson_answer.find("What knot should I use to tie down a load?") == ("bushcraft", "knots")
     assert lesson_answer.find("How do I sharpen my chainsaw?") == ("carpentry", "chainsaw")
-    assert lesson_answer.find("What's the best way to store potatoes over winter?") == ("gardening", "dry_store")
+    assert lesson_answer.find("how do I cure onions for storage") == ("gardening", "dry_store")  # potatoes: land_rules
     assert lesson_answer.find("how do I tie a fishing hook?") != ("bushcraft", "knots")
     for words in ("how do I store sweet potatoes?", "how do I store roasted potatoes?", "how do I store onions in the "
                   "fridge?", "how do I cure squash bugs?", "best knot for tying a hook while camping",

@@ -13,6 +13,8 @@ names its figures as the usual extension or trade figures they are, and uses his
 - **Generator size** (`generator_size`): his essential loads (core/power_picture.loads) running together, or the one
   load his words name, 25% headroom, and the biggest motor's start (about three times its running watts: `SURGE`);
   with the carbon monoxide rule and a transfer switch.
+- **A generator's own watts** (`generator_can`): whether one of so many watts runs the loads his words name
+  (running with headroom, and a motor's start), or how long it runs a light load like a freezer.
 - **Battery storage** (`battery_size`): his essentials' kWh a day, for the days without sun his words say (two unless
   said), with the inverter's loss (`INVERTER`, about 10%), over the share a battery can give (`USABLE`: about 90% for
   lithium iron phosphate, 50% for lead-acid).
@@ -123,13 +125,18 @@ def plants_for_canning(context, words: str = "") -> str:
 
 def generator_size(context, words: str = "") -> str:
     """The generator his essentials take running together, or the one load his words name
-    (core/power_picture.load_named), with headroom and the biggest motor's start."""
+    (core/power_picture.load_named), with headroom and the biggest motor's start; a generator's own watts said
+    ("can a 3500 watt generator run my well pump?"), whether it does or how long (`generator_can`)."""
     from core import power_picture
 
     rows, mine = power_picture.loads(context)
     if not rows:
         return "Tell me what it has to run, like \"the well pump draws 1000 watts\"."
     said = str(words or "").lower()
+    rated = re.search(r"\b(\d[\d,]*)\s*-?\s*(?:watts?|w)\s+(?:inverter\s+|portable\s+|gas\s+|dual[- ]fuel\s+)?generator\b",
+                      said)
+    if rated:  # "can a 3500 watt generator run my well pump?" (a sweep, 2026-12-02: it went to the model)
+        return generator_can(float(rated.group(1).replace(",", "")), power_picture.loads_named(rows, said), mine, said)
     named = power_picture.loads_named(rows, said)  # "my freezer and well pump": both
     if named and not re.search(r"\b(?:house|home|homestead|everything|essentials)\b", said):
         rows = named  # "for my freezer": that load alone
@@ -147,6 +154,44 @@ def generator_size(context, words: str = "") -> str:
             + ("" if mine else "Tell me your own loads and it's your number. ")
             + "A transfer switch or interlock, never a backfeed cord; run it outdoors, 20 ft from windows and doors, "
               "never in a garage or under a porch (carbon monoxide kills), with a CO alarm inside.")
+
+
+TANK_HOURS_LIGHT = (8, 12)  # a small inverter generator's tank at a light load, the usual makers' figures
+
+
+def generator_can(rated: float, named: list, mine: bool, said: str) -> str:
+    """Pure logic. Whether a generator of `rated` watts runs the loads his words name (their running watts with
+    `HEADROOM`, and the biggest motor's start at `SURGE`), or how long it runs them ("how long will a 2000 watt
+    generator run a freezer?": a light load's tank, and a freezer needs only a few hours' running a day)."""
+    if not named:
+        return (f"Which load? Name it (\"can a {rated:,.0f} watt generator run my well pump?\") and I'll check its "
+                "running and starting watts.")
+    running = sum(r["watts"] for r in named)
+    biggest = max(named, key=lambda r: r["watts"])
+    start = running + biggest["watts"] * (SURGE - 1)
+    whose = "your" if mine else "a typical"
+    what = ", ".join(r["name"] for r in named)
+    if re.search(r"\bhow long\b", said):
+        share = running / rated
+        load = "a light load" if share <= 0.3 else "a medium load" if share <= 0.6 else "a heavy load"
+        return (f"The {what} ({whose} {running:,.0f} watts running) is {load} for a {rated:,.0f} watt generator. A small "
+                f"inverter generator's tank runs about {TANK_HOURS_LIGHT[0]} to {TANK_HOURS_LIGHT[1]} hours at a light "
+                "load (its manual has the figure; a bigger open-frame one burns more). A freezer only needs running "
+                "about 2 to 3 hours, 3 or 4 times a day, to stay frozen with the door shut, so a tank can go a day or "
+                "more that way. Outdoors, 20 ft from windows and doors, never in a garage (carbon monoxide).")
+    if start <= rated:
+        verdict = f"Yes: the {what} takes about {running:,.0f} watts running and about {start:,.0f} for a moment to start"
+        verdict += f", within the {rated:,.0f} watts."
+    elif running * HEADROOM <= rated:
+        verdict = (f"Running, yes ({running:,.0f} watts), but starting it takes about {start:,.0f} for a moment, more "
+                   f"than {rated:,.0f}: check the generator's starting (surge) watts, often higher than its running "
+                   "rating, and start the motor with nothing else on.")
+    else:
+        verdict = (f"No: the {what} takes about {running:,.0f} watts running and {start:,.0f} to start, more than a "
+                   f"{rated:,.0f} watt generator gives.")
+    note = "" if mine else " (A typical one's watts; tell me yours, like \"the well pump draws 1000 watts\".)"
+    return (verdict + note + " A 240 V well pump needs a generator with a 240 V outlet, wired through a transfer switch "
+            "or interlock.") if re.search(r"\bwell pump\b", what) else verdict + note
 
 
 def battery_size(context, words: str = "") -> str:

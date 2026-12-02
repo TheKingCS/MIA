@@ -92,7 +92,9 @@ def test_what_their_words_also_mean_is_left_alone(words):
 
 
 def test_the_older_lessons_keep_their_questions():
-    assert lesson_answer.find("how do I store potatoes") == ("gardening", "dry_store")
+    assert lesson_answer.find("how do I store onions") == ("gardening", "dry_store")
+    # one crop's keeping, potatoes', is core/land_rules' own now (a sweep, 2026-12-02)
+    assert lesson_answer.find("how do I store potatoes") is None
     assert lesson_answer.find("how do I check chickens for mites") == ("gardening", "flock_care")
     said = lesson_answer.reply(None, "how do I can green beans")
     assert said.startswith('From the Food preservation course, "The pressure canner"') and "240" in said

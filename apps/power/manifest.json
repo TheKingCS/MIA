@@ -64,7 +64,8 @@
       "propane_tank",
       "load_cost",
       "stove_size",
-      "offgrid_cost"
+      "offgrid_cost",
+      "panel_for_battery"
     ],
     "actions": [
       "energy.reading",
@@ -110,7 +111,8 @@
       "propane_tank": "observe",
       "load_cost": "observe",
       "stove_size": "observe",
-      "offgrid_cost": "observe"
+      "offgrid_cost": "observe",
+      "panel_for_battery": "observe"
     },
     "outside": []
   },
