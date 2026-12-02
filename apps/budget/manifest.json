@@ -44,6 +44,7 @@
   },
   "capabilities": {
     "tools": [
+      "buying_price",
       "add_bill",
       "add_debt",
       "add_expense",
@@ -134,6 +135,7 @@
       "savings_goal.put_in"
     ],
     "tiers": {
+      "buying_price": "observe",
       "add_bill": "act_within_grant",
       "add_debt": "act_within_grant",
       "add_expense": "act_within_grant",

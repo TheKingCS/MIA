@@ -3441,6 +3441,15 @@ _OWN_TOOLS = (
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
                               r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     # what a side job usually charges (core/service_rates, a sweep 2026-12-02: it went to the model)
+    # what a homestead purchase usually costs (core/buying_prices; a sweep, 2026-12-02: a cow, chicks, bees, a tractor
+    # and a generator by its watts each went to the model)
+    # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
+    ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and |ok,? )?(?:how much (?:does|do|is|are|would|will) (?:a |an "
+                                r"|one |the |some )?[a-z0-9,' -]{2,40}? (?:cost|run me|go for)(?: (?:to buy|new|used))?|"
+                                r"how much (?:is|are) (?:a |an |one |some )?[a-z0-9,' -]{2,40}?|what (?:does|do|would|will) "
+                                r"(?:a |an |one |some )?[a-z0-9,' -]{2,40}? cost|how much does it cost to (?:keep|raise|"
+                                r"feed) (?:a |an |one |\d+ )?(?:laying )?(?:hens?|chickens?|layers?)(?: (?:a|per|each) "
+                                r"year)?)\s*[?.!]*\s*$", re.I), True),
     ("service_rate", re.compile(r"^(?![^?]*\b(?:for|to) (?:my|our)\b)"
                                 # his own time, goods and jobs are their pricing from his costs (core/goods_price)
                                 r"\s*(?:hey mia,? )?(?:how much (?:should|can|could|do|would) (?:i|we|people|you|folks) "
@@ -4633,7 +4642,7 @@ def _own_tool_for(context, said: str):
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
+    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
@@ -4740,6 +4749,11 @@ def _own_tool_for(context, said: str):
 
             if _mr.money_rule(context, said) is None:
                 continue  # a rule its table has, never "do I pay taxes on my house" or selling a truck
+        if name == "buying_price":
+            from core import buying_prices as _bp
+
+            if _bp.say(context, said) is None:
+                continue  # only a purchase its table has: a goat's is the farm table's, a cord of wood the firewood's
         if name == "service_rate":
             from core import service_rates as _sr
 

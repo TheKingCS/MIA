@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2185 files, 457,454 lines; 2185 files describe themselves; 24,269 of 24,415 classes and functions are documented.
+2187 files, 457,677 lines; 2187 files describe themselves; 24,277 of 24,423 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-847 files, 250,425 lines; 11,867 of 11,945 classes and functions documented
+848 files, 250,594 lines; 11,872 of 11,950 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -152,6 +152,7 @@
 - `core/business_use_actions.py`: Business use of a tool or vehicle on its asset page (2026-11-09, the self-audit's last web gap: core/business_use.py was voice-only). The page shows this year's worksheet in brief (business and personal use, the business share and what it comes to, the jobs logged), and two actions change it on the 
 - `core/butchering.py`: The meat side of raising and hunting it, in code (a sweep, 2026-12-01: "how much meat will I get from a 250 pound hog?", "how long do I smoke a pork butt?" and "how long should I let a deer hang?" went to the model). Typical figures from extension meat-science guides, said as typical, never as his a
 - `core/buy_or_rent.py`: "Should I buy or rent a tiller?" worked out in code (a sweep, 2026-12-01: it was answered with the finds for his projects, which never said a word about renting). For the tool his words name (`TOOLS`: typical late-2026 rental day rates and new prices, said as typical), the days of renting that cost 
+- `core/buying_prices.py`: What the homestead's purchases usually cost him (a sweep, 2026-12-02: "how much does a cow cost?", "how much are chicks?", "how much do bees cost?", "how much does a tractor cost?", "how much does a 7000 watt generator cost?", "how much does a septic system cost?" and "how much does it cost to keep 
 - `core/calculator_engine.py`: CalculatorEngine: a pluggable formula registry with one shared browsing UI (modules/toolbox/module.py), per docs/ROADMAP.md's "Shared core services" table. The goal: every future calculator-shaped tool (unit converter, Ohm's Law, wire gauge, antenna calculator, fuel estimates, coordinate conversion,
 - `core/calendar_actions.py`: Your own calendar events (Zac, 2026-10-16), through the action contract (core/actions.py): `event.add` and `event.delete`. Everything else on the calendar (upkeep, bills, meals, training, birthdays) is read from its own store by core/calendar_view.py and changed where it lives. The calendar store wr
 - `core/calendar_manager.py`: Backs the Calendar tool (modules/toolbox/tools/calendar_tool.py) — a CRUD event store, persisted to data/calendar_events.json so events survive a restart, same durability guarantee core.notification_manager.NotificationManager gives notifications.
@@ -1146,7 +1147,7 @@
 
 ## tests/: the test suite: what each part must do
 
-924 files, 123,556 lines; 10,025 of 10,093 classes and functions documented
+925 files, 123,610 lines; 10,028 of 10,096 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1342,6 +1343,7 @@
 - `tests/test_eighteenth_sweep.py`: The eighteenth live sweep (2026-12-01): "I want to start selling eggs" from his flock in code (core/egg_sales.py), the hens a number of eggs takes reached in code, "sold 3 dozen eggs for $15" kept as egg sales when there's no egg good, "got paid $1200" kept as income, "how much money did I make this
 - `tests/test_eighth_sweep.py`: An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the predator, one of his products sold to the ledger, cords of firewood to 
 - `tests/test_eightieth_sweep.py`: An off-grid sweep (2026-12-02): composting toilets and humanure, greywater, rainwater to drink, a wood stove's reach, its clearances and installing one, lithium or lead-acid, series or parallel, net metering, heat and cold food without power, a spring house, building a root cellar (never the lesson 
+- `tests/test_eighty_eighth_sweep.py`: A buying sweep (2026-12-02): "how much does a cow cost?", "how much are chicks?", "how much do bees cost?", "how much does a tractor cost?", "how much does a 7000 watt generator cost?", "how much does a septic system cost?" and "how much does it cost to keep a chicken?" each went to the model; now e
 - `tests/test_eighty_fifth_sweep.py`: An interconnection sweep (2026-12-02): after she says when to start or plant a crop from his last frost, "remind me when it's time" puts that crop's next step on his calendar on its day (core/follow_on.planting_reminder through core/assistant_turn._then_reply and add_calendar_event); with no frost d
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
 - `tests/test_eighty_fourth_sweep.py`: An interconnection sweep (2026-12-02): after she says how often a thing needs upkeep ("Brake fluid: flushed every 2 to 3 years"), "add that to my maintenance schedule for the truck" puts it on his maintenance as a task repeating by days (core/follow_on.schedule_args through core/assistant_turn._then

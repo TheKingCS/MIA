@@ -261,7 +261,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (core/follow_on.planting_reminder). One shared word no longer names his task (maintenance_said.task_named).
   A flock's feed for the hens said or his own (animal_facts.feed_for), and "add that to my shopping list" after
   feed, hay or seed potatoes puts what to buy on the grocery list (follow_on.shopping_items). "Save up for that"
-  after a price worked out in code (a build, the hay) starts a savings goal (follow_on.savings_args).
+  after a price worked out in code (a build, the hay) starts a savings goal (follow_on.savings_args). "Remind me
+  when it's time" also after garlic and a tree's pruning. What a purchase costs (a cow, chicks, bees, a tractor, a
+  generator by its watts, keeping hens) is a table in code (core/buying_prices.py, the Budget app's buying_price).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
