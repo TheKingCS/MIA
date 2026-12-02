@@ -76,7 +76,7 @@ LIFESPAN = {
 HENS_PER_ROOSTER = ("About 8 to 12 hens to a rooster for fertile eggs (10 is the usual), fewer for heavy breeds and "
                     "more for light, active ones. Too few hens and he wears their backs bare (a hen saddle helps). No "
                     "rooster is needed for eggs, only to hatch chicks.")
-POINT_OF_LAY = ("Pullets start laying at about 18 to 22 weeks: sex-links and Leghorns near 18, heavy breeds like "
+POINT_OF_LAY = ("Pullets start laying at about 18 to 28 weeks: sex-links and Leghorns near 18, heavy breeds like "
                 "Orpingtons and Brahmas near 24 to 28. Shortening days in fall can hold off a late pullet until "
                 "spring. The first eggs are small; a red, swollen comb and squatting when you reach down mean it's "
                 "close. Switch to layer feed and set out oyster shell then, not before.")
@@ -101,7 +101,7 @@ WEIGHT = {
     "chicken": "a laying hen about 4 to 6 lb, a heavy breed 7 to 8; a Cornish Cross about 6 to 8 lb live at 8 weeks",
 }
 SPACE = {
-    "rabbit": "a cage or hutch of about 30 by 36 inches for a medium doe (about 6 square feet; 1 square foot of floor "
+    "rabbit": "a cage or hutch of about 30 by 36 inches for a medium doe (about 7.5 square feet; 1 square foot of floor "
               "a pound of rabbit is the usual rule), 18 inches tall, and room to run each day if you can",
     "chicken": "4 square feet a bird in the coop and 10 in the run; 8 to 10 inches of roost each; a nest box per 4 "
                "hens",
@@ -134,9 +134,14 @@ _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "augu
 
 def animal_in(words: str, table: dict) -> Optional[str]:
     """Pure logic. The table's animal his words name, or None ("does" is a goat only where breeding or carrying is
-    asked, never "how long does it take": the word is looked for after the question's own "does")."""
+    asked, never "how long does it take" or "how many piglets does a sow have": the verb "does", before its subject,
+    is taken out first)."""
     said = re.sub(r"^\s*(?:hey mia,? )?(?:how (?:long|old|many|much)|when|what)\s+(?:does|do|is|are|can|should)\b",
                   "", str(words or ""), flags=re.I)
+    # "does" as the verb ("how many piglets does a sow have?", "how much space does a pig need?") is never a goat
+    # doe (the review, 2026-12-01)
+    said = re.sub(r"\bdoes\s+(?=(?:a|an|my|the|our|your|it|she|he|her|his|this|that|each|one|every)\b)", "", said,
+                  flags=re.I)
     for name, row in table.items():
         pattern = row[0] if isinstance(row, tuple) else name
         if re.search(rf"\b(?:{pattern})\b", said, re.I):
@@ -145,8 +150,9 @@ def animal_in(words: str, table: dict) -> Optional[str]:
 
 
 def bred_on(words: str, today: date) -> Optional[date]:
-    """Pure logic. The breeding date his words give ("bred on March 3", "bred 3/14", "on the 3rd of March"), in the
-    last year (a date ahead of today is last year's), or None."""
+    """Pure logic. The breeding date his words give ("bred on March 3", "bred 3/14", "on the 3rd of March"): in the
+    year he says, else the last year (a date ahead of today is last year's), else ahead when it's planned ("will be
+    bred on December 15"); None when there's none or it's no real date (Feb 29 in a common year)."""
     said = str(words or "").lower()
     month = day = None
     named = re.search(r"\b(" + "|".join(m[:3] for m in _MONTHS) + r")[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", said)
@@ -161,27 +167,44 @@ def bred_on(words: str, today: date) -> Optional[date]:
             month, day = int(slash.group(1)), int(slash.group(2))
     if not month:
         return None
+    year = re.search(r"\b(20\d{2})\b", said)  # a year he says is his (the review: "bred may 1st 2025")
+    planned = bool(re.search(r"\b(?:will be|going to|gonna|plan(?:ning)? to|if i) (?:be )?breed|\bwill be bred\b|"
+                             r"\bto be bred\b", said))
     try:
+        if year:
+            return date(int(year.group(1)), month, day)
         when = date(today.year, month, day)
-    except ValueError:
+        if planned:  # a breeding ahead: this year's date, or next year's once it's passed
+            return when if when >= today else date(today.year + 1, month, day)
+        return when if when <= today else date(today.year - 1, month, day)
+    except ValueError:  # Feb 29 in a year without one, a 31st in a short month: no date
         return None
-    return when if when <= today else date(today.year - 1, month, day)
 
 
 def due_date(animal: str, bred: date, today: date) -> str:
-    """Pure logic. The due date and window from a breeding date, and the days left (or past)."""
+    """Pure logic. The due date and window from a breeding date, and the days left (or past); a planned breeding's
+    due date ahead; one long past (a month beyond the window) said as born by now, never "past due"."""
     typical, low, high = GESTATION[animal][1]
     due = bred + timedelta(days=typical)
     left = (due - today).days
     when = f"{due:%B} {due.day}"
-    tail = (f", {left} days from now" if left > 0 else " today" if left == 0 else f", {-left} days ago: past due")
-    return (f"Bred {bred:%B} {bred.day}, she's due about {when}{tail} (anywhere from {(bred + timedelta(days=low)):%B} "
+    if (today - (bred + timedelta(days=high))).days > 30:  # long past: she'll have given birth (the review)
+        return (f"Bred {bred:%B} {bred.day}, she was due about {when}, {-left} days ago; she'll have given birth by now. "
+                "If she hasn't, she didn't take, or the date was off: ask your vet to check her.")
+    if bred > today:
+        lead = f"Bred {bred:%B} {bred.day} as planned, she'll be due about {when}, {left} days from now"
+        return lead + (f" (anywhere from {(bred + timedelta(days=low)):%B} {(bred + timedelta(days=low)).day} to "
+                       f"{(bred + timedelta(days=high)):%B} {(bred + timedelta(days=high)).day}).")
+    tail = (f", {left} days from now" if left > 0 else "" if left == 0 else f", {-left} days ago: past due")
+    due_said = "due today" if left == 0 else f"due about {when}{tail}"
+    return (f"Bred {bred:%B} {bred.day}, she's {due_said} (anywhere from {(bred + timedelta(days=low)):%B} "
             f"{(bred + timedelta(days=low)).day} to {(bred + timedelta(days=high)):%B} {(bred + timedelta(days=high)).day}).")
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
-    feed by their words, weaning, weight and space by the animal or its young, then the rest."""
+    feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
+    young, then the rest."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
@@ -191,10 +214,12 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
         return PIG_FEED
-    for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"), (r"\bweigh\b|\bhow (?:big|heavy)\b", WEIGHT,
-                                                                         "weighs"),
+    # the space first: "how big a cage does a rabbit need?" is a cage's size, never a weight (the review)
+    for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"),
                                (r"\bhow much (?:space|room)\b|\bhow big (?:a|of a) (?:cage|hutch|pen|coop)\b|"
-                                r"\bsquare feet\b", SPACE, "needs")):
+                                r"\bsquare feet\b", SPACE, "needs"),
+                               (r"\bweigh\b|\bhow heavy\b|\bhow big (?:do|does|will|can) [^?]*\b(?:get|grow)\b", WEIGHT,
+                                "weighs")):
         if re.search(asked, said, re.I):
             patterns = {k: (r"chickens?|hens?|pullets?|roosters?" if k == "chicken" else r"ducks?" if k == "duck"
                             else GESTATION[k][0],) for k in table}
@@ -203,7 +228,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
             if animal is None or animal not in table:
                 return "Which animal? I have " + ", ".join(table) + "."
             if table is WEIGHT:
-                return f"{animal.capitalize()}s, grown: {table[animal]}."
+                return f"{animal.capitalize() + ('' if animal == 'sheep' else 's')}, grown: {table[animal]}."
             if table is WEANING:  # the young is weaned, never "a cow"
                 young = {"goat": "kid", "sheep": "lamb", "pig": "piglet", "rabbit": "kit", "cow": "calf"}[animal]
                 return f"A {young} is weaned {table[animal]}."

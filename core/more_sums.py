@@ -164,7 +164,8 @@ def _mulch_said(kind: str, sqft: float, where: str) -> str:
 def compost_needed(context, words: str = "") -> str:
     """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's; straw, wood
     chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`); soil to fill a raised
-    bed at the depth said, its third number in inches, or 12 inches said as assumed."""
+    bed at the depth said, its third number (in feet when said so or 1 to 4, else inches), or 12 inches said as
+    assumed; compost worked into soil stays compost."""
     said = str(words or "").lower()
     found = _MULCH.search(said) if "compost" not in said else None
     mulch = None
@@ -177,17 +178,25 @@ def compost_needed(context, words: str = "") -> str:
     where = "those"
     depth = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:inches|inch|in)\s+deep\b", said)
     if sqft is None:
-        found = re.search(r"(\d+(?:\.\d+)?)\s*'?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*'?", said)
+        found = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft\b|foot\b|feet\b)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*'?", said)
         if found:
             sqft = float(found.group(1)) * float(found.group(2))
             beds = re.search(r"\b(\d+)\s+(?:raised\s+)?beds\b", said)
             if beds:
                 sqft *= float(beds.group(1))
-    soil = re.search(r"\b(?:soil|dirt|topsoil|fill|raised bed mix)\b", said) and not mulch
+    # soil to fill a bed, never compost worked into soil ("how much compost should I add to the soil": the review)
+    soil = re.search(r"\b(?:soil|dirt|topsoil|fill|raised bed mix)\b", said) and not mulch and "compost" not in said
     assumed = ""
-    if soil and sqft and not depth:  # "soil for a 4x8 raised bed": its third number in inches, else 12 said as such
-        third = re.search(r"\d+(?:\.\d+)?\s*'?\s*(?:x|by)\s*\d+(?:\.\d+)?\s*'?\s*(?:x|by)\s*(\d+(?:\.\d+)?)", said)
-        inches = float(third.group(1)) if third and float(third.group(1)) <= 36 else 12.0
+    if soil and sqft and not depth:  # "soil for a 4x8 raised bed": its third number, else 12 inches said as such
+        unit = r"\s*(?:'|ft|foot|feet)?\s*"
+        third = re.search(rf"\d+(?:\.\d+)?{unit}(?:x|by)\s*\d+(?:\.\d+)?{unit}(?:x|by)\s*(\d+(?:\.\d+)?)\s*"
+                          r"('|ft\b|foot\b|feet\b|\"|in\b|inch\w*)?", said)
+        if third:
+            n, said_unit = float(third.group(1)), (third.group(2) or "").lower()
+            # a foot unit, or a bare 1 to 4 (a bed 2 deep is 2 feet, never 2 inches: the review), is feet
+            inches = n * 12 if said_unit in ("'", "ft", "foot", "feet") or (not said_unit and n <= 4) else n
+        else:
+            inches = 12.0
         depth = re.search(r"(\d+(?:\.\d+)?)", f"{inches:g}")
         assumed = "" if third else " (12 inches, the usual; say yours)"
     if sqft and depth and not mulch:

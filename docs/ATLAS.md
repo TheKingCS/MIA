@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2106 files, 444,513 lines; 2106 files describe themselves; 23,787 of 23,933 classes and functions are documented.
+2108 files, 444,906 lines; 2108 files describe themselves; 23,802 of 23,948 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-818 files, 241,669 lines; 11,650 of 11,728 classes and functions documented
+819 files, 241,962 lines; 11,661 of 11,739 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -120,6 +120,7 @@
 - `core/bench_designs.py`: "Build me a ..." on My Bench (brainstorm round 13, idea 2; Zac, 2026-11-25): he names a goal, MIA puts a design for it on his board: the parts (checked against his Component DB: what he has and what he'd need), the wiring for his board, and a sketch; the bench's checker (core/free_build.py) judges t
 - `core/benchmarks.py`: The weekly benchmarks (build plan step 5, DEC-0094): Zac's 112-question Intelligence Benchmark on this PC's model and the person's real records, the golden conversation corpus on the glasses and the phone, and the routing audit. `tools/weekly_bench.py` runs them (Night School starts it once a week, 
 - `core/best_customers.py`: Who his best customers are, and who's gone quiet (Jarvis brainstorm round 7, 2026-11-24; his businesses): "who are my best customers?", "which customers haven't ordered in a while?". The customers, their orders and the ledger read together.
+- `core/bills_said.py`: His own bills asked plainly, in code (a money sweep, 2026-12-01: "how much is my car payment?", "what subscriptions do I have?", "how much do I pay for insurance?", "what's my biggest bill?" and "what's my hourly rate?" went to the model, which had none of his figures). Read from his records only:
 - `core/blueprints.py`: The blueprints MIA builds screens from (DEC-0090; `blueprints/README.md`): versioned JSON in the repo, with fields named by role (`$title`, `$date`, `$group`, `$number`, `$all`, `$details`). `fill()` turns one into blocks for a particular record set, leaving out what has no field to show.
 - `core/boards.py`: The boards MIA's labs are built on (docs/future/INTERACTIVE_LABS_PLAN.md; Zac, 2026-11-25: "I also have an arduino ELEGOO MEGA R3 kit and a bunch of arduino nanos that she should be able to teach me with"). Pure data, read by the bench (core/esp32_lab.py: building, flashing, reading), the simulator 
 - `core/boot_sound.py`: Six to choose from** (2026-11-07, Zac: "an odd ping... sample some sounds and I will pick"): `startup_samples()` makes each of core/startup_sounds.py's choices (a warm chord, rising chimes, a reactor power-up, a soft swell, a ready tone, and the original below); Settings plays and picks one (`sound.
@@ -1117,7 +1118,7 @@
 
 ## tests/: the test suite: what each part must do
 
-874 files, 119,371 lines; 9,760 of 9,828 classes and functions documented
+875 files, 119,471 lines; 9,764 of 9,832 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1729,6 +1730,7 @@
 - `tests/test_review_labs_2.py`: The second review of the labs (2026-11-25), each finding as its failing input: the Mega's I2C on its own header, never A4/A5; power backwards a stop in the free build and the course simulator; a part's input held to its range and an output tied to a rail warned; a lab named as one deciding the cours
 - `tests/test_review_labs_5.py`: The fifth review's findings (2026-11-25), each kept fixed: a photo of an ordinary thing never gets a part's spec and the first part named wins; a check's question uses the same words its course was looked for by, and words a started course uses for itself stay its; a lab's why never takes a request 
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
+- `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu

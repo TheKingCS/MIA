@@ -12,6 +12,7 @@ The workshop's everyday sums, in code (a sweep of making things, 2026-12-01: eac
   soy wax weighing about 0.86 oz a fluid ounce, a jar filled to about 85%, and the fragrance at 6 to 10% of the wax.
 - **A cutting board's finish** (`food_safe_finish`): food-grade mineral oil and a beeswax board butter, how to put
   them on and keep them up, and what never to use.
+- **Board feet in his words** (`board_feet_said`, `boards_said`): "a 2x6x8", "5 2x4x10s", several at once.
 
 Figures are the usual label and trade figures, said as such. Read only.
 """
@@ -39,9 +40,18 @@ def _size(said: str) -> list[float]:
     return [float(n) for n in found.groups() if n] if found else []
 
 
+def _gallons(low: float, high: float) -> str:
+    """Pure logic. "about 6 to 8 gallons", or "about 1 gallon" when both round up the same (never "1 to 1")."""
+    a, b = math.ceil(low), math.ceil(high)
+    if a == b:
+        return f"about {a} gallon{'s' if a != 1 else ''}"
+    return f"about {a} to {b} gallons"
+
+
 def paint_needed(context, words: str = "") -> str:
     """For "how much paint for a 10x12 room?" or "how much stain for a 200 foot fence?": the gallons, from the size
-    his words give (see the module's opening); asks for the size when there's none."""
+    his words give (see the module's opening), a range that rounds to one said as one (`_gallons`); asks for the size
+    when there's none."""
     said = str(words or "")
     if re.search(r"\bfence\b", said, re.I):
         figures = list(re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(?:'|ft\b|foot\b|feet\b)(\s*(?:tall|high))?", said, re.I))
@@ -55,7 +65,7 @@ def paint_needed(context, words: str = "") -> str:
         area = feet * height * sides
         low, high = (area / c for c in reversed(STAIN_GAL_SQFT["fence"]))
         return (f"A {feet:,.0f} ft fence {height:g} ft tall, {'both sides' if sides == 2 else 'one side'}: "
-                f"{area:,.0f} square feet, about {math.ceil(low)} to {math.ceil(high)} gallons of stain (150 to 200 "
+                f"{area:,.0f} square feet, {_gallons(low, high)} of stain (150 to 200 "
                 "square feet a gallon on rough wood; a second coat on new or dry wood takes about half again). Let "
                 "new pressure-treated wood dry a few weeks first: water beads on it until it's ready.")
     sizes = _size(said)
@@ -64,8 +74,8 @@ def paint_needed(context, words: str = "") -> str:
             return "How big is the deck? Like \"stain for a 12 by 16 deck\"."
         area = sizes[0] * sizes[1]
         low, high = (area / c for c in reversed(STAIN_GAL_SQFT["deck"]))
-        return (f"A {sizes[0]:g} by {sizes[1]:g} deck, {area:,.0f} square feet of boards: about {math.ceil(low)} to "
-                f"{math.ceil(high)} gallons of stain a coat (150 to 250 square feet a gallon), plus railings and "
+        return (f"A {sizes[0]:g} by {sizes[1]:g} deck, {area:,.0f} square feet of boards: {_gallons(low, high)} "
+                "of stain a coat (150 to 250 square feet a gallon), plus railings and "
                 "stairs. Clean and let it dry 2 days first.")
     if len(sizes) < 2:
         return "How big is the room? Like \"paint for a 10 by 12 room\" (8 ft ceilings unless you say)."
@@ -84,16 +94,30 @@ def paint_needed(context, words: str = "") -> str:
 
 
 def candle_wax(context, words: str = "") -> str:
-    """For "how much wax for 12 candles?": the wax by weight for the candles his words count (one unless said) in his
-    jars' size (8 oz unless said), and the fragrance and wicks."""
+    """For "how much wax for 12 candles?": the wax by weight for the candles his words count (one unless said; "2
+    dozen" is 24; "8 oz candles" a size, never a count) in his jars' size (8 oz unless said), and the fragrance and
+    wicks; pillars, tapers, tealights and beeswax go by the mold instead."""
     said = str(words or "")
-    count = re.search(r"\b(\d{1,4})\s+(?:\w+\s+){0,2}(?:candles?|jars?|tins?)\b", said, re.I)
-    candles = int(count.group(1)) if count else 1
+    if re.search(r"\b(?:pillars?|tapers?|tea ?lights?|votives?|molded|beeswax)\b", said, re.I):
+        # never a jar's soy figures for a pillar or a beeswax candle (the review)
+        return ("This works out soy wax for container candles. For pillars, tapers, votives or beeswax, go by the "
+                "mold: fill it with water, weigh that water in ounces, and use about 0.9 of it in wax by weight (beeswax "
+                "about the same), times the candles. Pillar blend or beeswax, never container soy, which is too soft "
+                "to stand.")
+    dozen = re.search(r"\b(\d{1,3}|a|one|two|three|four|five|six)\s+dozen\b", said, re.I)
+    count = re.search(r"\b(\d{1,4})\s+(?!(?:oz|ounces?|fl|lb)\b)(?:\w+\s+){0,2}(?:candles?|jars?|tins?)\b", said, re.I)
+    if dozen:  # "2 dozen candles" is 24 (the review)
+        n = dozen.group(1).lower()
+        candles = 12 * ({"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(n) or int(n))
+    else:
+        candles = int(count.group(1)) if count else 1
     jar = re.search(r"(\d{1,2}(?:\.\d+)?)\s*(?:oz|ounce)", said, re.I)
     floz = float(jar.group(1)) if jar else 8.0
     wax = candles * floz * JAR_FILL * WAX_OZ_PER_FLOZ
     scent = (wax * 0.06, wax * 0.10)
-    return (f"For {candles} candle{'s' if candles != 1 else ''} in {floz:g} oz jars" + ("" if jar else " (say yours)") +
+    jars = f"{floz:g} oz jars" if candles != 1 else f"an {floz:g} oz jar" if str(floz).startswith("8") else \
+        f"a {floz:g} oz jar"
+    return (f"For {candles} candle{'s' if candles != 1 else ''} in {jars}" + ("" if jar else " (say yours)") +
             f": about {wax:.1f} oz of soy wax ({wax / 16:.2f} lb) by weight, the jar filled to about 85%, and "
             f"{scent[0]:.1f} to {scent[1]:.1f} oz of fragrance oil (6 to 10% of the wax, within the oil's own "
             f"limit), plus {candles} wick{'s' if candles != 1 else ''} sized for the jar's width. Weigh, never measure "
@@ -127,6 +151,13 @@ def board_feet_said(words: str) -> Optional[tuple[float, float, float, float]]:
         return (float(two.group(2)), float(two.group(3)), float(two.group(4)),
                 float(two.group(1)) if two.group(1) else 1.0)
     return None
+
+
+def boards_said(words: str) -> list[tuple[float, float, float, float]]:
+    """Pure logic. Every board his words give, split at "and" or a comma ("a 2x6x8 and 3 2x4x10s" is two), each as
+    `board_feet_said` reads it."""
+    parts = re.split(r"\s*(?:,|\band\b|\bplus\b)\s*", str(words or ""), flags=re.I)
+    return [b for b in (board_feet_said(p) for p in parts) if b]
 
 
 def register_shop_sum_actions(registry) -> None:

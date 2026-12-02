@@ -46,8 +46,11 @@ _NOT = re.compile(r"\b(?:bill|bills|rate|rates|company'?s? number|solar panels?|
 # "how long will food last in the freezer without power?" (a sweep, 2026-12-01: it went to the model)
 _FOOD_ASK = re.compile(r"^\s*(?:hey mia,? )?how long (?:will|does|do|can|would|is|are)\b"
                        r"(?=[^?]*\b(?:freezer|fridge|refrigerator)\b)"
-                       r"(?=[^?]*\b(?:without|no|lose|losing|loses|outage|goes out)\b[^?]*\b(?:power|electricity|"
-                       r"outage)\b|[^?]*\boutage\b)[^?]{0,80}?\s*[?.!]*\s*$", re.I)
+                       # never a generator running it, or a freezer cooling back down (the review)
+                       r"(?![^?]*\b(?:generator|run|runs|running|cool(?:ing)? (?:back )?down|cool off|recover)\b)"
+                       r"(?=[^?]*\b(?:without|no|lose|losing|loses|outage)\b[^?]*\b(?:power|electricity|outage)\b|"
+                       r"[^?]*\boutage\b|[^?]*\b(?:power|electricity)\b[^?]*\b(?:goes|is|went|'s) out\b)"
+                       r"[^?]{0,80}?\s*[?.!]*\s*$", re.I)
 
 
 def food_without_power(context) -> str:

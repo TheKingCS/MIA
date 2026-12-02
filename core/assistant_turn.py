@@ -1859,7 +1859,9 @@ _OWN_TOOLS = (
         r"how long (?:are|is|do|does) (?:a |an |my |the |our )?(?:goats?|sheep|ewes?|pigs?|sows?|gilts?|rabbits?|cows?|"
         r"heifers?|horses?|mares?|dogs?|cats?|does) (?:pregnant|in kid|carry(?: (?:their|her) young)?|gestate)|"
         r"(?:what(?:'s| is) (?:the )?)?gestation(?: period)? (?:of|for) (?:a |an )?[a-z]{3,10}|"
-        r"(?=[^?]*\bbred\b)(?=[^?]*\bdue\b)[^?]{5,100}?|"
+        # bred and asked when she's due, never a vet bill due beside a breeding (the review)
+        r"(?=[^?]*\bbred\b)(?=[^?]*\bwhen (?:is|will|would|should) (?:she|her|they|it|my [a-z]+|the [a-z]+|our [a-z]+) "
+        r"(?:be )?due\b)(?![^?]*\b(?:bill|vet|visit|rent|payment|appointment|invoice|taxes)\b)[^?]{5,100}?|"
         r"when (?:can|should|do) (?:i|we) (?:first )?breed (?:my|a|the|our) (?:doe|goat|ewe|sheep|gilt|sow|pig|rabbit|"
         r"heifer|cow|mare)s?|how old (?:should|does|do|must) (?:a|an|my|the) [a-z]{3,10} be (?:to breed|to be bred|before "
         r"(?:breeding|i breed (?:her|them)))|"
@@ -2522,7 +2524,10 @@ _OWN_TOOLS = (
                                 r"[a-z ]{3,30}?(?: (?:are|is) ready(?: to (?:harvest|pick|dig))?)?\s*[?.!]*\s*$", re.I), True),
     # a garden sweep (2026-12-01): a crop's days to harvest, its yield a plant, seed potatoes, how long seeds keep, a
     # raised bed's depth, his frost date; each went to the model
-    ("harvest_when", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|does|will|until|till|before) (?:my |the |our )?"
+    # never pickles, a ferment or seeds sprouting (the review: "how long do pickled beets take to be ready?")
+    ("harvest_when", re.compile(r"^(?!.*\b(?:pickl\w*|canned|ferment\w*|kraut|cured?|brew\w*|wine|bread|dough|seeds?|"
+                                r"seedlings?|sprouts?|germinat\w*|dinner|supper|lunch|breakfast)\b)\s*(?:hey mia,? )?"
+                                r"(?:how long (?:do|does|will|until|till|before) (?:my |the |our )?"
                                 r"[a-z ]{3,25}? (?:take to (?:grow|mature|be ready|harvest)|(?:are|is|be) ready(?: to "
                                 r"(?:harvest|pick|dig))?)|how many days (?:to|until|till) (?:harvest|maturity) (?:for|on) "
                                 r"(?:my |the )?[a-z ]{3,25}?|how long (?:does it take )?(?:for )?(?:my |the )?[a-z ]{3,20}? "
@@ -2868,6 +2873,20 @@ _OWN_TOOLS = (
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
                                     r"profit)|profitable))(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
+    # his own bills asked plainly (core/bills_said; a money sweep, 2026-12-01: each went to the model)
+    ("bills_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|do (?:i|we) pay (?:for|on)|does (?:my|our) [a-z]+ "
+                              r"cost) (?:my |our |the )?(?:car|truck|auto|vehicle|phone|cell phone|cell|internet|rent|"
+                              r"mortgage|water|insurance|car insurance|auto insurance|truck insurance|home insurance|health "
+                              r"insurance|life insurance)(?: (?:bill|payment|insurance|loan|premium|note))?(?: (?:a|per|"
+                              r"each) (?:month|year))?|what (?:subscriptions|streaming services|memberships) (?:do|am) "
+                              r"(?:i|we) (?:have|paying for|pay for|subscribed to)|what(?:'s| is| are) (?:my|our) "
+                              r"subscriptions|(?:list|show me) (?:my|our) subscriptions|what(?:'s| is) (?:my|our) "
+                              r"(?:biggest|largest|highest|most expensive) bill|which bill (?:is|costs) (?:the )?most|"
+                              r"what(?:'s| is) (?:my|our) (?:hourly|labor|labour) rate|how much do (?:i|we) charge "
+                              r"(?:an|per) hour)\s*[?.!]*\s*$", re.I), True),
+    ("set_hourly_rate", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:hourly |labor |labour |shop )?rate is \$?\s?\d{1,4}"
+                                   r"(?:\.\d{1,2})?\s*(?:dollars?|bucks)?\s*(?:an|per|a|/)\s*(?:hour|hr))\s*[?.!]*\s*$",
+                                   re.I), True),
     ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:work on|do)(?: today| this week)? to "
                                r"(?:make|earn) (?:more |some )?money|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"

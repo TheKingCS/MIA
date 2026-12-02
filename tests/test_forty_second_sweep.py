@@ -33,7 +33,7 @@ def test_gestation_and_a_due_date_from_the_breeding_date():
 
 
 def test_breeding_age_litters_lifespans_roosters_and_laying():
-    """Each fact for the animal named; "my doe" gets both a goat's and a rabbit's."""
+    """Each fact for the animal named; "my doe" gets both a goat's and a rabbit's; laying from 18 to 28 weeks."""
     said = animal_facts.say(None, "when can I breed my doe?", TODAY)
     assert said.startswith("A goat doe: breed her at 8 to 10 months") and "A rabbit doe: at 5 to 6 months" in said
     assert animal_facts.say(None, "when should I breed my gilt?", TODAY).startswith("Breed a pig at about 7 to 8 months")
@@ -42,7 +42,7 @@ def test_breeding_age_litters_lifespans_roosters_and_laying():
     assert animal_facts.say(None, "how long do chickens live?", TODAY).startswith("A chicken lives 5 to 10 years")
     assert animal_facts.say(None, "how many hens per rooster?", TODAY).startswith("About 8 to 12 hens to a rooster")
     assert animal_facts.say(None, "how old do pullets start laying?", TODAY).startswith(
-        "Pullets start laying at about 18 to 22 weeks")
+        "Pullets start laying at about 18 to 28 weeks")
     assert animal_facts.say(None, "how long are llamas pregnant?", TODAY).startswith("Which animal?")
 
 

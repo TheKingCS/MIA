@@ -65,7 +65,8 @@ def unknown_oils(words: str) -> list[str]:
 
 
 CURE = ("Cold-process soap cures 4 to 6 weeks: on a rack, in a dry room with air moving, turned now and then. It's "
-        "safe to handle in a day or two once firm, but the water leaves and the bar hardens and mellows over those "
+        "still caustic for the first days, so cut and handle it with gloves; the water leaves and the bar hardens and "
+        "mellows over those "
         "weeks. Check a cured bar with pH strips (about 9 to 10 is right); higher, or a bar with white crystals or "
         "a greasy, crumbly feel, may be lye-heavy, so don't sell or use it. Hot-process soap is "
         "usable in a few days, and better after 2 weeks. Castile (all olive) improves for 6 months or more.")

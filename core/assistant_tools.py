@@ -109,6 +109,7 @@ from core.butchering import register_butchering_actions
 from core.buy_or_rent import register_buy_or_rent_actions
 from core.shop_sums import register_shop_sum_actions
 from core.animal_facts import register_animal_fact_actions
+from core.bills_said import register_bills_said_actions
 from core.wood_sell import register_wood_sell_actions
 from core.morning_briefing import register_briefing_actions
 from core.product_pricing import register_product_margin_actions
@@ -275,7 +276,7 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; what going off grid costs, core/offgrid_cost.py; what homestead goods sell for, core/farm_prices.py; a log's board feet and a sawmill's sums, core/log_scale.py; fill-ups and gas mileage, core/fuel_log.py; the jars a bushel makes, core/canning_yield.py; a soap batch's lye, core/soap_said.py; the pieces a board gives, core/cut_yield.py; meat yields, smoking and hanging, core/butchering.py; buy a tool or rent it, core/buy_or_rent.py; paint, stain, candle wax and a cutting board's finish, core/shop_sums.py; livestock facts (gestation and due dates, breeding age, litters, lifespans), core/animal_facts.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
+        milestone 5.5 (MIA OS's settings pages and Linux apps among them, FW-11; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; what going off grid costs, core/offgrid_cost.py; what homestead goods sell for, core/farm_prices.py; a log's board feet and a sawmill's sums, core/log_scale.py; fill-ups and gas mileage, core/fuel_log.py; the jars a bushel makes, core/canning_yield.py; a soap batch's lye, core/soap_said.py; the pieces a board gives, core/cut_yield.py; meat yields, smoking and hanging, core/butchering.py; buy a tool or rent it, core/buy_or_rent.py; paint, stain, candle wax and a cutting board's finish, core/shop_sums.py; livestock facts (gestation and due dates, breeding age, litters, lifespans), core/animal_facts.py; a bill by name, his subscriptions and his rate, core/bills_said.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
         put the post hole digger", "what did I miss?", "we bought the house" as a property: never "where is my wife?" or
         "what's new in the news": tests/test_everyday_phrasing_routing.py; "what phase is the moon tonight?" and "when's
@@ -397,6 +398,7 @@ class AssistantTools:
         register_buy_or_rent_actions(self.context.assistant_actions)  # buy a tool or rent it
         register_shop_sum_actions(self.context.assistant_actions)  # paint, stain, candle wax, a board's finish
         register_animal_fact_actions(self.context.assistant_actions)  # gestation, breeding age, litters, lifespans
+        register_bills_said_actions(self.context.assistant_actions)  # a bill by name, subscriptions, his rate
         register_wood_sell_actions(self.context.assistant_actions)  # what to make and sell from wood
         register_briefing_actions(self.context.assistant_actions)  # a status report, any time
         register_product_margin_actions(self.context.assistant_actions)  # what one product keeps

@@ -30,16 +30,22 @@ def test_the_course_is_whole_found_by_his_words_and_on_my_homestead():
 
 
 def test_storing_water_passes_from_the_tank_levels_he_logged(tmp_path):
+    """Four tank levels since the stage began pass it, only the water: series counted; dated today, as the stage
+    starts today."""
     paths._builtins()
+    from datetime import date
+
     from core import offgrid_path
 
-    logged = {"water:cistern": [E(timestamp="2026-12-01T09:00:00")] * 3, "garden soil": [E(timestamp="2026-12-01")]}
+    today = date.today().isoformat()  # the stage starts today, and only readings since then count (it had been
+    # dated 2026-12-01 and failed the next day)
+    logged = {"water:cistern": [E(timestamp=f"{today}T09:00:00")] * 3, "garden soil": [E(timestamp=today)]}
     book = paths.PathBook(None, data_dir=tmp_path)
     context = E(paths=book, data_logger=E(list_series=lambda: list(logged), readings_for=lambda s: logged[s]))
     book.start(offgrid_path.PROGRAM)
     _stage, check = offgrid_path.PROGRAM.check("tank_levels")
     assert paths.SOURCES["water_levels"].read(context, "2026-11-01") == 3.0  # only the water: series
     assert not paths.check_records(context, offgrid_path.PROGRAM, check)["passed"]
-    logged["water:rain barrel"] = [E(timestamp="2026-12-02T09:00:00")]
+    logged["water:rain barrel"] = [E(timestamp=f"{today}T10:00:00")]
     assert paths.check_records(context, offgrid_path.PROGRAM, check)["passed"]
     assert paths.SOURCES["water_levels"].read(E(), "2026-11-01") is None  # no data logger: not kept here

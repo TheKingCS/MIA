@@ -119,8 +119,11 @@ def people_in(words: str) -> Optional[int]:
 
 def water_to_store(context, words: str) -> str:
     """The water to store for the days and people his words give (or his settings), at a gallon a person a day; asked
-    "per day", the day's need first and then his target's store."""
+    "per day" or what one needs "a day", the day's need first and then his target's store."""
     days = days_in(words)
+    a_day = re.search(r"\b(?:need|use|drink)\w*\b[^?]*\b(?:a|per|each|every) day\b|\bdaily\b", str(words or ""), re.I)
+    if a_day and days == 1:  # "need a day" is a rate, never one day's store (the review)
+        days = None
     target = days is None
     days = days if days is not None else _setting(context, "prepared.target_days", 14)
     said_people = people_in(words)

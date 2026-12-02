@@ -286,18 +286,26 @@ def plant_yield(words: str) -> Optional[str]:
 
 
 def garden_numbers(context, words: str = "") -> str:
-    """For a plant's yield, seed potatoes for a row, how long seeds keep, how deep a raised bed should be, or his
-    frost date, whichever his words ask (see the module's opening)."""
+    """For a plant's yield, seed potatoes for a row (rows counted: "2 rows of 25 feet" is 50), how long vegetable
+    seeds keep (never chia, grass or flower seed), how deep a raised bed should be, or his frost date, whichever his
+    words ask (see the module's opening)."""
     said = str(words or "")
     if re.search(r"\bseed potato(?:es)?\b", said, re.I):
         feet = re.search(r"(\d[\d,]*)\s*(?:'|ft|foot|feet)\b", said, re.I)
+        rows = re.search(r"\b(\d{1,3}|two|three|four|five|six)\s+rows?\b", said, re.I)  # "2 rows of 25 feet" is 50
         if feet:
             length = float(feet.group(1).replace(",", ""))
+            if rows:
+                n = rows.group(1).lower()
+                length *= {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(n) or int(n)
             lb = length * SEED_POTATO_LB_A_FOOT
             return (f"For {length:,.0f} feet of row: about {lb:,.0f} lb of seed potatoes, cut to pieces about 2 oz with "
                     "two eyes each, set 12 inches apart, 4 inches deep, rows 30 to 36 inches apart; let the cut pieces "
                     f"dry a day or two first. Expect about {lb * 10:,.0f} lb back in a fair year.")
         return "How long a row? Like \"seed potatoes for 100 feet\": about a pound every 10 feet."
+    if re.search(r"\b(?:chia|sesame|sunflower|grass|lawn|flower|wildflower|bird|clover|hemp|flax|poppy)\s+seeds?\b",
+                 said, re.I):
+        return "Which crop? I keep vegetable seed's years."  # never a vegetable seed's answer for grass or chia
     if re.search(r"\bseeds?\b", said, re.I) and re.search(r"\bhow long\b[^?]*\b(?:last|keep|good|viable)\b", said, re.I):
         named = [k for k in SEED_YEARS if re.search(rf"\b{k}e?s?\b", said, re.I)]
         if named:
