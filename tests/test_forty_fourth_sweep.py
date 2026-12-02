@@ -6,7 +6,8 @@ A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in
 get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through
 core/region), "how close am I to being self sufficient?" to the self-reliance map, "what should I build this
 winter?" to what to build next; firewood sold or burned (core/wood_sell.sell_or_burn) and solar or a generator
-(core/offgrid_cost.solar_or_generator), and a tractor bought or rented (core/buy_or_rent).
+(core/offgrid_cost.solar_or_generator), a tractor bought or rented (core/buy_or_rent), and what to charge to build
+it for someone (core/assistant_plan_actions.charge_for).
 """
 
 from __future__ import annotations
@@ -72,3 +73,20 @@ def test_a_tractor_bought_or_rented_and_his_own_price_read():
     assert buy_or_rent.say(None, "a log splitter rents for $85 a day, should I buy one?").startswith(
         "A log splitter rents for about $85 a day and costs about $1,200 to $2,500")
     assert _route("should I buy a tractor?") == "buy_or_rent"
+
+
+def test_what_to_charge_to_build_it_for_someone(monkeypatch):
+    """Materials at his size, his hours at his rate when said, a margin on top; asks for what's missing, and a past
+    charge ("what did the fence guy charge?") stays the model's."""
+    from types import SimpleNamespace
+
+    from core import assistant_plan_actions as plans
+
+    context = SimpleNamespace()
+    said = plans.cost_reply(context, "how much should I charge to build a 6 by 8 chicken coop?")
+    assert said.startswith("For a 6 x 8 ft chicken coop for 12 hens: materials about $") and "set your rate" in said
+    monkeypatch.setattr("core.print_shop._setting", lambda c, key: 35.0)
+    said = plans.cost_reply(context, "how much should I charge someone for building a 10 by 12 shed, about 40 hours?")
+    assert "Your time: 40 hours at $35.00 is $1,400." in said and "With 15% for tools, travel and profit" in said
+    assert "how many hours do you expect?" in plans.cost_reply(context, "how much should I charge to build a 6 by 8 coop?")
+    assert plans.cost_reply(context, "what did the fence guy charge?") is None

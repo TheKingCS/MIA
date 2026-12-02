@@ -29,7 +29,9 @@ the person says to, so a question never saves anything.
 
 `materials_reply(context, words)`: a materials question naming a structure and its size, answered in code before the
 model (core/assistant_turn.py), so a list's quantities are never the model's. `cost_reply(context, words)`: "how much
-would it cost to build a 10 by 12 chicken coop?", the same list priced (core/build_cost.say).
+would it cost to build a 10 by 12 chicken coop?", the same list priced (core/build_cost.say); "how much should I
+charge to build it for someone?" is `charge_for`: the materials, his hours at his rate when he says them, and
+`MARGIN` on top, never a job's hours guessed.
 """
 
 from __future__ import annotations
@@ -38,7 +40,10 @@ import re
 from typing import Optional
 
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
+from core.logger import get_logger
 from core.plan_library import KINDS, OLD_PLAN_NOTE, SOURCES, calculate, shopping_list
+
+log = get_logger(__name__)
 
 DOMAIN = "plans"
 BUYING = "plan_buying"  # the shopping list's own domain (see register_plan_actions)
@@ -387,11 +392,13 @@ def cost_reply(context, words: str) -> Optional[str]:
     """"How much would it cost to build a 10 by 12 chicken coop?" in code (a live check, 2026-12-01: it took 90 s and
     the model said there was nothing to price): the calculator's list at his size priced by core/build_cost.say (his
     own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
-    size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
+    size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); what to charge to build it
+    for someone (`charge_for`, "should I charge"); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
     running power to one, a kit: `_NOT_BUILDING`) or name nothing she works out."""
     said = str(words or "")
-    calc = structure_for(said) if _COST_ASK.search(said) and not _NOT_BUILDING.search(said) else ""
-    if not calc or calc == "house" or _NOT_MATERIALS.search(said):
+    charging = bool(_CHARGE_ASK.search(said))  # building it for someone else: materials, his hours, a margin
+    calc = structure_for(said) if (_COST_ASK.search(said) or charging) and not _NOT_BUILDING.search(said) else ""
+    if not calc or calc == "house" or (_NOT_MATERIALS.search(said) and not charging):
         return None
     if not size_words(said):
         name = next((n for names, c in STRUCTURES if c == calc for n in names if n in said.lower()), "")
@@ -406,7 +413,48 @@ def cost_reply(context, words: str) -> Optional[str]:
         result = calculate(calc, **sizes_for(calc, {"structure": said, "size": said}))
     except TypeError:
         return "What size? Give me the length and width (and height where it matters) in feet."
+    if charging:
+        return charge_for(context, said, result)
     return build_cost.say(context, result) + " Ask for its materials and I'll give you the whole list and the cuts."
+
+
+# "how much should I charge to build a coop for someone?" (a selling sweep, 2026-12-01: it went to the model)
+_CHARGE_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:should|do|would|can|could) (?:i|we) charge (?:(?:someone|a "
+                         r"customer|a neighbou?r|them|him|her) )?(?:to build|for building|for)|what (?:should|do|would) "
+                         r"(?:i|we) (?:charge|quote|bid) (?:(?:someone|a customer|a neighbou?r|them) )?(?:to build|for "
+                         r"building|for))\b", re.I)
+MARGIN = 0.15  # tools, travel, the trips to the store, and a profit, on top of materials and time
+
+
+def charge_for(context, words: str, result) -> str:
+    """What to charge to build it for someone: the materials at his size (core/build_cost, with its contingency),
+    his hours at his rate when he says the hours (`workshop.labor_rate_per_hour`), and `MARGIN` on top; asks for
+    the hours or the rate when one's missing, never guessing a job's hours."""
+    from core import build_cost
+    from core.region import money
+
+    materials = build_cost.total_with_contingency(context, result)
+    hours = re.search(r"\b(\d{1,3}(?:\.\d)?)\s*(?:hours?|hrs?)\b", str(words or ""), re.I)
+    rate = 0.0
+    try:
+        from core.print_shop import _number, _setting
+
+        rate = _number(_setting(context, "workshop.labor_rate_per_hour")) or 0.0
+    except Exception:  # noqa: BLE001 - asked for instead
+        log.exception("Charging: his rate couldn't be read")
+    head = (f"For a {result.title}: materials about {money(materials, ',.0f')} at today's prices (with a 10% "
+            "contingency).")
+    if not rate:
+        return (head + f" Then your time: set your rate (\"my rate is {money(35)} an hour\") and tell me the hours "
+                "you expect, and I'll put the price together.")
+    if not hours:
+        return (head + f" Then your time at your {money(rate)} an hour: how many hours do you expect? Ask again with "
+                "them (\"...a 6 by 8 coop, about 20 hours\") and I'll put the price together.")
+    time_cost = float(hours.group(1)) * rate
+    total = (materials + time_cost) * (1 + MARGIN)
+    return (head + f" Your time: {float(hours.group(1)):g} hours at {money(rate)} is {money(time_cost, ',.0f')}. "
+            f"With {MARGIN:.0%} for tools, travel and profit: charge about {money(total, ',.0f')}. Quote materials "
+            "at cost or ask for them up front, and put the price and what's included in writing.")
 
 
 # "I want to build a 10 by 12 shed": a build he's planning, said with its size (the twenty-first live sweep: the
