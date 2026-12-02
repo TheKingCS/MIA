@@ -291,20 +291,23 @@ def without_prune(words: str) -> str:
     return re.sub(r"\b(?:it|he|she|one) prunes\b", " ", said, flags=re.I)
 
 
-BRAMBLES = ("Raspberries and blackberries fruit on canes: summer-bearing kinds on last year's canes, so right after "
-            "harvest cut every cane that fruited to the ground, and in late winter thin the new ones to the strongest 4 "
-            "to 6 a foot of row, tipping them back to about 5 ft. Fall-bearing (everbearing) raspberries are simplest: "
-            "mow or cut every cane to the ground in late winter for one big fall crop. Burn or bin the old canes: they "
-            "carry disease.")
+BRAMBLES = ("Red raspberries, summer-bearing: they fruit on last year's canes, so right after harvest cut every cane "
+            "that fruited to the ground, and in late winter thin the new ones to the strongest 3 to 5 a foot of row, "
+            "tipped back to about 5 ft. Fall-bearing (everbearing) red raspberries are simplest: cut every cane to the "
+            "ground in late winter for one big fall crop. Black raspberries: tip new canes at about 2 to 2 1/2 ft in "
+            "summer, and shorten their side shoots in late winter. Erect blackberries: top new canes at 3 to 4 ft in "
+            "summer and cut the side shoots back to 12 to 18 in in late winter; old fruited canes out after harvest. "
+            "Burn or bin the old canes: they carry disease.")
 
 
 def prune_when(context, words: str = "", today: Optional[date] = None) -> str:
     """For "when should I prune my apple trees?": the kind his words name (else his trees' kinds), pome fruit while
     dormant in late winter (about 8 to 4 weeks before his last frost) and stone fruit near bloom (about 2 weeks either
     side of it), with dates from his frost when he's set one, and how: dead, damaged and crossing wood first, never
-    more than a quarter a year; raspberries and blackberries their canes' own (`BRAMBLES`)."""
+    more than a quarter a year; raspberries and blackberries (never a rose's or a grape's canes) their own, red, black
+    and blackberry each said (`BRAMBLES`)."""
     today = today or date.today()
-    if re.search(r"\b(?:raspberr\w*|blackberr\w*|brambles?|canes)\b", str(words or ""), re.I):
+    if re.search(r"\b(?:raspberr\w*|blackberr\w*|brambles?)\b", str(words or ""), re.I):
         return BRAMBLES  # cane fruit, never a tree's (a sweep, 2026-12-02)
     kind = kind_in(without_prune(words))  # the verb "prune" is never the plums' "prunes"
     kinds = [kind] if kind is not None else list(dict.fromkeys(t["kind"] for t in trees(context)))

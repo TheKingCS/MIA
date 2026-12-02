@@ -2828,7 +2828,7 @@ _OWN_TOOLS = (
                               r"(?:trees?)?|when(?:'s| is) the (?:best )?time to prune (?:my |the |our )?[a-z ]{3,30}?"
                               r"(?:trees?)?|how (?:and when|do i|should i) prune (?:my |the |our )?[a-z ]{3,30}? trees?|"
                               r"how (?:and when |do i |should i |do you )?prune (?:my |the |our )?(?:raspberr\w*|"
-                              r"blackberr\w*|brambles?)(?: canes)?)"
+                              r"blackberr\w*|brambles?)(?: canes| bushes| plants)?)"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("firewood_species", re.compile(r"^\s*(?:hey mia,? )?(?:how many btus? (?:are |is )?(?:in|from) (?:a |one )?(?:cord of "
                                     r")?[a-z ]{3,25}?|how much (?:does|do) (?:a |one )?(?:cord|face cord) of (?:seasoned "
@@ -3224,13 +3224,15 @@ _OWN_TOOLS = (
     # how to grow a crop and its troubles (core/crop_growing, a sweep 2026-12-02: each went to the model)
     ("grow_rule", re.compile(r"^(?=[^?]*\b(?:potato(?:es)?|tomato(?:es)?|peppers?|chiles?|carrots?|onions?|strawberr\w*|"
                              r"blueberr\w*|raspberr\w*|blackberr\w*|asparagus|squash|zucchini|cucumbers?|pumpkins?|melons?|"
-                             r"seedlings?|starts|together|companion\w*)\b)\s*(?:hey mia,? )?(?:how (?:do|can|should|would) "
+                             r"seedlings?|starts|together)\b)\s*(?:hey mia,? )?(?:how (?:do|can|should|would) "
                              r"(?:i|we|you) (?:grow|plant|raise|start) [^?]{3,40}?|what (?:ph|soil) (?:do|does|should) "
                              r"[^?]{3,30}?(?: need| want| like| grow in)?|how far apart (?:should|do) (?:i|we) plant "
                              r"[^?]{3,30}?|(?:when|how soon) (?:can|do|should) (?:i|we) (?:harvest|cut|pick) [^?]{3,30}?|why "
                              r"(?:are|is|do|does|won'?t|aren'?t|isn'?t) (?:my |the |our )?[^?]{3,50}?|what (?:can|should|"
-                             r"grows?) (?:i |we )?(?:plant|grow|well)? ?together|what (?:shouldn'?t|should not|not to|can'?t) "
-                             r"(?:i |we )?(?:plant|grow) (?:next to|near|with|beside) [^?]{3,30}?|what (?:are )?(?:good|bad) "
+                             r"grows?) (?:i |we )?(?:plant|grow|well)? ?together(?: with [^?]{3,30}?)?|what (?:shouldn'?t|"
+                             r"should not|not to|can'?t) "
+                             r"(?:i |we )?(?:plant|grow) (?:next to|near|with|beside) [^?]{3,30}?|(?:what|which) (?:are )?"
+                             r"(?:plants (?:are )?)?(?:good|bad) "
                              r"companions? (?:for|of) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
     # the house's everyday fixes (core/house_fixes, a sweep 2026-12-02: each went to the model); the table decides
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)

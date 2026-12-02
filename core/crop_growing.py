@@ -28,7 +28,8 @@ RULES = (
     (r"\bsweet potato", None),  # not these: sweet potatoes are their own crop (slips, heat), the model's for now
     (_GROW + r"[^?]*\bpotato(?:es)?\b",
      "Potatoes: plant certified seed potatoes (cut to 2 oz pieces with 2 eyes, dried a day) 4 in deep and a foot apart "
-     "in rows 30 in apart, 2 to 4 weeks before your last frost, in loose soil with a pH about 5.5 to 6.5 (no fresh "
+     "in rows 30 in apart, 2 to 4 weeks before your last frost, in loose soil with a pH about 5.0 to 6.0 (below 5.5 "
+     "holds scab down; no fresh "
      "manure or wood ash: they bring scab). Hill soil or straw up around the stems as they grow so no tuber sees light "
      "(green is poison), water evenly about an inch a week, and watch for Colorado potato beetles (hand-pick them and "
      "their orange eggs). New potatoes 2 to 3 weeks after flowering; storage potatoes 2 weeks after the vines die."),
@@ -58,7 +59,7 @@ RULES = (
      "Strawberries: plant crowns in early spring, 12 to 18 in apart in rows 3 to 4 ft apart (they fill in with "
      "runners), the crown right at the soil line, in full sun and well-drained soil with a pH about 5.5 to 6.5. "
      "June-bearers: pick off the first year's flowers for big plants and a big crop the next June; everbearers and "
-     "day-neutrals: pinch flowers until July, then let them fruit. Mulch with straw (that's the name) and renew the bed "
+     "day-neutrals: pinch flowers until July, then let them fruit. Mulch with straw and renew the bed "
      "every 3 to 4 years."),
     (r"\b(?:ph|acid\w*|soil)\b[^?]*\bblueberr\w*\b|\bblueberr\w*\b[^?]*\b(?:ph|acid\w*)\b",
      "Blueberries need acid soil, pH about 4.5 to 5.5: test first, and lower it with elemental sulfur worked in a year "
@@ -85,13 +86,17 @@ RULES = (
      "1-year crowns in early spring in a trench 6 to 8 in deep, 12 to 18 in apart, roots spread, covered with 2 in of "
      "soil and filled in as the shoots grow. Weed it hard (it can't compete), mulch, and wait: a light cut the second "
      "year, full harvests from the third. About 10 to 20 crowns a person."),
-    (r"\bcarrots?\b[^?]*\b(?:fork\w*|split\w*|twist\w*|stubby|hairy|deformed|misshapen)\b",
+    (r"\bcarrots?\b[^?]*\b(?:split\w*|crack\w*)\b",
+     "Split or cracked carrots come from water: a dry spell, then a soaking (the root swells faster than its skin), or "
+     "being left in the ground well past their time. Water evenly, about an inch a week, mulch to hold it, and pull them "
+     "when they're ready."),
+    (r"\bcarrots?\b[^?]*\b(?:fork\w*|twist\w*|stubby|hairy|deformed|misshapen)\b",
      "Forked or twisted carrots come from the soil: stones, clods, hard layers or fresh manure (too much nitrogen) push "
      "the root aside. Loosen the bed a foot deep, sift out stones, use only well-rotted compost, and sow them where they "
      "grow (transplanting forks them too). Hairy carrots mean too much nitrogen; stubby ones, heavy soil (try short "
      "kinds like Danvers or Chantenay)."),
-    (r"\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit)|not (?:setting|fruiting)|flowers? "
-     r"(?:fall|drop)\w*|dropping (?:flowers|blossoms))\b",
+    (r"\b(?:aren'?t|not|won'?t)\b[^?]*\bpeppers?\b[^?]*\b(?:producing|setting|fruiting)\b|\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit|flower)|not (?:setting|fruiting)|"
+     r"aren'?t (?:producing|setting|fruiting)|(?:flowers?|blossoms?) (?:fall|drop)\w*|dropping (?:flowers|blossoms))\b",
      "Peppers not setting fruit: heat (they drop blossoms above about 90 F days or 75 F nights) or cold under 60 F "
      "nights, too much nitrogen (all leaves), uneven water, or too little sun. Wait out a heat wave (they set again when "
      "it cools), water deeply and evenly, mulch, and feed with something lower in nitrogen. A gentle shake of the "
@@ -108,13 +113,15 @@ RULES = (
      "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
      "across them daily or run a fan to make them sturdy, and don't start them too early. Bury leggy tomatoes deeper at "
      "transplant; other leggy ones can be potted up a little deeper."),
-    (r"\b(?:shouldn'?t|should not|not|never|don'?t|bad to)\b[^?]*\b(?:plant|grow)\b[^?]*\b(?:next to|near|with|beside)\b[^?]*"
+    (r"\b(?:shouldn'?t|should not|can'?t|cannot|not|never|don'?t|bad to)\b[^?]*\b(?:plant|grow)\b[^?]*\b(?:next to|near|with|beside)\b[^?]*"
      r"\btomato(?:es)?\b|\bbad companions?\b[^?]*\btomato\w*\b",
      "Keep from tomatoes: potatoes, peppers and eggplant in the same spot year to year (they share blight and wilt: "
      "rotate the family on a 3 to 4 year cycle), corn (the same worm, the earworm), fennel, brassicas like cabbage and "
      "broccoli, and black walnut trees (their roots poison tomatoes). Good with them: basil, marigolds, carrots, onions, "
      "lettuce and borage."),
-    (r"\b(?:what|which)\b[^?]*\b(?:plant|grow)\w*\b[^?]*\btogether\b|\bcompanion plant\w*\b|\bgood companions?\b",
+    (r"\b(?:plant|grow)\w*\b[^?]*\btogether\b|\bcompanion plant\w*\b|\bgood companions? (?:for|of) "
+     r"(?:my |the |a )?(?:tomato\w*|potato\w*|peppers?|carrots?|onions?|beans?|peas|corn|squash|cucumbers?|cabbage|"
+     r"lettuce|vegetables?|garden|herbs?)\b",
      "Good neighbors in the garden: tomatoes with basil, marigolds, carrots and onions; the three sisters, corn, pole "
      "beans and squash; carrots with onions and leeks; cabbage family with dill, onions and nasturtiums; beans and peas "
      "near nearly anything but onions and garlic. Keep apart: onions and garlic from beans and peas, the tomato family "
@@ -123,10 +130,28 @@ RULES = (
 )
 
 
+# a business, money, livestock, pots, cuttings, onion sets or scallions are never a field crop's guide (the review,
+# 2026-12-02: "how do I start a tomato business" had got the tomato guide)
+_NOT_GROWING = re.compile(r"\b(?:business|sell\w*|profit|money|sauce|farm|market|pigs?|chickens?|hens|cattle|cows?|"
+                          r"goats?|kids|dogs?|pots?|containers?|buckets?|bags?|cuttings?|vines?|green onions?|scallions?|"
+                          r"onion sets?|from sets|hydroponic\w*|indoors? (?:all year|year round))\b", re.I)
+_CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|asparagus)"
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`RULES`, the first that matches; a row with
-    no answer stops, leaving the words to the model), or None."""
+    no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
+    sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
+    (the companions' rows, checked first)."""
     said = str(words or "")
+    if _NOT_GROWING.search(said):
+        return None
+    if re.search(r"\btogether\b", said, re.I):  # "potatoes and tomatoes together": the companions' answer first
+        for pattern, answer in RULES[-2:]:
+            if re.search(pattern, said, re.I):
+                return answer
+    if re.search(_GROW, said, re.I) and len({m.lower() for m in re.findall(_CROPS, said, re.I)}) > 1:
+        return None
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer

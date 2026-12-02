@@ -5,7 +5,8 @@ tests.test_seventy_seventh_sweep
 A growing sweep (2026-12-02): how to grow potatoes, tomatoes, peppers, carrots, onions from seed, strawberries,
 blueberries (and their pH), raspberries and asparagus (and when to cut it); forked carrots, peppers not setting,
 squash flowers falling and leggy seedlings; companions and tomatoes' bad neighbors (core/crop_growing), each where the
-model had answered; and raspberries' pruning (core/orchard.BRAMBLES), where "prune" had been read as the plums'.
+model had answered; and raspberries' pruning (core/orchard.BRAMBLES), where "prune" had been read as the plums';
+and a fresh review's cases (a tomato business, companions for kids, two crops at once, split carrots, brambles).
 """
 
 from __future__ import annotations
@@ -52,3 +53,29 @@ def test_raspberries_are_pruned_as_canes_never_as_plums():
     assert _route("when do I prune raspberries?") == ("prune_when", True)
     assert orchard.prune_when(None, "when should I prune my plum trees?").startswith("Plum trees")
     assert orchard.kind_in(orchard.without_prune("when do I prune my roses")) is None
+
+
+def test_the_review_of_the_growing_round():
+    """A tomato business, money, pigs, companions for kids or a dog, two crops at once, onion sets, scallions and a
+    bucket never a crop's guide; "together" the companions'; "can't plant next to", "which plants are bad", "aren't
+    producing" and pepper blossoms answered; split carrots from water; potatoes at pH 5 to 6; brambles each their own
+    pruning, never rose canes (the review, 2026-12-02)."""
+    for words in ("how do I start a tomato business", "how do I grow tomatoes for profit",
+                  "how do I raise money for tomato seeds", "how do we raise pigs on potatoes",
+                  "what are good companions for my kids", "what are good companions for a dog",
+                  "how do i plant onions and potatoes", "how do I grow onions from sets", "how do I grow green onions",
+                  "how do i grow potatoes in a bucket"):
+        assert crop_growing.grow_rule(None, words) is None, words
+        assert _route(words) is None, words
+    assert crop_growing.grow_rule(None, "how do I grow potatoes and tomatoes together").startswith("Good neighbors")
+    for words, start in (("what can't I plant next to tomatoes", "Keep from tomatoes"),
+                         ("which plants are bad companions for tomatoes", "Keep from tomatoes"),
+                         ("why are my pepper blossoms dropping", "Peppers not setting fruit"),
+                         ("why aren't my peppers producing", "Peppers not setting fruit"),
+                         ("why are my carrots splitting", "Split or cracked carrots come from water")):
+        assert crop_growing.grow_rule(None, words).startswith(start), words
+        assert _route(words) == ("grow_rule", True), words
+    assert "5.0 to 6.0" in crop_growing.grow_rule(None, "how do I grow potatoes?")
+    assert "Erect blackberries" in orchard.BRAMBLES and "Black raspberries" in orchard.BRAMBLES
+    assert _route("how do I prune my blackberry bushes") == ("prune_when", True)
+    assert orchard.prune_when(None, "when do I prune my rose canes") != orchard.BRAMBLES
