@@ -21,6 +21,9 @@ days, against what the essentials take. Without readings in kWh it says so.
 its newest charge reading (a "Battery Bank" energy source's % meter) and the sun's average day, with the outage when
 one is on.
 
+**Charging the bank** (`charge_time`): "how long will it take my generator to charge my batteries?", from its size,
+its charge, and the charger's amps and volts or watts (a sweep, 2026-12-01).
+
 **One load's cost** (`say_load_cost`): "how much does it cost to run my freezer?", a month and a year at his rate.
 
 **The biggest loads** (`say_biggest`): "what's using the most power?", the essentials by kWh a day, most first.
@@ -309,3 +312,47 @@ def say_load_cost(context, words: str = "") -> str:
             + ("" if mine else ", a typical one's") + f"): {found['kwh_day']:g} kWh a day, about {money(month)} a month "
             f"and {money(month * 12)} a year at {money(rate)} a kWh" + ("" if his_rate else " (a typical rate)")
             + ". A plug-in watt meter for a day shows what yours really draws.")
+
+
+CHARGE_EFFICIENCY = 0.85  # the charger's and the battery's losses together
+
+
+def charge_time(context, words: str = "") -> str:
+    """For "how long will it take my generator to charge my batteries?": the battery's usable kilowatt-hours (his
+    words, else `power.battery_kwh`), how much to put back (from the charge his words say, else his bank's newest
+    reading, `battery_charge`, else from empty), over what the charger puts in (its amps at the bank's volts, or its
+    watts, from his words) less `CHARGE_EFFICIENCY`; asks for what's missing. Lead-acid slows for the last fifth."""
+    import re
+
+    from core import person_settings
+
+    said = str(words or "")
+    size = re.search(r"(\d+(?:\.\d+)?)\s*kwh\b", said, re.I)
+    kwh = float(size.group(1)) if size else float(person_settings.get(context, "power.battery_kwh", 0) or 0) \
+        if getattr(context, "config", None) is not None else (float(size.group(1)) if size else 0.0)
+    if not kwh:
+        return ("How big is the battery bank? Tell me its usable kilowatt-hours (\"my battery is 10 kWh\"), and the "
+                "charger, like \"a 40 amp charger on a 48 volt bank\".")
+    at = re.search(r"(?:at|from)\s+(\d{1,3})\s*%", said, re.I)
+    if at:
+        start = float(at.group(1))
+    else:
+        reading = battery_charge(context)
+        start = reading[0] if reading else 0.0
+    amps = re.search(r"(\d+(?:\.\d+)?)\s*(?:a|amps?)\b(?:\s*(?:battery )?charger)?", said, re.I)
+    volts = re.search(r"(\d{2})\s*(?:v|volts?)\b", said, re.I)
+    watts = re.search(r"(\d[\d,]*)\s*(?:w|watts?)\s*(?:battery )?charger", said, re.I)
+    if amps and volts:
+        power = float(amps.group(1)) * float(volts.group(1))
+    elif watts:
+        power = float(watts.group(1).replace(",", ""))
+    else:
+        return (f"A {kwh:g} kWh bank from {start:g}% needs {kwh * (100 - start) / 100:.1f} kWh put back. How much does "
+                "the charger put in? Say its amps and the bank's volts (\"a 40 amp charger on a 48 volt bank\") or its "
+                "watts. The generator only has to cover the charger's draw plus a little.")
+    need = kwh * (100 - start) / 100
+    hours = need / (power / 1000 * CHARGE_EFFICIENCY)
+    return (f"Putting back {need:.1f} kWh ({start:g}% to full on a {kwh:g} kWh bank) at {power:,.0f} W in: about "
+            f"{hours:.1f} hours of generator time, with {round((1 - CHARGE_EFFICIENCY) * 100)}% lost to charging. "
+            "Lithium charges at nearly full rate to the top; lead-acid slows for its last fifth, so add 2 to 3 hours "
+            "there, or stop at 80 to 90% and let the sun finish it.")

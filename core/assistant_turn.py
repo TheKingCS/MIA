@@ -1964,6 +1964,18 @@ _OWN_TOOLS = (
                                    r"begin)(?: an?)? (?:off[- ]?grid|self[- ]?(?:sufficient|reliant)|homestead)\w*\b.*$",
                                    re.I), False),
     # "how long will my batteries last?" in an outage got the outage's checklist, not the hours (the second sweep)
+    # the hours to charge his bank (core/power_picture.charge_time; a sweep, 2026-12-01: the model had it)
+    ("battery_charge_time", re.compile(r"^(?!.*\b(?:phone|laptop|car|truck|drill|watch|tablet|ipad|airpods|e-?bike|mower|"
+                                       r"golf cart|tools?|flashlight|camera)\b)\s*(?:hey mia,? )?how (?:long|many hours) "
+                                       r"(?:will|would|does|do) (?:it take (?:(?:my |the |our |a )?(?:generator|charger|"
+                                       r"solar|sun) )?to |(?:i|we) (?:need|have) "
+                                       r"to run (?:my |the |our )?generator to )?(?:charge|recharge|fill|top up|top off) "
+                                       r"(?:my |the |our )?[^?]{0,80}?(?:batter(?:y|ies)|battery bank|bank|power ?wall)"
+                                       r"[^?]{0,100}?\s*[?.!]*\s*$|^(?!.*\b(?:phone|laptop|car|truck|drill|watch|tablet|"
+                                       r"ipad|airpods|e-?bike|mower|golf cart|tools?|flashlight|camera)\b)\s*(?:hey mia,? )?"
+                                       r"how long (?:to|does it take to) "
+                                       r"(?:charge|recharge) (?:my |the |our |a )?[^?]{0,40}?(?:batter(?:y|ies)|battery "
+                                       r"bank|power ?wall)[^?]{0,100}?\s*[?.!]*\s*$", re.I), True),
     ("battery_hours", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many hours) (?:will|would|can|does|do) (?:my |the |our )?"
                                  r"(?:batter(?:y|ies)|battery bank|power ?wall)(?: bank)? (?:last|run|carry|hold)"
                                  r"(?: (?:us|me|the house|the essentials))?(?: (?:tonight|without sun|with no sun|"
@@ -2156,8 +2168,11 @@ _OWN_TOOLS = (
     # only for one of his loads (the gate in _own_tool_for): never the car, the business or an ad
     ("load_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much|what) (?:does|do|will) it cost to run (?:my|the|our|a|an) "
                              r"[a-z ]{2,30}|what does (?:my|the|our|a) [a-z ]{2,30} cost to run|how much (?:does|do) (?:my|"
-                             r"the|our|a) [a-z ]{2,30} cost to run)(?: (?:a|per|each) (?:month|year|day))?"
-                             r"\s*[?.!]*\s*$", re.I), True),
+                             r"the|our|a) [a-z ]{2,30} cost to run|how many (?:watts|amps|kwh|kilowatt hours) (?:does|"
+                             r"do|will) (?:my|the|our|a|an) [a-z ]{2,30} (?:use|draw|pull|take|need)|how much (?:power|"
+                             r"electricity) (?:does|do|will) (?:my|the|our|a|an) [a-z ]{2,30} (?:use|draw|pull|take))"
+                             r"(?: (?:a|per|each) (?:month|year|day))?\s*[?.!]*\s*$", re.I), True),
+    # (a sweep, 2026-12-01: "how many watts does my well pump use?" went to the model; the load's answer has its watts)
     ("garden_water", re.compile(r"^\s*(?:hey mia,? )?(?:how much water|how many gallons(?: of water)?) (?:does|do|will) "
                                 r"(?:my|the|our|a) (?:\d+(?:\.\d+)? ?(?:ft |feet )?(?:by|x) ?\d+(?:\.\d+)? ?(?:ft |feet )?)?"
                                 r"(?:garden|beds|vegetable garden|raised beds) need(?: a week| each week| a day)?"
@@ -2293,7 +2308,9 @@ _OWN_TOOLS = (
                                r"(?:year|spring|winter))?(?: (?:from|with) (?:our|my|the) (?:own )?(?:maple )?trees)?|how (?:do|can|would) (?:i|we) make (?:my own |our own )?maple syrup|"
                                r"how many (?:maple )?(?:trees|taps) (?:do|would|will) (?:i|we) need (?:for|to make) (?:a|one|"
                                r"two|three|half a|\d+(?:\.\d+)?) (?:gallons?|quarts?|pints?)(?: of (?:maple )?syrup)?|when "
-                               r"(?:do|should|can) (?:i|we) tap (?:my |our |the )?(?:maple )?trees|how much sap (?:do|does|"
+                               r"(?:do|should|can) (?:i|we) tap (?:my |our |the )?(?:maple )?trees|how many gallons of "
+                               r"sap (?:for|to make|does it take (?:for|to make)|do (?:i|we) need for) (?:a|one|\d+) "
+                               r"(?:gallons?|quarts?)(?: of (?:maple )?syrup)?|how much sap (?:do|does|"
                                r"would) (?:i|we|it) (?:need|take) (?:for|to make) (?:a|one|\d+) (?:gallons?|quarts?)(?: of "
                                r"syrup)?)\s*[?.!]*\s*$", re.I), True),
     # a side business from what he has (the twentieth sweep: the business plan had asked what his skills were)
