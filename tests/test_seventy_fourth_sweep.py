@@ -5,7 +5,8 @@ tests.test_seventy_fourth_sweep
 A money sweep of the homestead's enterprises (2026-12-02): what meat chickens, pigs, honey, garlic, a market garden,
 hay, timber, cow-calf, plant starts and woodworking goods usually make less their costs (core/enterprise_sums), and
 the small place's best bets, each where the model had answered; "selling eggs" still his own flock's answer, and
-stocks, a job's pay and a food truck never these.
+stocks, a job's pay and a food truck never these; and a fresh review's cases (hay's bales, garlic beds an acre,
+guinea pigs, beeswax candles, his own takings).
 """
 
 from __future__ import annotations
@@ -48,3 +49,20 @@ def test_the_best_bets_and_what_is_never_these():
         assert enterprise_sums.enterprise(None, words) is None or _route(words) is None, words
         assert _route(words) is None, words
     assert _route("how much can I make selling eggs?") is None  # his flock's own answer (core/egg_sales)
+
+
+def test_the_review_of_the_enterprise_round():
+    """Hay's bales agree with its tons, an acre holds 80 to 100 garlic beds, calves at today's prices; guinea pigs,
+    beeswax candles, hay rides, garlic powder, a calf's milk, house plants and sourdough starts never these; his own
+    takings ("how much do I make from my hives?") his records' (the review, 2026-12-02)."""
+    hay = enterprise_sums.enterprise(None, "how much does hay sell for?")
+    assert "about 40 to 100 small square bales" in hay
+    assert "80 to 100 such beds" in enterprise_sums.enterprise(None, "how much can I make growing garlic?")
+    assert "a pound" in enterprise_sums.enterprise(None, "how much can I make from a cow calf operation?")
+    for words in ("how much can I make from guinea pigs", "how much can I make with bees wax candles",
+                  "how much can I make selling hay rides", "how much can I make selling garlic powder",
+                  "how much can I make from my calves' milk", "how much can I make selling house plants",
+                  "how much can I make selling starts of sourdough", "how much do I make from my hives",
+                  "how much do I make from my pigs", "how much do people make from pork belly futures"):
+        assert enterprise_sums.enterprise(None, words) is None, words
+    assert enterprise_sums.enterprise(None, "how much can I make selling plants?").startswith("Plant starts")

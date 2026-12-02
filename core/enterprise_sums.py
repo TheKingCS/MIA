@@ -51,11 +51,12 @@ def _honey(m: Callable) -> str:
 
 
 def _garlic(m: Callable) -> str:
-    """Pure logic. Garlic by the 100 ft bed."""
+    """Pure logic. Garlic by the 100 ft bed, the seed heads kept, and the beds an acre holds."""
     return (f"Garlic, by the 100 ft bed planted 4 rows 6 in apart: about 750 to 800 cloves from about 25 to 30 lb of seed "
             f"garlic ({m(250)} to {m(450)} the first year; save your biggest heads after that). Sold at about {m(1.5)} "
             f"to {m(3)} a head or {m(10)} to {m(16)} a pound, a bed brings about {m(1000)} to {m(2000)}, and about "
-            f"{m(800)} to {m(1800)} clear from the second year on. An acre is about 40 such beds, but harvest and "
+            f"{m(800)} to {m(1800)} clear from the second year on (less the fifth or so of the heads you keep for seed). An "
+            "acre is about 80 to 100 such beds with their paths, but harvest and "
             "curing take hands; most small growers start with one or two.")
 
 
@@ -69,9 +70,9 @@ def _market_garden(m: Callable) -> str:
 
 
 def _hay(m: Callable) -> str:
-    """Pure logic. Hay's yield and price."""
-    return (f"Hay: a good grass or grass-mix field gives about 2 to 4 tons an acre a year in 2 or 3 cuttings (about 100 to "
-            f"200 small square bales of 40 to 50 lb an acre a cutting). Small squares sell for about {m(5)} to {m(12)} a "
+    """Pure logic. Hay's yield (tons and the bales they make a cutting) and price."""
+    return (f"Hay: a good grass or grass-mix field gives about 2 to 4 tons an acre a year in 2 or 3 cuttings (about 40 to "
+            f"100 small square bales of 40 to 50 lb an acre a cutting). Small squares sell for about {m(5)} to {m(12)} a "
             f"bale, rounds about {m(40)} to {m(100)}, about {m(150)} to {m(300)} a ton, more in a drought. Making it "
             f"costs about {m(80)} to {m(150)} an acre a cutting in fuel, twine and wear, or custom work at about "
             f"{m(20)} to {m(35)} an acre to cut and {m(1)} to {m(2)} a bale to bale. Many fields are hayed on "
@@ -88,20 +89,21 @@ def _timber(m: Callable) -> str:
 
 
 def _cow_calf(m: Callable) -> str:
-    """Pure logic. A cow-calf herd's year."""
-    return (f"Cow-calf: each cow raises a calf a year sold at about 500 to 600 lb at weaning; at about {m(2.5)} to "
-            f"{m(3.5)} a pound (cattle prices swing hard, and are high now) a calf brings about {m(1250)} to {m(2100)}. "
+    """Pure logic. A cow-calf herd's year: a calf's price, a cow's keep, the acres a pair takes."""
+    return (f"Cow-calf: each cow raises a calf a year sold at about 500 to 600 lb at weaning; at about {m(3)} to "
+            f"{m(4)} a pound (cattle prices swing hard, and are high now) a calf brings about {m(1500)} to {m(2400)}. "
             f"A cow costs about {m(700)} to {m(1200)} a year to keep (hay most of all, then minerals, vet and the "
-            f"bull's share), so about {m(200)} to {m(900)} a cow clear in good years and little in bad ones. It "
-            "takes about 1.5 to 2 acres of good pasture a pair, and buying the cows is the big cost.")
+            f"bull's share), so about {m(300)} to {m(1200)} a cow clear in good years, less for every cow that doesn't "
+            "wean a calf, and little in bad years. It takes about 2 to 5 acres of pasture a pair in most places, plus "
+            "hay ground, and buying the cows is the big cost.")
 
 
 def _plants(m: Callable) -> str:
-    """Pure logic. Selling vegetable and flower starts."""
+    """Pure logic. Selling vegetable and flower starts, and the nursery license many states ask for."""
     return (f"Plant starts: a 4-pack or a 4 in pot of vegetables or herbs sells for about {m(3)} to {m(6)}, costing about "
             f"{m(0.50)} to {m(1)} in soil, pot and seed, so about {m(2)} to {m(5)} each clear. A greenhouse bench or "
-            f"two in spring can bring {m(1000)} to {m(5000)}; tomatoes, peppers and herbs sell first. Most states "
-            "need a nursery license to sell plants; it's usually cheap.")
+            f"two in spring can bring {m(1000)} to {m(5000)}; tomatoes, peppers and herbs sell first. Many states "
+            "need a nursery license to sell plants (some exempt small vegetable-start growers); it's usually cheap.")
 
 
 def _wood_goods(m: Callable) -> str:
@@ -116,27 +118,32 @@ def _wood_goods(m: Callable) -> str:
 # (what his words name, the sums), the most exact first
 ENTERPRISES = (
     (r"\b(?:meat chickens?|broilers?|cornish cross|meat birds?)\b", _meat_chickens),
-    (r"\b(?:pigs?|hogs?|feeder pigs?|pork)\b", _pigs),
-    (r"\b(?:honey|bees?|bee ?hives?|hives?|beekeeping)\b", _honey),
-    (r"\bgarlic\b", _garlic),
+    (r"(?<!guinea )\b(?:pigs?|hogs?|feeder pigs?|pork)\b(?! (?:roast|ears|skin|rinds?|belly futures))", _pigs),
+    (r"\b(?:honey|bees?|bee ?hives?|hives?|beekeeping)\b(?! ?(?:wax|pollen))", _honey),
+    (r"\bgarlic\b(?! (?:powder|salt|bread|butter|press))", _garlic),
     (r"\bmarket gardens?\b|\b(?:vegetables?|veggies|produce) (?:farm|garden)\b", _market_garden),
-    (r"\bhay\b", _hay),
+    (r"\bhay\b(?! (?:rides?|wagons? rides?|mazes?))(?![^?]*\b(?:hauling|truck)\b)", _hay),
     (r"\b(?:timber|standing trees|woodlot)\b", _timber),
-    (r"\bcow[- ]?calf\b|\bbeef cattle\b|\bcalves\b", _cow_calf),
-    (r"\b(?:plants|plant starts|seedlings|starts|transplants)\b", _plants),
+    (r"\bcow[- ]?calf\b|\bbeef cattle\b|\bcalves\b(?!'? milk)", _cow_calf),
+    (r"\b(?:plant starts|vegetable starts|veggie starts|tomato starts|seedlings|transplants|vegetable plants|"
+     r"(?:selling|sell) (?:plants|starts))\b(?! of sourdough)", _plants),
     (r"\b(?:woodworking|cutting boards?|charcuterie boards?|wood (?:items|goods|crafts|products)|slab tables?)\b",
      _wood_goods),
 )
-_NOT_THESE = re.compile(r"\b(?:stock|stocks|crypto|bitcoin|my job|a job|an hour|per hour|salary|youtube|online)\b", re.I)
+_NOT_THESE = re.compile(r"\b(?:stock|stocks|crypto|bitcoin|futures|my job|a job|an hour|per hour|salary|youtube|"
+                        r"candles?|house ?plants?|sourdough|guinea pigs?)\b", re.I)
+# his own takings ("how much do I make from my hives?") are his records' (money_made, product_margin), never typical
+_HIS_OWN = re.compile(r"\bhow much (?:money )?do (?:i|we) (?:make|earn|net|clear)\b[^?]*\b(?:my|our|the)\b", re.I)
 
 
 def enterprise(context, words: str = "") -> Optional[str]:
     """For "how much can I make raising pigs?": the enterprise his words name, its usual income less its usual costs
-    (`ENTERPRISES`), every figure through core.region.money; None for one it doesn't have, or a job or stocks."""
+    (`ENTERPRISES`), every figure through core.region.money; None for one it doesn't have, a job, stocks or a craft
+    (`_NOT_THESE`), or his own takings asked ("how much do I make from my hives?": `_HIS_OWN`, his records')."""
     from core.region import money
 
     said = str(words or "")
-    if _NOT_THESE.search(said):
+    if _NOT_THESE.search(said) or _HIS_OWN.search(said):
         return None
 
     def m(v: float) -> str:
