@@ -261,20 +261,24 @@ def due_date(animal: str, bred: date, today: date) -> str:
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
-    young, then the rest; "should I get goats or pigs?" side by side (`compare`) and "what animals should I start
-    with?" (`START_WITH`) first."""
+    young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
+    I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\b(?:what|which) (?:animals?|livestock)\b[^?]*\b(?:start|first|begin)\b|\bstart with\b[^?]*\b"
                  r"(?:animals?|livestock)\b", said, re.I):
         return START_WITH
-    if re.search(r"\bshould (?:i|we) (?:get|raise|keep|buy|start)\b|\b(?:better|worth it)\b|\bor\b", said, re.I):
+    # a choice of animals only when asked as one ("should I get...", "goats or pigs better?"), never a bare "or" in
+    # "bred on March 3 or 4" or "how long are goats or sheep pregnant?" (the review)
+    choosing = re.search(r"\bshould (?:i|we) (?:get|raise|keep|buy|start)\b", said, re.I) or (
+        re.search(r"\bor\b", said, re.I) and re.search(r"\b(?:better|worth it|which)\b", said, re.I))
+    if choosing:
         pattern = {k: (r"chickens?|hens?|layers?" if k == "chicken" else r"ducks?" if k == "duck"
                        else GESTATION[k][0],) for k in PROFILE}
         plain = re.sub(r"\bdoes\s+(?=(?:a|an|my|the|it)\b)", "", said)
         hits = [(m.start(), k) for k, (p,) in pattern.items() for m in [re.search(rf"\b(?:{p})\b", plain, re.I)] if m]
         found = [k for _at, k in sorted(hits)]  # in the order he said them ("goats or pigs": goats first)
-        if found and re.search(r"\bshould (?:i|we) (?:get|raise|keep|buy|start)\b|\bor\b", said, re.I):
+        if found:
             return compare(found[:3])
     if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
         return WORMING

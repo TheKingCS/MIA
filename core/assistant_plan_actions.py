@@ -393,12 +393,14 @@ def cost_reply(context, words: str) -> Optional[str]:
     the model said there was nothing to price): the calculator's list at his size priced by core/build_cost.say (his
     own prices, his price book, then typical prices said as estimates). A house is build_cost.say_house's; no size, the
     size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); what to charge to build it
-    for someone (`charge_for`, "should I charge"); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
+    for someone (`charge_for`, "should I charge": the word "charge" alone let past the past-job words); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
     running power to one, a kit: `_NOT_BUILDING`) or name nothing she works out."""
     said = str(words or "")
     charging = bool(_CHARGE_ASK.search(said))  # building it for someone else: materials, his hours, a margin
     calc = structure_for(said) if (_COST_ASK.search(said) or charging) and not _NOT_BUILDING.search(said) else ""
-    if not calc or calc == "house" or (_NOT_MATERIALS.search(said) and not charging):
+    # charging: only the word "charge" passes; a post count, "around" or a perimeter still don't (the review)
+    if not calc or calc == "house" or _NOT_MATERIALS.search(re.sub(r"\bcharge\b", "", said, flags=re.I) if charging
+                                                           else said):
         return None
     if not size_words(said):
         name = next((n for names, c in STRUCTURES if c == calc for n in names if n in said.lower()), "")
@@ -428,13 +430,20 @@ MARGIN = 0.15  # tools, travel, the trips to the store, and a profit, on top of 
 
 def charge_for(context, words: str, result) -> str:
     """What to charge to build it for someone: the materials at his size (core/build_cost, with its contingency),
-    his hours at his rate when he says the hours (`workshop.labor_rate_per_hour`), and `MARGIN` on top; asks for
-    the hours or the rate when one's missing, never guessing a job's hours."""
+    his hours at his rate when he says the hours ("40 hours", or "3 days at 8 hours a day": 24) at his
+    `workshop.labor_rate_per_hour`, and `MARGIN` on the whole; asks for the hours or the rate when one's missing,
+    never guessing a job's hours."""
     from core import build_cost
     from core.region import money
 
     materials = build_cost.total_with_contingency(context, result)
-    hours = re.search(r"\b(\d{1,3}(?:\.\d)?)\s*(?:hours?|hrs?)\b", str(words or ""), re.I)
+    said = str(words or "")
+    # "3 days at 8 hours a day" is 24 hours, never 8 (the review); a day count alone isn't hours: asked
+    per_day = re.search(r"\b(\d{1,2})\s*days?\b[^?]{0,20}?\b(\d{1,2}(?:\.\d)?)\s*(?:hours?|hrs?)\s*(?:a|per|each)\s*day\b",
+                        said, re.I)
+    hours = None if per_day else re.search(r"\b(\d{1,3}(?:\.\d)?)\s*(?:hours?|hrs?)\b", said, re.I)
+    total_hours = (float(per_day.group(1)) * float(per_day.group(2)) if per_day else
+                   float(hours.group(1)) if hours else None)
     rate = 0.0
     try:
         from core.print_shop import _number, _setting
@@ -447,14 +456,15 @@ def charge_for(context, words: str, result) -> str:
     if not rate:
         return (head + f" Then your time: set your rate (\"my rate is {money(35)} an hour\") and tell me the hours "
                 "you expect, and I'll put the price together.")
-    if not hours:
+    if not total_hours:
         return (head + f" Then your time at your {money(rate)} an hour: how many hours do you expect? Ask again with "
                 "them (\"...a 6 by 8 coop, about 20 hours\") and I'll put the price together.")
-    time_cost = float(hours.group(1)) * rate
+    time_cost = total_hours * rate
     total = (materials + time_cost) * (1 + MARGIN)
-    return (head + f" Your time: {float(hours.group(1)):g} hours at {money(rate)} is {money(time_cost, ',.0f')}. "
-            f"With {MARGIN:.0%} for tools, travel and profit: charge about {money(total, ',.0f')}. Quote materials "
-            "at cost or ask for them up front, and put the price and what's included in writing.")
+    return (head + f" Your time: {total_hours:g} hours at {money(rate)} is {money(time_cost, ',.0f')}. With "
+            f"{MARGIN:.0%} on the whole for tools, travel, the store runs and profit: charge about "
+            f"{money(total, ',.0f')}. Ask for the materials money up front, and put the price and what's included in "
+            "writing.")
 
 
 # "I want to build a 10 by 12 shed": a build he's planning, said with its size (the twenty-first live sweep: the

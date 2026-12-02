@@ -144,7 +144,8 @@ def firewood_price(context, words: str = "") -> str:
 def sell_or_burn(context, words: str = "") -> str:
     """For "should I sell firewood or burn it?": what a cord fetches sold (`CORD_PRICE`) against what it saves in the
     heat it replaces, a cord's 20 million BTU at an EPA stove's 70% (core/heat_cost), for each fuel at his own price
-    where he's given one, else the typical; and so which pays more, his heat said first when he names it."""
+    where he's given one, else the typical; and so which pays more, his heat said first when he names it, the summary
+    following the rows' own verdicts."""
     from core import heat_cost
     from core.region import money
 
@@ -162,14 +163,30 @@ def sell_or_burn(context, words: str = "") -> str:
     named = next((r for r in rows if re.search(rf"\b{r[0].id.replace('_', ' ')}\b", said)), None)
     out = [f"Sold, a seasoned cord brings about {money(low, ',.0f')} to {money(high, ',.0f')}. Burned instead, its heat "
            f"(about {delivered:g} million BTU in an EPA stove) saves what that heat costs you otherwise:"]
+    by_verdict: dict = {"burn it": [], "sell it": [], "about even": []}
     for fuel, saved, mine in ([named] if named else []) + [r for r in rows if r is not named]:
         verdict = "burn it" if saved > high else "sell it" if saved < low else "about even"
-        out.append(f"{fuel.name.split(' (')[0]}, about {money(saved, ',.0f')} a cord"
+        short = fuel.name.split(" (")[0]
+        by_verdict[verdict].append(short)
+        out.append(f"{short}, about {money(saved, ',.0f')} a cord"
                    f"{' at your price' if mine else ' at a typical price'} ({verdict});")
-    tail = (" So if you heat with propane, oil or plain electric, burning your own wood is usually worth more than "
-            "selling it; with natural gas or a heat pump, selling pays more. Either way the cutting is the same work; "
-            f"selling adds the delivery. Tell me your fuel's price (\"propane is {money(2.5)} a gallon\") and it's your "
-            "number.")
+
+    def joined(names: list) -> str:
+        """"propane, heating oil and electric baseboard"."""
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+    # the summary follows the rows' own verdicts, never a fixed sentence (the review: a heat pump "about even" had been
+    # summed up as "selling pays more")
+    said_up = []
+    if by_verdict["burn it"]:
+        said_up.append(f"if you heat with {joined(by_verdict['burn it'])}, burning your own wood is worth more than "
+                       "selling it")
+    if by_verdict["sell it"]:
+        said_up.append(f"with {joined(by_verdict['sell it'])}, selling pays more")
+    if by_verdict["about even"]:
+        said_up.append(f"with {joined(by_verdict['about even'])}, it's about even")
+    tail = (" So " + "; ".join(said_up) + ". Either way the cutting is the same work; selling adds the delivery. "
+            f"Tell me your fuel's price (\"propane is {money(2.5)} a gallon\") and it's your number.")
     return " ".join(out).rstrip(";") + "." + tail
 
 

@@ -33,7 +33,9 @@ TOOLS = {
     "generator": (r"generators?", (60, 100), (500, 1500), "a portable one; it also covers outages, renting never "
                                                            "does when they come"),
     # a sweep of decisions (2026-12-01): "should I buy a tractor?" had gone to the model
-    "tractor": (r"(?:compact |sub-?compact |small |used )?tractors?", (150, 300), (20000, 35000),
+    # never a lawn or garden tractor (a riding mower) or Tractor Supply (the review)
+    "tractor": (r"(?<!lawn )(?<!garden )(?<!riding )(?:compact |sub-?compact |small |used )?tractors?(?! supply)",
+                (150, 300), (20000, 35000),
                 "a 25 hp compact with a loader new, a used one about half; it does many jobs (mowing, moving "
                 "dirt and hay, snow, a tiller or post auger on it), so count every job's days, and a used one plus its "
                 "upkeep often beats both"),
@@ -42,7 +44,10 @@ _DAYS = re.compile(r"(\d{1,3}|one|two|three|four|five|six|ten)\s*(?:days?|times)
 _WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10}
 _RENT = re.compile(r"rent(?:s|ing|al)?[^$\d]{0,20}\$?\s?(\d[\d,]*)(?: dollars)?\s*(?:a|per|/)\s*day", re.I)
 _BUY = re.compile(r"(?:buy(?: one| it)?(?: new)?(?: for)?|costs?|price is|pay)\s*\$\s?(\d[\d,]*)|\$\s?(\d[\d,]*)\s*new|"
-                  r"\bbuy (?:a|an|the|one)\b[^$?]{1,30}?\bfor\s*\$\s?(\d[\d,]*)",
+                  # "buy a used tractor for $12,000": up to three plain words between, never "for my neighbor" or
+                  # "$5 a day" (the review)
+                  r"\bbuy (?:a|an|the|one)\s+(?:(?!(?:for|my|his|her|our|their|your|the)\b)[a-z-]+\s+){1,3}for\s*\$\s?"
+                  r"(\d[\d,]*)(?!\s*(?:a|per|/|an)\s*(?:day|hour|week))",
                   re.I)  # never "rents for $85"; "buy a tractor for $12,000" (2026-12-01)
 
 

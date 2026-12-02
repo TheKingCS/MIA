@@ -76,7 +76,7 @@ def test_a_tractor_bought_or_rented_and_his_own_price_read():
 
 
 def test_what_to_charge_to_build_it_for_someone(monkeypatch):
-    """Materials at his size, his hours at his rate when said, a margin on top; asks for what's missing, and a past
+    """Materials at his size, his hours at his rate when said, a margin on the whole; asks for what's missing, and a past
     charge ("what did the fence guy charge?") stays the model's."""
     from types import SimpleNamespace
 
@@ -87,6 +87,6 @@ def test_what_to_charge_to_build_it_for_someone(monkeypatch):
     assert said.startswith("For a 6 x 8 ft chicken coop for 12 hens: materials about $") and "set your rate" in said
     monkeypatch.setattr("core.print_shop._setting", lambda c, key: 35.0)
     said = plans.cost_reply(context, "how much should I charge someone for building a 10 by 12 shed, about 40 hours?")
-    assert "Your time: 40 hours at $35.00 is $1,400." in said and "With 15% for tools, travel and profit" in said
+    assert "Your time: 40 hours at $35.00 is $1,400." in said and "With 15% on the whole for tools, travel, the store runs and profit" in said
     assert "how many hours do you expect?" in plans.cost_reply(context, "how much should I charge to build a 6 by 8 coop?")
     assert plans.cost_reply(context, "what did the fence guy charge?") is None

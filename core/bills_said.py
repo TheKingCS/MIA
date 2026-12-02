@@ -38,7 +38,7 @@ KINDS = {
     "rent": r"rent",
     "mortgage": r"mortgage|home loan",
     "water": r"water|sewer",
-    "propane": r"propane|gas",
+    "propane": r"propane|lp",  # never "gas" (gasoline for the truck)
 }
 
 
@@ -53,14 +53,16 @@ def _how_often(recurrence: Optional[str]) -> str:
 
 
 def named(context, words: str) -> Optional[str]:
-    """The bills and debt payments his words name, or None when his words name no kind it knows."""
+    """The bills and debt payments his words name, by whole words ("car" never Carpet or a Credit Card, "rent" never a
+    Rental), or None when his words name no kind it knows."""
     from core.region import money
 
     said = str(words or "").lower()
     kind = next((k for k, pattern in KINDS.items() if re.search(rf"\b(?:{pattern})\b", said)), None)
     if kind is None:
         return None
-    pattern = re.compile(rf"\b(?:{KINDS[kind]})", re.I)
+    # whole words, a plural allowed: "car" never "Carpet" or "Credit Card", "rent" never "Rental" (the review)
+    pattern = re.compile(rf"\b(?:{KINDS[kind]})(?:s|es)?\b", re.I)
     budget = getattr(context, "budget", None)
     rows = []
     for bill in (budget.all_bills() if budget is not None else []):
@@ -151,13 +153,14 @@ def set_rate(context, words: str = "") -> str:
 
 
 def say(context, words: str = "") -> str:
-    """Whichever his words ask (see the module's opening)."""
+    """Whichever his words ask (see the module's opening); "how much do I charge an hour?" his rate."""
     said = str(words or "")
     if re.search(r"\bsubscriptions?\b", said, re.I):
         return subscriptions(context)
     if re.search(r"\b(?:biggest|largest|highest|most expensive)\b[^?]*\bbills?\b", said, re.I):
         return biggest(context)
-    if re.search(r"\b(?:hourly|labor|labour) rate\b|\brate (?:per|an|a) hour\b", said, re.I):
+    if re.search(r"\b(?:hourly|labor|labour) rate\b|\brate (?:per|an|a) hour\b|\bcharge (?:an|per|a) hour\b", said,
+                 re.I):
         return hourly_rate(context)
     return named(context, said) or "Which bill? Like \"how much is my car payment?\""
 
