@@ -28,6 +28,9 @@ sheet's words). From his own records:
   make selling eggs this year?" is the part from the thing named (`from_thing`): his income lines and the shop's
   sales whose name says it (a sweep, 2026-12-01: it went to the model); none that say it, said, with the whole.
 
+`savings_rate`: what came in less what went out over the period, as a share of what came in ("what's my savings
+rate?", a sweep, 2026-12-01).
+
 `period(words, today)` reads "today", "yesterday", "this week", "last week", "this month", "last month", "this year",
 "last year" and a month by name ("in October": the latest one not after today; "in March 2025" that year, said in
 the label); (start, end, label) or None. `only_period` keeps the routes to asks whose rest is only a period.
@@ -116,6 +119,32 @@ def spent(context, words: str, today: Optional[date] = None) -> Optional[str]:
         return f"Nothing logged as spent {label}. Tell me as you spend (\"I spent $30 on groceries\") and I'll keep count."
     top = sorted(by.items(), key=lambda kv: -kv[1])[:3]
     return (f"You spent {_money(total)} {label}. The most: " + ", ".join(f"{c} {_money(v)}" for c, v in top) + ".")
+
+
+def savings_rate(context, words: str = "", today: Optional[date] = None) -> str:
+    """For "what's my savings rate?": what he took in (household income and the shop's sales, `_sources`) less what his
+    household spent, over the period his words say (this year unless said), as a share of what came in; said with
+    what's not counted (money not told to MIA)."""
+    today = today or date.today()
+    start, end, label = period(words, today) or (today.replace(month=1, day=1), today, "this year")
+    budget = getattr(context, "budget", None)
+    if budget is None:
+        return "Your budget isn't on this MIA."
+    came = sum(v for _k, v in _sources(context, start, end))
+    out = sum(budget.total_expenses_by_category(start.isoformat(), end.isoformat(), entity_id="").values())
+    if not came:
+        return (f"Nothing logged as coming in {label}, so there's no rate to work out. Tell me your pay as it comes "
+                f"(\"got paid {_money(1200)}\") and I'll keep it.")
+    if not out:  # nothing spent logged is no 100% rate: the spending just isn't told to MIA
+        return (f"{_money(came)} came in {label}, but no spending is logged, so a rate would only be a guess. Tell me "
+                "as you spend (\"I spent $30 on groceries\") or import a bank statement, and I'll work it out.")
+    kept = came - out
+    rate = kept / came * 100
+    how = ("a strong rate" if rate >= 20 else "a start" if rate >= 5 else "about breaking even" if rate > -5 else
+           "more out than in")
+    return (f"{label[:1].upper() + label[1:]}: {_money(came)} came in and {_money(out)} went out, so you kept "
+            f"{_money(kept)}: a savings rate of {rate:.0f}% ({how}). That's what's logged; money not told to me isn't "
+            "in it.")
 
 
 def biggest(context, words: str, today: Optional[date] = None) -> str:
@@ -508,7 +537,7 @@ def _household(records: list) -> list:
 
 
 def register_money_made_actions(registry) -> None:
-    """Registers money_made (what he took in for a period, read only)."""
+    """Registers money_made (what he took in for a period) and savings_rate (what he kept of it), read only."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -520,4 +549,13 @@ def register_money_made_actions(registry) -> None:
         handler=_made_tool, prompt_arg="question",
         trigger_phrases=("how much money did i make", "how much did i make", "how much did i earn",
                          "how much came in"),
+    ))
+    registry.register(AssistantAction(
+        name="savings_rate", domain="budget",
+        description="His savings rate for a period (this year by default): what came in less what went out, as a "
+                    "share of what came in.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: savings_rate(c, str(a.get("question") or "")), prompt_arg="question",
+        trigger_phrases=("savings rate", "how much am i saving", "what percent am i saving"),
     ))

@@ -90,7 +90,8 @@
       "business_miles",
       "money_leaks",
       "debt_free",
-      "money_made"
+      "money_made",
+      "savings_rate"
     ],
     "actions": [
       "bill.add",
@@ -195,7 +196,8 @@
       "business_miles": "observe",
       "money_leaks": "observe",
       "debt_free": "observe",
-      "money_made": "observe"
+      "money_made": "observe",
+      "savings_rate": "observe"
     },
     "outside": [
       "get_receipt"

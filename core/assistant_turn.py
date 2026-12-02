@@ -2530,6 +2530,17 @@ _OWN_TOOLS = (
                              r"chickens?|birds?) (?:hang|age|rest|sit)|how long (?:should|do|can|to) (?:i |we )?(?:hang|"
                              r"age) (?:a|an|my|the|our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|"
                              r"carcass))\s*[?.!]*\s*$", re.I), True),
+    # buy a tool or rent it, and his savings rate (a sweep, 2026-12-01: the first had been the finds for his projects,
+    # the second the model's); "how much could I save growing my own vegetables?" buy or grow's
+    ("buy_or_rent", re.compile(r"^(?!.*\b(?:grow|growing|food|vegetables|veggies|produce|eggs|meat|house|home|car|truck)\b)"
+                               r"\s*(?:hey mia,? )?(?:should (?:i|we) (?:buy|rent) (?:or (?:buy|rent) )?(?:a|an|the|my|one)? ?"
+                               r"[^?]{2,40}?(?: or (?:buy|rent)(?: (?:one|it))?)?|is it (?:worth|cheaper|better) "
+                               r"(?:buying|to buy|renting|to rent) (?:a|an|the|my)? ?[^?]{2,40}?|(?:buy|rent) or (?:buy|rent) "
+                               r"(?:a|an|the|my)? ?[^?]{2,40}?)(?:[,;] [^?]{0,120})?\s*[?.!]*\s*$", re.I), True),
+    ("savings_rate", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our) savings rate|how much (?:of what i make |of "
+                                r"my (?:pay|income) )?am i (?:saving|keeping)|what percent(?:age)? (?:of my (?:pay|income) "
+                                r")?(?:am i|do i) sav(?:e|ing))(?: (?:this|last) (?:month|year)| so far(?: this year)?)?"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # the pieces a board gives (a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?")
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
@@ -2583,7 +2594,10 @@ _OWN_TOOLS = (
                                r"or buy|grow (?:my|our) own (?:food|vegetables|veggies|produce)(?: (?:than|or) (?:to )?buy"
                                r"(?: it| them)?)?)(?: (?:my|our) (?:own )?(?:food|vegetables|veggies|produce))?|(?:does|do) "
                                r"(?:growing|a garden) (?:my|our) own (?:food|vegetables) (?:save|actually save) (?:me |us )?"
-                               r"money|(?:am i|are we) saving money (?:by )?(?:growing|with the garden|gardening)|should "
+                               r"money|(?:am i|are we) saving money (?:by )?(?:growing|with the garden|gardening)|how much "
+                               r"(?:could|can|would|do|does|will) (?:i|we) save (?:by |from )?(?:growing|gardening|"
+                               r"(?:with |having )?(?:a|the|my|our) garden)(?: (?:my|our) own (?:food|vegetables|veggies|"
+                               r"produce))?|should "
                                r"(?:i|we) (?:buy or grow|grow or buy) (?:my|our) (?:food|vegetables))\s*[?.!]*\s*$", re.I),
      False),
     ("best_layers", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the )?(?:best|good|top) (?:chicken |hen )?"
@@ -3670,7 +3684,7 @@ def _own_tool_for(context, said: str):
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
-    core/butchering knows, a crop's keeping only for a crop it has), and
+    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3704,6 +3718,11 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "buy_or_rent":
+            from core.buy_or_rent import tool_in
+
+            if tool_in(said) is None:
+                continue  # "should I buy a house?", "rent or buy a car": never a tool's sums
         if name == "store_life":
             from core import garden_facts
 

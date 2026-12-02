@@ -14,8 +14,9 @@ suggestions for me to be able to save each paycheck, monthly"). The goals live i
   with its contingency, core/build_cost), `add_to_savings_goal` and `get_savings_goals`; `reply` for "how are my
   savings goals?" and "how much should I save each paycheck for the house?" ("I want to save $5000 by summer", a
   date and no name, starts one named by its date, "Savings by August 31, 2027"; "in my emergency fund by June" the
-  emergency fund); `per_week` for "how much a week is that?" after one; `screen_rows`
-  for the Money screen's Goals tab.
+  emergency fund); `per_week` for "how much a week is that?" after one; `save_for` for "how much should I save
+  each month for a $3,000 tractor by June?" and "how long will it take to save $5,000 at $300 a month?", worked out
+  whether or not it's a goal yet (a sweep, 2026-12-01); `screen_rows` for the Money screen's Goals tab.
 
 MIA only keeps the count: money moves when he moves it. There's no bank link, and nothing here would move money with
 one.
@@ -370,6 +371,71 @@ def _named_goal(goals: list, words: str, said_as_savings: bool = False):
     return named[0] if len(named) == 1 else None
 
 
+_SAVE_FOR = re.compile(r"how much (?:should|do|would|must|will) (?:i|we) (?:need to )?(?:save|put (?:away|aside|back))"
+                       r"(?: (?:each|a|every|per) (?:week|month|paycheck|pay ?day))? (?:for|toward|towards|to (?:get|buy|"
+                       r"afford)) (?P<rest>.+)")
+_HOW_LONG = re.compile(r"how long (?:will|would|does) it take (?:me |us )?to save (?:up )?(?P<rest>.+)")
+_PACE = re.compile(r"(?:at|putting away|saving|if i save|with) \$?(?P<pace>\d[\d,]*(?:\.\d+)?)(?: dollars| bucks)? "
+                   r"(?:a|per|each|every) (?P<unit>week|month|paycheck)")
+
+
+def _thing(words: str) -> str:
+    """Pure logic. What the money is for, from his words with the amount taken out ("a 3000 dollar tractor" -> "a
+    tractor"), or "" when only the amount was said."""
+    left = re.sub(_AMOUNT + r"(?:\s*dollars?|\s*bucks?)?", " ", str(words or ""))
+    left = re.sub(r"\b(?:for|toward|towards|to get|to buy|to afford|worth of)\b", " ", left)
+    left = " ".join(left.split()).strip(" ,")
+    return "" if re.fullmatch(r"(?:a|an|the|my|our)?", left) else left
+
+
+def save_for(text: str, today: Optional[date] = None) -> Optional[str]:
+    """Pure logic. "How much should I save each month for a $3,000 tractor by June?" (a month and a week to its date)
+    and "how long will it take to save $5,000 at $300 a month?" (the months and the day), from the amount, the date
+    or the pace his words say; None when they don't say one (his goals answer: `reply`). With no pace for how long, it
+    asks for one."""
+    from core.region import money
+
+    today = today or _today()
+    asked = _SAVE_FOR.fullmatch(text) or _HOW_LONG.fullmatch(text)
+    if not asked:
+        return None
+    rest = asked.group("rest")
+    found = re.search(_AMOUNT, rest)
+    amount = _amount(found.group("amount")) if found else None
+    if not amount or amount < 50:
+        return None
+    if asked.re is _HOW_LONG:
+        pace = _PACE.search(rest)
+        if not pace:
+            return (f"At what pace? Say it with what you can put away, like \"how long to save {money(amount, ',.0f')} "
+                    f"at {money(300, ',.0f')} a month?\"")
+        per = float(pace.group("pace").replace(",", ""))
+        unit = pace.group("unit")
+        if per <= 0:
+            return None
+        count = math.ceil(amount / per)
+        step = {"week": 7, "month": 30.44, "paycheck": 14}[unit]
+        done = today + timedelta(days=round(count * step))
+        thing = _thing(rest[:pace.start()])
+        keep = f"I want to save {money(amount, ',.0f')} by {when(done.isoformat())}" + (f" for {thing}" if thing else "")
+        return (f"{money(amount, ',.0f')} at {money(per, ',.0f')} a {unit}: {count} {unit}s, about {when(done.isoformat())}"
+                f". Say \"{keep}\" and I'll keep its count as a savings goal.")
+    phrase = re.search(r"\b(?:by|before|in|within)\s+(?!(?:a|the|my)\b).+$", rest)  # "a $3,000 tractor by june": "by june"
+    by = read_target_date(re.sub(r"^within\b", "in", phrase.group(0)), today) if phrase else None
+    if by is None:
+        return None
+    end = date.fromisoformat(by)
+    days = (end - today).days
+    if days <= 0:
+        return f"{when(by)} has already passed: give me a later date."
+    months = max(days / 30.44, 1 / 30.44)
+    weeks = max(days / 7, 1 / 7)
+    thing = _thing(rest[:phrase.start()])
+    keep = f"I want to save {money(amount, ',.0f')} by {when(by)}" + (f" for {thing}" if thing else "")
+    return (f"{money(amount, ',.0f')} by {when(by)} ({days} days): about {_up(amount / months)} a month, {_up(amount / weeks)}"
+            f" a week. Say \"{keep}\" and I'll keep its count as a savings goal.")
+
+
 def reply(context, said: str) -> Optional[str]:
     """For "how are my savings goals?", "am I on track for the house?" or "how much should I save each paycheck for
     the house?": the goals said (or the one named). "Start a savings goal for a 24 by 32 house by June 2028" and "I
@@ -378,13 +444,16 @@ def reply(context, said: str) -> Optional[str]:
     by June" names it);
     "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
     (`_named_goal`: never "for house insurance"). "On track" and "<x> goal" questions need a savings word or a goal's
-    own name ("am I on track for my guitar practice?" isn't one). None for other words, or without the budget
-    store."""
+    own name ("am I on track for my guitar practice?" isn't one). An amount with a date or a pace said is worked out
+    first (`save_for`), a goal or not. None for other words, or without the budget store."""
     budget = getattr(context, "budget", None)
     if budget is None:
         return None
     text = re.sub(r"^\s*(?:hey\s+|ok\s+|okay\s+)?mia[,:]?\s+", "", (said or "").lower().replace("’", "'")).strip()
     text = re.sub(r"\s*[?.!]+$", "", text)
+    worked = save_for(text)
+    if worked is not None:  # an amount and a date (or a pace) said: worked out, a goal or not
+        return worked
     for pattern in _ASKS:
         found = pattern.fullmatch(text)
         if found:
