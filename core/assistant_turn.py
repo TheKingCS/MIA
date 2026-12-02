@@ -2094,9 +2094,9 @@ _OWN_TOOLS = (
     # an animal named, never hay to sell, mulch or bedding
     ("hay_needed", re.compile(r"^(?=.*\b(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?|"
                               r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|mulch|garden|nest|bedding|"
-                              r"cut)\b)\s*(?:hey mia,? )?how (?:much|many (?:bales of|bales)) hay (?:(?:do|will|would|should) "
-                              r"(?:i|we) need\b|(?:does|do|will|would) (?:an? |my |the |one |\d+ )?\w+ (?:eat|need|go "
-                              r"through)\b).*$", re.I), True),
+                              r"cut)\b)\s*(?:hey mia,? )?how (?:(?:much|many (?:bales of|bales)) hay|many (?:hay )?bales) "
+                              r"(?:(?:do|will|would|should) (?:i|we) need\b|(?:does|do|will|would) (?:an? |my |the |one |\d+ )?"
+                              r"\w+ (?:eat|need|go through)\b|for (?:an? |my |the |one |\d+ )?\w+\b).*$", re.I), True),
     # "what's my feed cost per dozen" stays the eggs' own answer (get_eggs)
     ("feed_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|is) it cost (?:me )?to feed (?:my|the|our) "
                              r"(?:chickens|hens|flock|birds)|(?:what|how much) (?:does|do) (?:my|the|our) (?:chickens|hens|"
@@ -2154,8 +2154,22 @@ _OWN_TOOLS = (
     # unrelated facts, a fish pond "I don't have a trip called 'pond'"
     ("fruit_trees", re.compile(r"^\s*(?:hey mia,? )?how many fruit trees (?:should|do|would|will|does) (?:i|we|a family) "
                                r"(?:plant|need)(?: (?:for|to feed) (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me|a family))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many fruit trees "
-                               r"(?:to feed|for) (?:a family of \w+|\w+ people|the \w+ of us|my family)\s*[?.!]*\s*$",
+                               r"(?:to feed|for) (?:a family of \w+|\w+ people|the \w+ of us|my family)\s*[?.!]*\s*$|"
+                               # an acre's orchard (a sweep, 2026-12-02)
+                               r"^\s*(?:hey mia,? )?how many (?:fruit |apple |peach |pear |orchard )?trees (?:can (?:i|we) "
+                               r"(?:plant|fit|put) |should (?:i|we) plant |do (?:i|we) plant |fit )?(?:per|an|on an|in an|to "
+                               r"an|on one|in one) acre(?: (?:for|of|in) (?:an |my |the )?orchard)?\s*[?.!]*\s*$",
                                re.I), True),
+    ("manure_made", re.compile(r"^(?!.*\b(?:sell|buy|price|cost|spread(?:er)?|did)\b)\s*(?:hey mia,? )?how much (?:manure|poop|"
+                               r"dung|waste) (?:does|do|will|would) (?:an? |my |the |one |\d+ |two |three |four |five |ten )?"
+                               r"(?:cows?|cattle|steers?|horses?|pigs?|hogs?|goats?|sheep|chickens?|hens?|rabbits?|ducks?|"
+                               r"turkeys?) (?:make|produce|put out|give|create)(?: (?:a|per|each) (?:day|year|week))?"
+                               r"\s*[?.!]*\s*$", re.I), True),
+    ("fence_for_acres", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:feet|rolls) of) (?:fence|fencing|woven wire|"
+                                   r"field fence|barbed wire)(?: (?:do|will|would) (?:i|we) need)? (?:for|to fence|to go "
+                                   r"around|around) (?:a |an |my |the )?(?:\d+(?:\.\d+)?|an|a|one|two|three|four|five|ten|"
+                                   r"half an) acres?(?: (?:pasture|field|lot|property|place|with barbed wire))?"
+                                   r"\s*[?.!]*\s*$", re.I), True),
     ("hives_for_honey", re.compile(r"^(?!.*\b(?:did|have i|do i have|died|lost|pollinat\w*)\b)\s*(?:hey mia,? )?(?:how many "
                                    r"(?:bee ?hives|hives|bees|colonies) (?:(?:do|should|would) (?:i|we) (?:need|get|have|"
                                    r"keep)(?: to get)? ?)?(?:for )?(?:(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of )?(?:honey)?"
@@ -2296,7 +2310,15 @@ _OWN_TOOLS = (
     ("garden_water", re.compile(r"^\s*(?:hey mia,? )?(?:how much water|how many gallons(?: of water)?) (?:does|do|will) "
                                 r"(?:my|the|our|a) (?:\d+(?:\.\d+)? ?(?:ft |feet )?(?:by|x) ?\d+(?:\.\d+)? ?(?:ft |feet )?)?"
                                 r"(?:garden|beds|vegetable garden|raised beds) need(?: a week| each week| a day)?"
-                                r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how much should (?:i|we) water (?:my|the|our) garden"
+                                r"\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:how much should (?:i|we) water (?:my|the|our) garden|"
+                                # a sweep, 2026-12-02: these went to the model
+                                r"how many gallons(?: of water)? (?:to water|for|do (?:i|we) need (?:for|to water)) (?:a|my|"
+                                r"the|our) (?:\d+(?:\.\d+)? ?(?:ft |feet )?(?:by|x) ?\d+(?:\.\d+)? ?(?:ft |feet |foot )?)?"
+                                r"(?:garden|beds|vegetable garden|raised beds)(?: a week| each week| a day)?|how much (?:rain|"
+                                r"water) (?:does|do) (?:my|the|our|a) (?:garden|vegetable garden|beds) need (?:a|each|per) week|"
+                                r"how long (?:should|do) (?:i|we) (?:run|leave) (?:the |a |my )?sprinkler(?: on)?(?: for "
+                                r"(?:an|one|1) inch(?: of water)?)?|how long (?:to|does it take to) (?:run|water with) (?:the |"
+                                r"a |my )?sprinkler (?:for|to (?:get|put down)) (?:an|one|1) inch(?: of water)?)"
                                 r"\s*[?.!]*\s*$", re.I), True),
     ("business_miles", re.compile(r"^\s*(?:hey mia,? )?how many (?:business )?miles (?:did|have) (?:i|we) (?:driven|drive|"
                                   r"drove|logged|put on)(?: for (?:the |my )?(?:business|shop))?(?: this year| last year| "

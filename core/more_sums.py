@@ -10,7 +10,8 @@ each figure said as the usual extension figure it is:
 - **Fruit trees** (`fruit_trees`): about 150 lb of fruit a person a year (`FRUIT_LB_A_PERSON`, fresh and put by), over
   what a mature semi-dwarf tree bears (`TREE_LB`, a mix of apples, pears, peaches and plums: about 200 lb), for the
   people his words say or his household; with the years to bearing, a second variety to pollinate and the room they
-  take (`TREE_SQFT`, 15 ft apart).
+  take (`TREE_SQFT`, 15 ft apart); asked by the acre, an orchard's trees by rootstock (`orchard_an_acre`,
+  `ORCHARD_AN_ACRE`).
 - **Bees** (`hives_for_honey`): an established hive gives about 40 lb of honey to take a year (`HIVE_LB`, cautious;
   much more in a good year, and often none the first), for the pounds his words want, and never fewer than two hives
   (`MIN_HIVES`), so one can help the other; and what starting them costs (`hive_start_cost`, `HIVE_START`).
@@ -26,7 +27,11 @@ each figure said as the usual extension figure it is:
   its gallons from its size, the fish it carries (a pound for every 5 to 10 gallons) and its grow bed (1 to 2 times its
   volume), as rules of thumb.
 - **The garden's water** (`garden_water`): an inch a week on the beds he names or his garden plan's, in gallons
-  (0.623 a square foot an inch), against his logged rain.
+  (0.623 a square foot an inch), against his logged rain; a sprinkler's time for an inch, measured with cans.
+- **Manure** (`manure_made`): the fresh manure his animals make a day and a year (`MANURE_A_DAY`), and how it goes on
+  the garden (aged or composted; pig's only hot-composted).
+- **An acre's fence** (`fence_for_acres`): the acres taken square, the fence all round, and a woven-wire fence's
+  rolls, T-posts and corner braces, or barbed wire's strands (a sweep, 2026-12-02).
 - **Numbers in words** (`number_in`): "two hundred pounds", "a hundred lb", as well as figures.
 """
 
@@ -79,8 +84,23 @@ def _number_before(words: str, unit: str) -> Optional[float]:
     return number_in(found.group(1)) if found else None
 
 
+ORCHARD_AN_ACRE = (("standard", "30 by 30 ft", 48), ("semi-dwarf", "15 by 20 ft", 145), ("dwarf", "8 by 14 ft", 390))
+
+
+def orchard_an_acre() -> str:
+    """Pure logic. The trees an acre of orchard holds by rootstock (`ORCHARD_AN_ACRE`), and what one bears."""
+    parts = [f"{kind} trees at {spacing} about {count}" for kind, spacing, count in ORCHARD_AN_ACRE]
+    return ("An acre of orchard: " + "; ".join(parts) + " (a trellised high-density planting runs 800 to 1,000 or "
+            f"more). A grown semi-dwarf bears about {TREE_LB} lb a year, a dwarf about a quarter of that and a "
+            "standard twice it; leave room to mow and spray between rows, and plant partners for the kinds that need "
+            "them.")
+
+
 def fruit_trees(context, words: str = "") -> str:
-    """How many fruit trees feed his household, and what they take."""
+    """How many fruit trees feed his household, and what they take; an acre's trees by rootstock when his words ask
+    by the acre (`orchard_an_acre`)."""
+    if re.search(r"\bacres?\b", str(words or ""), re.I):
+        return orchard_an_acre()
     people = _people(context, words)
     trees = max(4, math.ceil(FRUIT_LB_A_PERSON * people / TREE_LB))  # two kinds, two varieties each at least
     who = "you" if people == 1 else f"{people} people"
@@ -303,6 +323,74 @@ def fish_pond(context, words: str = "") -> str:
             "Check your state's rules for stocking and for digging a pond.")
 
 
+# fresh manure an animal makes a day, lb (low, high), the usual extension figures for a grown animal
+MANURE_A_DAY = {"cow": (80, 100), "horse": (45, 50), "pig": (8, 11), "goat": (4, 5), "sheep": (3, 4),
+                "chicken": (0.2, 0.25), "rabbit": (0.25, 0.33), "duck": (0.3, 0.4), "turkey": (0.5, 0.75)}
+_MANURE_NAMES = {"cows": "cow", "cattle": "cow", "steer": "cow", "steers": "cow", "horses": "horse", "pigs": "pig",
+                 "hogs": "pig", "hog": "pig", "goats": "goat", "chickens": "chicken", "hens": "chicken",
+                 "hen": "chicken", "rabbits": "rabbit", "ducks": "duck", "turkeys": "turkey"}
+_COLD_MANURE = {"rabbit", "goat", "sheep"}
+
+
+def _lb(value: float) -> str:
+    """Pure logic. A weight in pounds as said: "0.25", "4.5", "80", "1,200"."""
+    if value < 10:
+        return f"{value:.2f}".rstrip("0").rstrip(".")
+    return f"{value:,.0f}"
+
+
+def manure_made(context, words: str = "") -> str:
+    """For "how much manure does a cow produce?": the fresh manure a day and a year for the animals his words count
+    (`MANURE_A_DAY`), and how it goes on the garden: aged or composted, pig's only hot-composted."""
+    said = str(words or "").lower()
+    found = re.search(r"\b(?:(\d+|a|an|one|two|three|four|five|six|ten|twenty)\s+)?(cows?|cattle|steers?|horses?|pigs?|"
+                      r"hogs?|goats?|sheep|chickens?|hens?|rabbits?|ducks?|turkeys?)\b", said)
+    if not found:
+        return ("Which animal? A cow makes about 80 to 100 lb of fresh manure a day, a horse about 50, a pig about 10, "
+                "a goat about 5, a hen about a quarter pound.")
+    kind = _MANURE_NAMES.get(found.group(2), found.group(2))
+    count = number_in(found.group(1) or "a") or 1
+    low, high = MANURE_A_DAY[kind]
+    many = f"{count:g} {found.group(2)}" if count != 1 else f"a {kind}"
+    a_day = f"{_lb(low * count)} to {_lb(high * count)}"
+    tons = (low * count * 365 / 2000, high * count * 365 / 2000)
+    year = (f"{tons[0]:,.1f} to {tons[1]:,.1f} tons a year" if tons[1] >= 1
+            else f"{low * count * 365:,.0f} to {high * count * 365:,.0f} lb a year")
+    if kind in _COLD_MANURE:
+        use = "It's a cool manure: it can go straight on beds, though aged or composted is best around food crops."
+    elif kind == "pig":
+        use = "Pig manure goes on food beds only hot-composted (the pile at 130 to 150 F for days, turned), never fresh."
+    else:
+        use = ("Compost it or age it 6 months or more before it goes on the garden; fresh, it burns plants, and on food "
+               "crops the rule is 90 to 120 days between raw manure and harvest.")
+    return (f"{many[:1].upper() + many[1:]} make{'s' if count == 1 else ''} about {a_day} lb of fresh manure a day, "
+            f"{year}, bedding not counted. {use}")
+
+
+def fence_for_acres(context, words: str = "") -> str:
+    """For "how much fence for 5 acres?": the perimeter of that many acres taken square (a long, narrow field takes
+    more), and a woven-wire fence's rolls, T-posts and corner braces, or barbed wire's strands when he says barbed."""
+    said = str(words or "").lower()
+    found = re.search(r"\b(\d+(?:\.\d+)?|an|a|one|two|three|four|five|ten|half an)\s+acres?\b", said)
+    if not found:
+        return "How many acres? Like \"how much fence for 5 acres?\""
+    acres = 0.5 if found.group(1) == "half an" else (number_in(found.group(1)) or 1)
+    side = math.sqrt(acres * ACRE)
+    feet = math.ceil(4 * side)
+    tposts = math.ceil(feet / 12)
+    if re.search(r"\bbarb(?:ed)?\b", said):
+        strands = 4
+        rolls = math.ceil(feet * strands / 1320)
+        wire = f"{strands} strands of barbed wire: about {rolls} rolls of 1,320 ft"
+    else:
+        rolls = math.ceil(feet / 330)
+        wire = f"about {rolls} rolls of 330 ft woven wire (field fence)"
+    return (f"{acres:g} acre{'s' if acres != 1 else ''} taken square is about {side:,.0f} ft a side, {feet:,} ft of "
+            f"fence all round (a long, narrow field takes more: a quarter more for one four times as long as wide). For "
+            f"it: {wire}, about {tposts} T-posts at 12 ft, a braced wooden H-post at each corner and gate, and the "
+            "clips and tie wire. Call your dig line before driving posts.")
+
+
 def _tool(fn):
     """A tool handler around one sum that reads his words."""
     def handler(context, arguments: dict) -> str:
@@ -312,8 +400,8 @@ def _tool(fn):
 
 
 def register_more_sum_actions(registry) -> None:
-    """Registers fruit_trees, hives_for_honey (starting bees too), compost_needed (mulch too), fish_pond and
-    garden_water: read only, his own words."""
+    """Registers fruit_trees (an acre's orchard too), hives_for_honey (starting bees too), compost_needed (mulch too),
+    fish_pond, garden_water (a sprinkler's time too), manure_made and fence_for_acres: read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -329,7 +417,11 @@ def register_more_sum_actions(registry) -> None:
             ("fish_pond", "today", fish_pond, "How big a pond for the fish he wants.",
              ("pond for fish", "fish pond", "how big a pond", "how big of a pond")),
             ("garden_water", "today", garden_water, "How much water his garden needs a week, in gallons.",
-             ("how much water does my garden", "water my garden needs", "gallons for my garden"))):
+             ("how much water does my garden", "water my garden needs", "gallons for my garden")),
+            ("manure_made", "today", manure_made, "The fresh manure his animals make a day and a year, and its use.",
+             ("how much manure", "manure does a", "manure do my")),
+            ("fence_for_acres", "today", fence_for_acres, "The fence around so many acres: its length and materials.",
+             ("fence for acres", "fence 5 acres", "fencing for acres"))):
         registry.register(AssistantAction(name=name, domain=domain, description=description, parameters=words,
                                           handler=_tool(fn), prompt_arg="question", trigger_phrases=phrases))
 
@@ -353,10 +445,15 @@ def _bed_area(said: str) -> Optional[float]:
 
 def garden_water(context, words: str = "") -> str:
     """For "how much water does my garden need?": an inch a week on the beds his words give or his garden plan's, in
-    gallons a week and a day, less the rain he's logged this week."""
+    gallons a week and a day, less the rain he's logged this week; a sprinkler's time for an inch measured with cans."""
     from datetime import date, timedelta
 
     said = str(words or "").lower()
+    if re.search(r"\bsprinklers?\b", said):
+        return ("Most sprinklers put down about 1/4 to 1/2 inch an hour, so an inch takes 2 to 4 hours. Yours exactly: "
+                "set a few straight-sided cans around the spray, run it 30 minutes and measure: if they hold 1/4 inch, an "
+                "inch takes 2 hours. Water early in the morning, the inch in one or "
+                "two deep soakings a week, not a little every day.")
     sqft = _number_before(said, r"sq\.? ?ft\.?|square feet|square foot|sqft")
     where = "those"
     if sqft is None:

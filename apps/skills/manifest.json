@@ -61,6 +61,8 @@
       "pig_cost",
       "well_cost",
       "garden_water",
+      "manure_made",
+      "fence_for_acres",
       "offgrid_next",
       "pig_plan",
       "maple_syrup"
@@ -100,6 +102,8 @@
       "pig_cost": "observe",
       "well_cost": "observe",
       "garden_water": "observe",
+      "manure_made": "observe",
+      "fence_for_acres": "observe",
       "offgrid_next": "observe",
       "pig_plan": "observe",
       "maple_syrup": "observe"

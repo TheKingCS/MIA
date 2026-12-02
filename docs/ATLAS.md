@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2117 files, 446,338 lines; 2117 files describe themselves; 23,853 of 23,999 classes and functions are documented.
+2118 files, 446,511 lines; 2118 files describe themselves; 23,860 of 24,006 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-821 files, 242,911 lines; 11,682 of 11,760 classes and functions documented
+821 files, 243,030 lines; 11,686 of 11,764 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1120,7 +1120,7 @@
 
 ## tests/: the test suite: what each part must do
 
-882 files, 119,954 lines; 9,794 of 9,862 classes and functions documented
+883 files, 120,008 lines; 9,797 of 9,865 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1371,6 +1371,7 @@
 - `tests/test_forty_fifth_sweep.py`: A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my next appointment?" as the soonest event alone (core/calendar_move.lis
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
 - `tests/test_forty_fourth_sweep.py`: A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through core/region), "how close am I to being self sufficient?" to the self-r
+- `tests/test_forty_ninth_sweep.py`: A land and livestock sweep (2026-12-02): a winter's bales "for a cow", a garden's gallons by its size, the rain it wants and a sprinkler's time, an acre's orchard, the manure an animal makes and the fence around so many acres, each in code (core/homestead_sums.hay_needed, core/more_sums) where the m
 - `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the
 - `tests/test_forty_seventh_sweep.py`: A house and garage sweep (2026-12-02): how often a furnace filter, a septic tank, a tractor's or a small engine's oil, a chainsaw's chain, a chimney or a water heater is seen to, at the usual intervals when he keeps no task for it (core/maintenance_said.typical); the two-stroke oil for his gas at a 
 - `tests/test_forty_sixth_sweep.py`: A greenhouse and aquaponics sweep (2026-12-02): the water's pH, ammonia and testing, feeding the fish and how many, and what grows in the greenhouse in winter, each to the Greenhouse growing course's own lesson (core/lesson_answer, core/greenhouse_path), never a soil's pH, a dog's food or a well's w
