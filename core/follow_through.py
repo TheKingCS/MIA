@@ -171,7 +171,8 @@ def merged(prev: str, x: str) -> Optional[str]:
     "that"; a sentence of his, `_NOT_A_THING`, never), a bare month as a period, a voltage for its one voltage ("and on 12 volts?", his unit kept), or a size for the thing's
     own (the last) size; None when they can't be joined or his last words weren't a
     question. A number and unit for its own (`_unit_swap`), a bare number for a house's square feet or a system's
-    kilowatts (`_bare_figure`), a cord for its cord (`_cord_swap`), an animal or a farm good for its own kind
+    kilowatts or a count of candles, jars or beds (`_bare_figure`), a cord for its cord (`_cord_swap`), a choice's
+    thing, a tool or a food for its own ("should I get..." is a question too: `_swap_choice`), an animal or a farm good for its own kind
     (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
     swapped for its own (`_count_swap`: "3 dozen" for "a dozen" too); a bare number
     never lands as a thing ("what about 2?" after a spending question), and counts only the animal of a question an
@@ -182,8 +183,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     prev, x = (prev or "").strip(), (x or "").strip()
     if not prev or not x:
         return None
-    if not re.match(r"^\s*(?:hey mia,?\s+)?(?:what|how|did|do|does|is|are|was|were|when|where|who|which|have|has)\b",
-                    prev, re.I):
+    # "should I..." is a question too (2026-12-02: "should I get goats or pigs?" then "what about rabbits?")
+    if not re.match(r"^\s*(?:hey mia,?\s+)?(?:what|how|did|do|does|is|are|was|were|when|where|who|which|have|has|"
+                    r"should (?:i|we))\b", prev, re.I):
         return None  # only a question is asked again: never a command re-run ("cancel the dentist reminder today?")
     if x.lower() in _MONTH_NAMES:
         x = f"in {x}"  # "and November?" after "...in October?" is a month, never a thing
@@ -204,6 +206,7 @@ def merged(prev: str, x: str) -> Optional[str]:
     if unit is not None:
         return unit
     swapped = _bare_figure(prev, x) or _cord_swap(prev, x)  # "what about 2500?", "a face cord?" (a sweep, 2026-12-01)
+    swapped = swapped or _swap_choice(prev, x)  # "what about rabbits?" after goats or pigs (2026-12-02)
     if swapped:
         return swapped
     kind = _kind_swap(prev, x)  # "what about a cow?" after a goat's milk, "and jam?" after honey's price
@@ -287,7 +290,36 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
     return None
 
 
-_FIGURE_UNIT = re.compile(r"\s*(?:square[- ]f(?:ee|oo)t|sq\.? ?ft|sqft|kw\b|kilowatts?)", re.I)
+_FIGURE_UNIT = re.compile(r"\s*(?:square[- ]f(?:ee|oo)t|sq\.? ?ft|sqft|kw\b|kilowatts?|"
+                          # a count of a thing his sums count (2026-12-02: "what about 24?" after 12 candles)
+                          # (never animals: those are `_kind_swap`'s, which leaves "2 goats and a horse" unclear)
+                          r"(?:\w+\s+)?(?:candles|jars|tins|trays|hives|bales|beds|panels)\b)", re.I)
+
+
+def _swap_choice(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A follow-up's own thing in place of the question's chosen ones: "what about rabbits?" after
+    "should I get goats or pigs?" asks about rabbits; "what about a log splitter?" after "should I buy a tractor?"
+    the splitter; "what about a pound of potatoes?" after "how many calories in a dozen eggs?" the potatoes (a
+    follow-up sweep, 2026-12-02). None otherwise."""
+    thing = re.sub(r"^(?:the|my|our)\s+", "", x.strip(" ?.!"), flags=re.I)
+    if not thing or len(thing.split()) > 5:
+        return None
+    lead = re.match(r"^\s*(?:hey mia,? )?(should (?:i|we) (?:get|raise|keep|buy|start|rent)(?: or (?:buy|rent))?)\b",
+                    prev, re.I)
+    if lead and re.search(rf"\b(?:{_ANIMALS})\b", prev, re.I) and re.fullmatch(rf"(?:(?:some|a|an) )?(?:meat |dairy )?"
+                                                                             rf"(?:{_ANIMALS})", thing, re.I):
+        return f"{lead.group(1)} {thing}?"
+    if lead:
+        from core.buy_or_rent import tool_in
+
+        if tool_in(prev) and tool_in(thing):  # "a log splitter": "log" here is the tool, never the verb
+            return f"{lead.group(1)} {thing if re.match(r'(?:a|an|the)\b', thing, re.I) else 'a ' + thing}?"
+    if _NOT_A_THING.search(thing):
+        return None
+    nutrition = re.match(r"^(.*\b(?:calories|kcal|protein|carbs?|fat|nutrition|macros)\b[^?]*?\bin )", prev, re.I)
+    if nutrition:
+        return f"{nutrition.group(1)}{thing}?"
+    return None
 
 
 def _bare_figure(prev: str, x: str) -> Optional[str]:

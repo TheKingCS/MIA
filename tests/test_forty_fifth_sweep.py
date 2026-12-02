@@ -4,7 +4,8 @@ tests.test_forty_fifth_sweep
 
 A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the
 food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my
-next appointment?" as the soonest event alone (core/calendar_move.listing).
+next appointment?" as the soonest event alone (core/calendar_move.listing); and the follow-ups to the day's
+choices, a food and a count made whole (core/follow_through._swap_choice).
 """
 
 from __future__ import annotations
@@ -49,3 +50,18 @@ def test_the_next_appointment_is_the_soonest_one_alone():
                         ("when's my next appointment?", "list_calendar_events")):
         assert _route(words) == name, words
     assert _route("how many calories did I eat today?") != "nutrition_in"
+
+
+def test_follow_ups_to_the_choices_a_food_and_a_count_made_whole():
+    """"What about rabbits?" after goats or pigs, a log splitter after a tractor (buy or rent kept), a pound of
+    potatoes after a dozen eggs, 24 after 12 candles; "2 goats and a horse" still unclear."""
+    from core.follow_through import merged
+
+    assert merged("should I get goats or pigs?", "rabbits") == "should I get rabbits?"
+    assert merged("should I buy a tractor?", "a log splitter") == "should I buy a log splitter?"
+    assert merged("should I buy or rent a tiller?", "a chipper") == "should I buy or rent a chipper?"
+    assert merged("how many calories in a dozen eggs?", "a pound of potatoes") == \
+        "how many calories in a pound of potatoes?"
+    assert merged("how much wax for 12 candles?", "24") == "how much wax for 24 candles?"
+    assert merged("should I call the vet?", "tomorrow") is None
+    assert merged("how much hay for 2 goats and a horse?", "3") is None
