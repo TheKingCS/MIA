@@ -5132,7 +5132,8 @@ def _then_reply(context, conversation, prompt: str):
     maintenance schedule" after an upkeep interval (core/follow_on.schedule_args: add_maintenance_task on the thing he
     named, never one he already has), the interval read again from his question's usual answer
     (core/maintenance_said.typical), never from whatever she said since; when she'd answered from his own task, that
-    it's there already."""
+    it's there already; and (the eighty-fifth) "remind me when it's time" after a planting date, that crop's next
+    step on his calendar on its day (core/follow_on.planting_reminder)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5207,6 +5208,14 @@ def _then_reply(context, conversation, prompt: str):
             if not isinstance(args, dict):
                 return args  # its own sentence: a meter, his task already, or which of his things
             return actions.execute(context, "add_maintenance_task", args) if actions is not None else None
+        if want == "when_time":
+            found = _PLANT_WHEN.match(last)  # only after a planting date she said
+            if not found:
+                return None
+            args = follow_on.planting_reminder(context, found.group("rest"))
+            if not isinstance(args, dict):
+                return args
+            return actions.execute(context, "add_calendar_event", args) if actions is not None else None
         if want == "week":
             from core import savings_goals
 

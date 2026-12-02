@@ -28,7 +28,8 @@ fourteenth sweep's: "what about next month?" after what to plant (core/planting_
 after his biggest loads or a load's cost (core/utility_bills.cut), and a coop's cost after how big a coop is, for the
 hens the conversation named (`coop_cost`). And (the eighty-fourth sweep) "add that to my maintenance schedule" after
 an upkeep interval she said (`schedule_args`): a repeating task on the thing he named, by days; one by miles or hours
-is left to the Maintenance screen.
+is left to the Maintenance screen. And (the eighty-fifth) "remind me when it's time" after a planting date
+(`planting_reminder`): that crop's next step on his calendar on its day.
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
 "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "schedule"); core/assistant_turn._then_reply
@@ -72,6 +73,12 @@ SCHEDULE_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |good,? |yes,? |ye
 _SCHEDULE_NOT = re.compile(r"\b(?:me|us|him|her|them|now|later|today|tonight|tomorrow|morning|afternoon|evening|"
                            r"weekend|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2} ?(?:am|"
                            r"pm)|\d{1,2}:\d\d|noon|midnight|hold|fire|shelf)\b", re.I)
+# "remind me when it's time" after a planting date she said (the eighty-fifth sweep, 2026-12-02: a date answered,
+# then nothing kept of it)
+WHEN_TIME_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |sure,? )?(?:hey mia,? )?(?:please |can you |could you )?"
+                           r"(?:remind me|let me know|tell me|give me a heads up)(?: (?:when it's|when its|when it is) "
+                           r"(?:time|due)| then| on that day| that day| when to)(?: (?:to )?(?:do (?:it|that)|plant (?:it|them)|"
+                           r"start (?:it|them)|sow (?:it|them)))?(?: please)?\s*[?.!]*\s*$", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -121,7 +128,7 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", or "". "schedule" never with a day, a time or
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", or "". "schedule" never with a day, a time or
     someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`)."""
     said = str(prompt or "")
     if COST_ASK.match(said):
@@ -138,6 +145,8 @@ def kind(prompt: str) -> str:
         return "remind"
     if SCHEDULE_ASK.match(said) and not _SCHEDULE_NOT.search(said):
         return "schedule"
+    if WHEN_TIME_ASK.match(said):
+        return "when_time"
     if WINTER_ASK.match(said):
         return "winter"
     if CHASE_ASK.match(said):
@@ -253,6 +262,37 @@ def schedule_args(context, asked: str, answer: str, prompt: str):
         if task.asset_id == asset.asset_id and theirs and (theirs <= mine or mine <= theirs):
             return f"That's already on your maintenance: {task.title} on the {asset.name}."
     return {"asset_name": asset.name, "title": title, "interval_days": days}
+
+
+def planting_reminder(context, crop_words: str, today=None):
+    """For "remind me when it's time" after "when should I start my tomato seeds?" (`crop_words`, what came after the
+    verb): the add_calendar_event arguments for that crop's next step on its day, from his last frost
+    (core/planting_now.window: "Tomatoes: start indoors" on its date), or a sentence to say instead: his frost date
+    asked for, its window gone by, or a step due within two days (do it now). Garlic and a crop she has no dates for are
+    None (the model's)."""
+    from datetime import date as _date
+
+    from core import planting_now
+
+    today = today or _date.today()
+    if re.search(r"\bgarlic\b", crop_words, re.I):
+        return None
+    crop = planting_now.crop_named(crop_words)
+    if crop is None:
+        return None
+    frost = planting_now._frost(context, today)
+    if frost is None:
+        return planting_now._ASK
+    if frost.year > today.year and crop.again_days:  # sown again and again: still sowable this summer, as she said
+        said = planting_now.say_crop(context, crop_words, today)
+        if "can still" in said:
+            return "It's time now: " + said[0].lower() + said[1:]
+    w = planting_now.window(crop, frost, today)
+    if w["step"] == "past":
+        return f"The spring window for {crop.name.lower()} has passed: it was {w['on']:%b} {w['on'].day}."
+    if w["days"] <= 2:
+        return f"It's time now: {crop.name.lower()}, {w['step']} (it was due {w['on']:%b} {w['on'].day})."
+    return {"title": f"{crop.name}: {w['step']}", "date": w["on"].isoformat()}
 
 
 def _money(value: float) -> str:

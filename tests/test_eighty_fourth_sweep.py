@@ -8,7 +8,7 @@ days (core/follow_on.schedule_args through core/assistant_turn._then_reply and t
 interval by miles or hours is left to the Maintenance screen, a task he already has is never made twice, and with no
 thing named she asks which of his things it's for. And its fresh review's cases: the retry she suggests, his
 follow-up's thing over the question's, a day or time never a repeating task, an interval by use, a task he has by
-other words.
+other words. And one shared word never names his task (core/maintenance_said.task_named).
 """
 
 from __future__ import annotations
@@ -160,3 +160,16 @@ def test_the_review_of_the_schedule_round(tmp_path):
     said = maintenance_said.typical("how often should I flush my water heater?")
     assert follow_on.schedule_args(heater, "", said, "add that for the house") == (
         "That's already on your maintenance: Flush water heater on the House.")
+
+
+def test_one_shared_word_is_never_his_task(tmp_path):
+    """His Brake Pads never answer for brake fluid, nor his truck's Air Filter for a furnace filter; his Brake Pads
+    still answer for brake pads (core/maintenance_said.task_named, the review)."""
+    context = _context(tmp_path, "Ford Truck")
+    truck = context.maintenance.all_assets()[0]
+    context.maintenance.add_task(asset_id=truck.asset_id, title="Brake Pads", interval_days=365)
+    context.maintenance.add_task(asset_id=truck.asset_id, title="Air Filter", interval_days=365)
+    assert maintenance_said.task_named(context, "how often should I flush the truck's brake fluid?") == (None, None)
+    assert maintenance_said.task_named(context, "how often should I change my furnace filter?") == (None, None)
+    assert maintenance_said.task_named(context, "when did I last do the brake pads on the truck?")[0].title == \
+        "Brake Pads"

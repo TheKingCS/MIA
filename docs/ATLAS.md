@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2182 files, 456,609 lines; 2182 files describe themselves; 24,224 of 24,370 classes and functions are documented.
+2183 files, 456,755 lines; 2183 files describe themselves; 24,234 of 24,380 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-847 files, 250,022 lines; 11,854 of 11,932 classes and functions documented
+847 files, 250,076 lines; 11,855 of 11,933 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1146,7 +1146,7 @@
 
 ## tests/: the test suite: what each part must do
 
-921 files, 123,114 lines; 9,993 of 10,061 classes and functions documented
+922 files, 123,206 lines; 10,002 of 10,070 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1342,6 +1342,7 @@
 - `tests/test_eighteenth_sweep.py`: The eighteenth live sweep (2026-12-01): "I want to start selling eggs" from his flock in code (core/egg_sales.py), the hens a number of eggs takes reached in code, "sold 3 dozen eggs for $15" kept as egg sales when there's no egg good, "got paid $1200" kept as income, "how much money did I make this
 - `tests/test_eighth_sweep.py`: An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the predator, one of his products sold to the ledger, cords of firewood to 
 - `tests/test_eightieth_sweep.py`: An off-grid sweep (2026-12-02): composting toilets and humanure, greywater, rainwater to drink, a wood stove's reach, its clearances and installing one, lithium or lead-acid, series or parallel, net metering, heat and cold food without power, a spring house, building a root cellar (never the lesson 
+- `tests/test_eighty_fifth_sweep.py`: An interconnection sweep (2026-12-02): after she says when to start or plant a crop from his last frost, "remind me when it's time" puts that crop's next step on his calendar on its day (core/follow_on.planting_reminder through core/assistant_turn._then_reply and add_calendar_event); with no frost d
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
 - `tests/test_eighty_fourth_sweep.py`: An interconnection sweep (2026-12-02): after she says how often a thing needs upkeep ("Brake fluid: flushed every 2 to 3 years"), "add that to my maintenance schedule for the truck" puts it on his maintenance as a task repeating by days (core/follow_on.schedule_args through core/assistant_turn._then
 - `tests/test_eighty_second_sweep.py`: A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods, spinning, felting, knitting, a button, a quilt, a basket, soap without ly

@@ -51,7 +51,9 @@ def _words(text: str) -> set:
 
 def task_named(context, words: str):
     """(task, asset) his words name: the task whose title and its thing's name share the most words with his, one
-    clear match; (None, None) otherwise."""
+    clear match; (None, None) otherwise. His words must hold the title's own words (all but one of a title of three or
+    more): one shared word is never the task (the review, 2026-12-02: "brake fluid" had been his Brake Pads, "furnace
+    filter" his truck's Air Filter)."""
     maint = getattr(context, "maintenance", None)
     if maint is None:
         return None, None
@@ -59,7 +61,10 @@ def task_named(context, words: str):
     best, score, tie = (None, None), 0, False
     for asset in maint.all_assets():
         for task in maint.tasks_for_asset(asset.asset_id) if hasattr(maint, "tasks_for_asset") else []:
-            hits = len(said & _words(task.title))
+            own = _words(task.title) - {"and"}
+            hits = len(said & own)
+            if own and hits < len(own) - (1 if len(own) >= 3 else 0):
+                continue  # a word of the title he didn't say: another job on the same part
             thing = len(said & _words(asset.name))
             got = hits * 2 + thing if hits else 0
             if got > score:
