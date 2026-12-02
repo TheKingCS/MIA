@@ -134,6 +134,11 @@ ASKS: dict[tuple, re.Pattern] = {
                                                r"(?:indoors|inside)\b"),
     # the self-reliance courses (2026-11-29): greenhouse, chickens, preserving and crafts, each by its own subject's
     # words (the Fable review: an owl's nest box, a marathon run, a power cycle, apple trees and almonds are not theirs)
+    # winter crops under cover, before the heat (a greenhouse sweep, 2026-12-02: "what can I grow in the greenhouse
+    # in winter?" is a crop, never a heater)
+    ("greenhouse", "cold_crops"): re.compile(r"\bgrow\w*\b[^?]{0,30}\b(?:greenhouse|hoop house|high tunnel|cold "
+                                             r"frame)\b[^?]{0,20}\bwinter\b|\bwinter\b[^?]{0,30}\b(?:greenhouse|hoop "
+                                             r"house|high tunnel)\b[^?]{0,20}\bgrow\w*\b"),
     ("greenhouse", "heat_safe"): re.compile(r"\b(?:heat|warm)\w*\s+(?:up\s+)?(?:a\s+|the\s+|my\s+)?(?:greenhouse|"
                                             r"high tunnel|hoop house)\b|\b(?:greenhouse|high tunnel|hoop house)\b.{0,30}"
                                             r"\b(?:warm (?:at night|in)|from freezing|in (?:the )?winter)\b"),
@@ -145,7 +150,14 @@ ASKS: dict[tuple, re.Pattern] = {
                                             r"cucumbers?|tomato(?:es)?|peppers?|melons?|pumpkins?|by hand)\b)|"
                                             r"\bhand[- ]?pollinat\w*"),
     ("greenhouse", "cycle"): re.compile(r"\bcycl\w*\s+(?:\w+\s+){0,2}(?:aquaponics?(?:\s+system)?|fish tank)\b|"
-                                        r"\bstart\w*\s+(?:an?\s+|my\s+)?aquaponics\b|\b(?:dechlorinat\w*|chloramine)\b"),
+                                        r"\bstart\w*\s+(?:an?\s+|my\s+)?aquaponics\b|\b(?:dechlorinat\w*|chloramine)\b|"
+                                        # the water's numbers (a greenhouse sweep, 2026-12-02): pH, ammonia, testing
+                                        r"\b(?:ammonia|nitrites?|nitrates?)\b|\bph\b(?=.*\b(?:aquaponics?|fish|tank)\b)|"
+                                        r"\btest\w*\s+(?:the\s+|my\s+)?(?:aquaponics\s+|tank\s+|fish\s+)?water\b"),
+    # feeding the fish and the balance; winter crops under cover (a greenhouse sweep, 2026-12-02)
+    ("greenhouse", "balance"): re.compile(r"\bfeed\w*\s+(?:my\s+|the\s+|our\s+)?(?:fish|tilapia|catfish|perch|"
+                                          r"bluegill|trout|koi|goldfish)\b|\bhow\s+many\s+fish\b(?=.*\b(?:aquaponics?|"
+                                          r"tank|grow bed|system)\b)"),
     ("greenhouse", "ipm"): re.compile(r"\b(?:aphids?|whitefl(?:y|ies)|fungus gnats|thrips)\b(?=.*\b(?:greenhouse|hoop "
                                       r"house|high tunnel)\b)|\bsticky (?:cards?|traps?)\b(?=.*\b(?:greenhouse|aphids?|"
                                       r"whitefl\w*|gnats|thrips|insects|pests)\b)"),
@@ -216,7 +228,9 @@ _HOWTO = re.compile(r"\b(?:should (?:i|we) (?:form|start|get|set up|be|become) (
                     r"business (?:structure|entity))\b|is an llc worth|"
                     r"(?:do|would) (?:i|we) need an llc|llc or (?:a )?sole|sole proprietor or|what size|which size|what hook|which hook|what knot|which knot|what(?:'s| is) the best knot|"
                     r"give me a|show me a|"
-                    r"how hot|how much (?:vinegar|brine)|how long (?:do|does|should|will) (?:my |the |baby )?chicks? "
+                    r"how hot|how much (?:vinegar|brine)|what ph|what(?:'s| is) the (?:ph|ammonia|nitrite|nitrate)|"
+                    r"how much (?:should|do) (?:i|we) feed|how often (?:should|do) (?:i|we) test|what can (?:i|we) "
+                    r"grow|how many fish|how long (?:do|does|should|will) (?:my |the |baby )?chicks? "
                     r"(?:need|have|stay)|what(?:'s| is) the (?:vinegar|brine) ratio|what ratio|"
                     r"how (?:big|large|warm|cold)|how many nest(?:ing)? box\w*|how much (?:space|room)|"
                     r"how many (?:chickens|hens)|(?:can|should) (?:i|we|you) (?:water[- ]?bath|pressure[- ]?can|can|"

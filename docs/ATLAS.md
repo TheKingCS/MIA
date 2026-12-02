@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2112 files, 445,537 lines; 2112 files describe themselves; 23,824 of 23,970 classes and functions are documented.
+2113 files, 445,582 lines; 2113 files describe themselves; 23,826 of 23,972 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-820 files, 242,374 lines; 11,669 of 11,747 classes and functions documented
+820 files, 242,388 lines; 11,669 of 11,747 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1119,7 +1119,7 @@
 
 ## tests/: the test suite: what each part must do
 
-878 files, 119,690 lines; 9,778 of 9,846 classes and functions documented
+879 files, 119,721 lines; 9,780 of 9,848 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1370,6 +1370,7 @@
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
 - `tests/test_forty_fourth_sweep.py`: A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through core/region), "how close am I to being self sufficient?" to the self-r
 - `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the
+- `tests/test_forty_sixth_sweep.py`: A greenhouse and aquaponics sweep (2026-12-02): the water's pH, ammonia and testing, feeding the fish and how many, and what grows in the greenhouse in winter, each to the Greenhouse growing course's own lesson (core/lesson_answer, core/greenhouse_path), never a soil's pH, a dog's food or a well's w
 - `tests/test_forty_third_sweep.py`: A garden sweep (2026-12-01): a crop's days to harvest asked as "how long do tomatoes take to grow?" (the harvest answer), a plant's yield from the food plan's own figures, seed potatoes for a row, how long seeds keep, a raised bed's depth and its soil, and his frost date asked plainly (core/garden_f
 - `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 
 - `tests/test_frame_sim.py`: The framing simulator (core/frame_sim, the house plan's step 3): a shed framed step by step, each answer judged in code, where he is read back from her own messages, a finished run logged as carpentry practice and made a mission on his word; and the Fable review's cases: only an answer is judged, ne
