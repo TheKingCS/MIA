@@ -30,7 +30,8 @@ hens the conversation named (`coop_cost`). And (the eighty-fourth sweep) "add th
 an upkeep interval she said (`schedule_args`): a repeating task on the thing he named, by days; one by miles or hours
 is left to the Maintenance screen. And (the eighty-fifth) "remind me when it's time" after a planting date
 (`planting_reminder`): that crop's next step on his calendar on its day. And (the eighty-sixth) "add that to my
-shopping list" after a feed, hay or seed amount (`shopping_items`): what to buy, onto the grocery list.
+shopping list" after a feed, hay or seed amount (`shopping_items`): what to buy, onto the grocery list. And (the
+eighty-seventh) "save up for that" after something she priced (`savings_args`): a savings goal at its dearer end.
 
 `kind(prompt)` reads which follow-on his words ask for ("cost", "project", "list", "price", "preserve", "remind",
 "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "schedule"); core/assistant_turn._then_reply
@@ -86,6 +87,13 @@ WHEN_TIME_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |sure,? )?
 SHOP_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,? )?(?:hey mia,? )?(?:please |can you |"
                       r"could you )?(?:add|put) (?:that|it|this|them|those|the (?:feed|hay|bales|bags|seed(?: potatoes)?))"
                       r" (?:to|on|onto) (?:my|the|our) (?:shopping|grocery|buying) list(?: please)?\s*[?.!]*\s*$", re.I)
+# "save up for that" after something she priced (the eighty-seventh sweep, 2026-12-02: a price said, then no way on
+# to it)
+SAVE_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |yes,? |yeah,? |sure,? |alright,? )?(?:hey mia,? )?(?:let'?s |"
+                      r"i (?:want|need|'d like|would like) to |help me |can you help me |i'?ll |please )?(?:save (?:up )?for "
+                      r"(?:that|it|this|one)|start saving (?:up )?for (?:that|it|this|one)|make (?:that|it|this) a savings "
+                      r"goal|set (?:up )?a savings goal for (?:that|it|this))(?P<by> (?:by|in|before|within) [a-z0-9 ,]+?)?"
+                      r"(?: please)?\s*[?.!]*\s*$", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -135,7 +143,7 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", "shop", or "". "schedule" never with a day, a time or
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", "shop", "save", or "". "schedule" never with a day, a time or
     someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`). "remind me to do it when it's time"
     is "when_time", never a reminder with "when it's time" for its day; a phone's curly apostrophe is read as one.
     "shop" before "schedule": "add it to my grocery list" is never a machine named "grocery list"."""
@@ -155,6 +163,8 @@ def kind(prompt: str) -> str:
         return "when_time"  # "remind me to do it when it's time": the day is the answer's, never words to read
     if remind:
         return "remind"
+    if SAVE_ASK.match(said):
+        return "save"
     if SHOP_ASK.match(said):  # before the schedule's: "add it to my grocery list" is never a machine named "grocery list"
         return "shop"
     if SCHEDULE_ASK.match(said) and not _SCHEDULE_NOT.search(said) and not re.search(r"\b(?:shopping|grocery|buying) list\b", said, re.I):
@@ -342,6 +352,62 @@ def shopping_items(answer: str, asked: str = ""):
     if found and _number(found.group(1)) > 0:
         return [f"{found.group(1)} lb seed potatoes"]
     return None  # an amount of 0 is nothing to buy
+
+
+# a money figure said ("$1,200", "$30 to $60", "about 800 to 1,500 dollars"), its top kept
+_PRICE = re.compile(r"[$\u00a3\u20ac]\s?(?P<low>\d[\d,]*(?:\.\d\d)?)(?:\s?(?:to|-|\u2013)\s?[$\u00a3\u20ac]?\s?"
+                    r"(?P<high>\d[\d,]*(?:\.\d\d)?))?")
+# what he'd charge, sell for or make: no savings goal
+_NOT_SPENDING = re.compile(r"\b(?:charge|sell|selling|sold|make|earn|worth|pay me|bring in|profit)\b", re.I)
+
+
+def _goal_name(asked: str) -> str:
+    """Pure logic. What a savings goal is for, from the question she priced ("how much would a 10 by 12 chicken coop
+    cost to build?" is "10 by 12 chicken coop"); "" when nothing's left."""
+    said = str(asked or "").strip().rstrip("?.! ")
+    said = re.sub(r"^(?:hey mia,? )?(?:so |and |ok,? )?how much (?:would|will|does|do|is|are|should|did)\s+", "", said,
+                  flags=re.I)
+    said = re.sub(r"^(?:it )?cost (?:me |us )?(?:to (?:build|buy|get|make|set up|put in|install) )?", "", said, flags=re.I)
+    said = re.sub(r"\s+(?:cost|costs|run|be)(?: (?:me|us))?(?: to (?:build|buy|get|make|set up|put in|install|run))?$",
+                  "", said, flags=re.I)
+    said = re.sub(r"\b(?:do|will|would) (?:i|we) need\b", "", said, flags=re.I)
+    said = re.sub(r"^how (?:much|many)\s+", "", said, flags=re.I)  # "how much hay do I need for 2 goats"
+    said = re.sub(r"^(?:what(?:'s| is) the )?price of\s+", "", said, flags=re.I)
+    said = re.sub(r"^(?:a|an|the|my|our)\s+", "", " ".join(said.split()), flags=re.I)
+    return said[:50].strip(" ,")
+
+
+def _total_price(text: str):
+    """Pure logic. The first price in her answer that's a whole cost, never a unit's ("$8 to $15 each", "$5 a bale",
+    "$0.35 a pound" are passed over for the "$224 to $420" after them); None when there's none."""
+    for found in _PRICE.finditer(text):
+        if not re.match(r"\s*(?:each|apiece|a |an |per |/)", text[found.end():found.end() + 12], re.I):
+            return found
+    return None
+
+
+def savings_args(asked: str, answers: list, prompt: str):
+    """Pure logic. For "save up for that" after something she priced in code (`answers`, the priced text worked out
+    again: core/assistant_turn._then_reply): the add_savings_goal arguments (what it's for, from his question; the
+    figure with its contingency when the answer gives one, else the top of its first price, so the goal covers the
+    dearer end; the date his words add, "by June"), or a sentence to say instead (no price in it: how much); None
+    when his question was what he'd charge, sell for or make (no goal)."""
+    if _NOT_SPENDING.search(asked or ""):
+        return None
+    found = next((p for a in reversed(answers) for p in
+                  [re.search(r"or (?P<low>[$\u00a3\u20ac]?\s?\d[\d,]*(?:\.\d\d)?) with a \d+% contingency", a or "")
+                   or _total_price(a or "")] if p), None)
+    name = _goal_name(asked) or "that"
+    if found is None:
+        return f"How much do you want to save for {name}? Say it (\"save $1,500 for {name}\")."
+    amount = float(re.sub(r"[^\d.]", "", found.groupdict().get("high") or found.group("low")))
+    if amount < 1:
+        return None
+    args = {"name": name, "amount": amount}
+    by = SAVE_ASK.match(prompt or "")
+    if by and by.group("by"):
+        args["by"] = by.group("by").strip()
+    return args
 
 
 def _money(value: float) -> str:

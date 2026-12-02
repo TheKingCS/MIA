@@ -5138,7 +5138,8 @@ def _then_reply(context, conversation, prompt: str):
     answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate), also with his frost date said in
     between (a line giving the date, never "will frost kill my tomatoes?"); and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
     answer to that question (core/follow_on.shopping_items) onto the grocery list; after a day's hay, how long
-    first."""
+    first; and (the eighty-seventh) "save up for that" after something she priced, a savings goal at the top of her
+    price (core/follow_on.savings_args), never after what he'd charge or sell for."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5228,6 +5229,19 @@ def _then_reply(context, conversation, prompt: str):
             if not isinstance(args, dict):
                 return args
             return actions.execute(context, "add_calendar_event", args) if actions is not None else None
+        if want == "save":
+            # the price worked out again in code, never a figure the model said: a structure's build cost, or the
+            # cost of what one of her code answers sized (the hay, the rabbits, a generator); None is the model's
+            priced = _build_cost_reply(context, last)
+            if not priced:
+                found = _own_tool_for(context, last)
+                priced = follow_on.cost(context, found[0], last) if found else None
+            if not priced:
+                return None
+            args = follow_on.savings_args(last, [priced], prompt)
+            if not isinstance(args, dict):
+                return args
+            return actions.execute(context, "add_savings_goal", args) if actions is not None else None
         if want in ("shop", "list"):  # "add that to my shopping list" after feed or hay, before a build's materials
             msgs = list(getattr(conversation, "messages", []) or [])
             at = max((i for i, m in enumerate(msgs) if getattr(m, "role", "") == "user"
