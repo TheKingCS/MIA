@@ -131,7 +131,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then food in a freezer without power (core/outage_plan), how long stored gasoline keeps, a generator's hours on his
   fuel, batteries for his solar, a family's water a day.
   Then livestock facts (core/animal_facts.py: gestation and a due date from the breeding date, breeding age,
-  litters, lifespans, hens to a rooster, when pullets lay), a duck's hatch, the chicks' heat lamp.
+  litters, lifespans, hens to a rooster, when pullets lay, weaning, weights, space, a pig's feed, the coop's
+  cleaning, worming goats by need), a duck's hatch, the chicks' heat lamp.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

@@ -4,7 +4,8 @@ tests.test_forty_second_sweep
 
 A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or
 rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's
-hatch asked by the bird ("how long do ducks take to hatch?"), and the chicks' heat lamp to the brooder lesson.
+hatch asked by the bird ("how long do ducks take to hatch?"), and the chicks' heat lamp to the brooder lesson; then
+weaning, weights, space, a pig's feed, the coop's cleaning and worming goats by need.
 """
 
 from __future__ import annotations
@@ -57,3 +58,22 @@ def test_the_routes_take_the_animal_questions_and_leave_others():
     assert _route("why aren't my hens laying?") != "animal_facts"
     assert _route("when is the dentist due?") is None
     assert lesson_answer.find("how long do chicks need a heat lamp?") == ("chickens", "brooder")
+
+
+def test_the_rest_of_animal_care_weaning_weight_space_feed_coop_and_worms():
+    """A calf or piglet weaned, a goat's weight, a rabbit's hutch, a pig's feed a day, the coop's cleaning, worming
+    by need (FAMACHA and a fecal count, never by the calendar); a horse's weight it doesn't have stays the model's."""
+    assert animal_facts.say(None, "how long does it take a calf to wean?", TODAY).startswith("A calf is weaned at 6 to 8")
+    assert animal_facts.say(None, "when do I wean piglets?", TODAY).startswith("A piglet is weaned at 6 to 8 weeks")
+    assert animal_facts.say(None, "how much does a goat weigh?", TODAY).startswith("Goats, grown: a standard dairy doe")
+    assert animal_facts.say(None, "how much space do rabbits need?", TODAY).startswith(
+        "A rabbit needs a cage or hutch of about 30 by 36 inches")
+    assert animal_facts.say(None, "how much do pigs eat a day?", TODAY).startswith("A growing pig eats about 4 to 7 lb")
+    assert "deep-litter" in animal_facts.say(None, "how often should I clean the coop?", TODAY)
+    worms = animal_facts.say(None, "when should I worm my goats?", TODAY)
+    assert worms.startswith("Worm goats by need, not by the calendar") and "FAMACHA" in worms
+    assert animal_facts.say(None, "how much does a horse weigh?", TODAY).startswith("Which animal?")
+    for words in ("how often should I clean the coop?", "when should I worm my goats?", "how much do pigs eat a day?",
+                  "how much does a goat weigh?", "when do I wean piglets?"):
+        assert _route(words) == "animal_facts", words
+    assert _route("how often should I clean the gutters?") != "animal_facts"

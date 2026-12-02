@@ -12,6 +12,9 @@ land-grant extension guides, said as typical:
 - **Litters** (`LITTER`): the young a birth usually brings.
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
+- **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
+  **a pig's feed** (`PIG_FEED`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
@@ -78,6 +81,53 @@ POINT_OF_LAY = ("Pullets start laying at about 18 to 22 weeks: sex-links and Leg
                 "spring. The first eggs are small; a red, swollen comb and squatting when you reach down mean it's "
                 "close. Switch to layer feed and set out oyster shell then, not before.")
 
+# the rest of a sweep of animal care (2026-12-01, the same evening): weaning, a weight, the space, a pig's feed, the
+# coop's cleaning and worming goats
+WEANING = {
+    "goat": "at 8 to 12 weeks, once a kid eats hay and grain well and weighs about two and a half times its birth "
+            "weight",
+    "sheep": "at 60 to 90 days",
+    "pig": "at 6 to 8 weeks on a homestead (3 to 4 in confinement), at about 25 to 40 lb",
+    "rabbit": "at 6 to 8 weeks; meat kits go to the grow-out pen then",
+    "cow": "at 6 to 8 months on its mother (a beef calf), or off milk at about 8 weeks (a dairy calf)",
+}
+WEIGHT = {
+    "goat": "a standard dairy doe about 130 to 150 lb and a buck 170 to 200; a Nigerian Dwarf about 60 to 75 lb; a "
+            "Boer doe 190 to 230 and a buck 240 to 300",
+    "sheep": "a ewe about 120 to 200 lb and a ram 160 to 300, by breed",
+    "pig": "about 250 to 280 lb at butcher weight (about 6 months); a grown sow 400 to 600",
+    "rabbit": "a New Zealand or Californian about 9 to 12 lb grown; a fryer about 5 lb live at 10 to 12 weeks",
+    "cow": "a Jersey about 900 lb; a beef cow 1,100 to 1,400; a steer at butcher weight about 1,150",
+    "chicken": "a laying hen about 4 to 6 lb, a heavy breed 7 to 8; a Cornish Cross about 6 to 8 lb live at 8 weeks",
+}
+SPACE = {
+    "rabbit": "a cage or hutch of about 30 by 36 inches for a medium doe (about 6 square feet; 1 square foot of floor "
+              "a pound of rabbit is the usual rule), 18 inches tall, and room to run each day if you can",
+    "chicken": "4 square feet a bird in the coop and 10 in the run; 8 to 10 inches of roost each; a nest box per 4 "
+               "hens",
+    "goat": "about 15 to 20 square feet a goat in the shelter and 200 or more outside, behind a 4 to 5 foot fence",
+    "pig": "about 50 square feet a pig in a pen with shelter, or rotated through pasture with electric fence",
+    "sheep": "about 15 to 20 square feet a ewe in the barn",
+    "duck": "about 4 to 6 square feet a duck inside and 10 to 15 outside, with water to dunk their heads",
+}
+PIG_FEED = ("A growing pig eats about 4 to 7 lb of feed a day (about 3% of its weight while young, less as it grows): "
+            "about 725 lb from a 40 lb feeder pig to a 250 to 280 lb butcher weight over about 4 months, a 16 to 18% "
+            "grower ration then a 14 to 16% finisher. Kitchen and garden scraps can stand in for some, never meat "
+            "scraps (many states ban feeding them).")
+COOP_CLEANING = ("Two ways, both fine: clean out the bedding every week or two, or the deep-litter method: add fresh "
+                 "pine shavings or straw on top, turn it now and then, and clean it all out twice a year, spring and "
+                 "fall; it composts in place and warms the coop in winter. Either way, scrape the roosts and droppings "
+                 "board weekly, keep it dry and smelling of nothing (ammonia means it's time), and the old litter goes "
+                 "to the compost, aged before the garden.")
+WORMING = ("Worm goats by need, not by the calendar: check their eyelids with the FAMACHA chart (pale pink to white "
+           "means barber pole worm anemia) every 2 to 4 weeks in warm months, and have a fecal egg count done (your vet "
+           "or a kit) before and after a wormer to see it worked. Dose only the ones that need it, by weight, with what "
+           "your vet advises; worming the whole herd on a schedule breeds resistant worms. Rotating pasture and not "
+           "grazing below 4 inches cuts worms the most.")
+
+_YOUNG = {"kids": "goat", "kid": "goat", "kits": "rabbit", "kit": "rabbit", "piglets": "pig", "piglet": "pig",
+          "lambs": "sheep", "lamb": "sheep", "calves": "cow", "calf": "cow", "chicks": "chicken", "ducklings": "duck"}
+
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
            "november", "december")
 
@@ -130,9 +180,34 @@ def due_date(animal: str, bred: date, today: date) -> str:
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
-    """The fact his words ask for the animal they name (see the module's opening)."""
+    """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
+    feed by their words, weaning, weight and space by the animal or its young, then the rest."""
     today = today or date.today()
     said = str(words or "")
+    if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
+        return WORMING
+    if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
+        return COOP_CLEANING
+    if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(
+            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
+        return PIG_FEED
+    for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"), (r"\bweigh\b|\bhow (?:big|heavy)\b", WEIGHT,
+                                                                         "weighs"),
+                               (r"\bhow much (?:space|room)\b|\bhow big (?:a|of a) (?:cage|hutch|pen|coop)\b|"
+                                r"\bsquare feet\b", SPACE, "needs")):
+        if re.search(asked, said, re.I):
+            patterns = {k: (r"chickens?|hens?|pullets?|roosters?" if k == "chicken" else r"ducks?" if k == "duck"
+                            else GESTATION[k][0],) for k in table}
+            animal = animal_in(said, patterns) or _YOUNG.get((re.search(r"\b(" + "|".join(_YOUNG) + r")\b", said,
+                                                                        re.I) or [None, ""])[1].lower())
+            if animal is None or animal not in table:
+                return "Which animal? I have " + ", ".join(table) + "."
+            if table is WEIGHT:
+                return f"{animal.capitalize()}s, grown: {table[animal]}."
+            if table is WEANING:  # the young is weaned, never "a cow"
+                young = {"goat": "kid", "sheep": "lamb", "pig": "piglet", "rabbit": "kit", "cow": "calf"}[animal]
+                return f"A {young} is weaned {table[animal]}."
+            return f"A {animal} {verb} {table[animal]}."
     if re.search(r"\bhens? (?:per|to|for) (?:a|one|each) rooster|\brooster (?:per|for|to) (?:how many )?hens?\b|"
                  r"\bhow many hens (?:per|for|to|does|can) (?:a|one)? ?rooster", said, re.I):
         return HENS_PER_ROOSTER

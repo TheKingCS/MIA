@@ -1871,7 +1871,19 @@ _OWN_TOOLS = (
         r"how many hens (?:per|for|to) (?:a |one |each )?rooster|how many hens (?:does|can|should) (?:a|one) rooster "
         r"(?:have|need|handle|cover)|"
         r"(?:how old|what age|when) (?:do|does|will|should|are|is) (?:my |the |our )?(?:pullets?|hens?|chickens?|chicks?|"
-        r"pullet) (?:start|begin|when they start) (?:laying|to lay)"
+        r"pullet) (?:start|begin|when they start) (?:laying|to lay)|"
+        # the rest of the sweep (2026-12-01): worming, the coop's cleaning, a pig's feed, weaning, a weight, the space
+        r"(?:when|how often) (?:should|do|can) (?:i|we) (?:de)?worm (?:my |the |our )?(?:goats?|sheep)|"
+        r"how (?:often|do|should|can)(?: should| do| can)? (?:i|we) clean (?:out )?(?:the|my|our) (?:chicken )?coop|"
+        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our )?(?:pigs?|hogs?|feeder pigs?) eat(?: (?:a|per|each) "
+        r"day)?|"
+        r"(?:when|how old|at what age) (?:do|should|can|are|is) (?:i |we )?(?:wean )?(?:my |the |our )?(?:kids|kits|piglets|"
+        r"lambs|calves|calf|goats?|pigs?|rabbits?)(?: be)?(?: weaned)?|when (?:do|should|can) (?:i|we) wean (?:my |the |our )?"
+        r"[a-z]{3,10}|how long (?:does it take )?(?:for )?(?:a |the )?(?:calf|calves|kids?|piglets?|lambs?|kits?) (?:to )?"
+        r"wean|"
+        r"how much (?:does|do) (?:a |an |my |the )?(?:goats?|sheep|pigs?|rabbits?|cows?|chickens?|hens?) weigh|"
+        r"how much (?:space|room) (?:do|does) (?:a |my |the |our )?(?:rabbits?|goats?|pigs?|sheep|ducks?) need|how big "
+        r"(?:a|of a) (?:cage|hutch) (?:does|do) (?:a |my )?rabbits? need"
         r")\s*[?.!]*\s*$", re.I), True),
     # the self-reliance map (core/self_reliance): how far along, and what next on the homestead (a bare "what should
     # I work on next?" stays the progress plan's and her course's)
