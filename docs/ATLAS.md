@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2181 files, 456,317 lines; 2181 files describe themselves; 24,210 of 24,356 classes and functions are documented.
+2182 files, 456,508 lines; 2182 files describe themselves; 24,220 of 24,366 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-847 files, 249,892 lines; 11,850 of 11,928 classes and functions documented
+847 files, 249,971 lines; 11,851 of 11,929 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1146,7 +1146,7 @@
 
 ## tests/: the test suite: what each part must do
 
-920 files, 122,952 lines; 9,983 of 10,051 classes and functions documented
+921 files, 123,064 lines; 9,992 of 10,060 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1343,6 +1343,7 @@
 - `tests/test_eighth_sweep.py`: An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the predator, one of his products sold to the ledger, cords of firewood to 
 - `tests/test_eightieth_sweep.py`: An off-grid sweep (2026-12-02): composting toilets and humanure, greywater, rainwater to drink, a wood stove's reach, its clearances and installing one, lithium or lead-acid, series or parallel, net metering, heat and cold food without power, a spring house, building a root cellar (never the lesson 
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
+- `tests/test_eighty_fourth_sweep.py`: An interconnection sweep (2026-12-02): after she says how often a thing needs upkeep ("Brake fluid: flushed every 2 to 3 years"), "add that to my maintenance schedule for the truck" puts it on his maintenance as a task repeating by days (core/follow_on.schedule_args through core/assistant_turn._then
 - `tests/test_eighty_second_sweep.py`: A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods, spinning, felting, knitting, a button, a quilt, a basket, soap without ly
 - `tests/test_eighty_third_sweep.py`: An equipment sweep (2026-12-02): a tractor's size and attachments, implement and PTO horsepower, a 3-point hitch's lift, greasing, a diesel's white smoke, cold starts and bleeding, gas or diesel, storing a mower, a mower blade, bar oil, transmission fluid, a check engine light, an oil change, a serp
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.

@@ -5128,7 +5128,9 @@ def _then_reply(context, conversation, prompt: str):
     in, each source (core/money_periods.made); and (the nineteenth) "when are they ready?" after pigs, their weeks
     to butcher weight (core/homestead_estimates.pig_plan); and (the twentieth) "how much a week is that?" after a
     savings goal (core/savings_goals.per_week); and (the twenty-first) "what will it cost?" after "I want to build a
-    10 by 12 shed" (core/assistant_plan_actions.build_wanted_reply)."""
+    10 by 12 shed" (core/assistant_plan_actions.build_wanted_reply); and (the eighty-fourth) "add that to my
+    maintenance schedule" after an upkeep interval (core/follow_on.schedule_args: add_maintenance_task on the thing he
+    named, never one he already has)."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5188,6 +5190,21 @@ def _then_reply(context, conversation, prompt: str):
             from core import planting_now
 
             return planting_now.say_next_month(context)  # its dates, the days counted from today
+        if want == "schedule":
+            found = _own_tool_for(context, last)
+            if not found or found[0] != "maintenance_how_often":
+                return None  # only after an upkeep interval she said
+            from core import maintenance_said as _ms
+
+            task, asset = _ms.task_named(context, last)
+            if task is not None:  # her answer was his own task's interval: it's there already
+                return f"That's already on your maintenance: {task.title} on the {asset.name}."
+            said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
+                              or []) if getattr(m, "role", "") == "assistant"), "")
+            args = follow_on.schedule_args(context, last, said_last, prompt)
+            if not isinstance(args, dict):
+                return args  # its own sentence: miles or hours, or which of his things
+            return actions.execute(context, "add_maintenance_task", args) if actions is not None else None
         if want == "week":
             from core import savings_goals
 
