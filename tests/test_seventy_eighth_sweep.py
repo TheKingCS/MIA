@@ -6,7 +6,8 @@ A preserving sweep (2026-12-02): reusing canning lids, jars that didn't seal, ho
 the cure's exact dose, smoking a ham, a smoker's temperature, processing a chicken, aging beef, processing a deer,
 sausage and its salt, yogurt, butter, cheese, vinegar (never for canning) and dehydrating by food
 (core/kitchen_making), each where the model had answered; a chicken hawk (a protected bird) and bacon grease never
-these.
+these; and a fresh review's cases (sausage salt's true amounts, cure #2, raw cream pasteurized, a person
+dehydrating, killing and costumes never processing).
 """
 
 from __future__ import annotations
@@ -51,3 +52,29 @@ def test_the_safety_said_and_what_is_never_these():
     assert "never use it for canning" in kitchen_making.making_food(None, "how do I make vinegar?")
     for words in ("how do I kill a chicken hawk?", "can I reuse my bacon grease?"):
         assert _route(words) is None, words
+
+
+def test_the_review_of_the_preserving_round():
+    """Sausage salt at about 7 to 9 g a pound and dry-cured sausage on cure #2; raw cream pasteurized for butter;
+    bacon cured about 7 days; fermented pickles 3 to 4 weeks; a person dehydrating and meat drying never the fruit
+    chart; "how hot should a smoker be" and "salt per pound of sausage" answered; killing, processed food, costumes,
+    curls, peanut butter, a cheese board, sausage gravy, a deer hide, a ham radio and beef jerky never these; an
+    unsealed lid's reprocessing first (the review, 2026-12-02)."""
+    salt = kitchen_making.making_food(None, "how much salt for sausage?")
+    assert "7 to 9 g a pound" in salt and "curing salt #2" in salt and "2 1/2 to 3 teaspoons of table salt" not in salt
+    assert "pasteurize it first" in kitchen_making.making_food(None, "how do I make butter?")
+    bacon = kitchen_making.making_food(None, "how do I cure bacon?")
+    assert "about 7 days (5 to 10" in bacon and "half inch" not in bacon
+    assert "3 to 4 weeks at 70 to 75 F" in kitchen_making.making_food(None, "how long do fermented pickles need to sit?")
+    for words in ("how long will I dehydrate in this heat?", "how long does it take to dehydrate a person?",
+                  "how long do I dehydrate meat?"):
+        assert _route(words) is None, words
+    for words in ("how hot should a smoker be?", "how much salt per pound of sausage?"):
+        assert _route(words) == ("making_food", True), words
+    for words in ("what's killing my chickens?", "is processed chicken bad for you?",
+                  "how do I dress my chickens for halloween?", "why does my bacon curl?", "how do I make peanut butter?",
+                  "how do I make a cheese board?", "how do I make sausage gravy?", "how do I process a deer hide?",
+                  "smoking near my ham radio", "how long should I hang my beef jerky",
+                  "what temperature do I smoke brisket to?", "how long do I dehydrate meat?"):
+        assert kitchen_making.making_food(None, words) is None, words
+    assert kitchen_making.making_food(None, "my lid didn't seal, can I reuse it?").startswith("Jars that didn't seal")

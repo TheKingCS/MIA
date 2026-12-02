@@ -3236,8 +3236,9 @@ _OWN_TOOLS = (
                                r"should) (?:i|we|you) (?:process|butcher|cut up|break down) (?:a |my |the )?(?:deer|venison)|"
                                r"how (?:do|can|should) (?:i|we|you) make (?:my own |homemade )?(?:sausage|yog(?:h)?urt|"
                                r"butter|cheese|vinegar)|how much salt (?:do (?:i|you) (?:need|use) )?(?:for|in|per) (?:a pound "
-                               r"of )?sausage|how long (?:do|does|should|will) (?:i |we |you )?(?:it take to )?dehydrate "
-                               r"[a-z ]{3,25}?|how (?:do|can|should) (?:i|we|you) dehydrate [a-z ]{3,25}?)\s*[?.!]*\s*$",
+                               r"of |pound of |\d+ (?:lb|pounds?) of )?sausage|how long (?:do|does|should|will) (?:i |we |you )?"
+                               r"(?:it take to )?dehydrate (?:my |the |some )?(?:apples?|tomato(?:es)?|bananas?|peaches|pears|berries|strawberries|herbs?|onions?|peppers?|vegetables?|veggies|fruits?|mushrooms?|zucchini|carrots?|corn|potato(?:es)?)|how (?:do|can|should) (?:i|we|you) "
+                               r"dehydrate (?:my |the |some )?(?:apples?|tomato(?:es)?|bananas?|peaches|pears|berries|strawberries|herbs?|onions?|peppers?|vegetables?|veggies|fruits?|mushrooms?|zucchini|carrots?|corn|potato(?:es)?))\s*[?.!]*\s*$",
                                re.I), True),
     # how to grow a crop and its troubles (core/crop_growing, a sweep 2026-12-02: each went to the model)
     ("grow_rule", re.compile(r"^(?=[^?]*\b(?:potato(?:es)?|tomato(?:es)?|peppers?|chiles?|carrots?|onions?|strawberr\w*|"
