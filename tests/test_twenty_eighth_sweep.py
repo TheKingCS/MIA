@@ -29,6 +29,7 @@ def _fitness(targets=None, latest=None, protein_today=None):
 
 
 def test_protein_from_his_target_or_his_weight():
+    """His protein a day from his target or his weight; a food's own protein is the food table's answer."""
     said = weight_said.protein(E(fitness=_fitness(latest=200)), date(2026, 12, 1))
     assert said.startswith("At your last weigh-in (200 lb): about 140 to 200 g of protein a day")
     assert "70 g is the minimum anyone needs (the RDA)" in said
@@ -36,7 +37,8 @@ def test_protein_from_his_target_or_his_weight():
         "Your target is 160 g of protein a day. Today so far: 90 g."
     assert weight_said.protein(E(fitness=_fitness())).startswith("Tell me your weight")
     assert _route("how much protein should I eat?") == "protein_to_eat"
-    assert _route("how much protein is in an egg?") is None
+    # a food's protein is the food table's (core/nutrition_said, 2026-12-01), never his day's target
+    assert _route("how much protein is in an egg?") == "nutrition_in"
 
 
 def test_a_learning_path_s_progress_by_his_own_words(monkeypatch):
