@@ -81,7 +81,8 @@
       "making_rule",
       "canned_this_year",
       "cup_weight",
-      "kitchen_swap"
+      "kitchen_swap",
+      "making_food"
     ],
     "actions": [
       "cooking.back",
@@ -194,7 +195,8 @@
       "making_rule": "observe",
       "canned_this_year": "observe",
       "cup_weight": "observe",
-      "kitchen_swap": "observe"
+      "kitchen_swap": "observe",
+      "making_food": "observe"
     },
     "outside": []
   },

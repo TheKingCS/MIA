@@ -1,0 +1,138 @@
+"""
+core.kitchen_making
+=====================
+
+Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
+model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer):
+reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
+ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
+yogurt, butter, cheese, vinegar, and dehydrating by food.
+
+USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
+Read only.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+# (what his words ask, the answer), checked in order; each needs its subject
+RULES = (
+    (r"\b(?:reuse|re-use|use again|second time)\b[^?]*\b(?:canning )?lids?\b|\blids?\b[^?]*\b(?:reuse|re-use|again)\b",
+     "Canning lids: never reuse the flat lids for canning (the sealing compound only seals once, and a failed seal is "
+     "spoiled food); the rings (bands) reuse for years if they aren't rusted or bent. Used lids are fine for dry "
+     "storage and fridge jars. Reusable two-piece lids (like Tattler) are made to be reused, by their own steps."),
+    (r"\b(?:jars?|lids?)\b[^?]*\b(?:didn'?t|did not|won'?t|not|never) seal\w*\b|\b(?:didn'?t|did not|won'?t) (?:my |the |our )?(?:jars?|lids?)\b[^?]*\bseal\w*\b|\bunsealed jars?\b",
+     "Jars that didn't seal: check them 12 to 24 hours after canning. Within 24 hours you can reprocess with a new lid "
+     "(wipe the rim, check it for nicks, right headspace, the full time again), or put them in the fridge and eat them "
+     "within a few days, or freeze them. Usual causes: food or grease on the rim, the wrong headspace, an old or reused "
+     "lid, a band too tight or loose, or cutting the processing time short. Never store an unsealed jar on the shelf."),
+    (r"\bhow long\b[^?]*\bpickles?\b[^?]*\b(?:sit|wait|before (?:eating|they'?re ready)|until (?:ready|good)|cure|ferment)\b",
+     "How long pickles sit: refrigerator pickles are good after 24 to 48 hours, best after a week; canned vinegar "
+     "pickles are safe once sealed but taste best after 3 to 5 weeks on the shelf; fermented (crock) pickles take 1 to "
+     "4 weeks at 70 to 75 F, until they're sour through and the bubbling slows, then into the fridge."),
+    (r"\bcur\w*\b[^?]*\bbacon\b|\bbacon\b[^?]*\bcur\w*\b|\bhow (?:do|can) (?:i|we|you) make (?:my own |homemade )?bacon\b",
+     "Curing bacon (a pork belly, skin off): a dry cure of curing salt #1 (pink salt, sodium nitrite) at exactly 1 "
+     "level teaspoon per 5 lb of meat (about 0.25% of its weight, never more: it's toxic in excess), plus about 2.5% "
+     "of the weight in kosher salt and some sugar. Weigh the belly and measure the cure, rub it all over, bag it, and "
+     "keep it in the fridge at 34 to 40 F for about 7 days (a day per half inch of thickness), flipping daily. Rinse, "
+     "dry it uncovered a day in the fridge, then smoke it at 200 to 225 F to 150 F inside, or roast it. Without the "
+     "cure it's salt pork, cooked like fresh pork."),
+    (r"\bsmok\w*\b[^?]*\bham\b|\bham\b[^?]*\bsmok\w*\b",
+     "Smoking a ham: a fresh ham has to be cured first (a brine with curing salt #1 at the brine recipe's exact dose, "
+     "injected near the bone, about a day a pound in the fridge), then rinsed and smoked at about 225 F to 150 F "
+     "inside for a smoked ham you'll cook again, or to 145 F with a 3 minute rest to eat. A store's cured ham "
+     "(already cooked) just needs heating to 140 F; about 225 to 250 F for a couple of hours takes the smoke well. "
+     "Without a tested cure recipe, smoke it as fresh pork to 145 F."),
+    (r"\b(?:what|which)\b[^?]*\b(?:temp\w*|heat)\b[^?]*\bsmok\w*\b|\bsmok\w*\b[^?]*\b(?:temp\w*|how hot)\b",
+     "A smoker for hot smoking runs about 225 to 250 F for most meats (brisket, pork shoulder, ribs), 250 to 275 F for "
+     "poultry (crisper skin), cooked to the meat's own safe inside temperature, read with a probe. Cold smoking (under "
+     "about 90 F, for cheese, bacon, salmon) is only for food that's cured or that won't spoil: meat cold-smoked "
+     "without a cure is unsafe."),
+    # a meat bird of his own, never a hawk, a fox or the chickens' predators (federally protected birds: 2026-12-02)
+    (r"^(?![^?]*\b(?:hawks?|owls?|eagles?|falcons?|foxe?s?|coyotes?|raccoons?|possums?|opossums?|weasels?|snakes?|rats?|predators?|mites|lice)\b)[^?]*?\b(?:butcher\w*|process\w*|dress\w*|slaughter\w*|kill\w*)\b[^?]*\b(?:chickens?|meat birds?|broilers?|roosters?|hens?)\b",
+     "Processing a chicken: no feed for 8 to 12 hours before (water yes). A killing cone and a sharp knife across the "
+     "neck's arteries, the head down so it bleeds out quickly; scald at 145 to 150 F for 30 to 60 seconds, until a "
+     "wing feather pulls easily; pluck by hand or a plucker; cut off the feet and the oil gland above the tail; open "
+     "the vent and draw the insides out whole (don't cut the gut). Chill the bird in ice water to under 40 F within 4 "
+     "hours, rest it a day in the fridge before cooking or freezing (it's tougher before), and clean everything that "
+     "touched it."),
+    (r"\b(?:age|aging|ageing|dry[- ]age\w*|hang\w*)\b[^?]*\bbeef\b|\bbeef\b[^?]*\b(?:age|aging|ageing|hang\w*)\b",
+     "Aging beef: a whole carcass or quarters hang 7 to 14 days (up to 21) at 34 to 38 F with air moving; that's the "
+     "butcher's job unless you have a cooler that holds that. At home, cuts dry-age safely only with steady "
+     "temperature and air: a spare fridge at 34 to 38 F with a fan, or dry-aging bags (like UMAi), for 3 to 6 weeks, "
+     "trimming the dried outside before cooking. Above 40 F it's spoiling, not aging."),
+    (r"\b(?:process|butcher|cut up|break down|quarter)\w*\b[^?]*\b(?:deer|venison|elk)\b",
+     "Processing a deer: field dress it right away, cool it fast (hang it at 34 to 40 F for 3 to 7 days, or quarter it "
+     "into a fridge or coolers with ice kept off the meat if it's warmer). Skin it, then take the backstraps, the "
+     "tenderloins from inside, the hindquarters (roasts and steaks) and the front shoulders (roasts or grind); trim "
+     "all fat, silverskin and bloodshot meat (venison fat tastes bad). Grind trimmings with 10 to 20% pork fat. Gloves "
+     "on, and where chronic wasting disease is found, have it tested and don't cut through the spine or brain."),
+    (r"\bhow much salt\b[^?]*\bsausages?\b|\bsausages?\b[^?]*\bhow much salt\b",
+     "Salt for fresh sausage: about 1.5 to 2% of the meat and fat's weight (about 1 1/2 to 2 tablespoons of kosher "
+     "salt, or 2 1/2 to 3 teaspoons of table salt, a pound; weigh it for the sure figure). Fry a small patty to taste "
+     "before casing. Curing salt #1 only for smoked or dried sausage, at its exact dose (1 level teaspoon per 5 lb)."),
+    (r"\b(?:make|making)\b[^?]*\bsausages?\b",
+     "Making fresh sausage: pork shoulder (about 25 to 30% fat), everything ice cold (the meat, the grinder parts, "
+     "even the bowl), cubed, salted at about 1.5 to 2% of the weight and spiced, ground through a medium plate, mixed "
+     "with a little ice water until sticky, a test patty fried, then stuffed into casings or made into patties. Cook it "
+     "to 160 F (165 F with poultry). Fresh sausage keeps 1 to 2 days in the fridge, months frozen."),
+    (r"\b(?:make|making)\b[^?]*\byog(?:h)?urt\b",
+     "Yogurt: heat milk to 180 F (it makes it thicker), cool to 110 to 115 F, stir in 2 tablespoons of plain yogurt "
+     "with live cultures a quart, and hold it at 100 to 110 F for 6 to 12 hours (an oven with the light on, a cooler "
+     "with warm water, or an Instant Pot's yogurt setting) until set; longer is tangier. Chill it; save 2 tablespoons "
+     "for the next batch. Strain it for Greek."),
+    (r"\b(?:make|making|churn\w*)\b[^?]*\bbutter\b",
+     "Butter: heavy cream (from your own milk, skimmed after a day in the fridge) at about 55 to 60 F, shaken in a jar "
+     "or run in a mixer until it breaks into yellow grains and buttermilk (10 to 20 minutes). Pour off the buttermilk, "
+     "then wash the butter in ice water, kneading, until the water runs clear (leftover buttermilk sours it), salt it "
+     "if you like, and press it into a dish. A quart of cream makes about a pound."),
+    (r"\b(?:make|making)\b[^?]*\bcheese\b",
+     "A first cheese: queso fresco or farmer's cheese. Heat a gallon of milk to 185 F, take it off the heat, stir in "
+     "1/4 to 1/3 cup of vinegar or lemon juice until it curdles, rest 10 minutes, drain the curds in cloth, salt them "
+     "and press them an hour: about a pound. Then mozzarella (citric acid and rennet, about 30 minutes), then aged "
+     "cheeses with cultures and a press. Ask \"how much cheese from a gallon of milk?\" for the yields."),
+    (r"\b(?:make|making)\b[^?]*\bvinegar\b",
+     "Vinegar: start from hard cider or wine (or fruit scraps fermented with sugar and water), add a vinegar mother or "
+     "a splash of raw vinegar with the mother, cover with cloth, and keep it at 70 to 80 F in the dark for 4 to 8 "
+     "weeks until it's sour. Strain, and keep a little mother for the next batch. Homemade vinegar's acidity is "
+     "unknown: never use it for canning or safe pickling, which need tested 5% vinegar."),
+    (r"\b(?:dehydrat\w*|dry\w*)\b[^?]*\b(?:apples?|tomato(?:es)?|bananas?|peaches|pears|berries|herbs?|onions?|peppers?|"
+     r"vegetables?|veggies|fruit|mushrooms?|zucchini)\b|\bhow long\b[^?]*\bdehydrat\w*\b",
+     "Dehydrating, by the food: fruit (apples, pears, peaches, bananas) at 135 F for 6 to 12 hours, sliced 1/4 in and "
+     "dipped in lemon water against browning, until leathery; tomatoes at 135 F for 6 to 12 hours, until leathery to "
+     "crisp; vegetables at 125 F for 4 to 12 hours, most blanched first, until brittle; herbs at 95 to 115 F for 1 to 4 "
+     "hours, until they crumble; mushrooms at 125 F. Jerky is its own: ask \"how long does jerky take?\". Cool and jar "
+     "them; beads of moisture in the first week mean dry them more."),
+)
+
+
+def making_food(context, words: str = "") -> Optional[str]:
+    """Pure logic. The preserving or making step his words ask about (`RULES`), or None."""
+    said = str(words or "")
+    for pattern, answer in RULES:
+        if re.search(pattern, said, re.I):
+            return answer
+    return None
+
+
+def register_kitchen_making_actions(registry) -> None:
+    """Registers making_food (the Kitchen's): read only, his own words."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="making_food", domain="kitchen",
+        description="Putting food by and making it: canning lids, unsealed jars, how long pickles sit, curing bacon, "
+                    "smoking a ham, smoker temperature, processing a chicken or a deer, aging beef, sausage and its "
+                    "salt, yogurt, butter, cheese, vinegar, dehydrating.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: making_food(c, str(a.get("question") or "")) or (
+            "Which one? I know canning lids and seals, pickles' time, bacon, ham, smokers, chickens and deer, aging "
+            "beef, sausage, yogurt, butter, cheese, vinegar and dehydrating."),
+        prompt_arg="question", trigger_phrases=("cure bacon", "make sausage", "canning lids")))

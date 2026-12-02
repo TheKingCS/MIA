@@ -241,6 +241,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   ants, dryer vent, disposal, weak shower). Its review: heat at the electrics first; one guard for not-the-house.
   Then growing (core/crop_growing.py: potatoes, tomatoes, peppers, carrots, onions, strawberries, blueberries,
   raspberries, asparagus, troubles, companions); raspberries' pruning (orchard.BRAMBLES, "prune" never plums).
+  Then preserving and making (core/kitchen_making.py: lids, seals, pickles' time, bacon's cure dose, ham, smoker
+  temps, chickens, aging beef, deer, sausage, yogurt, butter, cheese, vinegar, dehydrating).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

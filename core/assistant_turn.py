@@ -3221,6 +3221,24 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
+    # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
+                               r"won'?t) (?:my |the |our )?(?:jars?|lids?) seal|(?:my |the |our )?(?:jars?|lids?) (?:didn'?t|"
+                               r"won'?t|did not) seal(?:,? (?:what (?:do|should) (?:i|we) do|why))?|how long (?:do|should|"
+                               r"must) (?:my |the )?(?:refrigerator |fridge |canned |fermented )?pickles (?:need to |have to )?"
+                               r"(?:sit|wait|ferment|cure)(?: before (?:eating|opening))?|how (?:do|can|should) (?:i|we|you) "
+                               r"(?:cure|make) (?:my own |homemade )?bacon|how (?:do|can|should) (?:i|we|you) smoke (?:a |my |"
+                               r"the )?(?:fresh )?ham|what temp(?:erature)? (?:should|does|do) (?:a |my |the )?smoker (?:be|run)"
+                               r"(?: at)?|how hot should (?:a |my |the )?smoker be|how (?:do|can|should) (?:i|we|you) "
+                               r"(?:butcher|process|dress|slaughter) (?:a |my |the |our )?(?:chickens?|meat birds?|broilers?|"
+                               r"meat chickens?)|how (?:do|can|should) (?:i|we|you) (?:dry[- ])?age (?:a )?beef|how (?:do|can|"
+                               r"should) (?:i|we|you) (?:process|butcher|cut up|break down) (?:a |my |the )?(?:deer|venison)|"
+                               r"how (?:do|can|should) (?:i|we|you) make (?:my own |homemade )?(?:sausage|yog(?:h)?urt|"
+                               r"butter|cheese|vinegar)|how much salt (?:do (?:i|you) (?:need|use) )?(?:for|in|per) (?:a pound "
+                               r"of )?sausage|how long (?:do|does|should|will) (?:i |we |you )?(?:it take to )?dehydrate "
+                               r"[a-z ]{3,25}?|how (?:do|can|should) (?:i|we|you) dehydrate [a-z ]{3,25}?)\s*[?.!]*\s*$",
+                               re.I), True),
     # how to grow a crop and its troubles (core/crop_growing, a sweep 2026-12-02: each went to the model)
     ("grow_rule", re.compile(r"^(?=[^?]*\b(?:potato(?:es)?|tomato(?:es)?|peppers?|chiles?|carrots?|onions?|strawberr\w*|"
                              r"blueberr\w*|raspberr\w*|blackberr\w*|asparagus|squash|zucchini|cucumbers?|pumpkins?|melons?|"
@@ -4574,6 +4592,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "making_food":
+            from core import kitchen_making as _km
+
+            if _km.making_food(context, said) is None:
+                continue  # a step its table has
         if name == "grow_rule":
             from core import crop_growing as _cg
 
