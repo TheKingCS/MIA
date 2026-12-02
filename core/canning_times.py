@@ -72,7 +72,12 @@ WATER_BATH = {
 NOT_THESE = re.compile(r"\b(sweet potato\w*|yams?|acorn|butternut|squash|pumpkins?|split peas?|black.?eyed|"
                        r"field peas?|cream.?style|corned|smoked|soups?|chili|salsa|pie filling|jams?|jelly|pickl\w*|"
                        r"ground cherr\w*|tomato (?:sauce|juice|paste)|stewed|ketchup|green tomato\w*|"
-                       r"(?:raw|packed|pack) without liquid|in (?:their own )?juice)\b", re.I)
+                       r"(?:raw|packed|pack) without liquid|in (?:their own )?juice|"
+                       # tomatoes with anything else, or cut or cooked another way, are other tested recipes (the
+                       # review, 2026-12-02); white-flesh peaches are never water-bath canned
+                       r"peppers?|onions?|garlic|okra|zucchini|celery|corn and tomato\w*|roasted|sun[- ]?dried|diced|"
+                       r"chopped|seasoned|herbs?|basil|spaghetti|pizza|marinara|white(?:[- ]flesh(?:ed)?)? peach\w*)\b",
+                       re.I)
 BANDS = ((1000, "up to 1,000 ft"), (3000, "1,001 to 3,000 ft"), (6000, "3,001 to 6,000 ft"), (None, "above 6,000 ft"))
 DIAL = ((2000, 11), (4000, 12), (6000, 13), (8000, 14))
 
@@ -93,12 +98,15 @@ def food_in(words: str) -> Optional[tuple]:
     """Pure logic. ("pressure" or "water", the food's name) for the food his words name first (a follow-up's own words
     first: "and corn? (after: ...green beans?)"), as whole words, the longer name where two start together ("chicken
     stock" over "chicken", "crushed tomatoes" over whole); None for a food not in the table, a near miss of one
-    (`NOT_THESE`), or whole tomatoes packed raw without water (their 85 minutes aren't in the table)."""
+    (`NOT_THESE`: tomatoes with peppers or onions, roasted, diced or sun-dried, white peaches), or tomatoes said raw
+    or raw-packed unless "packed in water" (raw without liquid is 85 minutes, not in the table)."""
     text = str(words or "").lower()
     own, _sep, before = text.partition(" (after:")
     for said in (own, before):
-        if NOT_THESE.search(said) or ("tomato" in said and re.search(r"\braw[- ]?pack|\bpacked raw\b", said)
-                                      and "water" not in said):  # raw-packed without liquid is 85 minutes: not here
+        packed_in_water = re.search(r"\b(?:packed|pack|covered) (?:in|with) (?:hot |boiling )?water\b", said)
+        if NOT_THESE.search(said) or ("tomato" in said and re.search(r"\braw[- ]?pack|\bpacked raw\b|\braw\b", said)
+                                      and not packed_in_water):  # raw-packed without liquid is 85 minutes: not here
+            # (the review: a "water bath" question always says "water", so only "packed in water" counts)
             return None  # a near miss of a tested food (tomato sauce, juice, stewed): no time from this table
         found = []
         for how, table in (("water", WATER_BATH), ("pressure", PRESSURE)):

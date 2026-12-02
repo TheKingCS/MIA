@@ -39,9 +39,36 @@ def _clean(words: str) -> str:
 
 
 def _volts(said: str) -> Optional[float]:
-    """Pure logic. The battery's voltage his words give ("24 volt", "48v"), or None."""
-    found = re.search(r"\b(12|24|36|48)\s*-?\s*(?:v|volts?)\b", said, re.I)
+    """Pure logic. The battery's voltage his words give ("24 volt", "48v", a 6 V golf-cart battery), or None."""
+    found = re.search(r"\b(6|8|12|24|36|48)\s*-?\s*(?:v|volts?)\b", said, re.I)
     return float(found.group(1)) if found else None
+
+
+_COUNT_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "ten": 10,
+                "twelve": 12}
+_COUNT = r"(?:\b(\d+|a|an|one|two|three|four|five|six|eight|ten|twelve)(?:\s+x?\s*|\s*x\s*))?"
+
+
+def _count(word: Optional[str]) -> int:
+    """Pure logic. A count as said ("3", "three", "a"), 1 when none."""
+    if not word:
+        return 1
+    return _COUNT_WORDS.get(word.lower()) or int(word)
+
+
+def _loads(said: str) -> float:
+    """Pure logic. The watts of every load his words name, each times its count ("a 50 watt light and a 100 watt tv"
+    is 150, "3 50w lights" 150), never a panel's watts or a kilowatt-hour (the review, 2026-12-02: only the first
+    load had been counted)."""
+    total = 0.0
+    for m in re.finditer(_COUNT + r"(\d+(?:\.\d+)?)\s*-?\s*(kw|kilowatts?|w|watts?)\b(?!\s*(?:of\s+)?(?:solar\s+)?"
+                         r"panels?)(?!\s*(?:of\s+)?solar\b)", said, re.I):
+        watts = float(m.group(2)) * (1000 if m.group(3).lower().startswith("k") else 1)
+        total += watts * _count(m.group(1))
+    return total
+
+
+_PAST = re.compile(r"\b(?:did|has been|have been|had|was|were|yesterday|last night|ran|lasted)\b", re.I)
 
 
 def _chemistry(said: str) -> str:
@@ -51,19 +78,21 @@ def _chemistry(said: str) -> str:
 
 
 def battery_run(context, words: str = "") -> Optional[str]:
-    """For "how long will a 100ah battery run a 50 watt light?": the hours (see the module's opening); None without
-    the amp-hours and the watts."""
+    """For "how long will a 100ah battery run a 50 watt light?": the hours (see the module's opening), every load
+    named summed (`_loads`); None without the amp-hours and the watts, or for a run that's past ("how long did it
+    run yesterday": what happened, never a sum)."""
     said = _clean(words)
+    if _PAST.search(said):
+        return None
     ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
-    watts = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:w|watts?)\b(?!\s*(?:panels?|of panels))", said, re.I)
-    if not ah or not watts:
+    if not ah or not _loads(said):
         return None
     count = re.search(r"\b(\d+|two|three|four|six|eight)\s+(?:[\w-]+\s+){0,4}?batteries\b", said, re.I)
     n = ({"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8}.get(count.group(1).lower()) or int(count.group(1))
          if count else 1)
     volts = _volts(said) or 12.0
     kind = _chemistry(said)
-    load = float(watts.group(1))
+    load = _loads(said)
     if load <= 0:
         return None
     dc = re.search(r"\b(?:dc|12 ?v (?:light|fan|fridge|pump)|usb)\b", said, re.I)
@@ -86,22 +115,27 @@ def battery_run(context, words: str = "") -> Optional[str]:
 
 def charge_controller(context, words: str = "") -> Optional[str]:
     """For "what size charge controller for 1200 watts of panels?": an MPPT controller's amps at the bank's voltage
-    (watts over volts plus 25%), at 12, 24 and 48 V when it isn't said; None without the panels' watts."""
+    (watts over volts plus 25%), at 12, 24 and 48 V when it isn't said, the panels counted ("four 300 watt
+    panels" is 1,200 W) and past 200 A said as more than one controller; None without the panels' watts."""
     said = _clean(words)
     found = re.search(r"\b(\d+(?:\.\d+)?)\s*(kw|kilowatts?|w|watts?)\b", said, re.I)
     if not found:
         return None
     watts = float(found.group(1)) * (1000 if found.group(2).lower().startswith("k") else 1)
-    panels = re.search(r"\b(\d+)\s+(\d+)\s*(?:w|watts?)\s+panels?\b", said, re.I)
-    if panels:
-        watts = float(panels.group(1)) * float(panels.group(2))
+    panels = re.search(r"\b(\d+|two|three|four|five|six|eight|ten|twelve)\s*(?:x\s*)?(\d+)\s*-?\s*(?:w|watts?)\s+"
+                       r"(?:solar\s+)?panels?\b", said, re.I)
+    if panels:  # "four 300 watt panels", "4 x 300w panels": the count times each (the review)
+        watts = _count(panels.group(1)) * float(panels.group(2))
     volts = _volts(said)
     sizes = [volts] if volts else [12.0, 24.0, 48.0]
     parts = []
     for v in sizes:
-        size = _next_size(watts / v * 1.25)
-        parts.append(f"{v:g} V: {watts / v * 1.25:,.0f} A ({'an' if str(size).startswith('8') else 'a'} {size} A "
-                     "controller)")
+        amps = watts / v * 1.25
+        if amps > 200:
+            parts.append(f"{v:g} V: {amps:,.0f} A (more than one controller, each on its own share of the panels)")
+            continue
+        size = _next_size(amps)
+        parts.append(f"{v:g} V: {amps:,.0f} A ({'an' if str(size).startswith('8') else 'a'} {size} A controller)")
     return (f"For {watts:,.0f} W of panels, an MPPT controller sized at the panels' watts over the battery's volts plus "
             "25%: " + "; ".join(parts) + ". Check its PV input voltage too: the panels' open-circuit voltage in "
             "series, raised for your coldest morning, must stay under the controller's limit. A higher battery voltage "
@@ -114,17 +148,16 @@ def _next_size(amps: float) -> int:
 
 
 def inverter_size(context, words: str = "") -> str:
-    """For "what size inverter do I need for 1500 watts?": the running watts said plus 25%, and the surge a motor
-    (a well pump, a fridge, a compressor) takes; asks for the loads when no watts are said."""
+    """For "what size inverter do I need for 1500 watts?": the running watts said (every load and its count, never
+    the panels', `_loads`) plus 25%, and the surge a motor (a well pump, a fridge, a compressor) takes; asks for the
+    loads when no watts are said."""
     said = _clean(words)
-    found = [float(m.group(1)) * (1000 if m.group(2).lower().startswith("k") else 1)
-             for m in re.finditer(r"\b(\d+(?:\.\d+)?)\s*(kw|kilowatts?|w|watts?)\b", said, re.I)]
-    if not found:
+    running = _loads(said)
+    if not running:
         return ("What will it run at once? Add up the running watts of what's on together (on the labels, or ask me "
                 "\"how many watts does a fridge use?\"), then add 25%; a pump, fridge or compressor also needs about "
                 "three times its running watts for a moment to start. Pure sine wave for anything with a motor or "
                 "electronics.")
-    running = sum(found)
     size = running * 1.25
     motor = re.search(r"\b(?:well pump|pump|fridge|refrigerator|freezer|compressor|motor|saw|ac|air conditioner)\b",
                       said, re.I)
@@ -136,22 +169,33 @@ def inverter_size(context, words: str = "") -> str:
 
 def amp_hours_needed(context, words: str = "") -> str:
     """For "how many amp hours do I need for 3 kWh a day?": the bank's amp-hours at its voltage (12 V unless said),
-    for the days said (1 unless said), at its chemistry's usable share; asks for the day's use when none is said."""
+    for the days said (1 unless said), at its chemistry's usable share, through an inverter unless the loads are DC;
+    a week's use made a day's, a load's watts times its hours read as its watt-hours; asks for the day's use when none
+    is said."""
     said = _clean(words)
     found = re.search(r"\b(\d+(?:\.\d+)?)\s*(kwh|kilowatt ?hours?|wh|watt ?hours?)\b", said, re.I)
+    load_hours = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:w|watts?)\b[^?]{0,30}?\b(\d+(?:\.\d+)?)\s*hours?\b", said,
+                           re.I)
+    if not found and load_hours:  # "a 500 watt load for 10 hours": its watt-hours
+        found = re.search(r"(.*)", f"{float(load_hours.group(1)) * float(load_hours.group(2)):g} wh")
+        found = re.search(r"\b(\d+(?:\.\d+)?)\s*(wh)\b", found.group(1))
     if not found:
         return ("How much do you use a day, in kWh or watt-hours? Add up each thing's watts times its hours (or "
                 "ask me about one, like \"how many watts does a freezer use?\"), then I'll size the bank: the day's "
                 "watt-hours over the battery's volts, over its usable share (about 90% lithium, 50% lead-acid).")
     wh = float(found.group(1)) * (1000 if found.group(2).lower().startswith("k") else 1)
+    if re.search(r"\b(?:a|per|each|every) week\b|\bweekly\b", said, re.I):
+        wh /= 7  # a week's use, said as a day's (the review)
     days = re.search(r"\b(\d+|two|three|four|five)\s+days?\b", said, re.I)
     d = ({"two": 2, "three": 3, "four": 4, "five": 5}.get(days.group(1).lower()) or int(days.group(1))) if days else 1
     volts = _volts(said) or 12.0
     kind = _chemistry(said)
-    ah = wh * d / volts / USABLE[kind] / INVERTER_EFF
+    dc = re.search(r"\bdc\b", said, re.I)
+    ah = wh * d / volts / USABLE[kind] / (1.0 if dc else INVERTER_EFF)
     chem = "lithium (90% usable)" if kind == "lithium" else "lead-acid (50% used)"
     alts = "" if _volts(said) else (f" At 24 V that's {ah * 12 / 24:,.0f} Ah; at 48 V {ah * 12 / 48:,.0f} Ah.")
-    return (f"{wh:,.0f} Wh a day for {d} day{'s' if d != 1 else ''}, at {volts:g} V {chem}, through an inverter: "
+    return (f"{wh:,.0f} Wh a day for {d} day{'s' if d != 1 else ''}, at {volts:g} V {chem}"
+            f"{', on DC' if dc else ', through an inverter'}: "
             f"about {ah:,.0f} Ah.{alts}")
 
 

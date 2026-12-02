@@ -13,7 +13,7 @@ land-grant extension guides, said as typical:
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
-  **a pig's feed** (`PIG_FEED`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -117,6 +117,33 @@ PIG_FEED = ("A growing pig eats about 4 to 7 lb of feed a day (about 3% of its w
             "about 725 lb from a 40 lb feeder pig to a 250 to 280 lb butcher weight over about 4 months, a 16 to 18% "
             "grower ration then a 14 to 16% finisher. Kitchen and garden scraps can stand in for some, never meat "
             "scraps (many states ban feeding them).")
+HEN_FEED = ("A laying hen eats about 1/4 lb (4 oz) of layer feed a day, about 7 to 8 lb a month and 90 lb a year, more "
+            "in cold weather and less when she free-ranges; 12 hens go through a 50 lb bag in about 2 1/2 weeks. Layer "
+            "feed at 16% protein, oyster shell on the side, and grit when they eat more than feed.")
+GOAT_MILKING = ("A dairy goat milks about 10 months after kidding (305 days is the standard lactation), peaking 4 to "
+                "8 weeks in and tapering after; dried off about 2 months before her next kidding. Some keep milking "
+                "through a second year without rebreeding, at less.")
+RABBIT_LITTERS_A_YEAR = (4, 5)  # bred back about 2 to 4 weeks after kindling
+RABBIT_RAISED_A_LITTER = (6, 7)  # of 6 to 8 born, the kits raised to fryers
+RABBIT_DRESSED_LB = (2, 2.5)  # a meat breed's fryer at 10 to 12 weeks
+
+
+def rabbits_a_year(words: str) -> str:
+    """Pure logic. The fryers so many does (one unless counted) raise a year, and the meat they make."""
+    said = str(words or "").lower()
+    found = re.search(r"\b(\d{1,3}|one|two|three|four|five|six|ten)\s+(?:\w+\s+)?does\b", said)
+    does = ({"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10}.get(found.group(1)) or
+            int(found.group(1))) if found else 1
+    low = does * RABBIT_LITTERS_A_YEAR[0] * RABBIT_RAISED_A_LITTER[0]
+    high = does * RABBIT_LITTERS_A_YEAR[1] * RABBIT_RAISED_A_LITTER[1]
+    who = f"{does} does" if does != 1 else "A doe"
+    return (f"{who} raise{'s' if does == 1 else ''} about {low} to {high} fryers a year ({RABBIT_LITTERS_A_YEAR[0]} to "
+            f"{RABBIT_LITTERS_A_YEAR[1]} litters each, about 6 or 7 kits raised a litter), about "
+            f"{low * RABBIT_DRESSED_LB[0]:,.0f} to {high * RABBIT_DRESSED_LB[1]:,.0f} lb of meat dressed at 2 to 2 1/2 lb "
+            "a fryer at 10 to 12 weeks. One buck serves up to about 10 does; a rest over the hottest weeks keeps them "
+            "breeding well.")
+
+
 COOP_CLEANING = ("Two ways, both fine: clean out the bedding every week or two, or the deep-litter method: add fresh "
                  "pine shavings or straw on top, turn it now and then, and clean it all out twice a year, spring and "
                  "fall; it composts in place and warms the coop in winter. Either way, scrape the roosts and droppings "
@@ -262,9 +289,13 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
-    I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first."""
+    I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
+    all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat."""
     today = today or date.today()
     said = str(words or "")
+    if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
+            r"\bhow many\b[^?]*\b(?:a|per|each) year\b|\bhow many\b[^?]*\bfrom\b", said, re.I):
+        return rabbits_a_year(said)  # a rabbit's doe, before any goat's
     if re.search(r"\b(?:what|which) (?:animals?|livestock)\b[^?]*\b(?:start|first|begin)\b|\bstart with\b[^?]*\b"
                  r"(?:animals?|livestock)\b", said, re.I):
         return START_WITH
@@ -287,6 +318,12 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
         return PIG_FEED
+    if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
+            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
+        return HEN_FEED
+    if re.search(r"\bgoats?\b", said, re.I) and re.search(r"\bhow long (?:do|does|will|can|should)\b[^?]*\b(?:give|"
+                                                             r"milk|in milk|lactate)\b", said, re.I):
+        return GOAT_MILKING
     # the space first: "how big a cage does a rabbit need?" is a cage's size, never a weight (the review)
     for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"),
                                (r"\bhow much (?:space|room)\b|\bhow big (?:a|of a) (?:cage|hutch|pen|coop)\b|"
@@ -309,8 +346,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\bhens? (?:per|to|for) (?:a|one|each) rooster|\brooster (?:per|for|to) (?:how many )?hens?\b|"
                  r"\bhow many hens (?:per|for|to|does|can) (?:a|one)? ?rooster", said, re.I):
         return HENS_PER_ROOSTER
-    if re.search(r"\b(?:pullets?|hens?|chickens?)\b", said, re.I) and re.search(
-            r"\bhow old\b|\bwhat age\b|\bwhen (?:do|will|does|should)\b[^?]*\bstart (?:laying|to lay)", said, re.I):
+    if re.search(r"\b(?:pullets?|hens?|chickens?|chicks?)\b", said, re.I) and re.search(
+            r"\bhow old\b|\bwhat age\b|\bwhen (?:do|will|does|should)\b[^?]*\bstart (?:laying|to lay)|\bhow long "
+            r"(?:until|till|before)\b[^?]*\b(?:laying|to lay)", said, re.I):
         return POINT_OF_LAY
     if re.search(r"\bhow long (?:do|does|will|can)\b[^?]*\blive\b|\blife ?span\b|\blife expectancy\b", said, re.I):
         animal = animal_in(said, LIFESPAN)

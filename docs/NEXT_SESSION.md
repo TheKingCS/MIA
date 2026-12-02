@@ -163,7 +163,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk, honey from a frame
   (core/kitchen_sums.py). Then off-grid power: a battery's runtime from Ah and watts, a charge controller, an
   inverter, a bank's amp-hours (core/power_sums.py); the seeds a hole, a roof's catch "from a 1000 sq ft roof",
-  water a person a day and a stove's wood a day.
+  water a person a day and a stove's wood a day. Then livestock: a counted flock's eggs a week, a bird's eggs a day,
+  when chicks lay, a meat chicken's cost, a hen's feed, a goat's lactation, a plant's pounds "per plant", the fryers
+  does raise a year. A fresh review of the kitchen, power and money rounds found 19 problems, some unsafe (raw-packed
+  and mixed tomatoes timed, ground poultry at 160 F, an incubator answered with 165 F, an overflow crash): fixed,
+  each tested (K-0527).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

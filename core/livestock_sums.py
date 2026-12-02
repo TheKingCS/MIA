@@ -292,8 +292,9 @@ LAYS = {
 
 
 def lay_rate(context, words: str = "") -> str:
-    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); typical
-    figures, never his flock's (his own are get_eggs')."""
+    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); for a
+    flock counted ("12 hens") its eggs a week, dozens and a day; a day's share when asked by the day; typical figures,
+    never his flock's (his own are get_eggs')."""
     said = str(words or "")
     best, longest = None, 0
     for name, (pattern, _rate, _note) in LAYS.items():
@@ -303,8 +304,20 @@ def lay_rate(context, words: str = "") -> str:
     if best is None:
         return "Which bird? I know a duck's, a hen's, quail's, a turkey's, a goose's and a guinea's."
     _pattern, (low, high), note = LAYS[best]
-    return (f"A laying {best} gives about {low} to {high} eggs a year, about {low / 52:.0f} to {high / 52:.0f} a week: "
-            f"{note}. Typical figures from hatcheries and extension guides.")
+    said_out = (f"A laying {best} gives about {low} to {high} eggs a year, about {low / 52:.0f} to {high / 52:.0f} a "
+                f"week: {note}. Typical figures from hatcheries and extension guides.")
+    flock = re.search(r"\b(\d{1,4})\s+(?:laying\s+)?(?:\w+\s+)?(?:ducks?|hens?|chickens?|quail|coturnix|turkeys?|geese|"
+                      r"guineas?|birds?|layers)\b", said, re.I)
+    if flock and int(flock.group(1)) > 1:
+        n = int(flock.group(1))
+        week = (low * n / 52, high * n / 52)
+        said_out = (f"{n} laying {best if best not in ('quail', 'goose') else ('quail' if best == 'quail' else 'geese')}"
+                    f"{'s' if best not in ('quail', 'goose') else ''} give about {week[0]:,.0f} to {week[1]:,.0f} "
+                    f"eggs a week ({week[0] / 12:,.1f} to {week[1] / 12:,.1f} dozen), {low * n / 365:,.1f} to "
+                    f"{high * n / 365:,.1f} a day, at their best; " + said_out[0].lower() + said_out[1:])
+    elif re.search(r"\b(?:a|per|each) day\b", said, re.I):
+        said_out = f"About {low / 365:.1f} to {high / 365:.1f} eggs a day from each, at best. " + said_out
+    return said_out
 
 
 def best_layers(context, words: str = "") -> str:

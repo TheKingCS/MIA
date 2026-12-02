@@ -1875,11 +1875,18 @@ _OWN_TOOLS = (
         r"(?:have|need|handle|cover)|"
         r"(?:how old|what age|when) (?:do|does|will|should|are|is) (?:my |the |our )?(?:pullets?|hens?|chickens?|chicks?|"
         r"pullet) (?:start|begin|when they start) (?:laying|to lay)|"
+        r"how long (?:until|till|before) (?:my |the |our )?(?:pullets?|hens?|chickens?|chicks?) (?:start|begin) (?:laying|to lay)|"
         # the rest of the sweep (2026-12-01): worming, the coop's cleaning, a pig's feed, weaning, a weight, the space
         r"(?:when|how often) (?:should|do|can) (?:i|we) (?:de)?worm (?:my |the |our )?(?:goats?|sheep)|"
         r"how (?:often|do|should|can)(?: should| do| can)? (?:i|we) clean (?:out )?(?:the|my|our) (?:chicken )?coop|"
         r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our )?(?:pigs?|hogs?|feeder pigs?) eat(?: (?:a|per|each) "
         r"day)?|"
+        r"how many (?:meat )?(?:rabbits|kits|fryers) (?:can|will|would|do|could) (?:i|we|they) (?:raise|get|produce|have)"
+        r"(?: (?:a|per|each) year)? (?:from|with|out of) (?:\d{1,3}|one|two|three|four|five|six|ten|a|my) (?:\w+ )?does?"
+        r"(?: (?:a|per|each) year)?|"
+        r"how much (?:feed )?(?:do|does|will|should) (?:a |my |the |our |\d{1,3} )?(?:chickens?|hens?|layers?|laying hens?) "
+        r"eat(?: (?:a|per|each) (?:day|week|month|year))?|how long (?:do|does|will|can) (?:a |my |the |our )?(?:dairy )?goats? "
+        r"(?:give milk|milk|stay in milk|lactate)|"
         r"(?:when|how old|at what age) (?:do|should|can|are|is) (?:i |we )?(?:wean )?(?:my |the |our )?(?:kids|kits|piglets|"
         r"lambs|calves|calf|goats?|pigs?|rabbits?)(?: be)?(?: weaned)?|when (?:do|should|can) (?:i|we) wean (?:my |the |our )?"
         r"[a-z]{3,10}|how long (?:does it take )?(?:for )?(?:a |the )?(?:calf|calves|kids?|piglets?|lambs?|kits?) (?:to )?"
@@ -2578,7 +2585,7 @@ _OWN_TOOLS = (
                                 r"(?:my |the )?[a-z ]{3,25}?|how long (?:does it take )?(?:for )?(?:my |the )?[a-z ]{3,20}? "
                                 r"to (?:grow|mature))\s*[?.!]*\s*$", re.I), True),
     ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:how many [a-z ]{3,20}? (?:(?:do|does|will|can) (?:i|you|we) get )?"
-                                  r"(?:from|off|per|on) (?:one|a|each|1) (?:plant|vine|hill)|how much (?:do|does|will) "
+                                  r"(?:from|off|per|on) (?:(?:one|a|each|1) )?(?:plant|vine|hill)|how much (?:do|does|will) "
                                   r"(?:a|one|each) [a-z ]{3,20}? plant (?:produce|yield|give|make)|how (?:much|many (?:lbs?|"
                                   r"pounds) of) seed potato(?:es)? (?:do|would|will|should) (?:i|we) (?:need|plant|buy)"
                                   r"(?: for [^?]{1,30}?)?|how many seed potatoes (?:do|for|should) [^?]{1,40}?|how long "
@@ -2671,8 +2678,8 @@ _OWN_TOOLS = (
                                 r"(?:a |\d{1,3} )?(?:broad[- ]breasted )?turkeys?(?: for (?:meat|thanksgiving))?|how "
                                 r"much (?:does|do) (?:a )?turkeys? cost to raise|"
                                 r"how much (?:does|do|would|will) it cost (?:me |us )?to raise (?:\d{1,4} "
-                                r")?(?:(?:cornish(?: cross)?|freedom ranger|red ranger) )?(?:chickens? for meat|meat "
-                                r"(?:chickens|birds)|broilers|cornish(?: cross(?:es)?| rocks)?|(?:freedom |red )?rangers)|"
+                                r"|a |an |one )?(?:(?:cornish(?: cross)?|freedom ranger|red ranger) )?(?:chickens? for meat|meat "
+                                r"(?:chickens?|birds?)|broilers?|cornish(?: cross(?:es)?| rocks)?|(?:freedom |red )?rangers)|"
                                 r"how much (?:does|do) (?:a |it cost to raise a )?(?:meat (?:chicken|bird)|broiler) cost "
                                 r"(?:to raise)?|is it (?:cheaper|worth it) to raise (?:my own )?(?:meat chickens|broilers|"
                                 r"chickens for meat)(?: than (?:buying|store[- ]bought)(?: chicken)?)?|is raising (?:my own )?"
@@ -2702,7 +2709,11 @@ _OWN_TOOLS = (
     ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:does|do|will|would|can) (?:a|an|one|\d{1,2}) "
                             r"(?:laying )?(?:ducks?|duck hens?|quail|coturnix|turkeys?|geese|goose|guineas?|guinea fowl|"
                             r"guinea hens?|(?:laying )?hens?|chickens?) (?:lay|give|produce)(?: (?:a|per|each) (?:day|"
-                            r"week|month|year))?\s*[?.!]*\s*$", re.I), True),
+                            r"week|month|year))?\s*[?.!]*\s*$|"
+                            # a bird's eggs asked by the day (a sweep, 2026-12-02)
+                            r"^\s*(?:hey mia,? )?how many (?:duck|quail|chicken|hen|turkey|goose|guinea) eggs (?:(?:does|do|will) "
+                            r"(?:a|an|one|\d{1,3}) [a-z ]{3,20}? (?:lay|give) )?(?:a|per|each) (?:day|week|year)\s*[?.!]*\s*$",
+                            re.I), True),
     ("hatch_days", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does it take |do |does |will )?(?:for )?(?:an? |the |"
                               r"my )?(?:chicken |duck |turkey |goose |geese |quail |guinea |muscovy |bobwhite )?eggs? "
                               r"(?:take )?(?:to )?hatch|how many days (?:do|does|for|until) (?:an? |the |my )?(?:chicken |"
@@ -2830,7 +2841,11 @@ _OWN_TOOLS = (
                                     r"(?:i|we) need|should (?:i|we) have|for)[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
     # the kitchen's figures (core/kitchen_sums, a sweep 2026-12-02); a safe temperature only with a food it knows
     ("safe_temp", re.compile(r"^(?!.*\b(?:smoke|smoker|smoking|oven|fry|fryer|oil|dehydrat\w*|can|canner|canning|freezer|"
-                             r"fridge|outside|weather|water|room|house|coop|brooder)\b)\s*(?:hey mia,? )?(?:what (?:internal "
+                             r"fridge|outside|weather|water|room|house|coop|brooder|incubat\w*|hatch\w*|stor(?:e|ed|age|"
+                             r"ing)|kept|keep|thaw\w*|defrost\w*|winter|summer|cold|heat lamp|grill set|set (?:the|my))\b)"
+                             # "roasted at", "cook a chicken at": an oven's setting, never the meat's own (the review)
+                             r"(?!.*\b(?:roast(?:ed)?|bak(?:e|ed)|cook(?:ed)?|grill(?:ed)?|broil(?:ed)?)\b[^?]*\bat\s*[?.!]*\s*$)"
+                             r"\s*(?:hey mia,? )?(?:what (?:internal "
                              r")?temp(?:erature)? (?:is|should|does|do|for|to cook)(?: (?:a|my|the))? [^?]{2,40}?|(?:what(?:'s| "
                              r"is) )?(?:the )?safe (?:internal )?temp(?:erature)? (?:for|of|to cook) [^?]{2,40}?|how (?:hot|done) "
                              r"(?:does|should|do) [^?]{2,40}? (?:need to be|have to be|be)(?: inside)?)\s*[?.!]*\s*$",
@@ -2845,7 +2860,7 @@ _OWN_TOOLS = (
     ("from_milk", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:butter|cheese|mozzarella|ricotta|cheddar) (?:can (?:i|we) "
                              r"(?:make|get) |do (?:i|you) get |does |will )?(?:from|out of|with) (?:a|one|\d+(?:\.\d+)?) (?:gallons?|"
                              r"quarts?) of (?:milk|cream|heavy cream|goat milk|whole milk|raw milk)(?: make)?|how much milk "
-                             r"(?:does it take |do (?:i|you) need )?(?:to make|for) (?:a|one|\d+) (?:pound|lbs?) of (?:cheese|"
+                             r"(?:does it take |do (?:i|you) need )?(?:to make|for) (?:a|one|\d+) (?:pounds?|lbs?) of (?:cheese|"
                              r"cheddar|mozzarella|ricotta))\s*[?.!]*\s*$", re.I), True),
     ("honey_a_frame", re.compile(r"^\s*(?:hey mia,? )?how much honey (?:is |do (?:i|you) get |does |comes? )?(?:from|in|per|out of|"
                                  r"on) (?:a|one|each|\d+|two|three|four|five|ten) (?:full |capped |deep |medium |shallow )*"
@@ -4080,7 +4095,8 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a battery's runtime or a controller only when core/power_sums
+    for a food core/kitchen_sums.SAFE_TEMPS knows (a money sum that can't be read never crashes the turn), a battery's
+    runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
@@ -4137,7 +4153,12 @@ def _own_tool_for(context, said: str):
 
             fn = {"arithmetic": _mm.arithmetic, "markup": _mm.markup, "interest": _mm.interest,
                   "loan_payoff": _mm.payoff, "savings_growth": _mm.savings_growth}[name]
-            if fn(context, said) is None:
+            try:
+                parsed = fn(context, said)
+            except Exception:  # noqa: BLE001  a sum that can't be read is never a crashed turn (the review)
+                log.exception("Money math couldn't read %r", said)
+                parsed = None
+            if parsed is None:
                 continue  # "what is 2x4 lumber", a payoff with no payment: never a sum made up
         if name == "maintenance_how_often":
             from core import maintenance_said as _ms

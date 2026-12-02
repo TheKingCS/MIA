@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2125 files, 447,774 lines; 2125 files describe themselves; 23,917 of 24,063 classes and functions are documented.
+2127 files, 448,162 lines; 2127 files describe themselves; 23,934 of 24,080 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-824 files, 243,968 lines; 11,720 of 11,798 classes and functions documented
+824 files, 244,196 lines; 11,726 of 11,804 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1123,7 +1123,7 @@
 
 ## tests/: the test suite: what each part must do
 
-887 files, 120,333 lines; 9,820 of 9,888 classes and functions documented
+889 files, 120,493 lines; 9,831 of 9,899 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1348,6 +1348,7 @@
 - `tests/test_fiftieth_sweep.py`: A money sweep (2026-12-02): plain arithmetic said in words, a markup from two prices, interest on a sum, how long a balance takes to pay off and what saving a month comes to, each worked out in code (core/money_math) where the local model had been trusted with the arithmetic; and lookalikes ("what i
 - `tests/test_fifty_first_sweep.py`: A kitchen sweep (2026-12-02): whole tomatoes' water-bath time from the USDA's table (sauce, juice, stewed and raw-packed without liquid still none), safe cooking temperatures, sauerkraut's salt, jerky, bread's yeast, butter and cheese from milk, and honey from a frame, each in code (core/canning_tim
 - `tests/test_fifty_second_sweep.py`: An off-grid sweep (2026-12-02): a battery's runtime from its amp-hours and a load's watts, a charge controller for so many watts of panels, an inverter for the loads said, a bank's amp-hours for a day's use (core/power_sums); the seeds a hole "for corn", a roof's catch said "from a 1000 sq ft roof",
+- `tests/test_fifty_third_sweep.py`: A livestock and production sweep (2026-12-02): a counted flock's eggs a week, a bird's eggs a day, when chicks start laying, one meat chicken's cost, a hen's feed, how long a goat milks, a plant's pounds "per plant", and the fryers so many does raise a year (a rabbit's doe never a goat), each in cod
 - `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan
 - `tests/test_file_operations.py`: Unit tests for modules.files_mod.file_operations. All filesystem operations run against pytest's tmp_path, never real project or user files.
 - `tests/test_finance_manager.py`: Unit tests for core.finance_manager. parse_snapshot_content() is tested directly (pure, no filesystem I/O). FinanceManager itself is tested against a real tmp_path watched folder (isolating both the persisted-storage _DATA_DIR/_SNAPSHOTS_FILE, same monkeypatch pattern as test_journal_manager.py's is
@@ -1748,6 +1749,7 @@
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price
 - `tests/test_review_of_the_house_and_land_sweeps.py`: A fresh review of the house, garage and land sweeps (2026-12-02) found numbers read from the wrong place and words matched to the wrong thing: "1,000 foot" read as 0, '6" deep' as 4 in, a foundation's footprint as one wall, "3 walls" as a 3 ft ceiling, "1/2 acre" as 2, any "mix ratio" (epoxy, nectar
+- `tests/test_review_of_the_kitchen_power_and_money.py`: A fresh review of the kitchen, off-grid power and money sweeps (2026-12-02) found unsafe answers and misreadings: raw-packed tomatoes and tomato mixtures given the in-water canning times, ground poultry given ground beef's 160 F, an incubator's or an oven's temperature answered with a meat's, an ove
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_of_the_life_and_aquaponics.py`: A fresh review of the life and aquaponics rounds (2026-12-02) found: a 24 inch deep tank read as 24 feet; "a 12 oz steak" as one whole one; coffee matched to a soymilk coffee, a hamburger to McDonald's, 80/20 ground beef to the 93% lean and a cup of rice to the dry grain; "tomorrow", "Sarah" or "coo
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu

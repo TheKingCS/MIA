@@ -32,11 +32,12 @@ def test_whole_tomatoes_get_the_usda_s_water_bath_time_and_their_lookalikes_none
 
 
 def test_safe_temperatures_by_food():
-    """Poultry 165, ground meat 160, whole cuts 145 with a rest, the whole table with no food named."""
-    assert "poultry (whole, pieces or stuffed) at 165 F" in kitchen_sums.safe_temp(None, "what temperature is chicken "
+    """Poultry (breasts and wings too) 165, ground meat 160 and ground poultry 165, whole cuts 145 with a rest, the
+    whole table with no food named."""
+    assert "poultry (whole, pieces, breasts or wings) at 165 F" in kitchen_sums.safe_temp(None, "what temperature is chicken "
                                                                                          "done?")
-    assert "ground meat (beef, pork, lamb, venison) at 160 F" in kitchen_sums.safe_temp(None, "ground beef")
-    assert "ground poultry at 165 F" in kitchen_sums.safe_temp(None, "ground turkey")
+    assert "ground meat (beef, pork, lamb) at 160 F" in kitchen_sums.safe_temp(None, "ground beef")
+    assert "ground poultry (burgers, meatballs, meatloaf, sausage) at 165 F" in kitchen_sums.safe_temp(None, "ground turkey")
     assert "145 F with a 3 minute rest" in kitchen_sums.safe_temp(None, "pork chops")
     assert kitchen_sums.safe_temp(None, "").startswith("Safe internal temperatures (USDA)")
 

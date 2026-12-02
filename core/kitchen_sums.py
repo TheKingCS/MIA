@@ -5,9 +5,11 @@ core.kitchen_sums
 The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a
 safe temperature is no place for a guess):
 
-- **Safe temperatures** (`safe_temp`): the USDA's minimum internal temperatures by food (`SAFE_TEMPS`): poultry 165 F,
-  ground meat 160, whole cuts of beef, pork, lamb and venison 145 with a 3 minute rest, fish 145, egg dishes 160,
-  leftovers and casseroles 165.
+- **Safe temperatures** (`safe_temp`): the USDA's minimum internal temperatures by food (`SAFE_TEMPS`): poultry and
+  ground poultry 165 F, ground meat 160, whole cuts of beef, pork, lamb and veal 145 with a 3 minute rest, wild game,
+  rabbit and organ meats 160, fish 145, egg dishes 160, leftovers and anything stuffed 165; shellfish by how it
+  looks; a dish eaten raw said as having no safe temperature. Never an oven's setting, a storage or an incubator's
+  temperature (those are refused by its route).
 - **Sauerkraut** (`kraut_salt`): salt at about 2% of the cabbage's weight in grams and tablespoons, beside the
   USDA recipe's 3 tablespoons of canning salt for 5 lb, for the weight his words give.
 - **Jerky** (`jerky_time`): dried at 145 to 155 F for 4 to 6 hours after the meat is heated to 160 F (165 for
@@ -34,38 +36,58 @@ from core.logger import get_logger
 
 log = get_logger(__name__)
 
-# (what his words name, the food as said, its temperature and the note), checked in order, the most exact first
+# (what his words name, the food as said, its temperature and the note), checked in order, the most exact first; the
+# USDA's safe minimum internal temperatures (FoodSafety.gov's chart), the review of 2026-12-02 having found ground
+# poultry said as ground beef's 160, a stuffed chop as a chop's 145, a tuna steak as beef
 SAFE_TEMPS = (
-    (r"\bground (?:chicken|turkey|poultry)\b|\bchicken sausage\b|\bturkey (?:burger|sausage)s?\b",
-     "ground poultry", "165 F"),
-    (r"\bground\b|\bhamburgers?\b|\bburgers?\b|\bmeat ?loaf\b|\bsausages?\b|\bmeatballs?\b",
-     "ground meat (beef, pork, lamb, venison)", "160 F"),
-    (r"\b(?:chicken|turkey|duck|goose|poultry|hens?|wings?|thighs?|drumsticks?|quail|pheasant|grouse)\b",
-     "poultry (whole, pieces or stuffed)", "165 F"),
+    (r"\bjerky\b", "jerky (the meat heated to 160 F, 165 for poultry, before it's dried)", "160 F"),
+    (r"\bstuff(?:ed|ing)\b", "anything stuffed, and the stuffing itself", "165 F"),
+    (r"\b(?:chicken|turkey|duck|goose|poultry)\b[^?]*\b(?:burgers?|meat ?balls?|meat ?loaf|ground|sausages?|patt(?:y|ies)|"
+     r"brats?)\b|\b(?:burgers?|meat ?balls?|meat ?loaf|ground|sausages?|patt(?:y|ies)|brats?)\b[^?]*\b(?:chicken|turkey|"
+     r"duck|goose|poultry)\b",
+     "ground poultry (burgers, meatballs, meatloaf, sausage)", "165 F"),
+    (r"\b(?:liver|heart|kidneys?|tongue|organ meats?|giblets|offal)\b", "organ meats", "160 F"),
+    (r"\b(?:venison|deer|elk|moose|bear|boar|wild hog|wild pig|squirrel|rabbit|hare|wild game|game meat)\b",
+     "wild game and rabbit (the cautious figure; bear and wild boar for trichinella)", "160 F"),
+    (r"\bground\b|\bhamburgers?\b|\bburgers?\b|\bmeat ?loaf\b|\bsausages?\b|\bmeat ?balls?\b|\bbrats?\b",
+     "ground meat (beef, pork, lamb)", "160 F"),
+    (r"\b(?:chicken|turkey|duck|goose|poultry|hens?|wings?|thighs?|drumsticks?|quail|pheasant|grouse|breasts?)\b",
+     "poultry (whole, pieces, breasts or wings)", "165 F"),
     (r"\b(?:leftovers?|casseroles?|reheat\w*)\b", "leftovers and casseroles", "165 F"),
     (r"\b(?:egg dish\w*|quiche|frittata|egg casserole|custards?)\b", "egg dishes", "160 F"),
-    (r"\b(?:fish|salmon|trout|catfish|tilapia|bass|cod|halibut|shellfish)\b", "fish", "145 F, or until the flesh is "
-     "opaque and flakes with a fork"),
+    (r"\beggs?\b", "eggs", "cooked until the yolk and white are firm (egg dishes to 160 F)"),
+    (r"\b(?:shrimp|prawns?|lobsters?|crabs?|crawfish|scallops?)\b", "shrimp, lobster, crab and scallops",
+     "cooked until the flesh is pearly and opaque (scallops milky white and firm)"),
+    (r"\b(?:clams?|oysters?|mussels?)\b", "clams, oysters and mussels",
+     "cooked until the shells open (throw out any that don't)"),
+    (r"\b(?:fish|salmon|trout|catfish|tilapia|bass|cod|halibut|tuna|swordfish|mahi|walleye|perch|crappie|pike|bluegill)\b",
+     "fish", "145 F, or until the flesh is opaque and flakes with a fork"),
     (r"\bham\b", "fresh ham (raw)", "145 F with a 3 minute rest; a precooked ham reheated to 140 F"),
-    (r"\b(?:beef|steaks?|roasts?|pork|chops?|tenderloins?|loin|lamb|venison|veal|goat|elk|bison|rabbit)\b",
-     "whole cuts of beef, pork, lamb, venison or veal (steaks, chops, roasts)", "145 F with a 3 minute rest"),
+    (r"\b(?:beef|steaks?|roasts?|pork|chops?|tenderloins?|loin|lamb|veal|goat|bison|brisket|ribs?|shoulder|butt)\b",
+     "whole cuts of beef, pork, lamb or veal (steaks, chops, roasts, brisket, ribs)",
+     "145 F with a 3 minute rest (brisket, ribs and shoulder are safe there, tender only at 195 to 205)"),
 )
+_RAW = re.compile(r"\b(?:tartare|carpaccio|sushi|sashimi|ceviche|raw|rare)\b", re.I)
 
 
-def safe_temp(context, words: str = "") -> str:
+def safe_temp(context, words: str = "") -> Optional[str]:
     """For "what temperature is chicken done?": the USDA's safe minimum internal temperature for the food his words
-    name (`SAFE_TEMPS`), measured in the thickest part; the whole table when no food is named."""
+    name (`SAFE_TEMPS`, the most exact first: stuffed, ground poultry and game before their kinds), measured in the
+    thickest part; a dish eaten raw said as having none; the whole table when no food is named."""
     said = str(words or "")
+    if _RAW.search(said):
+        return ("Eaten raw (tartare, sushi, carpaccio), there's no safe temperature: the risk is the meat's or fish's "
+                "own, so only the freshest from a source you trust, kept cold, and never for small children, the "
+                "pregnant or the old. Fish for sushi is frozen first to kill parasites.")
     for pattern, food, temp in SAFE_TEMPS:
         if re.search(pattern, said, re.I):
-            extra = (" Wild game birds and bear the same as their kind; bear and wild boar to 160 F for trichinella."
-                     if re.search(r"\b(?:bear|boar|wild hog)\b", said, re.I) else "")
-            return (f"Safe to eat (USDA): {food} at {temp}, measured with a thermometer in the thickest part, away from "
-                    f"bone.{extra} Color isn't a test.")
-    if re.search(r"\b(?:bear|boar|wild hog|wild pig)\b", said, re.I):
-        return "Bear and wild boar: cook to 160 F for trichinella, measured in the thickest part."
+            measure = (", measured with a thermometer in the thickest part, away from bone" if re.match(r"\d", temp)
+                       else "")
+            joined = " at " if measure else ": "
+            return f"Safe to eat (USDA): {food}{joined}{temp}{measure}. Color isn't a test."
     return ("Safe internal temperatures (USDA): poultry 165 F; ground meat 160 (ground poultry 165); whole cuts of "
-            "beef, pork, lamb and venison 145 with a 3 minute rest; fish 145; egg dishes 160; leftovers 165.")
+            "beef, pork, lamb and veal 145 with a 3 minute rest; wild game 160; fish 145; egg dishes 160; leftovers "
+            "and anything stuffed 165.")
 
 
 KRAUT_SALT_RATIO = 0.02  # salt by the cabbage's weight
@@ -105,11 +127,13 @@ def jerky_time(context, words: str = "") -> str:
 
 def bread_yeast(context, words: str = "") -> str:
     """For "how much yeast for a loaf of bread?": a packet (2 1/4 teaspoons, 7 g) a loaf of 3 to 4 cups of flour, for
-    the loaves his words give."""
+    the loaves his words give; asks how many when they give none at all ("0 loaves")."""
     said = str(words or "").lower()
     found = re.search(r"\b(\d+|two|three|four|five|six)\s+loaves\b", said)
     loaves = ({"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(found.group(1)) or int(found.group(1))
               if found else 1)
+    if loaves < 1:
+        return "How many loaves? A packet of yeast (2 1/4 teaspoons) makes one of about 3 to 4 cups of flour."
     tsp = 2.25 * loaves
     many = f"{loaves} loaves" if loaves != 1 else "a loaf"
     return (f"For {many} (about 3 to 4 cups of flour{' each' if loaves != 1 else ''}): {tsp:g} teaspoons of active dry or instant yeast "
@@ -119,14 +143,15 @@ def bread_yeast(context, words: str = "") -> str:
 
 def from_milk(context, words: str = "") -> str:
     """For "how much butter from a gallon of milk?" or "how much milk to make a pound of cheese?": the usual yields
-    (see the module's opening), for the gallons or pounds his words give."""
+    (see the module's opening), for the gallons or pounds his words give; a gallon of cream as 4 quarts of it."""
     said = str(words or "").lower()
     gallons = re.search(r"(\d+(?:\.\d+)?)\s*gallons?", said)
     gal = float(gallons.group(1)) if gallons else 1.0
     if re.search(r"\bbutter\b", said):
         if re.search(r"\bcream\b", said):
             quarts = re.search(r"(\d+(?:\.\d+)?)\s*quarts?", said)
-            q = float(quarts.group(1)) if quarts else 1.0
+            q = float(quarts.group(1)) if quarts else (gal * 4 if gallons or re.search(r"\b(?:a|one) gallon\b", said)
+                                                        else 1.0)
             return (f"{q:g} quart{'s' if q != 1 else ''} of heavy cream makes about {q:g} lb of butter and about "
                     f"{2 * q:g} cups of buttermilk.")
         return (f"{gal:g} gallon{'s' if gal != 1 else ''} of whole milk: about {gal / 3:.1f} lb of butter from "
@@ -154,12 +179,16 @@ FRAME_LB = {"deep": (6, 8), "medium": (4, 5), "shallow": (3, 3)}
 
 def honey_a_frame(context, words: str = "") -> str:
     """For "how much honey from a frame?": a full, capped frame's honey by its depth (`FRAME_LB`), for the frames
-    his words count; every size when none is named."""
+    his words count; every size when none is named, for the frames counted ("10 frames") when they are."""
     said = str(words or "").lower()
     found = re.search(r"\b(\d+|two|three|four|five|six|eight|nine|ten)\s+(?:deep |medium |shallow )?frames\b", said)
     count = ({"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "nine": 9, "ten": 10}.get(found.group(1))
              or int(found.group(1))) if found else 1
     size = next((name for name in FRAME_LB if name in said), None)
+    if size is None and found and count > 1:
+        return (f"From {count} full, capped frames: about {6 * count:g} to {8 * count:g} lb if they're deeps, "
+                f"{4 * count:g} to {5 * count:g} if mediums, about {3 * count:g} if shallows. Take only capped frames, "
+                "and leave the bees their winter stores.")
     if size is None:
         return ("A full, capped frame: a deep about 6 to 8 lb of honey, a medium about 4 to 5, a shallow about 3; a "
                 "10-frame medium super about 35 to 50 lb. Take only capped frames, and leave the bees their winter "

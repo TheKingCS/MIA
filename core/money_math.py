@@ -76,12 +76,31 @@ def _walk(node) -> float:
     raise ValueError("not plain arithmetic")
 
 
+MAX_EXPRESSION = 120  # characters: a sum said aloud, never a pasted wall of them
+_FRACTION_BOTTOMS = {2, 3, 4, 5, 8, 10, 16, 32, 64, 100}
+
+
+def _lookalike(said: str) -> bool:
+    """Pure logic. True when his words are a number that only looks like a sum (the review, 2026-12-02): a phone
+    number or a pair joined by a hyphen with no spaces ("555-1234", "7-11", "10-4"), a date or a "24/7" written with
+    a slash unless it's a usual fraction ("3/4", "1/16"), or a board size ("2x4", "4x4")."""
+    if re.search(r"\d-\d", said):
+        return True
+    for top, bottom in re.findall(r"(\d+)/(\d+)", said):
+        if int(bottom) not in _FRACTION_BOTTOMS or int(top) >= int(bottom) * 4:
+            return True
+    return bool(re.search(r"\b[124]x(?:2|3|4|6|8|10|12)\b", said))
+
+
 def _expression(words: str) -> Optional[str]:
     """Pure logic. His words as an arithmetic expression ("15% of 2400" -> "(15/100)*(2400)", "128 divided by 50" ->
-    "128 / 50", "4 1/2 times 2", "3 squared", "2 to the power of 3"), or None when anything else is in them."""
+    "128 / 50", "4 1/2 times 2", "3 squared", "2 to the power of 3"), or None when anything else is in them, when it
+    only looks like a sum (`_lookalike`) or runs past `MAX_EXPRESSION`."""
     said = str(words or "").lower().strip()
     said = re.sub(r"^\s*(?:hey mia,?\s*)?(?:what(?:'s| is)|how much is|calculate|compute|work out|figure)\s+", "", said)
     said = re.sub(r"\s*[?.!=]+\s*$", "", said)
+    if len(said) > MAX_EXPRESSION or _lookalike(said):
+        return None
     said = said.replace("$", "").replace("×", "*").replace("÷", "/")
     said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", said)
     said = re.sub(r"\s*(?:percent|per cent)\b", "%", said)
@@ -107,23 +126,29 @@ def _expression(words: str) -> Optional[str]:
 
 
 def _percent_of(words: str) -> Optional[str]:
-    """Pure logic. "what percent is 30 of 120?" / "30 is what percent of 120?" -> "30 is 25% of 120."; None
-    otherwise."""
+    """Pure logic. "what percent is 30 of 120?", "30 is what percent of 120?" and "what percent of 120 is 30?" ->
+    "30 is 25% of 120."; None otherwise."""
     said = str(words or "").lower().replace(",", "")
-    found = (re.search(r"what (?:percent|percentage|%) (?:is|of) (\d+(?:\.\d+)?) (?:is |of |out of )?(?:of |out of )?"
-                       r"(\d+(?:\.\d+)?)", said)
-             or re.search(r"(\d+(?:\.\d+)?) (?:is|out of) what (?:percent|percentage|%) of (\d+(?:\.\d+)?)", said))
-    if not found:
+    num = r"(\d+(?:\.\d+)?)"
+    part = whole = None
+    found = re.search(rf"what (?:percent|percentage|%) of {num} is {num}", said)
+    if found:
+        whole, part = found.group(1), found.group(2)
+    else:
+        found = (re.search(rf"what (?:percent|percentage|%) is {num} (?:of|out of) {num}", said)
+                 or re.search(rf"{num} (?:is|out of) what (?:percent|percentage|%) of {num}", said))
+        if found:
+            part, whole = found.group(1), found.group(2)
+    if part is None or float(whole) == 0:
         return None
-    part, whole = float(found.group(1)), float(found.group(2))
-    if whole == 0:
-        return None
-    return f"{_plain(part)} is {_plain(round(part / whole * 100, 2))}% of {_plain(whole)}."
+    part_n, whole_n = float(part), float(whole)
+    return f"{_plain(part_n)} is {_plain(round(part_n / whole_n * 100, 2))}% of {_plain(whole_n)}."
 
 
 def arithmetic(context, words: str = "") -> Optional[str]:
     """For "what is 15% of 2400?" or "128 divided by 50": the answer worked out in code (`_expression`, `_walk`), or
-    what percent one number is of another (`_percent_of`); None when his words aren't plain arithmetic."""
+    what percent one number is of another (`_percent_of`); None when his words aren't plain arithmetic, and "too big
+    to work out" when the numbers overflow (never a crash)."""
     share = _percent_of(words)
     if share:
         return share
@@ -134,15 +159,19 @@ def arithmetic(context, words: str = "") -> Optional[str]:
         value = _walk(ast.parse(expression, mode="eval"))
     except ZeroDivisionError:
         return "That divides by zero, so there's no answer."
+    except (OverflowError, RecursionError, MemoryError):
+        return "That's too big a number for me to work out."
     except (SyntaxError, ValueError, TypeError):
         return None
+    if value != value or value in (float("inf"), float("-inf")):
+        return "That's too big a number for me to work out."
     return f"That's {_plain(value)}."
 
 
 def markup(context, words: str = "") -> Optional[str]:
     """For "what's the markup if I buy at 10 and sell at 15?" (or "buy eggs at 3 a dozen and sell them for 6"): the
-    markup on cost and the margin on the price, and the profit each (and on so many sold, or a loss said as one);
-    None without both prices."""
+    markup on cost and the margin on the price, and the profit each (and on so many sold, or a loss said as one); a
+    dozen bought and sold each counted alike; None without both prices."""
     said = str(words or "").lower()
     buy = (re.search(rf"\b(?:buy|get|make)\b(?: [a-z]+){{0,3}}? (?:at|for) ({_NUM})", said)
            or re.search(rf"\b(?:pay|costs?(?: me)?|spend)\s+({_NUM})", said))
@@ -152,6 +181,11 @@ def markup(context, words: str = "") -> Optional[str]:
     cost, price = _n(buy.group(1)), _n(sell.group(1))
     if cost <= 0 or price <= 0:
         return None
+    buy_part, sell_part = said[:sell.start()], said[sell.start():]
+    if re.search(r"\bdozen\b", buy_part) and re.search(r"\beach\b|\bapiece\b|\ba piece\b", sell_part):
+        cost /= 12  # bought by the dozen, sold one at a time
+    elif re.search(r"\beach\b|\bapiece\b", buy_part) and re.search(r"\bdozen\b", sell_part):
+        price /= 12
     profit = price - cost
     sold = re.search(r"\bsell (\d+)\b", said)
     if profit < 0:
@@ -165,58 +199,99 @@ def markup(context, words: str = "") -> Optional[str]:
             "Take out fees, shipping and your time before calling it profit.")
 
 
+_AMOUNT = r"\$?(\d+(?:\.\d+)?)(?![\d.])\s*(k|thousand|m|million|mil)?\b"
+
+
+def _amounts(said: str) -> list[float]:
+    """Pure logic. Every sum of money in his words ("5000", "5k", "$1.2 million"), leaving out rates, years, months,
+    weeks and a payment said by the month."""
+    found = []
+    for m in re.finditer(_AMOUNT, said):
+        after = said[m.end():m.end() + 16]
+        if re.match(r"\s*(?:%|percent|per cent|years?|yrs?|months?|weeks?|days?|year-old)\b", after) or \
+                re.match(r"\s*%", after) or re.match(r"\s*(?:dollars?\s*)?(?:a|per|each|every)\s*(?:month|week)\b",
+                                                      after):
+            continue
+        if re.match(r"\s*-?\s*year\b", after):
+            continue
+        scale = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "mil": 1e6}.get((m.group(2) or "").lower(), 1)
+        found.append(float(m.group(1)) * scale)
+    return found
+
+
 def _rate(said: str) -> Optional[float]:
-    """Pure logic. The percent his words give ("at 5%", "5 percent", "6.5% interest"), or None."""
-    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|percent\b|per cent\b)", said)
-    return float(found.group(1)) if found else None
+    """Pure logic. The yearly percent his words give ("at 5%", "5 percent", "6.5% interest"); a rate said by the
+    month ("2% a month", "monthly") made yearly; None when there's none."""
+    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|percent\b|per cent\b)(\s*(?:interest\s*)?(?:a|per|each|every)\s*month|"
+                      r"\s*monthly)?", said)
+    if not found:
+        return None
+    return float(found.group(1)) * (12 if found.group(2) else 1)
 
 
 def _years(said: str) -> Optional[float]:
-    """Pure logic. The years his words give ("for 3 years", "in 18 months" as 1.5), or None."""
-    found = re.search(r"(\d+(?:\.\d+)?)\s*(years?|yrs?|months?)\b", said)
-    if not found:
+    """Pure logic. The years his words give ("for 3 years", "in 18 months" as 1.5, "a year and a half", "2 and a
+    half years"), the one after "in", "for", "after" or "over" first ("starting in 2 months ... in 3 years" is 3);
+    None when there's none."""
+    if re.search(r"\b(?:a|one) year and a half\b", said):
+        return 1.5
+    half = re.search(r"\b(\d+) and a half years?\b", said)
+    if half:
+        return float(half.group(1)) + 0.5
+    spans = list(re.finditer(r"(?:\b(in|for|after|over|within)\s+)?(\d+(?:\.\d+)?)\s*(years?|yrs?|months?)\b", said))
+    if not spans:
         return None
-    value = float(found.group(1))
-    return value / 12 if found.group(2).startswith("month") else value
+    pick = next((m for m in reversed(spans) if m.group(1)), spans[-1])
+    value = float(pick.group(2))
+    return value / 12 if pick.group(3).startswith("month") else value
+
+
+def _rate_said(rate: float, said: str) -> str:
+    """Pure logic. "5%", or "2% a month (24% a year)" when he said it by the month."""
+    monthly = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|percent)\s*(?:interest\s*)?(?:a|per|each|every)\s*month|monthly", said)
+    if monthly and re.search(r"(?:%|percent)\s*(?:interest\s*)?(?:(?:a|per|each|every)\s*month|monthly)", said):
+        return f"{_plain(rate / 12)}% a month ({_plain(rate)}% a year)"
+    return f"{_plain(rate)}%"
 
 
 def interest(context, words: str = "") -> Optional[str]:
-    """For "what's the interest on 10000 at 5% for 3 years?": simple interest, and compounded yearly and monthly,
-    with what it comes to; None without a sum, a rate and a time."""
+    """For "what's the interest on 10000 at 5% for 3 years?" (or "10k", "0.5% a month"): simple interest, and
+    compounded yearly and monthly, with what it comes to; None without a sum, a rate and a time."""
     said = str(words or "").lower().replace(",", "")
     rate, years = _rate(said), _years(said)
-    amount = (re.search(r"(?:on|of|is|grow|put|invest|deposit)\s+\$?(\d+(?:\.\d+)?)(?!\s*(?:%|percent|years?|months?))",
-                        said)
-              or re.search(r"\b(?:will|would|does)\s+\$?(\d+(?:\.\d+)?)\s+(?:dollars?\s+)?(?:grow|be worth|become|make)",
-                           said))
-    if rate is None or years is None or not amount:
+    amounts = _amounts(said)
+    if rate is None or years is None or not amounts:
         return None
-    p, r = float(amount.group(1)), rate / 100
+    p, r = max(amounts), rate / 100
     simple = p * r * years
     yearly = p * (1 + r) ** years - p
     monthly = p * (1 + r / 12) ** (years * 12) - p
     span = f"{_plain(years)} year{'s' if years != 1 else ''}"
-    return (f"{_money(p)} at {_plain(rate)}% for {span}: {_money(simple)} simple interest ({_money(p + simple)} in all); "
-            f"compounded yearly {_money(yearly)} ({_money(p + yearly)}), compounded monthly {_money(monthly)} "
-            f"({_money(p + monthly)}).")
+    return (f"{_money(p)} at {_rate_said(rate, said)} for {span}: {_money(simple)} simple interest "
+            f"({_money(p + simple)} in all); compounded yearly {_money(yearly)} ({_money(p + yearly)}), compounded "
+            f"monthly {_money(monthly)} ({_money(p + monthly)}).")
 
 
 def payoff(context, words: str = "") -> Optional[str]:
-    """For "how long to pay off a 5000 dollar loan at 200 a month?": the months at that payment, at the rate said
-    (else none, said as that), and the interest paid; None without a balance and a monthly payment."""
+    """For "how long to pay off a 5000 dollar loan at 200 a month?" (or "a 30 year mortgage of 300000 at 1800 a month",
+    "5k", "2% a month"): the months at that payment, at the rate said (else none, said as that), and the interest
+    paid; None without a balance and a monthly payment, or with either at zero."""
     from core.boss_battles import months_to_defeat
 
     said = str(words or "").lower().replace(",", "")
-    balance = re.search(r"pay (?:off|down|back) (?:a |an |my |the )?\$?(\d+(?:\.\d+)?)", said)
-    payment = re.search(r"\$?(\d+(?:\.\d+)?)\s*(?:dollars?\s*)?(?:a|per|each|every)\s*month", said)
-    if not balance or not payment:
+    payment = re.search(r"\$?(\d+(?:\.\d+)?)\s*(k)?\s*(?:dollars?\s*)?(?:a|per|each|every)\s*month", said)
+    amounts = _amounts(said)
+    if not payment or not amounts:
         return None
-    owed, monthly = float(balance.group(1)), float(payment.group(1))
+    monthly = float(payment.group(1)) * (1000 if payment.group(2) else 1)
+    owed = max(amounts)
+    if owed <= 0 or monthly <= 0:
+        return None
     rate = _rate(said) or 0.0
     months = months_to_defeat(owed, rate, monthly)
     if months is None:
-        return (f"At {_plain(rate)}%, {_money(monthly)} a month doesn't cover the interest on {_money(owed)}: the "
-                "balance would never come down. It needs more than "
+        return (f"At {_rate_said(rate, said)}, {_money(monthly)} a month doesn't cover the interest on {_money(owed)}: "
+                "the balance would never come down. It needs more than "
                 f"{_money(owed * rate / 100 / 12)} a month just to stand still.")
     paid = interest_paid = 0.0
     left = owed
@@ -226,23 +301,23 @@ def payoff(context, words: str = "") -> Optional[str]:
         interest_paid += charge
         paid += step
         left = left + charge - step
-    span = f"{months} months" + (f" ({months / 12:.1f} years)" if months >= 12 else "")
-    rate_said = (f" at {_plain(rate)}%: {_money(interest_paid)} of interest along the way, {_money(paid)} in all"
-                 if rate else " with no interest counted; tell me its rate and I'll add the interest")
+    span = f"{months} month{'s' if months != 1 else ''}" + (f" ({months / 12:.1f} years)" if months >= 12 else "")
+    rate_said = (f" at {_rate_said(rate, said)}: {_money(interest_paid)} of interest along the way, {_money(paid)} in "
+                 "all" if rate else " with no interest counted; tell me its rate and I'll add the interest")
     return f"{_money(owed)} at {_money(monthly)} a month: about {span}{rate_said}."
 
 
 def savings_growth(context, words: str = "") -> Optional[str]:
-    """For "if I save 500 a month how much will I have in 5 years?" (or "200 a week ... in a year"): the plain
-    total, and with interest at the rate said (else at 4% as an example, said as that), compounded monthly on the
-    monthly equivalent; None without an amount a month or a week and a time."""
+    """For "if I save 500 a month how much will I have in 5 years?" (or "200 a week ... in a year and a half"): the
+    plain total, and with interest at the rate said (else at 4% as an example, said as that), compounded monthly on
+    the monthly equivalent; None without an amount a month or a week and a time."""
     said = str(words or "").lower().replace(",", "")
     found = re.search(r"\$?(\d+(?:\.\d+)?)\s*(?:dollars?\s*)?(?:a|per|each|every)\s*(month|week)", said)
     rest = re.sub(r"\b(?:a|per|each|every)\s*(?:month|week)\b", "", said)
     years = _years(rest)
     if years is None and re.search(r"\b(?:in|for|after) (?:a|one) year\b", rest):
         years = 1.0
-    if not found or years is None:
+    if not found or years is None or years <= 0:
         return None
     monthly = float(found.group(1)) * (52 / 12 if found.group(2) == "week" else 1)
     months = round(years * 12)
