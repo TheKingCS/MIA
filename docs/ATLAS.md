@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2078 files, 440,672 lines; 2078 files describe themselves; 23,620 of 23,766 classes and functions are documented.
+2081 files, 440,939 lines; 2081 files describe themselves; 23,631 of 23,777 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-811 files, 239,079 lines; 11,583 of 11,661 classes and functions documented
+813 files, 239,296 lines; 11,590 of 11,668 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -155,6 +155,7 @@
 - `core/canning_fix.py`: Fixing a batch of jars that was put up with the wrong count (the achievements review, 2026-11-24): "I put up 7 jars of tomatoes, not 70". The jars he has ever canned are counted from `canned` life events (core/canning_shelf.py, core/life_milestones.jars_canned), because an eaten jar leaves the pantr
 - `core/canning_shelf.py`: The canning shelf (Jarvis brainstorm, round 2): the jars he puts up, kept as batches in his pantry, said by date against the USDA's best-quality window. "I put up 7 quarts of tomatoes today" adds a batch (`put_up`); "what's on my canning shelf?" reads them back (`shelf`, `say`), oldest first, with t
 - `core/canning_times.py`: "How long do I process quarts of green beans?" (Jarvis brainstorm, round 12; canning is one of his skills): processing times from the USDA's Complete Guide to Home Canning (2015), with the pressure or the time adjusted for his altitude, worked out in code and never from the model's memory. A food no
+- `core/canning_yield.py`: How many jars a bushel makes, and how many bushels his jars take (a sweep, 2026-12-01: "how many jars do I need for a bushel of tomatoes?" and "how many quarts does a bushel of apples make?" went to the model). From the yield notes of the USDA's Complete Guide to Home Canning (each food's page: "a b
 - `core/capabilities.py`: What MIA can do, built from the code (DEC-0041; the intelligence spec's Phase 2B, docs/INTELLIGENCE_AUDIT.md). Never a hand-written brochure:
 - `core/capability_check.py`: A capability's four descriptions read as one (DEC-0283, LS-04, docs/mia_os/MIA_UNIVERSAL_RUNTIME_CONTRACTS.md section 2). A capability is described in four places that each work on their own:
 - `core/capability_gaps.py`: Self-enablement (build plan step 9, DEC-0094): "I can't do that" stops being a dead end. Every request no tool matched is already in the person's Fix-It Log (`no_tool`, core/failure_log.py). Here they become **capability gaps**:
@@ -645,6 +646,7 @@
 - `core/slicing.py`: Slicing a part for his printer (docs/future/HUB_AND_ENGINEER_PLAN.md part 2, step 2): the STL files MIA makes (core/print_parts.py) sliced by Bambu Studio's own command line, on his PC, offline, for the printer Bambu Studio is set up for (its settings' `machine` preset, a Bambu Lab P1P 0.4 nozzle on
 - `core/smart_closet.py`: Smart Closet (DEC-0162; Zac, 2026-11-15: "an inventory of my clothes ... suggest outfits, let me rate them, maybe let me see what they would look like together"). The design is `docs/specs/SMART_CLOSET.md`.
 - `core/smart_suggestions.py`: Pure decision logic for a proactive "Smart Suggestions" daily check — docs/VISION.md's principle 3 ("Proactive, not just reactive") names three concrete examples: "recovery after intense workouts, a grocery trip when supplies run low, a birthday gift reminder before the date."
+- `core/soap_said.py`: "How much lye do I need for a batch of soap?" in his words (a sweep, 2026-12-01: it went to the model, though the soap lye calculator was built: core/eng_calcs' soap_lye). His oils and their weights as he says them ("24 oz lard, 6 oz coconut and 2 oz castor", ounces, pounds, grams or kilograms; "at 
 - `core/solar_size.py`: "How many solar panels would I need?" (Jarvis brainstorm, round 12; his power, docs/future/SMART_AG_PLAN.md): the array and battery worked out in code (core/eng_calcs.py `solar_array`), from his own use:
 - `core/soldering_path.py`: Soldering and the meter, a learning program on core/paths.py's method (2026-11-25: the live sweeps found soldering a gap, and his Arduino Nanos often come with their headers loose; Build With Arduino and Build With ESP32 are breadboard labs that need neither). Through-hole soldering (a good joint, t
 - `core/specialist_models.py`: Which local model does each specialist's thinking (T1's second part; the local specialists plan, S3; DEC-0197: "the model per specialist is chosen from this table, not from a guide"). The table is the engineering bench's results on this PC (`work/eng_bench/<model>.json`, written by `python -m tools.
@@ -1110,7 +1112,7 @@
 
 ## tests/: the test suite: what each part must do
 
-853 files, 118,131 lines; 9,660 of 9,728 classes and functions documented
+854 files, 118,181 lines; 9,664 of 9,732 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1849,6 +1851,7 @@
 - `tests/test_twenty_fifth_sweep.py`: A sweep (2026-12-01) of making money and producing: a log's board feet by the three log rules and what a sawmill costs and earns (core/log_scale.py), and what homestead goods sell for (core/farm_prices.py), each of which went to the model. Placeholder figures only.
 - `tests/test_twenty_first_sweep.py`: The twenty-first live sweep (2026-12-01): "I want to build a 10 by 12 shed" is its cost at his size with what to do next (core/assistant_plan_actions.build_wanted_reply), "what will it cost?" after it the same, and "how many solar panels to run a chest freezer?" sizes the freezer alone (core/solar_s
 - `tests/test_twenty_fourth_sweep.py`: A sweep (2026-12-01) of the flock, money and haying: eggs on hand straight to get_eggs; what to do with extra eggs and how many hens an egg profit takes (core/egg_sales); when to cut hay by the forecast's dry days (core/homestead_sums.hay_cut); feed spending counting the flock book's feed (the budge
+- `tests/test_twenty_ninth_sweep.py`: A sweep of making and producing (2026-12-01): the jars a bushel makes and the bushels his jars take, from the USDA guide's yields (core/canning_yield.py), a soap batch's lye from the oils he says, worked out by the soap lye calculator (core/soap_said.py, core/eng_calcs), and "what's my profit on a c
 - `tests/test_twenty_second_sweep.py`: A sweep of everyday homestead, money and food questions (2026-12-01) that went to the model, now in code: what he made from one thing ("selling eggs this year", core/money_periods.made), a year's food storage and his days of food (core/preparedness), what a dairy goat or a family cow gives and meat 
 - `tests/test_twenty_seventh_sweep.py`: A multi-turn sweep (2026-12-01) of the older code answers' follow-ups (core/follow_through): a bare count for the question's one animal ("what about 2?" after a steer), a count for "a dozen", sun hours on a solar question, one crop for another ("and peppers?" after tomato plants); and garlic's harve
 - `tests/test_twenty_sixth_sweep.py`: Follow-ups to the newer code answers (a stubbed multi-turn sweep, 2026-12-01: each went to the model): a number and unit for its own ("what about 20 inches?" after a log's board feet; "what if we use 900 kWh a month?" after the off-grid cost), a thing for one of its kind ("what about a cow?" after a

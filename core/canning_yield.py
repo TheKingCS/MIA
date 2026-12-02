@@ -1,0 +1,94 @@
+"""
+core.canning_yield
+====================
+
+How many jars a bushel makes, and how many bushels his jars take (a sweep, 2026-12-01: "how many jars do I need for a
+bushel of tomatoes?" and "how many quarts does a bushel of apples make?" went to the model). From the yield notes of
+the USDA's Complete Guide to Home Canning (each food's page: "a bushel weighs 53 pounds and yields 15 to 21 quarts"),
+said as the guide's range, a pint as half a quart. A food not in the table is never guessed.
+
+`food_in(words)` finds the food; `say(context, words)` answers from what his words give: the jars a bushel (or the
+bushels he names) makes, in quarts or pints as he asked, or the bushels a number of quarts or pints takes, with the
+pounds; and points to "how long do I process ..." for the time (core/canning_times).
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+# food: (the words that name it, what it's sold by, its pounds, quarts it yields (low, high), a note)
+YIELDS = {
+    "tomatoes": (r"tomato(?:es)?", "a bushel", 53, (15, 21), "whole or halved; crushed needs more"),
+    "applesauce": (r"apple ?sauce", "a bushel", 48, (15, 18), ""),
+    "apples": (r"apples?", "a bushel", 48, (16, 19), "sliced"),
+    "peaches": (r"peach(?:es)?", "a bushel", 48, (16, 24), "halved or sliced"),
+    "pears": (r"pears?", "a bushel", 50, (16, 25), "halved"),
+    "apricots": (r"apricots?", "a bushel", 50, (20, 25), ""),
+    "green beans": (r"(?:green|snap|string) beans?|beans?", "a bushel", 30, (12, 20), "pressure canned"),
+    "beets": (r"beets?", "a bushel (without tops)", 52, (15, 20), "pressure canned"),
+    "carrots": (r"carrots?", "a bushel (without tops)", 50, (17, 25), "pressure canned"),
+    "corn": (r"(?:sweet )?corn", "a bushel (in husks)", 35, (6, 11), "whole kernel, pressure canned"),
+    "peas": (r"(?:green |garden )?peas", "a bushel (in pods)", 30, (5, 10), "shelled, pressure canned"),
+    "sweet potatoes": (r"sweet potato(?:es)?", "a bushel", 50, (17, 25), "pressure canned"),
+    "pickles": (r"pickles?|cucumbers?", "a bushel", 48, (16, 24), "as pickles"),
+    "peppers": (r"peppers?", "a bushel", 25, (10, 15), "pressure canned"),
+}
+_BUSHELS = re.compile(r"(\d+(?:\.\d+)?|a|one|two|three|four|five|half a)\s+bushels?\b", re.I)
+_JARS = re.compile(r"(\d+)\s+(quarts?|pints?|jars?)\b", re.I)
+_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "half a": 0.5}
+
+
+def food_in(words: str) -> Optional[str]:
+    """Pure logic. The food his words name (the longest words said win: "sweet potatoes" over potatoes, "applesauce"
+    over apples), or None."""
+    best, longest = None, 0
+    for name, (pattern, *_rest) in YIELDS.items():
+        found = re.search(rf"\b(?:{pattern})\b", str(words or ""), re.I)
+        if found and len(found.group(0)) > longest:
+            best, longest = name, len(found.group(0))
+    return best
+
+
+def say(context, words: str = "") -> str:
+    """The answer (see the module's opening)."""
+    said = str(words or "")
+    food = food_in(said)
+    if food is None:
+        return ("Which food? I have the USDA guide's yields for " + ", ".join(YIELDS) + ". A food not in it I won't "
+                "guess.")
+    _pattern, unit, pounds, (low, high), note = YIELDS[food]
+    pints = bool(re.search(r"\bpints?\b", said, re.I))
+    jars = _JARS.search(said)
+    noted = f" ({note})" if note else ""
+    tail = f" Ask \"how long do I process quarts of {food}?\" for the time at your altitude."
+    if jars and not _BUSHELS.search(said):  # "how many bushels of tomatoes for 40 quarts?"
+        want = float(jars.group(1)) / (2 if jars.group(2).lower().startswith("pint") else 1)
+        return (f"For {jars.group(1)} {jars.group(2).lower()} of {food}: about {want / high:.1f} to "
+                f"{want / low:.1f} bushels ({math.ceil(want / high * pounds):,} to {math.ceil(want / low * pounds):,} "
+                f"lb), at the USDA guide's {low} to {high} quarts from {unit} of {pounds} lb{noted}." + tail)
+    many = _BUSHELS.search(said)
+    count = (_WORDS.get(many.group(1).lower()) or float(many.group(1))) if many else 1
+    lo, hi = low * count, high * count
+    what = "pints" if pints else "quarts"
+    if pints:
+        lo, hi = lo * 2, hi * 2
+    whose = unit if count == 1 else f"{count:g} bushels"
+    verb = "makes" if count == 1 else "make"
+    return (f"{whose[0].upper() + whose[1:]} of {food} ({pounds * count:g} lb) {verb} about {lo:g} to {hi:g} {what}"
+            f"{noted}, the USDA guide's yield: have that many jars, lids and rings ready." + tail)
+
+
+def register_canning_yield_actions(registry) -> None:
+    """Registers canning_yield (read only)."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="canning_yield", domain="kitchen",
+        description="How many quarts or pints a bushel of a food makes canned, or how many bushels his jars take "
+                    "(the USDA guide's yields).",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: say(c, str(a.get("question") or "")), prompt_arg="question",
+        trigger_phrases=("bushel of tomatoes", "quarts does a bushel", "jars for a bushel", "bushels for")))

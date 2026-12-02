@@ -2407,7 +2407,9 @@ _OWN_TOOLS = (
     ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:making|losing) money (?:on|with) (?:my |the )?[a-z' -]{3,40}?|"
                                   r"(?:is|are) (?:my |the )?[a-z' -]{3,40}? (?:profitable|worth (?:it|making)|making money)|how "
                                   r"much (?:do|does) (?:i|we) (?:make|keep|clear) (?:on|from) (?:a|each|one|every|my|the) "
-                                  r"[a-z' -]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+                                  r"[a-z' -]{3,40}?|what(?:'s| is) (?:my|the) (?:profit|margin) (?:on|for) (?:a|each|one|"
+                                  r"every|my|the) [a-z' -]{3,40}?|how much profit (?:do|does) (?:i|we) make (?:on|from) "
+                                  r"(?:a|each|one|every|my|the) [a-z' -]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|build|print) next(?: for the (?:shop|"
                                      r"business|store))?\s*[?.!]*\s*$", re.I), False),
     ("filament", re.compile(r"^\s*(?:hey mia,? )?(?:how much filament (?:do i have|is) left|how(?:'s| is) my filament|do i "
@@ -2476,6 +2478,20 @@ _OWN_TOOLS = (
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
                                      r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
+    # the jars a bushel makes, and a soap batch's lye (a sweep, 2026-12-01: both went to the model)
+    ("canning_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:quarts|pints|jars)(?: of [a-z ]{3,20}?)? (?:does|will|"
+                                 r"would|can) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? (?:of [a-z ]{3,20}? )?"
+                                 r"(?:make|give|yield|fill|put up)|how many (?:quarts|pints|jars) (?:do|will|would) (?:i|we) "
+                                 r"(?:need|get) (?:for|from) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? of "
+                                 r"[a-z ]{3,20}?|how many (?:quarts|pints|jars) (?:from|out of|in) (?:a|one|\d+(?:\.\d+)?|"
+                                 r"two|three|half a) bushels? of [a-z ]{3,20}?|how many bushels? of [a-z ]{3,20}? (?:do|"
+                                 r"will|would|should) (?:i|we) need (?:for|to (?:can|put up|make)) \d+ (?:quarts|pints|"
+                                 r"jars)(?: of [a-z ]{3,20}?)?|how many bushels? of [a-z ]{3,20}? for \d+ (?:quarts|"
+                                 r"pints|jars))\s*[?.!]*\s*$", re.I), True),
+    ("soap_lye_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much lye (?:do|would|should|will) (?:i|we) (?:need|use)|how "
+                                 r"much lye (?:for|goes in|in)|what(?:'s| is) (?:a|the) (?:lye|soap) (?:calculation|recipe)"
+                                 r"(?: for)?|work out (?:the |my )?lye(?: for)?|lye calculation for)[^?]{0,120}\s*[?.!]*"
+                                 r"\s*$", re.I), True),
     # his gas mileage from his fill-ups (core/fuel_log; a sweep, 2026-12-01: the model had nothing to read)
     ("gas_mileage", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the|our) (?:[a-z]+ )?(?:'s )?(?:gas mileage|mileage|"
                                r"mpg|fuel economy)|how (?:many|much) (?:miles|mpg) (?:a|per) gallon (?:am i|is (?:my|the|our) "
@@ -3593,7 +3609,8 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started), and
+    good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
+    soap's lye only for soap, a batch or his oils), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3627,6 +3644,11 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "soap_lye_said":
+            from core.soap_said import oils_in
+
+            if not re.search(r"\b(?:soap|batch|bars?)\b", said, re.I) and not oils_in(said)[0]:
+                continue  # "lye for my drain": never a soap recipe
         if name == "learning_progress":
             from core import paths
 
