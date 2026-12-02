@@ -36,7 +36,7 @@ GOODS = {
                                              ("a registered dairy doe", 400.0, 900.0), ("a pet wether", 100.0, 200.0)),
              "breed, papers, age and whether she's in milk move it most"),
     # a bare "fryer" is a chicken or the appliance
-    "rabbit": (r"rabbits?|rabbit fryers?", (("a live fryer", 20.0, 35.0), ("a pound dressed", 8.0, 14.0),
+    "rabbit": (r"rabbit meat|rabbits?|rabbit fryers?", (("a live fryer", 20.0, 35.0), ("a pound dressed", 8.0, 14.0),
                                      ("breeding stock", 40.0, 75.0)), "pedigreed meat breeds bring the top"),
     "pullet": (r"pullets?|laying hens?|started hens?", (("a started pullet", 20.0, 35.0),
                                                        ("a laying hen past her first year", 10.0, 20.0)), ""),
@@ -62,8 +62,18 @@ GOODS = {
                                                                      7.0),), "the buyer pays the butcher's cut and wrap"),
     "pork": (r"pork|(?:a )?half (?:a |of a )?(?:hog|pig)|(?:a )?whole hog", (("a pound hanging, by the half or whole", 3.5, 5.5),),
              "the buyer pays the butcher's cut and wrap"),
+    # live pigs and sawn lumber (a sweep, 2026-12-02: each went to the model); "a whole hog" stays pork's, the longer
+    "pig": (r"pigs?|piglets?|feeder pigs?|hogs?|weaners?", (("a weaned feeder piglet", 75.0, 175.0),
+                                                           ("a finished hog, live", 250.0, 450.0),
+                                                           ("a registered breeding gilt", 300.0, 600.0)),
+            "a finished hog is often sold as pork by the half instead, the buyer paying the butcher"),
+    "lumber": (r"(?:rough[- ]sawn |rough[- ]cut |sawmill |sawn |air[- ]dried |kiln[- ]dried )?lumber|boards",
+               (("a board foot, pine or other softwood, rough sawn", 0.75, 2.0),
+                ("a board foot, oak and common hardwoods", 2.0, 4.0),
+                ("a board foot, walnut, cherry and figured wood", 5.0, 12.0)),
+               "air dried sells above green; live-edge slabs and beams by the piece bring the most"),
 }
-MADE = ("honey", "jam", "salsa", "microgreens", "sourdough", "maple syrup", "soap", "candles")  # made from a recipe
+MADE =("honey", "jam", "salsa", "microgreens", "sourdough", "maple syrup", "soap", "candles")  # made from a recipe
 _NOT_A_SALE = re.compile(r"(?<!farm )\bstores?\b|\b(?:walmart|costco|grocery|aldi|kroger|supermarket|safeway|target|whole "
                          r"foods|trader joe'?s|publix|wegmans|retail|in stores|stocks|shares|bitcoin|car|truck|house)\b",
                          re.I)  # "a farm store" is a sale; "breeding stock" is the rabbits'
@@ -76,7 +86,8 @@ _BEFORE = {"a", "an", "the", "my", "our", "of", "for", "some", "sell", "selling"
            "clamshell", "started", "laying", "garden", "vegetable", "wildflower", "clover", "comb", "hardneck",
            "softneck", "seed", "grass-fed", "pasture-raised", "on", "at", "about", "what", "with", "these", "those",
            "cut", "beeswax", "goat", "milk", "chicken", "duck", "rabbit", "tomato", "pepper", "plant", "micro",
-           "sourdough", "maple", "and", "or", "your", "his", "her", "their", "get", "charge", "ask"}
+           "sourdough", "maple", "and", "or", "your", "his", "her", "their", "get", "charge", "ask", "oak", "pine",
+           "walnut", "cherry", "cedar", "hardwood", "softwood", "dried"}
 _AFTER = re.compile(r"\s*(?:$|[?.!,;]|(?:worth|sell|sells|selling|sold|go|goes|going|for|at|now|these|by|from|on|in|"
                     r"a|an|per|if|when|this|each|cost|costs|bring|brings|do|does|is|are|usually|typically|nowadays|"
                     r"today|right|around|near|locally|make|makes|earn|earns|profitable)\b)", re.I)

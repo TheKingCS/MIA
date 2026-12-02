@@ -70,7 +70,8 @@
       "wood_to_sell",
       "farm_price",
       "firewood_price",
-      "product_margin"
+      "product_margin",
+      "service_rate"
     ],
     "actions": [
       "customer.add",
@@ -153,7 +154,8 @@
       "wood_to_sell": "observe",
       "farm_price": "observe",
       "firewood_price": "observe",
-      "product_margin": "observe"
+      "product_margin": "observe",
+      "service_rate": "observe"
     },
     "outside": []
   },

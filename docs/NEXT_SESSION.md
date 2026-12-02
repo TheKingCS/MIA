@@ -219,6 +219,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   pressure never, a shock from the well a ground fault, the switch's 240 V and shocking's safety said.
   Then the kitchen's weights and swaps (core/kitchen_swaps.py): a cup's grams, cups in a pound or bag, and
   substitutions read by what he's out of; the converter says "1 US Cup" and knows "a foot".
+  Its review: a hummingbird feeder, milk replacer or incubator never a baking swap; only what he's out of read.
+  Then money (core/service_rates.py: a side job's usual rate; core/money_rules.py: an emergency fund from his own
+  spending, 50/30/20, side income's tax by country, selling eggs, baked goods, raw milk, firewood; a pig's and
+  lumber's prices in core/farm_prices). Still to the model: a freezer's hours on a generator.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

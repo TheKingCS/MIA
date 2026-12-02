@@ -349,7 +349,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     # the space first: "how big a cage does a rabbit need?" is a cage's size, never a weight (the review)
     for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"),
                                (r"\bhow much (?:space|room)\b|\bhow big (?:a|of a) (?:cage|hutch|pen|coop)\b|"
-                                r"\bsquare feet\b", SPACE, "needs"),
+                                r"\bsquare feet\b|\bsq\.? ?ft\b|\bsqft\b", SPACE, "needs"),  # "sq ft" too (the review)
                                (r"\bweigh\b|\bhow heavy\b|\bhow big (?:do|does|will|can) [^?]*\b(?:get|grow)\b", WEIGHT,
                                 "weighs")):
         if re.search(asked, said, re.I):

@@ -101,7 +101,8 @@
       "money_leaks",
       "debt_free",
       "money_made",
-      "savings_rate"
+      "savings_rate",
+      "money_rule"
     ],
     "actions": [
       "bill.add",
@@ -217,7 +218,8 @@
       "money_leaks": "observe",
       "debt_free": "observe",
       "money_made": "observe",
-      "savings_rate": "observe"
+      "savings_rate": "observe",
+      "money_rule": "observe"
     },
     "outside": [
       "get_receipt"

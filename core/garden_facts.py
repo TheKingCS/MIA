@@ -98,7 +98,7 @@ def depth(context, words: str = "") -> str:
     if re.search(r"\bhow many seeds\b", str(words or ""), re.I):
         return SEEDS_A_CELL
     crops = [c for c in crops_named(words) if c.id in DEPTH]
-    if not crops and re.search(r"\bgarlic\b", str(words or ""), re.I):
+    if not crops and names_garlic(words):
         return GARLIC_DEPTH  # garlic isn't one of the garden plan's crops (a sweep, 2026-12-02: it went to the model)
     if not crops:
         return ("Seeds go about two to three times as deep as they're wide, so tiny ones barely covered. Name the crop "
@@ -157,8 +157,10 @@ HARVEST = {
 
 def names_garlic(words: str) -> bool:
     """Pure logic. Whether his words name garlic the bulb: never garlic chives, garlic mustard, wild garlic or
-    elephant garlic (a leek)."""
-    return bool(re.search(r"(?<!wild )(?<!elephant )\bgarlic\b(?!\s+(?:chives|mustard))", str(words or ""), re.I))
+    elephant garlic (a leek), society garlic (a flower), nor a garlic press, powder, salt or bread (the review,
+    2026-12-02)."""
+    return bool(re.search(r"(?<!wild )(?<!elephant )(?<!society )\bgarlic\b(?!\s+(?:chives|mustard|press|powder|salt|"
+                          r"bread|butter|knots?))", str(words or ""), re.I))
 
 
 def harvest_when(context, words: str = "") -> str:

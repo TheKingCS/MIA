@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2153 files, 451,868 lines; 2153 files describe themselves; 24,090 of 24,236 classes and functions are documented.
+2156 files, 452,281 lines; 2156 files describe themselves; 24,103 of 24,249 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-834 files, 246,728 lines; 11,799 of 11,877 classes and functions documented
+836 files, 247,044 lines; 11,806 of 11,884 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -473,6 +473,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). `money_rule` answers by what his words ask (`RULES`, each needing its own subject): an emergency fund (with his own month's spending from the budget when he has logged it: `emergency_fund`), the 50/30/20
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -646,6 +647,7 @@
 - `core/self_test.py`: MIA's self-test (FW-04): whether this install of MIA works, checked without his data. `python -m core.self_test` always runs the check in a new, empty folder: it starts itself again with `MIA_HOME` set to a temporary folder (or to `--home`, which must be empty), so the stores it opens are new ones a
 - `core/sensors.py`: Sensors that send their own readings (claude, 2026-11-09; DEC-0019: the computer adds sensors; DEC-0125: the Greenhouse, Power and the Lab had readings by hand only). A sensor is anything on the home network that can make an HTTP request (an ESP32, a Raspberry Pi, a smart plug's script): it sends on
 - `core/service_map.py`: What MIA runs on, and what depends on what (T-0007; the personality and ecosystem plan's phase 3, docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md section C; beside core/self_knowledge.py, which says what she is, this says what she runs on), so she can answer "if Ollama stops, what breaks?", "what does the b
+- `core/service_rates.py`: What a homestead's side jobs usually charge, typical late-2026 US rates, in code (a money sweep, 2026-12-02: "how much can I charge for mowing a lawn?", "how much do people charge to split firewood?" and "how much should I charge per hour for handyman work?" went to the model, which can only guess).
 - `core/shelf.py`: The shelf (UI-4; prompt 23's review, G1; Zac's answer to Q-43, 2026-11-16: "only what is sent"): a short-lived place for things the person captured and chose to keep, to look at together, combine and send on. The "universal clipboard", without watching the clipboard: something goes on the shelf only
 - `core/shelf_actions.py`: The shelf's changes (UI-4, core/shelf.py) on the action contract in core/actions.py:
 - `core/shelf_plan.py`: Sales teach the shelf (docs/future/JARVIS_BRAINSTORM.md round 20): how many of each printed product to keep ready, from what actually sold, so "print for stock" prints what sells (core/goods.demand does the same for market days).
@@ -1133,7 +1135,7 @@
 
 ## tests/: the test suite: what each part must do
 
-905 files, 121,667 lines; 9,914 of 9,982 classes and functions documented
+906 files, 121,764 lines; 9,920 of 9,988 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1816,6 +1818,7 @@
 - `tests/test_sixty_fifth_sweep.py`: A producing sweep (2026-12-02): maple sap to syrup and taps per tree (core/maple_syrup, its route widened), a sheep's wool "from a sheep" (core/livestock_sums), and a gallon of wine's sugar, a sourdough starter's days, mushrooms on logs, saving seed, a hive's beeswax and a hog's lard (core/making_fa
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_sixty_fourth_sweep.py`: A preparedness sweep (2026-12-02): hooking a generator to the house (a transfer switch or interlock, never a backfeeding cord) and how much food to keep for an emergency (core/house_sums.RULES); how long a generator runs with no fuel said, storing gasoline and how much to keep on hand (core/homestea
+- `tests/test_sixty_ninth_sweep.py`: A money sweep (2026-12-02): what a live pig, sawn lumber and rabbit meat sell for (core/farm_prices), what a side job usually charges (core/service_rates), and money's rules of thumb (core/money_rules: an emergency fund from his own spending, 50/30/20, side income's tax by his country, selling eggs,
 - `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
 - `tests/test_sixty_seventh_sweep.py`: A water-system sweep (2026-12-02): a pressure tank's size, the pressure switch's settings, a house's gallons a minute, a long water line's pipe, a pump for a well's lift, shocking and testing a well, a hose's flow and weak pressure (core/water_system), each where the model had answered; a drain's pi
 - `tests/test_sixty_sixth_sweep.py`: A garden troubles sweep (2026-12-02): the common pests and problems (aphids, squash bugs, hornworms, Japanese beetles, cabbage worms, flea beetles, slugs, powdery mildew, blossom end rot, splitting and yellowing tomatoes, deer, rabbits, groundhogs), each answered the least harmful way first as the G

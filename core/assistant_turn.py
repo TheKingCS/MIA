@@ -2627,7 +2627,8 @@ _OWN_TOOLS = (
                                   r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
                                    # "a family of four" in words too (a sweep, 2026-12-02: it went to the model)
-                                   r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of (?:\d{1,2}|[a-z]+)|\d{1,2} "
+                                   r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of (?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|"
+                                   r"ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)|\d{1,2} "
                                    r"people|my family|"
                                    r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
     ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:(?:should|do|must) (?:i|we) (?:need to )?(?:change|"
@@ -3164,6 +3165,26 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # money's rules of thumb (core/money_rules, a sweep 2026-12-02: each went to the model)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|big|many months)(?: of expenses)? (?:should|do) (?:i|we) "
+                              r"(?:have|keep|save|need|put)(?: aside| away)? (?:in|for|as) (?:an? |my |our )?(?:(?:emergency|"
+                              r"rainy day) (?:fund|savings)|emergencies)|how big (?:should|does) (?:an?|my|our) emergency fund (?:be|need to be)|"
+                              r"what(?:'s| is) (?:the )?50 ?/? ?30 ?/? ?20(?: rule| budget)?|(?:explain )?the 50 ?/? ?30 ?/? ?20 "
+                              r"(?:rule|budget)|how much (?:should|do) (?:i|we) (?:set aside|save|put away|hold back) for "
+                              r"(?:taxes|tax)(?: on [^?]{3,40}?)?|(?:do|will) (?:i|we) (?:need to |have to )?pay (?:taxes|tax) "
+                              r"on (?:my |our )?[^?]{3,40}?|how much tax (?:do|will|would) (?:i|we) (?:owe|pay) on [^?]{3,40}?|"
+                              r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|(?:do|would) (?:i|we) need "
+                              r"(?:a |an )?(?:license|licence|permit) to sell [^?]{3,40}?|can (?:i|we) (?:legally )?sell "
+                              r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
+                              r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    # what a side job usually charges (core/service_rates, a sweep 2026-12-02: it went to the model)
+    ("service_rate", re.compile(r"^(?![^?]*\b(?:for|to) (?:my|our)\b)"
+                                # his own time, goods and jobs are their pricing from his costs (core/goods_price)
+                                r"\s*(?:hey mia,? )?(?:how much (?:should|can|could|do|would) (?:i|we|people|you|folks) "
+                                r"(?:usually |typically )?charge (?:per hour |an hour |by the hour )?(?:for|to) [^?]{3,40}?|"
+                                r"what(?:'s| is| are) (?:the )?(?:going|usual|typical) rates? (?:for|to) [^?]{3,40}?|what "
+                                r"(?:should|can|could|do) (?:i|we|people) charge (?:per hour |an hour )?(?:for|to) "
+                                r"[^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     ("farm_price", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are) (?:a |an |one )?(?:jar|pound|pint|quart|bar|loaf|"
                               r"dozen|bouquet|head|tray|clamshell)?s? ?(?:of )?[a-z' ]{3,30}? (?:worth|selling for|going "
                               r"for)(?: at (?:the |a )?(?:farmers )?market)?|how much (?:do|does|can|could|would|will) "
@@ -4391,6 +4412,16 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "money_rule":
+            from core import money_rules as _mr
+
+            if _mr.money_rule(context, said) is None:
+                continue  # a rule its table has, never "do I pay taxes on my house" or selling a truck
+        if name == "service_rate":
+            from core import service_rates as _sr
+
+            if _sr.rate(context, said) is None:
+                continue  # a job its table has, never a dozen eggs (the farm table's) or a phone's charge
         if name in ("cup_weight", "kitchen_swap"):
             from core import kitchen_swaps as _kw
 
@@ -4465,6 +4496,10 @@ def _own_tool_for(context, said: str):
 
             if species_named(said) is None and not re.search(r"\b(?:cord|fire ?wood|wood|burn\w*)\b", said, re.I):
                 continue  # "how many btus in a therm?": the converter's, never the firewood table
+            if re.search(r"\b(?:paint\w*|stain\w*|epoxy|poly\w*|varnish\w*|finish\w*|seal\w*|lacquer|glue\w*|filler|"
+                         r"putty|mortar|concrete|cement|treated|oil(?:ed)?|wax\w*|caulk\w*|on (?:the |my )?wood)\b", said,
+                         re.I):
+                continue  # a finish, glue or treated wood curing: never firewood (treated wood is never burned: the review)
         if name == "crop_spacing":
             from core.garden_facts import crops_named
 
@@ -4558,9 +4593,11 @@ def _own_tool_for(context, said: str):
             if plants_for(context, said) is None:
                 continue  # a crop the food plan doesn't count (basil, pumpkins): the model's
         if name == "planting_depth":
+            from core.garden_facts import names_garlic
             from core.planting_now import crop_named
 
-            if crop_named(said) is None and not re.search(r"\bhow many\b|\bgarlic\b", said, re.I):
+            # garlic the bulb, never a garlic press or society garlic (the review, 2026-12-02)
+            if crop_named(said) is None and not re.search(r"\bhow many\b", said, re.I) and not names_garlic(said):
                 continue  # "how deep should I plant a fence post?": never a seed's depth (seeds a cell need no crop)
         if name == "log_meal_eaten":
             from core.meals_said import meal_said
