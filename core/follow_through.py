@@ -25,7 +25,9 @@ follow-up stays a debt question ("and the mortgage?" is what he owes on it).
   `_IF_LEAD`); a thing for one of its kind (`_kind_swap`): "what about a cow?" after a goat's milk, "and jam?" after
   honey's price; and "and we already have a well?" said with the off-grid cost question only (`_HAS`); "what about
   2?" the question's one animal counted, "3 dozen" for "a dozen", "5 sun hours" on a solar question, and one crop
-  for its one crop ("and peppers?" after tomato plants: `_CROP`).
+  for its one crop ("and peppers?" after tomato plants: `_CROP`); "what about 2500?" a house's square feet or a
+  system's kW (`_bare_figure`), "a face cord" for a cord (`_cord_swap`), "3 of them" a bed's count in a mulch
+  question (a multi-turn sweep, 2026-12-01).
 
 `thread(asked, x)` follows a conversation's thread (brainstorm round 18): the question his follow-ups lean on, each
 follow-up since folded in turn ("how much did I spend on gas last month?", "what about this month?", "and
@@ -168,7 +170,8 @@ def merged(prev: str, x: str) -> Optional[str]:
     its crop; never a "before ..." or
     "that"; a sentence of his, `_NOT_A_THING`, never), a bare month as a period, a voltage for its one voltage ("and on 12 volts?", his unit kept), or a size for the thing's
     own (the last) size; None when they can't be joined or his last words weren't a
-    question. A number and unit for its own (`_unit_swap`), an animal or a farm good for its own kind
+    question. A number and unit for its own (`_unit_swap`), a bare number for a house's square feet or a system's
+    kilowatts (`_bare_figure`), a cord for its cord (`_cord_swap`), an animal or a farm good for its own kind
     (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
     swapped for its own (`_count_swap`: "3 dozen" for "a dozen" too); a bare number
     never lands as a thing ("what about 2?" after a spending question), and counts only the animal of a question an
@@ -200,6 +203,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     unit = _unit_swap(prev, x)  # "what about 20 inches?" after a 16 inch log (the twenty-sixth sweep)
     if unit is not None:
         return unit
+    swapped = _bare_figure(prev, x) or _cord_swap(prev, x)  # "what about 2500?", "a face cord?" (a sweep, 2026-12-01)
+    if swapped:
+        return swapped
     kind = _kind_swap(prev, x)  # "what about a cow?" after a goat's milk, "and jam?" after honey's price
     if kind is not None:
         return kind
@@ -281,10 +287,36 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
     return None
 
 
+_FIGURE_UNIT = re.compile(r"\s*(?:square[- ]f(?:ee|oo)t|sq\.? ?ft|sqft|kw\b|kilowatts?)", re.I)
+
+
+def _bare_figure(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A bare number ("what about 2500?") for the question's one number when that number is a house's
+    square feet or a system's kilowatts ("a 1500 square foot house", "5 kw"); None when the question has any other
+    number, or the follow-up is more than a number."""
+    bare = re.fullmatch(r"(\d[\d,]*(?:\.\d+)?)", x.strip(" ?.!"))
+    numbers = list(re.finditer(r"\d[\d,]*(?:\.\d+)?", prev))
+    if not bare or len(numbers) != 1 or not _FIGURE_UNIT.match(prev[numbers[0].end():]):
+        return None
+    return prev[:numbers[0].start()] + bare.group(1) + prev[numbers[0].end():]
+
+
+def _cord_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A cord said for the question's one cord ("a face cord" for "a cord of wood", "3 cords" for "a
+    cord"); None otherwise."""
+    said = re.fullmatch(r"(?:a|an|one|\d+(?:\.\d+)?)\s+(?:full |face )?cords?", x.strip(" ?.!"), re.I)
+    own = list(re.finditer(r"\b(?:a|an|one|\d+(?:\.\d+)?)\s+(?:full |face )?cords?\b", prev, re.I))
+    if not said or len(own) != 1:
+        return None
+    out = prev[:own[0].start()] + said.group(0) + prev[own[0].end():]
+    return out if out.lower() != prev.lower() else None
+
+
 def _kind_swap(prev: str, x: str) -> Optional[str]:
     """Pure logic. A thing in place of the question's own thing of the same kind: an animal for its one animal ("a
-    cow" for "a goat", its article dropped after "my"), or a counted one for the same animal ("4 goats" for "2 goats"
-    beside a horse); a bare count for its one animal ("2" makes "a steer" "2 steers"); a crop for its one crop, as
+    cow" for "a goat", its article dropped after "my" or a kind like "dairy"), or a counted one for the same animal ("4 goats" for "2 goats"
+    beside a horse); a bare count for its one animal ("2" makes "a steer" "2 steers"), or for a bed in a mulch or
+    compost question ("3 of them" makes "a 4x8 bed" "3 beds of 4x8"); a crop for its one crop, as
     one or many as the question had it ("peppers" makes "tomato plants" "pepper plants"); a farm good for its good in
     a price question only ("jam" for "a jar of honey"); None when the follow-up names no such thing, the question has
     none or two, or nothing would change."""
@@ -296,6 +328,11 @@ def _kind_swap(prev: str, x: str) -> Optional[str]:
     out = None
     bare = re.fullmatch(r"(\d{1,4}|two|three|four|five|six|seven|eight|nine|ten)(?: of (?:them|those))?", thing, re.I)
     if bare:  # "what about 2?" after "how much does it cost to raise a steer?": the one animal, counted
+        bed = re.search(r"\b(?:a|an|one) (\d+(?:\.\d+)?\s*(?:x|by)\s*\d+(?:\.\d+)?)\s*(?:ft |foot |')?\s*((?:raised )?"
+                        r"(?:garden )?bed)\b", prev, re.I)
+        if bed and re.search(r"\b(?:compost|straw|mulch|wood ?chips|leaves|soil|water)\b", prev, re.I):
+            # "3 of them" after "how much straw for a 4x8 bed?" (a sweep, 2026-12-01): that many beds of that size
+            return prev[:bed.start()] + f"{bare.group(1)} {bed.group(2)}s of {bed.group(1)}" + prev[bed.end():]
         if not _SIZED_BY_ANIMALS.search(prev) or _NOT_SIZED.search(prev):
             return None  # "chicken feed", "the feed left for the chickens": the animal is in passing, never counted
         found = list(re.finditer(rf"\b(?:(?:a|an|one|\d+|two|three|four|five|six) )?({_ANIMALS})\b", prev, re.I))
@@ -322,8 +359,9 @@ def _kind_swap(prev: str, x: str) -> Optional[str]:
             out = prev[:same[0].start()] + thing + prev[same[0].end():]
         elif len(found) == 1 and not same:  # "a cow" for the question's one animal
             start = found[0].start()
-            if re.search(r"\b(?:my|our|the|his|her)\s+$", prev[:start], re.I):
-                thing = re.sub(r"^(?:a|an|one)\s+", "", thing, flags=re.I)  # "my a cow" never
+            if re.search(r"\b(?:my|our|the|his|her)\s+$", prev[:start], re.I) or \
+                    re.search(r"\b(?:dairy|milk|milking|meat|beef|family|laying|pet|breeding)\s+$", prev[:start], re.I):
+                thing = re.sub(r"^(?:a|an|one)\s+", "", thing, flags=re.I)  # "my a cow", "a dairy a cow" never
             out = prev[:start] + thing + prev[found[0].end():]
     else:
         goods = "|".join(pattern for pattern, _units, _note in GOODS.values())
