@@ -327,7 +327,8 @@
     if (tab === "quests") { $("panel").replaceChildren(...questsView()); MIAShell.levelCard($("level"), page.me); return; }
     const all = page[tab], ready = tab === "active" ? all.filter((m) => m.ready) : [];
     const list = all.filter((m) => !ready.includes(m));
-    $("panel").replaceChildren(...ready.map(readyCard), tab === "active" ? ideaCard(page.idea) : null, section(TABS.find(([t]) => t === tab)[1] + " Missions", null,
+    // no idea card: nothing in its place (replaceChildren writes a null as the text "null", seen 2026-12-01)
+    $("panel").replaceChildren(...ready.map(readyCard), ...[tab === "active" ? ideaCard(page.idea) : null].filter(Boolean), section(TABS.find(([t]) => t === tab)[1] + " Missions", null,
       list.length ? el("div", { class: "mission-grid" }, list.map(card)) : el("p", { class: "empty" }, ready.length ? "Everything else is done." : EMPTY[tab]),
       tab === "active" ? el("div", { class: "mission-add" },
         btn("Add Mission", "btn-amber", add),

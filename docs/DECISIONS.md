@@ -4230,3 +4230,14 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Record: config/default_config.json (`printshop.platform`), core/print_shop.py, core/etsy_orders.py
 - Related: DEC-0295
 
+
+### DEC-0298: The Dashboard's Agent Activity folds to one line
+- Status: APPROVED (Zac, 2026-12-01: chose "Fold it to one line (Recommended)" when asked whether the developer log
+  should stay in full on the Dashboard)
+- Proposed by: claude (Opus), 2026-12-01, docs/INTERFACE_CONSOLIDATION_PLAN.md part 2
+- Decision: The Dashboard leads with his day; Agent Activity shows as one line in her words from its counts ("I did 3
+  things on my own and held 1 message back; the team made 4 changes."), and a press opens the full lists beneath it.
+  The rest of the interface consolidation plan (one page anatomy, MIA on every page, the merges) waits until Zac has
+  brainstormed how he wants it laid out (his answer the same evening).
+- Record: core/agent_activity.line, web/welcome.js, web/index.html
+- Related: DEC-0153

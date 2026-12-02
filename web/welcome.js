@@ -107,7 +107,8 @@
         })));
     }
     box.hidden = !cards.length && !strip;
-    box.replaceChildren(cards.length ? el("div", { class: "life-cards" }, cards) : null, strip);
+    // never a bare null: replaceChildren writes it as the text "null" (seen on the Dashboard, 2026-12-01)
+    box.replaceChildren(...[cards.length ? el("div", { class: "life-cards" }, cards) : null, strip].filter(Boolean));
   }
 
   // Your Week (DEC-0153): each day with what's due on it; Today stays the first tab.
@@ -134,6 +135,15 @@
     const box = $("activity");
     box.hidden = !a || !a.any;
     if (!a || !a.any) return;
+    // folded to her one line (Zac, 2026-12-01: the Dashboard leads with his day); a press opens the lists
+    const head = $("activity-line"), cols = $("activity-cols");
+    if (head && cols) {
+      head.textContent = a.line || "What I've been doing";
+      head.onclick = () => {
+        cols.hidden = !cols.hidden;
+        head.setAttribute("aria-expanded", String(!cols.hidden));
+      };
+    }
     const col = (title, rows, line) => rows.length ? el("div", { class: "activity-col" }, el("h3", { class: "pw-label" }, title),
       el("ul", { class: "activity-list" }, rows.map((r) => el("li", {}, el("a", { href: r.page }, line(r)))))) : null;
     $("activity-cols").replaceChildren(...[

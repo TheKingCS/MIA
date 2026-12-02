@@ -132,6 +132,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   fuel, batteries for his solar, a family's water a day.
   Then livestock facts (core/animal_facts.py: gestation and a due date from the breeding date, breeding age,
   litters, lifespans, hens to a rooster, when pullets lay), a duck's hatch, the chicks' heat lamp.
+  Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
+  docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
+  folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
   Still to the
   model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,

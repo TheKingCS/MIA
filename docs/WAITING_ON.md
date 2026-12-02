@@ -8,6 +8,16 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ## Zac
 
+### The screens' layout (2026-12-01): your brainstorm first
+
+0zzA. [ ] **Brainstorm how you want MIA's screens laid out.** You asked for the interface to flow together and look
+   like one intelligent AI OS, not a collection of apps. The findings and a proposal are in
+   `docs/INTERFACE_CONSOLIDATION_PLAN.md`: 120 pages and about 103 sidebar entries, MIA's Talk only on the
+   Dashboard, pages that never link to each other. It proposes one page shape with MIA's read at the top, her on
+   every page, a "Connected" section, and eight merges that would take the sidebar to about 50. You said to come back
+   to it once you've brainstormed the layout; nothing has moved. (Done meanwhile: Agent Activity folded to one line,
+   DEC-0298, and a stray "null" on the Dashboard and Missions.)
+
 ### MIA's speed (2026-12-01): Ollama isn't using your graphics card
 
 0zz9. [ ] **Reinstall Ollama, then restart MIA.** Ollama's automatic update on Nov 30 at 4:55 PM failed partway (a

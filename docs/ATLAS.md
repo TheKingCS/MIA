@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2104 files, 444,152 lines; 2104 files describe themselves; 23,774 of 23,920 classes and functions are documented.
+2105 files, 444,219 lines; 2105 files describe themselves; 23,777 of 23,923 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-818 files, 241,438 lines; 11,647 of 11,725 classes and functions documented
+818 files, 241,468 lines; 11,648 of 11,726 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1117,7 +1117,7 @@
 
 ## tests/: the test suite: what each part must do
 
-872 files, 119,252 lines; 9,750 of 9,818 classes and functions documented
+873 files, 119,278 lines; 9,752 of 9,820 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1139,6 +1139,7 @@
 - `tests/test_activity_log_manager.py`: Unit tests for core.activity_log_manager. Isolates _DATA_DIR _ACTIVITY_LOG_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
 - `tests/test_activity_watch.py`: What he's working on: the app and title in front of him, with its safeguards (core/activity_watch.py, DEC-0197), and how his focus holds her non-urgent offers once in the communication gate (DEC-0217).
 - `tests/test_adventures.py`: Adventures (core/adventures.py; docs/MISSION_SYSTEM.md section 1): a project started, a one-off event today or his words ("today I'm building a bench") made a mission named for its guild and his rank, its objectives the real steps; a project's tasks ticking themselves (the project_task measure), one
+- `tests/test_agent_activity_folded.py`: The Dashboard's Agent Activity folded to one line of hers (DEC-0298, Zac 2026-12-01): `core/agent_activity.line` says the card's counts in her words, each part with its own subject and its plural right, and nothing when there's nothing.
 - `tests/test_alarm_manager.py`: Unit tests for core.alarm_manager. Isolates _DATA_DIR/_ALARMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths). check_due() takes `now` as a plain datetime rather than reading the real clock, so firing behavior is tested with fixed timestamps 
 - `tests/test_alarm_tool.py`: Unit test for modules.toolbox.tools.alarm_tool.format_alarm_row — pure formatting logic, no Qt event loop needed.
 - `tests/test_also_touches.py`: Every sheet has "also touches" (core/also_touches.py; UNIFIED_INTELLIGENCE step 4): a money answer gets what the business is still owed and the quotes out, a repair gets the orders due this week, the business gets filament running low, the homestead gets an invention that needs him; each from the re
@@ -1994,7 +1995,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,304 lines
+127 files, 24,315 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

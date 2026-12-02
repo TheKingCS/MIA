@@ -82,8 +82,10 @@
       <div class="home-right">
       <section class="home-life" id="life" aria-label="Weather, the mission in play, music, good news, pictures and trips" hidden></section>
       <section class="glass home-activity" id="activity" aria-labelledby="activity-h" hidden>
-        <h2 id="activity-h">Agent Activity</h2>
-        <div class="activity-cols" id="activity-cols"></div>
+        <h2 id="activity-h" class="pw-label">Agent Activity</h2>
+        <!-- folded to one line of hers (Zac, 2026-12-01); the lists open beneath it -->
+        <button type="button" class="activity-line" id="activity-line" aria-expanded="false" aria-controls="activity-cols"></button>
+        <div class="activity-cols" id="activity-cols" hidden></div>
       </section>
 
       <a class="glass home-sync" id="sync-link" href="sync.html" hidden>
