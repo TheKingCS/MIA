@@ -232,7 +232,7 @@ def briefing(context, now: datetime, asked: bool = True) -> str:
 def homestead_line(context, now: datetime, weather_too: bool = True) -> str:
     """The homestead in the briefing: what the kept forecast means for what's planted and kept (core/weather_watch:
     a frost on crops in the ground, heat or a frozen waterer for the flock, rain on a build in progress; at most three;
-    only with `weather_too`),
+    only with `weather_too`, and the forecast isn't even read without it),
     and the hens' last seven days of eggs (core/egg_sales.flock_numbers); "" when there's neither. The forecast already
     kept, as the rest of the briefing reads it: it never waits on the network."""
     parts = []
@@ -240,8 +240,8 @@ def homestead_line(context, now: datetime, weather_too: bool = True) -> str:
         from core import weather
         from core.weather_watch import watch
 
-        kept = weather.card(context)  # what's kept (a stale one refreshes on its own thread): never waits on the network
-        found = watch(context, now.date(), forecast=kept) if weather_too and kept and kept.get("text") else []
+        kept = weather.card(context) if weather_too else {}  # what's kept; never waits on the network
+        found = watch(context, now.date(), forecast=kept) if kept and kept.get("text") else []
         parts += [c["text"] for c in found[:3]]
     except Exception:  # noqa: BLE001 - never stops the briefing
         log.exception("Morning briefing: the weather's concerns couldn't be read")

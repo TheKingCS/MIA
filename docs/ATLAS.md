@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2090 files, 442,213 lines; 2090 files describe themselves; 23,686 of 23,832 classes and functions are documented.
+2091 files, 442,339 lines; 2091 files describe themselves; 23,693 of 23,839 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-816 files, 240,276 lines; 11,620 of 11,698 classes and functions documented
+816 files, 240,337 lines; 11,621 of 11,699 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1115,7 +1115,7 @@
 
 ## tests/: the test suite: what each part must do
 
-860 files, 118,475 lines; 9,689 of 9,757 classes and functions documented
+861 files, 118,540 lines; 9,695 of 9,763 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1722,6 +1722,7 @@
 - `tests/test_review_labs_2.py`: The second review of the labs (2026-11-25), each finding as its failing input: the Mega's I2C on its own header, never A4/A5; power backwards a stop in the free build and the course simulator; a part's input held to its range and an output tied to a rail warned; a lab named as one deciding the cours
 - `tests/test_review_labs_5.py`: The fifth review's findings (2026-11-25), each kept fixed: a photo of an ordinary thing never gets a part's spec and the first part named wins; a check's question uses the same words its course was looked for by, and words a started course uses for itself stay its; a lab's why never takes a request 
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
+- `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
 - `tests/test_rewards_manager.py`: Unit tests for core.rewards_manager. Isolates every real manager's own file constants into a tmp_path scratch area, same monkeypatch pattern as tests/test_kitchen_manager.py's own isolated_paths. The homestead stats (produce, eggs, jars) are among every stat listed; their own tests are tests/test_ac

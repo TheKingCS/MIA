@@ -27,7 +27,7 @@ TOOLS = {
     "pressure washer": (r"pressure washers?|power washers?", (60, 90), (300, 600), ""),
     "trencher": (r"trenchers?|ditch witch", (100, 200), (2000, 4000), "walk-behind"),
     "skid steer": (r"skid ?steers?|bobcats?", (250, 400), (30000, 60000), "a used one far less"),
-    "mini excavator": (r"(?:mini )?excavators?|diggers?", (300, 450), (40000, 70000), "a used one far less"),
+    "mini excavator": (r"(?:mini )?excavators?|mini diggers?", (300, 450), (40000, 70000), "a used one far less"),
     "aerator": (r"(?:lawn |core )?aerators?", (70, 100), (1000, 2500), ""),
     "floor sander": (r"floor sanders?|drum sanders?", (60, 100), (1500, 3000), ""),
     "generator": (r"generators?", (60, 100), (500, 1500), "a portable one; it also covers outages, renting never "

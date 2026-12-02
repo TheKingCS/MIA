@@ -6,7 +6,9 @@ core.soap_said
 soap lye calculator was built: core/eng_calcs' soap_lye). His oils and their weights as he says them ("24 oz lard, 6
 oz coconut and 2 oz castor", ounces, pounds, grams or kilograms; "at 8% superfat"), worked out by that calculator,
 and said back in his own unit with the calculator's safety lines and its draft caveat; a soap from his own lard or
-tallow with no oils named is a starter recipe worked out the same way, said as one. Read only.
+tallow with no oils named is a starter recipe worked out the same way, said as one. Every weight is said to the
+gram beside his unit (`_in_unit`: a tenth of a pound off is a caustic bar), and a fat the calculator doesn't know
+(`unknown_oils`: shea butter, sunflower) refuses the batch rather than leave it out. Read only.
 """
 
 from __future__ import annotations
@@ -41,17 +43,38 @@ def oils_in(words: str) -> tuple[dict, Optional[str]]:
 
 
 def _in_unit(grams: float, unit: str) -> str:
-    """Pure logic. A weight in his unit ("4.4 oz", "125.7 g")."""
+    """Pure logic. A weight in his unit with its grams beside it ("4.43 oz (125.7 g)", "125.7 g"): lye is weighed to the
+    gram, so never rounded to a tenth of a pound (0.262 lb said as 0.3 is 14% too much lye, a caustic bar)."""
+    if unit == "g":
+        return f"{grams:.1f} g"
     value = grams / TO_GRAMS[unit]
-    return f"{value:.1f} {unit}" if unit in ("oz", "lb") else f"{value:.1f} {unit}"
+    return f"{value:.2f} {unit} ({grams:.1f} g)"
+
+
+def unknown_oils(words: str) -> list[str]:
+    """Pure logic. The fats his words weigh out that the calculator doesn't know ("8 oz shea butter" -> ["shea butter"]):
+    each changes the lye, so the answer refuses rather than leave it out."""
+    out = []
+    for hit in re.finditer(_AMOUNT + r"([a-z]+(?: (?:butter|oil|wax|fat))?)", str(words or ""), re.I):
+        what = hit.group(3).lower()
+        if any(re.fullmatch(rf"(?:{pattern})", what, re.I) or re.match(rf"(?:{pattern})\b", what, re.I)
+               for pattern in OILS.values()):
+            continue
+        out.append(what)
+    return out
 
 
 def say(context, words: str = "") -> str:
-    """The lye and water for his oils at his superfat (5% unless said), in his unit; a starter lard bar when he
-    names no oils; the oils the calculator knows when he names others."""
+    """The lye and water for his oils at his superfat (5% unless said), in his unit with its grams; a starter lard
+    bar when he names no oils; with an oil the calculator doesn't know among them, that it can't, never part of it."""
     from core import eng_calcs
 
     said = str(words or "")
+    others = unknown_oils(said)
+    if others:  # never the lye for part of a recipe: a fat left out changes it
+        return (f"I can only work out olive, coconut, lard, tallow and castor, and {', '.join(others)} changes the lye: "
+                "run the whole recipe through a full soap calculator with every oil in it, or leave it out and ask me "
+                "again.")
     oils, unit = oils_in(said)
     starter = not oils
     if starter:

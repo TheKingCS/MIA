@@ -26,7 +26,7 @@ YIELDS = {
     "peaches": (r"peach(?:es)?", "a bushel", 48, (16, 24), "halved or sliced"),
     "pears": (r"pears?", "a bushel", 50, (16, 25), "halved"),
     "apricots": (r"apricots?", "a bushel", 50, (20, 25), ""),
-    "green beans": (r"(?:green|snap|string) beans?|beans?", "a bushel", 30, (12, 20), "pressure canned"),
+    "green beans": (r"(?:green|snap|string|bush|pole) beans?", "a bushel", 30, (12, 20), "pressure canned"),
     "beets": (r"beets?", "a bushel (without tops)", 52, (15, 20), "pressure canned"),
     "carrots": (r"carrots?", "a bushel (without tops)", 50, (17, 25), "pressure canned"),
     "corn": (r"(?:sweet )?corn", "a bushel (in husks)", 35, (6, 11), "whole kernel, pressure canned"),

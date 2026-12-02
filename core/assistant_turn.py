@@ -1966,13 +1966,15 @@ _OWN_TOOLS = (
     # "how long will my batteries last?" in an outage got the outage's checklist, not the hours (the second sweep)
     # the hours to charge his bank (core/power_picture.charge_time; a sweep, 2026-12-01: the model had it)
     ("battery_charge_time", re.compile(r"^(?!.*\b(?:phone|laptop|car|truck|drill|watch|tablet|ipad|airpods|e-?bike|mower|"
-                                       r"golf cart|tools?|flashlight|camera)\b)\s*(?:hey mia,? )?how (?:long|many hours) "
+                                       r"golf cart|tools?|flashlight|camera|aa|aaa|9v|starter|generator battery|"
+                                       r"generator's battery)\b)\s*(?:hey mia,? )?how (?:long|many hours) "
                                        r"(?:will|would|does|do) (?:it take (?:(?:my |the |our |a )?(?:generator|charger|"
                                        r"solar|sun) )?to |(?:i|we) (?:need|have) "
                                        r"to run (?:my |the |our )?generator to )?(?:charge|recharge|fill|top up|top off) "
                                        r"(?:my |the |our )?[^?]{0,80}?(?:batter(?:y|ies)|battery bank|bank|power ?wall)"
                                        r"[^?]{0,100}?\s*[?.!]*\s*$|^(?!.*\b(?:phone|laptop|car|truck|drill|watch|tablet|"
-                                       r"ipad|airpods|e-?bike|mower|golf cart|tools?|flashlight|camera)\b)\s*(?:hey mia,? )?"
+                                       r"ipad|airpods|e-?bike|mower|golf cart|tools?|flashlight|camera|aa|aaa|9v|starter|"
+                                       r"generator battery|generator's battery)\b)\s*(?:hey mia,? )?"
                                        r"how long (?:to|does it take to) "
                                        r"(?:charge|recharge) (?:my |the |our |a )?[^?]{0,40}?(?:batter(?:y|ies)|battery "
                                        r"bank|power ?wall)[^?]{0,100}?\s*[?.!]*\s*$", re.I), True),
@@ -2497,7 +2499,7 @@ _OWN_TOOLS = (
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
     # what a bird lays, how long eggs take to hatch, how long a crop keeps (a sweep, 2026-12-01: "how many eggs does a
     # duck lay?" had been his flock's count, the others the model's)
-    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:does|do|will|would|can) (?:a|an|one|my|the|\d{1,2}) "
+    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:does|do|will|would|can) (?:a|an|one|\d{1,2}) "
                             r"(?:laying )?(?:ducks?|duck hens?|quail|coturnix|turkeys?|geese|goose|guineas?|guinea fowl|"
                             r"guinea hens?|(?:laying )?hens?|chickens?) (?:lay|give|produce)(?: (?:a|per|each) (?:day|"
                             r"week|month|year))?\s*[?.!]*\s*$", re.I), True),
@@ -2507,8 +2509,11 @@ _OWN_TOOLS = (
                               r"duck |turkey |goose |geese |quail |guinea |muscovy )?eggs? (?:take )?(?:to )?hatch|how "
                               r"long (?:do|does) (?:chicken|duck|turkey|goose|quail|guinea) eggs take)\s*[?.!]*\s*$",
                               re.I), True),
+    # never cooked, prepared or fresh-only food: potato salad or green onions are never a root cellar's months
     ("store_life", re.compile(r"^(?!.*\b(?:food|pantry|water|batter(?:y|ies)|fuel|propane|feed|gas|money|savings|wood|"
-                              r"firewood|hay)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
+                              r"firewood|hay|salad|mashed|cooked|baked|fried|roasted|soup|pie|juice|cider|sauce|"
+                              r"leftovers?|summer squash|zucchini|green onions?|scallions?|fridge|freezer|frozen|canned|"
+                              r"jars?|sliced|cut|peeled)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
                               r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the )?(?:root cellar|cellar|basement|garage|"
                               r"storage))?|how long (?:do|does|will) (?:my |the |our )?[a-z ]{3,25}? (?:keep|last|store)"
                               r"(?: in (?:the )?(?:root cellar|cellar|basement|storage))?)\s*[?.!]*\s*$", re.I), True),
@@ -2527,7 +2532,7 @@ _OWN_TOOLS = (
                               r"\s*[?.!]*\s*$", re.I), True),
     ("hang_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|do|can|does|to) (?:i |we )?(?:let )?(?:a|an|my|the|"
                              r"our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|carcass|turkey|"
-                             r"chickens?|birds?) (?:hang|age|rest|sit)|how long (?:should|do|can|to) (?:i |we )?(?:hang|"
+                             r"chickens?|birds?) (?:hang|age)|how long (?:should|do|can|to) (?:i |we )?(?:hang|"
                              r"age) (?:a|an|my|the|our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|"
                              r"carcass))\s*[?.!]*\s*$", re.I), True),
     # a crop's spacing, when to prune a fruit tree, a firewood's heat and weight (a sweep, 2026-12-01: the model's)
@@ -3700,7 +3705,8 @@ def _own_tool_for(context, said: str):
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
-    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree),
+    core/butchering knows, a crop's keeping only for a crop it has, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
+    a firewood's heat only with a wood, a cord or burning said, a learning path only with a lesson word or its name),
     and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
@@ -3735,6 +3741,11 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name == "firewood_species":
+            from core.firewood import species_named
+
+            if species_named(said) is None and not re.search(r"\b(?:cord|fire ?wood|wood|burn\w*)\b", said, re.I):
+                continue  # "how many btus in a therm?": the converter's, never the firewood table
         if name == "crop_spacing":
             from core.garden_facts import crops_named
 
@@ -3774,6 +3785,9 @@ def _own_tool_for(context, said: str):
             program = paths.find_program(context, said)
             if book is None or program is None or program.id not in book.started():
                 continue  # "how's my day going?", "how's the truck coming along?": never a learning path's
+            if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
+                    or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)):
+                continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about
         if name == "farm_price":
             from core import farm_prices
 
@@ -4335,7 +4349,8 @@ def _spent_on_reply(context, prompt: str):
     "Am I over budget anywhere?" is his budgets, each spent against its target (budget_left, `_OVER_BUDGET`).
     A period it can't read ("last week") or two things are the model's; "so far" is all of it. A thing no category
     names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
-    of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent).
+    of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent), or
+    with nothing tagged, what his expenses' own words say ("mower blades").
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book)."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
@@ -4371,6 +4386,11 @@ def _spent_on_reply(context, prompt: str):
             start, end, said = (None, today, "so far") if when == "so far" else (
                 period(when, today) or (today.replace(month=1, day=1), today, "this year"))
             label = said if said.split()[0].lower() in ("this", "last", "today", "yesterday", "so") else f"in {said}"
+            tagged, _by = homestead_costs.asset_spent(context, asset, start, end)
+            if not tagged:  # nothing tagged to it: what his expenses' own words say ("mower blades"), as before
+                worded = _spent_by_words(book, what, found.group("when") or "this year", today)
+                if worded is not None and not worded.startswith("Nothing logged"):
+                    return worded
             return homestead_costs.say_asset_spent(context, asset, start, end, label)
         return _spent_by_words(book, what, found.group("when") or "this year", today)
     when = (found.group("when") or "this month").lower()

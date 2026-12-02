@@ -32,14 +32,15 @@ def test_a_bushel_s_jars_and_the_bushels_a_number_of_jars_takes():
 
 
 def test_a_soap_batch_s_lye_from_his_oils_in_his_unit():
+    """The lye and water from his oils, said in his unit with the grams beside it (the review: never to a tenth)."""
     assert soap_said.oils_in("24 oz lard, 6 oz of coconut oil and 2 oz castor")[0] == \
         {"coconut": (6.0, "oz"), "lard": (24.0, "oz"), "castor": (2.0, "oz")}
     said = soap_said.say(None, "how much lye do I need for 24 oz lard, 6 oz coconut and 2 oz castor at 8% superfat?")
-    assert said.startswith("For 6 oz coconut, 24 oz lard, 2 oz castor: 4.3 oz of lye (sodium hydroxide, 100% pure) in "
-                           "12.2 oz of water, at 8% superfat.")
+    assert said.startswith("For 6 oz coconut, 24 oz lard, 2 oz castor: 4.29 oz (121.7 g) of lye (sodium hydroxide, "
+                           "100% pure) in 12.16 oz (344.7 g) of water, at 8% superfat.")
     assert "never water to lye" in said and "This is a draft calculation." in said
     assert soap_said.say(None, "how much lye do I need for a batch of soap?").startswith(
-        "A starter bar from your own lard (24 oz lard, 6 oz coconut, 2 oz castor): 4.4 oz of lye")
+        "A starter bar from your own lard (24 oz lard, 6 oz coconut, 2 oz castor): 4.43 oz (125.7 g) of lye")
 
 
 def test_the_routes_take_them_and_leave_a_drain_s_lye_and_his_jars_on_hand():

@@ -28,14 +28,17 @@ YIELDS = {
     "steer": (r"steers?|beef|cows?|heifers?|cattle", 1150, (0.60, 0.63), (0.62, 0.70), ""),
     "lamb": (r"lambs?|sheep", 110, (0.48, 0.52), (0.70, 0.78), ""),
     "goat": (r"goats?|kids?|wethers?", 80, (0.45, 0.52), (0.70, 0.78), ""),
-    "deer": (r"deer|bucks?|does|venison|whitetail", 150, (0.75, 0.80), (0.40, 0.50),
+    # "doe", never "does": the verb would make a pig's question a deer's
+    "deer": (r"deer|bucks?|doe|venison|whitetail", 150, (0.75, 0.80), (0.40, 0.50),
              "field-dressed weight, then boned-out meat"),
     "chicken": (r"chickens?|broilers?|meat birds?|roosters?|cornish", 6, (0.72, 0.75), (1.0, 1.0), "whole birds"),
     "turkey": (r"turkeys?", 25, (0.75, 0.80), (1.0, 1.0), "whole birds"),
     "rabbit": (r"rabbits?|fryers?", 5, (0.50, 0.58), (1.0, 1.0), "whole fryers"),
 }
-_WEIGHT = re.compile(r"(\d{1,4}(?:\.\d+)?)\s*(?:-\s*)?(?:lb|lbs|pounds?|pound)\b", re.I)
-_COUNT = re.compile(r"\b(\d{1,3}|two|three|four|five|six|ten|twenty)\s+(?=[a-z]+)", re.I)
+_WEIGHT = re.compile(r"(\d{1,3}(?:,\d{3})+|\d{1,4}(?:\.\d+)?)\s*(?:-\s*)?(?:lb|lbs|pounds?|pound)\b", re.I)
+# a count of animals, never an age or a weight ("a 6 month old pig", "250 pound hog")
+_COUNT = re.compile(r"\b(\d{1,3}|two|three|four|five|six|ten|twenty)\s+(?!(?:months?|weeks?|years?|days?|old|lbs?|"
+                    r"pounds?)\b)(?=[a-z]+)", re.I)
 _WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10, "twenty": 20}
 
 
@@ -51,14 +54,15 @@ def animal_in(words: str) -> Optional[str]:
 
 def meat_yield(context, words: str = "") -> str:
     """For "how much meat will I get from a 250 pound hog?": live to hanging to take-home, for the count his words
-    say, with the freezer room; a typical live weight when he gives none, said as typical."""
+    say (never an age: "a 6 month old pig" is one), with the freezer room; a weight with its comma read whole ("1,150
+    pound"); a typical live weight when he gives none, said as typical."""
     said = str(words or "")
     animal = animal_in(said)
     if animal is None:
         return "Which animal? I know a hog's, a steer's, a lamb's, a goat's, a deer's, a chicken's, a turkey's and a rabbit's."
     _pattern, typical, dress, cut, note = YIELDS[animal]
     weight = _WEIGHT.search(said)
-    live = float(weight.group(1)) if weight else typical
+    live = float(weight.group(1).replace(",", "")) if weight else typical
     counted = _COUNT.search(said)
     many = 1
     if counted and not (weight and counted.start() == weight.start()):
@@ -104,8 +108,8 @@ def _named(table: dict, words: str) -> Optional[str]:
 
 
 def smoke_time(context, words: str = "") -> str:
-    """For "how long do I smoke a pork butt?": its pit temperature, hours (a pound, for the weight his words give, or
-    whole) and the internal temperature it's done at."""
+    """For "how long do I smoke a pork butt?": its pit temperature, hours (a pound, for the weight his words give, a
+    comma'd one read whole, or whole) and the internal temperature it's done at."""
     said = str(words or "")
     cut = _named(SMOKE, said)
     if cut is None:
@@ -113,7 +117,7 @@ def smoke_time(context, words: str = "") -> str:
     _pattern, pit, per_lb, whole, done = SMOKE[cut]
     weight = _WEIGHT.search(said)
     if per_lb and weight:
-        pounds = float(weight.group(1))
+        pounds = float(weight.group(1).replace(",", ""))
         hours = f"about {pounds * per_lb[0]:g} to {pounds * per_lb[1]:g} hours for {pounds:g} lb ({per_lb[0]:g} to {per_lb[1]:g} a pound)"
     elif per_lb:
         hours = f"about {per_lb[0]:g} to {per_lb[1]:g} hours a pound (say its weight and I'll add it up)"
@@ -125,11 +129,11 @@ def smoke_time(context, words: str = "") -> str:
 
 # carcass: (the words that name it, days (low, high), the temperature it hangs at, a note)
 HANG = {
-    "deer": (r"deer|venison|bucks?|does|elk", (3, 7), "34 to 40 F", "skin on keeps it from drying"),
+    "deer": (r"deer|venison|bucks?|doe|elk", (3, 7), "34 to 40 F", "skin on keeps it from drying"),
     "beef": (r"beef|steers?|cows?", (10, 21), "34 to 38 F in a cooler", "a butcher's cooler; most hang beef 14 days"),
     "lamb": (r"lambs?|sheep|mutton|goats?", (3, 7), "34 to 38 F", ""),
     "pork": (r"pork|hogs?|pigs?", (0, 2), "34 to 38 F", "pork is cut within a day or two, never aged long"),
-    "birds": (r"chickens?|turkeys?|ducks?|geese|birds?", (1, 2), "in the fridge", "rest them a day so rigor passes before "
+    "birds": (r"chickens?|turkeys?|ducks?|geese|birds?", (1, 2), "34 to 40 F, in the fridge", "rest them a day so rigor passes before "
               "freezing, or they're tough"),
 }
 

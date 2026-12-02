@@ -320,8 +320,9 @@ CHARGE_EFFICIENCY = 0.85  # the charger's and the battery's losses together
 def charge_time(context, words: str = "") -> str:
     """For "how long will it take my generator to charge my batteries?": the battery's usable kilowatt-hours (his
     words, else `power.battery_kwh`), how much to put back (from the charge his words say, else his bank's newest
-    reading, `battery_charge`, else from empty), over what the charger puts in (its amps at the bank's volts, or its
-    watts, from his words) less `CHARGE_EFFICIENCY`; asks for what's missing. Lead-acid slows for the last fifth."""
+    reading, `battery_charge`, else from empty), over what the charger puts in (its amps at the bank's 12, 24, 36 or 48
+    volts, the ones beside "bank" first and never a 120 volt outlet, or its watts, from his words) less
+    `CHARGE_EFFICIENCY`; asks for what's missing. Lead-acid slows for the last fifth."""
     import re
 
     from core import person_settings
@@ -340,7 +341,9 @@ def charge_time(context, words: str = "") -> str:
         reading = battery_charge(context)
         start = reading[0] if reading else 0.0
     amps = re.search(r"(\d+(?:\.\d+)?)\s*(?:a|amps?)\b(?:\s*(?:battery )?charger)?", said, re.I)
-    volts = re.search(r"(\d{2})\s*(?:v|volts?)\b", said, re.I)
+    # the bank's volts (12, 24, 36 or 48), the one beside "bank" first; never a 120 or 240 volt outlet
+    volts = (re.search(r"\b(12|24|36|48)\s*(?:v|volt)s?\b(?=[^.?!]{0,20}\bbank\b)", said, re.I)
+             or re.search(r"\b(12|24|36|48)\s*(?:v|volts?)\b", said, re.I))
     watts = re.search(r"(\d[\d,]*)\s*(?:w|watts?)\s*(?:battery )?charger", said, re.I)
     if amps and volts:
         power = float(amps.group(1)) * float(volts.group(1))

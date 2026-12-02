@@ -157,10 +157,13 @@ ASKS: dict[tuple, re.Pattern] = {
                                       r"bluebirds?|wrens?|bats?|songbirds?)\b)|\broost\w*\b(?=.*\b(?:chickens?|hens?|"
                                       r"coop)\b)|\bbuild\s+(?:a\s+)?(?:chicken\s+)?coop\b|\b(?:space|room)\b.{0,20}\b"
                                       r"(?:chickens?|hens)\b|\bhow many (?:chickens|hens)\b.{0,20}\bcoop\b|\bvent\w*\s+"
-                                      r"(?:a\s+|the\s+|my\s+)?(?:chicken\s+)?coop\b|\b(?:too )?cold\b.{0,25}\b(?:chickens?|"
-                                      r"hens?|coop|flock)\b|\bfrostbite\b|\b(?:heat lamp|heater)\b.{0,20}\bcoop\b"),
-    ("chickens", "feed"): re.compile(r"\b(?:feed|eat)\b.{0,20}\b(?:chickens?|hens?|layers?|flock)\b|\b(?:chickens?|hens?|"
-                                     r"layers?|flock)\b.{0,20}\b(?:feed|eat)\b|\blayer feed\b|\boyster shells?\b"),
+                                      r"(?:a\s+|the\s+|my\s+)?(?:chicken\s+)?coop\b|\b(?:too )?cold\b.{0,25}\b(?:hens?|"
+                                      r"coop|flock|(?:my|our|the|for) chickens)\b|\bfrostbite\b|\b(?:heat lamp|heater)\b"
+                                      r".{0,20}\bcoop\b"),
+    # live birds only: "my chickens", hens, the flock; never chicken as food ("is chicken safe to eat?")
+    ("chickens", "feed"): re.compile(r"\bfeed\b.{0,20}\b(?:hens?|layers?|flock|(?:my|our|the) chickens)\b|\b(?:hens?|"
+                                     r"layers?|flock|my chickens|our chickens)\b.{0,20}\b(?:feed|eat)\b|\blayer feed\b|"
+                                     r"\boyster shells?\b"),
     ("chickens", "brooder"): re.compile(r"\bbrooder\b|\b(?:raise|raising|care for|keep)\s+(?:baby\s+)?chicks\b|"
                                         r"\bchicks?\b.{0,20}\b(?:warm|heat|temperature)\b|\b(?:temperature|heat)\b.{0,20}"
                                         r"\bchicks?\b"),
@@ -230,6 +233,7 @@ _NOT_BENCH_SOLDER = (r"\b(?:pipes?|copper|plumbing|sweat\w*|fittings?|stained gl
 NOT_ASKS = {
     # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
     ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
+    ("chickens", "feed"): re.compile(r"\b(?:safe to eat|cook\w*|left out|leftovers?|kids|recipe|reheat\w*|raw|dinner)\b"),
     # soap scum or a dispenser, and wax to get off a car, a carpet or skis, are no craft lessons (2026-11-29)
     ("crafts", "lye_safe"): re.compile(r"\bsoap\s+(?:scum|dispenser|dish|residue|stain)\w*|\b(?:drain|oven)\b"),
     ("crafts", "melt_pour"): re.compile(r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"

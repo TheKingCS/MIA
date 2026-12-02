@@ -122,22 +122,24 @@ def spent(context, words: str, today: Optional[date] = None) -> Optional[str]:
 
 
 def savings_rate(context, words: str = "", today: Optional[date] = None) -> str:
-    """For "what's my savings rate?": what he took in (household income and the shop's sales, `_sources`) less what his
-    household spent, over the period his words say (this year unless said), as a share of what came in; said with
-    what's not counted (money not told to MIA)."""
+    """For "what's my savings rate?": his household's income less what his household spent, over the period his words
+    say (this year unless said), as a share of what came in (the shop's sales left out: its costs are its own); said
+    with what's not counted (money not told to MIA), and never as a rate when no spending is logged."""
     today = today or date.today()
     start, end, label = period(words, today) or (today.replace(month=1, day=1), today, "this year")
     budget = getattr(context, "budget", None)
     if budget is None:
         return "Your budget isn't on this MIA."
-    came = sum(v for _k, v in _sources(context, start, end))
-    out = sum(budget.total_expenses_by_category(start.isoformat(), end.isoformat(), entity_id="").values())
+    # the household's own income against its own spending: the shop's sales would come without the shop's costs
+    s_iso, e_iso = start.isoformat(), end.isoformat()
+    came = sum(float(i.amount or 0) for i in _household(budget.all_income()) if s_iso <= str(i.date)[:10] <= e_iso)
+    out = sum(budget.total_expenses_by_category(s_iso, e_iso, entity_id="").values())
     if not came:
         return (f"Nothing logged as coming in {label}, so there's no rate to work out. Tell me your pay as it comes "
                 f"(\"got paid {_money(1200)}\") and I'll keep it.")
     if not out:  # nothing spent logged is no 100% rate: the spending just isn't told to MIA
         return (f"{_money(came)} came in {label}, but no spending is logged, so a rate would only be a guess. Tell me "
-                "as you spend (\"I spent $30 on groceries\") or import a bank statement, and I'll work it out.")
+                f"as you spend (\"I spent {_money(30)} on groceries\") or import a bank statement, and I'll work it out.")
     kept = came - out
     rate = kept / came * 100
     how = ("a strong rate" if rate >= 20 else "a start" if rate >= 5 else "about breaking even" if rate > -5 else

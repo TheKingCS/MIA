@@ -445,14 +445,18 @@ def reply(context, said: str) -> Optional[str]:
     "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
     (`_named_goal`: never "for house insurance"). "On track" and "<x> goal" questions need a savings word or a goal's
     own name ("am I on track for my guitar practice?" isn't one). An amount with a date or a pace said is worked out
-    first (`save_for`), a goal or not. None for other words, or without the budget store."""
+    first (`save_for`) when it names none of his goals and asks no paycheck. None for other words, or without the
+    budget store."""
     budget = getattr(context, "budget", None)
     if budget is None:
         return None
     text = re.sub(r"^\s*(?:hey\s+|ok\s+|okay\s+)?mia[,:]?\s+", "", (said or "").lower().replace("’", "'")).strip()
     text = re.sub(r"\s*[?.!]+$", "", text)
-    worked = save_for(text)
-    if worked is not None:  # an amount and a date (or a pace) said: worked out, a goal or not
+    # an amount and a date (or a pace) said: worked out, unless it's a goal of his (what it holds counts) or it's asked
+    # a paycheck (his paydays are his goals' answer)
+    named = _named_goal(budget.all_savings_goals(), text, said_as_savings=True)
+    worked = None if (named is not None or "paycheck" in text) else save_for(text)
+    if worked is not None:
         return worked
     for pattern in _ASKS:
         found = pattern.fullmatch(text)

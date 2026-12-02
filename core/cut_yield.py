@@ -24,7 +24,7 @@ from typing import Optional
 from core.build_calcs import KERF_IN
 
 TRIM_IN = 1.0  # off the ends of a board before measuring: checks and rough ends
-ACTUAL_IN = {2: 1.5, 3: 2.5, 4: 3.5, 6: 5.5, 8: 7.25, 10: 9.25, 12: 11.25}  # a nominal width's real width
+ACTUAL_IN = {2: 1.5, 3: 2.5, 4: 3.5, 5: 4.5, 6: 5.5, 8: 7.25, 10: 9.25, 12: 11.25}  # a nominal width's real width
 _NOMINAL = re.compile(r"\b([12])\s*x\s*(\d{1,2})(?:\s*x\s*(\d{1,2}))?\b", re.I)  # "1x10", "1x10x8"
 _BOARD_FT = re.compile(r"\b(\d{1,2}(?:\.\d+)?)\s*(?:-\s*)?(?:foot|feet|ft|')\s+(?:long\s+)?(?:board|plank|piece of|"
                        r"length|1x|2x)", re.I)
@@ -37,7 +37,8 @@ _PIECE_LEN = re.compile(r"\b(\d{1,2}(?:\.\d+)?)\s*(?:-\s*)?(?:inch|in|\")\s*(?:l
 
 def sizes(words: str) -> dict:
     """Pure logic. {board_in, board_width_in, piece_in, piece_width_in} from his words, each None when not said; a
-    nominal board ("1x10x8") gives its real width and, with a third number, its length in feet."""
+    nominal board ("1x10x8") gives its real width and, with a third number, its length in feet; in its place the word
+    "board" is left, so "an 8 foot 2x4" still reads its length."""
     said = str(words or "")
     out = {"board_in": None, "board_width_in": None, "piece_in": None, "piece_width_in": None}
     nominal = _NOMINAL.search(said)
@@ -45,7 +46,7 @@ def sizes(words: str) -> dict:
         out["board_width_in"] = ACTUAL_IN.get(int(nominal.group(2)))
         if nominal.group(3):
             out["board_in"] = float(nominal.group(3)) * 12
-        said = said[:nominal.start()] + " " + said[nominal.end():]
+        said = said[:nominal.start()] + " board " + said[nominal.end():]  # "an 8 foot 2x4": its length still read
     feet = _BOARD_FT.search(said)
     if feet and out["board_in"] is None:
         out["board_in"] = float(feet.group(1)) * 12
