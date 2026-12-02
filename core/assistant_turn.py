@@ -2848,6 +2848,16 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # a well's and a house's water system (core/water_system, a sweep 2026-12-02), only for a figure its table has
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size (?:pressure tank|pipe|water line|pump)[^?]{0,50}?|how big (?:a |of a )?"
+                              r"(?:pressure tank|pump|pipe)[^?]{0,50}?|what should (?:my|the) (?:well )?pressure switch be set (?:at|"
+                              r"to)|what (?:psi|pressure) should (?:my|the) (?:well|pressure tank|pressure switch)[^?]{0,30}?|how "
+                              r"many gallons (?:per|a) minute (?:does|do) (?:my|a|the) (?:house|home|household) need|how (?:do|"
+                              r"should|can) (?:i|we) (?:shock|chlorinate|disinfect) (?:my|the|our|a) well|how often should (?:i|"
+                              r"we) test (?:my|the|our) well(?: water)?|how much water does (?:a|my|the) (?:garden )?hose put "
+                              r"out|how (?:do|can) (?:i|we) (?:make|get) (?:my|the|our) water pressure (?:better|higher|"
+                              r"stronger)|how (?:do|can) (?:i|we) (?:improve|increase|fix) (?:my|the|our) (?:low )?water "
+                              r"pressure|why is (?:my|the|our) water pressure (?:so )?(?:low|weak|bad))\s*[?.!]*\s*$", re.I), True),
     # the garden's troubles (core/garden_trouble, a sweep 2026-12-02), only for one its table names
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
                                   r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|what causes "
@@ -4306,7 +4316,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -4353,6 +4363,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "water_rule":
+            from core import water_system as _ws
+
+            if _ws.water_rule(said) is None:
+                continue  # a figure its table has, never any "what size..."
         if name == "garden_trouble":
             from core import garden_trouble as _gt
 

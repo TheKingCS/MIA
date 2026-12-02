@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2149 files, 451,228 lines; 2149 files describe themselves; 24,070 of 24,216 classes and functions are documented.
+2151 files, 451,395 lines; 2151 files describe themselves; 24,075 of 24,221 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-832 files, 246,280 lines; 11,791 of 11,869 classes and functions documented
+833 files, 246,401 lines; 11,793 of 11,871 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -756,6 +756,7 @@
 - `core/warranty_watch.py`: A heads-up before a warranty runs out (2026-09-28). Machines got a "Warranty until" date (MaintenanceAsset.warranty_until), typed in or filled from a filed warranty/manual (core/inbox_classify.py). About a month before, and again a week before, MIA mentions it through the communication gate, so anyt
 - `core/water_budget.py`: The whole property's water (Zac, 2026-11-24: "will manage ... my water systems"; docs/future/SMART_AG_PLAN.md phase A2): what the place drinks a day and a month, what's stored, and what the roof brings in, from his own records.
 - `core/water_day.py`: A day without safe water (Jarvis brainstorm, round 10): the water's off, or there's a boil-water notice. What he has and how to make water safe, from his own records and the CDC's guidance, offline.
+- `core/water_system.py`: A well's and a house's water system, the usual figures, in code (a water sweep, 2026-12-02: each went to the model). `water_rule` answers by what his words ask (`RULES`, each needing its own subject: a pressure tank, the pressure switch, the house's gallons a minute, a long water line's pipe size, a
 - `core/waypoint_actions.py`: Waypoints (core/waypoint_manager.py) through the action contract (core/actions.py), for the web's Maps and Navigation pages: `waypoint.add` (a name and where: from a tap on the map, or typed), `waypoint.edit` (its name, kind and notes; where it is stays) and `waypoint.delete`. The store writes throu
 - `core/waypoint_manager.py`: Backs the Navigation module's waypoint list (modules/navigation/module.py) — docs/ROADMAP.md milestone 10.1. Same persisted-JSON pattern as core/inventory_manager.py: data/waypoints.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
 - `core/weather.py`: The weather on the Dashboard (DEC-0153, Zac 2026-11-11: "yes", she may fetch it online). MIA had no weather source; this is it.
@@ -1131,7 +1132,7 @@
 
 ## tests/: the test suite: what each part must do
 
-903 files, 121,475 lines; 9,902 of 9,970 classes and functions documented
+904 files, 121,521 lines; 9,905 of 9,973 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1814,6 +1815,7 @@
 - `tests/test_sixty_first_sweep.py`: A records sweep (2026-12-02): "how much money do I have?" from his linked accounts and savings goals, or this month's in and out when none are linked; "what's my profit this year?" and "am I ahead this month?" from the budget's income less expenses for the period (core/money_now); "am I on budget?" 
 - `tests/test_sixty_fourth_sweep.py`: A preparedness sweep (2026-12-02): hooking a generator to the house (a transfer switch or interlock, never a backfeeding cord) and how much food to keep for an emergency (core/house_sums.RULES); how long a generator runs with no fuel said, storing gasoline and how much to keep on hand (core/homestea
 - `tests/test_sixty_second_sweep.py`: A health sweep (2026-12-02): what an hour of the homestead's work burns at his weight (core/body_sums.work_burn, the Compendium's METs: splitting wood, shoveling snow, digging...), "an hour of shoveling snow" never sent to the food table, and water a day, sleep and how much exercise (body_rule), eac
+- `tests/test_sixty_seventh_sweep.py`: A water-system sweep (2026-12-02): a pressure tank's size, the pressure switch's settings, a house's gallons a minute, a long water line's pipe, a pump for a well's lift, shocking and testing a well, a hose's flow and weak pressure (core/water_system), each where the model had answered; a drain's pi
 - `tests/test_sixty_sixth_sweep.py`: A garden troubles sweep (2026-12-02): the common pests and problems (aphids, squash bugs, hornworms, Japanese beetles, cabbage worms, flea beetles, slugs, powdery mildew, blossom end rot, splitting and yellowing tomatoes, deer, rabbits, groundhogs), each answered the least harmful way first as the G
 - `tests/test_sixty_third_sweep.py`: A weather sweep (2026-12-02): frost tonight and what to cover, the next freeze, the next rain, whether today suits burning brush or spraying, and whether the hens need bringing in, each from his town's forecast in its own unit (core/weather_calls), where the model had answered; his town asked for wi
 - `tests/test_skill_leveling.py`: Skill levels (core/skill_leveling.py): the XP each skill level needs, progress within it, what a level means you can do (its capability status), and the next honest step to take.
