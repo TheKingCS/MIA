@@ -98,8 +98,9 @@ def orchard_an_acre() -> str:
 
 def fruit_trees(context, words: str = "") -> str:
     """How many fruit trees feed his household, and what they take; an acre's trees by rootstock when his words ask
-    by the acre (`orchard_an_acre`)."""
-    if re.search(r"\bacres?\b", str(words or ""), re.I):
+    by the acre and name no family (`orchard_an_acre`)."""
+    if re.search(r"\bacres?\b", str(words or ""), re.I) and not re.search(
+            r"\b(?:family|people|us|me|household|kids)\b", str(words or ""), re.I):
         return orchard_an_acre()
     people = _people(context, words)
     trees = max(4, math.ceil(FRUIT_LB_A_PERSON * people / TREE_LB))  # two kinds, two varieties each at least
@@ -341,45 +342,68 @@ def _lb(value: float) -> str:
 
 def manure_made(context, words: str = "") -> str:
     """For "how much manure does a cow produce?": the fresh manure a day and a year for the animals his words count
-    (`MANURE_A_DAY`), and how it goes on the garden: aged or composted, pig's only hot-composted."""
+    (`MANURE_A_DAY`; "a dozen" as 12, "my chickens" with no count said for each), and how it goes on the garden: aged
+    or composted, the raw-manure rule for food crops on every kind, pig's only hot-composted."""
     said = str(words or "").lower()
-    found = re.search(r"\b(?:(\d+|a|an|one|two|three|four|five|six|ten|twenty)\s+)?(cows?|cattle|steers?|horses?|pigs?|"
+    found = re.search(r"\b(?:(\d+|a|an|one|two|three|four|five|six|ten|twelve|twenty|a dozen|dozen)\s+)?(cows?|cattle|"
+                      r"steers?|horses?|pigs?|"
                       r"hogs?|goats?|sheep|chickens?|hens?|rabbits?|ducks?|turkeys?)\b", said)
     if not found:
         return ("Which animal? A cow makes about 80 to 100 lb of fresh manure a day, a horse about 50, a pig about 10, "
                 "a goat about 5, a hen about a quarter pound.")
     kind = _MANURE_NAMES.get(found.group(2), found.group(2))
-    count = number_in(found.group(1) or "a") or 1
+    said_count = (found.group(1) or "").lower()
+    count = 12 if "dozen" in said_count else ({"twelve": 12, "an": 1}.get(said_count) or number_in(said_count or "a")
+                                              or 1)
     low, high = MANURE_A_DAY[kind]
-    many = f"{count:g} {found.group(2)}" if count != 1 else f"a {kind}"
+    if not said_count and found.group(2) != kind:
+        many = f"each {kind}"  # "my chickens": a count he didn't give is never one, so it's said for each
+    else:
+        many = f"{count:g} {found.group(2)}" if count != 1 else f"a {kind}"
     a_day = f"{_lb(low * count)} to {_lb(high * count)}"
     tons = (low * count * 365 / 2000, high * count * 365 / 2000)
     year = (f"{tons[0]:,.1f} to {tons[1]:,.1f} tons a year" if tons[1] >= 1
             else f"{low * count * 365:,.0f} to {high * count * 365:,.0f} lb a year")
     if kind in _COLD_MANURE:
-        use = "It's a cool manure: it can go straight on beds, though aged or composted is best around food crops."
+        use = ("It's a cool manure: it won't burn plants, so it can go on beds fresh, but around food crops the raw-manure "
+               "rule still holds: 90 to 120 days between spreading it and harvest, or compost it first.")
     elif kind == "pig":
         use = "Pig manure goes on food beds only hot-composted (the pile at 130 to 150 F for days, turned), never fresh."
     else:
         use = ("Compost it or age it 6 months or more before it goes on the garden; fresh, it burns plants, and on food "
                "crops the rule is 90 to 120 days between raw manure and harvest.")
-    return (f"{many[:1].upper() + many[1:]} make{'s' if count == 1 else ''} about {a_day} lb of fresh manure a day, "
+    return (f"{many[:1].upper() + many[1:]} make{'s' if count == 1 or many.startswith('each') else ''} about {a_day} lb of fresh manure a day, "
             f"{year}, bedding not counted. {use}")
 
 
 def fence_for_acres(context, words: str = "") -> str:
-    """For "how much fence for 5 acres?": the perimeter of that many acres taken square (a long, narrow field takes
-    more), and a woven-wire fence's rolls, T-posts and corner braces, or barbed wire's strands when he says barbed."""
+    """For "how much fence for 5 acres?" (or "1/2 acre", "a quarter acre"): the perimeter of that many acres taken
+    square (a long, narrow field takes more), and a woven-wire fence's rolls, T-posts and corner braces, or barbed
+    wire's strands when he says barbed (4 unless he counts them)."""
     said = str(words or "").lower()
-    found = re.search(r"\b(\d+(?:\.\d+)?|an|a|one|two|three|four|five|ten|half an)\s+acres?\b", said)
+    found = re.search(r"\b(\d+\s+1/2|\d+/\d+|\d+(?:\.\d+)?|an|a|one|two|three|four|five|ten|half an|half|a half|"
+                      r"a quarter|quarter|three quarters?)\s+(?:of an?\s+)?acres?\b", said)
     if not found:
         return "How many acres? Like \"how much fence for 5 acres?\""
-    acres = 0.5 if found.group(1) == "half an" else (number_in(found.group(1)) or 1)
+    said_acres = found.group(1)
+    if re.fullmatch(r"\d+\s+1/2", said_acres):
+        acres = float(said_acres.split()[0]) + 0.5
+    elif "/" in said_acres:
+        top, bottom = said_acres.split("/")
+        acres = float(top) / float(bottom) if float(bottom) else 1.0
+    else:
+        acres = {"half an": 0.5, "half": 0.5, "a half": 0.5, "a quarter": 0.25, "quarter": 0.25,
+                 "three quarter": 0.75, "three quarters": 0.75}.get(said_acres) or number_in(said_acres) or 1
     side = math.sqrt(acres * ACRE)
     feet = math.ceil(4 * side)
     tposts = math.ceil(feet / 12)
     if re.search(r"\bbarb(?:ed)?\b", said):
+        counted = re.search(r"\b(\d|two|three|four|five|six)[- ]strands?\b|\b(\d|two|three|four|five|six) strands?\b",
+                            said)
         strands = 4
+        if counted:
+            strands = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(counted.group(1) or counted.group(2)) or int(
+                counted.group(1) or counted.group(2))
         rolls = math.ceil(feet * strands / 1320)
         wire = f"{strands} strands of barbed wire: about {rolls} rolls of 1,320 ft"
     else:

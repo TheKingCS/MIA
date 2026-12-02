@@ -2093,7 +2093,7 @@ _OWN_TOOLS = (
                                    r"(?:are|will) (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits) be ready(?: to (?:butcher|process))?|when are (?:(?:my|the|our) )?(?:\w+ )?(?:meat (?:chickens|birds|rabbits)|broilers|cornish(?: cross| rocks?)?|(?:freedom |red )?rangers|meat rabbits|fryers|rabbits) ready(?: to (?:butcher|process))?)\s*[?.!]*\s*$", re.I), True),
     # an animal named, never hay to sell, mulch or bedding
     ("hay_needed", re.compile(r"^(?=.*\b(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?|"
-                              r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|mulch|garden|nest|bedding|"
+                              r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|sale|mulch|garden|nest|bedding|"
                               r"cut)\b)\s*(?:hey mia,? )?how (?:(?:much|many (?:bales of|bales)) hay|many (?:hay )?bales) "
                               r"(?:(?:do|will|would|should) (?:i|we) need\b|(?:does|do|will|would) (?:an? |my |the |one |\d+ )?"
                               r"\w+ (?:eat|need|go through)\b|for (?:an? |my |the |one |\d+ )?\w+\b).*$", re.I), True),
@@ -2156,19 +2156,21 @@ _OWN_TOOLS = (
                                r"(?:plant|need)(?: (?:for|to feed) (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me|a family))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how many fruit trees "
                                r"(?:to feed|for) (?:a family of \w+|\w+ people|the \w+ of us|my family)\s*[?.!]*\s*$|"
                                # an acre's orchard (a sweep, 2026-12-02)
-                               r"^\s*(?:hey mia,? )?how many (?:fruit |apple |peach |pear |orchard )?trees (?:can (?:i|we) "
+                               r"^(?=[^?]*\b(?:fruit|apple|peach|pear|plum|cherry|orchard)\b)\s*(?:hey mia,? )?how many "
+                               r"(?:fruit |apple |peach |pear |plum |cherry |orchard )?trees (?:can (?:i|we) "
                                r"(?:plant|fit|put) |should (?:i|we) plant |do (?:i|we) plant |fit )?(?:per|an|on an|in an|to "
                                r"an|on one|in one) acre(?: (?:for|of|in) (?:an |my |the )?orchard)?\s*[?.!]*\s*$",
                                re.I), True),
     ("manure_made", re.compile(r"^(?!.*\b(?:sell|buy|price|cost|spread(?:er)?|did)\b)\s*(?:hey mia,? )?how much (?:manure|poop|"
-                               r"dung|waste) (?:does|do|will|would) (?:an? |my |the |one |\d+ |two |three |four |five |ten )?"
+                               r"dung|waste) (?:does|do|will|would) (?:an? |my |the |one |our )?(?:\d+ |two |three |four |five "
+                               r"|six |ten |twelve |twenty |a dozen |dozen )?"
                                r"(?:cows?|cattle|steers?|horses?|pigs?|hogs?|goats?|sheep|chickens?|hens?|rabbits?|ducks?|"
                                r"turkeys?) (?:make|produce|put out|give|create)(?: (?:a|per|each) (?:day|year|week))?"
                                r"\s*[?.!]*\s*$", re.I), True),
     ("fence_for_acres", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:feet|rolls) of) (?:fence|fencing|woven wire|"
                                    r"field fence|barbed wire)(?: (?:do|will|would) (?:i|we) need)? (?:for|to fence|to go "
-                                   r"around|around) (?:a |an |my |the )?(?:\d+(?:\.\d+)?|an|a|one|two|three|four|five|ten|"
-                                   r"half an) acres?(?: (?:pasture|field|lot|property|place|with barbed wire))?"
+                                   r"around|around) (?:a |an |my |the )?(?:\d+\s+1/2|\d+/\d+|\d+(?:\.\d+)?|an|a|one|two|three|"
+                                   r"four|five|ten|half an|half|quarter|three quarters?)(?: of an?)? acres?(?: (?:pasture|field|lot|property|place|with barbed wire))?"
                                    r"\s*[?.!]*\s*$", re.I), True),
     ("hives_for_honey", re.compile(r"^(?!.*\b(?:did|have i|do i have|died|lost|pollinat\w*)\b)\s*(?:hey mia,? )?(?:how many "
                                    r"(?:bee ?hives|hives|bees|colonies) (?:(?:do|should|would) (?:i|we) (?:need|get|have|"
@@ -2798,18 +2800,40 @@ _OWN_TOOLS = (
                                     r"seal) (?:a |my |the )?(?:cutting boards?|butcher block|chopping boards?))\s*[?.!]*\s*$",
                                     re.I), False),
     ("two_stroke_mix", re.compile(r"^\s*(?:hey mia,? )?(?=[^?]*(?:\b\d{2,3}\s*(?::|to)\s*1\b|\btwo[- ]?stroke|\b2[- ]?"
-                                  r"(?:stroke|cycle)\b|\bmix(?:ture)? ratio|\bpremix|\b(?:gas|fuel) mix))(?:how (?:much|many "
+                                  r"(?:stroke|cycle)\b|\bpremix|\b(?:gas|fuel) mix|\bmix(?:ture)?(?: ratio)?\b[^?]*\b(?:chain "
+                                  r"?saws?|trimmers?|weed ?(?:eater|wacker|whacker)s?|(?:leaf )?blowers?|edgers?|engines?|gas|"
+                                  r"fuel)\b))(?![^?]*\b(?:nectar|bleach|epoxy|concrete|mortar|"
+                                  r"fertili[sz]\w*|resin|paint|thinset|grout|formula|vinegar|sugar|syrup|cleaner|feed)\b)(?:how (?:much|many "
                                   r"(?:oz|ounces|ml)(?: of)?) (?:(?:2|two)[- ]?(?:stroke|cycle) |mix )?oil|what(?:'s| is) the "
                                   r"(?:mix(?:ture)?|ratio|fuel mix|gas mix|mix ratio)|what (?:mix(?:ture)?|ratio))(?: [^?]{0,60}?)?"
                                   r"\s*[?.!]*\s*$", re.I), True),
-    ("wire_for_amps", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size|gauge|kind of|awg) (?:of )?(?:copper )?wire|what wire "
+    ("wire_for_amps", re.compile(r"^(?![^?]*\b(?:cars?|trucks?|vehicles?|automotive|boats?|rvs?|campers?|trailers?|"
+                                 r"(?:12|24|48) ?v(?:olts?)?|fuses?|dc|solar panels?|batter(?:y|ies))\b)\s*(?:hey mia,? )?"
+                                 r"(?:what (?:size|gauge|kind of|awg) (?:of )?(?:copper |aluminum |aluminium )?wire|what wire "
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # sums and money math said in words (core/money_math, a sweep 2026-12-02), each gated on its parse
+    ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is)|how much is|calculate|compute|work out) [\d$(.\-]"
+                              r"[^?]{0,80}?|what (?:percent|percentage) (?:is|of) \d[^?]{0,40}?|\d[\d,.]* (?:is|out of) what "
+                              r"(?:percent|percentage) of \d[\d,.]*)\s*[?.!=]*\s*$", re.I), True),
+    ("markup", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| would be) (?:the |my )?(?:markup|margin|profit margin|profit)|"
+                          r"how much (?:profit|do i make|would i make))(?: is it| would it be)?(?: if| when) (?:i|we) (?:buy|"
+                          r"pay|get) [^?]{1,40}? (?:and|then|,) (?:i |we )?sell [^?]{1,40}?\s*[?.!]*\s*$", re.I), True),
+    ("interest", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is| would be)|how much (?:is|would be|will be)?) ?(?:the )?"
+                            r"(?:compound |simple )?interest (?:on|for) \$?\d[^?]{3,60}?|how much (?:will|would) \$?\d[\d,.]* "
+                            r"(?:grow to|be worth|become|make) [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    ("loan_payoff", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many months|many years) (?:to|will it take (?:me |us )?to|would "
+                               r"it take (?:me |us )?to|does it take to|until (?:i|we)) pay (?:off|down|back) (?:a |an |my |the )?"
+                               r"\$?\d[^?]{3,80}?\s*[?.!]*\s*$", re.I), True),
+    ("savings_growth", re.compile(r"^\s*(?:hey mia,? )?(?:if (?:i|we) (?:save|put away|put aside|invest|set aside) \$?\d[^?]{3,40}?"
+                                  r",? how much will (?:i|we|it) (?:have|be|grow to)[^?]{0,40}?|how much will (?:i|we) have if "
+                                  r"(?:i|we) (?:save|put away|invest|set aside) \$?\d[^?]{3,60}?)\s*[?.!]*\s*$", re.I), True),
     ("drywall_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:sheets|panels|pieces)(?: of)?) (?:drywall|"
                                   r"sheetrock|gypsum(?: board)?|wallboard)(?: (?:do|will|would) (?:i|we) need)?(?: (?:for|to "
                                   r"(?:do|hang|finish|cover)) [^?]{3,60}?)?\s*[?.!]*\s*$", re.I), True),
-    ("gravel_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:yards|tons|cubic yards|loads)(?: of)?) (?:gravel|"
+    ("gravel_needed", re.compile(r"^(?![^?]*\b(?:aquariums?|fish ?tanks?|tanks?|terrariums?|pots?|planters?|gallons?|"
+                                 r"vivariums?|bonsai)\b)\s*(?:hey mia,? )?how (?:much|many (?:yards|tons|cubic yards|loads)(?: of)?) (?:gravel|"
                                  r"crushed stone|crusher run|road base|crushed rock)(?: (?:do|will|would) (?:i|we) need)? "
                                  r"(?:for|to (?:do|cover|fill)) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
     ("blocks_needed", re.compile(r"^\s*(?:hey mia,? )?(?=[^?]*\b(?:walls?|foundation|footing|mortar|cinder|concrete|cmu)\b)"
@@ -4014,7 +4038,8 @@ def _own_tool_for(context, said: str):
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
-    a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
+    a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a sum or a
+    loan's payoff only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
@@ -4053,6 +4078,13 @@ def _own_tool_for(context, said: str):
 
             if product_named(context, said) is None:
                 continue  # "am I making money on rentals?", a product he doesn't have: never a product's margin
+        if name in ("arithmetic", "markup", "interest", "loan_payoff", "savings_growth"):
+            from core import money_math as _mm
+
+            fn = {"arithmetic": _mm.arithmetic, "markup": _mm.markup, "interest": _mm.interest,
+                  "loan_payoff": _mm.payoff, "savings_growth": _mm.savings_growth}[name]
+            if fn(context, said) is None:
+                continue  # "what is 2x4 lumber", a payoff with no payment: never a sum made up
         if name == "maintenance_how_often":
             from core import maintenance_said as _ms
 

@@ -286,6 +286,8 @@ NOT_ASKS = {
     # cutting boards", another store's markup; and a tax estimate is no quote
     ("business", "biz_price"): re.compile(r"\b(?:markup|margin)\s+(?:on|did|does|this|last|was|is)\b|\bmade\b|"
                                           r"\bmargin of (?:safety|error)\b|"
+                                          # both prices given: the sum is core/money_math.markup's (2026-12-02)
+                                          r"\b(?:buy|pay|get)\b[^?]*\d[^?]*\bsell\b[^?]*\d|"
                                           r"\b(?:home depot|lowe'?s|walmart|amazon|tractor supply)\b"),
     ("fishing", "hooks"): re.compile(r"\bhooks? (?:for|on) (?:the |my |a )?(?:wall|garage|tools?|towels?|coats?|"
                                      r"pictures?|hanging|ceiling|shed|keys|hats?|bags?|trailer|chains?)\b|\bhook up\b|"

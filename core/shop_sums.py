@@ -170,7 +170,7 @@ _RATIO = re.compile(r"\b(\d{2,3})\s*(?::|to|-)\s*1\b", re.I)
 
 def two_stroke_mix(context, words: str = "") -> str:
     """The two-stroke oil for his gas at the ratio his words give ("50:1", "40 to 1"): fluid ounces and millilitres
-    for the gallons (or litres) named, else for 1, 2 1/2 and 5 gallons; with no ratio, the usual ones and where his
+    for the gallons (or litres) named ("2 1/2 gallons", "a half gallon"), else for 1, 2 1/2 and 5 gallons; with no ratio, the usual ones and where his
     engine's own is written."""
     said = str(words or "")
     ratio = _RATIO.search(said)
@@ -187,9 +187,15 @@ def two_stroke_mix(context, words: str = "") -> str:
         amount = float(litres.group(1))
         return (f"{amount:g} litre{'s' if amount != 1 else ''} at {r} to 1: {amount * ML_A_LITRE / r:.0f} ml of "
                 "two-stroke oil. Pour the oil in first, then the gas, and shake before each fill.")
-    gal = re.search(r"\b(\d+(?:\.\d+)?|a|one|half a)\s*(?:-\s*)?gal(?:lons?|s)?\b", said, re.I)
+    gal = re.search(r"\b(?:(\d+)\s+1/2|(\d+(?:\.\d+)?)|(a half|half a|a|one|two|five))\s*(?:-\s*)?gal(?:lons?|s)?\b",
+                    said, re.I)
     if gal:
-        g = {"a": 1.0, "one": 1.0, "half a": 0.5}.get(gal.group(1).lower(), None) or float(gal.group(1))
+        if gal.group(1):
+            g = float(gal.group(1)) + 0.5
+        elif gal.group(2):
+            g = float(gal.group(2))
+        else:
+            g = {"a half": 0.5, "half a": 0.5, "a": 1.0, "one": 1.0, "two": 2.0, "five": 5.0}[gal.group(3).lower()]
         sizes = [g]
     else:
         sizes = [1.0, 2.5, 5.0]
@@ -202,32 +208,39 @@ def two_stroke_mix(context, words: str = "") -> str:
 # copper wire for a circuit's breaker: the usual sizes in a house (NM-B cable at its 60 C rating; THHN in conduit can
 # carry more at 75 C, but the breaker and the terminals set the limit)
 COPPER_AWG = ((15, "14"), (20, "12"), (30, "10"), (40, "8"), (50, "6"), (60, "4"))
+ALUMINUM_AWG = ((15, "12"), (20, "10"), (30, "8"), (40, "6"), (50, "4"), (60, "2"))
 _AMPS = re.compile(r"\b(\d{2,3})\s*(?:-\s*)?(?:amps?|a)\b", re.I)
 
 
 def wire_for_amps(context, words: str = "") -> str:
-    """The copper wire gauge for a circuit's amps (`COPPER_AWG`), the aluminum step up, the long-run note, and that
+    """The copper wire gauge for a circuit's amps (`COPPER_AWG`, or `ALUMINUM_AWG` when he says aluminum), the
+    long-run note (a run said with a comma read whole), and that
     the breaker protects the wire; said as the usual sizes, with the local code and an inspection or electrician
     for the work."""
-    said = str(words or "")
+    said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
     found = _AMPS.search(said)
     if not found:
         return ("Which circuit, in amps? The usual copper sizes: 15 A on 14 gauge, 20 A on 12, 30 A on 10, 40 A on 8, "
                 "50 A on 6, 60 A on 4.")
     amps = int(found.group(1))
-    size = next((awg for limit, awg in COPPER_AWG if amps <= limit), None)
+    aluminum = bool(re.search(r"\balumin(?:um|ium)\b", said, re.I))
+    size = next((awg for limit, awg in (ALUMINUM_AWG if aluminum else COPPER_AWG) if amps <= limit), None)
     if size is None:
         return (f"{amps} A is beyond a branch circuit: a feeder or service that size is sized by its run, its "
                 "conductor type and the code's tables. That one is for an electrician and an inspection.")
-    step = next(limit for limit, awg in COPPER_AWG if awg == size)
+    step = next(limit for limit, awg in (ALUMINUM_AWG if aluminum else COPPER_AWG) if awg == size)
     note = f" (wired as a {step} A circuit would be)" if step != amps else ""
     long_run = re.search(r"\b(\d{3,4})\s*(?:ft|feet|foot)\b", said, re.I)
     run = " Runs over about 100 feet go a size bigger for voltage drop."
-    if long_run and int(long_run.group(1)) >= 100:
-        run = (f" At {long_run.group(1)} feet the voltage drop adds up: go a size bigger (about 3% drop is the usual "
-               "aim), more so on 120 V than 240 V.")
-    return (f"{amps} A: {size} gauge copper{note}, the usual size in a house (NM-B cable; aluminum runs two sizes "
-            f"bigger). The breaker is there to protect the wire, so never put a bigger breaker on smaller wire.{run} "
+    if long_run and int(long_run.group(1)) >= 300:
+        run = (f" At {int(long_run.group(1)):,} feet the voltage drop rules the size, not the breaker: several sizes "
+               "bigger, worked out for that run's load and voltage (about 3% drop is the usual aim).")
+    elif long_run and int(long_run.group(1)) >= 100:
+        run = (f" At {int(long_run.group(1)):,} feet the voltage drop adds up: go a size bigger (about 3% drop is the "
+               "usual aim), more so on 120 V than 240 V.")
+    metal = ("aluminum (two sizes bigger than copper's; with terminals rated AL/CU and antioxidant paste)" if aluminum
+             else "copper, the usual size in a house (NM-B cable; aluminum runs two sizes bigger)")
+    return (f"{amps} A: {size} gauge{note} {metal}. The breaker is there to protect the wire, so never put a bigger breaker on smaller wire.{run} "
             "Your local code and the appliance's own "
             "nameplate have the last word, and a new circuit wants a permit and an inspection, or an electrician.")
 

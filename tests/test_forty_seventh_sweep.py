@@ -53,10 +53,11 @@ def test_the_two_stroke_oil_for_his_gas_at_its_ratio():
 
 
 def test_the_copper_wire_for_a_circuit_s_amps():
-    """The usual gauges, an odd breaker wired as the next step, a long run a size up, a service beyond it."""
+    """The usual gauges, an odd breaker wired as the next step (said beside the gauge), a long run a size up, a service
+    beyond it."""
     assert shop_sums.wire_for_amps(None, "what size wire for 30 amps?").startswith("30 A: 10 gauge copper")
     assert shop_sums.wire_for_amps(None, "what wire for 25 amps").startswith(
-        "25 A: 10 gauge copper (wired as a 30 A circuit would be)")
+        "25 A: 10 gauge (wired as a 30 A circuit would be) copper")
     assert "At 150 feet the voltage drop" in shop_sums.wire_for_amps(None, "what size wire for 50 amps 150 feet?")
     assert "electrician" in shop_sums.wire_for_amps(None, "what wire for 100 amps")
     assert assistant_turn._own_tool_for(SimpleNamespace(), "what gauge wire do I need for a 20 amp circuit?") == (

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2118 files, 446,511 lines; 2118 files describe themselves; 23,860 of 24,006 classes and functions are documented.
+2121 files, 447,179 lines; 2121 files describe themselves; 23,891 of 24,037 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-821 files, 243,030 lines; 11,686 of 11,764 classes and functions documented
+822 files, 243,510 lines; 11,704 of 11,782 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -462,6 +462,7 @@
 - `core/money_actions.py`: Every change the Money screen can make (2026-10-06, DEC-0017: the web does everything the PC app's Budget screen does), as action kinds on the contract in core/actions.py: Propose → Approve → Execute → Record → Undo.
 - `core/money_ahead.py`: The next 13 weeks of money, week by week (Jarvis brainstorm 6.1; Zac, 2026-11-23: "finance skills"): what's coming in and going out from the bills, income and debt payments he keeps in the budget, so the tight weeks show before they come. Worked out in code from his records; the model only says it. 
 - `core/money_leaks.py`: "Where am I losing money?", "what's my biggest waste of money?" from his own records (a live sweep, 2026-12-01: the model guessed his product materials, then "you can't say for sure"; Zac's goal: money and his position). Built on core/money_periods.cut_back (his spending against its usual by this da
+- `core/money_math.py`: Arithmetic and money sums said in his words, worked out in code (a money sweep, 2026-12-02: "what is 15% of 2400?", "how long to pay off a 5000 dollar loan at 200 a month?", "the interest on 10000 at 5% for 3 years", "if I save 500 a month how much will I have in 5 years?" all went to the model, and
 - `core/money_moves.py`: "How do I make more money from the homestead?" answered from his own records (Zac's goal, 2026-12-01: "making money and producing things"; a live check: the model listed three courses to start). Each line is a lever his records already show, worked out by the module that keeps it, most money first; 
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
@@ -1120,7 +1121,7 @@
 
 ## tests/: the test suite: what each part must do
 
-883 files, 120,008 lines; 9,797 of 9,865 classes and functions documented
+885 files, 120,196 lines; 9,810 of 9,878 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1342,6 +1343,7 @@
 - `tests/test_feed_mix.py`: Two feeds mixed to a target protein, the Pearson square (core/feed_mix.py): the parts and shares of each, a batch's pounds of each, the three percentages and the batch read from what he said ("percent", "a 50-lb bag", the target after want or get, a calcium figure never a feed), and a target outside
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
+- `tests/test_fiftieth_sweep.py`: A money sweep (2026-12-02): plain arithmetic said in words, a markup from two prices, interest on a sum, how long a balance takes to pay off and what saving a month comes to, each worked out in code (core/money_math) where the local model had been trusted with the arithmetic; and lookalikes ("what i
 - `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan
 - `tests/test_file_operations.py`: Unit tests for modules.files_mod.file_operations. All filesystem operations run against pytest's tmp_path, never real project or user files.
 - `tests/test_finance_manager.py`: Unit tests for core.finance_manager. parse_snapshot_content() is tested directly (pure, no filesystem I/O). FinanceManager itself is tested against a real tmp_path watched folder (isolating both the persisted-storage _DATA_DIR/_SNAPSHOTS_FILE, same monkeypatch pattern as test_journal_manager.py's is
@@ -1741,6 +1743,7 @@
 - `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price
+- `tests/test_review_of_the_house_and_land_sweeps.py`: A fresh review of the house, garage and land sweeps (2026-12-02) found numbers read from the wrong place and words matched to the wrong thing: "1,000 foot" read as 0, '6" deep' as 4 in, a foundation's footprint as one wall, "3 walls" as a 3 ft ceiling, "1/2 acre" as 2, any "mix ratio" (epoxy, nectar
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_of_the_life_and_aquaponics.py`: A fresh review of the life and aquaponics rounds (2026-12-02) found: a 24 inch deep tank read as 24 feet; "a 12 oz steak" as one whole one; coffee matched to a soymilk coffee, a hamburger to McDonald's, 80/20 ground beef to the 93% lean and a cup of rice to the dry grain; "tomorrow", "Sarah" or "coo
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu

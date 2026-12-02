@@ -11,10 +11,14 @@ each went to the model, and "how many sheets of drywall for a 12 by 12 room?" ha
 - **Gravel** (`gravel_needed`): a driveway, path or pad from its size (a driveway 10 ft wide unless said) and depth
   (4 in unless said), in cubic yards and tons at about 1.4 tons a yard.
 - **Concrete block** (`blocks_needed`): an 8x16 block wall's blocks from its length and height (1.125 blocks a square
-  foot, plus 5%), and the mortar at about a bag for 30 blocks.
+  foot, plus 5%), and the mortar at about a bag for 30 blocks; a foundation's walls around its footprint at the height
+  said, a raised bed's courses around its edge, a brick wall in bricks (about 7 a square foot).
 - **Shingles** (`shingles_needed`): a roof's squares (100 sq ft) from its area, at 3 bundles a square for
-  architectural or 3-tab, plus 10% for waste (15% on a cut-up roof), and the footprint-to-roof step when he gives the
-  house's size.
+  architectural or 3-tab, plus 10% for waste (15% on a cut-up roof), and the footprint-to-roof step at the pitch said
+  (else 6/12) when he gives the house's size; squares read as said.
+
+A fresh review (2026-12-02) found numbers read from the wrong place; commas, inches and feet, "3 walls", one wall
+and a foundation are now read as said (tests/test_review_of_the_house_and_land_sweeps.py).
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
   outlets go on a circuit, and the attic insulation a climate wants.
 
@@ -40,10 +44,17 @@ BLOCKS_A_BAG = 30  # blocks laid with one bag of mortar mix
 BUNDLES_A_SQUARE = 3
 
 
+def _clean(words: str) -> str:
+    """Pure logic. His words with thousands commas dropped ("1,000" -> "1000") and "ft." read as "ft"."""
+    said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
+    return re.sub(r"\b(ft|in)\.", r"\1", said, flags=re.I)
+
+
 def _numbers(said: str) -> list[float]:
-    """Pure logic. The numbers of a size as said ("12 by 14", "10x12x9", "100 by 10"), in order."""
-    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?"
-                      r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?))?", said, re.I)
+    """Pure logic. The numbers of a size as said ("12 by 14", "10x12x9", "100 by 10", "12 ft by 14 ft"), in order."""
+    unit = r"\s*(?:'|ft|foot|feet)?"
+    found = re.search(rf"(\d+(?:\.\d+)?){unit}\s*(?:x|by)\s*(\d+(?:\.\d+)?){unit}(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?))?",
+                      _clean(said), re.I)
     return [float(n) for n in found.groups() if n] if found else []
 
 
@@ -52,48 +63,83 @@ def _feet(value: float) -> str:
     return f"{value:g}"
 
 
+def _measure(said: str, word: str) -> Optional[float]:
+    """Pure logic. The feet his words give a dimension ("12 feet wide", "3 ft high", "50 foot long"), or None."""
+    found = re.search(rf"\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)\s*(?:-\s*)?(?:{word})\b", said, re.I)
+    return float(found.group(1)) if found else None
+
+
 def drywall_needed(context, words: str = "") -> str:
     """For "how many sheets of drywall for a 12 by 12 room?": the sheets for the walls and the ceiling (see the
-    module's opening), the walls only when he says so; asks for the size when there's none."""
-    said = str(words or "")
+    module's opening); the walls only when he says so, so many of the four walls when he counts them ("3 walls"), a
+    single wall's face when he names one wall and no room; asks for the size when there's none."""
+    said = _clean(words)
     size = _numbers(said)
     if len(size) < 2:
         return "What size is the room? Like \"how much drywall for a 12 by 14 room?\" (8 ft ceilings unless you say)."
     length, width = size[0], size[1]
+    sheet = "4x12" if re.search(r"\b4\s*x\s*12\s*(?:sheets?|drywall|boards?|panels?)\b|\b12 (?:ft|foot) sheets?\b",
+                                said, re.I) else "4x8"
+    one_wall = re.search(r"\b(?:a|one|the|this|that)\s+(?:\d+(?:\.\d+)?\s*(?:'|ft|foot|feet)?\s*(?:x|by)\s*\d+(?:\.\d+)?"
+                         r"\s*(?:'|ft|foot|feet)?\s+)?wall\b", said, re.I) and not re.search(r"\brooms?\b", said, re.I)
+    if one_wall:
+        area = length * width
+        sheets = max(1, math.ceil(area / SHEET_SQFT[sheet]))
+        return (f"A {_feet(length)} by {_feet(width)} ft wall, {area:,.0f} sq ft: {sheets} sheet"
+                f"{'s' if sheets != 1 else ''} of {sheet} drywall, 1/2 inch, and one spare for a bad cut.")
     high = size[2] if len(size) > 2 else None
-    tall = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?\s*(?:-\s*)?(?:ceilings?|walls?|tall|high)\b", said, re.I)
+    tall = (re.search(r"\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)\s*(?:-\s*)?(?:ceilings?|walls?|tall|high)\b", said, re.I)
+            or re.search(r"\bceilings?\s+(?:are |is |of )?(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?\b", said, re.I))
     if high is None and tall:
         high = float(tall.group(1))
     high = high or 8.0
-    sheet = "4x12" if re.search(r"\b4\s*x\s*12\b|\b12 (?:ft|foot) sheets?\b", said, re.I) else "4x8"
-    walls = 2 * (length + width) * high - DOOR_SQFT - WINDOW_SQFT
-    ceiling = 0.0 if re.search(r"\bwalls? only\b|\bjust the walls\b|\bno ceiling\b", said, re.I) else length * width
+    perimeter = 2 * (length + width)
+    counted = re.search(r"\b(\d|two|three)\s+walls\b", said, re.I)
+    share, which = 1.0, ""
+    if counted and not re.search(r"\b\d+\s*(?:'|ft|foot|feet)\s*walls\b", said, re.I):
+        n = {"two": 2, "three": 3}.get(counted.group(1).lower()) or int(counted.group(1))
+        if 1 <= n < 4:
+            share, which = n / 4, f", {n} of its 4 walls"
+    walls = perimeter * high * share
+    holes = DOOR_SQFT + WINDOW_SQFT if perimeter >= 30 and share == 1.0 else 0
+    walls = max(walls - holes, 0.0)
+    ceiling = 0.0 if re.search(r"\bwalls? only\b|\bjust (?:the )?(?:\w+ )?walls\b|\bno ceiling\b|\b\w+ walls\b", said,
+                               re.I) else length * width
     area = walls + ceiling
-    sheets = math.ceil(area * WASTE / SHEET_SQFT[sheet])
+    sheets = max(1, math.ceil(area * WASTE / SHEET_SQFT[sheet]))
     mud = max(1, math.ceil(area / 500))  # a 4.5 gallon bucket of all-purpose mud does about 500 sq ft
     part = f"walls {walls:,.0f} sq ft" + (f" and ceiling {ceiling:,.0f}" if ceiling else "")
-    return (f"A {_feet(length)} by {_feet(width)} room, {_feet(high)} ft ceilings: {part} (less a door and a window), so "
-            f"about {sheets} sheets of {sheet} drywall with 10% for waste; 1/2 inch on walls, 5/8 or ceiling-rated 1/2 "
-            f"on the ceiling. With it: about {mud} bucket{'s' if mud != 1 else ''} of joint compound, a roll of tape "
-            "and about a pound of screws a 500 sq ft.")
+    less = " (less a door and a window)" if holes else ""
+    return (f"A {_feet(length)} by {_feet(width)} room{which}, {_feet(high)} ft ceilings: {part}{less}, so about "
+            f"{sheets} sheet{'s' if sheets != 1 else ''} of {sheet} drywall with 10% for waste; 1/2 inch on walls"
+            + (", 5/8 or ceiling-rated 1/2 on the ceiling" if ceiling else "") +
+            f". With it: about {mud} bucket{'s' if mud != 1 else ''} of joint compound, a roll of tape and about a "
+            "pound of screws a 500 sq ft.")
 
 
 def gravel_needed(context, words: str = "") -> str:
     """For "how much gravel for a 100 foot driveway?" or "for a 10 by 20 pad 4 inches deep?": the cubic yards and
-    tons (see the module's opening); a driveway's length alone is taken 10 ft wide, said as that."""
-    said = str(words or "")
+    tons (see the module's opening); a driveway's length alone is taken 10 ft wide and a path's 4, said as that; a
+    width or length said in words ("12 feet wide", "50 feet long") and a depth in inches or feet are used as said."""
+    said = _clean(words)
     size = _numbers(said)
+    wide, long_ = _measure(said, "wide|across"), _measure(said, "long")
+    deep_ft = _measure(said, "deep|thick")
     assumed = ""
     if len(size) >= 2:
         length, width = size[0], size[1]
     else:
-        run = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:ft|foot|feet)\b(?! deep)", said, re.I)
-        if not run or not re.search(r"\b(?:driveway|drive|lane|road|path|walkway)\b", said, re.I):
+        runs = [float(m.group(1)) for m in re.finditer(r"\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)\b(?!\s*(?:-\s*)?(?:deep|"
+                                                       r"thick|wide|across))", said, re.I)]
+        length = long_ or (runs[0] if runs else None)
+        if not length or not re.search(r"\b(?:driveway|drive|lane|road|path|walkway|pad|parking)\b", said, re.I):
             return "What size? Like \"how much gravel for a 10 by 20 pad?\" or \"for a 100 foot driveway?\""
-        length, width = float(run.group(1)), (4.0 if re.search(r"\b(?:path|walkway)\b", said, re.I) else 10.0)
-        assumed = f" (taken {_feet(width)} ft wide)"
-    deep = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:in|inch|inches|\")\b", said, re.I)
-    depth_in = float(deep.group(1)) if deep else 4.0
+        width = wide
+        if width is None:
+            width = 4.0 if re.search(r"\b(?:path|walkway)\b", said, re.I) else 10.0
+            assumed = f" (taken {_feet(width)} ft wide)"
+    inches = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:inch(?:es)?\b|in\b|\")", said, re.I)
+    depth_in = float(inches.group(1)) if inches else (deep_ft * 12 if deep_ft else 4.0)
     yards = length * width * depth_in / 12 / 27
     tons = yards * GRAVEL_TONS_A_YARD
     return (f"{_feet(length)} by {_feet(width)} ft{assumed}, {_feet(depth_in)} in deep: about {yards:,.1f} cubic yards, "
@@ -101,44 +147,94 @@ def gravel_needed(context, words: str = "") -> str:
             "over a compacted base, 8 to 12 in in all on soft ground; order 10% over for settling.")
 
 
+BRICKS_A_SQFT, BRICKS_A_BAG = 7, 35  # modular brick with its joint; bricks laid with a bag of mortar mix
+BLOCK_FT = 16 / 12  # an 8x16 block's length
+
+
+def _bags(count: int, per_bag: int) -> str:
+    """Pure logic. "about 4 bags", "about 1 bag"."""
+    bags = max(1, math.ceil(count / per_bag))
+    return f"about {bags} bag{'s' if bags != 1 else ''}"
+
+
 def blocks_needed(context, words: str = "") -> str:
     """For "how many cinder blocks for a 10 by 10 wall?" or "how much mortar for 100 blocks?": the 8x16 blocks for
-    the wall's length by height and the mortar for them (see the module's opening)."""
-    said = str(words or "")
-    count = re.search(r"\b(\d[\d,]*)\s*(?:cinder |concrete |cmu )?blocks?\b", said, re.I)
+    the wall's length by height and the mortar for them (see the module's opening); a foundation's walls around its
+    footprint at the height said (asked for when not); a raised bed's courses around its edge; a brick wall in
+    bricks."""
+    said = _clean(words)
+    count = re.search(r"\bfor\s+(\d+)\s*(?:cinder |concrete |cmu )?(?:blocks?|bricks?)\b", said, re.I)
+    brick = re.search(r"\bbricks?\b", said, re.I)
     if count and re.search(r"\bmortar\b", said, re.I):
-        blocks = int(count.group(1).replace(",", ""))
-        bags = math.ceil(blocks / BLOCKS_A_BAG)
-        return (f"{blocks:,} blocks: about {bags} bags of mortar mix (80 lb, Type S for a block wall), about a bag "
-                f"for {BLOCKS_A_BAG} blocks; a little more for a beginner or a wide joint.")
+        n = int(count.group(1))
+        what, per = ("bricks", BRICKS_A_BAG) if brick else ("blocks", BLOCKS_A_BAG)
+        kind = "Type N or S" if brick else "Type S for a block wall"
+        return (f"{n:,} {what}: {_bags(n, per)} of mortar mix (80 lb, {kind}), about a bag for {per} {what}; a little "
+                "more for a beginner or a wide joint.")
     size = _numbers(said)
     if len(size) < 2:
         return "How long and how tall is the wall? Like \"how many blocks for a 20 by 4 foot wall?\""
-    length, height = size[0], size[1]
+    if re.search(r"\b(?:raised )?(?:garden )?beds?\b", said, re.I):
+        courses = re.search(r"\b(\d|one|two|three)\s+(?:courses?|blocks? (?:high|tall)|high)\b", said, re.I)
+        rows = {"one": 1, "two": 2, "three": 3}.get((courses.group(1).lower() if courses else "one")) or int(
+            courses.group(1))
+        around = 2 * (size[0] + size[1])
+        blocks = math.ceil(around / BLOCK_FT) * rows
+        return (f"A {_feet(size[0])} by {_feet(size[1])} bed, {around:g} ft around: about {blocks} 8x16 blocks for "
+                f"{rows} course{'s' if rows != 1 else ''}, dry-stacked on level ground (no mortar needed for one or "
+                "two courses); block holes can be filled with soil and planted.")
+    if re.search(r"\b(?:foundation|footprint|basement|crawl ?space|around)\b", said, re.I):
+        high = size[2] if len(size) > 2 else _measure(said, "high|tall|deep")
+        around = 2 * (size[0] + size[1])
+        if not high:
+            return (f"A {_feet(size[0])} by {_feet(size[1])} foundation is {around:g} ft of wall around: how tall? Like "
+                    f"\"a {_feet(size[0])} by {_feet(size[1])} foundation 3 feet high\".")
+        length, height, what = around, high, f"{_feet(size[0])} by {_feet(size[1])} foundation's {around:g} ft of wall"
+    else:
+        length, height = size[0], size[1]
+        what = f"{_feet(length)} by {_feet(height)} ft wall"
+    if brick:
+        bricks = math.ceil(length * height * BRICKS_A_SQFT * 1.05)
+        return (f"A {what}" + (f", {_feet(height)} ft high" if "foundation" in what else "") + f": about {bricks:,} modular bricks with 5% over (about 7 a sq ft, one "
+                f"brick thick), and {_bags(bricks, BRICKS_A_BAG)} of mortar mix.")
     blocks = math.ceil(length * height * BLOCKS_A_SQFT * 1.05)
-    bags = math.ceil(blocks / BLOCKS_A_BAG)
-    return (f"A {_feet(length)} by {_feet(height)} ft wall: about {blocks:,} 8x16 blocks with 5% over for breakage "
-            f"(1.125 a sq ft), and about {bags} bags of mortar mix. It sits on a footing twice the wall's width; "
-            "a wall over about 4 ft, or one holding back earth, wants rebar, grout and an engineer's or inspector's eye.")
+    return (f"A {what}" + (f", {_feet(height)} ft high" if "foundation" in what else "") +
+            f": about {blocks:,} 8x16 blocks with 5% over for breakage (1.125 a sq ft), and {_bags(blocks, BLOCKS_A_BAG)}"
+            " of mortar mix. It sits on a footing twice the wall's width; a wall over about 4 ft, or one holding back "
+            "earth, wants rebar, grout and an engineer's or inspector's eye.")
+
+
+def _pitch(said: str) -> tuple[float, str]:
+    """Pure logic. The roof's slope factor and how it's said: the pitch his words give ("12/12", "8 12 pitch"), else
+    a typical 6/12."""
+    found = re.search(r"\b(\d{1,2})\s*(?:/|in|on|:)\s*12\b", said, re.I)
+    rise = float(found.group(1)) if found else 6.0
+    return math.sqrt(1 + (rise / 12) ** 2), (f"a {_feet(rise)}/12 pitch" if found else "a typical 6/12 pitch")
 
 
 def shingles_needed(context, words: str = "") -> str:
-    """For "how many shingles for a 1000 sq ft roof?" or "for a 30 by 40 house?": the squares and bundles (see the
-    module's opening); a house's footprint is turned into roof at a typical 6/12 pitch with a foot of overhang."""
-    said = str(words or "")
-    area_said = re.search(r"\b(\d[\d,]*)\s*(?:sq\.? ?ft|square feet|square foot|sqft)\b", said, re.I)
+    """For "how many shingles for a 1000 sq ft roof?", "for a 30 by 40 house?" or "a 25 square roof": the squares and
+    bundles (see the module's opening); a house's floor area or footprint is turned into roof at the pitch said (else
+    6/12) with a foot of overhang, a one-story house assumed and said."""
+    said = _clean(words)
+    factor, pitch = _pitch(said)
+    squares_said = re.search(r"\b(\d+(?:\.\d+)?)\s*squares?\b", said, re.I)
+    area_said = re.search(r"\b(\d+)\s*(?:sq\.? ?ft|square feet|square foot|sqft)\b(\s+(?:of\s+)?roof)?", said, re.I)
     size = _numbers(said)
     step = ""
-    if area_said:
-        area = float(area_said.group(1).replace(",", ""))
-        if re.search(r"\b(?:house|home|cabin|building|footprint)\b", said, re.I) and not re.search(r"\broof\b", said,
-                                                                                                  re.I):
-            area *= 1.25
-            step = " (the footprint taken up a quarter for a 6/12 pitch and the overhang)"
+    if squares_said and not area_said:
+        area = float(squares_said.group(1)) * 100
+    elif area_said:
+        area = float(area_said.group(1))
+        if not area_said.group(2) and re.search(r"\b(?:house|home|cabin|building|shop|barn|footprint|floor)\b", said,
+                                                re.I):
+            area *= factor * 1.12
+            step = (f" (a one-story house's floor at {pitch} with the overhang; a two-story house of that floor area "
+                    "has about half the roof)")
     elif len(size) >= 2:
-        area = (size[0] + 2) * (size[1] + 2) * 1.12
-        step = (f" (the {_feet(size[0])} by {_feet(size[1])} footprint with a foot of overhang all round, at a "
-                "typical 6/12 pitch)")
+        area = (size[0] + 2) * (size[1] + 2) * factor
+        step = (f" (the {_feet(size[0])} by {_feet(size[1])} footprint with a foot of overhang all round, at {pitch}; "
+                "if that's the roof's own area, say it in square feet)")
     else:
         return "What size is the roof? Like \"how many shingles for a 1,500 sq ft roof?\" or \"for a 30 by 40 house?\""
     waste = 1.15 if re.search(r"\b(?:hips?|valleys?|dormers?|cut ?up)\b", said, re.I) else 1.10

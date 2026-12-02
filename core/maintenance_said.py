@@ -137,6 +137,29 @@ _CAR_OIL = ("Most cars and trucks today: every 5,000 to 7,500 miles on synthetic
 # the usual interval for a job on a thing, checked in order (the most exact first): (the thing, the job or None for
 # any, the answer). Typical guidance, said as that; the thing's manual comes first.
 TYPICAL = (
+    (r"\bchain ?saws?\b|\bbar\b", r"\bbar oil\b",
+     "A chainsaw's bar oil: the reservoir filled at every fill-up of gas (it's sized to run out about when the fuel "
+     "does); if the bar runs dry and smokes, check the oiler hole is clear."),
+    (r"\bchain ?saws?\b|\bchains?\b", r"\breplac",
+     "A chainsaw chain is replaced, not on a schedule, when its cutters are filed back to the line marked on them (about "
+     "a quarter of their length left), when one cracks or breaks, or when it won't cut straight after a careful "
+     "sharpening; a chain often lasts 5 to 10 sharpenings."),
+    (r"\bwater heater\b|\bhot water (?:heater|tank)\b", r"\breplac",
+     "A tank water heater lasts about 8 to 12 years (a tankless one about 20); replace it when it leaks from the tank or "
+     "rusts at the bottom, before it floods. The date is in the serial number on its label."),
+    (r"\b(?:gear ?(?:oil|box)|hydraulic|transmission|differential|diff)\b", None,
+     "Gear oil and hydraulic fluid go by the machine's manual, much longer than engine oil: a tractor's hydraulic and "
+     "transmission fluid often every 300 to 600 hours, a tiller's gearbox checked each season, a vehicle's differential "
+     "every 30,000 to 60,000 miles." + _ADD),
+    (r"\b(?:cars?|trucks?|vans?|suvs?|vehicles?|engine|cabin)\b.*\bair filters?\b|\bcabin (?:air )?filters?\b|"
+     r"\bair filters?\b.*\b(?:cars?|trucks?|vans?|suvs?|vehicles?)\b", None,
+     "A vehicle's engine air filter: every 15,000 to 30,000 miles, sooner on dusty roads; the cabin filter every 15,000 "
+     "to 25,000 miles or once a year." + _ADD),
+    (r"\b(?:mowers?|tractors?|tillers?|generators?|small engines?|splitters?|chain ?saws?|atvs?|utvs?)\b.*\bair "
+     r"filters?\b|\bair filters?\b.*\b(?:mowers?|tractors?|tillers?|generators?|small engines?|splitters?|atvs?|utvs?)\b",
+     None,
+     "A small engine's air filter: tapped out or cleaned every 25 hours (every day in dust), replaced once a season; a "
+     "foam one washed and lightly oiled." + _ADD),
     (r"\bchain ?saws?\b", r"\boil\b",
      "A chainsaw's engine is a two-stroke: there's no oil to change. Its oil goes in the fuel (most saws today 50 to 1; "
      "ask me \"how much oil for a gallon at 50 to 1?\"), and the bar oil reservoir is filled at every fill-up of gas."),
@@ -146,7 +169,8 @@ TYPICAL = (
     (r"\bchain ?saws?\b", None,
      "A chainsaw: the air filter cleaned every day it cuts, the chain touched up every tank or two, the bar flipped and "
      "its groove cleaned every few fills, the spark plug and fuel filter once a season."),
-    (r"\b(?:furnace|hvac|air|ac|a/c|return|heat pump)\b.*\bfilters?\b|\bfilters?\b.*\b(?:furnace|hvac|ac|a/c)\b", None,
+    (r"\b(?:furnace|hvac|ac|a/c|return|heat pump)\b.*\bfilters?\b|\bfilters?\b.*\b(?:furnace|hvac|ac|a/c)\b|"
+     r"^(?!.*\b(?:coffee|water|oil|fuel|pool|fish|pond|aquarium|fridge|range hood|vacuum)\b).*\bair filters?\b", None,
      "A furnace filter: a 1-inch one every 1 to 3 months (every month with pets, dust, a wood stove or while it runs "
      "hard), a 4 or 5-inch media filter every 6 to 12 months. Hold it to a light: if you can't see through it, it's "
      "due." + _ADD),
@@ -182,13 +206,16 @@ TYPICAL = (
 
 
 def typical(words: str) -> Optional[str]:
-    """Pure logic. The usual interval for the job and thing his words name (`TYPICAL`), said as typical guidance; a
-    car's or truck's oil also when "oil" is named with no machine at all; None when nothing in the table fits."""
+    """Pure logic. The usual interval for the job and thing his words name (`TYPICAL`, the most exact first: replacing
+    a thing before servicing it, bar oil and gear oil before engine oil), said as typical guidance; a car's or truck's
+    oil also when "oil" is named with no machine and no cooking or heating oil; None when nothing in the table fits."""
     said = str(words or "")
     for thing, job, answer in TYPICAL:
         if re.search(thing, said, re.I) and (job is None or re.search(job, said, re.I)):
             return answer
-    if re.search(r"\boil\b", said, re.I) and not _OTHER_MACHINE.search(said):
+    if (re.search(r"\boil\b", said, re.I) and not _OTHER_MACHINE.search(said)
+            and not re.search(r"\b(?:olive|cooking|vegetable|canola|essential|coconut|frying|deep fry\w*|lamp|"
+                              r"heating|furnace)\b", said, re.I)):
         return _CAR_OIL
     return None
 
