@@ -2270,9 +2270,11 @@ _OWN_TOOLS = (
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
                                      r"generator run(?: (?:on|with|for) [^?]{2,40}?)?|how (?:do|should|can) (?:i|we) store "
-                                     r"(?:gas|gasoline|diesel|fuel)(?: long[- ]term| for (?:a long time|years|emergencies))?|"
-                                     r"how much (?:gas|gasoline|fuel|diesel) should (?:i|we) (?:keep|have|store)(?: on hand| "
-                                     r"around| for (?:emergencies|the generator|an outage))?|how long (?:does|do|will|can) (?:stored "
+                                     r"(?:gas|gasoline|diesel|fuel|propane)(?: long[- ]term| for (?:a long time|years|"
+                                     r"emergencies))?|how much (?:gas|gasoline|fuel|diesel|propane) should (?:i|we) (?:keep|have|"
+                                     r"store)(?: on hand)?(?: (?:around|for (?:emergencies|the generator|an outage)))?|how long "
+                                     r"(?:will|would|does|can) (?:my|the|our|a) (?:propane|dual[- ]fuel|gas|diesel) generator run(?: "
+                                     r"(?:on|with|for) [^?]{2,40}?)?|how long (?:does|do|will|can) (?:stored "
                                      r"|my |the )?(?:gas|gasoline|diesel|fuel|petrol)(?: in (?:a|the) (?:can|tank))? "
                                      r"(?:last|keep|stay good|go bad)(?: in storage| in (?:a|the) can| stored)?)"
                                      r"\s*[?.!]*\s*$", re.I), True),

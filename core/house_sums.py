@@ -248,13 +248,17 @@ def shingles_needed(context, words: str = "") -> str:
 
 # the rules of thumb, each by what his words ask (checked in order)
 RULES = (
-    (r"\b(?:transfer switch|interlock)\b|\b(?:hook|tie|wire|connect|plug)\w*\s+(?:up\s+)?(?:a |my |the |our )?generator\b[^?]*"
-     r"\b(?:house|home|panel|cabin|breaker box)\b|\bbackfeed\w*\b",
+    # the generator named, never an ignition interlock, interlocking pavers or a solar transfer switch (the review)
+    (r"\b(?:generator|breaker|panel|inlet)\b[^?]*\b(?:transfer switch|interlock)\b|\b(?:transfer switch|interlock)\b[^?]*"
+     r"\b(?:generator|breaker|panel)\b|\b(?:hook|tie|wire|connect|plug)\w*\s+(?:up\s+)?(?:a |my |the |our )?generator\b"
+     r"[^?]*\b(?:house|home|panel|cabin|breaker box)\b|\bbackfeed\w*\b",
      "Connect a generator to the house only through a transfer switch or a breaker-panel interlock with an inlet box, "
      "put in by an electrician to code; never a cord into a dryer or wall outlet (a \"suicide cord\"): it backfeeds "
-     "the line and can kill a lineman or burn the house. Without one, run extension cords from the generator to the "
-     "things themselves. Always outside, 20 ft from the house, exhaust away from windows, with CO alarms inside."),
-    (r"\bhow much (?:food|water and food|food and water)\b[^?]*\b(?:emergenc\w*|disaster|outage|storm|prepp\w*|hand)\b",
+     "the line and can kill a lineman or burn the house. Without one, run heavy-duty, outdoor-rated extension cords sized "
+     "for the load from the generator to the things themselves. Always outside, 20 ft from the house, exhaust away from windows, with CO alarms inside."),
+    (r"(?![^?]*\b(?:dogs?|cats?|chickens?|hens?|goats?|pigs?|horses?|animals?|party|parties|hike|camping)\b)\bhow much "
+     r"(?:food|water and food|food and water)\b[^?]*\b(?:emergenc\w*|disasters?|outages?|power goes out|prepp\w*|"
+     r"bug ?out|shtf|grid goes down)\b",
      "For an emergency, at least 3 days of food and water for everyone in the house (Ready.gov's minimum), 2 weeks if you "
      "can; for a homestead, a month is a good next step, then a year. Water: a gallon a person a day. Ask \"how much food "
      "should I store for a year?\" for your household's year."),
@@ -298,8 +302,8 @@ def house_rule(words: str) -> Optional[str]:
 
 
 def register_house_sum_actions(registry) -> None:
-    """Registers drywall_needed, gravel_needed, blocks_needed, shingles_needed and house_rule (the Toolbox's): read
-    only, his own words."""
+    """Registers drywall_needed, gravel_needed, blocks_needed, shingles_needed and house_rule (the Toolbox's; its
+    fallback lists every rule it knows): read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -314,8 +318,11 @@ def register_house_sum_actions(registry) -> None:
         ("shingles_needed", shingles_needed, "The squares and bundles of shingles for a roof or a house's size.",
          ("how many shingles", "bundles of shingles", "how many squares")),
         ("house_rule", lambda c, w: house_rule(w) or "Which one? I know how deep a fence post goes, where tire "
-                                                     "pressure is written, outlets on a circuit and attic insulation.",
-         "A house rule of thumb: a fence post's depth, tire pressure, outlets on a circuit, attic insulation.",
+                                                     "pressure is written, outlets on a circuit, attic insulation, water a "
+                                                     "person a day, a stove's wood, hooking a generator to the house and "
+                                                     "an emergency's food.",
+         "A house rule of thumb: a fence post's depth, tire pressure, outlets on a circuit, attic insulation, water a "
+         "person a day, a stove's wood, a generator to the house, an emergency's food.",
          ("how deep should fence posts", "tire pressure", "outlets on a circuit", "attic insulation")),
     ):
         registry.register(AssistantAction(name=name, domain="toolbox", description=description, parameters=words,

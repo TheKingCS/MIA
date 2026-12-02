@@ -184,14 +184,37 @@ GAS_ON_HAND = ("For outages, keep enough to run the generator 8 to 12 hours a da
                "from the house; many towns cap home storage at about 25 gallons, so check yours.")
 
 
+FUEL_STORE = ("Storing gasoline: in approved, sealed cans filled to about 95% (it expands), in a cool, shaded, "
+              "ventilated shed or detached garage, never in the house, a basement or near a pilot light, water heater "
+              "or furnace. Add stabilizer when it's fresh, and label each can with the date.")
+DIESEL_KEEPS = ("Diesel keeps about a year, longer with a stabilizer and a biocide, kept cool and the tank or drum full "
+                "so it gathers less water; check for water and growth at the bottom now and then. It's a combustible, "
+                "safer to store than gasoline: keep it in approved yellow cans or a proper tank, away from the house, and "
+                "rotate it through the tractor or truck.")
+PROPANE_KEEPS = ("Propane doesn't go bad. Store cylinders outside, upright, with the valve closed and capped, in shade "
+                 "and away from doors and windows; never in the house, a basement or an attached garage. A 20 lb "
+                 "cylinder runs a typical portable generator about 5 to 10 hours at half load (propane gives about 10% "
+                 "less power than gasoline in a dual-fuel set); ask \"how long will my generator run on a 20 lb tank\" "
+                 "with your burn rate set for yours.")
+
+
 def generator_runtime(context, words: str) -> str:
     """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate, with
-    the usual tank's hours); "how long does gasoline last?" or storing it is how long stored fuel keeps
-    (`FUEL_KEEPS`), and how much to keep on hand its own (`GAS_ON_HAND`, a sweep 2026-12-02)."""
+    the usual tank's hours); "how long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`), how to store
+    it its practice too (`FUEL_STORE`), how much to keep on hand its own (`GAS_ON_HAND`, never a truck's tank or
+    winter's heat), and diesel and propane theirs (`DIESEL_KEEPS`, `PROPANE_KEEPS`: the review, 2026-12-02)."""
     said = str(words or "")
-    if re.search(r"\b(?:how much|how many gallons)\b[^?]*\b(?:gas|gasoline|fuel|diesel)\b[^?]*\b(?:on hand|keep|store|"
-                 r"stock ?pile|have)\b", said, re.I):
+    if re.search(r"\bpropane\b", said, re.I) and not fuel_in(words):
+        return PROPANE_KEEPS  # a cylinder, never a gas generator's own tank (the review)
+    if re.search(r"\bdiesel\b", said, re.I) and re.search(r"\b(?:how much|store|keep|on hand)\b", said, re.I) and \
+            not fuel_in(words):
+        return DIESEL_KEEPS
+    if re.search(r"\b(?:how much|how many gallons)\b[^?]*\b(?:gas|gasoline|fuel)\b[^?]*\b(?:should (?:i|we)|on hand|"
+                 r"stock ?pile)\b", said, re.I) and not re.search(r"\b(?:winter|heat\w*|truck|car|tractor|mower)\b", said,
+                                                                  re.I):
         return GAS_ON_HAND
+    if re.search(r"\b(?:how (?:do|should|can) (?:i|we) store|storing)\b[^?]*\b(?:gas|gasoline|fuel)\b", said, re.I):
+        return FUEL_STORE + " " + FUEL_KEEPS
     if (re.search(r"\bhow long (?:does|do|will|can|is)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b[^?]*\b(?:last|"
                   r"keep|good|stay good|go bad|store)\b", said, re.I)
             or re.search(r"\bstor(?:e|ing|age)\b[^?]*\b(?:gas|gasoline|diesel|fuel|petrol)\b", said, re.I)) and \

@@ -203,7 +203,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   without a low, an unknown wind, today's and tomorrow's rain, a forecast not reaching today, km/h, trash
   burning left alone, tonight's freeze never this morning's.
   Then preparedness: hooking a generator to the house (a transfer switch or interlock, never a backfeeding
-  cord), emergency food, a generator's tank, storing gas and how much to keep.
+  cord), emergency food, a generator's tank, storing gas and how much to keep. Its review: an ignition interlock
+  or a dog's food never caught, diesel and propane their own answers, a truck's tank never a stockpile.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
