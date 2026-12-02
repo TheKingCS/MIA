@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2158 files, 452,637 lines; 2158 files describe themselves; 24,111 of 24,257 classes and functions are documented.
+2159 files, 452,830 lines; 2159 files describe themselves; 24,117 of 24,263 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-837 files, 247,301 lines; 11,808 of 11,886 classes and functions documented
+837 files, 247,414 lines; 11,809 of 11,887 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1136,7 +1136,7 @@
 
 ## tests/: the test suite: what each part must do
 
-907 files, 121,863 lines; 9,926 of 9,994 classes and functions documented
+908 files, 121,943 lines; 9,931 of 9,999 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1808,6 +1808,7 @@
 - `tests/test_service_map.py`: What MIA runs on (core/service_map.py, T-0007): each service's dependencies as derived DEPENDS_ON links, what stops when one does (through a chain: the vision model with Ollama), what each needs, the words that name each, checks that only look, and her answers in a turn.
 - `tests/test_seventh_sweep.py`: A seventh live sweep's misses, answered in code (2026-12-01): this month's customers from his business book (core/business_book.say_customers), taxes owed reaching tax_set_aside, what one load costs to run (core/power_picture.say_load_cost, the load named by the most of its words: core/power_picture
 - `tests/test_seventieth_sweep.py`: A sweep of hard times (2026-12-02): a generator or small engine that won't start, a smoking wood stove, keeping warm without power, boiling and storing water, a first aid kit (core/fix_rules), how cold or hot is too much for each animal (core/animal_facts COLD and HEAT), and a well pump that won't s
+- `tests/test_seventy_first_sweep.py`: A making sweep (2026-12-02): the shop's welder and welding rods, concrete's cure and a post hole's bags, air-drying lumber, a board's weight, deck joists' spacing, figuring board feet and charging a car battery (core/shop_facts), and charcoal, biochar, tanning a hide, rendering lard, candles' cure a
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.

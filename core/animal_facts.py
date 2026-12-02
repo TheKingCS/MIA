@@ -168,7 +168,7 @@ COOP_CLEANING = ("Two ways, both fine: clean out the bedding every week or two, 
 COLD = {
     "chicken": "Grown, feathered hens handle well below freezing, even below 0 F, if the coop is dry, draft-free at "
                "roost height and vented up high (damp air is what frostbites combs). Chicks need a brooder until "
-               "they're feathered, about 6 weeks. Watch big combs below about 10 F (a dab of petroleum jelly helps) and "
+               "they're feathered, about 6 weeks: about 95 F the first week, 5 F less each week after. Watch big combs below about 10 F (a dab of petroleum jelly helps) and "
                "keep the water open.",
     "duck": "Ducks handle cold better than hens, down well below 0 F, with dry straw, shelter from the wind and open "
             "water to dip their heads in; their feet can frostbite on bare ice, so straw over the run.",
@@ -177,7 +177,8 @@ COLD = {
             "unfrozen water. Rain and drafts are harder on them than cold. Newborn kids are the ones at risk: dried off "
             "and kept out of the wind, a kid coat or a safe heat source below about 20 F, and up nursing fast.",
     "sheep": "Sheep in full wool handle far below 0 F if dry and out of the wind; wet and windy is what chills them. "
-             "Newborn lambs below about 20 F need drying off, a jug out of the wind and to nurse within the hour; "
+             "Newborn lambs in any cold or wet weather need drying off, a jug out of the wind and to nurse within the "
+             "hour; "
              "freshly shorn sheep need shelter for a few weeks.",
     "pig": "Pigs feel cold more than most: below about 40 F they need a draft-free shelter with deep straw to burrow in "
            "(several pigs pile together), and more feed. Piglets need about 85 to 95 F at first, a heat lamp or mat "
@@ -186,8 +187,8 @@ COLD = {
               "extra hay to burrow in and water that's kept from freezing (swap bottles twice a day). Newborn kits need "
               "a well-bedded nest box; a kit out of the nest chills fast.",
     "cow": "Cattle with a dry winter coat handle 0 F and well below, with a windbreak and more hay (each degree below "
-           "about 20 F wants more feed). Wet coats lose most of that, and newborn calves below about 20 F need "
-           "drying off and shelter, and colostrum fast.",
+           "about 20 F wants more feed). Wet coats lose most of that. A newborn calf feels cold from about 50 "
+           "F: in any cold or wet weather, and above all below freezing, it needs drying off, shelter and colostrum fast.",
 }
 HEAT = {
     "chicken": "Hens start to suffer above about 85 F and above 95 F it can kill: panting, wings held out and pale "
@@ -353,7 +354,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
     water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
-    is too much (`COLD`, `HEAT`) by the animal or its young."""
+    is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation)."""
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
@@ -376,7 +377,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
             return compare(found[:3])
     if re.search(r"\b(?:worm|deworm)\w*\b", said, re.I) and re.search(r"\bgoats?\b|\bsheep\b", said, re.I):
         return WORMING
-    weather = re.search(r"\bhow (cold|hot)\b[^?]*\btoo (?:cold|hot)\b|\btoo (cold|hot) for\b", said, re.I)
+    weather = re.search(r"\bhow (cold|hot)\b[^?]*\btoo (?:cold|hot)\b|\btoo (cold|hot) (?:out(?:side)? )?for\b", said,
+                        re.I)
     if weather:
         table = COLD if (weather.group(1) or weather.group(2)).lower() == "cold" else HEAT
         animal = animal_in(said, {k: (r"chickens?|hens?|chicks?|flock" if k == "chicken" else r"ducks?" if k == "duck"
@@ -386,6 +388,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         animal = animal or (_YOUNG.get(young.group(1).lower()) if young else None)  # "lambs": the sheep's
         if animal:
             return table[animal]
+        # a dog's or a horse's never falls through to its gestation (the review, 2026-12-02)
+        return ("I know how much cold and heat chickens, ducks, goats, sheep, pigs, rabbits and cattle take; for "
+                "that one, ask your vet.")
     if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
         return COOP_CLEANING
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(

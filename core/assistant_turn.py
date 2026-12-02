@@ -2891,7 +2891,13 @@ _OWN_TOOLS = (
                                r"(?:plants|seeds) should (?:i|we) save(?: seeds? from)?|how many plants (?:do|should) (?:i|we) "
                                r"save seeds? from|how much (?:bees ?wax|wax) (?:from|does|do|will|can) (?:a|one|my|each) (?:bee )?hives?"
                                r"(?: (?:give|make|produce))?|how much lard (?:from|does|do|will|can) (?:a|one|my|the) (?:\d+ "
-                               r"lb )?(?:pig|hog)(?: (?:give|make|produce))?)\s*[?.!]*\s*$", re.I), True),
+                               r"lb )?(?:pig|hog)(?: (?:give|make|produce))?|"
+                               # the making sweep's next (2026-12-02: each went to the model)
+                               r"how (?:do|can|should) (?:i|you|we) (?:make|render) (?:lard|tallow|charcoal|biochar)|how "
+                               r"(?:do|can|should) (?:i|you|we) tan (?:a |an |my )?(?:deer ?)?(?:hide|skin|pelt|deerskin)|how long "
+                               r"(?:do|does|should) (?:soy |beeswax |paraffin |homemade )?candles? (?:need to |have to )?(?:cure|"
+                               r"set|sit)|how many (?:pounds|lbs?) of tomato(?:es)? (?:for|to make|in|per) (?:a|one) (?:quart|"
+                               r"pint|jar) of (?:tomato )?sauce)\s*[?.!]*\s*$", re.I), True),
     # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)
     # "is it going to freeze tonight?" stays the forecast's own answer (the everyday corpus): frost, covering, killing
     ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?frost(?: tonight| overnight)?|is "
@@ -2975,7 +2981,19 @@ _OWN_TOOLS = (
                              r"pipe))|how much (?:slope|fall) (?:does|do|should) (?:a )?(?:drain(?: pipe)?|sewer(?: line)?) "
                              r"(?:need|have)|how much (?:does|do) (?:a )?(?:sheet of )?(?:\d/\d\"? (?:in(?:ch)? )?)?(?:plywood|osb|"
                              r"drywall|sheetrock)(?: sheets?)? weigh|what grit (?:sandpaper |paper )?(?:for|to use for|should i "
-                             r"use for|before) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
+                             r"use for|before) [^?]{3,30}?|"
+                             # the shop's next (a making sweep, 2026-12-02: each went to the model)
+                             r"what (?:size|kind of|type of) welder (?:do|should) (?:i|we) (?:need|get|buy)(?: for [^?]{3,30}?)?|"
+                             r"what (?:size |kind of |type of )?(?:welding )?rods? (?:for|to use for|should i use for) "
+                             r"[^?]{3,30}?|how long (?:does|do|will|should) (?:the )?concrete (?:take to |need to )?(?:cure|"
+                             r"set|dry|harden)(?: before [^?]{3,30}?)?|how many bags of (?:concrete|quikrete|sakrete) "
+                             r"(?:for|per|in) (?:a |each |one )?(?:post ?hole|fence post|post|mailbox post)|how long (?:does|"
+                             r"do|will|should) (?:lumber|boards|wood|slabs) (?:take to |need to )?(?:air[- ]?dry|dry)|how "
+                             r"much (?:does|do) (?:an? )?(?:8 ?(?:ft|foot) )?(?:2x4|2x6|4x4|2x8|2x10|2x12)s? weigh|how far apart "
+                             r"(?:should|do|are) (?:the |my )?(?:deck |floor )?joists(?: be| go)?|how (?:do|can|should) (?:i|you|we) "
+                             r"(?:calculate|figure|work out) board (?:feet|foot)|how long (?:does it take |will it take )?"
+                             r"(?:to charge|does) (?:a |my |the )?(?:car |truck |tractor |dead |flat )?battery(?: take to charge)?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # keeping food (core/kitchen_sums, a sweep 2026-12-02)
     ("freezer_life", re.compile(r"^(?!.*\b(?:ice ?cream|power|outage|went out|thaw\w*|refr[eo]z\w*|left out)\b)\s*(?:hey mia,? )?"
                                 r"(?:how long (?:can|will|do|does|should) (?:i |we |you )?(?:keep |store )?(?:my |the |our |a |an )?"
@@ -3178,7 +3196,8 @@ _OWN_TOOLS = (
                             r"(?:do|should|can) (?:i|we) do)?|why (?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z ]{0,15}?)"
                             r"(?:generator|chain ?saw|mower|lawn ?mower|tiller|small engine|snow ?blower|weed ?eater|"
                             r"pressure washer|log splitter)(?: start| run|ing| starting| running)?|why (?:is|does) (?:my |the |"
-                            r"our )?(?:wood ?stove|stove|fireplace|chimney) (?:smoking|smoke|back ?drafting|puffing)(?: into "
+                            # a wood stove's or fireplace's, never a kitchen range's or smoke from a chimney's top (the review)
+                            r"our )?(?:wood ?stove|wood ?burner|fireplace) (?:smoking|smoke|back ?drafting|puffing)(?: into "
                             r"the (?:house|room|cabin))?|(?:my |the |our )?(?:wood ?stove|fireplace) (?:is |keeps )?(?:smoking|"
                             r"back ?drafting)(?: into the (?:house|room|cabin))?(?:,? what (?:do|should|can) (?:i|we) do)?|"
                             r"how (?:do|can|should) (?:i|we) (?:keep|stay) (?:my |the |our )?(?:house |home |family |cabin )?"

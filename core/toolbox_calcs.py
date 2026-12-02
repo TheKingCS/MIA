@@ -70,13 +70,18 @@ def ohms_law(volts: Optional[float] = None, amps: Optional[float] = None, ohms: 
 
 def board_feet(thickness_in: float, width_in: float, length_ft: float, count: float = 1) -> dict:
     """Pure logic. Board feet of lumber (nominal inches × inches × feet ÷ 12, times how many): the total and per
-    board. ValueError for a size of 0 or less."""
+    board, the text said plainly (`_bf`: 5.3, never 5.333). ValueError for a size of 0 or less."""
     if min(thickness_in, width_in, length_ft, count) <= 0:
         raise ValueError("Every size and the count must be more than 0.")
     each = thickness_in * width_in * length_ft / 12
     total = each * count
     return {"each": round(each, 2), "total": round(total, 2),
-            "text": f"{total:.4g} board feet" + (f" ({each:.3g} each)" if count != 1 else "")}
+            "text": f"{_bf(total)} board feet" + (f" ({_bf(each)} each)" if count != 1 else "")}
+
+
+def _bf(n: float) -> str:
+    """Pure logic. Board feet as said: 5.3, 80, 1,234.5; never 5.333 or 1.235e+04 (a sweep, 2026-12-02)."""
+    return f"{n:,.1f}".removesuffix(".0")
 
 
 def concrete_volume(length_ft: float, width_ft: float, thickness_in: float) -> dict:

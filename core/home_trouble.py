@@ -60,7 +60,8 @@ TROUBLE = (
      "before you clean up."),
     # a pump that won't stop, its own: there's water, and a pump running dry or nonstop burns out (a sweep, 2026-12-02:
     # it had been told to fill jugs from the tank as if the water were gone)
-    ("well_running", re.compile(r"(?:\b(?:the|my|our) well(?: pump)?|\bwell pump|\bthe pump)\b.{0,20}\b(?:keeps? (?:running|"
+    # a well's pump named as one: a bare "the pump" in the basement is a sump pump keeping the water out (the review)
+    ("well_running", re.compile(r"(?:\b(?:the|my|our) well(?: pump)?|\bwell pump)\b.{0,20}\b(?:keeps? (?:running|"
                                 r"cycling|clicking|kicking on)|won'?t (?:shut off|stop|turn off)|runs? (?:all the time|"
                                 r"nonstop|constantly|and runs)|never (?:shuts|turns) off)\b"),
      "A pump that won't stop can burn itself out, so if no one's using water and it runs on, switch off its breaker "

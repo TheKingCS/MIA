@@ -24,23 +24,27 @@ log = get_logger(__name__)
 _CO = ("Never run a generator, a grill, a camp stove or a charcoal anything inside, in a garage or near a window: "
        "carbon monoxide kills without a smell. A battery carbon monoxide alarm is worth having before the outage.")
 
+# a battery power station, a standby generator or an electric tool is never a gas engine's checklist (the review)
+_NOT_GAS = (r"^(?![^?]*\b(?:solar|standby|whole[- ]house|home backup|backup power|electric|battery|cordless|robot\w*|"
+            r"inverter generator app|ego|greenworks|ryobi 40v)\b)")
+
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
-    (r"\bgenerators?\b[^?]*\b(?:won'?t|will not|doesn'?t|does not|didn'?t|not) (?:start|run|turn over|fire|crank|stay "
+    (_NOT_GAS + r"(?:[^?]*?)(?:\bgenerators?\b[^?]*\b(?:won'?t|will not|doesn'?t|does not|didn'?t|not) (?:start|run|turn over|fire|crank|stay "
      r"running|keep running)|\bgenerators?\b[^?]*\b(?:starts? (?:and|then) (?:dies|stops|quits)|dies|stalls|keeps "
-     r"stalling)\b|\b(?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z]+ )?generators? (?:start|run|starting|running)\b",
+     r"stalling)\b|\b(?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z]+ )?generators? (?:start|run|starting|running)\b)",
      "A generator that won't start, in order: the oil (most shut off on low oil, and a slight tilt can trip the sensor: "
      "check it level); the fuel valve and the engine switch both on, and the choke on when it's cold; fresh gas (gas "
      "over a month or two old without stabilizer gums the carburetor: drain it and refill); the spark plug (pull it, "
      "clean or replace it, and check for spark against the engine block); the air filter. Unplug every load before "
      "starting. If it starts and dies, the carburetor's small jet is usually gummed: a carburetor cleaner or a rebuild "
      "kit. " + _CO),
-    (r"\b(?:chain ?saw|mower|lawn ?mower|weed ?eater|weed ?whacker|string trimmer|tiller|leaf blower|blower|small "
+    (_NOT_GAS + r"(?:[^?]*?)(?:\b(?:chain ?saw|mower|lawn ?mower|weed ?eater|weed ?whacker|string trimmer|tiller|leaf blower|blower|small "
      r"engine|log splitter|pressure washer|four[- ]wheeler|atv|snow ?blower)\b[^?]*\b(?:won'?t|will not|doesn'?t|does "
      r"not|didn'?t) (?:start|run|turn over|fire|stay running|idle)|\b(?:chain ?saw|mower|lawn ?mower|tiller|small engine|"
      r"snow ?blower)\b[^?]*\b(?:starts? (?:and|then) (?:dies|stops)|dies|stalls|bogs down)\b|\b(?:won'?t|doesn'?t|isn'?t) "
      r"(?:my |the |our )?(?:[a-z]+ )?(?:chain ?saw|mower|lawn ?mower|weed ?eater|string trimmer|tiller|leaf blower|small "
-     r"engine|log splitter|pressure washer|snow ?blower) (?:start|run|starting|running)\b",
+     r"engine|log splitter|pressure washer|snow ?blower) (?:start|run|starting|running)\b)",
      "A small engine that won't start, in order: fresh fuel (old gas is the usual culprit; two-strokes need the right "
      "oil mix), the choke and primer as the manual says (a flooded engine: choke off, throttle open, pull until it "
      "fires), the spark plug (clean, gapped, or a new one: they're cheap, and check for spark), the air filter, then "
@@ -54,7 +58,8 @@ RULES = (
      "the house pulling air (a range hood, a dryer or a tight house: crack a window near the stove); then the chimney "
      "itself, a cap clogged with creosote or a bird's nest, or a chimney too short for the roof. Creosote is what a "
      "chimney fire burns: if it hasn't been swept this season, have it swept before using it again. A carbon monoxide "
-     "alarm near the stove."),
+     "alarm near the stove. A roar like a train, flames or sparks from the chimney's top, or the pipe glowing is a "
+     "chimney fire: shut the stove's air, get everyone out and call the fire department."),
     (r"\b(?:keep|stay|staying|keeping)\b[^?]*\bwarm\b[^?]*\b(?:without (?:power|electricity|heat)|no (?:power|"
      r"electricity|heat)|power (?:is )?out|power outage|in an outage|when the power goes out|blackout)\b|\b(?:heat|warm) "
      r"(?:the|my|a|our) (?:house|home|room|cabin)\b[^?]*\b(?:without (?:power|electricity)|no power|power (?:is )?out|"
@@ -68,12 +73,12 @@ RULES = (
      "Bring clear water to a rolling boil for 1 minute; above about 6,500 feet, 3 minutes (CDC). Cloudy water: let it "
      "settle and pour it through a clean cloth or coffee filter first. Let it cool covered, and pour it between two "
      "clean containers a few times to bring back the taste."),
-    (r"\b(?:stored|storing|store|stockpiled?|emergency) water\b[^?]*\b(?:last|keep|good|go bad|expire|shelf life)\b|"
+    (r"\b(?:stored|storing|store|stockpiled?|emergency|bottled|tap) water\b[^?]*\b(?:last|keep|good|go bad|expire|shelf life)\b|"
      r"\bhow long\b[^?]*\b(?:can|does|will) (?:you |i )?(?:store|keep) water\b|\bdoes (?:stored |bottled )?water "
      r"(?:go bad|expire)\b",
-     "Store-bought bottled water keeps until its date and is still safe long after (the date is for taste: the "
-     "plastic flavors it). Water you fill yourself, in clean food-grade containers away from sun and fumes: replace it "
-     "every 6 months (Ready.gov). Treated with unscented bleach (8 drops of 6% a gallon), it keeps about a year."),
+     "Store-bought bottled water: keep it until its date, cool and out of the sun (Ready.gov), and rotate it into "
+     "use before then. Water you fill yourself, in clean food-grade containers away from sun and fumes: replace it "
+     "every 6 months (Ready.gov); 8 drops of unscented 6% bleach a gallon keeps it from growing anything meanwhile."),
     (r"\b(?:first ?aid|first-aid|med(?:ical)?) kit\b",
      "A first aid kit for a homestead: adhesive bandages in sizes, gauze pads and rolls, a pressure bandage and a "
      "tourniquet (and learn to use it), medical tape, elastic wraps, butterfly closures, saline or clean water for "

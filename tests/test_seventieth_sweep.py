@@ -7,7 +7,8 @@ without power, boiling and storing water, a first aid kit (core/fix_rules), how 
 animal (core/animal_facts COLD and HEAT), and a well pump that won't stop (core/home_trouble), each where the model
 had answered or a wrong answer came; and a fresh review's cases of the money round (a house, car or stocks sold never
 side income's tax, a lumber store's boards never the farm table's, the cost to feed a pig never its price, fence
-posts and welding rod never a job's rate, compost's yards never in scientific notation, firewood's rule abroad).
+posts and welding rod never a job's rate, compost's yards never in scientific notation, firewood's rule abroad);
+and the review of this round's own (a sump pump, a kitchen stove, a solar generator, a calf's cold).
 """
 
 from __future__ import annotations
@@ -97,3 +98,23 @@ def test_an_emergency_fund_from_a_new_budget_s_own_days():
 
     said = money_rules.emergency_fund(SimpleNamespace(budget=Budget()), "", today=date(2026, 12, 2))
     assert "1,013 a month" in said and "from the last 30 days logged" in said
+
+
+def test_the_review_of_the_hard_times_round():
+    """A bare "the pump" (a sump pump in the basement) never the well's steps; a kitchen stove's or a chimney's smoke
+    never the wood stove checklist, which names a chimney fire; a solar, standby or electric machine never the gas
+    checklist; bottled and tap water's keeping answered; "too cold out for" read; a dog never its gestation; a calf's
+    cold from about 50 F; a brooder's heat (the review, 2026-12-02)."""
+    for words in ("the pump keeps running", "the pump in the basement keeps running"):
+        said = home_trouble.reply(words)
+        assert said is None or "double breaker" not in said, words
+    for words in ("why is my chimney smoking?", "why is the stove smoking?", "my solar generator won't start",
+                  "my standby generator won't start", "my electric mower won't start", "my battery chainsaw won't start"):
+        assert _route(words) is None, words
+    assert "chimney fire" in fix_rules.fix_rule(None, "why is my wood stove smoking?")
+    for words in ("how long does bottled water last?", "how long does tap water last?"):
+        assert _route(words) == ("fix_rule", True), words
+    assert animal_facts.say(None, "is it too cold out for my chickens?").startswith("Grown, feathered hens")
+    assert animal_facts.say(None, "how cold is too cold for my dog?").startswith("I know how much cold")
+    assert "about 50" in animal_facts.say(None, "how cold is too cold for calves?")
+    assert "95 F the first week" in animal_facts.say(None, "how cold is too cold for chicks?")

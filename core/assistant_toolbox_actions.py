@@ -26,16 +26,16 @@ def _num(arguments: dict, name: str, default=None):
 def _board_feet(context, arguments: dict) -> str:
     """Tool calculate_board_feet: board feet for some boards of a size, from its arguments or his words ("a 2x6x8",
     "5 2x4x10s": core/shop_sums.board_feet_said); several sizes in his words ("a 2x6x8 and 3 2x4x10s") each and their
-    total (`boards_said`)."""
+    total (`boards_said`), each said plainly (core/toolbox_calcs._bf)."""
     from core.shop_sums import board_feet_said, boards_said
-    from core.toolbox_calcs import board_feet
+    from core.toolbox_calcs import _bf, board_feet
 
     t, w, length = _num(arguments, "thickness_in"), _num(arguments, "width_in"), _num(arguments, "length_ft")
     several = boards_said(str(arguments.get("question") or "")) if None in (t, w, length) else []
     if len(several) > 1:  # every board said, never only the first (the review)
         each = [(b, b[0] * b[1] * b[2] / 12 * b[3]) for b in several]
-        listed = "; ".join(f"{b[3]:g} {b[0]:g}x{b[1]:g}x{b[2]:g}: {bf:g} board feet" for b, bf in each)
-        return f"{listed}. {sum(bf for _b, bf in each):g} board feet in all."
+        listed = "; ".join(f"{b[3]:g} {b[0]:g}x{b[1]:g}x{b[2]:g}: {_bf(bf)} board feet" for b, bf in each)
+        return f"{listed}. {_bf(sum(bf for _b, bf in each))} board feet in all."
     said = board_feet_said(str(arguments.get("question") or "")) if None in (t, w, length) else None
     if said:
         t, w, length = said[:3]
