@@ -497,6 +497,11 @@ _NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+|an\s+)?(?:radiat
                             # (the Fable review: these had been given the tourniquet or "stop, drop and roll")
                             r"\b(?:freezer|razor|sun|wind|rug|carpet|tip|leaf) ?burn\w*|\bwounds? on (?:my |the |a |an |our )?"
                             r"(?:\w+ )?(?:trees?|bark|plants?|branch\w*|trunk)\b|\b(?:nose ?bleeds?|bleeding nose|nose (?:is )?bleeding)\b")
+# a person hurt said beside the machine's words: first aid all the same ("how do I treat bleeding tractor injuries",
+# the review, 2026-12-02: "bleeding" as an adjective had matched "bleed the tractor")
+_INJURED = re.compile(r"^(?![^?]*\b(?:trees?|bark|plants?|branch\w*|trunk)\b)[^?]*?"  # a tree's wound is never a person's
+                      r"\b(?:injur\w*|wounds?\b(?! up)|cuts?\b|gash\w*|lacerat\w*|accidents?|victims?|someone|person|"
+                      r"hurt)\b")
 _HOWTO = re.compile(r"^\s*(?:how (?:do|should|would|can|could) (?:i|you|one|we|people|someone) |how to |what (?:should|"
                     r"do|would) (?:i|you|one|we) do (?:if|when|for|about|with)|what to do (?:if|when|for|about)|"
                     r"what'?s the (?:right |best )?way to |teach me (?:how )?to )")
@@ -507,13 +512,14 @@ def teach(prompt: str, where=None) -> Optional[str]:
     choking?") answered in the floor's own words, from the Red Cross's and the AHA's guidance, with the number to call
     when it's real (live check, 2026-11-25: the model refused the tourniquet). None for anything else: one happening
     now is `respond`'s, signs and symptoms are the library's, an animal's is the vet's, and a how-to in other words
-    (bleeding the brakes, burning stumps, choking a chainsaw: `_NOT_FIRST_AID`) isn't first aid."""
+    (bleeding the brakes, burning stumps, choking a chainsaw: `_NOT_FIRST_AID`) isn't first aid, unless a person
+    hurt is said beside it (`_INJURED`: "bleeding tractor injuries" is first aid)."""
     from core.region import DEFAULT, REGIONS
 
     text = " ".join(str(prompt or "").lower().replace("’", "'").split())
     # an animal named is the vet's, whoever asks ("how do I treat a wound on my horse?": "I" is always a person here)
     if not _HOWTO.search(text) or detect(text) or _FIGURE.search(text) or _ANIMAL.search(text) \
-            or _NOT_FIRST_AID.search(text):
+            or (_NOT_FIRST_AID.search(text) and not _INJURED.search(text)):
         return None
     kind = next((k for k, words in _TOPIC if words.search(text)), None)
     do = next((d for k, _w, d in KINDS if k == kind), None)

@@ -3224,9 +3224,11 @@ _OWN_TOOLS = (
     # the homestead's machines (core/equipment_rules, a sweep 2026-12-02: each went to the model): specific shapes only
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size tractor (?:do|should) (?:i|we) (?:need|get|buy)(?: for "
                                   r"[^?]{3,30}?)?|how (?:big|much horsepower|many horsepower) (?:of )?(?:a )?(?:tractor )?(?:do|"
-                                  r"should) (?:i|we) (?:need|get) (?:for (?:a |my )?[^?]{3,30}?)?|what (?:attachments|implements) "
+                                  r"should) (?:i|we) (?:need|get) (?:for (?:a |my )?(?:\d+ acres?|(?:brush|bush) ?hog|rotary cutter|tiller|post hole "
+                                  r"digger|baler|backhoe|loader|my land|my place|homestead|farm|hay|[a-z ]{0,10}acres))?|what "
+                                  r"(?:attachments|implements) "
                                   r"(?:should|do) (?:i|we) (?:get|buy|need) for (?:my |a |the )?tractor|how (?:do|should|can) "
-                                  r"(?:i|we|you) grease (?:my |a |the )?(?:tractor|loader|mower|equipment)|why (?:is|does) (?:my |"
+                                  r"(?:i|we|you) grease (?:my |a |the )?(?:tractor|loader|equipment)|why (?:is|does) (?:my |"
                                   r"the )?(?:tractor|diesel|truck|engine) (?:smoking|smoke|blowing) white(?: smoke)?|why is (?:my "
                                   r"|the )?diesel hard to start(?: in (?:the )?(?:cold|winter))?|what(?:'s| is) the difference "
                                   r"between (?:gas|gasoline) and diesel|how (?:do|can|should) (?:i|we|you) bleed (?:a |my |the )?"

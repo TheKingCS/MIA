@@ -36,14 +36,17 @@ RULES = (
      "(usually lefty-loosey). File or grind the cutting edges at their original angle (about 30 degrees), the same "
      "amount on each end, then balance it on a nail or a cone: grind the heavy side until it hangs level (an unbalanced "
      "blade shakes the engine apart). Put it back cutting edge toward the grass, bolt tight. Gloves."),
-    (r"\b(?:what size|how big|how much horsepower|how many horsepower|what hp)\b[^?]*\btractor\b|\btractor\b[^?]*\b(?:for|on) "
-     r"(?:\d+|a few|five|ten|twenty) acres?\b",
+    # the tractor itself sized, never its shed or the truck that pulls it (the review, 2026-12-02)
+    (r"^(?![^?]*\b(?:shed|barn|garage|trailer|cover|truck|pull|tow|haul)\b)[^?]*?(?:\b(?:what size|how big(?: of)?(?: a)?|how "
+     r"much horsepower|how many horsepower|what hp) (?:of )?(?:a )?tractor\b|\btractor\b[^?]*\b(?:for|on) (?:\d+|a few|five|"
+     r"ten|twenty) acres?\b)",
      "A tractor by the land and the jobs: up to about 5 acres of mowing and a garden, a subcompact (about 20 to 25 hp) "
      "with a loader; 5 to 20 acres with fencing, hauling and brush, a compact (about 25 to 45 hp, four-wheel drive, a "
      "loader); bigger fields or hay, a utility tractor (45 to 75 hp or more). The heaviest implement you'll run decides "
      "it more than the acres. Every tractor needs its rollover bar (ROPS) up and the seatbelt on, and slow on slopes: "
      "rollovers are the leading cause of farm deaths."),
-    (r"\b(?:horsepower|hp)\b[^?]*\b(?:brush ?hog|bush ?hog|rotary cutter|mower|tiller|post hole digger|backhoe|baler)\b|"
+    (r"\b(?:horsepower|hp)\b[^?]*\b(?:brush ?hog|bush ?hog|rotary cutter|finish mower|tiller|post hole digger|backhoe|"
+     r"baler)\b|"
      r"\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\b(?:horsepower|hp)\b",
      "PTO horsepower for an implement, roughly: a rotary cutter (brush hog) about 5 to 6 PTO hp per foot of width (a 5 "
      "ft one wants about 25 to 30 PTO hp), a tiller about 5 to 7 per foot, a post hole digger about 20 or more, a small "
@@ -64,13 +67,14 @@ RULES = (
      "loader, and a grapple for brush and logs. A tiller and a snowblower by your land and winters. Buy for the jobs "
      "you'll do every month, rent the rest, and check each one's PTO horsepower and the hitch's category against the "
      "tractor."),
-    (r"\bgreas\w*\b[^?]*\b(?:tractor|loader|equipment|mower|implement)\b",
+    (r"\bgreas\w*\b[^?]*\b(?:tractor|loader|equipment|implement)\b",
      "Greasing a tractor: clean each zerk (grease fitting) first, push the grease gun on straight and pump until fresh "
      "grease pushes the old out of the joint, then wipe the extra (it collects grit). The loader pins, the front axle "
      "pivot, steering ends, the 3-point arms and the PTO shaft's U-joints: most every 8 to 10 hours of work, by the "
      "manual's chart. Engine off and the loader down on the ground first."),
     (r"\bwhite smoke\b|\bsmok\w* white\b",
-     "White smoke from a diesel: at a cold start that clears in a minute or two, it's normal (unburned fuel); if it "
+     "White smoke (from a gas engine that keeps it up, it's most often coolant burning: a head gasket, stop and have "
+     "it checked). From a diesel: at a cold start that clears in a minute or two, it's normal (unburned fuel); if it "
      "lasts, it's a weak glow plug or grid heater, water in the fuel (drain the water separator), or low compression. "
      "White smoke that smells sweet and coolant going down is a head gasket or cracked head: stop and have it checked. "
      "Blue smoke is oil burning; black smoke is too much fuel or a clogged air filter."),
@@ -89,10 +93,18 @@ RULES = (
      "Bleeding air from a diesel's fuel system (after running dry or changing a filter): fill the new filter with clean "
      "fuel, then open the bleed screw on the filter head and work the hand primer until fuel without bubbles comes out, "
      "close it, then the injection pump's bleed screw the same way. If it still won't start, crack an injector line nut "
-     "a turn and crank briefly until fuel spurts, then snug it. Rags under every screw, engine off between steps, and "
-     "keep hands away from a pressurized line."),
-    (r"\b(?:stor\w*|winteriz\w*|put away)\b[^?]*\b(?:lawn ?mowers?|mowers?|tillers?|small engines?|chain ?saws?|leaf blowers?|"
-     r"string trimmers?|generators?)\b(?![^?]*\bbattery\b)",
+     "a turn and crank briefly until fuel spurts, then snug it (older mechanical-pump diesels only). On a common-rail "
+     "diesel (most trucks since the mid-2000s, many newer tractors) never crack an injector line, it runs at 20,000 psi "
+     "or more: prime it by the manual, often by cycling the key for the lift pump. Rags under every screw, eye "
+     "protection, engine off between steps, and hands away from any pressurized line."),
+    # a two-stroke's own first: no oil to change, its bar and chain (the review, 2026-12-02)
+    (r"\b(?:stor\w*|winteriz\w*|put away)\b[^?]*\b(?:chain ?saws?|leaf blowers?|string trimmers?|weed ?eaters?)\b",
+     "Storing a chainsaw or other two-stroke for winter: run it dry (or fill it with ethanol-free or stabilized "
+     "premix and run it a few minutes), empty and wipe the bar oil tank, clean the bar groove and oil holes, the air "
+     "filter and the cooling fins, file the chain sharp, and put the scabbard on. There's no crankcase oil to change. "
+     "Keep it dry, hanging or on its side as the manual shows, away from a flame."),
+    (r"\b(?:stor\w*|winteriz\w*|put away)\b[^?]*\b(?:lawn ?mowers?|mowers?|tillers?|small engines?|generators?)\b"
+     r"(?![^?]*\bbattery\b)",
      "Storing a mower or small engine for winter: either run it dry (or add fuel stabilizer to a full tank and run it "
      "5 minutes so it reaches the carburetor), change the oil while it's warm, clean the deck and the cooling fins, "
      "pull the spark plug and put a teaspoon of oil in the cylinder, and sharpen the blade so it's ready. Charge and "
@@ -102,13 +114,14 @@ RULES = (
      "40 F, summer weight above. Never motor oil or used oil in its place (motor oil flings off, used oil wears the "
      "bar and pump). The two-stroke mix for the engine is separate: ask \"what's the mix for a chainsaw?\"."),
     (r"\b(?:check\w*|read\w*)\b[^?]*\btransmission fluid\b|\btransmission fluid\b[^?]*\b(?:check\w*|level)\b",
-     "Checking transmission fluid: on vehicles with a dipstick, the engine warm and running in park on level ground, "
-     "pull it, wipe, push it in, and read it between the marks; red and sweet-smelling is good, brown or burnt-smelling "
+     "Checking transmission fluid: on vehicles with a dipstick, by the manual's way (most warm and running in park on "
+     "level ground, some in neutral, some engine off; a manual gearbox at its fill plug), pull it, wipe, push it in, "
+     "and read it between the marks; red and sweet-smelling is good, brown or burnt-smelling "
      "is due for service. Many newer cars have no dipstick (a shop checks them). A tractor's is often the hydraulic "
      "fluid too, checked engine off with the loader down, by the manual."),
     (r"\bcheck engine light\b|\bengine light\b",
-     "A check engine light: a flashing one is a misfire that can ruin the catalytic converter, so slow down and get "
-     "it checked soon; a steady one is less urgent. First check the gas cap is tight. Then read the code: most parts "
+     "A check engine light: a flashing one is a misfire that can overheat and ruin the catalytic converter, so stop "
+     "driving it when you safely can and have it checked right away; a steady one is less urgent. First check the gas cap is tight. Then read the code: most parts "
      "stores read it free, or a cheap OBD2 reader plugs in under the dash. The code (like P0420) points to the "
      "system; tell me the code and what it's doing."),
     (r"\b(?:change|chang\w*|replac\w*)\b[^?]*\bserpentine belt\b",
@@ -119,8 +132,8 @@ RULES = (
     (r"\b(?:how (?:do|can|should) (?:i|we|you) )(?:change|do) (?:my |the |our )?(?:own )?oil\b|\boil change\b[^?]*\bhow\b",
      "Changing oil: the engine warm (not hot), on level ground, parked with the brake on and blocked (never under a "
      "vehicle held only by a jack: use ramps or stands). Drain plug out over a pan, let it drain, plug back in with a "
-     "new washer, snug; the filter off (a filter wrench), the new one's gasket wiped with oil, hand-tight plus a "
-     "quarter turn; fill with the manual's oil and amount, run it a minute, check for leaks and the dipstick. Take the "
+     "new washer, snug; the filter off (a filter wrench), the new one's gasket wiped with oil, hand-tight plus about "
+     "three quarters of a turn (the filter's own label says); fill with the manual's oil and amount, run it a minute, check for leaks and the dipstick. Take the "
      "old oil to a parts store to recycle."),
     (r"\b(?:change|chang\w*|replac\w*|fix\w*)\b[^?]*\btractor tires?\b|\btires?\b[^?]*\bon (?:a |my |the )?tractor\b|\btractor tires?\b[^?]*\b(?:change|replac\w*|fix\w*)\b",
      "A tractor tire: rear tires are very heavy and often filled with liquid ballast (calcium chloride or beet juice), "

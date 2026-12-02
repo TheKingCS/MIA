@@ -140,7 +140,10 @@ TYPICAL = (
     (r"\bchain ?saws?\b|\bbar\b", r"\bbar oil\b",
      "A chainsaw's bar oil: the reservoir filled at every fill-up of gas (it's sized to run out about when the fuel "
      "does); if the bar runs dry and smokes, check the oiler hole is clear."),
-    (r"\bchain ?saws?\b|\bchains?\b", r"\breplac",
+    (r"\btiming chains?\b", None,
+     "A timing chain usually lasts the engine's life with clean oil changed on time; replace it when it rattles at a "
+     "cold start, the timing slips, or the engine sets a timing code." + _ADD),
+    (r"\bchain ?saws?\b|(?<!timing )\bchains?\b", r"\breplac",
      "A chainsaw chain is replaced, not on a schedule, when its cutters are filed back to the line marked on them (about "
      "a quarter of their length left), when one cracks or breaks, or when it won't cut straight after a careful "
      "sharpening; a chain often lasts 5 to 10 sharpenings."),
