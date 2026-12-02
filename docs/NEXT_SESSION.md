@@ -215,6 +215,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   tomato sauce, aquarium snails, slugs for the hens never), Bt, iron phosphate and sulfur said accurately.
   Then the water system (core/water_system.py): pressure tank, pressure switch, the house's gpm, a long line's
   pipe, a pump for a well's lift, shocking and testing a well, a hose's flow, weak pressure.
+  Its review: a stove's, toilet's or heater's pipe never a water line's, "well" only as a noun, blood and tire
+  pressure never, a shock from the well a ground fault, the switch's 240 V and shocking's safety said.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
