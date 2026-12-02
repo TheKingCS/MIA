@@ -148,6 +148,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   splitter", "a pound of potatoes", "24") made whole.
   Then the aquaponics water (pH, ammonia, testing), feeding the fish and winter greenhouse crops to the Greenhouse
   course's own lessons; an aquaponics tank's gallons, fish and grow bed (core/more_sums.tank_numbers).
+  A fresh review of those found food matches gone wrong (coffee as a soymilk drink, 80/20 beef as lean), a 24 inch
+  tank read as 24 feet, coop ammonia and pond koi sent to aquaponics: fixed, each tested.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

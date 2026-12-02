@@ -82,14 +82,14 @@ def _line(event, day: Optional[date] = None) -> str:
             + (f" (repeats {event.recurrence})" if event.recurrence else ""))
 
 
-def listing(events: list, words: str = "", today: Optional[date] = None) -> str:
+def listing(events: list, words: str = "", today: Optional[date] = None, now=None) -> str:
     """Pure logic, given his events. "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
     listed, one from August among them): on the days his words name (core/weather.days_meant: "today", "tomorrow",
     "Friday", "this week"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
     nothing then and the next one coming up; with no day named, what's coming up from today (never what's past), the
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
-    appointment?" the soonest one alone."""
+    appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -109,8 +109,16 @@ def listing(events: list, words: str = "", today: Optional[date] = None) -> str:
     if not ahead:
         return "Nothing coming up on your calendar."
     if re.search(r"\bnext (?:appointment|event|meeting|thing)\b", str(words or ""), re.I):
-        # "when's my next appointment?" (a life sweep, 2026-12-01): the soonest one alone
-        first_day, first = ahead[0]
+        # "when's my next appointment?" (a life sweep, 2026-12-01): the soonest one alone, never one earlier today
+        # or a daily repeat like a wake-up alarm (the review)
+        from datetime import datetime
+
+        clock = (now or datetime.now()).strftime("%H:%M")
+        real = [(d, e) for d, e in ahead if getattr(e, "recurrence", None) != "daily"
+                and not (d == today and getattr(e, "time", "") and str(e.time)[:5] < clock)]
+        if not real:
+            return "Nothing coming up on your calendar."
+        first_day, first = real[0]
         when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
             first_day.strftime("%A, %B ") + str(first_day.day)
         return f"Your next one: {_line(first, first_day).lstrip('- ')} ({when})."

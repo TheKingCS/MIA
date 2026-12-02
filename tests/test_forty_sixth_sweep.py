@@ -14,10 +14,11 @@ from core import lesson_answer
 
 
 def test_the_aquaponics_and_winter_questions_reach_their_lessons():
-    """pH, ammonia and testing to the nitrogen cycle; feeding and stocking to the balance; winter crops to the cold."""
+    """pH, ammonia and testing (the fish or system named) to the nitrogen cycle; feeding and stocking to the balance;
+    winter crops to the cold."""
     for words, lesson in (("what ph should my aquaponics water be?", ("greenhouse", "cycle")),
-                          ("what's the ammonia level supposed to be?", ("greenhouse", "cycle")),
-                          ("how often should I test the water?", ("greenhouse", "cycle")),
+                          ("what ammonia level should my fish tank have?", ("greenhouse", "cycle")),
+                          ("how often should I test the aquaponics water?", ("greenhouse", "cycle")),
                           ("how much should I feed my fish?", ("greenhouse", "balance")),
                           ("how many fish for my aquaponics tank?", ("greenhouse", "balance")),
                           ("what can I grow in the greenhouse in winter?", ("greenhouse", "cold_crops")),

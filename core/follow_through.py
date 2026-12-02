@@ -299,8 +299,9 @@ _FIGURE_UNIT = re.compile(r"\s*(?:square[- ]f(?:ee|oo)t|sq\.? ?ft|sqft|kw\b|kilo
 def _swap_choice(prev: str, x: str) -> Optional[str]:
     """Pure logic. A follow-up's own thing in place of the question's chosen ones: "what about rabbits?" after
     "should I get goats or pigs?" asks about rabbits; "what about a log splitter?" after "should I buy a tractor?"
-    the splitter; "what about a pound of potatoes?" after "how many calories in a dozen eggs?" the potatoes (a
-    follow-up sweep, 2026-12-02). None otherwise."""
+    the splitter; "what about a pound of potatoes?" after "how many calories in a dozen eggs?" the potatoes, only an
+    amount of a food after a food's question, never "tomorrow", a person or "cooked" (a follow-up sweep, 2026-12-02,
+    and its review). None otherwise."""
     thing = re.sub(r"^(?:the|my|our)\s+", "", x.strip(" ?.!"), flags=re.I)
     if not thing or len(thing.split()) > 5:
         return None
@@ -318,7 +319,15 @@ def _swap_choice(prev: str, x: str) -> Optional[str]:
         return None
     nutrition = re.match(r"^(.*\b(?:calories|kcal|protein|carbs?|fat|nutrition|macros)\b[^?]*?\bin )", prev, re.I)
     if nutrition:
-        return f"{nutrition.group(1)}{thing}?"
+        from core.nutrition_said import parse
+
+        # only a food's question (never "how much protein should I eat in a day?"), and only an amount of a food in
+        # its place ("a pound of potatoes"), never "tomorrow", a person or "cooked" (the review, 2026-12-02)
+        if parse(prev) is None or not re.match(r"(?:a|an|one|half|some|\d+(?:\.\d+)?)\s+\S", thing, re.I) \
+                or re.search(r"\b(?:today|tomorrow|tonight|yesterday|week|day|lunch|dinner|breakfast)\b", thing, re.I):
+            return None
+        whole = f"{nutrition.group(1)}{thing}?"
+        return whole if parse(whole) else None
     return None
 
 

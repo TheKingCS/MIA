@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2113 files, 445,651 lines; 2113 files describe themselves; 23,828 of 23,974 classes and functions are documented.
+2114 files, 445,824 lines; 2114 files describe themselves; 23,834 of 23,980 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-820 files, 242,435 lines; 11,670 of 11,748 classes and functions documented
+820 files, 242,531 lines; 11,671 of 11,749 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1119,7 +1119,7 @@
 
 ## tests/: the test suite: what each part must do
 
-879 files, 119,743 lines; 9,781 of 9,849 classes and functions documented
+880 files, 119,820 lines; 9,786 of 9,854 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1738,6 +1738,7 @@
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
+- `tests/test_review_of_the_life_and_aquaponics.py`: A fresh review of the life and aquaponics rounds (2026-12-02) found: a 24 inch deep tank read as 24 feet; "a 12 oz steak" as one whole one; coffee matched to a soymilk coffee, a hamburger to McDonald's, 80/20 ground beef to the 93% lean and a cup of rice to the dry grain; "tomorrow", "Sarah" or "coo
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
 - `tests/test_rewards_manager.py`: Unit tests for core.rewards_manager. Isolates every real manager's own file constants into a tmp_path scratch area, same monkeypatch pattern as tests/test_kitchen_manager.py's own isolated_paths. The homestead stats (produce, eggs, jars) are among every stat listed; their own tests are tests/test_ac

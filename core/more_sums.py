@@ -235,16 +235,25 @@ BED_TO_TANK = (1, 2)  # media grow bed volume to fish tank volume, 1:1 to 2:1
 
 
 def tank_numbers(words: str) -> str:
-    """Pure logic. An aquaponics tank's gallons from its size (feet: "a 4 by 8 tank 2 feet deep"), the fish it
-    carries at the rule of thumb (`TANK_GALLONS_A_LB`, a tilapia about a pound at harvest), and the grow bed it feeds
-    (`BED_TO_TANK`), for the gallons said or worked out; said as rules of thumb (a sweep, 2026-12-02)."""
+    """Pure logic. An aquaponics tank's gallons from its size (feet, its depth in inches when said so: "a 4 by 8 tank
+    2 feet deep", "a 4 by 8 by 24 inch tank"), the fish it carries at the rule of thumb (`TANK_GALLONS_A_LB`, a tilapia
+    about a pound at harvest), and the grow bed it feeds (`BED_TO_TANK`), for the gallons said or worked out; "a
+    gallon" asks the rule; said as rules of thumb (a sweep, 2026-12-02)."""
     said = str(words or "")
     gallons = _number_before(said, r"gal|gallons?")
+    if re.search(r"\b(?:per|a|an|each|every) gal(?:lon)?\b", said, re.I) and not re.search(r"\d\s*(?:gal|gallons?)\b",
+                                                                                         said, re.I):
+        gallons = None  # "how many trout a gallon?" asks the rate, never one gallon's (the review)
+    # the depth in its own unit: "24 inch" or "30 inches deep" is inches, never feet (the review)
     size = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)?"
-                     r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?)|[^?]*?\b(\d+(?:\.\d+)?)\s*(?:'|ft|foot|feet)\s*deep)", said, re.I)
+                     r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?P<u3>\"|in\b|inch\w*|'|ft\b|foot\b|feet\b)?|[^?]*?\b"
+                     r"(\d+(?:\.\d+)?)\s*(?P<u4>'|ft|foot|feet|\"|in|inch\w*)\s*deep)", said, re.I)
     head = ""
     if gallons is None and size:
-        depth = float(size.group(3) or size.group(4))
+        depth = float(size.group(3) or size.group(5))
+        unit = (size.group("u3") or size.group("u4") or "").lower()
+        if unit in ('"', "in") or unit.startswith("inch"):
+            depth /= 12
         cubic = float(size.group(1)) * float(size.group(2)) * depth
         gallons = cubic * GALLONS_A_CUBIC_FOOT
         head = (f"A {size.group(1)} by {size.group(2)} tank {depth:g} ft deep holds about {gallons:,.0f} gallons "
@@ -265,9 +274,11 @@ def tank_numbers(words: str) -> str:
 
 def fish_pond(context, words: str = "") -> str:
     """The pond surface it takes for the pounds of fish a year his words want, unfed, fed and aerated; an
-    aquaponics tank's gallons, fish and grow bed are `tank_numbers`."""
-    if re.search(r"\b(?:tank|aquaponics?|grow bed|tilapia)\b", str(words or ""), re.I) and \
-            not re.search(r"\bpond\b", str(words or ""), re.I):
+    aquaponics tank's gallons, fish and grow bed (a tank, a grow bed, a fish kind or gallons named, never a pond or a
+    livestock stock tank) are `tank_numbers`."""
+    said = str(words or "")
+    if re.search(r"\b(?:tanks?|aquaponics?|grow ?beds?|tilapia|trout|catfish|perch|bluegill|gallons?)\b", said, re.I) \
+            and not re.search(r"\b(?:pond|stock tank|water trough)\b", said, re.I):  # a stock tank waters livestock
         return tank_numbers(words)
     wanted = _number_before(words, r"lb|lbs|pounds?")
 

@@ -2195,11 +2195,13 @@ _OWN_TOOLS = (
                              r"\s*[?.!]*\s*$", re.I), True),
     # an aquaponics tank's gallons, fish and grow bed (a sweep, 2026-12-02: each went to the model)
     ("fish_pond", re.compile(r"^\s*(?:hey mia,? )?(?:(?=[^?]*\b(?:fish|aquaponics?|\d+(?:\.\d+)?\s*'?\s*(?:x|by)\s*\d+))"
-                             r"(?![^?]*\b(?:propane|gas|fuel|oil|diesel|septic|cistern|rain)\b)how many gallons (?:is|are|"
+                             r"(?![^?]*\b(?:propane|gas|fuel|oil|diesel|septic|cistern|rain|stock tank|trough)\b)how "
+                             r"many gallons (?:is|are|"
                              r"in|does|will) (?:a |an |my |the )?[^?]{0,30}?\btanks?\b[^?]{0,30}?(?: hold)?|how many (?:tilapia|fish|catfish|perch|bluegill|trout) "
                              r"(?:per|a|for (?:a|an|my|the|each)) (?:\d[\d,]* ?)?(?:gallons?|gal\b|tank|aquaponics "
-                             r"(?:tank|system))[^?]{0,20}?|how (?:big|large) (?:should|does|do|would) (?:my|the|a|our) "
-                             r"grow ?beds? (?:be|need to be)[^?]{0,40}?)\s*[?.!]*\s*$", re.I), True),
+                             r"(?:tank|system))[^?]{0,20}?|(?=[^?]*\b(?:fish|tank|gallons?|aquaponics?)\b)how (?:big|large) "
+                             r"(?:should|does|do|would) (?:my|the|a|our) grow ?beds? (?:be|need to be)[^?]{0,40}?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # "how much rainwater can I collect?" off his own roof, at his own yearly rain (the fifth sweep: an inch a month
     # assumed); and his yearly rain said, kept
     ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "

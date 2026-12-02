@@ -152,8 +152,11 @@ ASKS: dict[tuple, re.Pattern] = {
     ("greenhouse", "cycle"): re.compile(r"\bcycl\w*\s+(?:\w+\s+){0,2}(?:aquaponics?(?:\s+system)?|fish tank)\b|"
                                         r"\bstart\w*\s+(?:an?\s+|my\s+)?aquaponics\b|\b(?:dechlorinat\w*|chloramine)\b|"
                                         # the water's numbers (a greenhouse sweep, 2026-12-02): pH, ammonia, testing
-                                        r"\b(?:ammonia|nitrites?|nitrates?)\b|\bph\b(?=.*\b(?:aquaponics?|fish|tank)\b)|"
-                                        r"\btest\w*\s+(?:the\s+|my\s+)?(?:aquaponics\s+|tank\s+|fish\s+)?water\b"),
+                                        # only with the fish or the system named, never a coop's ammonia, a well's
+                                        # nitrate or a pool's water (the review)
+                                        r"\b(?:ammonia|nitrites?|nitrates?|ph)\b(?=.*\b(?:aquaponics?|fish tank|fish|"
+                                        r"grow bed)\b)|\btest\w*\s+(?:the\s+|my\s+)?(?:aquaponics|fish tank|tank|fish)\s+"
+                                        r"water\b"),
     # feeding the fish and the balance; winter crops under cover (a greenhouse sweep, 2026-12-02)
     ("greenhouse", "balance"): re.compile(r"\bfeed\w*\s+(?:my\s+|the\s+|our\s+)?(?:fish|tilapia|catfish|perch|"
                                           r"bluegill|trout|koi|goldfish)\b|\bhow\s+many\s+fish\b(?=.*\b(?:aquaponics?|"
@@ -228,7 +231,7 @@ _HOWTO = re.compile(r"\b(?:should (?:i|we) (?:form|start|get|set up|be|become) (
                     r"business (?:structure|entity))\b|is an llc worth|"
                     r"(?:do|would) (?:i|we) need an llc|llc or (?:a )?sole|sole proprietor or|what size|which size|what hook|which hook|what knot|which knot|what(?:'s| is) the best knot|"
                     r"give me a|show me a|"
-                    r"how hot|how much (?:vinegar|brine)|what ph|what(?:'s| is) the (?:ph|ammonia|nitrite|nitrate)|"
+                    r"how hot|how much (?:vinegar|brine)|what ph|what (?:ammonia|nitrite|nitrate)(?: level)? should|what(?:'s| is) the (?:ph|ammonia|nitrite|nitrate)|"
                     r"how much (?:should|do) (?:i|we) feed|how often (?:should|do) (?:i|we) test|what can (?:i|we) "
                     r"grow|how many fish|how long (?:do|does|should|will) (?:my |the |baby )?chicks? "
                     r"(?:need|have|stay)|what(?:'s| is) the (?:vinegar|brine) ratio|what ratio|"
@@ -253,6 +256,9 @@ NOT_ASKS = {
     # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
     ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
     ("chickens", "feed"): re.compile(r"\b(?:safe to eat|cook\w*|left out|leftovers?|kids|recipe|reheat\w*|raw|dinner)\b"),
+    # a pond's or an aquarium's fish, or a coop, a well or a pool, are never aquaponics (the review, 2026-12-02)
+    ("greenhouse", "balance"): re.compile(r"\b(?:ponds?|aquariums?|koi|goldfish|betta|bowl)\b"),
+    ("greenhouse", "cycle"): re.compile(r"\b(?:ponds?|aquariums?|coop|chickens?|well|pool|drinking|septic)\b"),
     # soap scum or a dispenser, and wax to get off a car, a carpet or skis, are no craft lessons (2026-11-29)
     ("crafts", "lye_safe"): re.compile(r"\bsoap\s+(?:scum|dispenser|dish|residue|stain)\w*|\b(?:drain|oven)\b"),
     ("crafts", "melt_pour"): re.compile(r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"
