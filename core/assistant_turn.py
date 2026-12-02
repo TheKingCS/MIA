@@ -5130,7 +5130,9 @@ def _then_reply(context, conversation, prompt: str):
     savings goal (core/savings_goals.per_week); and (the twenty-first) "what will it cost?" after "I want to build a
     10 by 12 shed" (core/assistant_plan_actions.build_wanted_reply); and (the eighty-fourth) "add that to my
     maintenance schedule" after an upkeep interval (core/follow_on.schedule_args: add_maintenance_task on the thing he
-    named, never one he already has)."""
+    named, never one he already has), the interval read again from his question's usual answer
+    (core/maintenance_said.typical), never from whatever she said since; when she'd answered from his own task, that
+    it's there already."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5196,14 +5198,14 @@ def _then_reply(context, conversation, prompt: str):
                 return None  # only after an upkeep interval she said
             from core import maintenance_said as _ms
 
-            task, asset = _ms.task_named(context, last)
-            if task is not None:  # her answer was his own task's interval: it's there already
-                return f"That's already on your maintenance: {task.title} on the {asset.name}."
-            said_last = next((str(getattr(m, "content", "") or "") for m in reversed(getattr(conversation, "messages", [])
-                              or []) if getattr(m, "role", "") == "assistant"), "")
-            args = follow_on.schedule_args(context, last, said_last, prompt)
+            usual = _ms.typical(last)  # the usual interval for his question, never whatever she said since (the review)
+            if usual is None:  # she answered from his own task: it's on his maintenance already
+                task, asset = _ms.task_named(context, last)
+                return (f"That's already on your maintenance: {task.title} on the {asset.name}." if task is not None
+                        else None)
+            args = follow_on.schedule_args(context, last, usual, prompt)
             if not isinstance(args, dict):
-                return args  # its own sentence: miles or hours, or which of his things
+                return args  # its own sentence: a meter, his task already, or which of his things
             return actions.execute(context, "add_maintenance_task", args) if actions is not None else None
         if want == "week":
             from core import savings_goals

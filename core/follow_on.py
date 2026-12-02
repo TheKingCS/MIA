@@ -62,10 +62,16 @@ REMIND_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? )?(?:hey mia,? )?(?:please |c
                         re.I)
 # "add that to my maintenance schedule" after an interval she said (a sweep, 2026-12-02: an interval answered, then
 # nothing done with it)
-SCHEDULE_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |good,? )?(?:hey mia,? )?(?:please |can you |could you )?"
-                          r"(?:add|put|set|schedule|track) (?:that|it|this)(?: up)?(?: (?:to|on|in|into|as) (?:my |the )?"
-                          r"(?:maintenance(?: schedule| list| tasks?)?|schedule|garage|calendar))?(?: (?:for|on) (?:my |the |"
-                          r"our )?(?P<asset>[a-z0-9' -]{2,30}?))?(?: please)?\s*[?.!]*\s*$", re.I)
+SCHEDULE_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |great,? |good,? |yes,? |yeah,? |sure,? )?(?:hey mia,? )?"
+                          r"(?:please |can you |could you )?(?:add|put|schedule|track) (?:that|it|this)"
+                          r"(?: (?:to|on|in|into|as) (?:my |the )?(?:maintenance(?: schedule| list| tasks?)?|schedule|"
+                          r"garage))?(?: (?:for|to) (?:my |the |our )?(?P<asset>[a-z0-9'/&.,() -]{2,40}?)"
+                          r"(?:'s? (?:maintenance(?: schedule| list)?|list|schedule))?)?(?: too| as well)?(?: please)?"
+                          r"\s*[?.!]*\s*$", re.I)
+# a day or time in it is a one-time job on a day, or something else entirely: never a repeating task
+_SCHEDULE_NOT = re.compile(r"\b(?:me|us|him|her|them|now|later|today|tonight|tomorrow|morning|afternoon|evening|"
+                           r"weekend|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2} ?(?:am|"
+                           r"pm)|\d{1,2}:\d\d|noon|midnight|hold|fire|shelf)\b", re.I)
 NEXT_MONTH_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:what about|and|how about) next month\s*[?.!]*\s*$", re.I)
 CUT_ASK = re.compile(r"^\s*(?:and |ok,? |so )?how (?:can|do|could|should) (?:i|we) (?:cut|lower|reduce|bring down) "
                      r"(?:that|it|those|them|the bill|my bill)(?: down)?\s*[?.!]*\s*$", re.I)
@@ -115,7 +121,8 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 
 def kind(prompt: str) -> str:
     """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
-    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", or ""."""
+    "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", or "". "schedule" never with a day, a time or
+    someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`)."""
     said = str(prompt or "")
     if COST_ASK.match(said):
         return "cost"
@@ -129,7 +136,7 @@ def kind(prompt: str) -> str:
         return "preserve"
     if REMIND_ASK.match(said):
         return "remind"
-    if SCHEDULE_ASK.match(said):
+    if SCHEDULE_ASK.match(said) and not _SCHEDULE_NOT.search(said):
         return "schedule"
     if WINTER_ASK.match(said):
         return "winter"
@@ -156,26 +163,64 @@ def kind(prompt: str) -> str:
 
 _DAYS_A = {"day": 1, "week": 7, "month": 30, "season": 365, "year": 365}
 # The intervals an upkeep answer says, the first said being the one it's about: "every 2 to 3 years", "once a year",
-# "twice a year", "every month", or by a meter ("every 5,000 to 7,500 miles", "every 50 hours")
-_INTERVAL = re.compile(r"\bevery (?P<n>\d+(?:\.\d+)?)(?: to \d+(?:\.\d+)?)? (?P<unit>day|week|month|year)s?\b|"
+# "twice a year", "every month"; or by a meter or by use ("every 5,000 to 7,500 miles", "every 50 hours", "every day
+# it cuts", "every tank"), which no calendar keeps (the review: "every day it cuts" had been a task every day)
+_INTERVAL = re.compile(r"\bevery (?P<use>(?:day|time) (?:it|you|they) \w+|tank|fill|use|few fills|tank or two)\b|"
+                       r"\bevery (?P<n>\d+(?:\.\d+)?)(?: to \d+(?:\.\d+)?)? (?P<unit>day|week|month|year)s?\b|"
                        r"\bevery (?P<one>day|week|month|season|year)\b|"
                        r"\b(?P<times>once|twice) a (?P<per>week|month|season|year)\b|"
                        r"\bevery [\d,]+(?: to [\d,]+)? (?P<meter>miles|hours)\b", re.I)
+# the job's verb as her answer says it ("flushed every 2 to 3 years"), as a title says it ("Flush")
+_DONE_AS = {"swept": "Sweep", "done": "Do", "rotated": "Rotate", "replaced": "Replace", "serviced": "Service",
+            "changed": "Change", "drained": "Drain"}
+
+
+def _job_title(answer: str, at: int) -> str:
+    """Pure logic. The task's title from her answer: the job's verb just before the interval at `at` and the thing
+    the answer is about ("Brake fluid: flushed every 2 to 3 years" is Flush brake fluid, "A septic tank: pumped every
+    3 to 5 years" Pump septic tank); the thing alone when no verb is said there."""
+    subject = re.split(r"[:(]", answer, maxsplit=1)[0].strip().rstrip(".")
+    subject = re.sub(r"^(?:A|An|The)\s+", "", subject)[:40].strip() or "Upkeep"
+    verb = re.search(r"\b([a-z]+ed|swept|done)\s*$", answer[:at], re.I)
+    if verb is None:
+        return subject[0].upper() + subject[1:]
+    word = verb.group(1).lower()
+    said = _DONE_AS.get(word) or (word[:-2] if re.search(r"(?:sh|ch|mp|ck|ct|st|nk|ll|rt|ain|ean)ed$", word)
+                                  else word[:-1]).capitalize()
+    return f"{said} {subject[0].lower() + subject[1:]}"
+
+
+def _stems(text: str) -> set:
+    """Pure logic. A title's words by their first five letters, small words left out ("Flush water heater")."""
+    return {w[:5] for w in re.findall(r"[a-z]+", text.lower()) if len(w) > 2 and w not in ("the", "and", "for")}
+
+
+def _asset_in(assets, said: str):
+    """Pure logic. His thing these words name: by its whole name, else by its name's last word after "my", "the" or
+    "our" when only one name ends that way ("the truck" is his Ford Truck); None otherwise."""
+    said = said.lower()
+    found = next((a for a in assets if a.name and re.search(rf"\b{re.escape(a.name.lower())}\b", said)), None)
+    if found is None:
+        ends = [a for a in assets if a.name and
+                re.search(rf"\b(?:my|the|our) {re.escape(a.name.lower().split()[-1])}\b", said)]
+        found = ends[0] if len(ends) == 1 else None
+    return found
 
 
 def schedule_args(context, asked: str, answer: str, prompt: str):
-    """Pure logic but for his assets. For "add that to my maintenance schedule" after an interval she said ("Brake
-    fluid: flushed every 2 to 3 years ..."): the add_maintenance_task arguments (the asset his words name, here or in
-    the question, by its name or its name's last words: "the truck" is his Ford Truck; the answer's subject as the
-    title; its first interval, the shorter end, in days), or a sentence to say instead: an interval by miles or hours
-    (the Maintenance screen keeps a meter), a task he already has, or which of his things it's for. None when the
-    answer says no interval."""
-    found = _INTERVAL.search(answer)
+    """Pure logic but for his maintenance. For "add that to my maintenance schedule" after the usual interval she said
+    for `asked` (`answer`, core/maintenance_said.typical: "Brake fluid: flushed every 2 to 3 years ..."): the
+    add_maintenance_task arguments (the thing his follow-up names, else the one the question named; the job and the
+    thing as the title; its first interval, the shorter end, in days), or a sentence to say instead: an interval by
+    miles, hours or use (the Maintenance screen keeps a meter), a task he already has on that thing (by its words,
+    "Flush water heater" being Flush tank water heater), which of his things it's for, or a thing he named that
+    he hasn't. None when the answer says no interval."""
+    found = _INTERVAL.search(answer or "")
     if found is None:
         return None
-    if found.group("meter"):
-        return ("That one goes by miles or engine hours: set it on the Maintenance screen, which keeps the meter's "
-                "reading and says when it's due.")
+    if found.group("meter") or found.group("use"):
+        return ("That one goes by miles, engine hours or use: set it on the Maintenance screen, which keeps the "
+                "meter's reading and says when it's due.")
     if found.group("n"):
         days = float(found.group("n")) * _DAYS_A[found.group("unit").lower()]
     elif found.group("one"):
@@ -183,25 +228,29 @@ def schedule_args(context, asked: str, answer: str, prompt: str):
     else:
         days = _DAYS_A[found.group("per").lower()] / (2 if found.group("times").lower() == "twice" else 1)
     days = max(1, round(days))
-    title = re.split(r"[:(]", answer, maxsplit=1)[0].strip().rstrip(".")
-    title = re.sub(r"^(?:A|An|The)\s+", "", title)[:40].strip() or "Upkeep"
-    title = title[0].upper() + title[1:]
+    title = _job_title(answer, found.start())
     book = getattr(context, "maintenance", None)
     assets = list(book.all_assets()) if book is not None else []
-    said = f"{prompt} {asked}".lower()
-    asset = next((a for a in assets if a.name and re.search(rf"\b{re.escape(a.name.lower())}\b", said)), None)
-    if asset is None:  # "the truck" is his Ford Truck, only when one name ends that way
-        ends = [a for a in assets if a.name and re.search(rf"\b(?:my|the|our) {re.escape(a.name.lower().split()[-1])}\b",
-                                                          said)]
-        asset = ends[0] if len(ends) == 1 else None
+    named = SCHEDULE_ASK.match(prompt or "")
+    named = named.group("asset") if named else None
+    if named and not re.fullmatch(r"\s*(?:it|that|this|them)\s*", named, re.I):
+        asset = _asset_in(assets, f"the {named}")  # his follow-up's thing first, never the question's
+        if asset is None:
+            have = ", ".join(a.name for a in assets[:6])
+            return (f"I don't see {named.strip()} among your things" + (f" (you have {have})" if have else "")
+                    + ". Add it in the Garage, then ask again.")
+    else:
+        asset = _asset_in(assets, asked)
     if asset is None:
         if assets:
             names = ", ".join(a.name for a in assets[:6])
             return f"Which of your things is it for? You have {names}. Say \"add that for the {assets[0].name}\"."
         return ("Add the thing it's for in the Garage first (your truck, the tractor...), then say \"add that for the "
                 "truck\".")
+    mine = _stems(title)
     for task in book.all_tasks():
-        if task.asset_id == asset.asset_id and task.title.lower() == title.lower():
+        theirs = _stems(task.title)
+        if task.asset_id == asset.asset_id and theirs and (theirs <= mine or mine <= theirs):
             return f"That's already on your maintenance: {task.title} on the {asset.name}."
     return {"asset_name": asset.name, "title": title, "interval_days": days}
 
