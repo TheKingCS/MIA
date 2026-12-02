@@ -2747,9 +2747,9 @@ _OWN_TOOLS = (
                               r"firewood|hay|salad|mashed|cooked|baked|fried|roasted|soup|pie|juice|cider|sauce|"
                               r"leftovers?|summer squash|zucchini|green onions?|scallions?|fridge|freezer|frozen|canned|"
                               r"jars?|sliced|cut|peeled)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
-                              r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the )?(?:root cellar|cellar|basement|garage|"
+                              r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the |a |my |our )?(?:root cellar|cellar|basement|garage|"
                               r"storage))?|how long (?:do|does|will) (?:my |the |our )?[a-z ]{3,25}? (?:keep|last|store)"
-                              r"(?: in (?:the )?(?:root cellar|cellar|basement|storage))?))\s*[?.!]*\s*$", re.I), True),
+                              r"(?: in (?:the |a |my |our )?(?:root cellar|cellar|basement|storage))?))\s*[?.!]*\s*$", re.I), True),
     # meat from an animal, smoking a cut, hanging a carcass (core/butchering; a sweep, 2026-12-01: the model had them)
     ("meat_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|beef|pork|venison|lamb|chevon) (?:will|would|do|does|"
                               r"can|could) (?:i|we|you)? ?(?:get|take home|end up with|have)? ?(?:from|out of|off) (?:a|an|"
@@ -2838,6 +2838,18 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # keeping food (core/kitchen_sums, a sweep 2026-12-02)
+    ("freezer_life", re.compile(r"^(?!.*\b(?:ice ?cream|power|outage|went out|thaw\w*|refreez\w*|left out)\b)\s*(?:hey mia,? )?"
+                                r"(?:how long (?:can|will|do|does|should) (?:i |we |you )?(?:keep |store )?(?:my |the |our |a |an )?"
+                                r"(?:frozen )?[a-z ]{3,30}? (?:keep |last |stay good |be good )?in (?:the |a |my )?(?:deep |chest )?"
+                                r"freezer|how long (?:does|do|will|is) (?:frozen )[a-z ]{3,30}? (?:last|keep|good)|can (?:i|you|we) "
+                                r"freeze (?:raw |fresh |farm |my |the )?eggs)\s*[?.!]*\s*$", re.I), True),
+    ("dried_life", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|do|will|can) (?:home ?made |homemade |my |the )?(?:(?:dehydrated|"
+                              r"dried|freeze[- ]dried) (?:food|foods|fruit|fruits|vegetables?|veggies|meat|apples?|tomatoes)|"
+                              r"jerky)(?: (?:last|keep|be good|stay good))?\s*[?.!]*\s*$", re.I), True),
+    ("root_cellar", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:temperature|temp|humidity) (?:should|does|do) (?:a|my|the|our) "
+                               r"root cellar (?:be|need|stay)(?: at)?|how (?:cold|warm|humid) (?:should|does) (?:a|my|the|our) "
+                               r"root cellar (?:be|need to be|stay))\s*[?.!]*\s*$", re.I), True),
     # the house through a freeze (core/winter_house, a sweep 2026-12-02)
     ("drip_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:drip|let drip|leave dripping) (?:the |my |our )?(?:faucets?|"
                                 r"taps?|pipes|water)(?: (?:tonight|overnight))?|(?:will|are) (?:my |the |our )?pipes (?:going to |"
@@ -2853,12 +2865,16 @@ _OWN_TOOLS = (
     ("freeze_point", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|at what) temp(?:erature)? (?:do|will|does|can) (?:water )?pipes "
                                 r"freeze(?: at)?|how cold (?:does it have to get|before) (?:for )?(?:the )?pipes (?:to )?freeze)"
                                 r"\s*[?.!]*\s*$", re.I), True),
-    ("propane_lasts", re.compile(r"^\s*(?:hey mia,? )?how long (?:will|would|does|do|should) (?:a |an |my |the |our )?(?:\d[\d,.]* ?"
-                                 r"(?:gallons?|gal|lbs?|pounds?) (?:of )?)?(?:propane|lp)(?: tank)?(?: of)? (?:last|run|go)"
+    # never its shelf life, a tank's expiry, a price, or a percent left with no size (his own tank's: propane_tank)
+    ("propane_lasts", re.compile(r"^(?![^?]*(?:\$|\b(?:storage|stored|expir\w*|shelf|go bad|goes bad|requalif\w*|cost|price|"
+                                 r"per gallon)\b))(?:(?=[^?]*\b\d+ ?(?:gallons?|gal)\b)|(?![^?]*%))"
+                                 r"(?=[^?]*\b\d)\s*(?:hey mia,? )?how long (?:will|would|does|do|should) (?:a |an |my |the |our )?(?:\d[\d,.]* ?"
+                                 r"(?:gallons?|gal|lbs?|pounds?) (?:of )?)?(?:propane|lp)(?: tank)?(?: of)?(?: (?:at|that's|thats) \d{1,3} ?(?:%|percent)"
+                                 r"(?: full)?)? (?:last|run|go)"
                                  r"[^?]{0,40}?\s*[?.!]*\s*$", re.I), True),
-    ("bank_stove", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) bank (?:a |my |the |our )?(?:wood ?stove|stove|"
-                              r"fire)(?: (?:overnight|for the night|at night))?|how (?:do|can) (?:i|we) (?:make|keep) (?:a |my |the |"
-                              r"our )?(?:wood ?stove|stove|fire) (?:burn|going|last) (?:all night|overnight|through the night))"
+    ("bank_stove", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) bank (?:a |my |the |our )?(?:wood ?stove|"
+                              r"stove)(?: fire)?(?: (?:overnight|for the night|at night))?|how (?:do|can) (?:i|we) (?:make|keep) (?:a |my |"
+                              r"the |our )?(?:wood ?stove|stove)(?: fire)? (?:burn|going|last) (?:all night|overnight|through the night))"
                               r"\s*[?.!]*\s*$", re.I), True),
     # off-grid power's sizing (core/power_sums, a sweep 2026-12-02), the runtime and controller gated on their parse
     ("battery_run", re.compile(r"^(?=[^?]*\b\d+\s*-?\s*(?:ah|amp ?hours?)\b)(?=[^?]*\b\d+\s*-?\s*(?:w|watts?)\b)\s*(?:hey "

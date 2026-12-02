@@ -20,6 +20,9 @@ safe temperature is no place for a guess):
   about 10 lb of milk a pound), mozzarella about a pound a gallon, ricotta about 1 1/2 to 2 lb from a gallon of whole
   milk; butter at the milk's fat (about a third of a pound a gallon of Holstein milk, about a half of Jersey), a
   quart of heavy cream about a pound.
+- **Keeping** (`freezer_life`, `dried_life`, `root_cellar`): a food's best time in the freezer at 0 F (`FREEZER`,
+  the USDA's FoodKeeper), eggs never frozen in the shell; dried food's and jerky's; a root cellar's temperature and
+  humidity, and the crops that want it drier or warmer.
 - **Honey from a frame** (`honey_a_frame`): a full, capped deep frame about 6 to 8 lb, a medium 4 to 5, a shallow
   about 3, for the frames his words count.
 
@@ -200,9 +203,69 @@ def honey_a_frame(context, words: str = "") -> str:
             "their winter stores.")
 
 
+# a freezer's keeping at 0 F, for quality (safe as long as it stays frozen), the USDA's FoodKeeper times; checked in
+# order, the most exact first (a keeping sweep, 2026-12-02: each went to the model)
+FREEZER = (
+    (r"\bground\b|\bhamburger\b|\bburger\b", "ground meat", "3 to 4 months"),
+    (r"\b(?:bacon|sausages?|hot ?dogs?|lunch meat|deli meat)\b", "bacon and sausage", "1 to 2 months"),
+    (r"\b(?:cooked|leftovers?|casseroles?|soups?|stews?|chili)\b", "cooked dishes and leftovers", "2 to 3 months"),
+    (r"\bwhole (?:chicken|turkey|duck|goose)\b", "a whole chicken or turkey", "about a year"),
+    (r"\b(?:chicken|turkey|poultry|duck)\b", "poultry pieces", "about 9 months"),
+    (r"\b(?:salmon|trout|mackerel|bluefish|tuna)\b", "fatty fish", "2 to 3 months"),
+    (r"\b(?:fish|bass|catfish|cod|walleye|perch|crappie|bluegill|tilapia|pike)\b", "lean fish", "6 to 8 months"),
+    (r"\b(?:venison|deer|elk|moose|beef|steaks?|roasts?|lamb|goat|rabbit)\b", "steaks and roasts (beef, venison, lamb)",
+     "6 to 12 months"),
+    (r"\b(?:pork|chops?|ham)\b", "fresh pork chops and roasts", "4 to 12 months"),
+    (r"\b(?:vegetables?|veggies|beans|corn|peas|broccoli|greens)\b", "blanched vegetables", "8 to 12 months"),
+    (r"\b(?:fruit|berries|peaches|apples|strawberries|blueberries)\b", "fruit", "8 to 12 months"),
+    (r"\bbread\b", "bread", "about 3 months"),
+    (r"\bbutter\b", "butter", "6 to 9 months"),
+    (r"\bmilk\b", "milk", "about 3 months (thaw in the fridge and shake; better for cooking)"),
+    (r"\bcheese\b", "hard cheese", "about 6 months (crumbly after; best for cooking)"),
+)
+
+
+def freezer_life(context, words: str = "") -> str:
+    """For "how long can I keep venison in the freezer?": the USDA's quality time at 0 F for the food his words name
+    (`FREEZER`), safe as long as it stays frozen; eggs said as never in the shell; every kind when none is named."""
+    said = str(words or "")
+    if re.search(r"\beggs?\b", said, re.I):
+        return ("Eggs freeze well out of the shell, never in it (the shell cracks): beat them with a pinch of salt or "
+                "sugar, or freeze whites and yolks apart, and use within about a year. Thaw in the fridge and cook them "
+                "through.")
+    for pattern, food, time in FREEZER:
+        if re.search(pattern, said, re.I):
+            return (f"In a freezer at 0 F, the best quality for {food} is {time}; it stays safe as long as it stays "
+                    "frozen, only drier and tougher after. Wrap tight or vacuum seal against freezer burn, and label "
+                    "the date.")
+    return ("At 0 F, for best quality (safe as long as frozen): ground meat 3 to 4 months, steaks and roasts 6 to 12, "
+            "poultry pieces 9 and whole birds a year, lean fish 6 to 8 and fatty fish 2 to 3, bacon and sausage 1 to 2, "
+            "leftovers 2 to 3, blanched vegetables and fruit 8 to 12.")
+
+
+def dried_life(context, words: str = "") -> str:
+    """For "how long does dehydrated food last?": dried fruit and vegetables, and jerky, by how they're kept."""
+    said = str(words or "")
+    if re.search(r"\bjerky\b", said, re.I):
+        return ("Home-made jerky keeps about 1 to 2 months airtight at room temperature, longer in the fridge, and 6 "
+                "months or more frozen.")
+    return ("Home-dried fruit and vegetables keep about 6 to 12 months in airtight jars in a cool, dark place; vacuum "
+            "sealed or with oxygen absorbers, dry vegetables a year or two or more. Dry them brittle (fruit leathery, "
+            "with no moisture when torn), and if a jar shows beads of moisture in the first week, dry it more.")
+
+
+def root_cellar(context, words: str = "") -> str:
+    """For "what temperature should a root cellar be?": its temperature and humidity, and the crops that want it
+    drier and warmer."""
+    return ("A root cellar does best at 32 to 40 F and 85 to 95% humidity, dark, with an air vent low and one high. "
+            "Potatoes, carrots, beets, cabbage and apples like it there (apples apart from the potatoes: their ethylene "
+            "sprouts them); onions and garlic want it drier (60 to 70%) and winter squash and sweet potatoes warmer and "
+            "dry (50 to 55 F). A thermometer and a hygrometer inside tell you.")
+
+
 def register_kitchen_sum_actions(registry) -> None:
-    """Registers safe_temp, kraut_salt, jerky_time, bread_yeast, from_milk (the Kitchen's) and honey_a_frame (the
-    bees'): read only, his own words."""
+    """Registers safe_temp, kraut_salt, jerky_time, bread_yeast, from_milk, freezer_life, dried_life, root_cellar (the
+    Kitchen's) and honey_a_frame (the bees'): read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -220,6 +283,10 @@ def register_kitchen_sum_actions(registry) -> None:
          ("butter from a gallon", "cheese from a gallon", "milk to make cheese")),
         ("honey_a_frame", honey_a_frame, "The honey a full frame gives, by its depth.",
          ("honey from a frame", "honey per frame", "honey in a frame")),
+        ("freezer_life", freezer_life, "How long a food keeps in the freezer (USDA times at 0 F).",
+         ("in the freezer", "freezer life", "can i freeze")),
+        ("dried_life", dried_life, "How long dehydrated food and jerky keep.", ("dehydrated food last",)),
+        ("root_cellar", root_cellar, "A root cellar's temperature and humidity.", ("root cellar temperature",)),
     ):
         registry.register(AssistantAction(name=name, domain="kitchen", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),

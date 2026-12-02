@@ -75,6 +75,9 @@
       "bread_yeast",
       "from_milk",
       "honey_a_frame",
+      "freezer_life",
+      "dried_life",
+      "root_cellar",
       "canned_this_year"
     ],
     "actions": [
@@ -182,6 +185,9 @@
       "bread_yeast": "observe",
       "from_milk": "observe",
       "honey_a_frame": "observe",
+      "freezer_life": "observe",
+      "dried_life": "observe",
+      "root_cellar": "observe",
       "canned_this_year": "observe"
     },
     "outside": []

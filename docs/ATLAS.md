@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2133 files, 448,860 lines; 2133 files describe themselves; 23,967 of 24,113 classes and functions are documented.
+2134 files, 449,087 lines; 2134 files describe themselves; 23,979 of 24,125 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-825 files, 244,616 lines; 11,739 of 11,817 classes and functions documented
+825 files, 244,762 lines; 11,745 of 11,823 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1124,7 +1124,7 @@
 
 ## tests/: the test suite: what each part must do
 
-894 files, 120,771 lines; 9,851 of 9,919 classes and functions documented
+895 files, 120,852 lines; 9,857 of 9,925 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1347,11 +1347,12 @@
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
 - `tests/test_fiftieth_sweep.py`: A money sweep (2026-12-02): plain arithmetic said in words, a markup from two prices, interest on a sum, how long a balance takes to pay off and what saving a month comes to, each worked out in code (core/money_math) where the local model had been trusted with the arithmetic; and lookalikes ("what i
+- `tests/test_fifty_eighth_sweep.py`: A keeping sweep (2026-12-02): a crop's keeping "in a root cellar" (the route had wanted "the"), a root cellar's own temperature and humidity (never the drying lesson), a food's best time in the freezer at 0 F and eggs never frozen in the shell, and dried food's and jerky's keeping (core/kitchen_sums
 - `tests/test_fifty_fifth_sweep.py`: A first-aid sweep (2026-12-02): "how do I treat a chainsaw cut?" gets the floor's own bleeding steps (the Red Cross's and the AHA's) with the number to call, never the model's, while sharpening a chainsaw, a saw cut in lumber and an animal's cut stay where they were (core/first_aid_floor's `_TOPIC`)
 - `tests/test_fifty_first_sweep.py`: A kitchen sweep (2026-12-02): whole tomatoes' water-bath time from the USDA's table (sauce, juice, stewed and raw-packed without liquid still none), safe cooking temperatures, sauerkraut's salt, jerky, bread's yeast, butter and cheese from milk, and honey from a frame, each in code (core/canning_tim
 - `tests/test_fifty_fourth_sweep.py`: A selling sweep (2026-12-02): firewood delivered priced as firewood (never a firewood rack's size asked), duck eggs, honey by the pound and raw milk at the market's usual prices (core/farm_prices, raw milk with its legal note), his own eggs still priced from his costs, and how many of a thing to sel
 - `tests/test_fifty_second_sweep.py`: An off-grid sweep (2026-12-02): a battery's runtime from its amp-hours and a load's watts, a charge controller for so many watts of panels, an inverter for the loads said, a bank's amp-hours for a day's use (core/power_sums); the seeds a hole "for corn", a roof's catch said "from a 1000 sq ft roof",
-- `tests/test_fifty_seventh_sweep.py`: A winter house sweep (2026-12-02): whether to drip the faucets tonight from his forecast's low, keeping the pipes and the well from freezing, when pipes freeze, how long propane lasts and banking a wood stove (core/winter_house), each in code where the model had answered.
+- `tests/test_fifty_seventh_sweep.py`: A winter house sweep (2026-12-02): whether to drip the faucets tonight from his forecast's low, keeping the pipes and the well from freezing, when pipes freeze, how long propane lasts and banking a wood stove (core/winter_house), each in code where the model had answered; and a fresh review's cases:
 - `tests/test_fifty_sixth_sweep.py`: A seasons sweep (2026-12-02): the homestead's work asked by season ("in winter", "before winter", "get the homestead ready for winter", "in spring") to core/homestead_year.this_month with the season's month, the winter's own work (the well house and generator, feed stored, a winter kit, tools, pruni
 - `tests/test_fifty_third_sweep.py`: A livestock and production sweep (2026-12-02): a counted flock's eggs a week, a bird's eggs a day, when chicks start laying, one meat chicken's cost, a hen's feed, how long a goat milks, a plant's pounds "per plant", and the fryers so many does raise a year (a rabbit's doe never a goat), each in cod
 - `tests/test_filament.py`: Filament (core/filament.py; docs/future/PRINT_BUSINESS_PLAN.md step 3): spools are workshop materials in grams, used by prints, with days left at his pace, low ones reordered to cover a month and a half, and prices read only from a product page's own structured data in her price check window (a stan

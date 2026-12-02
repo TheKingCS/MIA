@@ -178,7 +178,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Its review: a bare season ("this summer") no longer means chores, "before" works for every season, and a tool's
   cut is first aid only when treated or on a body part. Then the winter house (core/winter_house.py): drip the
   faucets tonight from the forecast's low, keep pipes and the well from freezing, when pipes freeze, propane's days,
-  banking a stove.
+  banking a stove. Its review: tonight's low from the hourly forecast until morning (never this morning's), Celsius
+  thresholds, a grill's pounds never a furnace's, a tank's percent, shelf life and prices left alone, no heat lamp in
+  the well house. Then keeping food: a crop "in a root cellar", the root cellar's temperature, the freezer's times
+  (USDA, 0 F), eggs out of the shell, dried food and jerky (kitchen_sums).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

@@ -267,7 +267,9 @@ NOT_ASKS = {
     # cooked food, recipes and pests aren't the lesson's
     ("gardening", "dry_store"): re.compile(r"\bsweet\s*potato\w*|\bseed potato\w*|\b(?:cooked|roasted|mashed|baked|fried|"
                                            r"boiled)\b|\b(?:soup|salad|recipe|fridge|refrigerator|freezer|leftovers?|dinner|"
-                                           r"casserole)\b|\bbugs?\b|\bborers?\b"),
+                                           r"casserole)\b|\bbugs?\b|\bborers?\b|"
+                                           # a root cellar's own temperature is core/kitchen_sums.root_cellar's (2026-12-02)
+                                           r"\b(?:temperature|temp|humidity|how (?:cold|warm|humid))\b[^?]*\broot cellar\b"),
     ("bushcraft", "knots"): re.compile(r"\b(?:hooks?|lures?|swivels?|fishing|braid|fluoro\w*|mono\w*|balancer|necktie|"
                                        r"tie for)\b|\bchicken run\b"),
     ("carpentry", "chainsaw"): re.compile(r"\bof title\b|\bbikes?\b|\bbicycles?\b|\bfell\w*\b|\bmill\w*\b|\bbuy\w*\b|"

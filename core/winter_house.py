@@ -11,7 +11,9 @@ The house through a freeze, in code (a winter sweep, 2026-12-02: each went to th
   (heat tape and well-house heaters rated for it, never an open flame or a bare heat lamp near wood).
 - **When pipes freeze** (`freeze_point`): water at 32 F, a pipe in an unheated space at risk from about 20 F outside.
 - **Propane's days** (`propane_lasts`): so many gallons (91,500 BTU each) at a house's usual winter burn (3 to 6
-  gallons a day for a furnace in cold weather) or a grill's or heater's hours; the tank filled to 80%.
+  gallons a day for a furnace in cold weather), a tank's percent left read; so many pounds on a grill, heater or camp
+  stove; the tank filled to 80%. A fresh review (2026-12-02) fixed a grill's tank said as a furnace's, tonight's low
+  read from this morning's, and Fahrenheit advice to a Celsius forecast.
 - **Banking a wood stove** (`bank_stove`): an overnight burn, safely.
 
 Typical figures, said as such. Read only.
@@ -36,9 +38,46 @@ def _f(value: float, unit: str) -> float:
     return value * 9 / 5 + 32 if str(unit).upper().lstrip("°").startswith("C") else value
 
 
-def drip_tonight(context, words: str = "") -> str:
-    """For "should I drip my faucets tonight?": tonight's low from his forecast against `RISK_F`, with what to do;
-    asks for his town without a forecast."""
+def _in_unit(fahrenheit: float, unit: str) -> str:
+    """Pure logic. A Fahrenheit figure said in his forecast's unit: "20 F" or "-7 °C"."""
+    if str(unit).upper().lstrip("°").startswith("C"):
+        return f"{round((fahrenheit - 32) * 5 / 9):g} °C"
+    return f"{fahrenheit:g} F"
+
+
+def _number(value) -> bool:
+    """Pure logic. Whether a forecast field is a real number (never a True or a string)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def tonight_low(card: dict, now=None) -> Optional[float]:
+    """Pure logic. Tonight's low from his forecast: the coldest hour from now until 10 in the morning (the card's
+    hourly temperatures), else tomorrow's low (the night's coldest is near dawn), else today's; None without one.
+    Never this morning's low, already past (the review, 2026-12-02)."""
+    from datetime import datetime, timedelta
+
+    now = now or datetime.now()
+    morning = (now + timedelta(days=1 if now.hour >= 10 else 0)).replace(hour=10, minute=0, second=0, microsecond=0)
+    temps = []
+    for hour in card.get("hours") or []:
+        try:
+            when = datetime.fromisoformat(str(hour.get("time")))
+        except (TypeError, ValueError):
+            continue
+        if now - timedelta(hours=1) <= when <= morning and _number(hour.get("temp")):
+            temps.append(float(hour["temp"]))
+    if temps:
+        return min(temps)
+    tomorrow = card.get("tomorrow") if isinstance(card.get("tomorrow"), dict) else {}
+    for value in (tomorrow.get("low"), card.get("low")):
+        if _number(value):
+            return float(value)
+    return None
+
+
+def drip_tonight(context, words: str = "", now=None) -> str:
+    """For "should I drip my faucets tonight?": tonight's low (`tonight_low`) against `RISK_F`, with what to do, the
+    thresholds in his forecast's own unit; asks for his town without a forecast."""
     from core import weather
 
     try:
@@ -46,23 +85,21 @@ def drip_tonight(context, words: str = "") -> str:
     except Exception:  # noqa: BLE001
         log.exception("Drip tonight: no forecast")
         got = {}
-    lows = [d for d in (got.get("low"), (got.get("tomorrow") or {}).get("low") if isinstance(got.get("tomorrow"), dict)
-                        else None) if isinstance(d, (int, float))]
-    if not lows:
+    low = tonight_low(got, now) if isinstance(got, dict) else None
+    if low is None:
         return ("I don't have tonight's forecast: tell me your town (\"my town is ...\") and I'll check it. The rule: "
                 f"drip the faucets on outside walls when it's going below about {RISK_F} F.")
     unit = str(got.get("unit") or "°F")  # the forecast's own sign, "°F" or "°C"
-    low = min(lows)
     low_f = _f(low, unit)
     said_low = f"{low:g}{unit if unit.startswith('°') else '°' + unit}"
     if low_f <= RISK_F:
         return (f"Yes: tonight's low is about {said_low}. Let the faucets on outside walls drip (hot and cold), open "
-                "the cabinet doors under the sinks, keep the heat at 55 F or more, and make sure the well house or "
-                "crawl space heat is on.")
+                f"the cabinet doors under the sinks, keep the heat at {_in_unit(55, unit)} or more, and make sure the "
+                "well house or crawl space heat is on.")
     if low_f <= 32:
-        return (f"Tonight's low is about {said_low}: freezing, but above the {RISK_F} F where pipes in unheated places "
-                "are at risk. Dripping isn't needed unless a pipe has frozen before at this temperature; disconnect the "
-                "hoses outside.")
+        return (f"Tonight's low is about {said_low}: freezing, but above the {_in_unit(RISK_F, unit)} where pipes in "
+                "unheated places are at risk. Dripping isn't needed unless a pipe has frozen before at this "
+                "temperature; disconnect the hoses outside.")
     return f"No: tonight's low is about {said_low}, above freezing."
 
 
@@ -77,12 +114,14 @@ def keep_pipes(context=None, words: str = "") -> str:
 
 
 def keep_well(context=None, words: str = "") -> str:
-    """For "how do I keep my well pump from freezing?": the well house or pit, its heat and the pressure tank."""
+    """For "how do I keep my well pump from freezing?": the well house or pit, its heat (a heater made for it or heat
+    tape, never a heat lamp) and the pressure tank."""
     return ("Keeping the well's pump and lines from freezing: a submersible pump is safe below the frost line; it's "
             "the pressure tank, the pressure switch and the pipe from the well to the house that freeze. Insulate the "
             "well house or pit (rigid foam on the walls and lid, the gaps sealed), and give it heat on a thermostat: a "
-            "well-house heater or a heat lamp fixture rated for it, kept clear of wood and bedding, or heat tape on the "
-            "exposed pipe. A thermometer inside tells you; the lines from the well need to run below your frost depth.")
+            "well-house heater made for it, kept clear of anything that burns, or heat tape on the exposed pipe; never a "
+            "heat lamp, they start well-house fires. A thermometer inside tells you; the lines from the well need to "
+            "run below your frost depth.")
 
 
 def freeze_point(context=None, words: str = "") -> str:
@@ -93,29 +132,51 @@ def freeze_point(context=None, words: str = "") -> str:
             "house rarely freeze.")
 
 
+LB_A_GALLON = 4.24
+GRILL_BTU = 25_000  # a gas grill at medium
+
+
 def propane_lasts(context, words: str = "") -> str:
     """For "how long will 100 gallons of propane last?": the days at a house's usual winter burn
-    (`HOUSE_GALLONS_A_DAY`), and the hours a grill or heater of so many BTU runs, when one is named."""
+    (`HOUSE_GALLONS_A_DAY`); so many pounds (a 20 lb tank, a 1 lb bottle) on a grill, heater or stove, by its BTU when
+    said, else a grill at medium (`GRILL_BTU`); a tank's size with the percent left read as the gallons in it; a tank
+    of 100 gallons or more filled to 80%."""
     said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
-    found = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:gal(?:lons?)?|lb|lbs|pounds?)\b", said, re.I)
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(gal(?:lons?)?|lb|lbs|pounds?)\b", said, re.I)
     if not found:
         return ("How many gallons? A gallon of propane holds about 91,500 BTU; a house's furnace burns about 3 to 6 "
                 "gallons a day in cold weather.")
     amount = float(found.group(1))
-    gallons = amount / 4.24 if re.search(r"\b(?:lb|lbs|pounds?)\b", found.group(0), re.I) else amount
+    by_pound = found.group(2).lower().startswith(("lb", "pound"))
+    gallons = amount / LB_A_GALLON if by_pound else amount
+    percent = re.search(r"\b(\d{1,3})\s*%|\b(\d{1,3}) percent\b", said)
+    left = ""
+    if percent and not by_pound:
+        share = float(percent.group(1) or percent.group(2)) / 100
+        if 0 < share <= 1:
+            left = f" ({share:.0%} of a {amount:g} gallon tank)"
+            gallons = amount * share
     btu = gallons * BTU_A_GALLON
     rated = re.search(r"\b(\d[\d.]*)\s*(k)?\s*btu\b", said, re.I)
     if rated:
         per_hour = float(rated.group(1)) * (1000 if rated.group(2) else 1)
         if per_hour > 0:
-            return (f"{gallons:,.1f} gallons hold about {btu:,.0f} BTU: about {btu / per_hour:,.0f} hours at "
+            return (f"{gallons:,.1f} gallons{left} hold about {btu:,.0f} BTU: about {btu / per_hour:,.0f} hours at "
                     f"{per_hour:,.0f} BTU an hour on high, longer turned down.")
+    if by_pound or re.search(r"\b(?:grill|heater|stove|burner|lantern|fryer|torch|bottle|cylinder)\b", said, re.I):
+        grill = btu / GRILL_BTU
+        small = " A 1 lb bottle runs a camp stove's burner about 2 hours on high, a lantern 6 to 12." if amount <= 2 \
+            and by_pound else ""
+        hours = f"{grill:,.0f} hours" if grill >= 2 else f"{grill * 60:,.0f} minutes"
+        return (f"{amount:g} {'lb' if by_pound else 'gallons'} of propane hold about {btu:,.0f} BTU: about {hours} "
+                f"on a gas grill at medium, less on high; on a heater, divide by its BTU rating (say it, like "
+                f"\"on a 30,000 BTU heater\").{small}")
     low, high = HOUSE_GALLONS_A_DAY
     tank = ""
-    if re.search(r"\btank\b", said, re.I) and gallons >= 100:
+    if re.search(r"\btank\b", said, re.I) and gallons >= 100 and not left:
         tank = (f" If that's the tank's size, it's filled to 80%, about {gallons * 0.8:,.0f} gallons: about "
                 f"{gallons * 0.8 / high:,.0f} to {gallons * 0.8 / low:,.0f} days.")
-    return (f"{gallons:,.0f} gallons of propane last a house's furnace about {gallons / high:,.0f} to "
+    return (f"{gallons:,.0f} gallons of propane{left} last a house's furnace about {gallons / high:,.0f} to "
             f"{gallons / low:,.0f} days in cold weather (3 to 6 gallons a day; more for a big, drafty house or a "
             f"hard cold snap, much longer in mild weather).{tank} Log the tank's percentage now and then and I'll say "
             "your own rate.")
