@@ -3440,16 +3440,17 @@ _OWN_TOOLS = (
                               r"(?:a |an )?(?:license|licence|permit) to sell [^?]{3,40}?|can (?:i|we) (?:legally )?sell "
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
                               r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
-    # what a side job usually charges (core/service_rates, a sweep 2026-12-02: it went to the model)
     # what a homestead purchase usually costs (core/buying_prices; a sweep, 2026-12-02: a cow, chicks, bees, a tractor
     # and a generator by its watts each went to the model)
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
-    ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and |ok,? )?(?:how much (?:does|do|is|are|would|will) (?:a |an "
-                                r"|one |the |some )?[a-z0-9,' -]{2,40}? (?:cost|run me|go for)(?: (?:to buy|new|used))?|"
-                                r"how much (?:is|are) (?:a |an |one |some )?[a-z0-9,' -]{2,40}?|what (?:does|do|would|will) "
-                                r"(?:a |an |one |some )?[a-z0-9,' -]{2,40}? cost|how much does it cost to (?:keep|raise|"
-                                r"feed) (?:a |an |one |\d+ )?(?:laying )?(?:hens?|chickens?|layers?)(?: (?:a|per|each) "
-                                r"year)?)\s*[?.!]*\s*$", re.I), True),
+    ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and "
+                                r"|ok,? )?(?:how much (?:does|do|is|are|would|will) (?:a |an |one |the |some )?"
+                                r"[a-z0-9,.' -]{2,40}? (?:cost|go for)(?: (?:to buy|new|used|a year|each year|per year|"
+                                r"to keep))?|how much (?:is|are) (?:a |an |one |some )?[a-z0-9,.' -]{2,40}?|what (?:does|"
+                                r"do|would|will) (?:a |an |one |some )?[a-z0-9,.' -]{2,40}? cost(?: (?:a|each|per) year)?|"
+                                r"how much does it cost to (?:keep|raise|feed) (?:a |an |one |\d+ )?(?:laying )?(?:hens?|"
+                                r"chickens?|layers?)(?: (?:a|per|each) year)?)\s*[?.!]*\s*$", re.I), True),
+    # what a side job usually charges (core/service_rates, a sweep 2026-12-02: it went to the model)
     ("service_rate", re.compile(r"^(?![^?]*\b(?:for|to) (?:my|our)\b)"
                                 # his own time, goods and jobs are their pricing from his costs (core/goods_price)
                                 r"\s*(?:hey mia,? )?(?:how much (?:should|can|could|do|would) (?:i|we|people|you|folks) "

@@ -6,7 +6,8 @@ A buying sweep (2026-12-02): "how much does a cow cost?", "how much are chicks?"
 does a tractor cost?", "how much does a 7000 watt generator cost?", "how much does a septic system cost?" and "how
 much does it cost to keep a chicken?" each went to the model; now each is a typical price from a table in code
 (core/buying_prices), a generator's by the watts said, keeping hens by the number said, while a goat's or a pig's
-stays the farm table's and a cord of wood the firewood's.
+stays the farm table's and a cord of wood the firewood's. And its fresh review's cases: beef shares, parts,
+services, weights and other words' matches never these prices, generator sizes read, cattle at 2026's prices.
 """
 
 from __future__ import annotations
@@ -22,17 +23,18 @@ def _route(words):
 
 
 def test_each_purchase_by_its_words():
-    """Each routed and answered from its row; the rest stay with their own tables or the model."""
-    for words, start in (("how much does a cow cost?", "For cattle: a weaned feeder calf $1,200 to $2,000"),
+    """Each routed and answered from its row (cattle at 2026's prices, a 7000 watt generator in the 3,500 to 8,000
+    band); the rest stay with their own tables or the model."""
+    for words, start in (("how much does a cow cost?", "For cattle: a weaned feeder calf $1,600 to $2,600"),
                          ("how much are chicks?", "For chicks: a straight-run day-old chick $3 to $5"),
                          ("how much do bees cost?", "For bees: a 3 lb package with a queen $150 to $225"),
                          ("how much does a solar panel cost?", "For solar panels: a 400 watt panel $100 to $250"),
                          ("how much does a septic system cost?", "For a septic system: a conventional tank"),
                          ("how much does a tractor cost?", "For a tractor: a new subcompact"),
                          ("how much does a chainsaw cost?", "For a chainsaw: a homeowner saw"),
-                         ("how much does a 7000 watt generator cost?", "A portable generator, 5,000 to 8,000 watts: "
+                         ("how much does a 7000 watt generator cost?", "A portable generator, 3,500 to 8,000 watts: "
                                                                        "about $600 to $1,200"),
-                         ("how much does a 20 kw generator cost?", "A standby generator, 14 to 26 kW")):
+                         ("how much does a 20 kw generator cost?", "A standby generator, about 14 to 26 kW")):
         assert buying_prices.say(E(), words).startswith(start), words
         assert _route(words) == ("buying_price", True), words
     assert "Installed with its automatic transfer switch, about $9,000 to $15,000" in buying_prices.say(
@@ -52,3 +54,40 @@ def test_keeping_hens_by_the_number_said():
     twelve = buying_prices.say(E(), "how much does it cost to keep 12 hens a year?")
     assert twelve.startswith("Keeping 12 laying hens runs about $444 to $726 a year: about 1,080 lb")
     assert _route("how much does it cost to keep 12 hens a year?") == ("buying_price", True)
+
+
+def test_the_review_of_the_buying_round():
+    """The fresh review's cases (2026-12-02): a beef share stays the farm table's; a calf muscle, a jersey sweater, a
+    vet visit, the skin's hives and bumble bees are never these prices; a part or a service (a tractor tire, a chain,
+    a septic pumping) and what a thing weighs, makes or eats are never its price, even called as the tool; "7.5 kw"
+    and "a 22kw generac" read, a 4000 watt one said as 3,500 to 8,000; hens by "how much do 6 chickens cost a year";
+    cattle at 2026's prices; a US figure written as US dollars outside the US."""
+    for words, route in (("how much does a quarter cow cost?", "farm_price"), ("how much is half a cow?", "farm_price")):
+        assert _route(words) == (route, True), words
+    for words in ("how much is angus beef?", "how much is calf muscle surgery?", "how much does a jersey sweater cost?",
+                  "how much is a vet visit for a cow?", "how much is hives medication?", "how much are hives?",
+                  "how much do bumble bees cost?", "how much does a tractor tire cost?",
+                  "how much does a chainsaw chain cost?", "how much is septic tank pumping?",
+                  "how much does a solar panel weigh?", "how much does a solar panel produce?",
+                  "how much does a cow eat?", "how much does it cost to butcher a cow?", "how much is my tractor payment?",
+                  "how much does a 2000 watt solar generator cost?", "how much does it cost to keep 0 hens?"):
+        assert buying_prices.say(E(), words) is None, words
+    assert buying_prices.say(E(), "how much does a 7.5 kw generator cost?").startswith("A portable generator")
+    assert _route("how much does a 7.5 kw generator cost?") == ("buying_price", True)
+    assert buying_prices.say(E(), "how much does a 22kw generac cost?").startswith("A standby generator")
+    assert buying_prices.say(E(), "how much does a 4000 watt generator cost?").startswith(
+        "A portable generator, 3,500 to 8,000 watts")
+    six = buying_prices.say(E(), "how much do 6 chickens cost a year?")
+    assert six.startswith("Keeping 6 laying hens") and _route("how much do 6 chickens cost a year?") == (
+        "buying_price", True)
+    assert "a weaned feeder calf $1,600 to $2,600" in buying_prices.say(E(), "how much does a cow cost?")
+    assert buying_prices.say(E(), "how much is a nuc?").startswith("For bees")
+    import core.region as region
+
+    real = region.country_of
+    region.country_of = lambda context: "GB"
+    try:
+        abroad = buying_prices.say(E(), "how much does a cow cost?")
+    finally:
+        region.country_of = real
+    assert "US$1,600 to US$2,600" in abroad and "in US dollars" in abroad

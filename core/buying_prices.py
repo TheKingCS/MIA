@@ -6,8 +6,13 @@ What the homestead's purchases usually cost him (a sweep, 2026-12-02: "how much 
 chicks?", "how much do bees cost?", "how much does a tractor cost?", "how much does a 7000 watt generator cost?",
 "how much does a septic system cost?" and "how much does it cost to keep a chicken?" all went to the model, which can
 make a figure up). Each thing is a row in `PRICES`: its words, what it is, its usual ranges and a note; a generator is
-priced by the watts said (`_GENERATORS`), and keeping hens by the number said (`keep_hens`). Typical late-2026 US
-figures, said as US figures where his country isn't the US, in his currency's sign through core.region.money.
+priced by the watts said (`_GENERATORS`, a standby one when he says standby or it's over a portable's size), and
+keeping hens by the number said (`keep_hens`). Typical late-2026 US figures, in his currency's sign through
+core.region.money in the US and written as US dollars ("US$1,600") elsewhere, never his own sign on a US figure.
+
+Only a price to buy the thing whole is answered (its review, 2026-12-02): never a part or a service of it (a tractor
+tire, a chainsaw chain, a septic pumping), what it weighs, makes or eats, his own ("my tractor payment"), a beef share
+(the farm table's "quarter cow"), the skin's hives, a calf muscle or a jersey sweater.
 
 `say(context, words)` is the answer, None when his words name nothing here (the selling prices are
 core/farm_prices, a side job's core/service_rates, a structure's core/build_cost, a well's
@@ -21,14 +26,18 @@ from typing import Optional
 
 # (his words, what it is, ((what, low, high), ...), a note): checked in order, the first match answers
 PRICES = (
-    (r"\b(?:cows?|cattle|steers?|heifers?|calf|calves|milk cows?|dairy cows?|jerseys?|angus)\b", "cattle",
-     (("a weaned feeder calf", 1200, 2000), ("a bred heifer", 2500, 4000), ("a family milk cow in milk", 2000, 4000)),
-     "cattle prices were near record highs through 2026; a sale barn runs lower than a breeder, and a family cow's "
-     "temperament and testing (TB, brucellosis, Johne's) are worth paying for"),
-    (r"\b(?:chicks?|baby chickens?|day[- ]old (?:chicks?|pullets?))\b", "chicks",
+    (r"\b(?:cows?|cattle|steers?|heifers?|cal(?:f|ves)(?! muscles?)|(?:jersey|angus|holstein|hereford|dexter) (?:cows?|"
+     r"heifers?|steers?|cal(?:f|ves)|cattle))\b", "cattle",
+     (("a weaned feeder calf", 1600, 2600), ("a bred heifer", 3000, 4500), ("a family milk cow in milk", 2500, 4500)),
+     "cattle prices were near record highs through 2025 and 2026; a sale barn runs lower than a breeder, and a family "
+     "cow's temperament and testing (TB, brucellosis, Johne's) are worth paying for"),
+    (r"\b(?:chicks|chick|baby chickens?|day[- ]old (?:chicks?|pullets?))\b(?!\s*peas)", "chicks",
      (("a straight-run day-old chick", 3, 5), ("a sexed pullet chick", 4, 7), ("a Cornish cross meat chick", 2, 4)),
      "hatcheries ship in lots of 15 to 25 with a shipping charge; the feed store sells singles in spring"),
-    (r"\b(?:bees|honey ?bees|a package of bees|nucs?|beehives?|hives?)\b", "bees",
+    # beekeeping's own words, never the skin's hives or bumble bees (the review)
+    (r"\b(?:honey ?bees|packages? of bees|bee packages?|packaged bees|nucs?|nucleus colon\w+|bee ?hives?|hives? of "
+     r"bees|(?<!bumble )bees(?= for (?:a|my|the|our) (?:bee)?hive| to start))\b|^(?![^?]*\bbumble)[^?]*\bhow much "
+     r"(?:do|does|are|is) (?:a |some )?bees(?: cost)?\s*[?.!]*\s*$", "bees",
      (("a 3 lb package with a queen", 150, 225), ("a nuc (a small working colony)", 200, 300),
       ("a hive's boxes and frames", 150, 300), ("a starter kit with a veil, smoker and tool", 250, 450)),
      "order packages and nucs in winter for spring pickup; a nuc builds up faster than a package"),
@@ -50,87 +59,115 @@ PRICES = (
       ("a professional saw", 700, 1200)),
      "add chaps, a helmet with a screen and ear muffs, a file kit and a spare chain before the first cut"),
 )
-# a generator by the watts said: (up to watts, what, low, high)
+# a gas generator by the watts said: (up to watts, what, low, high); a standby one when he says so or it's bigger
 _GENERATORS = ((3500, "an inverter generator, 2,000 to 3,500 watts", 500, 1200),
-               (8000, "a portable generator, 5,000 to 8,000 watts", 600, 1200),
-               (13000, "a large portable generator, 9,000 to 13,000 watts", 1000, 2000),
-               (30000, "a standby generator, 14 to 26 kW (the unit alone)", 4000, 7000))
+               (8000, "a portable generator, 3,500 to 8,000 watts", 600, 1200),
+               (15000, "a large portable generator, 8,000 to 15,000 watts", 1000, 2200))
+_STANDBY = ("a standby generator, about 14 to 26 kW (the unit alone)", 4000, 7000)
 STANDBY_INSTALLED = (9000, 15000)  # a standby generator installed with its automatic transfer switch
 HEN_FEED_LB_YEAR = 90  # a laying hen's layer feed a year (core/animal_facts.HEN_FEED)
 FEED_PER_LB = (0.30, 0.45)  # layer feed by the 50 lb bag, late 2026
 HEN_EXTRAS = (10, 20)  # bedding, oyster shell, grit and a share of the coop's upkeep, a hen a year
 
-_ASKED = re.compile(r"\bhow much (?:does|do|is|are|would|will|did)\b|\bwhat (?:does|do|would|will) [^?]{2,40}\bcost\b|"
-                    r"\b(?:price|cost) of\b|\bhow much (?:for|to buy)\b", re.I)
+# a price asked: a cost word, or "how much is/are <thing>" with nothing else asked
+_ASKED = re.compile(r"\b(?:cost|costs|price|prices|priced|pay for|to buy|go for)\b|^\s*(?:hey mia,? )?(?:so |and |ok,? )?"
+                    r"how much (?:is|are) (?:a |an |one |some )?[a-z0-9,.' -]{2,40}\s*[?.!]*\s*$", re.I)
 _KEEP_HENS = re.compile(r"\bcost(?:s)? (?:to|of) (?:keep|keeping|raise|raising|feed|feeding) (?:a |an |one |(?P<n>\d+) )?"
-                        r"(?:laying )?(?:hens?|chickens?|layers?)\b|\b(?:hens?|chickens?|layers?) cost (?:to keep|a "
-                        r"year)\b", re.I)
-# selling, a part or upkeep of one, a structure or a rental: never the buying price
-_NOT_BUYING = re.compile(r"\b(?:sell|selling|sold|worth|charge|rent|renting|lease|feed for|parts?|repair\w*|fix\w*|"
-                         r"service|insurance|tax\w*|coop|barn|shed|fence|run|pen|tank cleaning|pump(?:ed|ing)? "
-                         r"out)\b", re.I)
+                        r"(?:laying )?(?:hens?|chickens?|layers?)\b|\b(?:a |an |one |(?P<n2>\d+) )?(?:laying )?(?:hens?|"
+                        r"chickens?|layers?) cost (?:to keep|a year|each year|per year)\b", re.I)
+# a part, a service or upkeep of one, its weight or output, a share of meat, his own, a structure, selling, a
+# medical or a person's thing: never the buying price (the review)
+_NOT_BUYING = re.compile(
+    r"\b(?:sell|selling|sold|worth|charge|rent|renting|lease|feed for|parts?|repair\w*|fix\w*|service\w*|insurance|"
+    r"tax\w*|coop|barn|shed|fence|run|runs|running|pen|tires?|chains?|bars?|blades?|sharpen\w*|inspect\w*|pump\w*|"
+    r"filters?|oil|batter(?:y|ies)|weigh\w*|weight|produce\w*|output|make|makes|generate\w*|eat|eats|drink\w*|"
+    r"butcher\w*|process\w*|my|our|payments?|bills?|beef|quarter|half|whole|hanging|pounds?|lb|per|vet|visit|surgery|"
+    r"medic\w*|treat\w*|sweaters?|shirts?|solar generators?|power stations?)\b", re.I)
 
 
-def _where(context) -> str:
-    """Pure logic but for his country. How the figures are said: as US figures where he isn't in the US."""
+def _us(context) -> bool:
+    """Pure logic but for his country. Whether he's in the US (the default region's when settings can't say)."""
     from core.region import country_of
 
     try:
-        return "typical late-2026 US figures" if country_of(context) != "US" else ("typical late-2026 figures that "
-                                                                                  "vary by region")
+        return country_of(context) == "US"
     except Exception:  # noqa: BLE001  no settings: the default region's
-        return "typical late-2026 figures that vary by region"
+        return True
 
 
-def _m(value: float) -> str:
-    """A figure in his currency: cents under ten, whole above."""
+def _where(context) -> str:
+    """How the figures are said: US figures, said as that where he isn't in the US."""
+    return "typical late-2026 figures that vary by region" if _us(context) else ("typical late-2026 US figures, in "
+                                                                                "US dollars")
+
+
+def _m(context, value: float) -> str:
+    """A figure: his currency in the US (cents under ten, whole above), else US dollars written as such, never his
+    own sign on a US figure (the review)."""
     from core.region import money
 
-    return money(value, ",.2f") if value < 10 and value != int(value) else money(value, ",.0f")
+    cents = value < 10 and value != int(value)
+    if not _us(context):
+        return f"US${value:,.2f}" if cents else f"US${value:,.0f}"
+    return money(value, ",.2f") if cents else money(value, ",.0f")
 
 
 def keep_hens(context, words: str) -> Optional[str]:
-    """For "how much does it cost to keep a chicken?": a hen's year (HEN_FEED_LB_YEAR of feed at FEED_PER_LB, plus
-    HEN_EXTRAS), times the hens his words say; None when his words don't ask that."""
+    """For "how much does it cost to keep a chicken?" or "how much do 6 chickens cost a year?": a hen's year
+    (HEN_FEED_LB_YEAR of feed at FEED_PER_LB, plus HEN_EXTRAS), times the hens his words say; None when his words
+    don't ask that, or say no hens."""
     found = _KEEP_HENS.search(str(words or ""))
     if not found:
         return None
-    n = int(found.group("n") or 1)
+    n = int(found.group("n") or found.group("n2") or 1)
+    if n < 1:
+        return None
     low = n * (HEN_FEED_LB_YEAR * FEED_PER_LB[0] + HEN_EXTRAS[0])
     high = n * (HEN_FEED_LB_YEAR * FEED_PER_LB[1] + HEN_EXTRAS[1])
     who = "a laying hen" if n == 1 else f"{n} laying hens"
-    return (f"Keeping {who} runs about {_m(low)} to {_m(high)} a year: about {HEN_FEED_LB_YEAR * n:,} lb of layer "
-            f"feed at {_m(FEED_PER_LB[0])} to {_m(FEED_PER_LB[1])} a pound is most of it, then bedding, oyster shell "
-            f"and grit; {_where(context)}. Free-ranging cuts the feed; the coop and the chicks are the start-up, apart.")
+    return (f"Keeping {who} runs about {_m(context, low)} to {_m(context, high)} a year: about "
+            f"{HEN_FEED_LB_YEAR * n:,} lb of layer feed at {_m(context, FEED_PER_LB[0])} to "
+            f"{_m(context, FEED_PER_LB[1])} a pound is most of it, then bedding, oyster shell and grit; "
+            f"{_where(context)}. Free-ranging cuts the feed; the coop and the chicks are the start-up, apart.")
+
+
+def _generator(context, said: str) -> Optional[str]:
+    """A gas generator's price by the watts said ("7000 watt", "7.5 kw", "a 22kw generac"), standby when he says so
+    or it's past a portable's size; None without a size (a generator's size is generator_size's question first)."""
+    watts = re.search(r"\b(\d{1,2}(?:,\d{3}|\d{3})|\d{1,3}(?:\.\d)?)\s*-?\s*(k ?w|kilowatts?|watts?|w)\b", said, re.I)
+    if not watts:
+        return None
+    n = float(watts.group(1).replace(",", ""))
+    n = n * 1000 if watts.group(2).lower().startswith("k") else n
+    if n < 1000:
+        return None
+    standby = re.search(r"\b(?:standby|whole[- ]house|home standby|generac)\b", said, re.I) or n > _GENERATORS[-1][0]
+    if standby:
+        what, low, high = _STANDBY
+        return (f"{what[0].upper()}{what[1:]}: about {_m(context, low)} to {_m(context, high)}; {_where(context)}. "
+                f"Installed with its automatic transfer switch, about {_m(context, STANDBY_INSTALLED[0])} to "
+                f"{_m(context, STANDBY_INSTALLED[1])}, by a licensed electrician.")
+    what, low, high = next((w, lo, hi) for top, w, lo, hi in _GENERATORS if n <= top)
+    return (f"{what[0].upper()}{what[1:]}: about {_m(context, low)} to {_m(context, high)}; {_where(context)}. Add an "
+            f"interlock kit or a transfer switch (about {_m(context, 150)} to {_m(context, 500)}) and an electrician "
+            "to run a house on it, never a backfeed cord.")
 
 
 def say(context, words: str = "") -> Optional[str]:
-    """The answer for what something he'd buy usually costs (see the module's opening), or None when his words ask
-    no buying price or name nothing here."""
+    """The answer for what something he'd buy whole usually costs (see the module's opening), or None when his
+    words ask no buying price (`_ASKED`), ask about a part, a service, a weight, his own or a share of meat
+    (`_NOT_BUYING`), or name nothing here."""
     said = str(words or "")
     kept = keep_hens(context, said)
     if kept:
         return kept
     if not _ASKED.search(said) or _NOT_BUYING.search(said):
         return None
-    if re.search(r"\bgenerators?\b", said, re.I):
-        watts = re.search(r"\b(\d{1,2}(?:,\d{3}|\d{3})|\d{1,2}(?:\.\d)?)\s*(k ?w|kilowatts?|watts?|w)\b", said, re.I)
-        if not watts:
-            return None  # a generator's size is generator_size's question first
-        n = float(watts.group(1).replace(",", ""))
-        n = n * 1000 if watts.group(2).lower().startswith("k") else n
-        row = next((r for r in _GENERATORS if n <= r[0]), None)
-        if row is None:
-            return None
-        head = f"{row[1][0].upper()}{row[1][1:]}: about {_m(row[2])} to {_m(row[3])}; {_where(context)}."
-        if row[0] == _GENERATORS[-1][0]:
-            return (head + f" Installed with its automatic transfer switch, about {_m(STANDBY_INSTALLED[0])} to "
-                    f"{_m(STANDBY_INSTALLED[1])}, by a licensed electrician.")
-        return (head + f" Add an interlock kit or a transfer switch (about {_m(150)} to {_m(500)}) and an electrician "
-                "to run a house on it, never a backfeed cord.")
+    if re.search(r"\b(?:generators?|generac)\b", said, re.I):
+        return _generator(context, said)
     for pattern, name, ranges, note in PRICES:
         if re.search(pattern, said, re.I):
-            lines = "; ".join(f"{what} {_m(low)} to {_m(high)}" for what, low, high in ranges)
+            lines = "; ".join(f"{what} {_m(context, low)} to {_m(context, high)}" for what, low, high in ranges)
             return f"For {name}: {lines}; {_where(context)}. {note[0].upper()}{note[1:]}."
     return None
 
