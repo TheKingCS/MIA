@@ -2742,10 +2742,11 @@ _OWN_TOOLS = (
     ("earnings_per_hour", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the most profitable thing (?:i|we) (?:make|"
                                      r"build|sell)|what (?:makes|earns) (?:me|us) the most(?: money)?|what(?:'s| is) my "
                                      r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
-    ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
+    # one group for the three (a test found its first two unanchored: tests/test_route_anchors.py)
+    ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
-                                    r"profit)|profitable)(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
+                                    r"profit)|profitable))(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
     ("money_moves", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:work on|do)(?: today| this week)? to "
                                r"(?:make|earn) (?:more |some )?money|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:more|"
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"

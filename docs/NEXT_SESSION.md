@@ -120,7 +120,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   firewood's seasoning, a roof's gallons from the size he says, a dairy goat's or family cow's year, starting bees.
   Then pickles' vinegar to the preserving course's lesson, a water line's depth, the seeds a cell, what microgreens
   bring; a chicken run's own calculator (core/build_calcs.chicken_run: "wire for a run for 12 hens") and straw,
-  chips or leaves to mulch the beds. Still to the
+  chips or leaves to mulch the beds. A test now checks every route ends at the end of his words
+  (tests/test_route_anchors.py, K-0523: an alternative appended outside its group had loosened three). Still to the
   model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
