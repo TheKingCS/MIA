@@ -2746,7 +2746,7 @@ _OWN_TOOLS = (
                               r"(?!.*\b(?:food|pantry|water|batter(?:y|ies)|fuel|propane|feed|gas|money|savings|wood|"
                               r"firewood|hay|salad|mashed|cooked|baked|fried|roasted|soup|pie|juice|cider|sauce|"
                               r"leftovers?|summer squash|zucchini|green onions?|scallions?|fridge|freezer|frozen|canned|"
-                              r"jars?|sliced|cut|peeled)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
+                              r"jars?|sliced|cut|peeled|dried|dehydrated|freeze[- ]?dried)\b)\s*(?:hey mia,? )?(?:how long (?:can|will|do|does|should) (?:i |we )?(?:store|keep) "
                               r"(?:my |the |our )?[a-z ]{3,25}?(?: in (?:the |a |my |our )?(?:root cellar|cellar|basement|garage|"
                               r"storage))?|how long (?:do|does|will) (?:my |the |our )?[a-z ]{3,25}? (?:keep|last|store)"
                               r"(?: in (?:the |a |my |our )?(?:root cellar|cellar|basement|storage))?))\s*[?.!]*\s*$", re.I), True),
@@ -2838,18 +2838,38 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # the shop's reference facts (core/shop_facts, a sweep 2026-12-02)
+    ("pilot_hole", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size )?(?:drill )?bit|what size (?:pilot )?hole|how big (?:a|of a) (?:pilot )?"
+                              r"hole|what(?:'s| is) the pilot hole|what size pilot)(?: (?:do i need|should i use|to use|size))? "
+                              r"(?:for|on) (?:a |an )?(?:#\s?\d{1,2} |no\.? ?\d{1,2} |\d{1,2} gauge |(?:1/4|5/16|3/8|1/2)\s*(?:\"|"
+                              r"in(?:ch)?)?\s*)?(?:wood |deck |lag |cabinet )?(?:screws?|lags?|lag bolts?)(?: in [a-z ]{3,20}?)?"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    ("span_for", re.compile(r"^\s*(?:hey mia,? )?(?:how far (?:can|will|does|do) (?:a |an )?(?:2 ?x ?(?:6|8|10|12)|floor joists?|"
+                            r"joists?)(?: joists?)? span|what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
+                            r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how far apart (?:should|do|are) (?:the |my )?studs(?: be| go)?|what(?:'s| is) "
+                             r"(?:the )?(?:standard )?stud spacing|what (?:size |kind of )?nails? (?:for|do i use for|should i use "
+                             r"for) (?:framing|studs|a stud wall)|what (?:kind of |size )?(?:screws?|fasteners?) (?:for|do i use "
+                             r"for|should i use (?:for|on)) (?:a |my |the )?(?:deck|decking|treated lumber|pressure[- ]treated(?: "
+                             r"lumber)?)|how long should (?:a|the|my) screws? be(?: for [^?]{3,40}?)?|what(?:'s| is) the (?:slope|"
+                             r"fall|pitch|grade) (?:for|of|on) (?:a )?(?:drain(?: pipe)?|sewer(?: line| pipe)?|waste (?:line|"
+                             r"pipe))|how much (?:slope|fall) (?:does|do|should) (?:a )?(?:drain(?: pipe)?|sewer(?: line)?) "
+                             r"(?:need|have)|how much (?:does|do) (?:a )?(?:sheet of )?(?:\d/\d\"? (?:in(?:ch)? )?)?(?:plywood|osb|"
+                             r"drywall|sheetrock)(?: sheets?)? weigh|what grit (?:sandpaper |paper )?(?:for|to use for|should i "
+                             r"use for|before) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
     # keeping food (core/kitchen_sums, a sweep 2026-12-02)
-    ("freezer_life", re.compile(r"^(?!.*\b(?:ice ?cream|power|outage|went out|thaw\w*|refreez\w*|left out)\b)\s*(?:hey mia,? )?"
+    ("freezer_life", re.compile(r"^(?!.*\b(?:ice ?cream|power|outage|went out|thaw\w*|refr[eo]z\w*|left out)\b)\s*(?:hey mia,? )?"
                                 r"(?:how long (?:can|will|do|does|should) (?:i |we |you )?(?:keep |store )?(?:my |the |our |a |an )?"
                                 r"(?:frozen )?[a-z ]{3,30}? (?:keep |last |stay good |be good )?in (?:the |a |my )?(?:deep |chest )?"
                                 r"freezer|how long (?:does|do|will|is) (?:frozen )[a-z ]{3,30}? (?:last|keep|good)|can (?:i|you|we) "
                                 r"freeze (?:raw |fresh |farm |my |the )?eggs)\s*[?.!]*\s*$", re.I), True),
     ("dried_life", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|do|will|can) (?:home ?made |homemade |my |the )?(?:(?:dehydrated|"
-                              r"dried|freeze[- ]dried) (?:food|foods|fruit|fruits|vegetables?|veggies|meat|apples?|tomatoes)|"
-                              r"jerky)(?: (?:last|keep|be good|stay good))?\s*[?.!]*\s*$", re.I), True),
+                              r"dried|freeze[- ]?dried) (?:food|foods|fruit|fruits|vegetables?|veggies|meat|apples?|tomatoes|"
+                              r"beef|venison|meals?)|freeze[- ]?dried|(?:beef |venison |deer |turkey )?jerky)(?: (?:last|keep|be "
+                              r"good|stay good))?\s*[?.!]*\s*$", re.I), True),
     ("root_cellar", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:temperature|temp|humidity) (?:should|does|do) (?:a|my|the|our) "
-                               r"root cellar (?:be|need|stay)(?: at)?|how (?:cold|warm|humid) (?:should|does) (?:a|my|the|our) "
-                               r"root cellar (?:be|need to be|stay))\s*[?.!]*\s*$", re.I), True),
+                               r"root cellar (?:be|need to be|need|stay)(?: at)?|how (?:cold|warm|humid) (?:should|does) (?:a|my|"
+                               r"the|our) root cellar (?:be|need to be|stay))(?: for [a-z ]{3,25}?)?\s*[?.!]*\s*$", re.I), True),
     # the house through a freeze (core/winter_house, a sweep 2026-12-02)
     ("drip_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:drip|let drip|leave dripping) (?:the |my |our )?(?:faucets?|"
                                 r"taps?|pipes|water)(?: (?:tonight|overnight))?|(?:will|are) (?:my |the |our )?pipes (?:going to |"
@@ -4189,7 +4209,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -4236,6 +4256,16 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "freezer_life":
+            from core import kitchen_sums as _ks
+
+            if not _ks.freezer_known(said):
+                continue  # coffee, ice, a food it has no figure for: never the meat list (the review)
+        if name == "shop_rule":
+            from core import shop_facts as _sf
+
+            if _sf.shop_rule(said) is None:
+                continue  # a rule of thumb only when the table has one
         if name == "safe_temp":
             from core import kitchen_sums as _ks
 

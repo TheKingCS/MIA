@@ -181,7 +181,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   banking a stove. Its review: tonight's low from the hourly forecast until morning (never this morning's), Celsius
   thresholds, a grill's pounds never a furnace's, a tank's percent, shelf life and prices left alone, no heat lamp in
   the well house. Then keeping food: a crop "in a root cellar", the root cellar's temperature, the freezer's times
-  (USDA, 0 F), eggs out of the shell, dried food and jerky (kitchen_sums).
+  (USDA, 0 F), eggs out of the shell, dried food and jerky (kitchen_sums). Its review: egg salad and other dishes
+  that freeze poorly said so, cooked and cured meats their own times, dairy before meat, breast milk, freeze-dried
+  food; a food without a figure (coffee, ice) left to the model. Then the shop's facts (core/shop_facts.py): pilot
+  holes, joist spans from build_calcs' own table, studs, framing nails, deck screws, screw length, drain slope, a
+  sheet's weight, sandpaper.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

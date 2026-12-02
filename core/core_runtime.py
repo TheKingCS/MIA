@@ -133,6 +133,7 @@ from core.money_math import register_money_math_actions
 from core.kitchen_sums import register_kitchen_sum_actions
 from core.power_sums import register_power_sum_actions
 from core.winter_house import register_winter_house_actions
+from core.shop_facts import register_shop_fact_actions
 from core.animal_facts import register_animal_fact_actions
 from core.bills_said import register_bills_said_actions
 from core.nutrition_said import register_nutrition_actions
@@ -390,7 +391,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     board feet and a sawmill's sums (core/log_scale), fill-ups and gas mileage (core/fuel_log), the jars a bushel makes
     (core/canning_yield), a soap batch's lye (core/soap_said), the pieces a board gives
     (core/cut_yield), meat yields, smoking and hanging (core/butchering), buy a tool or rent
-    it (core/buy_or_rent), paint, stain, candle wax, a board's finish, two-stroke mix and wire size (core/shop_sums), drywall, gravel, block, shingles and a house's rules of thumb (core/house_sums), arithmetic, markup, interest, a loan's payoff, savings growth and the sales a target takes (core/money_math), safe cooking temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk and honey from a frame (core/kitchen_sums), a battery's runtime, a charge controller, an inverter and a bank's amp-hours (core/power_sums), dripping the faucets tonight from the forecast, pipes and the well kept from freezing, propane's days and banking a stove (core/winter_house), livestock facts (core/animal_facts), his bills by name (core/bills_said), a food's nutrition (core/nutrition_said), Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
+    it (core/buy_or_rent), paint, stain, candle wax, a board's finish, two-stroke mix and wire size (core/shop_sums), drywall, gravel, block, shingles and a house's rules of thumb (core/house_sums), arithmetic, markup, interest, a loan's payoff, savings growth and the sales a target takes (core/money_math), safe cooking temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk and honey from a frame (core/kitchen_sums), a battery's runtime, a charge controller, an inverter and a bank's amp-hours (core/power_sums), dripping the faucets tonight from the forecast, pipes and the well kept from freezing, propane's days and banking a stove (core/winter_house), pilot holes, joist spans and the shop's rules of thumb (core/shop_facts), livestock facts (core/animal_facts), his bills by name (core/bills_said), a food's nutrition (core/nutrition_said), Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
     cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), what quitting his job takes (core/quit_runway.py), fruit trees, hives, compost and a fish pond (core/more_sums.py), a generator's and a battery's size, canning plants, a pig, a well and more (core/homestead_estimates.py), where his money leaks (core/money_leaks.py), his upkeep's last and next (core/maintenance_said.py), and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
@@ -478,6 +479,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_kitchen_sum_actions(registry)  # safe temps, kraut, jerky, yeast, milk, honey
     register_power_sum_actions(registry)  # battery runtime, controller, inverter, Ah
     register_winter_house_actions(registry)  # pipes, the well, propane, the stove
+    register_shop_fact_actions(registry)  # pilot holes, spans, shop rules
     register_animal_fact_actions(registry)  # gestation, breeding age, litters, lifespans
     register_bills_said_actions(registry)  # a bill by name, subscriptions, his rate
     register_nutrition_actions(registry)  # calories and protein in a food
