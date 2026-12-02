@@ -7,7 +7,8 @@ much will 3 pigs eat to butcher weight?" the model's; now a flock's feed is work
 own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, and pigs to butcher weight are the pig plan's. And "add that to my shopping list" after a feed,
 hay or seed amount puts it on the grocery list, read from her answer to that question (core/follow_on.shopping_items
 through core/assistant_turn._then_reply), never from whatever she said since, and a build's materials stay the
-project's.
+project's. And its fresh review's cases: "add it to my grocery list", bags rounded up, thousands of bales, nothing
+of 0, one pig, the number he says first.
 """
 
 from __future__ import annotations
@@ -60,12 +61,12 @@ def test_feed_for_the_number_said_or_his_flock():
 
 
 def test_add_that_to_my_shopping_list():
-    """Feed, hay and seed potatoes onto the grocery list in what's bought; after anything else, never; a build's
-    materials never read as feed."""
+    """Feed, hay and seed potatoes onto the grocery list in what's bought (a month's bags only when a month takes one);
+    after anything else, never; a build's materials never read as feed."""
     for answer, items in (
             (animal_facts.say(E(), "how much feed do 10 chickens eat a month?"),
              ["2 bags of layer feed (50 lb, a month's)"]),
-            (animal_facts.say(E(), "how much feed do 2 hens eat?"), ["1 bag of layer feed (50 lb, a month's)"]),
+            (animal_facts.say(E(), "how much feed do 2 hens eat?"), ["1 bag of layer feed (50 lb)"]),
             ("2 pigs raised from an 8-week feeder to about 250 lb eat about 1,450 lb of hog feed in all (725 lb a pig)",
              ["29 bags of hog feed (50 lb)"]),
             ("For 2 goats at 4 lb a day, for 150 days: about 1,380 lb of hay, with 15% added for what's wasted: 28 small "
@@ -88,3 +89,32 @@ def test_add_that_to_my_shopping_list():
     assert assistant_turn._then_reply(other, _convo("how big a coop for 6 hens?", "About 24 square feet.",
                                                     "add that to my shopping list"), "add that to my shopping list") is None
     assert not other.assistant_actions.ran
+
+
+def test_the_review_of_the_feed_round():
+    """The fresh review's cases (2026-12-02): "add it to my grocery list" is the shopping list's, never a machine named
+    "grocery list"; bags rounded up from the month's pounds (8 hens' 60 lb is 2 bags), the half kept in the pounds;
+    1,725 bales whole; nothing of 0; one pig's feed; a number he says before his own flock's; days under one said so;
+    "remind me when it's time" past a frost question only when that line gave his frost date."""
+    for words in ("add it to my shopping list", "add it to my grocery list", "can you add that to my shopping list?",
+                  "add that to the shopping list please"):
+        assert follow_on.kind(words) == "shop", words
+    eight = animal_facts.say(E(), "how much feed do 8 hens eat a month?")
+    assert "60 lb a month (about 1 1/2 bags of 50 lb)" in eight
+    assert follow_on.shopping_items(eight) == ["2 bags of layer feed (50 lb, a month's)"]
+    assert "52.5 lb a month" in animal_facts.say(E(), "how much feed do 7 hens eat a month?")
+    assert "less than a day" in animal_facts.say(E(), "how much feed do 400 hens eat?")
+    assert follow_on.shopping_items("For 20 cows, hay: 1,725 small square bales at 50 lb") == [
+        "1,725 small square bales of hay"]
+    assert follow_on.shopping_items("For a goat, hay: 0 small square bales at 50 lb") is None
+    assert follow_on.shopping_items("For 4 feet of row: about 0 lb of seed potatoes") is None
+    assert follow_on.shopping_items("A pig raised from an 8-week feeder to about 250 lb eats about 725 lb of hog feed "
+                                    "in all") == ["15 bags of hog feed (50 lb)"]
+    mine = E(flock=E(flocks=[E(hens=12)]))
+    assert animal_facts.say(mine, "how much feed do 25 hens in my flock eat?").startswith("For 25 laying hens")
+    from tests.test_eighty_fifth_sweep import _context, _convo as convo
+    for between, made in (("will frost kill my tomatoes?", False), ("my last frost is April 20", True)):
+        context = _context()
+        said = assistant_turn._then_reply(context, convo("when should I start my tomato seeds?", "x", between, "y",
+                                                         "remind me when it's time"), "remind me when it's time")
+        assert bool(context.assistant_actions.ran) == made and (said is not None) == made, between

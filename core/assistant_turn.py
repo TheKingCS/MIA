@@ -5136,7 +5136,7 @@ def _then_reply(context, conversation, prompt: str):
     it's there already; and (the eighty-fifth) "remind me when it's time" after a planting date, that crop's next
     step on his calendar on its day (core/follow_on.planting_reminder), never after a planting question she didn't
     answer ("when should I start selling tomatoes?", `_garden_kit_reply`'s gate), also with his frost date said in
-    between; and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
+    between (a line giving the date, never "will frost kill my tomatoes?"); and (the eighty-sixth) "add that to my shopping list" after a feed, hay or seed amount, read from her
     answer to that question (core/follow_on.shopping_items) onto the grocery list."""
     from core import follow_on
 
@@ -5216,7 +5216,9 @@ def _then_reply(context, conversation, prompt: str):
             # only after a planting date she said: his last question, or the one before his frost date ("my last frost
             # is April 20" said in between: the review)
             found = _PLANT_WHEN.match(last)
-            if not found and base > 0 and re.search(r"\bfrost\b", last, re.I):
+            if not found and base > 0 and re.search(r"\bfrost\b", last, re.I) and re.search(
+                    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2}/\d{1,2}\b",
+                    last, re.I):  # his frost date given, never "will frost kill my tomatoes?" (the review)
                 found = _PLANT_WHEN.match(asked[base - 1])
             if not found or (re.match(r"\s*(?!spring\b|string\b)\w+ing\b", found.group("rest"))
                              and not re.match(r"\s*(?:my|the|our)\b", found.group("rest"))):

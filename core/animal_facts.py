@@ -26,6 +26,7 @@ says which it knows. Read only.
 
 from __future__ import annotations
 
+import math
 import re
 from datetime import date, timedelta
 from typing import Optional
@@ -126,8 +127,9 @@ FEED_BAG_LB = 50
 
 
 def _bags(x: float) -> str:
-    """Pure logic. 50 lb bags to the nearest half: "half a 50 lb bag", "one 50 lb bag", "1 1/2 bags of 50 lb"."""
-    halves = max(1, round(x * 2))
+    """Pure logic. 50 lb bags, rounded up to the half (60 lb is 1 1/2 bags, never "one": the review): "half a 50 lb
+    bag", "one 50 lb bag", "1 1/2 bags of 50 lb"."""
+    halves = max(1, math.ceil(x * 2 - 1e-9))
     if halves <= 2:
         return "half a 50 lb bag" if halves == 1 else "one 50 lb bag"
     whole, half = divmod(halves, 2)
@@ -145,8 +147,9 @@ def _my_hens(context) -> int:
 
 def feed_for(said: str) -> Optional[str]:
     """Pure logic. For "how much feed do 10 chickens eat a month?": the layer feed for the number of hens his words
-    name (HEN_FEED_LB_DAY a hen a day), in pounds and 50 lb bags; None when no number is said (one hen's figure is
-    then said). A number of pigs is core/homestead_estimates.pig_plan's."""
+    name (HEN_FEED_LB_DAY a hen a day), in pounds (the half kept) and 50 lb bags rounded up, how long a bag lasts
+    ("less than a day" for a big flock); None when no number is said (one hen's figure is then said). A number of
+    pigs is core/homestead_estimates.pig_plan's."""
     found = re.search(r"\b(\d{1,3}) (?:laying )?(?:chickens|hens|layers|birds)\b", said, re.I)
     if found is None or int(found.group(1)) < 2:
         return None
@@ -154,9 +157,16 @@ def feed_for(said: str) -> Optional[str]:
     day = n * HEN_FEED_LB_DAY
     month, year = day * 30, day * 365
     lasts = FEED_BAG_LB / day
-    return (f"For {n} laying hens: about {day:g} lb of layer feed a day, {month:,.0f} lb a month (about "
-            f"{_bags(month / FEED_BAG_LB)}) and {year:,.0f} lb a year; a 50 lb bag lasts them about "
-            f"{lasts:.0f} days. More in cold weather, less when they free-range; oyster shell on the side.")
+    lasts = f"about {lasts:.0f} days" if lasts >= 1.5 else "about a day" if lasts >= 0.75 else (
+        f"less than a day ({day / FEED_BAG_LB:.1f} bags a day)")
+    return (f"For {n} laying hens: about {day:g} lb of layer feed a day, {_lb(month)} lb a month (about "
+            f"{_bags(month / FEED_BAG_LB)}) and {year:,.0f} lb a year; a 50 lb bag lasts them {lasts}. More in cold "
+            f"weather, less when they free-range; oyster shell on the side.")
+
+
+def _lb(x: float) -> str:
+    """Pure logic. Pounds with their half kept ("52.5", "1,095"), never Python's rounding to even ("52")."""
+    return f"{x:,.1f}".rstrip("0").rstrip(".")
 
 
 GOAT_MILKING = ("A dairy goat milks about 10 months after kidding (305 days is the standard lactation), peaking 4 to "
@@ -387,7 +397,7 @@ def due_date(animal: str, bred: date, today: date) -> str:
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
-    feed by their words, a flock's feed for the hens said or his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
+    feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
@@ -446,8 +456,10 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         return BEES_WINTER
     if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
             r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
-        mine = _my_hens(context) if re.search(r"\b(?:my|our) (?:flock|hens|chickens|layers)\b", said, re.I) else 0
-        fed = feed_for(said if not mine else f"{mine} hens")
+        fed = feed_for(said)  # the number he said first ("25 hens in my flock"), else his own flock's
+        mine = 0 if fed else (_my_hens(context) if re.search(r"\b(?:my|our) (?:flock|hens|chickens|layers)\b", said,
+                                                             re.I) else 0)
+        fed = fed or feed_for(f"{mine} hens")
         return (fed.replace(f"For {mine} laying hens", f"For your {mine} hens", 1) if fed and mine else fed) or HEN_FEED
     if re.search(r"\bgoats?\b", said, re.I) and re.search(r"\bhow long (?:do|does|will|can|should)\b[^?]*\b(?:give|"
                                                              r"milk|in milk|lactate)\b", said, re.I):
