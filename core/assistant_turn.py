@@ -2882,6 +2882,9 @@ _OWN_TOOLS = (
     ("loan_payoff", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many months|many years) (?:to|will it take (?:me |us )?to|would "
                                r"it take (?:me |us )?to|does it take to|until (?:i|we)) pay (?:off|down|back) (?:a |an |my |the )?"
                                r"\$?\d[^?]{3,80}?\s*[?.!]*\s*$", re.I), True),
+    ("sales_needed", re.compile(r"^\s*(?:hey mia,? )?how many [a-z' ]{2,40}? (?:do|would|will|should|must) (?:i|we) (?:need to "
+                                r"|have to )?sell (?:to|in order to) (?:make|earn|net|clear|bring in|cover|pay for) \$?\d[^?]{0,60}?"
+                                r"\s*[?.!]*\s*$", re.I), True),
     ("savings_growth", re.compile(r"^\s*(?:hey mia,? )?(?:if (?:i|we) (?:save|put away|put aside|invest|set aside) \$?\d[^?]{3,40}?"
                                   r",? how much will (?:i|we|it) (?:have|be|grow to)[^?]{0,40}?|how much will (?:i|we) have if "
                                   r"(?:i|we) (?:save|put away|invest|set aside) \$?\d[^?]{3,60}?)\s*[?.!]*\s*$", re.I), True),
@@ -2952,6 +2955,9 @@ _OWN_TOOLS = (
                                   r"face cord)(?: for)?|what(?:'s| is) (?:the )?(?:going )?(?:price|rate) (?:of|for) "
                                   r"(?:fire ?wood|a cord(?: of (?:fire ?)?wood)?)|can (?:i|we) make money (?:selling|"
                                   r"cutting) fire ?wood|is (?:selling|cutting) fire ?wood worth it|"
+                                  # delivered (a sweep, 2026-12-02: "charge for firewood delivery" went to the model)
+                                  r"how much (?:should|can|do|could) (?:i|we) charge (?:for|to deliver) (?:a |one )?(?:full |face )?"
+                                  r"(?:cord (?:of )?(?:fire ?)?wood|fire ?wood|cord)(?: split)?(?: and)?(?: delivery| delivered)?|"
                                   # sell it or burn it (a sweep of decisions, 2026-12-01)
                                   r"should (?:i|we) (?:sell|burn|use|keep) (?:my |our |the )?(?:fire ?wood|wood|cords?)"
                                   r"(?: or (?:sell|burn|use|keep)(?: it| them)?(?: myself| ourselves)?)|is it better to "
@@ -2969,6 +2975,15 @@ _OWN_TOOLS = (
                               r"for(?: at (?:the |a )?(?:farmers )?market)?|what(?:'s| is) the going (?:rate|price) (?:for|on) (?:a |an )?[a-z' ]{3,30}?|what "
                               r"(?:should|can|could) (?:i|we) (?:charge|ask|get) for (?:a |an |one )(?:jar|pound|pint|"
                               r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?|"
+                              # a sweep, 2026-12-02: "how much to charge for a dozen duck eggs?", "how much is honey per
+                              # pound?" went to the model
+                              # his own eggs' price stays the egg pricing's floor from his costs
+                              r"(?!how much (?:should (?:i|we) |do (?:i|we) |to )?charge for (?:a |one )?(?:dozen )?(?:of )?"
+                              r"(?:farm |fresh |chicken |pastured |my |our )?eggs\s*[?.!]*\s*$)(?![^?]*\b(?:my|our)\b)"
+                              r"how much (?:should (?:i|we) |do (?:i|we) |can (?:i|we) |to )?(?:charge|ask|get|sell) (?:for )?"
+                              r"(?:a |an |one )?(?:(?:jar|pound|pint|quart|gallon|half gallon|bar|loaf|dozen|bouquet|head)s? "
+                              r"(?:of )?)?[a-z' ]{3,30}?|how much (?:is|are|does|do) (?:a |an )?[a-z' ]{3,30}? (?:per|a) "
+                              r"(?:pound|lb|dozen|jar|pint|quart|gallon|bar|loaf)(?: (?:go for|sell for|cost))?|"
                               # what growing microgreens brings (a sweep, 2026-12-01: it went to the model)
                               r"how much (?:money )?(?:can|could|do|does|would|will) (?:i |we |you |one )?(?:make|earn|net)"
                               r"(?: from| with| selling| growing| on)? (?:micro ?greens)(?: (?:a|per|each) (?:week|month|tray|"
@@ -4102,7 +4117,7 @@ def _own_tool_for(context, said: str):
     for a food core/kitchen_sums.SAFE_TEMPS knows (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
-    loan's payoff only when core/money_math works it out, a
+    loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
@@ -4152,11 +4167,12 @@ def _own_tool_for(context, said: str):
             if not any(re.search(p, said, re.I) for p, _f, _t in _ks.SAFE_TEMPS) and not re.search(
                     r"\b(?:bear|boar|wild hog|meat)\b", said, re.I):
                 continue  # "what temperature is the greenhouse": never a food's
-        if name in ("arithmetic", "markup", "interest", "loan_payoff", "savings_growth"):
+        if name in ("arithmetic", "markup", "interest", "loan_payoff", "savings_growth", "sales_needed"):
             from core import money_math as _mm
 
             fn = {"arithmetic": _mm.arithmetic, "markup": _mm.markup, "interest": _mm.interest,
-                  "loan_payoff": _mm.payoff, "savings_growth": _mm.savings_growth}[name]
+                  "loan_payoff": _mm.payoff, "savings_growth": _mm.savings_growth,
+                  "sales_needed": _mm.sales_needed}[name]
             try:
                 parsed = fn(context, said)
             except Exception:  # noqa: BLE001  a sum that can't be read is never a crashed turn (the review)

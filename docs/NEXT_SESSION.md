@@ -167,7 +167,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   when chicks lay, a meat chicken's cost, a hen's feed, a goat's lactation, a plant's pounds "per plant", the fryers
   does raise a year. A fresh review of the kitchen, power and money rounds found 19 problems, some unsafe (raw-packed
   and mixed tomatoes timed, ground poultry at 160 F, an incubator answered with 165 F, an overflow crash): fixed,
-  each tested (K-0527).
+  each tested (K-0527). Then selling: firewood delivered, duck eggs, honey by the pound, raw milk (with its legal
+  note) at the market's prices, and how many to sell to make a sum (money_math.sales_needed); bales for the garden
+  as straw.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

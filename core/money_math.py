@@ -16,6 +16,8 @@ a month how much will I have in 5 years?" all went to the model, and a local mod
   (core/boss_battles.months_to_defeat), and the interest paid along the way.
 - **Saving a month** (`savings_growth`): what a monthly amount comes to in some years, plain and at the rate he says
   (else at 4% as an example, said as that).
+- **Sales a target takes** (`sales_needed`): how many to sell to make a sum, by the price and cost said, his own
+  product's price less its materials, or a farm good's usual price as a range.
 
 Money is said through core.region.money. Read only.
 """
@@ -23,6 +25,7 @@ Money is said through core.region.money. Read only.
 from __future__ import annotations
 
 import ast
+import math
 import operator
 import re
 from typing import Optional
@@ -334,8 +337,69 @@ def savings_growth(context, words: str = "") -> Optional[str]:
             f"{_money(grown)}.")
 
 
+_SELL_ASK = re.compile(r"\bhow many (?P<what>[a-z' ]{2,40}?) (?:do|would|will|should|must) (?:i|we) (?:need to |have to )?"
+                       r"sell\b", re.I)
+
+
+def sales_needed(context, words: str = "") -> Optional[str]:
+    """For "how many cutting boards do I need to sell to make 500?": the sales a target takes, by what each keeps: the
+    price (and cost) his words give ("at 40 each", "that cost 12"), else his own product's price less its materials
+    (core/product_pricing), else a farm good's typical price (core/farm_prices) as a range, said as gross; "a month"
+    or "a week" carried through; None without a target or a thing to sell."""
+    said = str(words or "").lower().replace(",", "")
+    asked = _SELL_ASK.search(said)
+    target = re.search(r"\bto (?:make|earn|net|clear|bring in|cover|pay for)\s+\$?(\d+(?:\.\d+)?)\s*(k)?\b", said)
+    if not asked or not target:
+        return None
+    goal = float(target.group(1)) * (1000 if target.group(2) else 1)
+    per = re.search(r"\b(?:a|per|each|every) (week|month|year)\b", said[target.end():])
+    period = f" a {per.group(1)}" if per else ""
+    what = re.sub(r"^(?:of )?(?:my |the |our )", "", asked.group("what")).strip()
+    price = re.search(r"\b(?:at|for)\s+\$?(\d+(?:\.\d+)?)\s*(?:each|apiece|a piece|a dozen|a pound|a jar|a bar|a loaf)?",
+                      said[asked.end():])
+    cost = re.search(r"\b(?:cost(?:s)?(?: me)?|costing)\s+\$?(\d+(?:\.\d+)?)", said)
+    if price and float(price.group(1)) > 0:
+        each = float(price.group(1)) - (float(cost.group(1)) if cost else 0.0)
+        if each <= 0:
+            return f"At {_money(float(price.group(1)))} each they cost as much as they bring: no number sold makes {_money(goal)}."
+        n = math.ceil(goal / each)
+        return (f"{n:,} {what}{period} at {_money(float(price.group(1)))} each"
+                + (f" ({_money(each)} kept a piece after {_money(float(cost.group(1)))} of cost)" if cost else "")
+                + f" to {'keep' if cost else 'make'} {_money(goal)}{period}.")
+    from core import product_pricing
+
+    product = product_pricing.product_named(context, what)
+    if product is not None and float(product.base_price or 0) > 0:
+        piece = product_pricing.per_piece(context).get(product.product_id) or {}
+        price_each = float(product.base_price)
+        keeps = price_each - float(piece.get("materials") or 0)
+        if keeps <= 0:
+            return f"{product.name} sells for less than its materials, so selling more makes no money: price it up first."
+        n = math.ceil(goal / keeps)
+        hours = float(piece.get("hours") or 0) * n
+        if not piece:
+            return (f"{n:,} {what}{period} at your {_money(price_each)} price to bring in {_money(goal)}{period}; no "
+                    "finished build of it has its materials logged, so that counts the whole price. Log the next "
+                    "build's materials in the Workshop and I'll count what each keeps.")
+        return (f"{n:,} {what}{period}: each sells at {_money(price_each)} and keeps about {_money(keeps)} after "
+                f"materials" + (f", about {hours:,.0f} hours of work" if hours else "") + f" to make {_money(goal)}"
+                f"{period}.")
+    from core import farm_prices
+
+    good = farm_prices.named(what) or farm_prices.named(f"how much do {what} sell for")
+    if good:
+        _pattern, units, _note = farm_prices.GOODS[good]
+        unit, low, high = units[0]
+        return (f"At the usual {_money(low)} to {_money(high)} {unit} of {good}, about {math.ceil(goal / high):,} to "
+                f"{math.ceil(goal / low):,}{period} to bring in {_money(goal)}{period} before costs. Say your price and "
+                "cost (\"at 6 a dozen, costing 3\") and I'll count what you keep.")
+    return (f"At what price, and what does each cost you? Like \"how many {what} to make {_money(goal)} at 40 each, "
+            "costing 12\".")
+
+
 def register_money_math_actions(registry) -> None:
-    """Registers arithmetic, markup, interest, loan_payoff and savings_growth (the Budget's): read only."""
+    """Registers arithmetic, markup, interest, loan_payoff, savings_growth and sales_needed (the Budget's): read
+    only."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -351,6 +415,8 @@ def register_money_math_actions(registry) -> None:
          ("how long to pay off", "months to pay off"), "How much is owed and what do you pay a month?"),
         ("savings_growth", savings_growth, "What saving so much a month comes to in some years.",
          ("save a month", "how much will i have"), "How much a month, and for how long?"),
+        ("sales_needed", sales_needed, "How many of a thing to sell to make a sum, by what each keeps.",
+         ("do i need to sell", "how many to sell"), "How much do you want to make, and selling what?"),
     ):
         registry.register(AssistantAction(name=name, domain="budget", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn, ask=ask: fn(c, str(a.get("question") or "")) or ask,

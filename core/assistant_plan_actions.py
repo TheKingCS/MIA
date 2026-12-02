@@ -64,7 +64,7 @@ STRUCTURES = (  # in order: "deck stairs" is stairs, "bookshelf" isn't shelving,
     (("shelving", "shelves", "shelf", "storage rack"), "shelving"),
     (("picnic table",), "picnic_table"),
     (("workbench", "work bench", "bench"), "workbench"),
-    (("firewood", "wood rack", "log rack"), "firewood_rack"),
+    (("firewood rack", "wood rack", "log rack", "firewood"), "firewood_rack"),
     (("lean-to", "lean to", "shelter", "carport", "woodshed", "wood shed", "run-in"), "lean_to"),
     (("stairs", "steps", "stair", "stringer"), "stairs"),
     (("stud wall", "wall", "partition"), "stud_wall"),
@@ -386,7 +386,11 @@ _COST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did|s
 # (the review, 2026-12-01: "how much would it cost to repair a 10x12 deck" got a new deck's materials)
 _NOT_BUILDING = re.compile(r"\b(?:(?:repair|fix|paint|stain|heat|cool|feed|tear|demolish|remove|wire|insure|clean|"
                            r"maintain|rent)(?:s|es|ing)?|run (?:power|electricity|water|a line)|running (?:power|"
-                           r"electricity|water)|kits?)\b", re.I)
+                           r"electricity|water)|kits?|"
+                           # firewood sold, never a firewood shed built (a sweep, 2026-12-02: "charge for firewood
+                           # delivery" was asked "a 10 by 12 firewood's" size)
+                           r"deliver(?:y|ed|ing)?|split|cords?|bundles?|fire ?wood(?! ?(?:racks?|sheds?|shelters?|"
+                           r"storage|holders?|boxe?s?)))\b", re.I)
 
 
 def cost_reply(context, words: str) -> Optional[str]:

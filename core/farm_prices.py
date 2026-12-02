@@ -43,6 +43,10 @@ GOODS = {
     "chicken": (r"pastured chickens?|whole chickens?|meat chickens?|broilers?", (("a pound, whole", 4.0, 6.0),),
                 "a 4 to 5 lb pastured bird; state rules limit selling poultry you process yourself"),
     "duck eggs": (r"duck eggs?", (("a dozen", 8.0, 12.0),), "bakers seek them"),
+    # a sweep, 2026-12-02: "how much is a gallon of raw milk worth?" went to the model
+    "raw milk": (r"(?:raw |fresh |cow'?s? |goat'?s? |farm )+milk", (("a gallon", 8.0, 15.0), ("a half gallon", 5.0, 9.0)),
+                 "selling raw milk is legal only in some states, and in some only through a herd share or at the farm: "
+                 "check your state's rule before you sell a drop"),
     "eggs": (r"(?:farm |fresh |chicken |pastured )?eggs", (("a dozen", 5.0, 8.0),),
              "pastured and mixed colors bring the top; ask \"how much should I charge for eggs?\" for your floor"),
     "seedlings": (r"seedlings?|plant starts?|starts|transplants|tomato plants?|pepper plants?|vegetable plants?",
