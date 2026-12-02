@@ -202,7 +202,10 @@ ASKS: dict[tuple, re.Pattern] = {
                                          r"cukes|beets|peppers|jalape\w*|onions|okra|green beans|beans|carrots|"
                                          r"vegetables|veggies|garlic|asparagus|cabbage|zucchini|squash|radish\w*|"
                                          r"eggs|fish|herring|meat|sausages?)\b|\bmake\s+(?:\w+\s+)?pickles\b|"
-                                         r"\bpickled (?:eggs|fish|herring|meat|sausages?)\b|\brefrigerator pickles\b"),
+                                         r"\bpickled (?:eggs|fish|herring|meat|sausages?)\b|\brefrigerator pickles\b|"
+                                         # the brine's vinegar (a sweep, 2026-12-01: it went to the model)
+                                         r"\b(?:vinegar|brine)\b[^?]{0,40}\bpickl(?:e|es|ing)\b|\bpickl(?:e|es|ing)\b"
+                                         r"[^?]{0,40}\b(?:vinegar|brine)\b"),
     ("preserving", "freeze_dry"): re.compile(r"\bblanch\w*\s+(?:\w+\s+){0,2}(?:vegetables|veggies|beans|corn|broccoli|"
                                              r"peppers|greens|carrots|peas)\b|\bblanch\w*\b.{0,20}\bfreez\w*|\bfreez\w*\s+"
                                              r"(?:my\s+|the\s+|fresh\s+)?(?:vegetables|veggies|green beans|beans|corn|"
@@ -213,7 +216,8 @@ _HOWTO = re.compile(r"\b(?:should (?:i|we) (?:form|start|get|set up|be|become) (
                     r"business (?:structure|entity))\b|is an llc worth|"
                     r"(?:do|would) (?:i|we) need an llc|llc or (?:a )?sole|sole proprietor or|what size|which size|what hook|which hook|what knot|which knot|what(?:'s| is) the best knot|"
                     r"give me a|show me a|"
-                    r"how hot|how (?:big|large|warm|cold)|how many nest(?:ing)? box\w*|how much (?:space|room)|"
+                    r"how hot|how much (?:vinegar|brine)|what(?:'s| is) the (?:vinegar|brine) ratio|what ratio|"
+                    r"how (?:big|large|warm|cold)|how many nest(?:ing)? box\w*|how much (?:space|room)|"
                     r"how many (?:chickens|hens)|(?:can|should) (?:i|we|you) (?:water[- ]?bath|pressure[- ]?can|can|"
                     r"pickle)|is it safe to (?:water[- ]?bath|can|eat|pickle)|how do i know if|"
                     r"what temp\w*|where (?:do|should|can|would) (?:i|you)|do i need a|"

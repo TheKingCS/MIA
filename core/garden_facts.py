@@ -7,7 +7,8 @@ extension guides, said as rules of thumb:
 
 - **How deep to plant** (`depth`): each crop in the Planner's list (core/garden_plans.CROPS, named by
   core/planting_now.crop_named) and its depth (`DEPTH`): seeds about two to three times as deep as they're wide;
-  potatoes 4 inches, hilled as they grow; a transplant at its pot's depth, a tomato deeper, to its first leaves.
+  potatoes 4 inches, hilled as they grow; a transplant at its pot's depth, a tomato deeper, to its first leaves; and
+  the seeds a cell (`SEEDS_A_CELL`: two or three, thinned to one).
 - **When honey is ready** (`honey_ready`): frames about 80 to 90% capped (the bees cap it once it's under about 18.6%
   water, so a refractometer can check an uncapped frame), and enough left for the bees' winter.
 - **When to harvest** (`harvest_when`): each crop's signs (`HARVEST`) and its days from planting; garlic
@@ -74,8 +75,18 @@ def crops_named(words: str) -> list:
     return [c for _a, c in sorted(found, key=lambda x: x[0])]
 
 
+SEEDS_A_CELL = ("Two or three seeds a cell for most crops, then snip all but the strongest at the soil line once "
+                "they have true leaves (pulling tears the keeper's roots). One a cell for big, reliable seed (squash, "
+                "cucumbers, melons) and for fresh seed; three or four for old seed or slow, patchy germinators like "
+                "parsley and peppers. Onions, leeks and scallions are sown 4 to 6 a cell and grown as a clump, and a "
+                "beet or chard \"seed\" is a cluster that sends up 2 to 4, so sow one and thin.")
+
+
 def depth(context, words: str = "") -> str:
-    """For "how deep should I plant potatoes?" (or "peas and carrots"): each crop's depth, else the rule of thumb."""
+    """For "how deep should I plant potatoes?" (or "peas and carrots"): each crop's depth, else the rule of thumb;
+    "how many seeds per cell?" the seeds a cell or hole (`SEEDS_A_CELL`)."""
+    if re.search(r"\bhow many seeds\b", str(words or ""), re.I):
+        return SEEDS_A_CELL
     crops = [c for c in crops_named(words) if c.id in DEPTH]
     if not crops:
         return ("Seeds go about two to three times as deep as they're wide, so tiny ones barely covered. Name the crop "

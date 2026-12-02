@@ -11,7 +11,8 @@ never as his.
 `named(words)` finds the good his words name (None for anything else, so the route never answers a price it doesn't
 have); `say(context, words)` gives its ranges, his own product's price beside them when he sells one by that name
 (core/product_manager's base price), and his cost floor's question when he makes it from a recipe (core/goods_price:
-"how should I price my jam?"). Read only.
+"how should I price my jam?"). "How much can I make selling microgreens?" is `microgreens_income`: a tray's and a
+rack's week from the table's own prices, less seed and soil, if it all sells. Read only.
 """
 
 from __future__ import annotations
@@ -74,7 +75,7 @@ _BEFORE = {"a", "an", "the", "my", "our", "of", "for", "some", "sell", "selling"
            "sourdough", "maple", "and", "or", "your", "his", "her", "their", "get", "charge", "ask"}
 _AFTER = re.compile(r"\s*(?:$|[?.!,;]|(?:worth|sell|sells|selling|sold|go|goes|going|for|at|now|these|by|from|on|in|"
                     r"a|an|per|if|when|this|each|cost|costs|bring|brings|do|does|is|are|usually|typically|nowadays|"
-                    r"today|right|around|near|locally)\b)", re.I)
+                    r"today|right|around|near|locally|make|makes|earn|earns|profitable)\b)", re.I)
 
 
 def named(words: str) -> Optional[str]:
@@ -107,14 +108,40 @@ def product_good(product_name: str) -> Optional[str]:
     return best
 
 
+TRAY_OZ, TRAY_COST, TRAYS_A_RACK = (8, 12), (2.0, 4.0), 12  # a 10 by 20 tray's harvest and seed and soil; 4 shelves of 3
+
+
+def microgreens_income(words: str = "") -> str:
+    """Pure logic. What a tray of microgreens and a rack of them a week bring, from `GOODS`' clamshell and restaurant
+    prices, less the seed and soil, for the trays a week his words say (a rack's 12 unless said); never sales
+    promised."""
+    from core.region import money
+
+    found = re.search(r"\b(\d{1,3})\s+trays?\b", str(words or ""), re.I)
+    trays = int(found.group(1)) if found else TRAYS_A_RACK
+    (_u, shell_lo, shell_hi), (_r, lb_lo, lb_hi) = GOODS["microgreens"][1]
+    retail = (TRAY_OZ[0] / 2 * shell_lo - TRAY_COST[1], TRAY_OZ[1] / 2 * shell_hi - TRAY_COST[0])
+    chefs = (TRAY_OZ[0] / 16 * lb_lo - TRAY_COST[1], TRAY_OZ[1] / 16 * lb_hi - TRAY_COST[0])
+    m = lambda v: money(v, ",.0f")  # noqa: E731
+    return (f"A 10 by 20 tray gives about {TRAY_OZ[0]} to {TRAY_OZ[1]} oz in 7 to 14 days for {money(TRAY_COST[0])} to "
+            f"{money(TRAY_COST[1])} of seed and soil: about {m(retail[0])} to {m(retail[1])} a tray after those sold "
+            f"in 2 oz clamshells ({money(shell_lo)} to {money(shell_hi)}), or {m(chefs[0])} to {m(chefs[1])} by the "
+            f"pound to restaurants. {trays} trays a week (a 4-shelf rack under lights) is about "
+            f"{m(retail[0] * trays)} to {m(retail[1] * trays)} a week at retail, if it all sells: selling is the hard "
+            "part, so line up a market stall or two chefs before you scale up. Lights and clamshells (about 30 cents "
+            "each) come out of that; typical late-2026 prices.")
+
+
 def say(context, words: str = "") -> str:
     """The good's typical ranges, each said price first ("$8.00 to $12.00 a loaf"), its note, his own product's price
-    by that name, and the cost-floor question."""
+    by that name, and the cost-floor question; what growing microgreens brings when his words ask that."""
     from core.region import money
 
     name = named(words)
     if name is None:
         return "Which good? I have typical prices for " + ", ".join(GOODS) + "."
+    if name == "microgreens" and re.search(r"\b(?:make|earn|net|profit\w*|worth it|side)\b", str(words or ""), re.I):
+        return microgreens_income(words)
     _pattern, units, note = GOODS[name]
     lines = "; ".join(f"{money(low)} to {money(high)} {unit}" for unit, low, high in units)  # "$8.00 to $12.00 a loaf"
     verb = "sell" if name.endswith("s") else "sells"  # "Eggs usually sell", "Honey usually sells"

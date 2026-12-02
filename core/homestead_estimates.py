@@ -33,7 +33,8 @@ names its figures as the usual extension or trade figures they are, and uses his
 - **A wood stove** (`stove_size`): about 25 BTU an hour a square foot in a mild winter, 40 in a cold one, for the
   square feet his words say, and the firebox that takes.
 - **A well** (`well_cost`): drilled about $25 to $65 a foot, plus the pump, wiring and pressure tank, for the depth
-  his words say or a typical 150 to 300 ft.
+  his words say or a typical 150 to 300 ft; and how deep its water line is buried (`water_line_depth`: below the
+  frost line his building department sets, with the usual depths by climate).
 - **Chickens on an acre** (`chickens_an_acre`): free-ranging layers about 100 to 200 an acre moved around it, a
   chicken tractor's broilers more; a fixed run's 10 square feet a bird.
 """
@@ -341,8 +342,25 @@ def stove_size(context, words: str = "") -> str:
             "burns better than one run flat out.")
 
 
+WATER_LINE = "Below your frost line: water in a buried line freezes and splits it above that."
+
+
+def water_line_depth() -> str:
+    """Pure logic. How deep a buried water line goes: below the frost line, which his building department or water
+    utility sets; the usual depths by climate, never one for his place."""
+    return (WATER_LINE + " Your building department or water utility has the required depth for your county (call "
+            "before you dig: 811 in the US marks buried lines for free). As a rough guide: about 12 inches in the "
+            "deep south, 24 to 36 inches across the middle of the US, 42 to 60 inches in the northern states, and 6 "
+            "feet or more in the coldest places. Bury it a few inches deeper than the frost line, bed it in sand with "
+            "no rocks against it, slope it to drain at a frost-free hydrant, and where it comes up to a barn or coop, "
+            "use a frost-free hydrant or insulate and heat-tape the exposed run.")
+
+
 def well_cost(context, words: str = "") -> str:
-    """A drilled well's cost for the depth his words say or a typical range."""
+    """A drilled well's cost for the depth his words say or a typical range; "how deep do I bury a water line?" is
+    `water_line_depth`."""
+    if re.search(r"\b(?:bury|buried|trench)\b|\bhow deep\b", str(words or ""), re.I):
+        return water_line_depth()
     depth = _num(words, r"feet|ft|foot")
     low_d, high_d = (depth, depth) if depth else WELL_DEPTH
     low = low_d * WELL_FOOT[0] + WELL_PUMP[0]
@@ -391,7 +409,7 @@ TOOLS = (
      ("raise pigs", "feed will pigs eat", "pigs ready", "pigs eat")),
     ("stove_size", "power", stove_size, "What size wood stove heats his square feet.",
      ("size wood stove", "wood stove do i need", "how big a wood stove")),
-    ("well_cost", "today", well_cost, "What drilling a well costs.",
+    ("well_cost", "today", well_cost, "What drilling a well costs, and how deep a water line is buried.",
      ("cost to drill a well", "well cost", "drill a well")),
     ("chickens_an_acre", "flock", chickens_an_acre, "How many chickens an acre carries.",
      ("chickens on an acre", "chickens per acre", "chickens an acre")),

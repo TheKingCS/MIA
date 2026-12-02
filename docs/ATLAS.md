@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2093 files, 442,814 lines; 2093 files describe themselves; 23,714 of 23,860 classes and functions are documented.
+2094 files, 442,954 lines; 2094 files describe themselves; 23,722 of 23,868 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-816 files, 240,650 lines; 11,629 of 11,707 classes and functions documented
+816 files, 240,726 lines; 11,631 of 11,709 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1115,7 +1115,7 @@
 
 ## tests/: the test suite: what each part must do
 
-863 files, 118,702 lines; 9,708 of 9,776 classes and functions documented
+864 files, 118,766 lines; 9,714 of 9,782 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1838,6 +1838,7 @@
 - `tests/test_thirty_first_sweep.py`: A sweep of power and maple (2026-12-01): "how many watts does my well pump use?" to the load's answer (its watts and cost), "how many gallons of sap for a gallon of syrup?" to the maple answer, and the hours a generator takes to charge his battery bank (core/power_picture.charge_time). Placeholder f
 - `tests/test_thirty_fourth_sweep.py`: A sweep of the homestead's wood, meat, bees and panels (2026-12-01): the wood a house of his size burns and the weeks a cord lasts (core/homestead_estimates.cords_a_winter), the room a solar array takes (core/solar_size.panel_area), a turkey's cost (core/livestock_sums.turkey_cost), the woods for sm
 - `tests/test_thirty_second_sweep.py`: A sweep of money planning (2026-12-01): saving for a thing by a date or at a pace, worked out whether or not it's a goal yet (core/savings_goals.save_for; "how much should I save each month for a $3,000 tractor by June?" had been "you don't have a savings goal"), buying a tool or renting it (core/bu
+- `tests/test_thirty_sixth_sweep.py`: A sweep of what's left from the last two (2026-12-01): the vinegar for pickles to the preserving course's own lesson (core/lesson_answer), how deep a water line is buried (core/homestead_estimates.water_line_depth, on the well tool) and the seeds a cell (core/garden_facts.SEEDS_A_CELL, on the planti
 - `tests/test_thirty_third_sweep.py`: A sweep (2026-12-01): chicken feed, cold and chick heat to the Backyard chickens course's lessons (core/lesson_answer; the feed lesson now says how much a hen eats), a crop's spacing from the Planner's plants a square foot (core/garden_facts.spacing), when to prune a fruit tree dated from his frost 
 - `tests/test_today.py`: Today (core/today.py), 2026-10-01: one list of what needs you today, across every app; on Home, on the phone, and from the Assistant.
 - `tests/test_tool_args.py`: A tool's arguments as he could have said them (core/tool_args.py, the Fable audit 2026-11-25): placeholders go, for a change a time that isn't one, a negative amount and an update's zero go, and a date in words becomes its YYYY-MM-DD; the tools the audit found saving them now ask instead. Its second

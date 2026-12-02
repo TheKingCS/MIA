@@ -2175,7 +2175,13 @@ _OWN_TOOLS = (
                             r"(?:lb|pound))?\s*[?.!]*\s*$", re.I), True),
     ("well_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|would|will) (?:a|it) (?:\d+ ?(?:ft|foot|feet) )?(?:new )?well "
                              r"cost(?: to drill)?|how much (?:does|would|will) it cost to (?:drill|put in) a (?:\d+ ?(?:ft|"
-                             r"foot|feet) )?well|what does (?:a|it) (?:cost to drill a )?well cost)\s*[?.!]*\s*$", re.I),
+                             r"foot|feet) )?well|what does (?:a|it) (?:cost to drill a )?well cost|"
+                             # a buried water line's depth (a sweep, 2026-12-01: it went to the model)
+                             r"how deep (?:should|do|does|must|to|can) (?:i |we |you )?(?:bury|put|lay|run|trench) (?:a |the "
+                             r"|my |our )?(?:water ?(?:line|pipe)|well (?:line|pipe)|(?:pex|poly|plastic) (?:water )?(?:line|"
+                             r"pipe))(?: to (?:the |my |our )?(?:barn|coop|house|shop|garden|hydrant))?|how deep (?:does|"
+                             r"should|do|must) (?:a |the |my |our )?(?:water ?(?:line|pipe)|well (?:line|pipe))s? (?:need to "
+                             r"|have to )?(?:be|go)(?: buried)?)\s*[?.!]*\s*$", re.I),
      True),
     ("chickens_an_acre", re.compile(r"^\s*(?:hey mia,? )?how many chickens (?:(?:can|could|should) (?:i|we|you) (?:keep|raise|"
                                     r"have|run) )?(?:on|per) (?:(?:an?|one|1) )?acre\s*[?.!]*\s*$", re.I), False),
@@ -2381,9 +2387,12 @@ _OWN_TOOLS = (
                               r"cows?|milk cows?|dairy cows?|jerseys?)(?: (?:a|per) (?:year|month))?)\s*[?.!]*\s*$", re.I), True),
     # planting depth, honey ready, canned food's life (a stubbed sweep, 2026-12-01: each went to the model)
     ("planting_depth", re.compile(r"^(?!.*\b(?:stakes?|cages?|bins?|posts?|trellis|fence|beds?|box(?:es)?|towers?|poles?|"
-                                  r"hoops?|tunnels?|tubs?|pots?)\b)\s*(?:hey mia,? )?how deep (?:should|do|can|would|to) "
+                                  r"hoops?|tunnels?|tubs?|pots?)\b)\s*(?:hey mia,? )?(?:how deep (?:should|do|can|would|to) "
                                   r"(?:i |we )?(?:plant|sow|put|set)"
-                                  r"(?: (?:in|out))? (?:my |the |our )?[a-z ]{3,30}?(?: seeds?| sets?| starts?)?\s*[?.!]*\s*$",
+                                  r"(?: (?:in|out))? (?:my |the |our )?[a-z ]{3,30}?(?: seeds?| sets?| starts?)?|"
+                                  # the seeds a cell (a sweep, 2026-12-01: it went to the model)
+                                  r"how many (?:[a-z]{3,15} )?seeds (?:should (?:i|we) (?:plant|sow|put) )?(?:per|a|in (?:a|each)"
+                                  r"|for (?:a|each)) (?:cell|hole|plug|seed cell))\s*[?.!]*\s*$",
                                   re.I), True),
     ("honey_ready", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|will) (?:i|we) (?:know|tell) (?:when|if) (?:my |the |our )?"
                                r"honey is ready(?: to (?:harvest|pull|take))?|when (?:should|do|can) (?:i|we) (?:harvest|"
@@ -2658,8 +2667,14 @@ _OWN_TOOLS = (
                               r"(?: for)?(?: at (?:the |a )?(?:farmers )?market)?|what (?:do|does) [a-z' ]{3,30}? sell "
                               r"for(?: at (?:the |a )?(?:farmers )?market)?|what(?:'s| is) the going (?:rate|price) (?:for|on) (?:a |an )?[a-z' ]{3,30}?|what "
                               r"(?:should|can|could) (?:i|we) (?:charge|ask|get) for (?:a |an |one )(?:jar|pound|pint|"
-                              r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?)\s*[?.!]*"
-                              r"\s*$", re.I), True),
+                              r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?|"
+                              # what growing microgreens brings (a sweep, 2026-12-01: it went to the model)
+                              r"how much (?:money )?(?:can|could|do|does|would|will) (?:i |we |you |one )?(?:make|earn|net)"
+                              r"(?: from| with| selling| growing| on)? (?:micro ?greens)(?: (?:a|per|each) (?:week|month|tray|"
+                              r"year))?|how much (?:money )?(?:do|does|can|could|will|would) micro ?greens (?:make|bring in|"
+                              r"earn|pay)(?: (?:a|per) (?:week|month|tray))?|"
+                              r"(?:is|are) (?:growing |selling )?micro ?greens (?:profitable|worth it|a good side "
+                              r"(?:hustle|business)))\s*[?.!]*\s*$", re.I), True),
     ("buy_or_grow", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:cheaper|better|worth it|less expensive) to (?:buy or grow|grow "
                                r"or buy|grow (?:my|our) own (?:food|vegetables|veggies|produce)(?: (?:than|or) (?:to )?buy"
                                r"(?: it| them)?)?)(?: (?:my|our) (?:own )?(?:food|vegetables|veggies|produce))?|(?:does|do) "
@@ -3753,7 +3768,8 @@ def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth,
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
+    (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
@@ -3876,8 +3892,8 @@ def _own_tool_for(context, said: str):
         if name == "planting_depth":
             from core.planting_now import crop_named
 
-            if crop_named(said) is None:
-                continue  # "how deep should I plant a fence post?": never a seed's depth
+            if crop_named(said) is None and not re.search(r"\bhow many\b", said, re.I):
+                continue  # "how deep should I plant a fence post?": never a seed's depth (seeds a cell need no crop)
         if name == "log_meal_eaten":
             from core.meals_said import meal_said
 
