@@ -113,8 +113,8 @@ TRAY_OZ, TRAY_COST, TRAYS_A_RACK = (8, 12), (2.0, 4.0), 12  # a 10 by 20 tray's 
 
 def microgreens_income(words: str = "") -> str:
     """Pure logic. What a tray of microgreens and a rack of them a week bring, from `GOODS`' clamshell and restaurant
-    prices, less the seed and soil, for the trays a week his words say (a rack's 12 unless said); never sales
-    promised."""
+    prices, less the seed and soil, for the trays a week his words say (a rack's 12 unless said, named a rack only
+    then); never sales promised."""
     from core.region import money
 
     found = re.search(r"\b(\d{1,3})\s+trays?\b", str(words or ""), re.I)
@@ -126,7 +126,8 @@ def microgreens_income(words: str = "") -> str:
     return (f"A 10 by 20 tray gives about {TRAY_OZ[0]} to {TRAY_OZ[1]} oz in 7 to 14 days for {money(TRAY_COST[0])} to "
             f"{money(TRAY_COST[1])} of seed and soil: about {m(retail[0])} to {m(retail[1])} a tray after those sold "
             f"in 2 oz clamshells ({money(shell_lo)} to {money(shell_hi)}), or {m(chefs[0])} to {m(chefs[1])} by the "
-            f"pound to restaurants. {trays} trays a week (a 4-shelf rack under lights) is about "
+            f"pound to restaurants. {trays} trays a week"
+            f"{' (a 4-shelf rack under lights)' if trays == TRAYS_A_RACK else ''} is about "
             f"{m(retail[0] * trays)} to {m(retail[1] * trays)} a week at retail, if it all sells: selling is the hard "
             "part, so line up a market stall or two chefs before you scale up. Lights and clamshells (about 30 cents "
             "each) come out of that; typical late-2026 prices.")

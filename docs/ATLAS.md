@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2096 files, 443,174 lines; 2096 files describe themselves; 23,731 of 23,877 classes and functions are documented.
+2098 files, 443,414 lines; 2098 files describe themselves; 23,745 of 23,891 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-816 files, 240,831 lines; 11,633 of 11,711 classes and functions documented
+816 files, 240,917 lines; 11,633 of 11,711 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1115,7 +1115,7 @@
 
 ## tests/: the test suite: what each part must do
 
-866 files, 118,881 lines; 9,721 of 9,789 classes and functions documented
+868 files, 119,035 lines; 9,735 of 9,803 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1722,6 +1722,7 @@
 - `tests/test_review_labs_2.py`: The second review of the labs (2026-11-25), each finding as its failing input: the Mega's I2C on its own header, never A4/A5; power backwards a stop in the free build and the course simulator; a part's input held to its range and an output tied to a rail warned; a lab named as one deciding the cours
 - `tests/test_review_labs_5.py`: The fifth review's findings (2026-11-25), each kept fixed: a photo of an ordinary thing never gets a part's spec and the first part named wins; a check's question uses the same words its course was looked for by, and words a started course uses for itself stay its; a lab's why never takes a request 
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
+- `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_later_sweeps.py`: A fresh review of the day's later sweeps (2026-12-01) found these, each fixed: lye said to a tenth of a pound (14% too much, a caustic bar) and an oil the calculator doesn't know left out; chicken as food sent to the chicken-feed lesson; cooked meat's "rest" answered with a carcass's hanging days; "
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
@@ -1835,6 +1836,7 @@
 - `tests/test_themes.py`: Themes (DEC-0136, core/themes.py): a theme is data checked against what a theme may change, so no theme can restyle a warning or inject anything; each person picks theirs in Settings or by voice, and every page gets it with the shell. The Theme Studio builds a theme from a few choices, refuses warni
 - `tests/test_third_sweep.py`: A third live sweep's misses, answered in code (2026-12-01): meat rabbits and meat chickens for a household (core/homestead_sums.meat_animals; the model had said "2-3 rabbits" for a family of four), the water to store reached in code, what to make and sell from his printer (core/print_sell.py), cutti
 - `tests/test_thirtieth_sweep.py`: A sweep (2026-12-01): what a bird lays (core/livestock_sums.lay_rate; "how many eggs does a duck lay?" had been his flock's count), how long a bird's eggs take to hatch with when to candle and lock down (core/hatch_tracker.hatch_days), and how long a crop keeps in storage (core/garden_facts.store_li
+- `tests/test_thirty_eighth_sweep.py`: A sweep of his own records asked plainly (2026-12-01): "when is my next oil change?" with no vehicle named, from each of his assets that has that task (core/assistant_turn._upkeep_reply, `_DUE_ANY`); "how much propane do I have left?" from his own energy readings, only when he tracks propane (the ge
 - `tests/test_thirty_fifth_sweep.py`: A sweep of keeping and starting things (2026-12-01): fresh eggs' keeping, washed or not, and never a dish of them (core/garden_facts.fresh_eggs), how long firewood takes to season (core/firewood.season_time), a roof's gallons from the size his words give (the rain_catchment tool), a dairy goat's or 
 - `tests/test_thirty_first_sweep.py`: A sweep of power and maple (2026-12-01): "how many watts does my well pump use?" to the load's answer (its watts and cost), "how many gallons of sap for a gallon of syrup?" to the maple answer, and the hours a generator takes to charge his battery bank (core/power_picture.charge_time). Placeholder f
 - `tests/test_thirty_fourth_sweep.py`: A sweep of the homestead's wood, meat, bees and panels (2026-12-01): the wood a house of his size burns and the weeks a cord lasts (core/homestead_estimates.cords_a_winter), the room a solar array takes (core/solar_size.panel_area), a turkey's cost (core/livestock_sums.turkey_cost), the woods for sm

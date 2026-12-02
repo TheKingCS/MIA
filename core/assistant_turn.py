@@ -861,6 +861,10 @@ def _job_quote_reply(context, prompt: str):
 
 _DUE = re.compile(r"^\s*when(?:'s| is| are|s)?\s+(?:my|the|our)\s+(?P<asset>[\w' -]+?)\s+(?:due|next due)\s+for\s+"
                   r"(?:a\s+|an\s+|its\s+|the\s+|new\s+)?(?P<task>[\w' -]+?)\s*\??\s*$", re.I)
+# a task with no asset named ("when is my next oil change?", a sweep, 2026-12-01: it went to the model)
+_DUE_ANY = re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| are|s)\s+(?:my|the|our)\s+next\s+(?P<task>[\w' -]+?)"
+                      r"(?:\s+due)?|when (?:do|should) (?:i|we) (?:need to )?(?:do |get )?(?:my |the |our |an? )?(?:next )?"
+                      r"(?P<task2>[\w' -]+?)(?: done)?(?: next| again)?)\s*\??\s*$", re.I)
 _NEEDS = re.compile(r"^\s*(?:my\s+|the\s+|our\s+)(?P<asset>[\w' -]+?)\s+needs\s+(?:a\s+|an\s+|new\s+|its\s+)?"
                     r"(?P<what>[\w' ,-]+?)\s*[.!]?\s*$", re.I)  # "its 30,000 mile service"
 # what a need never is: a repeat, a day, a number, a question word, or no task at all (the fifteenth review)
@@ -926,7 +930,8 @@ def _task_line(context, asset: str, task: str, same: bool = False):
 
 def _upkeep_reply(context, prompt: str):
     """His upkeep in code (the live sweep, 2026-11-25): "when is my truck due for an oil change?" is that task's line
-    from his own maintenance (the model had asked for the truck's make and model, or added a task); "the truck needs
+    from his own maintenance (the model had asked for the truck's make and model, or added a task), and "when is my
+    next oil change?" with no asset named the line of each asset that has that task (`_DUE_ANY`); "the truck needs
     new brakes" adds the task for that asset (it had tried to mark one complete), only when the asset is one of his
     ("the mower" is his Riding Mower: the said words the end of only one asset's name, never a modifier).
     None otherwise.
@@ -946,6 +951,14 @@ def _upkeep_reply(context, prompt: str):
         tail = (" Log its reading (its miles or hours) and I'll say when it's due."
                 if "no readings" in line.lower() else "")
         return f"{line}.{tail}"
+    found = _DUE_ANY.match(said)
+    if found and assets:  # no asset named: the task on each of his assets that has it, or the model's
+        task = found.group("task") or found.group("task2")
+        lines = [ln for ln in (_task_line(context, a, task) for a in assets) if ln]
+        if lines:
+            tail = (" Log its reading (its miles or hours) and I'll say when it's due."
+                    if any("no readings" in ln.lower() for ln in lines) else "")
+            return "; ".join(lines) + "." + tail
     found = _NEEDS.match(said)
     if found and found.group("asset").lower() not in assets:
         # "the mower" is his Riding Mower: the said words the end of one asset's name, never a modifier ("the house"
@@ -1986,7 +1999,11 @@ _OWN_TOOLS = (
     # much water should I store?" said it needed his living costs
     # only with a meat word, never eggs, a past count or someone else's (the review, 2026-12-01: "how many chickens
     # died this year" got 52 broilers)
-    ("meat_animals", re.compile(r"^(?=.*\b(?:meat|broilers?|cornish)\b|.*\brabbits\b.*\b(?:feed|family|people|eat)\b)(?!.*\b(?:eggs?|lay|laid|laying|hens?|did|died|"
+    # rabbits without "meat" only as raising them to feed his people (the review: "how many rabbits can I feed with a
+    # bale of hay?", "how many rabbits eat my lettuce" aren't this)
+    ("meat_animals", re.compile(r"^(?=.*\b(?:meat|broilers?|cornish)\b|\s*(?:hey mia,? )?how many rabbits (?:do|would|will|"
+                                r"should) (?:i|we) (?:need|raise|keep|have) (?:to feed|for) (?:my|our|the|a) (?:family|"
+                                r"household|people|kids|\d+ people)\b)(?!.*\b(?:eggs?|lay|laid|laying|hens?|did|died|"
                                 r"does|has|have|neighbou?r'?s?|bag|feeder|sold|ate)\b)\s*(?:hey mia,? )?how many (?:meat )?"
                                 r"(?:rabbits|chickens|broilers|meat birds|cornish cross)\b.*$", re.I), True),
     # selling only: "what can I print on my printer?" is the catalog's
@@ -2236,6 +2253,12 @@ _OWN_TOOLS = (
                                          r"sharpen|sharpened|flush|flushed) .{3,40}|when was (?:the|my|our) .{3,40} "
                                          r"last (?:done|changed|replaced|serviced|cleaned|checked))\s*[?.!]*\s*$",
                                          re.I), True),
+    # what's left in his tank, from his own readings (a sweep, 2026-12-01: "how much propane do I have left?" went to
+    # the model); how long a tank lasts is propane_tank's
+    ("get_energy", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:propane|lp|heating oil|fuel oil) (?:do (?:i|we) have(?: "
+                              r"left)?|is (?:left|in the tank)|(?:have|has) (?:i|we) got(?: left)?)|what(?:'s| is) (?:the|my|"
+                              r"our) (?:propane|lp|heating oil) (?:level|tank (?:at|level|reading)|at|reading)|how full is "
+                              r"(?:the|my|our) (?:propane|lp|heating oil|fuel oil) tank)\s*[?.!]*\s*$", re.I), True),
     ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
                                    r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
@@ -2321,7 +2344,12 @@ _OWN_TOOLS = (
     # never "what did I make this month?", which may be what he built or cooked (tests/test_code_routes_corpus.py)
     ("money_made", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:did|have) (?:i|we) (?:make|made|earn|earned|"
                               r"bring in|brought in|take in|taken in)|what did (?:i|we) (?:earn|bring in|take in)|how "
-                              r"much (?:money )?(?:came|has come) in)(?: (?:selling|from selling|from|on|off) (?!(?:(?:my|"
+                              r"much (?:money )?(?:came|has come) in|"
+                              # the thing as the subject (a sweep, 2026-12-01): "how much did the eggs make this year?"
+                              r"how much (?:money )?(?:did|have|has) (?:my|the|our) (?!(?:job|work|paycheck|truck|car|"
+                              r"house|stocks?|investments?|savings|account|401k|ira|homestead|farm|place)\b)[a-z][a-z' -]"
+                              r"{1,30}? (?:make|made|"
+                              r"bring in|brought in|earn|earned|take in|taken in)(?: (?:me|us))?)(?: (?:selling|from selling|from|on|off) (?!(?:(?:my|"
                               r"the|our) )?(?:it|that|side|job|work|paycheck|salary|wages|average|total|top|of|hour|"
                               r"month|year|week)\b)(?:my |the |our )?[a-z][a-z' -]{1,30}?)?"
                               r"(?: (?:this|last) (?:month|week|year)| (?:so far )?this "
@@ -2752,7 +2780,10 @@ _OWN_TOOLS = (
                                r"extra|some) (?:money|income|cash)|(?:ways|ideas) to (?:make|earn) (?:more |extra )?"
                                r"(?:money|income)|how (?:can|do|could|should) (?:i|we) (?:make|earn|bring in) (?:an? )?"
                                r"(?:extra|more|another) \$?\s?\d[\d,]*(?: dollars| bucks)?(?: (?:a|per|each) (?:month|"
-                               r"week|year))?)(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
+                               r"week|year))?|"
+                               # what to sell (a sweep, 2026-12-01: it went to the model)
+                               r"what (?:can|could|should) (?:i|we) (?:make and )?sell(?: to (?:make|earn|bring in) (?:some |"
+                               r"more |extra )?(?:money|cash|income))?(?: (?:this|next) (?:week|month))?)(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
     ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar(?: power| panels?| capacity)? (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
                               r"solar (?:system|array|setup) (?:do|would) (?:i|we) need|how many solar panels (?:do|would|"
@@ -3780,7 +3811,8 @@ def _own_tool_for(context, said: str):
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
+    good's price only for a good core/farm_prices knows, his tank's level only for a source he tracks that his words
+    name, a learning path's progress only for one he's started, a
     soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
     core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
     eggs (never boiled eggs or egg salad), a good with no recipe of his at the market's price, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
@@ -3852,7 +3884,7 @@ def _own_tool_for(context, said: str):
 
             known = (butchering.animal_in(said) if name == "meat_yield" else
                      butchering._named(butchering.SMOKE if name == "smoke_time" else butchering.HANG, said))
-            if name == "smoke_time" and re.search(r"\bwoods?\b", said, re.I):  # the wood for a meat, any it names
+            if name == "smoke_time" and butchering.ASKS_WOOD.search(said):  # which wood for a meat, any it names
                 known = next((w for p, w in butchering.WOODS if re.search(rf"\b(?:{p})\b", said, re.I)), None)
             if known is None:
                 continue  # "smoke my bees", a moose's hanging: never a table's answer it doesn't have
@@ -3871,6 +3903,15 @@ def _own_tool_for(context, said: str):
             if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
                     or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)):
                 continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about
+        if name == "get_energy":  # only when he tracks the source his words name ("propane"); else the model's
+            store = getattr(context, "energy", None)
+            try:
+                sources = store.all_energy_sources() if store is not None else []
+            except Exception:  # noqa: BLE001 - the model answers instead
+                sources = []
+            if not any((s.source_type and s.source_type.lower() in said.lower()) or
+                       (s.name and s.name.lower() in said.lower()) for s in sources):
+                continue
         if name == "farm_price":
             from core import farm_prices
 

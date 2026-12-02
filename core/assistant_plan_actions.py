@@ -450,10 +450,18 @@ def materials_reply(context, words: str) -> Optional[str]:
     "materials for the shed are in the garage"); with no size, the size asked for (and a fence's post spacing: the model had said "2-3 posts
     per 8-foot section"); None when the words aren't a question, name no structure she knows, say something done or
     paid, give a count of posts or a perimeter, ask posts of anything but a fence, or name a fence the calculator
-    doesn't build (barbed, electric, rail: `_OTHER_FENCE`). A run's or a coop's wire with no size asks its size or
-    its hens."""
+    doesn't build (barbed, electric, rail: `_OTHER_FENCE`). Wire is asked only of a run, a coop or a fence, never
+    electrical ("wire for the coop light", a shed's: None); "hardware cloth for a 10 by 20 run" is a chicken run; a
+    run's or a coop's wire with no size asks its size or its hens."""
     said = str(words or "")
     calc = structure_for(said) if _MATERIALS_ASK.search(said) or re.search(r"\bhow many posts\b", said, re.I) else ""
+    wire = re.search(r"\bhow much (?:wire|fencing|hardware cloth|chicken wire|netting|welded wire|mesh)\b", said, re.I)
+    if wire and not calc and re.search(r"\brun\b", said, re.I) and re.search(r"\b(?:hardware cloth|chicken wire|welded "
+                                                                             r"wire|netting|mesh)\b", said, re.I):
+        calc = "chicken_run"  # "hardware cloth for a 10 by 20 run" (the review)
+    if wire and (calc not in ("chicken_run", "chicken_coop", "fence") or re.search(
+            r"\b(?:lights?|lamps?|electric\w*|outlets?|heaters?|wiring|power|circuit|volts?|amps?)\b", said, re.I)):
+        return None  # a shed's or a light's wire is electrical, never a lumber list (the review)
     # a question, or her own offer's words said back ("materials for a 10 by 12 shed": the conversation check,
     # 2026-11-26, where the phrase she'd suggested got nothing in code)
     if not calc or _NOT_MATERIALS.search(said) or not re.match(
@@ -474,7 +482,8 @@ def materials_reply(context, words: str) -> Optional[str]:
             return ("Tell me its size or how many hens it's for (\"a 10 by 20 run\", \"a run for 8 hens\": 10 square feet "
                     "a hen in the run, 4 in the coop) and I'll work out the whole list.")
         return spacing + "Tell me its size and I'll work out the whole list, like \"a 200 foot fence\" or \"a 10 by 12 shed\"."
-    return _action_material_list(context, {"structure": said, "size": said})
+    named = said if structure_for(said) == calc else next(names[0] for names, c in STRUCTURES if c == calc)
+    return _action_material_list(context, {"structure": named, "size": said})
 
 
 def _action_shopping_list(context, arguments: dict) -> str:

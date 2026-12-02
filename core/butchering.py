@@ -108,13 +108,17 @@ def _named(table: dict, words: str) -> Optional[str]:
     return best
 
 
-# the woods each meat takes well (the cut's or the meat's name), from the same guides
+# the woods each meat takes well (the cut's or the meat's name), from the same guides; beef first, so "beef ribs"
+# is beef's (the review)
 WOODS = (
-    (r"pork|butts?|shoulders?|ribs|ham|bacon|sausages?|brats?", "hickory, apple or cherry (hickory strongest)"),
     (r"beef|briskets?|steaks?|venison|deer|elk", "oak or hickory, with mesquite only in small amounts (it turns bitter)"),
+    (r"pork|butts?|shoulders?|ribs|ham|bacon|sausages?|brats?", "hickory, apple or cherry (hickory strongest)"),
     (r"chickens?|turkeys?|ducks?|birds?|poultry", "apple, cherry or pecan, light woods that don't overpower it"),
     (r"salmon|trout|fish", "alder, or apple"),
 )
+
+
+ASKS_WOOD = re.compile(r"\b(?:what|which|best|kind of|type of)\b[^?]{0,30}\bwoods?\b", re.I)
 
 
 def smoke_wood(words: str = "") -> str:
@@ -130,9 +134,10 @@ def smoke_wood(words: str = "") -> str:
 
 def smoke_time(context, words: str = "") -> str:
     """For "how long do I smoke a pork butt?": its pit temperature, hours (a pound, for the weight his words give, a
-    comma'd one read whole, or whole) and the internal temperature it's done at; "what wood?" is `smoke_wood`."""
+    comma'd one read whole, or whole) and the internal temperature it's done at; "what wood?" is `smoke_wood`, never
+    a time asked with a wood named ("with hickory wood", `ASKS_WOOD`)."""
     said = str(words or "")
-    if re.search(r"\bwoods?\b", said, re.I):
+    if ASKS_WOOD.search(said):  # "what wood?", never "how long ... with hickory wood" (the review)
         return smoke_wood(said)
     cut = _named(SMOKE, said)
     if cut is None:

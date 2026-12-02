@@ -215,9 +215,18 @@ _NOT_A_THING = re.compile(r"^(?:it|that|this|them|those|side|month|year|week|hou
                           r"salary|wages)$|^(?:of|top|top of)\b", re.I)
 
 
+# the thing as the subject: "how much did the eggs make this year?" (a sweep, 2026-12-01: it went to the model)
+_THING_MADE = re.compile(r"\bhow much (?:money )?(?:did|have|has) (?:my |the |our )?(?P<thing>[a-z][a-z' -]{1,30}?) "
+                         r"(?:make|made|bring in|brought in|earn|earned|take in|taken in)\b", re.I)
+
+
 def from_thing(words: str) -> str:
-    """Pure logic. The thing his words say the money came from ("how much did I make selling eggs this year?" ->
-    "eggs"), or ""."""
+    """Pure logic. The thing his words say the money came from ("how much did I make selling eggs this year?" or
+    "how much did the eggs make this year?" -> "eggs"), or "" (never "I" or "we")."""
+    subject = _THING_MADE.search(str(words or ""))
+    if subject and subject.group("thing").lower() not in ("i", "we", "you", "i have", "we have"):
+        thing = subject.group("thing").strip().lower()
+        return "" if _NOT_A_THING.search(thing) else thing
     found = _FROM_THING.search(str(words or ""))
     thing = found.group("thing").strip().lower() if found else ""
     return "" if _NOT_A_THING.search(thing) else thing

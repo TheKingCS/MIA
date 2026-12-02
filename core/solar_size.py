@@ -59,16 +59,18 @@ def _number(words, pattern: str) -> Optional[float]:
 
 
 PANEL_W, PANEL_SQFT, GROUND_SPACING = 400, 21.5, 1.5  # a 400 W panel's face; ground rows set apart against shade
-_AREA = re.compile(r"\b(?:square (?:feet|foot)|sq\.? ?ft|space|room|area)\b", re.I)
+# asking for the room panels take, never "solar for a 2000 sq ft house" or "my office space" (the review)
+_AREA = re.compile(r"\bhow (?:many square (?:feet|foot)|much (?:roof |ground )?(?:space|room|area))\b", re.I)
 
 
 def panel_area(words: str) -> str:
-    """Pure logic. The room the array his words give takes (its kW, its watts or its panels: "5 kw", "12 panels"),
+    """Pure logic. The room the array his words give takes (its kW, its watts or its panels: "5 kw", "12 panels",
+    "20 400w solar panels" twenty of them),
     at `PANEL_SQFT` a panel, on a roof and on the ground; asks for its size when his words don't give one."""
     said = str(words or "")
     kw = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:kw|kilowatts?)\b", said, re.I)
     watts = re.search(r"\b(\d[\d,]*)\s*(?:w|watts?)\b(?!\s*(?:solar\s*)?panels?)", said, re.I)
-    count = re.search(r"\b(\d{1,3})\s+(?:solar\s+)?panels?\b", said, re.I)
+    count = re.search(r"\b(\d{1,3})\s+(?:\d{3}\s*(?:w|watts?)\s+)?(?:solar\s+)?panels?\b", said, re.I)
     size = re.search(r"\b(\d{3})\s*(?:w|watts?)\s*(?:solar\s*)?panels?\b", said, re.I)
     each = float(size.group(1)) if size else PANEL_W
     if count:

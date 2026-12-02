@@ -262,9 +262,11 @@ EGGS_KEEP = ("Fresh eggs, unwashed, keep about 2 weeks on the counter (cool room
              "unsafe. Usual extension guidance (in the EU and UK, eggs are sold unwashed for this reason).")
 
 
-_EGG_DISH = re.compile(r"\b(?:salad|boiled|deviled|cooked|scrambled|pickled|frozen|dish|casserole|quiche|batter|dough|"
-                       r"leftovers?|hatch\w*|incubat\w*|lay|laying|laid|hens?|chicks?|freeze|powdered|dehydrated|"
-                       r"water ?glass\w*|lime)\b", re.I)
+_EGG_DISH = re.compile(r"\b(?:salad|boil\w*|deviled|cook\w*|scrambled|fried|poached|pickled|frozen|dish|casserole|"
+                       r"quiche|batter|dough|leftovers?|hatch\w*|incubat\w*|lay|laying|laid|hens?|chicks?|freez\w*|"
+                       r"powdered|dehydrated|water ?glass\w*|lime|yolks?|whites?|cracked|broken|raw|shelled|out of (?:the|"
+                       r"their) shells?|noodles?|rolls?|wash|substitutes?|beaters|liquid|nog|soup|custard|mayo\w*)\b",
+                       re.I)
 
 
 def fresh_eggs(words: str) -> bool:

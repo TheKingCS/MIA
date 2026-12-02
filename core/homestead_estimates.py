@@ -358,8 +358,10 @@ def water_line_depth() -> str:
 
 def well_cost(context, words: str = "") -> str:
     """A drilled well's cost for the depth his words say or a typical range; "how deep do I bury a water line?" is
-    `water_line_depth`."""
-    if re.search(r"\b(?:bury|buried|trench)\b|\bhow deep\b", str(words or ""), re.I):
+    `water_line_depth` (burying, or "how deep" with a line or pipe; never "how deep should my well be?")."""
+    said = str(words or "")
+    if re.search(r"\b(?:bury|buried|trench)\b", said, re.I) or re.search(r"\bhow deep\b.*\b(?:line|pipe)s?\b", said,
+                                                                         re.I):  # never "how deep should my well be?"
         return water_line_depth()
     depth = _num(words, r"feet|ft|foot")
     low_d, high_d = (depth, depth) if depth else WELL_DEPTH

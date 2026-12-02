@@ -121,7 +121,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then pickles' vinegar to the preserving course's lesson, a water line's depth, the seeds a cell, what microgreens
   bring; a chicken run's own calculator (core/build_calcs.chicken_run: "wire for a run for 12 hens") and straw,
   chips or leaves to mulch the beds. A test now checks every route ends at the end of his words
-  (tests/test_route_anchors.py, K-0523: an alternative appended outside its group had loosened three). Still to the
+  (tests/test_route_anchors.py, K-0523: an alternative appended outside its group had loosened three). Then the next
+  oil change with no vehicle named, the propane left from his readings, what the eggs made, what to sell; and a
+  fresh review of sweeps 34 to 38 found nine answers taking questions they shouldn't (yolks and cracked eggs given
+  fresh eggs' keeping, a smoking time losing its done temperature to the woods list...): fixed, each tested (K-0524).
+  Still to the
   model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after

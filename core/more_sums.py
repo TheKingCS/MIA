@@ -116,10 +116,14 @@ def hive_start_cost(words: str = "") -> str:
 
 def hives_for_honey(context, words: str = "") -> str:
     """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive; what starting
-    them costs when his words ask that (`hive_start_cost`)."""
-    if re.search(r"\b(?:cost|costs|price|spend|expensive|budget)\b", str(words or ""), re.I):
-        return hive_start_cost(words)
+    them costs when his words ask that (`hive_start_cost`), for the hives his honey takes when he says both."""
     wanted = _number_before(words, r"lb|lbs|pounds?")
+    if re.search(r"\b(?:cost|costs|price|spend|expensive|budget)\b", str(words or ""), re.I):
+        if not wanted:
+            return hive_start_cost(words)
+        hives = max(MIN_HIVES, math.ceil(wanted / HIVE_LB))  # both asked (the review): the sizing, then its cost
+        return (f"For {wanted:g} lb of honey a year, {hives} hives (about {HIVE_LB} lb each to take once they're "
+                f"established). " + hive_start_cost(f"{hives} hives"))
     if wanted:
         hives = max(MIN_HIVES, math.ceil(wanted / HIVE_LB))
         head = f"For {wanted:g} lb of honey a year, {hives} hives"

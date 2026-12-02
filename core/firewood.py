@@ -202,9 +202,12 @@ SLOW_TO_SEASON = ("red oak", "white oak", "osage orange", "hickory", "black locu
 
 
 def season_time(name: Optional[str] = None) -> str:
-    """Pure logic. How long firewood (the species named, or any) takes to season, how to speed it, and how to know."""
+    """Pure logic. How long firewood (the species named, or any) takes to season, how to speed it, and how to know:
+    dense woods a year or two, light ones (pine, fir, aspen, cottonwood) about 6 months, the rest 6 to 12."""
     if name in SLOW_TO_SEASON:
         head = f"{name.capitalize()} is dense and slow: 1 to 2 years split and stacked."
+    elif name in ("douglas fir", "white pine", "cottonwood", "aspen"):  # light woods dry soonest
+        head = f"{name.capitalize()}: about 6 months split and stacked, being light."
     elif name:
         head = f"{name.capitalize()}: about 6 to 12 months split and stacked."
     else:
@@ -219,9 +222,10 @@ def season_time(name: Optional[str] = None) -> str:
 def say_species(context, words: str = "") -> str:
     """For "how many BTUs in a cord of oak?", "how much does a cord of wood weigh?" or "what's the best firewood?": the
     wood his words name (its heat a cord against red oak's, its seasoned weight), else the best few by heat and what a
-    seasoned cord of hardwood weighs; "how long does firewood take to season?" its months (`season_time`)."""
+    seasoned cord of hardwood weighs; "how long does firewood take to season?" its months (`season_time`), only for
+    "how long" (a seasoned cord's weight is the weight)."""
     name = species_named(words)
-    if re.search(r"\b(?:season\w*|dry(?: out)?)\b", str(words or ""), re.I):
+    if re.search(r"\bhow long\b[^?]*\b(?:season\w*|dry(?: out)?)\b", str(words or ""), re.I):  # never "seasoned oak"
         return season_time(name)
     if name is None:
         best = sorted(SPECIES.items(), key=lambda kv: -kv[1][1])[:6]

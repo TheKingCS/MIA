@@ -239,10 +239,12 @@ def dairy_keep(words: str = "") -> str:
 def steer_cost(context, words: str = "") -> str:
     """For "how much does it cost to raise a steer?": a weaned calf to about 1,150 lb, its hay, the butcher, and the
     beef to take home a pound, for the count he says, at typical prices said as typical; a dairy goat's or a family
-    cow's year to keep is `dairy_keep`."""
+    cow's year to keep is `dairy_keep` (dairy words with no steer or beef named)."""
     from core.region import money
 
-    if re.search(r"\b(?:dairy|milk(?:ing)?|goats?|family cow|jerseys?|keep)\b", str(words or ""), re.I):
+    said = str(words or "")
+    if re.search(r"\b(?:dairy|milk(?:ing)?|goats?|family cow|jerseys?)\b", said, re.I) and \
+            not re.search(r"\b(?:steers?|beef)\b", said, re.I):  # never a steer kept a year, a dairy steer (the review)
         return dairy_keep(words)
 
     s = STEER
@@ -326,7 +328,7 @@ TURKEY = {"poult": (8.0, 15.0), "feed_lb": 80, "other": (2.0, 5.0), "processor":
 
 def turkey_cost(words: str = "") -> str:
     """For "how much does it cost to raise a turkey?": a broad-breasted bird to about 18 weeks, its poult, about 80
-    lb of feed at the broiler's feed price, bedding, and processing, a pound of the meat, and the flock's for the
+    lb of feed at the broiler's feed price, bedding (its own figure), and processing, a pound of the meat, and the flock's for the
     count his words say (one unless said)."""
     from core.region import money
 
@@ -337,8 +339,8 @@ def turkey_cost(words: str = "") -> str:
     high = t["poult"][1] + t["feed_lb"] * feed[1] + t["other"][1]
     m = lambda v: money(v, ",.2f")  # noqa: E731
     out = (f"A broad-breasted turkey raised to about 18 weeks: the poult {m(t['poult'][0])} to {m(t['poult'][1])}, "
-           f"about {t['feed_lb']} lb of feed ({m(t['feed_lb'] * feed[0])} to {m(t['feed_lb'] * feed[1])}), bedding: "
-           f"about {m(low)} to {m(high)} a bird if you process it yourself, {m(low + t['processor'][0])} to "
+           f"about {t['feed_lb']} lb of feed ({m(t['feed_lb'] * feed[0])} to {m(t['feed_lb'] * feed[1])}) and bedding "
+           f"({m(t['other'][0])} to {m(t['other'][1])}): about {m(low)} to {m(high)} a bird if you process it yourself, {m(low + t['processor'][0])} to "
            f"{m(high + t['processor'][1])} at a processor, about {m(low / t['dressed'])} to "
            f"{m((high + t['processor'][1]) / t['dressed'])} a pound for about {t['dressed']:g} lb dressed.")
     if birds > 1:

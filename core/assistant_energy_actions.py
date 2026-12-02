@@ -33,7 +33,8 @@ def _latest(store, source) -> list[str]:
 
 
 def _action_get_energy(context, arguments: dict) -> str:
-    """Tool get_energy: each energy source (or the one named) with its latest reading on every meter."""
+    """Tool get_energy: each energy source (or the one named, or the one his words name: "how much propane do I have
+    left?") with its latest reading on every meter."""
     store = getattr(context, "energy", None)
     if store is None:
         return "Energy tracking isn't on this MIA."
@@ -41,6 +42,10 @@ def _action_get_energy(context, arguments: dict) -> str:
     if not sources:
         return "No energy sources yet: add one under Apps → Power (solar, a generator, propane...)."
     named = str(arguments.get("source") or "").strip().lower()
+    question = str(arguments.get("question") or "").lower()
+    if not named and question:
+        named = next((s.source_type.lower() for s in sources if s.source_type and s.source_type.lower() in question),
+                     next((s.name.lower() for s in sources if s.name and s.name.lower() in question), ""))
     if named:
         sources = [s for s in sources if named in s.name.lower() or named in s.source_type.lower()] or sources
     said = []
