@@ -199,7 +199,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   weight, water a day, sleep, how much exercise. Its review: spoken and mixed durations, a distance or "all day"
   asked about, mowing hay a tractor's, errands, a pool pump and the sport of fencing none, minute rice and burnt
   toast still food. Then the weather's calls (core/weather_calls.py): frost tonight and what to cover, the next
-  freeze, the next rain, burning brush, spraying, the hens tonight, from his town's forecast.
+  freeze, the next rain, burning brush, spraying, the hens tonight, from his town's forecast. Its review: days
+  without a low, an unknown wind, today's and tomorrow's rain, a forecast not reaching today, km/h, trash
+  burning left alone, tonight's freeze never this morning's.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

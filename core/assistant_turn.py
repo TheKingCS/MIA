@@ -2851,15 +2851,15 @@ _OWN_TOOLS = (
                              r"will)? (?:the )?next rain(?: be)?|is (?:there )?(?:any )?rain (?:coming|in the forecast)(?: this "
                              r"week)?)\s*[?.!]*\s*$", re.I), True),
     ("burn_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) (?:a )?(?:good|safe|ok|okay) (?:day )?to burn (?:brush|the brush pile|"
-                           r"(?:my |the |a )?(?:brush )?pile|leaves|trash|slash)(?: today)?|can (?:i|we) burn (?:brush|the brush "
+                           r"(?:my |the |a )?(?:brush )?pile|leaves|slash)(?: today)?|can (?:i|we) burn (?:brush|the brush "
                            r"pile|(?:my |the |a )?(?:brush )?pile|leaves|slash) today)\s*[?.!]*\s*$", re.I), True),
     ("spray_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) too windy to spray|is (?:it|today) (?:a )?(?:good|ok|okay) (?:day )?"
                             r"to spray(?: (?:the |my )?(?:garden|weeds|trees|orchard|field|fruit trees))?(?: today)?|can (?:i|we) "
                             r"spray (?:the |my )?(?:garden|weeds|trees|orchard|field|fruit trees) today)\s*[?.!]*\s*$", re.I),
      True),
     ("hens_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:should|do) (?:i|we) (?:need to )?(?:bring|put|keep) (?:the |my |our )?"
-                                r"(?:chickens|hens|flock|birds) (?:in|inside)(?: tonight| for the night)?(?:,? (?:it'?s|is it) "
-                                r"(?:too )?cold)?\s*[?.!]*\s*$", re.I), True),
+                                r"(?:chickens|hens|flock) (?:in|inside)(?: tonight| for the night|(?:,? (?:it'?s|is it) (?:too )?"
+                                r"cold))\s*[?.!]*\s*$", re.I), True),
     # the body's figures (core/body_sums, a sweep 2026-12-02); work's burn only for an activity it knows
     ("work_burn", re.compile(r"^\s*(?:hey mia,? )?(?:how many calories (?:does|do|will|would) [^?]{3,60}? burn|how many calories "
                              r"(?:do|does|will|would|did) (?:i|you|a person|we) burn (?:by |when |while |from |in |doing )?"
