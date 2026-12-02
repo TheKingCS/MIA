@@ -16,7 +16,9 @@ each figure said as the usual extension figure it is:
   (`MIN_HIVES`), so one can help the other; and what starting them costs (`hive_start_cost`, `HIVE_START`).
 - **Compost** (`compost_needed`): an inch or two a year on the beds (`COMPOST_INCHES`), in cubic yards and in 1 cubic
   foot bags, for the square feet his words give ("a 4.5 by 8 bed", "3 beds that are 4 by 8", "200 sq ft", "20' by
-  30'"), or his newest garden plan's beds; a depth said ("12 inches deep") is the fill for that depth.
+  30'"), or his newest garden plan's beds; a depth said ("12 inches deep") is the fill for that depth. Straw, wood
+  chips or leaves asked for instead are mulch (`MULCH`, `_mulch_said`): straw in small square bales at about 75
+  square feet a bale, chips in cubic yards 3 inches deep, shredded leaves by depth.
 - **A fish pond** (`fish_pond`): what a pond gives to harvest a year (`POND_LB_AN_ACRE`): about 25 to 50 lb an acre
   unfed (bass and bluegill: it holds more, but takes only that much a year to stay balanced), about 1,000 fed (catfish),
   about 2,000 fed and aerated; the surface it takes for the pounds a year his words want, never under a quarter acre
@@ -130,9 +132,40 @@ def hives_for_honey(context, words: str = "") -> str:
             "bees in spring, and grows to 40,000 or more by summer. Check your state's apiary registration.")
 
 
+# mulch: (inches laid, what one unit covers at that depth, the unit); a small square bale of straw is about 40 lb
+MULCH = {"straw": (4, 75, "small square bales"), "wood chips": (3, 108, "cubic yards"),
+         "leaves": (3, 0, "")}
+_MULCH = re.compile(r"\b(straw|wood ?chips?|chips|leaves|leaf mulch|mulch)\b", re.I)
+
+
+def _mulch_said(kind: str, sqft: float, where: str) -> str:
+    """Pure logic. The mulch for these square feet: straw in bales, wood chips in cubic yards, leaves by depth."""
+    inches, covers, unit = MULCH[kind]
+    if kind == "straw":
+        bales = math.ceil(sqft / covers)
+        return (f"For {where} {sqft:,.0f} square feet: about {bales} small square bale{'s' if bales != 1 else ''} of "
+                f"straw, laid {inches} to 6 inches deep (it settles to 2 or 3), a bale covering about {covers} square "
+                "feet. Straw, not hay: hay carries seeds. Keep it an inch off the stems, and lay it once the soil has "
+                "warmed in spring (it keeps cold soil cold).")
+    if kind == "wood chips":
+        yards = sqft * inches / 12 / 27
+        return (f"For {where} {sqft:,.0f} square feet, {inches} inches deep: about {yards:.1f} cubic yards of wood chips "
+                f"({sqft * inches / 12:,.0f} cubic feet). On paths and around trees and shrubs they're ideal; on "
+                "vegetable beds keep them on top, never dug in, since they tie up nitrogen where they're mixed in. "
+                "Tree services often drop chips for free.")
+    return (f"For {where} {sqft:,.0f} square feet: shredded leaves {inches} inches deep, about "
+            f"{sqft * inches / 12:,.0f} cubic feet; shred them first (a mower does it) or they mat and shed water.")
+
+
 def compost_needed(context, words: str = "") -> str:
-    """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's."""
+    """The compost an inch or two a year takes for the beds his words give, or his newest garden plan's; straw, wood
+    chips or leaves for mulch when his words ask for those instead (`_mulch_said`, `MULCH`)."""
     said = str(words or "").lower()
+    found = _MULCH.search(said) if "compost" not in said else None
+    mulch = None
+    if found:
+        word = found.group(1).lower()
+        mulch = ("straw" if word in ("straw", "mulch") else "leaves" if word.startswith("lea") else "wood chips")
     if re.search(r"\d\s*(?:m|meters?|metres?)\b", said):
         return "In feet, please: like \"a 20 by 30 garden\" or \"200 square feet\"."
     sqft = _number_before(said, r"sq\.? ?ft\.?|square feet|square foot|sqft")
@@ -145,7 +178,7 @@ def compost_needed(context, words: str = "") -> str:
             beds = re.search(r"\b(\d+)\s+(?:raised\s+)?beds\b", said)
             if beds:
                 sqft *= float(beds.group(1))
-    if sqft and depth:
+    if sqft and depth and not mulch:
         cuft = sqft * float(depth.group(1)) / 12
         return (f"To fill {sqft:,.0f} square feet {float(depth.group(1)):g} inches deep: {cuft:,.0f} cubic feet, "
                 f"{cuft / 27:.1f} cubic yards. For raised beds, a mix of about a third compost to topsoil is usual: "
@@ -162,7 +195,10 @@ def compost_needed(context, words: str = "") -> str:
         except Exception:  # noqa: BLE001 - asked for instead
             log.exception("Compost: the garden plan couldn't be read")
     if not sqft:
-        return "For how many square feet of beds? Like \"compost for 200 square feet\" or \"for a 20 by 30 garden\"."
+        what = mulch or "compost"
+        return f"For how many square feet of beds? Like \"{what} for 200 square feet\" or \"for a 20 by 30 garden\"."
+    if mulch:
+        return _mulch_said(mulch, sqft, where)
     low, high = (sqft * inch / 12 for inch in COMPOST_INCHES)
     return (f"For {where} {sqft:,.0f} square feet, an inch to two a year: about {low:,.0f} to {high:,.0f} cubic feet, "
             f"{low / 27:.1f} to {high / 27:.1f} cubic yards, or {math.ceil(low / BAG_CUFT)} to "
@@ -204,8 +240,8 @@ def _tool(fn):
 
 
 def register_more_sum_actions(registry) -> None:
-    """Registers fruit_trees, hives_for_honey, compost_needed, fish_pond and garden_water: read only, his own
-    words."""
+    """Registers fruit_trees, hives_for_honey (starting bees too), compost_needed (mulch too), fish_pond and
+    garden_water: read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -215,7 +251,8 @@ def register_more_sum_actions(registry) -> None:
              ("how many fruit trees", "fruit trees should i plant", "how many apple trees")),
             ("hives_for_honey", "today", hives_for_honey, "How many beehives for the honey he wants.",
              ("how many hives", "how many bees", "bees for honey", "hives for honey")),
-            ("compost_needed", "today", compost_needed, "How much compost his beds need a year.",
+            ("compost_needed", "today", compost_needed,
+             "How much compost his beds need a year, or straw, wood chips or leaves to mulch them.",
              ("how much compost", "compost do i need", "yards of compost")),
             ("fish_pond", "today", fish_pond, "How big a pond for the fish he wants.",
              ("pond for fish", "fish pond", "how big a pond", "how big of a pond")),

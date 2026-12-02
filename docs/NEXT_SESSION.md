@@ -119,8 +119,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   month (needs his place), how deep to bury a water line. Then fresh eggs' keeping (never boiled eggs or egg salad),
   firewood's seasoning, a roof's gallons from the size he says, a dairy goat's or family cow's year, starting bees.
   Then pickles' vinegar to the preserving course's lesson, a water line's depth, the seeds a cell, what microgreens
-  bring. Still to the
-  model: a market garden's income, straw for a bed, wire for a run, sun hours in a month (needs
+  bring; a chicken run's own calculator (core/build_calcs.chicken_run: "wire for a run for 12 hens") and straw,
+  chips or leaves to mulch the beds. Still to the
+  model: a market garden's income, sun hours in a month (needs
   NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.

@@ -7,7 +7,8 @@ kinds of stuff like woodworking plans, structure blueprints, material
 lists"). Each calculator takes a structure's size and gives what to buy
 and what to cut: a stud wall, a floor or deck frame, a raised garden bed,
 a fence run, a concrete slab, a gable shed built from the others, and
-(added the same evening) a chicken coop and run, garage shelving, a
+(added the same evening) a chicken coop and run (and, 2026-12-01, a free-standing run alone, `chicken_run`), garage
+shelving, a
 bookshelf, a lean-to, a compost bin, a cold frame, a picnic table, a
 firewood rack and deck stairs; and (2026-11-08) a hoop house and a walk-in cold room, for
 Trade Master's greenhouse and cold-room jobs; and (2026-11-28) a house's shell, `house()`, from the others: the
@@ -431,6 +432,43 @@ def chicken_coop(width_ft: float = 0, length_ft: float = 0, hens: int = 0, heigh
         out.add("hardware cloth staples or screws with washers", math.ceil(cloth_ft / 50), "boxes")
         out.notes.append("Bury or apron the run's hardware cloth 12 in out: diggers come under, not through.")
     out.notes.append("Use 1/2 in hardware cloth, not chicken wire: chicken wire keeps chickens in, not predators out.")
+    return out
+
+
+def chicken_run(width_ft: float = 0, length_ft: float = 0, hens: int = 0, height_ft: float = 6,
+                roof: bool = True) -> MaterialList:
+    """A free-standing chicken run (a sweep, 2026-12-01: "how much wire for a chicken run?" went to the model): 10 sq
+    ft a hen (sized from the hens when no size is given, or the hens from the size), 4x4 posts every 6 ft set in
+    concrete, rails top and bottom, 1/2 in hardware cloth walls in 3 ft strips with a 3 ft apron, a gate, and over it
+    aviary netting (hawks) or, said as the stronger choice, hardware cloth (raccoons climb)."""
+    if not hens and width_ft and length_ft:
+        hens = max(1, int(width_ft * length_ft // 10))
+    hens = int(hens or 6)
+    if not (width_ft and length_ft):
+        width_ft = 6 if hens <= 8 else 8 if hens <= 16 else 10
+        length_ft = max(6, math.ceil(hens * 10 / width_ft / 2) * 2)
+    out = MaterialList(f"{_qty(width_ft)} x {_qty(length_ft)} ft chicken run for {hens} hens",
+                       {"width_ft": width_ft, "length_ft": length_ft, "hens": hens, "height_ft": height_ft, "roof": roof})
+    perimeter = 2 * (width_ft + length_ft)
+    posts = math.ceil(perimeter / 6)
+    out.add("4x4 x 10 ft pressure-treated posts", posts, "", f"every 6 ft, set 2.5 ft deep, for {_qty(height_ft)} ft walls")
+    out.add("80 lb bags of concrete", posts * 2)
+    out.add("2x4 x 8 ft pressure-treated", with_waste(math.ceil(perimeter / 8) * 2), "", "rails, top and bottom")
+    strips = math.ceil(height_ft / 3)
+    cloth_ft = perimeter * strips + perimeter  # the walls in 3 ft strips, and a 3 ft strip for the apron
+    if roof:
+        top_strips = math.ceil(width_ft / 3)
+        _boards(out, "2x4", [("roof purlin", math.ceil(length_ft / 4) + 1, width_ft * 12)], "across the top every 4 ft")
+        out.add(f"aviary netting, {_qty(width_ft + 2)} x {_qty(length_ft + 2)} ft", 1, "", "over the top: stops hawks "
+                f"(or {top_strips * length_ft:g} more ft of the hardware cloth, which raccoons can't tear)")
+    out.add("1/2 in hardware cloth, 3 x 25 ft roll", math.ceil(cloth_ft / 25), "",
+            f"{_qty(perimeter)} ft of wall in {strips} strips high, and the apron")
+    out.add("hardware cloth staples or screws with washers", math.ceil(cloth_ft / 50), "boxes")
+    out.add("gate kit (hinges and a two-step latch)", 1, "", "a 3 ft gate framed from the rails")
+    out.notes.append("Bury or apron the hardware cloth 12 in out: diggers come under, not through.")
+    out.notes.append("Use 1/2 in hardware cloth, not chicken wire: chicken wire keeps chickens in, not predators out.")
+    out.notes.append("Call 811 (or your area's dig line) before digging post holes.")
+    out.notes.append(CODE_NOTE)
     return out
 
 
@@ -958,6 +996,7 @@ CALCULATORS = {
     "slab": concrete_slab,
     "shed": shed,
     "chicken_coop": chicken_coop,
+    "chicken_run": chicken_run,
     "shelving": shelving,
     "bookshelf": bookshelf,
     "lean_to": lean_to,

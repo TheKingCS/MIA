@@ -51,6 +51,9 @@ STRUCTURES = (  # in order: "deck stairs" is stairs, "bookshelf" isn't shelving,
     (("raised bed", "garden bed", "planter", "raised garden"), "raised_bed"),
     (("cold frame", "coldframe", "hot box"), "cold_frame"),
     (("compost",), "compost_bin"),
+    # a run on its own, before the coop ("a run for my coop" is the run's)
+    (("chicken run", "hen run", "run for my chickens", "run for the chickens", "chicken pen", "run for my coop",
+      "run for the coop", "chicken enclosure"), "chicken_run"),
     (("chicken coop", "coop", "hen house", "henhouse", "chicken house"), "chicken_coop"),
     (("bookshelf", "bookcase", "book shelf"), "bookshelf"),
     (("shelving", "shelves", "shelf", "storage rack"), "shelving"),
@@ -74,8 +77,11 @@ UPRIGHT = ("shelving", "bookshelf", "firewood_rack")  # a size said for these is
 
 
 def structure_for(words: str) -> str:
-    """Pure logic. The calculator a structure's name means; "" for one MIA can't work out."""
+    """Pure logic. The calculator a structure's name means; "" for one MIA can't work out. "A run for 12 chickens" is
+    a chicken run."""
     text = (words or "").lower()
+    if re.search(r"\brun for (?:\d+|my|the|our)\s+(?:\w+\s+)?(?:hens|chickens|birds|layers|ducks)\b", text):
+        return "chicken_run"
     return next((calc for names, calc in STRUCTURES if any(n in text for n in names)), "")
 
 
@@ -122,10 +128,16 @@ def sizes_for(calc: str, arguments: dict) -> dict:
     width, length, then height; for shelving, a bookshelf or a firewood rack, width by height; one number alone is
     the length), else length, width, height in feet or inches; and thickness, gates, a count (hens, shelves, bays),
     depth and the rise of stairs; a house's own words too (stories, a crawlspace, rafters, the climate zone:
-    `_house_words`). Only the ones given."""
+    `_house_words`). Only the ones given. For a coop or a run, "for 12 hens" is the count, never a size."""
     length, width = _number(arguments.get("length_ft")), _number(arguments.get("width_ft"))
     height_ft, height_in = _number(arguments.get("height_ft")), _number(arguments.get("height_in"))
-    said = size_words(str(arguments.get("size") or ""))
+    size_text = str(arguments.get("size") or "")
+    birds = re.search(r"\b(\d{1,4})\s+(?:\w+\s+)?(?:hens|chickens|birds|layers|chicks)\b", size_text, re.I) \
+        if calc in ("chicken_coop", "chicken_run") else None
+    if birds:
+        arguments = {**arguments, "count": arguments.get("count") or birds.group(1)}
+        size_text = size_text[:birds.start()] + size_text[birds.end():]
+    said = size_words(size_text)
     if len(said) == 1:
         length = said[0]
     elif len(said) >= 2 and calc in UPRIGHT:
@@ -155,6 +167,7 @@ def sizes_for(calc: str, arguments: dict) -> dict:
         "stud_wall": {"length_ft": length, "height_ft": height_ft},
         "workbench": {},
         "chicken_coop": {"width_ft": width, "length_ft": length, "hens": count, "height_ft": height_ft},
+        "chicken_run": {"width_ft": width, "length_ft": length, "hens": count, "height_ft": height_ft},
         "shelving": {"width_ft": width or length, "height_ft": height_ft, "depth_in": depth_in, "shelves": count},
         "bookshelf": {"width_in": inches_of(width or length), "height_in": inches_of(height_ft), "depth_in": depth_in,
                       "shelves": count},
@@ -343,6 +356,9 @@ def _action_material_list(context, arguments: dict) -> str:
 _MATERIALS_ASK = re.compile(r"\bhow many (?:fence posts|posts|t-posts|rails|pickets|bags of concrete|studs|2x4s|2x6s|"
                             r"joists|rafters|sheets(?: of plywood)?|boards)\b|\bwhat do (?:i|we) need to build\b|"
                             r"\bhow much (?:lumber|wood|concrete) (?:for|to build|do i need)\b|"
+                            # a run's wire (a sweep, 2026-12-01: it went to the model)
+                            r"\bhow much (?:wire|fencing|hardware cloth|chicken wire|netting|welded wire|mesh) "
+                            r"(?:for|to build|to fence|do i need)\b|"
                             r"\bmaterials?(?: list)? for (?:a|an|the|my|\d)", re.I)
 
 
@@ -434,7 +450,8 @@ def materials_reply(context, words: str) -> Optional[str]:
     "materials for the shed are in the garage"); with no size, the size asked for (and a fence's post spacing: the model had said "2-3 posts
     per 8-foot section"); None when the words aren't a question, name no structure she knows, say something done or
     paid, give a count of posts or a perimeter, ask posts of anything but a fence, or name a fence the calculator
-    doesn't build (barbed, electric, rail: `_OTHER_FENCE`)."""
+    doesn't build (barbed, electric, rail: `_OTHER_FENCE`). A run's or a coop's wire with no size asks its size or
+    its hens."""
     said = str(words or "")
     calc = structure_for(said) if _MATERIALS_ASK.search(said) or re.search(r"\bhow many posts\b", said, re.I) else ""
     # a question, or her own offer's words said back ("materials for a 10 by 12 shed": the conversation check,
@@ -453,6 +470,9 @@ def materials_reply(context, words: str) -> Optional[str]:
     if not size_words(said):  # no size: what the plan's spacing is, for a fence, and the size asked for
         spacing = ("A wood fence's posts go every 8 ft, with one more at the end (so 26 for 200 ft), for a 6 ft fence "
                    "10 ft posts set 2.5 ft deep in concrete. " if calc == "fence" else "")
+        if calc in ("chicken_run", "chicken_coop"):  # a run's or coop's size comes from the hens too
+            return ("Tell me its size or how many hens it's for (\"a 10 by 20 run\", \"a run for 8 hens\": 10 square feet "
+                    "a hen in the run, 4 in the coop) and I'll work out the whole list.")
         return spacing + "Tell me its size and I'll work out the whole list, like \"a 200 foot fence\" or \"a 10 by 12 shed\"."
     return _action_material_list(context, {"structure": said, "size": said})
 

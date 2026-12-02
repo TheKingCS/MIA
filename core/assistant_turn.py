@@ -2114,7 +2114,14 @@ _OWN_TOOLS = (
                                   r"beds|raised beds|vegetable garden)| for (?:an? )?\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'?"
                                   r" (?:garden|bed|plot)| for \d+ (?:raised )?beds(?: (?:that are |of )?\d+ ?(?:x|by) "
                                   r"?\d+)?| for \d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft))?(?: a year| this year)?"
-                                  r"\s*[?.!]*\s*$", re.I), True),
+                                  r"\s*[?.!]*\s*$|"
+                                  # mulch for the beds (a sweep, 2026-12-01: "how much straw for a 4x8 bed?" went to
+                                  # the model)
+                                  r"^\s*(?:hey mia,? )?(?:how (?:much |many (?:bales of )?)(?:straw|mulch|wood ?chips|leaves)(?: mulch)? (?:(?:do|"
+                                  r"should|would|will) (?:i|we) need )?(?:for|to (?:cover|mulch)) (?:my |the |our |an? )?"
+                                  r"(?:\d+(?:\.\d+)?'? ?(?:x|by) ?\d+(?:\.\d+)?'? ?(?:garden|beds?|plot)|\d+ (?:raised )?beds"
+                                  r"(?: (?:that are |of )?\d+ ?(?:x|by) ?\d+)?|\d[\d,]* (?:square feet|sq\.? ?ft\.?|sqft)(?: "
+                                  r"of (?:garden|beds?))?|garden|beds|raised beds|vegetable garden))\s*[?.!]*\s*$", re.I), True),
     # fish only, never ducks, swimming or irrigation (the review)
     ("fish_pond", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:big|large) (?:of )?an? (?:fish )?pond (?:do|would|should) (?:i|we) "
                              r"(?:need|dig)|what size (?:fish )?pond (?:do|would|should) (?:i|we) need|how (?:big|large) "
