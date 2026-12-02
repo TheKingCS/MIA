@@ -3224,8 +3224,9 @@ _OWN_TOOLS = (
     # off-grid systems (core/offgrid_rules, a sweep 2026-12-02: each went to the model); the table decides, the route
     # needs the system's own word
     ("offgrid_rule", re.compile(r"^(?=[^?]*\b(?:compost(?:ing)? toilets?|bucket toilets?|humanure|gr[ae]y ?water|rain ?water|"
-                                r"wood ?stove|woodstove|stove|lithium|lifepo4|lead[- ]?acid|series|parallel|net[- ]?meter\w*|"
-                                r"off[- ]?grid|without (?:a fridge|electricity|refrigeration)|spring ?house|root cellar|"
+                                r"wood[- ]?(?:burning )?stoves?|woodstoves?|lithium|lifepo4|lead[- ]?acid|series|parallel|"
+                                r"net[- ]?meter\w*|off[- ]?grid|without (?:a fridge|electricity|power|refrigeration)|spring ?house|"
+                                r"root cellar|"
                                 r"solar (?:oven|cooker)|rocket (?:stove|mass heater)|cheapest|permits?)\b)\s*(?:hey mia,? )?"
                                 r"(?:how (?:do|does|can|should|would|far|big|many|much) |what(?:'s| is| are) |can (?:i|we|you) |"
                                 r"is |should (?:i|we) |do (?:i|we) need )[^?]{3,70}?\s*[?.!]*\s*$", re.I), True),

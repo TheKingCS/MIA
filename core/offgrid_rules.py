@@ -41,32 +41,34 @@ RULES = (
      "eat raw. Use plant-friendly soap (no boron, bleach or high salt), skip kitchen-sink water with grease and "
      "anything from diapers, and don't store it more than a day (it goes septic). A laundry-to-landscape setup is the "
      "simplest; many states have their own rules, some needing no permit for a small one."),
-    (r"\brain ?water\b[^?]*\b(?:drink\w*|potable|safe)\b|\b(?:drink\w*|potable)\b[^?]*\brain ?water\b|\bfilter\w*\b[^?]*\brain ?water\b",
+    (r"^(?![^?]*\b(?:garden|plants?|chickens?|animals?|livestock|lawn|trees?)\b)[^?]*?\brain ?water\b[^?]*\b(?:drink\w*|"
+     r"potable|safe to drink)\b|\b(?:drink\w*|potable)\b[^?]*\brain ?water\b|\bfilter\w*\b[^?]*\brain ?water\b",
      "Rainwater to drink: it's clean falling but picks up bird droppings, dust and the roof's own on the way. A first "
      "flush diverter, a screened, dark, sealed tank, then filtering (sediment, then 1 micron or finer, then carbon) "
      "and disinfecting it every time (UV, boiling 1 minute, or 8 drops of unscented 6% bleach a gallon). Metal or "
      "glazed roofs are best; skip treated wood shakes. Test it for bacteria a few times a year, and check your state's "
      "rules on collecting it."),
-    (r"\b(?:how many|how much)\b[^?]*\bsquare f(?:ee|oo)t\b[^?]*\b(?:wood ?stove|stove)\b|\b(?:wood ?stove|stove)\b[^?]*\b(?:heat|"
+    (r"\b(?:how many|how much)\b[^?]*\bsquare f(?:ee|oo)t\b[^?]*\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b|\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b[^?]*\b(?:heat|"
      r"warm)\b[^?]*\bsquare f(?:ee|oo)t\b",
      "What a wood stove heats, roughly: a small one (about 1.5 to 2 cubic feet of firebox) about 500 to 1,200 square "
      "feet, a medium one (2 to 3 cubic feet) about 1,000 to 2,000, a large one (3 or more) about 2,000 to 3,000, in a "
      "fairly tight, insulated house; an open floor plan and a central spot carry it farther, a drafty old house less. "
      "Bigger than you need runs smoldering, which builds creosote."),
-    (r"\b(?:clearances?|how far|distance)\b[^?]*\b(?:wood ?stove|stove)\b|\b(?:wood ?stove|stove)\b[^?]*\b(?:from the wall|"
+    (r"\b(?:clearances?|how far|distance)\b[^?]*\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b|\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b[^?]*\b(?:from the wall|"
      r"clearances?|how far)\b",
      "Wood stove clearances: a listed stove's own label gives them (often 12 to 18 in to the side and back, less with "
      "a heat shield) and they rule. An unlisted stove needs 36 in to anything that burns (NFPA 211), cut to 18 in with "
      "an approved shield spaced an inch off the wall. A non-combustible hearth pad under it extending about 16 to 18 "
      "in in front and 8 in to the sides, and single-wall pipe 18 in from combustibles. Your insurer and county usually "
      "want a permit and inspection."),
-    (r"\binstall\w*\b[^?]*\b(?:wood ?stove|woodstove|stove pipe|chimney)\b",
+    (r"\binstall\w*\b[^?]*\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?|stove ?pipe|chimney)\b(?! cap)",
      "Installing a wood stove, in outline: a permit and your insurer first (many want a pro or an inspection). Place it "
      "to its label's clearances on a rated hearth pad; run the pipe up with as few elbows as possible to a listed "
      "class A chimney (or a liner in a masonry one) that goes through walls and ceilings with its own thimble and "
      "support kit; the chimney tops out 3 ft above where it leaves the roof and 2 ft above anything within 10 ft. Smoke "
      "and carbon monoxide alarms nearby, and a first fire small. An installer certified by the NFI or CSIA is worth it."),
-    (r"\b(?:lithium|lifepo4)\b[^?]*\b(?:or|vs|versus|against)\b[^?]*\blead\b|\blead[- ]?acid\b[^?]*\b(?:or|vs|versus)\b[^?]*\blithium\b",
+    (r"\b(?:lithium|lifepo4)\b[^?]*\b(?:or|vs|versus|against|better|worse|than)\b[^?]*\blead\b|\blead[- ]?acid\b[^?]*\b(?:or|vs|"
+     r"versus|better|worse|than)\b[^?]*\blithium\b",
      "Lithium (LiFePO4) against lead-acid: lithium costs about twice as much up front but gives 3,000 to 6,000 cycles "
      "against 500 to 1,500, about 90% usable against 50%, a third of the weight, no watering or venting, and holds its "
      "voltage, so over its life it's usually cheaper. Its one catch: it can't be charged below freezing unless it has "
@@ -84,7 +86,8 @@ RULES = (
      "credits your bill (usually at or near the retail rate, sometimes less: net billing). The rules, any cap and "
      "what happens to a year's leftover credit are set by your state and your utility, and they change often. It needs "
      "an approved grid-tie inverter and the utility's sign-off. Off grid there's no meter: batteries hold the extra."),
-    (r"\b(?:heat|heating|warm)\b[^?]*\b(?:off[- ]?grid|without the grid)\b|\boff[- ]?grid\b[^?]*\b(?:heat|"
+    (r"^(?![^?]*\b(?:greenhouse|coop|barn|brooder|water|pool|tank)\b)[^?]*?(?:\b(?:heat|heating|warm)\b[^?]*\b(?:off[- ]?grid|"
+     r"without the grid)\b)|^(?![^?]*\b(?:greenhouse|coop|barn|brooder|water|pool|tank)\b)[^?]*?\boff[- ]?grid\b[^?]*\b(?:heat|"
      r"heating)\b",
      "Heating off grid: insulation and air-sealing first (the cheapest heat is the heat you keep). Then a wood stove "
      "for most homesteads (free fuel from your own woodlot, about 3 to 6 cords a winter for a whole house), a propane "
@@ -115,11 +118,13 @@ RULES = (
     (r"\brocket (?:stove|mass heater)\b",
      "A rocket stove burns small sticks very hot and clean: a J- or L-shaped insulated burn chamber (a feed tube, a "
      "short horizontal burn tunnel and a tall insulated chimney, the heat riser) that draws air hard. Build it from "
-     "firebrick or a metal box packed with perlite or wood ash around the tube; 4 in tubes for a cooking stove. Use a "
+     "firebrick or a metal box packed with perlite or wood ash around the tube (never galvanized metal: it gives off "
+     "zinc fumes hot); 4 in tubes for a cooking stove. Use a "
      "rocket cookstove outdoors: indoors (as a rocket mass heater) it needs a proper design, a chimney, a carbon "
      "monoxide alarm and often a permit."),
-    (r"\bcheapest\b[^?]*\b(?:build|way to build|house|home|cabin)\b|\b(?:cheap|low[- ]cost|affordable)\b[^?]*\bbuild\b[^?]*\b(?:house|"
-     r"home|cabin)\b",
+    # building a dwelling only: a shed, a fence or a deck is the plan library's, credit and insurance nobody's (the review)
+    (r"\b(?:cheapest|cheap|low[- ]cost|affordable)\b[^?]*\bbuild\w*\b[^?]*\b(?:a |an |my |our )?(?:house|home|cabin|tiny house)\b"
+     r"|\bcheapest (?:house|home|cabin) to build\b",
      "The cheapest house to build: small, a simple rectangle under one roof (every corner and roof line costs), on a "
      "slab or piers, with standard lumber sizes so nothing's wasted, built yourself with help on the hard parts, and "
      "salvaged or local materials (your own sawmilled lumber, reclaimed windows). Common cheap routes: a shed-roof "
