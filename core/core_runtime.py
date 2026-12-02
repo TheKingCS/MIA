@@ -125,6 +125,7 @@ from core.fuel_log import register_fuel_actions
 from core.canning_yield import register_canning_yield_actions
 from core.soap_said import register_soap_actions
 from core.cut_yield import register_cut_yield_actions
+from core.butchering import register_butchering_actions
 from core.wood_sell import register_wood_sell_actions
 from core.morning_briefing import register_briefing_actions
 from core.product_pricing import register_product_margin_actions
@@ -378,7 +379,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     for what going off grid costs (core/offgrid_cost), what homestead goods sell for (core/farm_prices), a log's
     board feet and a sawmill's sums (core/log_scale), fill-ups and gas mileage (core/fuel_log), the jars a bushel makes
     (core/canning_yield), a soap batch's lye (core/soap_said), the pieces a board gives
-    (core/cut_yield), Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
+    (core/cut_yield), meat yields, smoking and hanging (core/butchering), Character, Skills, the Reward Shop, Insurance, Kept, the Operating Journal, Play and Files, his 3D printer, the Security
     cameras, the energy sources read and logged, the cheapest way to heat (core/heat_cost.py), pricing his goods (core/goods_price.py), the land self-sufficiency takes (core/land_need.py), what quitting his job takes (core/quit_runway.py), fruit trees, hives, compost and a fish pond (core/more_sums.py), a generator's and a battery's size, canning plants, a pig, a well and more (core/homestead_estimates.py), where his money leaks (core/money_leaks.py), his upkeep's last and next (core/maintenance_said.py), and fixing groceries, recipes, the meal plan, bills and expenses,
     playlists, and "remember that", orders paid, weigh-ins, missions and journal lines (DEC-0125), so the phone can ask about them too, cook mode's tools
     (core/assistant_cooking_actions.py), the Businesses (DEC-0153: core/assistant_business_view_actions.py), the Toolbox's (board feet, concrete, alarms on or off:
@@ -458,6 +459,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_canning_yield_actions(registry)  # the jars a bushel makes
     register_soap_actions(registry)  # a soap batch's lye, in his words
     register_cut_yield_actions(registry)  # the pieces a board gives
+    register_butchering_actions(registry)  # meat yields, smoking, hanging
     register_wood_sell_actions(registry)  # what to make and sell from wood
     register_briefing_actions(registry)  # a status report, any time
     register_product_margin_actions(registry)  # what one product keeps

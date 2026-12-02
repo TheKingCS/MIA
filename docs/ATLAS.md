@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2083 files, 441,161 lines; 2083 files describe themselves; 23,641 of 23,787 classes and functions are documented.
+2085 files, 441,400 lines; 2085 files describe themselves; 23,651 of 23,797 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-814 files, 239,455 lines; 11,595 of 11,673 classes and functions documented
+815 files, 239,651 lines; 11,601 of 11,679 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -146,6 +146,7 @@
 - `core/business_tagging.py`: Sorting bank transactions to the owner's businesses (2026-09-28): "auto-tagging business transactions (lawn care, rentals, homestead) to the right business entity after bank sync."
 - `core/business_use.py`: Finance #3 (2026-09-28): the business-use share of personal equipment, starting with the owner's mower ("help me with write offs for my real estate businesses with things like the mower if I do a certain amount of contracted lawn care with it").
 - `core/business_use_actions.py`: Business use of a tool or vehicle on its asset page (2026-11-09, the self-audit's last web gap: core/business_use.py was voice-only). The page shows this year's worksheet in brief (business and personal use, the business share and what it comes to, the jobs logged), and two actions change it on the 
+- `core/butchering.py`: The meat side of raising and hunting it, in code (a sweep, 2026-12-01: "how much meat will I get from a 250 pound hog?", "how long do I smoke a pork butt?" and "how long should I let a deer hang?" went to the model). Typical figures from extension meat-science guides, said as typical, never as his a
 - `core/calculator_engine.py`: CalculatorEngine: a pluggable formula registry with one shared browsing UI (modules/toolbox/module.py), per docs/ROADMAP.md's "Shared core services" table. The goal: every future calculator-shaped tool (unit converter, Ohm's Law, wire gauge, antenna calculator, fuel estimates, coordinate conversion,
 - `core/calendar_actions.py`: Your own calendar events (Zac, 2026-10-16), through the action contract (core/actions.py): `event.add` and `event.delete`. Everything else on the calendar (upkeep, bills, meals, training, birthdays) is read from its own store by core/calendar_view.py and changed where it lives. The calendar store wr
 - `core/calendar_manager.py`: Backs the Calendar tool (modules/toolbox/tools/calendar_tool.py) — a CRUD event store, persisted to data/calendar_events.json so events survive a restart, same durability guarantee core.notification_manager.NotificationManager gives notifications.
@@ -1113,7 +1114,7 @@
 
 ## tests/: the test suite: what each part must do
 
-855 files, 118,244 lines; 9,669 of 9,737 classes and functions documented
+856 files, 118,287 lines; 9,673 of 9,741 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1194,6 +1195,7 @@
 - `tests/test_business_use.py`: Finance #3, business use of personal equipment (core/business_use.py): the meter math, the worksheet's numbers and notes, persistence, the HTML worksheet, and the Assistant tools. Numbers are checked exactly; it's arithmetic on the owner's own records.
 - `tests/test_business_use_actions.py`: Business use of a tool on its asset page (core/business_use_actions.py, 2026-11-09): Log Use and Remove go through the action contract (refused without an amount, a real tool or a real day), the page shows this year's figures and jobs once something is logged and only the form before, and the life s
 - `tests/test_business_voice.py`: His business by voice (core/assistant_business_voice_actions.py, DEC-0125): the quotes still out, the open orders, a customer's details, adding a customer, making a quote for a customer he has, a quote accepted (it becomes an order, due when he says), an order marked delivered; each change through t
+- `tests/test_butchering.py`: The meat side, in code (core/butchering.py; a sweep, 2026-12-01: each went to the model): live weight to hanging to take-home with the freezer room, smoking a cut by its weight and its done temperature, and how long a carcass hangs. Typical figures only.
 - `tests/test_calculator_engine.py`: Unit tests for core.calculator_engine.CalculatorEngine.
 - `tests/test_calculators_are_lookups.py`: The pure calculators (board feet, concrete, Ohm's law, units, a subnet) only read (the observe tier), so a question reaching for one keeps it (live sweep, 2026-11-25: "how many bags of concrete for a 10 by 10 slab?" reached calculate_concrete, was taken for a change, and the model answered from memo
 - `tests/test_calendar_manager.py`: Unit tests for core.calendar_manager. Isolates _DATA_DIR/_EVENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_backup_manager.py's isolated_paths) so these tests never touch the real data/calendar_events.json.

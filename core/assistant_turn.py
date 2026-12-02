@@ -2478,6 +2478,24 @@ _OWN_TOOLS = (
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "
                                      r")?saw ?mill worth it|(?:can|could) (?:i|we) make money (?:with|from) (?:a )?(?:portable "
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
+    # meat from an animal, smoking a cut, hanging a carcass (core/butchering; a sweep, 2026-12-01: the model had them)
+    ("meat_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|beef|pork|venison|lamb|chevon) (?:will|would|do|does|"
+                              r"can|could) (?:i|we|you)? ?(?:get|take home|end up with|have)? ?(?:from|out of|off) (?:a|an|"
+                              r"one|my|the|our|\d{1,3}|two|three|four|five) [^?]{0,30}?|how much (?:meat|beef|pork|"
+                              r"venison) (?:from|out of|off|is (?:on|in)) (?:a|an|one|my|the|our|\d{1,3}|two|three|four|"
+                              r"five) [^?]{0,30}?|what(?:'s| is| will be) the hanging weight (?:of|on|for) (?:a|an|my|the|"
+                              r"our) [^?]{0,30}?|how much meat (?:do|does|will) (?:a|an|\d{1,3}) [^?]{0,30}? (?:give|make|"
+                              r"yield|dress out))\s*[?.!]*\s*$", re.I), True),
+    ("smoke_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should|does it take to|to|will it take to) (?:i |we )?"
+                              r"smoke (?:a|an|my|the|some|\d{1,2}(?:\.\d+)? ?(?:lb|lbs|pound|pounds?)) [^?]{0,40}?|how long "
+                              r"(?:does|do|will) (?:a|an|my|the) [^?]{0,40}? take (?:to smoke|on the smoker|in the "
+                              r"smoker)|what temp(?:erature)? (?:do i|should i|to) smoke (?:a|an|my|the) [^?]{0,40}? at)"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    ("hang_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|do|can|does|to) (?:i |we )?(?:let )?(?:a|an|my|the|"
+                             r"our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|carcass|turkey|"
+                             r"chickens?|birds?) (?:hang|age|rest|sit)|how long (?:should|do|can|to) (?:i |we )?(?:hang|"
+                             r"age) (?:a|an|my|the|our) (?:deer|buck|doe|elk|venison|beef|steer|lamb|sheep|goat|hog|pig|"
+                             r"carcass))\s*[?.!]*\s*$", re.I), True),
     # the pieces a board gives (a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?")
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
@@ -3617,7 +3635,8 @@ def _own_tool_for(context, said: str):
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a vehicle's oil, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a learning path's progress only for one he's started, a
-    soap's lye only for soap, a batch or his oils), and
+    soap's lye only for soap, a batch or his oils, meat, smoking and hanging only for an animal or cut
+    core/butchering knows), and
     that's
     registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
@@ -3651,6 +3670,13 @@ def _own_tool_for(context, said: str):
 
             if _ms.how_often(context, said) is None:
                 continue  # his task on the thing named, or a vehicle's oil; anything else is the model's (the review)
+        if name in ("meat_yield", "smoke_time", "hang_time"):
+            from core import butchering
+
+            known = (butchering.animal_in(said) if name == "meat_yield" else
+                     butchering._named(butchering.SMOKE if name == "smoke_time" else butchering.HANG, said))
+            if known is None:
+                continue  # "smoke my bees", a moose's hanging: never a table's answer it doesn't have
         if name == "soap_lye_said":
             from core.soap_said import oils_in
 

@@ -59,6 +59,9 @@
       "livestock_land",
       "livestock_water",
       "steer_cost",
+      "meat_yield",
+      "smoke_time",
+      "hang_time",
       "livestock_yield",
       "broiler_cost",
       "best_layers"
@@ -110,6 +113,9 @@
       "livestock_land": "observe",
       "livestock_water": "observe",
       "steer_cost": "observe",
+      "meat_yield": "observe",
+      "smoke_time": "observe",
+      "hang_time": "observe",
       "livestock_yield": "observe",
       "broiler_cost": "observe",
       "best_layers": "observe"
