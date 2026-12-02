@@ -273,7 +273,9 @@ NOT_ASKS = {
                                            # one crop's keeping is core/land_rules' (a sweep, 2026-12-02: "store
                                            # potatoes" got the lesson's herbs first)
                                            r"\b(?:stor(?:e|ed|es|ing|age)|keep\w*)\b[^?]*\b(?:potato\w*|carrots|beets|parsnips|turnips|squash|"
-                                           r"butternut|pumpkins|apples|root vegetables)\b"),
+                                           r"butternut|pumpkins|apples|root vegetables)\b|"
+                                           # building one is core/offgrid_rules' (a sweep, 2026-12-02)
+                                           r"\b(?:build|dig|make|construct)\w*\b[^?]*\broot cellar\b"),
     ("bushcraft", "knots"): re.compile(r"\b(?:hooks?|lures?|swivels?|fishing|braid|fluoro\w*|mono\w*|balancer|necktie|"
                                        r"tie for)\b|\bchicken run\b"),
     ("carpentry", "chainsaw"): re.compile(r"\bof title\b|\bbikes?\b|\bbicycles?\b|\bfell\w*\b|\bmill\w*\b|\bbuy\w*\b|"

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2173 files, 455,186 lines; 2173 files describe themselves; 24,187 of 24,333 classes and functions are documented.
+2175 files, 455,420 lines; 2175 files describe themselves; 24,192 of 24,338 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-843 files, 249,066 lines; 11,842 of 11,920 classes and functions documented
+844 files, 249,245 lines; 11,844 of 11,922 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -501,6 +501,7 @@
 - `core/ocr.py`: Reading text out of photos and scanned pages (2026-09-28), so a phone photo of a paper receipt or a scanned manual/textbook works in the document inbox (core/inbox_manager.py) and the textbook tutor (core/textbook_manager.py).
 - `core/offgrid_cost.py`: "What would it cost to go fully off grid?" added up in code (a sweep, 2026-12-01: it went to the model, which can only guess). Each part is one MIA already works out, priced at typical late-2026 figures and said as typical:
 - `core/offgrid_path.py`: Off-grid water and power, a learning program on core/paths.py's method (docs/future/FULL_VISION_ROADMAP.md, the self-reliance layer's "water and power's own course"; Zac's goal, 2026-12-01: "self sufficiency and off grid living"). Four stages: know what you use, catch and store water, make and store
+- `core/offgrid_rules.py`: Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the model). `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said where they matter): a composting toilet and humanure, greywater, rainwa
 - `core/offline_library.py`: Her offline library, chosen and fetched (Zac, 2026-11-22: "add as many offline resources as you think would help her to be the most useful offline assistant for all the use cases we have talked about"). The packs are Kiwix ZIM files, read by core/reference_library_manager.py; this module says which 
 - `core/offline_maps.py`: Vector offline maps (build plan step 14; Zac's OK for the outside code, 2026-11-06): an area of OpenStreetMap cut from the Protomaps daily world build into one small file (PMTiles), kept on this PC in `data/maps/`, and drawn by MapLibre on the web's Maps page (`web/vendor/`). Unlike the topo tiles (
 - `core/onboarding.py`: The one-time, first-run welcome message injected into a brand-new user's very first conversation — docs/VISION.md's "interactive first-time onboarding... MIA teaches herself through real conversation and real tasks, not docs/slides." See gui/home_dashboard.py's `__init__` for how this gets injected:
@@ -1142,7 +1143,7 @@
 
 ## tests/: the test suite: what each part must do
 
-916 files, 122,647 lines; 9,968 of 10,036 classes and functions documented
+917 files, 122,702 lines; 9,971 of 10,039 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1337,6 +1338,7 @@
 - `tests/test_eggs_span.py`: "How many eggs last week?" (core/assistant_goods_actions.py get_eggs): last week, this month and last month read from his words (a follow-up's own first) and counted from the flock's log, both ends counted.
 - `tests/test_eighteenth_sweep.py`: The eighteenth live sweep (2026-12-01): "I want to start selling eggs" from his flock in code (core/egg_sales.py), the hens a number of eggs takes reached in code, "sold 3 dozen eggs for $15" kept as egg sales when there's no egg good, "got paid $1200" kept as income, "how much money did I make this
 - `tests/test_eighth_sweep.py`: An eighth live sweep, of what he tells MIA (2026-12-01), kept in code (core/assistant_turn._told_reply): eggs collected to the egg log (never nine dozen in the pantry), a hen lost through the flock's own count with a word on the predator, one of his products sold to the ledger, cords of firewood to 
+- `tests/test_eightieth_sweep.py`: An off-grid sweep (2026-12-02): composting toilets and humanure, greywater, rainwater to drink, a wood stove's reach, its clearances and installing one, lithium or lead-acid, series or parallel, net metering, heat and cold food without power, a spring house, building a root cellar (never the lesson 
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.
 - `tests/test_eng_bench.py`: The engineering bench (core/eng_bench.py, DEC-0197): each task's answer comes from MIA's own calculator, a reply is judged right, wrong, guessed, asked or unreadable, and a model is measured alone and with the calculators; a thinking model's working is left out, and only a readable value for a missi

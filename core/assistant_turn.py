@@ -3221,6 +3221,14 @@ _OWN_TOOLS = (
                                   r"(?:can|could|would|will) (?:i|we) make (?:selling|cutting(?: and selling)?|from) "
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
+    # off-grid systems (core/offgrid_rules, a sweep 2026-12-02: each went to the model); the table decides, the route
+    # needs the system's own word
+    ("offgrid_rule", re.compile(r"^(?=[^?]*\b(?:compost(?:ing)? toilets?|bucket toilets?|humanure|gr[ae]y ?water|rain ?water|"
+                                r"wood ?stove|woodstove|stove|lithium|lifepo4|lead[- ]?acid|series|parallel|net[- ]?meter\w*|"
+                                r"off[- ]?grid|without (?:a fridge|electricity|refrigeration)|spring ?house|root cellar|"
+                                r"solar (?:oven|cooker)|rocket (?:stove|mass heater)|cheapest|permits?)\b)\s*(?:hey mia,? )?"
+                                r"(?:how (?:do|does|can|should|would|far|big|many|much) |what(?:'s| is| are) |can (?:i|we|you) |"
+                                r"is |should (?:i|we) |do (?:i|we) need )[^?]{3,70}?\s*[?.!]*\s*$", re.I), True),
     # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
     # goats" had asked which person)
     ("know_about", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|else do) you know about|what can you tell me about|what "
@@ -4599,6 +4607,11 @@ def _own_tool_for(context, said: str):
 
             if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
                 continue  # no amp-hours and watts, no panels' watts: never a runtime made up
+        if name == "offgrid_rule":
+            from core import offgrid_rules as _og
+
+            if _og.offgrid_rule(context, said) is None:
+                continue  # a system its table has
         if name == "know_about":
             from core.capabilities import know_about as _know
 

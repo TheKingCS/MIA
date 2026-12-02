@@ -89,7 +89,8 @@
       "fertilizer_homemade",
       "crop_plants_for",
       "land_rule",
-      "grow_rule"
+      "grow_rule",
+      "offgrid_rule"
     ],
     "actions": [
       "library.fetch",
@@ -156,7 +157,8 @@
       "fertilizer_homemade": "observe",
       "crop_plants_for": "observe",
       "land_rule": "observe",
-      "grow_rule": "observe"
+      "grow_rule": "observe",
+      "offgrid_rule": "observe"
     },
     "outside": []
   },

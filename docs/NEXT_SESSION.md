@@ -245,7 +245,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   temps, chickens, aging beef, deer, sausage, yogurt, butter, cheese, vinegar, dehydrating). Its review: sausage
   salt was 2 to 4 times too much by the spoon (fixed), cure #2 for dry sausage. Then "what do you know about
   goats?" lists what her own tools answer (core/capabilities.know_about); "what do you know about me?" now reads
-  back his own memories (question_plans._person).
+  back his own memories (question_plans._person). Its review: People & Pets, his own things and times left alone;
+  every topic word must match; newest memories. Then off grid (core/offgrid_rules.py: composting toilets,
+  humanure, greywater, rainwater, wood stoves, batteries, wiring, net metering, heat and cold, spring house, root
+  cellar, solar oven, rocket stove, cheap building, shed permits).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
