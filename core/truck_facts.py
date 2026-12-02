@@ -110,7 +110,8 @@ RULES = (
      "check its battery before jumping it from a 12-volt truck."),
     # a flat tire changed (a sweep, 2026-12-02: it went to the model); never a bike's
     (r"^(?![^?]*\b(?:bike|bicycle|wheelbarrow|mower|tractor|trailer)\b)[^?]*?(?:\b(?:fix|change|chang\w*|deal with|patch|"
-     r"plug)\b[^?]*\bflat(?: tire| tyre)?\b|\bflat (?:tire|tyre)\b[^?]*\b(?:fix|change|what do|how)\b)",
+     r"plug)\b[^?]*\bflat(?: tire| tyre)?\b|\bflat (?:tire|tyre)\b[^?]*\b(?:fix|change|what do|how)\b|\bwhat (?:do|should) "
+     r"(?:i|we) do\b[^?]*\bflat\b)",
      "A flat on the road: pull well off on level ground, hazards on, parking brake set, everyone out on the side away "
      "from traffic. Loosen the lug nuts a half turn while the tire's still down, jack at the frame point the manual "
      "shows (never under you), take the nuts off, swap on the spare, snug the nuts in a star pattern, lower it, then "

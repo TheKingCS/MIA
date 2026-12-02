@@ -6,7 +6,8 @@ A sweep of the body and the road (2026-12-02): a healthy heart rate, normal bloo
 steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat
 tire (core/truck_facts) and checking tire pressure (core/house_sums), and a generator of so many watts on a gallon
 (core/homestead_sums), each where the model had answered; "1 gallon", never "1 gallons"; a bike's flat and a reading
-of his own blood pressure never these.
+of his own blood pressure never these; and a fresh review's cases (911 for chest pain, a child's numbers, a generator's
+gallon from its size).
 """
 
 from __future__ import annotations
@@ -44,3 +45,20 @@ def test_the_road_and_the_generator():
     assert _route("how do I check my tire pressure?") == ("house_rule", True)
     assert _route("how long will a 2000 watt generator run on a gallon?") == ("generator_runtime", True)
     assert homestead_sums.fuel_in("on a gallon") is None or homestead_sums.fuel_in("1 gallon")[1] == "1 gallon"
+
+
+def test_the_review_of_the_body_and_road_round():
+    """Chest pain with a racing heart is 911; a blood pressure crisis on either number, and its no-symptom retake;
+    a child never the adult chart; "what should my blood pressure / heart rate be" and "what do I do if I get a flat"
+    answered; a generator's gallon estimated from its watts (the review, 2026-12-02)."""
+    heart = body_sums.body_rule("what's a healthy heart rate?")
+    assert "call 911" in heart and "a doctor's, today" not in heart
+    pressure = body_sums.body_rule("what's a normal blood pressure?")
+    assert "above 120 on the bottom" in pressure and "take it again" in pressure
+    assert _route("what's a normal heart rate for a 5 year old?") is None
+    assert _route("what's a normal heart rate for a 40 year old?") == ("body_rule", True)
+    for words, name in (("what should my blood pressure be?", "body_rule"), ("what should my heart rate be?", "body_rule"),
+                        ("what do I do if I get a flat?", "truck_rule")):
+        assert _route(words) == (name, True), words
+    said = homestead_sums.generator_runtime(None, "how long will a 2000 watt generator run on a gallon?")
+    assert said.startswith("Roughly 5.0 to 8.3 hours on 1 gallon")

@@ -171,6 +171,8 @@ def fuel_in(words: str) -> Optional[tuple]:
     return amount, f"{amount:g} gallon{'' if amount == 1 else 's'}"  # "1 gallon", never "1 gallons" (a sweep)
 
 
+# gallons an hour per kW of rating at a quarter and a half load, a portable gasoline generator's rough figures
+GPH_PER_KW = (0.06, 0.1)
 FUEL_KEEPS = ("Gasoline keeps about 3 to 6 months in a sealed can (ethanol blends go stale and draw water sooner); with a "
               "fuel stabilizer added when it's fresh, 1 to 2 years, and ethanol-free gas with stabilizer the longest. "
               "Diesel keeps about a year, longer with a biocide and kept full and cool. Propane doesn't go bad. Rotate "
@@ -202,7 +204,8 @@ def generator_runtime(context, words: str) -> str:
     """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate, with
     the usual tank's hours); "how long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`), how to store
     it its practice too (`FUEL_STORE`), how much to keep on hand its own (`GAS_ON_HAND`, never a truck's tank or
-    winter's heat), and diesel and propane theirs (`DIESEL_KEEPS`, `PROPANE_KEEPS`: the review, 2026-12-02)."""
+    winter's heat), and diesel and propane theirs (`DIESEL_KEEPS`, `PROPANE_KEEPS`: the review, 2026-12-02); with no
+    burn rate kept, a rough figure from its size when his words give its watts (`GPH_PER_KW`)."""
     said = str(words or "")
     if re.search(r"\bpropane\b", said, re.I) and not fuel_in(words):
         return PROPANE_KEEPS  # a cylinder, never a gas generator's own tank (the review)
@@ -226,6 +229,17 @@ def generator_runtime(context, words: str) -> str:
                 "generator runs about 8 to 12 hours on its own tank at half load, less near full.")
     gallons, said = fuel
     gph = _setting(context, "prepared.generator_gph", 0) or None
+    rated = re.search(r"\b(\d[\d,]*)\s*-?\s*(?:watts?|w)\b", str(words or ""), re.I)
+    kw = float(rated.group(1).replace(",", "")) / 1000 if rated else 0
+    if gph is None and 0.5 <= kw <= 30:
+        # its size gives a rough burn (a sweep's review, 2026-12-02: "a 2000 watt generator ... on a gallon" was
+        # answered with no figure at all): about GPH_PER_KW at a quarter and a half load
+        light, half = kw * GPH_PER_KW[0], kw * GPH_PER_KW[1]
+        return (f"Roughly {gallons / half:.1f} to {gallons / light:.1f} hours on {said} for a {kw * 1000:,.0f} watt "
+                "gasoline generator, from half load down to a quarter (an estimate from its size: an inverter model "
+                "is at the long end, an open-frame one shorter, and its manual's gallons an hour is the real figure; "
+                "tell me it, like \"my generator burns half a gallon an hour\", and I'll keep it). Run it outside, "
+                "20 feet from the house, exhaust away from windows.")
     if gph is None:
         return (f"I need your generator's burn rate to work out {said}: its manual gives gallons an hour at a load "
                 "(often at 25% and 50%). Tell me, like \"my generator burns half a gallon an hour\", and I'll keep it.")

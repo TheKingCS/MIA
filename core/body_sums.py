@@ -9,7 +9,9 @@ His body's everyday figures, in code (a health sweep, 2026-12-02: each went to t
   times his weight from his last weigh-in (else 180 lb, said as assumed), for the hours or minutes said (an hour
   unless said).
 - **Rules of thumb** (`body_rule`, `RULES`): water a day (the National Academies' figures, and in the heat), sleep
-  (seven or more hours, the CDC's), how much exercise a week (the CDC's 150 minutes and two strength days).
+  (seven or more hours, the CDC's) and sleeping better, how much exercise a week (the CDC's 150 minutes and two
+  strength days), a healthy resting heart rate and blood pressure (the American Heart Association's, adults', with
+  when to call 911), steps a day, rest between sets, push-ups and starting to run.
 
 Usual guidance, said as that, never a diagnosis. Read only.
 """
@@ -145,17 +147,19 @@ RULES = (
      "or 75 of hard (running, splitting wood fast), and strength work for every major muscle group on 2 or more days. "
      "Heavy homestead days count; a rest day after a hard one helps you recover."),
     # the body's next rules of thumb (a sweep, 2026-12-02: each went to the model)
-    (r"\b(?:normal|healthy|good|resting|target)\b[^?]*\bheart ?rate\b|\bheart ?rate\b[^?]*\b(?:normal|healthy|should|"
-     r"too (?:high|low)|range|zone)\b",
+    (r"\b(?:normal|healthy|good|resting|target|should|supposed)\b[^?]*\bheart ?rate\b|\bheart ?rate\b[^?]*\b(?:normal|"
+     r"healthy|should|too (?:high|low)|range|zone)\b",
      "A resting heart rate of 60 to 100 beats a minute is normal for adults (the American Heart Association), and a "
-     "fit person's can sit at 40 to 60. Take it sitting still in the morning, 30 seconds times two. Exercise's target "
-     "zone is about 50 to 85% of 220 minus your age. A resting rate over 100 or under 50 with dizziness, fainting, "
-     "chest pain or shortness of breath is a doctor's, today."),
-    (r"\b(?:normal|healthy|good|high|low|ideal)\b[^?]*\bblood pressure\b|\bblood pressure\b[^?]*\b(?:normal|healthy|should "
-     r"be|range|numbers?|mean)\b",
+     "fit person's can sit at 40 to 60 (children's run higher). Take it sitting still in the morning, 30 seconds times two. Exercise's target "
+     "zone is about 50 to 85% of 220 minus your age. With chest pain, fainting or bad shortness of breath, call 911. "
+     "A resting rate over 100, or under 50 when you're not fit, with dizziness or tiredness: a doctor today."),
+    (r"\b(?:normal|healthy|good|high|low|ideal|should|supposed)\b[^?]*\bblood pressure\b|\bblood pressure\b[^?]*\b(?:normal|"
+     r"healthy|should be|range|numbers?|mean)\b",
      "Blood pressure (the American Heart Association's numbers): under 120 over under 80 is normal; 120 to 129 over "
-     "under 80 elevated; 130 to 139 or 80 to 89 high, stage 1; 140 or more, or 90 or more, stage 2. Above 180 over "
-     "120 is a crisis: with chest pain, shortness of breath, weakness, vision or speech trouble, call 911. Take it "
+     "under 80 elevated; 130 to 139 or 80 to 89 high, stage 1; 140 or more, or 90 or more, stage 2. Above 180 on "
+     "top, or above 120 on the bottom, is a crisis: with chest pain, shortness of breath, weakness, vision or speech "
+     "trouble, call 911; without them, rest 5 minutes and take it again, and if it's still that high, call your doctor "
+     "now. These are adults' numbers (a child's go by age). Take it "
      "seated, rested 5 minutes, arm at heart height, a few mornings running; one reading isn't the answer."),
     (r"\bhow many steps\b|\bsteps (?:a|per|each) day\b",
      "About 7,000 to 10,000 steps a day is where the health benefit levels off for most adults (fewer still helps: "
@@ -192,7 +196,7 @@ def body_rule(words: str) -> Optional[str]:
 
 
 def register_body_sum_actions(registry) -> None:
-    """Registers work_burn and body_rule (the Workout app's): read only."""
+    """Registers work_burn and body_rule (the Workout app's): read only; body_rule's ask names every subject it knows."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -202,9 +206,11 @@ def register_body_sum_actions(registry) -> None:
                                                       "wood\".",
          "The calories an hour of homestead work or exercise burns at his weight.",
          ("calories does", "calories burned", "calories do i burn")),
-        ("body_rule", lambda c, w: body_rule(w) or "Which one? I know water a day, sleep and how much to exercise.",
-         "A body rule of thumb: water a day, sleep, how much exercise.", ("how much sleep", "how much water should i "
-                                                                          "drink")),
+        ("body_rule", lambda c, w: body_rule(w) or ("Which one? I know water a day, sleep and sleeping better, how "
+                                                    "much to exercise, a healthy heart rate and blood pressure, steps a "
+                                                    "day, rest between sets, push-ups and starting to run."),
+         "A body rule of thumb: water a day, sleep, exercise, heart rate, blood pressure, steps, sets, push-ups, running.",
+         ("how much sleep", "how much water should i drink")),
     ):
         registry.register(AssistantAction(name=name, domain="workout", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),

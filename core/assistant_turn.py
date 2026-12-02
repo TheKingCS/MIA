@@ -2950,7 +2950,7 @@ _OWN_TOOLS = (
                              r"much (?:exercise|working out) (?:is|do i need|should i do)(?: enough)?|"
                              # the body's next (a sweep, 2026-12-02: each went to the model)
                              r"what(?:'s| is) (?:a |the )?(?:normal|healthy|good|ideal) (?:resting )?(?:heart ?rate|blood "
-                             r"pressure)(?: for (?:a |an )?(?:man|woman|adult|my age|\d+ year old))?|what (?:should|is) (?:my|a|"
+                             r"pressure)(?: for (?:a |an )?(?:man|woman|adult|my age|(?:1[89]|[2-9]\d|1[01]\d) year old))?|what (?:should|is) (?:my|a|"
                              r"the) (?:resting )?(?:heart ?rate|blood pressure) (?:be|supposed to be)|how many steps (?:a|per|each) "
                              r"day(?: should (?:i|you|we) (?:walk|take|get|do))?|how many steps should (?:i|you|we) (?:walk|take|"
                              r"get|do)(?: (?:a|per|each) day)?|how long should (?:i|you|we) rest between sets|how many (?:push "
