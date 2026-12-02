@@ -1,0 +1,176 @@
+"""
+core.power_sums
+=================
+
+Off-grid power's everyday sizing said in his words, in code (an off-grid sweep, 2026-12-02: each went to the model):
+
+- **A battery's runtime** (`battery_run`): the hours a battery of so many amp-hours (at 12 V unless said) runs a load
+  of so many watts, through an inverter at about 90% for AC loads, at the usable share for its chemistry (lithium
+  iron phosphate about 90%, lead-acid 50% so it lasts).
+- **A charge controller** (`charge_controller`): an MPPT controller's amps for so many watts of panels at the
+  battery's voltage (watts over volts, plus 25% for cold, bright days), at 12, 24 and 48 V when the bank's voltage
+  isn't said.
+- **An inverter** (`inverter_size`): the running watts of the loads said plus 25%, and the starting surge a motor
+  takes (about three times its running watts); asked for the loads when there are none.
+- **A battery bank's amp-hours** (`amp_hours_needed`): a day's watt-hours (or kWh) said, over the battery's voltage
+  and its usable share, for the days of autonomy said (1 unless said).
+
+Figures are the usual rules of thumb, said as such. Read only.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+INVERTER_EFF = 0.9
+USABLE = {"lithium": 0.9, "lead": 0.5}
+MOTOR_SURGE = 3
+
+
+def _clean(words: str) -> str:
+    """Pure logic. His words with thousands commas dropped."""
+    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
+
+
+def _volts(said: str) -> Optional[float]:
+    """Pure logic. The battery's voltage his words give ("24 volt", "48v"), or None."""
+    found = re.search(r"\b(12|24|36|48)\s*-?\s*(?:v|volts?)\b", said, re.I)
+    return float(found.group(1)) if found else None
+
+
+def _chemistry(said: str) -> str:
+    """Pure logic. "lead" for lead-acid, AGM, gel or flooded batteries, else "lithium"."""
+    return "lead" if re.search(r"\b(?:lead|agm|gel|flooded|deep cycle lead|golf cart|wet cell)\b", said, re.I) else \
+        "lithium"
+
+
+def battery_run(context, words: str = "") -> Optional[str]:
+    """For "how long will a 100ah battery run a 50 watt light?": the hours (see the module's opening); None without
+    the amp-hours and the watts."""
+    said = _clean(words)
+    ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
+    watts = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:w|watts?)\b(?!\s*(?:panels?|of panels))", said, re.I)
+    if not ah or not watts:
+        return None
+    count = re.search(r"\b(\d+|two|three|four|six|eight)\s+(?:[\w-]+\s+){0,4}?batteries\b", said, re.I)
+    n = ({"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8}.get(count.group(1).lower()) or int(count.group(1))
+         if count else 1)
+    volts = _volts(said) or 12.0
+    kind = _chemistry(said)
+    load = float(watts.group(1))
+    if load <= 0:
+        return None
+    dc = re.search(r"\b(?:dc|12 ?v (?:light|fan|fridge|pump)|usb)\b", said, re.I)
+    eff = 1.0 if dc else INVERTER_EFF
+    stored = float(ah.group(1)) * n * volts
+    usable = stored * USABLE[kind] * eff
+    hours = usable / load
+    bank = (f"{n} x {float(ah.group(1)):g} Ah batteries" if n > 1 else f"A {float(ah.group(1)):g} Ah battery")
+    chem = ("lithium (LiFePO4), about 90% usable" if kind == "lithium"
+            else "lead-acid, 50% used so it lasts")
+    through = "" if dc else ", through an inverter at about 90%"
+    span = f"{hours:,.1f} hours" if hours < 48 else f"{hours:,.0f} hours ({hours / 24:,.1f} days)"
+    assumed = [what for what, given in (("the voltage", _volts(said)), ("lead-acid", kind == "lead"))
+               if not given]
+    tail = f" (I took 12 V and lithium; say {' or '.join(assumed)} if yours differs.)" if len(assumed) == 2 else (
+        " (I took 12 V; say the voltage if yours differs.)" if "the voltage" in assumed and kind == "lead" else "")
+    return (f"{bank} at {volts:g} V hold{'s' if n == 1 else ''} {stored:,.0f} Wh; as {chem}{through}: about {span} "
+            f"for {load:g} W.{tail}")
+
+
+def charge_controller(context, words: str = "") -> Optional[str]:
+    """For "what size charge controller for 1200 watts of panels?": an MPPT controller's amps at the bank's voltage
+    (watts over volts plus 25%), at 12, 24 and 48 V when it isn't said; None without the panels' watts."""
+    said = _clean(words)
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*(kw|kilowatts?|w|watts?)\b", said, re.I)
+    if not found:
+        return None
+    watts = float(found.group(1)) * (1000 if found.group(2).lower().startswith("k") else 1)
+    panels = re.search(r"\b(\d+)\s+(\d+)\s*(?:w|watts?)\s+panels?\b", said, re.I)
+    if panels:
+        watts = float(panels.group(1)) * float(panels.group(2))
+    volts = _volts(said)
+    sizes = [volts] if volts else [12.0, 24.0, 48.0]
+    parts = []
+    for v in sizes:
+        size = _next_size(watts / v * 1.25)
+        parts.append(f"{v:g} V: {watts / v * 1.25:,.0f} A ({'an' if str(size).startswith('8') else 'a'} {size} A "
+                     "controller)")
+    return (f"For {watts:,.0f} W of panels, an MPPT controller sized at the panels' watts over the battery's volts plus "
+            "25%: " + "; ".join(parts) + ". Check its PV input voltage too: the panels' open-circuit voltage in "
+            "series, raised for your coldest morning, must stay under the controller's limit. A higher battery voltage "
+            "means a smaller controller and thinner wire.")
+
+
+def _next_size(amps: float) -> int:
+    """Pure logic. The next common controller size up from so many amps."""
+    return next((s for s in (10, 20, 30, 40, 50, 60, 80, 100, 150, 200) if s >= amps), math.ceil(amps / 50) * 50)
+
+
+def inverter_size(context, words: str = "") -> str:
+    """For "what size inverter do I need for 1500 watts?": the running watts said plus 25%, and the surge a motor
+    (a well pump, a fridge, a compressor) takes; asks for the loads when no watts are said."""
+    said = _clean(words)
+    found = [float(m.group(1)) * (1000 if m.group(2).lower().startswith("k") else 1)
+             for m in re.finditer(r"\b(\d+(?:\.\d+)?)\s*(kw|kilowatts?|w|watts?)\b", said, re.I)]
+    if not found:
+        return ("What will it run at once? Add up the running watts of what's on together (on the labels, or ask me "
+                "\"how many watts does a fridge use?\"), then add 25%; a pump, fridge or compressor also needs about "
+                "three times its running watts for a moment to start. Pure sine wave for anything with a motor or "
+                "electronics.")
+    running = sum(found)
+    size = running * 1.25
+    motor = re.search(r"\b(?:well pump|pump|fridge|refrigerator|freezer|compressor|motor|saw|ac|air conditioner)\b",
+                      said, re.I)
+    surge = (f" The motor ({motor.group(0)}) needs about {MOTOR_SURGE} times its running watts for a moment to start: "
+             "pick one whose surge rating covers that.") if motor else ""
+    return (f"For {running:,.0f} W running at once: about a {size:,.0f} W inverter (25% over), pure sine wave."
+            f"{surge} At 12 V, much past 2,000 to 3,000 W the cables get very heavy: 24 or 48 V is better there.")
+
+
+def amp_hours_needed(context, words: str = "") -> str:
+    """For "how many amp hours do I need for 3 kWh a day?": the bank's amp-hours at its voltage (12 V unless said),
+    for the days said (1 unless said), at its chemistry's usable share; asks for the day's use when none is said."""
+    said = _clean(words)
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*(kwh|kilowatt ?hours?|wh|watt ?hours?)\b", said, re.I)
+    if not found:
+        return ("How much do you use a day, in kWh or watt-hours? Add up each thing's watts times its hours (or "
+                "ask me about one, like \"how many watts does a freezer use?\"), then I'll size the bank: the day's "
+                "watt-hours over the battery's volts, over its usable share (about 90% lithium, 50% lead-acid).")
+    wh = float(found.group(1)) * (1000 if found.group(2).lower().startswith("k") else 1)
+    days = re.search(r"\b(\d+|two|three|four|five)\s+days?\b", said, re.I)
+    d = ({"two": 2, "three": 3, "four": 4, "five": 5}.get(days.group(1).lower()) or int(days.group(1))) if days else 1
+    volts = _volts(said) or 12.0
+    kind = _chemistry(said)
+    ah = wh * d / volts / USABLE[kind] / INVERTER_EFF
+    chem = "lithium (90% usable)" if kind == "lithium" else "lead-acid (50% used)"
+    alts = "" if _volts(said) else (f" At 24 V that's {ah * 12 / 24:,.0f} Ah; at 48 V {ah * 12 / 48:,.0f} Ah.")
+    return (f"{wh:,.0f} Wh a day for {d} day{'s' if d != 1 else ''}, at {volts:g} V {chem}, through an inverter: "
+            f"about {ah:,.0f} Ah.{alts}")
+
+
+def register_power_sum_actions(registry) -> None:
+    """Registers battery_run, charge_controller, inverter_size and amp_hours_needed (Power's): read only."""
+    from core.assistant_actions import AssistantAction
+
+    words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+             "required": []}
+    for name, fn, description, phrases, ask in (
+        ("battery_run", battery_run, "How long a battery of so many amp-hours runs a load of so many watts.",
+         ("how long will a battery run", "battery run a"), "How many amp-hours, and how many watts does it run?"),
+        ("charge_controller", charge_controller, "The MPPT charge controller's amps for so many watts of panels.",
+         ("charge controller", "what size controller"), "How many watts of panels?"),
+        ("inverter_size", inverter_size, "The inverter size for the loads said, with a motor's surge.",
+         ("what size inverter", "inverter do i need"), ""),
+        ("amp_hours_needed", amp_hours_needed, "A battery bank's amp-hours for a day's use.",
+         ("how many amp hours", "amp hours do i need"), ""),
+    ):
+        registry.register(AssistantAction(name=name, domain="power", description=description, parameters=words,
+                                          handler=lambda c, a, fn=fn, ask=ask: fn(c, str(a.get("question") or "")) or ask,
+                                          prompt_arg="question", trigger_phrases=phrases))

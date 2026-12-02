@@ -20,7 +20,8 @@ each went to the model, and "how many sheets of drywall for a 12 by 12 room?" ha
 A fresh review (2026-12-02) found numbers read from the wrong place; commas, inches and feet, "3 walls", one wall
 and a foundation are now read as said (tests/test_review_of_the_house_and_land_sweeps.py).
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
-  outlets go on a circuit, and the attic insulation a climate wants.
+  outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
+  burns a day.
 
 Figures are the usual trade figures, said as such. Read only.
 """
@@ -247,6 +248,15 @@ def shingles_needed(context, words: str = "") -> str:
 
 # the rules of thumb, each by what his words ask (checked in order)
 RULES = (
+    (r"\b(?:gallons|water)\b.*\b(?:a|one|each|per) (?:person|people)\b",
+     "Water a person a day: 1 gallon for drinking and cooking (the emergency figure; 2 in heat or hard work), about 5 "
+     "to 10 more for frugal washing and dishes, 20 to 30 with a low-flow shower and toilet; a typical house on the "
+     "grid uses 80 to 100. Ask \"how much water should I store?\" for your household's stores."),
+    (r"\b(?:wood ?stove|stove|fire ?place)\b.*\b(?:burn|use|go through)\w*\b|\bhow much (?:fire)?wood\b.*\b(?:a|per) "
+     r"(?:day|night|week)\b",
+     "A wood stove heating a house in cold weather burns about 20 to 40 lb of seasoned hardwood a day (8 to 15 "
+     "splits), half that in spring and fall; a cord weighs about 3,500 to 4,000 lb, so the coldest stretch can take "
+     "about a cord in 3 to 6 weeks. Ask \"how many cords for a winter?\" for your house's size."),
     (r"\bhow deep\b.*\b(?:fence |gate |corner )?posts?\b|\bposts?\b.*\bhow deep\b",
      "A fence post goes into the ground a third to a half of the height it stands above it, at least 2 ft: 2 to 3 ft "
      "for a 6 ft fence, deeper for gate and corner posts, and below the frost line where the ground freezes hard. The "

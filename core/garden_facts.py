@@ -8,7 +8,7 @@ extension guides, said as rules of thumb:
 - **How deep to plant** (`depth`): each crop in the Planner's list (core/garden_plans.CROPS, named by
   core/planting_now.crop_named) and its depth (`DEPTH`): seeds about two to three times as deep as they're wide;
   potatoes 4 inches, hilled as they grow; a transplant at its pot's depth, a tomato deeper, to its first leaves; and
-  the seeds a cell (`SEEDS_A_CELL`: two or three, thinned to one).
+  the seeds a cell or a hole in the garden (`SEEDS_A_CELL`: two or three, thinned to one).
 - **When honey is ready** (`honey_ready`): frames about 80 to 90% capped (the bees cap it once it's under about 18.6%
   water, so a refractometer can check an uncapped frame), and enough left for the bees' winter.
 - **When to harvest** (`harvest_when`): each crop's signs (`HARVEST`) and its days from planting; garlic
@@ -82,7 +82,9 @@ SEEDS_A_CELL = ("Two or three seeds a cell for most crops, then snip all but the
                 "they have true leaves (pulling tears the keeper's roots). One a cell for big, reliable seed (squash, "
                 "cucumbers, melons) and for fresh seed; three or four for old seed or slow, patchy germinators like "
                 "parsley and peppers. Onions, leeks and scallions are sown 4 to 6 a cell and grown as a clump, and a "
-                "beet or chard \"seed\" is a cluster that sends up 2 to 4, so sow one and thin.")
+                "beet or chard \"seed\" is a cluster that sends up 2 to 4, so sow one and thin. Sown straight in the garden: "
+                "corn 2 or 3 a hole, thinned to the strongest; beans and peas one every 2 to 4 inches, no thinning; "
+                "squash, cucumbers and melons 3 or 4 a hill, thinned to 2.")
 
 
 def depth(context, words: str = "") -> str:

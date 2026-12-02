@@ -2224,7 +2224,8 @@ _OWN_TOOLS = (
     # "how much rainwater can I collect?" off his own roof, at his own yearly rain (the fifth sweep: an inch a month
     # assumed); and his yearly rain said, kept
     ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
-                                  r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:my|our|the) roof)?(?: (?:a|each|per) "
+                                  r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:a|an|my|our|the) (?:\d[\d,]* ?(?:sq\.? ?"
+                                  r"ft\.?|square[- ]f(?:oo|ee)t|sqft) )?(?:roof|barn roof|shed roof|metal roof))?(?: (?:a|each|per) "
                                   r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
                                   r"(?:fall)? (?:a|per|each) year(?: here)?|"
                                   # a roof's size said (a sweep, 2026-12-01: "how many gallons does a 1000 sq ft roof
@@ -2522,7 +2523,7 @@ _OWN_TOOLS = (
                                   r"(?: (?:in|out))? (?:my |the |our )?[a-z ]{3,30}?(?: seeds?| sets?| starts?)?|"
                                   # the seeds a cell (a sweep, 2026-12-01: it went to the model)
                                   r"how many (?:[a-z]{3,15} )?seeds (?:should (?:i|we) (?:plant|sow|put) )?(?:per|a|in (?:a|each)"
-                                  r"|for (?:a|each)) (?:cell|hole|plug|seed cell))\s*[?.!]*\s*$",
+                                  r"|for (?:a|each)) (?:cell|hole|hill|plug|seed cell)(?: (?:for|of) (?:my |the )?[a-z ]{3,20}?)?)\s*[?.!]*\s*$",
                                   re.I), True),
     ("honey_ready", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|will) (?:i|we) (?:know|tell) (?:when|if) (?:my |the |our )?"
                                r"honey is ready(?: to (?:harvest|pull|take))?|when (?:should|do|can) (?:i|we) (?:harvest|"
@@ -2816,6 +2817,17 @@ _OWN_TOOLS = (
                                  r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
                                  r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
                                  r"\s*[?.!]*\s*$", re.I), True),
+    # off-grid power's sizing (core/power_sums, a sweep 2026-12-02), the runtime and controller gated on their parse
+    ("battery_run", re.compile(r"^(?=[^?]*\b\d+\s*-?\s*(?:ah|amp ?hours?)\b)(?=[^?]*\b\d+\s*-?\s*(?:w|watts?)\b)\s*(?:hey "
+                               r"mia,? )?how (?:long|many hours) [^?]{5,90}?\s*[?.!]*\s*$", re.I), True),
+    ("charge_controller", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a|how many amps?) (?:mppt |pwm |solar )?"
+                                     r"(?:charge )?controller (?:do (?:i|we) need |should (?:i|we) get )?(?:for|with|to "
+                                     r"handle) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
+    ("inverter_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts?) (?:of )?(?:an? )?(?:solar "
+                                 r")?inverter (?:do (?:i|we) need|should (?:i|we) get|for|to run)[^?]{0,60}?\s*[?.!]*\s*$",
+                                 re.I), True),
+    ("amp_hours_needed", re.compile(r"^\s*(?:hey mia,? )?how many (?:amp ?hours?|ah) (?:of (?:battery|batteries|storage) )?(?:do "
+                                    r"(?:i|we) need|should (?:i|we) have|for)[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
     # the kitchen's figures (core/kitchen_sums, a sweep 2026-12-02); a safe temperature only with a food it knows
     ("safe_temp", re.compile(r"^(?!.*\b(?:smoke|smoker|smoking|oven|fry|fryer|oil|dehydrat\w*|can|canner|canning|freezer|"
                              r"fridge|outside|weather|water|room|house|coop|brooder)\b)\s*(?:hey mia,? )?(?:what (?:internal "
@@ -2873,7 +2885,11 @@ _OWN_TOOLS = (
                               r"have)(?: at)?|what(?:'s| is| should be) (?:the |my )?tire pressure(?: be)?|how many (?:outlets|"
                               r"receptacles|plugs) (?:can|should) (?:i|we|you) (?:put|have) on (?:a|one) \d{2} ?(?:-)?amp "
                               r"circuit|how much (?:attic )?insulation (?:do|should) (?:i|we) (?:need|have|put) (?:for|in) "
-                              r"(?:my|the|our|an) attic|what r-?value (?:for|should) (?:my |the |an )?attic(?: be)?)"
+                              r"(?:my|the|our|an) attic|what r-?value (?:for|should) (?:my |the |an )?attic(?: be)?|"
+                              r"how (?:many gallons(?: of water)?|much water) (?:does|do|should|will) (?:a|one|each) (?:person|"
+                              r"people) (?:need|use|drink)(?: (?:a|per|each) day)?|how much (?:fire)?wood (?:does|will|would) "
+                              r"(?:a|my|the|our) (?:wood ?stove|stove|fire ?place) (?:burn|use|go through)(?: (?:a|per|in a) "
+                              r"(?:day|night|week))?)"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
@@ -4064,7 +4080,8 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a sum or a
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a battery's runtime or a controller only when core/power_sums
+    reads its figures, a sum or a
     loan's payoff only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a livestock fact only for an animal core/animal_facts has, a
@@ -4104,6 +4121,11 @@ def _own_tool_for(context, said: str):
 
             if product_named(context, said) is None:
                 continue  # "am I making money on rentals?", a product he doesn't have: never a product's margin
+        if name in ("battery_run", "charge_controller"):
+            from core import power_sums as _ps
+
+            if (_ps.battery_run if name == "battery_run" else _ps.charge_controller)(context, said) is None:
+                continue  # no amp-hours and watts, no panels' watts: never a runtime made up
         if name == "safe_temp":
             from core import kitchen_sums as _ks
 

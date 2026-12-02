@@ -161,7 +161,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then plain arithmetic, a markup, interest, a loan's payoff and savings growth worked out in code
   (core/money_math.py), never by the model. Then the kitchen: whole tomatoes' water-bath time (USDA), safe cooking
   temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk, honey from a frame
-  (core/kitchen_sums.py).
+  (core/kitchen_sums.py). Then off-grid power: a battery's runtime from Ah and watts, a charge controller, an
+  inverter, a bank's amp-hours (core/power_sums.py); the seeds a hole, a roof's catch "from a 1000 sq ft roof",
+  water a person a day and a stove's wood a day.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
