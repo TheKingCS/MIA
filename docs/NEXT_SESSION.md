@@ -150,6 +150,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   course's own lessons; an aquaponics tank's gallons, fish and grow bed (core/more_sums.tank_numbers).
   A fresh review of those found food matches gone wrong (coffee as a soymilk drink, 80/20 beef as lean), a 24 inch
   tank read as 24 feet, coop ammonia and pond koi sent to aquaponics: fixed, each tested.
+  Then the house and garage: how often a furnace filter, septic tank, tractor's or mower's oil, chainsaw chain,
+  chimney or water heater is seen to when he keeps no task for it (maintenance_said.typical), two-stroke oil at a
+  mix ratio and copper wire for a circuit's amps (core/shop_sums.py). Then a room's drywall (it had been a stud
+  wall), a driveway's gravel, a block wall's blocks and mortar, a roof's shingles, and the rules of thumb (fence post
+  depth, tire pressure, outlets on a circuit, attic insulation) in core/house_sums.py.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

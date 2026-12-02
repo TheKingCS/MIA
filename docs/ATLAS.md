@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2114 files, 445,824 lines; 2114 files describe themselves; 23,834 of 23,980 classes and functions are documented.
+2117 files, 446,338 lines; 2117 files describe themselves; 23,853 of 23,999 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-820 files, 242,531 lines; 11,671 of 11,749 classes and functions documented
+821 files, 242,911 lines; 11,682 of 11,760 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -355,6 +355,7 @@
 - `core/homestead_sums.py`: Three everyday homestead sums worked out in code, never from the model's memory (live sweep, 2026-11-25: each was answered from memory, "around 2 chickens" for a dozen eggs a week among them):
 - `core/homestead_year.py`: The homestead's year at a glance (Jarvis brainstorm 4.4; Zac, 2026-11-23: "homestead skills"): the next twelve months, month by month, from his own records, never a generic calendar:
 - `core/hourly_earnings.py`: What his work really makes an hour (Jarvis brainstorm round 7, 2026-11-24; his businesses): "what do I really make an hour?", "is the workshop worth my time?". The jobs, the ledger and the materials read together.
+- `core/house_sums.py`: A house's and a yard's everyday materials sums and rules of thumb, in code (a house and garage sweep, 2026-12-02: each went to the model, and "how many sheets of drywall for a 12 by 12 room?" had been answered as a stud wall):
 - `core/household_manager.py`: Households (2026-10-01, docs/ROADMAP.md "People and ownership"): MIA is built for anyone, so nothing is shared between people unless they choose it. Every new account starts in a household of its own. Two people share the household things (calendar, kitchen, budget, maintenance, builds, inventory, t
 - `core/household_routines.py`: The Household's web screen (web/household.html; the design canvas's Household, DEC-0113): the household's routines (recurring-mission templates in the "Household" category: laundry, dishes, the trash), each with its current occurrence (today's, or this week's for a weekly one), how far along it is a
 - `core/id_wallet.py`: The ID wallet (DEC-0129 follow-up, Zac 2026-11-08 00:25: "IDs and passports securely and safely stored and legally used or pulled up... same with insurance cards, registrations"). In Security.
@@ -1119,7 +1120,7 @@
 
 ## tests/: the test suite: what each part must do
 
-880 files, 119,820 lines; 9,786 of 9,854 classes and functions documented
+882 files, 119,954 lines; 9,794 of 9,862 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1366,10 +1367,12 @@
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
+- `tests/test_forty_eighth_sweep.py`: A house and yard sweep (2026-12-02): a room's drywall (never a stud wall), a driveway's gravel, a block wall's blocks and mortar, a roof's shingles, and the rules of thumb (a fence post's depth, tire pressure, outlets on a circuit, attic insulation), each in code (core/house_sums) where the model ha
 - `tests/test_forty_fifth_sweep.py`: A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my next appointment?" as the soonest event alone (core/calendar_move.lis
 - `tests/test_forty_first_sweep.py`: A sweep of off-grid power, water and outages (2026-12-01): food in a freezer or fridge without power, FoodSafety.gov's hours (core/outage_plan.food_without_power); how long stored gasoline keeps (core/homestead_sums.FUEL_KEEPS) and a generator's hours on his fuel, now routed; "how many batteries for
 - `tests/test_forty_fourth_sweep.py`: A sweep of decisions (2026-12-01): "should I get goats or pigs?" side by side in the order he said them, "should I get meat rabbits?", "what animals should I start with?" (core/animal_facts.compare, START_WITH, money said through core/region), "how close am I to being self sufficient?" to the self-r
 - `tests/test_forty_second_sweep.py`: A sweep of animal care (2026-12-01): gestation and a due date from the breeding date, breeding age (a doe, goat or rabbit, never guessed), litters, lifespans, hens to a rooster and when pullets lay (core/animal_facts.py); a bird's hatch asked by the bird ("how long do ducks take to hatch?"), and the
+- `tests/test_forty_seventh_sweep.py`: A house and garage sweep (2026-12-02): how often a furnace filter, a septic tank, a tractor's or a small engine's oil, a chainsaw's chain, a chimney or a water heater is seen to, at the usual intervals when he keeps no task for it (core/maintenance_said.typical); the two-stroke oil for his gas at a 
 - `tests/test_forty_sixth_sweep.py`: A greenhouse and aquaponics sweep (2026-12-02): the water's pH, ammonia and testing, feeding the fish and how many, and what grows in the greenhouse in winter, each to the Greenhouse growing course's own lesson (core/lesson_answer, core/greenhouse_path), never a soil's pH, a dog's food or a well's w
 - `tests/test_forty_third_sweep.py`: A garden sweep (2026-12-01): a crop's days to harvest asked as "how long do tomatoes take to grow?" (the harvest answer), a plant's yield from the food plan's own figures, seed potatoes for a row, how long seeds keep, a raised bed's depth and its soil, and his frost date asked plainly (core/garden_f
 - `tests/test_fourth_sweep.py`: A fourth live sweep's misses, answered in code (2026-12-01): when meat birds and rabbits are ready (by age, never by laying: core/broiler_batch.say_when), the hay animals need (core/homestead_sums.hay_needed), what feeding the flock costs (core/flock.say_feed_cost), the cheapest way to heat a house 

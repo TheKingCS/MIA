@@ -12,6 +12,10 @@ The workshop's everyday sums, in code (a sweep of making things, 2026-12-01: eac
   soy wax weighing about 0.86 oz a fluid ounce, a jar filled to about 85%, and the fragrance at 6 to 10% of the wax.
 - **A cutting board's finish** (`food_safe_finish`): food-grade mineral oil and a beeswax board butter, how to put
   them on and keep them up, and what never to use.
+- **Two-stroke mix** (`two_stroke_mix`): the oil for his gallons (or litres) at the ratio he names, 128 fluid
+  ounces a gallon over the ratio; with no ratio, the usual ones and where his engine's is written.
+- **Wire for a circuit** (`wire_for_amps`): the usual copper gauge for the amps (15 A on 14, 20 on 12, 30 on 10, 40
+  on 8, 50 on 6, 60 on 4), aluminum two sizes up, a long run a size up, and the code and an inspection for the work.
 - **Board feet in his words** (`board_feet_said`, `boards_said`): "a 2x6x8", "5 2x4x10s", several at once.
 
 Figures are the usual label and trade figures, said as such. Read only.
@@ -160,9 +164,77 @@ def boards_said(words: str) -> list[tuple[float, float, float, float]]:
     return [b for b in (board_feet_said(p) for p in parts) if b]
 
 
+OZ_A_GALLON, ML_A_GALLON, ML_A_LITRE = 128, 3785, 1000
+_RATIO = re.compile(r"\b(\d{2,3})\s*(?::|to|-)\s*1\b", re.I)
+
+
+def two_stroke_mix(context, words: str = "") -> str:
+    """The two-stroke oil for his gas at the ratio his words give ("50:1", "40 to 1"): fluid ounces and millilitres
+    for the gallons (or litres) named, else for 1, 2 1/2 and 5 gallons; with no ratio, the usual ones and where his
+    engine's own is written."""
+    said = str(words or "")
+    ratio = _RATIO.search(said)
+    if not ratio:
+        return ("Most chainsaws, trimmers and blowers made in the last 20 years run 50 to 1 (2.6 oz of two-stroke oil "
+                "a gallon); some older or other engines 40 to 1 (3.2 oz) or 32 to 1 (4 oz). The engine's own is on the "
+                "fuel cap or in its manual, and the bottle of oil says the ratio it mixes to. Tell me the ratio and the "
+                "gallons and I'll work it out.")
+    r = int(ratio.group(1))
+    if not 16 <= r <= 100:
+        return f"{r} to 1 isn't a two-stroke mix I know; most run 50 to 1, older ones 40 or 32 to 1."
+    litres = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:l|litres?|liters?)\b", said, re.I)
+    if litres:
+        amount = float(litres.group(1))
+        return (f"{amount:g} litre{'s' if amount != 1 else ''} at {r} to 1: {amount * ML_A_LITRE / r:.0f} ml of "
+                "two-stroke oil. Pour the oil in first, then the gas, and shake before each fill.")
+    gal = re.search(r"\b(\d+(?:\.\d+)?|a|one|half a)\s*(?:-\s*)?gal(?:lons?|s)?\b", said, re.I)
+    if gal:
+        g = {"a": 1.0, "one": 1.0, "half a": 0.5}.get(gal.group(1).lower(), None) or float(gal.group(1))
+        sizes = [g]
+    else:
+        sizes = [1.0, 2.5, 5.0]
+    parts = [f"{g:g} gallon{'s' if g != 1 else ''}: {g * OZ_A_GALLON / r:.1f} oz ({g * ML_A_GALLON / r:.0f} ml)"
+             for g in sizes]
+    return (f"At {r} to 1, " + "; ".join(parts) + " of two-stroke oil. Pour the oil in first, then the gas, shake "
+            "before each fill, and use the mix within about a month (longer with stabilizer or ethanol-free gas).")
+
+
+# copper wire for a circuit's breaker: the usual sizes in a house (NM-B cable at its 60 C rating; THHN in conduit can
+# carry more at 75 C, but the breaker and the terminals set the limit)
+COPPER_AWG = ((15, "14"), (20, "12"), (30, "10"), (40, "8"), (50, "6"), (60, "4"))
+_AMPS = re.compile(r"\b(\d{2,3})\s*(?:-\s*)?(?:amps?|a)\b", re.I)
+
+
+def wire_for_amps(context, words: str = "") -> str:
+    """The copper wire gauge for a circuit's amps (`COPPER_AWG`), the aluminum step up, the long-run note, and that
+    the breaker protects the wire; said as the usual sizes, with the local code and an inspection or electrician
+    for the work."""
+    said = str(words or "")
+    found = _AMPS.search(said)
+    if not found:
+        return ("Which circuit, in amps? The usual copper sizes: 15 A on 14 gauge, 20 A on 12, 30 A on 10, 40 A on 8, "
+                "50 A on 6, 60 A on 4.")
+    amps = int(found.group(1))
+    size = next((awg for limit, awg in COPPER_AWG if amps <= limit), None)
+    if size is None:
+        return (f"{amps} A is beyond a branch circuit: a feeder or service that size is sized by its run, its "
+                "conductor type and the code's tables. That one is for an electrician and an inspection.")
+    step = next(limit for limit, awg in COPPER_AWG if awg == size)
+    note = f" (wired as a {step} A circuit would be)" if step != amps else ""
+    long_run = re.search(r"\b(\d{3,4})\s*(?:ft|feet|foot)\b", said, re.I)
+    run = " Runs over about 100 feet go a size bigger for voltage drop."
+    if long_run and int(long_run.group(1)) >= 100:
+        run = (f" At {long_run.group(1)} feet the voltage drop adds up: go a size bigger (about 3% drop is the usual "
+               "aim), more so on 120 V than 240 V.")
+    return (f"{amps} A: {size} gauge copper{note}, the usual size in a house (NM-B cable; aluminum runs two sizes "
+            f"bigger). The breaker is there to protect the wire, so never put a bigger breaker on smaller wire.{run} "
+            "Your local code and the appliance's own "
+            "nameplate have the last word, and a new circuit wants a permit and an inspection, or an electrician.")
+
+
 def register_shop_sum_actions(registry) -> None:
-    """Registers paint_needed and food_safe_finish (the Toolbox's) and candle_wax (the Kitchen's, beside soap): read
-    only, his own words."""
+    """Registers paint_needed, food_safe_finish, two_stroke_mix and wire_for_amps (the Toolbox's) and candle_wax (the
+    Kitchen's, beside soap): read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -172,6 +244,10 @@ def register_shop_sum_actions(registry) -> None:
          ("how much paint", "gallons of paint", "how much stain")),
         ("food_safe_finish", "toolbox", food_safe_finish, "A food-safe finish for a cutting board or butcher block.",
          ("finish for a cutting board", "cutting board oil", "food safe finish")),
+        ("two_stroke_mix", "toolbox", two_stroke_mix, "The two-stroke oil for an amount of gas at a mix ratio (50:1).",
+         ("two stroke mix", "mix ratio", "oil for a gallon", "50 to 1", "50:1")),
+        ("wire_for_amps", "toolbox", wire_for_amps, "The copper wire gauge for a circuit's amps, with the code notes.",
+         ("wire size", "what gauge wire", "wire for a 30 amp", "wire for 20 amps")),
         ("candle_wax", "kitchen", candle_wax, "The wax, fragrance and wicks for a batch of container candles.",
          ("how much wax", "wax for candles", "candle wax")),
     ):

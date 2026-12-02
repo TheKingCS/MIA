@@ -371,6 +371,7 @@ _MATERIALS_ASK = re.compile(r"\bhow many (?:fence posts|posts|t-posts|rails|pick
 # fence, how many posts did that take", "what did the fence guy charge"), a count of parts given as if it were a size
 # ("for 26 fence posts"), or a perimeter ("around the 100 by 200 garden")
 _NOT_MATERIALS = re.compile(r"\b(?:did|built|charged?|paid|bought|used|took|cost me|forum|reply|replied)\b|"
+                            r"\b(?:drywall|sheetrock|gypsum|wallboard)\b|"  # a room's drywall is core/house_sums's
                             r"\b\d+\s+(?:fence\s+)?posts\b|\baround\b|\bperimeter\b", re.I)
 _OTHER_FENCE = re.compile(r"\b(?:barbed|barb|electric|hot wire|woven wire|field fence|rail|split rail|horse|goat|"
                           r"cattle|chain[- ]link|t-?posts?|wire)\b", re.I)

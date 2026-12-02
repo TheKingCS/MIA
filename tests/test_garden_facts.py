@@ -80,10 +80,14 @@ def test_harvest_plants_upkeep_and_a_stove_reach_their_answers_and_others_do_not
 
 
 def test_the_review_s_cases_another_machine_s_oil_a_bed_s_plants_and_a_pie():
-    """The review (2026-12-01): a lawn mower's oil is never the truck's, tires with no task of his are the model's,
-    "for a 4x8 bed" isn't a household's plants, a pie isn't a pumpkin harvest, and roots are dug or pulled."""
-    for words in ("how often should I change the oil in my lawn mower", "how often should I rotate my tires?",
-                  "how many tomato plants do I need for a 4x8 bed", "how many basil plants do I need",
+    """The review (2026-12-01): a lawn mower's oil is never the truck's (since 2026-12-02 its own small-engine interval,
+    tires theirs), "for a 4x8 bed" isn't a household's plants, a pie isn't a pumpkin harvest, and roots are dug or
+    pulled."""
+    from core import maintenance_said
+
+    assert maintenance_said.typical("how often should I change the oil in my lawn mower").startswith("A small four")
+    assert maintenance_said.typical("how often should I rotate my tires?").startswith("Tires: rotated")
+    for words in ("how many tomato plants do I need for a 4x8 bed", "how many basil plants do I need",
                   "how do I know when my pumpkin pie is ready", "when should I pull the beets out of the oven",
                   "what kind of wood stove should I get"):
         assert _route(words) is None, words

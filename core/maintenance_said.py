@@ -13,8 +13,10 @@ core/assistant_turn's `_NOT_DONE`):
   calendar fallback) overdue or due within two weeks, most overdue first; open one-time jobs and the ones never logged
   said as that.
 
-- **How often** (`how_often`): his own task's interval (days, or so many miles or hours), else for an oil change
-  the usual guidance said as that.
+- **How often** (`how_often`): his own task's interval (days, or so many miles or hours), else the usual interval
+  for the job and thing his words name (`TYPICAL`: a car's oil, a furnace filter, a septic tank, a tractor's or a
+  small engine's oil, a chainsaw's chain, a chimney, a water heater, tires, smoke alarms; a house sweep, 2026-12-02:
+  each had been "which job on which thing?"), said as typical guidance with the manual's own figure first.
 
 Read-only. A task found by the words its title and its thing share with his (`_words`), one clear match only.
 """
@@ -105,14 +107,14 @@ def _every(days: int) -> str:
 
 def how_often(context, words: str) -> Optional[str]:
     """For "how often should I change my oil?": the interval his own task keeps on the thing his words name (days, or
-    miles or hours on its meter), a one-time job said as that; else for a car's or truck's oil the usual guidance
-    said as that; None otherwise (the model's: another machine's oil, tires, a furnace filter with no task of his)."""
+    miles or hours on its meter), a one-time job said as that; else the usual interval for the job and thing named
+    (`typical`), also when his task is on another thing than the machine named; None when nothing fits."""
     said = str(words or "")
     task, asset = task_named(context, said)
     if task is not None:
         named_thing = bool(_words(asset.name) & _words(said))
         if not named_thing and _OTHER_MACHINE.search(said):
-            return None  # "the oil in my lawn mower" is never the truck's
+            return typical(said)  # "the oil in my lawn mower" is never the truck's
         what = f"{task.title} on the {asset.name}"
         parts = []
         if getattr(task, "meter_interval", None):
@@ -125,11 +127,69 @@ def how_often(context, words: str) -> Optional[str]:
         if parts:
             return f"{what}: " + ", ".join(parts) + ", as you've set it."
         return f"{what} is a one-time job: no interval is set. Give it one in Maintenance to have it come round again."
+    return typical(said)
+
+
+_ADD = " Add it in Maintenance and I'll say when it's due."
+_CAR_OIL = ("Most cars and trucks today: every 5,000 to 7,500 miles on synthetic oil, 3,000 to 5,000 on conventional, "
+            "and at least once a year; towing, dust and short trips call for the shorter end. Your owner's manual has "
+            "your engine's own. Add it in Maintenance (every so many miles) and I'll say when it's due.")
+# the usual interval for a job on a thing, checked in order (the most exact first): (the thing, the job or None for
+# any, the answer). Typical guidance, said as that; the thing's manual comes first.
+TYPICAL = (
+    (r"\bchain ?saws?\b", r"\boil\b",
+     "A chainsaw's engine is a two-stroke: there's no oil to change. Its oil goes in the fuel (most saws today 50 to 1; "
+     "ask me \"how much oil for a gallon at 50 to 1?\"), and the bar oil reservoir is filled at every fill-up of gas."),
+    (r"\bchain ?saws?\b|\bchains?\b", r"\bsharpen",
+     "A chainsaw chain: a few strokes of the file every tank or two of gas, and straight away when it throws dust instead "
+     "of chips, pulls to one side or you have to push it; after hitting dirt or a rock, before the next cut."),
+    (r"\bchain ?saws?\b", None,
+     "A chainsaw: the air filter cleaned every day it cuts, the chain touched up every tank or two, the bar flipped and "
+     "its groove cleaned every few fills, the spark plug and fuel filter once a season."),
+    (r"\b(?:furnace|hvac|air|ac|a/c|return|heat pump)\b.*\bfilters?\b|\bfilters?\b.*\b(?:furnace|hvac|ac|a/c)\b", None,
+     "A furnace filter: a 1-inch one every 1 to 3 months (every month with pets, dust, a wood stove or while it runs "
+     "hard), a 4 or 5-inch media filter every 6 to 12 months. Hold it to a light: if you can't see through it, it's "
+     "due." + _ADD),
+    (r"\bseptic\b", None,
+     "A septic tank: pumped every 3 to 5 years for a typical household (sooner with a small tank, a big family or a "
+     "garbage disposal), and looked at every 1 to 3 years; the pumper measures the sludge and says when." + _ADD),
+    (r"\btractors?\b", r"\boil\b",
+     "A tractor's engine oil: by its manual's hours, commonly every 100 to 250 hours and at least once a year, the "
+     "first change at about 50 hours on a new one; hydraulic and transmission fluid much longer, often 300 to 600 "
+     "hours. Its hour meter is the clock: add it in Maintenance by hours and I'll say when it's due."),
+    (r"\bgenerators?\b", r"\boil\b",
+     "A generator's oil: the first change after its break-in (about 20 to 25 hours), then every 50 to 100 hours by its "
+     "manual, and at least once a year; more often running hard in heat or dust." + _ADD),
+    (r"\b(?:mowers?|tillers?|snow ?blowers?|atvs?|utvs?|splitters?|pressure washers?|small engines?)\b", r"\boil\b",
+     "A small four-stroke engine (a mower, tiller or splitter): every 50 hours or once a season, whichever comes first, "
+     "the first change at about 5 hours on a new one; check the dipstick before each use." + _ADD),
+    (r"\bchimney|\bflue\b|\bstove ?pipe\b", None,
+     "A chimney: inspected once a year, before the burning season, and swept whenever the creosote is about 1/8 inch "
+     "thick; green wood and slow, smoky fires build it faster." + _ADD),
+    (r"\bwater heater\b|\bhot water (?:heater|tank)\b", None,
+     "A tank water heater: flushed once a year (twice with hard water), the anode rod checked every 3 to 5 years, and "
+     "the relief valve tested once a year." + _ADD),
+    (r"\btires?\b", r"\brotat",
+     "Tires: rotated every 5,000 to 7,500 miles, handily at each oil change; the pressure checked once a month." + _ADD),
+    (r"\bsmoke (?:alarms?|detectors?)\b", None,
+     "Smoke alarms: tested once a month, batteries changed once a year (unless it's a sealed 10-year one), and the "
+     "alarm itself replaced every 10 years." + _ADD),
+    (r"\bwater filters?\b|\b(?:whole[- ]house|sediment) (?:water )?filters?\b", None,
+     "A whole-house sediment filter: every 3 to 6 months, sooner when the pressure drops; a fridge or pitcher filter "
+     "every 6 months." + _ADD),
+    (r"\b(?:cars?|trucks?|vans?|suvs?|jeeps?|vehicles?)\b", r"\boil\b", _CAR_OIL),
+)
+
+
+def typical(words: str) -> Optional[str]:
+    """Pure logic. The usual interval for the job and thing his words name (`TYPICAL`), said as typical guidance; a
+    car's or truck's oil also when "oil" is named with no machine at all; None when nothing in the table fits."""
+    said = str(words or "")
+    for thing, job, answer in TYPICAL:
+        if re.search(thing, said, re.I) and (job is None or re.search(job, said, re.I)):
+            return answer
     if re.search(r"\boil\b", said, re.I) and not _OTHER_MACHINE.search(said):
-        return ("Most cars and trucks today: every 5,000 to 7,500 miles on synthetic oil, 3,000 to 5,000 on "
-                "conventional, and at least once a year; towing, dust and short trips call for the shorter end. Your "
-                "owner's manual has your engine's own. Add it in Maintenance (every so many miles) and I'll say when "
-                "it's due.")
+        return _CAR_OIL
     return None
 
 

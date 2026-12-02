@@ -2562,9 +2562,12 @@ _OWN_TOOLS = (
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
                                    r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of \d{1,2}|\d{1,2} people|my family|"
                                    r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
-    ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:should|do|must) (?:i|we) (?:need to )?(?:change|"
-                                         r"service|replace|rotate|flush|sharpen|clean) (?:the |my |our )?[a-z' ]{3,40}?"
-                                         r"\s*[?.!]*\s*$", re.I), True),
+    ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:(?:should|do|must) (?:i|we) (?:need to )?(?:change|"
+                                         r"service|replace|rotate|flush|sharpen|clean|pump|sweep|inspect) (?:the |my |"
+                                         r"our )?[a-z'/ ]{3,40}?|(?:should|does|do|must) (?:a |the |my |our )?(?:septic "
+                                         r"(?:tank|system)|chimney|furnace filter|water heater)s? (?:be|get|need to be) "
+                                         r"(?:pumped|swept|cleaned|changed|flushed|inspected|replaced))\s*[?.!]*\s*$",
+                                         re.I), True),
     ("stove_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a) (?:wood ?stove|woodstove|wood burner|wood "
                               r"burning stove) (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to heat) (?:an? |my |our "
                               r")?[\d,]+ ?(?:sq(?:uare)?\.? ?(?:ft|feet|foot))(?: (?:house|home|cabin|shop|space))?)?"
@@ -2772,6 +2775,35 @@ _OWN_TOOLS = (
                                     r"boards?|wooden (?:spoons?|bowls?|utensils?))|how (?:do|should) (?:i|we) (?:finish|oil|"
                                     r"seal) (?:a |my |the )?(?:cutting boards?|butcher block|chopping boards?))\s*[?.!]*\s*$",
                                     re.I), False),
+    ("two_stroke_mix", re.compile(r"^\s*(?:hey mia,? )?(?=[^?]*(?:\b\d{2,3}\s*(?::|to)\s*1\b|\btwo[- ]?stroke|\b2[- ]?"
+                                  r"(?:stroke|cycle)\b|\bmix(?:ture)? ratio|\bpremix|\b(?:gas|fuel) mix))(?:how (?:much|many "
+                                  r"(?:oz|ounces|ml)(?: of)?) (?:(?:2|two)[- ]?(?:stroke|cycle) |mix )?oil|what(?:'s| is) the "
+                                  r"(?:mix(?:ture)?|ratio|fuel mix|gas mix|mix ratio)|what (?:mix(?:ture)?|ratio))(?: [^?]{0,60}?)?"
+                                  r"\s*[?.!]*\s*$", re.I), True),
+    ("wire_for_amps", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size|gauge|kind of|awg) (?:of )?(?:copper )?wire|what wire "
+                                 r"size|how (?:big|thick|heavy) (?:of )?(?:a )?wire)(?: (?:do|should|would) (?:i|we) (?:need|use|"
+                                 r"run))? (?:for|on|to run) (?:an? |my |the )?\d{2,3}\s*-?\s*(?:amps?|a)\b[^?]{0,40}?"
+                                 r"\s*[?.!]*\s*$", re.I), True),
+    ("drywall_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:sheets|panels|pieces)(?: of)?) (?:drywall|"
+                                  r"sheetrock|gypsum(?: board)?|wallboard)(?: (?:do|will|would) (?:i|we) need)?(?: (?:for|to "
+                                  r"(?:do|hang|finish|cover)) [^?]{3,60}?)?\s*[?.!]*\s*$", re.I), True),
+    ("gravel_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:yards|tons|cubic yards|loads)(?: of)?) (?:gravel|"
+                                 r"crushed stone|crusher run|road base|crushed rock)(?: (?:do|will|would) (?:i|we) need)? "
+                                 r"(?:for|to (?:do|cover|fill)) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
+    ("blocks_needed", re.compile(r"^\s*(?:hey mia,? )?(?=[^?]*\b(?:walls?|foundation|footing|mortar|cinder|concrete|cmu)\b)"
+                                 r"how (?:many (?:(?:cinder|concrete|cmu) )?blocks|much mortar|many bags of mortar)(?: (?:do|"
+                                 r"will|would) (?:i|we) need)? (?:for|to (?:build|lay)) [^?]{2,60}?\s*[?.!]*\s*$", re.I),
+     True),
+    ("shingles_needed", re.compile(r"^\s*(?:hey mia,? )?how many (?:bundles of |squares of )?shingles(?: (?:do|will|would) "
+                                   r"(?:i|we) need)? (?:for|to (?:do|cover|roof)) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
+    ("house_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how deep (?:should|do|does) (?:i |we )?(?:set |put |bury |dig )?(?:a |"
+                              r"my |the )?(?:fence |gate |corner )?posts?(?: holes?)?(?: (?:be|go))?(?: (?:set|buried|in the "
+                              r"ground))?(?: for [^?]{3,30}?)?|what (?:pressure|psi) (?:should|do) (?:my |the )?tires? (?:be|"
+                              r"have)(?: at)?|what(?:'s| is| should be) (?:the |my )?tire pressure(?: be)?|how many (?:outlets|"
+                              r"receptacles|plugs) (?:can|should) (?:i|we|you) (?:put|have) on (?:a|one) \d{2} ?(?:-)?amp "
+                              r"circuit|how much (?:attic )?insulation (?:do|should) (?:i|we) (?:need|have|put) (?:for|in) "
+                              r"(?:my|the|our|an) attic|what r-?value (?:for|should) (?:my |the |an )?attic(?: be)?)"
+                              r"\s*[?.!]*\s*$", re.I), True),
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
                              r"of|from) (?:a|an|one|my|the) [^?]{0,30}?(?:board|plank|1x\d{1,2}(?:x\d{1,2})?|2x\d{1,2}"
