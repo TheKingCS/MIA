@@ -1043,15 +1043,15 @@ def _named_person(context, prompt: str):
 
 def _person(context, sheet, prompt, today):
     """E13: what they've told MIA about someone (about themselves: their own memories, newest last): their People &
-    Pets record, the memories that name them, and the
+    Pets record, the memories that name them (the newest ten, in order: all_memories() is newest first), and the
     promises, decisions and ideas that involve them."""
     from core.life_notes import describe
 
     if re.search(r"\babout (?:me|myself)\b|\bremember (?:of )?me\b", prompt or "", re.I):
         # him: what he's told her, newest last, never "which person?" (a sweep, 2026-12-02)
         memories = getattr(context, "user_memories", None)
-        mine = list(memories.all_memories() if memories is not None else [])
-        for m in mine[-12:]:
+        mine = list(memories.all_memories() if memories is not None else [])[:12][::-1]  # newest, said in order
+        for m in mine:
             sheet.add(FACT, f"You told MIA: {m.text}", f"Memories ({m.category})" if getattr(m, "category", "")
                       else "Memories")
         if not mine:
@@ -1068,7 +1068,7 @@ def _person(context, sheet, prompt, today):
     memories = getattr(context, "user_memories", None)
     told = [m for m in (memories.all_memories() if memories is not None else [])
             if names & set(re.findall(r"[a-z']+", m.text.lower()))]
-    for m in told[-10:]:
+    for m in told[:10][::-1]:  # all_memories() is newest first: the newest ten, in order
         sheet.add(FACT, f"You told MIA: {m.text}", "Memories")
     notes = getattr(context, "life_notes", None)
     for note in (notes.notes if notes is not None else []):
@@ -1079,11 +1079,12 @@ def _person(context, sheet, prompt, today):
 
 
 def _patterns(context, sheet, prompt, today):
-    """E4, E8: what they keep running into, as they told MIA, and the patterns her code found in their records."""
+    """E4, E8: what they keep running into, as they told MIA (the newest ten, in order), and the patterns her code
+    found in their records."""
     memories = getattr(context, "user_memories", None)
     found = [m for m in (memories.all_memories() if memories is not None else [])
              if m.category == "Struggles & Patterns"]
-    for m in found[-10:]:
+    for m in found[:10][::-1]:  # all_memories() is newest first: the newest ten, in order
         sheet.add(FACT, f"You told MIA: {m.text}", "Memories (struggles and patterns)")
     insights = getattr(context, "insights", None)
     seen = [i for i in (insights.all_insights() if insights is not None else []) if i.source_type == "patterns"]

@@ -482,24 +482,75 @@ def _words(text: str) -> set[str]:
     return {_stem(w) for w in _WORD.findall(text.lower()) if w not in _SKIP}
 
 
-_ABOUT = re.compile(r"\b(?:know|tell me|help me|help|answer)\b[^?]*?\b(?:about|with|on|for|in)\b\s+(?:the |my |our |a |an "
-                    r"|raising |keeping |growing |making |doing )*(?P<topic>[^?]+?)\s*[?.!]*\s*$", re.I)
-_NOT_A_TOPIC = {"thing", "stuff", "anything", "everything", "this", "that", "it", "today", "life", "me"}
+_ABOUT = re.compile(r"\b(?:know|tell me|help me|help|answer|have)\b[^?]*?\b(?:about|with|on|for|in)\b\s+(?:(?:on|for|about|in) )?"
+                    r"(?:the |my |our |a |an |raising |keeping |growing |making |doing )*(?P<topic>[^?]+?)\s*[?.!]*\s*$", re.I)
+_NOT_A_TOPIC = {"thing", "stuff", "anything", "everything", "this", "that", "it", "today", "life", "me", "new", "next",
+                "day", "week", "chang", "time", "good", "best", "way", "all", "about"}
+# his own things ("my goals", "my bills"), a time ("tomorrow", "the weekend") or the weather are his records' and the
+# plans', never a list of tools (the review, 2026-12-02)
+_HIS_OWN_OR_TIME = re.compile(r"\b(?:my|our)\b|\b(?:today|tonight|tomorrow|yesterday|this (?:week|month|year|morning|"
+                              r"evening|weekend)|next (?:week|month)|the weekend|weekend|monday|tuesday|wednesday|thursday|"
+                              r"friday|saturday|sunday|weather|forecast|news|moon)\b", re.I)
+# a description's first clause, for him, unless it's an instruction to the model or an action's
+_FOR_THE_MODEL = re.compile(r"\b(?:the user|use this|use \w+_\w+|NOT\b|when (?:the user|they|he) (?:wants|asks|names)|"
+                            r"they name)|\b[a-z]+_[a-z_]+\b", re.I)
+_ACTION = re.compile(r"^(?:add|create|delete|remove|pause|play|resume|stop|start|set|log|change|rename|update|mark|save|"
+                     r"schedule|cancel|edit|move|open|show|send|draft|record|undo|archive|complete|finish|toggle|turn|"
+                     r"switch|clear|reset|import|export|link|unlink|assign|book|buy|order|pay|post|run|take|give)\b", re.I)
+
+
+def _topic_stem(word: str) -> str:
+    """Pure logic. A topic word's stem, its plurals and possessive folded ("batteries" and "battery", "sheep's" and
+    "sheep" alike), the trailing "e" kept so "car" is never "care"."""
+    word = word.lower().rstrip("'").removesuffix("'s")
+    if word.endswith("ies") and len(word) > 4:
+        word = word[:-3] + "y"
+    for suffix in ("ings", "ing", "es", "ed", "s"):
+        if len(word) > len(suffix) + 2 and word.endswith(suffix):
+            return word[: -len(suffix)]
+    return word
+
+
+def _topic_words(text: str) -> set:
+    """Pure logic. A text's words as `_topic_stem`s, the little and general ones left out."""
+    return {_topic_stem(w) for w in _WORD.findall(text.lower()) if w not in _SKIP} - _NOT_A_TOPIC
+
+
+def _for_him(description: str) -> Optional[str]:
+    """Pure logic. A tool's description as a line for him: its first clause, his said as yours, or None when it's an
+    action ("Add a ..."), an instruction to the model, or names another tool (the review: "you says", "When the user
+    wants" and "use add_maintenance_task" had reached him)."""
+    text = re.split(r"(?<=[a-z0-9)])[.;:](?:\s|$)", (description or "").strip(), maxsplit=1)[0].strip()
+    if not text or _ACTION.match(text) or _FOR_THE_MODEL.search(text):
+        return None
+    text = re.sub(r"\b[Hh]is\b", lambda m: "Your" if m.group(0)[0] == "H" else "your", text)
+    if re.search(r"\b(?:[Hh]e|[Hh]im|[Hh]e's|[Hh]e'd|[Hh]e'll)\b", text):
+        return None  # a verb's person can't be turned safely ("he has", "he says"): left out, never garbled
+    return text
 
 
 def know_about(context, words: str = "") -> Optional[str]:
-    """For "what do you know about goats?" or "what can you tell me about canning?": the tools whose own names and
-    descriptions match the topic (`_words`' stems), up to five, each its own description, so the answer is what she
-    actually answers in code, said to him (a sweep, 2026-12-02: "about goats" had asked which person, "about canning" went to the
-    model); None when the words name no topic or nothing matches."""
+    """For "what do you know about goats?" or "what can you tell me about canning?": her tools whose names and
+    descriptions name every word of the topic (`_topic_words`), up to five, name hits first, each said as its first
+    clause for him (`_for_him`), so the answer is what she actually answers in code (a sweep, 2026-12-02: "about goats"
+    had asked which person, "about canning" went to the model). None when the words name no topic, a whole area (the
+    overview's), his own things, a time or the weather (`_HIS_OWN_OR_TIME`: his records' and the plans'), a person in
+    People & Pets, or nothing matches."""
     found = _ABOUT.search(str(words or ""))
     if not found:
         return None
     topic = found.group("topic").strip()
     if re.fullmatch(r"(?:the |my |our )?(?:homestead|home|land|house|money|business|outdoors|finances?|work|life|"
-                    r"farm)", topic, re.I):
-        return None  # a whole area is the overview's, app by app (`overview`)
-    want = _words(topic) - _NOT_A_TOPIC
+                    r"farm|shop)", topic, re.I) or _HIS_OWN_OR_TIME.search(str(words or "")):
+        return None  # a whole area is the overview's; his own things and times are his records' and the plans'
+    try:
+        from core.question_plans import _named_person
+
+        if _named_person(context, str(words or "")) is not None:
+            return None  # Max the dog, Bill the neighbor: People & Pets' (the person plan)
+    except Exception:  # noqa: BLE001  no people to read: carry on
+        pass
+    want = _topic_words(topic)
     if not want:
         return None
     registry = getattr(context, "assistant_actions", None)
@@ -508,23 +559,19 @@ def know_about(context, words: str = "") -> Optional[str]:
     for action in actions.values():
         if getattr(action, "domain", "") == "system":
             continue
-        name_words = _words(action.name.replace("_", " "))
-        hit = 3 * len(want & name_words) + len(want & _words(action.description or ""))
-        if hit:
-            scored.append((hit, action.name, action.description.rstrip(".")))
+        name_words = _topic_words(action.name.replace("_", " "))
+        text_words = _topic_words(action.description or "")
+        if not want <= (name_words | text_words):
+            continue  # every word of the topic, never one of them
+        line = _for_him(action.description or "")
+        if line:
+            scored.append((len(want & name_words), action.name, line))
     if not scored:
         return None
     scored.sort(key=lambda x: (-x[0], x[1]))
-    def to_him(text: str) -> str:
-        """A tool's description said to him: "his shelf" is "your shelf", "he put up" is "you put up"."""
-        text = re.sub(r"\bhis\b", "your", text)
-        text = re.sub(r"\bhe's\b", "you're", text)
-        text = re.sub(r"\bhe\b", "you", text)
-        return re.sub(r"\bhim\b", "you", text)
-
-    lines = [f"- {to_him(description)}." for _hit, _name, description in scored[:5]]
-    return (f"About {topic}, here's what I answer from my own tables and your records:\n" + "\n".join(lines) +
-            "\nAsk me any of it in your own words.")
+    lines = [f"- {line}." for _hit, _name, line in scored[:5]]
+    return f"About {topic}, here's what I answer from my own tables and records:\n" + "\n".join(lines) + \
+        "\nAsk me any of it in your own words."
 
 
 def can_i(context, thing: str) -> str:
