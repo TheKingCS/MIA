@@ -3235,14 +3235,14 @@ _OWN_TOOLS = (
                               r"edible)|how (?:do|can|should) (?:i|we) (?:start )?forag\w*(?: for [a-z ]{3,20}?)?|when (?:do|does|"
                               r"are) ramps (?:come up|in season|ready|grow)|where do ramps grow|how (?:do|can) (?:i|we|you) make "
                               r"dandelion (?:tea|coffee)|how (?:do|can|should) (?:i|we|you) (?:clean|dress|skin|gut|butcher|"
-                              r"process) (?:a|my|the) (?:wild )?(?:rabbit|squirrel)|how (?:do|can|should) (?:i|we|you) field "
+                              r"process) (?:a|the) (?:wild )?(?:rabbit|squirrel)|how (?:do|can|should) (?:i|we|you) field "
                               r"dress (?:a|my|the) (?:deer|elk|buck|doe)|what (?:caliber|calibre|cartridge|rifle)(?: is best)? "
                               r"(?:for|should i use for|do i need for) (?:a )?(?:deer|elk|hogs?|bear)|when (?:is|does) (?:deer|"
                               r"turkey|duck|elk|bear|hunting) season(?: open| start| begin)?|how (?:do|can|should) (?:i|we|you) "
                               r"sharpen (?:a|my|the) (?:knife|knives|axe|hatchet|machete|blade)|how (?:do|can|should) (?:i|we|you) "
                               r"store (?:my )?(?:ammo|ammunition)|how (?:do|can|should) (?:i|we|you) (?:trap|snare|catch) (?:a |an )?"
                               r"(?:wild )?(?:rabbits?|squirrels?|raccoons?|coons?)|how (?:do|can) (?:i|we|you) set (?:a|up a) "
-                              r"snare|how long can (?:you|a person|someone|i|people|we) (?:survive|live|go|last) without (?:water|"
+                              r"snare|how long can (?:you|a person|someone|people) (?:survive|live|go|last) without (?:water|"
                               r"food))\s*[?.!]*\s*$", re.I), True),
     # off-grid systems (core/offgrid_rules, a sweep 2026-12-02: each went to the model); the table decides, the route
     # needs the system's own word

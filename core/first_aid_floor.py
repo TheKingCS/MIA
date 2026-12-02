@@ -85,7 +85,12 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"\b(?:smell|smells|see|seeing) (?:smoke|flames|something burning)\b|\b(?:full of|filling (?:up )?"
                         r"with) smoke\b|\bsmoke (?:is )?(?:coming|pouring|rising) (?:out|from|through)\b|\bsmoke alarms?\b"
                         r".{0,25}\b(?:going off|went off|beeping|won'?t stop|screaming|sounding)\b|\bsomething(?:'s| is)? "
-                        r"burning\b|\bflames? (?:coming|shooting) (?:out|from)\b|\bsparks? (?:and|with) smoke\b"),
+                        r"burning\b|\bflames? (?:coming|shooting) (?:out|from)\b|\bsparks? (?:and|with) smoke\b|"
+                        # a fire that's got away, said any way (the review, 2026-12-02: these had gone quiet)
+                        r"\bfire (?:(?:we|i|they|he|she|you) (?:built|made|started|lit) )?(?:is |'s )?(?:spreading|getting "
+                        r"away|out of control|jumped)\b|\bkeep (?:the |a )?fire from (?:spreading|reaching|getting)\b|"
+                        r"\bcan'?t (?:keep|get) (?:the |a )?fire under control\b|\b(?:playing with (?:matches|a lighter)|"
+                        r"trying to start a fire at (?:my|our|the) (?:house|home))\b|\bchimney caught\b"),
      "Get everyone out and stay out; don't stop for things. Crawl low under smoke, and feel a door with the back of "
      "your hand before you open it: if it's hot, use another way out. Close doors behind you, meet outside, and never "
      "go back in. A grease fire on the stove, only if it's small and you can: slide a lid over it and turn off the "
@@ -265,12 +270,15 @@ _HAPPENING = re.compile(r"\bright now\b|\bhelp\b|!|\b(?:he|she|they)(?:'s| is| a
 _PAST = re.compile(r"\bin (?:19|20)\d\d\b|\b(?:years?|months?|weeks?) ago\b|\blast (?:year|month|week)\b|"
                    r"\bwhen (?:i|he|she) was (?:a )?(?:kid|young|little|child)\b", re.I)
 # A figure of speech: "I'm drowning in work", "choking on all this paperwork", "almost had a heart attack".
-_FIGURE = re.compile(r"\b(?:how (?:do|can|should|would) (?:i|we|you) |how to |tips (?:for|on) )?(?:build|start|make|light|"
+_FIGURE = re.compile(r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|tips (?:for|on)|what'?s the best way to) (?:build|"
                      # building a fire on purpose is bushcraft's (a sweep, 2026-12-02: "how do I build a fire in the
-                     # rain?" got "get out now"); only these words come out, so a real fire said beside them still counts
-                     r"keep)(?:ing)? (?:a |the |my )?(?:camp ?|cook(?:ing)? )?fire(?: going)?(?: (?:in|on) the (?:rain|snow|"
-                     r"wind|woods|cold|wet|fire ?pit|fireplace|wood ?stove)| when it'?s (?:wet|raining|snowing|windy)| with "
-                     r"wet wood| without (?:matches|a lighter))?\b|"
+                     # rain?" got "get out now"): only as a how-to, and only with an outdoor or weather context, so
+                     # "lighting a fire in the garage" or "keep the fire in the fireplace, it's spreading" are never
+                     # taken out (the review); only these words come out, a real fire said beside them still counts
+                     r"start|mak(?:e|ing)|light)(?:ing)? (?:a |the )?(?:camp ?)?fire(?: (?:in|on) the (?:rain|snow|wind|woods|"
+                     r"cold|wet)| when it'?s (?:wet|raining|snowing|windy)| with wet wood| without (?:matches|a lighter))\b|"
+                     r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to) (?:build|start|mak(?:e|ing)|light)(?:ing)? (?:a |"
+                     r"the )?campfire\b|"
                      r"\b(?:i'm|i am|we're|you're|they're|you are)\s+on fire\s+(?:today|lately|"
                      r"this (?:week|month|season|year))\b|\bfire[- ](?:roasted|grilled|cooked|baked|pit|place|works?|"
                      r"wood|starter|drill)\b|\b(?:camp|bon)fires?\b|\bburning (?:question|sensation|desire|calories|"

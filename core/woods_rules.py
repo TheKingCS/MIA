@@ -58,13 +58,14 @@ RULES = (
      "Tapping a maple: when nights freeze and days thaw into the 40s (late winter, often February to March), drill a "
      "5/16 in hole about 1 1/2 to 2 in deep, slightly upward, on the sunny side about 3 ft up, in sound wood a few "
      "inches from last year's holes. Tap in the spout gently (don't split the bark), hang a bucket or run tubing. A "
-     "tree 10 in across takes one tap, 18 in two (ask \"how many taps for a 16 inch maple?\"). About 40 gallons of sap "
+     "tree 10 in across takes one tap, 18 in two (ask \"how many taps for a 16 inch tree?\"). About 40 gallons of sap "
      "boil to a gallon of syrup. Pull the taps when the buds swell (the sap turns bitter)."),
-    (r"\bwild\b[^?]*\b(?:plants?|greens|foods?|edibles?)\b[^?]*\b(?:eat|edible|forage|safe)\b|\b(?:forag\w*)\b",
+    (r"\bwild\b[^?]*\b(?:plants?|greens|foods?|edibles?|berries)\b[^?]*\b(?:eat|edible|forage|safe)\b|\b(?:forag\w*)\b",
      "Foraging safely: eat only what you've identified for certain, with a regional field guide and ideally someone "
      "who knows it in person; many edibles have deadly lookalikes (wild carrot and poison hemlock, for one). Easy, "
-     "low-risk ones to start: dandelion, plantain, lamb's quarters, purslane, chickweed, wood sorrel, cattail shoots, "
-     "blackberries and raspberries, wild grapes, black walnuts and hickory nuts. Avoid roadsides and sprayed ground, "
+     "low-risk ones to start: dandelion, plantain, lamb's quarters, purslane, chickweed, wood sorrel, blackberries and "
+     "raspberries, black walnuts and hickory nuts (wild grapes have a deadly lookalike, Canada moonseed, and cattails "
+     "a toxic iris: learn them in person first). Avoid roadsides and sprayed ground, "
      "take a little from each patch, and never wild mushrooms from words or pictures alone."),
     (r"\bramps?\b",
      "Ramps (wild leeks) come up in early spring, often March to May, in rich, moist hardwood woods before the trees "
@@ -76,7 +77,9 @@ RULES = (
      "for 5 to 10 minutes. Roasted roots (dug in fall, chopped and roasted at about 350 F until brown) make a coffee "
      "stand-in. The young spring leaves are best in salads, less bitter before it flowers. Pick away from roads and "
      "sprayed lawns."),
-    (r"\b(?:clean|dress|skin|butcher|process)\w*\b[^?]*\b(?:rabbits?|squirrels?)\b",
+    # a wild one, never his own raised or pet rabbit (the review, 2026-12-02)
+    (r"^(?![^?]*\b(?:my|our|pet|raised|meat) (?:rabbits?|bunn(?:y|ies))\b)[^?]*?\b(?:clean|dress|skin|butcher|process)\w*\b[^?]*"
+     r"\b(?:rabbits?|squirrels?)\b",
      "Cleaning a rabbit or squirrel: gloves on (wild rabbits can carry tularemia: skip one that's sluggish or easily "
      "caught, and check the liver for white spots). Pinch and cut the skin across the back, pull the two halves apart "
      "toward the head and feet, cut off the head, feet and tail; open the belly carefully without cutting the gut, "
@@ -87,7 +90,14 @@ RULES = (
      "Cut the diaphragm, reach up to cut the windpipe, and roll the insides out; prop it open to cool. Get it to 40 F "
      "or below within a few hours (ask \"how do I process a deer?\" for after). Where chronic wasting disease is "
      "found, follow your state's testing and carcass rules."),
-    (r"\b(?:caliber|calibre|cartridge|round|rifle)\b[^?]*\b(?:deer|elk|hog|bear)\b|\b(?:deer|elk|hog)\b[^?]*\b(?:caliber|calibre|"
+    # elk and bear are heavier game than a deer cartridge (the review, 2026-12-02)
+    (r"\b(?:caliber|calibre|cartridge|round|rifle)\b[^?]*\b(?:elk|moose|bear)\b|\b(?:elk|moose|bear)\b[^?]*\b(?:caliber|calibre|"
+     r"cartridge)\b",
+     "Elk, moose and bear want more than a deer cartridge: .270 Win with heavy bullets at the light end, then 7mm "
+     "magnum, .30-06 and .300 magnums with bonded or monolithic bullets built to penetrate, and a shot you can place "
+     "at your range. A .243 is too light. Your state sets the legal minimums and any rules for bear country (where a "
+     "sidearm or bear spray is often carried too)."),
+    (r"\b(?:caliber|calibre|cartridge|round|rifle)\b[^?]*\b(?:deer|hogs?)\b|\b(?:deer|hogs?)\b[^?]*\b(?:caliber|calibre|"
      r"cartridge)\b",
      "A deer cartridge: most hunters use something from .243 up: .243 Win, 6.5 Creedmoor, .270, .308, .30-06 or the "
      "old .30-30 inside 150 yards, with bullets made for deer, not varmints. What matters most is a shot you can place "
@@ -98,7 +108,12 @@ RULES = (
      "zone and weapon: archery usually opens first (often September or October), then muzzleloader and firearm "
      "seasons in fall and early winter. Its hunting regulations booklet or website has the dates, bag limits and "
      "license and tag rules, and hunter education is required for most first licenses."),
-    (r"\bsharpen\w*\b[^?]*\b(?:knife|knives|blade|axe|hatchet|machete)\b",
+    (r"\bsharpen\w*\b[^?]*\b(?:axe|hatchet|maul)\b",
+     "Sharpening an axe: clamp it, then a mill bastard file pushed from the edge back into the cheek (away from the "
+     "edge, on the push stroke only), keeping the factory angle and a gentle curve, both sides evenly until a burr "
+     "forms; finish with a puck stone in small circles. Gloves on, and a file guard. A splitting maul wants a blunter "
+     "edge than a felling axe."),
+    (r"\bsharpen\w*\b[^?]*\b(?:knife|knives|blade|machete)\b",
      "Sharpening a knife on a stone: hold the blade at a steady angle (about 15 to 20 degrees, about two stacked "
      "coins under the spine), push the edge across the stone as if slicing a thin layer off it, heel to tip, until a "
      "burr forms along the whole other side; then the same on that side, then finer grits, then a few light strokes "

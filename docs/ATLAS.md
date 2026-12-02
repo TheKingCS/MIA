@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2177 files, 455,694 lines; 2177 files describe themselves; 24,198 of 24,344 classes and functions are documented.
+2177 files, 455,739 lines; 2177 files describe themselves; 24,199 of 24,345 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-845 files, 249,438 lines; 11,846 of 11,924 classes and functions documented
+845 files, 249,461 lines; 11,846 of 11,924 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1144,7 +1144,7 @@
 
 ## tests/: the test suite: what each part must do
 
-918 files, 122,783 lines; 9,975 of 10,043 classes and functions documented
+918 files, 122,805 lines; 9,976 of 10,044 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
