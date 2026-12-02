@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-01 (the homestead OS sweeps, through the forty-first), by
+session. Last updated: 2026-12-02 (the homestead OS sweeps, through the forty-fifth), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -81,7 +81,24 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   The reviews found answers that took questions they shouldn't (K-0522, K-0524); tests/test_route_anchors.py now
   fails on any route that doesn't end at the end of his words (K-0523). Still the model's: a market garden's income,
   sun hours in a month (needs NREL data for his place).
-- Waiting on Zac (docs/WAITING_ON.md): reinstall Ollama (0zz9), the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
+- The next day (2026-12-02, sweeps 42 to 45, two more fresh reviews):
+  - livestock (core/animal_facts.py): gestation and a due date from a breeding date (its year, a planned breeding
+    and a long-ago one read right), breeding age, litters, lifespans, weaning, weights, space, a pig's feed, the coop's
+    cleaning, worming goats by need; and the choice itself: "should I get goats or pigs?" side by side, what to start
+    with;
+  - the garden's numbers (days to harvest, a plant's yield, seed potatoes, seeds' keeping, a raised bed's depth and
+    soil, his frost date), his bills asked plainly and his hourly rate kept by voice (core/bills_said.py), a food's
+    calories and protein from the USDA table (core/nutrition_said.py), his next appointment;
+  - decisions: firewood sold or burned against his own fuel prices, solar or a generator for his essentials, a
+    tractor bought or rented, what to charge to build a coop or shed for someone (materials, his hours, a margin);
+  - follow-ups to the day's choices made whole ("what about rabbits?", "a log splitter", "24").
+  The reviews found misread numbers and names ("does" as a goat, a 2 ft bed as 2 inches, 8 oz candles as eight, "car"
+  matching a carpet bill: K-0525) and branches taking other questions; all fixed and tested.
+- The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
+  features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
+  first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
+- Waiting on Zac (docs/WAITING_ON.md): his layout brainstorm (0zzA), reinstall Ollama (0zz9), the printer and Etsy
+  steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely
 according to spec sheets and brainstorm how to make MIA more Jarvis like ... and finish out the 3d printing set up").
