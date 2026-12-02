@@ -26,27 +26,70 @@ log = get_logger(__name__)
 
 LB_A_KG = 2.2046
 ASSUMED_LB = 180
-# (what his words name, the activity as said, its MET), checked in order, the most exact first
+# (what his words name, the activity as said, its MET), checked in order, the most exact first; the review
+# (2026-12-02) found "mowing hay" taken as a push mower, "bucking hay" as a chainsaw, "running errands" as a run and
+# fencing the sport as fence posts
 METS = (
     (r"\b(?:split\w*|chop\w*)\b[^?]*\b(?:wood|logs?|firewood)\b|\b(?:wood|firewood)\b[^?]*\b(?:split\w*|chop\w*)\b",
-     "splitting wood by hand", 6.3),
+     "splitting wood by hand at a steady pace", 6.3),
     (r"\bstack\w*\b[^?]*\b(?:wood|firewood)\b|\b(?:carry|haul)\w*\b[^?]*\b(?:wood|firewood)\b",
      "stacking or carrying firewood", 5.0),
     (r"\bshovel\w*\b[^?]*\bsnow\b|\bsnow\b[^?]*\bshovel\w*\b", "shoveling snow", 5.3),
-    (r"\b(?:chain ?saw|cutting wood|bucking)\b", "cutting wood with a chainsaw", 4.5),
-    (r"\b(?:fenc\w*|post hole|digging post|driving (?:t-?)?posts?)\b", "fencing and digging post holes", 6.0),
+    (r"\b(?:mow\w*|cut\w*|rak\w*|tedd\w*|bal\w*) hay\b[^?]*\b(?:tractor|baler)\b|\b(?:mow\w*|cutting|raking|tedding) hay\b|"
+     r"\b(?:driving|on) (?:the |a )?tractor\b", "driving a tractor (mowing or raking hay)", 2.5),
+    (r"\b(?:buck\w*|stack\w*|throw\w*|load\w*|unload\w*|toss\w*) (?:the )?(?:hay|bales?)\b|\bhay bales?\b|\bhaying\b",
+     "loading and stacking hay bales", 7.0),
+    (r"\b(?:chain ?saw|cutting (?:fire)?wood|bucking (?:logs?|wood|firewood|trees?)|felling)\b",
+     "cutting wood with a chainsaw", 4.5),
+    (r"(?![^?]*\b(?:sword|foil|epee|sabre|saber|sport|fencing class|fencing lesson)\b)\b(?:fenc\w*|post holes?|"
+     r"digging posts?|driving (?:t-?)?posts?)\b", "fencing and digging post holes", 6.0),
     (r"\b(?:dig\w*|shovel\w*|spad\w*)\b", "digging and shoveling", 5.0),
-    (r"\b(?:push mow\w*|mowing with a push|push mower|mow\w*)\b", "mowing with a push mower", 5.5),
+    (r"\b(?:push mow\w*|push mower|mow\w* (?:the )?(?:lawn|grass|yard))\b|^\s*(?:hey mia,? )?[^?]*\bmowing\b",
+     "mowing with a push mower", 5.5),
     (r"\b(?:weed\w*|planting|gardening|garden work)\b", "gardening and weeding", 3.8),
-    (r"\b(?:bal\w* hay|stack\w* hay|hay(?:ing)?|throwing bales)\b", "loading and stacking hay bales", 7.0),
     (r"\b(?:muck\w*|clean\w* (?:the )?(?:stalls?|barn|coop))\b", "mucking stalls", 6.0),
-    (r"\b(?:roof\w*|framing|carpentry|building)\b", "framing and building", 5.0),
+    (r"\b(?:roof\w*|framing|carpentry|building (?:a |the |my )?(?:shed|coop|barn|house|deck|wall|cabin|fence|porch))\b",
+     "framing and building", 5.0),
     (r"\b(?:hik\w*)\b", "hiking", 6.0),
-    (r"\b(?:run\w*|jog\w*)\b", "running at about 6 mph", 9.8),
-    (r"\b(?:bik\w*|cycl\w*)\b", "cycling at a moderate pace", 6.8),
-    (r"\b(?:swim\w*)\b", "swimming laps", 7.0),
-    (r"\b(?:walk\w*)\b", "walking briskly", 3.5),
+    (r"(?![^?]*\berrands?\b)\b(?:running|jogging|go(?:ing)? for a run|a run)\b", "running at about 6 mph", 9.8),
+    (r"(?![^?]*\b(?:pump|pool pump|filter)\b)\b(?:bik\w*|cycling|riding (?:a |my )?bike)\b",
+     "cycling at a moderate pace", 6.8),
+    (r"\bswimming laps\b|\bswim(?:ming)?\b(?! pool\b)", "swimming, general", 6.0),
+    (r"\b(?:walk\w*)\b(?![^?]*\b(?:the )?dog\b)|\bwalking the dog\b", "walking at a moderate pace (about 3 mph)", 3.5),
 )
+_WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "a": 1, "an": 1}
+_NUM = r"(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|an?)"
+
+
+def _hours(said: str) -> Optional[float]:
+    """Pure logic. The time his words give, in hours: "2 hours", "two hours", "an hour and a half", "2 hours and 30
+    minutes", "90 minutes", "half an hour"; 1 when none is said; None when it's a distance or a vague span ("all day",
+    "3 cords", "3 miles", "a 5k") that needs asking."""
+    text = str(said or "").lower()
+    number = lambda w: _WORD_NUMBERS.get(w) or float(w)  # noqa: E731
+    hours = 0.0
+    found = False
+    h = None if re.search(r"\bhalf an? hour\b", text) else re.search(rf"\b{_NUM}\s*(?:hours?|hrs?)\b(\s+and\s+a\s+half)?",
+                                                                       text)
+    if h:
+        hours += number(h.group(1)) + (0.5 if h.group(2) else 0)
+        found = True
+    elif re.search(rf"\b{_NUM}\s+and\s+a\s+half\s+hours?\b", text):
+        m = re.search(rf"\b{_NUM}\s+and\s+a\s+half\s+hours?\b", text)
+        hours += number(m.group(1)) + 0.5
+        found = True
+    elif re.search(r"\bhalf an? hour\b", text):
+        hours += 0.5
+        found = True
+    m = re.search(rf"\b{_NUM}\s*(?:minutes?|mins?)\b", text)
+    if m:
+        hours += number(m.group(1)) / 60
+        found = True
+    if found:
+        return hours
+    if re.search(r"\ball day\b|\bthe whole day\b|\bcords?\b|\bmiles?\b|\bkm\b|\b\d+\s*k\b|\bacres?\b", text):
+        return None
+    return 1.0
 
 
 def _weight_lb(context) -> tuple[float, bool]:
@@ -65,17 +108,19 @@ def _weight_lb(context) -> tuple[float, bool]:
 
 def work_burn(context, words: str = "") -> Optional[str]:
     """For "how many calories does chopping wood burn?": the activity's MET (`METS`) times his weight in kg times the
-    hours his words give (an hour unless said); None when no activity it knows is named."""
+    hours his words give (`_hours`: an hour unless said; asked for a distance or "all day"); None when no activity it
+    knows is named, or the words ask his day's own total ("today", "a day")."""
     said = str(words or "")
     found = next(((name, met) for pattern, name, met in METS if re.search(pattern, said, re.I)), None)
     if found is None:
         return None
     name, met = found
-    hours = 1.0
-    span = re.search(r"\b(\d+(?:\.\d+)?|an?|half an?)\s*(hours?|hrs?|minutes?|mins?)\b", said, re.I)
-    if span:
-        amount = {"a": 1.0, "an": 1.0, "half a": 0.5, "half an": 0.5}.get(span.group(1).lower()) or float(span.group(1))
-        hours = amount / 60 if span.group(2).lower().startswith("m") else amount
+    if re.search(r"\b(?:today|yesterday|a day|per day|each day|this week|did i)\b", said, re.I):
+        return None  # his day's own total, never one hour's estimate
+    hours = _hours(said)
+    if hours is None:
+        return (f"How long, in hours or minutes? {name.capitalize()} burns about {met * _weight_lb(context)[0] / LB_A_KG:,.0f} "
+                "calories an hour; a distance or a whole day depends on the pace and the breaks.")
     pounds, his = _weight_lb(context)
     kcal = met * pounds / LB_A_KG * hours
     span_said = (f"{hours * 60:.0f} minutes" if hours < 1 else f"{hours:g} hour{'s' if hours != 1 else ''}")
@@ -94,8 +139,8 @@ RULES = (
      "Adults need 7 or more hours of sleep a night (the CDC's guidance), most do best at 7 to 9; the same bedtime "
      "and wake time every day helps more than catching up on weekends. Loud snoring or waking tired after enough hours "
      "is worth a doctor's look."),
-    (r"\bhow (?:often|much|many days)\b[^?]*\b(?:work ?out|exercise|train)\b|\b(?:work ?out|exercise)\b[^?]*\bhow "
-     r"(?:often|much)\b",
+    (r"\bhow (?:often|much|many days)\b[^?]*\b(?:work(?:ing)? ?out|exercis\w*|train\w*)\b|\b(?:work(?:ing)? ?out|"
+     r"exercis\w*)\b[^?]*\bhow (?:often|much)\b",
      "The CDC's guidance for adults: at least 150 minutes of moderate activity a week (brisk walking, steady chores) "
      "or 75 of hard (running, splitting wood fast), and strength work for every major muscle group on 2 or more days. "
      "Heavy homestead days count; a rest day after a hard one helps you recover."),
