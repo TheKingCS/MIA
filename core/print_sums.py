@@ -35,13 +35,18 @@ PRINT_TIME = ("Most small parts take 1 to 4 hours, a phone stand or a planter 4 
               "on a new file.")
 
 _ASKS = (
-    (r"\b(?:how much|what) (?:does it |would it |will it )?cost\w*\b[^?]*\b(?:3d|3-d)? ?print\w*\b|\bcost of (?:a )?"
-     r"(?:3d |3-d )?print\b|\bprint\w*\b[^?]*\bcost\b", "cost"),
-    (r"\bhow much filament\b|\bhow many (?:grams|meters) of filament\b|\bfilament (?:does|will) (?:a|my|the|this) "
-     r"print\b", "filament"),
-    (r"\bhow long (?:does|do|will|would) (?:a |my |the |this )?(?:3d |3-d )?prints? (?:take|run)\b|\bhow long to (?:3d )?"
-     r"print\b|\bhow long\b[^?]*\btake to (?:3d |3-d )?print\b", "time"),
+    (r"\b(?:how much|what) (?:does it |would it |will it )?cost\w*\b[^?]*\b(?:3d|3-d) ?print\w*\b|\bcost of (?:a )?"
+     r"(?:3d |3-d )print\b|\b(?:3d|3-d) print\w*\b[^?]*\bcost\b|\b\d[\d,.]*\s*(?:g|grams?|kg|kilos?|h|hrs?|hours?|"
+     r"min(?:ute)?s?|days?)\b[^?]*\bprint\w*\b[^?]*\bcost\b", "cost"),
+    (r"\bhow much filament (?:does|will|would|do) (?:a|one|the|this|that) (?:3d )?print (?:take|use|need)\b|\bhow much "
+     r"filament (?:for|in) (?:a|one) (?:3d )?print\b|\bhow many (?:grams|meters) of filament (?:does|will|for|in) (?:a|"
+     r"one|the) (?:3d )?print\b", "filament"),
+    (r"\bhow long (?:does|do|will|would) (?:a |this )?(?:3d|3-d) prints? (?:take|run)\b|\bhow long (?:does|do|will|would) "
+     r"it take to (?:3d|3-d) print\b|\bhow long to (?:3d|3-d) print\b", "time"),
 )
+# paper, ink, photos, art, resin, a printer's own price, his own prints and shop, a house or a gun: never these
+_NOT_THESE = re.compile(r"\b(?:printers?|ink|paper|toner|photos?|posters?|canvas|flyers?|documents?|resin|shop|ship\w*|"
+                        r"staples|walgreens|cvs|my|our|left|waste\w*|house|home|building|gun|firearms?|painting)\b", re.I)
 
 
 def _money(value: float) -> str:
@@ -53,21 +58,31 @@ def _money(value: float) -> str:
 
 def print_cost(words: str) -> str:
     """For "how much does it cost to 3d print something?": filament by the gram and power by the hour, worked out
-    for the grams and hours his words give ("a 50 gram print that takes 3 hours"), else the rule with an example."""
+    for the weight and time his words give ("a 50 gram print that takes 3 hours", "1,000 g", "1.5 kg", "3 hours 20
+    minutes", "1h30m", "2 days": the review), one figure when the low and the high come out the same; else the rule
+    with an example."""
     said = str(words or "")
-    grams = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:g|grams?)\b", said, re.I)
-    hours = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?)\b", said, re.I)
+    num = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
+    grams_said = re.search(num + r"\s*(?:g|grams?)\b", said, re.I)
+    kilos = re.search(num + r"\s*(?:kg|kilos?|kilograms?)\b", said, re.I)
+    grams = (float(grams_said.group(1).replace(",", "")) if grams_said else 0.0) + (
+        float(kilos.group(1).replace(",", "")) * 1000 if kilos else 0.0)
+    h_said = re.search(num + r"\s*(?:h|hrs?|hours?)(?=\d|\b)", said, re.I)
+    m_said = re.search(r"(?:\b|(?<=h))(\d+)\s*(?:m|mins?|minutes?)\b", said, re.I)
+    d_said = re.search(num + r"\s*days?\b", said, re.I)
+    hours = (float(h_said.group(1).replace(",", "")) if h_said else 0.0) + (
+        float(m_said.group(1)) / 60 if m_said else 0.0) + (float(d_said.group(1).replace(",", "")) * 24 if d_said else 0.0)
     low_g, high_g = FILAMENT_PER_KG[0] / 1000, FILAMENT_PER_KG[1] / 1000
     power_h = PRINTER_WATTS / 1000 * POWER_RATE
     if grams or hours:
-        g = float(grams.group(1)) if grams else 0.0
-        h = float(hours.group(1)) if hours else 0.0
+        g, h = grams, round(hours, 2)
         low, high = g * low_g + h * power_h, g * high_g + h * power_h
         parts = ([f"{g:g} g of filament {_money(g * low_g)} to {_money(g * high_g)}"] if g else []) + (
             [f"{h:g} hours of power about {_money(h * power_h)}"] if h else [])
         missing = (" Add its grams from the slicer for the filament." if not g else
                    " Add its hours from the slicer for the power." if not h else "")
-        return (f"About {_money(low)} to {_money(high)}: " + "; ".join(parts) + "." + missing + " Wear (nozzles, the "
+        span = _money(low) if _money(low) == _money(high) else f"{_money(low)} to {_money(high)}"
+        return (f"About {span}: " + "; ".join(parts) + "." + missing + " Wear (nozzles, the "
                 "bed, belts) adds a few cents an hour, failed prints more; your time is apart.")
     return (f"Mostly filament: about {_money(low_g * 100)} to {_money(high_g * 100)} per 100 g "
             f"({_money(FILAMENT_PER_KG[0])} to {_money(FILAMENT_PER_KG[1])} a 1 kg spool), plus about "
@@ -77,9 +92,11 @@ def print_cost(words: str) -> str:
 
 
 def print_rule(context, words: str = "") -> Optional[str]:
-    """The answer his words ask (see the module's opening), or None when they ask none of these."""
+    """The answer his words ask (see the module's opening), or None when they ask none of these: a 3D print said as
+    one ("3d", or its grams or hours), never paper, ink, a photo or art print, resin, a printer's own price, his own
+    prints, stock or shop, nor a house or a gun (`_NOT_THESE`, the review)."""
     said = str(words or "")
-    if not re.search(r"\b(?:3d|3-d|print\w*|filament|slicer)\b", said, re.I):
+    if not re.search(r"\b(?:3d|3-d|print\w*|filament|slicer)\b", said, re.I) or _NOT_THESE.search(said):
         return None
     for pattern, kind in _ASKS:
         if re.search(pattern, said, re.I):

@@ -3534,14 +3534,15 @@ _OWN_TOOLS = (
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
                               r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     # a 3D print's usual cost, filament and time (core/print_sums; a sweep, 2026-12-02: each went to the model)
-    ("print_sum", re.compile(r"^(?![^?]*\b(?:my|our)\b)\s*(?:hey mia,? )?(?:how much (?:does|would|will|is) (?:it cost to )?(?:3d|3-d) "
-                             r"print(?: something| a part| a [a-z ]{2,20})?(?: cost)?|how much (?:does|would|will) (?:a|one|"
-                             r"each) (?:3d |3-d )?print(?: of [^?]{2,30})? cost|how much (?:does|would|will) (?:a|an) "
-                             r"\d+(?:\.\d+)? ?(?:g|gram) (?:3d )?print(?: that takes \d+(?:\.\d+)? ?(?:h|hours?))? cost|what(?:'s| is) "
-                             r"the cost of (?:a )?(?:3d |3-d )?print|how much filament (?:does|will|would) (?:a|one|the|"
-                             r"this) (?:3d )?print (?:take|use|need)|how much filament (?:for|in) (?:a|one) (?:3d )?print|"
-                             r"how long (?:does|do|will|would) (?:a |the )?(?:3d |3-d )?prints? take|how long (?:does|do|"
-                             r"will|would) it take to (?:3d|3-d) print [^?]{2,40}?)\s*[?.!]*\s*$", re.I), True),
+    ("print_sum", re.compile(r"^(?![^?]*\b(?:my|our|printers?|ink|paper|photos?|resin|shop|house|home|building|gun|"
+                             r"painting|posters?)\b)\s*(?:hey mia,? )?(?:how much (?:does|would|will|is) (?:it cost to )?"
+                             r"(?:3d|3-d) print(?: something| a part| an? [a-z ]{2,20})?(?: cost)?|how much (?:does|would|"
+                             r"will) (?:a|an) (?:3d|3-d) print(?: of [^?]{2,30})? cost|how much (?:does|would|will) (?:a|an) "
+                             r"\d[\d,.]* ?(?:g|gram|kg|hour|h)s? (?:3d )?print(?: that takes [\d.]+ ?(?:h|hours?|minutes?|"
+                             r"days?))? cost|what(?:'s| is) the cost of (?:a )?(?:3d|3-d) print|how much filament (?:does|"
+                             r"will|would) (?:a|one|the|this) (?:3d )?print (?:take|use|need)|how much filament (?:for|in) "
+                             r"(?:a|one) (?:3d )?print|how long (?:does|do|will|would) (?:a )?(?:3d|3-d) prints? take|how "
+                             r"long (?:does|do|will|would) it take to (?:3d|3-d) print [^?]{2,40}?)\s*[?.!]*\s*$", re.I), True),
     # what a homestead purchase usually costs (core/buying_prices; a sweep, 2026-12-02: a cow, chicks, bees, a tractor
     # and a generator by its watts each went to the model)
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
