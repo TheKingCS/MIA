@@ -59,6 +59,22 @@ def _layers(m: Callable, words: str = "") -> str:
             "without light and about a fifth a year after the second year, and every dozen has to find a buyer.")
 
 
+def _egg_dozen(m: Callable) -> str:
+    """Pure logic. A dozen eggs' usual costs and profit from laying hens (`_layers`' figures), and the share of the
+    eggs that pays the feed (a whole-turn sweep, 2026-12-03: "how much profit on a dozen eggs?" went to the model)."""
+    from core.animal_facts import HEN_FEED_LB_DAY
+
+    feed_lb = HEN_FEED_LB_DAY * 365 / (LAYER_EGGS_A_YEAR / 12)  # a dozen's share of a hen's year of feed
+    cost = (feed_lb * LAYER_FEED_LB[0] + CARTON[0], feed_lb * LAYER_FEED_LB[1] + CARTON[1])
+    profit = (EGG_DOZEN[0] - cost[1], EGG_DOZEN[1] - cost[0])
+    share = (feed_lb * LAYER_FEED_LB[0] / EGG_DOZEN[1], feed_lb * LAYER_FEED_LB[1] / EGG_DOZEN[0])
+    return (f"A dozen eggs from laying hens takes about {feed_lb:.1f} lb of layer feed ({m(feed_lb * LAYER_FEED_LB[0])} "
+            f"to {m(feed_lb * LAYER_FEED_LB[1])}) and a carton, about {m(cost[0])} to {m(cost[1])} in all, so at "
+            f"{m(EGG_DOZEN[0])} to {m(EGG_DOZEN[1])} a dozen about {m(profit[0])} to {m(profit[1])} a dozen clear; selling "
+            f"{share[0]:.0%} to {share[1]:.0%} of the eggs pays the feed. That's in their first two years and before the "
+            "coop, the birds and bedding; log your own feed and eggs and I'll work out yours.")
+
+
 def _pigs(m: Callable) -> str:
     """Pure logic. A feeder pig raised to 250 lb and sold by the half."""
     return (f"Pigs, a feeder raised to about 250 lb in about 6 months: the piglet about {m(75)} to {m(150)}, about 700 lb "
@@ -145,6 +161,8 @@ def _wood_goods(m: Callable) -> str:
 # (what his words name, the sums), the most exact first
 ENTERPRISES = (
     (r"\b(?:meat chickens?|broilers?|cornish cross|meat birds?)\b", _meat_chickens),
+    (r"\b(?:profit|make|clear|earn)\w*\b[^?]*\b(?:a|per|each|on a|on each) dozen(?: eggs?)?\b|\bpay for (?:the |their )?"
+     r"feed\b", _egg_dozen),
     # laying hens named or counted; "selling eggs" or "my hens" are his flock's own figures (get_eggs: the suite)
     (r"(?<!my )(?<!our )\b(?:laying hens?|layers|egg[- ]laying (?:hens|chickens)|\d+ hens)\b", _layers),
     (r"(?<!guinea )\b(?:pigs?|hogs?|feeder pigs?|pork)\b(?! (?:roast|ears|skin|rinds?|belly futures))", _pigs),

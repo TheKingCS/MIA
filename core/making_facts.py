@@ -70,6 +70,17 @@ def brew_sugar(words: str) -> Optional[str]:
 
 # (what his words ask, the answer), checked in order; each asks for its subject with a quantity or how-to word
 RULES = (
+    # a whole-turn sweep, 2026-12-03: these went to the model
+    (r"\bpectin\b",
+     "Pectin goes by its kind and its own tested recipe, so use the insert in its box: one box or pouch makes one "
+     "batch, about 4 to 6 cups of prepared fruit with the sugar it lists. Regular pectin needs its full sugar to set; "
+     "low- or no-sugar pectin is made for less. Never double a batch (it won't set), measure the fruit and sugar "
+     "exactly, and process the jars in a water bath for the time the recipe gives at your altitude."),
+    (r"\bhow long\b[^?]*\b(?:cheese|cheddar|mozzarella|ricotta)\b|\b(?:cheese|cheddar)\b[^?]*\bhow long\b",
+     "Cheese's time: fresh cheeses (queso blanco, ricotta, paneer, farmer's cheese) take about an hour and are eaten "
+     "within a week; mozzarella 1 to 2 hours; a hard cheese like cheddar 4 to 6 hours to make, pressed overnight, then "
+     "aged in a cool, damp place (50 to 55 F): at least 60 days if made from raw milk (the US rule), and 3 to 12 months "
+     "or more for flavor. Parmesan-style cheeses age a year or longer."),
     (r"(?![^?]*\b(?:poison\w*|safe|edible|eat|identify|toxic|wild)\b)(?:\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b[^?]*"
      r"\bmushrooms?\b|\bmushrooms?\b[^?]*\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b|\bgrow\w* (?:shiitake|oyster mushrooms?)\b)",
      "Mushrooms on logs (shiitake the easiest): fresh-cut hardwood, oak best, 3 to 6 in across and 3 to 4 ft long, cut "

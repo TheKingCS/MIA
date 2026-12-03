@@ -218,20 +218,55 @@ YEAR_PER_ADULT = (("grains (wheat, rice, oats, flour, pasta, cornmeal)", 400.0, 
                   ("sugar or honey", 60.0, "lb"), ("powdered milk", 16.0, "lb"), ("cooking oil", 10.0, "qt"),
                   ("salt", 8.0, "lb"))
 _PEOPLE = re.compile(r"\b(?:for|feed|family of|household of|there are|we'?re|we are)\s+(?P<n>\d{1,2}|two|three|four|"
-                     r"five|six|seven|eight)(?!\s*years?\b)(?: (?:of us|people|adults|persons))?\b",
+                     r"five|six|seven|eight)(?!\s*(?:years?|months?|weeks?|days?)\b)(?: (?:of us|people|adults|persons))?\b",
                      re.I)  # never "for 1 year"
 _WORD_NUMBERS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 
 
+# one staple asked on its own: its row of the year (a whole-turn sweep, 2026-12-03: "how much rice should I store
+# for a family of 4?" went to the model)
+_STAPLE = {r"rice|wheat|oats|flour|pasta|cornmeal|grains?": 0, r"beans|lentils|legumes": 1, r"sugar|honey": 2,
+           r"powdered milk|dry milk|milk": 3, r"(?:cooking )?oil": 4, r"salt": 5}
+
+
+def _one_staple(words: str, people: int) -> Optional[str]:
+    """Pure logic. One staple's year for so many people (or the months said), from `YEAR_PER_ADULT`; None when his
+    words name none or several."""
+    said = str(words or "")
+    named = [(m.group(0).lower(), row) for pattern, row in _STAPLE.items()
+             for m in [re.search(rf"\b(?:{pattern})\b", said, re.I)] if m]
+    rows = {row for _w, row in named}
+    if len(rows) != 1:
+        return None
+    word, row = named[0]
+    name, amount, unit = YEAR_PER_ADULT[row]
+    months = re.search(r"\b(\d{1,2}|six|three|nine)\s+months?\b", said, re.I)
+    share = ({"six": 6, "three": 3, "nine": 9}.get(months.group(1).lower()) or int(months.group(1))) / 12 if months else 1
+    span = f"{share * 12:g} months" if months else "a year"
+    total = amount * people * share
+    who = "you" if people == 1 else f"{people} people"
+    if row == 0 and word not in ("grains", "grain"):
+        return (f"{word.capitalize()} is one of the grains: the basic guide stores about {amount:g} lb of grain a person "
+                f"a year, so about {total:,.0f} lb of grain for {who} for {span}. If {word} is your only grain, that's "
+                f"{total:,.0f} lb of {word}; most mix wheat, oats and rice so it's food they'll eat. White rice and wheat "
+                "keep 25 years and more sealed in buckets or Mylar with oxygen absorbers; brown rice and flour far less.")
+    return (f"About {total:,.0f} {unit} of {name} for {who} for {span}: the basic food storage guide's {amount:g} {unit} a "
+            "person a year. Store it cool, dry and dark, sealed, and eat from it so it rotates.")
+
+
 def year_supply(context, words: str = "") -> str:
     """For "how much food do I need to store for a year?": the basic year's storage (`YEAR_PER_ADULT`) for the people
-    his words say (else `prepared.people`, 1 unless he's said), and how far his staples by weight go toward a year."""
+    his words say (else `prepared.people`, 1 unless he's said), and how far his staples by weight go toward a year; one
+    staple asked on its own ("how much rice for a family of 4?") is its row (`_one_staple`)."""
     found = _PEOPLE.search(str(words or ""))
     if found:
         n = found.group("n").lower()
         people = int(n) if n.isdigit() else _WORD_NUMBERS[n]
     else:
         people = _setting(context, "prepared.people", 1)
+    one = _one_staple(words, people)
+    if one:  # one staple asked: its share of the year
+        return one
     who = "you" if people == 1 else f"{people} people"
     lines = ", ".join(f"{amount * people:,.0f} {unit} of {name}" for name, amount, unit in YEAR_PER_ADULT)
     kitchen = getattr(context, "kitchen", None)

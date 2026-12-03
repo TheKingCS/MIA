@@ -3450,6 +3450,12 @@ _OWN_TOOLS = (
                                     r"run)(?: me)?(?: through)?) (?:\d|a |one |two |three |four |five )[^?]{0,40}?\bdays?\b"
                                     r"[^?]{0,30}\s*[?.!]*\s*$", re.I), True),
     # making things (core/making_facts, a sweep 2026-12-02), only when its table has the figure
+    # pectin and cheese's time (a whole-turn sweep, 2026-12-03: they went to the model)
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much pectin (?:for|in|do (?:i|we) (?:need|use) (?:for|in)|per) "
+                               r"[^?]{3,40}?|how (?:do|should) (?:i|we) use pectin|how long (?:does|do|will) (?:it take to "
+                               r"make |homemade )?(?:a )?(?:cheese|cheddar|mozzarella|ricotta)(?: take(?: to make)?| to "
+                               r"make| to age| need to age)?|how long (?:to|should (?:i|we)) age (?:a |my )?(?:cheese|"
+                               r"cheddar))\s*[?.!]*\s*$", re.I), True),
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:sugar|honey) (?:for|in|to make|do (?:i|you|we) (?:need|use) "
                                r"for) (?:a|one|\d+(?:\.\d+)?|two|three|five|six|ten) (?:gallons?|batch) of (?:wine|mead|"
                                r"cider|hard cider|fruit wine)|how (?:long|many "
@@ -4051,6 +4057,13 @@ _OWN_TOOLS = (
                              r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
     # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table
     # decides, so a route here only needs an animal and a care question's shape
+    # a homestead dog (core/animal_care; a whole-turn sweep, 2026-12-03: it went to the model)
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the |a )?(?:best|good|right) (?:dogs?|dog "
+                               r"breeds?|breeds? of dogs?)(?: (?:for|on) (?:a |my |our |the )?(?:homestead|farm|livestock|"
+                               r"guarding \w+|protecting \w+|chickens|goats|sheep))?|(?:which|what) dog (?:should|is best"
+                               r"(?: to)?) (?:i|we)? ?(?:get|guard|protect)\w*(?: (?:for|on) (?:a |my |our |the )?"
+                               r"(?:homestead|farm|livestock|chickens|goats))?|(?:do|should) (?:i|we) (?:need|get) a "
+                               r"livestock guardian (?:dog)?)\s*[?.!]*\s*$", re.I), True),
     ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:(?:why (?:is|are|does|do|did|has|have|won'?t) |my |our |the |what (?:do|"
                                r"should|can) (?:i|we) do (?:if|when|for|about) (?:my |a |an |the )?)?(?:my |the |our |a |an |baby |\d+ )?(?:chickens?|hens?|roosters?|birds?|ducks?|goats?|baby goats?|goat kids?|kid goats?|bucks?|sheep|lambs?|ewes?|cows?|cattle|calf|calves|heifers?|steers?|pigs?|hogs?|piglets?|sows?|rabbits?|bunn(?:y|ies)|horses?|ponies|pony|dogs?|animals?|livestock|flock)[^?]{0,40}?"
                                r"(?:sneez\w*|cough\w*|wheez\w*|bloat\w*|egg[- ]?bound|losing (?:its |their |her |his )?"
@@ -4085,6 +4098,10 @@ _OWN_TOOLS = (
                                    r"(?:an acre of |my )?(?:standing )?timber worth|how much (?:do|does) (?:a )?(?:cutting boards?|"
                                    r"charcuterie boards?|woodworking (?:items|projects|goods)|wood (?:crafts|items|goods)) sell "
                                    r"for|"
+                                   # egg profit a dozen and the eggs that pay the feed (a sweep, 2026-12-03)
+                                   r"how much (?:profit|money) (?:is there |do (?:i|you|we) make )?(?:on|per|from|in) (?:a|each|"
+                                   r"one) dozen(?: eggs?)?|how many (?:eggs|dozens?(?: of eggs)?) (?:do (?:i|we) (?:need|have) "
+                                   r"to|to) sell to pay for (?:the |their |my )?(?:chicken )?feed|"
                                    # a custom board's charge (a whole-turn sweep, 2026-12-03: it went to the model)
                                    r"how much (?:should|can|could|do) (?:i|we) charge for (?:a |an |one |my )?(?:custom |"
                                    r"handmade |end[- ]grain )?(?:cutting|charcuterie|serving) boards?)\s*[?.!]*\s*$", re.I), True),
@@ -4320,6 +4337,14 @@ _OWN_TOOLS = (
                                        r"fertili[sz]er)|what(?:'s| is) (?:a )?(?:good )?(?:homemade|natural|organic|free) "
                                        r"fertili[sz]er(?: for (?:my|the|our) garden)?)\s*[?.!]*\s*$", re.I), False),
     # a year's food storage, worked out (a sweep, 2026-12-01: it and "how many days of food do I have?" went to the model)
+    # one staple (preparedness._one_staple; a whole-turn sweep, 2026-12-03: it went to the model)
+    ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:pounds|lbs) of) (?:white |brown )?(?:rice|wheat|"
+                                   r"oats|flour|pasta|beans|lentils|sugar|honey|salt|powdered milk|cooking oil) (?:do|should|"
+                                   r"would|will) (?:i|we) (?:need to )?(?:store|stock ?pile|put (?:away|by)|keep|have)"
+                                   r"(?: on hand)?(?: (?:for|to feed) (?:a family of (?:\d{1,2}|two|three|four|five|six)|"
+                                   r"(?:\d{1,2}|two|three|four|five|six) (?:people|of us)|us|me|my family|our family))?(?: "
+                                   r"(?:for|to last) (?:a|one|1) year| (?:for|to last) (?:\d{1,2}|six|three|nine) months?)?"
+                                   r"\s*[?.!]*\s*$", re.I), True),
     ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?(?:how much food (?:do|should|would|will) (?:i|we) (?:need to )?"
                                    r"(?:store|stock ?pile|put (?:away|by)|keep)(?: (?:for|to last))? (?:a|one|1) year|how "
                                    r"much food storage (?:do|should|would) (?:i|we) need(?: for (?:a|one) year)?|"

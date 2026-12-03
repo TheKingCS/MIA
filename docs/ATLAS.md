@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2232 files, 465,294 lines; 2232 files describe themselves; 24,603 of 24,749 classes and functions are documented.
+2233 files, 465,447 lines; 2233 files describe themselves; 24,610 of 24,756 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,557 lines; 11,957 of 12,035 classes and functions documented
+850 files, 254,654 lines; 11,959 of 12,037 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-967 files, 127,165 lines; 10,264 of 10,332 classes and functions documented
+968 files, 127,221 lines; 10,269 of 10,337 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1513,6 +1513,7 @@
 - `tests/test_hundred_twenty_fifth_sweep.py`: Making money, through a whole turn (a sweep, 2026-12-03): "how much can I make with 50 laying hens?" (now core/enterprise_sums' laying hens: eggs by the dozen against feed and cartons), a homestead side hustle, a meat chicken's cost said the other way, a side of beef, a custom cutting board's charge
 - `tests/test_hundred_twenty_first_sweep.py`: Homestead questions through a whole turn (a sweep, 2026-12-03) that went to the model: "what's the best wood for smoking?" (the route wanted a meat after it), "how many jars do I need for 20 pounds of tomatoes?" (now that share of a bushel's yield, core/canning_yield), "what's the altitude adjustmen
 - `tests/test_hundred_twenty_second_sweep.py`: A whole-turn sweep (2026-12-03) found these going to the model, each answered by code MIA already had once its words reach it: honey this year, a roof's inch of rain, how long savings last, an emergency fund to save, a doe rabbit's year, the acres of woods firewood takes and the trees in a cord (a n
+- `tests/test_hundred_twenty_sixth_sweep.py`: A whole-turn sweep (2026-12-03) found these going to the model: how much rice to store for a family (now core/preparedness._one_staple, one staple's row of the year, for months too), pectin for a batch and cheese's time (core/making_facts), the best dog for a homestead (core/animal_care), and egg pr
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
