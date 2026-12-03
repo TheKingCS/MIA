@@ -3559,6 +3559,11 @@ _OWN_TOOLS = (
                              r"would|does) (?:a|my|the) \d[\d,]*[- ]miles? (?:round[- ])?trip cost(?: (?:me|in gas))?|how "
                              r"much (?:gas|fuel) (?:to|will it take to) drive \d[\d,]* miles?)\s*[?.!]*\s*$", re.I), True),
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a whole-turn sweep, 2026-12-03: a tire, brakes, the oil
+                              r"how (?:do|can|should) (?:i|we|you) (?:change|put on) (?:a |the |my )?(?:flat |spare )?"
+                              r"tires?(?: on (?:a|my|the) (?:truck|car|trailer))?|how (?:do|can|should) (?:i|we|you) bleed (?:the |my )?"
+                              r"brakes(?: on (?:a|my|the) (?:truck|car))?|(?:what|which) (?:kind of |type of )?oil (?:does|do) "
+                              r"(?:my|the|our) (?:truck|car) (?:take|use|need)|"
                               # a sweep, 2026-12-02: these went to the model
                               r"how long (?:do|does|will|should) (?:truck |car |all[- ]terrain |the |my )?tires? last|what(?:'s| "
                               r"is) (?:a )?(?:good|normal|average|typical) (?:mpg|gas mileage|fuel economy) for (?:a |an )?"
@@ -4069,8 +4074,10 @@ _OWN_TOOLS = (
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
     ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|bath ?tubs?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
                              r"drywall|sheetrock|doors?|hinges?|water heater|pilot|furnace|heat|roofs?|windows?|mo(?:ld|uld)|"
-                             r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer)\b)"
-                             r"\s*(?:hey mia,? )?(?:(?:how (?:do|can|should) (?:i|we|you) (?:fix|unclog|unstick|stop|reset|"
+                             r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer|switch(?:es)?|receptacles?)\b)"
+                             r"\s*(?:hey mia,? )?(?:what size breaker (?:for|do (?:i|we) need for) (?:a |an |my |the )?"
+                             r"(?:electric )?dryer|(?:how (?:do|can|should) (?:i|we|you) (?:fix|unclog|unstick|stop|reset|"
+                             r"replace|wire|install|swap|change|"
                              r"patch|repair|relight|light|clean|get rid of|keep|deal with|(?:re)?caulk)|why (?:is|does|won'?t|are|do|"
                              r"isn'?t|doesn'?t) (?:my |the |our )?|what (?:do|should|can) (?:i|we) do (?:about|if|when|with) "
                              r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
@@ -4482,8 +4489,9 @@ _OWN_TOOLS = (
                               r"(?:feet|foot)|much (?:roof |ground )?(?:space|room|area)))\b.*$", re.I), True),
     # "what should I plant this month?" (the review, 2026-12-01): what's due now from his last frost; "this week" is
     # the garden week's, and a crop named goes to the model with its crop
-    ("what_to_plant", re.compile(r"^\s*(?:hey mia,? )?what (?:can|should) (?:i|we) (?:plant|sow|be planting)(?: (?:right )?now|"
-                                 r"| this month| in the garden(?: now| this month)?)\s*[?.!]*\s*$", re.I), False),
+    ("what_to_plant", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|should) (?:i|we) (?:plant|sow|be planting)(?: (?:right )?now|"
+                                 r"| this month| in the garden(?: now| this month)?)|(?:should|can) (?:i|we) (?:plant|sow) "
+                                 r"(?:anything )?(?:today|now|this week))\s*[?.!]*\s*$", re.I), False),
     # seed starting from his frost (the nineteenth sweep: the model had said "late February or early March")
     ("seed_starting", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) start (?:the |my |our )?(?:seeds|"
                                  r"seedlings|transplants)(?: indoors| inside)?|when (?:do|should) (?:i|we) start seeds "

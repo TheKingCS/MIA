@@ -26,6 +26,24 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a whole-turn sweep, 2026-12-03: these went to the model; household wiring's own rules, safety first
+    (r"\b(?:replace|replacing|change|changing|swap|install\w*|wire|wiring)\b[^?]*\b(?:outlets?|receptacles?|plugs?)\b",
+     "Replacing an outlet: turn its breaker off and check with a non-contact tester that it's dead (both outlets, and "
+     "the box). Note or photograph where each wire goes. Black (hot) to the brass screw, white (neutral) to the silver, "
+     "bare or green (ground) to the green; wrap them clockwise and tighten, never the push-in holes. Kitchens, baths, "
+     "outdoors, garages and basements want a GFCI. Aluminum wire, no ground, scorch marks or anything you're unsure of: "
+     "an electrician. Your local code and permit rules apply."),
+    (r"\b(?:wire|wiring|replace|replacing|install\w*|change|changing)\b[^?]*\b(?:light )?switch(?:es)?\b",
+     "Wiring a single-pole light switch: breaker off and tested dead first. The two hot wires (usually black, or a "
+     "white one marked with black tape as a hot) go on the switch's two brass screws, either way round; the bare or "
+     "green ground to its green screw; neutrals stay joined in the back of the box. Two switches for one light is a "
+     "3-way and wires differently: take a photo of the old one first. Unsure, aluminum wire, or no ground: an "
+     "electrician. Your local code and permit rules apply."),
+    (r"\b(?:breaker|wire|wiring|circuit|amp\w*)\b[^?]*\bdryer\b|\bdryer\b[^?]*\b(?:breaker|wire|circuit|amp\w*)\b",
+     "An electric dryer: a 30 A double-pole breaker, 10 AWG copper (10/3 with ground, four wires) to a NEMA 14-30 "
+     "receptacle, the US code's standard for a new install; an older three-prong 10-30 is grandfathered but not for "
+     "new work. A gas dryer just needs a 120 V 15 or 20 A outlet. A 240 V circuit is an electrician's or a permit job "
+     "in most places; your local code applies."),
     # a tub or shower recaulked (a sweep, 2026-12-03: it went to the model)
     # recaulking, never mold on it (the mold row says fix the water first: the review)
     (r"^(?![^?]*\b(?:mo(?:ld|uld)\w*|mildew\w*|black)\b)[^?]*?(?:\b(?:re)?caulk\w*\b[^?]*\b(?:bath ?tubs?|tubs?|showers?|"

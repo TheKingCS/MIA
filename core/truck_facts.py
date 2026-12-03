@@ -66,6 +66,25 @@ def tongue_weight(context, words: str = "") -> str:
 # (what his words ask, the answer), checked in order; each asks for its own subject, so a tow truck, a ball joint,
 # "carry over" or jumping a fence never gets a hitch's answer (the review, 2026-12-02)
 RULES = (
+    # a whole-turn sweep, 2026-12-03: these went to the model
+    (r"\b(?:change|changing|put on)\b[^?]*\b(?:a |the |my )?(?:flat |spare )?tires?\b|\bflat tire\b[^?]*\bhow\b",
+     "Changing a tire: on flat, firm ground, hazards on, park brake set, a block behind the opposite wheel. Loosen the "
+     "lug nuts a half turn while the wheel's on the ground, jack at the frame point the manual shows, lift it clear, "
+     "take the nuts off and swap the wheel. Snug the nuts in a star pattern, lower it, then tighten them in a star to "
+     "the manual's torque (most trucks 120 to 165 ft-lb), and check them again after 50 miles. Never get under a truck "
+     "held only by a jack."),
+    (r"\bbleed\w*\b[^?]*\bbrakes?\b|\bbrakes?\b[^?]*\bbleed\w*\b",
+     "Bleeding brakes, the two-person way: top up the master cylinder with the fluid on its cap (DOT 3 or 4, never mixed "
+     "with DOT 5), and start at the wheel farthest from it (usually the right rear), then left rear, right front, left "
+     "front. A hose from the bleeder into a bottle of fluid; one presses and holds the pedal, the other opens the "
+     "bleeder a quarter turn and closes it before the pedal's let up; repeat until no bubbles. Keep the master full the "
+     "whole time, and test a firm pedal before driving. Brake fluid lifts paint: wipe spills right away. If the pedal "
+     "still sinks, it goes to a shop."),
+    # the oil's kind only: how much his truck holds is his own record's (the suite), a tractor's the equipment's
+    (r"\b(?:what|which)\b[^?]*\boil\b[^?]*\b(?:truck|car|vehicle)\b[^?]*\b(?:take|use|need)\b",
+     "Your truck's oil is on the oil filler cap or in the owner's manual: most newer gas trucks take 0W-20 or 5W-30 "
+     "synthetic, diesels 15W-40 or 5W-40 (a diesel-rated oil), and most hold about 5 to 8 quarts with the filter. Tell "
+     "me yours (\"the truck takes 6 quarts of 5W-30\") and I'll keep it with its oil change."),
     # a sweep, 2026-12-02: each went to the model
     (r"^(?![^?]*\btrailer\b)[^?]*?(?:\bhow long\b[^?]*\b(?:tires?|tyres?)\b[^?]*\blast\b|\b(?:tires?|tyres?)\b[^?]*\bhow "
      r"(?:long|many miles)\b)",
