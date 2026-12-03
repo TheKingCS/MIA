@@ -4223,6 +4223,16 @@ _OWN_TOOLS = (
                              r"root vegetables|apples)(?: for (?:the )?winter| over (?:the )?winter| long term)?)"
                              r"\s*[?.!]*\s*$", re.I), True),
     # troubleshooting and hard times (core/fix_rules, a sweep 2026-12-02: each went to the model)
+    # a backup plan for the well and water in an outage (core/fix_rules; a whole-turn sweep, 2026-12-03); the well
+    # down now is core/home_trouble's, before this
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our|the|a) (?:backup|back-?up) (?:plan )?(?:if|for when|"
+                            r"for) (?:my |the |our )?well ?pump (?:dies|fails|goes out|stops working|quits)|what (?:do|should|"
+                            r"can) (?:i|we) do (?:if|when) (?:my |the |our )?well ?pump (?:dies|fails|goes out|stops working|"
+                            r"quits|isn'?t working|won'?t (?:run|start|come on|kick on))|(?:my |the |our )?well ?pump "
+                            r"(?:died|stopped working|quit|isn'?t working|won'?t (?:run|start|come on|kick on))|(?:there(?:'s| "
+                            r"is) |we have |i have |got )?no water (?:from|at|in) (?:the |my |our )?(?:well|tap|faucets?|"
+                            r"house|kitchen sink)|how (?:do|can|will) (?:i|we) (?:get|have) water (?:if|when) the (?:power|"
+                            r"electricity) (?:is |goes )?(?:out|down|off))\s*[?.!]*\s*$", re.I), True),
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:(?:what (?:do|should|can) (?:i|we) do |what(?:'s| is) wrong )?(?:if |when |"
                             r"with )?(?:why )?(?:(?:won'?t|doesn'?t|isn'?t|is|does|will) )?)?(?:my |the |our )?(?:[a-z ]{0,15}?)"
                             r"(?:generator|chain ?saw|mower|lawn ?mower|weed ?eater|string trimmer|tiller|leaf blower|small "

@@ -5,7 +5,7 @@ core.fix_rules
 When something on the place won't work or the power's out, the usual checks in order, in code (a sweep of hard
 times, 2026-12-02: each went to the model). `fix_rule` answers by what his words ask (`RULES`, each needing its own
 subject): a generator or a small engine (chainsaw, mower, tiller) that won't start, a wood stove that smokes into
-the house, keeping the house warm without power (carbon monoxide first), how long to boil water, how long stored
+the house, keeping the house warm without power (carbon monoxide first), a backup plan for the well and water in an outage, how long to boil water, how long stored
 water keeps, and what goes in a first aid kit.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
@@ -32,6 +32,15 @@ _NOT_GAS = (r"^(?![^?]*\b(?:solar|standby|whole[- ]house|home backup|backup powe
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a backup for the well, and water when the power's out (a whole-turn sweep, 2026-12-03: each went to the model;
+    # the well down now is core/home_trouble's)
+    (r"\b(?:backup|back-up|plan|prepare|ready|in case)\b[^?]*\bwell\b|\b(?:get|have) water\b[^?]*\b(?:power|electricity)\b"
+     r"[^?]*\b(?:out|down|off)\b",
+     "A backup for the well, in order: stored water first (a gallon a person a day, 10 to 20 for a cow, 1 to 3 for a "
+     "goat, about a gallon for 25 hens), rotated so it stays fresh; a generator about three times the pump's running "
+     "watts, through a transfer switch or an interlock (never a cord into an outlet); and a hand pump fitted beside the "
+     "submersible, which works with no power at all. Keep the well pro's number with the breaker panel. If it's down "
+     "now: say \"the well pump quit\" and I'll walk you through it."),
     (_NOT_GAS + r"(?:[^?]*?)(?:\bgenerators?\b[^?]*\b(?:won'?t|will not|doesn'?t|does not|didn'?t|not) (?:start|run|turn over|fire|crank|stay "
      r"running|keep running)|\bgenerators?\b[^?]*\b(?:starts? (?:and|then) (?:dies|stops|quits)|dies|stalls|keeps "
      r"stalling)\b|\b(?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z]+ )?generators? (?:start|run|starting|running)\b)",

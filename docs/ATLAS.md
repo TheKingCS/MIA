@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2243 files, 466,541 lines; 2243 files describe themselves; 24,658 of 24,804 classes and functions are documented.
+2244 files, 466,587 lines; 2244 files describe themselves; 24,660 of 24,806 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 255,191 lines; 11,968 of 12,046 classes and functions documented
+850 files, 255,211 lines; 11,968 of 12,046 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-978 files, 127,778 lines; 10,308 of 10,376 classes and functions documented
+979 files, 127,804 lines; 10,310 of 10,378 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1513,6 +1513,7 @@
 - `tests/test_hundred_thirty_first_sweep.py`: The truck and the house, through a whole turn (a sweep, 2026-12-03): changing a tire, bleeding brakes and what oil the truck takes (core/truck_facts), replacing an outlet, wiring a light switch and a dryer's breaker (core/house_fixes, each with the breaker off and tested first, and an electrician fo
 - `tests/test_hundred_thirty_fourth_sweep.py`: "What should I learn next?" went to the model (a whole-turn sweep, 2026-12-03). Now core/paths.learn_next says each started path's next step, or with none started the self-reliance and money programs, his own records' first (his flock's chickens, his debts' money basics), and how to start one. "What
 - `tests/test_hundred_thirty_second_sweep.py`: "How many pushups did I do this week?" and "what can I make with chicken and rice?" went to the model (a whole-turn sweep, 2026-12-03). Now an exercise's reps over a period come from his logged sessions (core/assistant_life_actions.exercise_total, "none logged" for one he hasn't), and foods named ar
+- `tests/test_hundred_thirty_seventh_sweep.py`: The well, through a whole turn (a sweep, 2026-12-03): "what's my backup plan if the well pump dies?", "what do I do if my well pump stops working?" and "how do I get water if the power is out?" went to the model. A pump down now is core/home_trouble's urgent steps ("stops working" and "dies" too, ne
 - `tests/test_hundred_thirty_sixth_sweep.py`: "When do I need to order propane?" went to the model (a whole-turn sweep, 2026-12-03). Now core/winter_house .propane_order works his tank's readings out to the day it reaches 20% (the usual time to order), or says to order now; with no readings it stays the model's, never "how many gallons?".
 - `tests/test_hundred_thirty_third_sweep.py`: The house's trouble and his own doings, through a whole turn (a sweep, 2026-12-03): "why is my outlet not working?" and "my dryer won't start" reached core/house_fixes with no rule to say, "my dryer keeps tripping the breaker" got nothing, and "did I feed the chickens today?" went to the model. Now 
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
