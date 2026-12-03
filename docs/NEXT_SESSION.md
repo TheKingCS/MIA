@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fiftieth)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-second)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -322,7 +322,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   alarms, notes and the weather. Still the model's: "plan my weekend" said as a command (the plan matches by
   meaning once the embedding model is back), a timer cancelled or its time left, a stopwatch, how far to town,
   "I'm bored"/"I'm tired", reading his messages or email (the email inbox files are another session's).
-  The twenty-third review didn't reach the today plan's new free-time words: check them next.
+  The today plan's free-time words were checked after it (75d1d424).
+  Then (sweeps 151 and 152): timers' time left and cancelling, the seasons, a product made into stock, "do I
+  have a table saw?". The full suite crashed twice in a Qt extension module (no test failed; the next run
+  passed): intermittent, on the PC's PySide6; if it repeats, run with -p faulthandler to find the test. Still
+  the model's: the materials a build needs and how many he can make, starting a build, materials used, hours
+  in the shop, what's selling best.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
