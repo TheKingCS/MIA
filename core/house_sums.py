@@ -320,42 +320,74 @@ GALLONS_A_CUBIC_FOOT = 7.48
 
 def yard_weight(words: str) -> Optional[str]:
     """Pure logic. For "how much does a cubic yard of compost weigh?": the material his words name (`YARD_WEIGHTS`), a
-    yard's pounds and what 1,000 lb of payload carries of it; None when no material here is named or no weight asked."""
+    yard's pounds and what 1,000 lb of payload carries of it; None when no material here is named or no weight asked. Never the material in his yard ("the sand in my yard")."""
     said = str(words or "")
-    if not re.search(r"\bweigh\w*\b|\bhow heavy\b", said, re.I) or not re.search(r"\b(?:cubic )?yards?\b", said, re.I):
-        return None
+    if not re.search(r"\bweigh\w*\b|\bhow heavy\b", said, re.I) or not re.search(r"\b(?:cubic )?yards?\b", said, re.I) \
+            or re.search(r"\b(?:in|on|from) (?:my|the|our) yard\b", said, re.I):
+        return None  # "the sand in my yard" is no cubic yard (the review)
     row = next((r for r in YARD_WEIGHTS if re.search(rf"\b{r[0]}\b", said, re.I)), None)
     if row is None:
         return None
     name, low, high = row
     loads = 1000 / high
-    return (f"A cubic yard of {name} weighs about {low:,} to {high:,} lb (the top when it's wet): every 1,000 lb of "
+    return (f"A cubic yard of {name} weighs about {low:,} to {high:,} lb (the top when it's wet or packed): every 1,000 lb of "
             f"payload carries about {loads:.1f} of a yard of it at the heavy end. Your truck's payload is on the "
             "door-jamb sticker; check it before you load.")
+
+
+_NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
+_UNIT = r"\s*(\"|''|'|ft|feet|foot|in|inch(?:es)?|m|meters?|metres?)?"
+# another question asked with a pond's size: the chemicals, a pump, watering, soil (the review, 2026-12-02)
+_NOT_VOLUME = re.compile(r"\b(?:chlorine|shock|treat\w*|pumps?|gph|per hour|a (?:day|week)|each (?:day|week)|water(?:ing)? "
+                         r"(?:a|the|my)|need|soil|compost|mulch|dirt|fish|stock\w*|goats?|cows?|round|diameter|circle|"
+                         r"oval)\b", re.I)
+
+
+def _size_in_feet(number: str, unit: Optional[str]) -> Optional[float]:
+    """Pure logic. A size in feet: inches over 12, feet as they are, metres never (None)."""
+    value = float(number.replace(",", ""))
+    unit = (unit or "").lower()
+    if unit.startswith("m"):
+        return None
+    return value / 12 if unit in ('"', "''", "in", "inch", "inches") else value
 
 
 def water_volume(words: str) -> Optional[str]:
     """Pure logic. For "how many gallons in a 10 by 10 by 3 foot pond?": length times width times depth in cubic feet,
     times GALLONS_A_CUBIC_FOOT; a dug pond's sloped sides said as holding about half to two-thirds of that; its depth
-    asked for when not said; None when no gallons of a pond, tank, pool or trough are asked."""
+    asked for when not said. Only a pond, a pool or a cistern (a tank or a trough is core/more_sums.tank_numbers', with
+    its fish and grow bed), each size read with its own unit (inches over 12; "18 inches deep"), never metres, a size
+    of 0, a round one (length times width would be wrong), or another question asked with the size (chlorine, a
+    pump, watering, soil: `_NOT_VOLUME`, the review); None then."""
     said = str(words or "")
-    if not re.search(r"\bgallons?\b", said, re.I) or not re.search(r"\b(?:pond|tank|pool|trough|tote|cistern|"
-                                                                   r"bed|box)\b", said, re.I):
+    if not re.search(r"\bgallons?\b", said, re.I) or not re.search(r"\b(?:pond|pool|cistern)\b", said, re.I) or \
+            _NOT_VOLUME.search(said):
         return None
-    dims = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?"
-                     r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?))?", said, re.I)
+    dims = re.search(_NUM + _UNIT + r"\s*(?:x|by)\s*" + _NUM + _UNIT + r"(?:\s*(?:x|by)\s*" + _NUM + _UNIT + r")?", said,
+                     re.I)
     if not dims:
         return None
-    depth = dims.group(3) or (re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)\s*deep\b", said, re.I) or
-                              re.search(r"\bdeep\b\D{0,6}(\d+(?:\.\d+)?)", said, re.I))
-    depth = depth if isinstance(depth, str) or depth is None else depth.group(1)
-    length, width = float(dims.group(1)), float(dims.group(2))
+    # a unit said once at the end belongs to the depth ("4 by 8 by 24 inch": 4 by 8 feet, 24 inches deep)
+    length = _size_in_feet(dims.group(1), dims.group(2) or (dims.group(4) if not dims.group(5) else None))
+    width = _size_in_feet(dims.group(3), dims.group(4))
+    if dims.group(5):
+        depth = _size_in_feet(dims.group(5), dims.group(6))
+        if depth is None:
+            return None  # metres
+    else:
+        found = re.search(_NUM + _UNIT + r"\s*deep\b", said, re.I)
+        depth = _size_in_feet(found.group(1), found.group(2)) if found else None
+        if found and depth is None:
+            return None  # metres
+    if length is None or width is None or not length or not width:
+        return None  # metres, or a side of 0
+    if depth is None:
+        return (f"How deep? A {length:g} by {width:g} foot pond holds about {length * width * GALLONS_A_CUBIC_FOOT:,.0f} "
+                "gallons for every foot of depth, if its sides were straight.")
     if not depth:
-        return (f"How deep? A {length:g} by {width:g} foot box holds about {length * width * GALLONS_A_CUBIC_FOOT:,.0f} "
-                "gallons for every foot of depth.")
-    d = float(depth)
-    gallons = length * width * d * GALLONS_A_CUBIC_FOOT
-    out = (f"{length:g} by {width:g} by {d:g} feet is {length * width * d:,.0f} cubic feet: about {gallons:,.0f} "
+        return None
+    gallons = length * width * depth * GALLONS_A_CUBIC_FOOT
+    out = (f"{length:g} by {width:g} by {depth:g} feet is {length * width * depth:,.0f} cubic feet: about {gallons:,.0f} "
            f"gallons (7.48 a cubic foot), about {gallons * 8.34:,.0f} lb of water.")
     if re.search(r"\bpond\b", said, re.I):
         out += (f" A dug pond with sloped sides holds about half to two-thirds of that box figure "

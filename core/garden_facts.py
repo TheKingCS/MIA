@@ -299,7 +299,7 @@ def plant_yield(words: str) -> Optional[str]:
 def garden_numbers(context, words: str = "") -> str:
     """For a plant's yield, seed potatoes for a row (rows counted: "2 rows of 25 feet" is 50), how long vegetable
     seeds keep (never chia, grass or flower seed), how deep a raised bed should be, or his frost date, whichever his
-    words ask (see the module's opening). Seeds' years also for "how long can I store seeds?" and "are my old seeds still good?"."""
+    words ask (see the module's opening). Seeds' years also for "how long can I store seeds?" and "are my old seeds still good?". A seed "still good" only with "still" or "old", never "are pumpkin seeds good?"."""
     said = str(words or "")
     if re.search(r"\bseed potato(?:es)?\b", said, re.I):
         feet = re.search(r"(\d[\d,]*)\s*(?:'|ft|foot|feet)\b", said, re.I)
@@ -318,7 +318,8 @@ def garden_numbers(context, words: str = "") -> str:
                  said, re.I):
         return "Which crop? I keep vegetable seed's years."  # never a vegetable seed's answer for grass or chia
     if re.search(r"\bseeds?\b", said, re.I) and re.search(r"\bhow long\b[^?]*\b(?:last|keep|good|viable|store|save)\b|"
-                                                         r"\b(?:still )?(?:good|viable|ok|okay)\b", said, re.I):
+                                                         r"\bstill (?:good|viable|ok|okay)\b|\b(?:old|leftover|last year'?s) "
+                                                         r"(?:[a-z]+ )?seeds?\b", said, re.I):
         # "how long can I store seeds?", "are my old seeds still good?" too (a sweep, 2026-12-02)
         named = [k for k in SEED_YEARS if re.search(rf"\b{k}e?s?\b", said, re.I)]
         if named:

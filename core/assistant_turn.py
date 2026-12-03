@@ -1003,7 +1003,7 @@ def _size_reply(context, prompt: str, thick_only: bool = False):
     which is deep), and "how many square feet is a 10 by 12 room?" its length times width (never a side of 0). None
     otherwise. `thick_only`: only a slab with its thickness said, ahead of the materials list's 4 inches (the
     review). A pond's or a tank's gallons and what a cubic yard of a material weighs too (core/house_sums
-    .water_volume, .yard_weight)."""
+    .water_volume, .yard_weight). "How heavy" is a weight's question too; a tank or a trough stays core/more_sums' fish pond."""
     said = prompt.replace("\u2019", "'")
     found = _SLAB_ASK.match(said)
     if found:
@@ -1019,7 +1019,7 @@ def _size_reply(context, prompt: str, thick_only: bool = False):
         from core import house_sums
 
         worked = house_sums.water_volume(said) or house_sums.yard_weight(said)
-        if worked and re.match(r"\s*(?:hey mia,? )?(?:how many|how much|what)\b", said, re.I):
+        if worked and re.match(r"\s*(?:hey mia,? )?(?:how many|how much|how heavy|what)\b", said, re.I):
             return worked
     found = _ROOM_ASK.match(said) if not thick_only else None
     if found:
@@ -2711,8 +2711,9 @@ _OWN_TOOLS = (
                                   # a sweep, 2026-12-02: these went to the model
                                   r"how long (?:can|should) (?:i|we|you) (?:store|keep|save) (?:garden |vegetable |my |old |"
                                   r"the )?(?:[a-z]+ )?seeds?|how long (?:are|is) (?:garden |vegetable |my |old |the )?(?:[a-z]+ )?"
-                                  r"seeds? (?:good|viable)(?: for)?|(?:are|is) (?:my |these |the )?(?:old |leftover |last "
-                                  r"year'?s )?(?:[a-z]+ )?seeds? (?:still )?(?:good|viable|ok|okay)|"
+                                  r"seeds? (?:good|viable)(?: for)?|(?:are|is) (?:my |these |the )?(?:(?:old|leftover|last "
+                                  r"year'?s) (?:[a-z]+ )?seeds? (?:still )?|(?:my |these |the )?(?:[a-z]+ )?seeds? still )(?:good|"
+                                  r"viable|ok|okay)|"
                                   r"how deep (?:should|does|do|must) (?:a|my|the|our) raised "
                                   r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
                                   r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
@@ -3005,7 +3006,7 @@ _OWN_TOOLS = (
                                r"set|sit)|how many (?:pounds|lbs?) of tomato(?:es)? (?:for|to make|in|per) (?:a|one) (?:quart|"
                                r"pint|jar) of (?:tomato )?sauce)\s*[?.!]*\s*$", re.I), True),
     # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)
-    # "is it going to freeze tonight?" stays the forecast's own answer (the everyday corpus): frost, covering, killing
+    # frost or a freeze tonight, covering, killing (a freeze tonight since the ninety-seventh sweep)
     ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?(?:frost|freeze)(?: tonight| "
                                  r"overnight)|(?:will|is) it (?:going to |gonna )?frost|is "
                                  r"(?:there|it) (?:a )?(?:frost|freeze) (?:tonight|coming tonight|warning tonight)|(?:should|do) "
