@@ -3703,6 +3703,12 @@ _OWN_TOOLS = (
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
                                     r"profit)|profitable))(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
     # his own bills asked plainly (core/bills_said; a money sweep, 2026-12-01: each went to the model)
+    # when a bill is due: his bills' own due dates, most urgent first (a sweep, 2026-12-02: these went to the model)
+    ("list_bills", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our|the) next bill(?: due)?|when (?:is|are) (?:my|"
+                              r"our|the) (?:[a-z]+ )?bills? due|what bills (?:are|do (?:i|we) have) (?:due|coming (?:due|"
+                              r"up)) (?:this week|next week|soon|this weekend|in the next (?:week|7 days|few days))|what(?:'s| is) "
+                              r"(?:due|coming due) this week|(?:are|is) (?:any|my) bills? (?:due|overdue)(?: soon| this week)?|"
+                              r"what bills are coming up)\s*[?.!]*\s*$", re.I), True),
     ("bills_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|do (?:i|we) pay (?:for|on)|does (?:my|our) [a-z]+ "
                               r"cost) (?:my |our |the )?(?:car|truck|auto|vehicle|phone|cell phone|cell|internet|rent|"
                               r"mortgage|water|insurance|car insurance|auto insurance|truck insurance|home insurance|health "

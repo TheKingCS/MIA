@@ -270,7 +270,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   common appliances' draw and a battery running one (the typical fridge and freezer now cycle: 7.6 kWh a day of
   essentials, not 10.66), "2x4s" as lumber never a size, wood glue, what sells at a market, a 3D print's cost
   (core/print_sums.py), cooking times by weight (kitchen_sums.cook_time), US quarterly and self-employment tax, and
-  the dentist, vitamin D, BMI and a flu shot.
+  the dentist, vitamin D, BMI and a flu shot. Then canning safety, reviewed three times (K-0531): a water bath asked
+  of any low-acid food is core/canning_times.bath_no's plain no first, in the turn's lesson step, never a near miss's
+  or the shortest food's time, tested acid recipes never a no; and freezing tonight, seeds' years, a pond's gallons
+  and a yard's weight (house_sums.water_volume, .yard_weight).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
