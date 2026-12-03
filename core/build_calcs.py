@@ -13,7 +13,9 @@ bookshelf, a lean-to, a compost bin, a cold frame, a picnic table, a
 firewood rack and deck stairs; and (2026-11-08) a hoop house and a walk-in cold room, for
 Trade Master's greenhouse and cold-room jobs; and (2026-11-28) a house's shell, `house()`, from the others: the
 foundation, floors, exterior walls (2x6 where the climate zone's insulation needs them) with doors and windows,
-interior walls, trusses or rafters, roofing, sheathing, house wrap, siding, insulation by IECC 2021 and drywall. `custom_cuts()` does any project of the
+interior walls, trusses or rafters, roofing, sheathing, house wrap, siding, insulation by IECC 2021 and drywall; and
+(2026-12-02) a farm fence on T-posts, `farm_fence()`: woven wire, barbed or electric, with its H-braces, wire rolls,
+clips or insulators (no span table: its notes are the dig line and the state's fence law). `custom_cuts()` does any project of the
 person's own: their parts packed into boards (`buy_boards()`) and 4x8
 sheets (`sheets_for()`). The model only phrases the result; it never does
 this arithmetic.
@@ -308,6 +310,75 @@ def fence(length_ft: float, height_ft: float = 6, post_spacing_ft: float = 8, ra
         out.add("gate latch", gates)
     out.notes.append("Call 811 (or your area's dig line) before digging post holes.")
     out.notes.append("Check property lines, HOA rules and any fence-height limits first.")
+    return out
+
+
+# a farm fence by its kind: (line post spacing in ft, strands or rows when none said, the wire's roll in ft, what it
+# is): the usual extension and fence-maker figures (woven wire on T-posts every 10 ft, barbed every 12, electric on
+# level ground every 20 with insulators)
+FARM_FENCE = {
+    "woven": (10, 1, 330, "47 in woven field fence"),
+    "barbed": (12, 4, 1320, "12.5 ga barbed wire"),
+    "electric": (20, 3, 1320, "polywire or tape"),
+}
+GATE_FT = 12  # a farm gate's opening, where no T-post or wire goes (the review)
+HIGH_TENSILE_COIL_FT = 4000
+
+
+def farm_fence(length_ft: float, kind: str = "woven", strands: int = 0, corners: int = 0,
+               gates: int = 0, spacing_ft: float = 0) -> MaterialList:
+    """A farm fence on steel T-posts (`FARM_FENCE`: woven field fence, barbed or electric): the T-posts between its
+    braces, a wood H-brace (two posts, a rail and its brace wire) at each end, corner and gate side, the wire in rolls
+    (5% over for sag and wrapping), the clips, staples and, for electric, the insulators, ground rods and charger;
+    a straight run with two ends unless corners or gates are said. Each gate's opening (`GATE_FT`) takes no T-posts
+    or wire, and its braces stand where T-posts would; a spacing said (`spacing_ft`) is used over the usual."""
+    spacing, default, roll, wire = FARM_FENCE[kind]
+    spacing = spacing_ft if 4 <= spacing_ft <= 100 else spacing
+    strands = max(1, strands or default)
+    name = {"woven": "woven wire", "barbed": f"{strands}-strand barbed wire",
+            "electric": f"{strands}-strand electric"}[kind]
+    out = MaterialList(f"{_qty(length_ft)} ft {name} fence",
+                       {"length_ft": length_ft, "kind": kind, "strands": strands, "corners": corners, "gates": gates})
+    braces = 2 + corners + 2 * gates
+    fenced = max(spacing, length_ft - gates * GATE_FT)  # the wire's run, the gates' openings out
+    t_posts = max(0, math.ceil(fenced / spacing) - 1 - corners - gates)  # a gate's far brace stands where one would
+
+    def rolls(feet, size):
+        """The rolls `feet` of wire takes, and its unit: one roll, or rolls."""
+        many = math.ceil(feet * 1.05 / size)
+        return many, f"roll{'' if many == 1 else 's'} ({size:,} ft{', a quarter mile' if size == 1320 else ''})"
+
+    strand_note = f"{strands} strand{'' if strands == 1 else 's'}"
+    out.add("6 ft studded steel T-posts", t_posts, "", f"every {_qty(spacing)} ft, driven about 2 ft")
+    out.add("treated wood posts, 6 to 8 in x 8 ft", braces * 2, "",
+            "two for each H-brace at each end, corner and gate side, set 3 1/2 ft deep")
+    out.add("treated brace rails, 4 in x 8 ft", braces, "", "one across each H-brace")
+    out.add("9 ga smooth wire", braces * 20, "ft", "each brace's diagonal, twisted tight")
+    if kind == "woven":
+        out.add(wire, *rolls(fenced, roll), "stretched tight with a come-along")
+        out.add("T-post clips", t_posts * 5, "", "five on each T-post")
+        out.add("1 3/4 in galvanized fence staples", math.ceil(braces * 2 * 9 / 80), "lb", "about 80 a pound")
+    elif kind == "barbed":
+        out.add(wire, *rolls(fenced * strands, roll), strand_note)
+        out.add("T-post clips", t_posts * strands, "", "one for each strand on each T-post")
+        out.add("1 3/4 in galvanized fence staples", math.ceil(braces * 2 * strands / 80), "lb", "about 80 a pound")
+    else:
+        out.add(wire, *rolls(fenced * strands, roll), strand_note)
+        coils = math.ceil(fenced * strands * 1.05 / HIGH_TENSILE_COIL_FT)
+        out.notes.append(f"For 12.5 ga high-tensile instead, about {coils} coil{'' if coils == 1 else 's'} of "
+                         f"{HIGH_TENSILE_COIL_FT:,} ft, with in-line strainers to tension each strand.")
+        out.add("T-post insulators", t_posts * strands, "", "one for each strand on each T-post")
+        out.add("corner and end insulators", braces * strands, "", "where each strand turns or ends")
+        out.add("galvanized ground rods, 6 to 8 ft", 3, "", "10 ft apart, joined with ground wire")
+        out.add("low-impedance fence charger", 1, "", "rated for at least the miles of wire you'll run")
+        if gates:
+            out.add("insulated gate handles", gates * strands, "", "one for each strand across each gate")
+        out.notes.append("Hang a warning sign where people pass, and check the charger's pulse with a fence tester.")
+    if gates:
+        out.add("farm gates", gates, "", "with hinges and a chain latch")
+    out.notes.append("Call 811 (or your area's dig line) before setting the brace posts.")
+    out.notes.append("Check the property line and your state's fence law (what counts as a legal fence for livestock) "
+                     "first; horses belong behind woven, board or electric fence, never barbed wire.")
     return out
 
 

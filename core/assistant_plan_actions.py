@@ -19,6 +19,8 @@ them.
   worked out into boards and sheets.
 - `plan_shopping_list`: a plan's materials against the workshop's stock.
 - `forget_plan`: lets a kept plan go (the plan page's `plan.delete`).
+- `farm_fence_reply`: a farm fence's materials (woven wire, barbed or electric on T-posts, core/build_calcs.
+  farm_fence) for the run his words give.
 - `plan_sources`, `keep_plan`, `start_plan_project`.
 - `cost_reply` and `build_wanted_reply`: "how much would a 10 by 12 shed cost?" and "I want to build a 10 by 12
   shed" (a build he plans, with its size: its cost and what to do next; the twenty-first live sweep).
@@ -372,12 +374,15 @@ def _action_material_list(context, arguments: dict) -> str:
 
 # A materials question with its structure and size in the words, answered in code (live check, 2026-11-25: "how many
 # fence posts for 200 feet?" went to find_plans, and once the model said "2 posts" for 100 feet)
-_MATERIALS_ASK = re.compile(r"\bhow many (?:fence posts|posts|t-posts|rails|pickets|bags of concrete|studs|2x4s|2x6s|"
+_MATERIALS_ASK = re.compile(r"\bhow many (?:fence posts|posts|t-? ?posts|rails|pickets|bags of concrete|studs|2x4s|2x6s|"
                             r"joists|rafters|sheets(?: of plywood)?|boards)\b|\bwhat do (?:i|we) need to build\b|"
                             r"\bhow much (?:lumber|wood|concrete) (?:for|to build|do i need)\b|"
                             # a run's wire (a sweep, 2026-12-01: it went to the model)
                             r"\bhow much (?:wire|fencing|hardware cloth|chicken wire|netting|welded wire|mesh) "
                             r"(?:for|to build|to fence|do i need)\b|"
+                            # a farm fence's wire (a sweep, 2026-12-02: it went to the model)
+                            r"\bhow (?:much|many rolls of) (?:barbed|electric|woven|field|high[- ]tensile|poly) ?(?:fence )?"
+                            r"(?:wire|fencing|fence|tape)\b|"
                             r"\bmaterials?(?: list)? for (?:a|an|the|my|\d)", re.I)
 
 
@@ -388,7 +393,7 @@ _NOT_MATERIALS = re.compile(r"\b(?:did|built|charged?|paid|bought|used|took|cost
                             r"\b(?:drywall|sheetrock|gypsum|wallboard)\b|"  # a room's drywall is core/house_sums's
                             r"\b\d+\s+(?:fence\s+)?posts\b|\baround\b|\bperimeter\b", re.I)
 _OTHER_FENCE = re.compile(r"\b(?:barbed|barb|electric|hot wire|woven wire|field fence|rail|split rail|horse|goat|"
-                          r"cattle|chain[- ]link|t-?posts?|wire)\b", re.I)
+                          r"cattle|chain[- ]link|t-? ?posts?|wire)\b", re.I)
 
 
 _COST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:would|will|does|did|should) (?:it|a|an) .{0,40}?cost(?: me)?"
@@ -415,9 +420,19 @@ def cost_reply(context, words: str) -> Optional[str]:
     size asked for in his own structure's words ("a 10 by 12 shed", a coop's or run's hens too); what to charge to build it
     for someone (`charge_for`, "should I charge": the word "charge" alone let past the past-job words); None when the words aren't a build's cost (repairing, painting, heating, feeding, tearing down,
     running power to one, a kit: `_NOT_BUILDING`), for firewood itself with no rack, shed or lean-to named
-    (`_FIREWOOD_STORE`: "charge for firewood delivery"), or name nothing she works out."""
+    (`_FIREWOOD_STORE`: "charge for firewood delivery"), or name nothing she works out. A fence by the
+    running foot is core/build_cost.fence_per_foot's (a sweep, 2026-12-02)."""
     said = str(words or "")
     charging = bool(_CHARGE_ASK.search(said))  # building it for someone else: materials, his hours, a margin
+    # a new fence's price, never painting or mending one, his own past one, a charger or where it runs (the review)
+    if not charging and re.search(r"\bfenc(?:e|es|ing)\b", said, re.I) and re.search(
+            r"\b(?:per|by the) (?:linear |running )?(?:foot|ft)\b|\bcosts? a (?:linear |running )?foot\b", said,
+            re.I) and re.search(r"\b(?:cost|costs|price|prices)\b", said, re.I) and not _NOT_BUILDING.search(said) \
+            and not re.search(r"\b(?:did|was|were|paid|my|our|chargers?|energi[sz]ers?|paint\w*|repair\w*)\b", said,
+                              re.I):
+        from core.build_cost import fence_per_foot
+
+        return fence_per_foot(context)  # a fence by the foot (a sweep, 2026-12-02: "a 10 by 12 fence" was asked)
     calc = structure_for(said) if (_COST_ASK.search(said) or charging) and not _NOT_BUILDING.search(said) else ""
     if calc == "firewood_rack" and not _FIREWOOD_STORE.search(said):
         return None  # firewood itself (sold, delivered, split), never a rack to build
@@ -529,19 +544,91 @@ def build_wanted_tail() -> str:
             "(\"materials for a 10 by 12 shed\") for the whole list and the cuts.")
 
 
+_MILE_FEET = {"a quarter": 1320, "a half": 2640, "half a": 2640, "three quarters": 3960, "a": 5280, "one": 5280,
+              "two": 10560, "three": 15840, "four": 21120, "five": 26400}
+_MILES = re.compile(r"\b(a quarter|a half|half a|three quarters|\d+/\d+|\d+(?:\.\d+)?|a|one|two|three|four|five)"
+                    r"(?: of a)?\s+miles?\b", re.I)
+# a farm fence asked by its wire, or its posts with its kind named ("how many t-posts for 300 feet of barbed wire")
+_FARM_ASK = re.compile(r"\bhow (?:much|many rolls of) (?:barbed|electric|woven|field|high[- ]tensile|poly) ?(?:fence )?"
+                       r"(?:wire|fencing|fence|tape)\b|\bhow many (?:t-? ?posts|fence posts|posts)\b[^?]*\b(?:barbed|"
+                       r"electric|hot ?wire|woven|field fence|high[- ]tensile|poly ?(?:wire|tape))\b", re.I)
+# a farm fence's wire on hand, bought, priced or a charger's, never a list to build (the review)
+_NOT_FARM = re.compile(r"\b(?:have|left|bought|buy|cost|costs|price|prices|charger|energi[sz]er|handle|stock|on hand|"
+                       r"store|supply)\b", re.I)
+
+
+def _run_feet(said: str) -> float:
+    """Pure logic. The run his words give, in feet: the longest of the lengths said ("a 4 ft woven fence 300 feet" is
+    300, never its height), a mile's fraction counted ("a 1/4 mile", "a quarter of a mile"), never a spacing ("12 ft
+    apart"); 0 for none."""
+    found = [float(m.group(1).replace(",", "")) for m in re.finditer(
+        r"\b(\d[\d,]*(?:\.\d+)?)\s*-?\s*(?:feet|foot|ft)\b(?!\s*apart)", said, re.I)
+        if not re.match(r"\s*(?:on cent(?:er|re)|o\.?c\.?)\b", said[m.end():], re.I)
+        and not re.search(r"\bevery\s*$", said[:m.start()], re.I)]
+    for m in _MILES.finditer(said):
+        raw = m.group(1).lower()
+        if "/" in raw:
+            top, bottom = raw.split("/")
+            miles = float(top) / float(bottom) if float(bottom) else 0.0
+            found.append(miles * 5280)
+        else:
+            found.append(_MILE_FEET.get(raw) or float(raw) * 5280)
+    return max(found, default=0.0)
+_SMALL = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
+def farm_fence_reply(words: str) -> Optional[str]:
+    """Pure logic. A farm fence's materials (core/build_calcs.farm_fence) for the run his words give ("300 feet", "a
+    quarter mile", "2 miles"), its kind (barbed; electric, hot wire, polywire or high-tensile; else woven wire, a
+    goat's or sheep's too), its strands, corners and gates; its post spacing and the length asked for when none is
+    said; None for a rail, board or chain-link fence (not hers to list)."""
+    from core.build_calcs import farm_fence
+
+    said = str(words or "")
+    if re.search(r"\b(?:rail|split rail|board|chain[- ]link|privacy|picket)\b", said, re.I):
+        return None
+    kind = ("barbed" if re.search(r"\bbarb", said, re.I) else "electric" if re.search(
+        r"\b(?:electric|hot ?wire|poly ?(?:wire|tape|rope)|high[- ]tensile)\b", said, re.I) else "woven")
+    length = _run_feet(said)
+    if not length:
+        return ("Woven wire goes on T-posts every 10 ft, barbed every 12, electric every 20 or so on level ground, with "
+                "a wood H-brace at each end, corner and gate. How long is the run? Tell me, like \"a 300 foot barbed "
+                "wire fence\" or \"a quarter mile of electric\", and I'll list it all.")
+    if not 10 <= length <= 50_000:
+        return None
+
+    def count(noun):
+        """How many of `noun` his words say, 0 when none."""
+        found = re.search(rf"\b(\d+|a|an|one|two|three|four|five|six)\s+{noun}s?\b", said, re.I)
+        return 0 if not found else (int(found.group(1)) if found.group(1).isdigit() else _SMALL[found.group(1).lower()])
+
+    strands = (count("strand") or count("wire")) if kind != "woven" else 0
+    apart = re.search(r"\b(\d{1,3})\s*-?\s*(?:feet|foot|ft) apart\b|\bevery (\d{1,3})\s*-?\s*(?:feet|foot|ft)\b", said, re.I)
+    spacing = float(apart.group(1) or apart.group(2)) if apart else 0
+    return farm_fence(length, kind, strands=min(strands, 10), corners=count("corner"), gates=count("gate"),
+                      spacing_ft=spacing).to_text()
+
+
 def materials_reply(context, words: str) -> Optional[str]:
     """Pure logic but for the plans shelf. A materials question naming a structure MIA can work out and its size
     ("how many fence posts for 200 feet?", "what do I need to build a 10 by 12 shed?") answered by material_list in
     code, never saved (her own offer's words, "materials for a 10 by 12 shed", too, but never said as a statement:
     "materials for the shed are in the garage"); with no size, the size asked for (and a fence's post spacing: the model had said "2-3 posts
     per 8-foot section"); None when the words aren't a question, name no structure she knows, say something done or
-    paid, give a count of posts or a perimeter, ask posts of anything but a fence, or name a fence the calculator
-    doesn't build (barbed, electric, rail: `_OTHER_FENCE`). Wire is asked only of a run, a coop or a fence, never
+    paid, give a count of posts or a perimeter, or ask posts of anything but a fence. A farm fence (barbed, electric,
+    woven wire, T-posts: `_OTHER_FENCE`) and a farm fence's wire are `farm_fence_reply`'s (a sweep, 2026-12-02). Wire is asked only of a run, a coop or a fence, never
     electrical ("wire for the coop light", a shed's: None); "hardware cloth for a 10 by 20 run" is a chicken run; a
     run's or a coop's wire with no size asks its size or its hens."""
     said = str(words or "")
     calc = structure_for(said) if _MATERIALS_ASK.search(said) or re.search(r"\bhow many posts\b", said, re.I) else ""
     wire = re.search(r"\bhow much (?:wire|fencing|hardware cloth|chicken wire|netting|welded wire|mesh)\b", said, re.I)
+    if wire is None and _FARM_ASK.search(said):
+        # a farm fence's wire or posts (a sweep, 2026-12-02), asked as a question to build, never what he has, bought,
+        # paid or a charger can carry (the review)
+        if _NOT_MATERIALS.search(said) or _NOT_FARM.search(said) or not re.match(r"\s*(?:hey mia,? )?how\b", said,
+                                                                                    re.I):
+            return None
+        return farm_fence_reply(said)
     if wire and not calc and re.search(r"\brun\b", said, re.I) and re.search(r"\b(?:hardware cloth|chicken wire|welded "
                                                                              r"wire|netting|mesh)\b", said, re.I):
         calc = "chicken_run"  # "hardware cloth for a 10 by 20 run" (the review)
@@ -560,7 +647,7 @@ def materials_reply(context, words: str) -> Optional[str]:
     if re.search(r"\bposts?\b", said, re.I) and calc != "fence":
         return None  # "how many posts for the deck": the deck's list has no posts (the sixth review)
     if calc == "fence" and _OTHER_FENCE.search(said):
-        return None  # barbed, electric or rail: the calculator's fence is a wood privacy fence
+        return farm_fence_reply(said)  # woven, barbed or electric on T-posts; rail and chain link aren't hers
     if not size_words(said):  # no size: what the plan's spacing is, for a fence, and the size asked for
         spacing = ("A wood fence's posts go every 8 ft, with one more at the end (so 26 for 200 ft), for a 6 ft fence "
                    "10 ft posts set 2.5 ft deep in concrete. " if calc == "fence" else "")

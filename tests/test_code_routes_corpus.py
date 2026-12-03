@@ -40,7 +40,9 @@ EVERYDAY = (
     "how much margin did the shop make?", "send Sarah her quote", "how much do I owe on the truck?",
     "I paid the electric bill", "what bills are due?", "how much did I spend on feed?",
     "how do i draw up an estimate of my taxes", "what is the margin on my cutting boards",
-    "I built 200 feet of fence today, how many posts did that take", "how many posts for a barbed wire fence 1000 feet",
+    # ("how many posts for a barbed wire fence 1000 feet" is a farm fence worked out in code now:
+    # core/build_calcs.farm_fence, 2026-12-02)
+    "I built 200 feet of fence today, how many posts did that take",
     # the calendar and reminders that aren't a new event
     # ("remind me in 20 minutes to check the oven" is an alarm worked out in code now: core/reminders_view.in_a_while)
     "what's on my calendar?", "remind me why I started this",

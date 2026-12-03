@@ -2223,11 +2223,12 @@ _OWN_TOOLS = (
                                   r"market|etsy))?\s*[?.!]*\s*$", re.I), True),
     # self-sufficiency for his household; never land for a pond, a house, or to feed livestock
     ("land_needed", re.compile(r"^(?!.*\b(?:house|lot|mortgage|cost|price|buy|tax|pond|horses?|cattle|cows?|sheep|goats?|"
-                               r"livestock|pigs?)\b)\s*(?:hey mia,? )?(?:how (?:many acres|much land) (?:do|would|will|does)"
+                               r"livestock|pigs?)\b)\s*(?:hey mia,? )?(?:how (?:many acres|much land)(?= to feed\b)|"
+                               r"how (?:many acres|much land) (?:do|would|will|does)"
                                r" (?:i|we|it take|a family(?: of \w+)?)(?: (?:need|take))?|how (?:many acres|much land) (?:for|"
                                r"to be))(?: to (?:be|become|live) (?:self[- ]?(?:sufficient|reliant)|off (?:the )?grid)| "
                                r"self[- ]?(?:sufficient|sufficiency|reliant|reliance)| to homestead| for a homestead| to "
-                               r"(?:feed(?: (?:a family of \w+|\w+ people|my family|us|me|ourselves|myself))?|grow (?:all )?(?:our|my) "
+                               r"(?:feed(?: (?:a family(?: of \w+)?|\w+ people|my family|us|me|ourselves|myself))?|grow (?:all )?(?:our|my) "
                                r"(?:own )?food)(?: for [\w ]{1,30})?)?(?: for (?:a family "
                                r"of \w+|\w+ people|my family|us|me(?: and my \w+)?))?\s*[?.!]*\s*$", re.I), True),
     # quitting his job, from his own money (the fourth sweep: "The Dungeon (your job) doesn't have a pay rate")
@@ -2825,7 +2826,9 @@ _OWN_TOOLS = (
                                 r"\s*[?.!]*\s*$", re.I), True),
     # what a dairy goat, a family cow or a sheep gives; how long compost takes; making his own fertilizer (a sweep,
     # 2026-12-01: each went to the model); never "how much milk do I have" (the pantry) or "how much compost do I need"
-    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:milk|wool) (?:from|off|per) (?:a |an |one |each )?(?:dairy )?"
+    ("livestock_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:milk )?(?:does|will) (?:a|an|one) (?:dairy |milk )?"
+                                   r"(?:goat|cow) give(?: in milk)?(?: (?:a|per) (?:day|year))?\s*[?.!]*\s*$)|"
+                                   r"^\s*(?:hey mia,? )?(?:how much (?:milk|wool) (?:from|off|per) (?:a |an |one |each )?(?:dairy )?"
                                    r"(?:goat|cow|sheep|ewe)(?: (?:a|per|each) (?:day|year))?\s*[?.!]*\s*$)|^\s*(?:hey mia,? )?how much (?:milk|wool) (?:does|do|will|would|can|could) (?:a|an|one|"
                                    r"my|our|\d{1,2}|two|three|four|five|six) (?:(?:dairy|milk|family|jersey|nubian|"
                                    r"nigerian dwarf|alpine|lamancha) )?(?:goats?|does|cows?|sheep|ewes?) (?:give|make|"
@@ -3128,7 +3131,19 @@ _OWN_TOOLS = (
     ("span_for", re.compile(r"^\s*(?:hey mia,? )?(?:how far (?:can|will|does|do) (?:a |an )?(?:2 ?x ?(?:6|8|10|12)|floor joists?|"
                             r"joists?)(?: joists?)? span|what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
-    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how far apart (?:should|do|are) (?:the |my )?studs(?: be| go)?|what(?:'s| is) "
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             # a sweep, 2026-12-02: fence posts' spacing, stickering and drying lumber went to the model
+                             r"how far apart (?:should|do|are|can) (?:the |my )?(?:fence |t-? ?)posts(?: (?:be|go))?(?: "
+                             r"(?:for|on) (?:a |my )?(?:fence|barbed wire|woven wire|electric fence))?|how far apart "
+                             r"(?:should|do|are|can) (?:the |my )?posts(?: (?:be|go))? (?:for|on) (?:a |my )?(?:fence|"
+                             r"barbed wire|woven wire|electric fence)|what(?:'s| is) "
+                             r"(?:the )?(?:fence|t-? ?post) (?:post )?spacing|how (?:do|should|can) (?:i|we) sticker "
+                             r"(?:my |the )?(?:lumber|boards|wood|slabs)|how long (?:does it take )?to (?:air[- ]?)?dry "
+                             r"(?:green |fresh[- ]cut |rough[- ]?sawn? )?(?:lumber|boards|slabs)|how long does it take "
+                             r"(?:green |fresh[- ]cut )?(?:lumber|boards|slabs) to (?:air[- ]?)?dry|how long does "
+                             r"(?:green|fresh[- ]cut|rough[- ]?sawn?) (?:lumber|boards|slabs) (?:take to |need to )?"
+                             r"(?:air[- ]?)?dry|"
+                             r"how far apart (?:should|do|are) (?:the |my )?studs(?: be| go)?|what(?:'s| is) "
                              r"(?:the )?(?:standard )?stud spacing|what (?:size |kind of )?nails? (?:for|do i use for|should i use "
                              r"for) (?:framing|studs|a stud wall)|what (?:kind of |size )?(?:screws?|fasteners?) (?:for|do i use "
                              r"for|should i use (?:for|on)) (?:a |my |the )?(?:deck|decking|treated lumber|pressure[- ]treated(?: "
@@ -3811,7 +3826,10 @@ _OWN_TOOLS = (
                                  r"(?:they|it|(?:the |my )?\w+(?: \w+)?) (?:were|was|grew)(?: last year)?|next year'?s beds)\s*[?.!]*\s*$", re.I), True),
     # "how much should I plant" whole or for food, a year, his people; never "how much should I grow my business" or
     # "how deep should I plant tomatoes" (the review, 2026-12-01)
-    ("food_plan", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:food )?should (?:i|we) (?:plant|grow)(?=\s*[?.!]*\s*$|"
+    ("food_plan", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             # a sweep, 2026-12-02: it went to the model
+                             r"how much (?:space|room|garden space) (?:for|do (?:i|we) need for) (?:a |the |my )?family "
+                             r"garden|how much (?:food )?should (?:i|we) (?:plant|grow)(?=\s*[?.!]*\s*$|"
                              r"\s+(?:to (?:feed|eat|last|live)|for (?:a |the |my |our )?(?:year|family|household|winter|"
                              r"\d+|\w+ (?:people|of us))|(?:this|next) year))|how (?:big|large) (?:a |of a )?garden "
                              r"(?:for|to feed)|how (?:big|large) "

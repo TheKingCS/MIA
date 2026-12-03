@@ -178,8 +178,22 @@ RULES = (
      "bottom): a 4x4 in a 10 in hole 3 ft deep takes about 1.4 cubic feet of concrete, about 2 1/2 bags of 80 lb (3 to "
      "be safe) or 4 of 50 lb; a 6x6 in a 12 in hole 3 ft deep about 3 bags of 80 lb (4 to be safe). Slope the top "
      "away from the post."),
+    # a sweep, 2026-12-02: these went to the model
+    # a fence's posts, never a deck's or a porch's (the review)
+    (r"\bhow far apart\b[^?]*\b(?:fence ?posts?|t-? ?posts?)\b|\bhow far apart\b[^?]*\bposts\b[^?]*\b(?:fence|barbed|"
+     r"woven|electric)\b|\b(?:fence ?posts?|t-? ?posts?)\b[^?]*\bhow far apart\b|\b(?:fence|t-? ?post) (?:post )?spacing\b",
+     "Fence post spacing: a wood privacy or picket fence every 8 ft (6 for a tall or windy one); woven wire on T-posts "
+     "every 10 ft, barbed every 12 (up to 16 with wire stays), electric polywire or tape every 15 to 25 ft and "
+     "high-tensile every 30 to 50 ft on level ground; closer on hills and curves. Every end, corner and gate gets a "
+     "wood H-brace, set 3 1/2 ft deep, that holds the wire's pull."),
+    (r"\bhow (?:do|should|can) (?:i|we|you) sticker\b|\bsticker(?:ing)? (?:lumber|boards|wood|a stack)\b",
+     "Stickering lumber: lay level foundation timbers a foot or more off the ground every 2 ft or so; put the boards "
+     "on in layers, edges an inch apart, with dry stickers (3/4 to 1 in square, the same thickness) across every 16 to "
+     "24 in, each one straight above the one below so the boards stay flat; seal the ends with wax or paint, weight "
+     "the top, and roof it while leaving the sides open to the air. About a year an inch of thickness to air-dry."),
     (r"^(?![^?]*\b(?:glue|stain|paint\w*|finish\w*|poly\w*|rain|wet|fire ?wood|burn\w*|stove)\b)[^?]*?\bhow long\b[^?]*"
-     r"\b(?:lumber|boards?|wood|slabs?|planks?)\b[^?]*\b(?:air[- ]?dry|dry|season)\b",
+     r"(?:\b(?:lumber|boards?|wood|slabs?|planks?)\b[^?]*\b(?:air[- ]?dry|dry|season)\b|\b(?:air[- ]?dry|dry|season)\b"
+     r"[^?]*\b(?:lumber|boards?|slabs?|planks?)\b)",
      "Air-drying lumber: about a year for each inch of thickness, stacked flat on level supports with stickers (dry "
      "3/4 in sticks) every 16 to 24 in, ends sealed with wax or paint against checking, off the ground, covered on top "
      "and open to the air on the sides. Outdoors it reaches about 12 to 15% moisture; for furniture, finish it "

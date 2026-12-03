@@ -26,12 +26,17 @@ def test_another_tools_argument_is_never_the_prompt():
 
 
 def test_the_materials_route_takes_only_a_question_it_can_answer():
+    """Something done or paid, a post count, a perimeter or a deck's posts never; a wood fence and (since 2026-12-02) a
+    barbed wire fence are listed."""
     for words in ("I built 200 feet of fence today, how many posts did that take",
                   "how many bags of concrete for 26 fence posts", "how many posts for a fence around the 100 by 200 garden",
-                  "how many posts for a barbed wire fence 1000 feet", "how many posts for the deck, it's 12 by 16",
+                  "how many posts for the deck, it's 12 by 16",
                   "how many posts did the fence guy charge me for, it was 200 feet"):
         assert materials_reply(None, words) is None, words
     assert materials_reply(None, "How many fence posts for 200 feet?").startswith("200 ft fence")
+    # a barbed wire fence is a farm fence's list now (core/build_calcs.farm_fence, 2026-12-02), never the wood fence's
+    assert materials_reply(None, "how many posts for a barbed wire fence 1000 feet").startswith(
+        "1000 ft 4-strand barbed wire fence")
 
 
 def test_days_of_water_only_for_a_question(monkeypatch):

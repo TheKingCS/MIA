@@ -22,7 +22,8 @@ question has to be one a build-cost question uses (`_ALLOWED`), so "what does a 
 16 dog house" isn't answered with a house's materials; a part named before the size ("cost to roof a 24 by 32 house",
 "how much do trusses cost for ...") is a part's question, and "how much is a 24 by 32 house" without a build word a
 price to buy; both are left to the rest of her. `house_from` and `total_with_contingency` give the same
-estimate to a savings goal (core/savings_goals). Read only.
+estimate to a savings goal (core/savings_goals). `fence_per_foot` is a fence by the running foot, by kind, yourself
+and built (typical figures, US dollars written as such outside the US). Read only.
 """
 
 from __future__ import annotations
@@ -79,6 +80,25 @@ PHASES = (  # (phase, pattern on the item's name, or on a board's use), the firs
     ("framing", r"."),
 )
 ORDER = ("foundation", "framing", "roof", "outside", "insulation", "inside")
+
+
+# a fence a running foot, typical late-2026 US figures: (what, yourself low and high, a contractor's low and high)
+FENCE_PER_FOOT = (("barbed wire, 4 strands on T-posts", 1.0, 2.0, 2.5, 5.0),
+                  ("woven field fence on T-posts", 2.5, 4.5, 5.0, 10.0),
+                  ("electric, 2 or 3 strands", 0.5, 1.5, 1.5, 4.0),
+                  ("chain link, 4 ft", 8.0, 15.0, 18.0, 35.0),
+                  ("wood privacy, 6 ft", 12.0, 20.0, 30.0, 55.0))
+
+
+def fence_per_foot(context) -> str:
+    """For "what does it cost to put up a fence per foot?": each kind's running foot (`FENCE_PER_FOOT`), yourself and
+    by a contractor, in his currency in the US and US dollars written as such elsewhere (core/buying_prices)."""
+    from core.buying_prices import _m, _where
+
+    rows = "; ".join(f"{what} {_m(context, a)} to {_m(context, b)} yourself, {_m(context, c)} to {_m(context, d)} "
+                     "built" for what, a, b, c, d in FENCE_PER_FOOT)
+    return (f"A fence by the running foot ({_where(context)}): {rows}. Corners, braces and gates add the most; ask "
+            "\"how many T-posts for a 300 foot barbed wire fence?\" and I'll list the whole run.")
 
 
 def typical_price(name: str, unit: str = "") -> Optional[float]:
