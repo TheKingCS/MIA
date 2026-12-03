@@ -8,7 +8,7 @@ the USDA's Complete Guide to Home Canning (each food's page: "a bushel weighs 53
 said as the guide's range, a pint as half a quart. A food not in the table is never guessed.
 
 `food_in(words)` finds the food; `say(context, words)` answers from what his words give: the jars a bushel (or the
-bushels he names) makes, in quarts or pints as he asked, or the bushels a number of quarts or pints takes, with the
+bushels he names, or a weight of it: "20 pounds of tomatoes") makes, in quarts or pints as he asked, or the bushels a number of quarts or pints takes, with the
 pounds; and points to "how long do I process ..." for the time (core/canning_times).
 """
 
@@ -37,6 +37,8 @@ YIELDS = {
 }
 _BUSHELS = re.compile(r"(\d+(?:\.\d+)?|a|one|two|three|four|five|half a)\s+bushels?\b", re.I)
 _JARS = re.compile(r"(\d+)\s+(quarts?|pints?|jars?)\b", re.I)
+# a weight of the food said ("20 pounds of tomatoes": a sweep, 2026-12-03, it was taken as a bushel)
+_POUNDS = re.compile(r"(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b", re.I)
 _WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "half a": 0.5}
 
 
@@ -52,7 +54,7 @@ def food_in(words: str) -> Optional[str]:
 
 
 def say(context, words: str = "") -> str:
-    """The answer (see the module's opening)."""
+    """The answer (see the module's opening); a weight said is that share of a bushel's yield."""
     said = str(words or "")
     food = food_in(said)
     if food is None:
@@ -68,6 +70,16 @@ def say(context, words: str = "") -> str:
         return (f"For {jars.group(1)} {jars.group(2).lower()} of {food}: about {want / high:.1f} to "
                 f"{want / low:.1f} bushels ({math.ceil(want / high * pounds):,} to {math.ceil(want / low * pounds):,} "
                 f"lb), at the USDA guide's {low} to {high} quarts from {unit} of {pounds} lb{noted}." + tail)
+    weight = _POUNDS.search(said)
+    if weight and not _BUSHELS.search(said):  # "how many jars for 20 pounds of tomatoes?": that share of a bushel
+        lb = float(weight.group(1))
+        share = lb / pounds
+        lo, hi = low * share, high * share
+        what = "quarts"
+        if re.search(r"\bpints?\b", said, re.I):
+            lo, hi, what = lo * 2, hi * 2, "pints"
+        return (f"{lb:g} lb of {food} makes about {lo:.0f} to {math.ceil(hi)} {what}{noted}, from the USDA guide's {low} "
+                f"to {high} quarts from {unit} of {pounds} lb: have {math.ceil(hi)} jars ready." + tail)
     many = _BUSHELS.search(said)
     count = (_WORDS.get(many.group(1).lower()) or float(many.group(1))) if many else 1
     lo, hi = low * count, high * count

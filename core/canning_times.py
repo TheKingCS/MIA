@@ -262,6 +262,14 @@ def _feet_words(words: str) -> str:
 
 BANDS = ((1000, "up to 1,000 ft"), (3000, "1,001 to 3,000 ft"), (6000, "3,001 to 6,000 ft"), (None, "above 6,000 ft"))
 DIAL = ((2000, 11), (4000, 12), (6000, 13), (8000, 14))
+# the altitude rule with no food or altitude said (a whole-turn sweep, 2026-12-03: it went to the model), from the
+# National Center for Home Food Preservation's general table and the gauges above (`pressure_for`)
+ALTITUDE = ("Above 1,000 ft water boils cooler, so canning changes two ways. A water bath runs longer: the National "
+            "Center for Home Food Preservation's general rule adds 5 minutes at 1,001 to 3,000 ft, 10 at 3,001 to "
+            "6,000, 15 at 6,001 to 8,000 and 20 at 8,001 to 10,000 (a food's own tested table comes first). A pressure "
+            "canner keeps its time but needs more pressure: a weighted gauge at 15 lb above 1,000 ft (10 lb below), a "
+            "dial gauge at 11 lb to 2,000 ft, 12 to 4,000, 13 to 6,000 and 14 to 8,000. Tell me your altitude and a "
+            "food (\"green beans at 3,000 feet\") and I'll give its time and pressure.")
 
 
 def pressure_for(feet: float) -> tuple:
@@ -363,7 +371,8 @@ def say(context, words: str) -> str:
     pressure at his altitude; a low-acid food asked of a water bath ("can I water bath green beans?", "tomatoes and
     green beans together", pumpkin, soup) is `bath_no`'s plain no first, for botulism; an Instant Pot is no canner,
     whatever food is named; several pressure foods in one jar never get the first one's time (`_MIXED`); a pressure
-    asked of a low-acid food the table hasn't carries its cautions, and of jam or fruit is a water bath's."""
+    asked of a low-acid food the table hasn't carries its cautions, and of jam or fruit is a water bath's. The altitude rule asked with no food or altitude is `ALTITUDE` (a
+    sweep, 2026-12-03)."""
     no = bath_no(context, words)  # a water bath asked of a low-acid food: a plain no first, before any time
     if no:
         return no
@@ -372,6 +381,9 @@ def say(context, words: str) -> str:
         return ("An Instant Pot or an electric pressure cooker isn't a canner: none is tested for canning (they don't "
                 "hold a known pressure or cool down the way the times assume). Use a stovetop pressure canner, one "
                 "big enough to hold at least 4 quart jars. " + TESTED)
+    if re.search(r"\b(?:altitude|elevation)\b", str(words or ""), re.I) and not re.search(r"\d", str(words or "")) \
+            and food_in(words) is None and not low_acid_named(words):  # the rule itself, no food or altitude said
+        return ALTITUDE
     if len(_pressure_foods(words)) > 1:  # carrots and chicken: never the carrots' 25 minutes (the second review)
         return _MIXED + " " + TESTED
     found = food_in(words)

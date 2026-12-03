@@ -28,6 +28,8 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   Chickens: raised in batches of up to 50, with the freezer room it takes. Land-grant extension figures.
   A meat bird's feed and weeks to butcher (`broiler_raise`), for one or the birds counted.
 
+- **Feeding a grazer** (`feed_cost`, a sweep 2026-12-03): its hay a month and a year priced by the ton and by the
+  bale (`HAY_TON`, `HAY_BALE_LB`), said as hay only.
 - **Hay** (`hay_needed`): for "how much hay do I need for 2 goats for the winter?" (a live sweep: "8-10 cuttings"):
   every animal he names counted (`herd_in`: "2 goats and a horse", "20 head of cattle"), pounds a head a day
   (`HAY_LB_A_DAY`: a standard goat or a sheep about 4, a mini goat 2, a horse 20, a cow 25, a donkey 8, from the usual
@@ -523,9 +525,43 @@ def hay_needed(context, words: str) -> str:
             f"{note} Weigh a few of your own bales: they vary a lot.")
 
 
+HAY_TON = (120, 200)  # hay bought by the ton, late 2026 (core/livestock_sums.STEER's), at the barn
+HAY_BALE_LB = (0.10, 0.18)  # by the small square bale ($5 to $9 for 50 lb, core/land_sums.HAY_PRICE), a pound
+
+
+def feed_cost(context, words: str) -> str:
+    """For "how much does it cost to feed a goat?" (a whole-turn sweep, 2026-12-03: it went to the model): the hay his
+    animals eat (`HAY_LB_A_DAY`, with `HAY_WASTE`) priced by the ton and by the small bale, a month and a year (or the
+    winter, when he says it), said as hay only: minerals, grain for a milker and the vet are on top."""
+    from core.region import money
+
+    said = str(words or "").lower()
+    herd = herd_in(said)
+    if not herd:
+        return "Feed for which animals? Like \"how much does it cost to feed 2 goats?\""
+    a_day = sum(HAY_LB_A_DAY[kind] * head for kind, head in herd) * (1 + HAY_WASTE)
+    names = ", ".join(f"{head} {kind if head == 1 else _PLURAL.get(kind, kind + 's')}" for kind, head in herd)
+    spans = [("a winter", WINTER_DAYS)] if re.search(r"\bwinter\b", said) else [("a month", 30), ("a year", 365)]
+
+    def priced(days: float) -> str:
+        """The hay for so many days, by the ton and by the bale."""
+        lb = a_day * days
+        return (f"about {money(round(lb / 2000 * HAY_TON[0]), ',.0f')} to {money(round(lb / 2000 * HAY_TON[1]), ',.0f')} "
+                f"by the ton, {money(round(lb * HAY_BALE_LB[0]), ',.0f')} to {money(round(lb * HAY_BALE_LB[1]), ',.0f')} "
+                "by the small bale")
+
+    each = "; ".join(f"{label} {priced(days)} ({a_day * days:,.0f} lb)" for label, days in spans)
+    return (f"Hay for {names} (about {a_day:,.0f} lb a day with {HAY_WASTE:.0%} wasted): {each}, at typical prices. "
+            "That's the hay only: loose minerals, grain for a milker or a growing animal, and the vet are on top, and "
+            "pasture in season cuts the hay.")
+
+
 def _hay_tool(context, arguments: dict) -> str:
-    """Tool hay_needed."""
-    return hay_needed(context, str(arguments.get("question") or ""))
+    """Tool hay_needed; its cost asked ("how much does it cost to feed a goat?") is `feed_cost`'s."""
+    asked = str(arguments.get("question") or "")
+    if re.search(r"\b(?:cost|costs|spend|price)\b", asked, re.I):
+        return feed_cost(context, asked)
+    return hay_needed(context, asked)
 
 
 def _meat_tool(context, arguments: dict) -> str:

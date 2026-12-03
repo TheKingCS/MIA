@@ -2360,6 +2360,12 @@ _OWN_TOOLS = (
                                r"me asking))\s*\??\s*$|^\s*what are you allowed to do (?:on your own|by yourself)\s*\??\s*$",
                                re.I), False),
     # canning only with a food or a canning word: never "how do I can afford a truck" (the Fable review)
+    # the altitude rule itself (core/canning_times.ALTITUDE; a whole-turn sweep, 2026-12-03: it went to the model)
+    ("canning_time", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) the (?:altitude|elevation) adjustments? (?:for|in|"
+                                r"when) (?:home )?canning|how (?:does|do) (?:altitude|elevation) (?:change|affect) "
+                                r"(?:home )?canning|how (?:do|should) (?:i|we|you) adjust (?:canning|processing) (?:times? )?"
+                                r"for (?:altitude|elevation)|do (?:i|we) (?:need to )?adjust (?:canning|processing) (?:times? )?"
+                                r"for (?:altitude|elevation))\s*[?.!]*\s*$", re.I), True),
     ("canning_time", re.compile(r"^(?!.*\b(?:cheesecake|sous vide|custard|creme brulee|flan)\b)(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|canning|beans|corn|tomatoes|peaches|"
                                 r"pickles|salsa|jam|jelly|sauce|carrots|beets|peppers|meat|chicken|venison|soup|stock|broth|"
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
@@ -2500,6 +2506,10 @@ _OWN_TOOLS = (
     ("hay_needed", re.compile(r"^(?=.*\b(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?|"
                               r"rabbits?|head)\b)(?!.*\b(?:did|left|have i|do i have|sell|sale|mulch|garden|nest|bedding|"
                               r"cut)\b)\s*(?:hey mia,? )?(?:"
+                              # a grazer's feed cost (homestead_sums.feed_cost; a whole-turn sweep, 2026-12-03)
+                              r"(?:how much (?:does|do|will|would) it cost|what does it cost) (?:me |us )?to feed (?:an? |my |"
+                              r"the |one |our |\d+ )?(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|"
+                              r"donkeys?)(?: (?:a|per|each|for a|for the) (?:day|month|year|winter))?\s*[?.!]*\s*$|"
                               # a grazer's day without "hay" said (a whole-turn sweep, 2026-12-03: it went to the model)
                               r"how much (?:does|do|will|would) (?:an? |my |the |one |\d+ )?(?:goats?|sheep|horses?|"
                               r"pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|donkeys?) eat (?:a|per|each|in a) "
@@ -3304,8 +3314,8 @@ _OWN_TOOLS = (
                               r"(?:does|do|will) (?:a|an|my|the) [^?]{0,40}? take (?:to smoke|on the smoker|in the "
                               r"smoker)|what temp(?:erature)? (?:do i|should i|to) smoke (?:a|an|my|the) [^?]{0,40}? at|"
                               # the wood for it (a sweep, 2026-12-01: it went to the model)
-                              r"what(?:'s| is| are) (?:the )?best (?:wood|woods) (?:for|to) smok\w* (?:a |an |my |the "
-                              r"|some )?[^?]{0,40}?|what (?:kind of )?wood (?:should|do|can) (?:i|we) (?:use (?:to|for) )?"
+                              r"what(?:'s| is| are) (?:the )?best (?:wood|woods) (?:for|to) smok\w*(?: (?:a |an |my |the "
+                              r"|some )?[^?]{0,40}?)?|what (?:kind of )?wood (?:should|do|can) (?:i|we) (?:use (?:to|for) )?"
                               r"smok\w* (?:a |an |my |the |some )?[^?]{0,40}?(?: with)?)"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("hang_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|do|can|does|to) (?:i |we )?(?:let )?(?:a|an|my|the|"
@@ -3389,7 +3399,12 @@ _OWN_TOOLS = (
                               r"should|can) (?:i|we) (?:shock|chlorinate|disinfect) (?:my|the|our|a) well|how often should (?:i|"
                               r"we) test (?:my|the|our) well(?: water)?|how much water does (?:a|my|the) (?:garden )?hose put "
                               r"out|how (?:do|can) (?:i|we) (?:make|get) (?:my|the|our) water pressure (?:better|higher|"
-                              r"stronger)|how (?:do|can) (?:i|we) (?:improve|increase|fix) (?:my|the|our) (?:low )?water "
+                              r"stronger)|"
+                              # the bleach for a well and how to test it, asked other ways (a sweep, 2026-12-03)
+                              r"how much bleach (?:do (?:i|we) (?:need|use) )?(?:to|for) (?:shock|disinfect|chlorinate|"
+                              r"shocking|disinfecting|chlorinating) (?:a|my|the|our) well|how (?:do|can|should) (?:i|we) "
+                              r"(?:test|get) (?:my|the|our) well(?: water)?(?: tested)?|"
+                              r"how (?:do|can) (?:i|we) (?:improve|increase|fix) (?:my|the|our) (?:low )?water "
                               r"pressure|why is (?:my|the|our) water pressure (?:so )?(?:low|weak|bad))\s*[?.!]*\s*$", re.I), True),
     # the garden's troubles (core/garden_trouble, a sweep 2026-12-02), only for one its table names
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
@@ -3803,7 +3818,12 @@ _OWN_TOOLS = (
                              r"boards?|blanks?|lengths?|parts?|slats?) (?:out of|from) (?:a|an|one|my|the) [^?]{0,30}?"
                              r"(?:board|plank|1x\d{1,2}(?:x\d{1,2})?|2x\d{1,2}(?:x\d{1,2})?)\s*[?.!]*\s*$", re.I), True),
     # the jars a bushel makes, and a soap batch's lye (a sweep, 2026-12-01: both went to the model)
-    ("canning_yield", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:quarts|pints|jars)(?: of [a-z ]{3,20}?)? (?:does|will|"
+    ("canning_yield", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                 # a weight of it (a whole-turn sweep, 2026-12-03: it went to the model)
+                                 r"how many (?:quarts|pints|jars) (?:do|will|would) (?:i|we) (?:need|get) (?:for|from|out of) "
+                                 r"\d+(?:\.\d+)? ?(?:lbs?|pounds?) of [a-z ]{3,20}?|how many (?:quarts|pints|jars) (?:does|will|"
+                                 r"would) \d+(?:\.\d+)? ?(?:lbs?|pounds?) of [a-z ]{3,20}? (?:make|fill|give|yield)|"
+                                 r"how many (?:quarts|pints|jars)(?: of [a-z ]{3,20}?)? (?:does|will|"
                                  r"would|can) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? (?:of [a-z ]{3,20}? )?"
                                  r"(?:make|give|yield|fill|put up)|how many (?:quarts|pints|jars) (?:do|will|would) (?:i|we) "
                                  r"(?:need|get) (?:for|from) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? of "
