@@ -165,6 +165,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   makes money and its most profitable crops and animals, and a room's square feet, a slab's concrete by its
   thickness (it had always been 4 inches), walls' R-value, a house's heat load on the stove calculator's figures, a
   nap. Each reviewed fresh and fixed.
+- Still 2026-12-02 (sweeps 92 to 95): the power answers (common appliances' draw; a battery's runtime at running
+  watts, only a fridge, freezer or waterer at its day's average; the typical fridge and freezer cycle, which had made
+  every typical battery and array a third too big), "2x4s" read as lumber never a size, wood glue, the farmers
+  market's sellers, a 3D print's cost, filament and time (core/print_sums.py), cooking times by weight, US quarterly
+  and self-employment tax, and health basics. Each reviewed fresh and fixed.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

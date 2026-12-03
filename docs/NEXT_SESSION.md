@@ -266,7 +266,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   generator by its watts, keeping hens) is a table in code (core/buying_prices.py, the Budget app's buying_price).
   Then the hatch's other questions (eggs to set for so many hens, storing hatching eggs; eggs to eat never get
   its "never the fridge"), how a homestead makes money (enterprise_sums.best_bets, his own best seller), and a
-  room's square feet, a slab's concrete by its thickness, walls' R-value, a house's heat load, a nap.
+  room's square feet, a slab's concrete by its thickness, walls' R-value, a house's heat load, a nap. Then
+  common appliances' draw and a battery running one (the typical fridge and freezer now cycle: 7.6 kWh a day of
+  essentials, not 10.66), "2x4s" as lumber never a size, wood glue, what sells at a market, a 3D print's cost
+  (core/print_sums.py), cooking times by weight (kitchen_sums.cook_time), US quarterly and self-employment tax, and
+  the dentist, vitamin D, BMI and a flu shot.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
