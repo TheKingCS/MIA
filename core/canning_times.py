@@ -27,6 +27,13 @@ peaches in a water bath; crushed tomatoes always acidified, and whole or halved 
 tomatoes have other times and get none here).
 Foods are matched as whole words, a near miss of a tested food gets no time (NOT_THESE), and a bare number is an
 altitude only when his town's elevation isn't known (`bare_feet`).
+
+**A water bath asked of a low-acid food** (a sweep and its review, 2026-12-02: botulism): `bath_no` answers first, a
+plain no naming every low-acid food said (`low_acid_named`: the pressure table's own words and the others, never a
+vinegar recipe or a ferment), with pumpkin's, soup's and fish's cautions (`_cautions`) and a mixed jar's rule, then the
+pressure time where the table has one; `LOW_ACID_BATH` is the same test for the course lessons to stand aside. A
+pressure asked alone is the gauges' at his altitude; an Instant Pot is no canner; jam asked of pressure is a water
+bath's.
 """
 
 from __future__ import annotations
@@ -76,8 +83,92 @@ NOT_THESE = re.compile(r"\b(sweet potato\w*|yams?|acorn|butternut|squash|pumpkin
                        # tomatoes with anything else, or cut or cooked another way, are other tested recipes (the
                        # review, 2026-12-02); white-flesh peaches are never water-bath canned
                        r"peppers?|onions?|garlic|okra|zucchini|celery|corn and tomato\w*|roasted|sun[- ]?dried|diced|"
-                       r"chopped|seasoned|herbs?|basil|spaghetti|pizza|marinara|white(?:[- ]flesh(?:ed)?)? peach\w*)\b",
+                       r"chopped|seasoned|herbs?|basil|spaghetti|pizza|marinara|white(?:[- ]flesh(?:ed)?)? peach\w*|"
+                       # tested vinegar recipes and beans with pork are their own times (the review, 2026-12-02)
+                       r"relish|chow[- ]?chow|baked beans|pork and beans|beans with pork)\b",
                        re.I)
+# A water bath asked of a low-acid food (a sweep and its review, 2026-12-02): every food named, from the pressure
+# table's own words and the other low-acid foods, is a plain no first, for botulism; a tested vinegar recipe or a
+# ferment (pickles, relish, dilly beans, salsa) is never one.
+_LOW_ACID_OTHER = (r"pumpkins?|winter squash|squash\w*|butternut|zucchini|sweet potato\w*|yams?|mushrooms?|okra|"
+                   r"asparagus|spinach|greens|cabbage|onions?|peppers?|celery|turkey|rabbit|lamb|poultry|fish|tuna|"
+                   r"trout|clams?|crab|shrimp|seafood|soups?|stews?|chili|beans?|chickpeas?|garbanzo\w*|lentils?|"
+                   r"vegetables?|veggies|bone broth")
+_ACIDIFIED = re.compile(r"\b(?:pickl\w*|relish|chow[- ]?chow|dilly|salsa|chutney|vinegar|sauerkraut|ferment\w*|"
+                        r"kimchi)\b", re.I)
+_BATH = re.compile(r"\bwater[- ]?bath\w*\b|\bboiling[- ]water (?:bath|canner|canning|method)\b|\bin boiling water\b|"
+                   r"\bboil(?:ing)? the jars\b", re.I)
+_ACID_FOOD = re.compile(r"\b(?:tomato\w*|peach\w*|pears?|apples?|applesauce|fruit|berr\w*|jams?|jelly)\b", re.I)
+
+
+def _low_acid_words() -> str:
+    """The words that name a low-acid food: the pressure table's own and the others (`_LOW_ACID_OTHER`)."""
+    own = sorted({re.escape(w) for ws, *_r in PRESSURE.values() for w in ws}, key=len, reverse=True)
+    return "|".join(f"{w}(?:e?s)?" for w in own) + "|" + _LOW_ACID_OTHER
+
+
+LOW_ACID_BATH = re.compile(r"^(?![^?]*\b(?:pickl\w*|relish|chow[- ]?chow|dilly|salsa|chutney|vinegar|sauerkraut|"
+                           r"ferment\w*|kimchi)\b)(?=[^?]*(?:\bwater[- ]?bath\w*\b|\bboiling[- ]water\b|\bin boiling "
+                           r"water\b|\bboil(?:ing)? the jars\b))(?=[^?]*\b(?:" + _low_acid_words() + r")\b)", re.I)
+
+
+def low_acid_named(words: str) -> list:
+    """Pure logic. The low-acid foods his words name, in the order said (none when a vinegar recipe or a ferment
+    is named: those are tested acid recipes)."""
+    said = str(words or "")
+    if _ACIDIFIED.search(said):
+        return []
+    return [m.group(0).lower() for m in re.finditer(r"\b(?:" + _low_acid_words() + r")\b", said, re.I)]
+
+
+def _cautions(names: list) -> str:
+    """Pure logic. The cautions the low-acid foods named carry: pumpkin and squash in cubes only, soup without its
+    thickeners, fish by its own tested recipe ("" when none applies)."""
+    out = ""
+    if any(re.match(r"pumpkin|squash|butternut|winter squash", n) for n in names):
+        out += " Pumpkin and winter squash only in 1-inch cubes, never mashed or pureed, in any canner."
+    if any(re.match(r"soup|stew|chili", n) for n in names):
+        out += (" Soup only by a tested recipe in a pressure canner, with no flour, cream, milk, rice or noodles "
+                "(add those when you serve it).")
+    if any(re.match(r"fish|tuna|trout|clam|crab|shrimp|seafood", n) for n in names):
+        out += " Fish and seafood only by a tested recipe, each its own time."
+    return out
+
+
+def bath_no(context, words: str) -> Optional[str]:
+    """For "can I water bath green beans?" or "...tomatoes and green beans together?": a plain no first, naming every
+    low-acid food asked (a boiling bath never reaches 240 F, the heat that kills botulism spores), with pumpkin's,
+    soup's and fish's own cautions and a mixed jar's rule, then the pressure canning time for one the USDA's table
+    has; None when no water bath is asked or no low-acid food is named."""
+    said = str(words or "")
+    names = list(dict.fromkeys(low_acid_named(said)))
+    if not _BATH.search(said) or not names:
+        return None
+    many = len(names) > 1 or names[0].endswith("s")
+    what = " and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and " + names[-1]
+    out = (f"No: {what} {'are' if many else 'is'} low-acid, and a boiling-water bath never reaches 240 F, the heat "
+           f"that kills botulism spores: {'they' if many else 'it'} must be pressure canned, or frozen instead.")
+    out += _cautions(names)
+    if _ACID_FOOD.search(said):
+        out += " In one jar with tomatoes or fruit, the low-acid food decides: pressure canned, never a bath."
+    tested = None
+    for n in names:
+        found = food_in(n)
+        if found and found[0] == "pressure":
+            tested = found[1]
+            break
+    if tested:
+        rest = say(context, f"how long do I pressure can {tested} {_feet_words(words)}".strip())
+        return out + " " + rest
+    return out + " " + TESTED
+
+
+def _feet_words(words: str) -> str:
+    """Pure logic. The altitude his words said ("at 3,000 ft"), carried into a follow-on question; "" when none."""
+    found = re.search(r"\b(?:at\s+)?\d[\d,]*\s*(?:feet|foot|ft|meters?|metres?|m)\b", str(words or ""), re.I)
+    return found.group(0) if found else ""
+
+
 BANDS = ((1000, "up to 1,000 ft"), (3000, "1,001 to 3,000 ft"), (6000, "3,001 to 6,000 ft"), (None, "above 6,000 ft"))
 DIAL = ((2000, 11), (4000, 12), (6000, 13), (8000, 14))
 
@@ -178,11 +269,32 @@ def say(context, words: str) -> str:
     The altitude: one he said with its unit, else his town's, else a bare number. A food it has no time for gets
     the list of the foods it has (whole tomatoes in water among them).
     A sweep, 2026-12-02: a pressure asked with no food ("what pressure for canning at 3000 feet?") is the gauges'
-    pressure at his altitude; a low-acid food asked of a water bath ("can I water bath green beans?") is a plain no
-    first, for botulism, then its pressure canning."""
+    pressure at his altitude; a low-acid food asked of a water bath ("can I water bath green beans?", "tomatoes and
+    green beans together", pumpkin, soup) is `bath_no`'s plain no first, for botulism; an Instant Pot is no canner; a
+    pressure asked of a low-acid food the table hasn't carries its cautions, and of jam or fruit is a water bath's."""
+    no = bath_no(context, words)  # a water bath asked of a low-acid food: a plain no first, before any time
+    if no:
+        return no
     found = food_in(words)
-    if found is None and re.search(r"\b(?:what|how much|how many) (?:pressure|psi|pounds?(?: of pressure)?)\b|"
-                                   r"\bpressure (?:for|at|should)\b", str(words or ""), re.I):
+    if found is None and re.search(r"\b(?:instant ?pot|pressure cooker|multi[- ]?cooker|electric pressure)\b",
+                                   str(words or ""), re.I):
+        return ("An Instant Pot or an electric pressure cooker isn't a canner: none is tested for canning (they don't "
+                "hold a known pressure or cool down the way the times assume). Use a stovetop pressure canner, one "
+                "big enough to hold at least 4 quart jars. " + TESTED)
+    asks_pressure = re.search(r"\b(?:what|how much|how many) (?:pressure|psi|pounds?(?: of pressure)?)\b|\bpressure "
+                              r"(?:for|at|should)\b", str(words or ""), re.I)
+    if found is None and asks_pressure and low_acid_named(words):  # a low-acid food the table hasn't: its cautions
+        return ("That food is low-acid, so a pressure canner, by a tested recipe for its time; the pressure is your "
+                "altitude's (a weighted gauge at 10 lb up to 1,000 ft, 15 above; a dial gauge 11 lb up to 2,000 ft, "
+                "more above)." + _cautions(list(dict.fromkeys(low_acid_named(words)))) + " " + TESTED)
+    if found is None and asks_pressure and _ACID_FOOD.search(str(words or "")):
+        return ("Jam, fruit and tomatoes are acid foods (tomatoes with their added lemon juice or citric acid): they "
+                "go in a boiling-water canner by a tested recipe, no pressure needed; ask \"how long do I water bath "
+                "peaches?\" for one I have. " + TESTED)
+    if found is None and not low_acid_named(words) and not _ACID_FOOD.search(str(words or "")) and \
+            not NOT_THESE.search(str(words or "")) and re.search(
+            r"\b(?:what|how much|how many) (?:pressure|psi|pounds?(?: of pressure)?)\b|\bpressure (?:for|at|should)\b",
+            str(words or ""), re.I):
         feet, source = _altitude(context, words)
         if feet is None:
             return ("The pressure depends on your altitude (USDA): a weighted gauge at 10 lb up to 1,000 ft, 15 lb "
@@ -204,10 +316,7 @@ def say(context, words: str) -> str:
     feet, source = _altitude(context, words)
     if how == "pressure":
         _ws, pints, quarts, pack = PRESSURE[name]
-        many = name.endswith("s")  # "green beans are", "corn is"
-        never = (f"No: {name} {'are' if many else 'is'} low-acid, and a boiling-water bath never gets hot enough "
-                 f"(240 F) to kill botulism spores; {'they' if many else 'it'} must be pressure canned. " if re.search(r"\bwater[- ]?bath\w*\b|\bboiling[- ]water\b",
-                                                                       str(words or ""), re.I) else "")
+        never = ""  # a water bath asked is bath_no's, answered before this
         # both sizes always (the model names a jar he never said: live check 2026-11-24), the one asked first
         times = (f"{pints} minutes for pints" + (f" and {quarts} for quarts" if quarts else ", pints only: quarts "
                                                  "aren't tested"))

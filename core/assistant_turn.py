@@ -2066,7 +2066,7 @@ _OWN_TOOLS = (
                                r"me asking))\s*\??\s*$|^\s*what are you allowed to do (?:on your own|by yourself)\s*\??\s*$",
                                re.I), False),
     # canning only with a food or a canning word: never "how do I can afford a truck" (the Fable review)
-    ("canning_time", re.compile(r"^(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|canning|beans|corn|tomatoes|peaches|"
+    ("canning_time", re.compile(r"^(?!.*\b(?:cheesecake|sous vide|custard|creme brulee|flan)\b)(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|canning|beans|corn|tomatoes|peaches|"
                                 r"pickles|salsa|jam|jelly|sauce|carrots|beets|peppers|meat|chicken|venison|soup|stock|broth|"
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
                                 r" )?can\b|\s*how long (?:do|should) (?:i|you) (?:pressure |water[- ]bath )?(?:can|process)\b|"
@@ -2075,8 +2075,14 @@ _OWN_TOOLS = (
                                 r"does it take to) (?:pressure can|water[- ]?bath|process|can)\b|"
                                 # a sweep, 2026-12-02: a water bath asked of a food, and the pressure at an altitude
                                 r"\s*(?:can|could|should|is it safe to) (?:(?:i|you|we) )?water[- ]?bath\b|\s*(?:is it safe "
-                                r"to )?water[- ]?bath (?:can )?\w+|\s*what (?:pressure|psi)\b[^?]*\b(?:can\w*|canner)\b|"
-                                r"\s*how (?:many pounds of pressure|much pressure)\b[^?]*\b(?:can\w*|canner)\b)",
+                                r"to )?water[- ]?bath (?:can )?\w+|\s*what (?:pressure|psi)\b[^?]*\b(?:canning|canner|to can|pressure can)\b|"
+                                r"\s*how (?:many pounds of pressure|much pressure)\b[^?]*\b(?:canning|canner|to can|pressure "
+                                r"can)\b|"
+                                # the same safety question said other ways (the review)
+                                r"\s*(?:can|could|should) (?:i|you|we) can [a-z ]{2,30}? in (?:a )?(?:water[- ]?bath|boiling "
+                                r"water)|\s*(?:can|could|should) (?:i|you|we) (?:use|do) (?:a )?water[- ]?bath (?:for|with|on) "
+                                r"|\s*(?:can|could|should) (?:i|you|we) (?:process|can) [a-z ]{2,30}? in boiling water|"
+                                r"\s*(?:can|could|should) (?:i|you|we) (?:just )?boil the jars)",
                                 re.I), True),
     # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
     # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention

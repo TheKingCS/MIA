@@ -252,8 +252,14 @@ _NOT_BENCH_SOLDER = (r"\b(?:pipes?|copper|plumbing|sweat\w*|fittings?|stained gl
                      r"gutters?|rings?|silver|flashing|roof)\b")
 # What a lesson's words also mean but it doesn't teach (the sixth review): a fire pit or fire insurance, the tank's or
 # the aquaponics' water, a seed company
-_LOW_ACID_BATH = re.compile(r"\bwater[- ]?bath\w*\b.*\b(?:green beans?|string beans?|beans|corn|carrots|potatoes|beets|"
-                            r"peas|meat|chicken|venison|beef|pork|stock|broth|soup|fish|salmon|squash|pumpkin)\b")
+def _low_acid_bath():
+    """The water bath asked of a low-acid food, core/canning_times' own (its plain no first, for botulism)."""
+    from core.canning_times import LOW_ACID_BATH
+
+    return LOW_ACID_BATH
+
+
+_LOW_ACID_BATH = _low_acid_bath()
 NOT_ASKS = {
     # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
