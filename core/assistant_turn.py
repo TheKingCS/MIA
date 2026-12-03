@@ -2374,7 +2374,8 @@ _OWN_TOOLS = (
                                   r"wood(?= for (?:the |this )?winter))(?: for (?:the |this )?winter)?|how much firewood do "
                                   r"(?:i|we) have(?: left)?|how many cords(?: of (?:fire)?wood)? do (?:i|we) have"
                                   r"(?: left)?|is (?:my|our|the) (?:firewood|woodpile) enough|will (?:my|our|the) "
-                                  r"(?:firewood|woodpile) last(?: the winter)?|"
+                                  r"(?:firewood|woodpile) last(?: the winter)?|how long (?:will|is|would) (?:my|our|the) "
+                                  r"(?:firewood|woodpile|wood ?pile|wood ?shed|cords?(?: of wood)?) (?:going to )?last|"
                                   # the winter's need (a whole-turn sweep, 2026-12-03: it went to the model): his own
                                   # burn against what he has, or the usual range and the ask
                                   # ("how much wood do I need?" after a shed is lumber's: the review)
@@ -2752,7 +2753,11 @@ _OWN_TOOLS = (
                                       r"cucumber) plants? (?:(?:do|should|would) (?:i|we) (?:need|plant|grow) )?(?:for|to) "
                                       r"(?:canning|can|put up|pickles|pickling|make (?:sauce|pickles))(?: (?:\d+ (?:quarts|jars)|a "
                                       r"year))?(?: for (?:a family of \w+|\w+ people|the \w+ of us|my family|our family|us|me))?\s*[?.!]*\s*$", re.I), True),
-    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  # a generator running a load, asked (a whole-turn sweep, 2026-12-03)
+                                  r"(?:can|will|would) (?:my|a|the|our) (?:\d[\d,]* ?(?:watt|w) )?(?:portable |inverter )?"
+                                  r"generator (?:run|handle|power|start) (?:the |my |our |a )?(?:well pump|freezer|fridge|"
+                                  r"refrigerator|furnace|sump pump|water heater|air conditioner|house|whole house)\s*[?.!]*\s*$|(?:what size|how big (?:of )?an?|how many watts?(?: of)?|how much) "
                                   r"generator (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to run) (?:the |my |our )?(?:house|home|"
                                   r"essentials|well pump|freezer|homestead))?|"
                                   # a generator's own watts: will it run a load, how long (a sweep, 2026-12-02)
@@ -4420,7 +4425,8 @@ _OWN_TOOLS = (
                                 r"have) (?:i|we) (?:got |have )?(?:stored|put away|on hand|in storage))\s*[?.!]*\s*$",
                                 re.I), False),
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
-                                 r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
+                                 r"(?:power|electricity|energy)(?: (?:in|around|at) (?:my|the|our) (?:house|home|place|"
+                                 r"homestead|farm))?\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
      False),
     ("market_offer", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
@@ -4784,8 +4790,10 @@ _PRACTICED = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:practiced|practised|played
                         r"\s+(?:for\s+)?(?P<n>\d+(?:\.\d+)?|an?|half an?|one|two)\s*(?P<unit>minutes?|mins?|hours?|hrs?)"
                         r"(?:\s+on\s+(?P<on>[\w' -]{2,30}?))?(?:\s+(?:today|tonight|this morning|this evening))?\s*[.!]*\s*$",
                         re.I)
-_STORM_READY = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:prepared|ready) am i|am i (?:prepared|ready)|are we (?:prepared|ready)|how "
-                          r"(?:prepared|ready) are we) for (?:a |an |the )?(?:big |bad )?(?P<kind>(?:winter |ice |snow )?storm|snowstorm|"
+_STORM_READY = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:prepared|ready) am i|am i (?:prepared|ready)|are we (?:prepared|ready)|how "
+                          r"(?:prepared|ready) are we) for|what (?:should|do|must) (?:i|we) (?:do|get ready|have ready|prep) "
+                          r"(?:to get ready )?(?:before|for)|how (?:do|should|can) (?:i|we) (?:get ready|prepare|prep) for) "
+                          r"(?:a |an |the )?(?:big |bad )?(?P<kind>(?:winter |ice |snow )?storm|snowstorm|"
                           r"thunderstorm|blizzard|ice storm|hurricane|tornado|power outage|outage)(?: this weekend| this week|"
                           r" tomorrow| tonight)?\s*[?.!]*\s*$", re.I)
 _CUT_BACK = re.compile(r"^\s*(?:hey mia,? )?(?:so\s+|ok(?:ay)?,?\s+)?(?:where|what) (?:can|could|should) (?:i|we) (?:(?:cut back|spend "
