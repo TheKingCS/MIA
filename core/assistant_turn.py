@@ -3358,7 +3358,18 @@ _OWN_TOOLS = (
                                   r"(?:a |my |the )?(?:flat )?tire on (?:a |my |the )?tractor|how (?:do|can) (?:i|we|you) (?:fix|"
                                   r"find|stop) (?:a |my |the )?hydraulic leak)\s*[?.!]*\s*$", re.I), True),
     # crafts and trades (core/craft_rules, a sweep 2026-12-02: each went to the model): specific shapes only
-    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get started|start|begin|get into) "
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a sweep, 2026-12-02: a forge's heat and fuel, a wick, a quilt's price, a board's wood
+                              r"how hot (?:does|should|do|must) (?:a |my |the )?forge (?:need to |have to )?(?:be|get|run)|"
+                              r"what(?:'s| is) (?:a |the )?(?:forging|forge|welding) (?:temperature|temp|heat)|what(?:'s| is) "
+                              r"the best (?:charcoal|coal|fuel) for (?:a |my )?forge|what (?:charcoal|coal|fuel) (?:should|do) "
+                              r"(?:i|we|you) (?:use|burn) (?:for|in) (?:a |my )?forge|what (?:size )?wick (?:size )?(?:for|do "
+                              r"i need for|should i use for) (?:a |an |my )?[\d.]+ ?(?:inch|in|\")? ?(?:candle|jar|container)|"
+                              r"how (?:much|many dollars) (?:can|could|should) (?:i|we|you) (?:sell|charge for|get for) (?:a |"
+                              r"an |my )?(?:handmade |hand ?made )?(?:baby |queen |king |throw )?quilts?(?: for)?|what (?:do|does) "
+                              r"(?:a |an )?(?:handmade )?quilts? sell for|what wood (?:is (?:the )?best|should (?:i|we|you) "
+                              r"use|do (?:i|we|you) use) for (?:a |my )?cutting boards?|"
+                              r"how (?:do|can|should) (?:i|we|you) (?:get started|start|begin|get into) "
                               r"(?:in |with )?blacksmith\w*|what (?:do|will) (?:i|we|you) need (?:for|to (?:build|make|start)) "
                               r"(?:a |my )?(?:forge|blacksmith\w*)|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a |my )?"
                               r"(?:propane |coal |gas )?forge|how (?:do|can|should) (?:i|we|you) (?:harden|heat treat|quench) "
@@ -3704,11 +3715,13 @@ _OWN_TOOLS = (
                                     r"profit)|profitable))(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
     # his own bills asked plainly (core/bills_said; a money sweep, 2026-12-01: each went to the model)
     # when a bill is due: his bills' own due dates, most urgent first (a sweep, 2026-12-02: these went to the model)
+    # "what's due this week" alone could be tasks or school, so it stays the model's (the review)
     ("list_bills", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our|the) next bill(?: due)?|when (?:is|are) (?:my|"
-                              r"our|the) (?:[a-z]+ )?bills? due|what bills (?:are|do (?:i|we) have) (?:due|coming (?:due|"
-                              r"up)) (?:this week|next week|soon|this weekend|in the next (?:week|7 days|few days))|what(?:'s| is) "
-                              r"(?:due|coming due) this week|(?:are|is) (?:any|my) bills? (?:due|overdue)(?: soon| this week)?|"
-                              r"what bills are coming up)\s*[?.!]*\s*$", re.I), True),
+                              r"our|the) (?:[a-z]+ ){0,2}bills? due|(?:what|which) bills (?:are|do (?:i|we) have) (?:due|"
+                              r"coming (?:due|up)) (?:this week|next week|soon|this weekend|in the next (?:week|7 days|few "
+                              r"days))|what(?:'s| is|s) (?:due|coming due) this week for bills|(?:are|is) (?:any|my) bills? "
+                              r"(?:due|overdue)(?: soon| this week)?|do (?:i|we) have any bills (?:due|overdue|coming up)(?: "
+                              r"soon| this week)?|what bills are coming up)\s*[?.!]*\s*$", re.I), True),
     ("bills_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|do (?:i|we) pay (?:for|on)|does (?:my|our) [a-z]+ "
                               r"cost) (?:my |our |the )?(?:car|truck|auto|vehicle|phone|cell phone|cell|internet|rent|"
                               r"mortgage|water|insurance|car insurance|auto insurance|truck insurance|home insurance|health "

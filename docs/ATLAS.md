@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2198 files, 459,672 lines; 2198 files describe themselves; 24,353 of 24,499 classes and functions are documented.
+2199 files, 459,781 lines; 2199 files describe themselves; 24,357 of 24,503 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-849 files, 251,695 lines; 11,904 of 11,982 classes and functions documented
+849 files, 251,746 lines; 11,905 of 11,983 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1148,7 +1148,7 @@
 
 ## tests/: the test suite: what each part must do
 
-935 files, 124,504 lines; 10,072 of 10,140 classes and functions documented
+936 files, 124,562 lines; 10,075 of 10,143 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1633,6 +1633,7 @@
 - `tests/test_ninety_fifth_sweep.py`: An everyday-life sweep (2026-12-02): cooking times (a boiled egg, a turkey's roast and thaw by its weight, a whole chicken, turkey a person), US quarterly taxes and self-employment tax, and the dentist, vitamin D, BMI and a flu shot each went to the model; now core/kitchen_sums.cook_time (the Kitche
 - `tests/test_ninety_first_sweep.py`: A house and body sweep (2026-12-02): a room's square feet, a slab's concrete, walls' R-value, the BTU to heat a house, a wood stove's size and how long to nap each went to the model; now a room is its length times width and a slab its concrete through the calculate_concrete tool (core/assistant_turn
 - `tests/test_ninety_fourth_sweep.py`: A 3D printing sweep (2026-12-02): "how much does it cost to 3d print something?", "how much filament for a print?" and "how long does a 3d print take?" each went to the model; now core/print_sums answers them (a print's cost worked out for the grams and hours said), on the Printer app as print_sum. 
+- `tests/test_ninety_ninth_sweep.py`: A making sweep (2026-12-02): the best wood for a cutting board, a candle's wick size, a forge's heat and its fuel, and what a handmade quilt sells for each went to the model ("how hot does a forge need to be?" had got the forge's building); now each is core/craft_rules', the quilt's prices in his cu
 - `tests/test_ninety_second_sweep.py`: A power sweep (2026-12-02): "how many watts does a cpap use?", a space heater's cost to run, "how long will a 100ah battery run a fridge?", "how big a battery bank for a cabin?" and "how many batteries do I need for solar?" each went to the model; now a common appliance not among his loads has its t
 - `tests/test_ninety_seventh_sweep.py`: A garden and yard sweep (2026-12-02): "will it freeze tonight?", "how long can I store seeds?", "are my old seeds still good?", a pond's gallons and what a cubic yard of compost or gravel weighs each went to the model; now they reach the forecast's frost, core/garden_facts' seed years, and core/hous
 - `tests/test_ninety_sixth_sweep.py`: A canning sweep (2026-12-02): "can I water bath green beans?" went to the model, and the pressure canner's lesson then answered without ever saying no; "what pressure for canning at 3000 feet?" and "how many jars of tomatoes from a bushel?" went to the model. Now a low-acid food asked of a water bat

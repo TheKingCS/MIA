@@ -20,9 +20,15 @@ def _route(words):
 
 
 def test_when_a_bill_is_due():
-    """Each way of asking when a bill is due reaches list_bills; the bare question and a bill's cost never do."""
+    """Each way of asking when a bill is due reaches list_bills; the bare question, a bill's cost and what's due
+    this week without a bill (tasks or school, the review) never do."""
     for words in ("when is my next bill due?", "when is my electric bill due?", "what bills are due this week?",
                   "are any bills overdue?", "what bills are coming up?"):
         assert _route(words) == ("list_bills", True), words
     assert _route("what bills are due?") is None
+    # the review: a bill's longer name and other plain ways reach it; "what's due this week" alone could be tasks
+    for words in ("when is my credit card bill due?", "which bills are due this week?", "do I have any bills due?"):
+        assert _route(words) == ("list_bills", True), words
+    for words in ("what's due this week?", "whats due this week", "what's coming due this week?"):
+        assert _route(words) != ("list_bills", True), words
     assert _route("how much is my car insurance?") != ("list_bills", True)

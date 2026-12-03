@@ -5,7 +5,7 @@ core.craft_rules
 The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). `craft_rule`
 answers by what his words ask (`RULES`, each needing its subject, the safety in the answer): starting blacksmithing and
 a forge, hardening and tempering steel, bark-tanning a hide, sewing leather and a belt's leather, building a
-workbench, the wood and the oil for a cutting board, carving a spoon and the woods for carving, spinning, felting and
+workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a candle's wick, what a quilt sells for, carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
@@ -22,6 +22,28 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a sweep, 2026-12-02: each went to the model, or got the forge's building
+    (r"\bhow hot\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:temperature|temp|how hot)\b|\b(?:forging|welding) (?:temperature|"
+     r"heat)\b",
+     "A forge's heats, by the steel's color in dim light: forging mild steel at orange to yellow, about 1,700 to 2,100 F "
+     "(stop below a cherry red, about 1,500 F, or it cracks); forge welding at a sparkling white, about 2,300 F and up; "
+     "hardening carbon steel just past non-magnetic (a magnet stops sticking), about 1,450 to 1,500 F, then the "
+     "quench. A propane forge reaches about 2,300 F, a coal fire more. Work in shade to read the colors."),
+    # a fuel question, not "how do I build a coal forge" (the review)
+    (r"\b(?:what|which|best|use|burn)\b[^?]*\b(?:charcoal|coal|coke|fuel)\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:what|which|"
+     r"best|use|burn)\b[^?]*\b(?:charcoal|coal|coke|fuel)\b",
+     "Forge fuel: lump hardwood charcoal (never briquettes, whose binders and ash choke the fire) burns clean and is "
+     "easy to make yourself, but burns fast; bituminous smithing coal (low sulfur, sold as blacksmith or smithing "
+     "coal) cokes up into a hot, lasting fire; coke is the cleanest coal fire. Propane is the simplest start. Never "
+     "burn treated or painted wood, and never heat galvanized steel."),
+    (r"\bwicks?\b[^?]*\b(?:size|which|what|how big)\b|\b(?:size|which|what)\b[^?]*\bwicks?\b",
+     "A candle's wick goes by the container's width and the wax: soy wax in a 2 to 2.5 inch jar takes a small wick "
+     "(an ECO 2 to 4 or CD 4 to 6, say), 3 inches a medium (ECO 6 to 8, CD 8 to 10), 3.5 to 4 inches a large one or two "
+     "wicks. The maker's chart for your wax is the start; then test-burn one for 3 to 4 hours: a full melt pool to "
+     "the edge about 1/4 to 1/2 inch deep and a steady flame under an inch is right; tunneling means a bigger wick, "
+     "smoke and a tall flame a smaller one."),
+    (r"\b(?:sell|price|charge|worth)\w*\b[^?]*\bquilts?\b|\bquilts?\b[^?]*\b(?:sell|price|charge|worth)\w*\b",
+     lambda context: _quilt_prices(context)),
     (r"\b(?:start\w*|begin\w*|get(?:ting)? (?:started|into))\b[^?]*\b(?:blacksmith\w*|forg(?:e|ing))\b|\bblacksmith\w*\b[^?]*\b(?:start|"
      r"begin|need)\b|\bneed\w*\b[^?]*\bblacksmith\w*\b",
      "Starting blacksmithing: a forge (coal, or a two-burner propane forge is the easy start), an anvil or a block of "
@@ -144,12 +166,28 @@ RULES = (
 )
 
 
+def _quilt_prices(context) -> str:
+    """What handmade quilts usually sell for: his currency in the US, else US dollars written as such, never his own
+    sign on a US figure (core/buying_prices' `_m` and `_where`, the review)."""
+    from core.buying_prices import _m, _where
+
+    def m(value):
+        """A figure as core/buying_prices says one."""
+        return _m(context, value)
+
+    return (f"Handmade quilts usually sell for ({_where(context)}): a baby quilt about {m(100)} to {m(250)}, a throw "
+            f"{m(150)} to {m(400)}, a queen {m(400)} to {m(1000)} and more for hand quilting; a common floor is materials "
+            "times three, or materials plus your hours at a fair rate (a queen is often 40 to 80 hours, which is why they "
+            f"sell high). Long-arm quilting by someone else runs about {m(0.02)} to {m(0.03)} a square inch.")
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The craft or trade's first steps his words ask about (`RULES`), or None."""
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`RULES`: an answer, or a
+    function of his context for one with money in it), or None."""
     said = str(words or "")
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
-            return answer
+            return answer(context) if callable(answer) else answer
     return None
 
 
