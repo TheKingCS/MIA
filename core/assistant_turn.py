@@ -1002,7 +1002,8 @@ def _size_reply(context, prompt: str, thick_only: bool = False):
     thickness is said, said as that; the thickness before the size too, "a 6 inch slab 10 by 12"; never a footing,
     which is deep), and "how many square feet is a 10 by 12 room?" its length times width (never a side of 0). None
     otherwise. `thick_only`: only a slab with its thickness said, ahead of the materials list's 4 inches (the
-    review)."""
+    review). A pond's or a tank's gallons and what a cubic yard of a material weighs too (core/house_sums
+    .water_volume, .yard_weight)."""
     said = prompt.replace("\u2019", "'")
     found = _SLAB_ASK.match(said)
     if found:
@@ -1014,6 +1015,12 @@ def _size_reply(context, prompt: str, thick_only: bool = False):
         args = {"length_ft": length, "width_ft": width, "thickness_in": float(thick or 4)}
         out = actions.execute(context, "calculate_concrete", args)
         return out if thick else f"At 4 inches thick: {out}"
+    if not thick_only:  # a pond's gallons and a yard's weight (a sweep, 2026-12-02: both went to the model)
+        from core import house_sums
+
+        worked = house_sums.water_volume(said) or house_sums.yard_weight(said)
+        if worked and re.match(r"\s*(?:hey mia,? )?(?:how many|how much|what)\b", said, re.I):
+            return worked
     found = _ROOM_ASK.match(said) if not thick_only else None
     if found:
         length, width = float(found.group("l")), float(found.group("w"))
@@ -2700,7 +2707,13 @@ _OWN_TOOLS = (
                                   r"how (?:much|many (?:lbs?|pounds)(?: of)?) seed potato(?:es)? (?:per|for|in) (?:a |an )?"
                                   r"\d[\d,]* ?(?:feet|foot|ft)(?: of row| row)?|how long "
                                   r"(?:do|does|will|can) (?:garden |vegetable |my |old |the )?(?:[a-z]+ )?seeds? (?:last|keep|"
-                                  r"stay good|stay viable|be good)|how deep (?:should|does|do|must) (?:a|my|the|our) raised "
+                                  r"stay good|stay viable|be good)|"
+                                  # a sweep, 2026-12-02: these went to the model
+                                  r"how long (?:can|should) (?:i|we|you) (?:store|keep|save) (?:garden |vegetable |my |old |"
+                                  r"the )?(?:[a-z]+ )?seeds?|how long (?:are|is) (?:garden |vegetable |my |old |the )?(?:[a-z]+ )?"
+                                  r"seeds? (?:good|viable)(?: for)?|(?:are|is) (?:my |these |the )?(?:old |leftover |last "
+                                  r"year'?s )?(?:[a-z]+ )?seeds? (?:still )?(?:good|viable|ok|okay)|"
+                                  r"how deep (?:should|does|do|must) (?:a|my|the|our) raised "
                                   r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
                                   r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
                                   r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
@@ -2993,7 +3006,8 @@ _OWN_TOOLS = (
                                r"pint|jar) of (?:tomato )?sauce)\s*[?.!]*\s*$", re.I), True),
     # the homestead's weather calls (core/weather_calls, a sweep 2026-12-02)
     # "is it going to freeze tonight?" stays the forecast's own answer (the everyday corpus): frost, covering, killing
-    ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?frost(?: tonight| overnight)?|is "
+    ("frost_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to |gonna )?(?:frost|freeze)(?: tonight| "
+                                 r"overnight)|(?:will|is) it (?:going to |gonna )?frost|is "
                                  r"(?:there|it) (?:a )?(?:frost|freeze) (?:tonight|coming tonight|warning tonight)|(?:should|do) "
                                  r"(?:i|we) (?:need to )?cover (?:my |the |our )?(?:plants|garden|tomatoes|peppers|beds|crops)(?: "
                                  r"tonight)?|is it (?:going to be )?cold enough (?:tonight )?to (?:kill|hurt|frost) (?:my |the )?"

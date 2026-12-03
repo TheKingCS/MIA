@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2196 files, 459,460 lines; 2196 files describe themselves; 24,344 of 24,490 classes and functions are documented.
+2197 files, 459,577 lines; 2197 files describe themselves; 24,349 of 24,495 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-849 files, 251,586 lines; 11,901 of 11,979 classes and functions documented
+849 files, 251,655 lines; 11,903 of 11,981 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1148,7 +1148,7 @@
 
 ## tests/: the test suite: what each part must do
 
-933 files, 124,401 lines; 10,066 of 10,134 classes and functions documented
+934 files, 124,449 lines; 10,069 of 10,137 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1633,6 +1633,7 @@
 - `tests/test_ninety_first_sweep.py`: A house and body sweep (2026-12-02): a room's square feet, a slab's concrete, walls' R-value, the BTU to heat a house, a wood stove's size and how long to nap each went to the model; now a room is its length times width and a slab its concrete through the calculate_concrete tool (core/assistant_turn
 - `tests/test_ninety_fourth_sweep.py`: A 3D printing sweep (2026-12-02): "how much does it cost to 3d print something?", "how much filament for a print?" and "how long does a 3d print take?" each went to the model; now core/print_sums answers them (a print's cost worked out for the grams and hours said), on the Printer app as print_sum. 
 - `tests/test_ninety_second_sweep.py`: A power sweep (2026-12-02): "how many watts does a cpap use?", a space heater's cost to run, "how long will a 100ah battery run a fridge?", "how big a battery bank for a cabin?" and "how many batteries do I need for solar?" each went to the model; now a common appliance not among his loads has its t
+- `tests/test_ninety_seventh_sweep.py`: A garden and yard sweep (2026-12-02): "will it freeze tonight?", "how long can I store seeds?", "are my old seeds still good?", a pond's gallons and what a cubic yard of compost or gravel weighs each went to the model; now they reach the forecast's frost, core/garden_facts' seed years, and core/hous
 - `tests/test_ninety_sixth_sweep.py`: A canning sweep (2026-12-02): "can I water bath green beans?" went to the model, and the pressure canner's lesson then answered without ever saying no; "what pressure for canning at 3000 feet?" and "how many jars of tomatoes from a bushel?" went to the model. Now a low-acid food asked of a water bat
 - `tests/test_ninety_third_sweep.py`: A making sweep (2026-12-02): "how many 2x4s for an 8 foot wall?" had been worked out as a 4 ft wall, the "4" of "2x4s" taken for its size (core/assistant_plan_actions.size_words now leaves lumber's nominal size said as lumber); how long wood glue takes and what sells best at a farmers market went to
 - `tests/test_no_control_characters.py`: No stray control characters in MIA's code or docs. A shell heredoc turns a regex's \b into a backspace byte, and the pattern then silently matches nothing (it happened in 2026-11 twice: the turn traces' patterns, and the check that keeps passwords out of what MIA remembers by voice).

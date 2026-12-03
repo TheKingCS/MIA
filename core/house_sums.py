@@ -23,6 +23,7 @@ and a foundation are now read as said (tests/test_review_of_the_house_and_land_s
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
   burns a day; hooking a generator to the house and an emergency's food; walls' R-value, a wood stove's size, and
   a house's heat load in BTU, worked out for the square feet said (`heat_load`).
+- **A pond's or a tank's gallons** (`water_volume`) by its three sizes, and **what a cubic yard weighs** (`yard_weight`) by the material (compost, gravel, topsoil, sand, mulch, concrete).
 
 Figures are the usual trade figures, said as such. Read only.
 """
@@ -308,6 +309,58 @@ RULES = (
      "an old drafty house up north: a 1,500 sq ft house wants roughly 37,500 to 60,000 BTU an hour at its coldest. Tell me the square feet (\"how many btus to heat a 1,500 square foot house?\") and I'll work "
      "it out; a Manual J load calculation is the real figure before you buy a furnace or a heat pump."),
 )
+
+
+# a cubic yard of each, loose, in pounds (a sweep, 2026-12-02: the usual suppliers' figures; wet is the top)
+YARD_WEIGHTS = (("compost", 1000, 1600), ("topsoil", 2000, 2700), ("gravel", 2400, 3000), ("crushed stone", 2400, 2900),
+                ("sand", 2500, 3000), ("mulch", 400, 800), ("wood chips", 400, 800), ("concrete", 3900, 4100),
+                ("clay", 2700, 3200), ("manure", 1200, 1600))
+GALLONS_A_CUBIC_FOOT = 7.48
+
+
+def yard_weight(words: str) -> Optional[str]:
+    """Pure logic. For "how much does a cubic yard of compost weigh?": the material his words name (`YARD_WEIGHTS`), a
+    yard's pounds and what 1,000 lb of payload carries of it; None when no material here is named or no weight asked."""
+    said = str(words or "")
+    if not re.search(r"\bweigh\w*\b|\bhow heavy\b", said, re.I) or not re.search(r"\b(?:cubic )?yards?\b", said, re.I):
+        return None
+    row = next((r for r in YARD_WEIGHTS if re.search(rf"\b{r[0]}\b", said, re.I)), None)
+    if row is None:
+        return None
+    name, low, high = row
+    loads = 1000 / high
+    return (f"A cubic yard of {name} weighs about {low:,} to {high:,} lb (the top when it's wet): every 1,000 lb of "
+            f"payload carries about {loads:.1f} of a yard of it at the heavy end. Your truck's payload is on the "
+            "door-jamb sticker; check it before you load.")
+
+
+def water_volume(words: str) -> Optional[str]:
+    """Pure logic. For "how many gallons in a 10 by 10 by 3 foot pond?": length times width times depth in cubic feet,
+    times GALLONS_A_CUBIC_FOOT; a dug pond's sloped sides said as holding about half to two-thirds of that; its depth
+    asked for when not said; None when no gallons of a pond, tank, pool or trough are asked."""
+    said = str(words or "")
+    if not re.search(r"\bgallons?\b", said, re.I) or not re.search(r"\b(?:pond|tank|pool|trough|tote|cistern|"
+                                                                   r"bed|box)\b", said, re.I):
+        return None
+    dims = re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?"
+                     r"(?:\s*(?:x|by)\s*(\d+(?:\.\d+)?))?", said, re.I)
+    if not dims:
+        return None
+    depth = dims.group(3) or (re.search(r"(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)\s*deep\b", said, re.I) or
+                              re.search(r"\bdeep\b\D{0,6}(\d+(?:\.\d+)?)", said, re.I))
+    depth = depth if isinstance(depth, str) or depth is None else depth.group(1)
+    length, width = float(dims.group(1)), float(dims.group(2))
+    if not depth:
+        return (f"How deep? A {length:g} by {width:g} foot box holds about {length * width * GALLONS_A_CUBIC_FOOT:,.0f} "
+                "gallons for every foot of depth.")
+    d = float(depth)
+    gallons = length * width * d * GALLONS_A_CUBIC_FOOT
+    out = (f"{length:g} by {width:g} by {d:g} feet is {length * width * d:,.0f} cubic feet: about {gallons:,.0f} "
+           f"gallons (7.48 a cubic foot), about {gallons * 8.34:,.0f} lb of water.")
+    if re.search(r"\bpond\b", said, re.I):
+        out += (f" A dug pond with sloped sides holds about half to two-thirds of that box figure "
+                f"({gallons / 2:,.0f} to {gallons * 2 / 3:,.0f} gallons).")
+    return out
 
 
 HEAT_BTU_SQFT = (25, 40)  # BTU an hour a square foot, a mild winter to a cold one: the stove calculator's own

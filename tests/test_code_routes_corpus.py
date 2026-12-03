@@ -29,7 +29,9 @@ EVERYDAY = (
     "I fed the chickens this morning", "how many eggs this week?",
     "I built 50 feet of fence yesterday", "the water tank is at 300 gallons", "we used a lot of water this week",
     "I lit a fire in the wood stove", "the creek is up after the rain", "how's the garden doing?",
-    "what's the weather tomorrow?", "is it going to freeze tonight?", "I started the tomato seeds today",
+    # ("is it going to freeze tonight?" is the forecast's frost tonight since the ninety-seventh sweep, like "will it
+    # frost tonight?": tests/test_ninety_seventh_sweep.py)
+    "what's the weather tomorrow?", "I started the tomato seeds today",
     "the fire pit project is going well", "how much feed is left?", "the goats got out again",
     "how do i tell if my dog has mites", "what should i do about head lice", "how do I clean the water tank",
     "how do I build a fire pit", "how do I water the tomatoes?",
