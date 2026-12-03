@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-second)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-fourth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -326,8 +326,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then (sweeps 151 and 152): timers' time left and cancelling, the seasons, a product made into stock, "do I
   have a table saw?". The full suite crashed twice in a Qt extension module (no test failed; the next run
   passed): intermittent, on the PC's PySide6; if it repeats, run with -p faulthandler to find the test. Still
-  the model's: the materials a build needs and how many he can make, starting a build, materials used, hours
-  in the shop, what's selling best.
+  the model's: starting a build by voice, materials used up.
+  Then (sweeps 153 and 154): his sales by product, shop hours, a recipe against his stock. Names matched whole
+  pick the fullest of two ("walnut cutting board"); counts in words run to twenty.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
