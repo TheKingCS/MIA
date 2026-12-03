@@ -26,7 +26,8 @@ the node a command.
   from a copy.
 
 State is device-level (`data/greenhouse_link.json`, written through atomic_write_text): the last fetch, the node's
-latest state, and which alerts have been raised. Facts in code; the model only phrases them.
+latest state, and which alerts have been raised. Facts in code; the model only phrases them. One reading asked
+("what's the ammonia level?") is `reading_line`'s, from that state.
 """
 
 from __future__ import annotations
@@ -376,6 +377,41 @@ _HOW = re.compile(r"\b(?:how'?s|how is|status of|check on) (?:the )?greenhouse\b
 _WHAT = re.compile(r"\bwhat (?:are you|do you) (?:watching|monitoring) in the greenhouse\b")
 _LIVE = re.compile(r"\b(?:show me|open|pull up) (?:the )?greenhouse(?:'?s)? (?:live|dashboard|twin)\b|"
                    r"\bgreenhouse (?:live|dashboard)\b|\b(?:the )?greenhouse'?s digital twin\b")
+# a reading asked of the greenhouse or the fish tank (a whole-turn sweep, 2026-12-03: each went to the model); water
+# only with the fish tank or the aquaponics named, never his cistern
+_READING = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the (?:greenhouse(?:'s)? )?(?P<m>temperature|temp|humidity|soil "
+                      r"moisture)(?: (?:in|of) the greenhouse| out there)?|what(?:'s| is) the (?:fish tank(?:'s)? |"
+                      r"aquaponics(?:'s)? |tank(?:'s)? )?(?P<m2>ph|ammonia|nitrates?|nitrites?|dissolved oxygen)(?: level)?"
+                      r"(?: in the (?:fish )?tank)?|what(?:'s| is) the (?P<m3>water temperature) (?:in|of) the (?:fish "
+                      r"tank|aquaponics|grow beds?)|is the greenhouse too (?P<m4>hot|cold|warm|humid)|how(?:'s| is) the "
+                      r"(?P<m5>aquaponics)(?: doing| system)?|how are the (?P<m6>fish)(?: doing)?|is the (?P<m7>pump) "
+                      r"running|any (?:greenhouse )?(?P<m8>alerts)(?: from the greenhouse)?)\s*[?.!]*\s*$", re.I)
+_MEASURE = {"temp": "temperature", "hot": "temperature", "cold": "temperature", "warm": "temperature",
+            "humid": "humidity", "water temperature": "temperature", "nitrates": "nitrate", "nitrites": "nitrite",
+            "dissolved oxygen": "oxygen", "soil moisture": "moisture"}
+
+
+def reading_line(state: dict, measure: str) -> str:
+    """Pure logic. The node's readings of one kind ("temperature", "ph", "ammonia", "moisture"), each by its cell,
+    stale ones said so; the open alerts for "alerts"; the whole line (`status_line`) for the fish, the aquaponics or
+    the pump, or when nothing of that kind is measured."""
+    if measure == "alerts":
+        open_ = [a for a in state.get("alerts") or [] if not a.get("resolved")]
+        if not open_:
+            return "No open alerts in the greenhouse."
+        return "Greenhouse alerts: " + "; ".join(f"{a.get('severity', 'alert')}: {a.get('message') or a.get('title') or ''}"
+                                                 .strip() for a in open_[:5]) + "."
+    rows = [m for m in monitors(state) if measure and measure in str(m["type"]).lower() and m["value"] is not None]
+    if not rows:
+        return status_line(state)
+    said = []
+    for m in rows:
+        unit = f" {m['unit']}" if m["unit"] else ""
+        value = f"{m['value']:g}{unit}" if isinstance(m["value"], (int, float)) else str(m["value"])
+        said.append(f"{m['cell']} {value}" + (" (stale)" if m["stale"] else ""))
+    return f"{measure.capitalize()}: " + "; ".join(said) + "."
+
+
 FRESH_SECONDS = 60  # "how's the greenhouse?" reads the node again when the last read is older than this
 
 
@@ -403,8 +439,9 @@ def _fresh(context, link, get=None) -> str:
 
 def reply(context, text: str, get=None) -> Optional[str]:
     """What MIA says, in code, to "take over the greenhouse" (with the node's address, optionally), "how's the
-    greenhouse?" (read fresh from the node), "show me the greenhouse live" (its live dashboard's address) and "what
-    are you watching in the greenhouse?"; None otherwise."""
+    greenhouse?" (read fresh from the node), one reading asked ("what's the greenhouse temperature?", "what's the
+    ammonia level?", "any alerts from the greenhouse?": `_READING`, `reading_line`), "show me the greenhouse live"
+    (its live dashboard's address) and "what are you watching in the greenhouse?"; None otherwise."""
     link = getattr(context, "greenhouse_link", None)
     if link is None:
         return None
@@ -424,6 +461,15 @@ def reply(context, text: str, get=None) -> Optional[str]:
         if not link.taken_over:
             return "I'm not watching the greenhouse yet. Say \"take over the greenhouse\" when the node is running."
         return _fresh(context, link, get) + status_line(link.state)
+    reading = _READING.match(text or "")
+    if reading:  # one reading asked: the node's, fresh (a sweep, 2026-12-03)
+        if not link.taken_over:
+            return "I'm not watching the greenhouse yet. Say \"take over the greenhouse\" when the node is running."
+        word = next(g for g in reading.groups() if g).lower()
+        measure = _MEASURE.get(word, word)
+        if measure in ("aquaponics", "fish", "pump"):
+            measure = ""
+        return _fresh(context, link, get) + reading_line(link.state, measure)
     if _WHAT.search(said):
         found = monitors(link.state)
         if not found:

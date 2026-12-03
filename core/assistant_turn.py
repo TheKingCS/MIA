@@ -1457,7 +1457,7 @@ def _everyday_reply(context, prompt: str):
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
-    today?": core/did_it.did_ask), what to learn next (core/paths.learn_next), whether to run the generator (from his
+    today?": core/did_it.did_ask; "when did I last feed the fish?", did_it.last_did), what to learn next (core/paths.learn_next), whether to run the generator (from his
     battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one)."""
@@ -1499,6 +1499,8 @@ def _everyday_reply(context, prompt: str):
     from core import did_it
 
     asked_did = did_it.did_ask(context, said) if did_it.DID_ASK.match(said) else None
+    if not asked_did and did_it.LAST_ASK.match(said):  # "when did I last feed the fish?" (did_it.last_did)
+        asked_did = did_it.last_did(context, said)
     if asked_did:  # "did I feed the chickens today?": what he said he did (core/did_it; a sweep, 2026-12-03)
         return asked_did
     if _TANK_FULL.match(said):  # "is my water tank full?": its last logged level (core/water_budget.tank_said)

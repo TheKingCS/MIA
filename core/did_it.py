@@ -18,7 +18,8 @@ A message that's only what they did is answered here (`reply`). One that also as
 usual, and afterwards the activities are kept and the one offer made (`offer_after`), never counting a routine
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
 private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects) and
-never "I didn't". "Did I feed the chickens today?" is read back from that history (`did_ask`).
+never "I didn't". "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
+feed the fish?" too (`last_did`).
 """
 
 from __future__ import annotations
@@ -241,6 +242,39 @@ _PAST = {"feed": "fed", "do": "did", "take": "took", "make": "made", "run": "ran
          "shut": "shut", "lock": "locked", "close": "closed", "check": "checked", "collect": "collected",
          "gather": "gathered", "water": "watered", "clean": "cleaned", "mow": "mowed", "fix": "fixed",
          "change": "changed", "empty": "emptied", "call": "called", "order": "ordered", "plant": "planted"}
+
+
+# "when did I last feed the fish?" (a whole-turn sweep, 2026-12-03: the upkeep tool had answered "which task on which
+# thing?"): the last time he said he did it
+LAST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:when did (?:i|we) last|when was the last time (?:i|we)) (?P<what>[a-z][a-z' -]{2,40}?)"
+                      r"\s*\??\s*$", re.I)
+LAST_DAYS = 365
+
+
+def last_did(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """For "when did I last feed the fish?": the last day he said he did it (his `did` history, by the activity's
+    words, the verb in its past form) within LAST_DAYS; None when his words don't ask it or nothing matches (an upkeep
+    task's last time is core/maintenance_said's, a bill's the budget's)."""
+    from core.life_events import events_for
+
+    found = LAST_ASK.match(str(words or ""))
+    if not found:
+        return None
+    asked = found.group("what").lower().split()
+    verb = _PAST.get(asked[0], asked[0])
+    wanted = set(key(" ".join([verb] + asked[1:])).split())
+    if len(wanted) < 2:
+        return None
+    today = today or date.today()
+    try:
+        events = events_for(context, since=(today - timedelta(days=LAST_DAYS)).isoformat(), types=[EVENT])
+    except Exception:  # noqa: BLE001  no history to read: the model's
+        log.exception("Couldn't read what he did")
+        return None
+    hits = sorted((e.at for e in events if wanted <= set(str((e.payload or {}).get("key", "")).split())), reverse=True)
+    if not hits:
+        return None
+    return f"The last time you told me you {' '.join([verb] + asked[1:])} was {_day_said(hits[0][:10], today)}."
 
 
 def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:

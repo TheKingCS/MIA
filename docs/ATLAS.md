@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2262 files, 469,196 lines; 2262 files describe themselves; 24,754 of 24,900 classes and functions are documented.
+2263 files, 469,342 lines; 2263 files describe themselves; 24,760 of 24,906 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,591 lines; 11,989 of 12,067 classes and functions documented
+850 files, 256,676 lines; 11,991 of 12,069 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-997 files, 129,033 lines; 10,383 of 10,451 classes and functions documented
+998 files, 129,094 lines; 10,387 of 10,455 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1500,6 +1500,7 @@
 - `tests/test_hundred_fifty_first_sweep.py`: A timer once it's set (a sweep, 2026-12-03): "how much time is left on the timer?" and "cancel the timer" went to the model. Now they read his timers still to go off today (core/reminders_view: alarms named "Timer", or the thing it was for, "Bread"): the minutes left and when it goes off, or cancell
 - `tests/test_hundred_fifty_fourth_sweep.py`: His recipe against his stock (a sweep, 2026-12-03): "what materials do I need for 5 birdhouses?" and "how many cutting boards can I make with what I have?" went to the model. Now his recipe named whole (core/craft_recipes.recipe_exactly) is checked against his materials (`check`): what that many tak
 - `tests/test_hundred_fifty_second_sweep.py`: The workshop's making, through a whole turn (a sweep, 2026-12-03): "I made 2 birdhouses today" and "I finished a cutting board" were only noted as done, and "do I have any birdhouses?" went to the model. Now a product of his made is added to its stock (adjust_product_stock, its name said whole, neve
+- `tests/test_hundred_fifty_sixth_sweep.py`: The greenhouse and the fish tank asked plainly (a sweep, 2026-12-03): "what's the greenhouse temperature?", "what's the ammonia level?", "how are the fish?" and "any alerts from the greenhouse?" went to the model, and "when did I last feed the fish?" got the upkeep tool's "which task on which thing?
 - `tests/test_hundred_fifty_third_sweep.py`: The workshop's selling and hours, through a whole turn (a sweep, 2026-12-03): "what's selling best?", "how many hours did I work in the shop this week?" and "how many birdhouses have I sold?" went to the model. Now the first is his best seller (money_periods.best_sellers), the second his project hou
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fortieth_sweep.py`: His business asked plainly, through a whole turn (a sweep, 2026-12-03): "who hasn't paid me?", "what do I need to make this week?", "send an invoice to Sarah", "how much did I sell this month?", "what should I charge for a birdhouse?", "what's my profit margin on cutting boards?", "how much tax shou

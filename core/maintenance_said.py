@@ -338,7 +338,9 @@ def due(context, today: Optional[date] = None) -> str:
 
 
 def register_maintenance_said_actions(registry) -> None:
-    """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only)."""
+    """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only). Asked of something
+    that's no upkeep task of his, maintenance_last_done says so and how to keep it, never "which task on which
+    thing?" (a sweep, 2026-12-03)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -347,7 +349,8 @@ def register_maintenance_said_actions(registry) -> None:
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: last_done(c, str(a.get("question") or "")) or
-        "Which task on which thing? Like \"when did I last change the truck's oil?\"",
+        ("That isn't in your upkeep, or in what you've told me you did. Say it when you do it (\"I fed the fish\") and "
+         "I'll keep the day; an upkeep task, like \"when did I last change the truck's oil?\", is its own record."),
         prompt_arg="question",
         trigger_phrases=("when did i last", "last changed", "last done"),
     ))
