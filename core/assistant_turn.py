@@ -1626,6 +1626,22 @@ _BUY_OR_BUILD = re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:buy or bui
                            r"(?:buy|build) or (?:build|buy) (?:a|an|the|my|our) [a-z][a-z -]{2,30}?)\s*[?.!]*\s*$", re.I)
 _BUY_OR_BUILD_SAID = re.compile(r"\b(?:buy or build|build or buy|or (?:build|buy|make) (?:one|it|my own|our own)|cheaper to "
                                 r"(?:build|buy))\b", re.I)
+# "add an order for 2 birdhouses for Mike", "Mike ordered a cutting board for $45 due Friday": add_order (a sweep,
+# 2026-12-03: it went to the model); "mark Mike's order done", "Mike picked up his order": order_status
+_COUNT = r"\d{1,3}|an?|one|two|three|four|five|six|seven|eight|nine|ten|a dozen"
+_ORDER_TAIL = (r"(?i:(?: (?:for|at) \$?(?P<price>\d[\d,]*(?:\.\d\d)?)(?: (?:total|all together|for (?:all|both|the lot)))?)?(?: "
+               r"(?:due|by) (?P<due>today|tomorrow|(?:this |next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|"
+               r"sunday)|\d{4}-\d\d-\d\d))?)\s*[.!]?\s*$")
+_ORDER_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|take|put in|write up|new) (?:an |a new |a |the )?order (?:for )?"
+                        r"(?:(?P<n>" + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?) for (?P<who>[a-z]+(?: [a-z]+)?)"
+                        + _ORDER_TAIL, re.I)
+# "Mike ordered 2 birdhouses": a capitalised name, only for a customer of his (the gate in _own_tool_reply)
+_ORDER_ORDERED = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?P<who>[A-Z][a-z]+(?: [A-Z][a-z]+)?) (?:just )?ordered (?:(?P<n>"
+                            + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?)" + _ORDER_TAIL)
+_ORDER_MARK = re.compile(r"^\s*(?:hey mia,? )?(?:mark (?P<who>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s order (?:as )?(?P<st>ready|"
+                         r"done|delivered|finished|cancell?ed|picked up)|(?P<who2>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s "
+                         r"order is (?P<st2>ready|done|delivered|finished|cancell?ed|picked up)|(?P<who3>[A-Z][a-z]+(?: "
+                         r"[A-Z][a-z]+)?) (?P<st3>picked up) (?:his|her|their) order)\s*[.!]?\s*$", re.I)
 # "when is Mike's order due?": that customer's open orders (list_orders, a sweep, 2026-12-03: it went to the model)
 _ORDER_DUE = re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is|are|'s) (?P<who>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s? orders? "
                         r"due|when do (?:i|we) (?:owe|need to (?:deliver|finish|have)) (?P<who2>[A-Za-z][a-z]+(?: "
@@ -5199,7 +5215,10 @@ def _own_tool_reply(context, prompt: str):
     order's invoice card (`_INVOICE_TO`: draft_invoice, only drafted for his press), "should I buy or build a chicken
     coop?" her build's cost against a bought one (`_BUY_OR_BUILD`: core/assistant_plan_actions.buy_or_build), and
     "when is Mike's order due?" a customer of his open orders (`_ORDER_DUE`: list_orders, only for a name in his
-    business book, as the invoice is). Which of `_OWN_TOOLS` answers is
+    business book, as the invoice is), "add an order for 2 birdhouses for Mike" or "Mike ordered a bench" (a customer of his: `_ORDER_ADD`,
+    `_ORDER_ORDERED`: add_order, which asks
+    for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
+    order_status, only for a customer of his). Which of `_OWN_TOOLS` answers is
     `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
@@ -5842,6 +5861,31 @@ def _own_tool_reply(context, prompt: str):
             weighed = None
         if weighed:
             return weighed
+    added = _ORDER_ADD.match(said.replace("’", "'"))
+    ordered = None if added else _ORDER_ORDERED.match(said.replace("’", "'"))
+    if ordered and not any(all(w in name for w in ordered.group("who").lower().split()) for name in customers):
+        ordered = None  # "Grandma ordered pizza": only a customer of his ordering is an order
+    added = added or ordered
+    if added and "add_order" in getattr(actions, "_actions", {"add_order": 1}) and added.group("who").lower().split()[
+            0] not in ("me", "him", "her", "them", "us", "it", "the", "my", "our", "his", "their", "today", "tomorrow",
+                       "next", "this"):  # "an order of feed for the hens" is his own shopping, never a customer's
+        try:  # "add an order for 2 birdhouses for Mike": kept, undoable (a sweep, 2026-12-03)
+            return actions.execute(context, "add_order", {
+                "what": added.group("what"), "quantity": added.group("n") or "1", "customer": added.group("who"),
+                "price": added.group("price") or "", "due": added.group("due") or ""})
+        except Exception:
+            log.exception("Couldn't add the order")
+            return None
+    marked = _ORDER_MARK.match(said.replace("’", "'"))
+    if marked and "order_status" in getattr(actions, "_actions", {"order_status": 1}):
+        who = marked.group("who") or marked.group("who2") or marked.group("who3")
+        if any(all(w in name for w in who.lower().split()) for name in customers):
+            status = (marked.group("st") or marked.group("st2") or marked.group("st3")).lower()
+            try:  # "mark Mike's order done": a customer of his, undoable (a sweep, 2026-12-03)
+                return actions.execute(context, "order_status", {"order": who, "status": status})
+            except Exception:
+                log.exception("Couldn't mark the order")
+                return None
     due = _ORDER_DUE.match(said)
     who = due and (due.group("who") or due.group("who2") or due.group("who3"))
     if who and any(all(w in name for w in who.lower().split()) for name in customers) and \

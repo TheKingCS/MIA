@@ -142,6 +142,62 @@ def _action_customer_details(context, arguments: dict) -> str:
     return f"{who.name}: {shown}." if shown else f"I have {who.name} as a customer, with no phone or email yet."
 
 
+_COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+           "nine": 9, "ten": 10, "a dozen": 12, "dozen": 12}
+
+
+def _action_add_order(context, arguments: dict) -> str:
+    """Tool add_order: a customer's order (order.add, undoable) from what he said: what and how many, for a customer
+    of his (by name: never a new customer made up; asked to add them first), the agreed price (said, else his
+    product's price times how many, else asked for: never guessed) and the day it's due (a weekday, "tomorrow" or a
+    date: `day_of`). A whole-turn sweep, 2026-12-03: "add an order for 2 birdhouses for Mike" went to the model, which
+    had no tool to keep it."""
+    book = _book(context)
+    if book is None:
+        return "There's no business book here."
+    what = " ".join(str(arguments.get("what") or "").split()).strip(" .")
+    if not what:
+        return "What's the order for?"
+    said_count = str(arguments.get("quantity") or "1").strip().lower()
+    try:
+        quantity = int(float(said_count)) if said_count.replace(".", "", 1).isdigit() else _COUNTS.get(said_count, 0)
+    except ValueError:
+        quantity = 0
+    if not 1 <= quantity <= 999:
+        return "How many?"
+    name = _plain_words(arguments.get("customer"))
+    if not name:
+        return "Who's the order for?"
+    customers = [c for c in book.customers if name.split() and all(w in c.name.lower().split() for w in name.split())]
+    if len(customers) != 1:
+        return (f"Which {name.title()}? I have " + ", ".join(c.name for c in customers) + "." if customers else
+                f"I don't have {name.title()} as a customer yet: say \"add a customer named {name.title()}\" first, "
+                "then the order.")
+    price = arguments.get("price")
+    try:
+        price = float(str(price).replace(",", "").replace("$", "")) if price not in (None, "") else None
+    except ValueError:
+        price = None
+    if price is None:
+        from core.product_pricing import product_named
+
+        product = product_named(context, what)
+        each = float(getattr(product, "base_price", 0) or 0) if product is not None else 0.0
+        if not each:
+            return f"What's the agreed price for {what}? Say it with the order (\"... for {_money(80)}\")."
+        price = each * quantity
+    params = {"title": (f"{quantity} {what}" if quantity > 1 else what)[:1].upper() + (f"{quantity} {what}" if
+              quantity > 1 else what)[1:], "customer_id": customers[0].customer_id, "quantity": quantity,
+              "price": round(price, 2)}
+    due = str(arguments.get("due") or "").strip()
+    if due:
+        day = day_of(due)
+        if day is None:
+            return "When is it due? A day (\"Friday\", \"tomorrow\") or a date."
+        params["due_date"] = day
+    return _run(context, "order.add", params)
+
+
 def _action_add_customer(context, arguments: dict) -> str:
     """Tool add_customer: a new customer (customer.add), with a phone, email or notes if said."""
     params = {k: str(arguments.get(k) or "").strip() for k in ("name", "phone", "email", "notes")}
@@ -371,7 +427,7 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
     passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders (one customer's with
-    `customer`), get_customer_details, add_customer, make_quote, accept_quote, order_status,
+    `customer`), add_order (a customer's order, its price from his product when not said), get_customer_details, add_customer, make_quote, accept_quote, order_status,
     follow_up_quote (core/quote_followups.py), ask_for_review and write_to_quiet_customers (core/customer_care.py) (domain business; list_quotes also says which quotes are worth a
     follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
     titles (`_record_names`)."""
@@ -476,6 +532,15 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          {"quote": {**s, "description": "the quote's title or the customer's name"},
           "due": {**s, "description": "when it's due, e.g. 'friday' or a date"}}, ["quote"], _action_accept_quote,
          ("accepted the quote", "took the quote", "said yes to the quote", "quote was accepted", "accepted my quote"))
+    tool("add_order", "Add a customer's order: what and how many, for a customer he has, the agreed price (else his "
+         "product's price times how many) and when it's due.",
+         {"what": {**s, "description": "what's ordered, e.g. 'birdhouses'"},
+          "quantity": {**s, "description": "how many; 1 when not said"},
+          "customer": {**s, "description": "the customer's name"},
+          "price": {**s, "description": "the agreed price for the whole order, only when he says it"},
+          "due": {**s, "description": "when it's due: a weekday, 'tomorrow' or a date, only when he says it"}},
+         ["what", "customer"], _action_add_order,
+         ("add an order", "new order", "take an order", "ordered from me", "put in an order for"))
     tool("order_status", "Mark an order ready, delivered or cancelled.",
          {"order": {**s, "description": "the order's title or the customer's name"},
           "status": {**s, "description": "ready, delivered or cancelled"}}, ["order", "status"], _action_order_status,
