@@ -2784,10 +2784,16 @@ _OWN_TOOLS = (
                               # the hatch's other questions (a sweep, 2026-12-02: each went to the model): eggs to set
                               # for so many hens, how long eggs keep before setting, the incubator's heat and humidity
                               r"how many (?:fertile |hatching )?eggs (?:do|should|would|will) (?:i|we) (?:need to |have to )?"
-                              r"(?:hatch|set|incubate) (?:to get|for) (?:\d+|a dozen|a few) (?:hens|pullets|laying hens|"
-                              r"layers)|how long can (?:fertile |hatching )?eggs (?:sit|wait|be stored|keep|be kept)(?: "
-                              r"before (?:incubating|incubation|setting|hatching)(?: them)?)?|how (?:do|should) (?:i|we) "
-                              r"store (?:fertile |hatching )?eggs(?: before (?:incubating|incubation|setting)(?: them)?)?|"
+                              r"(?:hatch|set|incubate) (?:to get|for) (?:[1-9]\d{0,2}|a dozen|a few) (?:hens|pullets|"
+                              r"laying hens|layers)|"
+                              # eggs to hatch only when said so: "how do I store eggs?" is eggs to eat, the fridge's
+                              # (the review: this answer's "never the fridge" had reached them)
+                              r"how long can (?:fertile|hatching) eggs (?:sit|wait|be stored|keep|be kept)(?: before "
+                              r"(?:incubating|incubation|setting|hatching)(?: them)?)?|how long can eggs (?:sit|wait|be "
+                              r"stored|keep|be kept) before (?:incubating|incubation|setting|hatching)(?: them)?|how "
+                              r"(?:do|should) (?:i|we) store (?:fertile|hatching) eggs(?: before (?:incubating|incubation|"
+                              r"setting)(?: them)?)?|how (?:do|should) (?:i|we) store eggs before (?:incubating|incubation|"
+                              r"setting)(?: them)?|"
                               r"what (?:temperature|temp|humidity) (?:for|should) (?:an|my|the) incubator(?: be)?|"
                               r"what (?:temperature|temp|humidity) (?:do|should) (?:i|we) (?:set|keep|run) (?:an|my|the) "
                               r"incubator(?: at)?|(?:incubator|incubation) (?:temperature|temp|humidity))\s*[?.!]*\s*$",

@@ -229,27 +229,36 @@ STORE_DAYS = 7  # hatching eggs keep best set within a week; the hatch falls off
 
 def eggs_for_hens(words: str) -> Optional[str]:
     """Pure logic. For "how many eggs do I need to hatch to get 10 hens?": the eggs to set for that many pullets
-    (HATCH_RATE times PULLET_SHARE, rounded up), from his own or local eggs and from shipped ones, and sexed chicks as
-    the sure way; None when his words don't ask it."""
+    (HATCH_RATE times PULLET_SHARE, rounded up), from his own or local eggs and from shipped ones, the bird's own
+    young and males named (ducklings and drakes), and sexed chicks as the sure way for chickens; None when his words
+    don't ask it, or ask for none or more than 999."""
     import math
 
     said = str(words or "")
-    found = re.search(r"\b(?:to get|for) (\d+|a dozen|a few) (?:hens|pullets|laying hens|layers)\b", said, re.I)
+    found = re.search(r"\b(?:to get|for) (\d+|a dozen|a few) (?:hens|pullets|laying hens|layers|ducks|females)\b", said,
+                      re.I)
     if not found or not re.search(r"\beggs?\b", said, re.I):
         return None
     count = found.group(1).lower()
     n = 12 if count == "a dozen" else 3 if count == "a few" else int(count)
-    if n < 1:
-        return None
+    if not 1 <= n <= 999:
+        return None  # none, or a flock past any home incubator: never "2,666,667 eggs" (the review)
     own = math.ceil(n / (HATCH_RATE["own"] * PULLET_SHARE))
     shipped = math.ceil(n / (HATCH_RATE["shipped"] * PULLET_SHARE))
-    return (f"For {n} hens, set about {own} eggs of your own or a neighbor's (about 3 in 4 hatch, and half the chicks "
-            f"are cockerels), or about {shipped} shipped eggs (about half hatch after the post). Sexed pullet chicks "
-            "from a hatchery come out about 90% hens, if you'd rather skip the roosters.")
+    bird = bird_of(said) or "chicken"
+    males = {"duck": "drakes", "muscovy duck": "drakes", "goose": "ganders", "turkey": "toms"}.get(bird, "males") \
+        if bird != "chicken" else "cockerels"
+    young = {"chicken": "chicks", "duck": "ducklings", "muscovy duck": "ducklings", "goose": "goslings",
+             "turkey": "poults", "guinea": "keets"}.get(bird, "chicks")
+    sure = (" Sexed pullet chicks from a hatchery come out about 90% hens, if you'd rather skip the roosters."
+            if bird == "chicken" else "")
+    females = "hens" if bird in ("chicken", "turkey", "guinea", "quail", "bobwhite quail") else "females"
+    return (f"For {n} {females}, set about {own} {bird} eggs of your own or a neighbor's (about 3 in 4 hatch, and half "
+            f"the {young} are {males}), or about {shipped} shipped eggs (about half hatch after the post).{sure}")
 
 
-STORE_EGGS = (f"Hatching eggs keep best set within {STORE_DAYS} days of laying; the hatch falls off after about 10 days "
-              "and sharply after 2 weeks. Keep them at 55 to 65 F and about 75% humidity (never the fridge), pointed end "
+STORE_EGGS = (f"Hatching eggs keep best set within {STORE_DAYS} days of laying; the hatch falls off after that and "
+              "sharply after about 10 days. Keep them at 55 to 65 F and about 75% humidity (never the fridge), pointed end "
               "down in a carton, tilted side to side once a day, and never wash them: a clean, uncracked egg only. Let "
               "them warm to room temperature for a few hours before they go in.")
 
@@ -258,20 +267,24 @@ def hatch_days(context, words: str = "", today: Optional[date] = None) -> str:
     """For "how long does it take for duck eggs to hatch?": the bird his words name (chicken unless said), its days
     to hatch, when to candle and lock down (`BIRDS`, `LOCKDOWN_BEFORE`), the incubator's temperature and humidity; and
     any hatch of his under way (`say`). Also (a sweep, 2026-12-02) the eggs to set for so many hens (`eggs_for_hens`)
-    and how long hatching eggs keep before setting, and how (`STORE_EGGS`); an incubator's temperature asked alone is
-    this same answer."""
+    and how long hatching eggs keep before setting, and how (`STORE_EGGS`, only for eggs said as fertile, hatching or
+    before incubating: never eggs to eat, nor a hatch's days asked with "stored" in it); an incubator's temperature
+    asked alone is this same answer, waterfowl's humidity higher."""
     said = str(words or "")
     eggs = eggs_for_hens(said)
     if eggs:
         return eggs
-    if re.search(r"\bhow long can\b|\bstored?\b|\bkept\b", said, re.I):
-        return STORE_EGGS
+    if re.search(r"\b(?:fertile|hatching) eggs?\b|\bbefore (?:incubating|incubation|setting)\b", said, re.I) and \
+            re.search(r"\bhow long can\b|\bstored?\b|\bstoring\b|\bkeep\b|\bkept\b|\bsit\b|\bwait\b", said, re.I):
+        return STORE_EGGS  # only eggs said as to hatch, never "stored eggs take to hatch" nor an incubator kept at
+    # 99.5 (the review)
     bird = bird_of(words) or "chicken"
     days, (first, second) = BIRDS[bird]
+    wet = bird in ("duck", "muscovy duck", "goose")  # waterfowl run wetter (the review)
     out = (f"{bird.capitalize()} eggs hatch in about {days} days: candle at day {first} and {second}, then lock down at "
-           f"day {days - LOCKDOWN_BEFORE} (stop turning, humidity up to 65 to 70%). Incubate at 99.5 F in a forced-air "
-           "incubator (about 101.5 F at the top of the eggs in a still-air one), 45 to 55% humidity until lockdown, "
-           "turning at least 3 times a day.")
+           f"day {days - LOCKDOWN_BEFORE} (stop turning, humidity up to {'70 to 75' if wet else '65 to 70'}%). Incubate "
+           "at 99.5 F in a forced-air incubator (about 101.5 F at the top of the eggs in a still-air one), "
+           f"{'55 to 60' if wet else '45 to 55'}% humidity until lockdown, turning at least 3 times a day.")
     mine = say(context, today)
     return out + ("" if mine.startswith("No eggs in the incubator") else f" Yours: {mine}")
 
