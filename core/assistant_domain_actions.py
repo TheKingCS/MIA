@@ -432,13 +432,15 @@ def _action_list_recipes(context: AppContext, arguments: dict) -> str:
     return f"You have {len(recipes)} recipe(s): {names}{more}."
 
 
-_MADE_WITH = re.compile(r"\b(?:make|cook|fix|do)\b[^?]*?\bwith (?!what\b)(?:some |the |my |our )?(?P<items>[a-z' ,-]{3,60}?)"
+_MADE_WITH = re.compile(r"\b(?:make|cook|fix|do)\b[^?]*?\bwith (?!what\b)(?!(?:my |our |the )?(?:pantry|fridge|kitchen|freezer|"
+                        r"leftovers)\b)(?:some |the |my |our )?(?P<items>[a-z' ,-]{3,60}?)"
                         r"\s*[?.!]*\s*$", re.I)
 
 
 def recipes_with(context: AppContext, words: str) -> Optional[str]:
     """"What can I make with chicken and rice?" (a whole-turn sweep, 2026-12-03: it went to the model): his saved
-    recipes (never a locked one) that use every food his words name, whether his pantry covers the rest; None when his
+    recipes (never a locked one) that use every food his words name, each as a whole word with its plural either way
+    (`uses`; never his pantry or fridge named), whether his pantry covers the rest; None when his
     words name no foods this way, or no saved recipe uses them all (the model has general ideas)."""
     found = _MADE_WITH.search(str(words or ""))
     kitchen = getattr(context, "kitchen", None)
@@ -450,9 +452,12 @@ def recipes_with(context: AppContext, words: str) -> Optional[str]:
         return None
 
     def uses(recipe, item: str) -> bool:
-        """Whether a recipe's ingredients name the item (a plural said either way)."""
-        stem = item.lower().rstrip("s")
-        return any(stem in str(i.get("name", "")).lower() for i in (recipe.ingredients or []))
+        """Whether a recipe's ingredients name the item as a whole word, a plural said either way ("eggs" never
+        Eggplant, "rice" never licorice, "tomatoes" is tomato: the review)."""
+        word = item.lower().strip()
+        stem = word[:-2] if word.endswith("oes") else word[:-1] if word.endswith("s") and not word.endswith("ss") else word
+        pattern = re.compile(rf"\b{re.escape(stem)}(?:e?s)?\b", re.I)
+        return any(pattern.search(str(i.get("name", ""))) for i in (recipe.ingredients or []))
 
     makeable = {r.name: missing for r, missing in kitchen.recipes_makeable_now()}
     hits = [r for r in kitchen.all_recipes() if not r.locked and all(uses(r, i) for i in items)]

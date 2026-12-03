@@ -211,18 +211,30 @@ _REPS_ASK = re.compile(r"\bhow many (?P<what>[a-z][a-z -]{2,25}?) (?:did|have) (
 def exercise_total(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """"How many pushups did I do this week?" (a whole-turn sweep, 2026-12-03: it went to the model): that exercise's
     reps and sets over the period his words say (this week unless said), from his logged sessions, or that none is
-    logged; None when his words ask no count."""
+    logged; a word of an exercise's name finds it ("curls" is Bicep Curls) and "reps" counts every exercise; None
+    when his words ask no count."""
     found = _REPS_ASK.search(str(words or ""))
     workout = getattr(context, "workout", None)
     if not found or workout is None:
         return None
-    wanted = found.group("what").lower().replace("-", "").replace(" ", "").rstrip("s")
-    exercise = next((e for e in workout.all_exercises()
-                     if e.name.lower().replace("-", "").replace(" ", "").rstrip("s") == wanted), None)
+    said = found.group("what").lower()
+    wanted = said.replace("-", "").replace(" ", "").rstrip("s")
+
+    def named(e) -> bool:
+        """The exercise his word names: the whole name ("pushups", "push ups") or one of its words ("curls" is Bicep
+        Curls, "squats" Back Squat)."""
+        whole = e.name.lower().replace("-", "").replace(" ", "").rstrip("s")
+        words = {w.rstrip("s") for w in re.split(r"[\s-]+", e.name.lower()) if w}
+        return whole == wanted or wanted in words
+
+    every = said in ("rep", "reps")  # every exercise's reps (the review)
+    chosen = list(workout.all_exercises()) if every else [e for e in workout.all_exercises() if named(e)]
     today = today or date.today()
     when = (found.group("when") or "this week").lower()
-    if exercise is None:  # an exercise he's never logged: none, never the week's summary in its place
-        return f"No {found.group('what').lower()} logged {when}."
+    if not chosen:  # an exercise he's never logged: none, never the week's summary in its place
+        return f"No {said} logged {when}."
+    ids = {e.exercise_id for e in chosen}
+    label = "reps" if every else (chosen[0].name if len(chosen) == 1 else said)
     monday = today - timedelta(days=today.weekday())
     start, end = {"today": (today, today), "yesterday": (today - timedelta(days=1), today - timedelta(days=1)),
                   "this week": (monday, today), "last week": (monday - timedelta(days=7), monday - timedelta(days=1)),
@@ -231,12 +243,14 @@ def exercise_total(context, words: str, today: Optional[date] = None) -> Optiona
     for session in workout.all_sessions():
         if start <= date.fromisoformat(session.date[:10]) <= end:
             for logged in session.sets_logged:
-                if logged.get("exercise_id") == exercise.exercise_id:
+                if logged.get("exercise_id") in ids:
                     sets += 1
                     reps += int(logged.get("reps") or 0)
     if not sets:
-        return f"No {exercise.name} logged {when}."
-    return f"{reps:,} {exercise.name} {when}, in {sets} set{'s' if sets != 1 else ''}."
+        return f"No {label} logged {when}."
+    if every:
+        return f"{reps:,} reps {when}, in {sets} set{'s' if sets != 1 else ''} across your exercises."
+    return f"{reps:,} {label} {when}, in {sets} set{'s' if sets != 1 else ''}."
 
 
 def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:
