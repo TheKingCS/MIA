@@ -25,6 +25,13 @@ import re
 from typing import Optional
 
 SAP_TO_SYRUP = 40  # gallons of sap to a gallon of syrup, at about 2% sugar
+# the boil's hours: a flat pan over a wood fire boils off roughly a gallon an hour for each square foot of pan (the
+# producers' rule of thumb), so the pan's size sets the day
+BOIL = ("Boiling sap down is slow: a flat pan over a hot wood fire boils off roughly a gallon of water an hour for each "
+        "square foot of pan, so a 2 by 3 ft pan takes 40 gallons of sap (a gallon of syrup) in about 6 to 8 hours, and "
+        "a turkey-fryer pot 10 hours or more. Keep the sap 1 to 2 inches deep and add more as it boils down, never let "
+        "the pan run dry, and finish the last few gallons indoors on the stove to 7 F above water's boiling point "
+        "(about 219 F at sea level). Do it outdoors: the steam would peel the kitchen's wallpaper.")
 SAP_A_TAP = 10  # gallons a tap a season (5 to 15)
 _GALLONS = re.compile(r"(?<![\w/])(\d+/\d+|\d+(?:\.\d+)?|a|one|two|three|four|five|half a)\s*(gallons?|quarts?|pints?)"
                       r"\b(?P<sap> of sap)?", re.I)
@@ -70,8 +77,10 @@ def taps_for(words: str) -> str:
 
 def say(context, words: str = "") -> str:
     """The taps and trees for the syrup his words want (a gallon when none is said), when to tap, what it takes and
-    how to finish it; "when do I tap?" leads with when; "how many taps per tree?" a tree's taps by its size
+    how to finish it; how long the boil takes (`BOIL`); "when do I tap?" leads with when; "how many taps per tree?" a tree's taps by its size
     (`taps_for`)."""
+    if re.search(r"\bhow long\b[^?]*\b(?:boil\w*|evaporat\w*)\b", str(words or ""), re.I):
+        return BOIL  # the boil's hours (a whole-turn sweep, 2026-12-03)
     if re.search(r"\bhow many taps\b[^?]*\btrees?\b|\btaps (?:per|on|in|for) (?:a |each )?(?:\d+ ?(?:inch|in)\w* )?"
                  r"(?:maple )?tree\b", str(words or ""), re.I):
         return taps_for(words)

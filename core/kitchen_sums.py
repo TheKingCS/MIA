@@ -16,7 +16,7 @@ safe temperature is no place for a guess):
   USDA recipe's 3 tablespoons of canning salt for 5 lb, for the weight his words give.
 - **Jerky** (`jerky_time`): dried at 145 to 155 F for 4 to 6 hours after the meat is heated to 160 F (165 for
   poultry), as the USDA advises, and how to tell it's done.
-- **Bread's yeast** (`bread_yeast`): a packet (2 1/4 teaspoons) a loaf of about 3 to 4 cups of flour, for the
+- **Bread's yeast** (`bread_yeast`; a brew's is `BREW_YEAST`): a packet (2 1/4 teaspoons) a loaf of about 3 to 4 cups of flour, for the
   loaves his words give.
 - **Cheese and butter from milk** (`from_milk`): about a gallon of milk a pound of most cheeses (a hard cheese
   about 10 lb of milk a pound), mozzarella about a pound a gallon, ricotta about 1 1/2 to 2 lb from a gallon of whole
@@ -131,9 +131,18 @@ def jerky_time(context, words: str = "") -> str:
             "frozen.")
 
 
+BREW_YEAST = ("Brewing yeast for 5 gallons: one 11 g packet of dry ale yeast for an ale of average strength (a starting "
+              "gravity under about 1.060), two packets or a starter for a stronger beer, and about twice that for a "
+              "lager. Cider, wine or mead: one 5 g packet of wine or cider yeast does 1 to 6 gallons. Pitch it into "
+              "cooled wort or juice (under about 75 F) and keep the ferment steady.")
+
+
 def bread_yeast(context, words: str = "") -> str:
     """For "how much yeast for a loaf of bread?": a packet (2 1/4 teaspoons, 7 g) a loaf of 3 to 4 cups of flour, for
-    the loaves his words give; asks how many when they give none at all ("0 loaves")."""
+    the loaves his words give; asks how many when they give none at all ("0 loaves"); a brew's yeast (beer, cider,
+    wine) is `BREW_YEAST`, never a loaf's."""
+    if re.search(r"\b(?:beer|ale|lager|brew\w*|wort|cider|wine|mead|kombucha)\b", str(words or ""), re.I):
+        return BREW_YEAST  # a brew's, never a loaf's (`BREW_YEAST`)
     said = str(words or "").lower()
     found = re.search(r"\b(\d+|two|three|four|five|six)\s+loaves\b", said)
     loaves = ({"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(found.group(1)) or int(found.group(1))

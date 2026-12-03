@@ -99,6 +99,16 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
+    # a whole-turn sweep, 2026-12-03: these went to the model
+    (r"\bweld\w*\b[^?]*\bcrack\w*\b|\bcrack\w*\b[^?]*\bweld\w*\b",
+     "Welding a crack: drill a 1/8 in hole just past each end so it stops running, grind a V along it to bright metal, "
+     "weld it in short passes letting it cool between, grind it flush, and add a fish plate across it on a frame or "
+     "beam. A crack in a trailer's tongue, hitch, coupler or axle mount, or anything holding a load on the road, goes "
+     "to a certified welding shop: if it lets go at speed, people die."),
+    (r"\b(?:wood|lumber)\b[^?]*\bworkbench\b|\bworkbench\b[^?]*\b(?:wood|lumber|top)\b",
+     "A workbench's wood: southern yellow pine or Douglas fir 2x lumber for the frame and legs (4x4s or doubled 2x4s), "
+     "a top of 2x material laminated on edge, or two layers of 3/4 in plywood, or maple or beech butcher block for a "
+     "woodworker's bench, about 34 to 38 in high (your wrist's height standing), with a shelf low down for weight."),
     # a sweep, 2026-12-02: it went to the model; wood glue only, never super, hot, PVC or tire glue, nor a screw's
     # length asked with glue in it (the review)
     (r"^(?![^?]*\b(?:super|hot|gorilla|pvc|cpvc|abs|tire|patch|rubber|contact|construction|cyanoacrylate|ca|screws?|"
