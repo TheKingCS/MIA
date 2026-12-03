@@ -406,7 +406,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
-    all, a deer's fawns (`DEER`), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
+    all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
     with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
     water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
@@ -414,9 +414,10 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     today = today or date.today()
     said = str(words or "")
     if re.search(r"\bhow (?:many|long)\b[^?]*\b(?:fawns?|deer)\b|\b(?:fawns?|deer)\b[^?]*\bhow (?:many|long)\b", said, re.I) \
-            and re.search(r"\b(?:fawns?|pregnant|gestation|carry|have|babies|young)\b", said, re.I):
+            and re.search(r"\b(?:fawns?|pregnant|gestation|carry|carries)\b", said, re.I) and not re.search(
+                r"\b(?:goats?|sheep|cows?|cattle|pigs?|horses?|rabbits?|chickens?)\b", said, re.I):
         return DEER  # a wild doe is never a goat (the eighth review: a deer doe's fawns got a goat's gestation)
-    if re.search(r"\b(?:a|my|the|our|each|one|her|\d+|two|three|four|five|ten)\s+does?\b", said, re.I) and re.search(
+    if re.search(r"\b(?:a|my|the|our|each|one|her|rabbit|meat|\d+|two|three|four|five|ten)\s+does?\b", said, re.I) and re.search(
             r"\bhow many\b", said, re.I) and not re.search(r"\b(?:goats?|sheep|ewes?|deer|fawns?|does? goats?|cows?|"
                                                           r"pigs?|sows?|kids|dogs?|cats?)\b", said, re.I) and (
             re.search(r"\b(?:rabbits?|kits|fryers|bunnies|litters)\b", said, re.I)  # several litters: a rabbit's

@@ -32,6 +32,33 @@ def _meat_chickens(m: Callable) -> str:
             "birds a year sold from the farm), and sell them before you raise them.")
 
 
+LAYER_EGGS_A_YEAR = 250  # a laying hen in her first two years
+EGG_DOZEN = (4, 6)  # sold from the farm, a dozen
+LAYER_FEED_LB = (0.25, 0.35)  # layer feed a pound, by the 50 lb bag
+CARTON = (0.30, 0.50)
+
+
+def _layers(m: Callable, words: str = "") -> str:
+    """Pure logic. Laying hens' usual sums a year, for the flock his words count (one hen's when none is said): eggs
+    sold by the dozen against layer feed (core/animal_facts.HEN_FEED_LB_DAY) and cartons (a whole-turn sweep,
+    2026-12-03: "how much can I make with 50 laying hens?" went to the model)."""
+    from core.animal_facts import HEN_FEED_LB_DAY
+
+    found = re.search(r"\b(\d{1,4})\s+(?:laying\s+)?(?:hens|layers|chickens)\b", str(words or ""), re.I)
+    hens = int(found.group(1)) if found else 1
+    dozens = LAYER_EGGS_A_YEAR / 12 * hens
+    feed = HEN_FEED_LB_DAY * 365 * hens
+    sales = (dozens * EGG_DOZEN[0], dozens * EGG_DOZEN[1])
+    costs = (feed * LAYER_FEED_LB[0] + dozens * CARTON[0], feed * LAYER_FEED_LB[1] + dozens * CARTON[1])
+    clear = (sales[0] - costs[1], sales[1] - costs[0])
+    who = f"{hens} laying hens" if hens != 1 else "A laying hen"
+    return (f"{who} in their first two years: about {dozens:,.0f} dozen eggs a year (about {LAYER_EGGS_A_YEAR} a hen), "
+            f"selling for {m(sales[0])} to {m(sales[1])} at {m(EGG_DOZEN[0])} to {m(EGG_DOZEN[1])} a dozen; layer feed "
+            f"({feed:,.0f} lb) and cartons about {m(costs[0])} to {m(costs[1])}; so about {m(max(clear[0], 0))} to "
+            f"{m(clear[1])} a year clear, before the coop, the chicks or pullets, and bedding. Lay drops in winter "
+            "without light and about a fifth a year after the second year, and every dozen has to find a buyer.")
+
+
 def _pigs(m: Callable) -> str:
     """Pure logic. A feeder pig raised to 250 lb and sold by the half."""
     return (f"Pigs, a feeder raised to about 250 lb in about 6 months: the piglet about {m(75)} to {m(150)}, about 700 lb "
@@ -118,6 +145,8 @@ def _wood_goods(m: Callable) -> str:
 # (what his words name, the sums), the most exact first
 ENTERPRISES = (
     (r"\b(?:meat chickens?|broilers?|cornish cross|meat birds?)\b", _meat_chickens),
+    # laying hens named or counted; "selling eggs" or "my hens" are his flock's own figures (get_eggs: the suite)
+    (r"(?<!my )(?<!our )\b(?:laying hens?|layers|egg[- ]laying (?:hens|chickens)|\d+ hens)\b", _layers),
     (r"(?<!guinea )\b(?:pigs?|hogs?|feeder pigs?|pork)\b(?! (?:roast|ears|skin|rinds?|belly futures))", _pigs),
     (r"\b(?:honey|bees?|bee ?hives?|hives?|beekeeping)\b(?! ?(?:wax|pollen))", _honey),
     (r"\bgarlic\b(?! (?:powder|salt|bread|butter|press))", _garlic),
@@ -139,7 +168,8 @@ _HIS_OWN = re.compile(r"\bhow much (?:money )?do (?:i|we) (?:make|earn|net|clear
 def enterprise(context, words: str = "") -> Optional[str]:
     """For "how much can I make raising pigs?": the enterprise his words name, its usual income less its usual costs
     (`ENTERPRISES`), every figure through core.region.money; None for one it doesn't have, a job, stocks or a craft
-    (`_NOT_THESE`), or his own takings asked ("how much do I make from my hives?": `_HIS_OWN`, his records')."""
+    (`_NOT_THESE`), or his own takings asked ("how much do I make from my hives?": `_HIS_OWN`, his records'). Laying
+    hens are counted from his words (`_layers`)."""
     from core.region import money
 
     said = str(words or "")
@@ -152,7 +182,7 @@ def enterprise(context, words: str = "") -> Optional[str]:
 
     for pattern, sums in ENTERPRISES:
         if re.search(pattern, said, re.I):
-            return sums(m)
+            return sums(m, said) if sums is _layers else sums(m)
     return None
 
 
@@ -178,7 +208,7 @@ def best_bets(context, words: str = "") -> str:
     "raise" with no crop said ("the most profitable thing to raise": the review); "how do I make money on a
     homestead?" or "what can I make and sell from home?" the usual ways from quickest to slowest,
     each pointing at a question her own sums answer
-    (`MAKE_MONEY`, a sweep, 2026-12-02), with his own best seller when he's logged sales (core/money_periods);
+    (`MAKE_MONEY`, a sweep, 2026-12-02; a side hustle too), with his own best seller when he's logged sales (core/money_periods);
     "what sells best at a farmers market?" the steady sellers (`MARKET_SELLERS`), only for what sells best, never a
     market garden or animals sold at market."""
     said = str(words or "")
@@ -188,7 +218,8 @@ def best_bets(context, words: str = "") -> str:
     animals = re.search(r"\b(?:animals?|livestock|critters)\b", said, re.I) or (
         re.search(r"\braise\b|\braising\b", said, re.I) and not re.search(r"\b(?:crops?|grow\w*|plants?)\b", said, re.I))
     if not animals and re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|"
-                                 r"\bways? to make money\b|\bmake (?:and|to) sell\b", said, re.I):
+                                 r"\bways? to make money\b|\bmake (?:and|to) sell\b|\bside (?:hustles?|businesses|gigs?|"
+                                 r"income)\b", said, re.I):  # a side hustle is the same (a sweep, 2026-12-03)
         try:
             from core.money_periods import best_sellers
 

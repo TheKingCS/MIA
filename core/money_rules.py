@@ -251,8 +251,26 @@ RULES = (
      "allowed. Most states ask for a label (your name, address, ingredients, allergens and \"made in a home kitchen\"), "
      "some a permit, a food handler course or a yearly sales cap. Your state's department of agriculture or health "
      "has its list.")),
+    # selling at a farmers market and starting a market garden (a whole-turn sweep, 2026-12-03: each went to the model)
+    (r"\bhow (?:do|can|should) (?:i|we) (?:start )?(?:sell\w*|get into|become a vendor)\b[^?]*\bfarmers'? market\b|"
+     r"\bfarmers'? market\b[^?]*\b(?:booth|stall|space|vendor)\b[^?]*\b(?:cost|fee|price)\b|\b(?:booth|stall|vendor) "
+     r"(?:fees?|space)\b[^?]*\bfarmers'? market\b|\bhow much (?:is|does|do) (?:a |the )?(?:farmers'? market )?(?:booth|stall)\b",
+     "Selling at a farmers market: ask the market manager for a vendor application in winter or early spring (good "
+     "markets fill and keep waiting lists); booth fees usually run about $10 to $50 a market day, or a season fee of "
+     "a few hundred dollars; many want vendor liability insurance (a few hundred dollars a year, or a market group "
+     "policy). Have your permits in order first: your state's cottage food or egg rules, and a sales tax permit. "
+     "Bring a 10 by 10 canopy with weights, a table, clear price signs, change and a card reader; full tables and "
+     "the same spot every week bring regulars."),
+    (r"\bhow (?:do|can|should) (?:i|we) start\b[^?]*\bmarket garden\b|\bstart\w*\b[^?]*\bmarket garden\b[^?]*\b(?:how|"
+     r"where|what)\b",
+     "Starting a market garden: start small, a quarter acre or less in permanent 30 inch beds you can reach across, "
+     "with water at the beds (drip and a timer). Grow a few quick, high-value crops well (salad greens, radishes, "
+     "herbs, cherry tomatoes, garlic) rather than everything, and line up who buys before you plant: a farmers "
+     "market, a farm stand, a CSA of 10 to 20 families, or a restaurant. Keep your costs and sales by crop from the "
+     "first season, and grow next year by what paid. Ask \"how much can I make from a market garden?\" for the sums."),
     # raw milk and firewood, each its own (a sweep, 2026-12-02)
-    (r"\braw milk\b[^?]*\b(?:licen[cs]e|permit|legal|allowed|law|sell\w*|sale)\b|\b(?:licen[cs]e|permit|legal|allowed)\b"
+    (r"\braw milk\b[^?]*\b(?:licen[cs]e|permit|legal|allowed|law|sell\w*|sale)\b|\b(?:can|may) (?:i|we|you) (?:legally )?"
+     r"sell\b[^?]*\braw milk\b|\b(?:licen[cs]e|permit|legal|allowed)\b"
      r"[^?]*\bsell\w*\b[^?]*\braw milk\b|\bherd ?shares?\b",
      _us_rule("Raw milk is the most tightly ruled food there is: some US states allow it sold in stores, some only "
               "from the farm, some only through a herd share (buyers own part of the animal), and some ban its sale "

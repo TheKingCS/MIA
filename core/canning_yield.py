@@ -62,8 +62,8 @@ _NUMBER_WORDS = {"a": 1, "an": 1}
 
 def _in_digits(text: str) -> str:
     """Pure logic. A weight's words in digits: "1,000" 1000, "twenty-five" 25, "one hundred" 100, "half a" 0.5,
-    "three and a half" 3.5, "a couple of" 2, and kilograms as pounds ("10 kg" 22.05 lb); "or so" dropped (the
-    eighth review)."""
+    "three and a half" 3.5, "a hundred and fifty" 150, "a pound and a half" 1.5, "a couple of" 2, and kilograms as
+    pounds ("10 kg" 22 lb); "or so" dropped (the eighth and ninth reviews)."""
     out = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text or ""))
     out = re.sub(r"\bor (?:so|thereabouts)\b", "", out, flags=re.I)
     tens, units = "|".join(_TENS), "|".join(sorted(_UNITS, key=len, reverse=True))
@@ -73,10 +73,13 @@ def _in_digits(text: str) -> str:
                                                                                  else 1)), out, flags=re.I)
     out = re.sub(rf"\b({tens})\b", lambda m: str(_TENS[m.group(1).lower()]), out, flags=re.I)
     out = re.sub(rf"\b({units})\b", lambda m: str(_UNITS[m.group(1).lower()]), out, flags=re.I)
+    out = re.sub(r"\b([1-9])00(?: and)? (\d{1,2})\b", lambda m: str(int(m.group(1)) * 100 + int(m.group(2))), out)
+    out = re.sub(r"\ba (pound|lb) and a half\b", r"1.5 \1", out, flags=re.I)
+    out = re.sub(rf"\b({units})\b", lambda m: str(_UNITS[m.group(1).lower()]), out, flags=re.I)
     out = re.sub(r"\b(\d+) and a half\b", lambda m: f"{int(m.group(1)) + 0.5:g}", out, flags=re.I)
     out = re.sub(r"\bhalf an? (pound|lb)\b", r"0.5 \1", out, flags=re.I)
     out = re.sub(r"\ba couple(?: of)?\b", "2", out, flags=re.I)
-    out = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:kg|kilos?|kilograms?)\b", lambda m: f"{float(m.group(1)) * 2.20462:.3g} lb",
+    out = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:kg|kilos?|kilograms?)\b", lambda m: f"{round(float(m.group(1)) * 2.20462, 1):g} lb",
                  out, flags=re.I)
     return out
 # a weight and the words it's of: "20 pounds of tomatoes", "20 lb. of corn", "twenty pounds of roma tomatoes", "a 25 lb
@@ -142,7 +145,8 @@ def say(context, words: str = "") -> str:
     first; a weight of sugar, salt or the like is said as not the food's, as is a weight of a food the table hasn't
     ("onions and tomatoes"), and more than one food weighed is asked about, never one's yield; sugar snap or snow peas
     are said as frozen, never canned. A weight that won't read (or is 0) is asked, never a bushel; the sugar or pectin
-    a recipe takes is its tested recipe's; lemon juice or another time's salsa is never the recipe asked about."""
+    a recipe takes is its tested recipe's; lemon juice or another time's salsa is never the recipe asked about; jars
+    named with pounds asked are the jars' sum."""
     said = str(words or "")
     if re.search(r"\b(?:sugar snap|snap|snow|edible[- ]pod)\s+peas\b", said, re.I):  # never the table's shelled peas
         return ("Sugar snap and snow peas aren't canned: they go soft, and there's no tested time for them. The "
@@ -152,7 +156,7 @@ def say(context, words: str = "") -> str:
         return ("The sugar, salt, pectin or vinegar comes from the tested recipe you're following (the National Center "
                 "for Home Food Preservation's or Ball's): never cut its sugar or acid, which keep it safe and set.")
     found = weighed(said) if not _BUSHELS.search(said) else None
-    if found is not None and found[0] <= 0 or found is None and not _BUSHELS.search(said) and re.search(
+    if found is not None and found[0] <= 0 or found is None and not _BUSHELS.search(said) and not _JARS.search(said) and re.search(
             r"\b(?:pounds?|lbs?|kg|kilos?|kilograms?)\b", said, re.I):  # a weight that won't read: asked, never a bushel
         return "How many pounds? Say it like \"how many jars for 20 pounds of tomatoes?\" and I'll work it out."
     if found is not None and found[1] != "food":  # the weight's words name no one food of the table
@@ -184,8 +188,8 @@ def say(context, words: str = "") -> str:
         jars = max(1, math.ceil(hi))
         span = f"{lo:.1f} to {hi:.1f}" if hi < 3 else f"{lo:.0f} to {math.ceil(hi)}"  # "2 lb": never "1 to 1"
         clauses = re.split(r"[,;]", re.sub(r"\b(?:lemon|lime) juice\b", "", said, flags=re.I))
-        recipe = _RECIPE.search(" ".join(c for i, c in enumerate(clauses) if i == 0 or re.search(r"\b(?:pounds?|lbs?)\b",
-                                                                                                c, re.I)))
+        recipe = _RECIPE.search(" ".join(c for c in clauses if not re.search(
+            r"\b(?:made|did|last|yesterday|ago|before|used to|once)\b", c, re.I)))
         dish = {"pickled": "pickle", "jams": "jam", "jellies": "jelly", "catsup": "ketchup", "butter": "fruit butter",
                 "conserve": "conserves"}.get(
             recipe.group(0).lower(), recipe.group(0).lower()) if recipe else ""

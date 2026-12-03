@@ -3228,6 +3228,8 @@ _OWN_TOOLS = (
     ("broiler_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|would|will) it cost (?:me |us )?to raise "
                                 r"(?:a |\d{1,3} )?(?:broad[- ]breasted )?turkeys?(?: for (?:meat|thanksgiving))?|how "
                                 r"much (?:does|do) (?:a )?turkeys? cost to raise|"
+                                # said the other way (a whole-turn sweep, 2026-12-03)
+                                r"how much (?:does|do) (?:a |one )?(?:meat )?chickens? cost to raise(?: for meat)?|"
                                 r"how much (?:does|do|would|will) it cost (?:me |us )?to raise (?:\d{1,4} "
                                 r"|a |an |one )?(?:(?:cornish(?: cross)?|freedom ranger|red ranger) )?(?:chickens? for meat|meat "
                                 r"(?:chickens?|birds?)|broilers?|cornish(?: cross(?:es)?| rocks)?|(?:freedom |red )?rangers)|"
@@ -4076,14 +4078,20 @@ _OWN_TOOLS = (
     # what an enterprise makes, and the best bets (core/enterprise_sums, a sweep 2026-12-02: each went to the model)
     ("enterprise_sums", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money )?(?:can|could|would|will|do) (?:i|we|you|people|"
                                    r"farmers) (?:make|earn|net|clear) (?:a year |per year |per acre |an acre )?(?:from|with|on|"
-                                   r"selling|raising|growing|cutting|keeping|making) (?:a |an |my |some )?[a-z' -]{3,40}?"
+                                   r"selling|raising|growing|cutting|keeping|making) (?:a |an |my |some )?(?:\d{1,4} )?[a-z' -]{3,40}?"
                                    r"(?: (?:a|per) (?:year|acre|hive|bird|pig|cow|bed))?|how much (?:does|do|is) (?:a |an )?"
                                    r"(?:bale of |ton of )?hay (?:sell for|go for|cost|worth)|how much hay (?:can|do|will) (?:i|"
                                    r"we|you) (?:get|make|cut) (?:from|off|per|on) (?:an?|one|each|the) acre|how much (?:is|are) "
                                    r"(?:an acre of |my )?(?:standing )?timber worth|how much (?:do|does) (?:a )?(?:cutting boards?|"
                                    r"charcuterie boards?|woodworking (?:items|projects|goods)|wood (?:crafts|items|goods)) sell "
-                                   r"for)\s*[?.!]*\s*$", re.I), True),
+                                   r"for|"
+                                   # a custom board's charge (a whole-turn sweep, 2026-12-03: it went to the model)
+                                   r"how much (?:should|can|could|do) (?:i|we) charge for (?:a |an |one |my )?(?:custom |"
+                                   r"handmade |end[- ]grain )?(?:cutting|charcuterie|serving) boards?)\s*[?.!]*\s*$", re.I), True),
     ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             # a side hustle (a whole-turn sweep, 2026-12-03: it went to the model)
+                             r"what(?:'s| is| are) (?:a |some )?(?:good |the best )?side (?:hustles?|businesses|gigs?|"
+                             r"income ideas?)(?: (?:on|for|from) (?:a|my|our|the) (?:homestead|farm|small farm|land))?|"
                              # a whole-turn sweep, 2026-12-03: "what's the best cash crop for an acre?" went to the model
                              r"what(?:'s| is| are) (?:the |a )?(?:best|most profitable|top) (?:cash |money )?crops? (?:for|"
                              r"on|to grow on) (?:an?|one|\d+|a few|a small|my|our) (?:acres?|farm|homestead|place|land)|"
@@ -4162,6 +4170,12 @@ _OWN_TOOLS = (
                               r"(?:taxes|tax)(?: on [^?]{3,40}?)?|(?:do|will) (?:i|we) (?:need to |have to )?pay (?:taxes|tax) "
                               r"on (?:my |our )?[^?]{3,40}?|how much tax (?:do|will|would) (?:i|we) (?:owe|pay) on [^?]{3,40}?|"
                               r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|"
+                              # a whole-turn sweep, 2026-12-03: raw milk, a farmers market and a market garden
+                              r"(?:can|may) (?:i|we) (?:legally )?sell raw milk|how (?:do|can|should) (?:i|we) (?:start )?"
+                              r"(?:sell(?:ing)?|get into selling) at (?:a |the )?farmers'? market|how much (?:is|does|do) "
+                              r"(?:a |the )?farmers'? market (?:booth|stall|space)(?: cost)?|how much (?:is|does|do) "
+                              r"(?:a |the )?(?:booth|stall) (?:at|in) (?:a |the )?farmers'? market(?: cost)?|how (?:do|can|"
+                              r"should) (?:i|we) start (?:a |my |our )?market garden|"
                               # personal money's rules of thumb (a sweep, 2026-12-03: these went to the model)
                               r"how much (?:should|do) (?:i|we) (?:save|have saved|be saving) for retirement|how much "
                               r"should (?:i|we) (?:have|put|contribute) in(?:to)? (?:my |a |our )?(?:401 ?\(?k\)?|ira|roth "
@@ -4246,6 +4260,9 @@ _OWN_TOOLS = (
                               r"(?:can|could|would) (?:i|we) (?:sell|get for) (?:a |an |one |my |our )?[a-z' ]{3,30}?"
                               r"(?: for)?(?: at (?:the |a )?(?:farmers )?market)?|what (?:do|does) [a-z' ]{3,30}? sell "
                               r"for(?: at (?:the |a )?(?:farmers )?market)?|what(?:'s| is) the going (?:rate|price) (?:for|on) (?:a |an )?[a-z' ]{3,30}?|what "
+                              r"(?:should|can|could) (?:i|we) (?:charge|ask|get) for (?:a |an |one )(?:jar|pound|pint|"
+                              r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?|how much (?:is|does|do) (?:a |an )?(?:side|half|quarter) "
+                              r"(?:of )?beef(?: cost| go for| sell for)?|what "
                               r"(?:should|can|could) (?:i|we) (?:charge|ask|get) for (?:a |an |one )(?:jar|pound|pint|"
                               r"quart|bar|loaf|dozen|bouquet|head) of [a-z' ]{3,30}?|"
                               # a sweep, 2026-12-02: "how much to charge for a dozen duck eggs?", "how much is honey per
