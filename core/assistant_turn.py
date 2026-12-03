@@ -2882,8 +2882,8 @@ _OWN_TOOLS = (
                               r"our) (?:propane|lp|heating oil) (?:level|tank (?:at|level|reading)|at|reading)|how full is "
                               r"(?:the|my|our) (?:propane|lp|heating oil|fuel oil) tank)\s*[?.!]*\s*$", re.I), True),
     ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:needs|still needs) (?:fixing|fixed|repair(?:ing)?|"
-                                   r"to be fixed|work) (?:around here|around the (?:place|house|homestead|farm)|on the "
-                                   r"(?:place|homestead|farm))?\s*[?.!]*\s*$|"
+                                   r"to be fixed|work)(?: (?:around here|around the (?:place|house|homestead|farm)|on the "
+                                   r"(?:place|homestead|farm)))?\s*[?.!]*\s*$|"
                                    r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
                                    r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
@@ -4396,7 +4396,7 @@ _OWN_TOOLS = (
                                      r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
     # one group for the three (a test found its first two unanchored: tests/test_route_anchors.py)
     # today's whole list asked as chores (core/today; a whole-turn sweep, 2026-12-03: it went to the model)
-    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what chores (?:do|have) (?:i|we) (?:got |have )?(?:today|this morning)?|"
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what chores (?:do|have) (?:i|we)(?: got| have)?(?: today| this morning)?|"
                              r"what needs doing (?:today|this morning)|what(?:'s| is) on (?:my|the) (?:list|plate|to-?do "
                              r"list) (?:for )?today|what (?:do|have) (?:i|we) got (?:going on )?today)\s*[?.!]*\s*$", re.I),
      False),
