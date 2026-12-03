@@ -7,7 +7,7 @@ to the model). `care_rule` answers by what his words ask (`RULES`, each needing 
 urgent first): a bloated goat or cow (a vet's emergency, said first), an egg-bound hen, a sneezing chicken, feather
 loss, a goat, pig or rabbit off its feed, the normal temperatures (`TEMPS`), trimming goat hooves, goats' vaccines, a
 cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens at night, a goat fence, chickens and
-ducks together, what chickens shouldn't eat, plants poisonous to goats, and when to rotate a pasture.
+ducks together, what chickens shouldn't eat, plants poisonous to goats, when to rotate a pasture, and mice or rats in the barn or coop.
 
 First steps and usual figures, said as such and never a diagnosis: a sick animal's real answer is a vet's, and where
 an hour matters the answer says so first. Read only.
@@ -178,6 +178,15 @@ RULES = (
      "milkweed and bracken fern. Walk the fence lines and pull them before the goats go in, and never toss landscaping "
      "clippings over the fence. A goat that ate one: call a vet now; for azalea or rhododendron, the vet may give "
      "activated charcoal."),
+    # a whole-turn sweep, 2026-12-03: these went to the model
+    (r"\b(?:mice|mouse|rats?|rodents?)\b[^?]*\b(?:barn|coop|hen ?house|chicken house|feed room|feed shed|stalls?|"
+     r"run)\b|\b(?:barn|coop|hen ?house|feed room)\b[^?]*\b(?:mice|mouse|rats?|rodents?)\b",
+     "Mice or rats in the barn or coop: take the food away first: feed in metal cans with tight lids, spilled feed "
+     "swept up, and the feeder taken in or hung at night. Hardware cloth (never chicken wire) on gaps, buried a foot "
+     "or skirted out round the run; a concrete or wire-lined floor if they're tunneling. Snap traps in a box or "
+     "tunnel the hens and barn cats can't reach, baited with peanut butter, along the walls. Skip poison: a poisoned "
+     "rat is eaten by the chickens, the cats, the dog and the owls. A good barn cat or a terrier helps; rats in a coop "
+     "will kill chicks and eat eggs, so close it at night."),
     # a whole-turn sweep, 2026-12-03: "when do I need to rotate my pasture?" went to the model
     (r"\b(?:rotat\w*|move|moving)\b[^?]*\b(?:pastures?|paddocks?|grass)\b|\b(?:pastures?|paddocks?)\b[^?]*\b(?:rest\w*|"
      r"rotat\w*|recover\w*)\b",

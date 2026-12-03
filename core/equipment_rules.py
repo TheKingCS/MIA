@@ -24,6 +24,15 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
 RULES = (
+    # a whole-turn sweep, 2026-12-03: it went to the model
+    (r"\bchain ?saw'?s?\b[^?]*\bchain\b[^?]*\b(?:coming off|comes off|came off|jump\w*|throw\w*|thrown|fall\w* off|"
+     r"derail\w*)\b|\b(?:throw\w*|thrown|jump\w*)\b[^?]*\bchain\b[^?]*\bchain ?saw\b",
+     "A chainsaw chain that comes off: first the tension: with the bar nuts just loose, hold the nose up and turn the "
+     "tensioner until the chain sits snug on the bar's underside but still pulls round by hand (gloves on), then "
+     "tighten the nuts with the nose still up; check it again after the first few cuts, since a new chain stretches. "
+     "Still coming off: a worn bar (rails splayed or uneven: file them flat, or replace it), a worn drive sprocket "
+     "(grooves in its teeth: replace it with every second or third chain), a chain on backwards or the wrong pitch, "
+     "or cutting with the bar pinched or twisted. Never run it loose: a thrown chain is how hands get cut."),
     (r"\bhydraulic\b[^?]*\b(?:leak\w*|drip\w*|spray\w*|pinhole)\b|\b(?:leak\w*|drip\w*)\b[^?]*\bhydraulic\b",
      "A hydraulic leak: never feel for it with a hand. A pinhole jet can inject fluid under the skin, which looks "
      "like a small prick and is a surgical emergency (go to the ER at once if it happens). Lower everything to the "

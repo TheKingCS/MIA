@@ -4,11 +4,12 @@ core.assistant_business_voice_actions
 
 His business by voice (DEC-0125: every feature by voice and on screen), the Business page's quotes, orders and
 customers: what quotes are still out, what orders are open, a customer's details, adding a customer, making a quote,
-a quote accepted (it becomes an order), and an order marked ready, delivered or cancelled. Before these, only a payment,
+a quote accepted (it becomes an order), an order added from his words (add_order, a sweep 2026-12-03: a
+product of his found by its whole name, `product_exactly`), and an order marked ready, delivered or cancelled. Before these, only a payment,
 an invoice draft and "who owes me?" could be done by voice.
 
 How: each change runs the Business page's own action kind (core/business_actions.py: customer.add, quote.add,
-quote.accept, order.status) through `_run` (propose, then approve, as the screen does, with its checks, its sentence
+quote.accept, order.add, order.status) through `_run` (propose, then approve, as the screen does, with its checks, its sentence
 and "undo that"); a record is found by the words said (`_one`: a customer by name, a quote or order by its title or
 its customer's name: `_pick`, an exact one first, "the" and "'s" dropped); a due day may be a month and day
 (`due_day`). Reading is plain code over the business book; money through `core.region.money`. Business is never a
@@ -143,14 +144,30 @@ def _action_customer_details(context, arguments: dict) -> str:
 
 
 _COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
-           "nine": 9, "ten": 10, "a dozen": 12, "dozen": 12}
+           "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "a dozen": 12, "dozen": 12,
+           "a couple": 2, "a couple of": 2}
+
+
+def product_exactly(context, words: str):
+    """His one product whose whole name his words say (each of its name's words, a plural's s aside), or None: never
+    a product sharing one word ("a serving board" is never the Cutting board's price: the review)."""
+    import re
+
+    products = getattr(context, "products", None)
+    if products is None:
+        return None
+    said = set(w.rstrip("s") for w in re.findall(r"[a-z]+", str(words or "").lower()))
+    whole = [p for p in products.all_products() if p.name and re.findall(r"[a-z]+", p.name.lower())
+             and all(w.rstrip("s") in said for w in re.findall(r"[a-z]+", p.name.lower()))]
+    return whole[0] if len(whole) == 1 else None
 
 
 def _action_add_order(context, arguments: dict) -> str:
     """Tool add_order: a customer's order (order.add, undoable) from what he said: what and how many, for a customer
-    of his (by name: never a new customer made up; asked to add them first), the agreed price (said, else his
-    product's price times how many, else asked for: never guessed) and the day it's due (a weekday, "tomorrow" or a
-    date: `day_of`). A whole-turn sweep, 2026-12-03: "add an order for 2 birdhouses for Mike" went to the model, which
+    of his (by name: never a new customer made up; asked to add them first), the agreed price (the whole order's said,
+    or `each` times how many, else his product's price by its whole name times how many: `product_exactly`; else
+    asked for, never guessed) and the day it's due (a weekday, "tomorrow" or a date: `day_of`; "next Friday" is asked,
+    it reads two ways). A whole-turn sweep, 2026-12-03: "add an order for 2 birdhouses for Mike" went to the model, which
     had no tool to keep it."""
     book = _book(context)
     if book is None:
@@ -178,10 +195,14 @@ def _action_add_order(context, arguments: dict) -> str:
         price = float(str(price).replace(",", "").replace("$", "")) if price not in (None, "") else None
     except ValueError:
         price = None
+    each_said = str(arguments.get("each") or "").replace(",", "").replace("$", "").strip()
+    if price is None and each_said:
+        try:
+            price = float(each_said) * quantity  # "3 birdhouses at $25" is $75 (the review)
+        except ValueError:
+            price = None
     if price is None:
-        from core.product_pricing import product_named
-
-        product = product_named(context, what)
+        product = product_exactly(context, what)
         each = float(getattr(product, "base_price", 0) or 0) if product is not None else 0.0
         if not each:
             return f"What's the agreed price for {what}? Say it with the order (\"... for {_money(80)}\")."
@@ -190,6 +211,8 @@ def _action_add_order(context, arguments: dict) -> str:
               quantity > 1 else what)[1:], "customer_id": customers[0].customer_id, "quantity": quantity,
               "price": round(price, 2)}
     due = str(arguments.get("due") or "").strip()
+    if due.lower().startswith("next "):
+        return f"This coming {due[5:].strip().title()} or the one after? Say the date, and I'll keep the order."
     if due:
         day = day_of(due)
         if day is None:
@@ -427,7 +450,7 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
     passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders (one customer's with
-    `customer`), add_order (a customer's order, its price from his product when not said), get_customer_details, add_customer, make_quote, accept_quote, order_status,
+    `customer`), add_order (a customer's order, its price said, each times how many, or from his product by its whole name), get_customer_details, add_customer, make_quote, accept_quote, order_status,
     follow_up_quote (core/quote_followups.py), ask_for_review and write_to_quiet_customers (core/customer_care.py) (domain business; list_quotes also says which quotes are worth a
     follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
     titles (`_record_names`)."""
@@ -538,6 +561,7 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
           "quantity": {**s, "description": "how many; 1 when not said"},
           "customer": {**s, "description": "the customer's name"},
           "price": {**s, "description": "the agreed price for the whole order, only when he says it"},
+          "each": {**s, "description": "the price of each one, only when he says it that way"},
           "due": {**s, "description": "when it's due: a weekday, 'tomorrow' or a date, only when he says it"}},
          ["what", "customer"], _action_add_order,
          ("add an order", "new order", "take an order", "ordered from me", "put in an order for"))

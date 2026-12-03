@@ -1628,14 +1628,23 @@ _BUY_OR_BUILD_SAID = re.compile(r"\b(?:buy or build|build or buy|or (?:build|buy
                                 r"(?:build|buy))\b", re.I)
 # "add an order for 2 birdhouses for Mike", "Mike ordered a cutting board for $45 due Friday": add_order (a sweep,
 # 2026-12-03: it went to the model); "mark Mike's order done", "Mike picked up his order": order_status
-_COUNT = r"\d{1,3}|an?|one|two|three|four|five|six|seven|eight|nine|ten|a dozen"
-_ORDER_TAIL = (r"(?i:(?: (?:for|at) \$?(?P<price>\d[\d,]*(?:\.\d\d)?)(?: (?:total|all together|for (?:all|both|the lot)))?)?(?: "
-               r"(?:due|by) (?P<due>today|tomorrow|(?:this |next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|"
-               r"sunday)|\d{4}-\d\d-\d\d))?)\s*[.!]?\s*$")
+_COUNT = (r"\d{1,3}|a dozen|a couple(?: of)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+          r"fifteen|twenty")  # "a dozen" before "a" (the review)
+_DAY_WORD = (r"today|tomorrow|(?:this |next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+             r"\d{4}-\d\d-\d\d")
+# a price "at" is each, "for" the whole order unless said each (the review); a day with or without "due"; when it was
+# ordered is never part of what was ordered ("yesterday", "from me": the review)
+_ORDER_TAIL = (r"(?i:(?: (?:from|with) (?:me|us))?(?: (?:yesterday|today|this (?:morning|afternoon|week)|last (?:night|"
+               r"week)))?(?: (?:for \$?(?P<price>\d[\d,]*(?:\.\d\d)?)(?: (?:total|all together|for (?:all|both|the lot)))?|"
+               r"(?:at|for) \$?(?P<each>\d[\d,]*(?:\.\d\d)?)(?: (?:each|apiece|a piece))?(?<=each|iece)|at \$?(?P<each2>"
+               r"\d[\d,]*(?:\.\d\d)?)))?(?: (?:due |by |on )?(?P<due>" + _DAY_WORD + r"))?)\s*[.!]?\s*$")
+# a name's second word is never a day said after it ("for Sarah tomorrow": the review)
+_NAME_2 = r"(?: (?!(?:today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|this|due|by|on|for|at)\b)"
 _ORDER_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|take|put in|write up|new) (?:an |a new |a |the )?order (?:for )?"
-                        r"(?:(?P<n>" + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?) for (?P<who>[a-z]+(?: [a-z]+)?)"
-                        + _ORDER_TAIL, re.I)
-# "Mike ordered 2 birdhouses": a capitalised name, only for a customer of his (the gate in _own_tool_reply)
+                        r"(?:(?P<n>" + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?) for (?P<who>[a-z]+" + _NAME_2 +
+                        r"[a-z]+)?)" + _ORDER_TAIL, re.I)
+# "Mike ordered 2 birdhouses": a capitalised name, only for a customer of his and a product he makes (the gate in
+# _own_tool_reply: "Mike ordered lunch" is never an order)
 _ORDER_ORDERED = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?P<who>[A-Z][a-z]+(?: [A-Z][a-z]+)?) (?:just )?ordered (?:(?P<n>"
                             + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?)" + _ORDER_TAIL)
 _ORDER_MARK = re.compile(r"^\s*(?:hey mia,? )?(?:mark (?P<who>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s order (?:as )?(?P<st>ready|"
@@ -4628,7 +4637,7 @@ _OWN_TOOLS = (
     # his week, his day, the store list and the hens' feed asked plainly (a whole-turn sweep, 2026-12-03: each went to
     # the model)
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
-                            r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )?this "
+                            r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )this "
                             r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what am i forgetting(?: today)?|am i forgetting (?:anything|something)"
                              r"(?: today)?|did i forget (?:anything|something)(?: today)?|anything i(?:'m| am) "
@@ -4642,6 +4651,28 @@ _OWN_TOOLS = (
     ("garden_this_week", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:ready|due) (?:to (?:harvest|pick)|for "
                                     r"(?:harvest|picking))(?: in the garden)?|what (?:can|should) (?:i|we) (?:harvest|pick)"
                                     r"(?: in the garden)?)(?: (?:this week|now|today|right now))?\s*[?.!]*\s*$", re.I), False),
+    # the homestead's how-tos asked plainly (a whole-turn sweep, 2026-12-03: each went to the model), each through its
+    # table's gate: a brake that grinds, a chainsaw throwing its chain, splitting firewood, a waterer that won't freeze
+    # (core/animal_facts' WATER_FROZEN, which had it already), mice in the barn, and anything "how do I make ..." the kitchen's table has (cheese from goat milk, bread with no
+    # yeast)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the |our )?(?:truck|car|van|brakes?)\b[^?]{0,50}?\b(?:grind\w*|"
+                              r"scrap\w*)\b[^?]{0,40}?|why (?:are|is|do|does) (?:my |the |our )?(?:truck'?s? |car'?s? )?brakes? "
+                              r"(?:grind\w*|scrap\w*)[^?]{0,30}?)\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the |our )?chain ?saw(?:'s)? chain (?:keeps |kept )?(?:coming|came|"
+                                  r"jumping|jumped|falling|fell) off|why (?:does|do|is|did) (?:my |the |our )?chain ?saw(?:'s)? "
+                                  r"(?:chain )?(?:keep )?(?:coming off|jumping off|throwing (?:the |its )?chain|come off)|my "
+                                  r"chain ?saw keeps throwing (?:the |its )?chain)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the (?:best|easiest|fastest|safest) way to split (?:fire ?)?"
+                              r"(?:wood|logs?|rounds?)|how (?:do|should|can) (?:i|we|you) (?:best )?split (?:fire ?)?(?:wood|"
+                              r"logs?|rounds?)(?: by hand)?)\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:build|make|keep|get) (?:a |the |my |"
+                                r"our )?(?:chickens?'? |hens'? |coop |flock'?s? )?(?:water(?:er)?s?|drinkers?) (?:that "
+                                r"(?:won'?t|doesn'?t) freeze|from freezing|unfrozen|thawed)\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:get rid of|keep out|control|stop) (?:the )?(?:mice|"
+                               r"rats|rodents) (?:in|out of|from|around) (?:the|my|our) (?:barn|coop|chicken coop|hen ?house|"
+                               r"feed room|run)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) make [a-z][a-z' -]{2,50}?\s*[?.!]*\s*$",
+                               re.I), True),
     # what a dozen costs him (a whole-turn sweep, 2026-12-03: it went to the model): the flock's feed cost a dozen
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|our|the) (?:egg )?costs? (?:per|a) dozen(?: "
                             r"eggs)?|how much (?:does|do) (?:a|each|one) dozen(?: eggs)? cost (?:me|us)(?: to (?:produce|"
@@ -5218,7 +5249,7 @@ def _own_tool_reply(context, prompt: str):
     business book, as the invoice is), "add an order for 2 birdhouses for Mike" or "Mike ordered a bench" (a customer of his: `_ORDER_ADD`,
     `_ORDER_ORDERED`: add_order, which asks
     for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
-    order_status, only for a customer of his). Which of `_OWN_TOOLS` answers is
+    order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over). Which of `_OWN_TOOLS` answers is
     `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
@@ -5865,14 +5896,20 @@ def _own_tool_reply(context, prompt: str):
     ordered = None if added else _ORDER_ORDERED.match(said.replace("’", "'"))
     if ordered and not any(all(w in name for w in ordered.group("who").lower().split()) for name in customers):
         ordered = None  # "Grandma ordered pizza": only a customer of his ordering is an order
+    if ordered:
+        from core.assistant_business_voice_actions import product_exactly
+
+        if product_exactly(context, ordered.group("what")) is None:
+            ordered = None  # "Mike ordered lunch": only a product he makes (the review)
     added = added or ordered
     if added and "add_order" in getattr(actions, "_actions", {"add_order": 1}) and added.group("who").lower().split()[
             0] not in ("me", "him", "her", "them", "us", "it", "the", "my", "our", "his", "their", "today", "tomorrow",
-                       "next", "this"):  # "an order of feed for the hens" is his own shopping, never a customer's
+                       "next", "this", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"):  # "an order of feed for the hens" is his own shopping, never a customer's
         try:  # "add an order for 2 birdhouses for Mike": kept, undoable (a sweep, 2026-12-03)
             return actions.execute(context, "add_order", {
                 "what": added.group("what"), "quantity": added.group("n") or "1", "customer": added.group("who"),
-                "price": added.group("price") or "", "due": added.group("due") or ""})
+                "price": added.group("price") or "", "each": added.group("each") or added.group("each2") or "",
+                "due": added.group("due") or ""})
         except Exception:
             log.exception("Couldn't add the order")
             return None
@@ -5881,6 +5918,7 @@ def _own_tool_reply(context, prompt: str):
         who = marked.group("who") or marked.group("who2") or marked.group("who3")
         if any(all(w in name for w in who.lower().split()) for name in customers):
             status = (marked.group("st") or marked.group("st2") or marked.group("st3")).lower()
+            status = "ready" if status in ("done", "finished") else status  # made, not yet handed over (the review)
             try:  # "mark Mike's order done": a customer of his, undoable (a sweep, 2026-12-03)
                 return actions.execute(context, "order_status", {"order": who, "status": status})
             except Exception:

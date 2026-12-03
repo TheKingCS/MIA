@@ -24,6 +24,15 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a whole-turn sweep, 2026-12-03: it went to the model
+    (r"(?![^?]*\b(?:log splitter|splitter)\b[^?]*\b(?:buy|rent|size|ton)\b)\b(?:split|splitting)\b (?:fire ?wood|wood|"
+     r"logs?|rounds?)\b|\bbest way to split\b",
+     "Splitting firewood: a splitting maul (6 to 8 lb) for big rounds, a splitting axe for smaller ones. Stand the "
+     "round on a chopping block, read it for the checks (cracks) in its end and hit along them, near the edge rather "
+     "than the middle, and work off slabs round the outside. Feet apart, the block low enough that the head strikes "
+     "with your arms straight, and a clear swing. Wood splits easiest freshly cut or frozen hard; knots and crotches "
+     "go to the splitter or the pile for the stove's big pieces. A hydraulic splitter (20 to 25 tons for a home) for "
+     "more than a few cords a year; split before it seasons, it dries twice as fast."),
     # never these: a mushroom identified from words, or a tree that's down on a person or a line
     (r"\b(?:identif\w*|tell (?:if|whether)|safe to eat|edible|is (?:this|it) (?:a )?morel)\b[^?]*\bmushrooms?\b|\bmorels?\b[^?]*\b"
      r"(?:identif\w*|tell|safe|false)\b|\bmushrooms?\b[^?]*\b(?:identif\w*|edible|safe to eat)\b", None),

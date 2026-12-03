@@ -66,6 +66,13 @@ def tongue_weight(context, words: str = "") -> str:
 # (what his words ask, the answer), checked in order; each asks for its own subject, so a tow truck, a ball joint,
 # "carry over" or jumping a fence never gets a hitch's answer (the review, 2026-12-02)
 RULES = (
+    # a whole-turn sweep, 2026-12-03: it went to the model
+    (r"\b(?:grind\w*|scrap\w*|metal on metal)\b[^?]*\bbrak\w*|\bbrak\w*[^?]*\b(?:grind\w*|scrap\w*|metal on metal)\b",
+     "Grinding when you brake is usually the pads worn through to their steel backing, metal on the rotor: get it in "
+     "(or pull a wheel and look) right away, since every stop now cuts the rotor and a pad can let go. A light squeal "
+     "is the pads' wear indicator, the warning before that; a grind for a few stops after it sat in the rain is just "
+     "surface rust and goes away. New pads (and rotors, once they're scored) is the usual fix; a soft or sinking "
+     "pedal, or the truck pulling to one side, is a stop-driving problem."),
     # a whole-turn sweep, 2026-12-03: these went to the model
     (r"\b(?:change|changing|put on)\b[^?]*\b(?:a |the |my )?(?:flat |spare )?tires?\b|\bflat tire\b[^?]*\bhow\b",
      "Changing a tire: on flat, firm ground, hazards on, park brake set, a block behind the opposite wheel. Loosen the "

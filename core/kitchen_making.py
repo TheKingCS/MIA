@@ -56,6 +56,15 @@ RULES = (
      "at a bare simmer, never boiling: chicken 12 to 24 hours, beef 24 to 48 (a slow cooker on low works). Skim the "
      "top, strain, cool it fast (an ice bath), and skim the fat once cold. It keeps 4 to 5 days in the fridge, months "
      "frozen, or pressure-canned (10 lb at sea level, 20 min pints, 25 quarts) for the shelf."),
+    # a whole-turn sweep, 2026-12-03: it went to the model
+    (r"\bbread\b[^?]*\b(?:without|with no|no) yeast\b|\b(?:no|without)[- ]yeast bread\b|\bsoda bread\b|\b(?:make|making) "
+     r"(?:a |some )?flat ?breads?\b",
+     "Bread with no yeast: soda bread is the quickest loaf: 4 cups of flour, 1 tsp baking soda, 1 tsp salt and about 1 "
+     "3/4 cups of buttermilk (or milk with a tablespoon of vinegar), mixed just until it holds, shaped into a round, "
+     "an X cut on top, 30 to 40 minutes at 425 F until it sounds hollow underneath. Flatbread: 2 cups of flour, 1 tsp "
+     "baking powder, a pinch of salt, 2 tbsp oil and about 3/4 cup of water, rolled thin and cooked a minute or two a "
+     "side in a hot dry skillet. For a risen loaf without store yeast, a sourdough starter: ask \"how do I make a "
+     "sourdough starter?\""),
     # a yeast loaf, never pickles, pudding, crumbs or a yeastless bread (the review)
     (r"\bhow (?:do|can|should|to) (?:i |we |you )?(?:make|bake) (?:a |homemade |basic |simple |white |sandwich )?(?:loaf of )?"
      r"bread\s*[?.!]*\s*$|\b(?:basic|simple|easy) bread recipe\b",

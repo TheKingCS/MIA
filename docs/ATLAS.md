@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2252 files, 467,665 lines; 2252 files describe themselves; 24,699 of 24,845 classes and functions are documented.
+2253 files, 467,869 lines; 2253 files describe themselves; 24,704 of 24,850 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 255,742 lines; 11,973 of 12,051 classes and functions documented
+850 files, 255,856 lines; 11,974 of 12,052 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -47,7 +47,7 @@
 - `core/assistant_backup_actions.py`: Backups by voice (DEC-0125), read only: "when did I last back up?" says how long since the last backup in the backups folder and where they go (core/web_backups.py). Making one is on Settings (a passphrase is typed, never said aloud); restoring is on the PC.
 - `core/assistant_browser_actions.py`: MIA's browser by voice and chat (DEC-0117): open a page or search, read it, click, type, go back, close; learn a task the person shows her, do it again, list what she's learned. Every step goes through core/browser.py, which sorts it with core/browser_safety.py: a step that commits is held as the ac
 - `core/assistant_business_view_actions.py`: The Businesses subdashboard by voice (DEC-0153, 2026-11-11): "how are my businesses doing?" (each business's month and year, from core/web_businesses.businesses_page) and "how is the rental business doing?" (one business's dashboard: its money, open orders and quotes, properties and what it owes). F
-- `core/assistant_business_voice_actions.py`: His business by voice (DEC-0125: every feature by voice and on screen), the Business page's quotes, orders and customers: what quotes are still out, what orders are open, a customer's details, adding a customer, making a quote, a quote accepted (it becomes an order), and an order marked ready, deliv
+- `core/assistant_business_voice_actions.py`: His business by voice (DEC-0125: every feature by voice and on screen), the Business page's quotes, orders and customers: what quotes are still out, what orders are open, a customer's details, adding a customer, making a quote, a quote accepted (it becomes an order), an order added from his words (a
 - `core/assistant_camera_actions.py`: The cameras by voice (DEC-0125, 2026-11-07): the Security screen (core/security_cams.py, DEC-0033) had no tool, so "are the cameras working?" reached the network utilities that share its area. Two tools, in their own area `cameras`:
 - `core/assistant_chat.py`: The pure, non-Qt logic for one Assistant chat turn — moved here from `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4, docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py` needed the exact same request-building and tool-call-safety logic as the full-screen Assistant modu
 - `core/assistant_closet_actions.py`: Smart Closet by voice (DEC-0162): "What should I wear today?" "Add my navy hoodie to the closet" "Save the hoodie and jeans as an outfit" "I wore the hoodie and jeans" "Rate that outfit 4 stars" "Laundry's done" "What haven't I worn in ages?"
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-987 files, 128,351 lines; 10,344 of 10,412 classes and functions documented
+988 files, 128,441 lines; 10,348 of 10,416 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1501,6 +1501,7 @@
 - `tests/test_hundred_forty_first_sweep.py`: Growing and raising food, through a whole turn (a sweep, 2026-12-03): "what seeds should I start this month?", "what's the incubator temperature?", "when do I need to rotate my pasture?" and "what's my food self sufficiency?" went to the model. Now the seeds are his seed-starting dates from his fros
 - `tests/test_hundred_forty_fourth_sweep.py`: What the homestead produced, through a whole turn (a sweep, 2026-12-03): "how much is my garden worth?", "how much did I save by growing my own food?", "how many pounds of food did I grow?", "what's my best producing crop?", "what's my egg cost per dozen?" and "log 12 eggs today" went to the model. 
 - `tests/test_hundred_forty_second_sweep.py`: Off grid and making money, through a whole turn (a sweep, 2026-12-03): "how do I heat my house without power?", "how much water do I need per person?", "what can I build and sell?", "how much is my time worth?", "what's a good first homestead project?", "how do I save seeds from tomatoes?" and "when
+- `tests/test_hundred_forty_sixth_sweep.py`: The homestead's how-tos, through a whole turn (a sweep, 2026-12-03): a truck's brakes grinding, a chainsaw throwing its chain, a chickens' waterer that won't freeze, splitting firewood, bread with no yeast, cheese from goat milk, mice in the barn and what's eating the tomatoes went to the model. Eac
 - `tests/test_hundred_forty_third_sweep.py`: His day and week asked plainly, through a whole turn (a sweep, 2026-12-03): "what should I focus on this week?", "what am I forgetting?", "what do I need to buy at the store?" and "how much feed do the chickens have left?" went to the model. Now the week is get_week's, what he's forgetting is today'
 - `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered

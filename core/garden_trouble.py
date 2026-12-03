@@ -44,6 +44,15 @@ TROUBLES = (
      "early blight or septoria leaf spot, so pull those leaves, mulch so soil doesn't splash up, water at the base in "
      "the morning and give them room. The whole plant pale is hungry for nitrogen. Yellow and wilting in wet ground is "
      "too much water. A few old bottom leaves going yellow late in the season is just age."),
+    # a whole-turn sweep, 2026-12-03: "what's eating my tomatoes?" (the fruit) went to the model
+    (r"\bwhat(?:'s| is) (?:eating|biting|chewing|getting (?:to|into)) (?:my |the |our )?(?:ripe |green )?tomatoes\b|"
+     r"\b(?:holes|bites|chunks)\b[^?]*\bin (?:my |the |our )?tomatoes\b",
+     "Bites out of the tomatoes themselves, by the marks: a big ragged chunk out of a ripening fruit, often with the "
+     "rest left on the vine, is a squirrel, chipmunk, rat or raccoon (netting or a wire cage, and pick at first blush "
+     "to ripen indoors); small round holes going deep, often near the stem, are tomato fruitworms (the corn earworm: "
+     "Bt spray while they're small, pick off the damaged ones); shallow pecks are birds, which also want the water "
+     "(a bird bath nearby helps); slimy shallow holes on the low fruit are slugs (beer traps, fruit up off the "
+     "ground). Leaves stripped overnight with big droppings below: hornworms."),
     (r"\bwhat(?:'s| is) eating (?:my |the )?tomato (?:leaves|plants?)\b|\b(?:tomato )?horn ?worms?\b",
      "Big bites gone from tomato leaves overnight, with dark droppings below, is usually tomato hornworms: big green "
      "caterpillars, hard to see. Look at dusk or with a UV flashlight and pick them off. Leave any carrying white "
