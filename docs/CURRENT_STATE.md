@@ -160,6 +160,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   words, not one shared word, and what a purchase costs (a cow, chicks, bees, a tractor, a generator by its watts,
   keeping hens) from a table (core/buying_prices.py). The lesson the reviews kept finding is K-0530: a follow-on that
   acts works from its question's answer, worked out again in code, and takes only a figure marked as the whole.
+- Still 2026-12-02 (sweeps 89 to 91): "save up for that" after a purchase's price (US figures outside the US asked
+  in his own money), the hatch's other questions (eggs to eat never get the hatching eggs' answer), how a homestead
+  makes money and its most profitable crops and animals, and a room's square feet, a slab's concrete by its
+  thickness (it had always been 4 inches), walls' R-value, a house's heat load on the stove calculator's figures, a
+  nap. Each reviewed fresh and fixed.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
