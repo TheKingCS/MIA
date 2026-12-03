@@ -1183,8 +1183,8 @@ _LEFT_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:still )?(?:left
 _HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked|work)\s+(?:in\s+)?"
                         r"(?:into|on|in)\s+(?P<p>.+?)\s*\??\s*$", re.I)
 _WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|how (?:many hours|much|long) (?:did|have) i "
-                         r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects| in (?:the|my) (?:work)?shop| on "
-                         r"(?:orders|my builds|the homestead))?)\s+(?P<when>today|yesterday|this "
+                         r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects| in (?:the|my) (?:work)?shop)?)\s+"
+                         r"(?P<when>today|yesterday|this "
                          r"week|last week)\s*\??\s*$", re.I)
 
 
@@ -5132,8 +5132,11 @@ _MONTH_VS = re.compile(r"^\s*(?:hey mia,? )?(?=.*\b(?:spend|spent|spending)\b)(?
 # "what materials do I need for 5 birdhouses?", "how many cutting boards can I make with what I have?": his recipe
 # against his stock (core/craft_recipes.say_needs, say_can_make; a sweep, 2026-12-03: each went to the model)
 _RECIPE_NEEDS = re.compile(r"^\s*(?:hey mia,? )?what (?:materials|supplies|stuff|wood|lumber) (?:do|would|will) (?:i|we) need "
-                           r"(?:for|to (?:make|build)) (?:(?P<n>\d{1,3}|an?|one|two|three|four|five|six|ten|twelve|a dozen) )?"
-                           r"(?P<what>[a-z][a-z0-9' -]{1,40}?)\s*[?.!]*\s*$", re.I)
+                           r"(?:for|to (?:make|build)) (?:(?P<n>\d{1,3}|a dozen|a couple(?: of)?|an?|one|two|three|four|five|six|"
+                           r"seven|eight|nine|ten|eleven|twelve|fifteen|twenty) )?(?:(?P<b>batch(?:es)?|loads?|runs?) of )?"
+                           r"(?!(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+                           r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|dozen|couple)"
+                           r"\b)(?P<what>[a-z][a-z0-9' -]{1,40}?)\s*[?.!]*\s*$", re.I)  # a count it can't read is the model's
 _CAN_MAKE = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>[a-z][a-z0-9' -]{1,40}?) can (?:i|we) (?:make|build)(?: (?:with|from) "
                        r"(?:what (?:i|we) (?:have|'ve got)|the (?:lumber|wood|materials|stuff|stock) (?:i|we) (?:have|'ve "
                        r"got))| right now| now)?\s*[?.!]*\s*$", re.I)
@@ -5331,7 +5334,8 @@ def _own_tool_reply(context, prompt: str):
     something" a lesson from her own courses (core/teach_something), "did I spend more this month than last month?" the
     months side by side (core/money_periods.compare), "what's my best-selling product?" by units sold
     (core/money_periods.best_sellers; one product's, `_SOLD_HOW_MANY`: money_periods.sold_of), his recipe against
-    his stock (`_RECIPE_NEEDS`, `_CAN_MAKE`: core/craft_recipes.say_needs, say_can_make), "what do I need
+    his stock (`_RECIPE_NEEDS`, `_CAN_MAKE`: core/craft_recipes.say_needs, say_can_make; a count in words to twenty,
+    "batches of", a count it can't read the model's), "what do I need
     from the hardware store?" his
     projects' open needs (never a guess from his expenses), "I caught a 3 pound bass at the pond" one catch, as said (core/catch_actions.parse), "how much is left this month?" the month's records after what's due (core/money_periods.afford), "I paid the
     electric bill" that bill of his marked paid (mark_bill_paid; never twice for one time round, and "pay the electric
@@ -5739,10 +5743,11 @@ def _own_tool_reply(context, prompt: str):
 
         try:
             if needs:
+                from core.assistant_business_voice_actions import _COUNTS
+
                 count = (needs.group("n") or "1").lower()
-                n = int(count) if count.isdigit() else {"a dozen": 12, "ten": 10, "twelve": 12, "two": 2, "three": 3,
-                                                       "four": 4, "five": 5, "six": 6}.get(count, 1)
-                answer = craft_recipes.say_needs(context, needs.group("what"), n)
+                n = int(count) if count.isdigit() else _COUNTS.get(count, 1)
+                answer = craft_recipes.say_needs(context, needs.group("what"), n, batches=bool(needs.group("b")))
             else:
                 answer = craft_recipes.say_can_make(context, making.group("what"))
         except Exception:

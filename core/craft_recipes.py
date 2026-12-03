@@ -376,21 +376,24 @@ def build_result(job, sales: list, expenses: list) -> dict:
 
 
 def recipe_exactly(context, words: str):
-    """His one recipe whose whole name his words say (each word of its name, a plural's s aside), or None: never a
-    recipe sharing one word."""
+    """His one recipe whose whole name his words say (each word of its name, a plural's s aside), the fullest of two
+    such ("walnut cutting board" over "cutting board"), or None: never a recipe sharing one word."""
     book = getattr(context, "craft_recipes", None)
     if book is None:
         return None
     said = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", str(words or "").lower())}
     whole = [r for r in book.all_recipes() if re.findall(r"[a-z0-9]+", r.name.lower())
              and all(w.rstrip("s") in said for w in re.findall(r"[a-z0-9]+", r.name.lower()))]
+    most = max((len(re.findall(r"[a-z0-9]+", r.name.lower())) for r in whole), default=0)  # the fullest name (the review)
+    whole = [r for r in whole if len(re.findall(r"[a-z0-9]+", r.name.lower())) == most]
     return whole[0] if len(whole) == 1 else None
 
 
-def say_needs(context, words: str, count: int = 1) -> Optional[str]:
+def say_needs(context, words: str, count: int = 1, batches: bool = False) -> Optional[str]:
     """For "what materials do I need for 5 birdhouses?" (a whole-turn sweep, 2026-12-03: it went to the model): his
     recipe his words name (`recipe_exactly`), enough builds for that many (`makes` each), each line against his
-    stock (`check`): what it takes, what's short, and what the short part costs; None for no recipe of his."""
+    stock (`check`): what it takes, what's short, and what the short part costs (with `batches`, so many builds:
+    "2 batches of hot honey"); a line whose unit won't compare said so, never "short on 0"; None for no recipe of his."""
     import math
 
     from core.region import money
@@ -400,7 +403,10 @@ def say_needs(context, words: str, count: int = 1) -> Optional[str]:
         return None
     materials = getattr(context, "materials", None)
     stock = materials.all_materials() if materials is not None else []
-    builds = max(1, math.ceil(max(1, count) / max(float(recipe.makes or 1), 0.0001)))
+    # "2 batches of hot honey" is two builds; "24 jars" as many builds as make 24 (the review)
+    builds = max(1, count) if batches else max(1, math.ceil(max(1, count) / max(float(recipe.makes or 1), 0.0001)))
+    if batches:
+        count = int(makes_count(recipe, builds))
     found = check(recipe, stock, builds)
     if not found["rows"]:
         return f"{recipe.name} has no materials listed yet: add them to its recipe in the Workshop."
@@ -409,16 +415,21 @@ def say_needs(context, words: str, count: int = 1) -> Optional[str]:
             + ": ")
     lines = "; ".join(f"{r['recipe_text']} {r['name']}" + (f" (short {amount_text(r['short'], r['unit'])})"
                                                           if r["short"] > 0 else "") for r in found["rows"])
+    odd = [r["name"] for r in found["rows"] if r["mismatch"]]
+    odd_said = (f" {', '.join(odd)}: the recipe's unit doesn't match how it's kept in stock, so I can't compare it."
+                if odd else "")
     if found["ready"]:
         return head + lines + ". You have all of it."
+    if not found["shopping"]:
+        return head + lines + "." + odd_said  # only a unit that won't compare: never "short on 0" (the review)
     cost = f", about {money(found['shopping_cost'])} to buy" if found["shopping_cost"] else ""
-    return head + lines + f". Short on {len(found['shopping'])}{cost}."
+    return head + lines + f". Short on {len(found['shopping'])}{cost}." + odd_said
 
 
 def say_can_make(context, words: str) -> Optional[str]:
     """For "how many birdhouses can I make with what I have?": his recipe his words name, the builds his stock covers
-    line by line (a line he has none of, or in a unit that won't convert, is none), in pieces, and what runs out
-    first; None for no recipe of his."""
+    line by line (a line he has none of is none), in pieces, and what runs out first; a line in a unit that won't
+    convert said so, never "short"; None for no recipe of his."""
     recipe = recipe_exactly(context, words)
     if recipe is None:
         return None
@@ -427,12 +438,17 @@ def say_can_make(context, words: str) -> Optional[str]:
     found = check(recipe, stock, 1)
     if not found["rows"]:
         return f"{recipe.name} has no materials listed yet: add them to its recipe in the Workshop."
+    odd = [r["name"] for r in found["rows"] if r["mismatch"]]
+    if odd:  # a unit that won't compare is never "short" (the review)
+        return (f"I can't count it: {', '.join(odd)} is kept in a unit the recipe's line doesn't convert to. Match the "
+                "recipe's unit to the stock's and ask again.")
     fits = []
     for r in found["rows"]:
-        if r["mismatch"] or r["need"] <= 0:
-            fits.append((0, r["name"]))
-        else:
-            fits.append((int(r["have"] // r["need"]), r["name"]))
+        if r["need"] <= 0:
+            continue
+        fits.append((int(r["have"] // r["need"]), r["name"]))
+    if not fits:
+        return None
     builds, first = min(fits)
     pieces = makes_count(recipe, builds) if builds else 0
     if not builds:

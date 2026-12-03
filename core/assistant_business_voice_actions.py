@@ -150,7 +150,8 @@ _COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5
 
 def product_exactly(context, words: str):
     """His one product whose whole name his words say (each of its name's words, a plural's s aside), or None: never
-    a product sharing one word ("a serving board" is never the Cutting board's price: the review)."""
+    a product sharing one word ("a serving board" is never the Cutting board's price: the review); of two whole
+    matches, the one with the most words ("walnut cutting board" is the Walnut Cutting Board's, the next review)."""
     import re
 
     products = getattr(context, "products", None)
@@ -159,6 +160,8 @@ def product_exactly(context, words: str):
     said = set(w.rstrip("s") for w in re.findall(r"[a-z]+", str(words or "").lower()))
     whole = [p for p in products.all_products() if p.name and re.findall(r"[a-z]+", p.name.lower())
              and all(w.rstrip("s") in said for w in re.findall(r"[a-z]+", p.name.lower()))]
+    most = max((len(re.findall(r"[a-z]+", p.name.lower())) for p in whole), default=0)
+    whole = [p for p in whole if len(re.findall(r"[a-z]+", p.name.lower())) == most]
     return whole[0] if len(whole) == 1 else None
 
 
