@@ -40,7 +40,7 @@ CARTON = (0.30, 0.50)
 
 def _layers(m: Callable, words: str = "") -> str:
     """Pure logic. Laying hens' usual sums a year, for the flock his words count (one hen's when none is said): eggs
-    sold by the dozen against layer feed (core/animal_facts.HEN_FEED_LB_DAY) and cartons (a whole-turn sweep,
+    sold by the dozen (one hen said as "her") against layer feed (core/animal_facts.HEN_FEED_LB_DAY) and cartons (a whole-turn sweep,
     2026-12-03: "how much can I make with 50 laying hens?" went to the model)."""
     from core.animal_facts import HEN_FEED_LB_DAY
 
@@ -52,7 +52,7 @@ def _layers(m: Callable, words: str = "") -> str:
     costs = (feed * LAYER_FEED_LB[0] + dozens * CARTON[0], feed * LAYER_FEED_LB[1] + dozens * CARTON[1])
     clear = (sales[0] - costs[1], sales[1] - costs[0])
     who = f"{hens} laying hens" if hens != 1 else "A laying hen"
-    return (f"{who} in their first two years: about {dozens:,.0f} dozen eggs a year (about {LAYER_EGGS_A_YEAR} a hen), "
+    return (f"{who} in {'their' if hens != 1 else 'her'} first two years: about {dozens:,.0f} dozen eggs a year (about {LAYER_EGGS_A_YEAR} a hen), "
             f"selling for {m(sales[0])} to {m(sales[1])} at {m(EGG_DOZEN[0])} to {m(EGG_DOZEN[1])} a dozen; layer feed "
             f"({feed:,.0f} lb) and cartons about {m(costs[0])} to {m(costs[1])}; so about {m(max(clear[0], 0))} to "
             f"{m(clear[1])} a year clear, before the coop, the chicks or pullets, and bedding. Lay drops in winter "

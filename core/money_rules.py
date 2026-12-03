@@ -255,12 +255,18 @@ RULES = (
     (r"\bhow (?:do|can|should) (?:i|we) (?:start )?(?:sell\w*|get into|become a vendor)\b[^?]*\bfarmers'? market\b|"
      r"\bfarmers'? market\b[^?]*\b(?:booth|stall|space|vendor)\b[^?]*\b(?:cost|fee|price)\b|\b(?:booth|stall|vendor) "
      r"(?:fees?|space)\b[^?]*\bfarmers'? market\b|\bhow much (?:is|does|do) (?:a |the )?(?:farmers'? market )?(?:booth|stall)\b",
-     "Selling at a farmers market: ask the market manager for a vendor application in winter or early spring (good "
-     "markets fill and keep waiting lists); booth fees usually run about $10 to $50 a market day, or a season fee of "
-     "a few hundred dollars; many want vendor liability insurance (a few hundred dollars a year, or a market group "
-     "policy). Have your permits in order first: your state's cottage food or egg rules, and a sales tax permit. "
-     "Bring a 10 by 10 canopy with weights, a table, clear price signs, change and a card reader; full tables and "
-     "the same spot every week bring regulars."),
+     # US fees and permits only in the US (dollars said as typed: never to someone outside it)
+     _us_rule("Selling at a farmers market: ask the market manager for a vendor application in winter or early spring "
+              "(good markets fill and keep waiting lists); booth fees usually run about $10 to $50 a market day, or a "
+              "season fee of a few hundred dollars; many want vendor liability insurance (a few hundred dollars a year, "
+              "or a market group policy). Have your permits in order first: your state's cottage food or egg rules, "
+              "and a sales tax permit. Bring a 10 by 10 canopy with weights, a table, clear price signs, change and a "
+              "card reader; full tables and the same spot every week bring regulars.",
+              "Selling at a farmers market: ask the market manager for a vendor application early in the year (good "
+              "markets keep waiting lists); expect a pitch fee a market day or a season, and often public liability "
+              "insurance. Your local food safety authority has what you may sell from home. Bring a canopy with "
+              "weights, a table, clear price signs, change and a card reader; full tables and the same spot every week "
+              "bring regulars.")),
     (r"\bhow (?:do|can|should) (?:i|we) start\b[^?]*\bmarket garden\b|\bstart\w*\b[^?]*\bmarket garden\b[^?]*\b(?:how|"
      r"where|what)\b",
      "Starting a market garden: start small, a quarter acre or less in permanent 30 inch beds you can reach across, "

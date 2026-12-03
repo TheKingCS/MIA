@@ -4171,7 +4171,7 @@ _OWN_TOOLS = (
                               r"on (?:my |our )?[^?]{3,40}?|how much tax (?:do|will|would) (?:i|we) (?:owe|pay) on [^?]{3,40}?|"
                               r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|"
                               # a whole-turn sweep, 2026-12-03: raw milk, a farmers market and a market garden
-                              r"(?:can|may) (?:i|we) (?:legally )?sell raw milk|how (?:do|can|should) (?:i|we) (?:start )?"
+                              r"(?:can|may) (?:i|we) (?:legally )?sell raw milk(?: (?:to|from|at) [a-z ]{2,30}?)?|how (?:do|can|should) (?:i|we) (?:start )?"
                               r"(?:sell(?:ing)?|get into selling) at (?:a |the )?farmers'? market|how much (?:is|does|do) "
                               r"(?:a |the )?farmers'? market (?:booth|stall|space)(?: cost)?|how much (?:is|does|do) "
                               r"(?:a |the )?(?:booth|stall) (?:at|in) (?:a |the )?farmers'? market(?: cost)?|how (?:do|can|"
