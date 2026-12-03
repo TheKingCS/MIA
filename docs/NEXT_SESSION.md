@@ -273,13 +273,19 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   the dentist, vitamin D, BMI and a flu shot. Then canning safety, reviewed three times (K-0531): a water bath asked
   of any low-acid food is core/canning_times.bath_no's plain no first, in the turn's lesson step, never a near miss's
   or the shortest food's time, tested acid recipes never a no; and freezing tonight, seeds' years, a pond's gallons
-  and a yard's weight (house_sums.water_volume, .yard_weight).
+  and a yard's weight (house_sums.water_volume, .yard_weight). Then (sweeps 98 to 102, each reviewed fresh): when
+  bills are due, a forge's heats, a wick, a quilt's price, a generator's running cost and propane, a meat bird's feed,
+  pricing handmade work, a farm fence on T-posts (build_calcs.farm_fence; K-0532), a fence by the foot, drying
+  lumber, and one appliance's battery and panels (homestead_estimates.appliance_battery).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
   Still to the
   model: a market garden's income, sun hours in a month (needs
-  NREL data for his place). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  NREL data for his place); from the 2026-12-02 probes: a greenhouse's heating cost and wood, a woodshed's size, a
+  pole barn's and a shipping container's cost, a wind turbine's and a micro hydro's power, a deep-cycle battery's
+  life, yogurt's time, potatoes for a year, starting a side business, a license to sell eggs, tracking business
+  expenses. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

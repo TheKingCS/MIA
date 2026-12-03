@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-02 (the homestead OS sweeps, through the seventy-first), by
+session. Last updated: 2026-12-02 (the homestead OS sweeps, through the hundred and second), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -170,6 +170,16 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   every typical battery and array a third too big), "2x4s" read as lumber never a size, wood glue, the farmers
   market's sellers, a 3D print's cost, filament and time (core/print_sums.py), cooking times by weight, US quarterly
   and self-employment tax, and health basics. Each reviewed fresh and fixed.
+- Still 2026-12-02 (sweeps 96 to 102, each reviewed fresh and fixed, each through the full suite, last 9,928 passed):
+  - canning safety, reviewed three times (K-0531): a water bath asked of any low-acid food is a plain no first;
+  - freezing tonight, seeds' years, a pond's gallons, a yard's weight; when his bills are due (list_bills);
+  - making: a forge's heats and fuel, a candle's wick, a quilt's price, a cutting board's wood, pricing woodworking;
+  - a generator's running cost and propane an hour, a meat bird's feed and weeks, what to make and sell from home;
+  - a farm fence on T-posts (core/build_calcs.farm_fence: woven, barbed, electric, its braces, wire and gates), a
+    fence by the foot, posts apart, stickering and drying lumber (K-0532: a guard that ends in a refusal stops
+    guarding once the case is answered);
+  - one appliance's battery and panels (homestead_estimates.appliance_battery: a fridge, a freezer, a CPAP, each its
+    own kind, a day and two sunless days in kWh and 12 V amp-hours, with the inverter it takes).
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
