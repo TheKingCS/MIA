@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2190 files, 458,328 lines; 2190 files describe themselves; 24,299 of 24,445 classes and functions are documented.
+2191 files, 458,424 lines; 2191 files describe themselves; 24,303 of 24,449 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-848 files, 250,891 lines; 11,877 of 11,955 classes and functions documented
+848 files, 250,936 lines; 11,878 of 11,956 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1147,7 +1147,7 @@
 
 ## tests/: the test suite: what each part must do
 
-928 files, 123,964 lines; 10,045 of 10,113 classes and functions documented
+929 files, 124,015 lines; 10,048 of 10,116 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1629,6 +1629,7 @@
 - `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
 - `tests/test_ninetieth_sweep.py`: A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets: the usual ways a homestead earns, quickest first, each pointing at 
 - `tests/test_ninety_first_sweep.py`: A house and body sweep (2026-12-02): a room's square feet, a slab's concrete, walls' R-value, the BTU to heat a house, a wood stove's size and how long to nap each went to the model; now a room is its length times width and a slab its concrete through the calculate_concrete tool (core/assistant_turn
+- `tests/test_ninety_second_sweep.py`: A power sweep (2026-12-02): "how many watts does a cpap use?", a space heater's cost to run, "how long will a 100ah battery run a fridge?", "how big a battery bank for a cabin?" and "how many batteries do I need for solar?" each went to the model; now a common appliance not among his loads has its t
 - `tests/test_no_control_characters.py`: No stray control characters in MIA's code or docs. A shell heredoc turns a regex's \b into a backspace byte, and the pattern then silently matches nothing (it happened in 2026-11 twice: the turn traces' patterns, and the check that keeps passwords out of what MIA remembers by voice).
 - `tests/test_no_flashing_windows.py`: Every program MIA starts is started with no window.
 - `tests/test_no_secrets_in_logs.py`: No secret reaches a log (docs/SECURITY.md step 6). Two checks:

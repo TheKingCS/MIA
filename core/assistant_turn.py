@@ -2334,8 +2334,12 @@ _OWN_TOOLS = (
     ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big "
                                 r"(?:of )?an? battery(?: bank)?|how many kwh of batter(?:y|ies)|how many batteries) (?:do|"
                                 r"would|should) (?:i|we) need(?: for (?:\d+ days?|the house|my essentials|off grid|backup|"
-                                r"(?:my|the|our) solar))?|how many batteries for (?:my|the|our) (?:solar|house|essentials|"
-                                r"cabin|off grid(?: setup)?))\s*[?.!]*\s*$", re.I),
+                                r"(?:my|the|our) solar|solar))?|how many batteries for (?:my|the|our) (?:solar|house|essentials|"
+                                r"cabin|off grid(?: setup)?)|"
+                                # a sweep, 2026-12-02: "how big a battery bank for a cabin?" went to the model
+                                r"how big (?:of )?an? battery(?: bank)? (?:for|do (?:i|we) need for) (?:a|an|my|the|our) "
+                                r"(?:cabin|house|home|homestead|off grid (?:cabin|home|house|setup)|tiny house|camper|"
+                                r"shop))\s*[?.!]*\s*$", re.I),
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
@@ -3131,6 +3135,11 @@ _OWN_TOOLS = (
     # off-grid power's sizing (core/power_sums, a sweep 2026-12-02), the runtime and controller gated on their parse
     ("battery_run", re.compile(r"^(?=[^?]*\b\d+\s*-?\s*(?:ah|amp ?hours?)\b)(?=[^?]*\b\d+\s*-?\s*(?:w|watts?)\b)\s*(?:hey "
                                r"mia,? )?how (?:long|many hours) [^?]{5,90}?\s*[?.!]*\s*$", re.I), True),
+    # an appliance named with no watts (a sweep, 2026-12-02: "how long will a 100ah battery run a fridge?")
+    ("battery_run", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many hours) (?:will|would|can|does|could) (?:a|an|my|the|"
+                               r"one|two|\d+) [^?]{0,30}?\b\d+\s*-?\s*(?:ah|amp ?hours?)\b[^?]{0,30}? (?:batter(?:y|ies)|"
+                               r"bank)s? (?:run|power|keep|last (?:on|with)) (?:a|an|my|the|our) [a-z ]{2,30}?(?: (?:on|for))?"
+                               r"\s*[?.!]*\s*$", re.I), True),
     ("charge_controller", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a|how many amps?) (?:mppt |pwm |solar )?"
                                      r"(?:charge )?controller (?:do (?:i|we) need |should (?:i|we) get )?(?:for|with|to "
                                      r"handle) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
@@ -4719,7 +4728,7 @@ def _own_tool_for(context, said: str):
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a livestock fact only for an animal core/animal_facts has, a
+    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
@@ -4749,8 +4758,8 @@ def _own_tool_for(context, said: str):
         if name == "load_cost":
             from core import power_picture as _pp
 
-            if _pp.load_named(_pp.loads(context)[0], said) is None:
-                continue  # the car, the business, an ad: the model's, never one of his loads
+            if _pp.load_named(_pp.loads(context)[0], said) is None and _pp.common_named(said) is None:
+                continue  # the car, the business, an ad: the model's, never one of his loads or a common one
         if name == "product_margin":
             from core.product_pricing import product_named
 

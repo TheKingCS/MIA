@@ -86,12 +86,28 @@ def _chemistry(said: str) -> str:
 
 def battery_run(context, words: str = "") -> Optional[str]:
     """For "how long will a 100ah battery run a 50 watt light?": the hours (see the module's opening), every load
-    named summed (`_loads`); None without the amp-hours and the watts, or for a run that's past ("how long did it
-    run yesterday": what happened, never a sum)."""
+    named summed (`_loads`); with no watts said, the appliance named at its average draw over a day, from his own
+    loads or a typical one's (core/power_picture: "a 100ah battery run a fridge", a sweep 2026-12-02); None without
+    the amp-hours and a load, or for a run that's past ("how long did it run yesterday": what happened, never a
+    sum)."""
     said = _clean(words)
     if _PAST.search(said):
         return None
     ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
+    named = None
+    if ah and not _loads(said):
+        from core import power_picture
+
+        rows, mine = power_picture.loads(context) if getattr(context, "config", None) is not None else (
+            [{"name": n, "watts": w, "hours": h, "kwh_day": round(w * h / 1000, 2)} for n, w, h in power_picture.TYPICAL],
+            False)
+        named = power_picture.load_named(rows, said)
+        named = dict(named, mine=mine) if named is not None else power_picture.common_named(said)
+        if named is not None and named["kwh_day"] > 0:
+            average = named["kwh_day"] * 1000 / 24  # a fridge cycles: its day's energy over the day's hours
+            said = f"{said} {average:.0f} watts"
+        else:
+            named = None
     if not ah or not _loads(said):
         return None
     count = re.search(r"\b(\d+|two|three|four|six|eight)\s+(?:[\w-]+\s+){0,4}?batteries\b", said, re.I)
@@ -116,8 +132,10 @@ def battery_run(context, words: str = "") -> Optional[str]:
                if not given]
     tail = f" (I took 12 V and lithium; say {' or '.join(assumed)} if yours differs.)" if len(assumed) == 2 else (
         " (I took 12 V; say the voltage if yours differs.)" if "the voltage" in assumed and kind == "lead" else "")
+    what = (f"the {named['name']} at its average of about {load:g} W ({named['kwh_day']:g} kWh a day"
+            f"{', a typical one' if not named.get('mine') else ''})" if named else f"{load:g} W")
     return (f"{bank} at {volts:g} V hold{'s' if n == 1 else ''} {stored:,.0f} Wh; as {chem}{through}: about {span} "
-            f"for {load:g} W.{tail}")
+            f"for {what}.{tail}")
 
 
 SUN_HOURS = 4.0  # a usual day's full-sun hours, the year round in much of the US (NREL's maps give his own)

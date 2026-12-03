@@ -28,8 +28,9 @@ def home(monkeypatch):
 
 
 def test_typical_essentials_are_said_as_typical_and_his_own_replace_them(home):
+    """The typical essentials (7.6 kWh a day) said as typical, and his own loads in their place once given."""
     rows, mine = pp.loads(home)
-    assert not mine and sum(r["kwh_day"] for r in rows) == pytest.approx(10.66)
+    assert not mine and sum(r["kwh_day"] for r in rows) == pytest.approx(7.6)  # a fridge and a freezer cycle (2026-12-02)
     assert pp.set_load(home, "Well pump", 1200, 1) == "Kept: the well pump draws 1200 watts for 1 hours a day (1.2 kWh)."
     rows, mine = pp.loads(home)
     assert mine and [r["name"] for r in rows] == ["well pump"]
@@ -37,9 +38,10 @@ def test_typical_essentials_are_said_as_typical_and_his_own_replace_them(home):
 
 
 def test_the_battery_and_the_solars_30_day_average_against_the_essentials(home):
+    """The typical essentials (7.6 kWh a day since the fridge and freezer cycle) against the battery's hours and the solar's 30-day average."""
     said = pp.say(home, date(2026, 11, 24))
-    assert "Typical essentials" in said and "about 10.66 kWh a day" in said
-    assert "10 kWh battery carries them about 23 hours" in said
+    assert "Typical essentials" in said and "about 7.6 kWh a day" in said
+    assert "10 kWh battery carries them about 32 hours" in said
     assert "solar averaged 0.8 kWh a day" in said and "less than the essentials take" in said  # 24 kWh in 30 days
 
 

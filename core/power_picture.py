@@ -32,6 +32,7 @@ its charge, and the charger's amps and volts or watts (a sweep, 2026-12-01).
 
 Read-only but for the settings he says. Sensor feeds (an inverter, a charge controller) come later (the plan's
 phase D); until then the readings are his.
+Another common appliance not among his loads (a space heater, a CPAP) has its typical draw (`COMMON`, `common_named`). The typical fridge and chest freezer cycle (10 and 12 hours a day at their running watts: 1.5 and 0.96 kWh, Energy Star's figures), never 24 hours flat out.
 """
 
 from __future__ import annotations
@@ -46,8 +47,16 @@ log = get_logger(__name__)
 
 # The usual essentials on a homestead with an aquaponics greenhouse: (name, watts, hours a day)
 TYPICAL = (("well pump", 1000, 1.0), ("aquaponics air pump", 60, 24.0), ("aquaponics water pump", 100, 24.0),
-           ("refrigerator", 150, 24.0), ("chest freezer", 80, 24.0), ("lights", 60, 5.0))
+           ("refrigerator", 150, 10.0), ("chest freezer", 80, 12.0), ("lights", 60, 5.0))
 LOADS_KEY = "power.loads"  # {name: {"watts", "hours"}}
+# Other common appliances' typical draw, used only when the one he names isn't one of his loads (a sweep, 2026-12-02:
+# "how many watts does a cpap use?", a space heater's cost each went to the model): (name, watts, hours a day)
+COMMON = (("space heater", 1500, 6.0), ("CPAP", 40, 8.0), ("window air conditioner", 900, 8.0),
+          ("dehumidifier", 300, 12.0), ("sump pump", 800, 1.0), ("electric water heater", 4500, 3.0),
+          ("clothes dryer", 5000, 1.0), ("washing machine", 500, 1.0), ("microwave", 1100, 0.25),
+          ("coffee maker", 900, 0.25), ("TV", 100, 4.0), ("laptop", 60, 6.0), ("heat lamp", 250, 24.0),
+          ("stock tank heater", 1500, 8.0), ("heated waterer", 125, 12.0), ("electric fence charger", 10, 24.0),
+          ("incubator", 50, 24.0), ("box fan", 75, 8.0), ("electric blanket", 100, 8.0))
 
 
 def loads(context) -> tuple[list[dict], bool]:
@@ -282,15 +291,24 @@ def loads_named(rows: list, words: str) -> list:
     return [r for r in rows if _named(r, said)]
 
 
+def common_named(words: str):
+    """Pure logic. A common appliance (`COMMON`) his words name, as a load row; None when none is."""
+    rows = [{"name": n, "watts": w, "hours": h, "kwh_day": round(w * h / 1000, 2)} for n, w, h in COMMON]
+    return load_named(rows, words)
+
+
 def say_load_cost(context, words: str = "") -> str:
     """For "how much does it cost to run my freezer?": the load his words name (his own figures, or the typical
-    homestead's said as typical), its kWh a day, and a month and a year at his rate (from his bill and meter, else a
+    homestead's said as typical; another common appliance, a space heater or a CPAP, at its typical draw, `COMMON`,
+    when it isn't one of his), its kWh a day, and a month and a year at his rate (from his bill and meter, else a
     typical 17 cents a kWh, said as typical)."""
     from core.region import money
 
     said = str(words or "").lower()
     rows, mine = loads(context)
     found = load_named(rows, said)
+    if found is None:  # an appliance that isn't one of his loads: its typical draw, said as typical
+        found, mine = common_named(said), False
     if found is None:
         return ("Which one? Tell me what it draws, like \"the freezer draws 150 watts for 8 hours a day\", and I'll "
                 "price it.")

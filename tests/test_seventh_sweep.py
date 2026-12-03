@@ -27,12 +27,13 @@ def test_this_months_customers_and_the_new_ones():
 
 
 def test_the_well_pump_is_never_the_aquaponics_pump():
+    """The well pump is never the aquaponics pump; the typical chest freezer at 12 hours a day, 0.96 kWh."""
     rows, _mine = power_picture.loads(E())
     assert power_picture.load_named(rows, "how much does it cost to run the well pump")["name"] == "well pump"
     assert power_picture.load_named(rows, "the fridge")["name"] == "refrigerator"
     assert power_picture.load_named(rows, "my toaster") is None
     said = power_picture.say_load_cost(E(), "how much does it cost to run my freezer?")
-    assert said.startswith("The chest freezer (80 W for 24 h a day, a typical one's): 1.92 kWh a day, about $9.79 a "
+    assert said.startswith("The chest freezer (80 W for 12 h a day, a typical one's): 0.96 kWh a day, about $4.90 a "
                            "month")
 
 
