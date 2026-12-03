@@ -1415,7 +1415,7 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
                     r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night)?\s*[.!]?\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
-                        r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
+                        r"(?: (?:this|the last|the past) week| lately| recently| last night)?\s*[?.!]*\s*$", re.I)
 # his water tank's level and the day's power (a whole-turn sweep, 2026-12-03: each went to the model)
 _TANK_FULL = re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern|barrels?)s? (?:full|"
                         r"empty|low|getting low)|how full is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern)|how "
@@ -3170,6 +3170,9 @@ _OWN_TOOLS = (
                                    r"(?:weight|fat|\d{1,3} ?(?:lbs?|pounds?|kgs?)))?|what should my calories be|"
                                    r"what(?:'s| is) my calorie (?:target|goal|limit)|how many calories (?:a|per) day "
                                    r"should i (?:eat|have))\s*[?.!]*\s*$", re.I), False),
+    # his weight said back (a whole-turn sweep, 2026-12-03: it went to the model)
+    ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how much do i weigh(?: now)?|what(?:'s| is| was) my (?:last |latest "
+                                r"|current )?weight|what did i weigh(?: last)?)\s*[?.!]*\s*$", re.I), False),
     ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is) my weight (?:going|doing|trending|looking)|am i "
                                 r"(?:losing|gaining) (?:any )?weight|how much (?:weight )?have i (?:lost|gained)(?: so "
                                 r"far)?|what(?:'s| is) my weight(?: trend| doing| at)?|what do i weigh(?: now)?|how am i "
