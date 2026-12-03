@@ -1084,7 +1084,8 @@ def _led_reply(context, prompt: str):
             "own forward voltage and current on its datasheet.")
 
 
-_SPENT_ON_ASK = re.compile(r"^\s*how much (?:money )?(?:did|have) (?:i|we) (?:spend|spent|spended) on (?P<what>[\w&' -]+?)"
+_SPENT_ON_ASK = re.compile(r"^\s*(?:how much (?:money )?(?:did|have) (?:i|we) (?:spend|spent|spended)|what (?:did|have) (?:i|we) "
+                           r"(?:spend|spent)) on (?P<what>[\w&' -]+?)"
                            r"(?:\s+(?P<when>(?:so far )?(?:this|last) (?:week|month|year)|today|yesterday|so far|"
                            r"(?:in|for|during) (?:january|february|march|april|may|june|july|august|september|october|"
                            r"november|december)(?:,? \d{4})?))?\s*\??\s*$", re.I)
@@ -2310,7 +2311,10 @@ _OWN_TOOLS = (
     ("get_eggs", re.compile(r"^(?!.*\b(?:if|last week|this month|last month|yesterday)\b)\s*(?:hey mia,? )?(?:are|do|does|is) "
                             r"(?:the |my |our )?(?:eggs|hens|chickens|flock|girls) "
                             r"(?:paying|pay|covering|cover|earning|earn)(?: for)? (?:the |their |its )?(?:feed|"
-                            r"themselves|keep)\b.{0,20}[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what do|how much do) (?:the |my )?"
+                            r"themselves|keep)\b.{0,20}[?.!]*\s*$|"
+                            # his flock's money said plainly (a whole-turn sweep, 2026-12-03)
+                            r"^\s*(?:hey mia,? )?(?:am i|are we) (?:making|losing) money (?:on|from|with) (?:the |my |our )?"
+                            r"(?:chickens|hens|eggs|flock|layers)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what do|how much do) (?:the |my )?"
                             r"(?:eggs|hens|chickens) cost (?:me|us)(?: a dozen| per dozen)?\s*[?.!]*\s*$", re.I), True),
     # what she may do herself is her grants' (list_grants); the model had made up a browser and the Classroom
     # tools a question plan had answered instead, from a sheet without their records (the live sweep, 2026-11-26)
@@ -2877,7 +2881,10 @@ _OWN_TOOLS = (
                               r"left)?|is (?:left|in the tank)|(?:have|has) (?:i|we) got(?: left)?)|what(?:'s| is) (?:the|my|"
                               r"our) (?:propane|lp|heating oil) (?:level|tank (?:at|level|reading)|at|reading)|how full is "
                               r"(?:the|my|our) (?:propane|lp|heating oil|fuel oil) tank)\s*[?.!]*\s*$", re.I), True),
-    ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
+    ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:needs|still needs) (?:fixing|fixed|repair(?:ing)?|"
+                                   r"to be fixed|work) (?:around here|around the (?:place|house|homestead|farm)|on the "
+                                   r"(?:place|homestead|farm))?\s*[?.!]*\s*$|"
+                                   r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
                                    r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
     # the seventeenth live sweep (2026-12-01): his weight goal, his calories and his weight's trend, in code
@@ -4388,9 +4395,14 @@ _OWN_TOOLS = (
                                      r"build|sell)|what (?:makes|earns) (?:me|us) the most(?: money)?|what(?:'s| is) my "
                                      r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
     # one group for the three (a test found its first two unanchored: tests/test_route_anchors.py)
+    # today's whole list asked as chores (core/today; a whole-turn sweep, 2026-12-03: it went to the model)
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what chores (?:do|have) (?:i|we) (?:got |have )?(?:today|this morning)?|"
+                             r"what needs doing (?:today|this morning)|what(?:'s| is) on (?:my|the) (?:list|plate|to-?do "
+                             r"list) (?:for )?today|what (?:do|have) (?:i|we) got (?:going on )?today)\s*[?.!]*\s*$", re.I),
+     False),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
-                                    r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
+                                    r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year| this month| last month)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
                                     r"profit)|profitable))(?: yet| this year| at all)?\s*[?.!]*\s*$", re.I), False),
     # his own bills asked plainly (core/bills_said; a money sweep, 2026-12-01: each went to the model)
     # when a bill is due: his bills' own due dates, most urgent first (a sweep, 2026-12-02: these went to the model)

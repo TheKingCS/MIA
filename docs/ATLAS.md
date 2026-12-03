@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2236 files, 465,731 lines; 2236 files describe themselves; 24,623 of 24,769 classes and functions are documented.
+2237 files, 465,777 lines; 2237 files describe themselves; 24,626 of 24,772 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,760 lines; 11,960 of 12,038 classes and functions documented
+850 files, 254,772 lines; 11,960 of 12,038 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-971 files, 127,399 lines; 10,281 of 10,349 classes and functions documented
+972 files, 127,433 lines; 10,284 of 10,352 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1508,6 +1508,7 @@
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go
+- `tests/test_hundred_thirtieth_sweep.py`: His day and his money, through a whole turn (a sweep, 2026-12-03): "what chores do I have today?" and "what needs doing today?" (now get_today, everything due today), "what needs fixing around here?" (the upkeep that's due), "how much did the homestead make this month?", "what did I spend on the tru
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
 - `tests/test_hundred_twentieth_sweep.py`: "How many days until my last frost?" went to the model (a whole-turn sweep, 2026-12-03). Now the garden's numbers route takes it and core/garden_facts._frost_in says the days (and weeks) to his next last spring or first fall frost, from the date he gave, or that this spring's has just gone by.
 - `tests/test_hundred_twenty_eighth_sweep.py`: "What can I sell this weekend?" got a plan about the weekend (a whole-turn sweep, 2026-12-03), and "what do I have to sell?" went to the model; both are what he has on hand to sell, market_offer's answer from his records.
