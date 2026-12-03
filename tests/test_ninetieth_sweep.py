@@ -5,7 +5,8 @@ tests.test_ninetieth_sweep
 A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and
 "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets:
 the usual ways a homestead earns, quickest first, each pointing at a question her own code answers (what a side job
-charges, selling bread from home, what an enterprise makes), and the crops per acre.
+charges, selling bread from home, what an enterprise makes), and the crops per acre. And its fresh review's cases:
+"to raise" the animals, every earner offered reaching her sums, his own best seller said.
 """
 
 from __future__ import annotations
@@ -37,3 +38,28 @@ def test_making_money_on_the_place():
         "For a small place, the crops")
     for words in ("how do I make money?", "how can I make money from my truck?"):
         assert _route(words) is None, words
+
+
+def test_the_review_of_the_money_round():
+    """The fresh review's cases (2026-12-02): "the most profitable thing to raise" is the animals, "a crop to raise"
+    still the crops; every earner the money answer offers sums for reaches her own sums; soap isn't a food rule's;
+    his own best seller is said when he's logged sales; "make money raising animals" is the animals'."""
+    for words in ("what's the most profitable thing to raise?", "what's the most profitable thing to raise on an acre?"):
+        assert enterprise_sums.best_bets(E(), words).startswith("For a small place, the animals"), words
+    assert enterprise_sums.best_bets(E(), "what's the most profitable crop to raise?").startswith(
+        "For a small place, the crops")
+    assert enterprise_sums.best_bets(E(), "how can I make money raising animals?").startswith(
+        "For a small place, the animals")
+    for thing in ("raising pigs", "raising meat chickens", "with bees", "growing garlic", "from a market garden",
+                  "selling plant starts", "selling hay", "from timber"):
+        assert _route(f"how much can I make {thing}?") == ("enterprise_sums", True), thing
+    assert "soap and candles under their own" in enterprise_sums.MAKE_MONEY
+    import core.money_periods as money_periods
+
+    real = money_periods.best_sellers
+    money_periods.best_sellers = lambda context, words="", today=None: "Your best seller this year is Jam: 40 sold."
+    try:
+        mine = enterprise_sums.best_bets(E(), "how do I make money on a homestead?")
+    finally:
+        money_periods.best_sellers = real
+    assert mine.endswith(" Your best seller this year is Jam: 40 sold.")

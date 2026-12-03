@@ -157,28 +157,39 @@ def enterprise(context, words: str = "") -> Optional[str]:
 
 
 MAKE_MONEY = ("The usual ways a homestead earns, roughly from quickest to slowest: services with what you already own "
-              "(firewood, mowing, brush hogging, plowing, custom sawmilling or small engine repair: ask \"what should I "
-              "charge for brush hogging?\"); eggs, meat chickens and pigs sold by the half; high-value crops for a "
-              "market or a stand (salad greens, microgreens, garlic, cut flowers, plant starts); value-added goods "
-              "under your state's cottage food rules (bread, jam, honey, soap: ask \"can I sell bread from "
-              "home?\"); and slower ones like bees, timber and a woodlot. Start with what you already have and a buyer "
-              "you can name; ask \"how much can I make raising pigs?\" for any one's sums, and once you log sales "
-              "against costs, the Business app shows your own best.")
+              "(firewood, brush hogging, mowing lawns, custom sawmilling or small engine repair: ask \"what should I "
+              "charge for brush hogging?\"); eggs and meat chickens, and pigs sold by the half; high-value crops for a "
+              "market or a stand (garlic, salad greens, cut flowers, plant starts); things you make: bread and jam under "
+              "the home-food (cottage food) rules where you live (ask \"can I sell bread from home?\"), soap and "
+              "candles under their own; and slower ones like bees, hay and timber. Start with what you already have and "
+              "a buyer you can name; for the sums, ask \"how much can I make raising pigs?\" (or meat chickens, bees, "
+              "garlic, a market garden, plant starts, hay or timber).")
 
 
 def best_bets(context, words: str = "") -> str:
     """For "what are the most profitable crops / animals?": the small place's usual best earners per acre and per
-    hour, as a short list said as typical, and his own records' answer once he logs sales against costs; "how do I
-    make money on a homestead?" the usual ways from quickest to slowest, each pointing at her own sums (`MAKE_MONEY`,
-    a sweep, 2026-12-02)."""
-    if re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|\bways? to make "
-                 r"money\b", str(words or ""), re.I):
-        return MAKE_MONEY
-    if re.search(r"\b(?:animals?|livestock|critters)\b", str(words or ""), re.I):
+    hour, as a short list said as typical, and his own records' answer once he logs sales against costs; animals for
+    "raise" with no crop said ("the most profitable thing to raise": the review); "how do I make money on a
+    homestead?" the usual ways from quickest to slowest, each pointing at a question her own sums answer
+    (`MAKE_MONEY`, a sweep, 2026-12-02), with his own best seller when he's logged sales (core/money_periods)."""
+    said = str(words or "")
+    animals = re.search(r"\b(?:animals?|livestock|critters)\b", said, re.I) or (
+        re.search(r"\braise\b|\braising\b", said, re.I) and not re.search(r"\b(?:crops?|grow\w*|plants?)\b", said, re.I))
+    if not animals and re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|"
+                                 r"\bways? to make money\b", said, re.I):
+        try:
+            from core.money_periods import best_sellers
+
+            mine = best_sellers(context)
+        except Exception:  # noqa: BLE001  no ledger or records: the usual ways alone
+            mine = ""
+        return MAKE_MONEY + (" " + mine if mine.startswith("Your best seller") else "")
+    if animals:
         return ("For a small place, the animals that most often pay: laying hens for steady egg sales (small, but "
                 "weekly), meat chickens (8 weeks to cash), pigs (6 months, sold by the half before they're raised), "
                 "bees (honey and wax once established), and rabbits where people will buy them. Cattle and goats pay "
-                "on more land and over years. Ask \"how much can I make raising pigs?\" for any one's sums.")
+                "on more land and over years. Ask \"how much can I make raising pigs?\" (or meat chickens, or "
+                "bees) for the sums.")
     return ("For a small place, the crops that most often earn the most per bed or acre: salad greens and microgreens "
             "(fast and repeated), garlic (high value, stores), cut flowers, herbs, cherry and heirloom tomatoes, and "
             "plant starts in spring. What sells is what your customers want, so ask at your market and grow toward "
