@@ -10,6 +10,8 @@ safe temperature is no place for a guess):
   rabbit and organ meats 160, fish 145, egg dishes 160, leftovers and anything stuffed 165; shellfish by how it
   looks; a dish eaten raw said as having no safe temperature. Never an oven's setting, a storage or an incubator's
   temperature (those are refused by its route).
+- **Cooking times** (`cook_time`): a boiled egg, a turkey's roast and thaw by its weight (USDA's charts), a whole
+  chicken and turkey a person, each done by its safe temperature (a sweep, 2026-12-02).
 - **Sauerkraut** (`kraut_salt`): salt at about 2% of the cabbage's weight in grams and tablespoons, beside the
   USDA recipe's 3 tablespoons of canning salt for 5 lb, for the weight his words give.
 - **Jerky** (`jerky_time`): dried at 145 to 155 F for 4 to 6 hours after the meat is heated to 160 F (165 for
@@ -311,9 +313,77 @@ def root_cellar(context, words: str = "") -> str:
             "dry (50 to 55 F). A thermometer and a hygrometer inside tell you.")
 
 
+# a roast's hours at 325 F by its weight, unstuffed (USDA's turkey chart): (up to lb, low, high)
+TURKEY_HOURS = ((12, 2.75, 3.0), (14, 3.0, 3.75), (18, 3.75, 4.25), (20, 4.25, 4.5), (24, 4.5, 5.0))
+THAW_FRIDGE_LB = 4.5  # a day in the fridge for every 4 to 5 lb (USDA)
+THAW_WATER_MIN_LB = 30  # in cold water, 30 minutes a pound, the water changed every 30 minutes (USDA)
+
+
+def _lb(said: str) -> Optional[float]:
+    """Pure logic. The pounds his words say ("a 14 lb turkey", "14 pound"), or None."""
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:lbs?|pounds?)\b", said, re.I)
+    return float(found.group(1)) if found else None
+
+
+def _hm(hours: float) -> str:
+    """Pure logic. Hours said as hours and minutes ("3 hours 45 minutes", "45 minutes")."""
+    whole, minutes = int(hours), round((hours - int(hours)) * 60)
+    if minutes == 60:
+        whole, minutes = whole + 1, 0
+    parts = ([f"{whole} hour{'s' if whole != 1 else ''}"] if whole else []) + ([f"{minutes} minutes"] if minutes else [])
+    return " ".join(parts) or "under a minute"
+
+
+def cook_time(context, words: str = "") -> Optional[str]:
+    """For the everyday cooking times (a sweep, 2026-12-02: each went to the model): a boiled egg by how it's wanted,
+    a turkey's roast and its thaw by the pounds said (USDA's charts: `TURKEY_HOURS`, `THAW_FRIDGE_LB`,
+    `THAW_WATER_MIN_LB`), a whole chicken's roast, and turkey a person; each done by its safe temperature, never by
+    the clock alone. None when his words ask none of these."""
+    said = str(words or "")
+    lb = _lb(said)
+    if re.search(r"\b(?:boil\w*|hard[- ]?boiled?|soft[- ]?boiled?)\b[^?]*\beggs?\b|\beggs?\b[^?]*\bboil\w*\b", said, re.I):
+        return ("Into boiling water from the fridge, then: 6 minutes for a runny yolk, 8 to 9 for jammy, 10 to 12 for "
+                "hard; straight into ice water for 5 minutes, which also makes them peel. Fresh eggs peel badly: a "
+                "week or two old peel best, or steam them instead.")
+    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:thaw|defrost)\w*\b", said, re.I):
+        if lb:
+            return (f"A {lb:g} lb turkey thaws in the fridge in about {math.ceil(lb / THAW_FRIDGE_LB)} days (a day for "
+                    f"every 4 to 5 lb), or in cold water in about {_hm(lb * THAW_WATER_MIN_LB / 60)} (30 minutes a "
+                    "pound, breast down in its wrap, the water changed every 30 minutes, then cooked straight away). "
+                    "Never on the counter.")
+        return ("In the fridge, a day for every 4 to 5 lb (a 16 lb bird takes about 4 days); in cold water, 30 minutes a "
+                "pound with the water changed every 30 minutes, then cooked straight away. Never on the counter. Tell "
+                "me its weight and I'll work it out.")
+    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:per|a|each) (?:person|guest|head)\b|\bhow (?:big|much)\b"
+                                                          r"[^?]*\bfor \d+ (?:people|guests)\b", said, re.I):
+        people = re.search(r"\bfor (\d+) (?:people|guests)\b", said, re.I)
+        n = int(people.group(1)) if people else 0
+        more = (f" For {n} people, a {n:g} to {n * 1.5:g} lb bird." if n else "")
+        return ("About 1 to 1.5 lb of whole turkey a person (bone in), the top of that for leftovers; a boneless breast, "
+                "about half a pound a person." + more)
+    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:cook|roast|bake|how long)\b", said, re.I):
+        done = " It's done at 165 F in the thickest part of the thigh and breast; rest it 20 to 30 minutes before carving."
+        if lb:
+            row = next((r for r in TURKEY_HOURS if lb <= r[0]), None)
+            if row:
+                return f"A {lb:g} lb turkey, unstuffed at 325 F: about {_hm(row[1])} to {_hm(row[2])}." + done + (
+                    " Stuffed, add about 15 to 30 minutes, and the stuffing to 165 F too.")
+            return f"A {lb:g} lb turkey at 325 F: about 5 hours or more; check it early and often." + done
+        return ("At 325 F, unstuffed: about 13 to 15 minutes a pound (a 12 lb bird 2 3/4 to 3 hours, a 20 lb one 4 1/4 "
+                "to 4 1/2)." + done + " Tell me its weight and I'll work it out.")
+    if re.search(r"\b(?:whole |a )?chicken\b", said, re.I) and re.search(r"\b(?:roast|bake|cook)\w*\b", said, re.I) and \
+            re.search(r"\bhow long\b", said, re.I) and not re.search(r"\b(?:breasts?|thighs?|wings?|legs?|tenders?|"
+                                                                  r"drumsticks?|pieces?)\b", said, re.I):
+        weight = f" A {lb:g} lb one, about {_hm(lb * 20 / 60)}." if lb else ""
+        return ("A whole chicken at 350 F: about 20 minutes a pound (a 4 to 5 lb bird 1 1/4 to 1 3/4 hours), or at 425 F "
+                "about 15 minutes a pound." + weight + " It's done at 165 F in the thickest part of the thigh, juices "
+                "clear; rest it 10 minutes.")
+    return None
+
+
 def register_kitchen_sum_actions(registry) -> None:
-    """Registers safe_temp, kraut_salt, jerky_time, bread_yeast, from_milk, freezer_life, dried_life, root_cellar (the
-    Kitchen's) and honey_a_frame (the bees'): read only, his own words."""
+    """Registers safe_temp, kraut_salt, jerky_time, bread_yeast, from_milk, freezer_life, dried_life, root_cellar,
+    cook_time (the Kitchen's) and honey_a_frame (the bees'): read only, his own words."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -335,6 +405,9 @@ def register_kitchen_sum_actions(registry) -> None:
          ("in the freezer", "freezer life", "can i freeze")),
         ("dried_life", dried_life, "How long dehydrated food and jerky keep.", ("dehydrated food last",)),
         ("root_cellar", root_cellar, "A root cellar's temperature and humidity.", ("root cellar temperature",)),
+        ("cook_time", lambda c, w: cook_time(c, w) or "Ask how long to boil an egg, roast a turkey or a chicken, or "
+         "thaw a turkey, or how much turkey a person.", "Everyday cooking times: a boiled egg, a turkey's roast and "
+         "thaw by its weight, a whole chicken, turkey a person.", ()),
     ):
         registry.register(AssistantAction(name=name, domain="kitchen", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),

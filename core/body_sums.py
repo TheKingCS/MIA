@@ -133,6 +133,21 @@ def work_burn(context, words: str = "") -> Optional[str]:
 
 # (what his words ask, the answer), checked in order
 RULES = (
+    # a sweep, 2026-12-02: each went to the model
+    (r"\b(?:dentist|dental (?:cleaning|checkup|check-up))\b",
+     "A cleaning and checkup every 6 months suits most adults; a dentist may stretch it to a year for a healthy, "
+     "low-risk mouth, or ask for 3 to 4 months with gum disease. Bleeding gums, a toothache or a broken tooth: sooner."),
+    (r"\bvitamin d\b",
+     "The US recommended amount is 600 IU (15 mcg) a day for adults up to 70 and 800 IU over 70; the safe upper limit "
+     "is 4,000 IU a day without a doctor's say. Sun on bare skin makes it in summer, little in winter up north. A blood "
+     "test shows whether you're low; take more than the upper limit only on a doctor's word."),
+    (r"\bbmi\b|\bbody mass index\b",
+     "BMI is your weight in kilograms over your height in meters squared: 18.5 to 24.9 is the usual healthy range, 25 "
+     "to 29.9 overweight, 30 and up obese. It misjudges muscular people and older adults; a waist under half your "
+     "height is another quick check."),
+    (r"\bflu (?:shot|vaccine|jab)\b",
+     "The CDC's advice: a flu shot every year, best in September or October before flu season; later in the season "
+     "still helps. It takes about 2 weeks to protect you."),
     (r"\bnaps?\b|\bnapping\b",
      "A nap of 10 to 20 minutes, before about 3 in the afternoon, gives the lift without the grogginess; past 30 "
      "minutes you wake from deep sleep groggy, and a long late nap costs the night's sleep. If you need one every day "

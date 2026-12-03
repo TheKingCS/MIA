@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2194 files, 458,808 lines; 2194 files describe themselves; 24,319 of 24,465 classes and functions are documented.
+2195 files, 458,998 lines; 2195 files describe themselves; 24,325 of 24,471 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-849 files, 251,171 lines; 11,886 of 11,964 classes and functions documented
+849 files, 251,300 lines; 11,889 of 11,967 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1148,7 +1148,7 @@
 
 ## tests/: the test suite: what each part must do
 
-931 files, 124,164 lines; 10,056 of 10,124 classes and functions documented
+932 files, 124,225 lines; 10,059 of 10,127 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1629,6 +1629,7 @@
 - `tests/test_night_school.py`: Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never merges, and her picks are scored against her teacher's before she's trusted to choose.
 - `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
 - `tests/test_ninetieth_sweep.py`: A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets: the usual ways a homestead earns, quickest first, each pointing at 
+- `tests/test_ninety_fifth_sweep.py`: An everyday-life sweep (2026-12-02): cooking times (a boiled egg, a turkey's roast and thaw by its weight, a whole chicken, turkey a person), US quarterly taxes and self-employment tax, and the dentist, vitamin D, BMI and a flu shot each went to the model; now core/kitchen_sums.cook_time (the Kitche
 - `tests/test_ninety_first_sweep.py`: A house and body sweep (2026-12-02): a room's square feet, a slab's concrete, walls' R-value, the BTU to heat a house, a wood stove's size and how long to nap each went to the model; now a room is its length times width and a slab its concrete through the calculate_concrete tool (core/assistant_turn
 - `tests/test_ninety_fourth_sweep.py`: A 3D printing sweep (2026-12-02): "how much does it cost to 3d print something?", "how much filament for a print?" and "how long does a 3d print take?" each went to the model; now core/print_sums answers them (a print's cost worked out for the grams and hours said), on the Printer app as print_sum. 
 - `tests/test_ninety_second_sweep.py`: A power sweep (2026-12-02): "how many watts does a cpap use?", a space heater's cost to run, "how long will a 100ah battery run a fridge?", "how big a battery bank for a cabin?" and "how many batteries do I need for solar?" each went to the model; now a common appliance not among his loads has its t

@@ -3023,7 +3023,12 @@ _OWN_TOOLS = (
                              r"can|should) (?:i|we) (?:start|begin|get into) running|how (?:do|can) (?:i|we) (?:get (?:better|"
                              r"more) sleep|sleep better)|how long (?:should|can|do) (?:i|you|we) nap(?: for)?|how long "
                              r"(?:should|is) (?:a|my) (?:power )?nap(?: (?:be|supposed to be))?|(?:are|is) (?:a )?(?:power )?"
-                             r"naps? (?:good|bad) for (?:me|you))"
+                             r"naps? (?:good|bad) for (?:me|you)|"
+                             r"how often should (?:i|you|we) (?:see|go to|visit) (?:the |a )?dentist|how often (?:do|"
+                             r"should) (?:i|you|we) (?:need|get) (?:a )?(?:dental )?(?:cleaning|checkup|check-up)|how "
+                             r"much vitamin d (?:should|do) (?:i|you|we) (?:take|need|get)(?: a day)?|what(?:'s| is) a "
+                             r"(?:good|healthy|normal) bmi|what bmi (?:is|should) (?:healthy|normal|good|i have)|when "
+                             r"should (?:i|you|we) get (?:a|my|the) flu (?:shot|vaccine))"
                              r"\s*[?.!]*\s*$", re.I), True),
     # his money now (core/money_now, a sweep 2026-12-02)
     ("money_have", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money|cash) (?:do (?:i|we) (?:have|got)|have (?:i|we) got)(?: (?:right "
@@ -3532,7 +3537,23 @@ _OWN_TOOLS = (
                               r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|(?:do|would) (?:i|we) need "
                               r"(?:a |an )?(?:license|licence|permit) to sell [^?]{3,40}?|can (?:i|we) (?:legally )?sell "
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
-                              r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+                              r"permit))|is it legal to sell [^?]{3,40}?|"
+                              # US quarterly taxes and self-employment tax (a sweep, 2026-12-02)
+                              r"when (?:are|is) (?:my |the )?(?:quarterly|estimated) (?:taxes|tax payments?|tax) due|"
+                              r"when (?:do|should) (?:i|we) pay (?:quarterly|estimated) taxes|how much is (?:the )?"
+                              r"self[- ]employment tax|what(?:'s| is) (?:the )?self[- ]employment tax(?: rate)?)"
+                              r"\s*[?.!]*\s*$", re.I), True),
+    # everyday cooking times (core/kitchen_sums.cook_time; a sweep, 2026-12-02: each went to the model)
+    ("cook_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should|does it take to|to) (?:i |you |we )?(?:hard |soft "
+                             r"|)?boil (?:an |a |my )?eggs?(?: for (?:hard|soft|medium)[- ]?boiled| hard| soft)?|how long "
+                             r"(?:do|should|does it take to|to) (?:i |you |we )?(?:cook|roast|bake) (?:a|an|my|the) (?:\d+(?:"
+                             r"\.\d+)? ?(?:lb|lbs|pound) )?(?:turkey|whole chicken|chicken)(?: at \d{3} ?(?:f|degrees))?|"
+                             r"how long (?:does|will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:turkey|whole "
+                             r"chicken) (?:take to (?:cook|roast)|take)|how long (?:does it take )?to (?:thaw|defrost) "
+                             r"(?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey|how long (?:does|"
+                             r"will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey take to "
+                             r"(?:thaw|defrost)|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
+                             r"(?:a )?turkey (?:do (?:i|we) need )?for \d+ (?:people|guests))\s*[?.!]*\s*$", re.I), True),
     # a 3D print's usual cost, filament and time (core/print_sums; a sweep, 2026-12-02: each went to the model)
     ("print_sum", re.compile(r"^(?![^?]*\b(?:my|our|printers?|ink|paper|photos?|resin|shop|house|home|building|gun|"
                              r"painting|posters?)\b)\s*(?:hey mia,? )?(?:how much (?:does|would|will|is) (?:it cost to )?"
@@ -4746,7 +4767,7 @@ def _own_tool_for(context, said: str):
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
+    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
@@ -4853,6 +4874,11 @@ def _own_tool_for(context, said: str):
 
             if _mr.money_rule(context, said) is None:
                 continue  # a rule its table has, never "do I pay taxes on my house" or selling a truck
+        if name == "cook_time":
+            from core import kitchen_sums as _ks
+
+            if _ks.cook_time(context, said) is None:
+                continue  # a cooking time only when its words ask one
         if name == "print_sum":
             from core import print_sums as _pr
 

@@ -111,8 +111,23 @@ def _us_rule(text: str, elsewhere: str = _FOOD_ELSE):
     return say
 
 
+_TAX_ELSE = ("Your country's tax office sets its own dates and rates for self-employed income: ask it, or tell me the "
+             "rule and I'll work your figures.")
+
 # (what his words ask, the answer or a function of (context, words)), checked in order; each needs its own subject
 RULES = (
+    # a sweep, 2026-12-02: each went to the model; US rules, said only in the US
+    (r"\b(?:quarterly|estimated) (?:taxes|tax payments?|taxes due|tax)\b|\bwhen (?:are|is) (?:my )?(?:quarterly|"
+     r"estimated) tax",
+     _us_rule("US quarterly estimated taxes are due April 15, June 15, September 15 and January 15 of the next year (the "
+              "next business day when one falls on a weekend), with Form 1040-ES. Pay them if you'll owe $1,000 or more "
+              "for the year; you're safe from the penalty paying 100% of last year's tax (110% if your income was over "
+              "$150,000) or 90% of this year's.", _TAX_ELSE)),
+    (r"\bhow much is (?:the )?self[- ]employment tax\b|\bwhat(?:'s| is) (?:the )?self[- ]employment tax(?: rate)?\b",
+     _us_rule("US self-employment tax is 15.3% (12.4% Social Security, up to that year's wage cap, plus 2.9% Medicare) on "
+              "92.35% of your net self-employment profit, on top of income tax; half of it is deducted from your "
+              "income. Ask \"how much should I set aside for taxes on my egg sales?\" and I'll work out a set-aside.",
+              _TAX_ELSE)),
     (r"\bemergency (?:fund|savings|money|cushion)\b|\brainy day (?:fund|savings)\b|\bsave\w*(?: aside| away)? for "
      r"emergencies\b", emergency_fund),
     (r"\b50 ?/? ?30 ?/? ?20\b|\bfifty thirty twenty\b",
