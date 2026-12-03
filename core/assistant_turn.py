@@ -3170,6 +3170,11 @@ _OWN_TOOLS = (
                                    r"(?:weight|fat|\d{1,3} ?(?:lbs?|pounds?|kgs?)))?|what should my calories be|"
                                    r"what(?:'s| is) my calorie (?:target|goal|limit)|how many calories (?:a|per) day "
                                    r"should i (?:eat|have))\s*[?.!]*\s*$", re.I), False),
+    # his habits and routines' streaks (a whole-turn sweep, 2026-12-03: it went to the model)
+    ("list_household_routines", re.compile(r"^\s*(?:hey mia,? )?(?:how am i doing (?:on|with) (?:my )?(?:habits|routines|streaks)|"
+                                           r"how are my (?:habits|routines|streaks)(?: going| doing)?|what are my "
+                                           r"(?:habits|routines|streaks)|(?:show me |check )?my (?:habit|routine)s? "
+                                           r"(?:streaks?|progress))\s*[?.!]*\s*$", re.I), False),
     # his weight said back (a whole-turn sweep, 2026-12-03: it went to the model)
     ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how much do i weigh(?: now)?|what(?:'s| is| was) my (?:last |latest "
                                 r"|current )?weight|what did i weigh(?: last)?)\s*[?.!]*\s*$", re.I), False),
