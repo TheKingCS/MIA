@@ -1587,6 +1587,10 @@ _BATTERY_SIZE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:batter
                            r"(?P<k>\d+(?:\.\d+)?)\s*(?:kwh|kilowatt[- ]hours?)(?:\s+usable)?\s*[.!]?\s*$", re.I)
 
 
+# "my battery is lead acid", "our batteries are lithium": its chemistry, for when to start the generator (the review)
+_BATTERY_TYPE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:battery(?:\s+bank)?|batteries|battery\s+system)\s+"
+                           r"(?:is|are)\s+(?:a\s+|an\s+)?(?P<kind>lithium(?:\s+iron\s+phosphate)?|lifepo4|lfp|lead[- ]acid|agm|"
+                           r"flooded(?:\s+lead[- ]acid)?|gel|deep[- ]cycle\s+lead[- ]acid)(?:\s+batter(?:y|ies))?\s*[.!]?\s*$", re.I)
 # "the battery bank is at 60%", "battery's at 45 percent": its charge now, logged on his Battery Bank source
 _BATTERY_CHARGE = re.compile(r"^\s*(?:(?:my|our|the)\s+)?(?:battery\s+bank|(?:house|home|solar)\s+batter(?:y|ies)|batteries|"
                              r"power\s?wall)(?:'s|\s+is|\s+are)?"
@@ -2157,7 +2161,8 @@ def _load_watts_reply(context, prompt: str):
     """"My freezer uses 150 watts" (and "for 8 hours a day"), kept as one of his essential loads through
     set_power_load (the live sweep, 2026-11-25: the pantry's tools were offered and nothing was kept); a car, a
     phone or a light bulb's watts are the model's. And "my battery is 10 kWh" (`_BATTERY_SIZE`), kept through
-    set_preparedness and answered with how long it carries his essentials, and "the battery bank is at 60%"
+    set_preparedness and answered with how long it carries his essentials, "my battery is lead acid" (`_BATTERY_TYPE`),
+    its chemistry kept the same way, and "the battery bank is at 60%"
     (`_BATTERY_CHARGE`, `_battery_charge_kept`), logged as its charge; and what he put in the freezer or a business
     drive (`_kept_said_reply`); and eggs collected, a hen lost, a product sold, firewood cut (`_told_reply`). None
     otherwise.
@@ -2179,6 +2184,15 @@ def _load_watts_reply(context, prompt: str):
             return f"Kept: your battery holds {float(size.group('k')):g} kWh. " + power_picture.say_battery_hours(context)
         except Exception:
             log.exception("Couldn't keep the battery's size")
+            return None
+    chemistry = _BATTERY_TYPE.match(prompt.replace("’", "'"))
+    if chemistry and "set_preparedness" in getattr(getattr(context, "assistant_actions", None), "_actions",
+                                                   {"set_preparedness": 1}):
+        try:  # "my battery is lead acid" kept for when to start the generator (core/power_picture.run_generator)
+            return context.assistant_actions.execute(context, "set_preparedness",
+                                                     {"battery_type": chemistry.group("kind")})
+        except Exception:
+            log.exception("Couldn't keep the battery's type")
             return None
     charge = _BATTERY_CHARGE.match(prompt.replace("’", "'"))
     if charge and 0 <= float(charge.group("p")) <= 100:

@@ -12,6 +12,8 @@ action `weather.place`, so it's undoable).
 
 from __future__ import annotations
 
+import re
+
 from datetime import date
 
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
@@ -369,7 +371,8 @@ def _action_set_preparedness(context, arguments: dict) -> str:
     hours a day and fuel (core/preparedness.py, core/power_ready.py), and the cords of firewood a winter takes him
     (core/firewood.py), and the roof he catches rain from (core/water_budget.py). A propane rate in pounds an hour
     (`generator_lb_per_hour`, as manuals give it) is turned to gallons; "gas" or "petrol" is gasoline, "LP" propane.
-    Each is checked against a sensible range; one out of range is said and not kept. Returns what was set."""
+    Each is checked against a sensible range; one out of range is said and not kept. His battery bank's chemistry
+    (`battery_type`: lithium or lead-acid) is kept for when to start the generator. Returns what was set."""
     from core import person_settings
     from core.power_ready import PROPANE_LB_A_GALLON, SAID_AS
 
@@ -402,6 +405,15 @@ def _action_set_preparedness(context, arguments: dict) -> str:
             said.append(f"generator fuel {SAID_AS[fuel]}")
         else:
             problems.append("the generator's fuel is gasoline, diesel, kerosene or propane")
+    battery = str(arguments.get("battery_type", "") or "").strip().lower()
+    if battery:  # his bank's chemistry, for when to start the generator (core/power_picture.run_generator: the review)
+        kind = ("lead-acid" if re.search(r"\b(?:lead|agm|flooded|gel|deep cycle)\b", battery) else
+                "lithium" if re.search(r"\b(?:lithium|lifepo4?|lfp|li-?ion)\b", battery) else "")
+        if kind:
+            person_settings.put(context, "power.battery_type", kind)
+            said.append(f"battery type {kind}")
+        else:
+            problems.append("the battery type is lithium or lead-acid")
     if not said and not problems:
         return "What should I set: how many people, the days to plan for, or your generator's burn rate?"
     return ("Set: " + ", ".join(said) + "." if said else "") + \
@@ -509,7 +521,7 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
     """Registers food_for_a_year (core/preparedness.year_supply), debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
-    market_offer (what he has to sell, core/market_offer.py), homestead_paying (whether it paid for
+    market_offer (what he has to sell, core/market_offer.py), set_preparedness (his battery bank's chemistry too), homestead_paying (whether it paid for
     itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
@@ -757,6 +769,7 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
             "generator_lb_per_hour": {"type": "number", "description": "A propane generator's pounds an hour."},
             "generator_hours": {"type": "number", "description": "Hours a day he'd run it."},
             "generator_fuel": {"type": "string", "description": "gasoline, diesel, kerosene or propane."},
+            "battery_type": {"type": "string", "description": "his battery bank's chemistry: lithium or lead-acid."},
             "firewood_cords": {"type": "number", "description": "Cords of firewood a winter takes him."},
             "roof_sqft": {"type": "number", "description": "The roof he catches rain from, in square feet."},
             "battery_kwh": {"type": "number", "description": "His battery bank's usable kilowatt-hours."}},
