@@ -17,12 +17,14 @@ from core.project_manager import next_step
 
 
 def test_his_free_time_is_the_today_plan():
-    """Free hours, this afternoon and what needs him are today's; a battery's hours and the afternoon's weather never."""
+    """Free hours, this afternoon and what needs him are today's; a battery's hours, the afternoon's weather, what he
+    did this morning and hours of battery left never."""
     for said in ("I have two hours, what should I work on?", "what should I do this afternoon?",
                  "what needs my attention?", "I have a few hours, what should I do?"):
         found = question_plans.match(E(), said)
         assert found and found.name == "today", said
-    for said in ("how long does a battery last for two hours?", "what's the weather this afternoon?"):
+    for said in ("how long does a battery last for two hours?", "what's the weather this afternoon?",
+                 "what did I do this morning?", "I have a few hours of battery left, is that enough?"):
         found = question_plans.match(E(), said)
         assert not found or found.name != "today", said
 
