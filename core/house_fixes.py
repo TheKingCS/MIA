@@ -88,7 +88,8 @@ RULES = (
      "O-rings: take the old part to the hardware store and match it, or the brand's replacement. Grease the O-rings "
      "with plumber's grease going back together. A drip at the base, not the spout, is the O-ring."),
     # a dead outlet, and a dryer that won't start or heat (a whole-turn sweep, 2026-12-03: each went to the model)
-    (r"\b(?:outlets?|receptacles?|plugs?)\b[^?]*\b(?:not working|stopped working|quit working|dead|no power|won'?t "
+    (r"^(?![^?]*\b(?:drain|tub|bathtub|sink|stopper|spark|covers?|plates?)\b)[^?]*\b(?:outlets?|receptacles?)\b[^?]*\b(?:not "
+     r"working|stopped working|quit working|dead|no power|won'?t "
      r"work|doesn'?t work|isn'?t working)\b|\bno power\b[^?]*\b(?:outlets?|receptacles?)\b",
      "An outlet with no power, easiest first: see if a wall switch controls it; press reset on every GFCI outlet "
      "nearby (kitchen, bath, garage, outdoors and basement; one GFCI can feed others downstream); look in the panel for "

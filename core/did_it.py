@@ -82,11 +82,14 @@ _EXERCISE = re.compile(r"\b(push-?ups?|pull-?ups?|sit-?ups?|chin-?ups?|squats?|l
 def activities(text: str) -> tuple[list[str], bool]:
     """Pure logic. The activities a person says they did, each as said ("put away the dishes"), and whether that's
     all the message is (nothing else in it, no question). "I've been running" is a habit: ("been running"). None for
-    a negative, a question, a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
+    a negative, a question (one asking "did I ...?" too), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
     day or a time ahead), or a workout (`_EXERCISE`: the workout log's)."""
     said = _clean(text)
     if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said):
         return [], False
+    if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|the|my|our|someone|"
+                r"anyone)\b", str(text or ""), re.I):
+        return [], False  # "did I take my meds?" is a question, never kept as done (the fourteenth review)
     habit = _HABIT.match(said.rstrip("?"))
     if habit:
         what = f"{habit.group(1)} {habit.group(2)}".strip()
@@ -221,8 +224,9 @@ _PAST = {"feed": "fed", "do": "did", "take": "took", "make": "made", "run": "ran
 
 def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """For "did I feed the chickens today?": whether he said he did it that day (his `did` history, by the activity's
-    words, the verb in its past form), else when he last did, within REPEAT_DAYS; None when his words don't ask this
-    or name nothing he could have said he did (a feeling, a thought), or a dose (his health record's)."""
+    words, the verb in its past form), else when he last did, within REPEAT_DAYS; None when his words don't ask this,
+    name nothing he could have said he did (a feeling, a thought) or a dose (his health record's), or when nothing he's
+    said he did matches (pay, mail, eggs and the stove are other records' or the model's: the fourteenth review)."""
     from core.life_events import events_for
 
     found = DID_ASK.match(str(words or ""))
@@ -248,21 +252,21 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
         log.exception("Couldn't read what he did")
         return None
     hits = sorted((e.at for e in events if wanted <= set(str((e.payload or {}).get("key", "")).split())), reverse=True)
+    if not hits:
+        return None  # nothing he's said he did matches: another record's (pay, mail, eggs) or the model's, never a guess
     what = " ".join([verb] + asked[1:])
     if when == "this week":
         start = (today - timedelta(days=today.weekday())).isoformat()
         week = [at for at in hits if at[:10] >= start]
         return (f"Yes: you said you {what} {len(week)} time{'s' if len(week) != 1 else ''} this week, the last on "
-                f"{_day_said(week[0][:10], today)}." if week else f"Not that you've told me this week.")
+                f"{_day_said(week[0][:10], today)}." if week else
+                f"Not that you've told me this week. The last time you said you {what} was {_day_said(hits[0][:10], today)}.")
     on_day = [at for at in hits if at[:10] == day.isoformat()]
     if on_day:
         clock = on_day[0][11:16]
         return f"Yes: you said you {what} {when}" + (f", at {clock}." if clock else ".")
-    if hits:
-        return (f"Not that you've told me {when}. The last time you said you {what} was "
-                f"{_day_said(hits[0][:10], today)}.")
-    return (f"Not that you've told me: nothing about that in the last {REPEAT_DAYS} days. Say \"I {what}\" when you "
-            "do, and I'll keep it.")
+    return (f"Not that you've told me {when}. The last time you said you {what} was "
+            f"{_day_said(hits[0][:10], today)}.")
 
 
 def _day_said(iso: str, today: date) -> str:
