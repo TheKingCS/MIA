@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2214 files, 463,132 lines; 2214 files describe themselves; 24,485 of 24,631 classes and functions are documented.
+2215 files, 463,240 lines; 2215 files describe themselves; 24,493 of 24,639 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,612 lines; 11,941 of 12,019 classes and functions documented
+850 files, 253,647 lines; 11,941 of 12,019 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-949 files, 125,961 lines; 10,162 of 10,230 classes and functions documented
+950 files, 126,034 lines; 10,170 of 10,238 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1501,6 +1501,7 @@
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
+- `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.

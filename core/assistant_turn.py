@@ -1153,7 +1153,7 @@ def _garden_kit_reply(context, prompt: str):
 _TIME_ON = (
     re.compile(r"^\s*(?:please\s+)?(?:log|put down|add|record|track)\s+" + r"(?P<h>(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)(?: and a half)?)" + r"\s+(?:on|to|for|into)\s+(?P<p>.+?)"
                r"(?:\s+(?P<day>today|yesterday))?\s*[.!]?\s*$", re.I),
-    re.compile(r"^\s*i\s+(?:just\s+)?(?:worked|spent|put in|put)\s+" + r"(?P<h>(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)(?: and a half)?)" + r"\s+(?:on|into|at)\s+(?P<p>.+?)"
+    re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:worked|spent|put in|put)\s+" + r"(?P<h>(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)(?: and a half)?)" + r"\s+(?:on|into|at)\s+(?P<p>.+?)"
                r"(?:\s+(?P<day>today|yesterday))?\s*[.!]?\s*$", re.I),
     re.compile(r"^\s*i\s+worked\s+on\s+(?P<p>.+?)\s+for\s+" + r"(?P<h>(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)(?: and a half)?)" + r"(?:\s+(?P<day>today|yesterday))?\s*[.!]?\s*$", re.I),
 )
@@ -1574,6 +1574,12 @@ _METER_SAID = re.compile(r"^\s*(?:the |my |our )?(?P<asset>truck|car|van|suv|jee
                          r"\s*[.!]?\s*$", re.I)
 _PAID_BILL_SAID = re.compile(r"^\s*(?:i |we )?(?:just )?paid (?:the |my |our )?(?P<name>[a-z' -]{2,25}?) bill(?: (?:for |of )?\$?"
                         r"(?P<amt>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|this morning))?\s*[.!]?\s*$", re.I)
+_OWE_SAID = re.compile(r"^\s*(?:[Ii] |[Ww]e )(?:still )?owe (?:the )?(?P<who>[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?) \$(?P<amt>\d[\d,]*(?:\.\d{1,2})?)"
+                       r"(?: (?:for|from) (?P<why>[a-z][a-z ]{1,30}?))?\s*[.!]?\s*$")  # his own words' capital: a name
+_FREEZER_AT = re.compile(r"^\s*(?:the |my |our )?(?:chest |upright |deep |shop |garage |house )?freezer(?:'s| is)? (?:at|"
+                         r"reads?|says|showing|shows|running at) (?P<t>-?\d{1,2})\s*(?:degrees|°)?\s*(?:(?P<c>c|celsius|"
+                         r"centigrade)|f|fahrenheit)?(?: (?:right now|now|today|this morning))?\s*[.!]?\s*$", re.I)
+# (a whole sentence about the freezer, "C" read as Celsius: the review)
 _JARS_SAID = re.compile(r"^\s*(?:i |we )?(?:canned|put up|put by|pressure[- ]canned|water[- ]bath canned) (?P<n>\d{1,3}) "
                         r"(?P<size>half[- ]pints?|pints?|quarts?|half[- ]gallons?|jars?)(?: jars?)? of (?P<food>[a-z][a-z "
                         r"'-]{1,30}?)(?: today| this morning| tonight| this weekend)?\s*[.!]?\s*$", re.I)
@@ -1720,7 +1726,8 @@ def _told_reply(context, prompt: str):
     gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars); an upkeep job done
     (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks), a machine's meter read (`_METER_SAID`:
     log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
-    mark_bill_paid, only one of his),
+    mark_bill_paid, only one of his), a debt to a person said with a name and an amount (`_OWE_SAID`: add_debt,
+    "I owe Mike $200") and the freezer's temperature said (`_FREEZER_AT`: its safe range and what to do),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
@@ -1750,6 +1757,34 @@ def _told_reply(context, prompt: str):
             when = "yesterday" if when in ("yesterday",) else "today"  # last night's is read this morning: today's
             amount = rain.group("a") or rain.group("a2") or rain.group("a3")
             return actions.execute(context, "log_rain", {"amount": amount, "when": when})
+        owed = _OWE_SAID.match(said)
+        budget = getattr(context, "budget", None)
+        if owed and has("add_debt") and budget is not None and any(
+                owed.group("who").lower() in d.name.lower() or d.name.lower() in owed.group("who").lower()
+                for d in budget.all_debts()):
+            owed = None  # one he already tracks: never a second (updating it is the model's: the review)
+        if owed and has("add_debt"):  # "I owe Mike $200" (a whole-turn sweep, 2026-12-03): a debt to a person
+            args = {"name": owed.group("who"), "balance": float(owed.group("amt").replace(",", "")),
+                    "debt_type": "Other"}  # a person, a store or the taxman: never a "personal loan" (the review)
+            kept = str(actions.execute(context, "add_debt", args))
+            return kept.replace(" What's its interest rate? I'll rank it better once I know.", "")
+        cold = _FREEZER_AT.match(said)
+        if cold:  # "the freezer is at 15 degrees": its safe range and what to do, said in code
+            temp = int(cold.group("t"))
+            shown = f"{temp} F"
+            if cold.group("c"):
+                shown = f"{temp} C ({round(temp * 9 / 5 + 32)} F)"
+                temp = round(temp * 9 / 5 + 32)  # Celsius said: worked in Fahrenheit (the review)
+            if temp <= 0:
+                return f"{shown} is right: a freezer keeps food safe indefinitely at 0 F or colder."
+            if temp <= 10:
+                return (f"{shown} is a little warm: 0 F or colder is the mark. Food is still frozen and safe; turn the "
+                        "dial colder, check the door seal (a dollar bill shut in it should hold), keep the door shut, "
+                        "and give the coils and the lid's sides room to breathe. Check it again in a day.")
+            return (f"{shown} is too warm for a freezer (0 F is the mark). Food that still has ice crystals or reads 40 F "
+                    "or below can be refrozen; anything above 40 F for over 2 hours goes. Check that it's running, the "
+                    "door seals and the plug, keep it shut, and move what you can to a colder freezer or a cooler with "
+                    "ice. Log it again in a few hours to see it coming down.")
         jars = _JARS_SAID.match(said)
         if jars and re.search(r"\b(?:yesterday|last|ago|for|on|this past|weekend|week|monday|tuesday|wednesday|"
                               r"thursday|friday|saturday|sunday|and)\b", jars.group("food"), re.I):
