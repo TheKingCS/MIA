@@ -135,8 +135,8 @@ def test_soap_scum_or_wax_on_the_car_are_no_craft_lessons(words):
 @pytest.mark.parametrize("words, lesson", [
     ("how do I can peppers", ("preserving", "canner")), ("how do I can pumpkin", ("preserving", "canner")),
     ("how do I can tuna", ("preserving", "canner")), ("how do I can in an instant pot", ("preserving", "canner")),
-    ("can I water bath green beans", ("preserving", "canner")),
-    ("is it safe to water bath green beans", ("preserving", "canner")),
+    # a water bath asked of green beans is core/canning_times' plain no since the ninety-sixth sweep
+    # (tests/test_ninety_sixth_sweep.py), never the canner's lesson
     ("how do I know if my canned food is safe", ("preserving", "canner")),
     ("how do I pickle eggs", ("preserving", "pickle")), ("how do I make pickles", ("preserving", "pickle")),
     ("how much space do chickens need", ("chickens", "space")),

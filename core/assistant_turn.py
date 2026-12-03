@@ -2066,13 +2066,17 @@ _OWN_TOOLS = (
                                r"me asking))\s*\??\s*$|^\s*what are you allowed to do (?:on your own|by yourself)\s*\??\s*$",
                                re.I), False),
     # canning only with a food or a canning word: never "how do I can afford a truck" (the Fable review)
-    ("canning_time", re.compile(r"^(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|beans|corn|tomatoes|peaches|"
+    ("canning_time", re.compile(r"^(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|canning|beans|corn|tomatoes|peaches|"
                                 r"pickles|salsa|jam|jelly|sauce|carrots|beets|peppers|meat|chicken|venison|soup|stock|broth|"
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
                                 r" )?can\b|\s*how long (?:do|should) (?:i|you) (?:pressure |water[- ]bath )?(?:can|process)\b|"
                                 # a kitchen sweep, 2026-12-02: "how long to water bath tomatoes?" reached the model
                                 r"\s*how long (?:do|should) (?:i|you|we) (?:pressure can|water[- ]?bath)\b|\s*how long (?:to|"
-                                r"does it take to) (?:pressure can|water[- ]?bath|process|can)\b)",
+                                r"does it take to) (?:pressure can|water[- ]?bath|process|can)\b|"
+                                # a sweep, 2026-12-02: a water bath asked of a food, and the pressure at an altitude
+                                r"\s*(?:can|could|should|is it safe to) (?:(?:i|you|we) )?water[- ]?bath\b|\s*(?:is it safe "
+                                r"to )?water[- ]?bath (?:can )?\w+|\s*what (?:pressure|psi)\b[^?]*\b(?:can\w*|canner)\b|"
+                                r"\s*how (?:many pounds of pressure|much pressure)\b[^?]*\b(?:can\w*|canner)\b)",
                                 re.I), True),
     # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
     # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention
@@ -3266,7 +3270,8 @@ _OWN_TOOLS = (
                                  r"would|can) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? (?:of [a-z ]{3,20}? )?"
                                  r"(?:make|give|yield|fill|put up)|how many (?:quarts|pints|jars) (?:do|will|would) (?:i|we) "
                                  r"(?:need|get) (?:for|from) (?:a|one|\d+(?:\.\d+)?|two|three|half a) bushels? of "
-                                 r"[a-z ]{3,20}?|how many (?:quarts|pints|jars) (?:from|out of|in) (?:a|one|\d+(?:\.\d+)?|"
+                                 r"[a-z ]{3,20}?|how many (?:quarts|pints|jars) of [a-z ]{3,20}? (?:from|out of|in) (?:a|one|"
+                                 r"\d+(?:\.\d+)?|two|three|half a) bushels?|how many (?:quarts|pints|jars) (?:from|out of|in) (?:a|one|\d+(?:\.\d+)?|"
                                  r"two|three|half a) bushels? of [a-z ]{3,20}?|how many bushels? of [a-z ]{3,20}? (?:do|"
                                  r"will|would|should) (?:i|we) need (?:for|to (?:can|put up|make)) \d+ (?:quarts|pints|"
                                  r"jars)(?: of [a-z ]{3,20}?)?|how many bushels? of [a-z ]{3,20}? for \d+ (?:quarts|"

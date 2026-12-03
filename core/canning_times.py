@@ -176,8 +176,23 @@ def say(context, words: str) -> str:
     A lean fish (bass, catfish) isn't in the USDA's tested fish time, so it gets the tested-recipe answer, never 100
     minutes.
     The altitude: one he said with its unit, else his town's, else a bare number. A food it has no time for gets
-    the list of the foods it has (whole tomatoes in water among them)."""
+    the list of the foods it has (whole tomatoes in water among them).
+    A sweep, 2026-12-02: a pressure asked with no food ("what pressure for canning at 3000 feet?") is the gauges'
+    pressure at his altitude; a low-acid food asked of a water bath ("can I water bath green beans?") is a plain no
+    first, for botulism, then its pressure canning."""
     found = food_in(words)
+    if found is None and re.search(r"\b(?:what|how much|how many) (?:pressure|psi|pounds?(?: of pressure)?)\b|"
+                                   r"\bpressure (?:for|at|should)\b", str(words or ""), re.I):
+        feet, source = _altitude(context, words)
+        if feet is None:
+            return ("The pressure depends on your altitude (USDA): a weighted gauge at 10 lb up to 1,000 ft, 15 lb "
+                    "above; a dial gauge at 11 lb up to 2,000 ft, 12 to 4,000, 13 to 6,000, 14 to 8,000. The minutes "
+                    "don't change with altitude. Tell me your elevation and I'll say yours.")
+        weighted, dial = pressure_for(feet)
+        return (f"At {feet:,.0f} ft ({source}): {weighted} lb on a weighted gauge" + (
+            f", or {dial} lb on a dial gauge" if dial else "; above 8,000 ft, check your canner's manual for a dial "
+            "gauge") + " (USDA). The processing minutes don't change with altitude; vent the canner 10 minutes first. "
+            + TESTED)
     if found is None:
         return ("I only give processing times I have from the USDA's tested tables (green beans, corn, carrots, "
                 "potatoes, beets, green peas, dried beans or peas, meat, chicken, stock, salmon or trout, crushed "
@@ -189,12 +204,16 @@ def say(context, words: str) -> str:
     feet, source = _altitude(context, words)
     if how == "pressure":
         _ws, pints, quarts, pack = PRESSURE[name]
+        many = name.endswith("s")  # "green beans are", "corn is"
+        never = (f"No: {name} {'are' if many else 'is'} low-acid, and a boiling-water bath never gets hot enough "
+                 f"(240 F) to kill botulism spores; {'they' if many else 'it'} must be pressure canned. " if re.search(r"\bwater[- ]?bath\w*\b|\bboiling[- ]water\b",
+                                                                       str(words or ""), re.I) else "")
         # both sizes always (the model names a jar he never said: live check 2026-11-24), the one asked first
         times = (f"{pints} minutes for pints" + (f" and {quarts} for quarts" if quarts else ", pints only: quarts "
                                                  "aren't tested"))
         if jar == "quarts" and quarts:
             times = f"{quarts} minutes for quarts and {pints} for pints"
-        out = f"{name.capitalize()} ({pack}) go in the pressure canner: {times}."
+        out = never + f"{name.capitalize()} ({pack}) go in the pressure canner: {times}."
         if feet is None:
             out += (" The pressure depends on your altitude: a weighted gauge at 10 lb up to 1,000 ft, 15 above; a "
                     "dial gauge at 11 lb up to 2,000 ft, more above. Tell me your elevation and I'll say yours.")

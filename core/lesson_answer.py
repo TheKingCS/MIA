@@ -252,7 +252,13 @@ _NOT_BENCH_SOLDER = (r"\b(?:pipes?|copper|plumbing|sweat\w*|fittings?|stained gl
                      r"gutters?|rings?|silver|flashing|roof)\b")
 # What a lesson's words also mean but it doesn't teach (the sixth review): a fire pit or fire insurance, the tank's or
 # the aquaponics' water, a seed company
+_LOW_ACID_BATH = re.compile(r"\bwater[- ]?bath\w*\b.*\b(?:green beans?|string beans?|beans|corn|carrots|potatoes|beets|"
+                            r"peas|meat|chicken|venison|beef|pork|stock|broth|soup|fish|salmon|squash|pumpkin)\b")
 NOT_ASKS = {
+    # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
+    # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
+    ("preserving", "canner"): _LOW_ACID_BATH,
+    ("preserving", "acid"): _LOW_ACID_BATH,
     # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
     ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
     ("chickens", "feed"): re.compile(r"\b(?:safe to eat|cook\w*|left out|leftovers?|kids|recipe|reheat\w*|raw|dinner)\b"),
