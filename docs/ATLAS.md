@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2229 files, 464,952 lines; 2229 files describe themselves; 24,588 of 24,734 classes and functions are documented.
+2230 files, 465,039 lines; 2230 files describe themselves; 24,591 of 24,737 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,391 lines; 11,956 of 12,034 classes and functions documented
+850 files, 254,427 lines; 11,955 of 12,033 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-964 files, 126,989 lines; 10,250 of 10,318 classes and functions documented
+965 files, 127,040 lines; 10,254 of 10,322 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1826,6 +1826,7 @@
 - `tests/test_review_of_round_120.py`: A fresh review of commit ae5682d1 (2026-12-03) found: "mineral wool batts" given fiberglass's R, EPS and polyiso "foam board" given XPS's, "blown-in fiberglass" given batts', and spray foam of no kind said with no answer; the cure's narrowed plain-salt branch dropping "a 5 lb ham", "a whole ham", "b
 - `tests/test_review_of_round_121.py`: A fresh review of commit 8928b852 (2026-12-03) found: the altitude rule given for a food the tables don't know ("how long do I water bath succotash at high altitude?" got water-bath minutes, never the tested-recipe answer), 20 lb of sugar for peach jam read as 20 lb of peaches, a day's feed cost ask
 - `tests/test_review_of_round_122.py`: A fresh review of commit 7bc7664f (2026-12-03) found: "how many litters a year does a doe have" answered with a goat's gestation; "20 pounds of honey crisp apples" and "sugar snap peas" refused as honey and sugar; "peppers and tomatoes" given tomatoes' yield under a garbled name; "onions and tomatoe
+- `tests/test_review_of_round_123.py`: A fresh review of commit f5a6632d (2026-12-03) found jars by weight still misreading: "20 lb. of tomatoes" refused, "twenty pounds" taken as a bushel, "20 pounds tomatoes" and three describing words refused, and a table word anywhere in the sentence ("tomatoes seasoned with salt and pepper", "for co
 - `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price

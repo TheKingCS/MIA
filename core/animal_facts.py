@@ -400,14 +400,15 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
-    all, the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way), so a
-    rabbit's doe is never a goat; the hens'
+    all, the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
+    with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
     water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own)."""
     today = today or date.today()
     said = str(words or "")
-    if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\bhow many\b", said, re.I) and (
+    if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\bhow many\b", said, re.I) and not re.search(
+            r"\b(?:goats?|sheep|ewes?|deer|does? goats?|cows?|pigs?|sows?|kids)\b", said, re.I) and (
             re.search(r"\b(?:rabbits?|kits|fryers|bunnies|litters)\b", said, re.I)  # several litters: a rabbit's
             and (re.search(r"\b(?:a|per|each) year\b|\bfrom\b|\blitters\b|\b(?:fryers|kits|rabbits|bunnies)\b[^?]*"
                            r"\b(?:have|raise|give|produce|make)\b", said, re.I))):
@@ -498,7 +499,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         if animal is None:
             return "Which animal? I have " + ", ".join(LIFESPAN) + "."
         return f"A {animal} lives {LIFESPAN[animal][1]}."
-    if re.search(r"\b(?:litter|how many (?:babies|kids|kits|piglets|lambs|calves|puppies|kittens|young))\b", said, re.I):
+    if re.search(r"\b(?:litters?|how many (?:babies|kids|kits|piglets|lambs|calves|puppies|kittens|young))\b", said, re.I):
         animal = animal_in(said, {k: GESTATION[k] for k in LITTER})
         young = re.search(r"\b(kids|kits|piglets|lambs|calves|puppies|kittens)\b", said, re.I)
         if animal is None and young:
