@@ -284,6 +284,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   online, and his commands (a reminder at a time, items to his list). Sweep his own commands with tools/turn_probe
   (a whole turn on throwaway data, the model stubbed; K-0533): still the model's there, his garden's plantings, a
   project's progress, today's solar and battery, his goals and streak (some may be question plans: read first).
+  Then (sweeps 110 to 112): the bank's charge, today's solar, his projects, and logs as he goes (readings, rain,
+  jars, eggs, upkeep done, a meter, a bill paid). Still the model's from the turn probe: hours on a project, firewood
+  burned, sleep, the freezer's temperature, an IOU, a build half done. Each write needs his record named first.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

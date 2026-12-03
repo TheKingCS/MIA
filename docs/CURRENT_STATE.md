@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and sixth), by
+session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and twelfth), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -189,6 +189,15 @@ homestead and for my life ... self sufficiency and off grid living and making mo
     trip's fuel (truck_facts.trip_cost) and the truck's rules (tires, mpg, a trailer's weight, a tractor's hours);
   - ducks', quail's and geese's feed, quail for a family, bees started and hives an acre, a tomato's water and feeding,
     a root cellar's depth, a used tractor's price.
+- 2026-12-03 (sweeps 107 to 112, each reviewed fresh and fixed, each through the full suite, last 9,970 passed):
+  - personal money's rules (retirement, a 401(k), debt or saving, credit, a house and rent, a budget, tipping, an LLC;
+    US figures only in the US), water and staples stored, the kitchen's basics, a tub recaulked, his prints priced,
+    selling online;
+  - his own commands and logs, probed through a whole turn on throwaway data (tools/turn_probe, K-0533): a reminder
+    at a time with no day (an alarm), items to his shopping list, his battery bank's charge and today's solar, his
+    projects, and what he tells MIA as he goes kept in its own record (solar, propane and generator readings on the
+    meter their unit fits, rain, jars put up, eggs, upkeep done, a machine's meter, a bill paid), each only when his
+    records hold the thing.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
