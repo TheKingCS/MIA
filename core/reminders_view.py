@@ -19,7 +19,9 @@ His reminders and the small everyday turns around them, in code (the live sweep,
   (core/life_events.WINS, as the evening wrap counts them), never something taken back since;
 - `last_done` ("when did I last change the oil?", from his maintenance record) and `in_a_while` ("remind me in 2
   hours to ...", the clock worked out in code), from the full sweep of 2026-11-26; and `at_time` ("remind me to feed
-  the chickens at 6pm", a time with no day: an alarm at the next time that hour comes, a sweep of 2026-12-03);
+  the chickens at 6pm", a time with no day: an alarm at the next time that hour comes, a sweep of 2026-12-03); a
+  timer's time left and cancelling it (`timer_left`, `cancel_timer`: his alarms named "Timer" or for a thing, still to
+  go off today);
 - the automation asks she mustn't claim (the automation sweep, 2026-11-26): `stop_reminding` stops only one that's
   there, `TRACK_SPENDING` and `MORNING_ROUTINE` say what she does, `when_paid` his next payday (she can't see pay
   arrive), and `bill_reminder` rent or a bill as a bill.
@@ -401,6 +403,52 @@ def in_a_while(context, amount: str, unit: str, what: str, now: Optional[datetim
     label = what.strip(" .!?")[:60]
     said = actions.execute(context, "add_alarm", {"label": label[:1].upper() + label[1:], "time": f"{at:%H:%M}"})
     return said + (" That's tomorrow." if at.date() != now.date() else "")  # the alarm's own reply says its time
+
+
+def _timers(context, what: str = "", now: Optional[datetime] = None) -> list:
+    """His timers still to go off today: enabled alarms named "Timer" (or the thing a timer was for, "Bread"), later
+    than now, soonest first: (alarm, minutes left)."""
+    now = now or datetime.now()
+    alarms = getattr(context, "alarms", None)
+    if alarms is None:
+        return []
+    name = (what or "timer").strip().lower()
+    out = []
+    for a in alarms.all_alarms():
+        if not getattr(a, "enabled", True) or str(a.label).strip().lower() != name:
+            continue
+        try:
+            hour, minute = (int(x) for x in str(a.time).split(":")[:2])
+        except ValueError:
+            continue
+        at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if at > now:
+            out.append((a, (at - now).total_seconds() / 60))
+    return sorted(out, key=lambda t: t[1])
+
+
+def timer_left(context, what: str = "", now: Optional[datetime] = None) -> str:
+    """For "how much time is left on the timer?" (a whole-turn sweep, 2026-12-03: it went to the model): the soonest
+    timer still to go (`_timers`), in minutes, and when it goes off; that there's none running otherwise."""
+    found = _timers(context, what, now)
+    if not found:
+        return f"No {what.strip().lower() + ' ' if what.strip() else ''}timer running."
+    alarm, minutes = found[0]
+    whole = int(minutes) + (1 if minutes % 1 else 0)
+    more = f" ({len(found) - 1} more after it)" if len(found) > 1 else ""
+    return f"About {whole} minute{'s' if whole != 1 else ''} left: it goes off at {alarm.time}.{more}"
+
+
+def cancel_timer(context, what: str = "", now: Optional[datetime] = None) -> str:
+    """For "cancel the timer": the soonest timer still to go (`_timers`), through delete_alarm (its own reply); that
+    there's none running otherwise."""
+    found = _timers(context, what, now)
+    if not found:
+        return f"No {what.strip().lower() + ' ' if what.strip() else ''}timer running."
+    actions = getattr(context, "assistant_actions", None)
+    if actions is None:
+        return "I can't cancel it from here."
+    return actions.execute(context, "delete_alarm", {"label": found[0][0].label})
 
 
 def at_time(context, hour: int, minute: int, half: str, part: str, what: str,

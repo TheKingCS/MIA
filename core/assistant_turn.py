@@ -5057,6 +5057,9 @@ _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the 
                     r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
                     r"(?:minutes?|mins?|hours?|hrs?)) timer)(?: for (?:the )?(?P<what>[a-z][a-z ]{1,30}?))?\s*[.!]*\s*$",
                     re.I)
+_TIMER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:much time|long)(?: is)? (?:left|to go) on|how long until|when (?:does|"
+                        r"will)) (?:the|my) (?:(?P<what>[a-z]+) )?timer(?: go off| (?:is )?done)?|(?P<stop>cancel|stop|turn "
+                        r"off|clear|kill) (?:the|my) (?:(?P<what2>[a-z]+) )?timer)\s*[?.!]*\s*$", re.I)
 _WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the )?alarm (?:for|at)|wake me(?: up)? at|get me up "
                       r"at) (?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?(?: (?:tomorrow|tomorrow "
                       r"morning|in the morning))?\s*[.!]*\s*$", re.I)
@@ -5329,7 +5332,7 @@ def _own_tool_reply(context, prompt: str):
     order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
     "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his), and
     a timer, an alarm at a time and a note said plainly (`_TIMER`: an alarm that far ahead; `_WAKE_AT`: add_alarm at
-    `_clock_of`'s time; seconds in a timer the model's; `_NOTE_THAT`: add_note, a statement only, never a recipe
+    `_clock_of`'s time; seconds in a timer the model's; a timer's time left or cancelled, `_TIMER_ASK`; `_NOTE_THAT`: add_note, a statement only, never a recipe
     or ideas for her to write; a project's next step never by a money word, "my truck loan"). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
@@ -5621,6 +5624,18 @@ def _own_tool_reply(context, prompt: str):
             found = None
         if found:
             return found
+    timing = _TIMER_ASK.match(said)
+    if timing:  # "how much time is left on the timer?", "cancel the timer" (core/reminders_view; a sweep, 2026-12-03)
+        from core import reminders_view
+
+        what = timing.group("what") or timing.group("what2") or ""
+        try:
+            if timing.group("stop"):
+                return reminders_view.cancel_timer(context, what)
+            return reminders_view.timer_left(context, what)
+        except Exception:
+            log.exception("Couldn't read the timer")
+            return None
     wake = _WAKE_AT.match(said)
     if wake and getattr(context, "assistant_actions", None) is not None:
         clock = _clock_of(wake.group("h"), wake.group("m"), wake.group("ap"))

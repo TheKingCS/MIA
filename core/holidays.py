@@ -45,6 +45,8 @@ def easter(year: int) -> date:
 
 
 # name: (the words that name it, the countries that keep it (None for everywhere it's known), how it falls)
+_NORTH = ("US", "CA", "GB", "IE")  # the countries whose spring starts in March
+
 HOLIDAYS = {
     "New Year's Day": (r"new year'?s(?: day)?", None, lambda y: date(y, 1, 1)),
     "Valentine's Day": (r"valentine'?s(?: day)?", None, lambda y: date(y, 2, 14)),
@@ -67,6 +69,16 @@ HOLIDAYS = {
                                    lambda y: nth_weekday(y, 1, 0, 3)),
     "Presidents' Day": (r"presidents'? day", ("US",), lambda y: nth_weekday(y, 2, 0, 3)),
     "Columbus Day": (r"columbus day|indigenous peoples'? day", ("US",), lambda y: nth_weekday(y, 10, 0, 2)),
+    # the seasons' first days, the equinoxes and solstices to the day they usually fall on (a whole-turn sweep,
+    # 2026-12-03: "how many days until spring?" went to the model); the north's only, the south's are the other way
+    "the first day of spring": (r"(?:the )?(?:first day of )?spring(?: equinox)?|(?:the )?spring equinox|(?:the )?"
+                                r"vernal equinox", _NORTH, lambda y: date(y, 3, 20)),
+    "the first day of summer": (r"(?:the )?(?:first day of )?summer(?: solstice)?|(?:the )?summer solstice|"
+                                r"(?:the )?longest day(?: of the year)?", _NORTH, lambda y: date(y, 6, 21)),
+    "the first day of fall": (r"(?:the )?(?:first day of )?(?:fall|autumn)(?: equinox)?|(?:the )?(?:fall|autumn(?:al)?) "
+                              r"equinox", _NORTH, lambda y: date(y, 9, 22)),
+    "the first day of winter": (r"(?:the )?(?:first day of )?winter(?: solstice)?|(?:the )?winter solstice|(?:the )?"
+                                r"shortest day(?: of the year)?", _NORTH, lambda y: date(y, 12, 21)),
 }
 
 
@@ -129,7 +141,8 @@ def reply(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """"When is Thanksgiving?", "What day is Easter next year?", "What date is Memorial Day in 2027?": the date, its
     weekday and how far off; None for anything else, or a holiday his country doesn't keep.
     Only the holiday itself, with a year or a country ("in Canada") at most; a past one is "was".
-    "Thanksgiving day", "when exactly", "of the week" and "weekend" still name it; "when was" is the last one."""
+    "Thanksgiving day", "when exactly", "of the week" and "weekend" still name it; "when was" is the last one. A
+    season's first day too ("when is spring?", the north's), said from a capital."""
     found = _ASKED.match(str(words or ""))
     if not found:
         return None
@@ -175,4 +188,5 @@ def reply(context, words: str, today: Optional[date] = None) -> Optional[str]:
             else f"{-days} days ago")
     label = name.split(" (")[0]
     verb = "was" if days < 0 else "is"
-    return f"{label} {verb} {when:%A}, {when:%B} {when.day}, {when.year} ({away})."
+    said = f"{label} {verb} {when:%A}, {when:%B} {when.day}, {when.year} ({away})."
+    return said[:1].upper() + said[1:]  # "The first day of spring is ..."
