@@ -22,7 +22,8 @@ and a foundation are now read as said (tests/test_review_of_the_house_and_land_s
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
   burns a day; hooking a generator to the house and an emergency's food; walls' R-value, a wood stove's size, and
-  a house's heat load in BTU, worked out for the square feet said (`heat_load`).
+  a house's heat load in BTU, worked out for the square feet said (`heat_load`); and a hoop greenhouse's heat
+  (`greenhouse_heat`): its covering's loss by core/eng_calcs' greenhouse_heat, a night's propane and wood.
 - **A pond's or a tank's gallons** (`water_volume`) by its three sizes, and **what a cubic yard weighs** (`yard_weight`) by the material (compost, gravel, topsoil, sand, mulch, concrete).
 
 Figures are the usual trade figures, said as such. Read only.
@@ -417,11 +418,80 @@ def heat_load(words: str) -> Optional[str]:
             "buy a furnace or a heat pump.")
 
 
+# a greenhouse covering's U-value, BTU an hour a square foot a degree F (extension greenhouse-heating guides)
+GLAZING_U = (("single poly", r"\bsingle(?:[- ]layer)? (?:poly|plastic|film)\b|\bsingle poly\b", 1.15),
+             ("double poly", r"\bdouble(?:[- ]layer)? (?:poly|plastic|film)\b|\binflated\b|\bdouble poly\b", 0.7),
+             ("twin-wall polycarbonate", r"\b(?:twin[- ]?wall|polycarbonate|poly ?carb)\b", 0.6),
+             ("glass", r"\bglass\b", 1.1))
+PROPANE_BTU_GALLON, HEATER_EFF = 91_500, 0.8
+WOOD_BTU_LB, STOVE_EFF = 6_000, 0.6  # dry hardwood, in a decent stove
+
+
+def greenhouse_heat(words: str) -> Optional[str]:
+    """Pure logic. For "how much does it take to heat a greenhouse?" or "how much propane to heat a 10 by 12
+    greenhouse?": a hoop greenhouse's covering for the size said (its arc over the length plus two half-round ends),
+    its heat loss through the covering said (`GLAZING_U`, double poly and single poly when none is said) by
+    core/eng_calcs' greenhouse_heat, at the inside and outside temperatures said (40 F inside on a 10 F night unless
+    said), and a 12-hour night's propane and wood at that cold (`PROPANE_BTU_GALLON`, `WOOD_BTU_LB`); the rule and a
+    10 by 12's figures when no size is said, its size asked again when it's out of range; None unless his words ask a
+    greenhouse's heat, or for a fish tank, a brooder or a mat in it (the review)."""
+    from core import eng_calcs
+
+    said = str(words or "")
+    if not re.search(r"\b(?:greenhouse|hoop ?house|high tunnel|poly ?tunnel)\b", said, re.I) or not re.search(
+            r"\b(?:heat\w*|warm|btus?|propane|wood|fuel|keep (?:it )?(?:from freezing|above))\b", said, re.I):
+        return None
+    if re.search(r"\b(?:fish ?tanks?|aquariums?|brooders?|chicks|heat mats?|seedling mats?|tanks?|pools?|coops?)\b", said,
+                 re.I):
+        return None  # a thing in the greenhouse, never the greenhouse (the review)
+    size = re.search(r"\b(\d{1,3})\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d{1,3})\b", said, re.I)
+    width, length = (float(size.group(1)), float(size.group(2))) if size else (10.0, 12.0)
+    width, length = min(width, length), max(width, length)
+    if not (4 <= width <= 60 and 6 <= length <= 300):
+        return ("What size is the greenhouse, in feet? I work out a hoop greenhouse from 4 to 60 ft wide and 6 to 300 ft "
+                "long, like \"a 12 by 24 greenhouse\".")  # never the house rules' "which one?" (the review)
+    # the inside said with or without its unit ("above 32"), never a night's or the outside's (the review)
+    inside = re.search(r"\b(?:keep(?: it)?|hold(?: it)?|at|above|to)\s+(?:at |above )?(\d{2})(?:\s*(?:degrees|°|f)\b)?"
+                       r"(?!\s*(?:degrees?|°|f)?\s*(?:-?\s*degree\s*)?(?:nights?|outside|out\b|lows?))", said, re.I)
+    outside = re.search(r"\b(?:down to|gets? (?:to|down to)|lows? (?:of|around)|nights? (?:of|at|around)|outside (?:is|at|"
+                        r"of)|on an?|when it(?:'s| is))\s+(-?\d{1,2})\s*(?:degrees|°|f)?\b", said, re.I) or re.search(
+        r"(-?\b\d{1,2})\s*(?:degrees|°|f)?\s*(?:outside|out\b|at night|overnight)", said, re.I)
+    warm = float(inside.group(1)) if inside else 40.0
+    cold = float(outside.group(1)) if outside else 10.0
+    if warm <= cold:
+        return None
+    area = length * math.pi * width / 2 + 2 * math.pi * width ** 2 / 8  # the arc's run plus two half-round ends
+    named = [(n, u) for n, pattern, u in GLAZING_U if re.search(pattern, said, re.I)][:1] or [
+        ("double poly", 0.7), ("single poly", 1.15)]
+
+    def loss(u):
+        """BTU an hour through the covering at U `u`, by eng_calcs' greenhouse_heat."""
+        result = eng_calcs.calculate("greenhouse_heat", {"area": f"{area:.0f} ft2", "u": f"{u:g} BTU/h/ft2/degF",
+                                                         "inside": f"{warm:g} degF", "outside": f"{cold:g} degF"})
+        return result["values"]["heat_loss"].number("BTU/h")
+
+    first = loss(named[0][1])
+    lost = f"{named[0][0]} loses about {first:,.0f} BTU an hour"
+    if len(named) > 1:
+        lost += f" ({named[1][0]} about {loss(named[1][1]):,.0f})"
+    night = first * 12 * 1.15  # a 12-hour night at that cold, with 15% for air leaks
+    gallons = night / (PROPANE_BTU_GALLON * HEATER_EFF)
+    wood = night / (WOOD_BTU_LB * STOVE_EFF)
+    which = "A" if size else "For example, a"
+    ask = "" if size else " Tell me its size (\"a 12 by 24 greenhouse\") and its covering, and I'll work out yours."
+    return (f"{which} {width:g} by {length:g} hoop greenhouse has about {area:,.0f} sq ft of covering. Holding "
+            f"{warm:g} F inside on a {cold:g} F night, {lost}, plus 10 to 25% for air leaks. A 12-hour night that cold "
+            f"takes about {gallons:.1f} gallons of propane (in a vented heater at about 80%) or {wood:.0f} lb of dry "
+            "hardwood in a stove; most nights are milder, so a winter takes far less than every night at that. An "
+            "unvented heater's fumes (and ethylene) harm plants and people: vent it, and add thermal mass (dark "
+            "water barrels) and a second layer before more heat." + ask)
+
+
 def house_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`RULES`), a house's heat load worked out for the square
-    feet said first (`heat_load`), or None."""
+    feet said first (`heat_load`), a greenhouse's heat (`greenhouse_heat`), or None."""
     said = str(words or "")
-    worked = heat_load(said)
+    worked = heat_load(said) or greenhouse_heat(said)
     if worked:
         return worked
     for pattern, answer in RULES:

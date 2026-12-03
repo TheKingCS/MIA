@@ -3230,6 +3230,24 @@ _OWN_TOOLS = (
     ("inverter_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?an?|how many watts?) (?:of )?(?:an? )?(?:solar "
                                  r")?inverter (?:do (?:i|we) need|should (?:i|we) get|for|to run)[^?]{0,60}?\s*[?.!]*\s*$",
                                  re.I), True),
+    # other power sources and a battery's years (a sweep, 2026-12-02: these went to the model); never a price or a permit
+    ("micro_hydro", re.compile(r"^(?=[^?]*\b(?:micro ?hydro|hydro ?(?:turbine|power|electric\w*|generator)|water ?(?:wheel|"
+                               r"turbine)|creek|stream|brook)\b)(?=[^?]*\b(?:power|electricity|watts?|kwh|hydro)\b)"
+                               r"(?![^?]*\b(?:cost|costs|price|buy|permit|legal|fish\w*|pump\w*|deeper|ponds?|money|lose|"
+                               r"loses|lost|use|uses|used|water (?:my|the) (?:garden|animals|cattle))\b)\s*(?:hey mia,? )?(?:how much|how many|"
+                               r"can (?:i|we)|could (?:i|we)|is it worth)\b[^?]{0,140}\s*[?.!]*\s*$", re.I), True),
+    ("wind_power", re.compile(r"^(?=[^?]*\bwind ?(?:turbines?|generators?|mills?|power)\b)(?=[^?]*\b(?:power|electricity|"
+                              r"watts?|kwh|energy|make|makes|produce|generate|worth it)\b)(?![^?]*\b(?:cost|costs|price|"
+                              r"buy|permit|pump water|water pump|knock\w*|blow\w*|trees?|cit(?:y|ies)|towns?|countr(?:y|"
+                              r"ies)|states?|damage\w*)\b)\s*(?:hey mia,? )?(?:how much|how many|can (?:i|we)|"
+                              r"could (?:i|we)|is (?:a |it )?)\b[^?]{0,140}\s*[?.!]*\s*$", re.I), True),
+    ("battery_life", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:long|many years) (?:does|do|will|would|should|can) (?:a |an |"
+                                r"my |the |our )?(?:deep[- ]cycle|lead[- ]acid|agm|gel|lithium|lifepo4|lfp|solar|golf cart|"
+                                r"flooded|off[- ]grid)(?: \w+)? batter(?:y|ies)(?: bank)? (?:last|live)(?: in years)?|how "
+                                r"many (?:cycles|years) (?:does|do|will|can) (?:a |an |my |the )?(?:\w+ ){0,2}batter(?:y|"
+                                r"ies) (?:last|get|have|give)|what(?:'s| is) the (?:life ?span|life|lifetime) of (?:a |an |"
+                                r"my |the )?(?:deep[- ]cycle|lead[- ]acid|agm|gel|lithium|lifepo4|lfp|solar|golf cart|"
+                                r"flooded|off[- ]grid)(?: \w+)? batter(?:y|ies)(?: bank)?)\s*[?.!]*\s*$", re.I), True),
     ("amp_hours_needed", re.compile(r"^\s*(?:hey mia,? )?how many (?:amp ?hours?|ah) (?:of (?:battery|batteries|storage) )?(?:do "
                                     r"(?:i|we) need|should (?:i|we) have|for)[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
     # the kitchen's figures (core/kitchen_sums, a sweep 2026-12-02); a safe temperature only with a food it knows
@@ -3305,7 +3323,20 @@ _OWN_TOOLS = (
      True),
     ("shingles_needed", re.compile(r"^\s*(?:hey mia,? )?how many (?:bundles of |squares of )?shingles(?: (?:do|will|would) "
                                    r"(?:i|we) need)? (?:for|to (?:do|cover|roof)) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
-    ("house_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how deep (?:should|do|does) (?:i |we )?(?:set |put |bury |dig )?(?:a |"
+    ("house_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a greenhouse's heat (a sweep, 2026-12-02: these went to the model), a greenhouse named
+                              r"(?=[^?]*\b(?:greenhouse|hoop ?house|high tunnel|poly ?tunnel)\b)(?![^?]*\b(?:fish ?tanks?|"
+                              r"aquariums?|brooders?|chicks|heat mats?|seedling mats?|tanks?|pools?|coops?|water)\b)(?:how "
+                              r"(?:much|many btus?) "
+                              r"(?:does it (?:take|cost) to heat|(?:propane|wood|fuel|heat) (?:does it take |do (?:i|we) "
+                              r"need |will it take )?to (?:heat|keep (?:warm|from freezing|(?:a|my|the|our) (?:greenhouse|"
+                              r"hoop ?house|high tunnel)))|(?:propane|wood|heat) "
+                              r"(?:does|will) (?:a|my|the|our) (?:\d{1,3} ?(?:x|by) ?\d{1,3} )?(?:greenhouse|hoop ?house|"
+                              r"high tunnel) (?:need|take|use|burn))(?: [^?]{0,120})?|how much (?:does|will|would) (?:a|"
+                              r"my|the|our) (?:\d{1,3} ?(?:x|by) ?\d{1,3} )?(?:greenhouse|hoop ?house|high tunnel) cost "
+                              r"to heat(?: [^?]{0,60})?|how (?:do|can|should) (?:i|we) "
+                              r"(?:size|figure) (?:a |the )?(?:greenhouse )?heater(?: for (?:a |my |the )?[^?]{0,40})?|"
+                              r"what size heater (?:do (?:i|we) need )?for (?:a |my |the )?[^?]{0,50})|how deep (?:should|do|does) (?:i |we )?(?:set |put |bury |dig )?(?:a |"
                               r"my |the )?(?:fence |gate |corner )?posts?(?: holes?)?(?: (?:be|go))?(?: (?:set|buried|in the "
                               r"ground))?(?: for [^?]{3,30}?)?|what (?:pressure|psi) (?:should|do) (?:my |the )?tires? (?:be|"
                               r"have)(?: at)?|what(?:'s| is| should be) (?:the |my )?tire pressure(?: be)?|how (?:do|should|can) (?:i|you|we) "

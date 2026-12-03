@@ -16,6 +16,9 @@ Off-grid power's everyday sizing said in his words, in code (an off-grid sweep, 
   and its usable share, for the days of autonomy said (1 unless said).
 - **A panel for a battery** (`panel_for_battery`): the panel watts that refill a battery's usable charge in one
   sunny day (`SUN_HOURS` at `PANEL_DERATE`), and in two; lithium taken and said so unless lead-acid is said.
+- **Other sources and a battery's life** (a sweep, 2026-12-02): a creek's micro hydro (`micro_hydro`: head times
+  flow over 10, in watts), a small wind turbine's month at its site's average wind (`wind_power`, `WIND_FACTOR`), and
+  a deep-cycle battery's years and cycles by its kind (`battery_life`).
 
 Figures are the usual rules of thumb, said as such. Read only.
 """
@@ -282,8 +285,85 @@ def amp_hours_needed(context, words: str = "") -> str:
             f"about {ah:,.0f} Ah.{alts}")
 
 
+_HEAD = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s*(?:of\s*)?(?:head|drop|fall|vertical)\b|\b(?:head|drop|fall)\s*"
+                   r"(?:of|is)?\s*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\b", re.I)
+_FLOW = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:gpm|gallons?\s*(?:a|per|each)\s*min(?:ute)?)\b", re.I)
+
+
+def micro_hydro(context, words: str = "") -> str:
+    """For "how much power can I get from my creek?" or "a micro hydro with 50 feet of head and 30 gpm": its watts
+    about the feet of head times the gallons a minute over 10 (about half the water's power reaches the wire, a
+    small turbine's usual), and its kWh a day running round the clock; the rule and how to measure both when his words
+    give neither."""
+    said = str(words or "")
+    head, flow = _HEAD.search(said), _FLOW.search(said)
+    measure = ("Measure the flow by timing how long the creek takes to fill a 5-gallon bucket at a narrow spot (in "
+               "its driest month), and the head as the fall from the intake down to the turbine (a level and a pole, or "
+               "a long hose and a pressure gauge: 1 psi is 2.31 ft). Check your state's water-rights rules first.")
+    if not (head and flow):
+        return ("Micro hydro makes about the feet of head (the fall) times the gallons a minute, over 10, in watts, "
+                "round the clock: 50 ft of head and 30 gallons a minute is about 150 W, 3.6 kWh a day, more than most "
+                "solar arrays for its cost; a few feet of fall needs a lot of water. " + measure)
+    feet = float(head.group(1) or head.group(2))
+    gpm = float(flow.group(1))
+    watts = feet * gpm / 10
+    return (f"At {feet:g} ft of head and {gpm:g} gallons a minute: about {watts:,.0f} W, {watts * 24 / 1000:.1f} kWh a "
+            f"day running round the clock (about {watts * 24 * 30 / 1000:,.0f} kWh a month), at about half the water's "
+            "power reaching the wire, a small turbine's usual. Use the driest month's flow, and leave water in the "
+            "creek for its life. " + measure.split(". ", 1)[1])
+
+
+# a small turbine's capacity factor by the site's average wind, mph (the usual small-wind figures)
+WIND_FACTOR = ((8, 0.05), (10, 0.10), (12, 0.15), (99, 0.20))
+
+
+def wind_power(context, words: str = "") -> str:
+    """For "how much power does a wind turbine make?": a turbine's month and year at the site's average wind his words
+    give (its rated watts, 1,000 W unless said, times the hours at a capacity factor by the wind: `WIND_FACTOR`), and
+    what to know first (an average under about 10 mph makes little; a tower above the trees)."""
+    said = str(words or "")
+    rated = re.search(r"\b(\d+(?:\.\d+)?)\s*(kw|kilowatt|w|watts?)\b", said, re.I)
+    watts = (float(rated.group(1)) * (1000 if rated.group(2).lower().startswith("k") else 1)) if rated else 1000.0
+    speed = re.search(r"\b(\d{1,2}(?:\.\d+)?)\s*(?:mph|miles an hour|miles per hour)\b", said, re.I)
+    first = ("Wind needs a steady average: under about 10 mph a small turbine makes little, and it needs a tower 30 ft "
+             "above anything within 300 ft (trees, the house). A year of an anemometer on site, or your area's wind "
+             "map, tells you; in many places solar makes more for the money.")
+    if not speed:
+        rows = []
+        for mph in (8, 10, 12):
+            factor = next(f for top, f in WIND_FACTOR if mph <= top)
+            rows.append(f"at a {mph} mph average about {watts * 730 * factor / 1000:,.0f} kWh a month")
+        return f"A {watts:,.0f} W turbine makes " + ", ".join(rows) + ". " + first
+    mph = float(speed.group(1))
+    factor = next(f for top, f in WIND_FACTOR if mph <= top)
+    month = watts * 730 * factor / 1000
+    return (f"A {watts:,.0f} W turbine at a {mph:g} mph average makes about {month:,.0f} kWh a month, about "
+            f"{month * 12:,.0f} a year (about {factor:.0%} of its rating, a small turbine's usual at that wind). " + first)
+
+
+def battery_life(context, words: str = "") -> str:
+    """For "how long does a deep cycle battery last?": a battery's years and cycles by its chemistry (the one his
+    words name, else each), at the depth it's used to, and what makes it last."""
+    said = str(words or "")
+    rows = (("lithium", r"\b(?:lithium|lifepo4?|lfp)\b",
+             "Lithium iron phosphate (LiFePO4): about 3,000 to 6,000 cycles at 80% depth, 10 to 15 years; keep it above "
+             "freezing to charge, and never below about 10%."),
+            ("agm", r"\b(?:agm|gel|sealed)\b",
+             "AGM or gel: about 400 to 800 cycles at 50% depth, 4 to 7 years; never leave it low, and charge at its own "
+             "voltages."),
+            ("flooded", r"\b(?:flooded|wet|golf cart|lead[- ]acid|l16|6 ?v(?:olt)?)\b",
+             "Flooded lead-acid (golf cart, L16): about 500 to 1,200 cycles at 50% depth, 5 to 8 years (longer for the "
+             "big L16s); top up the water monthly, equalize now and then, and recharge fully each day."))
+    named = [text for _name, pattern, text in rows if re.search(pattern, said, re.I)]
+    tail = (" Going deeper shortens any of them (a lead-acid bank run to 80% lasts about half as many cycles), heat "
+            "shortens them, and a car's starting battery isn't one: drained deep every day, it wears out in months.")
+    return (" ".join(named) if named else "A deep-cycle battery's life by its kind: " + " ".join(t for *_, t in rows)) \
+        + tail
+
+
 def register_power_sum_actions(registry) -> None:
-    """Registers battery_run, charge_controller, inverter_size, amp_hours_needed and panel_for_battery (Power's): read only."""
+    """Registers battery_run, charge_controller, inverter_size, amp_hours_needed, panel_for_battery, micro_hydro,
+    wind_power and battery_life (Power's): read only."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -299,6 +379,12 @@ def register_power_sum_actions(registry) -> None:
          ("how many amp hours", "amp hours do i need"), ""),
         ("panel_for_battery", panel_for_battery, "The solar panel watts that recharge a battery of so many amp-hours.",
          ("solar panel to charge", "panel for a battery"), ""),
+        ("micro_hydro", micro_hydro, "The watts and kWh a day a creek's micro hydro makes from its head and flow.",
+         ("micro hydro", "power from my creek"), ""),
+        ("wind_power", wind_power, "What a small wind turbine makes a month at the site's average wind.",
+         ("wind turbine make", "wind power"), ""),
+        ("battery_life", battery_life, "How many years and cycles a deep-cycle battery lasts, by its kind.",
+         ("how long does a deep cycle battery last", "battery lifespan"), ""),
     ):
         registry.register(AssistantAction(name=name, domain="power", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn, ask=ask: fn(c, str(a.get("question") or "")) or ask,
