@@ -71,7 +71,8 @@ def brew_sugar(words: str) -> Optional[str]:
 # (what his words ask, the answer), checked in order; each asks for its subject with a quantity or how-to word
 RULES = (
     # a whole-turn sweep, 2026-12-03: these went to the model
-    (r"\bhard cider\b|\b(?:make|making|brew\w*|ferment\w*)\b[^?]*\bcider\b",
+    (r"^(?![^?]*\b(?:vinegar|mulled|donuts?|doughnuts?|bread|cake|sweet|press(?:ed)?)\b)(?:[^?]*\bhard cider\b|[^?]*\b(?:"
+     r"brew\w*|ferment\w*)\b[^?]*\bcider\b)",
      "Hard cider: fresh-pressed juice or store cider with no preservatives (sorbate or benzoate stop the yeast) into a "
      "sanitized carboy or bucket, a 5 g packet of cider or wine yeast for up to 6 gallons, an airlock, and 60 to 70 F. "
      "It ferments in 1 to 3 weeks; it's done when a hydrometer reads the same two days apart (about 1.000). Rack it "
@@ -133,7 +134,8 @@ RULES = (
     # a hide's, never his own skin in the sun (the review, 2026-12-02)
     (r"^(?![^?]*\b(?:sun\w*|tanning bed|my skin|face|legs|spray|lotion|tan lines?)\b)[^?]*?\b(?:tan|tanning|tanned)\b"
      r"[^?]*\b(?:hides?|skins?|pelts?|deer ?skin|leather)\b|\b(?:hides?|pelts?|deer ?skin)\b[^?]*"
-     r"\b(?:tan|tanning)\b|\bmak\w+ (?:my own |our own |some )?leather\b",  # "how do I make leather?" (2026-12-03)
+     r"\b(?:tan|tanning)\b|\bmak\w+ (?:my own |our own |some )?leather(?: (?:from|out of) [^?]{2,30}?)?\s*[?.!]*\s*$",
+     # "how do I make leather?" (2026-12-03), never "leather soft again" or a conditioner (the eleventh review)
      "Tanning a hide, in outline: flesh it (scrape every bit of fat and meat off on a beam), then either salt it to "
      "keep while you gather what you need, or go on: for buckskin, take the hair and grain off, soak it in a brain or "
      "egg-yolk solution, wring it, and work it soft by hand as it dries, then smoke it so it stays soft after a "

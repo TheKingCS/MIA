@@ -6,7 +6,8 @@ Producing things, through a whole turn (a sweep, 2026-12-03): "how much yeast fo
 yeast (now core/kitchen_sums.BREW_YEAST), "what welder should I buy for the farm?" got the projects' needs (now the shop
 rule it already had), and a maple boil's hours, hard cider, a simple forge (its rule too), welding a crack, a workbench's wood, a garden's compost
 and making leather went to the model. And the self-check of 35b7f2ea: egg profit "per dozen eggs" and a "guardian
-dog for goats" said their other ways.
+dog for goats" said their other ways. Its fresh review narrowed the crack, cider, leather, beer bread, boil and
+workbench rows.
 """
 
 from __future__ import annotations
@@ -52,3 +53,21 @@ def test_the_new_rules():
     assert making_facts.making_rule("how do I make leather?").startswith("Tanning a hide")
     assert making_facts.making_rule("how much apple cider vinegar for a recipe?") is None
     assert craft_rules.craft_rule(None, "how do I build a simple forge?").startswith("A forge needs a fire")
+
+
+def test_the_eleventh_reviews_cases():
+    """A crack in glass, concrete or cast iron is never the steel weld; plain cider, vinegar and leather care are never
+    brewing or tanning; beer bread is bread; syrup kept or sap waiting is never the boil (a fresh review of 764ee24c)."""
+    for said in ("how do I weld a crack in my windshield?", "how do I weld a crack in concrete?",
+                 "how do I weld a crack in a cast iron skillet", "how do I fix a crack in my workbench top",
+                 "what is the best workbench top finish"):
+        assert shop_facts.shop_rule(said) is None, said
+        assert "shop_rule" not in _routes(said), said
+    for said in ("how do I make cider?", "how do I make apple cider vinegar?", "how do I make mulled cider",
+                 "how do I make leather soft again", "how do I make leather conditioner"):
+        assert making_facts.making_rule(said) is None, said
+    assert making_facts.making_rule("how much sugar for 5 gallons of hard cider?").startswith("Hard cider is usually")
+    assert kitchen_sums.bread_yeast(None, "how much yeast for a loaf of beer bread?").startswith("For a loaf")
+    for said in ("how long does syrup keep after boiling?", "how long can sap sit before boiling?",
+                 "how long should I boil the syrup to sterilize jars"):
+        assert maple_syrup.say(None, said) != maple_syrup.BOIL, said

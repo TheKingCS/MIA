@@ -140,8 +140,9 @@ BREW_YEAST = ("Brewing yeast for 5 gallons: one 11 g packet of dry ale yeast for
 def bread_yeast(context, words: str = "") -> str:
     """For "how much yeast for a loaf of bread?": a packet (2 1/4 teaspoons, 7 g) a loaf of 3 to 4 cups of flour, for
     the loaves his words give; asks how many when they give none at all ("0 loaves"); a brew's yeast (beer, cider,
-    wine) is `BREW_YEAST`, never a loaf's."""
-    if re.search(r"\b(?:beer|ale|lager|brew\w*|wort|cider|wine|mead|kombucha)\b", str(words or ""), re.I):
+    wine) is `BREW_YEAST`, never a loaf's, and a loaf named for one ("beer bread") stays a loaf's."""
+    if re.search(r"\b(?:beer|ale|lager|brew\w*|wort|cider|wine|mead|kombucha)\b", str(words or ""), re.I) and not \
+            re.search(r"\b(?:loaf|loaves|bread|rolls?|buns?|pizza|dough|biscuits?)\b", str(words or ""), re.I):
         return BREW_YEAST  # a brew's, never a loaf's (`BREW_YEAST`)
     said = str(words or "").lower()
     found = re.search(r"\b(\d+|two|three|four|five|six)\s+loaves\b", said)

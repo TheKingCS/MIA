@@ -77,9 +77,11 @@ def taps_for(words: str) -> str:
 
 def say(context, words: str = "") -> str:
     """The taps and trees for the syrup his words want (a gallon when none is said), when to tap, what it takes and
-    how to finish it; how long the boil takes (`BOIL`); "when do I tap?" leads with when; "how many taps per tree?" a tree's taps by its size
+    how to finish it; how long boiling sap down takes (`BOIL`; never how long syrup keeps or sap sits); "when do I tap?" leads with when; "how many taps per tree?" a tree's taps by its size
     (`taps_for`)."""
-    if re.search(r"\bhow long\b[^?]*\b(?:boil\w*|evaporat\w*)\b", str(words or ""), re.I):
+    if re.search(r"\bhow long\b[^?]*\b(?:boil\w*|evaporat\w*)\b", str(words or ""), re.I) and re.search(
+            r"\bsap\b|\bboil\w* (?:it )?down\b", str(words or ""), re.I) and not re.search(
+            r"\b(?:keep|keeps|last|store|sit|sterili\w*|jars?|before)\b", str(words or ""), re.I):
         return BOIL  # the boil's hours (a whole-turn sweep, 2026-12-03)
     if re.search(r"\bhow many taps\b[^?]*\btrees?\b|\btaps (?:per|on|in|for) (?:a |each )?(?:\d+ ?(?:inch|in)\w* )?"
                  r"(?:maple )?tree\b", str(words or ""), re.I):

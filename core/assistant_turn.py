@@ -3453,7 +3453,7 @@ _OWN_TOOLS = (
                                     r"[^?]{0,30}\s*[?.!]*\s*$", re.I), True),
     # making things (core/making_facts, a sweep 2026-12-02), only when its table has the figure
     # pectin and cheese's time (a whole-turn sweep, 2026-12-03: they went to the model), hard cider and leather
-    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) make (?:hard )?cider|how (?:do|can) "
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) make hard cider|how (?:do|can) "
                                r"(?:i|we) make (?:my own )?leather(?: from (?:a |the )?hides?)?|how much pectin (?:for|in|do (?:i|we) (?:need|use) (?:for|in)|per) "
                                r"[^?]{3,40}?|how (?:do|should) (?:i|we) use pectin|how long (?:does|do|will) (?:it take to "
                                r"make |homemade )?(?:a )?(?:cheese|cheddar|mozzarella|ricotta)(?: take(?: to make)?| to "
@@ -3595,7 +3595,8 @@ _OWN_TOOLS = (
                              # a welder, a crack, a workbench (a whole-turn sweep, 2026-12-03: they went to the model)
                              r"(?:what|which) (?:kind of |type of )?welder (?:should|do) (?:i|we) (?:buy|get|need)(?: for "
                              r"(?:the |a |my )?(?:farm|homestead|shop))?|what(?:'s| is) (?:the |a )?(?:best|good) welder"
-                             r"(?: for [a-z ]{3,30}?)?|how (?:do|should|can) (?:i|we) weld (?:a |the )?crack(?: in [a-z ]{3,30}?)?|"
+                             r"(?: for [a-z ]{3,30}?)?|how (?:do|should|can) (?:i|we) weld (?:a |the )?crack(?! in (?:my |the |a )?(?:windshield|window|glass|"
+                             r"concrete|plastic|poly\w*|cast iron|engine|block|aluminum|skillet|pan|tank))(?: in [a-z ]{3,30}?)?|"
                              r"what(?:'s| is) the best wood for (?:a |my )?workbench(?: top)?|"
                              # a sweep, 2026-12-02: fence posts' spacing, stickering and drying lumber went to the model
                              r"how far apart (?:should|do|are|can) (?:the |my )?(?:fence |t-? ?)posts(?: (?:be|go))?(?: "
