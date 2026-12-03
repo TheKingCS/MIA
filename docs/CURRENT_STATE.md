@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and forty-seventh), by
+session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fiftieth), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -235,6 +235,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Friday" asked; "done" is Ready); brakes that grind, a chainsaw throwing its chain, splitting firewood, bread
   with no yeast, mice in the barn, what's eating the tomatoes; one debt's payoff (debt_math.say_one_paid_off),
   spending at a store kept and asked, his budget, cutting back.
+- 2026-12-03 (sweeps 148 to 150, reviewed fresh; last full run 10,132 passed): what he usually spends on a
+  category, what to save a month for a tractor by a day (buying_prices.save_monthly); his free time and what
+  needs him are the today plan's; a project's next step (project_manager.next_step); a timer, an alarm at a
+  time, a note and the weather said plainly; a command to her is never logged as done.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
