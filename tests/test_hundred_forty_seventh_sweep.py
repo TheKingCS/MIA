@@ -6,7 +6,7 @@ His money asked plainly, through a whole turn (a sweep, 2026-12-03): "when will 
 at Tractor Supply", "what did I spend at Tractor Supply?", "what's my monthly budget?" and "how can I cut my
 spending?" went to the model. Now one debt's payoff is its own minimum's (core/debt_math.say_one_paid_off, the debt
 named by a word of its name or its kind, only his own), a store is kept as what it was for and found again, the
-budget is its summary, and cutting back is cut_back's.
+budget is its summary, and cutting back is cut_back's. Its review's cases (the twenty-second) are here too.
 """
 
 from __future__ import annotations
@@ -43,9 +43,9 @@ def test_one_debt_paid_off():
 
 
 def test_a_store_kept_and_asked():
-    """"Spent $40 at" a store is an expense for it; asked "at" a store, its own words."""
-    found = assistant_turn._SPENT.match("I spent $40 at Tractor Supply")
-    assert found and found.group("what") == "Tractor Supply"
+    """"Spent $40 at" a store's name is read as the store (`_SPENT_AT`); asked "at" a store, its own words."""
+    found = assistant_turn._SPENT_AT.match("I spent $40 at Tractor Supply")
+    assert found and found.group("store") == "Tractor Supply"
     asked = assistant_turn._SPENT_ON_ASK.match("what did I spend at Tractor Supply?")
     assert asked and asked.group("what") == "Tractor Supply"
 
@@ -56,3 +56,30 @@ def test_the_budget_and_cutting_back():
         assert (assistant_turn._own_tool_for(E(assistant_actions=None), said) or (None,))[0] == "get_budget_summary", said
     assert assistant_turn._CUT_BACK.match("how can I cut my spending?")
     assert not assistant_turn._CUT_BACK.match("how can I cut my hair?")
+
+
+def test_the_twenty_second_reviews_cases():
+    """"At" only a store's capitalised name (never a time, an event or the door), the store beside what it was for;
+    a debt never by a lone "s"; an extra a month kept for the one debt named; a yeasted flatbread, a cheese kept and
+    splitting the bill are never these rows (a fresh review of bee0f298 and 03991a3c)."""
+    from core import kitchen_making, woods_rules
+
+    ran = []
+    context = E(assistant_actions=E(_actions={"add_expense": 1}, execute=lambda c, n, a: ran.append(a) or "ok"),
+                budget=None, flock=None)
+    for said in ("I paid $1200 at the end of the month", "I spent $9 at 3pm", "I paid $20 at the door",
+                 "I spent $5 at the gas station on snacks", "I paid $20 at Christmas"):
+        assistant_turn._spent_reply(context, said)
+        assert ran == [], said
+    assistant_turn._spent_reply(context, "I spent $60 at Walmart on groceries")
+    assert ran == [{"amount": 60.0, "category": "Groceries", "description": "Groceries at Walmart"}]
+    debts = [E(name="Ford F-150", debt_type="Auto Loan"), E(name="Lowe's Card", debt_type="Credit Card")]
+    assert debt_math.debt_named(debts, "how long until my truck's paid off") is None
+    budget = E(debt_payoff_priority=lambda: [E(debt=d) for d in _debts()])
+    more = debt_math.say_one_paid_off(E(budget=budget), "my truck", date(2026, 12, 3), extra=200.0)
+    assert "With $200.00 more a month: paid off in " in more
+    for said in ("how do I make flatbread with yeast", "how do I make cheese last longer"):
+        assert kitchen_making.making_food(None, said) is None, said
+    assert woods_rules.woods_rule(None, "what's the best way to split the bill?") is None
+    for said in ("how do I make money?", "how do I make friends?"):
+        assert not any(n == "making_food" and p.search(said) for n, p, _w in assistant_turn._OWN_TOOLS), said

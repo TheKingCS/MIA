@@ -57,8 +57,8 @@ RULES = (
      "top, strain, cool it fast (an ice bath), and skim the fat once cold. It keeps 4 to 5 days in the fridge, months "
      "frozen, or pressure-canned (10 lb at sea level, 20 min pints, 25 quarts) for the shelf."),
     # a whole-turn sweep, 2026-12-03: it went to the model
-    (r"\bbread\b[^?]*\b(?:without|with no|no) yeast\b|\b(?:no|without)[- ]yeast bread\b|\bsoda bread\b|\b(?:make|making) "
-     r"(?:a |some )?flat ?breads?\b",
+    (r"^(?![^?]*\bwith (?:yeast|instant yeast|dry yeast)\b|[^?]*\bpizza\b)(?:[^?]*\bbread\b[^?]*\b(?:without|with no|no) "
+     r"yeast\b|[^?]*\b(?:no|without)[- ]yeast bread\b|[^?]*\bsoda bread\b|[^?]*\b(?:make|making) (?:a |some )?flat ?breads?\b)",
      "Bread with no yeast: soda bread is the quickest loaf: 4 cups of flour, 1 tsp baking soda, 1 tsp salt and about 1 "
      "3/4 cups of buttermilk (or milk with a tablespoon of vinegar), mixed just until it holds, shaped into a round, "
      "an X cut on top, 30 to 40 minutes at 425 F until it sounds hollow underneath. Flatbread: 2 cups of flour, 1 tsp "
@@ -158,7 +158,7 @@ RULES = (
      "makes about a pound. Cream skimmed from your own raw milk: pasteurize it first (165 F for 15 seconds, or 145 F "
      "for 30 minutes) and cool it before churning."),
     (r"\b(?:make|making)\b (?:my own |homemade |fresh |some |a |my first )?cheese\b(?! (?:board|sauce|plate|ball|dip|"
-     r"cake|tray|platter))",
+     r"cake|tray|platter|last|keep|stay|melt|cave|press|grater|toast|sandwich|crisps?|straws?|biscuits?))",
      "A first cheese: farmer's cheese or queso blanco. Heat a gallon of milk to 185 F (that pasteurizes raw milk too), "
      "take it off the heat, stir in 1/4 to 1/3 cup of vinegar or lemon juice until it curdles, rest 10 minutes, drain "
      "the curds in cloth, salt them and press them an hour: about a pound. Then mozzarella (citric acid and rennet, "

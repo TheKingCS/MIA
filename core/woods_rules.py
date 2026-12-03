@@ -25,8 +25,8 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
     # a whole-turn sweep, 2026-12-03: it went to the model
-    (r"(?![^?]*\b(?:log splitter|splitter)\b[^?]*\b(?:buy|rent|size|ton)\b)\b(?:split|splitting)\b (?:fire ?wood|wood|"
-     r"logs?|rounds?)\b|\bbest way to split\b",
+    (r"(?![^?]*\b(?:log splitter|splitter)\b[^?]*\b(?:buy|rent|size|ton)\b)(?:\bhow (?:do|should|can|to) (?:i |we |you )?"
+     r"(?:best )?|\b(?:best|easiest|fastest|safest|right) way to )(?:split|splitting) (?:fire ?wood|wood|logs?|rounds?)\b",
      "Splitting firewood: a splitting maul (6 to 8 lb) for big rounds, a splitting axe for smaller ones. Stand the "
      "round on a chopping block, read it for the checks (cracks) in its end and hit along them, near the edge rather "
      "than the middle, and work off slabs round the outside. Feet apart, the block low enough that the head strikes "

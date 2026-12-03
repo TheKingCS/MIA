@@ -114,12 +114,12 @@ _PLAIN = {"loan", "the", "my", "our", "card", "debt", "account", "payment", "bil
 def debt_named(debts: list, words: str):
     """Pure logic. His one debt his words name: a word of its name (past "loan", "card" and the like) said, else its
     kind ("my credit card", "the car loan", "student loan", `_KINDS`) when only one debt is that kind; None when
-    none or two are named."""
+    none or two are named. Words of two letters or more only (the "s" of "truck's" is never "Lowe's")."""
     import re
 
     text = str(words or "").lower()
-    said = set(re.findall(r"[a-z]+", text))
-    named = [d for d in debts if set(re.findall(r"[a-z]+", str(getattr(d, "name", "")).lower())) - _PLAIN & said]
+    said = set(re.findall(r"[a-z]{2,}", text))  # never the s of "truck's" against "Lowe's" (the review)
+    named = [d for d in debts if set(re.findall(r"[a-z]{2,}", str(getattr(d, "name", "")).lower())) - _PLAIN & said]
     if not named:
         kind = next((k for k, pattern in _KINDS.items() if re.search(pattern, text)), None)
         named = [d for d in debts if kind and getattr(d, "debt_type", "") == kind]
@@ -130,11 +130,12 @@ _KINDS = {"Credit Card": r"\bcredit cards?\b", "Auto Loan": r"\b(?:car|truck|aut
           "Student Loan": r"\bstudent loans?\b", "Medical Debt": r"\bmedical (?:debt|bills?)\b"}
 
 
-def say_one_paid_off(context, words: str, today: Optional[date] = None) -> Optional[str]:
+def say_one_paid_off(context, words: str, today: Optional[date] = None, extra: float = 0.0) -> Optional[str]:
     """For "when will my truck be paid off?" (a whole-turn sweep, 2026-12-03: it went to the model): the one debt his
     words name (`debt_named`), on its own minimum at its rate (`simulate` of it alone): the month it's paid off, how
     many months that is and the interest till then; that the other debts' minimums rolled onto it would bring it
-    sooner. None when his words name none of his debts (the model's, or all of them: say_debt_free)."""
+    sooner; with `extra` a month said, how much sooner that brings it and the interest it saves (the review). None
+    when his words name none of his debts (the model's, or all of them: say_debt_free)."""
     from core.region import money
 
     budget = getattr(context, "budget", None)
@@ -148,9 +149,13 @@ def say_one_paid_off(context, words: str, today: Optional[date] = None) -> Optio
     if one.months is None:
         return (f"{debt.name}'s {money(debt.minimum_payment)} minimum doesn't cover its interest, so it's never paid off "
                 "at that: anything more a month starts bringing it down.")
-    return (f"{debt.name}: paid off in {one.debt_free}, {one.months} months from now at its {money(debt.minimum_payment)} "
-            f"minimum, with about {money(one.interest)} in interest till then."
-            + (" Sooner once your other debts are paid and their payments go to it." if len(debts) > 1 else ""))
+    said = (f"{debt.name}: paid off in {one.debt_free}, {one.months} months from now at its "
+            f"{money(debt.minimum_payment)} minimum, with about {money(one.interest)} in interest till then.")
+    more = simulate([debt], extra, today or date.today()) if extra else None
+    if more is not None and more.months is not None and more.months < one.months:
+        said += (f" With {money(extra)} more a month: paid off in {more.debt_free}, {one.months - more.months} months "
+                 f"sooner, saving about {money(one.interest - more.interest)} in interest.")
+    return said + (" Sooner once your other debts are paid and their payments go to it." if len(debts) > 1 else "")
 
 
 def say_debt_free(context, extra: float = 0.0, today: Optional[date] = None) -> str:

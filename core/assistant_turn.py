@@ -688,9 +688,16 @@ _AND_HOURS = re.compile(r"\band\s+(?:i\s+\w+(?:\s+in)?\s+)?(?:\d+(?:\.\d+)?|an?|
                         r"eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)\b",
                         re.I)
 _AMOUNT = r"(?:\$\s?(?P<d>\d[\d,]*(?:\.\d{1,2})?)|(?P<n>\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars|bucks))"
-# "at" a store keeps the store as what it was for (a sweep, 2026-12-03: "I spent $40 at Tractor Supply" went to the model)
-_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+(?:on|for|at)\s+(?P<what>.+?)"
+_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+(?:on|for)\s+(?P<what>.+?)"
                     r"\s*[.!]*\s*$", re.I)
+# "I spent $40 at Tractor Supply (on fencing)": a store's own name, capitalised, kept beside what it was for (a sweep,
+# 2026-12-03); never a time, a day, a season or an event ("at 3pm", "at the end of the month", "at the door": the
+# review), which stay the model's
+_SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
+                       r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
+_NOT_A_STORE = re.compile(r"^(?:Christmas|Easter|Thanksgiving|Halloween|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|"
+                          r"Sunday|January|February|March|April|May|June|July|August|September|October|November|"
+                          r"December|Noon|Midnight|Lunch|Dinner|Breakfast|Closing|Church|School|Work|Home)\b")
 _BOUGHT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:bought|purchased)\s+(?P<what>.+?)\s+for\s+" + _AMOUNT +
                      r"\s*[.!]*\s*$", re.I)
 # What it was for, by its words: the budget's categories (core/budget_manager.EXPENSE_CATEGORIES)
@@ -774,7 +781,8 @@ def _spent_reply(context, prompt: str):
     bill's to mark paid, never a stray expense (the cross-route review). A second thing after "and" ("...and 2 hours
     on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s.
     Gas bought by the gallon for one of his vehicles ("I bought 10 gallons of gas for $35") is a fill-up
-    (core/fuel_log: the gallons and odometer kept with the money)."""
+    (core/fuel_log: the gallons and odometer kept with the money). "I spent $60 at Walmart on groceries" is kept as
+    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door")."""
     said = prompt.replace("’", "'").strip()
     actions = getattr(context, "assistant_actions", None)
     try:
@@ -784,6 +792,11 @@ def _spent_reply(context, prompt: str):
             return actions.execute(context, "log_fill_up", {"question": said})
     except Exception:
         log.exception("Couldn't keep the fill-up")
+    at = _SPENT_AT.match(said)
+    if at and not _NOT_A_STORE.match(at.group("store")):  # the store kept beside what it was for (its category's)
+        amount = at.group("d") or at.group("n")
+        said = f"I spent ${amount} on " + (f"{at.group('what').strip()} at " if at.group("what") else "") + \
+            at.group("store")
     found = _SPENT.match(said) or _BOUGHT.match(said)
     if not found or "?" in said:
         return None
@@ -3040,7 +3053,7 @@ _OWN_TOOLS = (
                              r"debt[- ]free|how long will it take (?:me |us )?to pay off (?:my|our|all (?:my|our)) "
                              r"debts?|"
                              # one debt (a whole-turn sweep, 2026-12-03: it went to the model): the tool says that one
-                             r"when (?:will|is|'s) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:be )?paid off|how long (?:until|"
+                             r"when(?: will| is|'s) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:be )?paid off|how long (?:until|"
                              r"till|before) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:is |gets )?paid off|how long (?:will it "
                              r"take )?to pay off (?:my|our|the) [a-z][a-z' ]{1,30}?|when (?:do|will) "
                              r"(?:i|we) (?:have|get) (?:my|our|the) [a-z][a-z' ]{1,30}? paid off)\s*[?.!]*\s*$", re.I), True),
@@ -4681,7 +4694,9 @@ _OWN_TOOLS = (
     ("animal_care", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:get rid of|keep out|control|stop) (?:the )?(?:mice|"
                                r"rats|rodents) (?:in|out of|from|around) (?:the|my|our) (?:barn|coop|chicken coop|hen ?house|"
                                r"feed room|run)\s*[?.!]*\s*$", re.I), True),
-    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) make [a-z][a-z' -]{2,50}?\s*[?.!]*\s*$",
+    ("making_food", re.compile(r"^(?!.*\b(?:money|friends?|websites?|apps?|beds?|time|sure|sense|a living|plans?|decisions?|"
+                               r"changes?|calls?|appointments?|reservations?|payments?|copies|copy|lists?|room|space)\b)\s*"
+                               r"(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) make [a-z][a-z' -]{2,50}?\s*[?.!]*\s*$",
                                re.I), True),
     # what a dozen costs him (a whole-turn sweep, 2026-12-03: it went to the model): the flock's feed cost a dozen
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|our|the) (?:egg )?costs? (?:per|a) dozen(?: "

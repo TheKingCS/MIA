@@ -22,19 +22,20 @@ from core.today import describe, today_items
 
 def _action_debt_free(context, arguments: dict) -> str:
     """Tool debt_free: when he's debt-free at the minimums and with extra a month (core/debt_math.say_debt_free); one
-    debt his words name, when it's paid off (core/debt_math.say_one_paid_off)."""
+    debt his words name, when it's paid off, with the extra a month he said on it (core/debt_math.say_one_paid_off)."""
     import re as _re
 
     from core.debt_math import say_debt_free, say_one_paid_off
 
-    one = say_one_paid_off(context, str(arguments.get("question") or ""))
-    if one:
-        return one
     # only an amount said as more a month ("$300 more", "an extra 200 a month"), never a year or a goal's number
     said = _re.search(r"(?:extra|another|additional)\s+\$?\s?(\d[\d,]*(?:\.\d+)?)|\$?\s?(\d[\d,]*(?:\.\d+)?)\s*"
                       r"(?:dollars\s+|bucks\s+)?(?:more|extra)\b", str(arguments.get("question") or ""), _re.I)
     extra = float((said.group(1) or said.group(2)).replace(",", "")) if said else 0.0
-    return say_debt_free(context, extra if 0 < extra < 50000 else 0.0)
+    extra = extra if 0 < extra < 50000 else 0.0
+    one = say_one_paid_off(context, str(arguments.get("question") or ""), extra=extra)  # its extra kept (the review)
+    if one:
+        return one
+    return say_debt_free(context, extra)
 
 
 def _action_offgrid_next(context, arguments: dict) -> str:
