@@ -6,7 +6,8 @@ The day's power and the water tank, through a whole turn (a sweep, 2026-12-03): 
 "is my water tank full?" and "the cistern is at 800 gallons" went to the model. Now the day's power is his loads'
 (core/power_picture.use_today, with today's solar when logged), a tank's level asked is its last reading and the days
 it carries (core/water_budget.tank_said, the model's with none logged), and a level said is kept (log_water_level,
-never a fuel or septic tank).
+never a fuel or septic tank). Its review: a tank's size is never its level, and a question about someone needs a
+verb after its subject.
 """
 
 from __future__ import annotations
@@ -47,3 +48,16 @@ def test_a_level_said():
     assert assistant_turn._told_reply(context, "the cistern is at 800 gallons") == "ok"
     assert ran == [("log_water_level", {"tank": "cistern", "gallons": 800.0})]
     assert assistant_turn._told_reply(context, "the septic tank has 900 gallons") is None
+
+
+def test_the_nineteenth_reviews_cases():
+    """Any subject needs a verb after it to be a question ("Did Christmas shopping" is done); a tank's size is never
+    its level (a fresh review of a2653731 and 737ece8e)."""
+    from core import did_it
+
+    for said in ("Did Christmas shopping", "did the mail today", "did the customer orders"):
+        assert did_it.activities(said)[0], said
+    for said in ("did my wife buy milk", "did Sarah buy eggs", "did mom call"):
+        assert did_it.activities(said) == ([], False), said
+    assert not assistant_turn._TANK_SAID.match("the cistern is 1500 gallons")
+    assert assistant_turn._TANK_SAID.match("the tank is down to 200 gallons")

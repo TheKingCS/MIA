@@ -82,14 +82,12 @@ _EXERCISE = re.compile(r"\b(push-?ups?|pull-?ups?|sit-?ups?|chin-?ups?|squats?|l
 # "did my son feed the dog", "did the dog get its shot", "did Mom call": a question about someone or something else, a
 # verb after its subject; never "did the dishes", "did the laundry this morning" or "did my homework and the dishes"
 # (the sixteenth review: spoken questions come with no "?")
-_ASKS_OF_SOMEONE = re.compile(
-    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) )?(?:wife|husband|"
-    r"son|daughter|kids?|children|boy|girl|neighbou?r|mom|dad|mother|father|brother|sister|friend|vet|farrier|"
-    r"mail(?:man| carrier)?|plumber|electrician|landlord|tenant|boss|partner|guy|buyer|customer)|[A-Z][A-Za-z]+) [a-z']+\b|"
-    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) [a-z']+) (?:get|got|come|came|call|text|email|write|answer|feed|finish|eat|take|pay|leave|send|bring|fix|do|make|"
-    r"show|win|lose|arrive|clean|check|close|lock|start|stop|need|want|say|see|hear|know|walk|water|mow|pick|drop|run|"
-    r"work|happen|break|die|lay|hatch|go|ship|deliver|order|sign|reply|respond|wake|sleep|move|visit|stop by|been|"
-    r"buy|cook|put|give|return|use|bring|find|fall|eat|drink)\b")
+_ASKS_OF_SOMEONE = re.compile(  # any subject, then a verb from the list: "Did Christmas shopping" stays done (the review)
+    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) [a-z']+|[A-Z][A-Za-z]+|mom|dad|grandma|grandpa) "
+    r"(?:get|got|come|came|call|text|email|write|answer|feed|finish|eat|take|pay|leave|send|bring|fix|do|make|show|win|"
+    r"lose|arrive|clean|check|close|lock|start|stop|need|want|say|see|hear|know|walk|water|mow|pick|drop|run|work|"
+    r"happen|break|die|lay|hatch|go|ship|deliver|order|sign|reply|respond|wake|sleep|move|visit|stop by|been|buy|cook|"
+    r"put|give|return|use|find|fall|drink|bake|sell|tell|ask|forget|remember|hit|let|show up|text back|call back)\b")
 
 
 def activities(text: str) -> tuple[list[str], bool]:

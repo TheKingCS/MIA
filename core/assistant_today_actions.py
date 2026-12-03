@@ -372,7 +372,7 @@ def _action_set_preparedness(context, arguments: dict) -> str:
     (core/firewood.py), and the roof he catches rain from (core/water_budget.py). A propane rate in pounds an hour
     (`generator_lb_per_hour`, as manuals give it) is turned to gallons; "gas" or "petrol" is gasoline, "LP" propane.
     Each is checked against a sensible range; one out of range is said and not kept. His battery bank's chemistry
-    (`battery_type`: lithium or lead-acid) is kept for when to start the generator. Returns what was set."""
+    (`battery_type`: lithium or lead-acid, "deep cycle lithium" lithium) is kept for when to start the generator. Returns what was set."""
     from core import person_settings
     from core.power_ready import PROPANE_LB_A_GALLON, SAID_AS
 
@@ -407,8 +407,8 @@ def _action_set_preparedness(context, arguments: dict) -> str:
             problems.append("the generator's fuel is gasoline, diesel, kerosene or propane")
     battery = str(arguments.get("battery_type", "") or "").strip().lower()
     if battery:  # his bank's chemistry, for when to start the generator (core/power_picture.run_generator: the review)
-        kind = ("lead-acid" if re.search(r"\b(?:lead|agm|flooded|gel|deep cycle)\b", battery) else
-                "lithium" if re.search(r"\b(?:lithium|lifepo4?|lfp|li-?ion)\b", battery) else "")
+        kind = ("lithium" if re.search(r"\b(?:lithium|lifepo4?|lfp|li-?ion)\b", battery) else  # "deep cycle lithium"
+                "lead-acid" if re.search(r"\b(?:lead|agm|flooded|gel|deep cycle)\b", battery) else "")
         if kind:
             person_settings.put(context, "power.battery_type", kind)
             said.append(f"battery type {kind}")

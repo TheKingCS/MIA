@@ -1705,10 +1705,11 @@ _PAID_BILL_SAID = re.compile(r"^\s*(?:i |we )?(?:just )?paid (?:the |my |our )?(
                         r"(?P<amt>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|this morning))?\s*[.!]?\s*$", re.I)
 _OWE_SAID = re.compile(r"^\s*(?:[Ii] |[Ww]e )(?:still )?owe (?:the )?(?P<who>[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?) \$(?P<amt>\d[\d,]*(?:\.\d{1,2})?)"
                        r"(?: (?:for|from) (?P<why>[a-z][a-z ]{1,30}?))?\s*[.!]?\s*$")  # his own words' capital: a name
-# a water tank's level said (a whole-turn sweep, 2026-12-03: "the cistern is at 800 gallons" went to the model)
+# a water tank's level said (a whole-turn sweep, 2026-12-03: "the cistern is at 800 gallons" went to the model);
+# "the cistern is 1500 gallons" is its size, never a level (the review)
 _TANK_SAID = re.compile(r"^\s*(?:the |my |our )?(?P<tank>(?:rain ?water |water |big |house |barn |garden )?(?:cistern|water "
-                        r"tank|tank|rain barrels?|barrels?|ibc(?: tote)?|tote))(?:'s| is| has| reads)? (?:at |about |around "
-                        r"|got )?(?P<g>\d[\d,]*(?:\.\d+)?) ?(?:gallons|gal)\b(?: (?:left|in it|now|today))?\s*[.!]?\s*$", re.I)
+                        r"tank|tank|rain barrels?|barrels?|ibc(?: tote)?|tote))(?:'s at| is at| is down to| is up to| has(?: got)?| "
+                        r"reads| is reading)(?: about| around)? (?P<g>\d[\d,]*(?:\.\d+)?) ?(?:gallons|gal)\b(?: (?:left|in it|now|today))?\s*[.!]?\s*$", re.I)
 _FREEZER_AT = re.compile(r"^\s*(?:the |my |our )?(?:chest |upright |deep |shop |garage |house )?freezer(?:'s| is)? (?:at|"
                          r"reads?|says|showing|shows|running at) (?P<t>-?\d{1,2})\s*(?:degrees|°)?\s*(?:(?P<c>c|celsius|"
                          r"centigrade)|f|fahrenheit)?(?: (?:right now|now|today|this morning))?\s*[.!]?\s*$", re.I)
