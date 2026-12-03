@@ -2363,7 +2363,13 @@ _OWN_TOOLS = (
                                      r"the |our )?(?:\d+(?:\.\d+)? ?-?(?:ah|amp ?hours?) )?(?:\d+ ?v(?:olt)? )?(?:\d+(?:\.\d+)? ?-?"
                                      r"(?:ah|amp ?hours?) )?(?:lithium |lead[- ]acid |agm |deep[- ]cycle )?(?:battery|batteries)"
                                      r"\s*[?.!]*\s*$", re.I), True),
-    ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big "
+    ("battery_size", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                # one appliance's battery (a sweep, 2026-12-02: these went to the model)
+                                r"(?:how big (?:a |of a )?|what size (?:of )?|how many )batter(?:y|ies)(?: bank)? "
+                                r"(?:do (?:i|we) need |would (?:i|we) need |should (?:i|we) get )?(?:for|to run|to "
+                                r"power|to keep) (?:a |an |my |the |our )?(?:chest |upright |deep |small |mini )?(?:freezer|fridge|refrigerator|well pump|cpap|incubator|heat lamp|sump pump|fish tank heater|(?:electric )?fence charger|aquaponics pumps?)(?: (?:running|going|on))?(?: for (?:a|one|\d+|two|three) "
+                                r"(?:days?|nights?))?|"
+                                r"(?:how much (?:solar )?battery(?: storage| capacity| bank)?|how big "
                                 r"(?:of )?an? battery(?: bank)?|how many kwh of batter(?:y|ies)|how many batteries) (?:do|"
                                 r"would|should) (?:i|we) need(?: for (?:\d+ days?|the house|my essentials|off grid|backup|"
                                 r"(?:my|the|our) solar|solar))?|how many batteries for (?:my|the|our) (?:solar|house|essentials|"
@@ -3804,7 +3810,11 @@ _OWN_TOOLS = (
                                r"what (?:can|could|should) (?:i|we) (?:make and )?sell(?: to (?:make|earn|bring in) (?:some |"
                                r"more |extra )?(?:money|cash|income))?(?: (?:this|next) (?:week|month))?)(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
-    ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:how much solar(?: power| panels?| capacity)? (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
+    ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # one appliance's panels (a sweep, 2026-12-02: these went to the model)
+                              r"how (?:many solar panels|much solar(?: power)?|big (?:a )?solar (?:panel|system|setup)) "
+                              r"(?:do (?:i|we) need |would (?:i|we) need )?(?:for|to run|to power) (?:a |an |my |the |our )?(?:chest |upright |deep |small |mini )?(?:freezer|fridge|refrigerator|well pump|cpap|incubator|heat lamp|sump pump|fish tank heater|(?:electric )?fence charger|aquaponics pumps?)|"
+                              r"how much solar(?: power| panels?| capacity)? (?:do|would|will) (?:i|we) need|how (?:big|large) (?:a )?"
                               r"solar (?:system|array|setup) (?:do|would) (?:i|we) need|how many solar panels (?:do|would|"
                               r"will) (?:i|we) need|size (?:my|a) solar (?:system|array|setup)|"
                               # the room panels take (a sweep, 2026-12-01: "how many square feet of solar panels for

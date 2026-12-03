@@ -15,7 +15,8 @@ names its figures as the usual extension or trade figures they are, and uses his
   with the carbon monoxide rule and a transfer switch.
 - **A generator's own watts** (`generator_can`): whether one of so many watts runs the loads his words name
   (running with headroom, and a motor's start), or how long it runs a light load like a freezer.
-- **Battery storage** (`battery_size`): his essentials' kWh a day, for the days without sun his words say (two unless
+- **Battery storage** (`battery_size`; one appliance named alone, `appliance_battery`: a day and two sunless days,
+  in kWh and 12 V amp-hours, with the inverter it takes): his essentials' kWh a day, for the days without sun his words say (two unless
   said), with the inverter's loss (`INVERTER`, about 10%), over the share a battery can give (`USABLE`: about 90% for
   lithium iron phosphate, 50% for lead-acid).
 - **A wood stove's winter** (`cords_a_winter`): a house's heat a winter (40 to 80 million BTU) over a seasoned
@@ -229,10 +230,124 @@ def generator_can(rated: float, named: list, mine: bool, said: str) -> str:
     return verdict + note + well
 
 
-def battery_size(context, words: str = "") -> str:
-    """The battery his essentials take for the days without sun his words say (two unless said)."""
+# the whole place or his essentials, never one appliance of it ("the house freezer" is a freezer: the review)
+_WHOLE = re.compile(r"\b(?:essentials|(?:the|my|our|a|whole) (?:house|home|cabin)(?!\s+(?:freezer|fridge|refrigerator|"
+                    r"pump|well))|everything|whole|off[- ]?grid|backup system|solar system)\b", re.I)
+_DAY_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
+# kinds a battery's sizing tells apart, never a full fridge or a chest freezer (the review): (name, watts, hours a day)
+_OWN_KINDS = (("mini fridge", 60, 10.0), ("upright freezer", 120, 10.0))
+
+
+def _days_said(words: str) -> Optional[float]:
+    """Pure logic. The days his words say: "3 days", "three nights", "a week" (7), "a weekend" (2); None for none."""
+    if re.search(r"\ba weekend\b", words, re.I):
+        return 2.0
+    week = re.search(r"\b(a|one|two|\d+)\s+weeks?\b", words, re.I)
+    if week:
+        raw = week.group(1).lower()
+        return 7.0 * (float(raw) if raw.isdigit() else _DAY_WORDS[raw])
+    found = re.search(r"\b(\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven)\s+(?:full )?(?:days?|nights?)\b", words,
+                      re.I)
+    if not found:
+        return None
+    raw = found.group(1).lower()
+    return float(raw) if raw[0].isdigit() else float(_DAY_WORDS[raw])
+
+
+def _appliances_named(context, words: str) -> list:
+    """The appliances his words name, one for each named ("the fridge and the freezer" is two, split on "and" and
+    commas): the best-named load of his own and the typical and common ones (core/power_picture), so "a heat lamp" is
+    never the lights too, "a fish tank heater" never the stock tank's, "a mini fridge" never a full one and "the freezer
+    in the shop" only the shop freezer (the review); each with `mine`."""
     from core import power_picture
 
+    if getattr(context, "config", None) is not None:
+        own, mine = power_picture.loads(context)
+    else:
+        own, mine = [], False
+    rows = [dict(r, mine=mine) for r in own]
+    names = {r["name"].lower() for r in rows}
+    rows += [dict(r, mine=False) for r in power_picture.common_rows() if r["name"].lower() not in names]
+    rows += [{"name": n, "watts": w, "hours": h, "kwh_day": round(w * h / 1000, 2), "mine": False}
+             for n, w, h in _OWN_KINDS if n not in names]
+    picked = []
+    for part in re.split(r",|\band\b|\bplus\b|&", words, flags=re.I):
+        said = power_picture._said(part)
+        scored = [(power_picture._named(r, said), r) for r in rows]
+        scored = [(n, r) for n, r in scored if n]
+        if not scored:
+            continue
+
+        def whole(row):
+            """Whether every word of the load's name was said."""
+            return all(w in said or w.rstrip("s") in said for w in re.findall(r"[a-z]+", row["name"].lower()))
+
+        # the most words said, then every word of its name said ("a fridge" is a refrigerator, never a mini fridge)
+        best = max(scored, key=lambda x: (x[0], whole(x[1])))[1]
+        if best not in picked:
+            picked.append(best)
+    return [r for r in picked if r["kwh_day"] > 0]
+
+
+def appliance_battery(context, words: str = "") -> Optional[str]:
+    """For "how big a battery do I need for a fridge?": the battery for the appliances his words name
+    (`_appliances_named`: his own loads, else a typical one's, said one by one), for the days his words say
+    (`_days_said`), else a day and two days without sun, in kWh and amp-hours at 12 V, lithium and lead-acid
+    (`INVERTER`, `USABLE`), with the inverter their running watts together and a motor's start-up take (about three
+    times the running watts, never less than 1,000 W for a compressor); None when his words name none, or the whole
+    house or his essentials."""
+    said = str(words or "")
+    if _WHOLE.search(said):
+        return None
+    rows = _appliances_named(context, said)
+    if not rows:
+        return None
+    need = sum(r["kwh_day"] for r in rows)
+    names = " and ".join(("your " if r["mine"] else "typical " if r["name"].lower().endswith("lights") else
+                          "a typical ") + r["name"] for r in rows)
+    plural = len(rows) > 1 or rows[0]["name"].lower().endswith("lights")
+    said_days = _days_said(said)
+
+    def sized(days):
+        """The lithium and lead-acid kWh and 12 V amp-hours for `days`."""
+        lfp = need * days / INVERTER / USABLE["lithium"]
+        lead = need * days / INVERTER / USABLE["lead-acid"]
+        return (f"about {lfp:.1f} kWh of lithium iron phosphate ({lfp * 1000 / 12:,.0f} Ah at 12 V) or {lead:.1f} kWh "
+                f"of lead-acid ({lead * 1000 / 12:,.0f} Ah)")
+
+    if said_days:
+        span = f"For {said_days:g} day{'' if said_days == 1 else 's'}: {sized(said_days)}"
+    else:
+        span = f"For a day: {sized(1)}; for 2 days without sun: {sized(2)}"
+    motor = any(re.search(r"\b(?:fridge|refrigerator|freezer|pump|compressor|air condition\w*|dehumidifier)\b",
+                          r["name"], re.I) for r in rows)
+    running = sum(r["watts"] for r in rows)  # all of them at once
+    if motor:
+        size = max(1000, math.ceil(running * 3 / 500) * 500)  # a compressor's or motor's start, about 3 times
+        inverter = (f" The inverter has to carry {running:,.0f} W running and a compressor's or motor's start-up, about "
+                    f"3 times that for a moment: a pure sine inverter of about {size:,} W or more.")
+    else:
+        inverter = f" The inverter has to carry {running:,.0f} W running, with some room to spare."
+    typical = next((r for r in rows if not r["mine"]), None)
+    tell = ""
+    if typical is not None:
+        name = typical["name"] if typical["name"] == "CPAP" else typical["name"].lower()
+        verb = "draw" if name.endswith("lights") else "draws"
+        tell = (f" Tell me yours, like \"my {name} {verb} {typical['watts']:g} watts for {typical['hours']:g} hours a "
+                "day\", and it's your number.")
+    return (f"{names[0].upper()}{names[1:]} use{'' if plural else 's'} about {need:.2g} kWh a day. {span}."
+            + inverter + tell)
+
+
+
+def battery_size(context, words: str = "") -> str:
+    """The battery his essentials take for the days without sun his words say (two unless said); one or two
+    appliances named alone ("for a fridge") are `appliance_battery`'s (a sweep, 2026-12-02)."""
+    from core import power_picture
+
+    alone = appliance_battery(context, words)
+    if alone:
+        return alone
     rows, mine = power_picture.loads(context)
     need = sum(r["kwh_day"] for r in rows)
     if not need:

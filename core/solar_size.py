@@ -93,7 +93,7 @@ def say(context, what: str = "", words: str = "") -> str:
     """The answer (see the module's opening); a question about the solar he has goes to the power picture, and one
     about the room panels take to `panel_area`. A follow-up's own words decide its figures and whether it's the
     house or the essentials; for the essentials, only the loads his words (and the question they follow) name, when
-    they name some."""
+    they name some (a fridge named is one of them, never the house's bill: a sweep, 2026-12-02)."""
     from core import eng_calcs, power_picture
 
     asked = str(words or "").split(" (after:")[0]  # his own words, never the tool's "essentials" label
@@ -109,8 +109,10 @@ def say(context, what: str = "", words: str = "") -> str:
         found = _number(own, pattern)
         return found if found is not None else _number(words, pattern)
 
-    house = re.compile(r"whole house|the house|whole home", re.I)
-    backup = re.compile(r"essential|backup|off.?grid|well pump|freezer|outage|the pumps", re.I)
+    # his house named is the house, a fridge in it or not (the review, 2026-12-02)
+    house = re.compile(r"whole house|the house|whole home|\b(?:my|our) (?:house|home)\b(?!\s+(?:freezer|fridge))", re.I)
+    # a fridge named is one of the essentials too (a sweep, 2026-12-02: it was sized as the whole house's bill)
+    backup = re.compile(r"essential|backup|off.?grid|well pump|freezer|fridge|refrigerator|outage|the pumps", re.I)
     essentials = (bool(backup.search(own)) and not house.search(own)) if (house.search(own) or backup.search(own)) \
         else bool(backup.search(words))
     sun = figure(r"(?:peak\s*)?sun\s*hours?")
