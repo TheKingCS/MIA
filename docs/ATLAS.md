@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2253 files, 467,869 lines; 2253 files describe themselves; 24,704 of 24,850 classes and functions are documented.
+2254 files, 468,005 lines; 2254 files describe themselves; 24,710 of 24,856 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 255,856 lines; 11,974 of 12,052 classes and functions documented
+850 files, 255,934 lines; 11,976 of 12,054 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-988 files, 128,441 lines; 10,348 of 10,416 classes and functions documented
+989 files, 128,499 lines; 10,352 of 10,420 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1501,6 +1501,7 @@
 - `tests/test_hundred_forty_first_sweep.py`: Growing and raising food, through a whole turn (a sweep, 2026-12-03): "what seeds should I start this month?", "what's the incubator temperature?", "when do I need to rotate my pasture?" and "what's my food self sufficiency?" went to the model. Now the seeds are his seed-starting dates from his fros
 - `tests/test_hundred_forty_fourth_sweep.py`: What the homestead produced, through a whole turn (a sweep, 2026-12-03): "how much is my garden worth?", "how much did I save by growing my own food?", "how many pounds of food did I grow?", "what's my best producing crop?", "what's my egg cost per dozen?" and "log 12 eggs today" went to the model. 
 - `tests/test_hundred_forty_second_sweep.py`: Off grid and making money, through a whole turn (a sweep, 2026-12-03): "how do I heat my house without power?", "how much water do I need per person?", "what can I build and sell?", "how much is my time worth?", "what's a good first homestead project?", "how do I save seeds from tomatoes?" and "when
+- `tests/test_hundred_forty_seventh_sweep.py`: His money asked plainly, through a whole turn (a sweep, 2026-12-03): "when will my truck be paid off?", "I spent $40 at Tractor Supply", "what did I spend at Tractor Supply?", "what's my monthly budget?" and "how can I cut my spending?" went to the model. Now one debt's payoff is its own minimum's (
 - `tests/test_hundred_forty_sixth_sweep.py`: The homestead's how-tos, through a whole turn (a sweep, 2026-12-03): a truck's brakes grinding, a chainsaw throwing its chain, a chickens' waterer that won't freeze, splitting firewood, bread with no yeast, cheese from goat milk, mice in the barn and what's eating the tomatoes went to the model. Eac
 - `tests/test_hundred_forty_third_sweep.py`: His day and week asked plainly, through a whole turn (a sweep, 2026-12-03): "what should I focus on this week?", "what am I forgetting?", "what do I need to buy at the store?" and "how much feed do the chickens have left?" went to the model. Now the week is get_week's, what he's forgetting is today'
 - `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa

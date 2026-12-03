@@ -688,7 +688,8 @@ _AND_HOURS = re.compile(r"\band\s+(?:i\s+\w+(?:\s+in)?\s+)?(?:\d+(?:\.\d+)?|an?|
                         r"eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)\b",
                         re.I)
 _AMOUNT = r"(?:\$\s?(?P<d>\d[\d,]*(?:\.\d{1,2})?)|(?P<n>\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars|bucks))"
-_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+(?:on|for)\s+(?P<what>.+?)"
+# "at" a store keeps the store as what it was for (a sweep, 2026-12-03: "I spent $40 at Tractor Supply" went to the model)
+_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+(?:on|for|at)\s+(?P<what>.+?)"
                     r"\s*[.!]*\s*$", re.I)
 _BOUGHT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:bought|purchased)\s+(?P<what>.+?)\s+for\s+" + _AMOUNT +
                      r"\s*[.!]*\s*$", re.I)
@@ -1086,7 +1087,7 @@ def _led_reply(context, prompt: str):
 
 
 _SPENT_ON_ASK = re.compile(r"^\s*(?:how much (?:money )?(?:did|have) (?:i|we) (?:spend|spent|spended)|what (?:did|have) (?:i|we) "
-                           r"(?:spend|spent)) on (?P<what>[\w&' -]+?)"
+                           r"(?:spend|spent)) (?:on|at) (?P<what>[\w&' -]+?)"  # a store too (a sweep, 2026-12-03)
                            r"(?:\s+(?P<when>(?:so far )?(?:this|last) (?:week|month|year)|today|yesterday|so far|"
                            r"(?:in|for|during) (?:january|february|march|april|may|june|july|august|september|october|"
                            r"november|december)(?:,? \d{4})?))?\s*\??\s*$", re.I)
@@ -3037,7 +3038,12 @@ _OWN_TOOLS = (
     ("debt_free", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:close|far) am i (?:to|from) (?:being )?debt[- ]free|when (?:will|can) "
                              r"(?:i|we) be debt[- ]free|how long (?:until|till|before) (?:i'?m|we'?re|i am|we are) "
                              r"debt[- ]free|how long will it take (?:me |us )?to pay off (?:my|our|all (?:my|our)) "
-                             r"debts?)\s*[?.!]*\s*$", re.I), True),
+                             r"debts?|"
+                             # one debt (a whole-turn sweep, 2026-12-03: it went to the model): the tool says that one
+                             r"when (?:will|is|'s) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:be )?paid off|how long (?:until|"
+                             r"till|before) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:is |gets )?paid off|how long (?:will it "
+                             r"take )?to pay off (?:my|our|the) [a-z][a-z' ]{1,30}?|when (?:do|will) "
+                             r"(?:i|we) (?:have|get) (?:my|our|the) [a-z][a-z' ]{1,30}? paid off)\s*[?.!]*\s*$", re.I), True),
     # the sixteenth live sweep (2026-12-01): his upkeep, his week and his tomorrow, in code
     ("maintenance_last_done", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:did|have) (?:i|we) last (?:change|changed|do|did|replace|"
                                          r"replaced|service|serviced|clean|cleaned|check|checked|rotate|rotated|"
@@ -4634,6 +4640,10 @@ _OWN_TOOLS = (
                                  r"homestead|farm))?\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
      False),
+    # his budget for the month (a whole-turn sweep, 2026-12-03: it went to the model)
+    ("get_budget_summary", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our) (?:monthly )?budget(?: (?:this|for "
+                                      r"the) month| look(?:ing)? like)?|how(?:'s| is) (?:my|our) budget(?: (?:this month|"
+                                      r"looking|doing))?|show me (?:my|our) budget)\s*[?.!]*\s*$", re.I), False),
     # his week, his day, the store list and the hens' feed asked plainly (a whole-turn sweep, 2026-12-03: each went to
     # the model)
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
@@ -5058,7 +5068,10 @@ _STORM_READY = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:prepared|ready) am i
 _CUT_BACK = re.compile(r"^\s*(?:hey mia,? )?(?:so\s+|ok(?:ay)?,?\s+)?(?:where|what) (?:can|could|should) (?:i|we) (?:(?:cut back|spend "
                        r"less|save money)(?: on| back on)?(?: spending| money)?|(?:cut|trim)(?: back)? (?:on )?(?:spending|"
                        r"money|costs|expenses))(?: this month)?\s*[?.!]*\s*$|"
-                       r"^\s*(?:hey mia,? )?(?:help me )?(?:cut back|spend less)(?: on spending)?\s*[?.!]*\s*$", re.I)
+                       r"^\s*(?:hey mia,? )?(?:help me )?(?:cut back|spend less)(?: on spending)?\s*[?.!]*\s*$|"
+                       # a whole-turn sweep, 2026-12-03: it went to the model
+                       r"^\s*(?:hey mia,? )?how (?:can|could|do|should) (?:i|we) (?:cut|reduce|lower|trim)(?: back)?(?: on)? "
+                       r"(?:my |our )?(?:spending|expenses|costs|bills)\s*[?.!]*\s*$", re.I)
 # "the tenant paid $1800 today", "rent came in, $1,800": rent on his one rental (record_rental_income), the property
 # named when he has several (the rentals conversation check, 2026-11-26: "I don't have a property called 'the tenant'")
 _RENT_IN = re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:tenants?|renters?)(?: (?:at|in|on) (?P<prop>[\w' .-]{2,40}?))? "
@@ -5962,7 +5975,7 @@ def _own_tool_for(context, said: str):
     own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -6107,6 +6120,16 @@ def _own_tool_for(context, said: str):
 
             if _ws.water_rule(said) is None:
                 continue  # a figure its table has, never any "what size..."
+        if name == "debt_free" and not re.search(r"\bdebts?\b|\bdebt[- ]free\b", said, re.I):
+            from core.debt_math import debt_named
+
+            budget = getattr(context, "budget", None)
+            try:
+                mine = [p.debt for p in budget.debt_payoff_priority()] if budget is not None else []
+            except Exception:  # noqa: BLE001  a budget that won't read: the model's
+                mine = []
+            if debt_named(mine, said) is None:
+                continue  # "when will my house be paid off?" with no such debt of his: the model's, never all of them
         if name == "garden_trouble":
             from core import garden_trouble as _gt
 
@@ -6964,7 +6987,8 @@ def _spent_on_reply(context, prompt: str):
     A period it can't read ("last week") or two things are the model's; "so far" is all of it. A thing no category
     names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
     of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent), or
-    with nothing tagged, what his expenses' own words say ("mower blades").
+    with nothing tagged, what his expenses' own words say ("mower blades"). Asked "at" a store ("what did I spend at
+    Tractor Supply?"), its expenses' words, or that none names it.
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book)."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
@@ -7006,7 +7030,11 @@ def _spent_on_reply(context, prompt: str):
                 if worded is not None and not worded.startswith("Nothing logged"):
                     return worded
             return homestead_costs.say_asset_spent(context, asset, start, end, label)
-        return _spent_by_words(book, what, found.group("when") or "this year", today)
+        worded = _spent_by_words(book, what, found.group("when") or "this year", today)
+        if worded is None and re.search(r"\bspen[dt] at\b", prompt, re.I):  # a store (a sweep, 2026-12-03)
+            return (f"Nothing logged {(found.group('when') or 'this year').lower()} names {what} in what it was for. "
+                    f"Say the store as you buy (\"I spent $40 at {what}\") and I'll keep count of it.")
+        return worded
     when = (found.group("when") or "this month").lower()
     if when == "so far":
         start, end, said = None, today, "so far"
