@@ -96,7 +96,8 @@ RULES = (
      "ground through a medium plate, mixed with a little ice water until sticky, a test patty fried, then stuffed into "
      "casings or made into patties. Cook it to 160 F (165 F with poultry). Fresh sausage keeps 1 to 2 days in the "
      "fridge, months frozen."),
-    (r"\b(?:make|making)\b (?:my own |homemade |fresh |some |greek )?yog(?:h)?urt\b",
+    (r"\b(?:make|making)\b (?:my own |homemade |fresh |some |greek )?yog(?:h)?urt\b|\bhow long does (?:homemade )?"
+     r"yog(?:h)?urt take\b",
      "Yogurt: heat milk to 180 F (it makes it thicker, and pasteurizes raw milk), cool to 110 to 115 F, stir in 2 "
      "tablespoons of plain yogurt with live cultures a quart, and hold it at 100 to 110 F for 6 to 12 hours (an oven "
      "with the light on, a cooler with warm water, or an Instant Pot's yogurt setting) until set; longer is tangier. "

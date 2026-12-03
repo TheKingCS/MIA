@@ -23,7 +23,8 @@ and a foundation are now read as said (tests/test_review_of_the_house_and_land_s
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
   burns a day; hooking a generator to the house and an emergency's food; walls' R-value, a wood stove's size, and
   a house's heat load in BTU, worked out for the square feet said (`heat_load`); and a hoop greenhouse's heat
-  (`greenhouse_heat`): its covering's loss by core/eng_calcs' greenhouse_heat, a night's propane and wood.
+  (`greenhouse_heat`): its covering's loss by core/eng_calcs' greenhouse_heat, a night's propane and wood; and a
+  woodshed's floor for the cords it holds (`woodshed_size`).
 - **A pond's or a tank's gallons** (`water_volume`) by its three sizes, and **what a cubic yard weighs** (`yard_weight`) by the material (compost, gravel, topsoil, sand, mulch, concrete).
 
 Figures are the usual trade figures, said as such. Read only.
@@ -487,11 +488,51 @@ def greenhouse_heat(words: str) -> Optional[str]:
             "water barrels) and a second layer before more heat." + ask)
 
 
+CORD_CUFT = 128  # a full cord stacked: 4 by 4 by 8 ft
+
+
+def woodshed_size(words: str) -> Optional[str]:
+    """Pure logic. For "how big a woodshed do I need?" or "a woodshed for 4 cords": the floor for the cords said (4
+    when none, a middle winter's) stacked 6 ft high with about 20% for air and a path, as a shed 8 ft deep by the
+    length it takes, and twice that for two winters' wood (one drying while the other burns); face cords a third of a
+    full one, the cords asked again outside a quarter to 40 (the review); None unless his words ask a woodshed's or
+    wood shelter's size."""
+    said = str(words or "")
+    if not re.search(r"\b(?:wood ?shed|firewood shed|wood shelter|firewood shelter|wood crib)\b", said, re.I) or not \
+            re.search(r"\b(?:how (?:big|large|much room)|what size|size|dimensions?|how many square feet)\b", said, re.I):
+        return None
+    found = re.search(r"\b(\d{1,2}(?:\.\d+)?)\s*(face |rick |stove )?cords?\b", said, re.I)
+    cords = float(found.group(1)) if found else 4.0
+    face = ""
+    if found and found.group(2):  # a face cord is a third of a full one (the review)
+        face = f"{found.group(1)} {found.group(2).strip()} cords (about {cords / 3:.2g} full cords)"
+        cords /= 3
+    if not 0.25 <= cords <= 40:
+        return ("How many cords should it hold? I work a woodshed out for a quarter cord to 40 cords, like \"a woodshed "
+                "for 4 cords\".")  # never the house rules' "which one?" (the review)
+
+    def floor(many):
+        """The square feet and an 8 ft deep shed's length for `many` cords."""
+        sqft = many * CORD_CUFT / 6 * 1.2
+        return sqft, max(4, math.ceil(sqft / 8 / 2) * 2)
+
+    one, length = floor(cords)
+    two, length_two = floor(cords * 2)
+    whose = (face or f"{cords:.2g} cord{'' if cords == 1 else 's'}") if found else \
+        "4 cords (a middle winter's; tell me yours)"
+    return (f"For {whose} stacked 6 ft high: about {one:,.0f} sq ft of floor with room for air and a path, a shed about "
+            f"8 by {length:g} ft; for two winters' wood (one drying while you burn the other), about {two:,.0f} sq ft, "
+            f"8 by {length_two:g}. Keep it roofed, open on the sides to the wind, the wood off the ground on pallets or "
+            "rails, and the open side away from the weather. Ask for a lean-to's materials at that size and I'll list "
+            "them.")
+
+
 def house_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`RULES`), a house's heat load worked out for the square
-    feet said first (`heat_load`), a greenhouse's heat (`greenhouse_heat`), or None."""
+    feet said first (`heat_load`), a greenhouse's heat (`greenhouse_heat`), a woodshed's size (`woodshed_size`), or
+    None."""
     said = str(words or "")
-    worked = heat_load(said) or greenhouse_heat(said)
+    worked = heat_load(said) or greenhouse_heat(said) or woodshed_size(said)
     if worked:
         return worked
     for pattern, answer in RULES:

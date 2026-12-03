@@ -2753,6 +2753,12 @@ _OWN_TOOLS = (
                                   r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
                                   r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
                                   r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
+    # a crop's plants said without "plants" (a sweep, 2026-12-02: these went to the model)
+    ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many (?:potatoes|tomatoes|onions|carrots|peppers|cabbages?|"
+                                   r"squash|cucumbers|beans|garlic|corn|zucchini|sweet potatoes|beets) (?:plants )?(?:(?:do|"
+                                   r"should|would) (?:i|we) (?:need to )?(?:plant|grow)|to (?:plant|grow)) (?:for a year|for "
+                                   r"(?:a family of \w+|\d{1,2} people|my family|us)|per person|a person)\s*[?.!]*\s*$|^\s*"
+                                   r"(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:per|a) person\s*[?.!]*\s*$", re.I), True),
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many [a-z ]{3,20}? plants (?:(?:do|should|would) (?:i|we) "
                                    # "a family of four" in words too (a sweep, 2026-12-02: it went to the model)
                                    r"(?:need|plant|grow) )?(?:(?:for|to feed) (?:a family of (?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|"
@@ -3324,6 +3330,14 @@ _OWN_TOOLS = (
     ("shingles_needed", re.compile(r"^\s*(?:hey mia,? )?how many (?:bundles of |squares of )?shingles(?: (?:do|will|would) "
                                    r"(?:i|we) need)? (?:for|to (?:do|cover|roof)) [^?]{3,60}?\s*[?.!]*\s*$", re.I), True),
     ("house_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a woodshed's size (a sweep, 2026-12-02: it went to the model)
+                              r"how (?:big|large) (?:a |of a )?(?:wood ?shed|firewood shed|wood shelter) (?:do|should|would) "
+                              r"(?:i|we) (?:need|build|have)(?: for (?:\d{1,2}(?:\.\d+)? (?:face |rick |stove )?cords?|"
+                              r"[^?]{3,30}))?|what size "
+                              r"(?:wood ?shed|firewood shed|wood shelter) (?:(?:do|should) (?:i|we) (?:need|build) )?(?:for|"
+                              r"to hold) \d{1,2}(?:\.\d+)? (?:face |rick |stove )?cords?(?: of (?:fire)?wood)?|what size "
+                              r"(?:wood ?shed|firewood "
+                              r"shed|wood shelter) (?:do|should) (?:i|we) (?:need|build)|"
                               # a greenhouse's heat (a sweep, 2026-12-02: these went to the model), a greenhouse named
                               r"(?=[^?]*\b(?:greenhouse|hoop ?house|high tunnel|poly ?tunnel)\b)(?![^?]*\b(?:fish ?tanks?|"
                               r"aquariums?|brooders?|chicks|heat mats?|seedling mats?|tanks?|pools?|coops?|water)\b)(?:how "
@@ -3511,7 +3525,10 @@ _OWN_TOOLS = (
                               r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
-    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               # yogurt's time (a sweep, 2026-12-02: it went to the model)
+                               r"how long (?:does it take )?to make (?:homemade )?yogh?urt|how long does (?:homemade )?"
+                               r"yogh?urt take(?: to make| to set)?|can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
                                r"won'?t) (?:my |the |our )?(?:jars?|lids?) seal|(?:my |the |our )?(?:jars?|lids?) (?:didn'?t|"
                                r"won'?t|did not) seal(?:,? (?:what (?:do|should) (?:i|we) do|why))?|how long (?:do|should|"
                                r"must) (?:my |the )?(?:refrigerator |fridge |canned |fermented )?pickles (?:need to |have to )?"
@@ -3658,7 +3675,12 @@ _OWN_TOOLS = (
                               r"(?:taxes|tax)(?: on [^?]{3,40}?)?|(?:do|will) (?:i|we) (?:need to |have to )?pay (?:taxes|tax) "
                               r"on (?:my |our )?[^?]{3,40}?|how much tax (?:do|will|would) (?:i|we) (?:owe|pay) on [^?]{3,40}?|"
                               r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|(?:do|would) (?:i|we) need "
-                              r"(?:a |an )?(?:license|licence|permit) to sell [^?]{3,40}?|can (?:i|we) (?:legally )?sell "
+                              r"(?:a |an )?(?:business |food |vendor |sales |farm )?(?:license|licence|permit) to sell [^?]{3,40}?|"
+                              # starting a side business and keeping its books (a sweep, 2026-12-02)
+                              r"how (?:do|can|should) (?:i|we) (?:start|set up|begin|launch) (?:a |my |our )?(?:side "
+                              r"business|side hustle|small business|business(?: on the side| from home)?)|how (?:do|"
+                              r"should|can) (?:i|we) (?:track|keep track of|record|log|organi[sz]e) (?:my |our |the )?"
+                              r"business (?:expenses|spending|costs|receipts|books|money)|can (?:i|we) (?:legally )?sell "
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
                               r"permit))|is it legal to sell [^?]{3,40}?|"
                               # US quarterly taxes and self-employment tax (a sweep, 2026-12-02)
@@ -3691,7 +3713,11 @@ _OWN_TOOLS = (
     # and a generator by its watts each went to the model)
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
     ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and "
-                                r"|ok,? )?(?:how much (?:does|do|is|are|would|will) (?:a |an |one |the |some )?"
+                                r"|ok,? )?(?:"
+                                # a pole barn to build (a sweep, 2026-12-02: it went to the model)
+                                r"how much (?:does|would|will) it cost to (?:build|put up|erect) (?:a |an )?(?:\d{2,3} ?(?:x|by) ?"
+                                r"\d{2,3} )?(?:pole barn|post[- ]frame (?:barn|building|shop))|what (?:does|would|will) (?:a |"
+                                r"an )?(?:\d{2,3} ?(?:x|by) ?\d{2,3} )?pole barn cost(?: to build)?|how much (?:does|do|is|are|would|will) (?:a |an |one |the |some )?"
                                 r"[a-z0-9,.' -]{2,40}? (?:cost|go for)(?: (?:to buy|new|used|a year|each year|per year|"
                                 r"to keep))?|how much (?:is|are) (?:a |an |one |some )?[a-z0-9,.' -]{2,40}?|what (?:does|"
                                 r"do|would|will) (?:a |an |one |some )?[a-z0-9,.' -]{2,40}? cost(?: (?:a|each|per) year)?|"

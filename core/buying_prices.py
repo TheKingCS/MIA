@@ -7,7 +7,8 @@ chicks?", "how much do bees cost?", "how much does a tractor cost?", "how much d
 "how much does a septic system cost?" and "how much does it cost to keep a chicken?" all went to the model, which can
 make a figure up). Each thing is a row in `PRICES`: its words, what it is, its usual ranges and a note; a generator is
 priced by the watts said (`_GENERATORS`, a standby one when he says standby or it's over a portable's size), and
-keeping hens by the number said (`keep_hens`). Typical late-2026 US figures, in his currency's sign through
+keeping hens by the number said (`keep_hens`), and a pole barn by the square foot for the size said (`pole_barn`, a
+sweep 2026-12-02, with a shipping container's row). Typical late-2026 US figures, in his currency's sign through
 core.region.money in the US and written as US dollars ("US$1,600") elsewhere, never his own sign on a US figure.
 
 Only a price to buy the thing whole is answered (its review, 2026-12-02): never a part or a service of it (a tractor
@@ -54,6 +55,11 @@ PRICES = (
      (("a new subcompact (about 20 to 25 hp)", 15000, 25000), ("a new compact (about 25 to 40 hp)", 25000, 45000),
       ("a used compact", 10000, 25000)),
      "a loader adds several thousand and each implement more; ask \"what size tractor do I need for 10 acres?\""),
+    (r"\b(?:shipping|cargo|conex) containers?\b|\bconex(?: box)?\b", "a shipping container",
+     (("a used 20 ft container (wind and watertight)", 2000, 3500), ("a used 40 ft container", 3000, 5500),
+      ("a new (one-trip) 20 ft container", 4000, 6500), ("delivery, by the mile from the depot", 300, 1200)),
+     "a level, firm pad (gravel or blocks under the corners) and room for the truck to tilt it off; vents and a "
+     "coat of paint keep it dry inside, and many counties count one as a building that needs a permit"),
     (r"\b(?:chain ?saws?)\b", "a chainsaw",
      (("a homeowner saw, 14 to 18 inch", 200, 350), ("a farm or rancher saw, 18 to 20 inch", 400, 600),
       ("a professional saw", 700, 1200)),
@@ -153,14 +159,46 @@ def _generator(context, said: str) -> Optional[str]:
             "to run a house on it, never a backfeed cord.")
 
 
+POLE_BARN_SQFT = {"yourself from a kit": (15, 25), "built for you": (25, 45)}  # a basic pole barn, late 2026
+
+
+def pole_barn(context, words: str) -> Optional[str]:
+    """For "how much does a pole barn cost?" or "what would a 30 by 40 pole barn cost to build?": a basic post-frame
+    building's square foot (`POLE_BARN_SQFT`, yourself from a kit and built for you), for the size said, said as US
+    figures outside the US; None unless his words ask a new pole barn's price (never a part of one, a job on one,
+    his own, renting, moving, tearing down or selling one: the review)."""
+    said = str(words or "")
+    if not re.search(r"\b(?:pole barns?|post[- ]frame (?:barns?|buildings?|shops?))\b", said, re.I) or not re.search(
+            r"\b(?:cost|costs|price|priced|how much)\b", said, re.I) or re.search(
+            r"\b(?:repair\w*|fix\w*|paint\w*|insur\w*|tax\w*|my|our|heat\w*|insulat\w*|wire|wiring|sell\w*|doors?|"
+            r"windows?|concrete|floors?|slabs?|roof\w*|siding|gutters?|demolish\w*|tear\w*|remov\w*|mov\w*|rent\w*|"
+            r"leas\w*|worth|charge\w*|permits?)\b", said, re.I):
+        return None  # a part, a job on one, his own, renting, moving or selling one: never a new barn's price
+    size = re.search(r"\b(\d{2,3})\s*(?:ft|feet|foot|')?\s*(?:x|by)\s*(\d{2,3})(?!\d)", said, re.I)  # "30x40x12" too
+    rows = "; ".join(f"{how} about {_m(context, low)} to {_m(context, high)} a square foot"
+                     for how, (low, high) in POLE_BARN_SQFT.items())
+    out = f"A basic pole barn (a gravel floor, metal siding and roof): {rows}; {_where(context)}."
+    if size:
+        sqft = float(size.group(1)) * float(size.group(2))
+        if 100 <= sqft <= 20000:
+            low, high = POLE_BARN_SQFT["yourself from a kit"][0] * sqft, POLE_BARN_SQFT["built for you"][1] * sqft
+            out = (f"A {size.group(1)} by {size.group(2)} pole barn ({sqft:,.0f} sq ft): about {_m(context, low)} "
+                   f"yourself from a kit to {_m(context, high)} built for you. " + out)
+    return (out + " A concrete floor adds about " + _m(context, 6) + " to " + _m(context, 10) + " a square foot, and "
+            "insulation, power and doors more; the site work, permit and snow and wind loads for your area change it.")
+
+
 def say(context, words: str = "") -> Optional[str]:
-    """The answer for what something he'd buy whole usually costs (see the module's opening), or None when his
-    words ask no buying price (`_ASKED`), ask about a part, a service, a weight, his own or a share of meat
+    """The answer for what something he'd buy whole usually costs (see the module's opening; a pole barn's is
+    `pole_barn`'s, ahead of the structure words that turn the rest away), or None when his words ask no buying price (`_ASKED`), ask about a part, a service, a weight, his own or a share of meat
     (`_NOT_BUYING`), or name nothing here."""
     said = str(words or "")
     kept = keep_hens(context, said)
     if kept:
         return kept
+    barn = pole_barn(context, said)
+    if barn:
+        return barn
     if not _ASKED.search(said) or _NOT_BUYING.search(said):
         return None
     if re.search(r"\b(?:generators?|generac)\b", said, re.I):

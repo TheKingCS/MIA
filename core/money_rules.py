@@ -116,6 +116,24 @@ _QUARTERLY_ELSE = ("Your country's tax office sets its own dates and rates for s
 
 # (what his words ask, the answer or a function of (context, words)), checked in order; each needs its own subject
 RULES = (
+    # a side business started and its books kept (a sweep, 2026-12-02: each went to the model); never its taxes
+    (r"^(?![^?]*\b(?:tax\w*|eggs?|trucks?|cars?|plans?|documents?|accounts?|licen[cs]es?|permits?|did|when|llc)\b)"
+     r"[^?]*\bhow (?:do|can|should|would) (?:i|we) (?:start|set up|begin|launch|get started with)\b[^?]*\b(?:side "
+     r"(?:business|hustle|gig)|small business|(?:a |my |our )business)\b(?!'s)",
+     "Starting a side business: pick one thing you can make or do well and a buyer you can name (a neighbor, a market, "
+     "Etsy), and sell a few before you spend much: preorders tell you what people want. Price it from your costs, "
+     "materials plus your hours at a fair wage plus 10 to 20% for the shop, then check what the same thing sells for. "
+     "Check the rules where you live (a business license, the home-food rules for food, a sales tax permit), open a "
+     "separate account or card for it, and keep its money and receipts apart from the first sale. Set some of each "
+     "sale aside for taxes. Ask \"what should I charge for ...\" or \"how much should I set aside for taxes on my egg "
+     "sales?\" and I'll work them out."),
+    (r"^(?![^?]*\btax\w*\b)[^?]*\b(?:track\w*|keep(?:ing)? (?:track of|records? of)|record\w*|log\w*|organi[sz]e)\b"
+     r"[^?]*\bbusiness\b[^?]*\b(?:expenses?|spending|costs?|receipts?|books?|money|income)\b",
+     "Keeping a business's books: run every business charge through its own account or card, so the bank keeps the "
+     "record; photograph each receipt the day you get it; put each expense in its category (supplies, feed, fuel, "
+     "fees, tools, mileage) and each sale with its date; and keep them three years or more. Here: link your bank and "
+     "ask \"which charges need a business?\" to sort them to it, tell me \"drove 34 miles to the feed store for the "
+     "business\" to log mileage, and ask \"how's the business money?\" for how it's doing."),
     # a sweep, 2026-12-02: each went to the model; US rules, said only in the US
     (r"^(?![^?]*\b(?:set (?:aside|away)|save|on (?:my|our)|side|eggs?|sales|business|hustle|income)\b)[^?]*?(?:\b(?:"
      r"quarterly|estimated) (?:taxes|tax payments?|taxes due|tax)\b|\bwhen (?:are|is) (?:my )?(?:quarterly|estimated) "
