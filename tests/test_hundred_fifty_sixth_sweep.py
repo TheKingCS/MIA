@@ -6,7 +6,7 @@ The greenhouse and the fish tank asked plainly (a sweep, 2026-12-03): "what's th
 the ammonia level?", "how are the fish?" and "any alerts from the greenhouse?" went to the model, and "when did I last
 feed the fish?" got the upkeep tool's "which task on which thing?". Now a reading is the greenhouse node's, filtered
 to what was asked (core/greenhouse_link.reading_line; "not watching yet" until he takes it over), and the last time
-he did something is what he told her (core/did_it.last_did).
+he did something is what he told her (core/did_it.last_did). Its review's cases (the twenty-sixth) are here too.
 """
 
 from __future__ import annotations
@@ -59,3 +59,30 @@ def test_when_he_last_did_it(monkeypatch):
     said = did_it.last_did(E(), "when did I last feed the fish?", date(2026, 12, 3))
     assert said.startswith("The last time you told me you fed the fish was ")
     assert did_it.last_did(E(), "when did I last water the goats?", date(2026, 12, 3)) is None
+
+
+def test_the_twenty_sixth_reviews_cases():
+    """The weather's bare temperature and humidity are never the greenhouse's; a unit said must be the stock's own; a
+    unit's word alone names no material; "let's do the dishes" is never a build; the upkeep tool's fallback checks
+    what he said he did (a fresh review of a29a5921 and c3cc2377)."""
+    from core import assistant_turn, craft_recipes, maintenance_said
+
+    for said in ("what's the temperature?", "what's the humidity?", "what's the ph?", "any alerts?",
+                 "is the pump running?"):
+        assert not greenhouse_link._READING.match(said), said
+    ran = []
+    stock = [E(name="Screws 2 inch", unit="box"), E(name="Walnut", unit="board foot"), E(name="Paint can", unit="can")]
+    context = E(materials=E(all_materials=lambda: stock),
+                assistant_actions=E(_actions={"adjust_material_quantity": 1}, execute=lambda c, n, a: ran.append(a) or "ok"))
+    for said in ("I used 2 screws", "I used 2 boards of walnut", "I used a can"):
+        ran.clear()
+        assistant_turn._told_reply(context, said)
+        assert ran == [], said
+    ran.clear()
+    assistant_turn._told_reply(context, "I used 2 boxes of screws")
+    assert ran == [{"name": "Screws 2 inch", "delta": -2.0}]
+    assert not assistant_turn._BUILD_START.match("let's do the dishes")
+    book = E(craft_recipes=E(all_recipes=lambda: [craft_recipes.CraftRecipe(recipe_id="d", name="Dishes")]))
+    assert craft_recipes.recipe_exactly(book, "dishes")  # a recipe of that name still exists; the words never reach it
+    said = maintenance_said._last_done_tool(E(), {"question": "when was the fish food last changed"})
+    assert said.startswith("That isn't one of your upkeep tasks.")

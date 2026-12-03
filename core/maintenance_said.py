@@ -337,10 +337,22 @@ def due(context, today: Optional[date] = None) -> str:
     return " ".join(parts)
 
 
+def _last_done_tool(context, arguments: dict) -> str:
+    """Tool maintenance_last_done: an upkeep task's last time (`last_done`), else the last time he said he did it
+    (core/did_it.last_did), else that it's no upkeep task of his and how to keep it: never a claim about what he said
+    that wasn't checked (the review)."""
+    from core import did_it
+
+    question = str(arguments.get("question") or "")
+    return (last_done(context, question) or did_it.last_did(context, question) or
+            "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") "
+            "and I'll keep the day.")
+
+
 def register_maintenance_said_actions(registry) -> None:
     """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only). Asked of something
-    that's no upkeep task of his, maintenance_last_done says so and how to keep it, never "which task on which
-    thing?" (a sweep, 2026-12-03)."""
+    that's no upkeep task of his, maintenance_last_done (`_last_done_tool`) says when he said he last did it, else
+    that it's no upkeep task and how to keep it, never "which task on which thing?" (a sweep, 2026-12-03)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -348,9 +360,7 @@ def register_maintenance_said_actions(registry) -> None:
         description="When a maintenance task was last done on one of his things, and when it's next due.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
-        handler=lambda c, a: last_done(c, str(a.get("question") or "")) or
-        ("That isn't in your upkeep, or in what you've told me you did. Say it when you do it (\"I fed the fish\") and "
-         "I'll keep the day; an upkeep task, like \"when did I last change the truck's oil?\", is its own record."),
+        handler=_last_done_tool,
         prompt_arg="question",
         trigger_phrases=("when did i last", "last changed", "last done"),
     ))

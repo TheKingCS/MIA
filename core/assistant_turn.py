@@ -1738,6 +1738,18 @@ _USED_MATERIAL = re.compile(r"^\s*(?:i |we )?(?:just )?used (?:up )?(?P<n>\d+(?:
                             r"quarts?|cups?|bags?|boxes?|rolls?|tubes?|bottles?|cans?|sticks?|lengths?|yards?) (?:of )?)?"
                             r"(?P<what>[a-z0-9][a-z0-9' x-]{1,40}?)(?: (?:on|for) (?:the |my |a )?[a-z][a-z' -]{1,30})?"
                             r"(?: today| this morning| yesterday)?\s*[.!]?\s*$", re.I)
+def _unit_one(unit) -> str:
+    """Pure logic. A unit in one form to compare: lower case, singular ("boxes" box, "feet" foot, "lbs" pound)."""
+    u = " ".join(str(unit or "").lower().split())
+    u = {"feet": "foot", "ft": "foot", "lbs": "pound", "lb": "pound", "pcs": "piece"}.get(u, u)
+    if u.endswith(("xes", "ches", "shes", "sses")):
+        return u[:-2]
+    return u[:-1] if u.endswith("s") and not u.endswith("ss") else u
+
+
+# a unit's own word never names a material alone ("I used a can": the review)
+_UNIT_WORDS = {"can", "sheet", "box", "board", "bag", "roll", "tube", "bottle", "stick", "piece", "length", "yard", "foot",
+               "ft", "pound", "lb", "gallon", "quart", "cup", "coupon", "pack", "set", "pair"}
 # "I made 2 birdhouses today", "finished a cutting board": a product of his made, added to its stock (a whole-turn sweep,
 # 2026-12-03: it was only noted as done); a product named whole only (the gate), never "made dinner"
 _MADE_PRODUCT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|finished|built|completed|turned|carved) (?:making |building )?"
@@ -1963,7 +1975,8 @@ def _told_reply(context, prompt: str):
     None otherwise, or when the record it needs isn't there (the model has it). "I made 2 birdhouses today" adds to a product of
     his stock (`_MADE_PRODUCT`: adjust_product_stock, his words its own name and nothing more: "made dinner", "for
     Mike", "as gifts" or "an order" never). "I used 2 boards of walnut" takes a material of
-    his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said)."""
+    his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said, never a unit's
+    word alone; a unit said must be the stock's own, none said only for a stock counted in pieces)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2146,8 +2159,14 @@ def _told_reply(context, prompt: str):
         materials = getattr(context, "materials", None)
         if used and materials is not None and has("adjust_material_quantity"):
             words = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", used.group("what").lower())}
+            said_unit = _unit_one(used.group("unit") or "")
             mine = [m for m in materials.all_materials()
-                    if words and words <= {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", m.name.lower())}]
+                    if words - _UNIT_WORDS and words <= {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", m.name.lower())}
+                    # a unit said must be the stock's own (the review: "2 screws" off boxes, boards off board feet)
+                    and (said_unit == _unit_one(getattr(m, "unit", "")) if said_unit else
+                         # none said: the stock is counted in pieces, or in the thing itself ("screw" for "2 screws")
+                         _unit_one(getattr(m, "unit", "")) in ("", "piece", "each", "pc", "ea")
+                         or _unit_one(getattr(m, "unit", "")) in words)]
             amount = used.group("n").lower()
             n = (float(amount) if re.fullmatch(r"\d+(?:\.\d+)?", amount) else 0.5 if "half" in amount else
                  {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(amount, 0))
@@ -5166,7 +5185,7 @@ _RESTOCK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|supplies|lum
 # "start a build of 3 birdhouses", "let's make 2 batches of hot honey": a craft.start card for his yes (a sweep,
 # 2026-12-03: it went to the model); only a recipe of his
 _BUILD_START = re.compile(r"^\s*(?:hey mia,? )?(?:(?:please )?(?:start|begin|set up|queue up) (?:a |the |an? new )?(?:build|batch|job) "
-                          r"(?:of|for) |(?:let'?s|i'?m going to|i want to) (?:start )?(?:build|make|do) |start (?:building|"
+                          r"(?:of|for) |(?:let'?s|i'?m going to|i want to) (?:start )?(?:build|make) |start (?:building|"
                           r"making) )(?:(?P<n>\d{1,2}|a dozen|a couple(?: of)?|an?|one|two|three|four|five|six|seven|"
                           r"eight|nine|ten|eleven|twelve) )?(?:(?P<b>batch(?:es)?|runs?) of )?(?!(?:thirteen|fourteen|"
                           r"fifteen|twenty|thirty|forty|fifty|hundred|dozen|couple)\b)(?P<what>[a-z][a-z0-9' -]{1,40}?)"

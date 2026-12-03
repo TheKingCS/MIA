@@ -379,13 +379,18 @@ _LIVE = re.compile(r"\b(?:show me|open|pull up) (?:the )?greenhouse(?:'?s)? (?:l
                    r"\bgreenhouse (?:live|dashboard)\b|\b(?:the )?greenhouse'?s digital twin\b")
 # a reading asked of the greenhouse or the fish tank (a whole-turn sweep, 2026-12-03: each went to the model); water
 # only with the fish tank or the aquaponics named, never his cistern
-_READING = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the (?:greenhouse(?:'s)? )?(?P<m>temperature|temp|humidity|soil "
-                      r"moisture)(?: (?:in|of) the greenhouse| out there)?|what(?:'s| is) the (?:fish tank(?:'s)? |"
-                      r"aquaponics(?:'s)? |tank(?:'s)? )?(?P<m2>ph|ammonia|nitrates?|nitrites?|dissolved oxygen)(?: level)?"
-                      r"(?: in the (?:fish )?tank)?|what(?:'s| is) the (?P<m3>water temperature) (?:in|of) the (?:fish "
-                      r"tank|aquaponics|grow beds?)|is the greenhouse too (?P<m4>hot|cold|warm|humid)|how(?:'s| is) the "
-                      r"(?P<m5>aquaponics)(?: doing| system)?|how are the (?P<m6>fish)(?: doing)?|is the (?P<m7>pump) "
-                      r"running|any (?:greenhouse )?(?P<m8>alerts)(?: from the greenhouse)?)\s*[?.!]*\s*$", re.I)
+# the greenhouse or the fish tank always named (the review: "what's the temperature?" is the weather's, "what's the
+# ph?" his soil's), but for ammonia and nitrites, which are only a tank's
+_READING = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the greenhouse(?:'s)? (?P<m>temperature|temp|humidity|soil moisture)|"
+                      r"what(?:'s| is) the (?P<m9>temperature|temp|humidity|soil moisture) (?:in|of) the greenhouse|"
+                      r"what(?:'s| is) the (?:fish tank(?:'s)?|aquaponics(?:'s)?) (?P<m2>ph|ammonia|nitrates?|nitrites?|"
+                      r"dissolved oxygen)(?: level)?|what(?:'s| is) the (?P<m10>ph|dissolved oxygen)(?: level)? in the "
+                      r"(?:fish tank|aquaponics)|what(?:'s| is) the (?P<m11>ammonia|nitrates?|nitrites?)(?: level)?(?: in "
+                      r"the (?:fish )?tank)?|what(?:'s| is) the (?P<m3>water temperature) (?:in|of) the (?:fish tank|"
+                      r"aquaponics|grow beds?)|is the greenhouse too (?P<m4>hot|cold|warm|humid)|how(?:'s| is) the "
+                      r"(?P<m5>aquaponics)(?: doing| system)?|how are the (?P<m6>fish)(?: doing)?|is the (?:greenhouse|"
+                      r"aquaponics|fish tank|tank) (?P<m7>pump) running|any (?:greenhouse (?P<m8>alerts)|(?P<m12>alerts) "
+                      r"from the greenhouse))\s*[?.!]*\s*$", re.I)
 _MEASURE = {"temp": "temperature", "hot": "temperature", "cold": "temperature", "warm": "temperature",
             "humid": "humidity", "water temperature": "temperature", "nitrates": "nitrate", "nitrites": "nitrite",
             "dissolved oxygen": "oxygen", "soil moisture": "moisture"}
