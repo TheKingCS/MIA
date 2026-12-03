@@ -2077,12 +2077,13 @@ _OWN_TOOLS = (
                                 r"\s*(?:can|could|should|is it safe to) (?:(?:i|you|we) )?water[- ]?bath\b|\s*(?:is it safe "
                                 r"to )?water[- ]?bath (?:can )?\w+|\s*what (?:pressure|psi)\b[^?]*\b(?:canning|canner|to can|pressure can)\b|"
                                 r"\s*how (?:many pounds of pressure|much pressure)\b[^?]*\b(?:canning|canner|to can|pressure "
-                                r"can)\b|"
+                                r"can)\b|\s*(?:what|how much|how many pounds of) (?:pressure|psi) (?:do|should) (?:i|you|we) "
+                                r"can [a-z ]{2,25}? at|\s*what psi for canned [a-z ]{2,25}?|"
                                 # the same safety question said other ways (the review)
                                 r"\s*(?:can|could|should) (?:i|you|we) can [a-z ]{2,30}? in (?:a )?(?:water[- ]?bath|boiling "
                                 r"water)|\s*(?:can|could|should) (?:i|you|we) (?:use|do) (?:a )?water[- ]?bath (?:for|with|on) "
                                 r"|\s*(?:can|could|should) (?:i|you|we) (?:process|can) [a-z ]{2,30}? in boiling water|"
-                                r"\s*(?:can|could|should) (?:i|you|we) (?:just )?boil the jars)",
+                                r"\s*(?:can|could|should) (?:i|you|we) (?:just )?boil the jars(?! to steril))",
                                 re.I), True),
     # the homestead OS (2026-12-01, a live check: "how should I rotate my beds next year?" got the model's own made-up
     # advice, and other ways of asking reached nothing): next year's beds, a year's food, what was made, an invention
@@ -5876,10 +5877,15 @@ def _materials_reply(context, prompt: str):
 
 def _lesson_reply(context, prompt: str):
     """A how-to one of her courses teaches, in code (core/lesson_answer.reply: the lesson's steps, why and what to
-    watch for, from the course's sources); None otherwise."""
-    from core import lesson_answer
+    watch for, from the course's sources); None otherwise. A water bath asked of a low-acid food is
+    core/canning_times.bath_no's plain no first, however it's asked ("is a water bath safe for green beans?"), since
+    the lessons stand aside for it."""
+    from core import canning_times, lesson_answer
 
     try:
+        no = canning_times.bath_no(context, prompt)  # botulism's plain no first, however it's asked (the review)
+        if no:
+            return no
         return lesson_answer.reply(context, prompt)
     except Exception:
         log.exception("Couldn't answer from the lesson")

@@ -7,7 +7,9 @@ then answered without ever saying no; "what pressure for canning at 3000 feet?" 
 bushel?" went to the model. Now a low-acid food asked of a water bath is core/canning_times' plain no first, for
 botulism, then its pressure canning; a pressure asked alone is the gauges' at his altitude; and the bushel's jars
 reach core/canning_yield. And its fresh review's cases: every low-acid food named, beside an acid one or not in the
-table, a plain no with its cautions; acidified recipes never a no; tires, pipes and cheesecake never canning.
+table, a plain no with its cautions; acidified recipes never a no; tires, pipes and cheesecake never canning. And its
+second review's: no shorter time for a near miss or a mixed jar, an Instant Pot no canner with any food, a recipe
+cancelling only itself, every way of asking reaching the no.
 """
 
 from __future__ import annotations
@@ -76,3 +78,39 @@ def test_the_review_of_the_canning_round():
     assert canning_times.say(E(), "how much pressure for canning jam at 2000 feet").startswith(
         "Jam, fruit and tomatoes are acid foods")
     assert "only in 1-inch cubes" in canning_times.say(E(), "what pressure for canning pumpkin at 3000 ft")
+
+
+def test_the_second_review_of_the_canning_round():
+    """The second fresh review's cases (2026-12-02): a near miss (black-eyed peas, cream-style corn, corned beef) and
+    a mixed jar (carrots and chicken) never get a tested food's shorter time; an Instant Pot is no canner whatever the
+    food; a bare "vinegar" never cancels the no, and an acid recipe named beside a low-acid food cancels only itself;
+    every way of asking reaches the no in the turn's own lesson step, not only the route; the missing low-acid words
+    (catfish, ham, broccoli) are a no, dairy and eggs never home canned; tested acid recipes (pepper jelly, three bean
+    salad, chili sauce, apple butter) never a no, nor the pressure canner's lesson; salmon keeps its time; foods said
+    together are one ("pinto beans"); the pressure asked as "what pressure do I can green beans at?" routes."""
+    for words in ("can I water bath black-eyed peas?", "can I water bath cream style corn?",
+                  "can I water bath corned beef?"):
+        said = canning_times.say(E(), words)
+        assert said.startswith("No: ") and "minutes for pints" not in said, words
+    mixed = canning_times.say(E(), "can I water bath carrots and chicken together?")
+    assert "never its shortest food's" in mixed and "25 minutes" not in mixed
+    assert canning_times.say(E(), "how long do I pressure can carrots and chicken together?").startswith(
+        "A jar of more than one low-acid food")
+    assert canning_times.say(E(), "how long to pressure can green beans in an instant pot?").startswith(
+        "An Instant Pot or an electric pressure cooker isn't a canner")
+    for words in ("can I water bath corn with a splash of vinegar?", "can I water bath salsa and green beans?",
+                  "can I water bath pickled beets and green beans?", "so can I water bath green beans?",
+                  "is a water bath safe for green beans?", "can green beans be water bathed?",
+                  "my grandma water bathed green beans, is that ok?", "quick question? can I water bath green beans?",
+                  "can I water bath catfish?", "can I water bath ham?", "can I water bath broccoli?"):
+        assert assistant_turn._lesson_reply(E(), words).startswith("No: "), words
+    assert assistant_turn._lesson_reply(E(), "can I water bath milk?").startswith(
+        "No: milk has no safe home canning at all")
+    for words in ("can I water bath pepper jelly?", "can I water bath three bean salad?",
+                  "can I water bath chili sauce?", "can I water bath apple butter?", "can I water bath jam?"):
+        said = assistant_turn._lesson_reply(E(), words) or ""
+        assert not said.startswith("No: ") and "The pressure canner" not in said, words
+    assert "100 minutes for pints" in canning_times.say(E(), "can I water bath salmon?")
+    assert canning_times.say(E(), "can I water bath pinto beans?").startswith("No: pinto beans are low-acid")
+    assert _route("what pressure do I can green beans at?") == ("canning_time", True)
+    assert _route("can I just boil the jars to sterilize them?") is None

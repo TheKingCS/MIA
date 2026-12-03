@@ -19,6 +19,7 @@ core/woodworking.py, core/carpentry.py, core/gardening_path.py), with the drill 
 
 Read only: nothing is kept, and his path isn't touched (a lesson he hasn't started is said as the course's, and how
 to start it).
+A water bath asked of a low-acid food is core/canning_times' plain no, so both preserving lessons stand aside for it (`_LOW_ACID_BATH`), and the pressure canner's for a tested acid recipe too (`_NotTheCanner`).
 """
 
 from __future__ import annotations
@@ -259,11 +260,22 @@ def _low_acid_bath():
     return LOW_ACID_BATH
 
 
+class _NotTheCanner:
+    """The pressure canner's lesson stands aside for a low-acid food's water bath (core/canning_times' no) and for a
+    tested acid recipe (chili sauce, pepper jelly: a water bath's, never the pressure canner's)."""
+
+    def search(self, text: str) -> bool:
+        """Whether the canner's lesson stands aside for these words."""
+        from core.canning_times import _ACID_RECIPES
+
+        return bool(_LOW_ACID_BATH.search(text) or _ACID_RECIPES.search(str(text or "")))
+
+
 _LOW_ACID_BATH = _low_acid_bath()
 NOT_ASKS = {
     # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
-    ("preserving", "canner"): _LOW_ACID_BATH,
+    ("preserving", "canner"): _NotTheCanner(),
     ("preserving", "acid"): _LOW_ACID_BATH,
     # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
     ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
