@@ -4,9 +4,23 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-12-01*
+*Last updated: 2026-12-03*
 
 ## Zac
+
+### MIA Pocket (2026-12-03): the 3DS
+
+0zzB. [ ] **Say yes (or change) the four Pocket decisions** in `devices/pocket/docs/architecture.md` ("Decisions to
+   ask Zac for"): a small listener on your home Wi-Fi (port 8766) that serves only Pocket's own routes, never the
+   rest of MIA; pairing by a 6-digit code you approve on the PC or phone, so you never type your password on the
+   3DS; plain HTTP at home for the first version (TLS with a pinned certificate later); and `devices/pocket/` as its
+   home. Phase 2 (the 3DS talking to MIA) waits on this.
+0zzC. [ ] **Install the emulator** to see the app before the console: `winget install --id AzaharEmu.Azahar -e`.
+   It asks Windows for permission, so it has to be you; it was cancelled at that prompt when I tried. Then File >
+   Load File > `devices\pocket\firmware\mia-pocket.3dsx` (build it first: `devices/pocket/docs/development.md`).
+0zzD. [ ] **Put custom firmware on the 3DS** (Luma3DS, by https://3ds.hacks.guide/ for its firmware version), then
+   copy `mia-pocket.3dsx` to the SD card's `/3ds/` folder. Nothing I do touches the console. Also check your router's
+   Wi-Fi mode: the 3DS only joins WPA2 (or older), never WPA3-only.
 
 ### The screens' layout (2026-12-01): your brainstorm first
 

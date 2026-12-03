@@ -1,0 +1,5 @@
+# the 3DS build output (devices/pocket/docs/development.md)
+firmware/build/
+firmware/*.3dsx
+firmware/*.elf
+firmware/*.smdh
