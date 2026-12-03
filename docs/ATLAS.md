@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2256 files, 468,330 lines; 2256 files describe themselves; 24,721 of 24,867 classes and functions are documented.
+2257 files, 468,455 lines; 2257 files describe themselves; 24,725 of 24,871 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,123 lines; 11,979 of 12,057 classes and functions documented
+850 files, 256,194 lines; 11,980 of 12,058 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-991 files, 128,635 lines; 10,360 of 10,428 classes and functions documented
+992 files, 128,689 lines; 10,363 of 10,431 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1495,6 +1495,7 @@
 - `tests/test_hundred_eleventh_sweep.py`: What he tells MIA as he goes, probed through a whole turn (tools/turn_probe, 2026-12-03): "the solar made 12 kWh today", "it rained an inch last night", "the rain gauge says half an inch" and "we canned 7 quarts of tomatoes" went to the model, though a tool keeps each, and "got 9 eggs this morning" 
 - `tests/test_hundred_fifteenth_sweep.py`: Follow-ups through a whole turn (a sweep, 2026-12-03, tools/turn_probe now continuing a conversation on "> "): "and a month?" after a water question, "what about 300?" after fence posts for 200 feet, "what about 250?" after a 100-mile drive, "and a freezer?" after a fridge's panels, and "what will i
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
+- `tests/test_hundred_fiftieth_sweep.py`: The short things he says to the phone or the glasses (a sweep, 2026-12-03): "set a timer for 10 minutes", "set an alarm for 6am", "wake me up at 5:30", "note that the well pump made a noise", "what notes do I have?", "what's the temperature outside?" and "is it going to rain today?" went to the mode
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fortieth_sweep.py`: His business asked plainly, through a whole turn (a sweep, 2026-12-03): "who hasn't paid me?", "what do I need to make this week?", "send an invoice to Sarah", "how much did I sell this month?", "what should I charge for a birdhouse?", "what's my profit margin on cutting boards?", "how much tax shou
 - `tests/test_hundred_forty_eighth_sweep.py`: Saving for something he'd buy, through a whole turn (a sweep, 2026-12-03): "how much do I need to save each month to buy a tractor?" went to the model. Now it's core/buying_prices.save_monthly: the thing's usual price spread over the months until the day he names (a month, a season next year, so man

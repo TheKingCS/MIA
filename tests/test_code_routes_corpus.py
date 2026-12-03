@@ -48,7 +48,8 @@ EVERYDAY = (
     # the calendar and reminders that aren't a new event
     # ("remind me in 20 minutes to check the oven" is an alarm worked out in code now: core/reminders_view.in_a_while)
     "what's on my calendar?", "remind me why I started this",
-    "set an alarm for 6am", "did I miss any reminders?", "move the dentist to Friday",
+    # ("set an alarm for 6am" is add_alarm at 06:00 in code now: tests/test_hundred_fiftieth_sweep.py)
+    "did I miss any reminders?", "move the dentist to Friday",
     "remind me to buy 14 days of water", "set my water target to 30 days of water",
     # learning, his own
     "what's my next step?", "how's my guitar practice going?", "I practiced for 20 minutes",

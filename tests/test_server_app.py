@@ -394,9 +394,9 @@ def test_voice_turn_executes_tool_calls_and_speaks_confirmation(voice_client, co
         handler=lambda ctx, args: "Note saved.", trigger_phrases=("note that",),
     ))  # offered for what was said, as a real note tool is: only an offered tool runs
     context.llm.reply = ChatReply(content="", tool_calls=[ToolCall(name="fake_add_note", arguments={})])
-    body = voice_client.post("/api/voice/text", json={"text": "note that the coop is framed"}).json()
+    body = voice_client.post("/api/voice/text", json={"text": "can you note that the coop is framed"}).json()
     assert body["replies"] == ["Note saved."]
-    assert _memory_prompts(context, "note that the coop is framed") == []  # none on tool turns, same as the voice loop
+    assert _memory_prompts(context, "can you note that the coop is framed") == []  # none on tool turns, same as the voice loop
 
 
 def test_voice_turn_when_model_is_down_says_so(voice_client, context):

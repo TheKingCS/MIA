@@ -69,7 +69,11 @@ def _clean(text: str) -> str:
 _REQUEST = re.compile(r"\b(?:on|to|in|onto) (?:the|my) (?:calendar|schedule|list)\b|\b(?:on|to|onto) (?:the|my|our) "
                       r"(?:shopping|grocery|groceries) list\b|\bremind me\b|\bschedule\b|"
                       r"\b(?:for|on|next|this) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|"
-                      r"week|month)\b|\bat \d{1,2}(?::\d{2})?\s*(?:am|pm)?\b", re.I)
+                      r"week|month)\b|\bat \d{1,2}(?::\d{2})?\s*(?:am|pm)?\b|"
+                      # a command to her, never a thing he did (a sweep, 2026-12-03: "read my messages" was noted done)
+                      r"^\s*(?:hey mia,? )?(?:please )?(?:read|show|tell|give|check|open|play|list|find|get)(?: me)? "
+                      r"(?:my|the|our|any) (?:new )?(?:messages|texts|e-?mails?|mail|notes|inbox|news|notifications|"
+                      r"alarms|timers|calendar|list|reminders)\b", re.I)
 
 
 # A workout is the workout log's (log_workout), never a noted activity: "I did 30 pushups and a 2 mile run" was noted

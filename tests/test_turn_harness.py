@@ -66,7 +66,7 @@ def test_a_note_the_model_adds_is_in_the_store_and_undo_takes_it_back(talk, cont
     script = _Script(ChatReply(content="", tool_calls=[ToolCall(name="add_note", arguments={
         "title": "Coop door", "body": "The latch sticks in the cold."})]))
     say = talk(script)
-    reply = say("jot down that the coop door latch sticks when it's cold")
+    reply = say("could you jot down that the coop door latch sticks when it's cold")  # "jot down" alone is code's
     assert "Coop door" in " ".join(reply["replies"])
     assert "add_note" in script.offered[0]
     assert _notes(context).count("Coop door") == 1

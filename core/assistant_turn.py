@@ -4662,6 +4662,14 @@ _OWN_TOOLS = (
                                  r"homestead|farm))?\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
      False),
+    # the weather asked plainly, and his notes (a whole-turn sweep, 2026-12-03: each went to the model)
+    ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the temperature(?: (?:outside|out there|right now|now))?|how "
+                               r"(?:cold|hot|warm) is it(?: (?:outside|out there|out))?|is it (?:going to|gonna) (?:rain|"
+                               r"snow|storm)(?: (?:today|tonight|tomorrow|this afternoon))?|will it (?:rain|snow)(?: (?:today|"
+                               r"tonight|tomorrow|this afternoon))?|do (?:i|we) need (?:a coat|an umbrella|a jacket)(?: "
+                               r"today)?)\s*[?.!]*\s*$", re.I), True),
+    ("list_notes", re.compile(r"^\s*(?:hey mia,? )?(?:what notes do (?:i|we) have|(?:show|read)(?: me)? my notes|what(?:'s| is| are) "
+                              r"in my notes)\s*[?.!]*\s*$", re.I), False),
     # his budget for the month (a whole-turn sweep, 2026-12-03: it went to the model)
     ("get_budget_summary", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our) (?:monthly )?budget(?: (?:this|for "
                                       r"the) month| look(?:ing)? like)?|how(?:'s| is) (?:my|our) budget(?: (?:this month|"
@@ -5044,6 +5052,34 @@ _AT_TIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?r
 # model, the second was kept as a thing done)
 _ADD_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<items>[\w ,'&.-]{2,80}?) "
                           r"(?:to|on|onto) (?:my|the|our) (?:shopping|grocery|groceries) list\s*[.!?]*\s*$", re.I)
+# a timer, an alarm at a time, and a note said plainly (a whole-turn sweep, 2026-12-03: each went to the model)
+_TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the |an? )?timer for (?P<spec>[\w .-]{1,25}?"
+                    r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
+                    r"(?:minutes?|mins?|hours?|hrs?)) timer)(?: for (?:the )?(?P<what>[a-z][a-z ]{1,30}?))?\s*[.!]*\s*$",
+                    re.I)
+_WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the )?alarm (?:for|at)|wake me(?: up)? at|get me up "
+                      r"at) (?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?(?: (?:tomorrow|tomorrow "
+                      r"morning|in the morning))?\s*[.!]*\s*$", re.I)
+_NOTE_THAT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:make a )?note that|take a note:?|make a note:?|jot down:?|"
+                        r"write down:?) (?P<what>.{3,200}?)\s*[.!]*\s*$", re.I)
+
+
+def _clock_of(hour: str, minute: str, half: str) -> str:
+    """Pure logic. "6", "30", "am" as "06:30" (24-hour); with no am or pm said, a morning hour from 4 to 11 as is and
+    the rest asked ("" when it doesn't read: 13 with "am", 0, a minute past 59)."""
+    h, m = int(hour), int(minute or 0)
+    if m > 59 or h > 23:
+        return ""
+    half = (half or "").replace(".", "").lower()
+    if half:
+        if not 1 <= h <= 12:
+            return ""
+        h = (0 if h == 12 else h) + (12 if half == "pm" else 0)
+    elif not (4 <= h <= 11 or 13 <= h <= 23):
+        return ""  # "at 2" reads two ways: the model asks
+    return f"{h:02d}:{m:02d}"
+
+
 _IN_A_WHILE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?remind me in (?P<spec>[\w .-]{1,40}?"
                          r"(?:minutes?|mins?|hours?|hrs?|half an hour|a half hour|half hour|and a half)) to (?P<what>.+?)"
                          r"\s*[.!?]*\s*$", re.I)
@@ -5287,8 +5323,9 @@ def _own_tool_reply(context, prompt: str):
     `_ORDER_ORDERED`: add_order, which asks
     for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
     order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
-    "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his).
-    Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
+    "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his), and
+    a timer, an alarm at a time and a note said plainly (`_TIMER`: an alarm that far ahead; `_WAKE_AT`: add_alarm at
+    `_clock_of`'s time; `_NOTE_THAT`: add_note). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
         from core import homestead_health
@@ -5567,6 +5604,36 @@ def _own_tool_reply(context, prompt: str):
                 return context.assistant_actions.execute(context, "add_grocery_item", {"items": items, "question": said})
             except Exception:
                 log.exception("Couldn't add to the grocery list")
+    timer = _TIMER.match(said)
+    if timer:  # "set a timer for 10 minutes": an alarm that far ahead (core/reminders_view; a sweep, 2026-12-03)
+        from core import reminders_view
+
+        try:
+            found = reminders_view.in_a_while(context, timer.group("spec") or timer.group("spec2"), "",
+                                              (timer.group("what") or "timer").strip())
+        except Exception:
+            log.exception("Couldn't set the timer")
+            found = None
+        if found:
+            return found
+    wake = _WAKE_AT.match(said)
+    if wake and getattr(context, "assistant_actions", None) is not None:
+        clock = _clock_of(wake.group("h"), wake.group("m"), wake.group("ap"))
+        if clock:  # "set an alarm for 6am", "wake me up at 5:30": add_alarm at that time (a sweep, 2026-12-03)
+            try:
+                return context.assistant_actions.execute(context, "add_alarm", {
+                    "label": "Wake up" if re.search(r"\bwake\b", said, re.I) else "Alarm", "time": clock})
+            except Exception:
+                log.exception("Couldn't set the alarm")
+                return None
+    noted = _NOTE_THAT.match(said)
+    if noted and getattr(context, "assistant_actions", None) is not None:
+        text = noted.group("what").strip().rstrip(".")
+        try:  # "note that the well pump made a noise": a note, undoable (a sweep, 2026-12-03)
+            return context.assistant_actions.execute(context, "add_note", {"title": text[:1].upper() + text[1:]})
+        except Exception:
+            log.exception("Couldn't keep the note")
+            return None
     later = _IN_A_WHILE.match(said)
     if later:  # "remind me in 2 hours to check the oven": the clock worked out in code
         from core import reminders_view
