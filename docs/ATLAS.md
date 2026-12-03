@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2187 files, 457,817 lines; 2187 files describe themselves; 24,281 of 24,427 classes and functions are documented.
+2188 files, 457,914 lines; 2188 files describe themselves; 24,285 of 24,431 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-848 files, 250,656 lines; 11,874 of 11,952 classes and functions documented
+848 files, 250,708 lines; 11,875 of 11,953 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1147,7 +1147,7 @@
 
 ## tests/: the test suite: what each part must do
 
-925 files, 123,688 lines; 10,030 of 10,098 classes and functions documented
+926 files, 123,733 lines; 10,033 of 10,101 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1347,6 +1347,7 @@
 - `tests/test_eighty_fifth_sweep.py`: An interconnection sweep (2026-12-02): after she says when to start or plant a crop from his last frost, "remind me when it's time" puts that crop's next step on his calendar on its day (core/follow_on.planting_reminder through core/assistant_turn._then_reply and add_calendar_event); with no frost d
 - `tests/test_eighty_first_sweep.py`: A woods sweep (2026-12-02): felling a tree and its lean, a woodlot and its cords an acre, when to cut firewood, tapping a maple, foraging's rules, ramps, dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, seasons, sharpening a knife, storing ammunition, trapping and the rule 
 - `tests/test_eighty_fourth_sweep.py`: An interconnection sweep (2026-12-02): after she says how often a thing needs upkeep ("Brake fluid: flushed every 2 to 3 years"), "add that to my maintenance schedule for the truck" puts it on his maintenance as a task repeating by days (core/follow_on.schedule_args through core/assistant_turn._then
+- `tests/test_eighty_ninth_sweep.py`: A hatching sweep (2026-12-02): "how many eggs do I need to hatch to get 10 hens?", "how long can eggs sit before incubating?", "what temperature for an incubator?" and "how many cords of wood for winter?" each went to the model; now the eggs to set for so many hens (from his own and from shipped egg
 - `tests/test_eighty_second_sweep.py`: A crafts sweep (2026-12-02): starting blacksmithing and a forge, hardening and tempering steel, bark tanning, sewing leather and a belt's leather, a workbench, a cutting board's wood and oil, carving a spoon and carving woods, spinning, felting, knitting, a button, a quilt, a basket, soap without ly
 - `tests/test_eighty_seventh_sweep.py`: A money sweep (2026-12-02): after she prices something in code (a structure's build cost, or the cost of what one of her answers sized: the hay, the rabbits), "save up for that" starts a savings goal for it (core/follow_on.savings_args through core/assistant_turn._then_reply and add_savings_goal): t
 - `tests/test_eighty_sixth_sweep.py`: A feed and buying sweep (2026-12-02): "how much feed do 10 chickens eat a month?" had been one hen's figures and "how much will 3 pigs eat to butcher weight?" the model's; now a flock's feed is worked out for the number said, or his own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, an

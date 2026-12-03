@@ -2315,7 +2315,8 @@ _OWN_TOOLS = (
                                   r"(?: (?:a|in a|per) (?:winter|year))?|how many cords (?:of (?:fire)?wood )?(?:does it "
                                   r"take|do (?:i|we) need|will (?:i|we) (?:need|burn)) to heat (?:a|my|our|the) "
                                   r"(?:house|home)(?: (?:for )?(?:a|the) winter)?|how (?:much (?:fire)?wood|many cords(?: of (?:fire)?wood)?) "
-                                  r"(?:do|will|would) (?:i|we) need (?:for|to get through) (?:the |a )?winter|"
+                                  r"(?:do|will|would) (?:i|we) need (?:for|to get through) (?:the |a )?winter|how many cords(?: of "
+                                  r"(?:fire ?)?wood)? (?:for|to get through) (?:the |a )?winter|"
                                   # a house's size, and a cord's weeks (a sweep, 2026-12-01: both went to the model)
                                   r"how (?:much (?:fire ?)?wood|many cords(?: of (?:fire ?)?wood)?) (?:(?:do|would|will) "
                                   r"(?:i|we) need |does it take |would it take |will it take )?to heat (?:a|an|my|our|the) "
@@ -2779,7 +2780,17 @@ _OWN_TOOLS = (
                               # the bird as the subject (a sweep, 2026-12-01): "how long do ducks take to hatch?"
                               r"how long (?:do|does|will) (?:it take )?(?:for )?(?:ducks?|ducklings?|chickens?|chicks?|"
                               r"turkeys?|poults?|geese|goose|goslings?|quail|guineas?|keets?) (?:eggs )?(?:take )?(?:to )?"
-                              r"hatch)\s*[?.!]*\s*$",
+                              r"hatch|"
+                              # the hatch's other questions (a sweep, 2026-12-02: each went to the model): eggs to set
+                              # for so many hens, how long eggs keep before setting, the incubator's heat and humidity
+                              r"how many (?:fertile |hatching )?eggs (?:do|should|would|will) (?:i|we) (?:need to |have to )?"
+                              r"(?:hatch|set|incubate) (?:to get|for) (?:\d+|a dozen|a few) (?:hens|pullets|laying hens|"
+                              r"layers)|how long can (?:fertile |hatching )?eggs (?:sit|wait|be stored|keep|be kept)(?: "
+                              r"before (?:incubating|incubation|setting|hatching)(?: them)?)?|how (?:do|should) (?:i|we) "
+                              r"store (?:fertile |hatching )?eggs(?: before (?:incubating|incubation|setting)(?: them)?)?|"
+                              r"what (?:temperature|temp|humidity) (?:for|should) (?:an|my|the) incubator(?: be)?|"
+                              r"what (?:temperature|temp|humidity) (?:do|should) (?:i|we) (?:set|keep|run) (?:an|my|the) "
+                              r"incubator(?: at)?|(?:incubator|incubation) (?:temperature|temp|humidity))\s*[?.!]*\s*$",
                               re.I), True),
     # never cooked, prepared or fresh-only food: potato salad or green onions are never a root cellar's months
     ("store_life", re.compile(r"^(?:"

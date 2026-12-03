@@ -16,7 +16,8 @@ he does them, and keeps the bird and the day set in the settings (`MAP_KEY`, sav
 takes both back; a finished hatch's entry is dropped) so `say` can count the days. A day set is read looking back
 (`set_day`: "yesterday", "Sunday" is the last one, "3 days ago"); a hatch that would be long over is refused.
 `MISSION_PREFIX` marks the mission. `hatch_days` answers "how long does it take duck eggs to hatch?" from `BIRDS`:
-the days, when to candle and lock down, the incubator's temperature and humidity, and his hatch under way.
+the days, when to candle and lock down, the incubator's temperature and humidity, and his hatch under way; and
+the eggs to set for so many hens (`eggs_for_hens`) and how hatching eggs keep before setting (`STORE_EGGS`).
 """
 
 from __future__ import annotations
@@ -221,10 +222,50 @@ def say(context, today: Optional[date] = None) -> str:
                                           "12 chicken eggs today\") and I'll keep the dates.")
 
 
+HATCH_RATE = {"own": 0.75, "shipped": 0.5}  # eggs that hatch: his own or a neighbor's, and shipped (the usual figures)
+PULLET_SHARE = 0.5  # half of a straight-run hatch is cockerels
+STORE_DAYS = 7  # hatching eggs keep best set within a week; the hatch falls off after about 10 days
+
+
+def eggs_for_hens(words: str) -> Optional[str]:
+    """Pure logic. For "how many eggs do I need to hatch to get 10 hens?": the eggs to set for that many pullets
+    (HATCH_RATE times PULLET_SHARE, rounded up), from his own or local eggs and from shipped ones, and sexed chicks as
+    the sure way; None when his words don't ask it."""
+    import math
+
+    said = str(words or "")
+    found = re.search(r"\b(?:to get|for) (\d+|a dozen|a few) (?:hens|pullets|laying hens|layers)\b", said, re.I)
+    if not found or not re.search(r"\beggs?\b", said, re.I):
+        return None
+    count = found.group(1).lower()
+    n = 12 if count == "a dozen" else 3 if count == "a few" else int(count)
+    if n < 1:
+        return None
+    own = math.ceil(n / (HATCH_RATE["own"] * PULLET_SHARE))
+    shipped = math.ceil(n / (HATCH_RATE["shipped"] * PULLET_SHARE))
+    return (f"For {n} hens, set about {own} eggs of your own or a neighbor's (about 3 in 4 hatch, and half the chicks "
+            f"are cockerels), or about {shipped} shipped eggs (about half hatch after the post). Sexed pullet chicks "
+            "from a hatchery come out about 90% hens, if you'd rather skip the roosters.")
+
+
+STORE_EGGS = (f"Hatching eggs keep best set within {STORE_DAYS} days of laying; the hatch falls off after about 10 days "
+              "and sharply after 2 weeks. Keep them at 55 to 65 F and about 75% humidity (never the fridge), pointed end "
+              "down in a carton, tilted side to side once a day, and never wash them: a clean, uncracked egg only. Let "
+              "them warm to room temperature for a few hours before they go in.")
+
+
 def hatch_days(context, words: str = "", today: Optional[date] = None) -> str:
     """For "how long does it take for duck eggs to hatch?": the bird his words name (chicken unless said), its days
     to hatch, when to candle and lock down (`BIRDS`, `LOCKDOWN_BEFORE`), the incubator's temperature and humidity; and
-    any hatch of his under way (`say`)."""
+    any hatch of his under way (`say`). Also (a sweep, 2026-12-02) the eggs to set for so many hens (`eggs_for_hens`)
+    and how long hatching eggs keep before setting, and how (`STORE_EGGS`); an incubator's temperature asked alone is
+    this same answer."""
+    said = str(words or "")
+    eggs = eggs_for_hens(said)
+    if eggs:
+        return eggs
+    if re.search(r"\bhow long can\b|\bstored?\b|\bkept\b", said, re.I):
+        return STORE_EGGS
     bird = bird_of(words) or "chicken"
     days, (first, second) = BIRDS[bird]
     out = (f"{bird.capitalize()} eggs hatch in about {days} days: candle at day {first} and {second}, then lock down at "
