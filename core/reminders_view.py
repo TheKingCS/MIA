@@ -18,7 +18,8 @@ His reminders and the small everyday turns around them, in code (the live sweep,
 - `yesterday`: "what did I do yesterday?" (it had said nothing's kept): yesterday's wins in a few words
   (core/life_events.WINS, as the evening wrap counts them), never something taken back since;
 - `last_done` ("when did I last change the oil?", from his maintenance record) and `in_a_while` ("remind me in 2
-  hours to ...", the clock worked out in code), from the full sweep of 2026-11-26;
+  hours to ...", the clock worked out in code), from the full sweep of 2026-11-26; and `at_time` ("remind me to feed
+  the chickens at 6pm", a time with no day: an alarm at the next time that hour comes, a sweep of 2026-12-03);
 - the automation asks she mustn't claim (the automation sweep, 2026-11-26): `stop_reminding` stops only one that's
   there, `TRACK_SPENDING` and `MORNING_ROUTINE` say what she does, `when_paid` his next payday (she can't see pay
   arrive), and `bill_reminder` rent or a bill as a bill.
@@ -400,6 +401,42 @@ def in_a_while(context, amount: str, unit: str, what: str, now: Optional[datetim
     label = what.strip(" .!?")[:60]
     said = actions.execute(context, "add_alarm", {"label": label[:1].upper() + label[1:], "time": f"{at:%H:%M}"})
     return said + (" That's tomorrow." if at.date() != now.date() else "")  # the alarm's own reply says its time
+
+
+def at_time(context, hour: int, minute: int, half: str, part: str, what: str,
+            now: Optional[datetime] = None) -> Optional[str]:
+    """For "remind me to feed the chickens at 6pm" (a sweep, 2026-12-03: it went to the model, as the alarms' with no
+    day said): a one-shot alarm through add_alarm (undoable) at the next time that hour comes: am or pm as said, the
+    evening's or afternoon's for "tonight" or "this evening" (`part`; "12 tonight" none), an hour from 1 to 5 the
+    afternoon's, else whichever of the hour's morning and evening comes first from now; tomorrow's when today's has
+    passed, said so. None for an hour or minute that can't be, or without the alarm tool."""
+    from datetime import timedelta
+
+    now = now or datetime.now()
+    if not (0 <= minute < 60 and 0 <= hour <= 23) or (half and not 1 <= hour <= 12):
+        return None
+    half = (half or "").lower().replace(".", "")
+    if half:
+        hours = [hour % 12 + (12 if half == "pm" else 0)]
+    elif part and re.search(r"tonight|evening|afternoon|night", part, re.I):
+        if not 1 <= hour <= 11:
+            return None  # "12 tonight": noon or midnight? no alarm rather than a wrong one (the review)
+        hours = [hour + 12]
+    elif part and re.search(r"morning", part, re.I):
+        hours = [hour % 12]
+    elif 1 <= hour <= 5:
+        hours = [hour + 12]  # "at 3" is the afternoon, as the calendar's reminders read it (the review)
+    else:
+        hours = [hour] if hour >= 12 or hour == 0 else [hour, hour + 12]
+    times = [now.replace(hour=h, minute=minute, second=0, microsecond=0) for h in hours]
+    ahead = [t for t in times if t > now]
+    at = min(ahead) if ahead else min(times) + timedelta(days=1)
+    actions = getattr(context, "assistant_actions", None)
+    if actions is None:
+        return None
+    label = what.strip(" .!?")[:60]
+    said = actions.execute(context, "add_alarm", {"label": label[:1].upper() + label[1:], "time": f"{at:%H:%M}"})
+    return said + (" That's tomorrow." if at.date() != now.date() else "")
 
 
 # what "when did I last ..." asks of his history, beyond the maintenance tasks: (his words, the history's kinds)

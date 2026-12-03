@@ -65,7 +65,9 @@ def _clean(text: str) -> str:
 
 # A request, never a report: "put the vet appointment on the calendar for Friday at 2pm" reads like "put away the
 # dishes" (live check through the whole turn, 2026-11-24: it was noted as done)
-_REQUEST = re.compile(r"\b(?:on|to|in|onto) (?:the|my) (?:calendar|schedule|list)\b|\bremind me\b|\bschedule\b|"
+# a shopping or grocery list's too ("put eggs on my shopping list"), never "everything on my to-do list" done
+_REQUEST = re.compile(r"\b(?:on|to|in|onto) (?:the|my) (?:calendar|schedule|list)\b|\b(?:on|to|onto) (?:the|my|our) "
+                      r"(?:shopping|grocery|groceries) list\b|\bremind me\b|\bschedule\b|"
                       r"\b(?:for|on|next|this) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|"
                       r"week|month)\b|\bat \d{1,2}(?::\d{2})?\s*(?:am|pm)?\b", re.I)
 

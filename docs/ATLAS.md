@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2209 files, 462,222 lines; 2209 files describe themselves; 24,440 of 24,586 classes and functions are documented.
+2210 files, 462,422 lines; 2210 files describe themselves; 24,449 of 24,595 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,255 lines; 11,935 of 12,013 classes and functions documented
+850 files, 253,347 lines; 11,936 of 12,014 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1149,7 +1149,7 @@
 
 ## tests/: the test suite: what each part must do
 
-945 files, 125,494 lines; 10,128 of 10,196 classes and functions documented
+946 files, 125,602 lines; 10,136 of 10,204 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1493,6 +1493,7 @@
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
+- `tests/test_hundred_ninth_sweep.py`: His own commands, probed through a whole turn on throwaway data (2026-12-03): "remind me to feed the chickens at 6pm" and "remind me at 6 to feed the chickens" went to the model (a time with no day), "... at 6 tonight" made an event at 8 pm called "Feed the chickens at 6", "add eggs to my shopping l
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
 - `tests/test_hundred_seventh_sweep.py`: Personal money and stored food and water (2026-12-03): retirement savings, a 401(k), debt or savings first, building credit and a good score, the house and rent he can afford, making a budget, groceries, tipping and an LLC's cost (core/money_rules), storing water long term (core/homestead_sums.water
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon

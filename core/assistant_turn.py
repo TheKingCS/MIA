@@ -608,7 +608,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
-    `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that"."""
+    `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
+    day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03)."""
     first = _REMIND_FIRST.match(prompt.replace("’", "'"))
     day_words = None
     if first:
@@ -620,6 +621,10 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     if day_words is None:  # the day said after the task, never one inside it ("send the invoice by Friday on Monday")
         day_words = prompt.replace("’", "'")[found.end(1):]
     what = found.group(1).strip().rstrip(",")
+    hour_said, minute_said, half_said = found.group(3), found.group(4), found.group(5)
+    trailing = re.match(r"(.+?)\s+at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$", what, re.I)
+    if trailing and not hour_said:  # "feed the chickens at 6 tonight": the hour said before the day (a sweep)
+        what, hour_said, minute_said, half_said = trailing.group(1), trailing.group(2), trailing.group(3), trailing.group(4)
     if not titled and (re.fullmatch(r"(?:do |look into |check on |deal with |get to |work on |start on )?(?:that|it|"
                                     r"this)", what, re.I) or (what.lower() == "do" and re.search(r"\bdo this\b",
                                                                                                 prompt, re.I))):
@@ -636,16 +641,16 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     if (str(args["date"]) == _date.today().isoformat() and re.search(r"\b(?:" + "|".join(_WEEKDAYS) + r")\b", day_words, re.I)
             and not re.search(r"\b(?:today|tonight|this)\b", day_words, re.I)):
         args["date"] = (_date.today() + _days(days=7)).isoformat()  # "on Monday" said on a Monday: next Monday
-    if found.group(3):
-        hour, minute = int(found.group(3)), int(found.group(4) or 0)
-        if evening and not found.group(5) and hour == 12:
+    if hour_said:
+        hour, minute = int(hour_said), int(minute_said or 0)
+        if evening and not half_said and hour == 12:
             hour = 99  # "tonight at 12": noon or midnight? no time rather than a wrong one
         # "morning" in the day and time, never in the task ("check the morning glories saturday at 4", the nineteenth)
         morning = re.search(r"\bmorning\b", day_words, re.I)
-        small = not found.group(5) and not morning and 1 <= hour <= 5  # "tomorrow at 3" is the afternoon (the eighteenth)
-        hour += 12 if ((found.group(5) or "").lower() == "pm" or (evening and not found.group(5)) or small) \
+        small = not half_said and not morning and 1 <= hour <= 5  # "tomorrow at 3" is the afternoon (the eighteenth)
+        hour += 12 if ((half_said or "").lower() == "pm" or (evening and not half_said) or small) \
             and hour < 12 else 0  # "tonight at 9" is 9 pm (the seventh review)
-        hour = 0 if (found.group(5) or "").lower() == "am" and hour == 12 else hour
+        hour = 0 if (half_said or "").lower() == "am" and hour == 12 else hour
         if hour < 24 and minute < 60:
             args["time"] = f"{hour:02d}:{minute:02d}"
     else:  # "Saturday morning" with no hour: that part of the day's usual time (the fishing conversation check)
@@ -4198,6 +4203,16 @@ _MONTHLY_BILL = re.compile(r"^\s*(?:hey mia,? )?remind me (?:on the (?P<day1>fir
                            r"\s*[.!]*\s*$", re.I)
 _LAST_DONE = re.compile(r"^\s*(?:hey mia,? )?when (?:did|was) (?:i|we) last (?P<what>[\w' -]{3,50}?)\s*[?.!]*\s*$|"
                         r"^\s*(?:hey mia,? )?when was the last time (?:i|we) (?P<what2>[\w' -]{3,50}?)\s*[?.!]*\s*$", re.I)
+# "remind me to feed the chickens at 6pm" and "remind me at 6 to feed the chickens": a time with no day, the alarm's
+# (a sweep, 2026-12-03: these went to the model); "this evening" and "tonight" read with it
+_AT_TIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?remind me (?:to (?P<what>.+?) at (?P<h>\d{1,2})"
+                      r"(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm|a\.m\.|p\.m\.)?(?: (?P<part>tonight|this (?:morning|afternoon|"
+                      r"evening)))?|at (?P<h2>\d{1,2})(?::(?P<m2>\d{2}))?\s*(?P<ap2>am|pm|a\.m\.|p\.m\.)?(?: (?P<part2>"
+                      r"tonight|this (?:morning|afternoon|evening)))?,? to (?P<what2>.+?))\s*[.!?]*\s*$", re.I)
+# "add eggs and milk to my shopping list", "put eggs on the grocery list" (a sweep, 2026-12-03: the first went to the
+# model, the second was kept as a thing done)
+_ADD_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<items>[\w ,'&.-]{2,80}?) "
+                          r"(?:to|on|onto) (?:my|the|our) (?:shopping|grocery|groceries) list\s*[.!?]*\s*$", re.I)
 _IN_A_WHILE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?remind me in (?P<spec>[\w .-]{1,40}?"
                          r"(?:minutes?|mins?|hours?|hrs?|half an hour|a half hour|half hour|and a half)) to (?P<what>.+?)"
                          r"\s*[.!?]*\s*$", re.I)
@@ -4364,6 +4379,8 @@ def _own_tool_reply(context, prompt: str):
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
+    a time with no day ("remind me to feed the chickens at 6pm": core/reminders_view.at_time) and a list's items read
+    from his words into add_grocery_item ("add milk and eggs to my shopping list", a sweep of 2026-12-03),
     her grants (list_grants). "How's the homestead?" is its days in one line (core/homestead_health), "how's my
     money this week?" its pulse (core/money_pulse), "what did you learn this week?" the week's learning
     (core/learned_week), "how should I rotate my beds next year?" (core/crop_rotation, a crop's rule for "can I plant
@@ -4670,6 +4687,42 @@ def _own_tool_reply(context, prompt: str):
             found = None
         if found:
             return found
+    timed = _AT_TIME.match(said)
+    if timed and not re.search(r"\b(?:every|each|daily|weekly|monthly|tomorrow|today|monday|tuesday|wednesday|thursday|"
+                                r"friday|saturday|sunday|week|weekend|month|year|january|february|march|april|may|june|"
+                                r"july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|"
+                                r"nov|dec)\b|\b\d{1,2}(?:st|nd|rd|th)\b|\b(?:first|second|third|last) of\b|\bin (?:an?|"
+                                r"\d+|a few|one|two|three) (?:minutes?|hours?|days?|weeks?)\b", said, re.I):
+        # a day or date said anywhere is the calendar's or the model's (_reminder_reply; the review)
+        from core import reminders_view
+
+        g = timed.groupdict()
+        try:
+            found = reminders_view.at_time(context, int(g["h"] or g["h2"]), int(g["m"] or g["m2"] or 0),
+                                           g["ap"] or g["ap2"] or "", g["part"] or g["part2"] or "",
+                                           g["what"] or g["what2"])
+        except Exception:
+            log.exception("Couldn't set the reminder")
+            found = None
+        if found:
+            return found
+    grocery = _ADD_GROCERY.match(said)
+    if grocery and getattr(context, "assistant_actions", None) is not None:  # the items read from his words
+        whole = grocery.group("items")
+        # one thing named with "and" stays whole (the review)
+        for pair in ("mac and cheese", "macaroni and cheese", "half and half", "half-and-half", "bread and butter",
+                     "pork and beans", "franks and beans", "salt and vinegar", "sour cream and onion"):
+            whole = re.sub(re.escape(pair), pair.replace(" and ", "\x00").replace("-and-", "\x01"), whole, flags=re.I)
+        items = [i.strip().replace("\x00", " and ").replace("\x01", "-and-")
+                 for i in re.split(r",|\s+and\s+|\s+&\s+", whole) if i.strip()]
+        items = [re.sub(r"^(?:and\s+)?(?:some|a|an|more)\s+", "", i, flags=re.I) for i in items]
+        if any(re.fullmatch(r"(?:that|it|this|those|them|these|everything|all of (?:it|them))", i, re.I) for i in items):
+            items = []  # "add that to my list": what "that" is is the conversation's (the review)
+        if items:
+            try:
+                return context.assistant_actions.execute(context, "add_grocery_item", {"items": items, "question": said})
+            except Exception:
+                log.exception("Couldn't add to the grocery list")
     later = _IN_A_WHILE.match(said)
     if later:  # "remind me in 2 hours to check the oven": the clock worked out in code
         from core import reminders_view
