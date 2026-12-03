@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and forty-fourth)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and forty-seventh)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -314,6 +314,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   order, low supplies (no reorder level anywhere), hours on orders, a goat's due date (no breeding record), honey
   taken (no hive log), "add fix the gate to my list" (tasks need a project: a loose to-do list is worth asking
   Zac about).
+  Then (sweeps 145 to 147): orders added and marked by voice, the homestead's how-tos, one debt's payoff, a
+  store's spending. A route that writes needs every part of the sentence read (K-0538: nine ways the order
+  words wrote the wrong record). Still the model's: saving a month for something with no price, savings by a
+  date, "how much do I spend on gas" (present tense: an average, not this month).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
