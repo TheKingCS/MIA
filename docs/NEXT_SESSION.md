@@ -276,16 +276,17 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   and a yard's weight (house_sums.water_volume, .yard_weight). Then (sweeps 98 to 102, each reviewed fresh): when
   bills are due, a forge's heats, a wick, a quilt's price, a generator's running cost and propane, a meat bird's feed,
   pricing handmade work, a farm fence on T-posts (build_calcs.farm_fence; K-0532), a fence by the foot, drying
-  lumber, and one appliance's battery and panels (homestead_estimates.appliance_battery).
+  lumber, and one appliance's battery and panels (homestead_estimates.appliance_battery). Then (sweeps 103 to 106):
+  a greenhouse's heat, micro hydro, wind, a battery's years, a side business and its books, a woodshed, a pole barn,
+  the land's sums (core/land_sums.py), a trip's fuel, the truck's rules, ducks' and quail's feed, bees, a tomato's
+  water and a root cellar. A stopped suite run leaves files in the worktree's data/: let a run finish, or clean them.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
   Still to the
   model: a market garden's income, sun hours in a month (needs
-  NREL data for his place); from the 2026-12-02 probes: a greenhouse's heating cost and wood, a woodshed's size, a
-  pole barn's and a shipping container's cost, a wind turbine's and a micro hydro's power, a deep-cycle battery's
-  life, yogurt's time, potatoes for a year, starting a side business, a license to sell eggs, tracking business
-  expenses. Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
+  NREL data for his place); from the 2026-12-02 probes, still: biodiesel, and the dozens of phrasings no probe has
+  tried yet (run another: tools/live_sweep after Ollama, or the stubbed probe in the scratchpad's sweep100.py way). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
   Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday

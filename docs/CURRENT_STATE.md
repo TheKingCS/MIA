@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-02 (the homestead OS sweeps, through the hundred and second), by
+session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and sixth), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -180,6 +180,15 @@ homestead and for my life ... self sufficiency and off grid living and making mo
     guarding once the case is answered);
   - one appliance's battery and panels (homestead_estimates.appliance_battery: a fridge, a freezer, a CPAP, each its
     own kind, a day and two sunless days in kWh and 12 V amp-hours, with the inverter it takes).
+- 2026-12-02 to 03 (sweeps 103 to 106, each reviewed fresh and fixed, each through the full suite, last 9,946 passed):
+  - a greenhouse's heat (house_sums.greenhouse_heat, through eng_calcs), a creek's micro hydro, a wind turbine and a
+    battery's years (power_sums' new tools);
+  - a side business started and its books (money_rules), a woodshed for its cords, a pole barn by the square foot and
+    a shipping container (buying_prices);
+  - the land's sums (core/land_sums.py: mulch, seed, fertilizer, hay an acre and its worth, clearing, land's price), a
+    trip's fuel (truck_facts.trip_cost) and the truck's rules (tires, mpg, a trailer's weight, a tractor's hours);
+  - ducks', quail's and geese's feed, quail for a family, bees started and hives an acre, a tomato's water and feeding,
+    a root cellar's depth, a used tractor's price.
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
