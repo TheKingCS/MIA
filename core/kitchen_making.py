@@ -6,7 +6,8 @@ Putting food by and making it from the homestead's own, in code (a preserving sw
 model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer):
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
-yogurt, butter, cheese, vinegar, and dehydrating by food.
+yogurt, butter, cheese, vinegar, and dehydrating by food; and (a sweep, 2026-12-03) a basic loaf, rice on the stove,
+bone broth, cooked rice kept and chicken pieces baked.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -23,6 +24,45 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a sweep, 2026-12-03: each went to the model
+    (r"\b(?:cooked|leftover)\s+rice\b[^?]*\b(?:last|keep|good|fridge|refrigerat\w*|sit out|left out|out)\b|\brice\b[^?]*"
+     r"\b(?:last|keep|good)\b[^?]*\b(?:fridge|refrigerat\w*)\b",
+     "Cooked rice: cool it within an hour (spread it out), then it keeps 3 to 4 days in the fridge and about 6 months "
+     "frozen. Rice left out warm grows Bacillus cereus, whose toxin reheating doesn't kill: if it sat out more than 2 "
+     "hours, throw it out. Reheat it until steaming, once."),
+    # a whole bird is core/kitchen_sums.cook_time's, by its weight
+    # raw pieces in the oven, never cooked chicken kept, dried, canned, air-fried or a dog's (the review)
+    (r"^(?![^?]*\b(?:whole|turkey|duck|goose|cooked|leftover|dehydrat\w*|dried|can|canning|canned|fridge|freez\w*|air "
+     r"fr\w*|dogs?|cats?|last|keep|smok\w*|grill\w*)\b)[^?]*?(?:\b(?:bake|baking|cook|cooking|roast|roasting)\b[^?]*"
+     r"\bchicken(?: "
+     r"(?:breasts?|thighs?|legs?|drumsticks?|wings?|pieces?|tenders?))?\b|\bchicken (?:breasts?|thighs?|legs?|"
+     r"drumsticks?|wings?)\b[^?]*\b(?:bake|baking|in the oven|how long)\b)",
+     "Baking chicken pieces at 400 F: boneless breasts about 20 to 25 minutes, bone-in breasts 35 to 45, thighs and "
+     "drumsticks 35 to 45, wings 40 to 50 (turned once); a whole chicken about 20 minutes a pound at 350 F (tell me its "
+     "weight). Done is 165 F inside at the thickest part, never touching bone: a thermometer, not the clock. Rest it 5 "
+     "minutes."),
+    # on the stove, never cooked rice or a pressure cooker's (the review)
+    (r"^(?![^?]*\b(?:cooked|leftover|sit|out|pressure|instant pot|rice cooker|microwave)\b)[^?]*?(?:\bhow (?:do|should|"
+     r"can|to) (?:i |we |you )?(?:cook|make) (?:white |brown |plain )?rice\b|\bhow (?:much water|long)\b[^?]*\b(?:cook|"
+     r"boil)\w*\b[^?]*\brice\b|\brice\b[^?]*\b(?:water ratio|to water)\b)",
+     "Rice on the stove: rinse 1 cup of white rice, put it in a pot with 1 1/2 to 2 cups of water and a pinch of salt, "
+     "bring it to a boil, cover, turn it to the lowest heat for 15 to 18 minutes, then off the heat, still covered, 10 "
+     "more; fluff with a fork. Brown rice: 2 1/4 to 2 1/2 cups of water and about 45 minutes. A cup of dry rice makes "
+     "about 3 cooked."),
+    (r"^(?![^?]*\b(?:vegetable|veggie|mushroom|vegan|miso)\b)[^?]*?(?:\b(?:bone )?broth\b[^?]*\b(?:make|making|how)\b|"
+     r"\b(?:make|making)\b[^?]*\b(?:bone )?broth\b|\bstock from (?:bones|a carcass)\b)",
+     "Bone broth: roast the bones (a chicken carcass or 3 to 4 lb of beef or pork bones) at 400 F for 30 to 45 minutes, "
+     "put them in a big pot with an onion, carrots, celery and a splash of vinegar, cover with cold water, and keep it "
+     "at a bare simmer, never boiling: chicken 12 to 24 hours, beef 24 to 48 (a slow cooker on low works). Skim the "
+     "top, strain, cool it fast (an ice bath), and skim the fat once cold. It keeps 4 to 5 days in the fridge, months "
+     "frozen, or pressure-canned (10 lb at sea level, 20 min pints, 25 quarts) for the shelf."),
+    # a yeast loaf, never pickles, pudding, crumbs or a yeastless bread (the review)
+    (r"\bhow (?:do|can|should|to) (?:i |we |you )?(?:make|bake) (?:a |homemade |basic |simple |white |sandwich )?(?:loaf of )?"
+     r"bread\s*[?.!]*\s*$|\b(?:basic|simple|easy) bread recipe\b",
+     "A basic loaf: 3 cups (about 375 g) of flour, 1 1/2 tsp salt, 2 1/4 tsp (one packet) of yeast and 1 1/4 cups of "
+     "warm water (about 110 F). Mix, knead 8 to 10 minutes until smooth and springy (or leave it 12 to 18 hours wet "
+     "and no-knead), let it rise covered until doubled (about an hour), shape it, rise again 30 to 45 minutes, and bake "
+     "at 425 F about 30 minutes, until it sounds hollow when tapped (190 to 200 F inside). Cool before slicing."),
     # a jar that didn't seal first: "my lid didn't seal, can I reuse it?" is the reprocessing answer (the review)
     (r"^(?![^?]*\b(?:tupperware|containers?|ziploc|bags?)\b)[^?]*?(?:\b(?:jars?|lids?)\b[^?]*\b(?:didn'?t|did not|won'?t|"
      r"not|never) seal\w*\b|\b(?:didn'?t|did not|won'?t) (?:my |the |our )?(?:jars?|lids?)\b[^?]*\bseal\w*\b|\bunsealed "

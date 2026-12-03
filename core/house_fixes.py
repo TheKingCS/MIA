@@ -6,7 +6,8 @@ The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the
 his words ask (`RULES`, each needing its own subject, with the danger said first where there is one): a running or
 weak toilet, a clogged drain or toilet, a dripping faucet, a tripped or tripping breaker, a GFCI that won't reset, a
 hole in drywall, a squeaky or sticking door, a water heater with no hot water, a pilot light, a furnace that won't
-come on, a leaking roof, a drafty window, mold, mice, ants, a dryer vent, a jammed garbage disposal, and a weak shower.
+come on, a leaking roof, a drafty window, mold, mice, ants, a dryer vent, a jammed garbage disposal, a weak shower,
+and (a sweep, 2026-12-03) a tub or shower recaulked.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -25,6 +26,15 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a tub or shower recaulked (a sweep, 2026-12-03: it went to the model)
+    # recaulking, never mold on it (the mold row says fix the water first: the review)
+    (r"^(?![^?]*\b(?:mo(?:ld|uld)\w*|mildew\w*|black)\b)[^?]*?(?:\b(?:re)?caulk\w*\b[^?]*\b(?:bath ?tubs?|tubs?|showers?|"
+     r"sinks?|bathroom)\b|\b(?:bath ?tubs?|tubs?|showers?)\b[^?]*\b(?:re)?caulk\w*\b)",
+     "Recaulking a tub: cut out all the old caulk with a utility knife or caulk remover (new over old peels), clean the "
+     "joint with rubbing alcohol and let it dry fully. Fill the tub with water first so it sits at its heaviest. Run "
+     "blue painter's tape along both sides of the joint, cut the tube's tip small at an angle, and lay one steady bead "
+     "of 100% silicone or a kitchen-and-bath caulk with mildewcide; smooth it with a wet finger, pull the tape while "
+     "it's wet, and keep it dry 24 hours (silicone) before a shower. Drain the tub after it cures."),
     (r"\btoilet\b(?! paper)[^?]*\b(?:keeps? running|runs? (?:all the time|constantly|on and off)|won'?t stop running|running)\b|"
      r"\brunning toilet\b",
      "A running toilet is almost always the flapper or the fill valve. Lift the tank lid: if water trickles into the "
@@ -73,7 +83,7 @@ RULES = (
      "again. Old GFCIs fail after 10 to 15 years; replacing one is a breaker-off job (confirm it's dead with a "
      "tester), or an electrician's if you're not sure of the wiring."),
     (r"\b(?:patch|fix|repair)\w*\b[^?]*\b(?:hole|crack|dent)\b[^?]*\b(?:drywall|wall|sheetrock)\b|\bdrywall\b[^?]*\b(?:hole|"
-     r"patch)\b",
+     r"patch)\b|\b(?:patch|fix|repair)\w*\b (?:the |my |a |some )?(?:drywall|sheetrock)\b(?![^?]*\b(?:ceiling|sag\w*)\b)",
      "Patching drywall: a nail hole takes spackle and a putty knife, sanded flush once dry. Up to about 4 in: a "
      "self-adhesive mesh patch, then 2 or 3 thin coats of joint compound feathered out wider each time, sanded "
      "between. Bigger: cut the hole square, screw a board behind it as backing, screw in a matching piece of drywall, "

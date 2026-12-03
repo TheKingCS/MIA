@@ -5,7 +5,9 @@ core.craft_rules
 The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). `craft_rule`
 answers by what his words ask (`RULES`, each needing its subject, the safety in the answer): starting blacksmithing and
 a forge, hardening and tempering steel, bark-tanning a hide, sewing leather and a belt's leather, building a
-workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a candle's wick, what a quilt sells for, carving a spoon and the woods for carving, spinning, felting and
+workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a candle's wick, what a quilt sells for,
+selling online (what sells on Etsy, its fees and what a shop makes, in US dollars written as such abroad; Facebook
+Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
@@ -22,7 +24,27 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
-    # a sweep, 2026-12-02: each went to the model, or got the forge's building
+    # a sweep, 2026-12-03: selling online, each went to the model
+    # what sells in general, never a quilt's own prices (the review)
+    (r"^(?![^?]*\bquilts?\b)[^?]*?\b(?:what|which|things?|items?|products?)\b[^?]*\bsells?\b[^?]*\b(?:well |best |most )?"
+     r"(?:on|at) etsy\b|\bbest "
+     r"(?:things?|items?) to sell on etsy\b",
+     "What sells on Etsy: personalized things (names, dates, custom sizes), gifts for a person or an occasion, home "
+     "decor and organizers, jewelry, digital downloads (printables, patterns, templates), craft supplies, and vintage "
+     "(20 years and older). Useful 3D prints sell too: organizers, planters, replacement parts, gifts made to order. "
+     "Search Etsy for the thing and look at the bestseller tags and reviews; a narrow niche done well beats a little "
+     "of everything."),
+    # an Etsy shop in general, never his own sales (his books')
+    (r"^(?![^?]*\b(?:did|my|our|this (?:month|week|year)|last (?:month|week|year))\b)[^?]*?(?:\bhow much\b[^?]*\b(?:make|"
+     r"earn|money)\b[^?]*\b(?:on|from|with) etsy\b|\betsy\b[^?]*\b(?:fees?|worth it|profitable)\b)",
+     lambda context: _etsy_money(context)),
+    (r"^(?![^?]*\b(?:did|sold|my listing|this (?:month|week)|last (?:month|week))\b)[^?]*?(?:\b(?:sell\w*)\b[^?]*\b(?:on |"
+     r"at )?(?:facebook )?marketplace\b|\bmarketplace\b[^?]*\bsell\w*\b)",
+     "Selling on Facebook Marketplace: good photos in daylight, a clear title with the brand, size and condition, and a "
+     "price a little above what you'll take (check sold listings for it). Local pickup has no fees; shipped sales pay "
+     "about a 10% fee. Stay safe: meet in a public place or a police station's lot, take cash or an instant payment app "
+     "from a person you can see, never a check, never ship for a local buyer, and ignore anyone who overpays or wants a "
+     "code sent to their phone."),
     # woodworking-type work only: food, soap and a quilt have their own (the review)
     (r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey)\b).*\bprice\b[^?]*\b(?:woodwork\w*|wood ?work|crafts?|"
      r"furniture|carvings?|pottery|turnings?|wooden \w+)\b",
@@ -172,6 +194,18 @@ RULES = (
      "water). Wipe it, let it cool undisturbed. A heat shield behind it near wood, a fire extinguisher at hand, and "
      "check the joint and the wall behind it for smoldering for 30 minutes or more afterwards."),
 )
+
+
+def _etsy_money(context) -> str:
+    """What an Etsy shop makes and its fees, as US figures written as such outside the US (core/buying_prices)."""
+    from core.buying_prices import _m, _where
+
+    return (f"Most Etsy shops are small: many sell a few hundred to a few thousand dollars' worth a year, and a "
+            f"steady side income takes a niche, good photos and a few dozen listings. The fees ({_where(context)}): "
+            f"{_m(context, 0.20)} a listing (each 4 months or each sale), 6.5% of the sale and shipping, and about 3% "
+            f"plus {_m(context, 0.25)} for the payment; offsite ads take 12 to 15% of a sale they bring. So price for "
+            "about 10% in fees plus your costs, time and margin. Ask \"what should I charge for my prints?\" for "
+            "yours.")
 
 
 def _quilt_prices(context) -> str:

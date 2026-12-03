@@ -3524,7 +3524,13 @@ _OWN_TOOLS = (
                               r"(?:i|we|you) (?:use|burn) (?:for|in) (?:a |my )?forge|what (?:size )?wick (?:size )?(?:for|do "
                               r"i need for|should i use for) (?:a |an |my )?[\d.]+ ?(?:inch|in|\")? ?(?:candle|jar|container)|"
                               r"how (?:much|many dollars) (?:can|could|should) (?:i|we|you) (?:sell|charge for|get for) (?:a |"
-                              r"an |my )?(?:handmade |hand ?made )?(?:baby |queen |king |throw )?quilts?(?: for)?|how "
+                              r"an |my )?(?:handmade |hand ?made )?(?:baby |queen |king |throw )?quilts?(?: for)?|"
+                              # selling online (a sweep, 2026-12-03)
+                              r"what (?:sells|things sell|items sell|products sell) (?:well |best |the most )?on etsy|"
+                              r"what(?:'s| are) the best (?:things|items) to sell on etsy|how much (?:can|could|do) (?:i|"
+                              r"we|you|people|sellers) (?:make|earn) (?:on|from|selling on) etsy|(?:how much )?(?:are|"
+                              r"what are) etsy(?:'s)? fees|is (?:selling on )?etsy worth it|how (?:do|can|should) (?:i|we) "
+                              r"sell (?:things |stuff |items )?on (?:facebook )?marketplace|how "
                               r"(?:do|should|can) (?:i|we) price (?:my|our) (?:woodworking|wood ?work|crafts?|wooden "
                               r"\w+|furniture|carvings?|pottery|turnings?)|what (?:do|does) "
                               r"(?:a |an )?(?:handmade )?quilts? sell for|what wood (?:is (?:the )?best|should (?:i|we|you) "
@@ -3590,6 +3596,14 @@ _OWN_TOOLS = (
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               # the kitchen's basics (a sweep, 2026-12-03: these went to the model)
+                               r"how (?:do|can|should) (?:i|we|you) (?:make|bake) (?:a |homemade |basic |simple )?(?:loaf of )?"
+                               r"bread|how (?:do|can|should) (?:i|we|you) (?:cook|make) (?:white |brown )?rice|how long "
+                               r"(?:does|do|will) (?:cooked |leftover )rice (?:last|keep)(?: in the (?:fridge|refrigerator))?|"
+                               r"how (?:do|can|should) (?:i|we|you) make (?:bone )?broth|how long (?:do|should) (?:i|we|you) "
+                               r"(?:bake|cook) chicken(?: (?:breasts?|thighs?|legs?|drumsticks?|wings?))?(?: (?:at|in the "
+                               r"oven)[^?]{0,20})?|how long (?:to|does it take to) (?:bake|cook) chicken (?:breasts?|"
+                               r"thighs?|legs?|drumsticks?|wings?)(?: (?:at|in the oven)[^?]{0,20})?|"
                                # yogurt's time (a sweep, 2026-12-02: it went to the model)
                                r"how long (?:does it take )?to make (?:homemade )?yogh?urt|how long does (?:homemade )?"
                                r"yogh?urt take(?: to make| to set)?|can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
@@ -3630,11 +3644,11 @@ _OWN_TOOLS = (
                              r"companions? (?:for|of) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
     # the house's everyday fixes (core/house_fixes, a sweep 2026-12-02: each went to the model); the table decides
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
-    ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
+    ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|bath ?tubs?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
                              r"drywall|sheetrock|doors?|hinges?|water heater|pilot|furnace|heat|roofs?|windows?|mo(?:ld|uld)|"
                              r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer)\b)"
                              r"\s*(?:hey mia,? )?(?:(?:how (?:do|can|should) (?:i|we|you) (?:fix|unclog|unstick|stop|reset|"
-                             r"patch|repair|relight|light|clean|get rid of|keep|deal with)|why (?:is|does|won'?t|are|do|"
+                             r"patch|repair|relight|light|clean|get rid of|keep|deal with|(?:re)?caulk)|why (?:is|does|won'?t|are|do|"
                              r"isn'?t|doesn'?t) (?:my |the |our )?|what (?:do|should|can) (?:i|we) do (?:about|if|when|with) "
                              r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
     # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table
@@ -3783,6 +3797,11 @@ _OWN_TOOLS = (
                              r"(?:thaw|defrost)|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
                              r"(?:a )?turkey (?:do (?:i|we) need )?for \d+ (?:people|guests))\s*[?.!]*\s*$", re.I), True),
     # a 3D print's usual cost, filament and time (core/print_sums; a sweep, 2026-12-02: each went to the model)
+    # pricing his prints (a sweep, 2026-12-03: these went to the model): the print shop's own
+    ("print_shop", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) price|how much (?:should|can) (?:i|we) "
+                              r"(?:charge|sell)(?: for)?|what should (?:i|we) charge for) (?:my |a |our )?(?:3d[- ]?)?"
+                              r"(?:prints?|printed (?:parts?|things?|stuff)|3d printing)(?: to sell| on etsy| for sale)?"
+                              r"\s*[?.!]*\s*$", re.I), True),
     ("print_sum", re.compile(r"^(?![^?]*\b(?:my|our|printers?|ink|paper|photos?|resin|shop|house|home|building|gun|"
                              r"painting|posters?)\b)\s*(?:hey mia,? )?(?:how much (?:does|would|will|is) (?:it cost to )?"
                              r"(?:3d|3-d) print(?: something| a part| an? [a-z ]{2,20})?(?: cost)?|how much (?:does|would|"

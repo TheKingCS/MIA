@@ -284,11 +284,15 @@ def etsy_sheet(context, recipe_id: str) -> str:
 
 
 def say(context) -> str:
-    """His printed products' prices in words: each one's cost, the price that covers it and his margin."""
+    """His printed products' prices in words: each one's cost, the price that covers it and his margin; with none yet,
+    how a print is priced and how to make his products (a sweep, 2026-12-03)."""
     rows = page(context)["products"]
     if not rows:
-        return ("No printed products yet: on the Printer page, choose what each sliced file makes (Makes), and its "
-                "recipe becomes a product to sell.")
+        return ("Pricing a print: its cost (filament by the gram, the printer's time by the hour, packaging and the "
+                "failures that come with it) times about 2.5 to 4, or that cost plus your time at a fair wage, then the "
+                "shop's fees on top; check what the same kind of print sells for. You have no printed products yet: on "
+                "the Printer page, choose what each sliced file makes (Makes), and I'll work out each one's cost and "
+                "the price that covers it after the shop's fees.")
     shop = platform(context)
     said = []
     for r in rows[:6]:
