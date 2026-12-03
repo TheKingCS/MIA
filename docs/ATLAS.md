@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2235 files, 465,706 lines; 2235 files describe themselves; 24,622 of 24,768 classes and functions are documented.
+2236 files, 465,731 lines; 2236 files describe themselves; 24,623 of 24,769 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,755 lines; 11,960 of 12,038 classes and functions documented
+850 files, 254,760 lines; 11,960 of 12,038 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-970 files, 127,379 lines; 10,280 of 10,348 classes and functions documented
+971 files, 127,399 lines; 10,281 of 10,349 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1510,6 +1510,7 @@
 - `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
 - `tests/test_hundred_twentieth_sweep.py`: "How many days until my last frost?" went to the model (a whole-turn sweep, 2026-12-03). Now the garden's numbers route takes it and core/garden_facts._frost_in says the days (and weeks) to his next last spring or first fall frost, from the date he gave, or that this spring's has just gone by.
+- `tests/test_hundred_twenty_eighth_sweep.py`: "What can I sell this weekend?" got a plan about the weekend (a whole-turn sweep, 2026-12-03), and "what do I have to sell?" went to the model; both are what he has on hand to sell, market_offer's answer from his records.
 - `tests/test_hundred_twenty_fifth_sweep.py`: Making money, through a whole turn (a sweep, 2026-12-03): "how much can I make with 50 laying hens?" (now core/enterprise_sums' laying hens: eggs by the dozen against feed and cartons), a homestead side hustle, a meat chicken's cost said the other way, a side of beef, a custom cutting board's charge
 - `tests/test_hundred_twenty_first_sweep.py`: Homestead questions through a whole turn (a sweep, 2026-12-03) that went to the model: "what's the best wood for smoking?" (the route wanted a meat after it), "how many jars do I need for 20 pounds of tomatoes?" (now that share of a bushel's yield, core/canning_yield), "what's the altitude adjustmen
 - `tests/test_hundred_twenty_second_sweep.py`: A whole-turn sweep (2026-12-03) found these going to the model, each answered by code MIA already had once its words reach it: honey this year, a roof's inch of rain, how long savings last, an emergency fund to save, a doe rabbit's year, the acres of woods firewood takes and the trees in a cord (a n

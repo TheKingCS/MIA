@@ -4377,8 +4377,13 @@ _OWN_TOOLS = (
                                  r"(?:power|electricity|energy)\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
      False),
-    ("market_offer", re.compile(r"^\s*(?:hey mia,? )?what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
-                                r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b(?![- ]up).*$", re.I), False),
+    ("market_offer", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
+                                r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b(?![- ]up).*|"
+                                # what's on hand to sell (a whole-turn sweep, 2026-12-03: "what can I sell this
+                                # weekend?" got a plan about the weekend)
+                                r"what (?:can|could|should) (?:i|we) sell (?:this weekend|this week|saturday|sunday|"
+                                r"tomorrow|right now|now)|what do (?:i|we) have (?:in stock |on hand |ready )?to sell"
+                                r"(?: this weekend| this week| right now| now)?)\s*[?.!]*\s*$", re.I), False),
     ("earnings_per_hour", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the most profitable thing (?:i|we) (?:make|"
                                      r"build|sell)|what (?:makes|earns) (?:me|us) the most(?: money)?|what(?:'s| is) my "
                                      r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
