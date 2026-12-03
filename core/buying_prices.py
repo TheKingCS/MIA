@@ -222,8 +222,10 @@ _MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", 
 _SAVE_FOR = re.compile(r"^\s*(?:hey mia,? )?how much (?:do|should|would|will) (?:i|we) (?:need to |have to )?(?:save|put "
                        r"away|set aside)(?: (?:each|a|per|every) month)? (?:to (?:buy|get|afford)|for) (?:a |an |the |"
                        r"some |my |our )?(?P<what>[a-z][a-z0-9' -]{1,40}?)(?: (?:by|before|in) (?P<when>(?:" +
-                       "|".join(_MONTH_NAMES) + r")|next (?:spring|summer|fall|winter|year)|a year|(?P<n>\d{1,2}|six|"
-                       r"three|two|nine|twelve) months))?(?: (?:each|a|per|every) month)?\s*[?.!]*\s*$", re.I)
+                       "|".join(_MONTH_NAMES) + r")|(?:next )?(?:spring|summer|fall|winter)|next year|a year|(?P<n>"
+                       r"\d{1,2}|six|three|two|nine|twelve) months|(?P<y>\d|two|three|four|five) years|(?P<year>20\d\d)))?"
+                       r"(?: (?:each|a|per|every) month)?\s*[?.!]*\s*$", re.I)
+_YEARS = {"two": 2, "three": 3, "four": 4, "five": 5}
 _WORD_N = {"two": 2, "three": 3, "six": 6, "nine": 9, "twelve": 12}
 _SEASON = {"spring": 3, "summer": 6, "fall": 9, "winter": 12}
 
@@ -231,7 +233,8 @@ _SEASON = {"spring": 3, "summer": 6, "fall": 9, "winter": 12}
 def save_monthly(context, words: str, today=None) -> Optional[str]:
     """For "how much do I need to save each month to buy a tractor?" (a whole-turn sweep, 2026-12-03: it went to the
     model): the thing's usual price (`PRICES`, its first and most usual kind), spread over the months until the day
-    he names (a month, a season next year, so many months; a year when none), as a range a month; "save up for that"
+    he names (a month, the coming season, so many months or years, a year's start; a year when none), as a range a
+    month; "save up for that"
     after it makes the goal (core/follow_on.savings_args). None when his words don't ask it or name nothing priced
     here (the model's)."""
     from datetime import date
@@ -247,17 +250,24 @@ def save_monthly(context, words: str, today=None) -> Optional[str]:
     kind, low, high = ranges[0]
     today = today or date.today()
     when = (found.group("when") or "").lower()
-    if found.group("n"):
+    if found.group("y"):  # "in two years" (the review)
+        years = int(found.group("y")) if found.group("y").isdigit() else _YEARS.get(found.group("y").lower(), 1)
+        months, by = 12 * years, f"in {years} year{'s' if years != 1 else ''}"
+    elif found.group("year"):  # "by 2028": to the start of that year
+        months = (int(found.group("year")) - today.year) * 12 - today.month + 1
+        by = f"by {found.group('year')}"
+    elif found.group("n"):
         months = int(found.group("n")) if found.group("n").isdigit() else _WORD_N.get(found.group("n").lower(), 12)
         by = f"in {months} months"
     elif when in _MONTH_NAMES:
         target = _MONTH_NAMES.index(when) + 1
         months = (target - today.month) % 12 or 12
         by = f"by {when.title()}"
-    elif when.startswith("next "):
-        season = when.split()[1]
-        months = (12 - today.month) + _SEASON.get(season, 12) if season != "year" else 12
+    elif when and when.split()[-1] in _SEASON:  # the coming one, "next" or not (the review: "next fall" in March is 6 months)
+        months = (_SEASON[when.split()[-1]] - today.month) % 12 or 12
         by = f"by {when}"
+    elif when == "next year":
+        months, by = 12, "by next year"
     else:
         months, by = 12, "in a year"
     if not 1 <= months <= 60:

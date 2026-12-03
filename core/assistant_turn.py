@@ -5060,8 +5060,12 @@ _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the 
 _WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the )?alarm (?:for|at)|wake me(?: up)? at|get me up "
                       r"at) (?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?(?: (?:tomorrow|tomorrow "
                       r"morning|in the morning))?\s*[.!]*\s*$", re.I)
-_NOTE_THAT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:make a )?note that|take a note:?|make a note:?|jot down:?|"
-                        r"write down:?) (?P<what>.{3,200}?)\s*[.!]*\s*$", re.I)
+# a statement only (the review): never "note that down", a question, or something for her to write ("write down a
+# recipe for bread", "jot down some ideas": the model's)
+_NOTE_THAT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:make a )?note that|take a note:|make a note:|(?:jot|write) "
+                        r"down(?::| that))(?! (?:down|please|it|this|that)\s*[.!]*\s*$)(?! (?:an? |some |the |my )?(?:"
+                        r"recipes?|ideas?|steps?|goals?|lists?|plans?|poems?|stor(?:y|ies)|letters?|instructions?|notes? "
+                        r"(?:for|on|about))\b) (?P<what>[^?]{3,200}?)\s*[.!]*\s*$", re.I)
 
 
 def _clock_of(hour: str, minute: str, half: str) -> str:
@@ -5325,7 +5329,8 @@ def _own_tool_reply(context, prompt: str):
     order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
     "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his), and
     a timer, an alarm at a time and a note said plainly (`_TIMER`: an alarm that far ahead; `_WAKE_AT`: add_alarm at
-    `_clock_of`'s time; `_NOTE_THAT`: add_note). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
+    `_clock_of`'s time; seconds in a timer the model's; `_NOTE_THAT`: add_note, a statement only, never a recipe
+    or ideas for her to write; a project's next step never by a money word, "my truck loan"). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
         from core import homestead_health
@@ -5605,7 +5610,7 @@ def _own_tool_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't add to the grocery list")
     timer = _TIMER.match(said)
-    if timer:  # "set a timer for 10 minutes": an alarm that far ahead (core/reminders_view; a sweep, 2026-12-03)
+    if timer and not re.search(r"\bsec(?:ond)?s?\b", said, re.I):  # "set a timer for 10 minutes": an alarm that far ahead (core/reminders_view; a sweep, 2026-12-03)
         from core import reminders_view
 
         try:
@@ -6030,7 +6035,8 @@ def _own_tool_reply(context, prompt: str):
                 log.exception("Couldn't mark the order")
                 return None
     stepped = _PROJECT_NEXT.match(said)
-    if stepped:
+    if stepped and not re.search(r"\b(?:loan|payments?|bills?|budget|balance|debt|card|mortgage|note|lease)\b", said,
+                                 re.I):
         from core.project_manager import next_step
 
         try:  # "what's the next step on the shed?": only a project of his (a sweep, 2026-12-03)
@@ -7096,7 +7102,8 @@ def _spent_on_reply(context, prompt: str):
     names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
     of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent), or
     with nothing tagged, what his expenses' own words say ("mower blades"). Asked "at" a store ("what did I spend at
-    Tractor Supply?"), its expenses' words, or that none names it.
+    Tractor Supply?"), its expenses' words, or that none names it. "How much do I spend on gas?" is his usual, never
+    with a period said ("this month" is the model's).
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book). "How much do I spend on gas?" is his usual
     (`_usual_spend`: the last three whole months averaged)."""
@@ -7107,7 +7114,8 @@ def _spent_on_reply(context, prompt: str):
             log.exception("Couldn't read his budgets")
             return None
     usual = _SPEND_USUALLY.match(prompt.replace("’", "'"))
-    if usual:  # "how much do I spend on gas?": his usual, the last three whole months averaged (a sweep, 2026-12-03)
+    if usual and not re.search(r"\b(?:this|last|next) (?:week|month|year)\b|\b(?:today|yesterday|so far|in (?:jan|feb|"
+                               r"mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*)\b", usual.group("what"), re.I):  # "how much do I spend on gas?": his usual, the last three whole months averaged (a sweep, 2026-12-03)
         try:
             return _usual_spend(context, usual.group("what"), (usual.group("per") or "month").lower())
         except Exception:
