@@ -1727,6 +1727,12 @@ _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d
 # the eighth live sweep (2026-12-01): what he tells MIA, kept in code. "The hens laid 9 eggs" had been 9 dozen in the
 # pantry, "one of the hens died" small talk about basil, "sold a cutting board for $45" a request for a recipe name,
 # "I cut 2 cords of firewood" what he burns, and a gasoline fill a propane grill's hours
+# "I made 2 birdhouses today", "finished a cutting board": a product of his made, added to its stock (a whole-turn sweep,
+# 2026-12-03: it was only noted as done); a product named whole only (the gate), never "made dinner"
+_MADE_PRODUCT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|finished|built|completed|turned|carved) (?:making |building )?"
+                           r"(?P<n>\d{1,3}|a|an|one|two|three|four|five|six|seven|eight|nine|ten|a dozen|a couple(?: of)?) "
+                           r"(?:more )?(?P<what>[a-z][a-z' -]{2,40}?)(?: (?:today|this morning|this afternoon|tonight|"
+                           r"yesterday|for the shop|to sell))?\s*[.!]?\s*$", re.I)
 _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?:laid|gave (?:us |me )?)\s*(?P<n>\d{1,3}) eggs?"
                         r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered) (?P<n2>\d{1,3}) "
                         r"eggs?(?: today| this morning| tonight| from the coop)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:got|"
@@ -1942,7 +1948,8 @@ def _told_reply(context, prompt: str):
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
-    None otherwise, or when the record it needs isn't there (the model has it)."""
+    None otherwise, or when the record it needs isn't there (the model has it). "I made 2 birdhouses today" adds to a product of
+    his stock (`_MADE_PRODUCT`: adjust_product_stock, its name said whole; "made dinner" never)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2121,6 +2128,15 @@ def _told_reply(context, prompt: str):
 
             return actions.execute(context, "start_broilers", {"birds": int(found.group("n")),
                                                                "breed": breed_of(found.group("b")) or "cornish cross"})
+        made = _MADE_PRODUCT.match(said)
+        if made and has("adjust_product_stock"):  # "I made 2 birdhouses today": his stock, undoable (a sweep, 2026-12-03)
+            from core.assistant_business_voice_actions import _COUNTS, product_exactly
+
+            product = product_exactly(context, made.group("what"))
+            count = made.group("n").lower()
+            n = int(count) if count.isdigit() else _COUNTS.get(count, 0)
+            if product is not None and 1 <= n <= 500:
+                return actions.execute(context, "adjust_product_stock", {"name": product.name, "delta": n})
         found = _EGGS_LAID.match(said)
         if found and has("log_eggs"):
             return actions.execute(context, "log_eggs", {"count": int(found.group("n") or found.group("n2")
@@ -6509,6 +6525,13 @@ _HOW_MUCH_HAVE = re.compile(r"^\s*(?:hey mia,? )?how (?:much|many) (?!days\b|wee
                             r"(?:do|have) (?:i|we) (?:have|got|got left|left)(?: in stock| on hand| left)?\s*\??\s*$", re.I)
 _WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|our) (?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
                        re.I)
+# "do I have a table saw?", "do we have any wood glue?": what his stores hold of it, only when one does (a whole-turn
+# sweep, 2026-12-03: it went to the model); never an appointment, a reason or a minute
+_DO_I_HAVE = re.compile(r"^\s*(?:hey mia,? )?do (?:i|we) (?:still )?(?:have|own|got) (?!(?:an? |any |some |enough )?(?:time|"
+                        r"money|appointments?|plans?|meetings?|anything|something|minute|chance|to|idea|reason|work|"
+                        r"school|class|homework)\b)(?!.*\b(?:today|tonight|tomorrow|this (?:week|weekend)|due)\b)"
+                        r"(?:an? |any |some |enough )?(?P<what>[\w' -]{2,40}?)(?: left| on hand| in stock| in the shop)?"
+                        r"\s*\??\s*$", re.I)
 
 
 _WHY = re.compile(r"^\s*(?:why|why\s+(?:is\s+that|that|so|those)|why (?:that|so|those) (?:many|much|few|long)(?: "
@@ -6986,7 +7009,8 @@ def _records_reply(context, prompt: str):
     A recurring bill paid within its period is paid; a bill's and a product's names are matched whole (`by_name`),
     and the stock is the Product's quantity_in_stock.
     And "how much is my truck loan?" from his debts (`_debt_line`); "how much plywood do I have?" and "where's my
-    drill?" from every store that holds his things (core/stock_lookup)."""
+    drill?" from every store that holds his things (core/stock_lookup). "Do I have a table saw?" is what his stores hold
+    of it (`_DO_I_HAVE`, only when one does)."""
     said = prompt.replace("’", "'")
     line = _debt_line(context, said)
     if line is not None:
@@ -7022,7 +7046,7 @@ def _records_reply(context, prompt: str):
         return f"Not yet: {bill.name} is due {'today' if left == 0 else f'in {left} day' + ('' if left == 1 else 's')}."
     from core import stock_lookup
 
-    asked = _HOW_MUCH_HAVE.match(said)
+    asked = _HOW_MUCH_HAVE.match(said) or _DO_I_HAVE.match(said)
     if asked:  # every store that holds it, never only the products (the workshop conversation check)
         found_stock = stock_lookup.on_hand(context, asked.group("what"))
         if found_stock:
