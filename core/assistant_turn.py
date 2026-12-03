@@ -3533,6 +3533,15 @@ _OWN_TOOLS = (
                               r"(?:a |an )?(?:license|licence|permit) to sell [^?]{3,40}?|can (?:i|we) (?:legally )?sell "
                               r"[^?]{3,40}? (?:from (?:my |our )?(?:home|house|kitchen|farm)|without a (?:license|licence|"
                               r"permit))|is it legal to sell [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    # a 3D print's usual cost, filament and time (core/print_sums; a sweep, 2026-12-02: each went to the model)
+    ("print_sum", re.compile(r"^(?![^?]*\b(?:my|our)\b)\s*(?:hey mia,? )?(?:how much (?:does|would|will|is) (?:it cost to )?(?:3d|3-d) "
+                             r"print(?: something| a part| a [a-z ]{2,20})?(?: cost)?|how much (?:does|would|will) (?:a|one|"
+                             r"each) (?:3d |3-d )?print(?: of [^?]{2,30})? cost|how much (?:does|would|will) (?:a|an) "
+                             r"\d+(?:\.\d+)? ?(?:g|gram) (?:3d )?print(?: that takes \d+(?:\.\d+)? ?(?:h|hours?))? cost|what(?:'s| is) "
+                             r"the cost of (?:a )?(?:3d |3-d )?print|how much filament (?:does|will|would) (?:a|one|the|"
+                             r"this) (?:3d )?print (?:take|use|need)|how much filament (?:for|in) (?:a|one) (?:3d )?print|"
+                             r"how long (?:does|do|will|would) (?:a |the )?(?:3d |3-d )?prints? take|how long (?:does|do|"
+                             r"will|would) it take to (?:3d|3-d) print [^?]{2,40}?)\s*[?.!]*\s*$", re.I), True),
     # what a homestead purchase usually costs (core/buying_prices; a sweep, 2026-12-02: a cow, chicks, bees, a tractor
     # and a generator by its watts each went to the model)
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
@@ -4736,7 +4745,7 @@ def _own_tool_for(context, said: str):
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
+    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
@@ -4843,6 +4852,11 @@ def _own_tool_for(context, said: str):
 
             if _mr.money_rule(context, said) is None:
                 continue  # a rule its table has, never "do I pay taxes on my house" or selling a truck
+        if name == "print_sum":
+            from core import print_sums as _pr
+
+            if _pr.print_rule(context, said) is None:
+                continue  # a print's figures only when its words ask one
         if name == "buying_price":
             from core import buying_prices as _bp
 

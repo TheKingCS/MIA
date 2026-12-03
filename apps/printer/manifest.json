@@ -33,6 +33,7 @@
   },
   "capabilities": {
     "tools": [
+      "print_sum",
       "printer_status",
       "print_files",
       "printer_print",
@@ -68,6 +69,7 @@
       "printphoto.edit"
     ],
     "tiers": {
+      "print_sum": "observe",
       "printer_status": "observe",
       "print_files": "observe",
       "printer_print": "act_with_approval",

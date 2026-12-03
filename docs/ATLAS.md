@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2192 files, 458,614 lines; 2192 files describe themselves; 24,312 of 24,458 classes and functions are documented.
+2194 files, 458,771 lines; 2194 files describe themselves; 24,318 of 24,464 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-848 files, 251,033 lines; 11,882 of 11,960 classes and functions documented
+849 files, 251,153 lines; 11,886 of 11,964 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -568,6 +568,7 @@
 - `core/print_queue.py`: The print queue (docs/future/PRINT_BUSINESS_PLAN.md step 2): orders turned into prints, each print started on his press, and a finished print counted into the books, so an order says "ready to pack" by itself.
 - `core/print_sell.py`: "What can I make and sell from my 3D printer?" from what MIA knows (a live sweep, 2026-12-01: the model said the printer wasn't listed as a product; Zac's goal: making money and producing things). One answer across the parts that each know some of it, nothing guessed:
 - `core/print_shop.py`: The store for his printed products (docs/future/PRINT_BUSINESS_PLAN.md step 4; Zac, 2026-11-30: "set up the store"): what a printed piece really costs, the price that covers it, and its listing written out, for the shop he picks.
+- `core/print_sums.py`: A 3D print's usual figures, worked out in code (a sweep, 2026-12-02: "how much does it cost to 3d print something?", "how much filament for a print?" and "how long does a 3d print take?" each went to the model). His own products' costs, from his spools and his sliced files, are core/print_shop's; th
 - `core/printer.py`: His 3D printer in MIA (docs/future/PRINT_BUSINESS_PLAN.md step 1): the Printer page's data, his print files, the watcher and the actions, on top of the printer's own protocol and its kept-open link (core/bambu.py).
 - `core/private_journal.py`: The encrypted private journal — slice A ("Talk it out") of docs/COGNITIVE_EXTENSION_PROPOSAL.md. Conversations the user journals with MIA are saved here, one entry per journaling session, organized (title, mood, themes, summary) and kept encrypted at rest. Separate from core/journal_manager.py (the 
 - `core/product_manager.py`: MIA Home's finished-goods products — the third slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section, `core/material_manager.py`'s docstring for the first slice, and `core/job_manager.py`'s for the second), adapted to this project's persisted-JSON-ma
@@ -1147,7 +1148,7 @@
 
 ## tests/: the test suite: what each part must do
 
-930 files, 124,108 lines; 10,053 of 10,121 classes and functions documented
+931 files, 124,145 lines; 10,055 of 10,123 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1629,6 +1630,7 @@
 - `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
 - `tests/test_ninetieth_sweep.py`: A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets: the usual ways a homestead earns, quickest first, each pointing at 
 - `tests/test_ninety_first_sweep.py`: A house and body sweep (2026-12-02): a room's square feet, a slab's concrete, walls' R-value, the BTU to heat a house, a wood stove's size and how long to nap each went to the model; now a room is its length times width and a slab its concrete through the calculate_concrete tool (core/assistant_turn
+- `tests/test_ninety_fourth_sweep.py`: A 3D printing sweep (2026-12-02): "how much does it cost to 3d print something?", "how much filament for a print?" and "how long does a 3d print take?" each went to the model; now core/print_sums answers them (a print's cost worked out for the grams and hours said), on the Printer app as print_sum. 
 - `tests/test_ninety_second_sweep.py`: A power sweep (2026-12-02): "how many watts does a cpap use?", a space heater's cost to run, "how long will a 100ah battery run a fridge?", "how big a battery bank for a cabin?" and "how many batteries do I need for solar?" each went to the model; now a common appliance not among his loads has its t
 - `tests/test_ninety_third_sweep.py`: A making sweep (2026-12-02): "how many 2x4s for an 8 foot wall?" had been worked out as a 4 ft wall, the "4" of "2x4s" taken for its size (core/assistant_plan_actions.size_words now leaves lumber's nominal size said as lumber); how long wood glue takes and what sells best at a farmers market went to
 - `tests/test_no_control_characters.py`: No stray control characters in MIA's code or docs. A shell heredoc turns a regex's \b into a backspace byte, and the pattern then silently matches nothing (it happened in 2026-11 twice: the turn traces' patterns, and the check that keeps passwords out of what MIA remembers by voice).
