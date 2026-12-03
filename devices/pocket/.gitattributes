@@ -1,0 +1,2 @@
+# the 3DS toolchain's make reads these: Unix line endings, whatever the checkout's setting
+* text=auto eol=lf

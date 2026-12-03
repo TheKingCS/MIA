@@ -245,6 +245,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - 2026-12-03 (sweeps 153 and 154, reviewed fresh; last full run 10,144 passed): what's selling best, hours in the
   shop, how many of a product he's sold (money_periods.sold_of); his recipe against his stock: the materials
   for so many and how many he can make (craft_recipes.say_needs, say_can_make).
+- 2026-12-03 (sweep 155): a build put up by voice, a material used, what's low in the shop.
+- **MIA Pocket** (2026-12-03, Zac's brief): an original 3DS as a handheld for MIA, `devices/pocket/`. Phase 0 done
+  (docs/architecture.md: reuse linked devices; the server is loopback only, so a narrow LAN bridge serving only
+  /api/pocket/v1, pairing by a code; waiting on Zac, WAITING_ON 0zzB). Phase 1 implemented and compiled
+  (`mia-pocket.3dsx`, devkitPro through MSYS2 at C:\msys64); not yet simulated (Azahar needs Zac's UAC yes,
+  0zzC) or on the console (Luma3DS, 0zzD).
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.

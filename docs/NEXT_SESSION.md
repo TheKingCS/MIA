@@ -329,6 +329,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   the model's: starting a build by voice, materials used up.
   Then (sweeps 153 and 154): his sales by product, shop hours, a recipe against his stock. Names matched whole
   pick the fullest of two ("walnut cutting board"); counts in words run to twenty.
+  **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 waits on Zac's yes to the four decisions (WAITING_ON 0zzB);
+  then build core/pocket_bridge.py (the LAN listener, Pocket routes only), the pocket scope in linked_devices,
+  the device.pair action, and on the 3DS net.c / json.c / store.c (docs/plan.md). Build: docs/development.md.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
