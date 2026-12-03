@@ -3719,6 +3719,10 @@ _OWN_TOOLS = (
                                 r"freeze(?: at)?|how cold (?:does it have to get|before) (?:for )?(?:the )?pipes (?:to )?freeze)"
                                 r"\s*[?.!]*\s*$", re.I), True),
     # never its shelf life, a tank's expiry, a price, or a percent left with no size (his own tank's: propane_tank)
+    # when to order propane, from his tank's readings (winter_house.propane_order; a sweep, 2026-12-03), gated on them
+    ("propane_lasts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should|will) (?:i|we) (?:need to )?order (?:more )?propane|"
+                                 r"when (?:do|should) (?:i|we) (?:call|get) (?:for |a )?(?:propane|the propane (?:truck|"
+                                 r"guy|company))|do (?:i|we) need to order propane(?: yet)?)\s*[?.!]*\s*$", re.I), True),
     # a winter's propane (winter_house.propane_winter; a whole-turn sweep, 2026-12-03: it went to the model)
     ("propane_lasts", re.compile(r"^\s*(?:hey mia,? )?how much (?:propane|lp)(?: gas)? (?:will|would|do|does|should|might) "
                                  r"(?:i|we|my house|the house|a house|our house) (?:use|burn|go through|need)(?: to heat)?"
@@ -5635,7 +5639,7 @@ def _own_tool_for(context, said: str):
     own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -5886,6 +5890,11 @@ def _own_tool_for(context, said: str):
                 known = next((w for p, w in butchering.WOODS if re.search(rf"\b(?:{p})\b", said, re.I)), None)
             if known is None:
                 continue  # "smoke my bees", a moose's hanging: never a table's answer it doesn't have
+        if name == "propane_lasts" and re.search(r"\border\b|\bcall\b|\bpropane (?:truck|guy|company)\b", said, re.I):
+            from core.winter_house import propane_order
+
+            if propane_order(context, said) is None:
+                continue  # when to order, with no readings of his tank: the model's, never "how many gallons?"
         if name == "suggest_recipes" and found_words_need_recipes(context, said) is False:
             continue  # foods named with no saved recipe of his using them all: the model's general ideas
         if name == "soap_lye_said":

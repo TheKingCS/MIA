@@ -14,6 +14,8 @@ The house through a freeze, in code (a winter sweep, 2026-12-02: each went to th
   gallons a day for a furnace in cold weather), a tank's percent left read; so many pounds on a grill, heater or camp
   stove; the tank filled to 80%. A fresh review (2026-12-02) fixed a grill's tank said as a furnace's, tonight's low
   read from this morning's, and Fahrenheit advice to a Celsius forecast.
+- **When to order propane** (`propane_order`, a sweep 2026-12-03): his tank's readings worked out to the day it
+  reaches 20%.
 - **A winter's propane** (`propane_winter`, a sweep 2026-12-03): a house's winter heat (40 to 80 million BTU) through
   a 95% furnace, in gallons and at his price or a typical one.
 - **Banking a wood stove** (`bank_stove`): an overnight burn, safely.
@@ -161,12 +163,70 @@ def propane_winter(context, words: str = "") -> str:
             + ("" if his else f" Tell me yours (\"propane is {money(2.6)} a gallon here\") for your cost."))
 
 
+ORDER_AT = 20  # percent: the level propane suppliers usually ask a refill be ordered at (a week or two's lead)
+
+
+def _percent_readings(context) -> list:
+    """His propane tank's readings in percent, oldest first: (when, percent), from the energy source that is propane."""
+    from datetime import datetime
+
+    store = getattr(context, "energy", None)
+    if store is None:
+        return []
+    out = []
+    for source in store.all_energy_sources():
+        if "propane" not in f"{source.name} {source.source_type}".lower():
+            continue
+        for meter in store.energy_source_meter_names(source.source_id):
+            for r in store.energy_source_readings(source.source_id, meter):
+                unit = str(getattr(r, "unit", "") or "").lower()
+                if unit in ("%", "percent") or "level" in meter.lower() or "%" in meter:
+                    try:
+                        out.append((datetime.fromisoformat(str(r.timestamp)[:19]), float(r.value)))
+                    except (TypeError, ValueError):
+                        continue
+    return sorted(out)
+
+
+def propane_order(context, words: str = "", now=None) -> Optional[str]:
+    """For "when do I need to order propane?" (a whole-turn sweep, 2026-12-03: it went to the model): his tank's last
+    reading and its fall a day between his last two readings, worked out to the day it reaches `ORDER_AT`; one reading
+    said with the level to order at; None with none logged (the model, or the tank's own question)."""
+    from datetime import datetime, timedelta
+
+    found = _percent_readings(context)
+    if not found:
+        return None
+    now = now or datetime.now()
+    last_at, last = found[-1]
+    said = f"Your propane read {last:g}% on {last_at:%b} {last_at.day}"
+    if last <= ORDER_AT:
+        return said + f": order now (suppliers usually want the call at about {ORDER_AT}%, a week or two ahead)."
+    earlier = [(at, v) for at, v in found[:-1] if v > last and (last_at - at).days >= 1]
+    if not earlier:
+        return (said + f". Order when it reaches about {ORDER_AT}%; log it again in a few days (\"propane is at 40%\") "
+                "and I'll work out the day from how fast it drops.")
+    first_at, first = earlier[-1]
+    per_day = (first - last) / max((last_at - first_at).total_seconds() / 86400, 1)
+    days = (last - ORDER_AT) / per_day
+    when = last_at + timedelta(days=days)
+    if when <= now:
+        return said + f", dropping about {per_day:.1f}% a day: it's likely at {ORDER_AT}% already, so order now."
+    return (said + f", dropping about {per_day:.1f}% a day: it reaches {ORDER_AT}%, the usual time to order, about "
+            f"{when:%b} {when.day} ({(when - now).days} days). Cold snaps burn it faster.")
+
+
 def propane_lasts(context, words: str = "") -> str:
     """For "how long will 100 gallons of propane last?": the days at a house's usual winter burn
     (`HOUSE_GALLONS_A_DAY`); so many pounds (a 20 lb tank, a 1 lb bottle) on a grill, heater or stove, by its BTU when
     said, else a grill at medium (`GRILL_BTU`); a tank's size with the percent left read as the gallons in it; a tank
     of 100 gallons or more filled to 80%. A winter's use asked ("how much propane will I use this winter?") is
-    `propane_winter`'s."""
+    `propane_winter`'s; when to order is `propane_order`'s."""
+    if re.search(r"\bwhen\b[^?]*\border\b|\border\b[^?]*\bpropane\b[^?]*\bwhen\b|\bneed (?:more |to order )?propane\b",
+                 str(words or ""), re.I):
+        ordered = propane_order(context, words)
+        if ordered:
+            return ordered
     if re.search(r"\bhow much (?:propane|lp)\b[^?]*\b(?:winter|year|season)\b", str(words or ""), re.I):
         return propane_winter(context, words)
     said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
