@@ -83,10 +83,10 @@ _EXERCISE = re.compile(r"\b(push-?ups?|pull-?ups?|sit-?ups?|chin-?ups?|squats?|l
 # verb after its subject; never "did the dishes", "did the laundry this morning" or "did my homework and the dishes"
 # (the sixteenth review: spoken questions come with no "?")
 _ASKS_OF_SOMEONE = re.compile(
-    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) [a-z']+|[A-Z][a-z]+|"
-    r"mom|dad) (?!(?:and|or|this|that|"
-    r"today|yesterday|tonight|last|again|early|already|before|after|with|for|in|at|on|by|from|to|too|first|then|"
-    r"just|all|both)\b)[a-z']+\b")
+    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) [a-z']+|[A-Z][A-Za-z]+|"
+    r"mom|dad) (?:get|got|come|came|call|text|email|write|answer|feed|finish|eat|take|pay|leave|send|bring|fix|do|make|"
+    r"show|win|lose|arrive|clean|check|close|lock|start|stop|need|want|say|see|hear|know|walk|water|mow|pick|drop|run|"
+    r"work|happen|break|die|lay|hatch|go|ship|deliver|order|sign|reply|respond|wake|sleep|move|visit|stop by|been)\b")
 
 
 def activities(text: str) -> tuple[list[str], bool]:

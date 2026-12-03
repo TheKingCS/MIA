@@ -71,7 +71,8 @@ TROUBLE = (
      "waterlogged pressure tank (check its pre-charge, power off and drained). The pressure switch's box is live: "
      "never opened with the breaker on. A pump down the well, or a well running dry, is a well pro's job."),
     # no water from the well (the ninth live sweep, 2026-12-01: "the well pump quit" got "do you have a backup plan?")
-    ("well", re.compile(r"^(?!.*\b(?:backup|back-up|plan|prepare|prep|ready|in case)\b)(?:.*?)(?:\b(?:the|my|our) well(?: pump)?|"
+    ("well", re.compile(r"^(?!.*\b(?:backup|back-up|plan|prepare|prep|ready)\b.*\b(?:if|when|in case|ever)\b)(?!.*\bin case\b)"
+                        r"(?:.*?)(?:\b(?:the|my|our) well(?: pump)?|"
                         r"\bwell pump)\b.{0,20}\b(?:quit|died|dies|stopped|stops working|isn'?t working|not working|won'?t (?:turn on|run|"
                         r"start|kick on|shut off)|keeps? (?:running|cycling|clicking)|failed|is out|went out)\b|\bno water"
                         r"\b(?!.{0,30}\b(?:froze|frozen|freezing)\b).{0,30}\b(?:well|from the well|in the house|at the "

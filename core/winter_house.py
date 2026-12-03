@@ -167,7 +167,8 @@ ORDER_AT = 20  # percent: the level propane suppliers usually ask a refill be or
 
 
 def _percent_readings(context) -> list:
-    """His propane tank's readings in percent, oldest first: (when, percent), from the energy source that is propane."""
+    """His propane tank's readings in percent, oldest first: (when, percent), from the energy source that is propane
+    (or "LP"), never a reading in gallons or pounds."""
     from datetime import datetime
 
     store = getattr(context, "energy", None)
@@ -175,11 +176,13 @@ def _percent_readings(context) -> list:
         return []
     out = []
     for source in store.all_energy_sources():
-        if "propane" not in f"{source.name} {source.source_type}".lower():
+        if not re.search(r"\b(?:propane|lp)\b", f"{source.name} {source.source_type}", re.I):
             continue
         for meter in store.energy_source_meter_names(source.source_id):
             for r in store.energy_source_readings(source.source_id, meter):
                 unit = str(getattr(r, "unit", "") or "").lower()
+                if unit in ("gal", "gals", "gallon", "gallons", "lb", "lbs", "pounds") or (unit and unit not in ("%", "percent")):
+                    continue  # gallons or pounds are never a percent (the review)
                 if unit in ("%", "percent") or "level" in meter.lower() or "%" in meter:
                     try:
                         out.append((datetime.fromisoformat(str(r.timestamp)[:19]), float(r.value)))
@@ -190,7 +193,8 @@ def _percent_readings(context) -> list:
 
 def propane_order(context, words: str = "", now=None) -> Optional[str]:
     """For "when do I need to order propane?" (a whole-turn sweep, 2026-12-03: it went to the model): his tank's last
-    reading and its fall a day between his last two readings, worked out to the day it reaches `ORDER_AT`; one reading
+    reading and its fall a day since his last refill (never across one), worked out to the day it reaches `ORDER_AT`
+    (with its year when that's another year), percent readings only (never gallons), an "LP" tank too; one reading
     said with the level to order at; None with none logged (the model, or the tank's own question)."""
     from datetime import datetime, timedelta
 
@@ -202,7 +206,11 @@ def propane_order(context, words: str = "", now=None) -> Optional[str]:
     said = f"Your propane read {last:g}% on {last_at:%b} {last_at.day}"
     if last <= ORDER_AT:
         return said + f": order now (suppliers usually want the call at about {ORDER_AT}%, a week or two ahead)."
-    earlier = [(at, v) for at, v in found[:-1] if v > last and (last_at - at).days >= 1]
+    since = 0  # the readings since his last refill (a level that went up), never across it (the review)
+    for i in range(1, len(found)):
+        if found[i][1] > found[i - 1][1]:
+            since = i
+    earlier = [(at, v) for at, v in found[since:-1] if v > last and (last_at - at).days >= 1]
     if not earlier:
         return (said + f". Order when it reaches about {ORDER_AT}%; log it again in a few days (\"propane is at 40%\") "
                 "and I'll work out the day from how fast it drops.")
@@ -212,8 +220,9 @@ def propane_order(context, words: str = "", now=None) -> Optional[str]:
     when = last_at + timedelta(days=days)
     if when <= now:
         return said + f", dropping about {per_day:.1f}% a day: it's likely at {ORDER_AT}% already, so order now."
+    day = f"{when:%b} {when.day}" + (f", {when.year}" if when.year != now.year else "")
     return (said + f", dropping about {per_day:.1f}% a day: it reaches {ORDER_AT}%, the usual time to order, about "
-            f"{when:%b} {when.day} ({(when - now).days} days). Cold snaps burn it faster.")
+            f"{day} ({(when - now).days} days). Cold snaps burn it faster.")
 
 
 def propane_lasts(context, words: str = "") -> str:
