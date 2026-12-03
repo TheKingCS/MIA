@@ -23,6 +23,14 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a root cellar's depth (a sweep, 2026-12-02: it went to the model)
+    # the cellar's own depth, never a frost line's, a water line's or a well's near it (the review)
+    (r"^(?![^?]*\b(?:frost ?line|water ?line|lines?|pipes?|wells?|bury|buried)\b)[^?]*?(?:\b(?:how deep|depth)\b[^?]*\broot "
+     r"?cellar\b|\broot ?cellar\b[^?]*\b(?:how deep|depth|underground)\b)",
+     "A root cellar wants its floor about 10 ft down, where the ground stays near 50 F all year, or at least below "
+     "your frost line with 2 to 3 ft of earth over its roof (a hillside dug into is easiest). It needs 32 to 40 F and "
+     "85 to 95% humidity for most roots: a low intake vent and a high exhaust vent to move air, a dirt or gravel floor "
+     "for damp, and shelves off the walls. Check for water first: a wet spot or high water table floods it."),
     # wood ash, never a loved one's or a pet's ashes (the review, 2026-12-02)
     (r"^(?![^?]*\b(?:spread\w*|scatter\w*|bury\w*|urn|cremat\w*|remains|dog|cat|mom|dad|mother|father|husband|wife|"
      r"grand\w*)\b)[^?]*?(?:\b(?:wood |fire ?place |stove )ash(?:es)?\b[^?]*\b(?:garden|beds?|soil|plants?|lawn|compost)\b|"

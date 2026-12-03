@@ -6,7 +6,7 @@ How to grow the homestead's crops, one by one, and the common troubles, in code 
 went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
 tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
-together and what to keep from tomatoes.
+together and what to keep from tomatoes; and (a sweep, 2026-12-02) a tomato's water and feeding.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -26,6 +26,20 @@ _GROW = r"\b(?:how (?:do|can|should|would) (?:i|we|you) (?:grow|plant|raise|star
 # (what his words ask, the answer), checked in order, the most exact first; each needs its crop
 RULES = (
     (r"\bsweet potato", None),  # not these: sweet potatoes are their own crop (slips, heat), the model's for now
+    # a tomato's water and feeding (a sweep, 2026-12-02: each went to the model)
+    # a grown plant's, never a seedling's or a start's (the review)
+    (r"^(?![^?]*\b(?:seedlings?|leggy|starts?|indoors|transplants?|seeds?)\b)[^?]*?(?:\b(?:water\w*|how much water|how "
+     r"often)\b[^?]*\btomato(?:es)?\b|\btomato(?:es)?\b[^?]*\b(?:water\w*|watered)\b)",
+     "Tomatoes: about 1 to 2 inches of water a week, given deep at the base 2 or 3 times a week (more often in pots and "
+     "heat, every day in a hot spell), never a little every day; mulch to hold it even. Water the soil, not the "
+     "leaves, in the morning. Steady water stops blossom-end rot and split fruit; once fruit ripens, a little less "
+     "sharpens the flavor."),
+    (r"^(?![^?]*\b(?:seedlings?|leggy|starts?|indoors|transplants?|seeds?)\b)[^?]*?(?:\b(?:fertili[sz]\w*|feed\w*|compost|"
+     r"side[- ]?dress\w*)\b[^?]*\btomato(?:es)?\b|\btomato(?:es)?\b[^?]*\b(?:fertili[sz]\w*|feed\w*|side[- ]?dress\w*)\b)",
+     "Feeding tomatoes: compost or a balanced fertilizer (like 10-10-10, or 5-10-10) worked in at planting; then "
+     "side-dress when the first fruit sets, about a tablespoon of fertilizer or a shovel of compost around each plant, "
+     "and again every 3 to 4 weeks while they fruit. Go easy on nitrogen: too much grows leaves and few tomatoes. A "
+     "soil test says what your bed lacks."),
     (_GROW + r"[^?]*\bpotato(?:es)?\b",
      "Potatoes: plant certified seed potatoes (cut to 2 oz pieces with 2 eyes, dried a day) 4 in deep and a foot apart "
      "in rows 30 in apart, 2 to 4 weeks before your last frost, in loose soil with a pH about 5.0 to 6.0 (below 5.5 "

@@ -139,9 +139,21 @@ def hive_start_cost(words: str = "") -> str:
 
 def hives_for_honey(context, words: str = "") -> str:
     """The hives it takes for the honey his words want (or two to start), at a cautious harvest a hive; the bees in a
-    hive when that is asked; what starting
+    hive when that is asked; hives an acre, and what starting takes (`hive_start_cost`, a sweep 2026-12-02); what
+    starting
     them costs when his words ask that (`hive_start_cost`), for the hives his honey takes when he says both."""
     wanted = _number_before(words, r"lb|lbs|pounds?")
+    if re.search(r"\b(?:hives?|colonies)\s+(?:per|an|each|to an?)\s+acre\b|\bhives?\b[^?]*\b(?:keep|put|have|fit)\b[^?]*"
+                 r"\bon\b[^?]*\bacres?\b", str(words or ""), re.I) and not re.search(
+                     r"\b(?:honey|lb|lbs|pounds?|clover|acres of)\b", str(words or ""), re.I):  # hives an acre (a sweep)
+        return ("Bees forage 2 to 3 miles from the hive, thousands of acres around it, so your own acres don't limit "
+                "them: a backyard keeps 2 to 4 hives well, and beekeepers set 20 to 40 in one yard where the forage is "
+                "rich. For pollinating a crop the usual is 1 to 2 hives an acre (apples, melons, squash), 2 to 4 for "
+                "blueberries, and 2 or more for almonds and other heavy bloomers.")
+    if re.search(r"\bwhat (?:do|would|will) (?:i|we) need (?:to|for) (?:start|get started (?:with|in)|get into) (?:"
+                 r"beekeeping|keeping bees|bees|a bee ?hive|bee ?hives|with bees)\b", str(words or ""), re.I) and not \
+            re.search(r"\b(?:winter\w*|prep\w*|feed\w*|split\w*|move\w*|treat\w*)\b", str(words or ""), re.I):
+        return hive_start_cost(words)  # what starting takes, with its cost (a sweep, 2026-12-02)
     if re.search(r"\bhow many bees\b[^?]*\b(?:in|live in)\b", str(words or ""), re.I):  # a sweep, 2026-12-02
         return ("A strong hive in summer holds about 40,000 to 60,000 bees: one queen, a few hundred drones, the rest "
                 "workers, each living about 6 weeks in summer. It shrinks to about 10,000 to 20,000 over winter, "

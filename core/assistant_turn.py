@@ -2264,6 +2264,13 @@ _OWN_TOOLS = (
                                    r"around|around) (?:a |an |my |the )?(?:\d+\s+1/2|\d+/\d+|\d+(?:\.\d+)?|an|a|one|two|three|"
                                    r"four|five|ten|half an|half|quarter|three quarters?)(?: of an?)? acres?(?: (?:pasture|field|lot|property|place|with barbed wire))?"
                                    r"\s*[?.!]*\s*$", re.I), True),
+    # what starting takes, a harvest and hives an acre (a sweep, 2026-12-02: these went to the model)
+    ("hives_for_honey", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|would|will) (?:i|we) need (?:to|for) (?:start|get "
+                                   r"started (?:with|in)|get into) (?:beekeeping|keeping bees|bees|a bee ?hive|bee ?hives)|"
+                                   r"how much honey (?:can|will|could|should) (?:i|we) (?:harvest|get|take|expect)(?: (?:from|"
+                                   r"off) (?:a|one|each|my) (?:bee ?)?hive)?(?: (?:a|each|the first) year)?|how many (?:bee ?)?"
+                                   r"hives (?:per|an|can (?:i|we) (?:keep|put) on (?:an?|one|my|\d+)) acres?)\s*[?.!]*\s*$",
+                                   re.I), True),
     ("hives_for_honey", re.compile(r"^(?!.*\b(?:did|have i|do i have|died|lost|pollinat\w*)\b)\s*(?:hey mia,? )?(?:how many "
                                    r"(?:bee ?hives|hives|bees|colonies) (?:(?:do|should|would) (?:i|we) (?:need|get|have|"
                                    r"keep)(?: to get)? ?)?(?:for )?(?:(?:\d[\d,]*|(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty)(?: hundred)?) (?:lb|lbs|pounds) of )?(?:honey)?"
@@ -2281,6 +2288,9 @@ _OWN_TOOLS = (
                                    r"\s*[?.!]*\s*$", re.I), True),
     # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
     # lime by the acre is core/land_rules' (a sweep, 2026-12-02: it went to the model)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how deep (?:should|does|do|must) (?:a|my|the|our) root ?cellar "
+                             r"(?:be|go)|what depth (?:should|for) (?:a|my|the) root ?cellar(?: be)?)\s*[?.!]*\s*$", re.I),
+     True),
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?how much (?:ag |agricultural |garden )?lime (?:do (?:i|we) need )?(?:per|"
                              r"an?|for (?:a|an|one|my|the|our)) (?:acre|lawn|garden|field|pasture|yard)\s*[?.!]*\s*$", re.I),
      True),
@@ -2895,6 +2905,14 @@ _OWN_TOOLS = (
                                      r")?saw ?mill)\s*[?.!]*\s*$", re.I), False),
     # what a bird lays, how long eggs take to hatch, how long a crop keeps (a sweep, 2026-12-01: "how many eggs does a
     # duck lay?" had been his flock's count, the others the model's)
+    # ducks', quail's, turkeys' and geese's feed, quail for eggs, when they lay (a sweep, 2026-12-02)
+    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed |food )?(?:do|does|will|would) (?:a |my |the |our |"
+                            r"\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) eat(?: a (?:day|week|month))?|how much feed "
+                            r"(?:do|does) (?:a |my |\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) (?:need|eat)(?: a "
+                            r"(?:day|week|month))?|how many quail (?:do|should|would) (?:i|we) (?:need|get|keep)(?: for "
+                            r"(?:eggs|a family(?: of \d{1,2})?|\d{1,2} people))?|how (?:long|old) (?:do|does|until|till|"
+                            r"before) (?:quail|ducks?) (?:take to |start (?:to )?)?lay(?:ing)?|when (?:do|will) (?:quail|"
+                            r"ducks) start laying)\s*[?.!]*\s*$", re.I), True),
     ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?how many eggs (?:does|do|will|would|can) (?:a|an|one|\d{1,2}) "
                             r"(?:laying )?(?:ducks?|duck hens?|quail|coturnix|turkeys?|geese|goose|guineas?|guinea fowl|"
                             r"guinea hens?|(?:laying )?hens?|chickens?) (?:lay|give|produce)(?: (?:a|per|each) (?:day|"
@@ -3579,6 +3597,12 @@ _OWN_TOOLS = (
                                r"dehydrate (?:my |the |some )?(?:apples?|tomato(?:es)?|bananas?|peaches|pears|berries|strawberries|herbs?|onions?|peppers?|vegetables?|veggies|fruits?|mushrooms?|zucchini|carrots?|corn|potato(?:es)?))\s*[?.!]*\s*$",
                                re.I), True),
     # how to grow a crop and its troubles (core/crop_growing, a sweep 2026-12-02: each went to the model)
+    # a tomato's water and feeding (a sweep, 2026-12-02: these went to the model)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:often|much) (?:should|do|does|must) (?:i|we|you) (?:water|"
+                             r"fertili[sz]e|feed) (?:my |the |our )?tomato(?:es| plants)|how much water (?:do|does) (?:my |"
+                             r"the )?tomato(?:es| plants) need|when (?:should|do) (?:i|we) (?:fertili[sz]e|feed|side[- ]?"
+                             r"dress) (?:my |the |our )?tomato(?:es| plants)|what (?:fertili[sz]er|should (?:i|we) feed) "
+                             r"(?:for )?(?:my |the )?tomato(?:es| plants))\s*[?.!]*\s*$", re.I), True),
     ("grow_rule", re.compile(r"^(?=[^?]*\b(?:potato(?:es)?|tomato(?:es)?|peppers?|chiles?|carrots?|onions?|strawberr\w*|"
                              r"blueberr\w*|raspberr\w*|blackberr\w*|asparagus|squash|zucchini|cucumbers?|pumpkins?|melons?|"
                              r"seedlings?|starts|together)\b)\s*(?:hey mia,? )?(?:how (?:do|can|should|would) "
@@ -3747,6 +3771,9 @@ _OWN_TOOLS = (
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
     ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and "
                                 r"|ok,? )?(?:"
+                                # a used tractor's price (a sweep, 2026-12-02: it went to the model)
+                                r"how much (?:should|would) (?:i|we|you) (?:pay|spend|expect to pay) (?:for|on) (?:a |an )?"
+                                r"(?:used |new )?(?:compact |subcompact )?tractor|"
                                 # a pole barn to build (a sweep, 2026-12-02: it went to the model)
                                 r"how much (?:does|would|will) it cost to (?:build|put up|erect) (?:a |an )?(?:\d{2,3} ?(?:x|by) ?"
                                 r"\d{2,3} )?(?:pole barn|post[- ]frame (?:barn|building|shop))|what (?:does|would|will) (?:a |"

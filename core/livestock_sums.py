@@ -22,7 +22,9 @@ raise a steer?" all went to the model). Typical figures from extension guides, s
   (a sweep, 2026-12-01: both went to the model); a turkey's the same way (`turkey_cost`, `TURKEY`: a broad-breasted
   poult to about 18 weeks on about 80 lb of feed).
 - **The best layers** (`best_layers`): the common laying breeds, eggs a year, egg color and what each is good for.
-- **What a bird lays** (`lay_rate`): a duck's, a hen's, quail's, a turkey's, a goose's or a guinea's eggs a year.
+- **What a bird lays** (`lay_rate`): a duck's, a hen's, quail's, a turkey's, a goose's or a guinea's eggs a year;
+  and (`bird_feed`, a sweep 2026-12-03) a duck's, quail's, turkey's or goose's feed, quail for a family's eggs and
+  when quail and ducks start laying.
 
 Read only.
 """
@@ -291,10 +293,82 @@ LAYS = {
 }
 
 
+# a bird's feed a day in lb, its own layer or grower ration (the usual extension figures), free range less
+BIRD_FEED = {"duck": (0.33, 0.4, "a waterfowl or layer ration, with water deep enough to dunk their heads"),
+             "quail": (0.045, 0.055, "a game bird ration, 20 to 24% protein (layer feed is too low for them)"),
+             "turkey": (0.5, 1.0, "a game bird or turkey ration, 28% protein while they're young"),
+             "goose": (0.3, 0.6, "mostly grass when they can graze, a waterfowl ration on top")}
+QUAIL_EGG_SHARE = 5  # about five quail eggs to a hen's
+
+
+def bird_feed(words: str) -> Optional[str]:
+    """Pure logic. For "how much do ducks eat?", "how many quail do I need?" or "how long do quail take to lay?": a
+    duck's, quail's, turkey's or goose's feed a day (`BIRD_FEED`, for the birds his words count), quail for a family's
+    eggs (`QUAIL_EGG_SHARE`), or quail's and ducks' start of lay; None for anything else."""
+    said = str(words or "")
+    bird = next((b for b, rx in (("duck", r"\bducks?\b"), ("quail", r"\b(?:quail|coturnix)\b"), ("turkey", r"\bturkeys?\b"),
+                                 ("goose", r"\b(?:goose|geese)\b")) if re.search(rx, said, re.I)), None)
+    if bird is None:
+        return None
+    # when they start: never how long they lay, when they stop, or again after a molt (the review)
+    if bird in ("quail", "duck") and not re.search(r"\b(?:stop\w*|again|molt\w*|each year|a year|for)\b", said, re.I) \
+            and re.search(r"\bhow (?:long|old|soon)\b[^?]*\b(?:take to|until|till|before|start|begin)\w*\b[^?]*\blay|\bwhen "
+                          r"(?:do|will|does|should)\b[^?]*\b(?:start|begin)\w*\s+(?:to\s+)?lay", said, re.I):
+        return ("Coturnix quail start laying at about 6 to 8 weeks old, and lay about an egg a day with 14 hours of light."
+                if bird == "quail" else "Ducks start laying at about 5 to 7 months old (Khaki Campbells and Runners "
+                "sooner, Pekins later), often in the early morning; keep them in till midmorning to find the eggs.")
+    # eggs asked: the eggs' answer, never the feed's or a family's quail (the review)
+    if re.search(r"\beggs?\b|\blay(?:s|ing)?\b", said, re.I):
+        return None
+    if bird == "quail" and re.search(r"\bhow many quail (?:do|should|would|will) (?:i|we) (?:need|get|keep)\b", said,
+                                     re.I) and not re.search(r"\b(?:cage|coop|pen|hutch|space|room|recipe)\b", said, re.I):
+        family = re.search(rf"\b({_WORD_NUM})\s+(?:people|of us)\b|\bfamily of ({_WORD_NUM})\b", said, re.I)
+        people = _as_number(family.group(1) or family.group(2)) if family else 0
+        week = people * 7 if people else 12  # a hen's egg a person a day, else a dozen a week
+        quail = math.ceil(week * QUAIL_EGG_SHARE / 6)  # a quail lays about 6 a week
+        whose = f"for {people} people at a hen's egg each a day" if people else "for about a dozen hen's eggs a week"
+        return (f"Quail eggs are about a fifth of a hen's, so {whose} it takes about {week * QUAIL_EGG_SHARE} quail eggs: "
+                f"about {quail} laying quail at about 6 a week each, plus a male for every 4 or 5 hens only if you want "
+                "fertile eggs. A cage of about 1 sq ft a bird, 14 hours of light, and they're laying 7 weeks from "
+                "hatching.")
+    if not re.search(r"\b(?:eat|eats|feed|food)\b", said, re.I):
+        return None
+    low, high, ration = BIRD_FEED[bird]
+    count = re.search(rf"\b({_WORD_NUM})\s+(?:\w+\s+)?(?:ducks?|quail|turkeys?|geese|goose)\b", said, re.I)
+    many = max(1, _as_number(count.group(1))) if count else 1
+    name = {"duck": "duck", "quail": "quail", "turkey": "turkey", "goose": "goose"}[bird]
+    many_name = {"duck": "ducks", "quail": "quail", "turkey": "turkeys", "goose": "geese"}[bird]
+    who = f"{many} {many_name}" if many > 1 else f"a grown {name}"
+    day = (low * many, high * many)
+    week = f", {_lb(day[0] * 7)} to {_lb(day[1] * 7)} lb a week" if re.search(r"\ba week\b|\bweekly\b", said, re.I) else ""
+    return (f"{who[0].upper()}{who[1:]} eat{'s' if many == 1 else ''} about {_lb(day[0])} to {_lb(day[1])} lb of feed a day"
+            f"{week} (about {day[0] * 30:,.0f} to {day[1] * 30:,.0f} lb a month): {ration}. Free-ranging cuts it, and they "
+            "eat more in the cold.")
+
+
+_WORD_NUM = r"\d{1,4}|a dozen|two dozen|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty"
+_NUM_WORDS = {"a dozen": 12, "two dozen": 24, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+              "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20}
+
+
+def _as_number(word: str) -> int:
+    """Pure logic. A count said in digits or words ("a dozen" is 12)."""
+    return int(word) if word.isdigit() else _NUM_WORDS.get(word.lower(), 0)
+
+
+def _lb(value: float) -> str:
+    """Pure logic. Pounds as a person says them: two places under 10 without trailing zeros, whole above."""
+    return f"{value:.2f}".rstrip("0").rstrip(".") if value < 10 else f"{value:,.0f}"
+
+
 def lay_rate(context, words: str = "") -> str:
-    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); for a
+    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); a bird's
+    feed, quail for a family and when they start laying are `bird_feed`'s (a sweep, 2026-12-02); for a
     flock counted ("12 hens") its eggs a week, dozens and a day; a day's share when asked by the day; typical figures,
     never his flock's (his own are get_eggs')."""
+    fed = bird_feed(words)
+    if fed:
+        return fed
     said = str(words or "")
     best, longest = None, 0
     for name, (pattern, _rate, _note) in LAYS.items():
@@ -441,7 +515,7 @@ def yield_of(context, words: str = "") -> str:
 
 def register_livestock_actions(registry) -> None:
     """Registers livestock_land, livestock_water, steer_cost (a dairy animal's year too), livestock_yield, lay_rate,
-    best_layers and broiler_cost (a turkey's too) (read only)."""
+    best_layers and broiler_cost (a turkey's too) (read only); lay_rate answers a bird's feed too (`bird_feed`)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -456,8 +530,9 @@ def register_livestock_actions(registry) -> None:
          ("raise a steer", "cost to raise a steer", "raise a beef", "raising a steer", "cost to keep a dairy goat")),
         ("livestock_yield", yield_of, "How much milk a dairy goat or a family cow gives, or a sheep's wool a year.",
          ("milk does a goat", "milk does a cow", "milk do goats", "wool does a sheep")),
-        ("lay_rate", lay_rate, "How many eggs a duck, hen, quail, turkey, goose or guinea lays a year and a week.",
-         ("eggs does a duck lay", "eggs do ducks lay", "eggs does a quail lay", "eggs does a turkey lay")),
+        ("lay_rate", lay_rate, "How many eggs a duck, hen, quail, turkey, goose or guinea lays a year and a week; a "
+                               "duck's, quail's, turkey's or goose's feed; quail for a family; when they start laying.",
+         ("eggs does a duck lay", "eggs do ducks lay", "eggs does a quail lay", "how much do ducks eat")),
         ("best_layers", best_layers, "The best laying chicken breeds: eggs a year, egg color and what each is good "
                                      "for.",
          ("best breed for eggs", "best laying hens", "best egg layers", "best chickens for eggs")),

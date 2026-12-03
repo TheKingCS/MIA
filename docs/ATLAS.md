@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2206 files, 461,582 lines; 2206 files describe themselves; 24,421 of 24,567 classes and functions are documented.
+2207 files, 461,806 lines; 2207 files describe themselves; 24,429 of 24,575 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 252,883 lines; 11,931 of 12,009 classes and functions documented
+850 files, 253,019 lines; 11,934 of 12,012 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1149,7 +1149,7 @@
 
 ## tests/: the test suite: what each part must do
 
-942 files, 125,226 lines; 10,113 of 10,181 classes and functions documented
+943 files, 125,314 lines; 10,118 of 10,186 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1493,6 +1493,7 @@
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
+- `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
