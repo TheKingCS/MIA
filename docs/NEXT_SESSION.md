@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and twentieth)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and twenty-fifth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -293,7 +293,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (K-0535). Still the model's from the turn probe: an IOU to him ("Mike owes me $50": no store for money owed to him
   outside orders; ask Zac before making one), "half done", savings' runway, "what should I work on today" (a
   question plan), a goat's feed cost, honey this year, the weather on a day without a town. A follow-up that swaps
-  a thing for a span ("how many days until my 2 week vacation?" + "a month") predates these rounds; look at it.
+  a thing for a span ("how many days until my 2 week vacation?" + "a month") is fixed. Then (sweeps 121 to 125):
+  jars by weight (canning_yield.weighed, reviewed ten times: read it before changing it), canning altitude, a well's
+  bleach, feed costs, a doe's year, a woodlot, laying hens' sums, the farmers market, a market garden. Still the
+  model's: rice to store for a family, pectin for jam, a homestead dog, cheese's time, egg profit a dozen without a
+  flock. A reviewer subagent hung for 44 minutes once (stopped; nothing changed): give reviews a narrow brief.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
