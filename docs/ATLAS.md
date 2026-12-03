@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2188 files, 458,028 lines; 2188 files describe themselves; 24,287 of 24,433 classes and functions are documented.
+2189 files, 458,090 lines; 2189 files describe themselves; 24,289 of 24,435 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-848 files, 250,752 lines; 11,875 of 11,953 classes and functions documented
+848 files, 250,775 lines; 11,875 of 11,953 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1147,7 +1147,7 @@
 
 ## tests/: the test suite: what each part must do
 
-926 files, 123,803 lines; 10,035 of 10,103 classes and functions documented
+927 files, 123,842 lines; 10,037 of 10,105 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1627,6 +1627,7 @@
 - `tests/test_next_lesson_reply.py`: "What's my next guitar lesson?" answered in code, read only (core/assistant_path_actions.next_lesson_reply; live sweep, 2026-11-25): a course named and started gets its next step from his own path, one not started says so and how to start it, a course named by its id as a word counts ("my next money
 - `tests/test_night_school.py`: Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never merges, and her picks are scored against her teacher's before she's trusted to choose.
 - `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
+- `tests/test_ninetieth_sweep.py`: A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets: the usual ways a homestead earns, quickest first, each pointing at 
 - `tests/test_no_control_characters.py`: No stray control characters in MIA's code or docs. A shell heredoc turns a regex's \b into a backspace byte, and the pattern then silently matches nothing (it happened in 2026-11 twice: the turn traces' patterns, and the check that keeps passwords out of what MIA remembers by voice).
 - `tests/test_no_flashing_windows.py`: Every program MIA starts is started with no window.
 - `tests/test_no_secrets_in_logs.py`: No secret reaches a log (docs/SECURITY.md step 6). Two checks:

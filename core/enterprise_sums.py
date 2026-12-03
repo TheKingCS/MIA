@@ -156,9 +156,24 @@ def enterprise(context, words: str = "") -> Optional[str]:
     return None
 
 
+MAKE_MONEY = ("The usual ways a homestead earns, roughly from quickest to slowest: services with what you already own "
+              "(firewood, mowing, brush hogging, plowing, custom sawmilling or small engine repair: ask \"what should I "
+              "charge for brush hogging?\"); eggs, meat chickens and pigs sold by the half; high-value crops for a "
+              "market or a stand (salad greens, microgreens, garlic, cut flowers, plant starts); value-added goods "
+              "under your state's cottage food rules (bread, jam, honey, soap: ask \"can I sell bread from "
+              "home?\"); and slower ones like bees, timber and a woodlot. Start with what you already have and a buyer "
+              "you can name; ask \"how much can I make raising pigs?\" for any one's sums, and once you log sales "
+              "against costs, the Business app shows your own best.")
+
+
 def best_bets(context, words: str = "") -> str:
     """For "what are the most profitable crops / animals?": the small place's usual best earners per acre and per
-    hour, as a short list said as typical, and his own records' answer once he logs sales against costs."""
+    hour, as a short list said as typical, and his own records' answer once he logs sales against costs; "how do I
+    make money on a homestead?" the usual ways from quickest to slowest, each pointing at her own sums (`MAKE_MONEY`,
+    a sweep, 2026-12-02)."""
+    if re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|\bways? to make "
+                 r"money\b", str(words or ""), re.I):
+        return MAKE_MONEY
     if re.search(r"\b(?:animals?|livestock|critters)\b", str(words or ""), re.I):
         return ("For a small place, the animals that most often pay: laying hens for steady egg sales (small, but "
                 "weekly), meat chickens (8 weeks to cash), pigs (6 months, sold by the half before they're raised), "

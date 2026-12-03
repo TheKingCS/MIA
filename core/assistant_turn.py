@@ -3400,7 +3400,15 @@ _OWN_TOOLS = (
     ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the )?(?:most profitable|best paying|best money) "
                              r"(?:small )?(?:farm |homestead )?(?:crops?|animals?|livestock|things to grow|things to raise)"
                              r"(?: to (?:grow|raise|sell))?(?: on (?:a )?(?:small (?:farm|place|acreage)|homestead|a few "
-                             r"acres))?)\s*[?.!]*\s*$", re.I), True),
+                             r"acres))?|"
+                             # a sweep, 2026-12-02: these went to the model
+                             r"what(?:'s| is) the most profitable (?:thing|crop|animal) (?:to (?:grow|raise)|I can (?:grow|"
+                             r"raise))(?: on (?:an|one|a|a few|\d+) acres?| on a small (?:farm|place))?|"
+                             r"how (?:do|can|could|should) (?:i|we|you|people) (?:make|earn) (?:money|a living|an income|"
+                             r"extra money|some money|side income) (?:on|from|with|off) (?:a|an|my|our|the) (?:small )?"
+                             r"(?:homestead|farm|hobby farm|land|acreage|property|few acres)|what(?:'s| is| are) the "
+                             r"best ways? to make money (?:on|from|with|off) (?:a|an|my|our|the) (?:small )?(?:homestead|"
+                             r"farm|hobby farm|land|acreage|property|few acres))\s*[?.!]*\s*$", re.I), True),
     # the land's rules of thumb (core/land_rules, a sweep 2026-12-02: each went to the model)
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:wood |fire ?place |stove )?ash(?:es)? (?:can|should|do) (?:i|we) "
                              r"(?:put|use|spread|add) (?:on|in|to) (?:my |the |our )?(?:garden|beds?|soil|lawn)|(?:can|should) "
