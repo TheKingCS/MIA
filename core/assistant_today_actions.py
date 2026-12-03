@@ -414,7 +414,8 @@ COMMON_STRENGTHS = ("6 %", "8.25 %")  # most US household bleach is one of these
 def _action_bleach_for_water(context, arguments: dict) -> str:
     """How much household bleach makes water safe to drink, worked out in code by the EPA's method
     (core/eng_calcs.py water_bleach), never from the model's memory. The amount of water and the bleach's strength
-    are read from what he said ("per gallon" is one); with no strength, both common strengths are said, to check against the label.
+    are read from what he said ("per gallon" is one; a gallon's for water in general, his own water's amount asked); with no strength, both common
+    strengths are said, to check against the label; how long bleach keeps when that's asked.
     Asked about cloudy water ("and if it's cloudy?"), the CDC's doubled dose after filtering leads."""
     import re
 
@@ -426,8 +427,18 @@ def _action_bleach_for_water(context, arguments: dict) -> str:
         one = re.search(r"\b(?:per|a|an|one|each|every)\s+(gallon|gal|liter|litre|quart)s?\b", said, re.I)
         if one:
             water = re.search(_WATER, f"1 {one.group(1)}", re.I)
+    if not re.search(r"\b(?:counters?|sun|surfaces?|clothes|skin|mixed|diluted|spray)\b", said, re.I) and (re.search(
+            r"\bhow (?:long|old)\b[^?]*\bbleach\b[^?]*\b(?:last|keep|good)\b|\bbleach\b[^?]*\b(?:shelf life|expire\w*|go "
+            r"bad|lose\w* (?:its )?strength)\b", said, re.I)) and \
+            re.search(r"\bbleach\b", said, re.I):  # bleach's own life (a sweep, 2026-12-03)
+        return ("Household bleach loses strength with time: about a fifth a year after it's made, faster in heat, so "
+                "for treating water use a bottle under a year old (the date code on the bottle says when), stored cool "
+                "and dark. Older bleach needs more, which you can't measure: buy fresh for your kit each year, or keep "
+                "pool shock (calcium hypochlorite), which keeps for years dry.")
+    if not water and re.search(r"\b(?:purify|treat|disinfect|make)\w*\s+(?:drinking\s+)?water\b", said, re.I):
+        water = re.search(_WATER, "1 gallon", re.I)  # water in general: a gallon's dose, the usual measure (a sweep)
     if not water:
-        return "How much water: how many gallons or liters?"
+        return "How much water: how many gallons or liters?"  # his own water ("my water"): its amount asked
     amount = f"{water.group(1)} {'gal' if water.group(2).lower().startswith(('g', 'q')) else 'L'}"
     if water.group(2).lower().startswith("q"):
         amount = f"{float(water.group(1)) / 4:g} gal"

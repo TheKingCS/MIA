@@ -6,7 +6,9 @@ A household's money rules of thumb, in code (a money sweep, 2026-12-02: each wen
 answers by what his words ask (`RULES`, each needing its own subject): an emergency fund (with his own month's spending
 from the budget when he has logged it: `emergency_fund`), the 50/30/20 split, the tax on side income (the US figures
 only where his country is the US, else his country's tax office), and selling eggs or baked goods from home (cottage
-food rules, by state).
+food rules, by state); starting a side business and keeping its books; and (a sweep, 2026-12-03) retirement savings,
+a 401(k) and an IRA, debt or savings first, building credit and a good score, the house and the rent he can afford,
+making a budget, groceries, tipping and an LLC's cost (US figures only in the US).
 
 Usual rules, said as such; his own figures and his state's rules come first. Read only.
 """
@@ -115,7 +117,79 @@ _QUARTERLY_ELSE = ("Your country's tax office sets its own dates and rates for s
              "rule and I'll work your figures.")
 
 # (what his words ask, the answer or a function of (context, words)), checked in order; each needs its own subject
+_NOT_HIS_COUNTRY = ("That one's ruled by your country's own system: its tax or consumer agency has the figures for where "
+                     "you live.")
+
 RULES = (
+    # personal money's rules of thumb (a sweep, 2026-12-03: each went to the model); US figures only in the US
+    # what one should have, never his own balance (the review)
+    (r"^(?![^?]*\b(?:do (?:i|we) have|did (?:i|we)|balance|loan|withdraw\w*|cash(?:ing)? out)\b)[^?]*?(?:\bhow much\b[^?]*"
+     r"\b(?:saved|save|have)\b[^?]*\bretire\w*\b|\bretirement\b[^?]*\b(?:how much|enough|on track)\b)",
+     "A common yardstick for retirement savings: about 1 times your yearly income saved by 30, 3 times by 40, 6 times by "
+     "50, 8 times by 60 and 10 times by 67, saving about 15% of income a year (an employer's match counts). Behind is "
+     "common: what matters is raising the rate a little each year. A paid-off homestead that grows its food and makes "
+     "its power needs far less."),
+    (r"^(?![^?]*\b(?:do (?:i|we) have|did (?:i|we)|balance|loans?|withdraw\w*|cash(?:ing)? out|rollover|roll over)\b)"
+     r"[^?]*?(?:\b401 ?\(?k\)?\b|\b(?:roth )?iras?\b[^?]*\b(?:how much|limit|contribut\w*|max)\b|\b(?:how much|limit|max)"
+     r"\b[^?]*\b(?:roth )?iras?\b)",
+     _us_rule("A 401(k): put in at least enough to get your employer's full match (it's free money), and work toward 15% of "
+              "pay. The 2026 limits are $24,500 a year into a 401(k) ($8,000 more at 50 and up) and $7,500 into an IRA. "
+              "A Roth puts after-tax money in and takes it out tax-free in retirement; a traditional one the other way "
+              "round. For the balance, the usual yardstick is your yearly pay saved by 30, three times by 40, six by 50.",
+              _NOT_HIS_COUNTRY)),
+    (r"\b(?:pay (?:off|down) (?:my |the )?debts?|debt)\b[^?]*\b(?:or|vs\.?|versus|before|first)\b[^?]*\b(?:save|saving|"
+     r"invest\w*)\b|\b(?:save|saving|invest\w*)\b[^?]*\b(?:or|vs\.?|versus|before|first)\b[^?]*\b(?:pay (?:off|down)|debt)\b",
+     "Debt or savings, in the usual order: a small emergency cushion first (a month's spending), then any employer "
+     "retirement match, then pay off high-interest debt (credit cards, anything over about 7 to 8%) as fast as you can, "
+     "then build 3 to 6 months of expenses, then invest. Low-rate debt (a cheap mortgage or car loan) can ride while you "
+     "save. Ask \"what do I owe?\" and I'll list yours by rate."),
+    (r"\b(?:build|raise|improve|boost|fix|establish)\w*\b[^?]*\bcredit(?: score)?\b|\bcredit score\b[^?]*\b(?:higher|up|"
+     r"better|improve)\b",
+     "Building credit: pay every bill on time (the biggest part of the score), keep card balances under 30% of their "
+     "limits (under 10% is best) and pay them in full, keep your oldest accounts open, and apply for new credit rarely. "
+     "With little history, a secured card or a credit-builder loan used lightly and paid on time starts it. Check your "
+     "credit reports for mistakes and dispute anything wrong."),
+    (r"\b(?:good|bad|great|average|excellent|decent)\b[^?]*\bcredit score\b|\bcredit score\b[^?]*\b(?:good|bad|great|"
+     r"average|excellent|decent)\b",
+     _us_rule("Credit scores (FICO, 300 to 850): 800 and up exceptional, 740 to 799 very good, 670 to 739 good, 580 to "
+              "669 fair, under 580 poor. About 740 and up gets the best loan rates; the US average is about 715.",
+              "Credit scores are kept differently by country, each bureau on its own scale: your bureau's report says "
+              "what's good on its scale, and paying on time and keeping balances low raise any of them.")),
+    (r"\bhow much (?:house|home|mortgage)\b[^?]*\bafford\b|\bafford\b[^?]*\b(?:house|home|mortgage)\b",
+     "How much house: the usual lender rule is a mortgage payment (with taxes and insurance) of no more than 28% of your "
+     "gross monthly income, and all debt payments together under 36%; a price about 3 to 4 times your yearly income with "
+     "20% down. Leave room for upkeep (about 1 to 2% of the price a year) and keep your emergency fund apart from the "
+     "down payment. On land, a smaller house paid off sooner buys the most freedom."),
+    (r"^(?![^?]*\b(?:do (?:i|we) pay|did (?:i|we)|owe|charge|pasture|land|field|acres?|rental|tenant|barn|storage)\b)"
+     r"[^?]*?(?:\bhow much\b[^?]*\b(?:spend|pay|afford)\b[^?]*\brent\b|\brent\b[^?]*\bhow much\b[^?]*\b(?:afford|spend|"
+     r"income)\b)",
+     "Rent: the usual rule is about 30% of your gross income at most (some say 25% of take-home), so a yearly income of "
+     "50,000 affords about 1,250 a month. Less leaves room to save toward land of your own."),
+    (r"\bhow (?:do|can|should) (?:i|we) (?:make|start|set up|create|build|do) (?:a |my |our )?budget\b|\bbudget(?:ing)? "
+     r"(?:tips|basics|for beginners)\b",
+     "A budget: list your take-home pay for the month, then your fixed bills, then the rest by category (groceries, "
+     "fuel, the animals, savings), giving all of it a job until it's assigned; track what you spend against it "
+     "and adjust next month. Pay savings first, like a bill. Here: tell me what you spend (\"I spent 30 on feed\") and "
+     "ask \"how's my budget looking?\" or \"where is my money going?\" and I'll keep it with you."),
+    # what one should spend, never what he did ("how much did I spend on groceries this month?" is his own)
+    (r"^(?![^?]*\b(?:did|spent|this (?:month|week|year)|last (?:month|week|year)|chickens?|hens|animals|livestock|dogs?|"
+     r"cats?|pets?|goats?|pigs?)\b)[^?]*?(?:\bhow much\b[^?]*\b(?:spend|"
+     r"budget)\b[^?]*\bgrocer\w*\b|\bgrocer\w*\b[^?]*\bbudget\b)",
+     "Groceries: many households spend about 10 to 15% of take-home pay, a thrifty one far less and a liberal one about "
+     "twice a thrifty one's. A garden, hens and buying staples in bulk cut it the most. Ask \"how much did I spend on groceries this month?\" for your own."),
+    (r"\bhow much (?:should|do) (?:i|we|you) tip\b|\btip(?:ping)?\b[^?]*\b(?:how much|percent|%|etiquette)\b",
+     _us_rule("Tipping in the US: a sit-down restaurant 18 to 20% of the bill before tax (15% for so-so service), a bar "
+              "$1 to $2 a drink, food delivery 15 to 20% (at least $3 to $5), a haircut 15 to 20%, movers or a tree crew "
+              "$20 to $40 a worker for a half day, and counter service optional.",
+              "Tipping differs by country: in much of Europe service is included and a small round-up is plenty; ask "
+              "where you are.")),
+    (r"^(?![^?]*\btax\w*\b)[^?]*?(?:\b(?:how much|cost|costs|price)\b[^?]*\bllc\b|\bllc\b[^?]*\b(?:how much|cost|costs|"
+     r"fee|fees)\b)",
+     _us_rule("An LLC costs its state's filing fee, about $50 to $500 (most $100 to $200), plus a yearly report or fee in "
+              "most states ($0 to $300; California's is an $800 franchise tax). You can file it yourself on the state's "
+              "website; a registered agent service is optional (about $50 to $300 a year). It separates the business's "
+              "debts from you, not its taxes: a one-person LLC is taxed like a sole proprietor unless you choose "
+              "otherwise.", _NOT_HIS_COUNTRY)),
     # a side business started and its books kept (a sweep, 2026-12-02: each went to the model); never its taxes
     (r"^(?![^?]*\b(?:tax\w*|eggs?|trucks?|cars?|plans?|documents?|accounts?|licen[cs]es?|permits?|did|when|llc)\b)"
      r"[^?]*\bhow (?:do|can|should|would) (?:i|we) (?:start|set up|begin|launch|get started with)\b[^?]*\b(?:side "

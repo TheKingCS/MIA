@@ -289,9 +289,16 @@ def freezer_life(context, words: str = "") -> str:
 
 
 def dried_life(context, words: str = "") -> str:
-    """For "how long does dehydrated food last?": dried fruit and vegetables, jerky and dried meat, and freeze-dried
-    food, each by how it's kept."""
+    """For "how long does dehydrated food last?": dried fruit and vegetables, jerky and dried meat, freeze-dried food and
+    (a sweep, 2026-12-03) dry staples stored long (rice, beans, wheat, oats, flour), each by how it's kept."""
     said = str(words or "")
+    if re.search(r"\b(?:rice|beans|wheat|oats|flour|pasta|dry goods)\b", said, re.I) and not re.search(
+            r"\b(?:cooked|cook|cooking|fridge|refrigerat\w*|freezer|soak\w*|leftover\w*|boil\w*)\b", said, re.I):  # a sweep
+        return ("Dry staples stored long: white rice, dry beans, wheat berries, rolled oats and pasta keep 25 to 30 years "
+                "sealed in mylar with oxygen absorbers (or #10 cans) in a cool, dark place, and about 2 to 5 years in "
+                "the bag in a pantry; brown rice and whole-wheat flour only about 6 months to a year (their oils go "
+                "rancid; freeze them to stretch it); white flour about a year; sugar and salt keep forever dry. Beans "
+                "older than a few years cook slowly: soak them longer.")
     if re.search(r"\bfreeze[- ]?dried\b", said, re.I):
         return ("Freeze-dried food keeps far longer than dehydrated: sealed in mylar with an oxygen absorber or in cans, "
                 "commercially 25 years or so and home freeze-dried about 15 to 25; once opened, about a month or two "

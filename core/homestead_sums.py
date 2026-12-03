@@ -120,9 +120,20 @@ def people_in(words: str) -> Optional[int]:
     return max(1, int(sum(_number(g) for g in groups))) if groups else None
 
 
+WATER_STORED = ("Storing water long term: food-grade containers only (blue water drums, sealed jugs; never milk jugs, "
+                "which leak, or anything that held chemicals), cleaned and filled from a treated tap, kept cool, dark "
+                "and off concrete. Tap water stored that way is good about 6 months; rotate it, or add about 8 drops of "
+                "fresh unscented bleach a gallon if it's from a well. Commercially bottled water keeps until its date. "
+                "Keep a siphon or pump for a drum, and a way to treat more (bleach or a filter).")
+
+
 def water_to_store(context, words: str) -> str:
     """The water to store for the days and people his words give (or his settings), at a gallon a person a day; asked
-    "per day" or what one needs "a day", the day's need first and then his target's store."""
+    "per day" or what one needs "a day", the day's need first and then his target's store; how to store it long term
+    (`WATER_STORED`) when "how do I store" is asked (a sweep, 2026-12-03), never for an amount said long term."""
+    if re.search(r"\bhow (?:do|should|can) (?:i|we)\s+store\b|\bhow long (?:does|will|can)\b[^?]*\bstored\b",
+                 str(words or ""), re.I):
+        return WATER_STORED
     days = days_in(words)
     a_day = re.search(r"\b(?:need|use|drink)\w*\b[^?]*\b(?:a|per|each|every) day\b|\bdaily\b", str(words or ""), re.I)
     if a_day and days == 1:  # "need a day" is a rate, never one day's store (the review)

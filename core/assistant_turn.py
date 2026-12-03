@@ -2167,6 +2167,15 @@ _OWN_TOOLS = (
                                     r"(?:year|winter)|to (?:last|get through) (?:a|the) (?:year|winter))(?: for (?:my|our) "
                                     r"family| for a family of \w+| for \w+ people)?\s*[?.!]*\s*$", re.I), True),
     # (the second form, one crop's year put by, a sweep 2026-12-01: "how many jars of tomatoes do I need for a year?")
+    # water stored long term and bleach for water (a sweep, 2026-12-03: these went to the model)
+    ("water_to_store", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) store (?:drinking )?water(?: long[- ]"
+                                  r"term| for (?:emergencies|years|an emergency))?)\s*[?.!]*\s*$", re.I), True),
+    ("bleach_for_water", re.compile(r"^\s*(?:hey mia,? )?(?:how much bleach (?:to|do (?:i|we) (?:need to|use to)|should (?:i|we) "
+                                    r"use to) (?:purify|treat|disinfect|clean) (?:drinking )?water|how (?:long|old) (?:does|"
+                                    r"can|will) (?:a (?:gallon|bottle|jug) of )?(?:household |liquid )?bleach (?:last|keep|"
+                                    r"stay good)(?: for (?:treating|"
+                                    r"purifying) water)?|does bleach (?:expire|go bad|lose (?:its )?strength))\s*[?.!]*\s*$",
+                                    re.I), True),
     # people's water only: never the chickens', the garden's or what a tank or barrel holds
     ("water_to_store", re.compile(r"^(?!.*\b(?:chickens?|hens|animals|livestock|goats?|garden|plants?|tomatoes|trees|tanks?|"
                                   r"barrels?|drums?|cistern|totes?|right now|in the)\b)\s*(?:hey mia,? )?how much "
@@ -3240,6 +3249,10 @@ _OWN_TOOLS = (
                                 r"(?:frozen )?[a-z ]{3,30}? (?:keep |last |stay good |be good )?in (?:the |a |my )?(?:deep |chest )?"
                                 r"freezer|how long (?:does|do|will|is) (?:frozen )[a-z ]{3,30}? (?:last|keep|good)|can (?:i|you|we) "
                                 r"freeze (?:raw |fresh |farm |my |the )?eggs)\s*[?.!]*\s*$", re.I), True),
+    # dry staples stored long (a sweep, 2026-12-03: it went to the model)
+    ("dried_life", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|do|will|can) (?:white |brown |dry |dried )?(?:rice|beans|"
+                              r"wheat|oats|flour|pasta) (?:last|keep)(?: (?:in storage|stored|in mylar|long[- ]term|in a "
+                              r"bucket|in the pantry))?\s*[?.!]*\s*$", re.I), True),
     ("dried_life", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|do|will|can) (?:home ?made |homemade |my |the )?(?:(?:dehydrated|"
                               r"dried|freeze[- ]?dried) (?:food|foods|fruit|fruits|vegetables?|veggies|meat|apples?|tomatoes|"
                               r"beef|venison|meals?)|freeze[- ]?dried|(?:beef |venison |deer |turkey )?jerky)(?: (?:last|keep|be "
@@ -3731,7 +3744,20 @@ _OWN_TOOLS = (
                               r"(?:rule|budget)|how much (?:should|do) (?:i|we) (?:set aside|save|put away|hold back) for "
                               r"(?:taxes|tax)(?: on [^?]{3,40}?)?|(?:do|will) (?:i|we) (?:need to |have to )?pay (?:taxes|tax) "
                               r"on (?:my |our )?[^?]{3,40}?|how much tax (?:do|will|would) (?:i|we) (?:owe|pay) on [^?]{3,40}?|"
-                              r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|(?:do|would) (?:i|we) need "
+                              r"what(?:'s| is) (?:a |the )?cottage food(?: law| laws| rules)?|"
+                              # personal money's rules of thumb (a sweep, 2026-12-03: these went to the model)
+                              r"how much (?:should|do) (?:i|we) (?:save|have saved|be saving) for retirement|how much "
+                              r"should (?:i|we) (?:have|put|contribute) in(?:to)? (?:my |a |our )?(?:401 ?\(?k\)?|ira|roth "
+                              r"ira)|"
+                              r"(?:should (?:i|we) )?pay off (?:my |our )?debts? (?:or|before) (?:save|saving|invest\w*)|"
+                              r"(?:should (?:i|we) )?(?:save|invest) (?:or|before) pay(?:ing)? off (?:my |our )?debts?|"
+                              r"how (?:do|can|should) (?:i|we) (?:build|raise|improve|boost|fix|establish) (?:my |our )?"
+                              r"credit(?: score)?|what(?:'s| is) a (?:good|bad|decent|average) credit score|how much "
+                              r"(?:house|home) can (?:i|we) afford|how much (?:should|can) (?:i|we) (?:spend|pay) (?:on|for) "
+                              r"rent|how (?:do|can|should) (?:i|we) (?:make|start|set up|create) a budget|how much "
+                              r"(?:should|do) (?:i|we) (?:spend|budget) (?:on|for) groceries|how much (?:should|do) (?:i|we|"
+                              r"you) tip(?: at a restaurant| a waiter| for (?:delivery|a haircut))?|how much (?:does|do) "
+                              r"(?:an|a) llc cost(?: to (?:start|form|set up))?|(?:do|would) (?:i|we) need "
                               r"(?:a |an )?(?:business |food |vendor |sales |farm )?(?:license|licence|permit) to sell [^?]{3,40}?|"
                               # starting a side business and keeping its books (a sweep, 2026-12-02)
                               r"how (?:do|can|should) (?:i|we) (?:start|set up|begin|launch) (?:a |my |our )?(?:side "
