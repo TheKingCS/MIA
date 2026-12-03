@@ -6545,7 +6545,8 @@ def _then_reply(context, conversation, prompt: str):
     part she just made; "what should I preserve from that?" after the food plan; "remind me to do that Saturday",
     titled from his last real question and made by `_reminder_reply` with its own day and time handling. And (the
     thirteenth): a winter's heat after the heat comparison, "how many 55 gallon barrels is that?" after an answer in
-    gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free), and "send
+    gallons, "what if I paid $200 more a month?" after a debt question (core/debt_math.say_debt_free; after one debt's
+    payoff, that debt's: say_one_paid_off), and "send
     them a reminder" after "who owes me?" (core/receivables.chase: invoice drafts for his yes, never sent), and "make
     more of those" after his best seller (core/money_periods.make_more: a build of its recipe for his yes); and "what
     about next month?" after what to plant, "how can I cut that?" after his loads, and a coop's cost after how big a
@@ -6775,12 +6776,16 @@ def _then_reply(context, conversation, prompt: str):
             found = _own_tool_for(context, last)
             if not found or found[0] != "debt_free":
                 return None  # only after her own debt-free answer: a mortgage, a loan to come or the IRS is the model's
-            from core.debt_math import say_debt_free
+            from core.debt_math import say_debt_free, say_one_paid_off
 
             asked_n = follow_on.DEBT_EXTRA_ASK.match(prompt)
             n = float((asked_n.group("n") or asked_n.group("n2")).replace(",", ""))
             if not 0 < n < 50000:
                 return None
+            if not re.search(r"\bdebts?\b|\bdebt[- ]free\b", last, re.I):  # after one debt's payoff, that debt's
+                one = say_one_paid_off(context, last, extra=n)  # (the twenty-second review)
+                if one:
+                    return one
             return say_debt_free(context, n)
         if want == "remind":
             # the question "that" is: his last real question, never a thanks or an earlier reminder (the review)
