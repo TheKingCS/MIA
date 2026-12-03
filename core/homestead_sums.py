@@ -532,7 +532,7 @@ HAY_BALE_LB = (0.10, 0.18)  # by the small square bale ($5 to $9 for 50 lb, core
 def feed_cost(context, words: str) -> str:
     """For "how much does it cost to feed a goat?" (a whole-turn sweep, 2026-12-03: it went to the model): the hay his
     animals eat (`HAY_LB_A_DAY`, with `HAY_WASTE`) priced by the ton and by the small bale, a month and a year (or the
-    winter, or a day and a month, when he says it), said as hay only: minerals, grain for a milker and the vet are on top."""
+    winter, or a day and a month, when he says it; each range in one form, cents when its top is under ten), said as hay only: minerals, grain for a milker and the vet are on top."""
     from core.region import money
 
     said = str(words or "").lower()
@@ -545,15 +545,17 @@ def feed_cost(context, words: str) -> str:
              [("a day", 1), ("a month", 30)] if re.search(r"\b(?:a|per|each) day\b|\bdaily\b", said) else
              [("a month", 30), ("a year", 365)])
 
-    def cash(amount: float) -> str:
-        """Whole money, with its cents under ten (a day's hay is never "$0")."""
-        return money(amount) if amount < 10 else money(round(amount), ",.0f")
+    def span(low: float, high: float) -> str:
+        """A range of money in one form: cents when its top is under ten (a day's hay is never "$0"), else whole."""
+        if high < 10:
+            return f"{money(low)} to {money(high)}"
+        return f"{money(round(low), ',.0f')} to {money(round(high), ',.0f')}"
 
     def priced(days: float) -> str:
         """The hay for so many days, by the ton and by the bale."""
         lb = a_day * days
-        return (f"about {cash(lb / 2000 * HAY_TON[0])} to {cash(lb / 2000 * HAY_TON[1])} by the ton, "
-                f"{cash(lb * HAY_BALE_LB[0])} to {cash(lb * HAY_BALE_LB[1])} by the small bale")
+        return (f"about {span(lb / 2000 * HAY_TON[0], lb / 2000 * HAY_TON[1])} by the ton, "
+                f"{span(lb * HAY_BALE_LB[0], lb * HAY_BALE_LB[1])} by the small bale")
 
     each = "; ".join(f"{label} {priced(days)} ({a_day * days:,.0f} lb)" for label, days in spans)
     return (f"Hay for {names} (about {a_day:,.0f} lb a day with {HAY_WASTE:.0%} wasted): {each}, at typical prices. "

@@ -24,9 +24,9 @@ def test_the_altitude_rule_never_answers_a_food():
 
 
 def test_a_weight_of_something_else_is_never_the_foods():
-    """Sugar for a jam is said as not the fruit's; the fruit's own weight still counts."""
+    """Sugar for a jam is said as the sugar, not the fruit; the fruit's own weight still counts."""
     assert canning_yield.say(None, "how many jars do I need for 20 lbs of sugar for peach jam?").startswith(
-        "That weight isn't of the peaches, so I won't read jars from it.")
+        "That weight is the sugar, not the peaches, so I won't read jars from it.")
     assert canning_yield.say(None, "how many jars do I need for 20 pounds of tomatoes?").startswith(
         "20 lb of tomatoes makes about 6 to 8 quarts")
     assert canning_yield.say(None, "how many jars do I need for 2 pounds of tomatoes?").startswith(

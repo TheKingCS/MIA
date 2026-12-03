@@ -2185,6 +2185,10 @@ _OWN_TOOLS = (
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
+        # a whole-turn sweep, 2026-12-03: these went to the model
+        r"how many (?:rabbits|kits|babies|bunnies|fryers|litters) (?:does|do|can|will) (?:a|one|my|each|the) (?:doe|"
+        r"rabbit|female rabbit|rabbit doe) (?:have|raise|give|produce|make)(?: (?:a|per|each|in a) year)?|how many "
+        r"litters (?:a|per|each) year (?:does|do|can) (?:a|one|my|each) (?:doe|rabbit)s? (?:have|raise)|"
         r"how long (?:are|is|do|does) (?:a |an |my |the |our )?(?:goats?|sheep|ewes?|pigs?|sows?|gilts?|rabbits?|cows?|"
         r"heifers?|horses?|mares?|dogs?|cats?|does) (?:pregnant|in kid|carry(?: (?:their|her) young)?|gestate)|"
         r"(?:what(?:'s| is) (?:the )?)?gestation(?: period)? (?:of|for) (?:a |an )?[a-z]{3,10}|"
@@ -2568,7 +2572,11 @@ _OWN_TOOLS = (
                                r"we) (?:quit|leave) (?:my|our) (?:jobs?|day jobs?)|how long (?:could|can) (?:i|we) "
                                r"(?:last|live|go|survive) (?:without|if i quit) (?:my|the|a) (?:job|paycheck)|how many "
                                r"months (?:could|can) (?:i|we) live on (?:my|our) savings|how much runway do (?:i|we) "
-                               r"have)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we)(?: have|'ve got| have got|'ve) (?:about "
+                               r"have|"
+                               # a whole-turn sweep, 2026-12-03: these went to the model
+                               r"how long (?:will|would|could) (?:my|our) (?:savings|money|cash) last(?: (?:if (?:i|we) "
+                               r"(?:quit|lost) (?:my|our|the) (?:jobs?|day jobs?|paycheck)|without (?:my|a|the) (?:job|"
+                               r"paycheck)))?)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:i|we)(?: have|'ve got| have got|'ve) (?:about "
                                r"|around )?\$?\s?\d[\d,]*(?:\.\d+)?\s*(?:k|grand)? (?:dollars )?(?:saved(?: up)?|in "
                                r"savings)\s*[.!]?\s*$", re.I), True),
     # the fifth live sweep (2026-12-01): a hive "up to 50 kg a year", fruit trees "a mix of 3-5", compost a page of
@@ -2606,6 +2614,8 @@ _OWN_TOOLS = (
                                    r"(?: a year)?|how much honey (?:does|will|can|do|would) (?:a|one|each|my|the) "
                                    r"(?:bee ?)?hive (?:make|produce|give|yield)(?: a year| in a year| each year)?|"
                                    # from one hive, and the bees in one (a sweep, 2026-12-02: it went to the model)
+                                   r"how much honey (?:can|will|should|might) (?:i|we) (?:get|take|harvest)(?: (?:this|a|"
+                                   r"next) year)?\s*[?.!]*\s*$|"
                                    r"how much honey (?:can|will|do|would) (?:i|we|you) (?:get|take|harvest) (?:from|off|out "
                                    r"of) (?:a|one|each|my|the) (?:bee ?)?hive(?: a year| in a year| each year)?|how many "
                                    r"bees (?:are )?(?:in|live in) (?:a|one|the|my) (?:bee ?)?(?:hive|colony)|"
@@ -2680,6 +2690,10 @@ _OWN_TOOLS = (
     # "how much rainwater can I collect?" off his own roof, at his own yearly rain (the fifth sweep: an inch a month
     # assumed); and his yearly rain said, kept
     ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  # a whole-turn sweep, 2026-12-03: it went to the model
+                                  r"how (?:many gallons|much water) (?:does|will|would) (?:a|an|one|1) (?:inch|1 inch|"
+                                  r"one inch|1\" ?|inch of) ?(?:of )?rain(?:fall)? (?:put|give|drop|make) (?:on|off|from) (?:my|"
+                                  r"the|our|a) (?:roof|barn roof|shed roof|metal roof|house)|"
                                   # a sweep, 2026-12-02: a roof's gallons from an inch, said this way, went to the model
                                   r"how many gallons (?:of water )?(?:(?:can|could|will|would) (?:i|we) (?:get|catch|"
                                   r"collect) )?(?:off|from) (?:a|an|my|our|the) \d[\d,]* ?(?:sq\.? ?ft\.?|square[- ]f(?:oo|"
@@ -3938,7 +3952,12 @@ _OWN_TOOLS = (
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:safely )?(?:fell|cut down|drop) "
                               r"(?:a|the|this|that|my) (?:big |dead |leaning )?tree(?: safely)?|which way (?:will|does|is) (?:a|"
                               r"the|this|that|my) tree (?:going to )?fall|how (?:do|can|should) (?:i|we) (?:manage|improve|thin|"
-                              r"take care of) (?:my|the|our|a) (?:woodlot|woods|forest|timber|wood ?land)|how many cords (?:are |"
+                              r"take care of) (?:my|the|our|a) (?:woodlot|woods|forest|timber|wood ?land)|"
+                              # a whole-turn sweep, 2026-12-03: these went to the model
+                              r"how many acres(?: of (?:woods|woodlot|forest|timber|trees|hardwoods?))? (?:do (?:i|we) need |"
+                              r"does it take )?(?:for|to (?:heat with|supply|cut)) (?:my )?firewood|how many (?:trees|logs) "
+                              r"(?:are |make |does it take to make |for )?(?:in )?(?:a|one) (?:full )?cord(?: of (?:fire)?wood)?|"
+                              r"how many cords (?:are |"
                               r"is )?(?:per|an|in an|in a|each|to an|to the) acre(?: of [a-z ]{3,20}?)?|when(?:'s| is) the (?:best|"
                               r"right|good) time to (?:cut|fell|split) (?:fire ?)?wood|when (?:should|do) (?:i|we) cut (?:my )?"
                               r"(?:fire ?)?wood|how (?:do|can|should) (?:i|we|you) tap (?:a|my|the|our) maple(?: trees?)?|what "
@@ -4135,6 +4154,9 @@ _OWN_TOOLS = (
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|big|many months)(?: of expenses)? (?:should|do) (?:i|we) "
                               r"(?:have|keep|save|need|put)(?: aside| away)? (?:in|for|as) (?:an? |my |our )?(?:(?:emergency|"
                               r"rainy day) (?:fund|savings)|emergencies)|how big (?:should|does) (?:an?|my|our) emergency fund (?:be|need to be)|"
+                              # a whole-turn sweep, 2026-12-03: it went to the model
+                              r"how much (?:do|should) (?:i|we) (?:need to )?(?:save|have|keep) (?:for|in) (?:an? |my |our )?"
+                              r"(?:emergency|rainy day) fund|"
                               r"what(?:'s| is) (?:the )?50 ?/? ?30 ?/? ?20(?: rule| budget)?|(?:explain )?the 50 ?/? ?30 ?/? ?20 "
                               r"(?:rule|budget)|how much (?:should|do) (?:i|we) (?:set aside|save|put away|hold back) for "
                               r"(?:taxes|tax)(?: on [^?]{3,40}?)?|(?:do|will) (?:i|we) (?:need to |have to )?pay (?:taxes|tax) "

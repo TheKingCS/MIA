@@ -54,9 +54,9 @@ def test_the_altitude_rule():
 
 
 def test_a_grazers_feed_cost():
-    """The hay a month and a year (or the winter), by the ton and by the bale, as hay only."""
+    """The hay a month and a year (or the winter), by the ton and by the bale, as hay only, each range in one form."""
     said = homestead_sums._hay_tool(None, {"question": "how much does it cost to feed a goat?"})
-    assert said.startswith("Hay for 1 goat (about 5 lb a day with 15% wasted): a month about $8.28 to $14 by the ton")
+    assert said.startswith("Hay for 1 goat (about 5 lb a day with 15% wasted): a month about $8 to $14 by the ton")
     assert "a year about $101 to $168 by the ton" in said and said.endswith("pasture in season cuts the hay.")
     winter = homestead_sums._hay_tool(None, {"question": "how much does it cost to feed 2 goats for the winter?"})
     assert winter.startswith("Hay for 2 goats") and "a winter about $83 to $138" in winter and "a year" not in winter

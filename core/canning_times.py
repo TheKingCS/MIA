@@ -271,8 +271,8 @@ ALTITUDE = ("Above 1,000 ft water boils cooler, so canning changes two ways. A w
             "dial gauge at 11 lb to 2,000 ft, 12 to 4,000, 13 to 6,000 and 14 to 8,000. Tell me your altitude and a "
             "food (\"green beans at 3,000 feet\") and I'll give its time and pressure.")
 # the rule asked with nothing else in it: never a food's question, known or not (the review, 2026-12-03)
-ALTITUDE_ASK = re.compile(r"(?:hey mia,? )?(?:what(?:'s| is| are) the (?:altitude|elevation) adjustments? (?:for|in|when) "
-                          r"(?:home )?canning|how (?:does|do) (?:altitude|elevation) (?:change|affect) (?:home )?canning|"
+ALTITUDE_ASK = re.compile(r"(?:hey mia,? )?(?:(?:what(?:'s| is| are) )?(?:the )?(?:altitude|elevation) adjustments? (?:for|in|"
+                          r"when) (?:home )?canning|(?:and |what about |how about )(?:the |my )?(?:altitude|elevation)|how (?:does|do) (?:altitude|elevation) (?:change|affect) (?:home )?canning|"
                           r"how (?:do|should) (?:i|we|you) adjust (?:canning|processing) (?:times? )?for (?:altitude|"
                           r"elevation)|do (?:i|we) (?:need to )?adjust (?:canning|processing) (?:times? )?for (?:altitude|"
                           r"elevation))\s*[?.!]*", re.I)

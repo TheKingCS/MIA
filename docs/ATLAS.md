@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2227 files, 464,762 lines; 2227 files describe themselves; 24,576 of 24,722 classes and functions are documented.
+2228 files, 464,870 lines; 2228 files describe themselves; 24,583 of 24,729 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,313 lines; 11,954 of 12,032 classes and functions documented
+850 files, 254,357 lines; 11,955 of 12,033 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-962 files, 126,877 lines; 10,240 of 10,308 classes and functions documented
+963 files, 126,941 lines; 10,246 of 10,314 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1511,6 +1511,7 @@
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
 - `tests/test_hundred_twentieth_sweep.py`: "How many days until my last frost?" went to the model (a whole-turn sweep, 2026-12-03). Now the garden's numbers route takes it and core/garden_facts._frost_in says the days (and weeks) to his next last spring or first fall frost, from the date he gave, or that this spring's has just gone by.
 - `tests/test_hundred_twenty_first_sweep.py`: Homestead questions through a whole turn (a sweep, 2026-12-03) that went to the model: "what's the best wood for smoking?" (the route wanted a meat after it), "how many jars do I need for 20 pounds of tomatoes?" (now that share of a bushel's yield, core/canning_yield), "what's the altitude adjustmen
+- `tests/test_hundred_twenty_second_sweep.py`: A whole-turn sweep (2026-12-03) found these going to the model, each answered by code MIA already had once its words reach it: honey this year, a roof's inch of rain, how long savings last, an emergency fund to save, a doe rabbit's year, the acres of woods firewood takes and the trees in a cord (a n
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa

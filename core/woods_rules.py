@@ -4,7 +4,8 @@ core.woods_rules
 
 The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers
 by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter):
-felling a tree and reading its lean, managing a woodlot and its cords an acre, when to cut firewood, tapping a maple,
+felling a tree and reading its lean, managing a woodlot and its cords an acre (the acres his firewood takes too), the
+trees in a cord, when to cut firewood, tapping a maple,
 wild plants to eat (the rules for foraging; never identifying a mushroom, which is an expert's in hand), ramps,
 dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, the season, sharpening a knife, storing
 ammunition, trapping and snares, and how long a person lasts without water.
@@ -45,7 +46,12 @@ RULES = (
      "trees), cutting the crooked, diseased and crowded ones for firewood; leave snags and some downed wood for "
      "wildlife; keep logging roads above wet ground; and cut on frozen or dry ground. A well-managed woodlot gives "
      "about a half to one cord an acre a year forever."),
-    (r"\bcords?\b[^?]*\b(?:per|an?|each) acre\b|\bhow many cords\b[^?]*\b(?:woods|woodlot|forest|acres?)\b",
+    (r"\bhow many (?:trees|logs)\b[^?]*\bcord\b",
+     "Trees in a cord, by their width at chest height (the usual extension rule of thumb, hardwoods with a good "
+     "trunk): about 10 to 12 trees 8 inches across, 5 or 6 at 12 inches, 2 or 3 at 16 inches, and 1 or 2 at 20 "
+     "inches. A cord is 128 cubic feet stacked (4 by 4 by 8); crooked or forked trees give less."),
+    (r"\bcords?\b[^?]*\b(?:per|an?|each) acre\b|\bhow many cords\b[^?]*\b(?:woods|woodlot|forest|acres?)\b|"
+     r"\bhow many acres\b[^?]*\bfire ?wood\b",
      "Cords an acre: a hardwood woodlot holds about 15 to 30 cords standing an acre (more in old, well-stocked woods), "
      "and grows about a half to one cord an acre a year. So for 4 to 5 cords a winter, cut sustainably, about 5 to 10 "
      "acres of managed woods. Your state forester can cruise it for the real figure."),

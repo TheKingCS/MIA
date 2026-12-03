@@ -53,9 +53,21 @@ def food_in(words: str) -> Optional[str]:
     return best
 
 
+def _as_said(after: str, food: str) -> str:
+    """Pure logic. The food as his words named its weight: "cucumbers" (never "pickles"), "apples for applesauce"
+    (never "applesauce" weighed), else the table's name."""
+    hits = [(m.start(), -len(m.group(0)), name, m.group(0).lower()) for name, (pattern, *_rest) in YIELDS.items()
+            for m in [re.search(rf"\b(?:{pattern})\b", after[:50], re.I)] if m]
+    if not hits:
+        return food
+    _start, _length, name, said = min(hits)  # the first named, the longer where two start together
+    return said if name == food else f"{said} for {food}"
+
+
 def say(context, words: str = "") -> str:
     """The answer (see the module's opening); a weight said of the food is that share of a bushel's yield, and a
-    weight of something else (sugar for a jam) is said as not the food's."""
+    weight of sugar, salt or the like (for a jam) is said as not the food's; the food is said as he named it
+    (`_as_said`)."""
     said = str(words or "")
     food = food_in(said)
     if food is None:
@@ -72,10 +84,12 @@ def say(context, words: str = "") -> str:
                 f"{want / low:.1f} bushels ({math.ceil(want / high * pounds):,} to {math.ceil(want / low * pounds):,} "
                 f"lb), at the USDA guide's {low} to {high} quarts from {unit} of {pounds} lb{noted}." + tail)
     weight = _POUNDS.search(said)
-    if weight and not re.match(rf"\s*of\s+(?:fresh |ripe |whole |raw )?(?:{_pattern})\b", said[weight.end():], re.I):
-        # a weight of something else ("20 lbs of sugar for peach jam"): never the food's (the review)
-        return (f"That weight isn't of the {food}, so I won't read jars from it. Tell me the pounds of {food} (\"how many "
-                f"jars for 20 pounds of {food}?\"), or a jam's jars from its tested recipe: its yield is printed on it.")
+    other = re.match(r"\s*(?:\w+\s+)?of\s+(sugar|salt|pectin|vinegar|honey|lemon juice|spices?|water|brine)\b",
+                     said[weight.end():], re.I) if weight else None
+    if other:  # a weight of something else ("20 lbs of sugar for peach jam"): never the food's (the reviews)
+        return (f"That weight is the {other.group(1).lower()}, not the {food}, so I won't read jars from it. Tell me the "
+                f"pounds of {food} (\"how many jars for 20 pounds of {food}?\"), or a jam's jars from its tested "
+                "recipe: its yield is printed on it.")
     if weight and not _BUSHELS.search(said):  # "how many jars for 20 pounds of tomatoes?": that share of a bushel
         lb = float(weight.group(1))
         share = lb / pounds
@@ -85,7 +99,7 @@ def say(context, words: str = "") -> str:
             lo, hi, what = lo * 2, hi * 2, "pints"
         jars = max(1, math.ceil(hi))
         span = f"{lo:.1f} to {hi:.1f}" if hi < 3 else f"{lo:.0f} to {math.ceil(hi)}"  # "2 lb": never "1 to 1"
-        return (f"{lb:g} lb of {food} makes about {span} {what}{noted}, from the USDA guide's {low} to {high} quarts "
+        return (f"{lb:g} lb of {_as_said(said[weight.end():], food)} makes about {span} {what}{noted}, from the USDA guide's {low} to {high} quarts "
                 f"from {unit} of {pounds} lb: have {jars} jar{'s' if jars != 1 else ''} ready." + tail)
     many = _BUSHELS.search(said)
     count = (_WORDS.get(many.group(1).lower()) or float(many.group(1))) if many else 1
