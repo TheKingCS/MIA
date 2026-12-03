@@ -79,10 +79,21 @@ _EXERCISE = re.compile(r"\b(push-?ups?|pull-?ups?|sit-?ups?|chin-?ups?|squats?|l
                        r"(?:run|walk|hike)|worked out|work ?out|exercis\w*|cardio|yoga|stretch\w*)\b", re.I)
 
 
+# "did my son feed the dog", "did the dog get its shot", "did Mom call": a question about someone or something else, a
+# verb after its subject; never "did the dishes", "did the laundry this morning" or "did my homework and the dishes"
+# (the sixteenth review: spoken questions come with no "?")
+_ASKS_OF_SOMEONE = re.compile(
+    r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Dd]id|[Hh]as|[Hh]ave) (?:(?:[Tt]he|[Mm]y|[Oo]ur|[Hh]is|[Hh]er|[Tt]heir) [a-z']+|[A-Z][a-z]+|"
+    r"mom|dad) (?!(?:and|or|this|that|"
+    r"today|yesterday|tonight|last|again|early|already|before|after|with|for|in|at|on|by|from|to|too|first|then|"
+    r"just|all|both)\b)[a-z']+\b")
+
+
 def activities(text: str) -> tuple[list[str], bool]:
     """Pure logic. The activities a person says they did, each as said ("put away the dishes"), and whether that's
     all the message is (nothing else in it, no question). "I've been running" is a habit: ("been running"). None for
-    a negative, a question ("did I ...?" or "did the chickens get fed"; never "did the dishes",
+    a negative, a question ("did I ...?", "did the chickens get fed", "did my son feed the dog": `_ASKS_OF_SOMEONE`;
+    never "did the dishes",
     a statement), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
     day or a time ahead), or a workout (`_EXERCISE`: the workout log's)."""
     said = _clean(text)
@@ -90,7 +101,8 @@ def activities(text: str) -> tuple[list[str], bool]:
         return [], False
     if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|someone|anyone)\b",
                 str(text or ""), re.I) or re.match(
-                    r"^\s*(?:did|have|has) (?:the|my|our) [a-z' ]{2,30}? (?:get|got|been) \w+(?:ed|en)\b", str(text or ""), re.I):
+                    r"^\s*(?:did|have|has) (?:the|my|our) [a-z' ]{2,30}? (?:get|got|been) \w+(?:ed|en)\b", str(text or ""), re.I) \
+            or _ASKS_OF_SOMEONE.match(str(text or "")):
         # "did I take my meds?" is a question, never kept as done (the fourteenth review); "did the dishes" is a
         # statement and stays one (the fifteenth)
         return [], False
