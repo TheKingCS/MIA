@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2211 files, 462,499 lines; 2211 files describe themselves; 24,454 of 24,600 classes and functions are documented.
+2212 files, 462,722 lines; 2212 files describe themselves; 24,468 of 24,614 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,347 lines; 11,936 of 12,014 classes and functions documented
+850 files, 253,474 lines; 11,941 of 12,019 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1096,7 +1096,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-49 files, 5,502 lines; 169 of 169 classes and functions documented
+49 files, 5,511 lines; 169 of 169 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-946 files, 125,602 lines; 10,136 of 10,204 classes and functions documented
+947 files, 125,689 lines; 10,145 of 10,213 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1498,6 +1498,7 @@
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
 - `tests/test_hundred_seventh_sweep.py`: Personal money and stored food and water (2026-12-03): retirement savings, a 401(k), debt or savings first, building credit and a good score, the house and rent he can afford, making a budget, groceries, tipping and an LLC's cost (core/money_rules), storing water long term (core/homestead_sums.water
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
+- `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.

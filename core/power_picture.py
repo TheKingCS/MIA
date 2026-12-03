@@ -16,6 +16,8 @@ essentials with no sun.
 
 **The solar** (core/energy_manager.py): the kilowatt-hours a day his solar sources' readings show over the last 30
 days, against what the essentials take. Without readings in kWh it says so.
+Today's alone (`solar_today`, `say_solar`: "how much solar did I make today?", a sweep 2026-12-03) leads with the
+day's logged kWh, then the 30 days' average.
 
 **The battery's hours** (`say_battery_hours`, `battery_charge`): "how long will my batteries last?", from its size,
 its newest charge reading (a "Battery Bank" energy source's % meter) and the sun's average day, with the outage when
@@ -146,6 +148,59 @@ def solar_kwh_day(context, today: date) -> Optional[float]:
     return round(total / 30, 1) if found else None  # the 30 days' production, a day
 
 
+SOLAR_DAY_MAX_KWH = 300  # past it a reading is a lifetime meter's, never one homestead array's day
+
+
+def solar_today(context, today: date) -> Optional[float]:
+    """His solar's kilowatt-hours today: on each Solar source, the first meter in kWh or Wh (by the reading's unit,
+    else the meter's name) that has a reading today, its newest one (an inverter logs the day's running total, so the
+    day's readings are never added: the review), never a meter named total, lifetime or cumulative nor a reading past
+    `SOLAR_DAY_MAX_KWH` (a lifetime count); the sources added. None with no reading today."""
+    energy = getattr(context, "energy", None)
+    if energy is None:
+        return None
+    total, found = 0.0, False
+    for source in energy.all_energy_sources():
+        if source.source_type != "Solar":
+            continue
+        for meter in energy.energy_source_meter_names(source.source_id):
+            if re.search(r"\b(total|lifetime|cumulative)\b", meter, re.I):
+                continue
+            newest = None
+            for r in energy.energy_source_readings(source.source_id, meter):
+                if str(r.timestamp)[:10] != today.isoformat():
+                    continue
+                unit = (r.unit or meter).lower()
+                kwh = float(r.value) if "kwh" in unit else float(r.value) / 1000 if "wh" in unit else None
+                if kwh is None or not 0 <= kwh <= SOLAR_DAY_MAX_KWH:
+                    continue
+                if newest is None or str(r.timestamp) > newest[0]:
+                    newest = (str(r.timestamp), kwh)
+            if newest is not None:
+                total += newest[1]
+                found = True
+                break  # one meter a source
+    return round(total, 2) if found else None
+
+
+def say_solar(context, today: Optional[date] = None) -> str:
+    """For "how much solar did I make today?" (a whole-turn sweep, 2026-12-03: it went to the model): today's solar
+    logged, the last 30 days' average a day and against the essentials a day; how to log it when nothing is."""
+    today = today or date.today()
+    rows, _mine = loads(context)
+    need = sum(r["kwh_day"] for r in rows)
+    day, month = solar_today(context, today), solar_kwh_day(context, today)
+    if day is None and month is None:
+        return ("No solar readings logged yet, so I can't say what it made. In Power, under Energy Sources, add your "
+                "array as a Solar source and log its day's kWh from the inverter, and I'll keep the days and set them "
+                "against your essentials.")
+    parts = [f"Today: {day:g} kWh logged." if day is not None else "Nothing logged for today yet."]
+    if month is not None:
+        word = "more than" if month >= need else "less than"
+        parts.append(f"The last 30 days averaged {month:g} kWh a day, {word} the essentials' {need:g} kWh a day.")
+    return " ".join(parts)
+
+
 def say(context, today: Optional[date] = None) -> str:
     """The power picture in words: the essentials a day, the battery's hours on them, the solar against them, and
     the generator's days on his fuel."""
@@ -221,6 +276,32 @@ def battery_charge(context) -> Optional[tuple]:
         log.exception("The battery's charge couldn't be read")
         return None
     return best
+
+
+def say_battery_level(context) -> str:
+    """For "how full is my battery bank?" (a whole-turn sweep, 2026-12-03): its newest logged charge and when, with
+    the hours that carries his essentials when its size is set; never a guess when no charge is logged (the review:
+    the hours answer took it as full)."""
+    charge = battery_charge(context)
+    if charge is None:
+        return ("No charge logged for your battery bank yet. Log it from the inverter's display, like \"battery bank "
+                "at 60%\", and I'll say what that carries.")
+    pct, when = charge
+    said = f"Your battery bank was at {pct:g}% ({when[:16].replace('T', ' ')})."
+    from core import person_settings
+
+    try:
+        size = float(person_settings.get(context, "power.battery_kwh", 0) or 0)
+    except (TypeError, ValueError, AttributeError):
+        size = 0.0
+    rows, mine = loads(context)
+    need = sum(r["kwh_day"] for r in rows)
+    if size and need:
+        said += (f" That's about {size * pct / 100:.1f} kWh of your {size:g} kWh, about {size * pct / 100 / need * 24:.0f} "
+                 "hours of " + ("your" if mine else "a typical homestead's") + " essentials with no sun.")
+    elif not size:
+        said += " Tell me its usable size, like \"my battery is 10 kWh\", and I'll say how long that carries you."
+    return said
 
 
 def say_battery_hours(context, today: Optional[date] = None) -> str:

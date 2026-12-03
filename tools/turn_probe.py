@@ -8,6 +8,9 @@ the model stubbed out so it never answers: a sentence the code doesn't take show
 sweep can run anywhere; it found what a lighter probe couldn't (the 2026-12-03 sweep: "remind me to feed the chickens
 at 6pm" and "add eggs to my shopping list" went to the model, "put eggs on my shopping list" was kept as a thing done).
 
+It runs under a throwaway `MIA_HOME` (core/data_root), so no real data folder is read or written; the live check's
+"wrote to his real data" warning then names that throwaway home, never his.
+
 A "model" line may still be a question plan (looked up in code, phrased by the model); read the sentence before
 building an answer for it.
 
@@ -60,12 +63,18 @@ def probe(sentences: list[str]) -> list[tuple[str, str, str]]:
 
 
 def main(argv=None) -> int:
-    """Reads the sentences file and prints each one's route and reply."""
+    """Reads the sentences file and prints each one's route and reply, under a throwaway MIA_HOME."""
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
         print(__doc__)
         return 1
     logging.disable(logging.CRITICAL)
+    import os
+    import tempfile
+
+    # a throwaway home before anything of MIA's loads, so no real data folder is ever read or written (the review: a
+    # data key was made in a checkout's own data/)
+    os.environ["MIA_HOME"] = tempfile.mkdtemp(prefix="mia_turn_probe_")
     lines = Path(args[0]).read_text(encoding="utf-8").splitlines()
     sentences = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
     for said, route, reply in probe(sentences):

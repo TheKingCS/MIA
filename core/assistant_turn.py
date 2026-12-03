@@ -2122,6 +2122,24 @@ _OWN_TOOLS = (
                                        r"how long (?:to|does it take to) "
                                        r"(?:charge|recharge) (?:my |the |our |a )?[^?]{0,40}?(?:batter(?:y|ies)|battery "
                                        r"bank|power ?wall)[^?]{0,100}?\s*[?.!]*\s*$", re.I), True),
+    # his own power and projects asked plainly (a whole-turn sweep, 2026-12-03: these went to the model): the
+    # homestead's battery bank, never a phone's, a laptop's or a vehicle's
+    # the bank's wording only: "my battery" alone may be this device's (get_power_status: the review)
+    ("battery_level", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:full|charged) (?:is|are) (?:my|the|our) (?:homestead |solar |"
+                                 r"house )?(?:battery bank|batteries|battery banks|power ?wall|solar batter(?:y|ies)|house "
+                                 r"batter(?:y|ies))|what(?:'s| is| are) (?:my|the|our) (?:homestead |solar |house )?"
+                                 r"(?:battery bank|batteries|power ?wall|solar batter(?:y|ies)|house batter(?:y|ies)) (?:at|"
+                                 r"charge|charged to|level|percentage|state of charge))\s*[?.!]*\s*$", re.I), False),
+    # solar's own words, never a generator's or all power (the review)
+    ("solar_made", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:solar|solar power|power|energy) (?:did|have) (?:my "
+                              r"panels|the panels|the solar|my solar|my array|the array) (?:make|made|produce|produced|"
+                              r"generate|generated)(?: (?:today|this week|this month|lately))?|how much solar (?:did|have) "
+                              r"(?:i|we) (?:make|made|produce|produced|generate|generated)(?: (?:today|this week|this month|"
+                              r"lately))?|how(?:'s| is) (?:my|our) solar(?: doing| looking)?)\s*[?.!]*\s*$", re.I), False),
+    # "what am I working on" is core/activity_watch's (the review): only projects asked by name
+    ("list_projects", re.compile(r"^\s*(?:hey mia,? )?(?:what projects am i (?:currently )?working on|what are my "
+                                 r"(?:current |active |open )?projects|what projects do i have(?: going)?|list my projects)"
+                                 r"\s*[?.!]*\s*$", re.I), False),
     ("battery_hours", re.compile(r"^\s*(?:hey mia,? )?how (?:long|many hours) (?:will|would|can|does|do) (?:my |the |our )?"
                                  r"(?:batter(?:y|ies)|battery bank|power ?wall)(?: bank)? (?:last|run|carry|hold)"
                                  r"(?: (?:us|me|the house|the essentials))?(?: (?:tonight|without sun|with no sun|"

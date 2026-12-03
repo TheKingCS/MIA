@@ -123,6 +123,20 @@ def _power_picture(context, arguments: dict) -> str:
     return power_picture.say(context)
 
 
+def _battery_level(context, arguments: dict) -> str:
+    """Tool battery_level: his battery bank's newest logged charge (core/power_picture.say_battery_level)."""
+    from core import power_picture
+
+    return power_picture.say_battery_level(context)
+
+
+def _solar_made(context, arguments: dict) -> str:
+    """Tool solar_made: his solar today and over the last 30 days (core/power_picture.say_solar)."""
+    from core import power_picture
+
+    return power_picture.say_solar(context)
+
+
 def _set_power_load(context, arguments: dict) -> str:
     """Tool set_power_load: one of his essential loads, its watts and hours a day (core/power_picture.set_load); 0
     watts takes it off only when his words say so (the Fable re-audit: the model's 0 had deleted a load)."""
@@ -142,7 +156,7 @@ def _set_power_load(context, arguments: dict) -> str:
 
 def register_energy_actions(registry: AssistantActionRegistry) -> None:
     """Registers the get_energy and log_energy_reading tools, and the homestead's power picture: power_picture and
-    set_power_load, battery_hours, battery_charge_time and load_cost (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
+    set_power_load, battery_hours, battery_level, battery_charge_time, load_cost and solar_made (core/power_picture.py; get_power_status is this computer's own battery, not the homestead's).
     set_power_load is reached by watts or amps with a time ("watts for"), never a bare "draws" ("the dog draws
     attention").
     set_power_load is given his words, so 0 watts takes a load off only when he says to."""
@@ -180,6 +194,20 @@ def register_energy_actions(registry: AssistantActionRegistry) -> None:
                          "if the power goes out", "power goes out", "off grid", "off-grid", "enough solar",
                          "enough power", "power outage", "essential loads"),
         subjects=("power", "battery", "solar"),
+    ))
+    registry.register(AssistantAction(
+        name="battery_level", domain="power",
+        description="His homestead battery bank's newest logged charge, and the hours it carries; never this "
+                    "computer's battery (get_power_status).",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_battery_level,
+        trigger_phrases=("battery bank at", "how full is my battery bank", "battery bank charge"),
+    ))
+    registry.register(AssistantAction(
+        name="solar_made", domain="power",
+        description="What his solar made today and averaged a day over the last 30 days, against his essentials.",
+        parameters={"type": "object", "properties": {}, "required": []}, handler=_solar_made,
+        trigger_phrases=("solar did i make", "solar made today", "how much solar today"),
+        subjects=("solar",),
     ))
     registry.register(AssistantAction(
         name="set_power_load", domain="power",
