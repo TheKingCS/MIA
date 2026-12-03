@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and thirty-ninth)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and forty-fourth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -308,6 +308,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   `activities`) took five reviews to settle: a subject then a verb from its list is a question; read the reviews in
   tests/test_hundred_thirty_*_sweep.py before changing it. Still the model's: an IOU to him, "half done", savings'
   runway past his costs, the weather with no town set.
+  Then (sweeps 140 to 144): his business (who owes him, orders, invoices drafted, margins, tax), buy or build,
+  the hens, the garden's year, his week. A route's regex is tested without its gate (K-0537): a new route that
+  shares words with an older one takes the older one's exclusions. Still the model's: adding or completing an
+  order, low supplies (no reorder level anywhere), hours on orders, a goat's due date (no breeding record), honey
+  taken (no hive log), "add fix the gate to my list" (tasks need a project: a loose to-do list is worth asking
+  Zac about).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.
