@@ -525,9 +525,10 @@ BOUGHT = {
 
 
 def buy_or_build(context, words: str) -> Optional[str]:
-    """For "should I buy or build a chicken coop?": the structure his words name (`structure_for`), at his size or
-    its usual one (`BOUGHT`), its materials priced as cost_reply prices them (core/build_cost, his prices first, with
-    the contingency) against what one usually costs bought, and the time it takes him; None for a structure with no
+    """For "should I buy or build a chicken coop?": the structure his words name (`structure_for`) at its usual size
+    (`BOUGHT`), its materials priced as cost_reply prices them (core/build_cost, his prices first, with the
+    contingency) against what one that size usually costs bought, and the time it takes him; his own size said is
+    priced too, ahead of it, never weighed against another size's price (the review); None for a structure with no
     usual bought price (the model's)."""
     from core import build_cost
     from core.region import money
@@ -537,19 +538,27 @@ def buy_or_build(context, words: str) -> Optional[str]:
     if calc not in BOUGHT:
         return None
     usual, low, high, what = BOUGHT[calc]
-    sized = said if size_words(said) else usual
-    try:
-        result = calculate(calc, **sizes_for(calc, {"structure": sized, "size": sized}))
-    except TypeError:
+
+    def built_at(size_said: str):
+        """The structure's materials priced at the size these words give, or None."""
+        try:
+            return build_cost.total_with_contingency(context, calculate(calc, **sizes_for(
+                calc, {"structure": size_said, "size": size_said})))
+        except TypeError:
+            return None
+
+    built = built_at(usual)  # the bought price is for the usual size, so the verdict is too (the review)
+    if built is None:
         return None
-    built = build_cost.total_with_contingency(context, result)
-    whose = "yours" if sized is said else usual
+    yours = built_at(said) if size_words(said) else None
     verdict = ("Building it saves money" if built < low else "Buying is likely cheaper" if built > high else
                "Built costs about what a bought one does, so build it when you'd rather have it your size and sturdier")
     animals = calc in ("chicken_coop", "chicken_run")
-    return (f"Built ({whose}): about {money(built, ',.0f')} in materials at today's prices (with a 10% contingency), "
-            f"plus a weekend or two of your time. Bought: usually {money(low, ',.0f')} to {money(high, ',.0f')} for "
-            f"{what}. {verdict}" + ("; building also lets you make it predator-proof (hardware cloth, not chicken "
+    head = (f"Yours as you said it: about {money(yours, ',.0f')} in materials to build. Bought ones are priced at the "
+            "usual size, so weighed at that: " if yours is not None and round(yours) != round(built) else "")
+    return (head + f"Built ({usual}): about {money(built, ',.0f')} in materials at today's prices (with a 10% "
+            f"contingency), plus a weekend or two of your time. Bought: usually {money(low, ',.0f')} to "
+            f"{money(high, ',.0f')} for {what}. {verdict}" + ("; building also lets you make it predator-proof (hardware cloth, not chicken "
                                      "wire, and latches a raccoon can't open)" if animals else "")
             + ". Ask for its materials and I'll give you the list and the cuts.")
 

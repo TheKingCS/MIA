@@ -857,21 +857,24 @@ def _action_who_owes_me(context, arguments: dict) -> str:
 
 def _action_draft_invoice(context, arguments: dict) -> str:
     """A card to draft an order's invoice (`order.invoice`): the order the words name (its title, else its customer's
-    name: that customer's newest open order, else newest), else the newest open one."""
+    name, by whole name words however short: that customer's newest open order, else newest), else with no words the
+    newest open one; words that name no order are said so, never another customer's (the review)."""
     from core.actions import ActionError
 
     actions, book = getattr(context, "actions", None), getattr(context, "business", None)
     if actions is None or book is None:
         return "I can't put that to you from here: it's on the Business page, Orders."
-    words = [w for w in str((arguments or {}).get("order") or "").lower().split() if len(w) > 2]
+    said = str((arguments or {}).get("order") or "").lower()
+    raw = [w for w in re.findall(r"[a-z0-9']+", said) if w not in ("the", "a", "an", "for", "to", "my", "his", "her")]
+    words = [w for w in raw if len(w) > 2]
     orders = [o for o in book.orders if o.status != "Cancelled"]
-    names = {c.customer_id: c.name.lower() for c in getattr(book, "customers", []) if getattr(c, "name", "")}
+    names = {c.customer_id: c.name.lower().split() for c in getattr(book, "customers", []) if getattr(c, "name", "")}
     named = [o for o in orders if words and all(w in o.title.lower() for w in words)]
-    if not named and words:  # "send an invoice to Sarah": her open order, else her newest (a sweep, 2026-12-03)
-        hers = sorted((o for o in orders if all(w in names.get(o.customer_id, "") for w in words)),
+    if not named and raw:  # "send an invoice to Sarah": her open order, else her newest; "Ann" never Joanne's (the review)
+        hers = sorted((o for o in orders if all(w in names.get(o.customer_id, []) for w in raw)),
                       key=lambda o: o.created_at, reverse=True)
         named = [o for o in hers if o.status != "Delivered"] or hers
-    order = (named or ([] if words else sorted(orders, key=lambda o: o.created_at, reverse=True)) or [None])[0]
+    order = (named or ([] if raw else sorted(orders, key=lambda o: o.created_at, reverse=True)) or [None])[0]
     if order is None:
         return "I don't see that order. Its name, or check the Business page's Orders."
     try:

@@ -1685,7 +1685,9 @@ _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?
                         r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered) (?P<n2>\d{1,3}) "
                         r"eggs?(?: today| this morning| tonight| from the coop)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:got|"
                         r"picked up) (?P<n3>\d{1,3}) eggs?(?: from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
-                        r"morning| tonight)?| (?:today|this morning|tonight))\s*[.!]?\s*$", re.I)  # "got 12 eggs" alone
+                        r"morning| tonight)?| (?:today|this morning|tonight))\s*[.!]?\s*$|^\s*(?:please )?(?:log|record|"
+                        r"add) (?P<n4>\d{1,3}) eggs?(?: (?:today|this morning|tonight|for today))?\s*[.!]?\s*$", re.I)
+# "log 12 eggs today" (a whole-turn sweep, 2026-12-03: it went to the model); "got 12 eggs" alone
 # may be bought: "from the coop" or the day's time says they were collected (the eighth sweep; a sweep, 2026-12-03)
 # readings and logs he says as he goes (a whole-turn sweep, 2026-12-03: each went to the model, though a tool keeps it)
 # (a battery bank's charge is _BATTERY_CHARGE's, logged on its own source's Charge meter with the hours it carries)
@@ -1876,7 +1878,7 @@ def _told_reply(context, prompt: str):
     with where from, never "we got 12 hens" alone, which may be what he has), a batch of meat chicks (`_CHICKS_CAME`:
     start_broilers, "chicks" said, dated to processing day), each only when its record is on this MIA, eggs
     collected
-    (`_EGGS_LAID`: log_eggs; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
+    (`_EGGS_LAID`: log_eggs, "log 12 eggs today" too; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
     takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
     record_sale for a product, sell_goods for a batch good, by its own name; "to Sarah" read, said back when a product
     sale can't keep who bought it) and cords of firewood cut or bought
@@ -2076,7 +2078,7 @@ def _told_reply(context, prompt: str):
         found = _EGGS_LAID.match(said)
         if found and has("log_eggs"):
             return actions.execute(context, "log_eggs", {"count": int(found.group("n") or found.group("n2")
-                                                                      or found.group("n3"))})
+                                                                      or found.group("n3") or found.group("n4"))})
         found = _HEN_LOST.match(said)
         if found and re.search(r"\b(?:died|passed|dead|killed|taken|lost|got|took)\b", said, re.I):
             if not has("hen_lost"):
@@ -2380,8 +2382,8 @@ _OWN_TOOLS = (
                                   r"homestead skill should i learn next|what(?:'s| is) (?:the|my) next step (?:to|toward|"
                                   r"towards) (?:being )?self[- ]?(?:sufficient|sufficiency|reliant|reliance)|"
                                   # a first project (a whole-turn sweep, 2026-12-03: it went to the model)
-                                  r"what(?:'s| is| would be) (?:a |the )?(?:good |best )?first (?:homestead(?:ing)? )?"
-                                  r"project(?: (?:for|on) (?:a |the |my )?homestead)?|where (?:should|do) (?:i|we) start "
+                                  r"what(?:'s| is| would be) (?:a |the )?(?:good |best )?first (?:homestead(?:ing)? "
+                                  r"project|project (?:for|on) (?:a |the |my )?homestead)|where (?:should|do) (?:i|we) start "
                                   r"(?:on (?:the|my|our) homestead|homesteading))"
                                   r"\s*[?.!]*\s*$", re.I), False),
     ("offgrid_next", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the|my) next step (?:to (?:get|go)|(?:toward|towards) "
@@ -3315,8 +3317,14 @@ _OWN_TOOLS = (
                                      r"itself|is (?:the|my|our) garden worth it|how much (?:did|has|does) (?:the|my|our) "
                                      r"garden save(?:d)? (?:me|us)|how much (?:did|has) (?:the|my|our) garden (?:produce|produced|"
                                      r"grow|grown|yield|yielded|give|given)(?: (?:us|me))?|what (?:did|have) (?:i|we) "
-                                     r"harvest(?:ed)?|how much (?:did|have) (?:i|we) harvest(?:ed)?)(?: (?:this|so far this) "
-                                     r"year| so far)?\s*[?.!]*\s*$", re.I), False),
+                                     r"harvest(?:ed)?|how much (?:did|have) (?:i|we) harvest(?:ed)?|"
+                                     # a whole-turn sweep, 2026-12-03: each went to the model
+                                     r"how much is (?:the|my|our) garden worth|how much (?:did|have) (?:i|we) save(?:d)? "
+                                     r"(?:by )?growing (?:my|our) own(?: food| vegetables| veggies)?|how many pounds of "
+                                     r"(?:food|produce|vegetables|veggies) (?:did|have) (?:i|we) (?:grow|grown|harvest|"
+                                     r"harvested)|what(?:'s| is| was) (?:my|our|the garden's) (?:best|top|biggest) "
+                                     r"(?:producing |producer |yielding )?crop)(?: (?:this|so far this) year| so far)?"
+                                     r"\s*[?.!]*\s*$", re.I), False),
     ("canned_this_year", re.compile(r"^\s*(?:hey mia,? )?how many (?:jars|quarts|pints) (?:did|have) (?:i|we) (?:can|canned|put "
                                     r"up)(?: (?:this|so far this) year| so far)?\s*[?.!]*\s*$", re.I), False),
     # what one product keeps, what to make next, the filament left (a sweep, 2026-12-01: "am I making money on cutting
@@ -4601,6 +4609,31 @@ _OWN_TOOLS = (
                                  r"homestead|farm))?\s*[?.!]*\s*$", re.I), False),
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
      False),
+    # his week, his day, the store list and the hens' feed asked plainly (a whole-turn sweep, 2026-12-03: each went to
+    # the model)
+    ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
+                            r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )?this "
+                            r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what am i forgetting(?: today)?|am i forgetting (?:anything|something)"
+                             r"(?: today)?|did i forget (?:anything|something)(?: today)?|anything i(?:'m| am) "
+                             r"forgetting)\s*[?.!]*\s*$", re.I), False),
+    ("list_grocery_list", re.compile(r"^\s*(?:hey mia,? )?(?:what do (?:i|we) (?:need to (?:buy|get|pick up)|need) (?:at|"
+                                     r"from) the (?:store|grocery store|market)|what(?:'s| is) on (?:my|the|our) "
+                                     r"(?:shopping|grocery) list|what do (?:i|we) need to (?:buy|get) (?:this week|today|"
+                                     r"in town))\s*[?.!]*\s*$", re.I), False),
+    # what's ready to pick: his confirmed garden plans' week (core/garden_week; a whole-turn sweep, 2026-12-03: it went
+    # to the model); never the honey, a hog or a deer
+    ("garden_this_week", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:ready|due) (?:to (?:harvest|pick)|for "
+                                    r"(?:harvest|picking))(?: in the garden)?|what (?:can|should) (?:i|we) (?:harvest|pick)"
+                                    r"(?: in the garden)?)(?: (?:this week|now|today|right now))?\s*[?.!]*\s*$", re.I), False),
+    # what a dozen costs him (a whole-turn sweep, 2026-12-03: it went to the model): the flock's feed cost a dozen
+    ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|our|the) (?:egg )?costs? (?:per|a) dozen(?: "
+                            r"eggs)?|how much (?:does|do) (?:a|each|one) dozen(?: eggs)? cost (?:me|us)(?: to (?:produce|"
+                            r"make|raise))?|what do (?:my|our) eggs (?:really )?cost (?:me|us)(?: a dozen)?|how much "
+                            r"(?:do|does) (?:my|our) eggs cost (?:me|us)(?: a dozen)?)\s*[?.!]*\s*$", re.I), True),
+    ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:chicken |layer )?feed (?:do|does) (?:the|my|our) (?:chickens|"
+                            r"hens|birds|flock|layers) have(?: left)?|how much (?:chicken|layer) feed is left|how long "
+                            r"will the (?:chickens'|hens') feed last)\s*[?.!]*\s*$", re.I), True),
     ("market_offer", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could|should) (?:i|we) (?:sell|take|bring)(?: to| at)? "
                                 r"(?:the |a |my )?(?:farmers'? )?(?:market|stand|farm stand)\b(?![- ]up).*|"
                                 # what's on hand to sell (a whole-turn sweep, 2026-12-03: "what can I sell this
@@ -5166,7 +5199,7 @@ def _own_tool_reply(context, prompt: str):
     order's invoice card (`_INVOICE_TO`: draft_invoice, only drafted for his press), "should I buy or build a chicken
     coop?" her build's cost against a bought one (`_BUY_OR_BUILD`: core/assistant_plan_actions.buy_or_build), and
     "when is Mike's order due?" a customer of his open orders (`_ORDER_DUE`: list_orders, only for a name in his
-    business book). Which of `_OWN_TOOLS` answers is
+    business book, as the invoice is). Which of `_OWN_TOOLS` answers is
     `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
@@ -5790,7 +5823,10 @@ def _own_tool_reply(context, prompt: str):
                 log.exception("Couldn't start the course for %s", subject)
                 return None
     billed = _INVOICE_TO.match(said)
-    if billed and "draft_invoice" in getattr(actions, "_actions", {"draft_invoice": 1}):
+    customers = [str(getattr(c, "name", "")).lower().split() for c in getattr(getattr(context, "business", None),
+                                                                            "customers", None) or []]
+    if billed and any(all(w in name for w in billed.group("who").lower().split()) for name in customers) and \
+            "draft_invoice" in getattr(actions, "_actions", {"draft_invoice": 1}):  # a customer of his (the review)
         try:  # "send an invoice to Sarah": her order's invoice drafted for his Send, never sent (a sweep, 2026-12-03)
             return actions.execute(context, "draft_invoice", {"order": billed.group("who")})
         except Exception:
@@ -5808,8 +5844,6 @@ def _own_tool_reply(context, prompt: str):
             return weighed
     due = _ORDER_DUE.match(said)
     who = due and (due.group("who") or due.group("who2") or due.group("who3"))
-    customers = [str(getattr(c, "name", "")).lower().split() for c in getattr(getattr(context, "business", None),
-                                                                            "customers", None) or []]
     if who and any(all(w in name for w in who.lower().split()) for name in customers) and \
             "list_orders" in getattr(actions, "_actions", {"list_orders": 1}):
         try:  # "when is Mike's order due?": a customer of his, his open orders (a sweep, 2026-12-03); never Amazon's

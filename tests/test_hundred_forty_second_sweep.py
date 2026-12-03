@@ -62,12 +62,13 @@ def test_a_customers_orders():
 
 def test_buy_or_build():
     """Her build at its usual size against what one costs bought, predator-proofing only for the birds; a structure
-    with no bought price, and a plain purchase, are never this answer."""
+    with no bought price, and a plain purchase, are never this answer; his size, when it is the usual one, is said
+    once."""
     coop = buy_or_build(E(), "should I buy or build a chicken coop?")
     assert coop.startswith("Built (a chicken coop for 6 hens): about ") and "Bought: usually $300 to $2,000" in coop
     assert "predator-proof" in coop
     bed = buy_or_build(E(), "should I buy or build a 4 by 8 raised bed?")
-    assert bed.startswith("Built (yours): ") and "predator" not in bed
+    assert bed.startswith("Built (a 4 by 8 raised bed): ") and "predator" not in bed  # his size is the usual one
     assert buy_or_build(E(), "should I buy or build a deck?") is None
     for said in ("should I buy a truck?", "should I build a shed?"):
         assert not (assistant_turn._BUY_OR_BUILD.match(said) and assistant_turn._BUY_OR_BUILD_SAID.search(said)), said
