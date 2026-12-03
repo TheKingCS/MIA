@@ -3082,8 +3082,10 @@ _OWN_TOOLS = (
                              # the shop's next (a making sweep, 2026-12-02: each went to the model)
                              r"what (?:size|kind of|type of) welder (?:do|should) (?:i|we) (?:need|get|buy)(?: for [^?]{3,30}?)?|"
                              r"what (?:size |kind of |type of )?(?:welding )?rods? (?:for|to use for|should i use for) "
-                             r"[^?]{3,30}?|how long (?:does|do|will|should|to) (?:the )?(?:wood |pva |titebond |"
-                             r"carpenter'?s? |yellow )?glue (?:take to |need to |)?(?:dry|set|cure|harden|stay clamped)|"
+                             r"[^?]{3,30}?|how long (?:does|do|will|should|to) (?:the )?(?:(?:wood |pva |titebond |"
+                             r"carpenter'?s? |yellow )?glue|titebond(?: i{1,3})?) (?:take to |need to |)?(?:dry|set|cure|"
+                             r"harden|stay clamped)(?: before (?:sanding|unclamping|removing (?:the )?clamps|i can "
+                             r"[a-z ]{2,20}))?|"
                              r"how long (?:should|do) (?:i|you|we) (?:clamp|leave) (?:the )?(?:wood )?glue(?: (?:clamped|"
                              r"to dry))?|how long (?:does|do|will|should) (?:the )?concrete (?:take to |need to )?(?:cure|"
                              r"set|dry|harden)(?: before [^?]{3,30}?)?|how many bags of (?:concrete|quikrete|sakrete) "
@@ -3471,8 +3473,9 @@ _OWN_TOOLS = (
                              r"(?:homestead|farm|hobby farm|land|acreage|property|few acres)|what(?:'s| is| are) the "
                              r"best ways? to make money (?:on|from|with|off) (?:a|an|my|our|the) (?:small )?(?:homestead|"
                              r"farm|hobby farm|land|acreage|property|few acres)|what (?:sells|sell) (?:best|the most|well) "
-                             r"at (?:a |the )?(?:farmers'? market|farm stand|market)|what(?:'s| is| are) the best "
-                             r"(?:things?|products?|items?) to sell at (?:a |the )?(?:farmers'? market|farm stand))"
+                             r"at (?:a |the )?(?:farmers?'?s?'? markets?|farm stands?|markets?)|what(?:'s| is| are) the "
+                             r"best (?:things?|products?|items?) to sell at (?:a |the )?(?:farmers?'?s?'? markets?|farm "
+                             r"stands?|markets?))"
                              r"\s*[?.!]*\s*$", re.I), True),
     # the land's rules of thumb (core/land_rules, a sweep 2026-12-02: each went to the model)
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:wood |fire ?place |stove )?ash(?:es)? (?:can|should|do) (?:i|we) "

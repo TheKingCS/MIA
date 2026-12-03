@@ -99,13 +99,16 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
-    # a sweep, 2026-12-02: it went to the model
-    (r"\bhow long\b[^?]*\b(?:wood |pva |titebond |carpenter'?s? |yellow )?glue\b[^?]*\b(?:dry|set|cure|clamp\w*|"
-     r"harden)\b|\b(?:wood )?glue\b[^?]*\bhow long\b|\bhow long\b[^?]*\b(?:clamp|leave)\b[^?]*\bglue\b",
+    # a sweep, 2026-12-02: it went to the model; wood glue only, never super, hot, PVC or tire glue, nor a screw's
+    # length asked with glue in it (the review)
+    (r"^(?![^?]*\b(?:super|hot|gorilla|pvc|cpvc|abs|tire|patch|rubber|contact|construction|cyanoacrylate|ca|screws?|"
+     r"nails?)\b)(?:[^?]*\bhow long\b[^?]*\b(?:wood |pva |titebond(?: i{1,3})? |carpenter'?s? |yellow )?(?:glue|titebond)"
+     r"\b[^?]*\b(?:dry|set|cure|clamp\w*|harden)\b|[^?]*\b(?:wood )?glue\b[^?]*\bhow long\b|[^?]*\bhow long\b[^?]*\b(?:clamp|"
+     r"leave)\b[^?]*\bglue\b)",
      "Wood glue (PVA, like Titebond): clamp 30 to 60 minutes, then no stress on the joint for 24 hours, when it's "
-     "fully cured; work above about 50 F (colder, it chalks and never bonds), and longer in damp or cold air. Epoxy "
-     "goes by its own label (5-minute sets in minutes, cures in a day); polyurethane glue foams and wants clamping "
-     "an hour or more."),
+     "fully cured; work above its label's minimum, about 45 to 55 F (Titebond II's is 55; colder, it chalks and "
+     "never bonds), and longer in damp or cold air. Epoxy goes by its own label (5-minute sets in minutes, cures in a "
+     "day); polyurethane glue foams and wants clamping an hour or more."),
     (r"\b(?:how far apart|spacing|on cent(?:er|re))\b[^?]*\bstuds?\b|\bstuds?\b[^?]*\b(?:apart|spacing|on cent(?:er|re))\b",
      "Studs go 16 in on center, the usual for walls (sheet goods and drywall break on them every 4 ft); 24 in on center "
      "is allowed for 2x6 walls and many non-bearing ones. Doubled at corners, kings and jacks at openings."),

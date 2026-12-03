@@ -178,10 +178,12 @@ def best_bets(context, words: str = "") -> str:
     "raise" with no crop said ("the most profitable thing to raise": the review); "how do I make money on a
     homestead?" the usual ways from quickest to slowest, each pointing at a question her own sums answer
     (`MAKE_MONEY`, a sweep, 2026-12-02), with his own best seller when he's logged sales (core/money_periods);
-    "what sells best at a farmers market?" the steady sellers (`MARKET_SELLERS`)."""
+    "what sells best at a farmers market?" the steady sellers (`MARKET_SELLERS`), only for what sells best, never a
+    market garden or animals sold at market."""
     said = str(words or "")
-    if re.search(r"\b(?:farmers'? market|farm stand|market)\b", said, re.I) and re.search(r"\bsell", said, re.I):
-        return MARKET_SELLERS
+    if re.search(r"\bsells? (?:best|well|the most) at\b|\bbest (?:things?|products?|items?) to sell at\b", said,
+                 re.I) and not re.search(r"\bmarket garden\b|\b(?:animals?|livestock|critters)\b", said, re.I):
+        return MARKET_SELLERS  # what sells best, never "my eggs at the market or a stand" (the review)
     animals = re.search(r"\b(?:animals?|livestock|critters)\b", said, re.I) or (
         re.search(r"\braise\b|\braising\b", said, re.I) and not re.search(r"\b(?:crops?|grow\w*|plants?)\b", said, re.I))
     if not animals and re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|"
