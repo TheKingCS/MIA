@@ -2508,7 +2508,7 @@ _OWN_TOOLS = (
                               r"cut)\b)\s*(?:hey mia,? )?(?:"
                               # a grazer's feed cost (homestead_sums.feed_cost; a whole-turn sweep, 2026-12-03)
                               r"(?:how much (?:does|do|will|would) it cost|what does it cost) (?:me |us )?to feed (?:an? |my |"
-                              r"the |one |our |\d+ )?(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|"
+                              r"the |one |our |\d+ (?:head of )?)?(?:goats?|sheep|horses?|pon(?:y|ies)|cows?|cattle|steers?|alpacas?|llamas?|"
                               r"donkeys?)(?: (?:a|per|each|for a|for the) (?:day|month|year|winter))?\s*[?.!]*\s*$|"
                               # a grazer's day without "hay" said (a whole-turn sweep, 2026-12-03: it went to the model)
                               r"how much (?:does|do|will|would) (?:an? |my |the |one |\d+ )?(?:goats?|sheep|horses?|"

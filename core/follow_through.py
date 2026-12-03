@@ -178,7 +178,8 @@ def merged(prev: str, x: str) -> Optional[str]:
     (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
     swapped for its own (`_count_swap`: "3 dozen" for "a dozen" too); a bare number
     never lands as a thing ("what about 2?" after a spending question), and counts only the animal of a question an
-    animal sizes (a steer's cost, a goat's milk, the hay: `_SIZED_BY_ANIMALS`), never one named in passing.
+    animal sizes (a steer's cost, a goat's milk, the hay: `_SIZED_BY_ANIMALS`), never one named in passing; and a
+    length of time is never the day a days-until question counts to ("a month" after "my 2 week vacation").
     """
     from core.money_periods import _PERIOD_WORDS, only_period
 
@@ -236,6 +237,8 @@ def merged(prev: str, x: str) -> Optional[str]:
                 if period and period[-1].end() == len(thing.rstrip()) and thing[:period[-1].start()].strip():
                     end = f" {period[-1].group(0)}?"
                     thing = thing[:period[-1].start()].strip()
+            if days and re.fullmatch(_SPAN, thing.strip(" ?.!"), re.I):
+                return None  # "a month" after "days until my 2 week vacation?" is never a day to count to (2026-12-03)
             if len(thing.split()) > 3 or _NOT_A_THING.search(thing) or thing.strip().isdigit():
                 return None  # a sentence of his after the question, never a thing in it (the model has it)
             if shape is _THING_ASKS[2] and re.search(r"\b(?:loan|card|debt|balance|owe|left on)\b", prev, re.I) and \

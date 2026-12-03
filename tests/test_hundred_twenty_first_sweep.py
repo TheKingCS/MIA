@@ -6,7 +6,8 @@ Homestead questions through a whole turn (a sweep, 2026-12-03) that went to the 
 smoking?" (the route wanted a meat after it), "how many jars do I need for 20 pounds of tomatoes?" (now that share of
 a bushel's yield, core/canning_yield), "what's the altitude adjustment for canning?" (core/canning_times.ALTITUDE),
 "how much bleach to disinfect a well?" and "how do I test my well water?" (core/water_system's own answers), and
-"how much does it cost to feed a goat?" (core/homestead_sums.feed_cost: the hay, by the ton and the bale).
+"how much does it cost to feed a goat?" (core/homestead_sums.feed_cost: the hay, by the ton and the bale). And an
+older follow-up slip: "a month" after "how many days until my 2 week vacation?" was made a day to count to.
 """
 
 from __future__ import annotations
@@ -55,9 +56,17 @@ def test_the_altitude_rule():
 def test_a_grazers_feed_cost():
     """The hay a month and a year (or the winter), by the ton and by the bale, as hay only."""
     said = homestead_sums._hay_tool(None, {"question": "how much does it cost to feed a goat?"})
-    assert said.startswith("Hay for 1 goat (about 5 lb a day with 15% wasted): a month about $8 to $14 by the ton")
+    assert said.startswith("Hay for 1 goat (about 5 lb a day with 15% wasted): a month about $8.28 to $14 by the ton")
     assert "a year about $101 to $168 by the ton" in said and said.endswith("pasture in season cuts the hay.")
     winter = homestead_sums._hay_tool(None, {"question": "how much does it cost to feed 2 goats for the winter?"})
     assert winter.startswith("Hay for 2 goats") and "a winter about $83 to $138" in winter and "a year" not in winter
     assert homestead_sums._hay_tool(None, {"question": "how much hay for 2 goats for the winter?"}).startswith(
         "For 2 goats at 4 lb a day")
+
+
+def test_a_span_is_never_the_day_counted_to():
+    """"a month" after "how many days until my 2 week vacation?" isn't merged; a holiday still is."""
+    from core import follow_through
+
+    assert follow_through.merged("how many days until my 2 week vacation?", "a month") is None
+    assert follow_through.merged("how many days until christmas?", "thanksgiving") == "how many days until thanksgiving?"
