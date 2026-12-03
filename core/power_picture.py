@@ -35,6 +35,7 @@ its charge, and the charger's amps and volts or watts (a sweep, 2026-12-01).
 Read-only but for the settings he says. Sensor feeds (an inverter, a charge controller) come later (the plan's
 phase D); until then the readings are his.
 Another common appliance not among his loads (a space heater, a CPAP) has its typical draw (`COMMON`, `common_named`). The typical fridge and chest freezer cycle (10 and 12 hours a day at their running watts: 1.5 and 0.96 kWh, Energy Star's figures), never 24 hours flat out; a load a thermostat cycles is said by `cycles`, and the rows to match are `typical_rows` and `common_rows`.
+Whether to run the generator is his battery bank's charge against its chemistry's floor (`run_generator`).
 """
 
 from __future__ import annotations
@@ -276,6 +277,31 @@ def battery_charge(context) -> Optional[tuple]:
         log.exception("The battery's charge couldn't be read")
         return None
     return best
+
+
+RUN_GENERATOR_BELOW = {"lithium": 20, "lead": 50}  # a bank's charge to start the generator at, by its chemistry
+
+
+def run_generator(context) -> Optional[str]:
+    """For "should I run the generator?" (a whole-turn sweep, 2026-12-03: it went to the model): from his battery
+    bank's newest logged charge, yes below the charge his bank's chemistry is kept above (`RUN_GENERATOR_BELOW`: 20%
+    lithium, 50% lead-acid, by `power.battery_type`, lithium unless said), else no with what's left; None with no
+    charge logged (the model's)."""
+    charge = battery_charge(context)
+    if charge is None:
+        return None
+    pct, when = charge
+    from core import person_settings
+
+    kind = str(person_settings.get(context, "power.battery_type", "lithium") or "lithium").lower()
+    kind = "lead" if "lead" in kind or "agm" in kind or "flooded" in kind else "lithium"
+    floor = RUN_GENERATOR_BELOW[kind]
+    said = f"Your battery bank was at {pct:g}% ({when[:16].replace('T', ' ')})"
+    if pct <= floor:
+        return (said + f": yes, run the generator to charge it (a {'lead-acid' if kind == 'lead' else 'lithium'} bank is "
+                f"kept above about {floor}%), and run your big loads (the well pump, the washer) while it's on.")
+    return (said + f": no need yet; start it below about {floor}%, or to run a big load (a well pump, a welder, the "
+            "washer) the inverter can't.")
 
 
 def say_battery_level(context) -> str:

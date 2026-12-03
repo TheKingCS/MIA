@@ -1400,6 +1400,9 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
+# whether to run the generator, from his battery bank's charge (a whole-turn sweep, 2026-12-03: it went to the model)
+_RUN_GENERATOR = re.compile(r"^\s*(?:hey mia,? )?(?:should|do) (?:i|we) (?:need to )?(?:run|start|fire up|turn on|kick on) (?:the |"
+                            r"my |our )?generator(?: now| today| tonight| yet)?\s*[?.!]*\s*$", re.I)
 # what to learn next, from his paths (a whole-turn sweep, 2026-12-03: it went to the model)
 _LEARN_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:learn|study) (?:next|now|today|this "
                          r"week)|what (?:should|can|could) (?:i|we) practice next|what(?:'s| is) (?:my )?next (?:lesson|thing to learn|skill(?: to learn)?)|"
@@ -1430,7 +1433,8 @@ def _everyday_reply(context, prompt: str):
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
-    today?": core/did_it.did_ask), what to learn next (core/paths.learn_next), and his flock's head count ("how many chickens do I have?", from his
+    today?": core/did_it.did_ask), what to learn next (core/paths.learn_next), whether to run the generator (from his
+    battery's charge: core/power_picture.run_generator), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one)."""
     from datetime import datetime as _dt
 
@@ -1472,6 +1476,16 @@ def _everyday_reply(context, prompt: str):
     asked_did = did_it.did_ask(context, said) if did_it.DID_ASK.match(said) else None
     if asked_did:  # "did I feed the chickens today?": what he said he did (core/did_it; a sweep, 2026-12-03)
         return asked_did
+    if _RUN_GENERATOR.match(said):  # "should I run the generator?": from his battery's charge (core/power_picture)
+        from core import power_picture
+
+        try:
+            ran = power_picture.run_generator(context)
+        except Exception:
+            log.exception("Couldn't say whether to run the generator")
+            ran = None
+        if ran:
+            return ran
     if _LEARN_NEXT.match(said):  # "what should I learn next?" (core/paths.learn_next; a sweep, 2026-12-03)
         from core import paths as _paths
 
@@ -2791,6 +2805,15 @@ _OWN_TOOLS = (
                                 r"(?:house|home|homestead|off grid (?:home|house|setup)))\s*[?.!]*\s*$", re.I),
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
+    # the freezer on the generator (homestead_sums.FREEZER_ON_GENERATOR; a whole-turn sweep, 2026-12-03)
+    ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:can|should|do|will) (?:i|we) (?:need to )?run (?:the |my )?"
+                                     r"(?:freezer|fridge|refrigerator)s? on (?:the |my |a )?generator|how (?:long|often) (?:should|"
+                                     r"do) (?:i|we) run (?:the |my )?generator (?:for|to keep) (?:the |my )?(?:freezer|fridge|"
+                                     r"refrigerator|food)(?: cold| frozen)?|how long will (?:the |my |a )?generator run (?:the |my "
+                                     r")?(?:freezer|fridge|refrigerator)|how long (?:will|does|can|would) (?:a|one|my|the) (?:full )?"
+                                     r"tank(?: of (?:gas|fuel|gasoline))? (?:run|last|power) (?:my|the|a|our) generator|how long (?:will|"
+                                     r"does|can) (?:my|the|a|our) generator run on (?:a|one|its|a full) tank(?: of (?:gas|fuel))?)"
+                                     r"\s*[?.!]*\s*$", re.I), True),
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                      # the fuel first (a whole-turn sweep, 2026-12-03: it went to the model)
                                      r"how long (?:does|will|would|can) (?:a|one|\d+(?:\.\d+)?|two|three|five) (?:gallons?|gal|"

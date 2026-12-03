@@ -74,9 +74,9 @@ def test_materials_follow_on_needs_a_build_before_it(monkeypatch):
 
 def test_the_generator_asked_fuel_first():
     """"how long does a gallon of gas run a 2000 watt generator?" is the generator's runtime."""
-    route = next(rx for name, rx, *rest in assistant_turn._OWN_TOOLS if name == "generator_runtime")
+    routes = [rx for name, rx, *rest in assistant_turn._OWN_TOOLS if name == "generator_runtime"]  # its every route
     for said in ("how long does a gallon of gas run a 2000 watt generator?",
                  "how long will 5 gallons of propane last my generator?",
                  "how long does one gallon of diesel run the inverter generator?"):
-        assert route.search(said), said
-    assert not route.search("how long does a gallon of milk last?")
+        assert any(rx.search(said) for rx in routes), said
+    assert not any(rx.search("how long does a gallon of milk last?") for rx in routes)

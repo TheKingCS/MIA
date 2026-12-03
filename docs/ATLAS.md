@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2244 files, 466,631 lines; 2244 files describe themselves; 24,661 of 24,807 classes and functions are documented.
+2245 files, 466,731 lines; 2245 files describe themselves; 24,664 of 24,810 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 255,221 lines; 11,968 of 12,046 classes and functions documented
+850 files, 255,281 lines; 11,969 of 12,047 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-979 files, 127,838 lines; 10,311 of 10,379 classes and functions documented
+980 files, 127,878 lines; 10,313 of 10,381 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1509,6 +1509,7 @@
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go
 - `tests/test_hundred_thirtieth_sweep.py`: His day and his money, through a whole turn (a sweep, 2026-12-03): "what chores do I have today?" and "what needs doing today?" (now get_today, everything due today), "what needs fixing around here?" (the upkeep that's due), "how much did the homestead make this month?", "what did I spend on the tru
+- `tests/test_hundred_thirty_eighth_sweep.py`: The generator, through a whole turn (a sweep, 2026-12-03): "how long can I run the freezer on the generator?", "how long will a tank of gas run my generator?" and "should I run the generator?" went to the model. Now the freezer is core/homestead_sums.FREEZER_ON_GENERATOR (1 to 2 hours, two or three 
 - `tests/test_hundred_thirty_fifth_sweep.py`: Off-grid days, through a whole turn (a sweep, 2026-12-03): "what should I do before the storm?", "how do I prepare for a winter storm?", "how long will my firewood last?", "what uses the most power in my house?" and "can my generator run the well pump?" went to the model; each reaches the code that 
 - `tests/test_hundred_thirty_first_sweep.py`: The truck and the house, through a whole turn (a sweep, 2026-12-03): changing a tire, bleeding brakes and what oil the truck takes (core/truck_facts), replacing an outlet, wiring a light switch and a dryer's breaker (core/house_fixes, each with the breaker off and tested first, and an electrician fo
 - `tests/test_hundred_thirty_fourth_sweep.py`: "What should I learn next?" went to the model (a whole-turn sweep, 2026-12-03). Now core/paths.learn_next says each started path's next step, or with none started the self-reliance and money programs, his own records' first (his flock's chickens, his debts' money basics), and how to start one. "What

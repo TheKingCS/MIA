@@ -278,14 +278,25 @@ def generator_use(context, words: str) -> str:
             "model idles down and saves the most. Run it outside, 20 feet from the house.")
 
 
+# the freezer and the fridge kept cold on a generator in an outage (a whole-turn sweep, 2026-12-03: it went to the model)
+FREEZER_ON_GENERATOR = (
+    "You don't need to run it nonstop for the freezer: a full freezer kept shut holds about 48 hours (24 half full) and "
+    "a fridge about 4. Run the generator 1 to 2 hours, two or three times a day, with the freezer and fridge plugged "
+    "in (and the well pump, if you need water then); a portable on its own tank does that for 2 to 4 days. A "
+    "thermometer in each tells you: the freezer at 0 F, the fridge under 40 F. Never run the generator indoors, in "
+    "the garage or near a window: carbon monoxide.")
+
+
 def generator_runtime(context, words: str) -> str:
     """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate, with
     the usual tank's hours); "how long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`), how to store
     it its practice too (`FUEL_STORE`), how much to keep on hand its own (`GAS_ON_HAND`, never a truck's tank or
     winter's heat), and diesel and propane theirs (`DIESEL_KEEPS`, `PROPANE_KEEPS`: the review, 2026-12-02); with no
     burn rate kept, a rough figure from its size when his words give its watts (`GPH_PER_KW`). Its fuel an hour or
-    its running cost is `generator_use`'s."""
+    its running cost is `generator_use`'s; how long to run it for the freezer is `FREEZER_ON_GENERATOR`."""
     said = str(words or "")
+    if re.search(r"\b(?:freezer|fridge|refrigerator|food (?:cold|frozen))\b", said, re.I) and not fuel_in(words):
+        return FREEZER_ON_GENERATOR  # how long to run it for the cold (`FREEZER_ON_GENERATOR`, a sweep, 2026-12-03)
     if _USE_ASK.search(said) and not fuel_in(words):
         return generator_use(context, words)  # its fuel an hour and its cost (a sweep, 2026-12-02)
     if re.search(r"\bpropane\b", said, re.I) and not fuel_in(words):
