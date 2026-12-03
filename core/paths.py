@@ -463,8 +463,9 @@ SUGGESTED = ("offgrid", "preserving", "chickens", "greenhouse", "business", "mon
 
 
 def learn_next(context, today: Optional[date] = None) -> Optional[str]:
-    """For "what should I learn next?" (a whole-turn sweep, 2026-12-03: it went to the model): each started path's next
-    step (`next_step`), the one he practised least lately first; with none started, the programs that serve
+    """For "what should I learn next?" (a whole-turn sweep, 2026-12-03: it went to the model): the next step
+    (`next_step`) of each started path still in progress, by when he started it (a finished one only when all are);
+    with none started, the programs that serve
     self-reliance and making money, his own records' first (his flock's chickens, his debts' money basics, his garden's
     greenhouse), and how to start one. None when there's no path book."""
     _builtins()
@@ -474,8 +475,9 @@ def learn_next(context, today: Optional[date] = None) -> Optional[str]:
     started = [program_of(context, pid) for pid in book.started()]
     started = [p for p in started if p is not None]
     if started:
-        steps = [next_step(book, p) for p in started[:3]]
-        more = f" ({len(started) - 3} more started.)" if len(started) > 3 else ""
+        active = [p for p in started if open_checks(book, p)] or started[:1]  # a finished path never hides one in work
+        steps = [next_step(book, p) for p in active[:3]]
+        more = f" ({len(active) - 3} more in progress.)" if len(active) > 3 else ""
         return " ".join(steps) + more
     order = list(SUGGESTED)
     if list(getattr(getattr(context, "flock", None), "flocks", None) or []):
@@ -492,8 +494,8 @@ def learn_next(context, today: Optional[date] = None) -> Optional[str]:
     if not picks:
         return None
     return (f"You haven't started a learning path yet. For self-reliance and making money, these fit first: "
-            f"{', '.join(picks[:-1])} and {picks[-1]}. Say \"start {picks[0]}\" with how much time you have a day, and "
-            "I'll set up the plan, the lessons and the checks.")
+            f"{', '.join(picks[:-1])} and {picks[-1]}. Say \"I want to learn {picks[0].lower()}\" and I'll set up the "
+            "plan, the lessons and the checks.")
 
 
 def teach(program: Program, lesson: Lesson) -> str:

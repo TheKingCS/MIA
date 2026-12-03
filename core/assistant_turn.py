@@ -1401,8 +1401,8 @@ _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sle
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
 # what to learn next, from his paths (a whole-turn sweep, 2026-12-03: it went to the model)
-_LEARN_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:learn|study|practice) (?:next|"
-                         r"now|today|this week)|what(?:'s| is) (?:my )?next (?:lesson|thing to learn|skill(?: to learn)?)|"
+_LEARN_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:learn|study) (?:next|now|today|this "
+                         r"week)|what (?:should|can|could) (?:i|we) practice next|what(?:'s| is) (?:my )?next (?:lesson|thing to learn|skill(?: to learn)?)|"
                          r"what should i learn)\s*[?.!]*\s*$", re.I)
 # his flock's head count (a whole-turn sweep, 2026-12-03: "how many chickens do I have?" went to the model)
 _FLOCK_COUNT = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>chickens|hens|layers|laying hens|roosters|birds) (?:do|have) "

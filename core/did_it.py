@@ -82,14 +82,18 @@ _EXERCISE = re.compile(r"\b(push-?ups?|pull-?ups?|sit-?ups?|chin-?ups?|squats?|l
 def activities(text: str) -> tuple[list[str], bool]:
     """Pure logic. The activities a person says they did, each as said ("put away the dishes"), and whether that's
     all the message is (nothing else in it, no question). "I've been running" is a habit: ("been running"). None for
-    a negative, a question (one asking "did I ...?" too), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
+    a negative, a question ("did I ...?" or "did the chickens get fed"; never "did the dishes",
+    a statement), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
     day or a time ahead), or a workout (`_EXERCISE`: the workout log's)."""
     said = _clean(text)
     if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said):
         return [], False
-    if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|the|my|our|someone|"
-                r"anyone)\b", str(text or ""), re.I):
-        return [], False  # "did I take my meds?" is a question, never kept as done (the fourteenth review)
+    if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|someone|anyone)\b",
+                str(text or ""), re.I) or re.match(
+                    r"^\s*(?:did|have|has) (?:the|my|our) [a-z' ]{2,30}? (?:get|got|been) \w+(?:ed|en)\b", str(text or ""), re.I):
+        # "did I take my meds?" is a question, never kept as done (the fourteenth review); "did the dishes" is a
+        # statement and stays one (the fifteenth)
+        return [], False
     habit = _HABIT.match(said.rstrip("?"))
     if habit:
         what = f"{habit.group(1)} {habit.group(2)}".strip()
