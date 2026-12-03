@@ -280,6 +280,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   a greenhouse's heat, micro hydro, wind, a battery's years, a side business and its books, a woodshed, a pole barn,
   the land's sums (core/land_sums.py), a trip's fuel, the truck's rules, ducks' and quail's feed, bees, a tomato's
   water and a root cellar. A stopped suite run leaves files in the worktree's data/: let a run finish, or clean them.
+  Then (sweeps 107 to 109): personal money's rules, water and staples stored, the kitchen's basics, selling
+  online, and his commands (a reminder at a time, items to his list). Sweep his own commands with tools/turn_probe
+  (a whole turn on throwaway data, the model stubbed; K-0533): still the model's there, his garden's plantings, a
+  project's progress, today's solar and battery, his goals and streak (some may be question plans: read first).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

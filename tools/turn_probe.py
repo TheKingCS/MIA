@@ -1,0 +1,77 @@
+"""
+tools.turn_probe
+==================
+
+Which everyday sentences her code answers, asked through a whole turn (core/assistant_turn.run_assistant_turn) on
+throwaway data (tests/live_model_check's context and fixtures: never his data, and a command only changes those), with
+the model stubbed out so it never answers: a sentence the code doesn't take shows as "model". It needs no Ollama, so a
+sweep can run anywhere; it found what a lighter probe couldn't (the 2026-12-03 sweep: "remind me to feed the chickens
+at 6pm" and "add eggs to my shopping list" went to the model, "put eggs on my shopping list" was kept as a thing done).
+
+A "model" line may still be a question plan (looked up in code, phrased by the model); read the sentence before
+building an answer for it.
+
+    .venv\\Scripts\\python -m tools.turn_probe sentences.txt      (one sentence a line; # starts a comment)
+"""
+
+from __future__ import annotations
+
+import logging
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+
+class StubModel:
+    """A model that never answers, so only her code's answers show."""
+
+    def is_available(self) -> bool:
+        """Says it's there, so a turn goes as far as it would."""
+        return True
+
+    def __getattr__(self, name):
+        """Every other call (chat, chat_with_tools, embeddings) refuses, marking the turn as the model's."""
+        def refuse(*args, **kwargs):
+            """Never an answer."""
+            raise RuntimeError("model")
+        return refuse
+
+
+def probe(sentences: list[str]) -> list[tuple[str, str, str]]:
+    """Each sentence through a whole turn on throwaway data: (sentence, "code" or "model", the reply's start)."""
+    from core import assistant_turn
+    from tests import live_model_check
+
+    context = live_model_check._build_context()
+    live_model_check._seed_fixtures(context)
+    context.llm = StubModel()
+    rows = []
+    for said in sentences:
+        conversation = context.conversations.start_new_active_conversation()
+        try:
+            turn = assistant_turn.run_assistant_turn(context, conversation, said)
+            reply = " ".join(str(r) for r in (getattr(turn, "replies", None) or []))
+            rows.append((said, "code", reply[:110]))
+        except RuntimeError:
+            rows.append((said, "model", ""))
+    return rows
+
+
+def main(argv=None) -> int:
+    """Reads the sentences file and prints each one's route and reply."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        print(__doc__)
+        return 1
+    logging.disable(logging.CRITICAL)
+    lines = Path(args[0]).read_text(encoding="utf-8").splitlines()
+    sentences = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
+    for said, route, reply in probe(sentences):
+        print(f"{route:5} | {said} | {reply}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
