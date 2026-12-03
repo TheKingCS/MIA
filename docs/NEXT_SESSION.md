@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-fourth)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -329,6 +329,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   the model's: starting a build by voice, materials used up.
   Then (sweeps 153 and 154): his sales by product, shop hours, a recipe against his stock. Names matched whole
   pick the fullest of two ("walnut cutting board"); counts in words run to twenty.
+  Then (sweeps 155 to 158): builds, materials used, the greenhouse's readings, his last time, sleep, weight,
+  habits. Still the model's: water drunk and steps (no record of either: a feature to ask Zac about), "quiz me",
+  books read, the greenhouse's fan (the node's to switch, with his yes), what the greenhouse produced.
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 waits on Zac's yes to the four decisions (WAITING_ON 0zzB);
   then build core/pocket_bridge.py (the LAN listener, Pocket routes only), the pocket scope in linked_devices,
   the device.pair action, and on the 3DS net.c / json.c / store.c (docs/plan.md). Build: docs/development.md.

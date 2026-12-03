@@ -2,7 +2,7 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-fourth), by
+session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth), by
 claude.*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
@@ -245,7 +245,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - 2026-12-03 (sweeps 153 and 154, reviewed fresh; last full run 10,144 passed): what's selling best, hours in the
   shop, how many of a product he's sold (money_periods.sold_of); his recipe against his stock: the materials
   for so many and how many he can make (craft_recipes.say_needs, say_can_make).
-- 2026-12-03 (sweep 155): a build put up by voice, a material used, what's low in the shop.
+- 2026-12-03 (sweeps 155 to 158, reviewed fresh; last full run 10,153 passed): a build put up by voice, a material
+  used (only in the stock's own unit), what's low in the shop; the greenhouse's readings asked (the greenhouse or
+  fish tank named), when he last did something (did_it.last_did); last night's sleep, his weight, his habits.
 - **MIA Pocket** (2026-12-03, Zac's brief): an original 3DS as a handheld for MIA, `devices/pocket/`. Phase 0 done
   (docs/architecture.md: reuse linked devices; the server is loopback only, so a narrow LAN bridge serving only
   /api/pocket/v1, pairing by a code; waiting on Zac, WAITING_ON 0zzB). Phase 1 implemented and compiled
