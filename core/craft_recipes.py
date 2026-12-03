@@ -37,6 +37,9 @@ one keeps (0: it keeps), for the sell-by on each batch.
 
 The store is a household's (both partners share recipes), and writes
 through atomic_write_text so every change can be undone.
+
+Asked by voice (a sweep, 2026-12-03): his recipe named whole (`recipe_exactly`) against his stock, what so many take
+and what's short (`say_needs`), and how many his stock makes (`say_can_make`).
 """
 
 from __future__ import annotations
@@ -370,3 +373,69 @@ def build_result(job, sales: list, expenses: list) -> dict:
     hours = float(job.labor_hours or 0.0)
     return {"sold": sold, "materials": materials, "other": other, "cost": cost, "profit": profit,
             "hours": hours, "per_hour": round(profit / hours, 2) if hours and sold else None, "is_sold": bool(sold)}
+
+
+def recipe_exactly(context, words: str):
+    """His one recipe whose whole name his words say (each word of its name, a plural's s aside), or None: never a
+    recipe sharing one word."""
+    book = getattr(context, "craft_recipes", None)
+    if book is None:
+        return None
+    said = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", str(words or "").lower())}
+    whole = [r for r in book.all_recipes() if re.findall(r"[a-z0-9]+", r.name.lower())
+             and all(w.rstrip("s") in said for w in re.findall(r"[a-z0-9]+", r.name.lower()))]
+    return whole[0] if len(whole) == 1 else None
+
+
+def say_needs(context, words: str, count: int = 1) -> Optional[str]:
+    """For "what materials do I need for 5 birdhouses?" (a whole-turn sweep, 2026-12-03: it went to the model): his
+    recipe his words name (`recipe_exactly`), enough builds for that many (`makes` each), each line against his
+    stock (`check`): what it takes, what's short, and what the short part costs; None for no recipe of his."""
+    import math
+
+    from core.region import money
+
+    recipe = recipe_exactly(context, words)
+    if recipe is None:
+        return None
+    materials = getattr(context, "materials", None)
+    stock = materials.all_materials() if materials is not None else []
+    builds = max(1, math.ceil(max(1, count) / max(float(recipe.makes or 1), 0.0001)))
+    found = check(recipe, stock, builds)
+    if not found["rows"]:
+        return f"{recipe.name} has no materials listed yet: add them to its recipe in the Workshop."
+    batch = float(recipe.makes or 1) != 1
+    head = (f"For {max(1, count)} {recipe.name}" + (f" ({builds} batch{'es' if builds != 1 else ''})" if batch else "")
+            + ": ")
+    lines = "; ".join(f"{r['recipe_text']} {r['name']}" + (f" (short {amount_text(r['short'], r['unit'])})"
+                                                          if r["short"] > 0 else "") for r in found["rows"])
+    if found["ready"]:
+        return head + lines + ". You have all of it."
+    cost = f", about {money(found['shopping_cost'])} to buy" if found["shopping_cost"] else ""
+    return head + lines + f". Short on {len(found['shopping'])}{cost}."
+
+
+def say_can_make(context, words: str) -> Optional[str]:
+    """For "how many birdhouses can I make with what I have?": his recipe his words name, the builds his stock covers
+    line by line (a line he has none of, or in a unit that won't convert, is none), in pieces, and what runs out
+    first; None for no recipe of his."""
+    recipe = recipe_exactly(context, words)
+    if recipe is None:
+        return None
+    materials = getattr(context, "materials", None)
+    stock = materials.all_materials() if materials is not None else []
+    found = check(recipe, stock, 1)
+    if not found["rows"]:
+        return f"{recipe.name} has no materials listed yet: add them to its recipe in the Workshop."
+    fits = []
+    for r in found["rows"]:
+        if r["mismatch"] or r["need"] <= 0:
+            fits.append((0, r["name"]))
+        else:
+            fits.append((int(r["have"] // r["need"]), r["name"]))
+    builds, first = min(fits)
+    pieces = makes_count(recipe, builds) if builds else 0
+    if not builds:
+        return f"None from what you have: you're short on {first} (ask what you need for one and I'll list it)."
+    return f"About {pieces:g} {recipe.name} from what you have; {first} runs out first."
+

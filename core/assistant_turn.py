@@ -5129,6 +5129,14 @@ _MONTH_VS = re.compile(r"^\s*(?:hey mia,? )?(?=.*\b(?:spend|spent|spending)\b)(?
                        r"versus|compared? (?:to|with)|against|and|to)\s+(?:i did\s+|what i spent\s+)?last month\s*[?.!]*\s*$|^\s*(?:hey mia,? )?"
                        r"(?:my )?(?P<cat2>[\w&' -]{2,30}?)(?: spending)? this month (?:vs\.?|versus|compared (?:to|with)) "
                        r"last month\s*[?.!]*\s*$", re.I)
+# "what materials do I need for 5 birdhouses?", "how many cutting boards can I make with what I have?": his recipe
+# against his stock (core/craft_recipes.say_needs, say_can_make; a sweep, 2026-12-03: each went to the model)
+_RECIPE_NEEDS = re.compile(r"^\s*(?:hey mia,? )?what (?:materials|supplies|stuff|wood|lumber) (?:do|would|will) (?:i|we) need "
+                           r"(?:for|to (?:make|build)) (?:(?P<n>\d{1,3}|an?|one|two|three|four|five|six|ten|twelve|a dozen) )?"
+                           r"(?P<what>[a-z][a-z0-9' -]{1,40}?)\s*[?.!]*\s*$", re.I)
+_CAN_MAKE = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>[a-z][a-z0-9' -]{1,40}?) can (?:i|we) (?:make|build)(?: (?:with|from) "
+                       r"(?:what (?:i|we) (?:have|'ve got)|the (?:lumber|wood|materials|stuff|stock) (?:i|we) (?:have|'ve "
+                       r"got))| right now| now)?\s*[?.!]*\s*$", re.I)
 # "how many birdhouses have I sold (this year)?": that product's sales (money_periods.sold_of; a sweep, 2026-12-03)
 _SOLD_HOW_MANY = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>[a-z][a-z' -]{1,40}?) (?:have|did) (?:i|we) (?:sold|sell)"
                             r"(?P<when>(?: (?:ever|so far|in total|altogether|all time))?(?: this (?:year|month|week)| last "
@@ -5322,7 +5330,8 @@ def _own_tool_reply(context, prompt: str):
     out for it (core/build_calcs's structures, only one named on its own and with no size said), "I need motivation (to finish the shed)" his own reasons and one small step (core/motivation), "teach me
     something" a lesson from her own courses (core/teach_something), "did I spend more this month than last month?" the
     months side by side (core/money_periods.compare), "what's my best-selling product?" by units sold
-    (core/money_periods.best_sellers; one product's, `_SOLD_HOW_MANY`: money_periods.sold_of), "what do I need
+    (core/money_periods.best_sellers; one product's, `_SOLD_HOW_MANY`: money_periods.sold_of), his recipe against
+    his stock (`_RECIPE_NEEDS`, `_CAN_MAKE`: core/craft_recipes.say_needs, say_can_make), "what do I need
     from the hardware store?" his
     projects' open needs (never a guess from his expenses), "I caught a 3 pound bass at the pond" one catch, as said (core/catch_actions.parse), "how much is left this month?" the month's records after what's due (core/money_periods.afford), "I paid the
     electric bill" that bill of his marked paid (mark_bill_paid; never twice for one time round, and "pay the electric
@@ -5723,6 +5732,24 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't compare the months")
             return None
+    needs = _RECIPE_NEEDS.match(said)
+    making = None if needs else _CAN_MAKE.match(said)
+    if needs or making:  # his recipe against his stock (core/craft_recipes), only a recipe of his
+        from core import craft_recipes
+
+        try:
+            if needs:
+                count = (needs.group("n") or "1").lower()
+                n = int(count) if count.isdigit() else {"a dozen": 12, "ten": 10, "twelve": 12, "two": 2, "three": 3,
+                                                       "four": 4, "five": 5, "six": 6}.get(count, 1)
+                answer = craft_recipes.say_needs(context, needs.group("what"), n)
+            else:
+                answer = craft_recipes.say_can_make(context, making.group("what"))
+        except Exception:
+            log.exception("Couldn't check the recipe against his stock")
+            answer = None
+        if answer:
+            return answer
     sold = _SOLD_HOW_MANY.match(said)
     if sold:  # "how many birdhouses have I sold?": a product of his, by its whole name (core/money_periods.sold_of)
         from core.assistant_business_voice_actions import product_exactly
