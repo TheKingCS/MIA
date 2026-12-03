@@ -142,7 +142,8 @@ def reply(context, words: str, today: Optional[date] = None) -> Optional[str]:
     weekday and how far off; None for anything else, or a holiday his country doesn't keep.
     Only the holiday itself, with a year or a country ("in Canada") at most; a past one is "was".
     "Thanksgiving day", "when exactly", "of the week" and "weekend" still name it; "when was" is the last one. A
-    season's first day too ("when is spring?", the north's), said from a capital."""
+    season's first day too ("when is spring?", the north's; "when is fall?" though "fall" is dropped for "when does
+    Easter fall?"), said from a capital."""
     found = _ASKED.match(str(words or ""))
     if not found:
         return None
@@ -163,6 +164,9 @@ def reply(context, words: str, today: Optional[date] = None) -> Optional[str]:
                   r"states))\b|\bof the week\b|\b(?:is|this|on|fall|falls|land|lands|come|comes|be|the|exactly|again|"
                   r"weekend|was)\b|[?.,!]", " ", rest, flags=re.I)  # never "year": it's in "new year's"
     name = named(bare, country)
+    if name is None and re.search(r"\bfall\b", rest, re.I):  # "when is fall?": the season (the review)
+        bare = re.sub(r"\b(?:is|this|on|the|does|start|starts|begin|begins|exactly)\b|[?.,!]", " ", rest, flags=re.I)
+        name = named(bare, country)
     if name is None:
         return None
     pattern = HOLIDAYS[name][0]

@@ -406,8 +406,8 @@ def in_a_while(context, amount: str, unit: str, what: str, now: Optional[datetim
 
 
 def _timers(context, what: str = "", now: Optional[datetime] = None) -> list:
-    """His timers still to go off today: enabled alarms named "Timer" (or the thing a timer was for, "Bread"), later
-    than now, soonest first: (alarm, minutes left)."""
+    """His timers still to go off: enabled alarms named "Timer" (or the thing a timer was for, "Bread"), later than
+    now (one before 4 asked after 20:00 is past midnight's), soonest first: (alarm, minutes left)."""
     now = now or datetime.now()
     alarms = getattr(context, "alarms", None)
     if alarms is None:
@@ -422,6 +422,10 @@ def _timers(context, what: str = "", now: Optional[datetime] = None) -> list:
         except ValueError:
             continue
         at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if at <= now and now.hour >= 20 and hour < 4:  # past midnight: a timer set late tonight (the review)
+            from datetime import timedelta
+
+            at += timedelta(days=1)
         if at > now:
             out.append((a, (at - now).total_seconds() / 60))
     return sorted(out, key=lambda t: t[1])
@@ -440,15 +444,18 @@ def timer_left(context, what: str = "", now: Optional[datetime] = None) -> str:
 
 
 def cancel_timer(context, what: str = "", now: Optional[datetime] = None) -> str:
-    """For "cancel the timer": the soonest timer still to go (`_timers`), through delete_alarm (its own reply); that
-    there's none running otherwise."""
+    """For "cancel the timer": the soonest timer still to go (`_timers`), deleted by its own id (an old timer has the
+    same name); that there's none running otherwise."""
     found = _timers(context, what, now)
     if not found:
         return f"No {what.strip().lower() + ' ' if what.strip() else ''}timer running."
-    actions = getattr(context, "assistant_actions", None)
-    if actions is None:
-        return "I can't cancel it from here."
-    return actions.execute(context, "delete_alarm", {"label": found[0][0].label})
+    alarm = found[0][0]
+    try:  # that alarm by its id: an old timer has the same name (the review)
+        context.alarms.delete_alarm(alarm.alarm_id)
+    except Exception:  # noqa: BLE001  said, never claimed
+        log.exception("Couldn't cancel the timer")
+        return "I couldn't cancel it; it's on the Alarms page."
+    return f"Cancelled the {alarm.label.lower()} for {alarm.time}."
 
 
 def at_time(context, hour: int, minute: int, half: str, part: str, what: str,

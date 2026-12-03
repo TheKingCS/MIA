@@ -1730,7 +1730,8 @@ _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d
 # "I made 2 birdhouses today", "finished a cutting board": a product of his made, added to its stock (a whole-turn sweep,
 # 2026-12-03: it was only noted as done); a product named whole only (the gate), never "made dinner"
 _MADE_PRODUCT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|finished|built|completed|turned|carved) (?:making |building )?"
-                           r"(?P<n>\d{1,3}|a|an|one|two|three|four|five|six|seven|eight|nine|ten|a dozen|a couple(?: of)?) "
+                           r"(?P<n>\d{1,3}|a dozen|a couple(?: of)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|"
+                           r"eleven|twelve) "  # "a dozen" before "a" (the review)
                            r"(?:more )?(?P<what>[a-z][a-z' -]{2,40}?)(?: (?:today|this morning|this afternoon|tonight|"
                            r"yesterday|for the shop|to sell))?\s*[.!]?\s*$", re.I)
 _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?:laid|gave (?:us |me )?)\s*(?P<n>\d{1,3}) eggs?"
@@ -1949,7 +1950,8 @@ def _told_reply(context, prompt: str):
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
     None otherwise, or when the record it needs isn't there (the model has it). "I made 2 birdhouses today" adds to a product of
-    his stock (`_MADE_PRODUCT`: adjust_product_stock, its name said whole; "made dinner" never)."""
+    his stock (`_MADE_PRODUCT`: adjust_product_stock, his words its own name and nothing more: "made dinner", "for
+    Mike", "as gifts" or "an order" never)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2133,6 +2135,9 @@ def _told_reply(context, prompt: str):
             from core.assistant_business_voice_actions import _COUNTS, product_exactly
 
             product = product_exactly(context, made.group("what"))
+            said_words = {w.rstrip("s") for w in re.findall(r"[a-z]+", made.group("what").lower())} - {"more"}
+            if product is not None and said_words != {w.rstrip("s") for w in re.findall(r"[a-z]+", product.name.lower())}:
+                product = None  # only the product's own name: "for Mike", "as gifts", "an order", "a cake" are the model's
             count = made.group("n").lower()
             n = int(count) if count.isdigit() else _COUNTS.get(count, 0)
             if product is not None and 1 <= n <= 500:
