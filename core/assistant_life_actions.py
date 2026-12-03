@@ -9,13 +9,14 @@ core/assistant_domain_actions.py: handlers are pure functions of
 (context, arguments), find records from the user's own words via
 core.assistant_lookup, never delete, and return one sentence to speak.
 A spoken workout ("I did 30 pushups and a 2 mile run") is logged from his words in code (`spoken_workout`), and
-cardio with a distance or a time is a note, never sets (`_CARDIO`).
+cardio with a distance or a time is a note, never sets (`_CARDIO`). "How many pushups did I do this week?" is that
+exercise's reps over the period (`exercise_total`).
 """
 
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import Optional
 
 from core.email_drafts import addresses_in
@@ -203,8 +204,48 @@ def _action_log_workout(context: AppContext, arguments: dict) -> str:
     return reply
 
 
+_REPS_ASK = re.compile(r"\bhow many (?P<what>[a-z][a-z -]{2,25}?) (?:did|have) (?:i|we) (?:do|done|did|get in)\b"
+                       r"(?: (?P<when>today|yesterday|this week|last week|this month))?", re.I)
+
+
+def exercise_total(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """"How many pushups did I do this week?" (a whole-turn sweep, 2026-12-03: it went to the model): that exercise's
+    reps and sets over the period his words say (this week unless said), from his logged sessions, or that none is
+    logged; None when his words ask no count."""
+    found = _REPS_ASK.search(str(words or ""))
+    workout = getattr(context, "workout", None)
+    if not found or workout is None:
+        return None
+    wanted = found.group("what").lower().replace("-", "").replace(" ", "").rstrip("s")
+    exercise = next((e for e in workout.all_exercises()
+                     if e.name.lower().replace("-", "").replace(" ", "").rstrip("s") == wanted), None)
+    today = today or date.today()
+    when = (found.group("when") or "this week").lower()
+    if exercise is None:  # an exercise he's never logged: none, never the week's summary in its place
+        return f"No {found.group('what').lower()} logged {when}."
+    monday = today - timedelta(days=today.weekday())
+    start, end = {"today": (today, today), "yesterday": (today - timedelta(days=1), today - timedelta(days=1)),
+                  "this week": (monday, today), "last week": (monday - timedelta(days=7), monday - timedelta(days=1)),
+                  "this month": (today.replace(day=1), today)}[when]
+    reps = sets = 0
+    for session in workout.all_sessions():
+        if start <= date.fromisoformat(session.date[:10]) <= end:
+            for logged in session.sets_logged:
+                if logged.get("exercise_id") == exercise.exercise_id:
+                    sets += 1
+                    reps += int(logged.get("reps") or 0)
+    if not sets:
+        return f"No {exercise.name} logged {when}."
+    return f"{reps:,} {exercise.name} {when}, in {sets} set{'s' if sets != 1 else ''}."
+
+
 def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `get_workout_summary`: how many workouts this week and what the last one was. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
+    """Assistant tool `get_workout_summary`: how many workouts this week and what the last one was; asked how many of
+    one exercise ("how many pushups did I do this week?"), its reps over the period (`exercise_total`). Returns the
+    sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
+    counted = exercise_total(context, str(arguments.get("question") or ""))
+    if counted:
+        return counted
     today = date.today()
     week_start = (today.toordinal() - today.weekday())
     sessions = context.workout.all_sessions()

@@ -18,7 +18,8 @@ full latency to every answer. Callers speak/send first, then call
 A model reply that only says the person's words back (`echoes`) is replaced by a plain line asking again, and one
 that claims a change no tool made is said honestly (core/claim_check.py). A tool's date the model fills is the day
 his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes on his calendar in code
-(`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`).
+(`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`), and whether a
+saved recipe of his uses the foods he names (`found_words_need_recipes`).
 """
 
 from __future__ import annotations
@@ -2329,6 +2330,17 @@ _OWN_TOOLS = (
                                    r"(?:make|cook|fix) (?:with|from) (?:what (?:i|we) (?:have|got)(?: on hand)?|what(?:'s| is) "
                                    r"in (?:my|our|the) (?:pantry|kitchen|fridge)|(?:my|our|the) pantry))\s*[?.!]*\s*$",
                                    re.I), False),
+    # an exercise's reps over a period (assistant_life_actions.exercise_total; a whole-turn sweep, 2026-12-03)
+    ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?how many (?:push[- ]?ups|pull[- ]?ups|sit[- ]?ups|squats|lunges|"
+                                       r"burpees|curls|crunches|dips|reps) (?:did|have) (?:i|we) (?:do|done|did|get in)"
+                                       r"(?: (?:today|yesterday|this week|last week|this month))?\s*[?.!]*\s*$", re.I), True),
+    # foods named: his recipes that use them (assistant_domain_actions.recipes_with; a whole-turn sweep, 2026-12-03),
+    # gated to his saved recipes in _own_tool_for
+    ("suggest_recipes", re.compile(r"^\s*(?:hey mia,? )?what (?:can|could|should) (?:i|we) (?:make|cook|fix) (?:for dinner |"
+                                   r"tonight )?with (?!what\b)(?![^?]*\b(?:wood|lumber|scraps?|plywood|pallets?|metal|"
+                                   r"steel|fabric|yarn|leather|clay|wax|tools?|parts|filament|resin)\b)(?:some |the |my |"
+                                   r"our )?[a-z' ,-]{3,60}?\s*[?.!]*\s*$", re.I),
+     True),
     # his own prices and hourly earnings (a question plan had answered from a sheet without them, 2026-11-26)
     ("check_my_prices", re.compile(r"^\s*(?:hey mia,? )?(?:should i (?:raise|up|increase) my prices|am i charging enough|"
                                    r"are my prices (?:too low|right|ok|okay)|check my prices)\s*[?.!]*\s*$", re.I), False),
@@ -5577,12 +5589,25 @@ def _own_tool_reply(context, prompt: str):
         return None
 
 
+def found_words_need_recipes(context, said: str):
+    """Pure logic over his recipes. For suggest_recipes' foods-named route: True when a saved recipe of his uses every
+    food his words name, False when his words name foods none of his recipes use, None when they name no foods."""
+    from core.assistant_domain_actions import _MADE_WITH, recipes_with
+
+    if not _MADE_WITH.search(said):
+        return None
+    try:
+        return bool(recipes_with(context, said))
+    except Exception:  # noqa: BLE001  no kitchen or a recipe that won't read: the model's
+        return False
+
+
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
     own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -5833,6 +5858,8 @@ def _own_tool_for(context, said: str):
                 known = next((w for p, w in butchering.WOODS if re.search(rf"\b(?:{p})\b", said, re.I)), None)
             if known is None:
                 continue  # "smoke my bees", a moose's hanging: never a table's answer it doesn't have
+        if name == "suggest_recipes" and found_words_need_recipes(context, said) is False:
+            continue  # foods named with no saved recipe of his using them all: the model's general ideas
         if name == "soap_lye_said":
             from core.soap_said import _AMOUNT, oils_in
 

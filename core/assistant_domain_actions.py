@@ -19,6 +19,7 @@ Every handler is a pure function of (context, arguments) returning a
 short sentence to speak back, same contract as core/application.py's
 handlers. Record lookup goes through core.assistant_lookup.resolve_by_name()
 (tolerant, but only acts on one unambiguous match). Nothing here deletes.
+"What can I make with chicken and rice?" is his saved recipes that use them (`recipes_with`).
 """
 
 from __future__ import annotations
@@ -431,10 +432,48 @@ def _action_list_recipes(context: AppContext, arguments: dict) -> str:
     return f"You have {len(recipes)} recipe(s): {names}{more}."
 
 
+_MADE_WITH = re.compile(r"\b(?:make|cook|fix|do)\b[^?]*?\bwith (?!what\b)(?:some |the |my |our )?(?P<items>[a-z' ,-]{3,60}?)"
+                        r"\s*[?.!]*\s*$", re.I)
+
+
+def recipes_with(context: AppContext, words: str) -> Optional[str]:
+    """"What can I make with chicken and rice?" (a whole-turn sweep, 2026-12-03: it went to the model): his saved
+    recipes (never a locked one) that use every food his words name, whether his pantry covers the rest; None when his
+    words name no foods this way, or no saved recipe uses them all (the model has general ideas)."""
+    found = _MADE_WITH.search(str(words or ""))
+    kitchen = getattr(context, "kitchen", None)
+    if not found or kitchen is None:
+        return None
+    items = [w.strip() for w in re.split(r",|\band\b|\bor\b|&", found.group("items")) if w.strip()]
+    items = [re.sub(r"^(?:some|the|my|our|a|an)\s+", "", w, flags=re.I) for w in items]
+    if not items or len(items) > 5:
+        return None
+
+    def uses(recipe, item: str) -> bool:
+        """Whether a recipe's ingredients name the item (a plural said either way)."""
+        stem = item.lower().rstrip("s")
+        return any(stem in str(i.get("name", "")).lower() for i in (recipe.ingredients or []))
+
+    makeable = {r.name: missing for r, missing in kitchen.recipes_makeable_now()}
+    hits = [r for r in kitchen.all_recipes() if not r.locked and all(uses(r, i) for i in items)]
+    if not hits:
+        return None
+    said = []
+    for r in hits[:5]:
+        missing = makeable.get(r.name)
+        said.append(f"{r.name}" + ("" if missing == [] else f" (needs {', '.join(missing)})" if missing else ""))
+    listed = items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+    return f"With {listed}, from your recipes: " + "; ".join(said) + "."
+
+
 def _action_suggest_recipes(context: AppContext, arguments: dict) -> str:
     """Assistant tool `suggest_recipes`: what can be made from the pantry now, and recipes missing only one or two things (locked recipes left
-    out). Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
+    out). Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes. His words
+    naming foods ("with chicken and rice") are his recipes that use them (`recipes_with`).
     """
+    named = recipes_with(context, str(arguments.get("question") or ""))
+    if named:
+        return named
     options = [(r, missing) for r, missing in context.kitchen.recipes_makeable_now() if not r.locked]
     if not options:
         return "I don't have any recipes to suggest yet. Save a few and keep your pantry updated, and I'll match them up."
