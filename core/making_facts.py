@@ -78,7 +78,7 @@ RULES = (
      "(soak a dry log a day); they fruit in 6 to 18 months, then for 3 to 5 years. Oyster mushrooms prefer poplar or "
      "willow and come sooner. Eat only what you grew from known spawn."),
     (r"\b(?:how long|how many days)\b[^?]*\bsourdough\b[^?]*\bstarter\b|\bsourdough starter\b[^?]*\b(?:how long|days|"
-     r"ready)\b",
+     r"ready)\b|\bhow (?:do|can|should|would) (?:i|we|you) (?:start|make|begin)\b[^?]*\bsourdough starter\b",
      "A sourdough starter takes about 5 to 7 days to be ready, sometimes up to two weeks: equal weights of flour and "
      "water, fed once or twice a day (discard all but a spoonful or so, then feed), at room temperature. It's ready when "
      "it doubles within 4 to 8 hours of a feeding and smells pleasantly sour. Whole wheat or rye flour gets it going "

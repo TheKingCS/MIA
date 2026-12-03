@@ -121,10 +121,36 @@ def _every(days: int) -> str:
             366: "once a year"}.get(days, f"every {days} days")
 
 
+def _when_next(context, task, today: Optional[date] = None) -> str:
+    """Pure logic over his records. When his task next comes round: the meter's distance left (or that it's due), and
+    the date it's next due or predicted from his readings; "" when there's nothing honest to say."""
+    from core import maintenance_manager as mm
+
+    today = today or date.today()
+    store = getattr(context, "maintenance", None)
+    readings = store.readings_for_task(task.task_id) if store is not None else []
+    parts = []
+    if getattr(task, "meter_interval", None):
+        used = mm.meter_used_since_last(task, readings)
+        if used is not None:
+            left = task.meter_interval - used
+            unit = task.meter_unit or "on its meter"
+            parts.append(f"it's due now ({used:,g} {unit} since it was last done)" if left <= 0 else
+                         f"about {left:,g} {unit} to go")
+    when = mm.next_occurrence_date(task, readings, today)
+    if when is not None and when > today:
+        days = (when - today).days
+        parts.append(f"next due about {when:%b} {when.day}, in {days} day{'s' if days != 1 else ''}")
+    elif when is not None and not parts:
+        parts.append("it's due now")
+    return (" Right now " + "; ".join(parts) + ".") if parts else ""
+
+
 def how_often(context, words: str) -> Optional[str]:
     """For "how often should I change my oil?": the interval his own task keeps on the thing his words name (days, or
     miles or hours on its meter), a one-time job said as that; else the usual interval for the job and thing named
-    (`typical`), also when his task is on another thing than the machine named; None when nothing fits."""
+    (`typical`), also when his task is on another thing than the machine named; None when nothing fits. Asked
+    "when should I..." (a sweep, 2026-12-03), his own task's next time too (`_when_next`)."""
     said = str(words or "")
     task, asset = task_named(context, said)
     if task is not None:
@@ -141,7 +167,8 @@ def how_often(context, words: str) -> Optional[str]:
         if fallback:
             parts.append(f"or {_every(int(fallback))}, whichever comes first")
         if parts:
-            return f"{what}: " + ", ".join(parts) + ", as you've set it."
+            when = _when_next(context, task) if re.match(r"\s*(?:hey mia,? )?when\b", said, re.I) else ""
+            return f"{what}: " + ", ".join(parts) + ", as you've set it." + when
         return f"{what} is a one-time job: no interval is set. Give it one in Maintenance to have it come round again."
     return typical(said)
 

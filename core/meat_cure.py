@@ -39,12 +39,14 @@ def weight_in(words: str) -> Optional[str]:
 
 
 def say(words: str) -> str:
-    """The answer for what he said (see the module's opening)."""
+    """The answer for what he said (see the module's opening), the weight in his unit with its grams; with no weight
+    said, the cure for 5 lb and a word to say his own."""
     from core import eng_calcs
 
     weight = weight_in(words)
-    if weight is None:
-        return "How much meat, by weight (pounds or kilograms)? I work the cure out from that."
+    if weight is None:  # no weight said: the cure for 5 lb, a usual piece, worked out the same way (a sweep, 2026-12-03)
+        return ("It goes by the meat's weight; tell me yours (\"10 lb of pork belly\") and I'll work it out. "
+                + say(f"{words} 5 lb"))
     product = next((p for p in ("bacon", "ham", "sausage", "jerky", "corned beef", "pastrami", "brisket")
                     if p in str(words).lower()), "")
     ppm = PPM.get(product, DEFAULT_PPM)
@@ -57,7 +59,10 @@ def say(words: str) -> str:
     except eng_calcs.CalcError as problem:
         return str(problem)
     why = ("120 ppm, the USDA's limit for bacon" if ppm == 120 else "156 ppm, the USDA's level for most cured meat")
-    return (f"{result['said']} That's {why}. Mix it evenly over the meat, keep it in the fridge at 34 to 40 F, and "
+    said = result["said"]
+    if not weight.endswith(" g"):  # his own unit first, the calculator's grams beside it (a sweep, 2026-12-03)
+        said = re.sub(r"^For ([\d.,]+ g) of meat", lambda m: f"For {weight} ({m.group(1)}) of meat", said)
+    return (f"{said} That's {why}. Mix it evenly over the meat, keep it in the fridge at 34 to 40 F, and "
             "go by a tested recipe for how long. Use curing salt #1 (pink) for anything you'll cook or smoke; #2 is "
             "only for long dry-cured meats you won't cook. Check it against a tested recipe (the USDA's or your "
             "extension service's) before you cure.")

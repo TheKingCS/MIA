@@ -28,7 +28,9 @@ RATES = (
     (r"\b(?:bush|brush)[- ]?hog\w*\b|\bmow\w* (?:a |the )?(?:field|pasture|acres?)\b",
      "brush hogging a field", ((75, 150, "an hour, tractor and operator"), (50, 100, "an acre")),
      "rough, steep or brushy ground at the top; a minimum charge for the trip is usual"),
-    (r"\b(?:mow\w*|cut\w*) (?:a |the |his |her |their |someone'?s )?(?:lawns?|yards?|grass)\b|\blawn (?:mowing|care)\b",
+    # "mowing" alone is a lawn's (a whole-turn sweep, 2026-12-03: "how much do I charge for mowing?" went to the model)
+    (r"\b(?:mow\w*|cut\w*) (?:a |the |his |her |their |someone'?s )?(?:lawns?|yards?|grass)\b|\blawn (?:mowing|care)\b|"
+     r"\bmowing\s*[?.!]*\s*$",
      "mowing a lawn", ((30, 60, "a visit, a typical lot to a quarter acre"), (50, 100, "a visit, half an acre to an acre")),
      "trimming and blowing off the walks included; weekly customers get the steadier price"),
     (r"\b(?:plow\w*|clear\w*|shovel\w*) (?:a |the |his |her |their |someone'?s )?(?:snow|driveways?)\b|\bsnow "

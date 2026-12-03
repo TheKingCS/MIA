@@ -355,11 +355,16 @@ def _span_swap(prev: str, x: str) -> Optional[str]:
     """Pure logic. A length of time for the question's one length of time ("a month" for "2 weeks", after "how much
     water should I store for 2 weeks?"); None when the follow-up isn't one, the question has none or two, or nothing
     would change. Never a period of his records ("this month" is `only_period`'s), and never a rate ("a dozen eggs a
-    day"): a length said with "a" counts only after "for", "over", "in" or "through"."""
+    day"): a length said with "a" counts only after "for", "over", "in" or "through"; never one after "every", an age
+    ("a 6 month old pig") or a thing's size ("my 2 week vacation", the review)."""
     said = re.fullmatch(rf"(?:for |over |about )?({_SPAN})", x.strip(" ?.!"), re.I)
     own = [m for m in re.finditer(rf"\b{_SPAN}\b", prev, re.I)
-           if not re.match(r"an?\b", m.group(0), re.I)  # "a dozen eggs a day" is a rate, never a length (the suite)
-           or re.search(r"\b(?:for|over|in|through|lasting)\s+$", prev[:m.start()], re.I)]
+           if (not re.match(r"an?\b", m.group(0), re.I)  # "a dozen eggs a day" is a rate, never a length (the suite)
+               or re.search(r"\b(?:for|over|in|through|lasting)\s+$", prev[:m.start()], re.I))
+           and not re.search(r"\bevery\s+$", prev[:m.start()], re.I)  # "paid every 2 weeks": how often (the review)
+           and not re.match(r"[\s-]*old\b", prev[m.end():], re.I)  # "a 6 month old pig": an age
+           and not re.match(r"(?:\d+|two|three|four|five|six)\s+(?:day|week|month|year)\s+[a-z]", m.group(0) + prev[
+               m.end():m.end() + 2], re.I)]  # "my 2 week vacation": a thing's size, never a length asked
     if not said or len(own) != 1:
         return None
     out = prev[:own[0].start()] + said.group(1) + prev[own[0].end():]

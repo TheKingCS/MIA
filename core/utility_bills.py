@@ -13,6 +13,8 @@ latest month with that bill, or the one he names.
 **The meter** (`kwh_used`): an energy source's meter logged in kWh (core/energy_manager.py, a running total), its rise
 over the month; with the bill, the cost a kWh. Without a meter, the answer says so: what changed can't be told apart.
 
+**What it usually runs** (`usual`, a sweep 2026-12-03): his last twelve months' average, lowest and highest.
+
 **Cutting it** (`cut`, a live sweep 2026-12-01: "how can I cut my electric bill?" got generic tips): his bill (the
 last three months' average) and his rate a kWh (the bill over the meter's kWh, else a typical rate said as typical),
 then his biggest loads (core/power_picture.loads) each priced a month at that rate, most first, with what an hour a
@@ -60,6 +62,11 @@ def monthly(expenses: list, kind: str) -> dict:
     return out
 
 
+def _a(name: str) -> str:
+    """Pure logic. A bill's kind with its article: "an electric", "a propane"."""
+    return ("an " if name[:1].lower() in "aeiou" else "a ") + name
+
+
 def _back(month: str, n: int) -> str:
     """Pure logic. "2026-11" minus n months."""
     y, m = int(month[:4]), int(month[5:7]) - n
@@ -91,14 +98,15 @@ def _month_name(month: str) -> str:
 
 
 def say(context, kind: str = "electric", month: str = "") -> str:
-    """The answer (see the module's opening) for one kind of bill."""
+    """The answer (see the module's opening) for one kind of bill; none logged, the ask, said with its kind's
+    article and in his currency."""
     from core.region import money
 
     kind = kind if kind in KINDS else (kind_of(kind) or "electric")
     budget = getattr(context, "budget", None)
     bills = monthly(budget.all_expenses() if budget is not None else [], kind)
     if not bills:
-        return (f"I don't see a {KINDS[kind][0]} bill in your expenses. Log it in Money (\"electric bill $182\") and "
+        return (f"I don't see {_a(KINDS[kind][0])} bill in your expenses. Log it in Money (\"{KINDS[kind][0]} bill {money(182)}\") and "
                 "next month I can say how it compares.")
     month = month if month in bills else max(bills)
     amount = bills[month]
@@ -204,9 +212,35 @@ def _cut_tool(context, arguments: dict) -> str:
     return cut(context)
 
 
+def usual(context, kind: str = "electric") -> str:
+    """For "how much is my electric bill usually?" (a whole-turn sweep, 2026-12-03: it went to the model): his last
+    twelve months of one kind's bills, their average, and the lowest and highest month; asks him to log it when
+    there's none."""
+    from core.region import money
+
+    budget = getattr(context, "budget", None)
+    bills = monthly(budget.all_expenses() if budget is not None else [], kind)
+    if not bills:
+        return (f"I don't see {_a(KINDS[kind][0])} bill in your expenses. Log it in Money (\"{KINDS[kind][0]} bill "
+                f"{money(182)}\") each month and I'll say what it usually runs.")
+    recent = sorted(bills)[-12:]
+    amounts = [bills[m] for m in recent]
+    if len(recent) == 1:
+        return (f"Your {KINDS[kind][0]} bill was {money(amounts[0])} for {_month_name(recent[0])}, the only month I "
+                "have; log the next ones and I'll say what it usually runs.")
+    low = min(recent, key=lambda m: bills[m])
+    high = max(recent, key=lambda m: bills[m])
+    return (f"Your {KINDS[kind][0]} bill averages {money(sum(amounts) / len(amounts))} over your last {len(recent)} "
+            f"months, from {money(bills[low])} ({_month_name(low)}) to {money(bills[high])} ({_month_name(high)}).")
+
+
 def _tool(context, arguments: dict) -> str:
     """Tool why_bill_high: one kind's bill against last year and his recent average, and the meter. A month that
-    isn't one (the model sometimes sends "YYYY-MM" itself) is the latest."""
+    isn't one (the model sometimes sends "YYYY-MM" itself) is the latest. His own words asking what it usually runs
+    ("how much is my electric bill usually?") are `usual`'s."""
+    asked = str(arguments.get("question", "") or "")
+    if re.search(r"\b(?:usually|usual|normally|normal|on average|average|typically|typical)\b", asked, re.I):
+        return usual(context, kind_of(asked) or "electric")
     month = str(arguments.get("month", "") or "")[:7]
     return say(context, str(arguments.get("kind", "") or "electric"),
                month if re.fullmatch(r"\d{4}-\d{2}", month) else "")

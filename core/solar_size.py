@@ -89,11 +89,22 @@ def panel_area(words: str) -> str:
             "south-facing roof or rack is best; east or west gives about 15% less.")
 
 
+# a system's price asked (a whole-turn sweep, 2026-12-03: "how much does a solar system cost for a house?" went to
+# the model): typical late-2026 US prices a watt (as core/buying_prices' solar panels), and the EIA's average house
+_COST = re.compile(r"\b(?:cost\w*|price\w*|run me|set me back)\b|\bhow much (?:is|are|would|will) (?:a |an )?"
+                   r"solar (?:system|setup|array|installation)\b", re.I)
+INSTALLED = (2.5, 3.5)
+PANELS_ONLY = (0.25, 0.6)
+TYPICAL_HOUSE_KWH_MONTH = 900
+
+
 def say(context, what: str = "", words: str = "") -> str:
     """The answer (see the module's opening); a question about the solar he has goes to the power picture, and one
     about the room panels take to `panel_area`. A follow-up's own words decide its figures and whether it's the
     house or the essentials; for the essentials, only the loads his words (and the question they follow) name, when
-    they name some (a fridge named is one of them, never the house's bill: a sweep, 2026-12-02)."""
+    they name some (a fridge named is one of them, never the house's bill: a sweep, 2026-12-02). Its cost asked, the
+    array priced installed and as panels alone (`INSTALLED`, `PANELS_ONLY`), and with no use known, a typical house's
+    (`TYPICAL_HOUSE_KWH_MONTH`), said as typical."""
     from core import eng_calcs, power_picture
 
     asked = str(words or "").split(" (after:")[0]  # his own words, never the tool's "essentials" label
@@ -153,6 +164,10 @@ def say(context, what: str = "", words: str = "") -> str:
             daily, source = round(month / 30.4, 1), f"the {month:g} kWh a month you said"
         elif metered:
             daily, source = metered[0], f"your meter's last {metered[1]} month{'s' if metered[1] != 1 else ''}"
+        elif _COST.search(own):  # "what does a solar system cost for a house?": a typical house's, said as typical
+            daily = round(TYPICAL_HOUSE_KWH_MONTH / 30.4, 1)
+            source = (f"a typical US house ({TYPICAL_HOUSE_KWH_MONTH} kWh a month, the EIA's average; tell me your "
+                      "bill's kWh for yours)")
         else:
             return ("How much power does the house use? The kWh on your electric bill (\"we use 900 kWh a month\") is "
                     "what I size from; or ask for the essentials only (well pump, freezer, the greenhouse pumps) "
@@ -165,7 +180,17 @@ def say(context, what: str = "", words: str = "") -> str:
     sun_said = (f"the {sun:g} peak sun hours you gave" if sun else
                 "4 peak sun hours, an assumption: much of the US gets about 4 to 5 a day over a year, less in winter, "
                 "and NREL's PVWatts gives your own site's")
-    return (f"From {source}, at {sun_said}: {result['said']} " + result["caveat"])
+    cost = ""
+    if _COST.search(own):  # its price asked: the array's watts at the usual installed and do-it-yourself prices
+        from core.region import money
+
+        watts = result["values"]["array"].si
+        cost = (f" Grid-tied and installed, that's about {money(round(watts * INSTALLED[0], -2), ',.0f')} to "
+                f"{money(round(watts * INSTALLED[1], -2), ',.0f')} (about {money(INSTALLED[0])} to "
+                f"{money(INSTALLED[1])} a watt); the panels alone about {money(round(watts * PANELS_ONLY[0], -2), ',.0f')}"
+                f" to {money(round(watts * PANELS_ONLY[1], -2), ',.0f')}. Batteries for backup or off grid are on top "
+                "(ask \"what would it cost to go off grid?\"). Check what credits or rebates apply where you are.")
+    return (f"From {source}, at {sun_said}: {result['said']}{cost} " + result["caveat"])
 
 
 _ALL = re.compile(r"\b(?:all|every|everything|whole|essentials|the rest|everything else|backup system)\b", re.I)

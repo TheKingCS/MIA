@@ -97,6 +97,8 @@ journal_manager_module._DATA_DIR = _TEMP_DATA_DIR
 journal_manager_module._ENTRIES_FILE = _TEMP_DATA_DIR / "journal_entries.json"
 inventory_manager_module._DATA_DIR = _TEMP_DATA_DIR
 inventory_manager_module._ITEMS_FILE = _TEMP_DATA_DIR / "inventory_items.json"
+# its usage log too (2026-12-03: a sweep's "we burned a cord" wrote a change to his real usage log)
+inventory_manager_module._USAGE_LOG_FILE = _TEMP_DATA_DIR / "inventory_usage_log.json"
 waypoint_manager_module._DATA_DIR = _TEMP_DATA_DIR
 waypoint_manager_module._WAYPOINTS_FILE = _TEMP_DATA_DIR / "waypoints.json"
 expedition_manager_module._DATA_DIR = _TEMP_DATA_DIR

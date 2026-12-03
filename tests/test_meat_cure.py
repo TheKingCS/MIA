@@ -25,5 +25,7 @@ def test_bacon_is_at_120_ppm_and_sausage_at_156():
 
 
 def test_no_weight_is_asked_for():
-    """Without a weight: asked."""
-    assert mc.say("how much prague powder?").startswith("How much meat, by weight")
+    """Without a weight: asked, with the cure for 5 lb worked out the same way (a sweep, 2026-12-03)."""
+    said = mc.say("how much prague powder?")
+    assert said.startswith("It goes by the meat's weight; tell me yours")
+    assert "For 5 lb (2268 g) of meat" in said

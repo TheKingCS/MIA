@@ -18,7 +18,7 @@ full latency to every answer. Callers speak/send first, then call
 A model reply that only says the person's words back (`echoes`) is replaced by a plain line asking again, and one
 that claims a change no tool made is said honestly (core/claim_check.py). A tool's date the model fills is the day
 his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes on his calendar in code
-(`_reminder_reply`).
+(`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`).
 """
 
 from __future__ import annotations
@@ -133,7 +133,7 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
     the shape her routes read (`reshaped`), as in a turn.
     What he spent on a category (`_spent_on_reply`) too.
     A crop's dates and the 72-hour kit (`_garden_kit_reply`) too.
-    The hours he puts into his projects (`_project_time_reply`) too, and an outlet's voltage (`_mains_reply`).
+    The hours he puts into his projects and what is left on one (`_project_time_reply`, `left_on`) too, and an outlet's voltage (`_mains_reply`).
     A monthly reminder (`_monthly_reminder_reply`) too, a unit conversion (`_convert_reply`) and a holiday's date
     (`_holiday_reply`), and the house's trouble (`_home_trouble_reply`), and when to fish (`_fish_when_reply`), and the
     power out (`_outage_reply`), and the small everyday answers (`_everyday_reply`), and a load's watts
@@ -1157,7 +1157,13 @@ _TIME_ON = (
                r"(?:\s+(?P<day>today|yesterday))?\s*[.!]?\s*$", re.I),
     re.compile(r"^\s*i\s+worked\s+on\s+(?P<p>.+?)\s+for\s+" + r"(?P<h>(?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)(?: and a half)?)" + r"(?:\s+(?P<day>today|yesterday))?\s*[.!]?\s*$", re.I),
 )
-_HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked)\s+(?:in\s+)?"
+# what's still open on one of his projects (a whole-turn sweep, 2026-12-03: "what's left to do on the barn?" went to
+# the model), its tasks from the Tasks store
+_LEFT_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:still )?(?:left|remaining|open|left to do|still to do|to "
+                       r"do)|what (?:do|have) (?:i|we) (?:still )?(?:got |have |need )?(?:left )?to do|what(?:'s| is) "
+                       r"next) (?:on|for|with) (?:the |my |our )?(?P<p>[a-z0-9' -]{2,40}?)(?: project| build| job)?\s*"
+                       r"[?.!]*\s*$", re.I)
+_HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked|work)\s+(?:in\s+)?"
                         r"(?:into|on|in)\s+(?P<p>.+?)\s*\??\s*$", re.I)
 _WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|how (?:many hours|much|long) (?:did|have) i "
                          r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects)?)\s+(?P<when>today|yesterday|this "
@@ -1173,7 +1179,8 @@ def _project_time_reply(context, prompt: str):
     said as no such project, with his projects' names, only when the words say it's a project ("the shed build"); a
     machine's ("the mower") stays its engine hours, and an oven timer or guitar practice is never one. A day it
     doesn't read is the model's (the Fable review). Money in the project's words ("the shed and $40 on screws") is
-    `_two_things_reply`'s, never one project's hours. None otherwise."""
+    `_two_things_reply`'s, never one project's hours. "What's left to do on the barn?" is its open tasks (`left_on`,
+    a sweep, 2026-12-03), only for a project of his. None otherwise."""
     from core import project_time
     from core.budget_manager import read_date
 
@@ -1207,6 +1214,10 @@ def _project_time_reply(context, prompt: str):
         found = _HOURS_ASK.match(said)
         if found and project_time.project_named(context, found.group("p")) is not None:
             return actions.execute(context, "project_hours", {"project": found.group("p")})
+        found = _LEFT_ASK.match(said)
+        project = project_time.project_named(context, found.group("p")) if found else None
+        if project is not None and getattr(context, "tasks", None) is not None:
+            return left_on(context, project)
         found = _WORKED_ASK.match(said)
         if found:
             return actions.execute(context, "project_hours", {"period": found.group("when").lower()})
@@ -1387,6 +1398,10 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
+# his flock's head count (a whole-turn sweep, 2026-12-03: "how many chickens do I have?" went to the model)
+_FLOCK_COUNT = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>chickens|hens|layers|laying hens|roosters|birds) (?:do|have) "
+                          r"(?:i|we) (?:got|have|have got)?\s*(?:now|left|in all|altogether|in (?:my|our|the) flock)?"
+                          r"\s*[?.!]*\s*$", re.I)
 _WORD_HOURS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                "ten": 10, "eleven": 11, "twelve": 12}
 # what he should charge for his own eggs, never a store's price, a recipe or another thing by the dozen
@@ -1406,8 +1421,10 @@ def _everyday_reply(context, prompt: str):
     Only what's its own (the Fable review): today's date for "what's today", a holiday itself in days or weeks, feet
     only (never meters, a rug or a quote), a walk of up to a day (yesterday's too), and what he should charge for
     his own eggs, never a store's price. And (a whole-turn sweep, 2026-12-03) a night's sleep said ("I slept 6 hours
-    last night": log_sleep; "got" only with "of sleep", never more than 16 hours) and the week's asked ("how did I
-    sleep this week?": get_health's sleep)."""
+    last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
+    "last night", since a nap would replace the night) and the week's asked ("how did I
+    sleep this week?": get_health's sleep), and his flock's head count ("how many chickens do I have?", from his
+    Chickens records, only when he keeps one)."""
     from datetime import datetime as _dt
 
     said = prompt.replace("’", "'")
@@ -1443,11 +1460,27 @@ def _everyday_reply(context, prompt: str):
         b = float((found.group("b") or found.group("b2")).replace(",", ""))
         return f"{a:g} by {b:g} feet is {a * b:,.0f} square feet." if (a * b).is_integer() else \
             f"{a:g} by {b:g} feet is {a * b:,.2f} square feet."
+    counted = _FLOCK_COUNT.match(said)
+    flocks = list(getattr(getattr(context, "flock", None), "flocks", None) or []) if counted else []
+    if flocks:  # his flock's head count from its records; none kept is the model's
+        hens = sum(int(f.hens or 0) for f in flocks)
+        roosters = sum(int(f.roosters or 0) for f in flocks)
+        each = "; ".join(f"{f.name}: {int(f.hens or 0)} hen{'s' if int(f.hens or 0) != 1 else ''}"
+                         + (f", {int(f.roosters)} rooster{'s' if int(f.roosters) != 1 else ''}" if f.roosters else "")
+                         + (f" ({f.breed})" if f.breed else "") for f in flocks)
+        lead = (f"{hens} hen{'s' if hens != 1 else ''}" + (f" and {roosters} rooster{'s' if roosters != 1 else ''}"
+                                                            if roosters else ""))
+        if counted.group("what").lower() == "roosters":  # roosters asked: theirs first
+            lead = f"{roosters} rooster{'s' if roosters != 1 else ''} (and {hens} hen{'s' if hens != 1 else ''})"
+        return (f"{lead}, from your Chickens records" + (f": {each}." if len(flocks) > 1 or flocks[0].breed else ".")
+                + " Meat birds in a batch are counted on their own.")
     slept = _SLEPT.match(said)
     if slept and getattr(context, "health", None) is not None and (slept.group("of") or re.search(r"\bslept\b", said, re.I)) and \
             "log_sleep" in getattr(context.assistant_actions, "_actions", {"log_sleep": 1}):
         word = slept.group("n").lower()
-        hours = float(_WORD_HOURS.get(word, word)) + (0.5 if slept.group("half") else 0)
+        if re.search(r"\b(?:just|finally)\b", said, re.I) and not re.search(r"\blast night\b", said, re.I):
+            word = ""  # "I just slept 2 hours" may be a nap: never put over last night's
+        hours = (float(_WORD_HOURS.get(word, word)) + (0.5 if slept.group("half") else 0)) if word else 0
         if 0 < hours <= 16:  # never "slept 20 hours": the model's to ask
             try:
                 return context.assistant_actions.execute(context, "log_sleep", {"hours": hours})
@@ -2301,7 +2334,12 @@ _OWN_TOOLS = (
                                   r"wood(?= for (?:the |this )?winter))(?: for (?:the |this )?winter)?|how much firewood do "
                                   r"(?:i|we) have(?: left)?|how many cords(?: of (?:fire)?wood)? do (?:i|we) have"
                                   r"(?: left)?|is (?:my|our|the) (?:firewood|woodpile) enough|will (?:my|our|the) "
-                                  r"(?:firewood|woodpile) last(?: the winter)?)\s*[?.!]*\s*$", re.I), False),
+                                  r"(?:firewood|woodpile) last(?: the winter)?|"
+                                  # the winter's need (a whole-turn sweep, 2026-12-03: it went to the model): his own
+                                  # burn against what he has, or the usual range and the ask
+                                  r"how (?:many cords(?: of (?:fire)?wood)?|much (?:fire)?wood) (?:will|do|would|should) "
+                                  r"(?:i|we) need(?: (?:this|for the|for this|for a|a|each|every) winter)?)\s*[?.!]*\s*$",
+                                  re.I), False),
     # "is it a good day to work outside?": her forecast's own words (or her ask for his town, which a bare town answers:
     # core/her_asks), never the model's "can you tell me your city or zip code?"
     ("work_outside_wind_chill_heat_index", re.compile(
@@ -3075,7 +3113,7 @@ _OWN_TOOLS = (
                                    r"ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)|\d{1,2} "
                                    r"people|my family|"
                                    r"the family|us|me|my household|[a-z]+ people)|for a year)?\s*[?.!]*\s*$", re.I), True),
-    ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?how often (?:(?:should|do|must) (?:i|we) (?:need to )?(?:change|"
+    ("maintenance_how_often", re.compile(r"^\s*(?:hey mia,? )?(?:how often|when) (?:(?:should|do|must) (?:i|we) (?:need to )?(?:change|"
                                          r"service|replace|rotate|flush|sharpen|clean|pump|sweep|inspect) (?:the |my |"
                                          r"our )?[a-z'/ ]{3,40}?|(?:should|does|do|must) (?:a |the |my |our )?(?:septic "
                                          r"(?:tank|system)|chimney|furnace filter|water heater)s? (?:be|get|need to be) "
@@ -3349,11 +3387,34 @@ _OWN_TOOLS = (
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
                                   r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|what causes "
                                   r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?)\s*[?.!]*\s*$", re.I), True),
+    # a whole-turn sweep, 2026-12-03, each went to the model: the salt to cure meat (core/meat_cure, its weight read
+    # or 5 lb said), the eggs over a span (get_eggs reads "this week", "last week", "this month"), and a bank's days
+    # a cure word said, any meat; plain salt only for a cured meat ("how much salt for sausage?" is its seasoning,
+    # core/making_food's: the suite)
+    ("meat_cure", re.compile(r"^\s*(?:hey mia,? )?how much (?:(?:curing salt|pink salt|prague powder|cure #1|cure no\.? 1|"
+                             r"nitrite|cure)(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to|for) (?:cure |curing |dry "
+                             r"cure )?[^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|pastrami|brisket|"
+                             r"venison|pork|meat)\b|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to (?:cure|dry "
+                             r"cure)|for curing) [^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|"
+                             r"pastrami|brisket|venison|pork|meat)\b|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? "
+                             r"for [^?]{0,30}?\b(?:bacon|ham|pork belly|corned beef|pastrami)\b)[^?]{0,30}\s*[?.!]*\s*$",
+                             re.I), True),
+    ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?) (?:did|have) (?:we|i|they|the hens|the "
+                            r"chickens|the girls|my hens|our hens|the flock) (?:get|got|gotten|collect(?:ed)?|gather(?:ed)?|"
+                            r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|so far(?: this week| this month)?|"
+                            r"this month|last week|last month))?\s*[?.!]*\s*$", re.I), True),
+    ("amp_hours_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:many|big a|much) (?:batteries|battery(?: bank)?|battery "
+                                    r"storage) (?:do|would|will|should) (?:i|we) (?:need|get|have) (?:for|to (?:get|last|"
+                                    r"run)(?: me)?(?: through)?) (?:\d|a |one |two |three |four |five )[^?]{0,40}?\bdays?\b"
+                                    r"[^?]{0,30}\s*[?.!]*\s*$", re.I), True),
     # making things (core/making_facts, a sweep 2026-12-02), only when its table has the figure
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:sugar|honey) (?:for|in|to make|do (?:i|you|we) (?:need|use) "
                                r"for) (?:a|one|\d+(?:\.\d+)?|two|three|five|six|ten) (?:gallons?|batch) of (?:wine|mead|"
                                r"cider|hard cider|fruit wine)|how (?:long|many "
                                r"days) (?:does it take to|to|does a|before a) (?:make|start|get) (?:a )?sourdough starter(?: "
+                               # how to start one (a whole-turn sweep, 2026-12-03: it went to the model)
+                               r"(?:going|ready|takes?))?|how (?:do|can|should|would) (?:i|we|you) (?:start|make|begin) (?:a |"
+                               r"my own |your own |an? )?sourdough starter(?: "
                                r"(?:going|ready|takes?))?|how long does (?:a )?sourdough starter take(?: to (?:get going|be "
                                r"ready))?|how (?:do|can|should) (?:i|we) grow (?:shiitake |oyster )?mushrooms on logs|how many "
                                r"(?:plants|seeds) should (?:i|we) save(?: seeds? from)?|how many plants (?:do|should) (?:i|we) "
@@ -3969,6 +4030,10 @@ _OWN_TOOLS = (
                                    r"charcuterie boards?|woodworking (?:items|projects|goods)|wood (?:crafts|items|goods)) sell "
                                    r"for)\s*[?.!]*\s*$", re.I), True),
     ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             # a whole-turn sweep, 2026-12-03: "what's the best cash crop for an acre?" went to the model
+                             r"what(?:'s| is| are) (?:the |a )?(?:best|most profitable|top) (?:cash |money )?crops? (?:for|"
+                             r"on|to grow on) (?:an?|one|\d+|a few|a small|my|our) (?:acres?|farm|homestead|place|land)|"
+                             r"what(?:'s| is| are) (?:the |a )?(?:best|good|top) cash crops?(?: to grow)?|"
                              # a sweep, 2026-12-02 (the second): these went to the model
                              r"how (?:can|could|do|should) (?:i|we) make (?:some |extra )?money (?:from|at) home|what "
                              r"(?:can|could|should) (?:i|we) make (?:and|to) sell from home|what(?:'s| is| are) (?:the )?(?:most profitable|best paying|best money) "
@@ -4219,6 +4284,15 @@ _OWN_TOOLS = (
                               r"days))|what(?:'s| is|s) (?:due|coming due) this week for bills|(?:are|is) (?:any|my) bills? "
                               r"(?:due|overdue)(?: soon| this week)?|do (?:i|we) have any bills (?:due|overdue|coming up)(?: "
                               r"soon| this week)?|what bills are coming up)\s*[?.!]*\s*$", re.I), True),
+    # what an energy bill usually runs, from his own expenses (core/utility_bills.usual; a whole-turn sweep,
+    # 2026-12-03: it went to the model)
+    ("why_bill_high", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much|what) (?:is|does) (?:my|our|the) (?:electric|"
+                                 r"electricity|power|propane|natural gas|gas|heating oil) bill (?:usually|normally|"
+                                 r"typically|on average)(?: (?:run|cost|come to|come out to|be))?|what(?:'s| is) (?:my|our) "
+                                 r"(?:average|usual|normal|typical) (?:electric|electricity|power|propane|natural gas|gas|"
+                                 r"heating oil) bill|what (?:does|do) (?:my|our) (?:electric|electricity|power|propane|"
+                                 r"natural gas|gas|heating oil) bills? (?:usually|normally|typically) (?:run|cost|come to))"
+                                 r"\s*[?.!]*\s*$", re.I), True),
     ("bills_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:is|are|do (?:i|we) pay (?:for|on)|does (?:my|our) [a-z]+ "
                               r"cost) (?:my |our |the )?(?:car|truck|auto|vehicle|phone|cell phone|cell|internet|rent|"
                               r"mortgage|water|insurance|car insurance|auto insurance|truck insurance|home insurance|health "
@@ -4238,7 +4312,15 @@ _OWN_TOOLS = (
                                 r"(?:are |is )?in (?:a |an |one |\d|half|two|three|four|five|six)[^?]{2,40}?\s*[?.!]*\s*$",
                                 re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our) next (?:appointment|event|"
-                                        r"meeting)|what(?:'s| is) (?:my|our) next (?:appointment|event|meeting))"
+                                        r"meeting)|what(?:'s| is) (?:my|our) next (?:appointment|event|meeting)|"
+                                        # a day's (a whole-turn sweep, 2026-12-03: "what's on my calendar tomorrow?"
+                                        # went to the model); core/calendar_move.listing reads the day
+                                        r"what(?:'s| is) on (?:my|our|the) calendar(?: for)? (?:today|tomorrow|tonight|"
+                                        r"this week|next week|this weekend|(?:on |this |next )?(?:monday|tuesday|"
+                                        r"wednesday|thursday|friday|saturday|sunday))|(?:what do (?:i|we) have|do (?:i|we) "
+                                        r"have anything)(?: going on| on| planned| scheduled| on the calendar)? (?:for )?"
+                                        r"(?:today|tomorrow|tonight|this week|next week|this weekend|(?:on |this |next )?"
+                                        r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)))"
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("set_hourly_rate", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:hourly |labor |labour |shop )?rate is \$?\s?\d{1,4}"
                                    r"(?:\.\d{1,2})?\s*(?:dollars?|bucks)?\s*(?:an|per|a|/)\s*(?:hour|hr))\s*[?.!]*\s*$",
@@ -4254,6 +4336,11 @@ _OWN_TOOLS = (
                                r"more |extra )?(?:money|cash|income))?(?: (?:this|next) (?:week|month))?)(?: (?:from|on|off|with) (?:the |my |our )?(?:homestead|farm|"
                                r"business|shop|land|place))?\s*[?.!]*\s*$", re.I), False),
     ("size_solar", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a system's price (a whole-turn sweep, 2026-12-03: it went to the model)
+                              r"(?:how much (?:does|would|will|do|is|are) (?:a |an )?|what (?:does|would|will) (?:a |an )?)"
+                              r"(?:solar (?:system|setup|array|installation|install|power system)|solar panels? system|"
+                              r"house'?s? solar)(?: cost)?(?: (?:for|on|to power|to run) (?:a |an |my |the |our )?(?:house|"
+                              r"home|whole house|place))?(?: cost)?(?=[^a-z]*$)|"
                               # one appliance's panels (a sweep, 2026-12-02: these went to the model)
                               r"how (?:many solar panels|much solar(?: power)?|big (?:a )?solar (?:panel|system|setup)) "
                               r"(?:do (?:i|we) need |would (?:i|we) need )?(?:for|to run|to power) (?:a |an |my |the |our )?(?:chest |upright |deep |small |mini )?(?:freezer|fridge|refrigerator|well pump|cpap|incubator|heat lamp|sump pump|fish tank heater|(?:electric )?fence charger|aquaponics pumps?)|"
@@ -5370,7 +5457,7 @@ def _own_tool_for(context, said: str):
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started, a
-    soap's lye only for soap, a batch, his oils or a weight of oil, meat, smoking and hanging only for an animal or cut
+    soap's lye only for soap, a batch, his oils or an amount of oil (never "my drain oil clog"), meat, smoking and hanging only for an animal or cut
     core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
     eggs (never boiled eggs or egg salad), a good with no recipe of his at the market's price, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
     a firewood's heat only with a wood, a cord or burning said, a learning path only with a lesson word or its name),
@@ -5610,10 +5697,12 @@ def _own_tool_for(context, said: str):
             if known is None:
                 continue  # "smoke my bees", a moose's hanging: never a table's answer it doesn't have
         if name == "soap_lye_said":
-            from core.soap_said import oils_in
+            from core.soap_said import _AMOUNT, oils_in
 
-            if not re.search(r"\b(?:soap|batch|bars?|oils?|fats?)\b", said, re.I) and not oils_in(said)[0]:
-                continue  # "lye for my drain": never a soap recipe ("lye for 2 pounds of oil" is: a sweep, 2026-12-03)
+            if not re.search(r"\b(?:soap|batch|bars?)\b", said, re.I) and not oils_in(said)[0] and \
+                    not re.search(_AMOUNT + r"(?:oils?|fats?)\b", said, re.I):
+                continue  # "lye for my drain" or "my drain oil clog": never a soap recipe; "lye for 2 pounds of oil" is
+
         if name == "learning_progress":
             from core import paths
 
@@ -5863,6 +5952,26 @@ def _did_that_reply(context, conversation, prompt: str):
     return actions.execute(context, tool, args)
 
 
+def left_on(context, project) -> str:
+    """What's still open on one of his projects (`_LEFT_ASK`): its open tasks, soonest due first, with how many are
+    done and the hours he's logged on it; none open or none at all said so, with how to add one. Read only."""
+    from core import project_time
+
+    tasks = list(context.tasks.tasks_for_project(project.project_id) or [])
+    open_ = sorted((t for t in tasks if not t.done), key=lambda t: (not t.due_date, t.due_date or "", t.title))
+    done = len(tasks) - len(open_)
+    hours = project_time.total(project)
+    logged = f" {hours:g} hours logged on it so far." if hours else ""
+    if not tasks:
+        return (f"No tasks on {project.name} yet ({project.status}). Say \"add a task to {project.name}: ...\" for each "
+                f"step and I'll keep them.{logged}")
+    if not open_:
+        return f"Nothing left open on {project.name}: all {done} task{'s' if done != 1 else ''} done.{logged}"
+    shown = "; ".join(t.title + (f" (due {t.due_date})" if t.due_date else "") for t in open_[:8])
+    more = f", and {len(open_) - 8} more" if len(open_) > 8 else ""
+    return (f"{len(open_)} left on {project.name}: {shown}{more}." + (f" {done} done." if done else "") + logged)
+
+
 def _then_reply(context, conversation, prompt: str):
     """What comes after one of her code answers, from that answer (core/follow_on, the eleventh live sweep): "how much
     would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" or "add
@@ -5893,8 +6002,9 @@ def _then_reply(context, conversation, prompt: str):
     answer to that question (core/follow_on.shopping_items) onto the grocery list; after a day's hay, how long
     first; and (the eighty-seventh) "save up for that" after something she priced, a savings goal at the top of her
     price (core/follow_on.savings_args), never after what he'd charge or sell for, the price worked out again in
-    code and said back with where it came from. "What will it need?" after a build's cost is its materials at the
-    newest size and structure his recent questions said (a sweep, 2026-12-03). "Remind me when it's time" also follows garlic's fall date and a
+    code and said back with where it came from. "What will it need?" after a build's cost is its materials for the
+    newest structure his recent questions named, at the size said with it or in a follow-up to it, never lumber's
+    or another question's (a sweep, 2026-12-03, and its review). "Remind me when it's time" also follows garlic's fall date and a
     tree's pruning window (core/follow_on.prune_reminder, one event a kind of his), each still found past his frost
     date given in between, a "remind me" before it or not. "Save up for that" also follows a purchase's price
     (core/buying_prices), worked out again in code."""
@@ -5940,16 +6050,24 @@ def _then_reply(context, conversation, prompt: str):
                 return follow_on.coop_cost(context, count) if count else None
             return None
         if want == "materials":  # "what will it need?" after a build's cost: its list at the newest size said
-            from core.assistant_plan_actions import STRUCTURES, structure_for
+            from core import follow_through
+            from core.assistant_plan_actions import STRUCTURES, size_words, structure_for
 
-            calc, size = "", ""
-            for question in reversed(asked[-4:]):
-                found_size = re.search(r"\b\d+(?:\.\d+)?\s*(?:x|by)\s*\d+(?:\.\d+)?\b", question, re.I)
-                size = size or (found_size.group(0) if found_size else "")
-                calc = calc or structure_for(question)
-                if calc and size:
+            recent = asked[-4:]
+            at = next((i for i in range(len(recent) - 1, -1, -1) if structure_for(recent[i])), None)
+            if at is None:
+                return None
+            calc, size = structure_for(recent[at]), ""
+            # the newest size said in the structure's question or a follow-up to it ("what about 12 by 16?"), never
+            # another question's ("how much is a 2x4 at the store?") nor lumber's ("2x6 floor joists": the review)
+            for question in reversed(recent[at:]):
+                if question is not recent[at] and follow_through.follow_on(question) is None:
+                    continue
+                numbers = size_words(question)
+                if len(numbers) >= 2:
+                    size = f"{numbers[0]:g} by {numbers[1]:g}"
                     break
-            if not calc or not size:
+            if not size:
                 return None
             name = next((names[0] for names, c in STRUCTURES if c == calc), "")
             return _materials_reply(context, f"what do I need to build a {size} {name}?") if name else None

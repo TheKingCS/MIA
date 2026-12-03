@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2218 files, 463,753 lines; 2218 files describe themselves; 24,520 of 24,666 classes and functions are documented.
+2222 files, 464,245 lines; 2222 files describe themselves; 24,547 of 24,693 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,871 lines; 11,945 of 12,023 classes and functions documented
+850 files, 254,089 lines; 11,949 of 12,027 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-953 files, 126,310 lines; 10,193 of 10,261 classes and functions documented
+957 files, 126,584 lines; 10,216 of 10,284 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1490,6 +1490,7 @@
 - `tests/test_house_calc.py`: A house's shell worked out in code (core/build_calcs.house, Zac 2026-11-28: "help me build houses ... materials ... to industry standard"), from the calculators that were there, with insulation by IECC 2021's climate zones.
 - `tests/test_household_module.py`: Unit tests for modules.household.module's pure functions, same style as tests/test_greenhouse_module.py (no Qt event loop, no fixtures).
 - `tests/test_household_routines.py`: The Household's web screen (core/household_routines.py, the design canvas's Household): the household's routines, each with its current occurrence, how far along, and its streak in words; paused ones apart; and routines added, paused and resumed as actions (core/routine_actions.py) and by voice (cor
+- `tests/test_hundred_eighteenth_sweep.py`: His work and its upkeep through a whole turn (a sweep, 2026-12-03): "what's left to do on the barn?" and "how many hours did I work on the barn?" went to the model, "how much do I charge for mowing?" did too, and "when should I change the oil in my truck?" was never the upkeep's. Now core/assistant_
 - `tests/test_hundred_eighth_sweep.py`: The kitchen, the house and selling online (2026-12-03): a basic loaf, rice on the stove, bone broth, cooked rice kept, chicken pieces baked (core/kitchen_making), drywall patched and a tub recaulked (core/house_fixes), pricing his 3D prints (core/print_shop, with a rule of thumb before he has produc
 - `tests/test_hundred_eleventh_sweep.py`: What he tells MIA as he goes, probed through a whole turn (tools/turn_probe, 2026-12-03): "the solar made 12 kWh today", "it rained an inch last night", "the rain gauge says half an inch" and "we canned 7 quarts of tomatoes" went to the model, though a tool keeps each, and "got 9 eggs this morning" 
 - `tests/test_hundred_fifteenth_sweep.py`: Follow-ups through a whole turn (a sweep, 2026-12-03, tools/turn_probe now continuing a conversation on "> "): "and a month?" after a water question, "what about 300?" after fence posts for 200 feet, "what about 250?" after a 100-mile drive, "and a freezer?" after a fridge's panels, and "what will i
@@ -1497,8 +1498,10 @@
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
+- `tests/test_hundred_nineteenth_sweep.py`: His own records asked plainly, through a whole turn (a sweep, 2026-12-03): "how much is my electric bill usually?", "how many chickens do I have?", "what's on my calendar tomorrow?" and "how many cords will I need this winter?" went to the model. Now core/utility_bills.usual says his bill's average 
 - `tests/test_hundred_ninth_sweep.py`: His own commands, probed through a whole turn on throwaway data (2026-12-03): "remind me to feed the chickens at 6pm" and "remind me at 6 to feed the chickens" went to the model (a time with no day), "... at 6 tonight" made an event at 8 pm called "Feed the chickens at 6", "add eggs to my shopping l
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
+- `tests/test_hundred_seventeenth_sweep.py`: Homestead questions through a whole turn (a sweep, 2026-12-03): "how much salt to cure bacon?", "how many eggs did we get this week?", "how many batteries do I need for 3 days of backup?", "what's the best cash crop for an acre?", "how do I start a sourdough starter?" and "how much does a solar syst
 - `tests/test_hundred_seventh_sweep.py`: Personal money and stored food and water (2026-12-03): retirement savings, a 401(k), debt or savings first, building credit and a good score, the house and rent he can afford, making a budget, groceries, tipping and an LLC's cost (core/money_rules), storing water long term (core/homestead_sums.water
 - `tests/test_hundred_sixteenth_sweep.py`: Everyday sentences through a whole turn (a sweep, 2026-12-03): "I slept 6 hours last night", "how did I sleep this week?", "we burned a cord of wood", "how much propane will I use this winter?", "how much lye for 2 pounds of oil?" and "how much does a cow eat a day?" all went to the model. Now a nig
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
@@ -1815,6 +1818,7 @@
 - `tests/test_review_labs_2.py`: The second review of the labs (2026-11-25), each finding as its failing input: the Mega's I2C on its own header, never A4/A5; power backwards a stop in the free build and the course simulator; a part's input held to its range and an output tied to a rail warned; a lab named as one deciding the cours
 - `tests/test_review_labs_5.py`: The fifth review's findings (2026-11-25), each kept fixed: a photo of an ordinary thing never gets a part's spec and the first part named wins; a check's question uses the same words its course was looked for by, and words a started course uses for itself stay its; a lab's why never takes a request 
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
+- `tests/test_review_of_round_115.py`: A fresh review of commit 0c5afd38 (2026-12-03) found: a lye question about a drain or an oil tank given a soap recipe (the soap gate let the bare word "oil" through), "what will it need?" sized by a 2x4 asked at the store or by "2x6 floor joists", a nap ("I just slept 2 hours") put over last night's
 - `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price

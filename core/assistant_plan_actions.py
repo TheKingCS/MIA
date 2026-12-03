@@ -114,10 +114,12 @@ _NOMINAL = r"\b[1-6]\s*(?:x|by|-by-|-)\s*(?:2|3|4|6|8|10|12)"  # a nominal lumbe
 def size_words(text: str) -> tuple:
     """Pure logic. The numbers in a size as said ("10 by 12", "4x8x2", "8' x 10'"), in order: width, length, then
     height. Lumber's nominal size said as lumber is never a size ("how many 2x4s for an 8 foot wall?" had been a 4 ft
-    wall: a sweep, 2026-12-02): plural ("2x4s", "2 by 4s"), or before a lumber word ("2x6 joists", "4x4 posts");
+    wall: a sweep, 2026-12-02): plural ("2x4s", "2 by 4s"), or before a lumber word ("2x6 joists", "2x6 floor joists", "4x4 posts");
     "a 2x4 for an 8 foot wall" only when it's a 1x or 2x and another size is still said. A structure's own size
     stays, whatever follows it ("a shed 6x8 on skids", "a raised bed 4x8 for tomatoes", "a 2x8 bed": the review)."""
-    said = re.sub(_NOMINAL + r"(?:'?s\b|\s+(?=(?:studs?|boards?|lumber|joists?|rafters?|framing|plates?|blocking|"
+    # "2x6 floor joists" is lumber too (the review, 2026-12-03: it had been a 2 by 6 floor)
+    said = re.sub(_NOMINAL + r"(?:'?s\b|\s+(?=(?:(?:floor|deck|ceiling|roof|wall|stud|rim) )?(?:studs?|boards?|"
+                  r"lumber|joists?|rafters?|framing|plates?|blocking|"
                   r"lengths?|posts?|beams?|headers?|sticks?)\b))", " ", text or "", flags=re.I)
     loose = re.sub(r"\b[12]\s*(?:x|by|-by-|-)\s*(?:2|3|4|6|8|10|12)\s+(?=(?:for|to|in|on)\b)", " ", said, flags=re.I)
     if re.search(r"\d", loose):  # another size still said: the 1x or 2x before "for" was its lumber
