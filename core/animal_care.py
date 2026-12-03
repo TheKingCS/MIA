@@ -7,7 +7,7 @@ to the model). `care_rule` answers by what his words ask (`RULES`, each needing 
 urgent first): a bloated goat or cow (a vet's emergency, said first), an egg-bound hen, a sneezing chicken, feather
 loss, a goat, pig or rabbit off its feed, the normal temperatures (`TEMPS`), trimming goat hooves, goats' vaccines, a
 cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens at night, a goat fence, chickens and
-ducks together, what chickens shouldn't eat, and plants poisonous to goats.
+ducks together, what chickens shouldn't eat, plants poisonous to goats, and when to rotate a pasture.
 
 First steps and usual figures, said as such and never a diagnosis: a sick animal's real answer is a vet's, and where
 an hour matters the answer says so first. Read only.
@@ -178,6 +178,14 @@ RULES = (
      "milkweed and bracken fern. Walk the fence lines and pull them before the goats go in, and never toss landscaping "
      "clippings over the fence. A goat that ate one: call a vet now; for azalea or rhododendron, the vet may give "
      "activated charcoal."),
+    # a whole-turn sweep, 2026-12-03: "when do I need to rotate my pasture?" went to the model
+    (r"\b(?:rotat\w*|move|moving)\b[^?]*\b(?:pastures?|paddocks?|grass)\b|\b(?:pastures?|paddocks?)\b[^?]*\b(?:rest\w*|"
+     r"rotat\w*|recover\w*)\b",
+     "Move them by the grass, not the calendar: take half, leave half. Move the animals on when they've grazed it "
+     "down to about 3 to 4 inches (never into the ground: that's when worms and bare dirt start), and bring them back "
+     "only when it's regrown to about 8 inches, which is usually 30 to 45 days of rest in fast spring growth and 60 "
+     "or more in a dry summer or the fall. Goats and sheep need that long rest most: most worm larvae on the grass "
+     "die off in it. More, smaller paddocks moved more often grow more grass than one big field."),
 )
 
 

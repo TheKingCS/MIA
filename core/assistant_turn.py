@@ -1614,6 +1614,10 @@ _BATTERY_SIZE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:batter
                            r"(?P<k>\d+(?:\.\d+)?)\s*(?:kwh|kilowatt[- ]hours?)(?:\s+usable)?\s*[.!]?\s*$", re.I)
 
 
+# "send an invoice to Sarah", "invoice Mike for the table": that order's invoice drafted, never sent (a sweep, 2026-12-03)
+_INVOICE_TO = re.compile(r"^\s*(?:hey mia,? )?(?:(?:send|make|draft|write|do)(?: up)? (?:an |the )?invoice (?:to|for) "
+                         r"|invoice )(?!(?:me|it|them|him|her|the|my|our|due|is|was|for|number|template)\b)(?P<who>[a-z][a-z' -]{1,40}?)(?:'s order| for (?:the |his |her |their "
+                         r")?[a-z][a-z' -]{1,30}?)?\s*[.!?]*\s*$", re.I)
 # "my battery is lead acid", "our batteries are lithium": its chemistry, for when to start the generator (the review)
 _BATTERY_TYPE = re.compile(r"^\s*(?:my|our|the)\s+(?:home\s+|house\s+)?(?:battery(?:\s+bank)?|batteries|battery\s+system)\s+"
                            r"(?:is|are)\s+(?:a\s+|an\s+)?(?P<kind>lithium(?:\s+iron\s+phosphate)?|lifepo4|lfp|lead[- ]acid|agm|"
@@ -2340,8 +2344,11 @@ _OWN_TOOLS = (
                                 r"(?:me )?|what'?s |what is )?my (?:homestead|self[- ]?(?:sufficiency|reliance)) "
                                 r"(?:progress|map|level)|"
                                 r"how (?:developed|far along) is my homestead|how far along am i on (?:the|my) "
-                                r"homestead|how close (?:am i|are we) to (?:being )?self[- ]?(?:sufficient|reliant))"
-                                r"\s*[?.!]*\s*$", re.I), False),
+                                r"homestead|how close (?:am i|are we) to (?:being )?self[- ]?(?:sufficient|reliant)|"
+                                # said bare (a whole-turn sweep, 2026-12-03: it went to the model)
+                                r"what(?:'s| is) (?:my|our) (?:food )?self[- ]?(?:sufficiency|reliance)(?: (?:level|"
+                                r"score|at|like))?|how (?:food )?self[- ]?(?:sufficient|reliant) (?:is (?:my|our) "
+                                r"(?:homestead|place|family)|am i (?:now|so far)))\s*[?.!]*\s*$", re.I), False),
     # an area named (never "make the house build a mission", the house build's, or a framing sim's "make it a mission")
     ("homestead_mission", re.compile(r"^\s*(?:hey mia,? )?(?:make (?:my |the )?(?:" + _AREA_WORDS + r") (?:area )?"
                                      r"(?:into )?a (?:homestead )?mission|(?:give|set) me a mission for (?:my |the )?(?:"
@@ -3296,6 +3303,35 @@ _OWN_TOOLS = (
                                   r"(?:a|each|one|every|my|the) [a-z' -]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|build|print) next(?: for the (?:shop|"
                                      r"business|store))?\s*[?.!]*\s*$", re.I), False),
+    # his business asked plainly (a whole-turn sweep, 2026-12-03: each went to the model): what to make for the
+    # market, who hasn't paid, the orders to make this week, a product's charge, cost, margin or hour, the tax to put
+    # by, and his income for a period
+    ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|bring|take) (?:for|to) (?:the |my |our )?"
+                                     r"(?:farmers'? )?(?:market|craft (?:fair|show)|shop|store)(?: this (?:week|weekend|"
+                                     r"saturday))?\s*[?.!]*\s*$", re.I), False),
+    ("who_owes_me", re.compile(r"^\s*(?:hey mia,? )?(?:who (?:still )?(?:hasn'?t|has not|haven'?t|have not) paid(?: (?:me|us))?"
+                               r"(?: yet)?|who (?:still )?owes (?:me|us)(?: money)?|who do (?:i|we) (?:still )?need to "
+                               r"collect from|which (?:orders|customers) (?:haven'?t|have not|still haven'?t) paid(?: yet)?)"
+                               r"\s*[?.!]*\s*$", re.I), False),
+    ("list_orders", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:orders|jobs) do (?:i|we) (?:have|need to (?:make|fill|finish))"
+                               r"(?: (?:due|open|this week|right now))?|what (?:do|have) (?:i|we) (?:got |need )?to (?:make|"
+                               r"build|finish) for (?:customers|orders)(?: this week)?|what do (?:i|we) need to make this "
+                               r"week|what(?:'s| is) (?:on order|due for (?:customers|orders))(?: this week)?|what orders "
+                               r"are (?:due|coming due)(?: this week| soon)?)\s*[?.!]*\s*$", re.I), False),
+    ("product_margin", re.compile(r"^(?!.*\b(?:time|house|home|labou?r|services?|hourly|truck|car|build|job|quote|work|"
+                                  r"eggs?|lawn|rental|apartment|resume)\b)\s*(?:hey mia,? )?(?:what "
+                                  r"should (?:i|we) charge for (?:a|an|each|one|my|our) "
+                                  r"[a-z' -]{3,40}?|how much should (?:i|we) charge for (?:a|an|each|one|my|our) "
+                                  r"[a-z' -]{3,40}?|how much (?:did|does|do) (?:that |this |a |an |each |one |my |the )?"
+                                  r"[a-z' -]{3,40}? cost (?:me |us )?to make|what(?:'s| is) (?:my|the) (?:profit )?margin "
+                                  r"on (?:the |my |our )?[a-z' -]{3,40}?|how much do (?:i|we) (?:make|earn) (?:an|a|per) "
+                                  r"hour (?:on|making|from) (?:the |my |our )?[a-z' -]{3,40}?)\s*[?.!]*\s*$", re.I), True),
+    ("tax_set_aside", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:tax|taxes) should (?:i|we) (?:set aside|put (?:away|"
+                                 r"aside|back)|save)(?: for (?:taxes|tax))?|how much (?:should|do) (?:i|we) (?:set aside|"
+                                 r"put (?:away|aside)|save) for (?:taxes|tax)|what should (?:i|we) (?:set aside|put away) "
+                                 r"for (?:taxes|tax))(?: (?:this|for the) (?:quarter|year))?\s*[?.!]*\s*$", re.I), False),
+    ("money_made", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| was) (?:my|our) (?:total )?income(?: (?:so far )?this "
+                              r"(?:month|week|year)| last (?:month|week|year)| so far)?\s*[?.!]*\s*$", re.I), True),
     ("filament", re.compile(r"^\s*(?:hey mia,? )?(?:how much filament (?:do i have|is) left|how(?:'s| is) my filament|do i "
                             r"need (?:more |to order )?filament|what filament (?:do i have|should i order))\s*[?.!]*\s*$",
                             re.I), False),
@@ -3420,7 +3456,10 @@ _OWN_TOOLS = (
                               r"setting)(?: them)?|"
                               r"what (?:temperature|temp|humidity) (?:for|should) (?:an|my|the) incubator(?: be)?|"
                               r"what (?:temperature|temp|humidity) (?:do|should) (?:i|we) (?:set|keep|run) (?:an|my|the) "
-                              r"incubator(?: at)?|(?:incubator|incubation) (?:temperature|temp|humidity))\s*[?.!]*\s*$",
+                              r"incubator(?: at)?|(?:incubator|incubation) (?:temperature|temp|humidity)|"
+                              # the incubator as the subject (a sweep, 2026-12-03: it went to the model)
+                              r"what(?:'s| is| should be) (?:the|my|an) incubator'?s? (?:temperature|temp|humidity)(?: "
+                              r"(?:be|supposed to be|set at|set to))?)\s*[?.!]*\s*$",
                               re.I), True),
     # never cooked, prepared or fresh-only food: potato salad or green onions are never a root cellar's months
     ("store_life", re.compile(r"^(?:"
@@ -4207,6 +4246,13 @@ _OWN_TOOLS = (
                                r"(?: to)?) (?:i|we)? ?(?:get|guard|protect)\w*(?: (?:for |on )?(?:a |my |our |the )?"
                                r"(?:homestead|farm|livestock|chickens|goats|sheep))?|(?:do|should) (?:i|we) (?:need|get) a "
                                r"livestock guardian (?:dog)?)\s*[?.!]*\s*$", re.I), True),
+    # rotating his pasture (a whole-turn sweep, 2026-12-03: it went to the model)
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:(?:when|how often) (?:do|should) (?:i|we) (?:need to )?(?:rotate|move) "
+                               r"(?:my |the |our )?(?:pastures?|paddocks?|animals|goats|sheep|cows|cattle|herd|flock)(?: "
+                               r"(?:to (?:a )?(?:new|fresh|the next) (?:pasture|paddock|grass)|on))?|how long (?:should|does|"
+                               r"do) (?:a |my |the |our )?(?:pastures?|paddocks?) (?:rest|need to rest|recover)|how (?:do|"
+                               r"should) (?:i|we) rotate (?:my |the |our )?(?:pastures?|paddocks?|grazing))\s*[?.!]*\s*$",
+                               re.I), True),
     ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:(?:why (?:is|are|does|do|did|has|have|won'?t) |my |our |the |what (?:do|"
                                r"should|can) (?:i|we) do (?:if|when|for|about) (?:my |a |an |the )?)?(?:my |the |our |a |an |baby |\d+ )?(?:chickens?|hens?|roosters?|birds?|ducks?|goats?|baby goats?|goat kids?|kid goats?|bucks?|sheep|lambs?|ewes?|cows?|cattle|calf|calves|heifers?|steers?|pigs?|hogs?|piglets?|sows?|rabbits?|bunn(?:y|ies)|horses?|ponies|pony|dogs?|animals?|livestock|flock)[^?]{0,40}?"
                                r"(?:sneez\w*|cough\w*|wheez\w*|bloat\w*|egg[- ]?bound|losing (?:its |their |her |his )?"
@@ -4623,7 +4669,10 @@ _OWN_TOOLS = (
     ("seed_starting", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) start (?:the |my |our )?(?:seeds|"
                                  r"seedlings|transplants)(?: indoors| inside)?|when (?:do|should) (?:i|we) start seeds "
                                  r"(?:indoors|inside)|what (?:seeds )?(?:do|should) (?:i|we) start (?:indoors|inside)(?: and "
-                                 r"when)?|(?:my )?seed[- ]starting (?:dates|schedule|calendar))\s*[?.!]*\s*$", re.I), False),
+                                 r"when)?|(?:my )?seed[- ]starting (?:dates|schedule|calendar)|"
+                                 # the month asked (a sweep, 2026-12-03: it went to the model)
+                                 r"what seeds (?:do|should|can) (?:i|we) (?:be )?start(?:ing)?(?: (?:indoors|inside))? "
+                                 r"(?:this|next) (?:month|week))\s*[?.!]*\s*$", re.I), False),
     ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:(?:how (?:should|do)|should) (?:i|we) rotate (?:my |the |our )?(?:beds|crops|"
                                  r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
                                  r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow|put) (?:\w+ ){1,2}where "
@@ -4740,7 +4789,11 @@ _BIGGEST_CATEGORY = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| was| are| 
                                r"money go|what (?:do|did) (?:i|we) spend the most on)(?P<rest>[^?]*?)\s*[?.!]*\s*$", re.I)
 _SHOP_MADE = re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|how much) did (?:i|we) make (?:from|at|with|off) (?:the |my "
                         r")?(?:shop|workshop|woodshop|business)|how much did (?:the|my) (?:shop|workshop|woodshop|"
-                        r"business) make|what(?:'s| are| were) (?:the|my) shop'?s? (?:sales|revenue|profit))"
+                        r"business) make|what(?:'s| are| were) (?:the|my) shop'?s? (?:sales|revenue|profit)|"
+                        # his sales said plainly (a whole-turn sweep, 2026-12-03: each went to the model)
+                        r"how much (?:did|have) (?:i|we) sell|what did (?:i|we) sell|what(?:'s| is| are| were) (?:my|our) "
+                        r"(?:sales|business doing|shop doing)|how(?:'s| is) (?:my|our|the) (?:shop|business) doing"
+                        r"(?= (?:this|last) (?:week|month|year)))"  # with no period, the business's morning page
                         r"(?P<rest>[^?]*?)\s*[?.!]*\s*$", re.I)
 _DEBT_FIRST = re.compile(r"^\s*(?:hey mia,? )?(?:(?:should|do) i pay (?:off |down )?(?:the |my )?[\w ]{2,30}? or (?:the |my )?"
                          r"[\w ]{2,30}? first|which (?:debt|one|loan|card) (?:should|do) i pay (?:off |down )?first|what "
@@ -5072,7 +5125,8 @@ def _own_tool_reply(context, prompt: str):
     keeps and owns (core/side_hustle), "what do I need for the chili?" a saved recipe's missing
     ingredients (core/assistant_domain_actions.needs_for; anything not a recipe of his is the model's), "tell me when..." a watch from his whole sentence
     when core/condition_watch can read it (watch_condition) and "what are you watching?" every watch (list_watches),
-    "what do I need for my trip?" tomorrow's trip before he goes (core/trip_eve). Which of `_OWN_TOOLS` answers is
+    "what do I need for my trip?" tomorrow's trip before he goes (core/trip_eve), and "send an invoice to Sarah" her
+    order's invoice card (`_INVOICE_TO`: draft_invoice, only drafted for his press). Which of `_OWN_TOOLS` answers is
     `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
@@ -5695,6 +5749,13 @@ def _own_tool_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't start the course for %s", subject)
                 return None
+    billed = _INVOICE_TO.match(said)
+    if billed and "draft_invoice" in getattr(actions, "_actions", {"draft_invoice": 1}):
+        try:  # "send an invoice to Sarah": her order's invoice drafted for his Send, never sent (a sweep, 2026-12-03)
+            return actions.execute(context, "draft_invoice", {"order": billed.group("who")})
+        except Exception:
+            log.exception("Couldn't draft the invoice")
+            return None
     found = _own_tool_for(context, said)
     if found is None:
         return None

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2246 files, 466,919 lines; 2246 files describe themselves; 24,671 of 24,817 classes and functions are documented.
+2248 files, 467,115 lines; 2248 files describe themselves; 24,679 of 24,825 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 255,384 lines; 11,971 of 12,049 classes and functions documented
+850 files, 255,459 lines; 11,971 of 12,049 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-981 files, 127,963 lines; 10,318 of 10,386 classes and functions documented
+983 files, 128,084 lines; 10,326 of 10,394 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1496,6 +1496,8 @@
 - `tests/test_hundred_fifteenth_sweep.py`: Follow-ups through a whole turn (a sweep, 2026-12-03, tools/turn_probe now continuing a conversation on "> "): "and a month?" after a water question, "what about 300?" after fence posts for 200 feet, "what about 250?" after a 100-mile drive, "and a freezer?" after a fridge's panels, and "what will i
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
+- `tests/test_hundred_fortieth_sweep.py`: His business asked plainly, through a whole turn (a sweep, 2026-12-03): "who hasn't paid me?", "what do I need to make this week?", "send an invoice to Sarah", "how much did I sell this month?", "what should I charge for a birdhouse?", "what's my profit margin on cutting boards?", "how much tax shou
+- `tests/test_hundred_forty_first_sweep.py`: Growing and raising food, through a whole turn (a sweep, 2026-12-03): "what seeds should I start this month?", "what's the incubator temperature?", "when do I need to rotate my pasture?" and "what's my food self sufficiency?" went to the model. Now the seeds are his seed-starting dates from his fros
 - `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
 - `tests/test_hundred_nineteenth_sweep.py`: His own records asked plainly, through a whole turn (a sweep, 2026-12-03): "how much is my electric bill usually?", "how many chickens do I have?", "what's on my calendar tomorrow?" and "how many cords will I need this winter?" went to the model. Now core/utility_bills.usual says his bill's average 
