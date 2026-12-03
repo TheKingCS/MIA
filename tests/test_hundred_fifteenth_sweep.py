@@ -73,7 +73,7 @@ def test_materials_follow_on_needs_a_build_before_it(monkeypatch):
 
 
 def test_the_generator_asked_fuel_first():
-    """"how long does a gallon of gas run a 2000 watt generator?" is the generator's runtime."""
+    """"how long does a gallon of gas run a 2000 watt generator?" is the generator's runtime, by any of its routes."""
     routes = [rx for name, rx, *rest in assistant_turn._OWN_TOOLS if name == "generator_runtime"]  # its every route
     for said in ("how long does a gallon of gas run a 2000 watt generator?",
                  "how long will 5 gallons of propane last my generator?",
