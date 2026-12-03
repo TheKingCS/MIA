@@ -21,7 +21,8 @@ A fresh review (2026-12-02) found numbers read from the wrong place; commas, inc
 and a foundation are now read as said (tests/test_review_of_the_house_and_land_sweeps.py).
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
-  burns a day; hooking a generator to the house and an emergency's food; walls' R-value, a wood stove's size, and
+  burns a day; hooking a generator to the house and an emergency's food; walls' R-value, an insulation's R-value for
+  its inches and the inches for an R (`r_value`, `R_PER_INCH`), a wood stove's size, and
   a house's heat load in BTU, worked out for the square feet said (`heat_load`); and a hoop greenhouse's heat
   (`greenhouse_heat`): its covering's loss by core/eng_calcs' greenhouse_heat, a night's propane and wood; and a
   woodshed's floor for the cords it holds (`woodshed_size`).
@@ -527,12 +528,63 @@ def woodshed_size(words: str) -> Optional[str]:
             "them.")
 
 
+# an inch of each insulation's R-value, (low, high): the usual published ranges (the US Department of Energy's and the
+# makers' figures), checked 2026-12-03; a sweep that day: "what's the r value of 6 inches of fiberglass?" went to
+# the model
+R_PER_INCH = (
+    (r"closed[- ]cell(?: spray)?(?: foam)?", "closed-cell spray foam", (6.0, 7.0)),
+    (r"open[- ]cell(?: spray)?(?: foam)?", "open-cell spray foam", (3.5, 3.7)),
+    (r"(?:blown|loose[- ]fill) fiberglass", "blown fiberglass", (2.2, 2.9)),
+    (r"fiberglass(?: batts?)?|fibreglass(?: batts?)?|batts?", "fiberglass batts", (3.1, 3.4)),
+    (r"(?:blown )?cellulose", "blown cellulose", (3.2, 3.8)),
+    (r"mineral wool|rock ?wool|roxul", "mineral wool", (3.0, 4.0)),
+    (r"xps|extruded polystyrene|pink board|blue board|foam ?board", "XPS foam board", (5.0, 5.0)),
+    (r"eps|expanded polystyrene|beadboard", "EPS foam board", (3.6, 4.2)),
+    (r"polyiso(?:cyanurate)?|foil[- ]faced foam", "polyiso board", (5.6, 6.5)),
+    (r"straw ?bales?|straw", "straw bale", (1.3, 1.6)),
+)
+_INCHES = r"(\d+(?:\.\d+)?|an?|one|two|three|four|five|six|eight|ten|twelve)\s*(?:inch(?:es)?|in\b|\")"
+
+
+def r_value(words: str) -> Optional[str]:
+    """Pure logic. The R-value of so many inches of an insulation he names ("6 inches of fiberglass": R-19 to R-20),
+    or the inches one takes for an R he names ("how many inches of cellulose for r-49?"), from `R_PER_INCH`; None
+    when his words give no insulation it knows or no figure."""
+    said = str(words or "")
+    kind = next(((name, per) for pattern, name, per in R_PER_INCH if re.search(rf"\b(?:{pattern})\b", said, re.I)), None)
+    if kind is None:
+        return None
+    name, (low, high) = kind
+    per = f"R-{low:g} an inch" if low == high else f"R-{low:g} to {high:g} an inch"
+    target = re.search(r"\br[- ]?(\d{1,2})\b", said, re.I)
+    inches = re.search(_INCHES, said, re.I)
+    words_n = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "ten": 10,
+               "twelve": 12}
+    if target and not inches:
+        r = int(target.group(1))
+        thick = f"{r / high:.1f}" if low == high else f"{r / high:.1f} to {r / low:.1f}"
+        return (f"R-{r} takes about {thick} inches of {name} ({per}). Installed right: batts filling the cavity "
+                "without gaps or squashing, and loose fill settled to its marked depth.")
+    if not inches:
+        return f"{name[:1].upper() + name[1:]} runs about {per}. Say the inches and I'll work out the R-value."
+    n = float(words_n.get(inches.group(1).lower(), inches.group(1)))
+    lo, hi = n * low, n * high
+    rated = f"R-{lo:.0f}" if round(lo) == round(hi) else f"R-{lo:.0f} to R-{hi:.0f}"
+    note = (" A batt squashed into a thinner cavity loses some, and gaps lose more." if "batt" in name else
+            " Loose fill settles: blow it to the depth the bag's chart gives for the R you want." if "blown" in name
+            else "")
+    return f"{n:g} inch{'es' if n != 1 else ''} of {name} is about {rated} ({per}).{note}"
+
+
 def house_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`RULES`), a house's heat load worked out for the square
-    feet said first (`heat_load`), a greenhouse's heat (`greenhouse_heat`), a woodshed's size (`woodshed_size`), or
-    None."""
+    feet said first (`heat_load`), a greenhouse's heat (`greenhouse_heat`), a woodshed's size (`woodshed_size`), an
+    insulation's R-value for its inches or the inches for an R (`r_value`), or None."""
     said = str(words or "")
     worked = heat_load(said) or greenhouse_heat(said) or woodshed_size(said)
+    if not worked and re.search(r"\br[- ]?values?\b[^?]*\b(?:inch|in\b|\")|\binch(?:es)?\b[^?]*\bfor r[- ]?\d", said,
+                                re.I):
+        worked = r_value(said)
     if worked:
         return worked
     for pattern, answer in RULES:

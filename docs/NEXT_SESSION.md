@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-11-30 (Opus on the PC: adventures, the 3D print business, the business desk)*
+*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and twentieth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -285,8 +285,15 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (a whole turn on throwaway data, the model stubbed; K-0533): still the model's there, his garden's plantings, a
   project's progress, today's solar and battery, his goals and streak (some may be question plans: read first).
   Then (sweeps 110 to 112): the bank's charge, today's solar, his projects, and logs as he goes (readings, rain,
-  jars, eggs, upkeep done, a meter, a bill paid). Still the model's from the turn probe: hours on a project, firewood
-  burned, sleep, the freezer's temperature, an IOU, a build half done. Each write needs his record named first.
+  jars, eggs, upkeep done, a meter, a bill paid). Then (sweeps 113 to 120, 2026-12-03; tools/turn_probe now
+  continues a conversation on "> "): a debt to a person, the freezer's temperature, a project finished, follow-ups
+  ("and a month?", "what about 300?", "and a freezer?", "what will it need?"), sleep said and asked, a cord burned,
+  a winter's propane, lye for an unnamed oil, a cow's day, a cure's salt, a solar system's price, what's left on a
+  project, his usual energy bill, his flock's count, a day's calendar, the winter's cords and days to his frost
+  (K-0535). Still the model's from the turn probe: an IOU to him ("Mike owes me $50": no store for money owed to him
+  outside orders; ask Zac before making one), "half done", savings' runway, "what should I work on today" (a
+  question plan), a goat's feed cost, honey this year, the weather on a day without a town. A follow-up that swaps
+  a thing for a span ("how many days until my 2 week vacation?" + "a month") predates these rounds; look at it.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

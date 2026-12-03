@@ -2337,8 +2337,11 @@ _OWN_TOOLS = (
                                   r"(?:firewood|woodpile) last(?: the winter)?|"
                                   # the winter's need (a whole-turn sweep, 2026-12-03: it went to the model): his own
                                   # burn against what he has, or the usual range and the ask
-                                  r"how (?:many cords(?: of (?:fire)?wood)?|much (?:fire)?wood) (?:will|do|would|should) "
-                                  r"(?:i|we) need(?: (?:this|for the|for this|for a|a|each|every) winter)?)\s*[?.!]*\s*$",
+                                  # ("how much wood do I need?" after a shed is lumber's: the review)
+                                  r"how (?:many cords(?: of (?:fire)?wood)?|much firewood) (?:will|do|would|should) "
+                                  r"(?:i|we) need(?: (?:this|for the|for this|for a|a|each|every) winter)?|how much wood "
+                                  r"(?:will|do|would|should) (?:i|we) need (?:this|for the|for this|for a|a|each|every) "
+                                  r"winter)\s*[?.!]*\s*$",
                                   re.I), False),
     # "is it a good day to work outside?": her forecast's own words (or her ask for his town, which a bare town answers:
     # core/her_asks), never the model's "can you tell me your city or zip code?"
@@ -3081,7 +3084,11 @@ _OWN_TOOLS = (
                                 r"(?:harvest|pick|dig))?)|how many days (?:to|until|till) (?:harvest|maturity) (?:for|on) "
                                 r"(?:my |the )?[a-z ]{3,25}?|how long (?:does it take )?(?:for )?(?:my |the )?[a-z ]{3,20}? "
                                 r"to (?:grow|mature))\s*[?.!]*\s*$", re.I), True),
-    ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:how many [a-z ]{3,20}? (?:(?:do|does|will|can) (?:i|you|we) get )?"
+    ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  # how long until his frost (a whole-turn sweep, 2026-12-03: it went to the model)
+                                  r"how (?:many (?:more )?(?:days|weeks)|long) (?:is it )?(?:until|till|to|before) (?:my|the|"
+                                  r"our) (?:last|first) (?:spring |fall )?frost(?: date)?\s*[?.!]*\s*$|"
+                                  r"how many [a-z ]{3,20}? (?:(?:do|does|will|can) (?:i|you|we) get )?"
                                   r"(?:from|off|per|on) (?:(?:one|a|each|1) )?(?:plant|vine|hill)|how much (?:do|does|will) "
                                   r"(?:a|one|each) [a-z ]{3,20}? plant (?:produce|yield|give|make)|how (?:much|many (?:lbs?|"
                                   r"pounds) of) seed potato(?:es)? (?:do|would|will|should) (?:i|we) (?:need|plant|buy)"
@@ -3389,16 +3396,17 @@ _OWN_TOOLS = (
                                   r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?)\s*[?.!]*\s*$", re.I), True),
     # a whole-turn sweep, 2026-12-03, each went to the model: the salt to cure meat (core/meat_cure, its weight read
     # or 5 lb said), the eggs over a span (get_eggs reads "this week", "last week", "this month"), and a bank's days
-    # a cure word said, any meat; plain salt only for a cured meat ("how much salt for sausage?" is its seasoning,
-    # core/making_food's: the suite)
+    # a cure word said, any meat; plain salt only for a cured meat that ends his question ("how much salt for
+    # sausage?" is its seasoning, core/making_food's: the suite; "salt for ham and bean soup" a dish: the review)
     ("meat_cure", re.compile(r"^\s*(?:hey mia,? )?how much (?:(?:curing salt|pink salt|prague powder|cure #1|cure no\.? 1|"
                              r"nitrite|cure)(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to|for) (?:cure |curing |dry "
                              r"cure )?[^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|pastrami|brisket|"
-                             r"venison|pork|meat)\b|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to (?:cure|dry "
-                             r"cure)|for curing) [^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|"
-                             r"pastrami|brisket|venison|pork|meat)\b|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? "
-                             r"for [^?]{0,30}?\b(?:bacon|ham|pork belly|corned beef|pastrami)\b)[^?]{0,30}\s*[?.!]*\s*$",
-                             re.I), True),
+                             r"venison|pork|meat)\b[^?]{0,30}|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to (?:cure|"
+                             r"dry cure)|for curing) [^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|"
+                             r"pastrami|brisket|venison|pork|meat)\b(?: (?:at home|myself|yourself))?|salt(?: (?:do|should|would) "
+                             r"(?:i|we) (?:need|use))? (?:for|on) (?:a |the |my |our |some |(?:\d+(?:\.\d+)?|a|one|two|five|ten) "
+                             r"(?:lbs?|pounds?|kg|kilos?) (?:of )?)?(?:homemade |home[- ]cured )?(?:bacon|ham|pork belly|corned "
+                             r"beef|pastrami))\s*[?.!]*\s*$", re.I), True),
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?) (?:did|have) (?:we|i|they|the hens|the "
                             r"chickens|the girls|my hens|our hens|the flock) (?:get|got|gotten|collect(?:ed)?|gather(?:ed)?|"
                             r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|so far(?: this week| this month)?|"
@@ -3773,6 +3781,10 @@ _OWN_TOOLS = (
                               r"people) (?:need|use|drink)(?: (?:a|per|each) day)?|how much (?:fire)?wood (?:does|will|would) "
                               r"(?:a|my|the|our) (?:wood ?stove|stove|fire ?place) (?:burn|use|go through)(?: (?:a|per|in a) "
                               r"(?:day|night|week))?|"
+                              # an insulation's R-value for its inches, or the inches for an R (a sweep, 2026-12-03)
+                              r"what(?:'s| is) the r[- ]?value of (?:\d+(?:\.\d+)?|an?|one|two|three|four|five|six|eight|ten|"
+                              r"twelve) ?(?:inch(?:es)?|in|\")(?: of)? [a-z -]{3,30}?|how many inches of [a-z -]{3,30}? (?:for|to "
+                              r"get|do (?:i|we) need for) (?:an? )?r[- ]?\d{1,2}|"
                               # walls' R-value, a house's BTU, a wood stove's size (a sweep, 2026-12-02)
                               r"what r[- ]?values? (?:for|should|do (?:i|we) (?:need|want) (?:for|in)) (?:my |the |exterior |"
                               r"outside |2x[46] )*walls?(?: be)?|how many btus? (?:to|do (?:i|we) need to|does it take to) heat "

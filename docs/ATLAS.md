@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2222 files, 464,245 lines; 2222 files describe themselves; 24,547 of 24,693 classes and functions are documented.
+2224 files, 464,450 lines; 2224 files describe themselves; 24,558 of 24,704 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,089 lines; 11,949 of 12,027 classes and functions documented
+850 files, 254,183 lines; 11,951 of 12,029 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-957 files, 126,584 lines; 10,216 of 10,284 classes and functions documented
+959 files, 126,695 lines; 10,225 of 10,293 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1509,6 +1509,7 @@
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
+- `tests/test_hundred_twentieth_sweep.py`: "How many days until my last frost?" went to the model (a whole-turn sweep, 2026-12-03). Now the garden's numbers route takes it and core/garden_facts._frost_in says the days (and weeks) to his next last spring or first fall frost, from the date he gave, or that this spring's has just gone by.
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
@@ -1819,6 +1820,7 @@
 - `tests/test_review_labs_5.py`: The fifth review's findings (2026-11-25), each kept fixed: a photo of an ordinary thing never gets a part's spec and the first part named wins; a check's question uses the same words its course was looked for by, and words a started course uses for itself stay its; a lab's why never takes a request 
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
 - `tests/test_review_of_round_115.py`: A fresh review of commit 0c5afd38 (2026-12-03) found: a lye question about a drain or an oil tank given a soap recipe (the soap gate let the bare word "oil" through), "what will it need?" sized by a 2x4 asked at the store or by "2x6 floor joists", a nap ("I just slept 2 hours") put over last night's
+- `tests/test_review_of_round_119.py`: A fresh review of commit ad5966bf (2026-12-03) found: a curing-salt recipe given for "how much salt for ham and bean soup?" or "a ham sandwich" (the plain-salt branch took a cured meat anywhere in a dish), "how much wood do I need?" after a shed's cost taken as firewood, and "1 week for 4 people" no
 - `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price

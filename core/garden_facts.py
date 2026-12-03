@@ -20,7 +20,7 @@ extension guides, said as rules of thumb:
 - **How far apart** (`spacing`): each crop's spacing from the Planner's plants a square foot, and its rows.
 - **The garden's numbers** (`garden_numbers`, a garden sweep 2026-12-01): a plant's yield (`plant_yield`, from the
   food plan's own figures), seed potatoes for a row (`SEED_POTATO_LB_A_FOOT`), how long seeds keep (`SEED_YEARS`), a
-  raised bed's depth, and his frost date as he gave it, or how to find it.
+  raised bed's depth, and his frost date as he gave it (how many days until it, `_frost_in`), or how to find it.
 - **How long a crop keeps** (`store_life`, `STORE`): potatoes, onions, squash and the rest, where and how
   (a sweep, 2026-12-01); fresh eggs in the shell, washed or not (`EGGS_KEEP`, `fresh_eggs`: never a dish of them,
   hatching or laying).
@@ -296,9 +296,35 @@ def plant_yield(words: str) -> Optional[str]:
     return None
 
 
+def _frost_in(context, which: str, mine: str, today: Optional[date] = None) -> str:
+    """How long until his next last spring frost or first fall frost, from the date he gave (core/planting_now's
+    reading of it: the coming spring's once this one is past, and next fall's once this fall's has gone by)."""
+    from core import planting_now
+
+    today = today or date.today()
+    if which == "last":
+        when = planting_now._frost(context, today)
+    else:
+        when = planting_now._first_frost(context, today)
+        if when is not None and when < today:
+            try:
+                when = when.replace(year=today.year + 1)
+            except ValueError:  # Feb 29
+                when = when.replace(year=today.year + 1, day=28)
+    if when is None:
+        return f"Your {which} frost is about {mine}, the date you gave me; I work the planting dates from it."
+    days = (when - today).days
+    if days < 0:  # the spring's frost a few weeks gone (core/planting_now keeps it in season): said as past
+        return f"Your last frost, about {when:%B} {when.day}, was {-days} days ago; the garden's season is on."
+    weeks = f", about {round(days / 7)} weeks" if days >= 14 else ""
+    return (f"Your {which} frost is about {when:%B} {when.day}, {when.year}: {days} day{'s' if days != 1 else ''} from "
+            f"today{weeks}. I work the planting dates from it.")
+
+
 def garden_numbers(context, words: str = "") -> str:
     """For a plant's yield, seed potatoes for a row (rows counted: "2 rows of 25 feet" is 50), how long vegetable
-    seeds keep (never chia, grass or flower seed), how deep a raised bed should be, or his frost date, whichever his
+    seeds keep (never chia, grass or flower seed), how deep a raised bed should be, or his frost date (and how long
+    until it, `_frost_in`), whichever his
     words ask (see the module's opening). Seeds' years also for "how long can I store seeds?" and "are my old seeds still good?". A seed "still good" only with "still" or "old", never "are pumpkin seeds good?"."""
     said = str(words or "")
     if re.search(r"\bseed potato(?:es)?\b", said, re.I):
@@ -340,6 +366,8 @@ def garden_numbers(context, words: str = "") -> str:
         first = str(config.get("garden.first_frost", "") if config is not None else "")
         which = "first" if re.search(r"\bfirst\b|\bfall\b", said, re.I) else "last"
         mine = first if which == "first" else last
+        if mine and re.search(r"\bhow (?:many (?:days|weeks)|long)\b", said, re.I):
+            return _frost_in(context, which, mine)  # "how many days until my last frost?" (a sweep, 2026-12-03)
         if mine:
             return f"Your {which} frost is about {mine}, the date you gave me; I work the planting dates from it."
         return (f"I don't have your {which} frost date yet. Your county extension office or a frost-date lookup by zip "
