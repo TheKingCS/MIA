@@ -161,7 +161,8 @@ def _wood_goods(m: Callable) -> str:
 # (what his words name, the sums), the most exact first
 ENTERPRISES = (
     (r"\b(?:meat chickens?|broilers?|cornish cross|meat birds?)\b", _meat_chickens),
-    (r"\b(?:profit|make|clear|earn)\w*\b[^?]*\b(?:a|per|each|on a|on each) dozen(?: eggs?)?\b|\bpay for (?:the |their )?"
+    (r"\b(?:profit|make|clear|earn)\w*\b[^?]*\b(?:a|per|each|on a|on each) dozen eggs?\b|(?=[^?]*\beggs?\b)[^?]*\bpay "
+     r"for (?:the |their )?"
      r"feed\b", _egg_dozen),
     # laying hens named or counted; "selling eggs" or "my hens" are his flock's own figures (get_eggs: the suite)
     (r"(?<!my )(?<!our )\b(?:laying hens?|layers|egg[- ]laying (?:hens|chickens)|\d+ hens)\b", _layers),

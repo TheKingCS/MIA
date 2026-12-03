@@ -44,8 +44,10 @@ _GOAT_WORD = re.compile(r"\b(?:goats?|does|bucks?|nann(?:y|ies)|wethers?|kidding
 # (what his words ask, the answer), checked in order, the urgent first; each needs its animal and its subject
 RULES = (
     # a whole-turn sweep, 2026-12-03: it went to the model
-    (r"\b(?:best|good|right|which)\b[^?]*\b(?:dogs?|breed)\b[^?]*\b(?:homestead|farm|livestock|guard\w*|protect\w*|"
-     r"chickens?|goats?|sheep|herd\w*)\b|\b(?:livestock guardian|guardian dog|farm dog)\b",
+    (r"^(?![^?]*\b(?:sick|bleed\w*|bit|bitten|bite|hurt|injur\w*|limp\w*|vomit\w*|snake|poison\w*|ate|eating|dying|"
+     r"dead|wound\w*|cut)\b)(?:[^?]*\b(?:best|good|right|which)\b[^?]*\b(?:dogs?|breed)\b[^?]*\b(?:homestead|farm|"
+     r"livestock|guard\w*|protect\w*|"
+     r"chickens?|goats?|sheep|herd\w*)\b|[^?]*\b(?:livestock guardian|guardian dog|farm dog)\b)",
      "A homestead dog by its job: to guard livestock from predators, a livestock guardian breed (Great Pyrenees, "
      "Anatolian Shepherd, Maremma, Akbash, Kangal) raised with the animals from a pup, which lives with them rather "
      "than in the house, and usually works in pairs; to move stock, a herding breed (Border Collie, Australian "

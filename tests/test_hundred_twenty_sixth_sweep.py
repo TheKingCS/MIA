@@ -5,7 +5,9 @@ tests.test_hundred_twenty_sixth_sweep
 A whole-turn sweep (2026-12-03) found these going to the model: how much rice to store for a family (now
 core/preparedness._one_staple, one staple's row of the year, for months too), pectin for a batch and cheese's time
 (core/making_facts), the best dog for a homestead (core/animal_care), and egg profit a dozen and the eggs that pay the
-feed (core/enterprise_sums._egg_dozen). And "for 6 months" was read as six people.
+feed (core/enterprise_sums._egg_dozen). And "for 6 months" was read as six people. Its fresh review: what he has
+is never the guide's year, a dozen bagels is never eggs, cheese kept or melted is never made, a hurt dog never the
+breed answer.
 """
 
 from __future__ import annotations
@@ -54,3 +56,17 @@ def test_egg_profit_a_dozen():
     said = enterprise_sums.enterprise(None, "how much profit on a dozen eggs?")
     assert said.startswith("A dozen eggs from laying hens takes about 4.4 lb of layer feed ($1.09 to $1.53)")
     assert "of the eggs pays the feed" in said
+
+
+def test_the_tenth_reviews_cases():
+    """What he has is never the guide's year; a dozen bagels is never eggs; cheese kept or melted is never made; a hurt
+    dog is never the breed answer (a fresh review of c48a94fd)."""
+    for said in ("how much rice do I have?", "how much salt should I have?"):
+        assert "food_for_a_year" not in _routes(said), said
+    assert enterprise_sums.enterprise(None, "how much can I make on a dozen bagels?") is None
+    for said in ("how long does cheese last in the fridge", "how long does it take cheese to melt"):
+        assert making_facts.making_rule(said) is None, said
+    for said in ("my guardian dog is bleeding", "my farm dog got bit by a snake"):
+        assert animal_care.care_rule(None, said) is None or not animal_care.care_rule(None, said).startswith(
+            "A homestead dog"), said
+    assert animal_care.care_rule(None, "do I need a livestock guardian dog?").startswith("A homestead dog by its job")

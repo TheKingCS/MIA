@@ -76,7 +76,8 @@ RULES = (
      "batch, about 4 to 6 cups of prepared fruit with the sugar it lists. Regular pectin needs its full sugar to set; "
      "low- or no-sugar pectin is made for less. Never double a batch (it won't set), measure the fruit and sugar "
      "exactly, and process the jars in a water bath for the time the recipe gives at your altitude."),
-    (r"\bhow long\b[^?]*\b(?:cheese|cheddar|mozzarella|ricotta)\b|\b(?:cheese|cheddar)\b[^?]*\bhow long\b",
+    (r"(?=[^?]*\b(?:make|making|made|age|aging|aged|ageing)\b)(?:\bhow long\b[^?]*\b(?:cheese|cheddar|mozzarella|"
+     r"ricotta)\b|\b(?:cheese|cheddar)\b[^?]*\bhow long\b)",
      "Cheese's time: fresh cheeses (queso blanco, ricotta, paneer, farmer's cheese) take about an hour and are eaten "
      "within a week; mozzarella 1 to 2 hours; a hard cheese like cheddar 4 to 6 hours to make, pressed overnight, then "
      "aged in a cool, damp place (50 to 55 F): at least 60 days if made from raw milk (the US rule), and 3 to 12 months "

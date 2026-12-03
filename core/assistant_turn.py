@@ -4340,7 +4340,7 @@ _OWN_TOOLS = (
     # one staple (preparedness._one_staple; a whole-turn sweep, 2026-12-03: it went to the model)
     ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?how (?:much|many (?:pounds|lbs) of) (?:white |brown )?(?:rice|wheat|"
                                    r"oats|flour|pasta|beans|lentils|sugar|honey|salt|powdered milk|cooking oil) (?:do|should|"
-                                   r"would|will) (?:i|we) (?:need to )?(?:store|stock ?pile|put (?:away|by)|keep|have)"
+                                   r"would|will) (?:i|we) (?:need to )?(?:store|stock ?pile|put (?:away|by)|keep)"
                                    r"(?: on hand)?(?: (?:for|to feed) (?:a family of (?:\d{1,2}|two|three|four|five|six)|"
                                    r"(?:\d{1,2}|two|three|four|five|six) (?:people|of us)|us|me|my family|our family))?(?: "
                                    r"(?:for|to last) (?:a|one|1) year| (?:for|to last) (?:\d{1,2}|six|three|nine) months?)?"
