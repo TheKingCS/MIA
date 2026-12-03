@@ -1238,8 +1238,13 @@ PLANS: tuple[Plan, ...] = (
           "What could I accomplish today that would make the biggest difference in my long-term goals?",
           "What would be a worthwhile mission today?", "What should I focus on right now?",
           "What's on my plate today?", "What do I need to do today?", "What's most important today?",
-          "Plan my day.", "Help me plan my day."),  # a life sweep, 2026-12-01: "plan my day" had gone to the model
-         r"\b(today|right now|priorit|focus on|deadlines?)\b", _today),
+          "Plan my day.", "Help me plan my day.",  # a life sweep, 2026-12-01: "plan my day" had gone to the model
+          # free time and what needs him (a whole-turn sweep, 2026-12-03: each went to the model with no plan)
+          "I have two hours, what should I work on?", "I have an hour free.", "What should I do this afternoon?",
+          "What needs my attention?", "Anything I should know?"),
+         r"\b(today|right now|priorit|focus on|deadlines?|(?:do|work on|get done) this (?:afternoon|morning|evening)|"
+         r"(?:i|we) (?:have|'ve got|got) (?:an?|one|two|three|a couple(?: of)?|a few) (?:free )?hours?|free time|"
+         r"needs? my attention)\b", _today),
     Plan("week review", "How the week went",
          ("What did I accomplish this week?", "What has changed in my life since last week?",
           "What accomplishments have I earned recently?", "How did my week go?", "What did I get done this week?"),

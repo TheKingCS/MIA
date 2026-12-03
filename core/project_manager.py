@@ -17,7 +17,7 @@ Task whose project_id no longer resolves just stops showing up under
 any Project, but isn't deleted itself.
 
 The hours he puts into a project are its time log (`ProjectManager.log_time`, 2026-11-25; core/project_time.py
-reads and says them).
+reads and says them). A project's next step (`next_step`, a sweep 2026-12-03) is its first open task.
 """
 
 from __future__ import annotations
@@ -325,3 +325,34 @@ class ProjectManager:
     def all_projects(self) -> list[Project]:
         """Every project, soonest due first (those with no due date last; a missing one, saved as None, too)."""
         return sorted(self._projects, key=lambda p: (not p.due_date, p.due_date or ""))
+
+
+def next_step(context, words: str) -> Optional[str]:
+    """For "what's the next step on the shed?" (a whole-turn sweep, 2026-12-03: it went to the model): the project
+    his words name (each word of its name said, a plural's s aside; one project only), its first open task (soonest
+    due first, then as added) and how many are left; asked to add the first one when it has none. None when his words
+    name none of his projects (the model's)."""
+    import re
+
+    projects = getattr(context, "projects", None)
+    tasks = getattr(context, "tasks", None)
+    if projects is None or tasks is None:
+        return None
+    said = set(w.rstrip("s") for w in re.findall(r"[a-z0-9]{2,}", str(words or "").lower()))
+    plain = {"project", "the", "my", "build", "building"}
+    named = [p for p in projects.all_projects() if
+             [w for w in re.findall(r"[a-z0-9]{2,}", p.name.lower()) if w not in plain] and
+             all(w.rstrip("s") in said for w in re.findall(r"[a-z0-9]{2,}", p.name.lower()) if w not in plain)]
+    if len(named) != 1:
+        return None
+    project = named[0]
+    open_ = sorted((t for t in tasks.tasks_for_project(project.project_id) if not t.done),
+                   key=lambda t: (not t.due_date, t.due_date or "", t.created_at or ""))
+    if not open_:
+        return (f"{project.name} has no open steps. Add the next one (\"add pour the footings to the "
+                f"{project.name.lower()}\") and I'll keep you on it.")
+    first = open_[0]
+    due = f", due {first.due_date}" if first.due_date else ""
+    more = f" Then {len(open_) - 1} more." if len(open_) > 1 else " That's the last open step."
+    return f"Next on {project.name}: {first.title}{due}.{more}"
+

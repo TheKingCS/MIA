@@ -1666,6 +1666,12 @@ _ORDER_MARK = re.compile(r"^\s*(?:hey mia,? )?(?:mark (?P<who>[A-Za-z][a-z]+(?: 
                          r"done|delivered|finished|cancell?ed|picked up)|(?P<who2>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s "
                          r"order is (?P<st2>ready|done|delivered|finished|cancell?ed|picked up)|(?P<who3>[A-Z][a-z]+(?: "
                          r"[A-Z][a-z]+)?) (?P<st3>picked up) (?:his|her|their) order)\s*[.!]?\s*$", re.I)
+# "what's the next step on the shed?": his project's first open task (core/project_manager.next_step; a sweep,
+# 2026-12-03: it went to the model)
+_PROJECT_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?next (?:step )?(?:on|for|with) (?:the |my |our )?"
+                           r"(?P<what>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?|what (?:do|should) (?:i|we) do next on (?:the |"
+                           r"my |our )?(?P<what2>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?|what(?:'s| is) left (?:to do )?on "
+                           r"(?:the |my |our )?(?P<what3>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?)\s*[?.!]*\s*$", re.I)
 # "when is Mike's order due?": that customer's open orders (list_orders, a sweep, 2026-12-03: it went to the model)
 _ORDER_DUE = re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is|are|'s) (?P<who>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s? orders? "
                         r"due|when do (?:i|we) (?:owe|need to (?:deliver|finish|have)) (?P<who2>[A-Za-z][a-z]+(?: "
@@ -5280,8 +5286,9 @@ def _own_tool_reply(context, prompt: str):
     business book, as the invoice is), "add an order for 2 birdhouses for Mike" or "Mike ordered a bench" (a customer of his: `_ORDER_ADD`,
     `_ORDER_ORDERED`: add_order, which asks
     for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
-    order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over). Which of `_OWN_TOOLS` answers is
-    `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
+    order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
+    "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his).
+    Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
         from core import homestead_health
@@ -5955,6 +5962,17 @@ def _own_tool_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't mark the order")
                 return None
+    stepped = _PROJECT_NEXT.match(said)
+    if stepped:
+        from core.project_manager import next_step
+
+        try:  # "what's the next step on the shed?": only a project of his (a sweep, 2026-12-03)
+            step = next_step(context, stepped.group("what") or stepped.group("what2") or stepped.group("what3"))
+        except Exception:
+            log.exception("Couldn't find the project's next step")
+            step = None
+        if step:
+            return step
     due = _ORDER_DUE.match(said)
     who = due and (due.group("who") or due.group("who2") or due.group("who3"))
     if who and any(all(w in name for w in who.lower().split()) for name in customers) and \

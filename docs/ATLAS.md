@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2255 files, 468,229 lines; 2255 files describe themselves; 24,717 of 24,863 classes and functions are documented.
+2256 files, 468,330 lines; 2256 files describe themselves; 24,721 of 24,867 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,069 lines; 11,978 of 12,056 classes and functions documented
+850 files, 256,123 lines; 11,979 of 12,057 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-990 files, 128,588 lines; 10,357 of 10,425 classes and functions documented
+991 files, 128,635 lines; 10,360 of 10,428 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1501,6 +1501,7 @@
 - `tests/test_hundred_forty_fifth_sweep.py`: His orders kept and marked by voice (a sweep, 2026-12-03): "add an order for 2 birdhouses for Mike" and "mark Mike's order done" went to the model, which had no tool to keep an order. Now add_order keeps one (order.add, undoable): what and how many, for a customer he has (else asked to add them firs
 - `tests/test_hundred_forty_first_sweep.py`: Growing and raising food, through a whole turn (a sweep, 2026-12-03): "what seeds should I start this month?", "what's the incubator temperature?", "when do I need to rotate my pasture?" and "what's my food self sufficiency?" went to the model. Now the seeds are his seed-starting dates from his fros
 - `tests/test_hundred_forty_fourth_sweep.py`: What the homestead produced, through a whole turn (a sweep, 2026-12-03): "how much is my garden worth?", "how much did I save by growing my own food?", "how many pounds of food did I grow?", "what's my best producing crop?", "what's my egg cost per dozen?" and "log 12 eggs today" went to the model. 
+- `tests/test_hundred_forty_ninth_sweep.py`: What to do with his time, through a whole turn (a sweep, 2026-12-03): "I have two hours, what should I work on?", "what should I do this afternoon?" and "what needs my attention?" had no plan and went to the model, and "what's the next step on the shed?" too. The first three are now the today plan's
 - `tests/test_hundred_forty_second_sweep.py`: Off grid and making money, through a whole turn (a sweep, 2026-12-03): "how do I heat my house without power?", "how much water do I need per person?", "what can I build and sell?", "how much is my time worth?", "what's a good first homestead project?", "how do I save seeds from tomatoes?" and "when
 - `tests/test_hundred_forty_seventh_sweep.py`: His money asked plainly, through a whole turn (a sweep, 2026-12-03): "when will my truck be paid off?", "I spent $40 at Tractor Supply", "what did I spend at Tractor Supply?", "what's my monthly budget?" and "how can I cut my spending?" went to the model. Now one debt's payoff is its own minimum's (
 - `tests/test_hundred_forty_sixth_sweep.py`: The homestead's how-tos, through a whole turn (a sweep, 2026-12-03): a truck's brakes grinding, a chainsaw throwing its chain, a chickens' waterer that won't freeze, splitting firewood, bread with no yeast, cheese from goat milk, mice in the barn and what's eating the tomatoes went to the model. Eac
