@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2239 files, 466,088 lines; 2239 files describe themselves; 24,639 of 24,785 classes and functions are documented.
+2240 files, 466,228 lines; 2240 files describe themselves; 24,644 of 24,790 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,946 lines; 11,963 of 12,041 classes and functions documented
+850 files, 255,037 lines; 11,965 of 12,043 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-974 files, 127,570 lines; 10,294 of 10,362 classes and functions documented
+975 files, 127,619 lines; 10,297 of 10,365 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1511,6 +1511,7 @@
 - `tests/test_hundred_thirtieth_sweep.py`: His day and his money, through a whole turn (a sweep, 2026-12-03): "what chores do I have today?" and "what needs doing today?" (now get_today, everything due today), "what needs fixing around here?" (the upkeep that's due), "how much did the homestead make this month?", "what did I spend on the tru
 - `tests/test_hundred_thirty_first_sweep.py`: The truck and the house, through a whole turn (a sweep, 2026-12-03): changing a tire, bleeding brakes and what oil the truck takes (core/truck_facts), replacing an outlet, wiring a light switch and a dryer's breaker (core/house_fixes, each with the breaker off and tested first, and an electrician fo
 - `tests/test_hundred_thirty_second_sweep.py`: "How many pushups did I do this week?" and "what can I make with chicken and rice?" went to the model (a whole-turn sweep, 2026-12-03). Now an exercise's reps over a period come from his logged sessions (core/assistant_life_actions.exercise_total, "none logged" for one he hasn't), and foods named ar
+- `tests/test_hundred_thirty_third_sweep.py`: The house's trouble and his own doings, through a whole turn (a sweep, 2026-12-03): "why is my outlet not working?" and "my dryer won't start" reached core/house_fixes with no rule to say, "my dryer keeps tripping the breaker" got nothing, and "did I feed the chickens today?" went to the model. Now 
 - `tests/test_hundred_twelfth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "changed the oil in the truck", "the truck is at 84000 miles" and "I paid the electric bill $120" went to the model though a tool keeps each. Now core/assistant_turn._told_reply reads them into complete_maintenance_task, log_main
 - `tests/test_hundred_twentieth_sweep.py`: "How many days until my last frost?" went to the model (a whole-turn sweep, 2026-12-03). Now the garden's numbers route takes it and core/garden_facts._frost_in says the days (and weeks) to his next last spring or first fall frost, from the date he gave, or that this spring's has just gone by.
 - `tests/test_hundred_twenty_eighth_sweep.py`: "What can I sell this weekend?" got a plan about the weekend (a whole-turn sweep, 2026-12-03), and "what do I have to sell?" went to the model; both are what he has on hand to sell, market_offer's answer from his records.

@@ -18,7 +18,7 @@ A message that's only what they did is answered here (`reply`). One that also as
 usual, and afterwards the activities are kept and the one offer made (`offer_after`), never counting a routine
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
 private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects) and
-never "I didn't".
+never "I didn't". "Did I feed the chickens today?" is read back from that history (`did_ask`).
 """
 
 from __future__ import annotations
@@ -206,6 +206,74 @@ def _days_done(context, wanted: str, today: date) -> set:
         log.exception("Couldn't read the history for repeats")
         return set()
     return {e.at[:10] for e in found if (e.payload or {}).get("key") == wanted and e.at[:10] != today.isoformat()}
+
+
+# "did I feed the chickens today?" read back from what he said he did (a whole-turn sweep, 2026-12-03: it went to the
+# model)
+DID_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:did|have) (?:i|we) (?:already |remember to |get to )?(?P<what>[a-z][a-z' -]{2,40}?)"
+                     r"(?: (?P<when>today|yesterday|this morning|tonight|this week))?\s*[?.!]*\s*$", re.I)
+_PAST = {"feed": "fed", "do": "did", "take": "took", "make": "made", "run": "ran", "buy": "bought", "pay": "paid",
+         "sweep": "swept", "hang": "hung", "put": "put", "split": "split", "get": "got", "set": "set", "give": "gave",
+         "shut": "shut", "lock": "locked", "close": "closed", "check": "checked", "collect": "collected",
+         "gather": "gathered", "water": "watered", "clean": "cleaned", "mow": "mowed", "fix": "fixed",
+         "change": "changed", "empty": "emptied", "call": "called", "order": "ordered", "plant": "planted"}
+
+
+def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """For "did I feed the chickens today?": whether he said he did it that day (his `did` history, by the activity's
+    words, the verb in its past form), else when he last did, within REPEAT_DAYS; None when his words don't ask this
+    or name nothing he could have said he did (a feeling, a thought), or a dose (his health record's)."""
+    from core.life_events import events_for
+
+    found = DID_ASK.match(str(words or ""))
+    if not found:
+        return None
+    asked = found.group("what").lower().split()
+    if not asked or asked[0] in ("i", "you", "we", "it", "that", "this", "ever", "really", "just", "not", "say",
+                                 "tell", "mention", "forget", "miss", "lose", "win", "like", "love", "think", "know"):
+        return None
+    if re.search(r"\b(?:meds?|medications?|medicines?|pills?|vitamins?|insulin|dose|shot)\b", " ".join(asked)):
+        return None  # a dose is his health record's (doses taken), never this history's
+    verb = _PAST.get(asked[0], asked[0])
+    wanted = set(key(" ".join([verb] + asked[1:])).split())
+    if len(wanted) < 2:
+        return None  # a verb alone ("did I eat?") is the model's
+    today = today or date.today()
+    when = (found.group("when") or "today").lower()
+    day = today - timedelta(days=1) if when == "yesterday" else today
+    since = (today - timedelta(days=REPEAT_DAYS)).isoformat()
+    try:
+        events = events_for(context, since=since, types=[EVENT])
+    except Exception:  # noqa: BLE001  no history to read: the model's
+        log.exception("Couldn't read what he did")
+        return None
+    hits = sorted((e.at for e in events if wanted <= set(str((e.payload or {}).get("key", "")).split())), reverse=True)
+    what = " ".join([verb] + asked[1:])
+    if when == "this week":
+        start = (today - timedelta(days=today.weekday())).isoformat()
+        week = [at for at in hits if at[:10] >= start]
+        return (f"Yes: you said you {what} {len(week)} time{'s' if len(week) != 1 else ''} this week, the last on "
+                f"{_day_said(week[0][:10], today)}." if week else f"Not that you've told me this week.")
+    on_day = [at for at in hits if at[:10] == day.isoformat()]
+    if on_day:
+        clock = on_day[0][11:16]
+        return f"Yes: you said you {what} {when}" + (f", at {clock}." if clock else ".")
+    if hits:
+        return (f"Not that you've told me {when}. The last time you said you {what} was "
+                f"{_day_said(hits[0][:10], today)}.")
+    return (f"Not that you've told me: nothing about that in the last {REPEAT_DAYS} days. Say \"I {what}\" when you "
+            "do, and I'll keep it.")
+
+
+def _day_said(iso: str, today: date) -> str:
+    """Pure logic. A day as said: today, yesterday, a weekday this week, else the date."""
+    day = date.fromisoformat(iso)
+    gap = (today - day).days
+    if gap == 0:
+        return "today"
+    if gap == 1:
+        return "yesterday"
+    return f"{day:%A}" if gap < 7 else f"{day:%b} {day.day}"
 
 
 def _keep(context, what: str) -> None:

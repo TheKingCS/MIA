@@ -87,7 +87,24 @@ RULES = (
      "cap). A two-handle faucet drips from a worn washer or seat; a single-handle one has a cartridge (or a ball) with "
      "O-rings: take the old part to the hardware store and match it, or the brand's replacement. Grease the O-rings "
      "with plumber's grease going back together. A drip at the base, not the spout, is the O-ring."),
-    (r"\bbreakers?\b[^?]*\b(?:keeps? tripping|trips? (?:a lot|often|every|when|again)|won'?t (?:stay|reset))\b",
+    # a dead outlet, and a dryer that won't start or heat (a whole-turn sweep, 2026-12-03: each went to the model)
+    (r"\b(?:outlets?|receptacles?|plugs?)\b[^?]*\b(?:not working|stopped working|quit working|dead|no power|won'?t "
+     r"work|doesn'?t work|isn'?t working)\b|\bno power\b[^?]*\b(?:outlets?|receptacles?)\b",
+     "An outlet with no power, easiest first: see if a wall switch controls it; press reset on every GFCI outlet "
+     "nearby (kitchen, bath, garage, outdoors and basement; one GFCI can feed others downstream); look in the panel for "
+     "a breaker sitting in the middle (push it fully off, then on). Still dead: a loose wire, often a push-in "
+     "connection, at that outlet or the one before it on the circuit; that's breaker off and tested before opening the "
+     "box, or an electrician. Warm, buzzing, scorched or a burning smell: breaker off now and call one."),
+    (r"\bdryer\b[^?]*\b(?:won'?t (?:start|turn on|run|spin|heat\w*|dry)|not (?:starting|heating|drying|spinning)|isn'?t "
+     r"(?:heating|drying|starting|spinning)|doesn'?t (?:heat|dry|start|spin)|no heat|takes forever)\b",
+     "A dryer that won't start or won't heat: unplug it (and shut the gas) before opening it. Won't start: both halves "
+     "of its double breaker, the door latch and its switch, the start switch, then the thermal fuse (a clogged vent "
+     "blows it). Spins but no heat: an electric dryer's heating element or thermal fuse, or one half of its breaker "
+     "tripped (the drum runs on 120 V, the heat needs 240); a gas dryer's igniter or valve coils. Takes forever: a "
+     "clogged vent or lint duct, so clean it all the way outside first; lint is a fire risk. A gas smell: leave and call "
+     "the gas company."),
+    (r"\bbreakers?\b[^?]*\b(?:keeps? tripping|trips? (?:a lot|often|every|when|again)|won'?t (?:stay|reset))\b|\bkeeps? "
+     r"tripping (?:the |my |a |its )?breakers?\b|\btrips? (?:the |my |its )?breakers?\b",
      "A breaker that keeps tripping is protecting something: an overload (too much on one circuit: a heater, a hair "
      "dryer and a microwave together; move a load to another circuit), a short (it trips the moment it's reset, or "
      "when one thing is plugged in: unplug that thing), or a ground fault. Don't keep resetting it or swap it for a "
