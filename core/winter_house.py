@@ -14,6 +14,8 @@ The house through a freeze, in code (a winter sweep, 2026-12-02: each went to th
   gallons a day for a furnace in cold weather), a tank's percent left read; so many pounds on a grill, heater or camp
   stove; the tank filled to 80%. A fresh review (2026-12-02) fixed a grill's tank said as a furnace's, tonight's low
   read from this morning's, and Fahrenheit advice to a Celsius forecast.
+- **A winter's propane** (`propane_winter`, a sweep 2026-12-03): a house's winter heat (40 to 80 million BTU) through
+  a 95% furnace, in gallons and at his price or a typical one.
 - **Banking a wood stove** (`bank_stove`): an overnight burn, safely.
 
 Typical figures, said as such. Read only.
@@ -136,11 +138,37 @@ LB_A_GALLON = 4.24
 GRILL_BTU = 25_000  # a gas grill at medium
 
 
+WINTER_MMBTU = (40, 80)  # a house's heat for a winter, in millions of BTU delivered (as core/follow_on.heat_winter)
+
+
+def propane_winter(context, words: str = "") -> str:
+    """For "how much propane will I use this winter?" (a whole-turn sweep, 2026-12-03: it went to the model): a
+    house heated by propane, a winter's heat (`WINTER_MMBTU`) through a 95% furnace (core/heat_cost's propane), in
+    gallons and at his own price a gallon when he's said one, else a typical one said as typical."""
+    from core import heat_cost
+    from core.region import money
+
+    fuel = next(f for f in heat_cost.FUELS if f.id == "propane")
+    low, high = (m * 1_000_000 / (fuel.btu * fuel.efficiency) for m in WINTER_MMBTU)
+    his = heat_cost._his_price(context, fuel)
+    price = his if his else fuel.price
+    whose = "at your" if his else "at a typical"
+    return (f"Heating a house with propane through a winter takes about {low:,.0f} to {high:,.0f} gallons ({WINTER_MMBTU[0]} "
+            f"to {WINTER_MMBTU[1]} million BTU through a 95% furnace): about {money(round(low * price), ',.0f')} to "
+            f"{money(round(high * price), ',.0f')} {whose} {money(price)} a gallon. A small tight house "
+            "is at the low end, a big drafty one or an older 80% furnace past the high; a water heater adds about 200 "
+            "to 300 gallons a year, a range about 30 to 60. Your own fill-ups say which you are."
+            + ("" if his else f" Tell me yours (\"propane is {money(2.6)} a gallon here\") for your cost."))
+
+
 def propane_lasts(context, words: str = "") -> str:
     """For "how long will 100 gallons of propane last?": the days at a house's usual winter burn
     (`HOUSE_GALLONS_A_DAY`); so many pounds (a 20 lb tank, a 1 lb bottle) on a grill, heater or stove, by its BTU when
     said, else a grill at medium (`GRILL_BTU`); a tank's size with the percent left read as the gallons in it; a tank
-    of 100 gallons or more filled to 80%."""
+    of 100 gallons or more filled to 80%. A winter's use asked ("how much propane will I use this winter?") is
+    `propane_winter`'s."""
+    if re.search(r"\bhow much (?:propane|lp)\b[^?]*\b(?:winter|year|season)\b", str(words or ""), re.I):
+        return propane_winter(context, words)
     said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
     found = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(gal(?:lons?)?|lb|lbs|pounds?)\b", said, re.I)
     if not found:

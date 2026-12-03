@@ -171,7 +171,9 @@ def merged(prev: str, x: str) -> Optional[str]:
     "that"; a sentence of his, `_NOT_A_THING`, never), a bare month as a period, a voltage for its one voltage ("and on 12 volts?", his unit kept), or a size for the thing's
     own (the last) size; None when they can't be joined or his last words weren't a
     question. A number and unit for its own (`_unit_swap`), a bare number for a house's square feet or a system's
-    kilowatts or a count of candles, jars or beds (`_bare_figure`), a cord for its cord (`_cord_swap`), a choice's
+    kilowatts or a count of candles, jars or beds, or the one figure in feet, miles, gallons, acres, hours or pounds
+    (`_bare_figure`), a cord for its cord (`_cord_swap`), a length of time for its one length of time ("and a
+    month?": `_span_swap`), an appliance for its one appliance ("and a freezer?": `_appliance_swap`), a choice's
     thing, a tool or a food for its own ("should I get..." is a question too: `_swap_choice`), an animal or a farm good for its own kind
     (`_kind_swap`), "we already have a well" said with the question (`_HAS`), and a count, people or how often
     swapped for its own (`_count_swap`: "3 dozen" for "a dozen" too); a bare number
@@ -205,7 +207,8 @@ def merged(prev: str, x: str) -> Optional[str]:
     unit = _unit_swap(prev, x)  # "what about 20 inches?" after a 16 inch log (the twenty-sixth sweep)
     if unit is not None:
         return unit
-    swapped = _bare_figure(prev, x) or _cord_swap(prev, x)  # "what about 2500?", "a face cord?" (a sweep, 2026-12-01)
+    swapped = (_bare_figure(prev, x) or _cord_swap(prev, x)  # "what about 2500?", "a face cord?" (a sweep, 2026-12-01)
+               or _span_swap(prev, x) or _appliance_swap(prev, x))  # "and a month?", "and a freezer?" (2026-12-03)
     swapped = swapped or _swap_choice(prev, x)  # "what about rabbits?" after goats or pigs (2026-12-02)
     if swapped:
         return swapped
@@ -293,7 +296,10 @@ def _unit_swap(prev: str, x: str) -> Optional[str]:
 _FIGURE_UNIT = re.compile(r"\s*(?:square[- ]f(?:ee|oo)t|sq\.? ?ft|sqft|kw\b|kilowatts?|"
                           # a count of a thing his sums count (2026-12-02: "what about 24?" after 12 candles)
                           # (never animals: those are `_kind_swap`'s, which leaves "2 goats and a horse" unclear)
-                          r"(?:\w+\s+)?(?:candles|jars|tins|trays|hives|bales|beds|panels)\b)", re.I)
+                          r"(?:\w+\s+)?(?:candles|jars|tins|trays|hives|bales|beds|panels)\b|"
+                          # a run, a trip, fuel or land in its own unit (a whole-turn sweep, 2026-12-03: "what about
+                          # 300?" after "how many fence posts for 200 feet?")
+                          r"(?:feet|foot|ft\b|miles?\b|mi\b|gallons?|gal\b|acres?|hours?\b|lb\b|pounds?))", re.I)
 
 
 def _swap_choice(prev: str, x: str) -> Optional[str]:
@@ -340,6 +346,39 @@ def _bare_figure(prev: str, x: str) -> Optional[str]:
     if not bare or len(numbers) != 1 or not _FIGURE_UNIT.match(prev[numbers[0].end():]):
         return None
     return prev[:numbers[0].start()] + bare.group(1) + prev[numbers[0].end():]
+
+
+_SPAN = r"(?:a|an|one|two|three|four|five|six|\d{1,3})\s+(?:days?|weeks?|months?|years?)"
+
+
+def _span_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. A length of time for the question's one length of time ("a month" for "2 weeks", after "how much
+    water should I store for 2 weeks?"); None when the follow-up isn't one, the question has none or two, or nothing
+    would change. Never a period of his records ("this month" is `only_period`'s), and never a rate ("a dozen eggs a
+    day"): a length said with "a" counts only after "for", "over", "in" or "through"."""
+    said = re.fullmatch(rf"(?:for |over |about )?({_SPAN})", x.strip(" ?.!"), re.I)
+    own = [m for m in re.finditer(rf"\b{_SPAN}\b", prev, re.I)
+           if not re.match(r"an?\b", m.group(0), re.I)  # "a dozen eggs a day" is a rate, never a length (the suite)
+           or re.search(r"\b(?:for|over|in|through|lasting)\s+$", prev[:m.start()], re.I)]
+    if not said or len(own) != 1:
+        return None
+    out = prev[:own[0].start()] + said.group(1) + prev[own[0].end():]
+    return out if out.lower() != prev.lower() else None
+
+
+_APPLIANCES = (r"(?:chest |upright |mini )?(?:fridge|refrigerator|freezer)|well pump|sump pump|cpap|incubator|heat lamp|"
+               r"(?:electric )?fence charger|dehumidifier|space heater|window air conditioner|tv|laptop")
+
+
+def _appliance_swap(prev: str, x: str) -> Optional[str]:
+    """Pure logic. An appliance for the question's one appliance ("a freezer" for "a fridge", after "how many solar
+    panels do I need for a fridge?"), its article kept as said; None otherwise."""
+    said = re.fullmatch(rf"(?:a |an |the |my )?({_APPLIANCES})", x.strip(" ?.!"), re.I)
+    own = list(re.finditer(rf"\b({_APPLIANCES})\b", prev, re.I))
+    if not said or len(own) != 1:
+        return None
+    out = prev[:own[0].start()] + said.group(1) + prev[own[0].end():]
+    return out if out.lower() != prev.lower() else None
 
 
 def _cord_swap(prev: str, x: str) -> Optional[str]:

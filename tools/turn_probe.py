@@ -14,7 +14,8 @@ It runs under a throwaway `MIA_HOME` (core/data_root), so no real data folder is
 A "model" line may still be a question plan (looked up in code, phrased by the model); read the sentence before
 building an answer for it.
 
-    .venv\\Scripts\\python -m tools.turn_probe sentences.txt      (one sentence a line; # starts a comment)
+    .venv\\Scripts\\python -m tools.turn_probe sentences.txt      (one sentence a line; # starts a comment;
+                                                                  "> " starts a follow-up in the same conversation)
 """
 
 from __future__ import annotations
@@ -43,16 +44,28 @@ class StubModel:
 
 
 def probe(sentences: list[str]) -> list[tuple[str, str, str]]:
-    """Each sentence through a whole turn on throwaway data: (sentence, "code" or "model", the reply's start)."""
+    """Each sentence through a whole turn on throwaway data: (sentence, "code" or "model", the reply's start). A
+    sentence starting "> " continues the conversation before it (a follow-up: "> what about for 4 people?"); any other
+    starts a new one."""
     from core import assistant_turn
     from tests import live_model_check
 
     context = live_model_check._build_context()
     live_model_check._seed_fixtures(context)
     context.llm = StubModel()
+    if getattr(context, "health", None) is None:  # the live check has none; sleep said reaches code only with one
+        import tempfile
+
+        from core.health_manager import HealthStore
+
+        context.health = HealthStore(context, data_dir=Path(tempfile.mkdtemp(prefix="mia_turn_probe_health_")))
     rows = []
+    conversation = None
     for said in sentences:
-        conversation = context.conversations.start_new_active_conversation()
+        if said.startswith("> ") and conversation is not None:
+            said = said[2:].strip()  # the same conversation: a follow-up
+        else:
+            conversation = context.conversations.start_new_active_conversation()
         try:
             turn = assistant_turn.run_assistant_turn(context, conversation, said)
             reply = " ".join(str(r) for r in (getattr(turn, "replies", None) or []))

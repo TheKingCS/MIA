@@ -50,6 +50,12 @@ COST_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |so )?(?:how much (?:would|will
                       r"(?:cost|run(?: me)?|be)|what (?:would|will|does) (?:that|it|those|they) (?:cost|run me)|what(?:'s| is| would "
                       r"be) the cost(?: of that)?|what(?:'s| is) (?:that|it) going to cost)(?: to (?:set up|start|get "
                       r"started|buy|build))?(?: me)?\s*[?.!]*\s*$", re.I)
+# "what will it need?" after a build's cost (a whole-turn sweep, 2026-12-03: it went to the model, though the cost's
+# own answer says to ask for its materials)
+MATERIALS_ASK = re.compile(r"^\s*(?:and |ok,? |okay,? |so )?(?:what (?:will|would|does) (?:it|that|that build|it all) "
+                           r"(?:need|take)|what (?:materials|lumber|supplies) (?:will|would|does) (?:it|that) (?:need|take)|"
+                           r"what (?:will|would|do) (?:i|we) need (?:for it|for that|to build (?:it|that))|what(?:'s| is) "
+                           r"(?:the|its) (?:materials? list|cut list))\s*[?.!]*\s*$", re.I)
 PROJECT_ASK = re.compile(r"^\s*(?:ok,? |okay,? |great,? |good,? |let'?s )?(?:make (?:it|that|this) (?:a|my|into a) project|"
                          r"start (?:it|that|this) as a project|start (?:that|the|this) project|let'?s (?:build|do) (?:it|"
                          r"that))\s*[.!]?\s*$", re.I)
@@ -146,7 +152,7 @@ WEEK_ASK = re.compile(r"^\s*(?:and |ok,? |so )?(?:how much (?:is that |would tha
 
 
 def kind(prompt: str) -> str:
-    """Pure logic. Which follow-on his words ask for: "cost", "project", "list", "price", "preserve", "remind",
+    """Pure logic. Which follow-on his words ask for: "cost", "materials", "project", "list", "price", "preserve", "remind",
     "winter", "containers", "debt_extra", "chase", "more", "next_month", "cut", "source", "ready", "week", "schedule", "when_time", "shop", "save", or "". "schedule" never with a day, a time or
     someone in it ("schedule it for Saturday", "add it for me": `_SCHEDULE_NOT`). "remind me to do it when it's time"
     is "when_time", never a reminder with "when it's time" for its day; a phone's curly apostrophe is read as one.
@@ -154,6 +160,8 @@ def kind(prompt: str) -> str:
     said = str(prompt or "").replace("\u2019", "'")  # a phone's curly apostrophe ("it\u2019s time")
     if COST_ASK.match(said):
         return "cost"
+    if MATERIALS_ASK.match(said):
+        return "materials"
     if PROJECT_ASK.match(said):
         return "project"
     if LIST_ASK.match(said):

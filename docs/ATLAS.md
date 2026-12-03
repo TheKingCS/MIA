@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2216 files, 463,341 lines; 2216 files describe themselves; 24,497 of 24,643 classes and functions are documented.
+2218 files, 463,753 lines; 2218 files describe themselves; 24,520 of 24,666 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,681 lines; 11,941 of 12,019 classes and functions documented
+850 files, 253,871 lines; 11,945 of 12,023 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1096,7 +1096,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-49 files, 5,511 lines; 169 of 169 classes and functions documented
+49 files, 5,524 lines; 169 of 169 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-951 files, 126,101 lines; 10,174 of 10,242 classes and functions documented
+953 files, 126,310 lines; 10,193 of 10,261 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1492,6 +1492,7 @@
 - `tests/test_household_routines.py`: The Household's web screen (core/household_routines.py, the design canvas's Household): the household's routines, each with its current occurrence, how far along, and its streak in words; paused ones apart; and routines added, paused and resumed as actions (core/routine_actions.py) and by voice (cor
 - `tests/test_hundred_eighth_sweep.py`: The kitchen, the house and selling online (2026-12-03): a basic loaf, rice on the stove, bone broth, cooked rice kept, chicken pieces baked (core/kitchen_making), drywall patched and a tub recaulked (core/house_fixes), pricing his 3D prints (core/print_shop, with a rule of thumb before he has produc
 - `tests/test_hundred_eleventh_sweep.py`: What he tells MIA as he goes, probed through a whole turn (tools/turn_probe, 2026-12-03): "the solar made 12 kWh today", "it rained an inch last night", "the rain gauge says half an inch" and "we canned 7 quarts of tomatoes" went to the model, though a tool keeps each, and "got 9 eggs this morning" 
+- `tests/test_hundred_fifteenth_sweep.py`: Follow-ups through a whole turn (a sweep, 2026-12-03, tools/turn_probe now continuing a conversation on "> "): "and a month?" after a water question, "what about 300?" after fence posts for 200 feet, "what about 250?" after a 100-mile drive, "and a freezer?" after a fridge's panels, and "what will i
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa
@@ -1499,6 +1500,7 @@
 - `tests/test_hundred_ninth_sweep.py`: His own commands, probed through a whole turn on throwaway data (2026-12-03): "remind me to feed the chickens at 6pm" and "remind me at 6 to feed the chickens" went to the model (a time with no day), "... at 6 tonight" made an event at 8 pm called "Feed the chickens at 6", "add eggs to my shopping l
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
 - `tests/test_hundred_seventh_sweep.py`: Personal money and stored food and water (2026-12-03): retirement savings, a 401(k), debt or savings first, building credit and a good score, the house and rent he can afford, making a budget, groceries, tipping and an LLC's cost (core/money_rules), storing water long term (core/homestead_sums.water
+- `tests/test_hundred_sixteenth_sweep.py`: Everyday sentences through a whole turn (a sweep, 2026-12-03): "I slept 6 hours last night", "how did I sleep this week?", "we burned a cord of wood", "how much propane will I use this winter?", "how much lye for 2 pounds of oil?" and "how much does a cow eat a day?" all went to the model. Now a nig
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_

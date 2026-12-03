@@ -72,21 +72,52 @@ CURE = ("Cold-process soap cures 4 to 6 weeks: on a rack, in a dry room with air
         "usable in a few days, and better after 2 weeks. Castile (all olive) improves for 6 months or more.")
 
 
+def _each_oil(amount: float, unit: str, said: str) -> str:
+    """The lye for a weight of oil he didn't name ("2 pounds of oil"), worked out by the calculator for each oil it
+    knows at that weight and his superfat (5% unless said), with a reminder that a blend is worked out oil by oil (a
+    whole-turn sweep, 2026-12-03: it went to the model)."""
+    from core import eng_calcs
+
+    superfat = re.search(r"(\d{1,2}(?:\.\d+)?)\s*%\s*(?:super ?fat)", said, re.I)
+    each = []
+    for name in OILS:
+        inputs = {name: f"{amount:g} {unit}"}
+        if superfat:
+            inputs["superfat"] = f"{superfat.group(1)} %"
+        try:
+            result = eng_calcs.calculate("soap_lye", inputs)
+        except eng_calcs.CalcError as problem:
+            return str(problem)
+        each.append(f"{name} {_in_unit(result['values']['lye'].si * 1000, unit)}")
+    fat = superfat.group(1) if superfat else "5"
+    return (f"It depends on the oil: {amount:g} {unit} of one oil at {fat}% superfat takes, in lye (sodium hydroxide, "
+            f"100% pure): {'; '.join(each)}. For a blend, tell me each oil's weight (\"20 oz lard, 8 oz coconut and 4 "
+            "oz olive\") and I'll work out the whole batch; an oil I don't know changes it, so never leave one out. "
+            "Weigh on a scale, wear gloves and eye protection, and add lye to water, never water to lye. "
+            + eng_calcs.CAVEAT)
+
+
 def say(context, words: str = "") -> str:
     """The lye and water for his oils at his superfat (5% unless said), in his unit with its grams; a starter lard
     bar when he names no oils; with an oil the calculator doesn't know among them, that it can't, never part of it;
-    "how long do soap bars need to cure?" the cure (`CURE`)."""
+    "how long do soap bars need to cure?" the cure (`CURE`); a weight of oil he didn't name ("2 pounds of oil"), each
+    oil's lye at that weight (`_each_oil`), but beside a named oil, refused as an unknown one."""
     from core import eng_calcs
 
     said = str(words or "")
     if re.search(r"\bhow long\b[^?]*\bcure", said, re.I):
         return CURE
     others = unknown_oils(said)
+    if not oils_in(said)[0]:  # an unnamed oil alone is `_each_oil`'s; beside a named one, never left out
+        others = [w for w in others if w not in ("oil", "oils", "fat", "fats")]
     if others:  # never the lye for part of a recipe: a fat left out changes it
         return (f"I can only work out olive, coconut, lard, tallow and castor, and {', '.join(others)} changes the lye: "
                 "run the whole recipe through a full soap calculator with every oil in it, or leave it out and ask me "
                 "again.")
     oils, unit = oils_in(said)
+    bare = None if oils else re.search(_AMOUNT + r"(?:oils?|fats?)\b", said, re.I)
+    if bare:  # "how much lye for 2 pounds of oil?": it depends on the oil, so each one's at that weight, never a guess
+        return _each_oil(float(bare.group(1)), _UNIT[bare.group(2).lower()], said)
     starter = not oils
     if starter:
         oils, unit = dict(STARTER), "oz"
