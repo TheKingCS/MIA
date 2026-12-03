@@ -108,8 +108,11 @@ def _yes(value) -> bool:
 
 def size_words(text: str) -> tuple:
     """Pure logic. The numbers in a size as said ("10 by 12", "4x8x2", "8' x 10'"), in order: width, length, then
-    height."""
-    return tuple(float(n) for n in re.findall(r"\d+(?:\.\d+)?", text or "") if float(n))
+    height. Lumber's nominal size said as lumber is never a size ("how many 2x4s for an 8 foot wall?" had been a 4 ft
+    wall: a sweep, 2026-12-02): "2x4s", "2x6 joists", "a 2x4 for", while "a 4x8 bed" stays a size."""
+    text = re.sub(r"\b[1-6]\s*x\s*(?:2|3|4|6|8|10|12)(?:'?s\b|\s+(?=(?:studs?|boards?|lumber|joists?|rafters?|"
+                  r"framing|plates?|blocking|lengths?|for|to|in|on)\b))", " ", text or "", flags=re.I)
+    return tuple(float(n) for n in re.findall(r"\d+(?:\.\d+)?", text) if float(n))
 
 
 def _house_words(arguments: dict) -> dict:

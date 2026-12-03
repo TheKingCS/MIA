@@ -166,13 +166,22 @@ MAKE_MONEY = ("The usual ways a homestead earns, roughly from quickest to slowes
               "garlic, a market garden, plant starts, hay or timber).")
 
 
+MARKET_SELLERS = ("At a farmers market, the steady sellers are eggs, baked goods and bread (under your home-food rules), "
+                  "salad greens, tomatoes in season, honey, cut flowers and plant starts in spring; the earliest and "
+                  "the latest of a crop sell at the best price, and a few things done well with a sign and a price "
+                  "on each beat a table of everything. Ask \"what does honey sell for?\" for a good's going price.")
+
+
 def best_bets(context, words: str = "") -> str:
     """For "what are the most profitable crops / animals?": the small place's usual best earners per acre and per
     hour, as a short list said as typical, and his own records' answer once he logs sales against costs; animals for
     "raise" with no crop said ("the most profitable thing to raise": the review); "how do I make money on a
     homestead?" the usual ways from quickest to slowest, each pointing at a question her own sums answer
-    (`MAKE_MONEY`, a sweep, 2026-12-02), with his own best seller when he's logged sales (core/money_periods)."""
+    (`MAKE_MONEY`, a sweep, 2026-12-02), with his own best seller when he's logged sales (core/money_periods);
+    "what sells best at a farmers market?" the steady sellers (`MARKET_SELLERS`)."""
     said = str(words or "")
+    if re.search(r"\b(?:farmers'? market|farm stand|market)\b", said, re.I) and re.search(r"\bsell", said, re.I):
+        return MARKET_SELLERS
     animals = re.search(r"\b(?:animals?|livestock|critters)\b", said, re.I) or (
         re.search(r"\braise\b|\braising\b", said, re.I) and not re.search(r"\b(?:crops?|grow\w*|plants?)\b", said, re.I))
     if not animals and re.search(r"\b(?:make|earn) (?:money|a living|an income|extra money|some money|side income)\b|"

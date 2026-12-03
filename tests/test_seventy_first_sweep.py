@@ -63,17 +63,19 @@ def test_board_feet_said_plainly():
 def test_the_review_of_the_making_round():
     """Fishing rods, stainless and aluminum never mild steel's rods; his own skin never a hide; a phone's or a bare
     battery never a car's; lard and tallow made or rendered answered; a gas engine with an electric start still a gas
-    engine; charcoal drawings and spaghetti sauce never these; what a 2x4 holds never its weight; wood glue never
-    lumber drying; bees and the coop still their own in the cold (the review, 2026-12-02)."""
+    engine; charcoal drawings and spaghetti sauce never these; what a 2x4 holds never its weight; wood glue its own
+    row, never lumber drying; bees and the coop still their own in the cold (the review, 2026-12-02)."""
     from core import animal_facts, fix_rules
 
     for words in ("what rod for a beginner?", "what rod for farm pond fishing?", "what rod for stainless steel?",
                   "what rod for welding aluminum", "how do I tan my skin?", "how long does my battery take to charge?",
                   "how long does a dead battery take to charge?"):
         assert _route(words) is None, words
-    for words in ("how much weight can a 2x4 hold", "how long does wood glue take to dry", "what's a welder's salary",
+    for words in ("how much weight can a 2x4 hold", "what's a welder's salary",
                   "how long does an electric car battery take to charge"):
         assert shop_facts.shop_rule(words) is None, words
+    # wood glue is its own row since the ninety-third sweep, never the lumber's air-drying
+    assert shop_facts.shop_rule("how long does wood glue take to dry").startswith("Wood glue (PVA")
     for words in ("how do I make charcoal drawings", "how much tomato sauce for spaghetti"):
         assert making_facts.making_rule(words) is None, words
     for words in ("how do I make lard?", "how can I render tallow"):
