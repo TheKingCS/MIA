@@ -1400,6 +1400,10 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
+# what to learn next, from his paths (a whole-turn sweep, 2026-12-03: it went to the model)
+_LEARN_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:learn|study|practice) (?:next|"
+                         r"now|today|this week)|what(?:'s| is) (?:my )?next (?:lesson|thing to learn|skill(?: to learn)?)|"
+                         r"what should i learn)\s*[?.!]*\s*$", re.I)
 # his flock's head count (a whole-turn sweep, 2026-12-03: "how many chickens do I have?" went to the model)
 _FLOCK_COUNT = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>chickens|hens|layers|laying hens|roosters|birds) (?:do|have) "
                           r"(?:i|we) (?:got|have|have got)?\s*(?:now|left|in all|altogether|in (?:my|our|the) flock)?"
@@ -1426,7 +1430,7 @@ def _everyday_reply(context, prompt: str):
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
-    today?": core/did_it.did_ask), and his flock's head count ("how many chickens do I have?", from his
+    today?": core/did_it.did_ask), what to learn next (core/paths.learn_next), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one)."""
     from datetime import datetime as _dt
 
@@ -1468,6 +1472,16 @@ def _everyday_reply(context, prompt: str):
     asked_did = did_it.did_ask(context, said) if did_it.DID_ASK.match(said) else None
     if asked_did:  # "did I feed the chickens today?": what he said he did (core/did_it; a sweep, 2026-12-03)
         return asked_did
+    if _LEARN_NEXT.match(said):  # "what should I learn next?" (core/paths.learn_next; a sweep, 2026-12-03)
+        from core import paths as _paths
+
+        try:
+            learned = _paths.learn_next(context)
+        except Exception:
+            log.exception("Couldn't say what to learn next")
+            learned = None
+        if learned:
+            return learned
     counted = _FLOCK_COUNT.match(said)
     flocks = list(getattr(getattr(context, "flock", None), "flocks", None) or []) if counted else []
     if flocks:  # his flock's head count from its records; none kept is the model's

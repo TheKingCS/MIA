@@ -45,7 +45,8 @@ and says it was drafted.
 started (goal, plan, sessions, attempts, stage) and their drafts. Practice,
 passed checks and finished stages are life events.
 Where someone is in building a lab along with MIA is kept on the path too (`build_at`, `set_build`; core/esp32_sim's
-build_along).
+build_along). "What should I learn next?" is each started path's next step, or the self-reliance and money
+programs his records point to first (`learn_next`, `SUGGESTED`).
 """
 
 from __future__ import annotations
@@ -454,6 +455,45 @@ def next_step(book: PathBook, program: Program) -> str:
         how += f" (passes at {check.passes_at:g} {check.unit})"
     return (f"{program.name}, stage {stage.number} ({stage.name}): next is \"{check.what}\" ({how}). The lesson for "
             f"it: {lesson.title}. {len(left)} check{'s' if len(left) != 1 else ''} left in this stage.")
+
+
+# what to learn next when he hasn't started a path: the self-reliance and money programs first, the way his goal reads
+# (self-sufficiency, off grid, making money and producing things)
+SUGGESTED = ("offgrid", "preserving", "chickens", "greenhouse", "business", "money", "carpentry", "crafts")
+
+
+def learn_next(context, today: Optional[date] = None) -> Optional[str]:
+    """For "what should I learn next?" (a whole-turn sweep, 2026-12-03: it went to the model): each started path's next
+    step (`next_step`), the one he practised least lately first; with none started, the programs that serve
+    self-reliance and making money, his own records' first (his flock's chickens, his debts' money basics, his garden's
+    greenhouse), and how to start one. None when there's no path book."""
+    _builtins()
+    book = getattr(context, "paths", None)
+    if book is None:
+        return None
+    started = [program_of(context, pid) for pid in book.started()]
+    started = [p for p in started if p is not None]
+    if started:
+        steps = [next_step(book, p) for p in started[:3]]
+        more = f" ({len(started) - 3} more started.)" if len(started) > 3 else ""
+        return " ".join(steps) + more
+    order = list(SUGGESTED)
+    if list(getattr(getattr(context, "flock", None), "flocks", None) or []):
+        order.remove("chickens")
+        order.insert(0, "chickens")
+    budget = getattr(context, "budget", None)
+    try:
+        if budget is not None and any(float(d.balance or 0) > 0 for d in budget.all_debts()):
+            order.remove("money")
+            order.insert(0, "money")
+    except Exception:  # noqa: BLE001  no debts to read: the usual order
+        pass
+    picks = [PROGRAMS[pid].name for pid in order if pid in PROGRAMS][:4]
+    if not picks:
+        return None
+    return (f"You haven't started a learning path yet. For self-reliance and making money, these fit first: "
+            f"{', '.join(picks[:-1])} and {picks[-1]}. Say \"start {picks[0]}\" with how much time you have a day, and "
+            "I'll set up the plan, the lessons and the checks.")
 
 
 def teach(program: Program, lesson: Lesson) -> str:
