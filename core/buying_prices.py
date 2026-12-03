@@ -15,6 +15,9 @@ Only a price to buy the thing whole is answered (its review, 2026-12-02): never 
 tire, a chainsaw chain, a septic pumping), what it weighs, makes or eats, his own ("my tractor payment"), a beef share
 (the farm table's "quarter cow"), the skin's hives, a calf muscle or a jersey sweater.
 
+What to save a month for one (`save_monthly`, a sweep 2026-12-03: "how much do I need to save each month to buy a
+tractor?") is its usual price over the months to the day he names, a year when none.
+
 `say(context, words)` is the answer, None when his words name nothing here (the selling prices are
 core/farm_prices, a side job's core/service_rates, a structure's core/build_cost, a well's
 core/homestead_estimates); `register_buying_price_actions` puts it on the Budget app as `buying_price`.
@@ -189,10 +192,14 @@ def pole_barn(context, words: str) -> Optional[str]:
 
 
 def say(context, words: str = "") -> Optional[str]:
-    """The answer for what something he'd buy whole usually costs (see the module's opening; a pole barn's is
+    """The answer for what something he'd buy whole usually costs (see the module's opening; what to save a month for
+    one is `save_monthly`'s; a pole barn's is
     `pole_barn`'s, ahead of the structure words that turn the rest away), or None when his words ask no buying price (`_ASKED`), ask about a part, a service, a weight, his own or a share of meat
     (`_NOT_BUYING`), or name nothing here."""
     said = str(words or "")
+    saving = save_monthly(context, said)  # "how much a month to save for a tractor?" (a sweep, 2026-12-03)
+    if saving:
+        return saving
     kept = keep_hens(context, said)
     if kept:
         return kept
@@ -208,6 +215,59 @@ def say(context, words: str = "") -> Optional[str]:
             lines = "; ".join(f"{what} {_m(context, low)} to {_m(context, high)}" for what, low, high in ranges)
             return f"For {name}: {lines}; {_where(context)}. {note[0].upper()}{note[1:]}."
     return None
+
+
+_MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                "november", "december")
+_SAVE_FOR = re.compile(r"^\s*(?:hey mia,? )?how much (?:do|should|would|will) (?:i|we) (?:need to |have to )?(?:save|put "
+                       r"away|set aside)(?: (?:each|a|per|every) month)? (?:to (?:buy|get|afford)|for) (?:a |an |the |"
+                       r"some |my |our )?(?P<what>[a-z][a-z0-9' -]{1,40}?)(?: (?:by|before|in) (?P<when>(?:" +
+                       "|".join(_MONTH_NAMES) + r")|next (?:spring|summer|fall|winter|year)|a year|(?P<n>\d{1,2}|six|"
+                       r"three|two|nine|twelve) months))?(?: (?:each|a|per|every) month)?\s*[?.!]*\s*$", re.I)
+_WORD_N = {"two": 2, "three": 3, "six": 6, "nine": 9, "twelve": 12}
+_SEASON = {"spring": 3, "summer": 6, "fall": 9, "winter": 12}
+
+
+def save_monthly(context, words: str, today=None) -> Optional[str]:
+    """For "how much do I need to save each month to buy a tractor?" (a whole-turn sweep, 2026-12-03: it went to the
+    model): the thing's usual price (`PRICES`, its first and most usual kind), spread over the months until the day
+    he names (a month, a season next year, so many months; a year when none), as a range a month; "save up for that"
+    after it makes the goal (core/follow_on.savings_args). None when his words don't ask it or name nothing priced
+    here (the model's)."""
+    from datetime import date
+
+    found = _SAVE_FOR.match(str(words or "").replace("’", "'"))
+    if not found:
+        return None
+    what = found.group("what")
+    row = next(((name, ranges) for pattern, name, ranges, _note in PRICES if re.search(pattern, what, re.I)), None)
+    if row is None:
+        return None
+    name, ranges = row
+    kind, low, high = ranges[0]
+    today = today or date.today()
+    when = (found.group("when") or "").lower()
+    if found.group("n"):
+        months = int(found.group("n")) if found.group("n").isdigit() else _WORD_N.get(found.group("n").lower(), 12)
+        by = f"in {months} months"
+    elif when in _MONTH_NAMES:
+        target = _MONTH_NAMES.index(when) + 1
+        months = (target - today.month) % 12 or 12
+        by = f"by {when.title()}"
+    elif when.startswith("next "):
+        season = when.split()[1]
+        months = (12 - today.month) + _SEASON.get(season, 12) if season != "year" else 12
+        by = f"by {when}"
+    else:
+        months, by = 12, "in a year"
+    if not 1 <= months <= 60:
+        return None
+    span = "" if by.startswith("in ") else f" ({months} month{'s' if months != 1 else ''})"
+    # said as her price table is ("For a tractor: ..."), so "save up for that" reads it (core/follow_on.savings_args)
+    return (f"For {name}: {kind} {_m(context, low)} to {_m(context, high)}. To have it {by}{span}: about "
+            f"{_m(context, low / months)} to "
+            f"{_m(context, high / months)} a month. Say \"save up for that\" and I'll make it a savings goal; the price "
+            "of the one you want is the real figure.")
 
 
 def register_buying_price_actions(registry) -> None:

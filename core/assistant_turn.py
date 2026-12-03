@@ -35,6 +35,7 @@ from core.app_context import AppContext
 from core.assistant_chat import build_chat_request, named_tool, split_safe_tool_calls
 from core.conversation_manager import Conversation, ConversationMessage
 from core import adventures as _adventures
+from core import buying_prices as _buying_prices
 from core.logger import get_logger
 from core.talk_it_out import Followup, after_fixed_reply, apply_followup, plan_followup, pre_turn, with_offer
 
@@ -4536,6 +4537,8 @@ _OWN_TOOLS = (
     # what a homestead purchase usually costs (core/buying_prices; a sweep, 2026-12-02: a cow, chicks, bees, a tractor
     # and a generator by its watts each went to the model)
     # never his own things ("my car payment") nor a selling price ("a jar of honey worth": the farm table's)
+    # what to save a month for something he'd buy (a whole-turn sweep, 2026-12-03: it went to the model)
+    ("buying_price", _buying_prices._SAVE_FOR, True),
     ("buying_price", re.compile(r"^(?![^?]*\b(?:my|our|worth|payments?|bills?|sell\w*|charge)\b)\s*(?:hey mia,? )?(?:so |and "
                                 r"|ok,? )?(?:"
                                 # a used tractor's price (a sweep, 2026-12-02: it went to the model)
@@ -7010,12 +7013,20 @@ def _spent_on_reply(context, prompt: str):
     with nothing tagged, what his expenses' own words say ("mower blades"). Asked "at" a store ("what did I spend at
     Tractor Supply?"), its expenses' words, or that none names it.
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
-    2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book)."""
+    2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book). "How much do I spend on gas?" is his usual
+    (`_usual_spend`: the last three whole months averaged)."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
         try:
             return context.assistant_actions.execute(context, "budget_left", {})
         except Exception:
             log.exception("Couldn't read his budgets")
+            return None
+    usual = _SPEND_USUALLY.match(prompt.replace("’", "'"))
+    if usual:  # "how much do I spend on gas?": his usual, the last three whole months averaged (a sweep, 2026-12-03)
+        try:
+            return _usual_spend(context, usual.group("what"), (usual.group("per") or "month").lower())
+        except Exception:
+            log.exception("Couldn't work out his usual spending")
             return None
     found = _SPENT_ON_ASK.match(prompt.replace("’", "'"))
     book = getattr(context, "budget", None)
@@ -7076,6 +7087,44 @@ def _spent_on_reply(context, prompt: str):
         return (f"{money(spent + flock)} on {category} {said}: {money(spent)} in your budget and {money(flock)} more "
                 "in feed logged in the flock book.")
     return f"{money(spent)} on {category} {said}, from what you've logged."
+
+
+# "how much do I spend on gas (a month)?": what he usually spends, never this month alone (a sweep, 2026-12-03: it went
+# to the model)
+_SPEND_USUALLY = re.compile(r"^\s*(?:hey mia,? )?how much (?:money )?do (?:i|we) (?:usually |normally |typically )?spend on "
+                            r"(?P<what>[\w&' -]+?)(?: (?:a|per|each|every) (?P<per>month|week))?\s*\??\s*$", re.I)
+
+
+def _usual_spend(context, what: str, per: str = "month") -> Optional[str]:
+    """For "how much do I spend on gas?": the budget category his words name (`_SPENT_ON`'s words, or a category's own
+    name), averaged over the last three whole months (a week's is that over 13), with the three months said; None
+    when his words name no category or there's no budget (the model's)."""
+    from datetime import date as _date, timedelta
+
+    from core.budget_manager import EXPENSE_CATEGORIES
+    from core.region import money
+
+    book = getattr(context, "budget", None)
+    if book is None or not hasattr(book, "total_expenses_by_category"):
+        return None
+    what = what.strip()
+    category = next((c for c in EXPENSE_CATEGORIES if c.lower() == what.lower()), None)
+    category = category or next((c for c, words in _SPENT_ON if re.search(words, what, re.I)), None)
+    if category is None:
+        return None
+    end = _date.today().replace(day=1) - timedelta(days=1)  # the last whole month
+    months = []
+    for _ in range(3):
+        start = end.replace(day=1)
+        months.append(book.total_expenses_by_category(start.isoformat(), end.isoformat()).get(category, 0.0))
+        end = start - timedelta(days=1)
+    if not any(months):
+        return (f"Nothing logged under {category} in the last three months, so I can't say what you usually spend. "
+                f"Tell me as you spend (\"I spent {money(40)} on {what}\") and I'll keep count.")
+    monthly = sum(months) / 3
+    each = monthly if per == "month" else monthly * 12 / 52
+    return (f"About {money(each)} a {per} on {category}, from the last three whole months ("
+            + ", ".join(money(m) for m in reversed(months)) + "), from what you've logged.")
 
 
 def _flock_feed_not_in_budget(context, book, since: str, until: str) -> float:

@@ -6,7 +6,8 @@ His money asked plainly, through a whole turn (a sweep, 2026-12-03): "when will 
 at Tractor Supply", "what did I spend at Tractor Supply?", "what's my monthly budget?" and "how can I cut my
 spending?" went to the model. Now one debt's payoff is its own minimum's (core/debt_math.say_one_paid_off, the debt
 named by a word of its name or its kind, only his own), a store is kept as what it was for and found again, the
-budget is its summary, and cutting back is cut_back's. Its review's cases (the twenty-second) are here too.
+budget is its summary, and cutting back is cut_back's. Its review's cases (the twenty-second) are here too, the
+extra after one debt's payoff put on that debt, and what he usually spends on a category (sweep 148).
 """
 
 from __future__ import annotations
@@ -83,3 +84,30 @@ def test_the_twenty_second_reviews_cases():
     assert woods_rules.woods_rule(None, "what's the best way to split the bill?") is None
     for said in ("how do I make money?", "how do I make friends?"):
         assert not any(n == "making_food" and p.search(said) for n, p, _w in assistant_turn._OWN_TOOLS), said
+
+
+def test_the_extra_after_one_debts_payoff_is_that_debts():
+    """After "when will my truck be paid off?", "what if I paid $200 more a month?" puts it on the truck loan alone;
+    after a debts question, all of them as before."""
+    budget = E(debt_payoff_priority=lambda: [E(debt=d) for d in _debts()])
+    context = E(budget=budget, assistant_actions=E(_actions={"debt_free": 1}))
+    turns = ["when will my truck be paid off?", "Truck Loan: paid off in 2030-09.", "what if I paid $200 more a month?"]
+    convo = E(messages=[E(role=("user", "assistant")[i % 2], content=t) for i, t in enumerate(turns)])
+    said = assistant_turn._then_reply(context, convo, turns[-1])
+    assert said.startswith("Truck Loan: paid off in ") and "With $200.00 more a month: paid off in " in said
+    turns[0] = "how close am I to being debt free?"
+    convo = E(messages=[E(role=("user", "assistant")[i % 2], content=t) for i, t in enumerate(turns)])
+    assert assistant_turn._then_reply(context, convo, turns[-1]).startswith("At the minimums")
+
+
+def test_what_he_usually_spends():
+    """"How much do I spend on gas?" is the last three whole months averaged, a week's that over 13; no category,
+    the model's."""
+    totals = iter([120.0, 90.0, 150.0])
+    book = E(total_expenses_by_category=lambda start, end: {"Transportation": next(totals)})
+    said = assistant_turn._spent_on_reply(E(budget=book), "how much do I spend on gas?")
+    assert said.startswith("About $120.00 a month on Transportation, from the last three whole months (")
+    totals = iter([120.0, 90.0, 150.0])
+    assert assistant_turn._spent_on_reply(E(budget=book), "how much do I spend on gas a week?").startswith(
+        "About $27.69 a week on Transportation")
+    assert assistant_turn._spent_on_reply(E(budget=book), "how much do I spend on fishing gear?") is None
