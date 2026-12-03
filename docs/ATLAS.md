@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2234 files, 465,594 lines; 2234 files describe themselves; 24,616 of 24,762 classes and functions are documented.
+2235 files, 465,667 lines; 2235 files describe themselves; 24,620 of 24,766 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,712 lines; 11,959 of 12,037 classes and functions documented
+850 files, 254,741 lines; 11,960 of 12,038 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-969 files, 127,310 lines; 10,275 of 10,343 classes and functions documented
+970 files, 127,354 lines; 10,278 of 10,346 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1720,6 +1720,7 @@
 - `tests/test_picture_of_you.py`: The picture of him (core/picture_of_you.py, DEC-0290): his memories grouped with how each is known and where from, his skills by level, what he's learning, how he likes answers; said in a few sentences for "what do you know about me?", and the page wired in; his learning read from his own path book, *(1 undocumented)*
 - `tests/test_places.py`: Location quests (DEC-0028 #13): places with what arriving does; the phone only gets them when the person switched noticing on; arriving records it and clears the map's fog there; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_plaid_manager.py`: Unit tests for core.plaid_manager — the vault encrypt/decrypt round trip (real core.secrets_manager calls, no network) and poll_for_public_token()'s/extract_completed_public_token()'s stopping logic against fake, duck-typed response objects (SimpleNamespace, not real plaid.model classes — those requ
+- `tests/test_plain_plan_answers.py`: A plan's answer with no model (core/question_plans.Sheet.plain), as it reads while the GPU model is down (2026-12-03, before Ollama's reinstall): "what should I work on today?" said "Compliance isn't kept on this MIA." and a bare "Factory work -> Pay off debt -> Control over my time." Now an app thi
 - `tests/test_plain_words.py`: Markdown out of what MIA says (core/plain_words.py).
 - `tests/test_plan_import.py`: "Paste a plan" (core/plan_import.py, 2026-10-14): a whole plan and its recipes as text, the way a chat writes it, into MIA in one undoable action. Placeholder values only (DEC-0002).
 - `tests/test_plan_library.py`: The Library's plans shelf (core/plan_library.py) and the material lists behind it (core/build_calcs.py): boards packed into stock lengths, each calculator's counts checked by hand, plans found by name, kept and read from files, a shopping list against the workshop's stock, the tools, the homestead, 

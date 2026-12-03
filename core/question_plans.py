@@ -68,6 +68,21 @@ MATCH_AT = 0.66  # cosine similarity to the nearest example (measured: small tal
 EXAMPLE_AT = 0.92  # this close to a plan's own example, a "how can I...?" question is that plan's, not a how-to
 
 
+PLAIN_CHARS = 600  # a plain answer's length before it offers the rest (said aloud, it's about half a minute)
+_NOT_KEPT = re.compile(r"\bisn't (?:kept|set up) on this MIA\b", re.I)
+_LABELS = {"your goals": "Your goals", "calendar": "Calendar", "compliance": "Deadlines"}
+
+
+def _labelled(fact) -> str:
+    """Pure logic. A fact's text with where it came from in front when it has no label of its own ("Factory work ->
+    Pay off debt" is "Your goals: Factory work -> Pay off debt"); a line that starts with its own "Word:", or an app
+    not kept here, is left as it is."""
+    label = _LABELS.get(str(fact.source or "").lower())
+    if not label or re.match(r"^[A-Z][\w ,'-]{0,30}:", fact.text) or _NOT_KEPT.search(fact.text):
+        return fact.text
+    return f"{label}: {fact.text}"
+
+
 @dataclass
 class Fact:
     """One line on a sheet: its kind (fact from the records, calculation, estimate, or missing), the text, and where it
@@ -102,15 +117,29 @@ class Sheet:
     def plain(self) -> str:
         """The sheet in plain words, for when there's no model (or its
         answer failed the number check, or the sheet holds only what's
-        missing: then the missing lines, so they know what to add)."""
-        found = [f.text for f in self.facts if f.kind != MISSING]
-        missing = [f.text for f in self.facts if f.kind == MISSING]
+        missing: then the missing lines, so they know what to add). Said
+        so it reads (2026-12-03, with the model down until Ollama's
+        reinstalled): an app this MIA doesn't keep is left out, a line
+        with no label of its own is labelled by where it came from ("Your
+        goals: ..."), at most `PLAIN_CHARS` of it with an offer of the rest,
+        and at most two lines of what's missing."""
+        not_kept = [f for f in self.facts if _NOT_KEPT.search(f.text)]
+        facts = [f for f in self.facts if f not in not_kept] or not_kept
+        found = [_labelled(f) for f in facts if f.kind != MISSING]
+        missing = [f.text for f in facts if f.kind == MISSING]
         if not found:  # only what's missing: say it, so they know what to add
-            return ("I don't have what that needs recorded yet. " + " ".join(missing)) if missing else \
+            return ("I don't have what that needs recorded yet. " + " ".join(missing[:2])) if missing else \
                 "I don't have anything recorded for that yet."
-        out = " ".join(found)
+        out, kept = "", 0
+        for line in found:
+            if out and len(out) + len(line) > PLAIN_CHARS:
+                break
+            out = f"{out} {line}".strip()
+            kept += 1
+        if kept < len(found):
+            out += " There's more: ask about any one of these."
         if missing:
-            out += " Not recorded yet: " + " ".join(missing)
+            out += " Not recorded yet: " + " ".join(missing[:2])
         return out
 
 
