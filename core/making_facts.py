@@ -108,6 +108,18 @@ RULES = (
      "the same species, and corn 100 plants or more or it weakens. Hybrids (F1) don't come true from seed, so save "
      "from open-pollinated kinds; biennials (carrots, beets, cabbage, onions) only set seed in their second year. Save "
      "from the best plants and dry seed well before storing it cool and dark."),
+    # a whole-turn sweep, 2026-12-03: "how do I save seeds from tomatoes?" went to the model
+    (r"(?![^?]*\b(?:how many|how long|packets?|money|time|file|photo|game)\b)\b(?:save|saving|collect\w*|keep)\b[^?]*"
+     r"\b(?:tomato|pepper|bean|pea|squash|pumpkin|cucumber|melon|lettuce)s?\b[^?]*\bseeds?\b|\b(?:save|saving|collect\w*)"
+     r"\b[^?]*\bseeds?\b[^?]*\b(?:tomato(?:es)?|peppers?|beans?|peas|squash|pumpkins?|cucumbers?|melons?|lettuce)\b",
+     "Saving seed, by the kind (open-pollinated only; a hybrid's seed doesn't come true): tomatoes and cucumbers are "
+     "fermented: squeeze the seeds and gel from a fully ripe fruit into a jar with a little water, leave it 2 to 4 "
+     "days until a mold skims the top, then rinse, keep the seeds that sink, and dry them on a plate (never paper "
+     "towel, they stick) for a week or two. Peppers: from a fully ripe, colored pepper, scrape the seeds out and dry "
+     "them. Beans and peas: leave the pods on the plant until they're dry and rattle, then shell them. Squash, "
+     "pumpkins and melons: from a ripe fruit left a few weeks after picking, scoop, rinse and dry. Lettuce: let a plant "
+     "bolt, and shake the fluffy heads into a bag. Store them dry in a sealed jar, cool and dark, with the kind and "
+     "year written on it."),
     (r"(?![^?]*\b(?:wraps?|candles?|polish|lip|balm)\b)\bhow much (?:bees ?)?wax\b[^?]*\b(?:hives?|colony|bees)\b",
      "A hive gives about 1 to 2 lb of beeswax a year, mostly from the cappings cut off at harvest (about 1 to 2 lb "
      "of wax for every 100 lb of honey) and old comb rendered down. Melt it in water, strain it through cloth, and "

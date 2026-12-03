@@ -109,12 +109,18 @@ def _action_list_quotes(context, arguments: dict) -> str:
 
 def _action_list_orders(context, arguments: dict) -> str:
     """Tool list_orders: the open orders (not delivered or cancelled), soonest due first, with customer, price and
-    status."""
+    status; with `customer` ("when is Mike's order due?", a sweep, 2026-12-03), only that customer's, said by name
+    when none is open."""
     book = _book(context)
     if book is None:
         return "There's no business book here."
     names = _names(book)
     open_ = sorted((o for o in book.orders if o.status not in DONE_ORDERS), key=lambda o: (o.due_date or "9999", o.title))
+    who = [w for w in str((arguments or {}).get("customer") or "").lower().split() if len(w) > 1]
+    if who:
+        open_ = [o for o in open_ if all(w in names.get(o.customer_id, "").lower().split() for w in who)]
+        if not open_:
+            return f"No open order for {' '.join(who).title()} right now."
     if not open_:
         return "No open orders right now."
     lines = [f"{o.title}" + (f" for {names[o.customer_id]}" if o.customer_id in names else "")
@@ -364,7 +370,8 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
-    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders, get_customer_details, add_customer, make_quote, accept_quote, order_status,
+    passed so a day-job pay question is told it's the workshop's), list_quotes, list_orders (one customer's with
+    `customer`), get_customer_details, add_customer, make_quote, accept_quote, order_status,
     follow_up_quote (core/quote_followups.py), ask_for_review and write_to_quiet_customers (core/customer_care.py) (domain business; list_quotes also says which quotes are worth a
     follow-up), the words that reach them (`WORDS`), and his customers' names and open quotes' and orders'
     titles (`_record_names`)."""
@@ -449,7 +456,8 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          _action_list_quotes, ("quotes out", "quotes are out", "open quotes", "my quotes", "what quotes",
                                "quotes still out", "pending quotes", "quotes i've sent", "quotes to follow up",
                                "follow up on quotes"))
-    tool("list_orders", "The open orders (not delivered or cancelled), soonest due first.", {}, [],
+    tool("list_orders", "The open orders (not delivered or cancelled), soonest due first; one customer's with "
+         "`customer`.", {"customer": {**s, "description": "a customer's name, only when he names one"}}, [],
          _action_list_orders, ("open orders", "what orders are", "orders due", "orders are due",
                                "what am i building for", "customer orders", "orders do i have"))
     tool("get_customer_details", "One customer's phone, email and notes, by name.",

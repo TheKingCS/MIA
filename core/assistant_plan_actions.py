@@ -33,7 +33,8 @@ the person says to, so a question never saves anything.
 model (core/assistant_turn.py), so a list's quantities are never the model's. `cost_reply(context, words)`: "how much
 would it cost to build a 10 by 12 chicken coop?", the same list priced (core/build_cost.say); "how much should I
 charge to build it for someone?" is `charge_for`: the materials, his hours at his rate when he says them, and
-`MARGIN` on top, never a job's hours guessed.
+`MARGIN` on top, never a job's hours guessed. `buy_or_build(context, words)`: "should I buy or build a chicken
+coop?", the same priced list at his size or its usual one against what one usually costs bought (`BOUGHT`).
 """
 
 from __future__ import annotations
@@ -505,6 +506,52 @@ def charge_for(context, words: str, result) -> str:
             f"{MARGIN:.0%} on the whole for tools, travel, the store runs and profit: charge about "
             f"{money(total, ',.0f')}. Ask for the materials money up front, and put the price and what's included in "
             "writing.")
+
+
+# "should I buy or build a chicken coop?" (a whole-turn sweep, 2026-12-03: the deals finder had said nothing met his
+# projects' needs): each structure's usual size when he names none, and what one usually costs bought (typical
+# late-2026 US prices, said as typical: a kit or a prefab, delivered, unassembled where that's the norm)
+BOUGHT = {
+    "chicken_coop": ("a chicken coop for 6 hens", 300, 2000, "a prefab coop for about 6 hens; the cheap ones are thin "
+                     "wood that rots in a few years and that a raccoon can open, so a well-built one runs the higher "
+                     "end"),
+    "shed": ("an 8 by 10 shed", 1500, 4500, "an 8 by 10 wood shed kit, or more delivered prebuilt"),
+    "raised_bed": ("a 4 by 8 raised bed", 60, 200, "a 4 by 8 raised bed kit, galvanized or cedar"),
+    "hoop_house": ("a 10 by 20 greenhouse", 600, 2500, "a 10 by 20 hoop house kit with its plastic"),
+    "cold_frame": ("a 3 by 6 cold frame", 80, 250, "a cold frame kit"),
+    "compost_bin": ("a 3-bay compost bin", 70, 250, "a plastic or wire compost bin of about the same volume"),
+    "chicken_run": ("a 10 by 20 chicken run", 300, 1200, "a covered walk-in run kit of about the same size"),
+}
+
+
+def buy_or_build(context, words: str) -> Optional[str]:
+    """For "should I buy or build a chicken coop?": the structure his words name (`structure_for`), at his size or
+    its usual one (`BOUGHT`), its materials priced as cost_reply prices them (core/build_cost, his prices first, with
+    the contingency) against what one usually costs bought, and the time it takes him; None for a structure with no
+    usual bought price (the model's)."""
+    from core import build_cost
+    from core.region import money
+
+    said = str(words or "")
+    calc = structure_for(said)
+    if calc not in BOUGHT:
+        return None
+    usual, low, high, what = BOUGHT[calc]
+    sized = said if size_words(said) else usual
+    try:
+        result = calculate(calc, **sizes_for(calc, {"structure": sized, "size": sized}))
+    except TypeError:
+        return None
+    built = build_cost.total_with_contingency(context, result)
+    whose = "yours" if sized is said else usual
+    verdict = ("Building it saves money" if built < low else "Buying is likely cheaper" if built > high else
+               "Built costs about what a bought one does, so build it when you'd rather have it your size and sturdier")
+    animals = calc in ("chicken_coop", "chicken_run")
+    return (f"Built ({whose}): about {money(built, ',.0f')} in materials at today's prices (with a 10% contingency), "
+            f"plus a weekend or two of your time. Bought: usually {money(low, ',.0f')} to {money(high, ',.0f')} for "
+            f"{what}. {verdict}" + ("; building also lets you make it predator-proof (hardware cloth, not chicken "
+                                     "wire, and latches a raccoon can't open)" if animals else "")
+            + ". Ask for its materials and I'll give you the list and the cuts.")
 
 
 # "I want to build a 10 by 12 shed": a build he's planning, said with its size (the twenty-first live sweep: the
