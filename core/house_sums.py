@@ -21,7 +21,8 @@ A fresh review (2026-12-02) found numbers read from the wrong place; commas, inc
 and a foundation are now read as said (tests/test_review_of_the_house_and_land_sweeps.py).
 - **Rules of thumb** (`house_rule`): how deep a fence post goes, where a vehicle's tire pressure is written, how many
   outlets go on a circuit, the attic insulation a climate wants, the water a person uses a day and the wood a stove
-  burns a day; hooking a generator to the house and an emergency's food.
+  burns a day; hooking a generator to the house and an emergency's food; walls' R-value, a wood stove's size, and
+  a house's heat load in BTU, worked out for the square feet said (`heat_load`).
 
 Figures are the usual trade figures, said as such. Read only.
 """
@@ -289,12 +290,51 @@ RULES = (
      "fiberglass), R-38 to R-49 in a mild one and R-30 to R-49 in a hot one. Seal the air leaks around lights, pipes "
      "and the hatch first, keep the soffit vents clear with baffles, and fill to the depth marked on rulers stapled to "
      "the joists."),
+    # a sweep, 2026-12-02: each went to the model
+    (r"\br[- ]?values?\b[^?]*\b(?:walls?|2x4|2x6|stud)\b|\b(?:walls?|2x4|2x6)\b[^?]*\br[- ]?values?\b",
+     "Walls: R-13 to R-15 in 2x4 framing, R-19 to R-21 in 2x6, with continuous foam board outside (R-5 to R-10) in a "
+     "cold climate, which is what the building codes ask there (R-20 cavity plus R-5, or R-13 plus R-10). Floors over a "
+     "crawlspace R-19 to R-30; a basement wall R-10 to R-15. Air sealing first does as much as the batts."),
+    (r"\b(?:btus?|heat load)\b[^?]*\b(?:heat|house|home|cabin|square f(?:oo|ee)t|sq\.? ?ft)\b",
+     "A rough heat load: about 20 to 30 BTU an hour a square foot in a mild climate, 30 to 45 in a cold one and up to "
+     "50 to 60 for an old drafty house up north: a 1,500 sq ft house wants roughly 30,000 to 70,000 BTU an hour at its "
+     "coldest. Tell me the square feet (\"how many btus to heat a 1,500 square foot house?\") and I'll work "
+     "it out; a Manual J load calculation is the real figure before you buy a furnace or a heat pump."),
+    (r"\b(?:size|big|large)\b[^?]*\bwood ?stove\b|\bwood ?stove\b[^?]*\b(?:size|big|large|square f(?:oo|ee)t|sq\.? ?ft)\b",
+     "Size a wood stove by the space it heats in your climate: a small stove (under 2 cubic feet of firebox) for about "
+     "500 to 1,000 sq ft, a medium one (2 to 3 cu ft) for 1,000 to 2,000, a large one (3 or more) past that. The "
+     "makers' square-foot ratings are optimistic: in a cold climate or an open, leaky house, go a size up; one too big "
+     "gets burned low and smoky, which builds creosote. An EPA-certified stove, on a hearth and chimney to its "
+     "manual's clearances."),
 )
 
 
+HEAT_BTU_SQFT = (20, 45)  # BTU an hour a square foot at the coldest: a mild climate to a cold one (old drafty: to 60)
+
+
+def heat_load(words: str) -> Optional[str]:
+    """Pure logic. For "how many btus to heat a 1500 square foot house?": the square feet said times HEAT_BTU_SQFT,
+    and the older drafty house's top; None without square feet said."""
+    found = re.search(r"\b(\d[\d,]{2,6})\s*(?:square ?(?:foot|feet)|sq\.? ?ft)\b", str(words or ""), re.I)
+    if not found or not re.search(r"\bbtus?\b|\bheat load\b", str(words or ""), re.I):
+        return None
+    sqft = int(found.group(1).replace(",", ""))
+    if sqft < 100:
+        return None
+    low, high = sqft * HEAT_BTU_SQFT[0], sqft * HEAT_BTU_SQFT[1]
+    return (f"A {sqft:,} sq ft house wants roughly {low:,} to {high:,} BTU an hour at its coldest: about "
+            f"{HEAT_BTU_SQFT[0]} to 30 BTU a square foot in a mild climate, 30 to {HEAT_BTU_SQFT[1]} in a cold one, "
+            f"and up to {sqft * 60:,} for an old drafty house up north. A Manual J load calculation is the real "
+            "figure before you buy a furnace or a heat pump.")
+
+
 def house_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic. The rule of thumb his words ask about (`RULES`), a house's heat load worked out for the square
+    feet said first (`heat_load`), or None."""
     said = str(words or "")
+    worked = heat_load(said)
+    if worked:
+        return worked
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer

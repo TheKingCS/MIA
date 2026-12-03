@@ -133,6 +133,10 @@ def work_burn(context, words: str = "") -> Optional[str]:
 
 # (what his words ask, the answer), checked in order
 RULES = (
+    (r"\bnaps?\b|\bnapping\b",
+     "A nap of 10 to 20 minutes, before about 3 in the afternoon, gives the lift without the grogginess; past 30 "
+     "minutes you wake from deep sleep groggy, and a long late nap costs the night's sleep. If you need one every day "
+     "on 7 or more hours a night, that's worth a doctor's look."),
     (r"\b(?:water|fluids?)\b[^?]*\b(?:drink|need)\b|\b(?:drink|need)\b[^?]*\b(?:water|fluids?)\b",
      "About 3.7 liters (15 cups) of fluid a day for a man and 2.7 (11 cups) for a woman, all drinks and food together "
      "(the National Academies' figure); about 80% of that from drinks. Working outside in heat, about a cup every 15 "

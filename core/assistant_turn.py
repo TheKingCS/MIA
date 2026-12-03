@@ -981,6 +981,38 @@ def _upkeep_reply(context, prompt: str):
     return None
 
 
+_SIZE = r"(?P<l>\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:x|by|\u00d7)\s*(?P<w>\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?"
+_SLAB_ASK = re.compile(r"^\s*(?:hey mia,? )?how (?:much concrete|many (?:bags|yards|cubic yards)(?: of (?:concrete|"
+                       r"quikrete|sakrete|premix|mix))?) (?:do (?:i|we) need |would (?:i|we) need |will (?:i|we) need |"
+                       r"does it take )?(?:for|to pour) (?:a |an |my |the )?" + _SIZE + r" (?:slab|pad|floor|patio|"
+                       r"footing)(?: (?P<t>\d+(?:\.\d+)?) ?(?:\"|in|inch|inches)(?: thick| deep)?)?\s*[?.!]*\s*$", re.I)
+_ROOM_ASK = re.compile(r"^\s*(?:hey mia,? )?how many (?:square feet|sq\.? ?ft|square foot) (?:is|are|in) (?:a |an |my |"
+                       r"the )?" + _SIZE + r"(?: (?:room|floor|shed|deck|garden|bed|space|area|house|building|shop|"
+                       r"barn|cabin|garage|patio|slab|lot|bedroom|kitchen))?\s*[?.!]*\s*$", re.I)
+
+
+def _size_reply(context, prompt: str):
+    """A slab's concrete and a room's square feet, worked out in code (a sweep, 2026-12-02: each went to the model):
+    "how many bags of concrete for a 10x10 slab?" is the calculate_concrete tool with its sizes (4 inches when no
+    thickness is said, said as that), and "how many square feet is a 10 by 12 room?" its length times width. None
+    otherwise."""
+    said = prompt.replace("\u2019", "'")
+    found = _SLAB_ASK.match(said)
+    if found:
+        actions = getattr(context, "assistant_actions", None)
+        if actions is None:
+            return None
+        args = {"length_ft": float(found.group("l")), "width_ft": float(found.group("w")),
+                "thickness_in": float(found.group("t") or 4)}
+        out = actions.execute(context, "calculate_concrete", args)
+        return out if found.group("t") else f"At 4 inches thick: {out}"
+    found = _ROOM_ASK.match(said)
+    if found:
+        length, width = float(found.group("l")), float(found.group("w"))
+        return f"{length:g} by {width:g} feet is {length * width:,.0f} square feet."
+    return None
+
+
 _LED = re.compile(r"\bresistor\b.{0,40}\bleds?\b.{0,30}?\b(\d+(?:\.\d+)?)\s*(?:v|volts?)\b|"
                   r"\bleds?\b.{0,30}?\b(\d+(?:\.\d+)?)\s*(?:v|volts?)\b.{0,30}\bresistor\b", re.I)
 
@@ -2976,7 +3008,9 @@ _OWN_TOOLS = (
                              r"get|do)(?: (?:a|per|each) day)?|how long should (?:i|you|we) rest between sets|how many (?:push "
                              r"?-?ups|pull ?-?ups|sit ?-?ups|squats) should (?:i|you|we) do(?: (?:a|per|each) day)?|how (?:do|"
                              r"can|should) (?:i|we) (?:start|begin|get into) running|how (?:do|can) (?:i|we) (?:get (?:better|"
-                             r"more) sleep|sleep better))"
+                             r"more) sleep|sleep better)|how long (?:should|can|do) (?:i|you|we) nap(?: for)?|how long "
+                             r"(?:should|is) (?:a|my) (?:power )?nap(?: (?:be|supposed to be))?|(?:are|is) (?:a )?(?:power )?"
+                             r"naps? (?:good|bad) for (?:me|you))"
                              r"\s*[?.!]*\s*$", re.I), True),
     # his money now (core/money_now, a sweep 2026-12-02)
     ("money_have", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:money|cash) (?:do (?:i|we) (?:have|got)|have (?:i|we) got)(?: (?:right "
@@ -3184,7 +3218,14 @@ _OWN_TOOLS = (
                               r"how (?:many gallons(?: of water)?|much water) (?:does|do|should|will) (?:a|one|each) (?:person|"
                               r"people) (?:need|use|drink)(?: (?:a|per|each) day)?|how much (?:fire)?wood (?:does|will|would) "
                               r"(?:a|my|the|our) (?:wood ?stove|stove|fire ?place) (?:burn|use|go through)(?: (?:a|per|in a) "
-                              r"(?:day|night|week))?)"
+                              r"(?:day|night|week))?|"
+                              # walls' R-value, a house's BTU, a wood stove's size (a sweep, 2026-12-02)
+                              r"what r[- ]?values? (?:for|should|do (?:i|we) (?:need|want) (?:for|in)) (?:my |the |exterior |"
+                              r"outside |2x[46] )*walls?(?: be)?|how many btus? (?:to|do (?:i|we) need to|does it take to) heat "
+                              r"(?:a|my|the|our|an?) (?:\d[\d,]* ?(?:square ?(?:foot|feet)|sq\.? ?ft) )?(?:house|home|cabin)|"
+                              r"what size (?:of )?wood ?stove (?:do (?:i|we) need |for |to heat )(?:for |to heat )?(?:a |my |the "
+                              r"|our )?(?:\d[\d,]* ?(?:square ?(?:foot|feet)|sq\.? ?ft)(?: house| home| cabin)?|house|home|"
+                              r"cabin)|how big (?:a|of a) wood ?stove (?:do (?:i|we) need|for)[^?]{0,40})"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
@@ -5881,7 +5922,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     (`_build_cost_reply`). "Why?" right after one of her code answers is that
     answer's own reasons (`_why_reply`).
     His upkeep ("when is my truck due for an oil change?", "the truck needs new brakes": `_upkeep_reply`) and an
-    LED's resistor (`_led_reply`) are taken in code too.
+    LED's resistor (`_led_reply`) are taken in code too, and a slab's concrete and a room's square feet
+    (`_size_reply`).
     What he spent on a category this month is said from his expenses (`_spent_on_reply`).
     When to start a crop and what's in a 72-hour kit are said from his records (`_garden_kit_reply`).
     Hours on a project are logged and read back in code (`_project_time_reply`); an outlet's voltage is said in fixed
@@ -6047,6 +6089,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _upkeep_reply(context, prompt)  # his upkeep: when a task is due, a need added as a task
         if walked is None:
             walked = _led_reply(context, prompt)  # an LED's resistor, worked out in code
+        if walked is None:
+            walked = _size_reply(context, prompt)  # a slab's concrete and a room's square feet, in code
         if walked is None:
             walked = _spent_on_reply(context, prompt)  # what he spent on a category, from his expenses
         if walked is None:
