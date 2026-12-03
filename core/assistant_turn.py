@@ -1400,6 +1400,14 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently)?\s*[?.!]*\s*$", re.I)
+# his water tank's level and the day's power (a whole-turn sweep, 2026-12-03: each went to the model)
+_TANK_FULL = re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern|barrels?)s? (?:full|"
+                        r"empty|low|getting low)|how full is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern)|how "
+                        r"much water is (?:in|left in) (?:my|our|the) (?:water )?(?:tank|cistern|barrels?)|what(?:'s| is) "
+                        r"(?:my|our|the) (?:water )?(?:tank|cistern) (?:level|at|reading))\s*[?.!]*\s*$", re.I)
+_POWER_TODAY = re.compile(r"^\s*(?:hey mia,? )?how much (?:power|electricity|energy) (?:am i|are we|do i|do we|is the house|does "
+                          r"the house) (?:using|use|draw|drawing)(?: today| a day| per day| each day| right now| now)?"
+                          r"\s*[?.!]*\s*$", re.I)
 # whether to run the generator, from his battery bank's charge (a whole-turn sweep, 2026-12-03: it went to the model)
 _RUN_GENERATOR = re.compile(r"^\s*(?:hey mia,? )?(?:should|do) (?:i|we) (?:need to )?(?:run|start|fire up|turn on|kick on) (?:the |"
                             r"my |our )?generator(?: now| today| tonight| yet)?\s*[?.!]*\s*$", re.I)
@@ -1434,7 +1442,8 @@ def _everyday_reply(context, prompt: str):
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
     today?": core/did_it.did_ask), what to learn next (core/paths.learn_next), whether to run the generator (from his
-    battery's charge: core/power_picture.run_generator), and his flock's head count ("how many chickens do I have?", from his
+    battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
+    day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one)."""
     from datetime import datetime as _dt
 
@@ -1476,6 +1485,24 @@ def _everyday_reply(context, prompt: str):
     asked_did = did_it.did_ask(context, said) if did_it.DID_ASK.match(said) else None
     if asked_did:  # "did I feed the chickens today?": what he said he did (core/did_it; a sweep, 2026-12-03)
         return asked_did
+    if _TANK_FULL.match(said):  # "is my water tank full?": its last logged level (core/water_budget.tank_said)
+        from core import water_budget
+
+        try:
+            level = water_budget.tank_said(context)
+        except Exception:
+            log.exception("Couldn't say the tank's level")
+            level = None
+        if level:
+            return level
+    if _POWER_TODAY.match(said):  # "how much power am I using today?" (core/power_picture.use_today)
+        from core import power_picture
+
+        try:
+            return power_picture.use_today(context)
+        except Exception:
+            log.exception("Couldn't say the day's power")
+            return None
     if _RUN_GENERATOR.match(said):  # "should I run the generator?": from his battery's charge (core/power_picture)
         from core import power_picture
 
@@ -1678,6 +1705,10 @@ _PAID_BILL_SAID = re.compile(r"^\s*(?:i |we )?(?:just )?paid (?:the |my |our )?(
                         r"(?P<amt>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|this morning))?\s*[.!]?\s*$", re.I)
 _OWE_SAID = re.compile(r"^\s*(?:[Ii] |[Ww]e )(?:still )?owe (?:the )?(?P<who>[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?) \$(?P<amt>\d[\d,]*(?:\.\d{1,2})?)"
                        r"(?: (?:for|from) (?P<why>[a-z][a-z ]{1,30}?))?\s*[.!]?\s*$")  # his own words' capital: a name
+# a water tank's level said (a whole-turn sweep, 2026-12-03: "the cistern is at 800 gallons" went to the model)
+_TANK_SAID = re.compile(r"^\s*(?:the |my |our )?(?P<tank>(?:rain ?water |water |big |house |barn |garden )?(?:cistern|water "
+                        r"tank|tank|rain barrels?|barrels?|ibc(?: tote)?|tote))(?:'s| is| has| reads)? (?:at |about |around "
+                        r"|got )?(?P<g>\d[\d,]*(?:\.\d+)?) ?(?:gallons|gal)\b(?: (?:left|in it|now|today))?\s*[.!]?\s*$", re.I)
 _FREEZER_AT = re.compile(r"^\s*(?:the |my |our )?(?:chest |upright |deep |shop |garage |house )?freezer(?:'s| is)? (?:at|"
                          r"reads?|says|showing|shows|running at) (?P<t>-?\d{1,2})\s*(?:degrees|°)?\s*(?:(?P<c>c|celsius|"
                          r"centigrade)|f|fahrenheit)?(?: (?:right now|now|today|this morning))?\s*[.!]?\s*$", re.I)
@@ -1840,7 +1871,8 @@ def _told_reply(context, prompt: str):
     log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
     mark_bill_paid, only one of his), a project of his finished (`_PROJECT_DONE`: project.edit to Complete, as the
     Projects page does), a debt to a person said with a name and an amount (`_OWE_SAID`: add_debt,
-    "I owe Mike $200") and the freezer's temperature said (`_FREEZER_AT`: its safe range and what to do),
+    "I owe Mike $200"), a water tank's level said (`_TANK_SAID`: log_water_level, never a fuel or septic tank) and
+    the freezer's temperature said (`_FREEZER_AT`: its safe range and what to do),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
@@ -1910,6 +1942,11 @@ def _told_reply(context, prompt: str):
                     "debt_type": "Other"}  # a person, a store or the taxman: never a "personal loan" (the review)
             kept = str(actions.execute(context, "add_debt", args))
             return kept.replace(" What's its interest rate? I'll rank it better once I know.", "")
+        level = _TANK_SAID.match(said)
+        if level and has("log_water_level") and not re.search(r"\b(?:fuel|gas|propane|diesel|fish|septic|hot water)\b",
+                                                                said, re.I):
+            return actions.execute(context, "log_water_level",  # "the cistern is at 800 gallons": its level, undoable
+                                   {"tank": level.group("tank"), "gallons": float(level.group("g").replace(",", ""))})
         cold = _FREEZER_AT.match(said)
         if cold:  # "the freezer is at 15 degrees": its safe range and what to do, said in code
             temp = int(cold.group("t"))

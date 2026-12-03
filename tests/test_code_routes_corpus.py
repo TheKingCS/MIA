@@ -27,7 +27,9 @@ EVERYDAY = (
     # ("the hens laid 6 eggs today" is kept in code now, to the egg log: the eighth live sweep found the model putting
     # them in the pantry as dozens; tests/test_eighth_sweep.py)
     "I fed the chickens this morning", "how many eggs this week?",
-    "I built 50 feet of fence yesterday", "the water tank is at 300 gallons", "we used a lot of water this week",
+    # ("the water tank is at 300 gallons" is kept in code now, its level logged: a whole-turn sweep, 2026-12-03;
+    # tests/test_hundred_thirty_ninth_sweep.py)
+    "I built 50 feet of fence yesterday", "we used a lot of water this week",
     "I lit a fire in the wood stove", "the creek is up after the rain", "how's the garden doing?",
     # ("is it going to freeze tonight?" is the forecast's frost tonight since the ninety-seventh sweep, like "will it
     # frost tonight?": tests/test_ninety_seventh_sweep.py)

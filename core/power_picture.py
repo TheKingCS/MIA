@@ -35,7 +35,8 @@ its charge, and the charger's amps and volts or watts (a sweep, 2026-12-01).
 Read-only but for the settings he says. Sensor feeds (an inverter, a charge controller) come later (the plan's
 phase D); until then the readings are his.
 Another common appliance not among his loads (a space heater, a CPAP) has its typical draw (`COMMON`, `common_named`). The typical fridge and chest freezer cycle (10 and 12 hours a day at their running watts: 1.5 and 0.96 kWh, Energy Star's figures), never 24 hours flat out; a load a thermostat cycles is said by `cycles`, and the rows to match are `typical_rows` and `common_rows`.
-Whether to run the generator is his battery bank's charge against its chemistry's floor (`run_generator`).
+Whether to run the generator is his battery bank's charge against its chemistry's floor (`run_generator`);
+the day's power use is his loads' (`use_today`).
 """
 
 from __future__ import annotations
@@ -182,6 +183,26 @@ def solar_today(context, today: date) -> Optional[float]:
                 found = True
                 break  # one meter a source
     return round(total, 2) if found else None
+
+
+def use_today(context, today: Optional[date] = None) -> str:
+    """For "how much power am I using today?" (a whole-turn sweep, 2026-12-03: it went to the model): his loads' kWh a
+    day (`loads`; his own when he's listed them, else typical, said as typical), the three biggest, and the solar
+    logged today when there is some; a meter's own reading is the real figure, said so."""
+    today = today or date.today()
+    rows, mine = loads(context)
+    total = sum(r["kwh_day"] for r in rows)
+    if not rows or not total:
+        return ("I don't have your loads yet: list them on the Power page (\"the well pump draws 1000 watts for an hour "
+                "a day\") and I'll add up your day.")
+    top = sorted(rows, key=lambda r: -r["kwh_day"])[:3]
+    whose = "your loads" if mine else "a typical homestead's essentials"
+    said = (f"From {whose}, about {total:.1f} kWh a day; the biggest: "
+            + "; ".join(f"{r['name']} {r['kwh_day']:.1f}" for r in top) + ".")
+    solar = solar_today(context, today)
+    if solar is not None:
+        said += f" Your solar has made {solar:g} kWh so far today."
+    return said + " Your meter's own reading is the real figure: log it morning and night and I'll say the day's."
 
 
 def say_solar(context, today: Optional[date] = None) -> str:

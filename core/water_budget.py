@@ -14,7 +14,7 @@ A2): what the place drinks a day and a month, what's stored, and what the roof b
 - the greenhouse: not counted until the node reports its top-ups (an aquaponics system loses 1 to 3% of its volume a
   day), said as missing.
 
-**What's stored** (`stored`): every tank, cistern or barrel he logs a level for ("the cistern is at 800 gallons": the
+**What's stored** (`stored`; a tank's level asked, `tank_said`): every tank, cistern or barrel he logs a level for ("the cistern is at 800 gallons": the
 tool `log_water_level`, kept in the data logger as `water:<name>`), each at its latest reading and its date.
 
 **What comes in**: the roof he catches from (`water.roof_sqft`, set by voice) against his rain gauge's last 30 days
@@ -130,6 +130,20 @@ def log_level(context, tank: str, gallons) -> str:
         return "A tank can't hold less than nothing."
     logger.add_reading(tank_series(name), value, unit="gal", note="said")
     return f"Logged: the {tank_series(name)[len(SERIES):]} is at {value:g} gallons."
+
+
+def tank_said(context) -> Optional[str]:
+    """For "is my water tank full?" (a whole-turn sweep, 2026-12-03: it went to the model): each tank's last logged
+    level and its date, and the days that carries his uses; None with no level logged (the model's)."""
+    tanks = stored(context)
+    if not tanks:
+        return None
+    said = "; ".join(f"the {t['tank']} was at {t['gallons']:g} gallons on {t['on']}" for t in tanks)
+    total = sum(u["gal_day"] for u in uses(context))
+    held = sum(t["gallons"] for t in tanks)
+    carries = f" That carries everything about {held / total:.0f} days with no rain." if total else ""
+    return (said[0].upper() + said[1:] + "." + carries + " I keep the level you log, not the tank's size: tell me "
+            "the next reading (\"the cistern is at 900 gallons\") and I'll keep counting.")
 
 
 def say(context, today: Optional[date] = None) -> str:
