@@ -276,7 +276,7 @@ def _action_set_weather_place(context, arguments: dict) -> str:
 def _action_log_rain(context, arguments: dict) -> str:
     """Rainfall off his gauge, kept in the data logger in inches (core/weather_watch.RAIN_SERIES), dated the day it fell
     when he says ("Saturday"); the same amount again within a day is said, not added twice; a trace isn't counted.
-    Said back with the week's total."""
+    Said back with the week's total, "1 inch" never "1 inches"."""
     from core import weather_watch as ww
 
     from datetime import datetime, timedelta
@@ -297,13 +297,15 @@ def _action_log_rain(context, arguments: dict) -> str:
     stamp = f"{day}T07:00:00" if day != datetime.now().date().isoformat() else None
     cutoff = (datetime.now() - timedelta(hours=18)).isoformat(timespec="seconds")
     if any(abs(r.value - inches) < 0.005 and str(r.timestamp) >= cutoff for r in logger.readings_for(ww.RAIN_SERIES)):
-        return f"I already have {inches:g} inches from the last day; I haven't added it again. Empty the gauge after you read it."
+        return (f"I already have {inches:g} {'inch' if inches == 1 else 'inches'} from the last day; I haven't added it "
+                "again. Empty the gauge after you read it.")
     from core.person_settings import person_id
 
     logger.add_reading(ww.RAIN_SERIES, inches, unit="in", note="rain gauge", timestamp=stamp,
                        profile_id=person_id(context))
     week = ww.rain_this_week(context)
-    return f"Logged {inches:g} inches of rain. That's {week:g} this week." if week else f"Logged {inches:g} inches."
+    unit = "inch" if inches == 1 else "inches"  # "1 inch", never "1 inches" (a sweep, 2026-12-03)
+    return f"Logged {inches:g} {unit} of rain. That's {week:g} this week." if week else f"Logged {inches:g} {unit}."
 
 
 def _action_should_i_water(context, arguments: dict) -> str:

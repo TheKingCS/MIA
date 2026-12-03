@@ -64,8 +64,8 @@ def _number(raw):
 
 
 def _action_log_energy_reading(context, arguments: dict) -> str:
-    """Tool log_energy_reading: logs a reading on the named source (its meter named, else its latest one, else
-    "Level") through energy.reading; undoable."""
+    """Tool log_energy_reading: logs a reading on the named source (its meter named; else, among several, the one its
+    unit fits, asked when none or two do; else its one meter, else "Level") through energy.reading; undoable."""
     from core.actions import ActionError
 
     store, actions = getattr(context, "energy", None), getattr(context, "actions", None)
@@ -81,10 +81,20 @@ def _action_log_energy_reading(context, arguments: dict) -> str:
         return f"What does {found[0].name} read?"
     source = found[0]
     meters = store.energy_source_meter_names(source.source_id)
-    meter = str(arguments.get("meter") or "").strip() or (meters[-1] if meters else "Level")
     unit = str(arguments.get("unit") or "").strip()
     if not unit and "%" in str(arguments.get("value")) or unit.lower() in ("percent", "pct"):
         unit = "%"
+    meter = str(arguments.get("meter") or "").strip()
+    if not meter and unit and len(meters) > 1:
+        # the meter its unit fits, never just the last one named (a sweep's review, 2026-12-03)
+        fits = {"kwh": r"kwh|energy|produc|daily|made|output", "%": r"%|percent|level|charge|soc|fuel|tank",
+                "gal": r"gal|fuel|level|tank", "hours": r"hour|hrs|runtime|run time"}
+        pattern = fits.get(unit.lower().rstrip("s") if unit.lower() != "hours" else "hours", re.escape(unit.lower()))
+        matched = [m for m in meters if re.search(pattern, m, re.I)]
+        if len(matched) != 1:
+            return f"Which meter on {source.name}: {', '.join(meters)}?"
+        meter = matched[0]
+    meter = meter or (meters[-1] if meters else "Level")
     try:
         done = actions.approve(context, actions.propose(context, "energy.reading", {
             "source_id": source.source_id, "meter": meter, "value": value, "unit": unit}, proposed_by="mia").proposal_id)

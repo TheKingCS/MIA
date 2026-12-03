@@ -1538,8 +1538,29 @@ _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d
 _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?:laid|gave (?:us |me )?)\s*(?P<n>\d{1,3}) eggs?"
                         r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered) (?P<n2>\d{1,3}) "
                         r"eggs?(?: today| this morning| tonight| from the coop)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:got|"
-                        r"picked up) (?P<n3>\d{1,3}) eggs? from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
-                        r"morning| tonight)?\s*[.!]?\s*$", re.I)
+                        r"picked up) (?P<n3>\d{1,3}) eggs?(?: from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
+                        r"morning| tonight)?| (?:today|this morning|tonight))\s*[.!]?\s*$", re.I)  # "got 12 eggs" alone
+# may be bought: "from the coop" or the day's time says they were collected (the eighth sweep; a sweep, 2026-12-03)
+# readings and logs he says as he goes (a whole-turn sweep, 2026-12-03: each went to the model, though a tool keeps it)
+# (a battery bank's charge is _BATTERY_CHARGE's, logged on its own source's Charge meter with the hours it carries)
+# each source with the units its readings come in, said: solar's kWh, propane's % or gallons, the generator's hours
+# or gallons; a bare number or another unit is the model's (the review)
+_ENERGY_SAID = re.compile(r"^\s*(?:the )?(?:(?P<sol>solar|panels)(?:'s| is| are)? (?:made|produced|put out|generated|is at|"
+                          r"at|read|reads) (?P<v1>\d{1,4}(?:\.\d+)?)\s*(?P<u1>kwh|kilowatt[- ]hours?)|(?P<pro>propane(?: "
+                          r"tank)?)(?:'s| is)? (?:at|reads?|shows?|is at) (?P<v2>\d{1,4}(?:\.\d+)?)\s*(?P<u2>%|percent|"
+                          r"gallons?|gal)|(?P<gen>generator)(?:'s| is)? (?:at|reads?|shows?|is at) (?P<v3>\d{1,6}(?:\.\d+)?)"
+                          r"\s*(?P<u3>hours?|hrs|gallons?|gal))(?: (?:today|this morning|tonight|so far))?\s*[.!]?\s*$", re.I)
+# rain said ("rained", "of rain" or the gauge), in the forms core/weather_watch.rain_inches reads; never "we got 3
+# inches" alone, which may be snow (the review)
+_RAIN_AMOUNT = (r"(?P<{name}>(?:an|half an|a half|a quarter(?: of an)?|three quarters of an|\d+(?:\.\d+)?|\d+/\d+|(?:\d|"
+                r"a|one|two|three|four|five|six|seven|eight|nine) tenths? of an) ?(?:inch(?:es)?|in|mm|millimeters?))")
+_RAIN_SAID = re.compile(r"^\s*(?:(?:the )?(?:rain )?gauge (?:says|shows|reads|read|had) " + _RAIN_AMOUNT.format(name="a")
+                        + r"|(?:it )?rained " + _RAIN_AMOUNT.format(name="a2") + r"|(?:we )?got "
+                        + _RAIN_AMOUNT.format(name="a3") + r" of rain(?:fall)?)(?: of rain(?:fall)?)?"
+                        r"(?: (?P<w>today|yesterday|last night|overnight|this morning))?\s*[.!]?\s*$", re.I)
+_JARS_SAID = re.compile(r"^\s*(?:i |we )?(?:canned|put up|put by|pressure[- ]canned|water[- ]bath canned) (?P<n>\d{1,3}) "
+                        r"(?P<size>half[- ]pints?|pints?|quarts?|half[- ]gallons?|jars?)(?: jars?)? of (?P<food>[a-z][a-z "
+                        r"'-]{1,30}?)(?: today| this morning| tonight| this weekend)?\s*[.!]?\s*$", re.I)
 _HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|my|our) (?:hen|chicken)|an? (?:hen|chicken)|"
                        r"(?:i|we) lost an? (?:hen|chicken))(?: (?:died|passed(?: away)?|is dead|was killed|got killed|"
                        r"got taken))?(?: (?:to|by) an? "
@@ -1678,6 +1699,9 @@ def _told_reply(context, prompt: str):
     record_sale for a product, sell_goods for a batch good, by its own name; "to Sarah" read, said back when a product
     sale can't keep who bought it) and cords of firewood cut or bought
     (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted),
+    and (a whole-turn sweep, 2026-12-03) the solar's, propane's or generator's reading (`_ENERGY_SAID`:
+    log_energy_reading, "the solar made 12 kWh today"; a battery bank's charge is `_BATTERY_CHARGE`'s), rain off the
+    gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
@@ -1688,6 +1712,33 @@ def _told_reply(context, prompt: str):
     said = prompt.replace("’", "'")
     has = lambda name: name in getattr(actions, "_actions", {name: 1})  # noqa: E731
     try:
+        energy = _ENERGY_SAID.match(said)
+        if energy and has("log_energy_reading"):  # "the solar made 12 kWh today", "propane is at 40%"
+            source = "solar" if energy.group("sol") else "propane" if energy.group("pro") else "generator"
+            value = energy.group("v1") or energy.group("v2") or energy.group("v3")
+            unit = (energy.group("u1") or energy.group("u2") or energy.group("u3") or "").lower()
+            unit = {"percent": "%", "kilowatt-hour": "kWh", "kilowatt-hours": "kWh", "kilowatt hours": "kWh",
+                    "kilowatt hour": "kWh", "kwh": "kWh", "gallons": "gal", "gallon": "gal", "hrs": "hours",
+                    "hour": "hours"}.get(unit, unit)
+            return actions.execute(context, "log_energy_reading", {"source": source, "value": value, "unit": unit})
+        rain = _RAIN_SAID.match(said)
+        if rain and has("log_rain"):  # "it rained an inch last night", "the rain gauge says half an inch"
+            when = (rain.group("w") or "").lower()
+            when = "yesterday" if when in ("yesterday",) else "today"  # last night's is read this morning: today's
+            amount = rain.group("a") or rain.group("a2") or rain.group("a3")
+            return actions.execute(context, "log_rain", {"amount": amount, "when": when})
+        jars = _JARS_SAID.match(said)
+        if jars and re.search(r"\b(?:yesterday|last|ago|for|on|this past|weekend|week|monday|tuesday|wednesday|"
+                              r"thursday|friday|saturday|sunday|and)\b", jars.group("food"), re.I):
+            jars = None  # a day or a person said after the food is the model's, never part of its name (the review)
+        if jars and has("put_up_jars"):  # "we canned 7 quarts of tomatoes": the canning shelf's batch
+            size = jars.group("size").lower().replace("-", " ").rstrip("s")
+            size = {"half pint": "half-pints", "pint": "pints", "quart": "quarts", "half gallon": "half-gallons",
+                    "jar": ""}.get(size, "")
+            args = {"food": jars.group("food").strip(), "jars": int(jars.group("n"))}
+            if size:
+                args["size"] = size
+            return actions.execute(context, "put_up_jars", args)
         from core import fuel_log  # "filled up the truck with 15 gallons for $52 at 52,300 miles" (core/fuel_log)
 
         if has("log_fill_up") and fuel_log.parse(said) is not None and getattr(context, "maintenance", None) is not None \

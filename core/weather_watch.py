@@ -362,9 +362,15 @@ def _unit_factor(text: str) -> float:
 
 def rain_inches(said: str) -> Optional[float]:
     """Pure logic. Rainfall he read off the gauge, in inches: "0.6 in", "1 1/2 inches", "6/10 of an inch", "half an
-    inch", "a quarter of an inch", "15 mm", or a bare number when it's the only one ("gauge says .3"); None when it
-    says no amount."""
+    inch", "a quarter of an inch", "15 mm", "2 tenths of an inch", or a bare number when it's the only one ("gauge says
+    .3"); None when it says no amount."""
     text = " ".join(str(said or "").lower().split())
+    tenths = re.search(r"\b(\d|a|one|two|three|four|five|six|seven|eight|nine)\s+tenths?\b", text)
+    if tenths:  # "2 tenths of an inch" is 0.2, never "an inch" (a sweep's review, 2026-12-03)
+        n = tenths.group(1)
+        count = int(n) if n.isdigit() else {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+                                            "seven": 7, "eight": 8, "nine": 9}[n]
+        return round(count / 10, 2)
     for pattern in (_MIXED, _FRACTION):  # written fractions first: "6/10 of an inch" is never "an inch"
         m = pattern.search(text)
         if m:
