@@ -1183,7 +1183,8 @@ _LEFT_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:still )?(?:left
 _HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked|work)\s+(?:in\s+)?"
                         r"(?:into|on|in)\s+(?P<p>.+?)\s*\??\s*$", re.I)
 _WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|how (?:many hours|much|long) (?:did|have) i "
-                         r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects)?)\s+(?P<when>today|yesterday|this "
+                         r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects| in (?:the|my) (?:work)?shop| on "
+                         r"(?:orders|my builds|the homestead))?)\s+(?P<when>today|yesterday|this "
                          r"week|last week)\s*\??\s*$", re.I)
 
 
@@ -5128,7 +5129,13 @@ _MONTH_VS = re.compile(r"^\s*(?:hey mia,? )?(?=.*\b(?:spend|spent|spending)\b)(?
                        r"versus|compared? (?:to|with)|against|and|to)\s+(?:i did\s+|what i spent\s+)?last month\s*[?.!]*\s*$|^\s*(?:hey mia,? )?"
                        r"(?:my )?(?P<cat2>[\w&' -]{2,30}?)(?: spending)? this month (?:vs\.?|versus|compared (?:to|with)) "
                        r"last month\s*[?.!]*\s*$", re.I)
-_BEST_SELLER = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my )?(?:best[- ]sell(?:ing|er)s?|top[- ]sell(?:ing|er)s?)"
+# "how many birdhouses have I sold (this year)?": that product's sales (money_periods.sold_of; a sweep, 2026-12-03)
+_SOLD_HOW_MANY = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>[a-z][a-z' -]{1,40}?) (?:have|did) (?:i|we) (?:sold|sell)"
+                            r"(?P<when>(?: (?:ever|so far|in total|altogether|all time))?(?: this (?:year|month|week)| last "
+                            r"(?:year|month|week)| in (?:january|february|march|april|may|june|july|august|september|"
+                            r"october|november|december)(?: \d{4})?)?)\s*[?.!]*\s*$", re.I)
+_BEST_SELLER = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) selling (?:the )?(?:best|most)|"  # a sweep, 2026-12-03
+                          r"what(?:'s| is| are) (?:my )?(?:best[- ]sell(?:ing|er)s?|top[- ]sell(?:ing|er)s?)"
                           r"(?: products?| items?)?|what (?:sells|sold) (?:the )?(?:best|most)|what did (?:i|we) sell (?:the )?most(?: "
                           r"of)?|which (?:of my )?products? (?:sells?|sold) "
                           r"(?:the )?(?:best|most))(?P<when> this (?:year|month|week)| last (?:year|month|week)| in (?:january|february|"
@@ -5315,7 +5322,8 @@ def _own_tool_reply(context, prompt: str):
     out for it (core/build_calcs's structures, only one named on its own and with no size said), "I need motivation (to finish the shed)" his own reasons and one small step (core/motivation), "teach me
     something" a lesson from her own courses (core/teach_something), "did I spend more this month than last month?" the
     months side by side (core/money_periods.compare), "what's my best-selling product?" by units sold
-    (core/money_periods.best_sellers), "what do I need from the hardware store?" his
+    (core/money_periods.best_sellers; one product's, `_SOLD_HOW_MANY`: money_periods.sold_of), "what do I need
+    from the hardware store?" his
     projects' open needs (never a guess from his expenses), "I caught a 3 pound bass at the pond" one catch, as said (core/catch_actions.parse), "how much is left this month?" the month's records after what's due (core/money_periods.afford), "I paid the
     electric bill" that bill of his marked paid (mark_bill_paid; never twice for one time round, and "pay the electric
     bill" is what's due and how to mark it, since she pays nothing),
@@ -5715,6 +5723,18 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't compare the months")
             return None
+    sold = _SOLD_HOW_MANY.match(said)
+    if sold:  # "how many birdhouses have I sold?": a product of his, by its whole name (core/money_periods.sold_of)
+        from core.assistant_business_voice_actions import product_exactly
+        from core import money_periods
+
+        product = product_exactly(context, sold.group("what"))
+        if product is not None:
+            try:
+                return money_periods.sold_of(context, product, sold.group("when") or "")
+            except Exception:
+                log.exception("Couldn't count the product's sales")
+                return None
     best = _BEST_SELLER.match(said)
     if best:  # "what's my best-selling product?": units sold from the ledger, never stock (core/money_periods)
         from core import money_periods

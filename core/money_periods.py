@@ -10,6 +10,7 @@ sheet's words). From his own records:
   categories;
 - `biggest`: the biggest category in the period (this year when none is said);
 - `shop_made`: the workshop ledger's revenue, expenses and profit in the period (core/ledger_manager).
+- `sold_of`: one product's units sold and their money in the period ("how many birdhouses have I sold?").
 - `compare`: this month so far against last month at the same day, and last month whole, with the categories
   that moved most, or one category's (brainstorm round 19: "did I spend more this month than last month?" got "I
   don't have last month's spending").
@@ -421,6 +422,31 @@ def best_sellers(context, words: str = "", today: Optional[date] = None) -> str:
     ranked = sorted(units, key=lambda pid: (-units[pid], -money_in[pid]))
     said = [f"{name(pid)}: {units[pid]:g} sold, {_money(money_in[pid])}" for pid in ranked[:3]]
     return f"Your best seller {said_when} is " + said[0] + (". Then " + "; ".join(said[1:]) if len(said) > 1 else "") + "."
+
+
+def sold_of(context, product, words: str = "", today: Optional[date] = None) -> str:
+    """For "how many birdhouses have I sold?" (a whole-turn sweep, 2026-12-03: it went to the model): one product's
+    units sold in the period (this year when none is said; "ever" or "so far" is all of them) and what they brought in,
+    from the ledger's sales tied to it, as `best_sellers` counts them."""
+    today = today or date.today()
+    ever = bool(re.search(r"\b(?:ever|so far|all time|in total|altogether)\b", words or "", re.I)) and not period(
+        words, today)
+    start, end, label = (None, today, "so far") if ever else (
+        period(words, today) or (today.replace(month=1, day=1), today, "this year"))
+    ledger = getattr(context, "ledger", None)
+    if ledger is None:
+        return "The workshop ledger isn't on this MIA."
+    s, e = (start.isoformat() if start else ""), end.isoformat()
+    units, money_in = 0.0, 0.0
+    for entry in ledger.all_revenue():
+        if entry.product_id == product.product_id and (entry.quantity_sold or 0) > 0 and s <= (entry.date or "")[:10] <= e:
+            units += entry.quantity_sold or 0
+            money_in += entry.amount or 0
+    said_when = label if label.split()[0].lower() in ("this", "last", "today", "yesterday", "so") else f"in {label}"
+    if not units:
+        return (f"No {product.name} sales logged {said_when}. Tell me when you sell one (\"I sold 2 {product.name.lower()}s "
+                f"for {_money(80)}\") and I'll keep count.")
+    return f"{units:g} {product.name} sold {said_when}, {_money(money_in)} in all."
 
 
 FIXED = {"Mortgage/Rent", "Insurance", "Taxes", "Bank Fees", "Medical", "Debt Payment"}  # never a cut
