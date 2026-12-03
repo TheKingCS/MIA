@@ -13,6 +13,8 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   gallon, core/power_ready.py) over his generator's burn rate (`prepared.generator_gph`, from its manual at the load he
   runs it), in hours and in days at his hours a day (`prepared.generator_hours`, 8 unless set). With no burn rate kept,
   where to find it and how to tell MIA, never a typical figure passed off as his.
+  Its fuel an hour and running cost (`generator_use`: "how much does it cost to run a generator?", "how much
+  propane does it use?") from his burn rate, its watts or a typical 5,000 watt portable's, said as such.
 - **Hens for eggs** (`hens_for_eggs`): the eggs a week his words want ("a dozen eggs a week", "2 eggs a day") over a
   hen's lay: a production layer in her first year or two lays about 5 eggs a week, a Leghorn or a sex-link nearer 6,
   a heritage breed nearer 4 (land-grant extension backyard-poultry guides), then one or two more for winter's short
@@ -24,6 +26,7 @@ answered from memory, "around 2 chickens" for a dozen eggs a week among them):
   unless said) times the people's share of one (two people eat half of one a meal) is the year's count. Rabbits: a doe raises about 4 litters of 6 a year at a
   backyard pace (more is possible, harder on her), so the does it takes, a buck for up to ten, and a spare doe.
   Chickens: raised in batches of up to 50, with the freezer room it takes. Land-grant extension figures.
+  A meat bird's feed and weeks to butcher (`broiler_raise`), for one or the birds counted.
 
 - **Hay** (`hay_needed`): for "how much hay do I need for 2 goats for the winter?" (a live sweep: "8-10 cuttings"):
   every animal he names counted (`herd_in`: "2 goats and a horse", "20 head of cattle"), pounds a head a day
@@ -200,13 +203,78 @@ PROPANE_KEEPS = ("Propane doesn't go bad. Store cylinders outside, upright, with
                  "with your burn rate set for yours.")
 
 
+# a typical mid-size portable when neither his words nor his settings size it; propane carries about 91,500 BTU a
+# gallon to gasoline's 114,000, so it burns about 1.25 gallons for each of gasoline's
+TYPICAL_KW = 5.0
+PROPANE_PER_GAS = 1.25
+_USE_ASK = re.compile(r"\b(?:cost|costs)\b[^?]*\b(?:run|running|operate)\b[^?]*\bgenerator\b|\bgenerator\b[^?]*\b(?:cost|"
+                      r"costs)\b[^?]*\b(?:run|running|an hour|a day|per hour|per day)\b|\bhow much (?:gas|gasoline|fuel|"
+                      r"propane)\b[^?]*\b(?:use|uses|burn|burns)\b[^?]*\bgenerator\b|\bhow much (?:gas|gasoline|fuel|"
+                      r"propane)\b[^?]*\bgenerator\b[^?]*\b(?:use|uses|burn|burns)\b|\bgenerator\b[^?]*\b(?:use|uses|"
+                      r"burn|burns)\b[^?]*\b(?:an|a|per) (?:hour|day)\b", re.I)
+
+
+def generator_use(context, words: str) -> str:
+    """For "how much does it cost to run a generator?" or "how much propane does a generator use?": its fuel an hour
+    (its watts in his words at half load, `GPH_PER_KW`, else his kept burn rate, else a typical 5,000 watt portable's,
+    said as such) and a day at his hours (`prepared.generator_hours`, 8 unless set); on propane in pounds (about
+    `PROPANE_PER_GAS` gallons for each of gasoline's) and how long a 20 lb cylinder lasts, else gasoline's cost at his
+    fuel price (`procurement.fuel_price`) or a typical late-2026 US gallon (core/offgrid_cost.GAS_PRICE, US dollars
+    written as such outside the US)."""
+    from core.buying_prices import _m, _where
+    from core.offgrid_cost import GAS_PRICE
+    from core.power_ready import PROPANE_LB_A_GALLON
+    from core.region import money
+
+    said = str(words or "")
+    kept = _setting(context, "prepared.generator_gph", 0) or None
+    rated = re.search(r"\b(\d[\d,]*)\s*-?\s*(?:watts?|w)\b", said, re.I)
+    kw = float(rated.group(1).replace(",", "")) / 1000 if rated else 0
+    if kept and not 0.5 <= kw <= 30:  # a size he names is that generator, not his kept one's rate (the review)
+        who, gph, aside = "your generator", kept, " (the rate you told me)"
+    elif 0.5 <= kw <= 30:
+        gph = kw * GPH_PER_KW[1]
+        who = f"a {kw * 1000:,.0f} watt generator at half load"
+        aside = " (an estimate from its size; its manual's rate is the real one)"
+    else:
+        gph = TYPICAL_KW * GPH_PER_KW[1]
+        who = f"a typical {TYPICAL_KW * 1000:,.0f} watt portable at half load"
+        aside = " (say its watts, or tell me its rate: \"my generator burns half a gallon an hour\")"
+    a_day = _setting(context, "prepared.generator_hours", 8) or 8
+    if re.search(r"\bpropane\b", said, re.I):
+        lb = gph * PROPANE_PER_GAS * PROPANE_LB_A_GALLON
+        return (f"On propane, {who} burns about {lb:.1f} lb an hour{aside}: a 20 lb cylinder lasts "
+                f"about {20 / lb:.0f} hours, and {a_day:g} hours a day takes about {lb * a_day:.0f} lb (a 20 lb cylinder "
+                f"every {20 / (lb * a_day):.1f} days). Propane gives about 10% less power than gasoline in a dual-fuel "
+                "set. Run it outside, 20 feet from the house.")
+    try:
+        from core import person_settings
+
+        mine = float(person_settings.get(context, "procurement.fuel_price", 0) or 0)
+    except (AttributeError, TypeError, ValueError):
+        mine = 0.0
+    if mine:
+        priced = f"at your {money(mine, ',.2f')} a gallon"
+        hour, day = money(gph * mine, ",.2f"), money(gph * mine * a_day, ",.2f")
+    else:
+        priced = f"at about {_m(context, GAS_PRICE)} a gallon ({_where(context)})"
+        hour, day = _m(context, round(gph * GAS_PRICE, 2)), _m(context, round(gph * GAS_PRICE * a_day, 2))
+    return (f"Running {who}, about {gph:.2g} gallons of gasoline an hour{aside}: about {hour} an hour {priced}, {day} "
+            f"for {a_day:g} hours a day "
+            f"({gph * a_day:.1f} gallons). A lighter load burns less, a full one about half again more; an inverter "
+            "model idles down and saves the most. Run it outside, 20 feet from the house.")
+
+
 def generator_runtime(context, words: str) -> str:
     """How long his generator runs on the fuel his words give, at his burn rate (or how to tell MIA his rate, with
     the usual tank's hours); "how long does gasoline last?" is how long stored fuel keeps (`FUEL_KEEPS`), how to store
     it its practice too (`FUEL_STORE`), how much to keep on hand its own (`GAS_ON_HAND`, never a truck's tank or
     winter's heat), and diesel and propane theirs (`DIESEL_KEEPS`, `PROPANE_KEEPS`: the review, 2026-12-02); with no
-    burn rate kept, a rough figure from its size when his words give its watts (`GPH_PER_KW`)."""
+    burn rate kept, a rough figure from its size when his words give its watts (`GPH_PER_KW`). Its fuel an hour or
+    its running cost is `generator_use`'s."""
     said = str(words or "")
+    if _USE_ASK.search(said) and not fuel_in(words):
+        return generator_use(context, words)  # its fuel an hour and its cost (a sweep, 2026-12-02)
     if re.search(r"\bpropane\b", said, re.I) and not fuel_in(words):
         return PROPANE_KEEPS  # a cylinder, never a gas generator's own tank (the review)
     if re.search(r"\bdiesel\b", said, re.I) and re.search(r"\b(?:how much|store|keep|on hand)\b", said, re.I) and \
@@ -300,11 +368,47 @@ def meals_a_week(words: str) -> float:
     return max(0.25, _number(found.group(1))) if found else 1.0
 
 
+# a meat bird's weeks and feed to butcher (land-grant extension broiler guides): a Cornish Cross about 2 lb of feed a
+# pound gained to about 6 lb live, a slower Freedom Ranger more
+BROILER_FEED_LB = {"cornish": (12, 15), "ranger": (16, 20)}
+
+
+def broiler_raise(words: str) -> str:
+    """Pure logic. For "how much feed does a meat chicken eat?" or "how long to raise meat chickens?": a Cornish
+    Cross's and a slower bird's weeks and feed to butcher (`BROILER_FEED_LB`), for the birds his words count (one
+    when none), in pounds and 50 lb bags."""
+    # the birds counted, never an age ("a 6 week old broiler"); "2 dozen" is 24 (the review)
+    found = re.search(r"\b(\d{1,4}|a)( dozen)? (?:meat |cornish (?:cross )?)?(?:chickens?|birds?|broilers?|cornish)\b",
+                      str(words or ""), re.I)
+    birds = 1
+    if found:
+        birds = (1 if found.group(1).lower() == "a" else int(found.group(1))) * (12 if found.group(2) else 1)
+        birds = max(1, birds)
+    low, high = BROILER_FEED_LB["cornish"]
+    slow_low, slow_high = BROILER_FEED_LB["ranger"]
+    lot = ""
+    if birds > 1:
+        few, many = math.ceil(birds * low / 50), math.ceil(birds * high / 50)
+        bags = f"{few} bag" if few == many == 1 else f"{few} bags" if few == many else f"{few} to {many} bags"
+        lot = f" For {birds}: about {birds * low:,} to {birds * high:,} lb of feed, {bags} of 50 lb, for Cornish Cross."
+    return (f"A Cornish Cross reaches butcher weight, about 6 lb live and 4 to 5 lb dressed, in 7 to 9 weeks, eating "
+            f"about {low} to {high} lb of feed (about 2 lb of feed a pound gained, on a 20 to 22% protein broiler "
+            f"feed); a Freedom Ranger or other slower bird takes 10 to 12 weeks and about {slow_low} to {slow_high} lb, "
+            "foraging more and walking better." + lot + " Past 9 weeks a Cornish Cross risks its legs and heart; "
+            "book the processing date when you order the chicks.")
+
+
 def meat_animals(context, words: str) -> str:
     """Rabbits or meat chickens for his household for a year: the animals a year from the meals a week and the
     people (his words, else his household, `prepared.people`), and for rabbits the breeding stock that raises them.
-    "My family" with no count in his words or settings is worked for one, and he's asked how many."""
+    "My family" with no count in his words or settings is worked for one, and he's asked how many. A meat bird's
+    feed or weeks to butcher, asked "how much" or "how long" with no "how many" and no household, is
+    `broiler_raise`'s (a sweep, 2026-12-02; the review)."""
     said = str(words or "").lower()
+    # a feed or time question, never a household's year ("meat chickens to feed my family", the review)
+    if re.search(r"\bhow (?:much|long)\b", said) and re.search(r"\b(?:feed|eat|eats|how long|weeks?)\b", said) and \
+            not re.search(r"\bhow many\b|\brabbits?\b|\b(?:family|household|people|kids|us)\b", said):
+        return broiler_raise(words)
     people = people_in(words) or int(_setting(context, "prepared.people", 0) or 0)
     unknown = not people and bool(re.search(r"\b(?:family|household|us|we|kids)\b", said))
     people = people or 1

@@ -23,6 +23,14 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
     # a sweep, 2026-12-02: each went to the model, or got the forge's building
+    # woodworking-type work only: food, soap and a quilt have their own (the review)
+    (r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey)\b).*\bprice\b[^?]*\b(?:woodwork\w*|wood ?work|crafts?|"
+     r"furniture|carvings?|pottery|turnings?|wooden \w+)\b",
+     "Pricing handmade work: materials, plus your hours at a wage you'd take for the work, plus about 10 to 20% for "
+     "the shop (tools, blades, finish, sandpaper, power, fees); that's the least you sell it for, and it's the "
+     "wholesale price if a shop will carry it, which sells at about twice that. Then check what the same thing "
+     "sells for near you and online, sold, not listed; if the market won't pay your floor, make it faster, make it "
+     "better or make something else. Keep track of your real hours on the first few; nearly everyone guesses low."),
     (r"\bhow hot\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:temperature|temp|how hot)\b|\b(?:forging|welding) (?:temperature|"
      r"heat)\b",
      "A forge's heats, by the steel's color in dim light: forging mild steel at orange to yellow, about 1,700 to 2,100 F "

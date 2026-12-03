@@ -2127,6 +2127,14 @@ _OWN_TOOLS = (
     # died this year" got 52 broilers)
     # rabbits without "meat" only as raising them to feed his people (the review: "how many rabbits can I feed with a
     # bale of hay?", "how many rabbits eat my lettuce" aren't this)
+    # a meat bird's feed and weeks to butcher (a sweep, 2026-12-02: these went to the model)
+    ("meat_animals", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed )?(?:does|do|will|would) (?:a|one|\d{1,4}|my|"
+                                r"the|our) (?:meat chickens?|meat birds?|broilers?|cornish cross(?:es)?)(?: chickens?)? "
+                                r"(?:eat|need)(?: to (?:butcher|get to butcher weight|slaughter))?|how long (?:does it take )?"
+                                r"to raise (?:meat chickens|meat birds|broilers|cornish cross(?:es)?)|how long (?:do|does|"
+                                r"until|till|before) (?:meat chickens|meat birds|broilers|cornish cross(?:es)?) "
+                                r"(?:take|are ready|grow|are butcher weight)(?: to (?:grow|raise|butcher))?)\s*[?.!]*\s*$",
+                                re.I), True),
     ("meat_animals", re.compile(r"^(?=.*\b(?:meat|broilers?|cornish)\b|\s*(?:hey mia,? )?how many rabbits (?:do|would|will|"
                                 r"should) (?:i|we) (?:need|raise|keep|have) (?:to feed|for) (?:my|our|the|a) (?:family|"
                                 r"household|people|kids|\d+ people)\b)(?!.*\b(?:eggs?|lay|laid|laying|hens?|did|died|"
@@ -2313,7 +2321,12 @@ _OWN_TOOLS = (
                              r"\s*[?.!]*\s*$", re.I), True),
     # "how much rainwater can I collect?" off his own roof, at his own yearly rain (the fifth sweep: an inch a month
     # assumed); and his yearly rain said, kept
-    ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
+    ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  # a sweep, 2026-12-02: a roof's gallons from an inch, said this way, went to the model
+                                  r"how many gallons (?:of water )?(?:(?:can|could|will|would) (?:i|we) (?:get|catch|"
+                                  r"collect) )?(?:off|from) (?:a|an|my|our|the) \d[\d,]* ?(?:sq\.? ?ft\.?|square[- ]f(?:oo|"
+                                  r"ee)t|sqft) (?:roof|barn roof|shed roof|metal roof)(?: (?:in|from|with|for) (?:an|one|"
+                                  r"each|1) inch(?: of rain(?:fall)?)?)?|how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
                                   r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:a|an|my|our|the) (?:\d[\d,]* ?(?:sq\.? ?"
                                   r"ft\.?|square[- ]f(?:oo|ee)t|sqft) )?(?:roof|barn roof|shed roof|metal roof))?(?: (?:a|each|per) "
                                   r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
@@ -2359,7 +2372,15 @@ _OWN_TOOLS = (
                                 r"(?:house|home|homestead|off grid (?:home|house|setup)))\s*[?.!]*\s*$", re.I),
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
-    ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
+    ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                     # its fuel an hour and its cost (a sweep, 2026-12-02: these went to the model)
+                                     r"how much (?:does|would|will) (?:it|a|my) (?:cost to run|cost running) (?:a |my |the |"
+                                     r"our )?(?:\d[\d,]* ?-?(?:watts?|w) )?(?:inverter |portable )?generator(?: (?:an|a|per) "
+                                     r"(?:hour|day))?|how much (?:does|would) (?:a|my|the|our) "
+                                     r"(?:\d[\d,]* ?-?(?:watts?|w) )?(?:inverter |portable )?generator cost to run(?: (?:an|a|"
+                                     r"per) (?:hour|day))?|how much (?:gas|gasoline|fuel|propane) (?:does|will|would) "
+                                     r"(?:a|my|the|our) (?:\d[\d,]* ?-?(?:watts?|w) )?(?:inverter |portable )?generator "
+                                     r"(?:use|burn)(?: (?:an|a|per) (?:hour|day))?|how long (?:will|would|does|can|could) (?:my|the|our|a) "
                                      # "a 2000 watt generator ... on a gallon" (a sweep, 2026-12-02: it went to the model)
                                      r"(?:\d[\d,]* ?-?(?:watts?|w) )?(?:inverter |portable )?generator run(?: (?:on|with|for) "
                                      r"[^?]{2,40}?)?|how (?:do|should|can) (?:i|we) store "
@@ -2374,7 +2395,10 @@ _OWN_TOOLS = (
     ("water_to_store", re.compile(r"^\s*(?:hey mia,? )?how much (?:drinking )?water (?:does|do) (?:a|my|our|the) (?:family|"
                                   r"household|person|people)(?: of \d+)? need (?:a|per|each|every) day\s*[?.!]*\s*$", re.I),
      True),
-    ("cords_a_winter", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:fire)?wood (?:does|will) (?:a|my|the) wood ?stove burn"
+    ("cords_a_winter", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  # a sweep, 2026-12-02: it went to the model
+                                  r"how many cords(?: of (?:fire ?)?wood)? (?:does|will) (?:a|the) winter take|"
+                                  r"how much (?:fire)?wood (?:does|will) (?:a|my|the) wood ?stove burn"
                                   r"(?: (?:a|in a|per) (?:winter|year))?|how many cords (?:of (?:fire)?wood )?(?:does it "
                                   r"take|do (?:i|we) need|will (?:i|we) (?:need|burn)) to heat (?:a|my|our|the) "
                                   r"(?:house|home)(?: (?:for )?(?:a|the) winter)?|how (?:much (?:fire)?wood|many cords(?: of (?:fire)?wood)?) "
@@ -2573,7 +2597,7 @@ _OWN_TOOLS = (
                             r"(?:to )?(?:rais(?:e|ing)|get(?:ting)?) (?:some |a couple of |a few |\d+ |two |three )?(?:feeder )?"
                             r"(?:pigs|hogs)|(?:i|we)(?: (?:want|would like|plan)|'d like|'d love) to (?:raise|get) (?:some |a couple of |"
                             r"a few |\d+ |two |three )?(?:feeder )?(?:pigs|hogs)|how much (?:feed )?(?:will|does|do|would) "
-                            r"(?:a|one|two|three|four|\d+|my|the|our) (?:feeder )?(?:pigs?|hogs?) (?:eat|need)(?: in all| to "
+                            r"(?:a|one|two|three|four|\d+|my|the|our) (?:feeder )?(?:pigs?|hogs?) (?:eat|need)(?: in all| to (?:get to |reach |grow to )?"
                             r"(?:butcher|slaughter|market)(?: weight)?)?|how long "
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
@@ -2589,6 +2613,10 @@ _OWN_TOOLS = (
                                r"(?:gallons?|quarts?)(?: of (?:maple )?syrup)?|how much sap (?:do|does|"
                                r"would) (?:i|we|it) (?:need|take) (?:for|to make) (?:a|one|\d+) (?:gallons?|quarts?)(?: of "
                                r"syrup)?|"
+                               # a sweep, 2026-12-02 (the second): these went to the model
+                               r"how many gallons of (?:maple )?sap (?:make|makes|does it take to make|for) (?:a|one) "
+                               r"gallon of (?:maple )?syrup|how many (?:maple )?trees (?:do|would|should) (?:i|we) "
+                               r"(?:need to )?tap|"
                                # a sweep, 2026-12-02: these went to the model
                                r"how much sap (?:to make|for|makes) (?:a|one|\d+) (?:gallons?|quarts?)(?: of (?:maple )?syrup)?|"
                                r"how many taps (?:per|on|in|for|can (?:i|we) put (?:in|on)) [^?]{0,25}?\btrees?\b[^?]{0,25}?)"
@@ -3366,7 +3394,9 @@ _OWN_TOOLS = (
                               r"(?:i|we|you) (?:use|burn) (?:for|in) (?:a |my )?forge|what (?:size )?wick (?:size )?(?:for|do "
                               r"i need for|should i use for) (?:a |an |my )?[\d.]+ ?(?:inch|in|\")? ?(?:candle|jar|container)|"
                               r"how (?:much|many dollars) (?:can|could|should) (?:i|we|you) (?:sell|charge for|get for) (?:a |"
-                              r"an |my )?(?:handmade |hand ?made )?(?:baby |queen |king |throw )?quilts?(?: for)?|what (?:do|does) "
+                              r"an |my )?(?:handmade |hand ?made )?(?:baby |queen |king |throw )?quilts?(?: for)?|how "
+                              r"(?:do|should|can) (?:i|we) price (?:my|our) (?:woodworking|wood ?work|crafts?|wooden "
+                              r"\w+|furniture|carvings?|pottery|turnings?)|what (?:do|does) "
                               r"(?:a |an )?(?:handmade )?quilts? sell for|what wood (?:is (?:the )?best|should (?:i|we|you) "
                               r"use|do (?:i|we|you) use) for (?:a |my )?cutting boards?|"
                               r"how (?:do|can|should) (?:i|we|you) (?:get started|start|begin|get into) "
@@ -3504,7 +3534,10 @@ _OWN_TOOLS = (
                                    r"(?:an acre of |my )?(?:standing )?timber worth|how much (?:do|does) (?:a )?(?:cutting boards?|"
                                    r"charcuterie boards?|woodworking (?:items|projects|goods)|wood (?:crafts|items|goods)) sell "
                                    r"for)\s*[?.!]*\s*$", re.I), True),
-    ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:the )?(?:most profitable|best paying|best money) "
+    ("best_bets", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             # a sweep, 2026-12-02 (the second): these went to the model
+                             r"how (?:can|could|do|should) (?:i|we) make (?:some |extra )?money (?:from|at) home|what "
+                             r"(?:can|could|should) (?:i|we) make (?:and|to) sell from home|what(?:'s| is| are) (?:the )?(?:most profitable|best paying|best money) "
                              r"(?:small )?(?:farm |homestead )?(?:crops?|animals?|livestock|things to grow|things to raise)"
                              r"(?: to (?:grow|raise|sell))?(?: on (?:a )?(?:small (?:farm|place|acreage)|homestead|a few "
                              r"acres))?|"
