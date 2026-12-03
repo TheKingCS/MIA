@@ -64,11 +64,32 @@ def _as_said(after: str, food: str) -> str:
     return said if name == food else f"{said} for {food}"
 
 
+def _weighed(after: str) -> bool:
+    """Pure logic. Whether a weight's words name one of the table's foods ("of tomatoes", "box of peaches", "of roma
+    tomatoes", "of honey crisp apples"): up to two describing words before it, never across "and", "or" or "with"
+    ("of onions and tomatoes" is the onions' weight: the sixth review)."""
+    lead = re.match(r"\s*(?:[a-z-]+\s+)?of\s+", after, re.I)
+    if lead is None:
+        return False
+    rest = after[lead.end():]
+    for skip in range(3):
+        words = re.match(r"(?:[a-z-]+\s+){%d}" % skip, rest, re.I)
+        if words is None or re.search(r"\b(?:and|or|with|for)\b", words.group(0), re.I):
+            return False
+        if any(re.match(rf"(?:{pattern})\b", rest[words.end():], re.I) for pattern, *_r in YIELDS.values()):
+            return True
+    return False
+
+
 def say(context, words: str = "") -> str:
     """The answer (see the module's opening); a weight said of the food is that share of a bushel's yield, and a
-    weight of sugar, salt or the like (for a jam) is said as not the food's; the food is said as he named it
-    (`_as_said`)."""
+    weight of sugar, salt or the like (for a jam) is said as not the food's, as is a weight of a food the table hasn't
+    ("onions and tomatoes"); more than one food named is asked about, never one's yield; the food is said as he named
+    it (`_as_said`); sugar snap or snow peas are said as frozen, never canned."""
     said = str(words or "")
+    if re.search(r"\b(?:sugar snap|snap|snow|edible[- ]pod)\s+peas\b", said, re.I):  # never the table's shelled peas
+        return ("Sugar snap and snow peas aren't canned: they go soft, and there's no tested time for them. The "
+                "National Center for Home Food Preservation says freeze them: blanch 1.5 to 3 minutes, cool, bag.")
     food = food_in(said)
     if food is None:
         return ("Which food? I have the USDA guide's yields for " + ", ".join(YIELDS) + ". A food not in it I won't "
@@ -84,12 +105,22 @@ def say(context, words: str = "") -> str:
                 f"{want / low:.1f} bushels ({math.ceil(want / high * pounds):,} to {math.ceil(want / low * pounds):,} "
                 f"lb), at the USDA guide's {low} to {high} quarts from {unit} of {pounds} lb{noted}." + tail)
     weight = _POUNDS.search(said)
-    other = re.match(r"\s*(?:\w+\s+)?of\s+(sugar|salt|pectin|vinegar|honey|lemon juice|spices?|water|brine)\b",
-                     said[weight.end():], re.I) if weight else None
+    other = re.match(r"\s*(?:\w+\s+)?of\s+(sugar|salt|pectin|vinegar|honey|lemon juice|spices?|water|brine)"
+                     r"(?=\s*(?:$|[?.!,]|for\b|to\b|in\b|and\b|with\b|so\b))", said[weight.end():], re.I) if weight else None
     if other:  # a weight of something else ("20 lbs of sugar for peach jam"): never the food's (the reviews)
         return (f"That weight is the {other.group(1).lower()}, not the {food}, so I won't read jars from it. Tell me the "
                 f"pounds of {food} (\"how many jars for 20 pounds of {food}?\"), or a jam's jars from its tested "
                 "recipe: its yield is printed on it.")
+    named = {("apples" if n == "applesauce" else n) for n, (p, *_r) in YIELDS.items()
+             if re.search(rf"\b(?:{p})\b", said, re.I)}
+    if weight and len(named) > 1:  # "20 pounds of tomatoes and peppers": a mixed batch, never one food's yield
+        return ("That's more than one food: " + " and ".join(sorted(named)) + ". Tell me each one's pounds on its own "
+                "(\"how many jars for 20 pounds of tomatoes?\"); they may not even can the same way (tomatoes in a "
+                "water bath with added acid, most vegetables only in a pressure canner), so never in one batch unless "
+                "a tested recipe says so.")
+    if weight and not _weighed(said[weight.end():]):
+        return (f"That weight isn't of the {food}, so I won't read jars from it. Tell me the pounds of {food} on their "
+                f"own (\"how many jars for 20 pounds of {food}?\").")
     if weight and not _BUSHELS.search(said):  # "how many jars for 20 pounds of tomatoes?": that share of a bushel
         lb = float(weight.group(1))
         share = lb / pounds

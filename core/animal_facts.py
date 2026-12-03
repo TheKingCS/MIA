@@ -400,15 +400,18 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
-    all, the fryers a doe or so many raise a year (`rabbits_a_year`), so a rabbit's doe is never a goat; the hens'
+    all, the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way), so a
+    rabbit's doe is never a goat; the hens'
     water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own)."""
     today = today or date.today()
     said = str(words or "")
-    if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\b(?:rabbits?|kits|fryers)\b", said, re.I) and re.search(
-            r"\bhow many\b[^?]*\b(?:a|per|each) year\b|\bhow many\b[^?]*\bfrom\b", said, re.I):
-        return rabbits_a_year(said)  # a rabbit's doe, before any goat's
+    if re.search(r"\bdoes?\b", said, re.I) and re.search(r"\bhow many\b", said, re.I) and (
+            re.search(r"\b(?:rabbits?|kits|fryers|bunnies|litters)\b", said, re.I)  # several litters: a rabbit's
+            and (re.search(r"\b(?:a|per|each) year\b|\bfrom\b|\blitters\b|\b(?:fryers|kits|rabbits|bunnies)\b[^?]*"
+                           r"\b(?:have|raise|give|produce|make)\b", said, re.I))):
+        return rabbits_a_year(said)  # a rabbit's doe, before any goat's (the sixth review: "litters" too)
     if re.search(r"\b(?:what|which) (?:animals?|livestock)\b[^?]*\b(?:start|first|begin)\b|\bstart with\b[^?]*\b"
                  r"(?:animals?|livestock)\b", said, re.I):
         return START_WITH

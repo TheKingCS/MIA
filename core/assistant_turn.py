@@ -2186,7 +2186,7 @@ _OWN_TOOLS = (
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
         # a whole-turn sweep, 2026-12-03: these went to the model
-        r"how many (?:rabbits|kits|babies|bunnies|fryers|litters) (?:does|do|can|will) (?:a|one|my|each|the) (?:doe|"
+        r"how many (?:rabbits|kits|bunnies|fryers|litters) (?:does|do|can|will) (?:a|one|my|each|the) (?:doe|"
         r"rabbit|female rabbit|rabbit doe) (?:have|raise|give|produce|make)(?: (?:a|per|each|in a) year)?|how many "
         r"litters (?:a|per|each) year (?:does|do|can) (?:a|one|my|each) (?:doe|rabbit)s? (?:have|raise)|"
         r"how long (?:are|is|do|does) (?:a |an |my |the |our )?(?:goats?|sheep|ewes?|pigs?|sows?|gilts?|rabbits?|cows?|"
@@ -3955,7 +3955,7 @@ _OWN_TOOLS = (
                               r"take care of) (?:my|the|our|a) (?:woodlot|woods|forest|timber|wood ?land)|"
                               # a whole-turn sweep, 2026-12-03: these went to the model
                               r"how many acres(?: of (?:woods|woodlot|forest|timber|trees|hardwoods?))? (?:do (?:i|we) need |"
-                              r"does it take )?(?:for|to (?:heat with|supply|cut)) (?:my )?firewood|how many (?:trees|logs) "
+                              r"does it take )?(?:for|to (?:heat with|supply|cut)) (?:my )?firewood|how many trees "
                               r"(?:are |make |does it take to make |for )?(?:in )?(?:a|one) (?:full )?cord(?: of (?:fire)?wood)?|"
                               r"how many cords (?:are |"
                               r"is )?(?:per|an|in an|in a|each|to an|to the) acre(?: of [a-z ]{3,20}?)?|when(?:'s| is) the (?:best|"

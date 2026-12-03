@@ -46,7 +46,7 @@ RULES = (
      "trees), cutting the crooked, diseased and crowded ones for firewood; leave snags and some downed wood for "
      "wildlife; keep logging roads above wet ground; and cut on frozen or dry ground. A well-managed woodlot gives "
      "about a half to one cord an acre a year forever."),
-    (r"\bhow many (?:trees|logs)\b[^?]*\bcord\b",
+    (r"\bhow many trees\b[^?]*\bcord\b",
      "Trees in a cord, by their width at chest height (the usual extension rule of thumb, hardwoods with a good "
      "trunk): about 10 to 12 trees 8 inches across, 5 or 6 at 12 inches, 2 or 3 at 16 inches, and 1 or 2 at 20 "
      "inches. A cord is 128 cubic feet stacked (4 by 4 by 8); crooked or forked trees give less."),
