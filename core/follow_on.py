@@ -429,7 +429,7 @@ def shopping_items(answer: str, asked: str = ""):
     return None  # an amount of 0 is nothing to buy
 
 
-_C = r"[$\u00a3\u20ac]"  # a currency sign money() writes ($, pound, euro)
+_C = r"(?:US)?[$\u00a3\u20ac]"  # a currency sign money() writes ($, pound, euro), or a US figure's "US$"
 _RANGE = _C + r"\s?(?P<low>\d[\d,]*(?:\.\d\d)?)(?:\s?(?:to|-|\u2013)\s?" + _C + r"?\s?(?P<high>\d[\d,]*(?:\.\d\d)?))?"
 # what he'd charge, sell for or earn: no savings goal ("make" alone is spending too: "make a raised bed")
 _NOT_SPENDING = re.compile(r"\b(?:charge|sell|selling|sold|earn|earning|pay me|bring in|profit|make (?:money|a profit|"
@@ -513,22 +513,47 @@ def savings_args(asked: str, answers: list, prompt: str):
     again: core/assistant_turn._then_reply): the add_savings_goal arguments (what it's for, from her answer when it
     names it, else his question; the whole cost `priced_total` reads, its dearer end; the date his words add, "by
     June"), or a sentence to say instead (no whole cost in it, or a build only part priced: how much, in his
-    currency; after a table of choices, core/buying_prices's, which one, its first choice's figure as the example);
-    None when his question was what he'd charge, sell for or earn (no goal)."""
+    currency; after a table of choices, core/buying_prices's, which one, the row his question named, else the first,
+    its top as the example, and a few dollars each a flock's worth; a yearly running cost said as that, never a goal;
+    a US figure outside the US said in US dollars and his own amount asked, never a goal); None when his question
+    was what he'd charge, sell for or earn (no goal)."""
     from core.region import money
 
     if _NOT_SPENDING.search(asked or ""):
         return None
     found = next((t for a in reversed(answers) for t in [priced_total(a)] if t), None)
     name = (found[1] if found and found[1] else _goal_name(asked)) or "that"
+    if found and any("US$" in (a or "") for a in answers):  # a US figure outside the US: his own amount, asked
+        return (f"That was a US figure (about US${found[0]:,.0f} for {name}); say what it costs where you are, like "
+                f"\"I want to save [the amount] for {name}\".")
     if found is None:
+        # a yearly running cost (core/buying_prices.keep_hens) is no savings goal (the review)
+        running = next((m for a in answers for m in [re.search(_RANGE + r" a year\b", a or "")]
+                        if m and (a or "").startswith("Keeping ")), None)
+        if running:
+            return (f"That's a yearly running cost, about {running.group(0).split(' to ')[-1].replace(' a year', '')} "
+                    "a year, rather than something to save up for: put it in your budget as a yearly cost.")
         # a table of choices (core/buying_prices: "For a tractor: a new subcompact $15,000 to $25,000; ..."): which
-        # one, with its own figure as the example
-        choice = next((m for a in answers for m in [re.match(r"For [^:]+: (?P<what>[^;]+?) (?:US)?" + _RANGE,
-                                                             a or "")] if m), None)
-        if choice:
-            return (f"Which one? Say it with its amount, like \"I want to save {money(_top(choice), ',.0f')} for "
-                    f"{choice.group('what').strip()}\".")
+        # one, the row his question named (else the first), its top as the example
+        table = next((a for a in answers if re.match(r"For [^:]+: ", a or "")), None)
+        if table:
+            head = re.match(r"For (?P<name>[^:]+): ", table)
+            body = table[head.end():].split("; typical")[0]
+            rows = list(re.finditer(r"(?:^|; )(?P<what>[^;]+?) " + _RANGE, body))
+            said = set(re.findall(r"[a-z]{4,}", (asked or "").lower())) - {"much", "does", "cost", "would", "what"}
+            row = next((r for r in rows if said & set(re.findall(r"[a-z]{4,}", r.group("what").lower()))),
+                       rows[0] if rows else None)
+            if row is not None:
+                if "US$" in body:  # US figures outside the US: never his own sign on them (the review)
+                    return (f"Those were US figures (about {row.group(0).split(' to ')[-1].strip()} for "
+                            f"{row.group('what').strip()}); say what it costs where you are, like \"I want to save "
+                            f"[the amount] for {row.group('what').strip()}\".")
+                top = _top(row)
+                if top < 100:  # a few dollars each: a flock's worth, never a goal of $5 (the review)
+                    return (f"Those are a few dollars each; for 25, say \"I want to save {money(top * 25, ',.0f')} "
+                            f"for 25 {head.group('name')}\".")
+                return (f"Which one? Say it with its amount, like \"I want to save {money(top, ',.0f')} for "
+                        f"{row.group('what').strip()}\".")
         return (f"I didn't work out a whole price for {name}, so say how much (\"I want to save "
                 f"{money(1500, ',.0f')} for {name}\").")
     if found[0] < 1:

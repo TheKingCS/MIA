@@ -81,7 +81,7 @@ _NOT_BUYING = re.compile(
     r"\b(?:sell|selling|sold|worth|charge|rent|renting|lease|feed for|parts?|repair\w*|fix\w*|service\w*|insurance|"
     r"tax\w*|coop|barn|shed|fence|run|runs|running|pen|tires?|chains?|bars?|blades?|sharpen\w*|inspect\w*|pump\w*|"
     r"filters?|oil|batter(?:y|ies)|weigh\w*|weight|produce\w*|output|make|makes|generate\w*|eat|eats|drink\w*|"
-    r"butcher\w*|process\w*|my|our|payments?|bills?|beef|quarter|half|whole|hanging|pounds?|lb|per|vet|visit|surgery|"
+    r"butcher\w*|process\w*|my|our|payments?|bills?|beef|quarter|half|whole (?:hog|pig|cow|steer|beef|animal)|hanging|pounds?|lb|per|vet|visit|surgery|"
     r"medic\w*|treat\w*|sweaters?|shirts?|solar generators?|power stations?)\b", re.I)
 
 

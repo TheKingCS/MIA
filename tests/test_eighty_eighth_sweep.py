@@ -8,7 +8,8 @@ much does it cost to keep a chicken?" each went to the model; now each is a typi
 (core/buying_prices), a generator's by the watts said, keeping hens by the number said, while a goat's or a pig's
 stays the farm table's and a cord of wood the firewood's. And its fresh review's cases: beef shares, parts,
 services, weights and other words' matches never these prices, generator sizes read, cattle at 2026's prices. And
-"save up for that" after a purchase: a generator with its switch, a table of choices asked which.
+"save up for that" after a purchase: a generator with its switch, a table of choices asked which (the row he
+named, chicks a flock's worth), keeping hens a running cost, US figures outside the US never a goal.
 """
 
 from __future__ import annotations
@@ -130,3 +131,51 @@ def test_save_up_for_a_purchase():
     assert said == ('Which one? Say it with its amount, like "I want to save $25,000 for a new subcompact (about 20 '
                     'to 25 hp)".') and not ran
     assert follow_on.kind("save up for that") == "save"
+
+
+def test_the_review_of_saving_for_a_purchase():
+    """The fresh review's cases (2026-12-02): the row his question named is the example ("a bred heifer", "a used
+    tractor"); chicks a flock's worth, never a $5 goal; keeping hens is a running cost, never a goal; a "whole house"
+    generator is a standby one; outside the US, US figures are said as US dollars and his own amount asked, never
+    his sign on them nor a goal made."""
+    import core.region as region
+
+    class _Actions:
+        """The savings tool and the purchase route, recorded."""
+
+        _actions = {"add_savings_goal": 1, "buying_price": 1}
+
+        def __init__(self):
+            """Nothing run yet."""
+            self.ran = []
+
+        def execute(self, context, name, args):
+            """Records the call."""
+            self.ran.append((name, args))
+            return "Started."
+
+    def then(question):
+        """Her reply to "save up for that" after `question`, and the calls made."""
+        context = E(assistant_actions=_Actions())
+        convo = E(messages=[E(role="user", content=question), E(role="assistant", content="..."),
+                            E(role="user", content="save up for that")])
+        return assistant_turn._then_reply(context, convo, "save up for that"), context.assistant_actions.ran
+
+    assert then("how much does a bred heifer cost?")[0].endswith('"I want to save $4,500 for a bred heifer".')
+    assert then("how much is a used tractor?")[0].endswith('"I want to save $25,000 for a used compact".')
+    assert then("how much are chicks?")[0] == ('Those are a few dollars each; for 25, say "I want to save $125 for 25 '
+                                               'chicks".')
+    said, ran = then("how much does it cost to keep 12 laying hens?")
+    assert said.startswith("That's a yearly running cost, about $726 a year") and not ran
+    said, ran = then("how much does a 10kw whole house generator cost?")
+    assert ran and ran[0][1]["name"] == "a standby generator, installed"
+    real = region.country_of
+    region.country_of = lambda context: "GB"
+    try:
+        cow, ran_cow = then("how much does a cow cost?")
+        gen, ran_gen = then("how much does a 7000 watt generator cost?")
+    finally:
+        region.country_of = real
+    assert cow.startswith("Those were US figures (about US$2,600 for a weaned feeder calf)") and not ran_cow
+    assert gen.startswith("That was a US figure (about US$1,700") and not ran_gen
+    assert "£" not in cow + gen
