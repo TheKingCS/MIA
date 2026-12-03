@@ -146,6 +146,7 @@ from core.house_sums import register_house_sum_actions
 from core.money_math import register_money_math_actions
 from core.kitchen_sums import register_kitchen_sum_actions
 from core.power_sums import register_power_sum_actions
+from core.land_sums import register_land_sum_actions
 from core.winter_house import register_winter_house_actions
 from core.shop_facts import register_shop_fact_actions
 from core.truck_facts import register_truck_fact_actions
@@ -441,7 +442,8 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     (core/esp32_lab.py), start_drill (core/drills.py) and the part specs' tools (core/part_specs.py) are among them.
     The homestead sums too (core/homestead_sums.py).
     list_calendar_events takes his words.
-    The hours he puts into his projects too (log_project_time, project_hours: core/project_time.py)."""
+    The hours he puts into his projects too (log_project_time, project_hours: core/project_time.py). The land's sums (core/land_sums: mulch, seed, fertilizer, hay, clearing, land's price) and a trip's
+    fuel (core/truck_facts.trip_cost) too."""
     registry = context.assistant_actions
     registry.register(connectivity_action())
     register_journal_actions(registry)
@@ -515,6 +517,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_money_math_actions(registry)  # arithmetic, markup, interest, payoff, savings
     register_kitchen_sum_actions(registry)  # safe temps, kraut, jerky, yeast, milk, honey
     register_power_sum_actions(registry)  # battery runtime, controller, inverter, Ah
+    register_land_sum_actions(registry)  # mulch, bed soil, seed, lime, hay, land
     register_winter_house_actions(registry)  # pipes, the well, propane, the stove
     register_shop_fact_actions(registry)  # pilot holes, spans, shop rules
     register_truck_fact_actions(registry)  # tongue weight, towing, loads, tractor

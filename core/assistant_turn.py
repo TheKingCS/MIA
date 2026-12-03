@@ -2280,6 +2280,24 @@ _OWN_TOOLS = (
                                    r"to get started| to set up)?)"
                                    r"\s*[?.!]*\s*$", re.I), True),
     # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
+    # lime by the acre is core/land_rules' (a sweep, 2026-12-02: it went to the model)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?how much (?:ag |agricultural |garden )?lime (?:do (?:i|we) need )?(?:per|"
+                             r"an?|for (?:a|an|one|my|the|our)) (?:acre|lawn|garden|field|pasture|yard)\s*[?.!]*\s*$", re.I),
+     True),
+    # the land's sums (core/land_sums, a sweep 2026-12-02: these went to the model)
+    ("land_sum", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many square feet) (?:does|will) (?:a|one) (?:cubic )?yard of "
+                            r"mulch cover|how many (?:bags|yards|cubic yards) of mulch (?:do|would|will) (?:i|we) need(?: for "
+                            r"[^?]{3,40})?|how much mulch (?:do|would|will) (?:i|we) need for (?:a |an |my |the )?\d[^?]{2,40}|"
+                            r"how much (?:grass |lawn |pasture )?seed (?:do (?:i|we) need )?(?:per|an?|for (?:a|an|one|my|the|"
+                            r"\d+)) (?:acre|1,?000 (?:sq(?:uare)? ?(?:ft|feet)))s?|how much (?:grass |lawn )?seed (?:for|to "
+                            r"(?:seed|plant|overseed)) (?:a |my |the )?(?:lawn|yard|pasture)[^?]{0,30}|when should (?:i|we) "
+                            r"overseed(?: (?:my|the|our) (?:lawn|yard|grass))?|how much fertili[sz]er (?:per|an?|for (?:a|an|"
+                            r"one|my|the)) (?:acre|lawn|garden|field|pasture|hay field)|how many (?:hay )?bales (?:per|an?|"
+                            r"from (?:a|an|one|\d+(?:\.\d+)?)) acres?(?: of hay)?|how much is (?:an?|one|\d+(?:\.\d+)?) "
+                            r"acres? of hay worth|how much (?:does|would) it cost to clear (?:an?|one|\d+(?:\.\d+)?) acres?"
+                            r"(?: of [a-z ]{3,20})?|how much (?:does|is) (?:land|farmland|pasture|acreage) (?:cost|go for|"
+                            r"worth)(?: (?:per|an?) acre)?|what(?:'s| is) (?:land|farmland) (?:going for|worth) (?:per|an?) "
+                            r"acre)\s*[?.!]*\s*$", re.I), True),
     ("compost_needed", re.compile(r"^\s*(?:hey mia,? )?(?:how much compost (?:(?:do|should|would|will) (?:i|we) need(?: to buy)?|"
                                   r"does (?:my|the|our) (?:garden|beds?) need)|how many (?:cubic )?yards of compost (?:do|"
                                   r"should|would|will) (?:i|we) need|how much compost)(?: for (?:my|the|our) (?:garden|"
@@ -3115,7 +3133,22 @@ _OWN_TOOLS = (
     # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
     ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
                                  r"[^?]{3,50}?)?|how much tongue weight [^?]{0,50}?)\s*[?.!]*\s*$", re.I), True),
-    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:weight )?can (?:my |a |the |our )?(?:[a-z0-9/ -]{0,20}?)?(?:truck|"
+    # a trip's fuel (a sweep, 2026-12-02: these went to the model)
+    ("trip_cost", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does it|would it|will it) cost (?:me )?to drive \d[\d,]* "
+                             r"miles?(?: (?:round trip|there and back|one way))?|how much (?:gas|fuel|diesel) (?:will|would|"
+                             r"does) (?:a|my|the) \d[\d,]*[- ]miles? (?:round[- ])?trip (?:take|use|cost)|what (?:will|"
+                             r"would|does) (?:a|my|the) \d[\d,]*[- ]miles? (?:round[- ])?trip cost(?: (?:me|in gas))?|how "
+                             r"much (?:gas|fuel) (?:to|will it take to) drive \d[\d,]* miles?)\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              # a sweep, 2026-12-02: these went to the model
+                              r"how long (?:do|does|will|should) (?:truck |car |all[- ]terrain |the |my )?tires? last|what(?:'s| "
+                              r"is) (?:a )?(?:good|normal|average|typical) (?:mpg|gas mileage|fuel economy) for (?:a |an )?"
+                              r"(?:half[- ]ton |full[- ]size |diesel )?(?:truck|pickup|car|suv)|how (?:do|can|should) (?:i|we) "
+                              r"back (?:up )?(?:a |the |my )?trailer(?: (?:in|up))?|how much (?:does|do) (?:a |an |the )?"
+                              r"(?:\d+ ?(?:x|by) ?\d+ )?(?:utility |flatbed |dump |car |enclosed |cargo )?trailers? weigh|"
+                              r"how many hours is (?:a lot|too many|high) (?:for|on) (?:a |an )?(?:used )?(?:compact )?"
+                              r"tractor|how often "
+                              r"(?:should|do) (?:i|we|you) sharpen (?:my |the |a )?(?:lawn ?)?mower blades?|how much (?:weight )?can (?:my |a |the |our )?(?:[a-z0-9/ -]{0,20}?)?(?:truck|"
                               r"pickup) (?:tow|pull|carry|haul)(?: [^?]{0,30}?)?|how much (?:weight|gravel|dirt|wood|firewood) "
                               r"can (?:a|my|the|our) (?:half[- ]ton |3/4[- ]ton |three[- ]quarter[- ]ton |one[- ]ton |1[- ]ton )?"
                               r"(?:truck|pickup)? ?(?:carry|haul|hold)|how much weight can (?:a|my|the) (?:half[- ]ton|3/4[- ]ton|"
@@ -4921,7 +4954,8 @@ def _own_tool_reply(context, prompt: str):
 
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
-    own gate lets it (a brainstorm only with one of her blocks, an invention's state only when he has one and names
+    own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
+    blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, a planting depth
     (the seeds a cell need no crop),
@@ -5093,6 +5127,11 @@ def _own_tool_for(context, said: str):
 
             if not _ks.freezer_known(said):
                 continue  # coffee, ice, a food it has no figure for: never the meat list (the review)
+        if name == "land_sum":
+            from core import land_sums as _ls
+
+            if _ls.land_sum(context, said) is None:
+                continue  # one of the land's sums only when one answers (the review)
         if name == "truck_rule":
             from core import truck_facts as _tf
 

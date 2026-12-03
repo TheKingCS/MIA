@@ -9,7 +9,11 @@ Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12
   review (2026-12-02) found a trailer's length read as its weight and a ball joint taken for a hitch ball.
 - **Rules of thumb** (`truck_rule`, `RULES`): a truck's towing and payload (from its door sticker; a half-ton's usual
   range), a hitch ball by the trailer's coupler and weight, gravel and firewood by the load (by weight, not by what
-  fits), a trailer's tire pressure, greasing a tractor, jump-starting safely, a small engine's oil.
+  fits), a trailer's tire pressure, greasing a tractor, jump-starting safely, a small engine's oil; and (a sweep,
+  2026-12-02) tires' life, a truck's usual mpg, backing a trailer, a trailer's weight, a tractor's hours and
+  sharpening a mower's blade (a brush hog's horsepower is core/equipment_rules').
+- **A trip's fuel** (`trip_cost`): the gallons and cost for the miles said, at his own mpg and fuel price (core/
+  price_book's settings) or a typical half-ton's, said as such.
 
 Usual figures; the truck's own sticker and manual come first. Read only.
 """
@@ -62,6 +66,41 @@ def tongue_weight(context, words: str = "") -> str:
 # (what his words ask, the answer), checked in order; each asks for its own subject, so a tow truck, a ball joint,
 # "carry over" or jumping a fence never gets a hitch's answer (the review, 2026-12-02)
 RULES = (
+    # a sweep, 2026-12-02: each went to the model
+    (r"^(?![^?]*\btrailer\b)[^?]*?(?:\bhow long\b[^?]*\b(?:tires?|tyres?)\b[^?]*\blast\b|\b(?:tires?|tyres?)\b[^?]*\bhow "
+     r"(?:long|many miles)\b)",
+     "Tires last about 40,000 to 60,000 miles for a truck's all-season tread (all-terrain and mud tires less), or about "
+     "6 years whatever the tread: the date code on the sidewall (the last four digits, week and year) says how old. "
+     "Replace them at 2/32 in of tread (a penny's Lincoln shows his whole head), sooner for winter or wet roads at 4/32. "
+     "Keep them at the door sticker's pressure and rotate every 5,000 to 7,500 miles."),
+    (r"\b(?:good|normal|average|typical|usual)\b[^?]*\b(?:mpg|miles per gallon|gas mileage|fuel economy)\b[^?]*\b(?:truck|"
+     r"pickup|car|suv|van)\b|\b(?:mpg|gas mileage|fuel economy)\b[^?]*\b(?:truck|pickup)\b[^?]*\b(?:good|normal|average)\b",
+     "Usual gas mileage: a half-ton pickup about 17 to 22 mpg combined (a V8 4x4 near the low end), a three-quarter or "
+     "one-ton gas about 12 to 15 and diesel 15 to 20, a midsize pickup 19 to 23, a car 28 to 35. Towing cuts it by a "
+     "third to a half. Tell me yours, like \"my truck gets 17 miles per gallon and gas is $3.10\", and I'll count your "
+     "trips."),
+    (r"\bback(?:ing)? (?:up )?(?:a |the |my )?trailer\b|\bback (?:a |the |my )?trailer (?:up|in)\b",
+     "Backing a trailer: hold the steering wheel at the bottom and move your hand the way you want the trailer's back to "
+     "go. Go slow, make small corrections, and pull forward to straighten out when it gets away from you; a helper "
+     "where you can see them in the mirror helps, and getting out to look (GOAL) is never wasted. Practice in an empty "
+     "lot with a couple of cones."),
+    (r"\bhow much (?:does|do) (?:a |an |the |my )?(?:\d+ ?(?:x|by) ?\d+ |\d+ ?(?:ft|foot) )?(?:utility |flatbed |"
+     r"dump |car |enclosed |cargo )?trailers? weigh\b|^(?![^?]*\b(?:tires?|tyres?|pressure|tongue|ball|hitch|gross|"
+     r"loaded|carry|haul)\b)[^?]*\btrailer\b[^?]*\b(?:empty|dry|curb) weight\b",
+     "Empty trailers, about: a 5 by 8 or 6 by 10 single-axle utility 400 to 900 lb, a 7 by 16 tandem-axle utility or "
+     "car hauler 1,600 to 2,500, a 6 by 12 enclosed 1,200 to 1,800, a 7 by 14 dump 3,000 to 4,500. The trailer's "
+     "VIN plate gives its own empty weight and its GVWR, the most it can weigh loaded."),
+    (r"^(?![^?]*\b(?:grease\w*|oil|service\w*|between|filters?|change)\b)[^?]*?(?:\bhow many hours\b[^?]*\btractor\b|"
+     r"\btractor\b[^?]*\b(?:hours|hour meter)\b[^?]*\b(?:a lot|too many|high|good|"
+     r"much)\b)",
+     "Tractor hours: a compact diesel commonly runs 3,000 to 5,000 hours with care, a utility or farm tractor 8,000 to "
+     "12,000. Under 1,000 on a compact is low; over 3,000 deserves a closer look. How it was kept matters more: "
+     "service records, no blow-by or white smoke, a clean dipstick, the hydraulics steady, and the loader pins tight."),
+    (r"\b(?:how often|when)\b[^?]*\bsharpen\w*\b[^?]*\b(?:mower|lawn ?mower|mower) ?blades?\b|\bsharpen\w*\b[^?]*\bmower "
+     r"blades?\b[^?]*\bhow often\b",
+     "Sharpen a mower's blade about every 20 to 25 hours of mowing, so once or twice a season for most yards (more in "
+     "sandy ground); torn, brown grass tips say it's time. Unplug the spark plug first, mark the blade's bottom, file "
+     "or grind each edge at its own angle, and balance it on a nail before it goes back."),
     (r"(?![^?]*\btow (?:truck|strap|rope|chain|bar)\b)(?![^?]*\btow (?:the|a|my) (?:car|truck|vehicle) with\b)"
      r"\b(?:how much|what|capacity|rating|can)\b[^?]*\b(?:tow|towing|pull)\b|\btowing capacity\b",
      "What a truck can tow is on its own sticker or in the manual, by its exact engine, axle ratio and cab: a half-ton "
@@ -134,8 +173,61 @@ def truck_rule(words: str) -> Optional[str]:
     return None
 
 
+TRUCK_MPG = 18.0  # a typical half-ton pickup's combined mpg, when he hasn't said his own
+
+
+def trip_cost(context, words: str = "") -> str:
+    """For "how much does it cost to drive 100 miles?" or "how much gas will a 300 mile trip take?": the gallons and
+    the fuel for the miles said (a round trip said is the whole trip; "each way" twice), at the mpg and the gallon's
+    price his words give, else his own
+    (`procurement.mpg`, `procurement.fuel_price` or `procurement.cost_per_mile`: core/price_book), else a typical
+    half-ton's `TRUCK_MPG` at a typical gallon (core/offgrid_cost.GAS_PRICE), said as such."""
+    from core import person_settings
+    from core.buying_prices import _m, _where
+    from core.offgrid_cost import GAS_PRICE
+    from core.region import money
+
+    said = str(words or "")
+    found = re.search(r"\b(\d[\d,]*(?:\.\d+)?)\s*-?\s*(?:miles?|mi)\b(?!\s*(?:per|a|an|/|to the|to a)\s*(?:gallon|gal))",
+                      said, re.I)
+    if not found:
+        return "How many miles? Like \"how much does it cost to drive 100 miles?\""
+    miles = float(found.group(1).replace(",", ""))
+    if re.search(r"\beach way\b|\bone way\b[^?]*\b(?:and back|round[- ]trip|there and back)\b", said, re.I):
+        miles *= 2  # "50 miles each way"; a round trip said is the whole trip (the review)
+    said_mpg = re.search(r"\b(\d{1,2}(?:\.\d+)?)\s*(?:mpg|miles (?:per|a|to the) gallon)\b", said, re.I)
+
+    def setting(key):
+        """One of his procurement numbers, 0 when unset."""
+        try:
+            return float(person_settings.get(context, key, 0) or 0)
+        except (AttributeError, TypeError, ValueError):
+            return 0.0
+
+    mpg = float(said_mpg.group(1)) if said_mpg else setting("procurement.mpg")
+    price = re.search(r"(?:\$|US\$)?\s*(\d{1,2}\.\d{1,2})\s*(?:a|per|/)\s*gal(?:lon)?\b|\b(?:gas|fuel|diesel) "
+                      r"(?:is|costs?|at|runs?)\s*(?:\$|US\$)?\s*(\d{1,2}(?:\.\d{1,2})?)\b", said, re.I)
+    fuel = float(price.group(1) or price.group(2)) if price else setting("procurement.fuel_price")  # said, else his
+    per_mile = setting("procurement.cost_per_mile")
+    if per_mile and not said_mpg and not price:
+        return f"{miles:,.0f} miles at your {money(per_mile, ',.2f')} a mile: about {money(miles * per_mile, ',.2f')}."
+    mine = bool(mpg) and not said_mpg
+    mpg = mpg or TRUCK_MPG
+    gallons = miles / mpg
+    if fuel:
+        cost = money(gallons * fuel, ",.2f")
+        priced = f"at {money(fuel, ',.2f')} a gallon" if price else f"at your {money(fuel, ',.2f')} a gallon"
+    else:
+        cost, priced = _m(context, round(gallons * GAS_PRICE, 2)), (f"at about {_m(context, GAS_PRICE)} a gallon "
+                                                                    f"({_where(context)})")
+    how = (f"at your {mpg:g} mpg" if mine else f"at {mpg:g} mpg" if said_mpg else
+           f"at about {mpg:g} mpg (a typical half-ton pickup's; tell me yours, like \"my truck gets 17 miles per gallon "
+           "and gas is $3.10\")")
+    return f"{miles:,.0f} miles {how}: about {gallons:.1f} gallons, {cost} {priced}. Towing takes a third to half more."
+
+
 def register_truck_fact_actions(registry) -> None:
-    """Registers tongue_weight and truck_rule (the Garage's, in its maintenance domain): read only."""
+    """Registers tongue_weight, truck_rule and trip_cost (the Garage's, in its maintenance domain): read only."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -147,6 +239,8 @@ def register_truck_fact_actions(registry) -> None:
                                                      "starting and a small engine's oil.",
          "A truck or tractor rule of thumb: towing, payload, loads, hitch ball, trailer tires, grease, jump start, oil.",
          ("how much can my truck tow", "hitch ball", "jump start")),
+        ("trip_cost", trip_cost, "The gallons and fuel cost to drive so many miles, at his mpg and fuel price.",
+         ("cost to drive", "gas for a trip", "how much gas will")),
     ):
         registry.register(AssistantAction(name=name, domain="maintenance", description=description, parameters=words,
                                           handler=lambda c, a, fn=fn: fn(c, str(a.get("question") or "")),

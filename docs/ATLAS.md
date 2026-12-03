@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2204 files, 461,124 lines; 2204 files describe themselves; 24,405 of 24,551 classes and functions are documented.
+2206 files, 461,582 lines; 2206 files describe themselves; 24,421 of 24,567 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-849 files, 252,540 lines; 11,920 of 11,998 classes and functions documented
+850 files, 252,883 lines; 11,931 of 12,009 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -401,6 +401,7 @@
 - `core/lab_reading_actions.py`: The Lab's changes on the web (DEC-0113 canvas Lab, DEC-0125: the Lab had no phone screen). `lab_reading.add` logs a reading to a series in the Data Logger (core/data_logger_manager.py), joining an existing series whatever its case and starting a new one with its first reading; `lab_reading.delete` t
 - `core/land_need.py`: "How many acres do I need to be self-sufficient?" worked out in code for his household (a live sweep, 2026-12-01: the model said "around 2 acres... a more realistic estimate might be closer to 2 acres"; Zac's goal: self-sufficiency and off-grid living). The land each part takes, added up, each from 
 - `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). `land_rule` answers by what his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter cover crops and when they go in, grafting (a tree's spacing and y
+- `core/land_sums.py`: The land's everyday sums and rules of thumb, in code (a land and field sweep, 2026-12-02: each went to the model):
 - `core/learned.py`: What MIA has learned about him on her own, each habit with its evidence and its own reset (DEC-0282, LS-10, REQ-LS-004). Three kinds today:
 - `core/learned_week.py`: What she learned this week (brainstorm round 16, 2026-11-25): so he sees her getting better, the week in plain words from her own records: what she kept about him (core/user_memory_manager), the skills he taught her (core/taught_skills), and how often he had to fix what she did, area by area (core/c
 - `core/ledger_manager.py`: MIA Home's revenue/expense ledger — the fourth and final slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section, and `core/material_manager.py` `core/job_manager.py`/`core/product_manager.py`'s docstrings for slices 1-3), adapted to this project's per
@@ -1148,7 +1149,7 @@
 
 ## tests/: the test suite: what each part must do
 
-941 files, 125,111 lines; 10,108 of 10,176 classes and functions documented
+942 files, 125,226 lines; 10,113 of 10,181 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1488,6 +1489,7 @@
 - `tests/test_house_calc.py`: A house's shell worked out in code (core/build_calcs.house, Zac 2026-11-28: "help me build houses ... materials ... to industry standard"), from the calculators that were there, with insulation by IECC 2021's climate zones.
 - `tests/test_household_module.py`: Unit tests for modules.household.module's pure functions, same style as tests/test_greenhouse_module.py (no Qt event loop, no fixtures).
 - `tests/test_household_routines.py`: The Household's web screen (core/household_routines.py, the design canvas's Household): the household's routines, each with its current occurrence, how far along, and its streak in words; paused ones apart; and routines added, paused and resumed as actions (core/routine_actions.py) and by voice (cor
+- `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
