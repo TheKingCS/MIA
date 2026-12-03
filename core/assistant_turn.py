@@ -3086,8 +3086,9 @@ _OWN_TOOLS = (
                                 r"to (?:grow|mature))\s*[?.!]*\s*$", re.I), True),
     ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                   # how long until his frost (a whole-turn sweep, 2026-12-03: it went to the model)
-                                  r"how (?:many (?:more )?(?:days|weeks)|long) (?:is it )?(?:until|till|to|before) (?:my|the|"
-                                  r"our) (?:last|first) (?:spring |fall )?frost(?: date)?\s*[?.!]*\s*$|"
+                                  r"how (?:many (?:more )?(?:days|weeks)|long)(?: (?:is it|left|are left|do (?:i|we) have"
+                                  r"(?: left)?))? (?:until|till|to|before) (?:(?:my|the|our) )?(?:(?:last|first) )?(?:spring |"
+                                  r"fall )?frost(?: date)?\s*[?.!]*\s*$|"
                                   r"how many [a-z ]{3,20}? (?:(?:do|does|will|can) (?:i|you|we) get )?"
                                   r"(?:from|off|per|on) (?:(?:one|a|each|1) )?(?:plant|vine|hill)|how much (?:do|does|will) "
                                   r"(?:a|one|each) [a-z ]{3,20}? plant (?:produce|yield|give|make)|how (?:much|many (?:lbs?|"
@@ -3404,9 +3405,11 @@ _OWN_TOOLS = (
                              r"venison|pork|meat)\b[^?]{0,30}|salt(?: (?:do|should|would) (?:i|we) (?:need|use))? (?:to (?:cure|"
                              r"dry cure)|for curing) [^?]{0,40}?\b(?:bacon|ham|pork belly|belly|sausage|jerky|corned beef|"
                              r"pastrami|brisket|venison|pork|meat)\b(?: (?:at home|myself|yourself))?|salt(?: (?:do|should|would) "
-                             r"(?:i|we) (?:need|use))? (?:for|on) (?:a |the |my |our |some |(?:\d+(?:\.\d+)?|a|one|two|five|ten) "
-                             r"(?:lbs?|pounds?|kg|kilos?) (?:of )?)?(?:homemade |home[- ]cured )?(?:bacon|ham|pork belly|corned "
-                             r"beef|pastrami))\s*[?.!]*\s*$", re.I), True),
+                             r"(?:i|we) (?:need|use))? (?:for|on|in) (?:(?:a|an|the|my|our|some|whole|fresh|homemade|"
+                             r"home[- ]cured|brine|the brine for|of|\d+(?:\.\d+)?[ -]?(?:lbs?|pounds?|kg|kilos?)|(?:\d+(?:\.\d+)?|"
+                             r"a|one|two|five|ten) (?:lbs?|pounds?|kg|kilos?)(?: of)?)\s+){0,4}(?:bacon|ham|pork belly|corned "
+                             r"beef|pastrami)(?:\s+(?:and|or)\s+(?:bacon|ham|pork belly|corned beef|pastrami))?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?) (?:did|have) (?:we|i|they|the hens|the "
                             r"chickens|the girls|my hens|our hens|the flock) (?:get|got|gotten|collect(?:ed)?|gather(?:ed)?|"
                             r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|so far(?: this week| this month)?|"

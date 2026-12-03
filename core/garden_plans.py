@@ -24,6 +24,7 @@ different builds or gardens"), the way core/build_calcs.py works out lumber: nev
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Optional
@@ -95,9 +96,9 @@ CROPS: dict[str, Crop] = {c.id: c for c in (
 
 
 def parse_day(text: str, year: int) -> Optional[date]:
-    """Pure logic. A frost date as he gives it ("04-20", "2027-04-20", "April 20") in the given year; None if it
-    won't read."""
-    text = (text or "").strip()
+    """Pure logic. A frost date as he gives it ("04-20", "2027-04-20", "April 20", "April 20th") in the given year;
+    None if it won't read."""
+    text = re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", (text or "").strip(), flags=re.I)  # "April 20th" (the review)
     months = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
     try:
         parts = text.replace("/", "-").split("-")

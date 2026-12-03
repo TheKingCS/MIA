@@ -531,16 +531,17 @@ def woodshed_size(words: str) -> Optional[str]:
 # an inch of each insulation's R-value, (low, high): the usual published ranges (the US Department of Energy's and the
 # makers' figures), checked 2026-12-03; a sweep that day: "what's the r value of 6 inches of fiberglass?" went to
 # the model
-R_PER_INCH = (
+R_PER_INCH = (  # checked in order, the most exact first ("mineral wool batts" is never fiberglass: the review)
     (r"closed[- ]cell(?: spray)?(?: foam)?", "closed-cell spray foam", (6.0, 7.0)),
     (r"open[- ]cell(?: spray)?(?: foam)?", "open-cell spray foam", (3.5, 3.7)),
-    (r"(?:blown|loose[- ]fill) fiberglass", "blown fiberglass", (2.2, 2.9)),
-    (r"fiberglass(?: batts?)?|fibreglass(?: batts?)?|batts?", "fiberglass batts", (3.1, 3.4)),
-    (r"(?:blown )?cellulose", "blown cellulose", (3.2, 3.8)),
+    (r"spray(?:ed)?[- ]?(?:in )?foam", "spray foam (open-cell R-3.5 to 3.7, closed-cell R-6 to 7)", (3.5, 7.0)),
     (r"mineral wool|rock ?wool|roxul", "mineral wool", (3.0, 4.0)),
-    (r"xps|extruded polystyrene|pink board|blue board|foam ?board", "XPS foam board", (5.0, 5.0)),
-    (r"eps|expanded polystyrene|beadboard", "EPS foam board", (3.6, 4.2)),
+    (r"(?:blown|blown[- ]in|loose[- ]fill) fiberglass", "blown fiberglass", (2.2, 2.9)),
+    (r"fiberglass(?: batts?)?|fibreglass(?: batts?)?|batts?", "fiberglass batts", (3.1, 3.4)),
+    (r"(?:blown(?:[- ]in)? )?cellulose", "blown cellulose", (3.2, 3.8)),
     (r"polyiso(?:cyanurate)?|foil[- ]faced foam", "polyiso board", (5.6, 6.5)),
+    (r"eps|expanded polystyrene|beadboard", "EPS foam board", (3.6, 4.2)),
+    (r"xps|extruded polystyrene|pink board|blue board|foam ?board", "XPS foam board", (5.0, 5.0)),
     (r"straw ?bales?|straw", "straw bale", (1.3, 1.6)),
 )
 _INCHES = r"(\d+(?:\.\d+)?|an?|one|two|three|four|five|six|eight|ten|twelve)\s*(?:inch(?:es)?|in\b|\")"

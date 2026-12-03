@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2224 files, 464,450 lines; 2224 files describe themselves; 24,558 of 24,704 classes and functions are documented.
+2225 files, 464,547 lines; 2225 files describe themselves; 24,566 of 24,712 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 254,183 lines; 11,951 of 12,029 classes and functions documented
+850 files, 254,213 lines; 11,953 of 12,031 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-959 files, 126,695 lines; 10,225 of 10,293 classes and functions documented
+960 files, 126,762 lines; 10,231 of 10,299 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1821,6 +1821,7 @@
 - `tests/test_review_money_4.py`: The fourth review (2026-11-25), each finding as its failing input: money and business planning in "scenario" or "quiz" words never starts a drill; a program's id only as the whole subject; the connected sketch says MIA must listen on the home network, sounds its alarm before reporting, and keeps its
 - `tests/test_review_of_round_115.py`: A fresh review of commit 0c5afd38 (2026-12-03) found: a lye question about a drain or an oil tank given a soap recipe (the soap gate let the bare word "oil" through), "what will it need?" sized by a 2x4 asked at the store or by "2x6 floor joists", a nap ("I just slept 2 hours") put over last night's
 - `tests/test_review_of_round_119.py`: A fresh review of commit ad5966bf (2026-12-03) found: a curing-salt recipe given for "how much salt for ham and bean soup?" or "a ham sandwich" (the plain-salt branch took a cured meat anywhere in a dish), "how much wood do I need?" after a shed's cost taken as firewood, and "1 week for 4 people" no
+- `tests/test_review_of_round_120.py`: A fresh review of commit ae5682d1 (2026-12-03) found: "mineral wool batts" given fiberglass's R, EPS and polyiso "foam board" given XPS's, "blown-in fiberglass" given batts', and spray foam of no kind said with no answer; the cure's narrowed plain-salt branch dropping "a 5 lb ham", "a whole ham", "b
 - `tests/test_review_of_sweeps_forty_to_three.py`: A fresh review of sweeps 40 to 43 (2026-12-01) found answers that misread his words: "does" read as a goat, a cage's size as a weight, a breeding year ignored, a planned breeding and a long-ago one said as past due, a leap day that crashed, a vet bill due taken as a due date; a 2 ft deep bed read as
 - `tests/test_review_of_sweeps_thirty_four_to_eight.py`: A fresh review of sweeps 34 to 38 (2026-12-01) found answers that took questions they shouldn't: fresh eggs' keeping for yolks, cracked, raw or boiled eggs and egg noodles (a food-safety answer); the smoking woods for "how long do I smoke it with hickory wood?" (losing the done temperature); seasoni
 - `tests/test_review_of_the_decisions_and_bills.py`: A fresh review of the decisions and bills sweeps (2026-12-01) found: "car" matching a Carpet cleaning bill and a Credit Card, "rent" a Rental; "how much do we charge an hour?" unanswered; "3 days at 8 hours a day" read as 8 hours; "buy a splitter for my neighbor for $50" read as the splitter's price

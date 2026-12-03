@@ -296,21 +296,35 @@ def plant_yield(words: str) -> Optional[str]:
     return None
 
 
-def _frost_in(context, which: str, mine: str, today: Optional[date] = None) -> str:
-    """How long until his next last spring frost or first fall frost, from the date he gave (core/planting_now's
-    reading of it: the coming spring's once this one is past, and next fall's once this fall's has gone by)."""
+def _in_year(day: date, year: int) -> date:
+    """Pure logic. The same day in another year (Feb 29 as the 28th)."""
+    try:
+        return day.replace(year=year)
+    except ValueError:
+        return day.replace(year=year, day=28)
+
+
+def _frost_next(context, which: str, today: date) -> Optional[date]:
+    """His next last spring or first fall frost from the date he gave (core/planting_now's reading: the coming
+    spring's once this one is past, next fall's once this fall's has gone by), never a year further on than the
+    coming one (a date saved years ahead: the review); None when it won't read."""
     from core import planting_now
 
+    when = planting_now._frost(context, today) if which == "last" else planting_now._first_frost(context, today)
+    if when is None:
+        return None
+    if which == "first" and when < today:
+        when = _in_year(when, today.year + 1)
+    while (when - today).days > 366:
+        when = _in_year(when, when.year - 1)
+    return when
+
+
+def _frost_in(context, which: str, mine: str, today: Optional[date] = None) -> str:
+    """How long until his next last spring frost or first fall frost (`_frost_next`); the date as he gave it when
+    it won't read."""
     today = today or date.today()
-    if which == "last":
-        when = planting_now._frost(context, today)
-    else:
-        when = planting_now._first_frost(context, today)
-        if when is not None and when < today:
-            try:
-                when = when.replace(year=today.year + 1)
-            except ValueError:  # Feb 29
-                when = when.replace(year=today.year + 1, day=28)
+    when = _frost_next(context, which, today)
     if when is None:
         return f"Your {which} frost is about {mine}, the date you gave me; I work the planting dates from it."
     days = (when - today).days
@@ -324,7 +338,7 @@ def _frost_in(context, which: str, mine: str, today: Optional[date] = None) -> s
 def garden_numbers(context, words: str = "") -> str:
     """For a plant's yield, seed potatoes for a row (rows counted: "2 rows of 25 feet" is 50), how long vegetable
     seeds keep (never chia, grass or flower seed), how deep a raised bed should be, or his frost date (and how long
-    until it, `_frost_in`), whichever his
+    until it, `_frost_in`; a bare "frost" the sooner of his two still to come), whichever his
     words ask (see the module's opening). Seeds' years also for "how long can I store seeds?" and "are my old seeds still good?". A seed "still good" only with "still" or "old", never "are pumpkin seeds good?"."""
     said = str(words or "")
     if re.search(r"\bseed potato(?:es)?\b", said, re.I):
@@ -360,7 +374,18 @@ def garden_numbers(context, words: str = "") -> str:
         return ("Most vegetables do well in 10 to 12 inches of good soil in a raised bed over loosened ground below; "
                 "carrots, parsnips and potatoes like 12 to 18; salad greens and herbs get by in 6 to 8. Over concrete, "
                 "rock or bad soil, go 18 to 24. Ask \"how much soil for a 4 by 8 bed 12 inches deep?\" for the fill.")
-    if re.search(r"\b(?:last|first) (?:spring |fall )?frost\b", said, re.I):
+    bare = re.search(r"\bhow (?:many|long)\b[^?]*\bfrost\b", said, re.I) and not re.search(
+        r"\b(?:last|first|spring|fall)\b", said, re.I)
+    if bare:  # "how many days until frost?": the sooner of his two frosts still to come (the review)
+        config = getattr(context, "config", None)
+        today = date.today()
+        dated = [(when, which) for which in ("last", "first")
+                 if (when := _frost_next(context, which, today)) is not None and when >= today]
+        if dated:
+            which = min(dated)[1]
+            mine = str(config.get(f"garden.{which}_frost", "") if config is not None else "")
+            return _frost_in(context, which, mine, today)
+    if re.search(r"\b(?:last|first) (?:spring |fall )?frost\b", said, re.I) or bare:
         config = getattr(context, "config", None)
         last = str(config.get("garden.last_frost", "") if config is not None else "")
         first = str(config.get("garden.first_frost", "") if config is not None else "")
