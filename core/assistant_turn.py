@@ -1580,6 +1580,10 @@ _FREEZER_AT = re.compile(r"^\s*(?:the |my |our )?(?:chest |upright |deep |shop |
                          r"reads?|says|showing|shows|running at) (?P<t>-?\d{1,2})\s*(?:degrees|°)?\s*(?:(?P<c>c|celsius|"
                          r"centigrade)|f|fahrenheit)?(?: (?:right now|now|today|this morning))?\s*[.!]?\s*$", re.I)
 # (a whole sentence about the freezer, "C" read as Celsius: the review)
+# "I finished the garage rewire", "the coop build is done" (a whole-turn sweep, 2026-12-03: kept as a generic note)
+_PROJECT_DONE = re.compile(r"^\s*(?:(?:i |we )?(?:just |finally )?(?:finished|completed|wrapped up) (?:building )?(?:the |my |"
+                           r"our )?(?P<p>[a-z0-9' -]{2,40}?)|(?:the |my |our )?(?P<p2>[a-z0-9' -]{2,40}?) is (?:all )?(?:done|"
+                           r"finished|complete|completed))(?: today| this morning| tonight)?\s*[.!]?\s*$", re.I)
 _JARS_SAID = re.compile(r"^\s*(?:i |we )?(?:canned|put up|put by|pressure[- ]canned|water[- ]bath canned) (?P<n>\d{1,3}) "
                         r"(?P<size>half[- ]pints?|pints?|quarts?|half[- ]gallons?|jars?)(?: jars?)? of (?P<food>[a-z][a-z "
                         r"'-]{1,30}?)(?: today| this morning| tonight| this weekend)?\s*[.!]?\s*$", re.I)
@@ -1726,7 +1730,8 @@ def _told_reply(context, prompt: str):
     gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars); an upkeep job done
     (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks), a machine's meter read (`_METER_SAID`:
     log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
-    mark_bill_paid, only one of his), a debt to a person said with a name and an amount (`_OWE_SAID`: add_debt,
+    mark_bill_paid, only one of his), a project of his finished (`_PROJECT_DONE`: project.edit to Complete, as the
+    Projects page does), a debt to a person said with a name and an amount (`_OWE_SAID`: add_debt,
     "I owe Mike $200") and the freezer's temperature said (`_FREEZER_AT`: its safe range and what to do),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
@@ -1757,6 +1762,35 @@ def _told_reply(context, prompt: str):
             when = "yesterday" if when in ("yesterday",) else "today"  # last night's is read this morning: today's
             amount = rain.group("a") or rain.group("a2") or rain.group("a3")
             return actions.execute(context, "log_rain", {"amount": amount, "when": when})
+        finished = _PROJECT_DONE.match(said)
+        if finished and getattr(context, "projects", None) is not None:
+            from core import project_time
+            from core.actions import ACTION_TYPES, run_as_tool
+
+            words = finished.group("p") or finished.group("p2")
+            project = project_time.project_named(context, words, whole=True)  # "the garage" is never the Garage Rewire
+            # one of his own projects not yet complete, named whole ("the garden" is never the Garden Fence), through
+            # project.edit like the Projects page (undoable, its skill credited); never "half done" or a task
+            half = re.search(r"\b(?:half|almost|nearly|mostly|partly)\b", said, re.I)
+            if project is not None and not half and project.status == "Complete":
+                return f"{project.name} is already marked complete."
+            if project is not None and not half and "project.edit" in ACTION_TYPES:
+                params = {"project_id": project.project_id, "status": "Complete"}
+                undo = getattr(context, "undo", None)
+                if undo is not None:  # recorded as the action registry records a tool, so "undo that" puts it back
+                    from core.person_settings import person_id
+                    from core.undo_log import recording as record_change
+
+                    with record_change("project.edit", person_id(context)) as change:
+                        done = run_as_tool(context, "project.edit", params)
+                    change.by = "mia"
+                    change.summary = f"marked {project.name} complete"
+                    undo.add(change)
+                else:
+                    done = run_as_tool(context, "project.edit", params)
+                if done and done.endswith("is updated."):  # the record table's own words, said as what they mean
+                    return f"Marked {project.name} complete. Well done. (Say “undo that” to take it back.)"
+                return done or None
         owed = _OWE_SAID.match(said)
         budget = getattr(context, "budget", None)
         if owed and has("add_debt") and budget is not None and any(

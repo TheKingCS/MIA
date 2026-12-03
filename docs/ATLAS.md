@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2215 files, 463,240 lines; 2215 files describe themselves; 24,493 of 24,639 classes and functions are documented.
+2216 files, 463,341 lines; 2216 files describe themselves; 24,497 of 24,643 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 253,647 lines; 11,941 of 12,019 classes and functions documented
+850 files, 253,681 lines; 11,941 of 12,019 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-950 files, 126,034 lines; 10,170 of 10,238 classes and functions documented
+951 files, 126,101 lines; 10,174 of 10,242 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1494,6 +1494,7 @@
 - `tests/test_hundred_eleventh_sweep.py`: What he tells MIA as he goes, probed through a whole turn (tools/turn_probe, 2026-12-03): "the solar made 12 kWh today", "it rained an inch last night", "the rain gauge says half an inch" and "we canned 7 quarts of tomatoes" went to the model, though a tool keeps each, and "got 9 eggs this morning" 
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_first_sweep.py`: A fencing-and-lumber sweep (2026-12-02): T-posts for a run, barbed or electric wire, a fence's cost a foot, how far apart posts go, stickering and drying lumber, land to feed a family, a family garden's space and a goat's milk each went to the model ("how many t posts for a 300 foot fence?" got a wo
+- `tests/test_hundred_fourteenth_sweep.py`: A project of his finished, said as he goes (a whole-turn sweep, 2026-12-03): "I finished the garage rewire" was kept as a generic note and "the garage rewire is done" went to the model. Now core/assistant_turn._told_reply sets one of his own projects Complete through project.edit (as the Projects pa
 - `tests/test_hundred_fourth_sweep.py`: A building-and-business sweep (2026-12-02): starting a side business, keeping its books, a business license to sell eggs, a woodshed's size, a pole barn's and a shipping container's price, yogurt's time and a crop's plants for a year said without "plants" each went to the model; now each is answered
 - `tests/test_hundred_ninth_sweep.py`: His own commands, probed through a whole turn on throwaway data (2026-12-03): "remind me to feed the chickens at 6pm" and "remind me at 6 to feed the chickens" went to the model (a time with no day), "... at 6 tonight" made an event at 8 pm called "Feed the chickens at 6", "add eggs to my shopping l
 - `tests/test_hundred_second_sweep.py`: One appliance's battery and panels (2026-12-02): "how big a battery do I need for a fridge?" and "how many solar panels to run a freezer?" went to the model, and "how many solar panels for a fridge?" was sized as the whole house's bill; now a battery for the appliances named is core/homestead_estima
