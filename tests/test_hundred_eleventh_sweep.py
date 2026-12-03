@@ -31,9 +31,11 @@ class _Actions:
 
 
 def _told(words):
-    """The tool call his words make through _told_reply, or None."""
+    """The tool call his words make through _told_reply (a generator in his energy log), or None."""
     actions = _Actions()
-    said = assistant_turn._told_reply(E(assistant_actions=actions), words)
+    generator = E(name="Generator", source_type="Generator")  # one in the energy log (round 112: else the meter's)
+    said = assistant_turn._told_reply(E(assistant_actions=actions, energy=E(all_energy_sources=lambda: [generator])),
+                                      words)
     return actions.calls[-1] if said == "kept" else None
 
 

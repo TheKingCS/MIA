@@ -1558,6 +1558,22 @@ _RAIN_SAID = re.compile(r"^\s*(?:(?:the )?(?:rain )?gauge (?:says|shows|reads|re
                         + r"|(?:it )?rained " + _RAIN_AMOUNT.format(name="a2") + r"|(?:we )?got "
                         + _RAIN_AMOUNT.format(name="a3") + r" of rain(?:fall)?)(?: of rain(?:fall)?)?"
                         r"(?: (?P<w>today|yesterday|last night|overnight|this morning))?\s*[.!]?\s*$", re.I)
+# an upkeep job done, a machine's meter read and a bill paid (a whole-turn sweep, 2026-12-03: each went to the model
+# though a tool keeps it); each only when his own records hold the thing named
+_UPKEEP_DONE = re.compile(r"^\s*(?:i |we )?(?:just )?(?:changed|replaced|rotated|sharpened|cleaned|serviced|greased|"
+                          r"flushed|inspected|did|swapped|topped off|put new) (?:the |a |new )?(?P<what>[a-z' -]{2,30}?) "
+                          r"(?:on|in|of|for) (?:the |my |our )?(?P<asset>[a-z' -]{2,25}?)(?: (?:for|it was|cost(?: me)?)"
+                          r"\s*\$?(?P<cost>\d[\d,]*(?:\.\d{1,2})?)| \$(?P<cost2>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|"
+                          r"this morning))?\s*[.!]?\s*$", re.I)  # a cost said with "$", "for" or "cost", never "at 84000"
+# a job done whose verb fits the task: "inspected" or "cleaned" completes only a task named for that work (the review)
+_UPKEEP_VERB_TASK = {"rotated": "rotat", "sharpened": "sharpen", "cleaned": "clean", "greased": "greas",
+                     "flushed": "flush", "inspected": "inspect"}
+_METER_SAID = re.compile(r"^\s*(?:the |my |our )?(?P<asset>truck|car|van|suv|jeep|tractor|mower|riding mower|atv|utv|side "
+                         r"by side|generator|chainsaw|boat|motorcycle|bike)(?:'s)?(?: is at|'s at| has| reads?| shows?| hit| just "
+                         r"hit| is showing)\s+(?P<v>\d[\d,]{0,7}(?:\.\d+)?)\s*(?P<u>miles|mi|hours|hrs|k miles)\b(?: on it)?"
+                         r"\s*[.!]?\s*$", re.I)
+_PAID_BILL_SAID = re.compile(r"^\s*(?:i |we )?(?:just )?paid (?:the |my |our )?(?P<name>[a-z' -]{2,25}?) bill(?: (?:for |of )?\$?"
+                        r"(?P<amt>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|this morning))?\s*[.!]?\s*$", re.I)
 _JARS_SAID = re.compile(r"^\s*(?:i |we )?(?:canned|put up|put by|pressure[- ]canned|water[- ]bath canned) (?P<n>\d{1,3}) "
                         r"(?P<size>half[- ]pints?|pints?|quarts?|half[- ]gallons?|jars?)(?: jars?)? of (?P<food>[a-z][a-z "
                         r"'-]{1,30}?)(?: today| this morning| tonight| this weekend)?\s*[.!]?\s*$", re.I)
@@ -1701,7 +1717,10 @@ def _told_reply(context, prompt: str):
     (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted),
     and (a whole-turn sweep, 2026-12-03) the solar's, propane's or generator's reading (`_ENERGY_SAID`:
     log_energy_reading, "the solar made 12 kWh today"; a battery bank's charge is `_BATTERY_CHARGE`'s), rain off the
-    gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars),
+    gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars); an upkeep job done
+    (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks), a machine's meter read (`_METER_SAID`:
+    log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
+    mark_bill_paid, only one of his),
     and pay with its amount (`_GOT_PAID`: his tracked paycheck marked received when the amount is its own, else
     add_income, Salary, or Other with what it was for, eggs as Egg sales), and a fill-up (log_fill_up: the gallons,
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
@@ -1713,6 +1732,10 @@ def _told_reply(context, prompt: str):
     has = lambda name: name in getattr(actions, "_actions", {name: 1})  # noqa: E731
     try:
         energy = _ENERGY_SAID.match(said)
+        if energy and energy.group("gen") and not any(
+                "generator" in f"{s.name} {s.source_type}".lower()
+                for s in (getattr(getattr(context, "energy", None), "all_energy_sources", lambda: [])() or [])):
+            energy = None  # no generator in the energy log: its hours are the maintenance meter's (the review)
         if energy and has("log_energy_reading"):  # "the solar made 12 kWh today", "propane is at 40%"
             source = "solar" if energy.group("sol") else "propane" if energy.group("pro") else "generator"
             value = energy.group("v1") or energy.group("v2") or energy.group("v3")
@@ -1739,6 +1762,52 @@ def _told_reply(context, prompt: str):
             if size:
                 args["size"] = size
             return actions.execute(context, "put_up_jars", args)
+        done = _UPKEEP_DONE.match(said)
+        if done and re.search(r"\b(?:last|ago|yesterday|week|month|year|at \d)\b", done.group("asset"), re.I):
+            done = None  # a day or a reading said after the machine is the model's (the review)
+        if done and has("complete_maintenance_task") and getattr(context, "maintenance", None) is not None:
+            from core.assistant_tools import AssistantTools
+
+            task, _error = AssistantTools._resolve_maintenance_task_tolerant(context, done.group("what"),
+                                                                           done.group("asset"))
+            title = str(getattr(task, "title", "")).lower()
+            verb = said.lower().split()
+            stem = next((s for v, s in _UPKEEP_VERB_TASK.items() if v in verb), "")
+            words = [w for w in re.findall(r"[a-z]+", done.group("what").lower()) if w not in ("the", "a", "new")]
+            # one of his own tasks, never "the sheets on the bed"; every word of the job in its name ("oil filter" is
+            # never "Oil Change") and a verb that fits it ("inspected the oil" never completes the change: the review)
+            if task is not None and all(w.rstrip("s") in title for w in words) and (not stem or stem in title):
+                args = {"title": done.group("what"), "asset_name": done.group("asset")}
+                cost = done.group("cost") or done.group("cost2")
+                if cost:
+                    args["cost"] = float(cost.replace(",", ""))
+                return actions.execute(context, "complete_maintenance_task", args)
+        meter = _METER_SAID.match(said)
+        if meter and has("log_maintenance_reading") and getattr(context, "maintenance", None) is not None:
+            word = meter.group("asset").lower().split()[-1]
+            if any(word in a.name.lower() for a in context.maintenance.all_assets()):  # his own machine only
+                value = float(meter.group("v").replace(",", ""))
+                unit = meter.group("u").lower()
+                if unit == "k miles":
+                    value, unit = value * 1000, "miles"
+                unit = {"mi": "miles", "hrs": "hours"}.get(unit, unit)
+                return actions.execute(context, "log_maintenance_reading", {"asset_name": meter.group("asset"),
+                                                                           "value": value, "unit": unit})
+        paid = _PAID_BILL_SAID.match(said)
+        if paid and has("mark_bill_paid") and getattr(context, "budget", None) is not None:
+            from datetime import date as _date
+
+            name = paid.group("name").strip().lower()
+            # the bill he named, never one inside a longer phrase ("half the electric": the review)
+            bill = next((b for b in context.budget.all_bills() if name == b.name.lower() or name in b.name.lower()), None)
+            already = _paid_this_time(bill, _date.today()) if bill is not None else None
+            if already is not None:  # never a second payment for the same time round (as the older route: the review)
+                return f"{bill.name} is already marked paid ({already:%B} {already.day})."
+            if bill is not None:
+                args = {"name": paid.group("name").strip()}
+                if paid.group("amt"):
+                    args["amount"] = float(paid.group("amt").replace(",", ""))
+                return actions.execute(context, "mark_bill_paid", args)
         from core import fuel_log  # "filled up the truck with 15 gallons for $52 at 52,300 miles" (core/fuel_log)
 
         if has("log_fill_up") and fuel_log.parse(said) is not None and getattr(context, "maintenance", None) is not None \
