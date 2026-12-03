@@ -39,7 +39,8 @@ The store is a household's (both partners share recipes), and writes
 through atomic_write_text so every change can be undone.
 
 Asked by voice (a sweep, 2026-12-03): his recipe named whole (`recipe_exactly`) against his stock, what so many take
-and what's short (`say_needs`), and how many his stock makes (`say_can_make`).
+and what's short (`say_needs`), how many his stock makes (`say_can_make`), and a build of so many put up for his
+yes (`start_build`, the `craft.start` card).
 """
 
 from __future__ import annotations
@@ -454,4 +455,28 @@ def say_can_make(context, words: str) -> Optional[str]:
     if not builds:
         return f"None from what you have: you're short on {first} (ask what you need for one and I'll list it)."
     return f"About {pieces:g} {recipe.name} from what you have; {first} runs out first."
+
+
+def start_build(context, words: str, count: int = 1, batches: bool = False) -> Optional[str]:
+    """For "start a build of 3 birdhouses" (a whole-turn sweep, 2026-12-03: it went to the model): his recipe his words
+    name (`recipe_exactly`), enough builds for that many (or so many batches), put up as the Workshop's own
+    `craft.start` card for his yes (never started on its own), with what's short for it; None for no recipe of his."""
+    import math
+
+    from core.actions import ActionError
+
+    recipe = recipe_exactly(context, words)
+    if recipe is None:
+        return None
+    actions = getattr(context, "actions", None)
+    if actions is None:
+        return f"Start a build of {recipe.name} on its Workshop page."
+    builds = max(1, count) if batches else max(1, math.ceil(max(1, count) / max(float(recipe.makes or 1), 0.0001)))
+    if builds > 50:
+        return None  # past any shop's batch: the model asks
+    try:
+        card = actions.propose(context, "craft.start", {"recipe_id": recipe.recipe_id, "times": builds})
+    except ActionError as problem:
+        return str(problem)
+    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
 

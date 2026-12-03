@@ -35,7 +35,8 @@ already-loaded records — the same "compute on demand so it can never
 go stale" precedent `core/memory_manager.py` already established for
 its own `ExpeditionRecap` aggregation — rather than the proposed
 schema's SQL view, which has no direct equivalent once there's no
-database underneath it.
+database underneath it. `say_restock` says them for "what materials am I low
+on?" (a sweep, 2026-12-03).
 """
 
 from __future__ import annotations
@@ -170,6 +171,19 @@ def materials_needing_restock(materials: list[Material]) -> list[Material]:
     """Pure logic — testable without I/O. See this module's docstring
     for why this replaces the proposed schema's SQL view."""
     return [m for m in materials if m.quantity_on_hand <= m.reorder_threshold]
+
+
+def say_restock(materials: list) -> str:
+    """Pure logic. For "what materials am I low on?" (a whole-turn sweep, 2026-12-03: it went to the model): each
+    material at or below the reorder level he set (`materials_needing_restock`, only those with a level set or none on
+    hand), with what's on hand; that none are, and how to set a level, otherwise."""
+    low = [m for m in materials_needing_restock(materials) if m.reorder_threshold > 0 or m.quantity_on_hand <= 0]
+    if not low:
+        return ("Nothing's at or below its reorder level. Set one on a material (\"reorder walnut at 2 boards\") and "
+                "I'll say when it's low.")
+    parts = [f"{m.name} ({m.quantity_on_hand:g}{' ' + m.unit if m.unit else ''} left"
+             + (f", reorder at {m.reorder_threshold:g}" if m.reorder_threshold > 0 else "") + ")" for m in low]
+    return f"Low: {'; '.join(parts)}."
 
 
 class MaterialManager:

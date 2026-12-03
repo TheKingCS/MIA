@@ -1728,6 +1728,14 @@ _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d
 # the eighth live sweep (2026-12-01): what he tells MIA, kept in code. "The hens laid 9 eggs" had been 9 dozen in the
 # pantry, "one of the hens died" small talk about basil, "sold a cutting board for $45" a request for a recipe name,
 # "I cut 2 cords of firewood" what he burns, and a gasoline fill a propane grill's hours
+# "I used 2 boards of walnut", "used half a sheet of plywood on the shelf": a material of his used, taken off its
+# stock (adjust_material_quantity, undoable; a whole-turn sweep, 2026-12-03: it went to the model); only a material
+# whose name his words say (the gate), never "I used 2 eggs"
+_USED_MATERIAL = re.compile(r"^\s*(?:i |we )?(?:just )?used (?:up )?(?P<n>\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|"
+                            r"half an?|a half) (?:(?P<unit>boards?|sheets?|feet|ft|foot|pieces?|lbs?|pounds?|gallons?|"
+                            r"quarts?|cups?|bags?|boxes?|rolls?|tubes?|bottles?|cans?|sticks?|lengths?|yards?) (?:of )?)?"
+                            r"(?P<what>[a-z0-9][a-z0-9' x-]{1,40}?)(?: (?:on|for) (?:the |my |a )?[a-z][a-z' -]{1,30})?"
+                            r"(?: today| this morning| yesterday)?\s*[.!]?\s*$", re.I)
 # "I made 2 birdhouses today", "finished a cutting board": a product of his made, added to its stock (a whole-turn sweep,
 # 2026-12-03: it was only noted as done); a product named whole only (the gate), never "made dinner"
 _MADE_PRODUCT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|finished|built|completed|turned|carved) (?:making |building )?"
@@ -1952,7 +1960,8 @@ def _told_reply(context, prompt: str):
     the odometer for its mileage upkeep and the gas money, core/fuel_log).
     None otherwise, or when the record it needs isn't there (the model has it). "I made 2 birdhouses today" adds to a product of
     his stock (`_MADE_PRODUCT`: adjust_product_stock, his words its own name and nothing more: "made dinner", "for
-    Mike", "as gifts" or "an order" never)."""
+    Mike", "as gifts" or "an order" never). "I used 2 boards of walnut" takes a material of
+    his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2131,6 +2140,17 @@ def _told_reply(context, prompt: str):
 
             return actions.execute(context, "start_broilers", {"birds": int(found.group("n")),
                                                                "breed": breed_of(found.group("b")) or "cornish cross"})
+        used = _USED_MATERIAL.match(said)
+        materials = getattr(context, "materials", None)
+        if used and materials is not None and has("adjust_material_quantity"):
+            words = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", used.group("what").lower())}
+            mine = [m for m in materials.all_materials()
+                    if words and words <= {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", m.name.lower())}]
+            amount = used.group("n").lower()
+            n = (float(amount) if re.fullmatch(r"\d+(?:\.\d+)?", amount) else 0.5 if "half" in amount else
+                 {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}.get(amount, 0))
+            if len(mine) == 1 and n > 0:  # one material of his, its name's words said (a sweep, 2026-12-03)
+                return actions.execute(context, "adjust_material_quantity", {"name": mine[0].name, "delta": -n})
         made = _MADE_PRODUCT.match(said)
         if made and has("adjust_product_stock"):  # "I made 2 birdhouses today": his stock, undoable (a sweep, 2026-12-03)
             from core.assistant_business_voice_actions import _COUNTS, product_exactly
@@ -5137,6 +5157,18 @@ _RECIPE_NEEDS = re.compile(r"^\s*(?:hey mia,? )?what (?:materials|supplies|stuff
                            r"(?!(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
                            r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|dozen|couple)"
                            r"\b)(?P<what>[a-z][a-z0-9' -]{1,40}?)\s*[?.!]*\s*$", re.I)  # a count it can't read is the model's
+_RESTOCK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|supplies|lumber|wood|shop supplies)(?: am i| are we| do i| "
+                          r"do we)? (?:low on|running low on|need to (?:re)?order|need to restock|need to buy more of)|"
+                          r"what (?:do|should) (?:i|we) need to restock|(?:am i|are we) (?:low|running low) on (?:any )?"
+                          r"(?:materials|supplies)|what(?:'s| is) low in the shop)\s*[?.!]*\s*$", re.I)
+# "start a build of 3 birdhouses", "let's make 2 batches of hot honey": a craft.start card for his yes (a sweep,
+# 2026-12-03: it went to the model); only a recipe of his
+_BUILD_START = re.compile(r"^\s*(?:hey mia,? )?(?:(?:please )?(?:start|begin|set up|queue up) (?:a |the |an? new )?(?:build|batch|job) "
+                          r"(?:of|for) |(?:let'?s|i'?m going to|i want to) (?:start )?(?:build|make|do) |start (?:building|"
+                          r"making) )(?:(?P<n>\d{1,2}|a dozen|a couple(?: of)?|an?|one|two|three|four|five|six|seven|"
+                          r"eight|nine|ten|eleven|twelve) )?(?:(?P<b>batch(?:es)?|runs?) of )?(?!(?:thirteen|fourteen|"
+                          r"fifteen|twenty|thirty|forty|fifty|hundred|dozen|couple)\b)(?P<what>[a-z][a-z0-9' -]{1,40}?)"
+                          r"(?: today| this week| now)?\s*[.!]?\s*$", re.I)
 _CAN_MAKE = re.compile(r"^\s*(?:hey mia,? )?how many (?P<what>[a-z][a-z0-9' -]{1,40}?) can (?:i|we) (?:make|build)(?: (?:with|from) "
                        r"(?:what (?:i|we) (?:have|'ve got)|the (?:lumber|wood|materials|stuff|stock) (?:i|we) (?:have|'ve "
                        r"got))| right now| now)?\s*[?.!]*\s*$", re.I)
@@ -5335,7 +5367,8 @@ def _own_tool_reply(context, prompt: str):
     months side by side (core/money_periods.compare), "what's my best-selling product?" by units sold
     (core/money_periods.best_sellers; one product's, `_SOLD_HOW_MANY`: money_periods.sold_of), his recipe against
     his stock (`_RECIPE_NEEDS`, `_CAN_MAKE`: core/craft_recipes.say_needs, say_can_make; a count in words to twenty,
-    "batches of", a count it can't read the model's), "what do I need
+    "batches of", a count it can't read the model's; "start a build of 3 birdhouses", `_BUILD_START`: a craft.start
+    card for his yes; "what materials am I low on?", `_RESTOCK_ASK`: material_manager.say_restock), "what do I need
     from the hardware store?" his
     projects' open needs (never a guess from his expenses), "I caught a 3 pound bass at the pond" one catch, as said (core/catch_actions.parse), "how much is left this month?" the month's records after what's due (core/money_periods.afford), "I paid the
     electric bill" that bill of his marked paid (mark_bill_paid; never twice for one time round, and "pay the electric
@@ -5736,6 +5769,21 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't compare the months")
             return None
+    starting = _BUILD_START.match(said)
+    if starting:  # a build of his recipe put up for his yes (core/craft_recipes.start_build)
+        from core import craft_recipes
+        from core.assistant_business_voice_actions import _COUNTS
+
+        count = (starting.group("n") or "1").lower()
+        try:
+            started = craft_recipes.start_build(context, starting.group("what"),
+                                                int(count) if count.isdigit() else _COUNTS.get(count, 1),
+                                                batches=bool(starting.group("b")))
+        except Exception:
+            log.exception("Couldn't put the build up")
+            started = None
+        if started:
+            return started
     needs = _RECIPE_NEEDS.match(said)
     making = None if needs else _CAN_MAKE.match(said)
     if needs or making:  # his recipe against his stock (core/craft_recipes), only a recipe of his
@@ -5755,6 +5803,14 @@ def _own_tool_reply(context, prompt: str):
             answer = None
         if answer:
             return answer
+    if _RESTOCK_ASK.match(said) and getattr(context, "materials", None) is not None:
+        from core.material_manager import say_restock
+
+        try:  # "what materials am I low on?": his materials at or below their reorder levels (a sweep, 2026-12-03)
+            return say_restock(context.materials.all_materials())
+        except Exception:
+            log.exception("Couldn't check his materials")
+            return None
     sold = _SOLD_HOW_MANY.match(said)
     if sold:  # "how many birdhouses have I sold?": a product of his, by its whole name (core/money_periods.sold_of)
         from core.assistant_business_voice_actions import product_exactly

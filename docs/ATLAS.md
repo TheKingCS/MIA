@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2261 files, 469,044 lines; 2261 files describe themselves; 24,749 of 24,895 classes and functions are documented.
+2262 files, 469,196 lines; 2262 files describe themselves; 24,754 of 24,900 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,496 lines; 11,987 of 12,065 classes and functions documented
+850 files, 256,591 lines; 11,989 of 12,067 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-996 files, 128,976 lines; 10,380 of 10,448 classes and functions documented
+997 files, 129,033 lines; 10,383 of 10,451 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1496,6 +1496,7 @@
 - `tests/test_hundred_fifteenth_sweep.py`: Follow-ups through a whole turn (a sweep, 2026-12-03, tools/turn_probe now continuing a conversation on "> "): "and a month?" after a water question, "what about 300?" after fence posts for 200 feet, "what about 250?" after a 100-mile drive, "and a freezer?" after a fridge's panels, and "what will i
 - `tests/test_hundred_fifth_sweep.py`: A land, truck and field sweep (2026-12-02): mulch, seed and fertilizer by the acre, hay an acre and its worth, clearing an acre and land's price (core/land_sums), lime by the acre (core/land_rules' own), a trip's fuel (core/truck_facts.trip_cost), and tires' life, a truck's mpg, backing a trailer, a
 - `tests/test_hundred_fiftieth_sweep.py`: The short things he says to the phone or the glasses (a sweep, 2026-12-03): "set a timer for 10 minutes", "set an alarm for 6am", "wake me up at 5:30", "note that the well pump made a noise", "what notes do I have?", "what's the temperature outside?" and "is it going to rain today?" went to the mode
+- `tests/test_hundred_fifty_fifth_sweep.py`: The shop's work by voice (a sweep, 2026-12-03): "start a build of 3 birdhouses", "I used 2 boards of walnut" and "what materials am I low on?" went to the model. Now a build of his recipe is put up as the Workshop's craft.start card for his yes (core/craft_recipes.start_build), a material of his use
 - `tests/test_hundred_fifty_first_sweep.py`: A timer once it's set (a sweep, 2026-12-03): "how much time is left on the timer?" and "cancel the timer" went to the model. Now they read his timers still to go off today (core/reminders_view: alarms named "Timer", or the thing it was for, "Bread"): the minutes left and when it goes off, or cancell
 - `tests/test_hundred_fifty_fourth_sweep.py`: His recipe against his stock (a sweep, 2026-12-03): "what materials do I need for 5 birdhouses?" and "how many cutting boards can I make with what I have?" went to the model. Now his recipe named whole (core/craft_recipes.recipe_exactly) is checked against his materials (`check`): what that many tak
 - `tests/test_hundred_fifty_second_sweep.py`: The workshop's making, through a whole turn (a sweep, 2026-12-03): "I made 2 birdhouses today" and "I finished a cutting board" were only noted as done, and "do I have any birdhouses?" went to the model. Now a product of his made is added to its stock (adjust_product_stock, its name said whole, neve
