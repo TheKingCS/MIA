@@ -123,6 +123,7 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
     (`_home_urgent_reply`).
     A how-to from a course lesson too (`_lesson_reply`).
     Days of water too (`_water_on_hand_reply`).
+    A slab's concrete with its thickness said too, ahead of the materials list's 4 inches (`_size_reply`).
     A materials question too (`_materials_reply`), and what a structure would cost to build (`_build_cost_reply`).
     A reminder on a day too (`_reminder_reply`).
     A course's next lesson too (`_next_lesson_reply`).
@@ -190,6 +191,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
         walked = _job_quote_reply(context, prompt)  # "write a quote for Sarah's 12 by 16 deck", as in a turn
     if walked is None:
         walked = _build_cost_reply(context, prompt)  # "what would a 10 by 12 coop cost to build?", as in a turn
+    if walked is None:
+        walked = _size_reply(context, prompt, thick_only=True)  # a slab's thickness said, before the 4 in list
     if walked is None:
         walked = _materials_reply(context, prompt)  # "how many fence posts for 200 feet?", as in a turn
     if walked is None:
@@ -984,31 +987,38 @@ def _upkeep_reply(context, prompt: str):
 _SIZE = r"(?P<l>\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:x|by|\u00d7)\s*(?P<w>\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?"
 _SLAB_ASK = re.compile(r"^\s*(?:hey mia,? )?how (?:much concrete|many (?:bags|yards|cubic yards)(?: of (?:concrete|"
                        r"quikrete|sakrete|premix|mix))?) (?:do (?:i|we) need |would (?:i|we) need |will (?:i|we) need |"
-                       r"does it take )?(?:for|to pour) (?:a |an |my |the )?" + _SIZE + r" (?:slab|pad|floor|patio|"
-                       r"footing)(?: (?P<t>\d+(?:\.\d+)?) ?(?:\"|in|inch|inches)(?: thick| deep)?)?\s*[?.!]*\s*$", re.I)
+                       r"does it take )?(?:for|to pour) (?:a |an |my |the )?(?:(?P<t0>\d+(?:\.\d+)?) ?(?:\"|in|inch|"
+                       r"inches)(?: thick| deep)? (?:slab|pad|floor|patio),? (?:that'?s |of |measuring )?" + _SIZE.replace(
+                           "?P<l>", "?P<l0>").replace("?P<w>", "?P<w0>") + r"|" + _SIZE + r" (?:slab|pad|floor|patio)"
+                       r"(?: (?P<t>\d+(?:\.\d+)?) ?(?:\"|in|inch|inches)(?: thick| deep)?)?)\s*[?.!]*\s*$", re.I)
 _ROOM_ASK = re.compile(r"^\s*(?:hey mia,? )?how many (?:square feet|sq\.? ?ft|square foot) (?:is|are|in) (?:a |an |my |"
                        r"the )?" + _SIZE + r"(?: (?:room|floor|shed|deck|garden|bed|space|area|house|building|shop|"
                        r"barn|cabin|garage|patio|slab|lot|bedroom|kitchen))?\s*[?.!]*\s*$", re.I)
 
 
-def _size_reply(context, prompt: str):
+def _size_reply(context, prompt: str, thick_only: bool = False):
     """A slab's concrete and a room's square feet, worked out in code (a sweep, 2026-12-02: each went to the model):
     "how many bags of concrete for a 10x10 slab?" is the calculate_concrete tool with its sizes (4 inches when no
-    thickness is said, said as that), and "how many square feet is a 10 by 12 room?" its length times width. None
-    otherwise."""
+    thickness is said, said as that; the thickness before the size too, "a 6 inch slab 10 by 12"; never a footing,
+    which is deep), and "how many square feet is a 10 by 12 room?" its length times width (never a side of 0). None
+    otherwise. `thick_only`: only a slab with its thickness said, ahead of the materials list's 4 inches (the
+    review)."""
     said = prompt.replace("\u2019", "'")
     found = _SLAB_ASK.match(said)
     if found:
         actions = getattr(context, "assistant_actions", None)
-        if actions is None:
+        thick = found.group("t") or found.group("t0")
+        if actions is None or (thick_only and not thick):
             return None
-        args = {"length_ft": float(found.group("l")), "width_ft": float(found.group("w")),
-                "thickness_in": float(found.group("t") or 4)}
+        length, width = float(found.group("l") or found.group("l0")), float(found.group("w") or found.group("w0"))
+        args = {"length_ft": length, "width_ft": width, "thickness_in": float(thick or 4)}
         out = actions.execute(context, "calculate_concrete", args)
-        return out if found.group("t") else f"At 4 inches thick: {out}"
-    found = _ROOM_ASK.match(said)
+        return out if thick else f"At 4 inches thick: {out}"
+    found = _ROOM_ASK.match(said) if not thick_only else None
     if found:
         length, width = float(found.group("l")), float(found.group("w"))
+        if length <= 0 or width <= 0:
+            return None
         return f"{length:g} by {width:g} feet is {length * width:,.0f} square feet."
     return None
 
@@ -2692,9 +2702,9 @@ _OWN_TOOLS = (
                                          r"(?:tank|system)|chimney|furnace filter|water heater)s? (?:be|get|need to be) "
                                          r"(?:pumped|swept|cleaned|changed|flushed|inspected|replaced))\s*[?.!]*\s*$",
                                          re.I), True),
-    ("stove_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a) (?:wood ?stove|woodstove|wood burner|wood "
-                              r"burning stove) (?:do|would|should) (?:i|we) (?:need|get|buy)(?: (?:for|to heat) (?:an? |my |our "
-                              r")?[\d,]+ ?(?:sq(?:uare)?\.? ?(?:ft|feet|foot))(?: (?:house|home|cabin|shop|space))?)?"
+    ("stove_size", re.compile(r"^\s*(?:hey mia,? )?(?:what size|how big (?:of )?a) (?:of )?(?:wood ?stove|woodstove|wood burner|wood "
+                              r"burning stove) (?:(?:do|would|should) (?:i|we) (?:need|get|buy) )?(?:(?:for|to heat) (?:an? |my "
+                              r"|our |the )?[\d,]+ ?(?:sq(?:uare)?\.? ?(?:ft|feet|foot))(?: (?:house|home|cabin|shop|space))?)?"
                               r"\s*[?.!]*\s*$", re.I), True),
     # the garden's year and the jars put up this year (a sweep, 2026-12-01: the project picture and the model had them;
     # "does the garden pay for itself?" the "discussed" plan): the harvest, worth at his store prices
@@ -3224,8 +3234,8 @@ _OWN_TOOLS = (
                               r"outside |2x[46] )*walls?(?: be)?|how many btus? (?:to|do (?:i|we) need to|does it take to) heat "
                               r"(?:a|my|the|our|an?) (?:\d[\d,]* ?(?:square ?(?:foot|feet)|sq\.? ?ft) )?(?:house|home|cabin)|"
                               r"what size (?:of )?wood ?stove (?:do (?:i|we) need |for |to heat )(?:for |to heat )?(?:a |my |the "
-                              r"|our )?(?:\d[\d,]* ?(?:square ?(?:foot|feet)|sq\.? ?ft)(?: house| home| cabin)?|house|home|"
-                              r"cabin)|how big (?:a|of a) wood ?stove (?:do (?:i|we) need|for)[^?]{0,40})"
+                              r"|our )?(?:house|home|cabin)|how big (?:a|of a) wood ?stove (?:do (?:i|we) need|for)"
+                              r"(?![^?]*\d)[^?]{0,40})"
                               r"\s*[?.!]*\s*$", re.I), True),
     ("cut_yield", re.compile(r"^\s*(?:hey mia,? )?how many [^?]{0,40}?(?:pieces?|cuts?|cutting boards?|blanks?|boards?|"
                              r"lengths?|parts?|shelves|slats?) (?:can|could|will|would|do) (?:i|we) (?:get|cut|make)? ?(?:out "
@@ -5923,7 +5933,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     answer's own reasons (`_why_reply`).
     His upkeep ("when is my truck due for an oil change?", "the truck needs new brakes": `_upkeep_reply`) and an
     LED's resistor (`_led_reply`) are taken in code too, and a slab's concrete and a room's square feet
-    (`_size_reply`).
+    (`_size_reply`; a slab with its thickness said ahead of the materials list, which takes every slab as 4 inches).
     What he spent on a category this month is said from his expenses (`_spent_on_reply`).
     When to start a crop and what's in a 72-hour kit are said from his records (`_garden_kit_reply`).
     Hours on a project are logged and read back in code (`_project_time_reply`); an outlet's voltage is said in fixed
@@ -6069,6 +6079,9 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _job_quote_reply(context, prompt)  # a quote from a job's words: a draft for his yes
         if walked is None:
             walked = _build_cost_reply(context, prompt)  # a structure, its size and "what would it cost"
+        if walked is None:
+            walked = _size_reply(context, prompt, thick_only=True)  # a slab's thickness said (the review: the
+            # materials list below had made every slab 4 inches)
         if walked is None:
             walked = _materials_reply(context, prompt)  # a structure and its size: the calculators' list
         if walked is None:

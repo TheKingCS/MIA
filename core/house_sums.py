@@ -267,6 +267,14 @@ RULES = (
      "Water a person a day: 1 gallon for drinking and cooking (the emergency figure; 2 in heat or hard work), about 5 "
      "to 10 more for frugal washing and dishes, 20 to 30 with a low-flow shower and toilet; a typical house on the "
      "grid uses 80 to 100. Ask \"how much water should I store?\" for your household's stores."),
+    # a stove's size before its burn: "a cabin we use on weekends" is still a size (the review)
+    (r"\b(?:size|big|large)\b[^?]*\bwood ?stove\b|\bwood ?stove\b[^?]*\b(?:size|big|large|square f(?:oo|ee)t|sq\.? ?ft)\b",
+     "Size a wood stove by the space it heats in your climate: a small stove (under 2 cubic feet of firebox) for about "
+     "500 to 1,000 sq ft, a medium one (2 to 3 cu ft) for 1,000 to 2,000, a large one (3 or more) past that. The "
+     "makers' square-foot ratings are optimistic: in a cold climate or an open, leaky house, go a size up, since a "
+     "stove a little big burns better than one run flat out; one far too big gets burned low and smoky, which builds "
+     "creosote. Ask \"what size wood stove for a 1,500 square foot house?\" and I'll work out yours. An EPA-certified stove, on a hearth and chimney to its "
+     "manual's clearances."),
     (r"\b(?:wood ?stove|stove|fire ?place)\b.*\b(?:burn|use|go through)\w*\b|\bhow much (?:fire)?wood\b.*\b(?:a|per) "
      r"(?:day|night|week)\b",
      "A wood stove heating a house in cold weather burns about 20 to 40 lb of seasoned hardwood a day (8 to 15 "
@@ -294,38 +302,34 @@ RULES = (
     (r"\br[- ]?values?\b[^?]*\b(?:walls?|2x4|2x6|stud)\b|\b(?:walls?|2x4|2x6)\b[^?]*\br[- ]?values?\b",
      "Walls: R-13 to R-15 in 2x4 framing, R-19 to R-21 in 2x6, with continuous foam board outside (R-5 to R-10) in a "
      "cold climate, which is what the building codes ask there (R-20 cavity plus R-5, or R-13 plus R-10). Floors over a "
-     "crawlspace R-19 to R-30; a basement wall R-10 to R-15. Air sealing first does as much as the batts."),
+     "crawlspace R-19 to R-30 (R-38 in the coldest zones); a basement wall R-10 to R-15. Air sealing first does as much as the batts."),
     (r"\b(?:btus?|heat load)\b[^?]*\b(?:heat|house|home|cabin|square f(?:oo|ee)t|sq\.? ?ft)\b",
-     "A rough heat load: about 20 to 30 BTU an hour a square foot in a mild climate, 30 to 45 in a cold one and up to "
-     "50 to 60 for an old drafty house up north: a 1,500 sq ft house wants roughly 30,000 to 70,000 BTU an hour at its "
-     "coldest. Tell me the square feet (\"how many btus to heat a 1,500 square foot house?\") and I'll work "
+     "A rough heat load: about 25 BTU an hour a square foot in a mild winter to 40 in a cold one, and up to 60 for "
+     "an old drafty house up north: a 1,500 sq ft house wants roughly 37,500 to 60,000 BTU an hour at its coldest. Tell me the square feet (\"how many btus to heat a 1,500 square foot house?\") and I'll work "
      "it out; a Manual J load calculation is the real figure before you buy a furnace or a heat pump."),
-    (r"\b(?:size|big|large)\b[^?]*\bwood ?stove\b|\bwood ?stove\b[^?]*\b(?:size|big|large|square f(?:oo|ee)t|sq\.? ?ft)\b",
-     "Size a wood stove by the space it heats in your climate: a small stove (under 2 cubic feet of firebox) for about "
-     "500 to 1,000 sq ft, a medium one (2 to 3 cu ft) for 1,000 to 2,000, a large one (3 or more) past that. The "
-     "makers' square-foot ratings are optimistic: in a cold climate or an open, leaky house, go a size up; one too big "
-     "gets burned low and smoky, which builds creosote. An EPA-certified stove, on a hearth and chimney to its "
-     "manual's clearances."),
 )
 
 
-HEAT_BTU_SQFT = (20, 45)  # BTU an hour a square foot at the coldest: a mild climate to a cold one (old drafty: to 60)
+HEAT_BTU_SQFT = (25, 40)  # BTU an hour a square foot, a mild winter to a cold one: the stove calculator's own
+# (core/homestead_estimates.STOVE_BTU_SQFT), so the two never disagree (the review); an old drafty house up north to 60
 
 
 def heat_load(words: str) -> Optional[str]:
-    """Pure logic. For "how many btus to heat a 1500 square foot house?": the square feet said times HEAT_BTU_SQFT,
-    and the older drafty house's top; None without square feet said."""
+    """Pure logic. For "how many btus to heat a 1500 square foot house?": the square feet said times HEAT_BTU_SQFT
+    (the stove calculator's own figures), the older drafty house's top, the place said as he said it (a cabin, a
+    shop); None without square feet said, or past 20,000."""
     found = re.search(r"\b(\d[\d,]{2,6})\s*(?:square ?(?:foot|feet)|sq\.? ?ft)\b", str(words or ""), re.I)
     if not found or not re.search(r"\bbtus?\b|\bheat load\b", str(words or ""), re.I):
         return None
     sqft = int(found.group(1).replace(",", ""))
-    if sqft < 100:
-        return None
+    if not 100 <= sqft <= 20000:
+        return None  # a house's, never a warehouse's
+    place = next((w for w in ("cabin", "shop", "garage", "home") if re.search(rf"\b{w}\b", str(words), re.I)), "house")
     low, high = sqft * HEAT_BTU_SQFT[0], sqft * HEAT_BTU_SQFT[1]
-    return (f"A {sqft:,} sq ft house wants roughly {low:,} to {high:,} BTU an hour at its coldest: about "
-            f"{HEAT_BTU_SQFT[0]} to 30 BTU a square foot in a mild climate, 30 to {HEAT_BTU_SQFT[1]} in a cold one, "
-            f"and up to {sqft * 60:,} for an old drafty house up north. A Manual J load calculation is the real "
-            "figure before you buy a furnace or a heat pump.")
+    return (f"For {sqft:,} sq ft of {place}: roughly {low:,} to {high:,} BTU an hour at its coldest (about "
+            f"{HEAT_BTU_SQFT[0]} BTU a square foot in a mild winter to {HEAT_BTU_SQFT[1]} in a cold one), and up to "
+            f"{sqft * 60:,} for an old drafty one up north. A Manual J load calculation is the real figure before you "
+            "buy a furnace or a heat pump.")
 
 
 def house_rule(words: str) -> Optional[str]:
