@@ -7,7 +7,8 @@ does a tractor cost?", "how much does a 7000 watt generator cost?", "how much do
 much does it cost to keep a chicken?" each went to the model; now each is a typical price from a table in code
 (core/buying_prices), a generator's by the watts said, keeping hens by the number said, while a goat's or a pig's
 stays the farm table's and a cord of wood the firewood's. And its fresh review's cases: beef shares, parts,
-services, weights and other words' matches never these prices, generator sizes read, cattle at 2026's prices.
+services, weights and other words' matches never these prices, generator sizes read, cattle at 2026's prices. And
+"save up for that" after a purchase: a generator with its switch, a table of choices asked which.
 """
 
 from __future__ import annotations
@@ -91,3 +92,41 @@ def test_the_review_of_the_buying_round():
     finally:
         region.country_of = real
     assert "US$1,600 to US$2,600" in abroad and "in US dollars" in abroad
+
+
+def test_save_up_for_a_purchase():
+    """After a generator's price, "save up for that" is a goal with its transfer switch (a standby one installed);
+    after a table of choices (a cow, a tractor) she asks which, with the first choice's figure as the example
+    (core/follow_on.priced_total and savings_args)."""
+    from core import follow_on
+
+    class _Actions:
+        """The savings tool and the purchase route, recorded."""
+
+        _actions = {"add_savings_goal": 1, "buying_price": 1}
+
+        def __init__(self):
+            """Nothing run yet."""
+            self.ran = []
+
+        def execute(self, context, name, args):
+            """Records the call."""
+            self.ran.append((name, args))
+            return "Started."
+
+    def then(question):
+        """Her reply to "save up for that" after `question`, and the calls made."""
+        context = E(assistant_actions=_Actions())
+        convo = E(messages=[E(role="user", content=question), E(role="assistant", content="..."),
+                            E(role="user", content="save up for that")])
+        return assistant_turn._then_reply(context, convo, "save up for that"), context.assistant_actions.ran
+
+    said, ran = then("how much does a 7000 watt generator cost?")
+    assert ran == [("add_savings_goal", {"name": "a portable generator (3,500 to 8,000 watts) and its transfer switch",
+                                         "amount": 1700.0})]
+    said, ran = then("how much does a 22kw generac cost?")
+    assert ran == [("add_savings_goal", {"name": "a standby generator, installed", "amount": 15000.0})]
+    said, ran = then("how much does a tractor cost?")
+    assert said == ('Which one? Say it with its amount, like "I want to save $25,000 for a new subcompact (about 20 '
+                    'to 25 hp)".') and not ran
+    assert follow_on.kind("save up for that") == "save"

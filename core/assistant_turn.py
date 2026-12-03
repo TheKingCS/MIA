@@ -5157,7 +5157,8 @@ def _then_reply(context, conversation, prompt: str):
     price (core/follow_on.savings_args), never after what he'd charge or sell for, the price worked out again in
     code and said back with where it came from. "Remind me when it's time" also follows garlic's fall date and a
     tree's pruning window (core/follow_on.prune_reminder, one event a kind of his), each still found past his frost
-    date given in between, a "remind me" before it or not."""
+    date given in between, a "remind me" before it or not. "Save up for that" also follows a purchase's price
+    (core/buying_prices), worked out again in code."""
     from core import follow_on
 
     want = follow_on.kind(prompt)
@@ -5264,6 +5265,10 @@ def _then_reply(context, conversation, prompt: str):
             if not priced:
                 found = _own_tool_for(context, last)
                 priced = follow_on.cost(context, found[0], last) if found else None
+                if not priced and found and found[0] == "buying_price":  # a purchase's price (core/buying_prices)
+                    from core import buying_prices
+
+                    priced = buying_prices.say(context, last)
             if not priced:
                 return None
             args = follow_on.savings_args(last, [priced], prompt)

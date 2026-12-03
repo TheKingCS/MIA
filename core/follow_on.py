@@ -466,7 +466,7 @@ def priced_total(text: str):
     name or "") or None. Only a figure the answer marks as the whole is taken, its dearer end: a build's figure with
     its contingency ("Materials for the 10 x 12 ft gable shed: ... or $2,300 with a 10% contingency"; never a build
     with "No price for:" in it, which is only part priced), an installed price ("about $24,675 to $34,545 installed"),
-    a start-up's ("$625 to $1,100 to start"), a total after a unit's price ("$35 to $60 each: $140 to $240",
+    a start-up's ("$625 to $1,100 to start"), a generator from the purchase table with its switch, a total after a unit's price ("$35 to $60 each: $140 to $240",
     "$8 to $15 each is $224 to $420"), a generator with its transfer switch added (the review, 2026-12-02: a cage's
     $120 had been the rabbits' goal, a greenhouse's bows unpriced, a standby's unit without its install)."""
     said = str(text or "")
@@ -491,6 +491,17 @@ def priced_total(text: str):
         total += _top(switch) if switch else 0
         return total, (f"a {gen.group('kind')} generator ({gen.group('w')} W) and its transfer switch" if switch else
                        f"a {gen.group('kind')} generator ({gen.group('w')} W)")
+    # a purchase's generator (core/buying_prices): standby installed with its switch, a portable with its switch added
+    found = re.search(r"\bInstalled with its automatic transfer switch, about " + _RANGE, said)
+    if found and re.match(r"A standby generator\b", said):
+        return _top(found), "a standby generator, installed"
+    bought = re.match(r"(?P<what>An? (?:inverter|portable|large portable) generator), (?P<size>[\d,]+ to [\d,]+ watts): "
+                      r"about " + _RANGE, said)
+    if bought:
+        switch = re.search(r"\btransfer switch \(about " + _RANGE, said)
+        return (_top(bought) + (_top(switch) if switch else 0),
+                f"{bought.group('what')[0].lower()}{bought.group('what')[1:]} ({bought.group('size')})"
+                + (" and its transfer switch" if switch else ""))
     found = re.search(_RANGE + r" to start\b", said) or re.search(r"\beach(?::| is) " + _RANGE, said)
     if found:
         return _top(found), ""
@@ -502,7 +513,8 @@ def savings_args(asked: str, answers: list, prompt: str):
     again: core/assistant_turn._then_reply): the add_savings_goal arguments (what it's for, from her answer when it
     names it, else his question; the whole cost `priced_total` reads, its dearer end; the date his words add, "by
     June"), or a sentence to say instead (no whole cost in it, or a build only part priced: how much, in his
-    currency); None when his question was what he'd charge, sell for or earn (no goal)."""
+    currency; after a table of choices, core/buying_prices's, which one, its first choice's figure as the example);
+    None when his question was what he'd charge, sell for or earn (no goal)."""
     from core.region import money
 
     if _NOT_SPENDING.search(asked or ""):
@@ -510,6 +522,13 @@ def savings_args(asked: str, answers: list, prompt: str):
     found = next((t for a in reversed(answers) for t in [priced_total(a)] if t), None)
     name = (found[1] if found and found[1] else _goal_name(asked)) or "that"
     if found is None:
+        # a table of choices (core/buying_prices: "For a tractor: a new subcompact $15,000 to $25,000; ..."): which
+        # one, with its own figure as the example
+        choice = next((m for a in answers for m in [re.match(r"For [^:]+: (?P<what>[^;]+?) (?:US)?" + _RANGE,
+                                                             a or "")] if m), None)
+        if choice:
+            return (f"Which one? Say it with its amount, like \"I want to save {money(_top(choice), ',.0f')} for "
+                    f"{choice.group('what').strip()}\".")
         return (f"I didn't work out a whole price for {name}, so say how much (\"I want to save "
                 f"{money(1500, ',.0f')} for {name}\").")
     if found[0] < 1:
