@@ -3547,7 +3547,7 @@ _OWN_TOOLS = (
     ("cook_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should|does it take to|to) (?:i |you |we )?(?:hard |soft "
                              r"|)?boil (?:an |a |my )?eggs?(?: for (?:hard|soft|medium)[- ]?boiled| hard| soft)?|how long "
                              r"(?:do|should|does it take to|to) (?:i |you |we )?(?:cook|roast|bake) (?:a|an|my|the) (?:\d+(?:"
-                             r"\.\d+)? ?(?:lb|lbs|pound) )?(?:turkey|whole chicken|chicken)(?: at \d{3} ?(?:f|degrees))?|"
+                             r"\.\d+)? ?-?(?:lb|lbs|pound) )?(?:turkey|whole chicken|chicken)(?: at \d{3}(?: ?(?:f|degrees))?)?|"
                              r"how long (?:does|will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:turkey|whole "
                              r"chicken) (?:take to (?:cook|roast)|take)|how long (?:does it take )?to (?:thaw|defrost) "
                              r"(?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey|how long (?:does|"

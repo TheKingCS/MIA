@@ -133,21 +133,6 @@ def work_burn(context, words: str = "") -> Optional[str]:
 
 # (what his words ask, the answer), checked in order
 RULES = (
-    # a sweep, 2026-12-02: each went to the model
-    (r"\b(?:dentist|dental (?:cleaning|checkup|check-up))\b",
-     "A cleaning and checkup every 6 months suits most adults; a dentist may stretch it to a year for a healthy, "
-     "low-risk mouth, or ask for 3 to 4 months with gum disease. Bleeding gums, a toothache or a broken tooth: sooner."),
-    (r"\bvitamin d\b",
-     "The US recommended amount is 600 IU (15 mcg) a day for adults up to 70 and 800 IU over 70; the safe upper limit "
-     "is 4,000 IU a day without a doctor's say. Sun on bare skin makes it in summer, little in winter up north. A blood "
-     "test shows whether you're low; take more than the upper limit only on a doctor's word."),
-    (r"\bbmi\b|\bbody mass index\b",
-     "BMI is your weight in kilograms over your height in meters squared: 18.5 to 24.9 is the usual healthy range, 25 "
-     "to 29.9 overweight, 30 and up obese. It misjudges muscular people and older adults; a waist under half your "
-     "height is another quick check."),
-    (r"\bflu (?:shot|vaccine|jab)\b",
-     "The CDC's advice: a flu shot every year, best in September or October before flu season; later in the season "
-     "still helps. It takes about 2 weeks to protect you."),
     (r"\bnaps?\b|\bnapping\b",
      "A nap of 10 to 20 minutes, before about 3 in the afternoon, gives the lift without the grogginess; past 30 "
      "minutes you wake from deep sleep groggy, and a long late nap costs the night's sleep. If you need one every day "
@@ -202,6 +187,23 @@ RULES = (
      "screens off and lights low the last hour; caffeine done by about noon and alcohol not close to bed (it breaks "
      "sleep later); daylight and work outside in the morning; a short nap before 3 if any. If you snore loudly, stop "
      "breathing in your sleep or wake tired after 8 hours, see a doctor."),
+    # a sweep, 2026-12-02: each went to the model; after the older rows, each asked as its own question (the review:
+    # "water after the dentist" is the water's, "vitamin d for chickens" never a person's)
+    (r"\bhow often\b[^?]*\b(?:dentist|dental (?:cleaning|checkup|check-up)|(?:teeth )?cleaning)\b",
+     "A cleaning and checkup every 6 months suits most adults; a dentist may stretch it to a year for a healthy, "
+     "low-risk mouth, or ask for 3 to 4 months with gum disease. Bleeding gums, a toothache or a broken tooth: sooner."),
+    (r"^(?![^?]*\b(?:chickens?|hens?|eggs?|dogs?|cats?|goats?|animals?|in)\b)[^?]*\bhow much vitamin d\b",
+     "The US recommended amount is 600 IU (15 mcg) a day for adults up to 70 and 800 IU over 70; the safe upper limit "
+     "is 4,000 IU a day without a doctor's say. Sun on bare skin makes it in summer, little in winter up north. A blood "
+     "test shows whether you're low; take more than the upper limit only on a doctor's word."),
+    (r"\bwhat(?:'s| is) (?:a |the )?(?:good|healthy|normal) bmi\b|\bwhat bmi\b|\bwhat(?:'s| is) (?:a |the )?bmi\b|"
+     r"\bbody mass index\b",
+     "BMI is your weight in kilograms over your height in meters squared: 18.5 to 24.9 is the usual healthy range, 25 "
+     "to 29.9 overweight, 30 and up obese. It misjudges muscular people and older adults; a waist under half your "
+     "height is another quick check."),
+    (r"\bwhen\b[^?]*\bflu (?:shot|vaccine|jab)\b",
+     "The CDC's advice: a flu shot every year, best in September or October before flu season; later in the season "
+     "still helps. It takes about 2 weeks to protect you."),
 )
 
 
@@ -215,7 +217,7 @@ def body_rule(words: str) -> Optional[str]:
 
 
 def register_body_sum_actions(registry) -> None:
-    """Registers work_burn and body_rule (the Workout app's): read only; body_rule's ask names every subject it knows."""
+    """Registers work_burn and body_rule (the Workout app's): read only; body_rule's ask names every subject it knows. body_rule's description names the dentist, vitamin D, BMI and a flu shot too."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -227,8 +229,10 @@ def register_body_sum_actions(registry) -> None:
          ("calories does", "calories burned", "calories do i burn")),
         ("body_rule", lambda c, w: body_rule(w) or ("Which one? I know water a day, sleep and sleeping better, how "
                                                     "much to exercise, a healthy heart rate and blood pressure, steps a "
-                                                    "day, rest between sets, push-ups and starting to run."),
-         "A body rule of thumb: water a day, sleep, exercise, heart rate, blood pressure, steps, sets, push-ups, running.",
+                                                    "day, rest between sets, push-ups and starting to run, naps, the "
+                                                    "dentist, vitamin D, BMI and a flu shot."),
+         "A body rule of thumb: water a day, sleep, exercise, heart rate, blood pressure, steps, sets, push-ups, running, "
+         "naps, how often the dentist, vitamin D, BMI, when to get a flu shot.",
          ("how much sleep", "how much water should i drink")),
     ):
         registry.register(AssistantAction(name=name, domain="workout", description=description, parameters=words,

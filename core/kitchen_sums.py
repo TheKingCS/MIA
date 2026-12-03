@@ -320,9 +320,17 @@ THAW_WATER_MIN_LB = 30  # in cold water, 30 minutes a pound, the water changed e
 
 
 def _lb(said: str) -> Optional[float]:
-    """Pure logic. The pounds his words say ("a 14 lb turkey", "14 pound"), or None."""
-    found = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:lbs?|pounds?)\b", said, re.I)
-    return float(found.group(1)) if found else None
+    """Pure logic. The pounds his words say ("a 14 lb turkey", "14-pound", "6 kg" as pounds), or None."""
+    found = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(lbs?|pounds?|kg|kilos?|kilograms?)\b", said, re.I)
+    if not found:
+        return None
+    return round(float(found.group(1)) * (2.2 if found.group(2).lower().startswith("k") else 1), 1)
+
+
+# not a whole bird roasted: a cut, a burger, fried or smoked, how long it keeps, a season or eggs (the review)
+_NOT_ROAST = (r"\b(?:breasts?|burgers?|ground|deli|legs?|wings?|thighs?|drumsticks?|tenders?|nuggets?|fry|fried|"
+              r"frying|smoke\w*|grill\w*|last|keep|good|fridge|freezer|leftovers?|season|eggs?|hatch\w*|soup|pot pie|"
+              r"slow cooker|crock ?pot|instant pot|pressure cooker|air fryer|stew|casserole|sandwich)\b")
 
 
 def _hm(hours: float) -> str:
@@ -338,10 +346,11 @@ def cook_time(context, words: str = "") -> Optional[str]:
     """For the everyday cooking times (a sweep, 2026-12-02: each went to the model): a boiled egg by how it's wanted,
     a turkey's roast and its thaw by the pounds said (USDA's charts: `TURKEY_HOURS`, `THAW_FRIDGE_LB`,
     `THAW_WATER_MIN_LB`), a whole chicken's roast, and turkey a person; each done by its safe temperature, never by
-    the clock alone. None when his words ask none of these."""
+    the clock alone. None when his words ask none of these. Never a cut, a burger, fried or smoked, leftovers, eggs or soup (`_NOT_ROAST`, the review); a turkey's kilograms read as pounds, one under 8 lb off USDA's chart said so, a hotter oven said as faster."""
     said = str(words or "")
     lb = _lb(said)
-    if re.search(r"\b(?:boil\w*|hard[- ]?boiled?|soft[- ]?boiled?)\b[^?]*\beggs?\b|\beggs?\b[^?]*\bboil\w*\b", said, re.I):
+    if re.search(r"\b(?:boil\w*|hard[- ]?boiled?|soft[- ]?boiled?)\b[^?]*\beggs?\b|\beggs?\b[^?]*\bboil\w*\b", said, re.I) \
+            and not re.search(r"\b(?:last|keep|good|fridge|store\w*|dye\w*|easter|peel\w*)\b", said, re.I):
         return ("Into boiling water from the fridge, then: 6 minutes for a runny yolk, 8 to 9 for jammy, 10 to 12 for "
                 "hard; straight into ice water for 5 minutes, which also makes them peel. Fresh eggs peel badly: a "
                 "week or two old peel best, or steam them instead.")
@@ -354,15 +363,23 @@ def cook_time(context, words: str = "") -> Optional[str]:
         return ("In the fridge, a day for every 4 to 5 lb (a 16 lb bird takes about 4 days); in cold water, 30 minutes a "
                 "pound with the water changed every 30 minutes, then cooked straight away. Never on the counter. Tell "
                 "me its weight and I'll work it out.")
-    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:per|a|each) (?:person|guest|head)\b|\bhow (?:big|much)\b"
-                                                          r"[^?]*\bfor \d+ (?:people|guests)\b", said, re.I):
+    if re.search(r"\bturkey\b", said, re.I) and not re.search(r"\b(?:breasts?|ground|deli)\b", said, re.I) and re.search(
+            r"\b(?:per|a|each) (?:person|guest|head)\b|\bhow (?:big|much)\b[^?]*\bfor \d+ (?:people|guests)\b", said, re.I):
         people = re.search(r"\bfor (\d+) (?:people|guests)\b", said, re.I)
         n = int(people.group(1)) if people else 0
         more = (f" For {n} people, a {n:g} to {n * 1.5:g} lb bird." if n else "")
         return ("About 1 to 1.5 lb of whole turkey a person (bone in), the top of that for leftovers; a boneless breast, "
                 "about half a pound a person." + more)
-    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:cook|roast|bake|how long)\b", said, re.I):
+    if re.search(r"\bturkey\b", said, re.I) and re.search(r"\b(?:cook|roast|bake)\w*\b", said, re.I) and not re.search(
+            _NOT_ROAST, said, re.I):
         done = " It's done at 165 F in the thickest part of the thigh and breast; rest it 20 to 30 minutes before carving."
+        hotter = re.search(r"\bat (3[3-9]\d|4\d\d)\b", said)
+        if hotter:  # USDA's chart is at 325 F (the review: 350 had been answered as 325)
+            done += (f" At {hotter.group(1)} F it goes about 10 to 20% faster than these 325 F times: check the "
+                     "temperature early.")
+        if lb and lb < 8:
+            return (f"A {lb:g} lb turkey is under USDA's chart, which starts at 8 lb: at 325 F, start checking at about "
+                    "2 hours." + done)
         if lb:
             row = next((r for r in TURKEY_HOURS if lb <= r[0]), None)
             if row:
@@ -372,8 +389,8 @@ def cook_time(context, words: str = "") -> Optional[str]:
         return ("At 325 F, unstuffed: about 13 to 15 minutes a pound (a 12 lb bird 2 3/4 to 3 hours, a 20 lb one 4 1/4 "
                 "to 4 1/2)." + done + " Tell me its weight and I'll work it out.")
     if re.search(r"\b(?:whole |a )?chicken\b", said, re.I) and re.search(r"\b(?:roast|bake|cook)\w*\b", said, re.I) and \
-            re.search(r"\bhow long\b", said, re.I) and not re.search(r"\b(?:breasts?|thighs?|wings?|legs?|tenders?|"
-                                                                  r"drumsticks?|pieces?)\b", said, re.I):
+            re.search(r"\bhow long\b", said, re.I) and not re.search(r"\bpieces?\b", said, re.I) and \
+            not re.search(_NOT_ROAST, said, re.I):
         weight = f" A {lb:g} lb one, about {_hm(lb * 20 / 60)}." if lb else ""
         return ("A whole chicken at 350 F: about 20 minutes a pound (a 4 to 5 lb bird 1 1/4 to 1 3/4 hours), or at 425 F "
                 "about 15 minutes a pound." + weight + " It's done at 165 F in the thickest part of the thigh, juices "

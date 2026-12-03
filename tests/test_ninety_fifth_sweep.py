@@ -5,7 +5,8 @@ tests.test_ninety_fifth_sweep
 An everyday-life sweep (2026-12-02): cooking times (a boiled egg, a turkey's roast and thaw by its weight, a whole
 chicken, turkey a person), US quarterly taxes and self-employment tax, and the dentist, vitamin D, BMI and a flu shot
 each went to the model; now core/kitchen_sums.cook_time (the Kitchen's cook_time), core/money_rules (US rules, said
-only in the US) and core/body_sums answer them.
+only in the US) and core/body_sums answer them. And its fresh review's cases: side income's tax outside the US,
+cooking that isn't a whole bird roasted, the body's new rows after the older ones.
 """
 
 from __future__ import annotations
@@ -59,3 +60,37 @@ def test_taxes_in_the_us_and_the_body():
         assert _route(words) == ("body_rule", True), words
     for words in ("when are quarterly taxes due?", "how much is self employment tax?"):
         assert _route(words) == ("money_rule", True), words
+
+
+def test_the_review_of_the_everyday_round():
+    """The fresh review's cases (2026-12-02): side income's tax outside the US keeps its set-aside advice (a second
+    _TAX_ELSE had replaced it); a set-aside asked with quarterly taxes is the side tax's; a turkey burger, a breast,
+    deep-fried or smoked turkey, leftovers, turkey eggs, boiled eggs' keeping, chicken soup and a slow cooker are never
+    the roast's; 350 F said as faster; under 8 lb and kilograms read; the body's new rows never take water or sleep
+    after the dentist or a flu shot, nor chickens' vitamin D."""
+    import core.region as region
+
+    real = region.country_of
+    try:
+        region.country_of = lambda context: "GB"
+        assert money_rules.money_rule(E(), "how much should I set aside for taxes on my side income?").startswith(
+            "Side income is usually taxable")
+        region.country_of = lambda context: "US"
+        assert not money_rules.money_rule(
+            E(), "how much should I set aside for quarterly taxes on my egg sales?").startswith("US quarterly")
+    finally:
+        region.country_of = real
+    for words in ("how long do I cook a turkey burger?", "how long to cook a 6 lb turkey breast",
+                  "how long to deep fry a 14 lb turkey", "how long to smoke a 14 lb turkey",
+                  "how long is cooked turkey good in the fridge", "how long do turkey eggs take to hatch",
+                  "how long do boiled eggs last?", "how long do I cook chicken soup?",
+                  "how long to cook a chicken in the slow cooker", "how much turkey breast for 10 people"):
+        assert kitchen_sums.cook_time(E(), words) is None, words
+    assert "At 350 F it goes about 10 to 20% faster" in kitchen_sums.cook_time(E(), "how long to cook my turkey at 350 "
+                                                                                 "degrees?")
+    assert kitchen_sums.cook_time(E(), "how long to cook a 6 lb turkey").startswith("A 6 lb turkey is under USDA's chart")
+    assert kitchen_sums.cook_time(E(), "how long to cook a 6 kg turkey").startswith("A 13.2 lb turkey")
+    assert _route("how long to cook a 14-lb turkey?") == ("cook_time", True)
+    assert body_sums.body_rule("how much water should I drink after the dentist?").startswith("About 3.7 liters")
+    assert body_sums.body_rule("how much sleep do I need after a flu shot?").startswith("Adults need 7 or more hours")
+    assert body_sums.body_rule("how much vitamin d do chickens need?") is None
