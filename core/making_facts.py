@@ -71,8 +71,8 @@ def brew_sugar(words: str) -> Optional[str]:
 # (what his words ask, the answer), checked in order; each asks for its subject with a quantity or how-to word
 RULES = (
     # a whole-turn sweep, 2026-12-03: these went to the model
-    (r"^(?![^?]*\b(?:vinegar|mulled|donuts?|doughnuts?|bread|cake|sweet|press(?:ed)?)\b)(?:[^?]*\bhard cider\b|[^?]*\b(?:"
-     r"brew\w*|ferment\w*)\b[^?]*\bcider\b)",
+    (r"\bhard cider\b|^(?![^?]*\b(?:vinegar|mulled|donuts?|doughnuts?|bread|cake)\b)[^?]*\b(?:brew\w*|ferment\w*)\b"
+     r"[^?]*\bcider\b",  # "hard cider" said is always hard cider (the twelfth review)
      "Hard cider: fresh-pressed juice or store cider with no preservatives (sorbate or benzoate stop the yeast) into a "
      "sanitized carboy or bucket, a 5 g packet of cider or wine yeast for up to 6 gallons, an airlock, and 60 to 70 F. "
      "It ferments in 1 to 3 weeks; it's done when a hydrometer reads the same two days apart (about 1.000). Rack it "

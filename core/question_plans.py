@@ -71,6 +71,10 @@ EXAMPLE_AT = 0.92  # this close to a plan's own example, a "how can I...?" quest
 PLAIN_CHARS = 600  # a plain answer's length before it offers the rest (said aloud, it's about half a minute)
 _NOT_KEPT = re.compile(r"\bisn't (?:kept|set up) on this MIA\b", re.I)
 _LABELS = {"your goals": "Your goals", "calendar": "Calendar", "compliance": "Deadlines"}
+# lines a plain answer never cuts: what needs doing now or could hurt (the twelfth review)
+_MUST_SAY = re.compile(r"\b(?:tonight|frost|freez\w*|storm\w*|warning|alert|danger\w*|unusual|overdue|late|urgent|"
+                       r"cover them|leak\w*|outage|recall\w*|caution|not (?:counting|included)|before taxes|insurance)\b",
+                       re.I)
 
 
 def _labelled(fact) -> str:
@@ -114,7 +118,7 @@ class Sheet:
         """The sheet for the model: one line each, marked."""
         return "\n".join(f"- [{f.kind}{', ' + f.source if f.source else ''}] {f.text}" for f in self.facts)
 
-    def plain(self) -> str:
+    def plain(self, limit: Optional[int] = PLAIN_CHARS) -> str:
         """The sheet in plain words, for when there's no model (or its
         answer failed the number check, or the sheet holds only what's
         missing: then the missing lines, so they know what to add). Said
@@ -122,7 +126,11 @@ class Sheet:
         reinstalled): an app this MIA doesn't keep is left out, a line
         with no label of its own is labelled by where it came from ("Your
         goals: ..."), at most `PLAIN_CHARS` of it with an offer of the rest,
-        and at most two lines of what's missing."""
+        and at most two lines of what's missing. A warning (frost tonight,
+        anything unusual, overdue) or an estimate's caveat is always said,
+        whatever the cap (`_MUST_SAY`: the twelfth review). `limit` None
+        says every line: a tool whose whole sheet is its answer (the
+        project picture)."""
         not_kept = [f for f in self.facts if _NOT_KEPT.search(f.text)]
         facts = [f for f in self.facts if f not in not_kept] or not_kept
         found = [_labelled(f) for f in facts if f.kind != MISSING]
@@ -130,13 +138,18 @@ class Sheet:
         if not found:  # only what's missing: say it, so they know what to add
             return ("I don't have what that needs recorded yet. " + " ".join(missing[:2])) if missing else \
                 "I don't have anything recorded for that yet."
-        out, kept = "", 0
-        for line in found:
-            if out and len(out) + len(line) > PLAIN_CHARS:
-                break
-            out = f"{out} {line}".strip()
-            kept += 1
-        if kept < len(found):
+        must = {i for i, f in enumerate(f for f in facts if f.kind != MISSING)
+                if f.kind == ESTIMATE or _MUST_SAY.search(f.text)}
+        room = (limit if limit is not None else 10 ** 9) - sum(len(found[i]) + 1 for i in must)
+        said, used = [], 0
+        for i, line in enumerate(found):
+            if i in must:
+                said.append(line)
+            elif not said or used + len(line) + 1 <= room:  # the first line always, then what fits
+                said.append(line)
+                used += len(line) + 1
+        out = " ".join(said)
+        if len(said) < len(found):
             out += " There's more: ask about any one of these."
         if missing:
             out += " Not recorded yet: " + " ".join(missing[:2])

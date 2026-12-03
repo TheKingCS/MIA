@@ -132,12 +132,13 @@ def _what_to_plant(context, arguments: dict) -> str:
 
 def _picture(context, arguments: dict) -> str:
     """Tool project_picture: what a project he's planning touches (core/project_ripple.py, through the question
-    plan "project picture"), in plain words; the model phrases the sheet when the plan reaches it first."""
+    plan "project picture"), in plain words, every line of it; the model phrases the sheet when the plan reaches it
+    first."""
     from core import question_plans as qp
 
     said = str(arguments.get("project") or "").strip()
     sheet = qp.gather(context, qp.PLAN_BY_NAME["project picture"], f"planning to build {said}" if said else "")
-    return sheet.plain()
+    return sheet.plain(limit=None)  # the whole picture: its every line is the answer
 
 
 def _buildable(context, arguments: dict) -> str:
