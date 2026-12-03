@@ -84,40 +84,52 @@ def _chemistry(said: str) -> str:
         "lithium"
 
 
+def _appliances(context, said: str) -> list:
+    """The appliances his words name, as load rows with `mine` and `draw` (the watts a battery feeds): his own loads
+    first, else the typical homestead's and the common ones (core/power_picture); an appliance a thermostat cycles (a
+    fridge, a freezer, a waterer) at its day's average, anything else at its running watts (a space heater runs at
+    1,500 W while it's on: the review); one his words gave watts for ("a 50 watt light") left to those watts."""
+    from core import power_picture
+
+    if getattr(context, "config", None) is not None:
+        rows, mine = power_picture.loads(context)
+    else:
+        rows, mine = power_picture.typical_rows(), False
+    picked = [dict(r, mine=mine) for r in power_picture.loads_named(rows, said)]
+    have = {r["name"].split()[-1].lower() for r in picked}
+    picked += [dict(r, mine=False) for r in power_picture.loads_named(power_picture.common_rows(), said)
+               if r["name"].split()[-1].lower() not in have]
+    stated = {w.rstrip("s") for pair in re.findall(r"\b\d+(?:\.\d+)?\s*-?\s*(?:w|watts?)\s+([a-z]+)(?:\s+([a-z]+))?",
+                                                  said.lower()) for w in pair if w}  # "a 50 watt light", "100 w led bulb"
+    picked = [r for r in picked if r["name"].split()[-1].lower().rstrip("s") not in stated]
+    for r in picked:
+        r["cycles"] = power_picture.cycles(r["name"])
+        r["draw"] = r["kwh_day"] * 1000 / 24 if r["cycles"] and r["kwh_day"] > 0 else float(r["watts"])
+    return [r for r in picked if r["draw"] > 0]
+
+
 def battery_run(context, words: str = "") -> Optional[str]:
     """For "how long will a 100ah battery run a 50 watt light?": the hours (see the module's opening), every load
-    named summed (`_loads`); with no watts said, the appliance named at its average draw over a day, from his own
-    loads or a typical one's (core/power_picture: "a 100ah battery run a fridge", a sweep 2026-12-02); None without
-    the amp-hours and a load, or for a run that's past ("how long did it run yesterday": what happened, never a
-    sum)."""
+    named summed (`_loads`), with any appliance named added (`_appliances`: "a 100ah battery run a fridge and a
+    freezer", a sweep 2026-12-02; a cycling one at its day's average, anything else at its running watts, and the
+    current a 12 V battery can't give said); None without the amp-hours and a load, or for a run that's past ("how
+    long did it run yesterday": what happened, never a sum)."""
     said = _clean(words)
     if _PAST.search(said):
         return None
     ah = re.search(r"\b(\d+(?:\.\d+)?)\s*-?\s*(?:ah|amp ?hours?|amp-hours?)\b", said, re.I)
-    named = None
-    if ah and not _loads(said):
-        from core import power_picture
-
-        rows, mine = power_picture.loads(context) if getattr(context, "config", None) is not None else (
-            [{"name": n, "watts": w, "hours": h, "kwh_day": round(w * h / 1000, 2)} for n, w, h in power_picture.TYPICAL],
-            False)
-        named = power_picture.load_named(rows, said)
-        named = dict(named, mine=mine) if named is not None else power_picture.common_named(said)
-        if named is not None and named["kwh_day"] > 0:
-            average = named["kwh_day"] * 1000 / 24  # a fridge cycles: its day's energy over the day's hours
-            said = f"{said} {average:.0f} watts"
-        else:
-            named = None
-    if not ah or not _loads(said):
+    if not ah:
+        return None
+    named = _appliances(context, said)
+    stated = _loads(said) or 0
+    load = stated + sum(r["draw"] for r in named)
+    if load <= 0:
         return None
     count = re.search(r"\b(\d+|two|three|four|six|eight)\s+(?:[\w-]+\s+){0,4}?batteries\b", said, re.I)
     n = ({"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8}.get(count.group(1).lower()) or int(count.group(1))
          if count else 1)
     volts = _volts(said) or 12.0
     kind = _chemistry(said)
-    load = _loads(said)
-    if load <= 0:
-        return None
     dc = re.search(r"\b(?:dc|12 ?v (?:light|fan|fridge|pump)|usb)\b", said, re.I)
     eff = 1.0 if dc else INVERTER_EFF
     stored = float(ah.group(1)) * n * volts
@@ -132,10 +144,27 @@ def battery_run(context, words: str = "") -> Optional[str]:
                if not given]
     tail = f" (I took 12 V and lithium; say {' or '.join(assumed)} if yours differs.)" if len(assumed) == 2 else (
         " (I took 12 V; say the voltage if yours differs.)" if "the voltage" in assumed and kind == "lead" else "")
-    what = (f"the {named['name']} at its average of about {load:g} W ({named['kwh_day']:g} kWh a day"
-            f"{', a typical one' if not named.get('mine') else ''})" if named else f"{load:g} W")
-    return (f"{bank} at {volts:g} V hold{'s' if n == 1 else ''} {stored:,.0f} Wh; as {chem}{through}: about {span} "
-            f"for {what}.{tail}")
+    parts = []
+    for r in named:
+        typical = "" if r.get("mine") else ", a typical one"
+        if r["cycles"]:
+            parts.append(f"the {r['name']} at its average of about {r['draw']:.0f} W ({r['kwh_day']:g} kWh a day"
+                         f"{typical}; the inverter still carries its {r['watts']:g} W running and its start-up surge)")
+        else:
+            use = (f", about {hours / r['hours']:.1f} days at its {r['hours']:g} hours a day" if 0 < r["hours"] < 20
+                   and len(named) == 1 and not stated and hours / r["hours"] >= 1 else "")
+            parts.append(f"the {r['name']} at its {r['draw']:.0f} W while it runs{typical}{use}")
+    if stated:
+        parts.append(f"{stated:g} W")
+    what = " and ".join(parts) if parts else f"{load:g} W"
+    out = (f"{bank} at {volts:g} V hold{'s' if n == 1 else ''} {stored:,.0f} Wh; as {chem}{through}: about {span} "
+           f"for {what}.{tail}")
+    running = stated + sum(float(r["watts"]) for r in named)
+    amps = running / volts / (1.0 if dc else INVERTER_EFF)
+    if amps > 100 * n:  # past what a battery's BMS gives (the review: a space heater on a 100 Ah 12 V battery)
+        out += (f" At {running:,.0f} W that pulls about {amps:,.0f} A from a {volts:g} V bank, more than most batteries "
+                "of that size can give: a bigger, higher-voltage bank or a generator for it.")
+    return out
 
 
 SUN_HOURS = 4.0  # a usual day's full-sun hours, the year round in much of the US (NREL's maps give his own)

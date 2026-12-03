@@ -149,7 +149,7 @@ FIXES = (
 
 def cut(context, today: Optional[date] = None) -> str:
     """For "how can I cut my electric bill?": his bill and rate, his biggest loads priced a month at it with what an
-    hour a day less saves, and the known fixes for them (see the module's opening)."""
+    hour a day less saves, and the known fixes for them (see the module's opening). A fridge's or a freezer's hours are its thermostat's, never offered as an hour less."""
     from core import power_picture
     from core.region import money
 
@@ -174,7 +174,10 @@ def cut(context, today: Optional[date] = None) -> str:
         for r in rows:
             month_cost = r["kwh_day"] * 30 * rate
             hour = r["watts"] / 1000 * 30 * rate
-            less = (f" (an hour a day less saves {money(hour)})" if r["hours"] < 20 else "")  # one always on: its
+            from core.power_picture import cycles as _cycles
+
+            less = (f" (an hour a day less saves {money(hour)})" if r["hours"] < 20 and not _cycles(r["name"])
+                    else "")  # one always on, or a thermostat's (a fridge: the review): its
             priced.append(f"{r['name']} about {money(month_cost)} a month{less}")             # fix is the saving
         parts.append(("Your" if his_loads else "A typical homestead's") + f" biggest loads at {say_rate}: "
                      + "; ".join(priced) + ".")

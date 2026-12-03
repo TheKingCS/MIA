@@ -2338,8 +2338,7 @@ _OWN_TOOLS = (
                                 r"cabin|off grid(?: setup)?)|"
                                 # a sweep, 2026-12-02: "how big a battery bank for a cabin?" went to the model
                                 r"how big (?:of )?an? battery(?: bank)? (?:for|do (?:i|we) need for) (?:a|an|my|the|our) "
-                                r"(?:cabin|house|home|homestead|off grid (?:cabin|home|house|setup)|tiny house|camper|"
-                                r"shop))\s*[?.!]*\s*$", re.I),
+                                r"(?:house|home|homestead|off grid (?:home|house|setup)))\s*[?.!]*\s*$", re.I),
      True),
     # a generator's hours on his fuel, and how long stored fuel keeps (a sweep, 2026-12-01: both went to the model)
     ("generator_runtime", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:will|would|does|can|could) (?:my|the|our|a) "
