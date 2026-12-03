@@ -33,7 +33,9 @@ a plain no naming every low-acid food said (`low_acid_named`: the pressure table
 tested acid recipes are taken out as phrases, `_ACID_RECIPES`), with its cautions (`_cautions`: dairy and eggs never
 home canned at all) and a mixed jar's rule, then a time only for one exact tested food (`_pressure_foods`, `_MIXED`:
 never a near miss's or the shortest of several); `LOW_ACID_BATH` is the same test for the lessons to stand aside, and
-core/assistant_turn._lesson_reply asks `bath_no` first so every way of asking reaches it. A
+core/assistant_turn._lesson_reply asks `bath_no` first so every way of asking reaches it. A canning way never safe
+(open kettle, the oven, a dishwasher) is a plain never, and a steam canner is for acid foods only (`method_no`, the
+third review). A
 pressure asked alone is the gauges' at his altitude; an Instant Pot is no canner; jam asked of pressure is a water
 bath's.
 """
@@ -87,7 +89,10 @@ NOT_THESE = re.compile(r"\b(sweet potato\w*|yams?|acorn|butternut|squash|pumpkin
                        r"peppers?|onions?|garlic|okra|zucchini|celery|corn and tomato\w*|roasted|sun[- ]?dried|diced|"
                        r"chopped|seasoned|herbs?|basil|spaghetti|pizza|marinara|white(?:[- ]flesh(?:ed)?)? peach\w*|"
                        # tested vinegar recipes and beans with pork are their own times (the review, 2026-12-02)
-                       r"relish|chow[- ]?chow|baked beans|pork and beans|beans with pork)\b",
+                       r"relish|chow[- ]?chow|baked beans|pork and beans|beans with pork|"
+                       # creamed corn is cream-style's own 85 minutes, pints only; corn on the cob has no tested
+                       # canning (the third review)
+                       r"creamed corn|creamed|on the cob|corn cobs?)\b",
                        re.I)
 # A water bath asked of a low-acid food (a sweep and its two reviews, 2026-12-02): every low-acid food named is a plain
 # no first, for botulism. A tested acid recipe named is taken out of the sentence as a phrase first ("pepper jelly",
@@ -98,10 +103,11 @@ _LOW_ACID_OTHER = (r"pumpkins?|winter squash|squash\w*|butternut|zucchini|sweet 
                    r"trout|clams?|crab|shrimp|seafood|soups?|stews?|chili|beans?|chickpeas?|garbanzo\w*|lentils?|"
                    r"vegetables?|veggies|bone broth|ham|sausages?|bacon|hamburger|meatballs?|elk|moose|duck|goose|"
                    r"pheasant|edamame|garlic|broccoli|cauliflower|brussels sprouts|kale|chard|turnips?|parsnips?|"
-                   r"rutabagas?|artichokes?|eggplants?|hominy|milk|butter|cheese|eggs?|rice|pasta|noodles")
+                   r"rutabagas?|artichokes?|eggplants?|hominy|milk|butter|cheese|eggs?|rice|pasta|noodles|collards?")
 # tested acid recipes, as the phrase that names them: taken out before the low-acid foods are found
 _ACID_RECIPES = re.compile(
-    r"\b(?:pickled|pickle|dilly|marinated|fermented|brined) (?:\w+ ){0,2}?\w+|\b\w+ (?:relish|salsa|chutney|jelly|"
+    r"\b(?:pickled|pickle|dilly|marinated|fermented|brined) (?:(?:green|string|wax|snap|yellow|hot|sweet|red|baby|"
+    r"bread and butter) )?\w+|\b\w+ (?:relish|salsa|chutney|jelly|"
     r"jam|preserves|pickles?|kraut)\b|\b(?:hot )?pepper (?:jelly|sauce)\b|\bchili sauce\b|\bthree[- ]bean salad\b|"
     r"\b(?:apple|pear|peach|plum) butter\b|\b(?:jelly|vanilla|coffee|cocoa) beans?\b|\b(?:relish|salsa|chutney|"
     r"sauerkraut|kimchi|chow[- ]?chow|pickles)\b", re.I)
@@ -134,15 +140,45 @@ def low_acid_named(words: str) -> list:
     return names
 
 
+# canning ways that are never safe (open kettle, the oven, a dishwasher, the sun), and the steam canner, tested for
+# acid foods only (the third review)
+_NEVER_METHOD = re.compile(r"\b(?:open[- ]kettle|oven[- ]?(?:can\w*)|can\w* (?:\w+ ){0,3}in (?:the |an |my )?oven|"
+                           r"dishwasher|microwave can\w*|can\w* (?:\w+ ){0,3}in (?:the |a |my )?(?:dishwasher|"
+                           r"microwave)|solar can\w*)\b", re.I)
+_STEAM = re.compile(r"\b(?:atmospheric )?steam(?:[- ]can\w*| canner)\b|\bsteam can\b", re.I)
+
+
+def method_no(words: str) -> Optional[str]:
+    """Pure logic. For a canning way that's never safe ("can I open kettle can green beans?", "oven canning") a plain
+    never, and for a steam canner its rule (acid foods only, in a water bath's place; a low-acid food never); None
+    otherwise."""
+    said = str(words or "")
+    if _NEVER_METHOD.search(said):
+        return ("Never: open-kettle, oven, dishwasher, microwave and sun canning are unsafe for any food (the USDA): "
+                "the jars never reach a known heat for a known time, and botulism or spoilage follows. Use a "
+                "boiling-water canner for acid foods and a pressure canner for low-acid ones. " + TESTED)
+    if _STEAM.search(said) and re.search(r"\bcan\w*\b", said, re.I):
+        low = low_acid_named(said)
+        if low:
+            return (f"No: an atmospheric steam canner is tested only for acid foods, in a water bath's place, and "
+                    f"{' and '.join(dict.fromkeys(low))} {'are' if len(low) > 1 or low[0].endswith('s') else 'is'} "
+                    "low-acid: pressure canned only, for botulism. " + TESTED)
+        return ("An atmospheric steam canner is tested for acid foods only (fruit, tomatoes with their added acid, "
+                "pickles, jams), in a boiling-water bath's place, for times up to 45 minutes, by a tested recipe; "
+                "never low-acid foods. " + TESTED)
+    return None
+
+
 class _BathAsked:
     """The test core/lesson_answer and the turn share with `bath_no`: a water bath asked of a low-acid food (its
     `search` is truthy exactly when `bath_no` answers), so a lesson never stands aside for a question nothing then
     answers (the second review)."""
 
     def search(self, text: str) -> bool:
-        """Whether these words ask a water bath of a low-acid food."""
+        """Whether these words ask a water bath of a low-acid food, or a canning way never safe or a steam canner's."""
         said = str(text or "")
-        return bool(_BATH.search(said) and not _NOT_CANNING_BATH.search(said) and low_acid_named(said))
+        return bool(method_no(said)) or bool(_BATH.search(said) and not _NOT_CANNING_BATH.search(said)
+                                              and low_acid_named(said))
 
 
 LOW_ACID_BATH = _BathAsked()
@@ -188,11 +224,14 @@ def bath_no(context, words: str) -> Optional[str]:
     """For "can I water bath green beans?", "...tomatoes and green beans together?" or "...salsa and green beans?": a
     plain no first, naming every low-acid food asked (a boiling bath never reaches 240 F, the heat that kills botulism
     spores), with its cautions and a mixed jar's rule, then a pressure time only for one exact tested food (never a
-    near miss's, nor the shortest of several: the second review); None when no water bath is asked or no low-acid
-    food is named."""
+    near miss's, nor the shortest of several: the second review); a canning way never safe or a steam canner is
+    `method_no`'s answer first (the third); None when none of these is asked."""
     said = str(words or "")
     if not LOW_ACID_BATH.search(said):
         return None
+    method = method_no(said)  # open kettle, the oven, a steam canner: their own answer first (the third review)
+    if method:
+        return method
     names = list(dict.fromkeys(low_acid_named(said)))
     many = len(names) > 1 or names[0].endswith("s")
     what = " and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and " + names[-1]

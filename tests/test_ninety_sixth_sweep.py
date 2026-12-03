@@ -9,7 +9,8 @@ botulism, then its pressure canning; a pressure asked alone is the gauges' at hi
 reach core/canning_yield. And its fresh review's cases: every low-acid food named, beside an acid one or not in the
 table, a plain no with its cautions; acidified recipes never a no; tires, pipes and cheesecake never canning. And its
 second review's: no shorter time for a near miss or a mixed jar, an Instant Pot no canner with any food, a recipe
-cancelling only itself, every way of asking reaching the no.
+cancelling only itself, every way of asking reaching the no. And its third review's: creamed corn and corn on the
+cob without a time, pickled green beans no false no, collards, open-kettle, oven and steam canning.
 """
 
 from __future__ import annotations
@@ -114,3 +115,27 @@ def test_the_second_review_of_the_canning_round():
     assert canning_times.say(E(), "can I water bath pinto beans?").startswith("No: pinto beans are low-acid")
     assert _route("what pressure do I can green beans at?") == ("canning_time", True)
     assert _route("can I just boil the jars to sterilize them?") is None
+
+
+def test_the_third_review_of_the_canning_round():
+    """The third fresh review's cases (2026-12-02): creamed corn and corn on the cob get no whole-kernel time; pickled
+    green beans are a tested recipe, never a no, while potatoes beside them still are; collards alone are a no;
+    open-kettle and oven canning are never safe, a steam canner is for acid foods only; and no lesson question
+    outside canning is answered by the no."""
+    for words in ("water bath creamed corn quarts", "how long to pressure can creamed corn",
+                  "how long to pressure can corn on the cob"):
+        assert "55 minutes" not in canning_times.say(E(), words), words
+    assert not (assistant_turn._lesson_reply(E(), "can I water bath pickled green beans") or "").startswith("No: ")
+    assert assistant_turn._lesson_reply(E(), "water bath pickled green beans and potatoes").startswith(
+        "No: potatoes are low-acid")
+    assert assistant_turn._lesson_reply(E(), "can I water bath pickled beets and corn").startswith("No: corn")
+    assert assistant_turn._lesson_reply(E(), "can I water bath collards").startswith("No: collards are low-acid")
+    for words in ("can I open kettle can green beans", "can I oven can tomatoes"):
+        assert assistant_turn._lesson_reply(E(), words).startswith("Never: open-kettle, oven"), words
+    assert assistant_turn._lesson_reply(E(), "atmospheric steam canner for corn").startswith(
+        "No: an atmospheric steam canner is tested only for acid foods")
+    assert assistant_turn._lesson_reply(E(), "can I use a steam canner for peaches").startswith(
+        "An atmospheric steam canner is tested for acid foods only")
+    for words in ("how do I sharpen a chisel?", "how do I make sourdough starter?", "how much space do chickens need",
+                  "how do I pickle eggs", "how do I make pickles", "how do I can peppers"):
+        assert canning_times.bath_no(E(), words) is None, words
