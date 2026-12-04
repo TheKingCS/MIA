@@ -20,6 +20,9 @@ condition, a dose or a diagnosis.
   each dose taken (`take`).
 - **Records:** test results, vaccinations, allergies and other documents
   as notes with a date (a value and units for a result).
+- **Water and steps** (DEC-0302, 2026-12-04): each drink said adds to the
+  day's water (`log_water`, ounces), and a day's steps are its total
+  (`log_steps`: said again, replaced).
 
 Every change is an action in core/health_actions.py (undo restores the
 file); the store writes through `atomic_write_text`. A night logged, a
@@ -95,7 +98,7 @@ class HealthStore:
         self._load()
 
     def _load(self) -> None:
-        """Reads the file (sealed or plain)."""
+        """Reads the file (sealed or plain): sleep, visits, medications and doses, records, water and steps."""
         from core.at_rest import open_text
 
         self.sleep: list[dict] = []
@@ -103,6 +106,8 @@ class HealthStore:
         self.meds: list[dict] = []
         self.doses: list[dict] = []
         self.records: list[dict] = []
+        self.water: list[dict] = []  # each drink said: {id, day, oz} (DEC-0302)
+        self.steps: list[dict] = []  # a day's steps: {id, day, steps}, one a day (DEC-0302)
         if not self._file.exists():
             return
         try:
@@ -113,15 +118,15 @@ class HealthStore:
         if not isinstance(data, dict):
             log.error("Health: %s isn't a health file; starting empty", self._file)
             return
-        for key in ("sleep", "visits", "meds", "doses", "records"):
+        for key in ("sleep", "visits", "meds", "doses", "records", "water", "steps"):
             setattr(self, key, list(data.get(key) or []))
 
     def _save(self) -> None:
-        """Writes the file atomically (sealed at rest where the PC can)."""
+        """Writes the file atomically (sealed at rest where the PC can), water and steps with the rest."""
         self.data_dir.mkdir(parents=True, exist_ok=True)
         atomic_write_text(self._file, json.dumps({"version": 1, "sleep": self.sleep, "visits": self.visits,
-                                                  "meds": self.meds, "doses": self.doses, "records": self.records},
-                                                 indent=2))
+                                                  "meds": self.meds, "doses": self.doses, "records": self.records,
+                                                  "water": self.water, "steps": self.steps}, indent=2))
 
     # ------------------------------------------------------------- sleep
     @life_events.on_change("sleep_logged", "a night's sleep", named=False)
@@ -155,6 +160,53 @@ class HealthStore:
                                                                                                 "rested": None})}
                            for n, r in zip(nights, rows)],
                 "average": round(sum(logged) / len(logged), 1) if logged else None}
+
+    # ------------------------------------------------------- water and steps (DEC-0302)
+    @life_events.on_change("water_logged", "water drunk", named=False)
+    def log_water(self, oz: float, day: Optional[str] = None) -> dict:
+        """Adds a drink to the day's water (today by default), in fluid ounces (0 to 200 a drink)."""
+        oz = float(oz)
+        if not 0 < oz <= 200:
+            raise ValueError("How much water was that?")
+        day = day or date.today().isoformat()
+        date.fromisoformat(day)
+        entry = {"id": _id(), "day": day, "oz": round(oz, 1)}
+        self.water.append(entry)
+        self._save()
+        return entry
+
+    def water_on(self, day: Optional[str] = None) -> float:
+        """The day's water in fluid ounces (today by default)."""
+        day = day or date.today().isoformat()
+        return round(sum(w["oz"] for w in self.water if w["day"] == day), 1)
+
+    @life_events.on_change("steps_logged", "a day's steps", named=False)
+    def log_steps(self, steps: int, day: Optional[str] = None) -> dict:
+        """Keeps the day's steps (today by default): the day's total, so a day said again is replaced (a phone reports
+        a total); 0 to 200,000."""
+        steps = int(round(float(steps)))
+        if not 0 < steps <= 200_000:
+            raise ValueError("How many steps?")
+        day = day or date.today().isoformat()
+        date.fromisoformat(day)
+        self.steps = [s for s in self.steps if s["day"] != day]
+        entry = {"id": _id(), "day": day, "steps": steps}
+        self.steps.append(entry)
+        self.steps.sort(key=lambda s: s["day"])
+        self._save()
+        return entry
+
+    def steps_on(self, day: Optional[str] = None) -> Optional[int]:
+        """The day's steps (today by default), or None when none were logged."""
+        day = day or date.today().isoformat()
+        return next((s["steps"] for s in self.steps if s["day"] == day), None)
+
+    def steps_week(self, today: Optional[date] = None) -> dict:
+        """The last seven days' steps (today included): days logged and their average."""
+        today = today or date.today()
+        days = {(today - timedelta(days=n)).isoformat() for n in range(7)}
+        logged = [s["steps"] for s in self.steps if s["day"] in days]
+        return {"logged": len(logged), "average": round(sum(logged) / len(logged)) if logged else None}
 
     # ------------------------------------------------------------- visits
     @life_events.on_change("visit_added", "a health visit", named=False)

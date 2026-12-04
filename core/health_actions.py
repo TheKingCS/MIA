@@ -6,7 +6,7 @@ Every change to Health (core/health_manager.py) as an action, so the page,
 the phone, the glasses and voice agree and undo takes each one back, and
 the Health page's data (`health_page`) with its forms.
 
-Kinds: `sleep.log`, `sleep.delete`; `visit.add`, `visit.edit`,
+Kinds: `sleep.log`, `sleep.delete`; `water.log`, `steps.log` (DEC-0302); `visit.add`, `visit.edit`,
 `visit.delete`; `med.add`, `med.edit` (also stop and restart), `med.take`,
 `med.delete`; `record.add`, `record.delete`. Health is the person's own:
 none of these are open to a child account, and none of it goes into a
@@ -74,6 +74,33 @@ def _sleep_log(context, params) -> str:
                   params.get("night") or None, str(params.get("note") or ""))
     rested = f", rested {entry['rested']} of 5" if entry["rested"] else ""
     return f"Logged {entry['hours']:g} hours for the night of {entry['night']}{rested}."
+
+
+# a drink said in his words, as fluid ounces (DEC-0302)
+OZ_PER = {"glass": 8, "glasses": 8, "cup": 8, "cups": 8, "oz": 1, "ounce": 1, "ounces": 1, "bottle": 16.9,
+          "bottles": 16.9, "liter": 33.8, "liters": 33.8, "litre": 33.8, "litres": 33.8, "l": 33.8, "ml": 0.0338,
+          "quart": 32, "quarts": 32, "pint": 16, "pints": 16, "gallon": 128, "gallons": 128}
+
+
+def _water_log(context, params) -> str:
+    """Does water.log: an amount in a unit (glasses, cups, bottles, ounces, liters...) added to the day's water."""
+    amount = _num(params.get("amount"))
+    unit = str(params.get("unit") or "glass").strip().lower()
+    if not amount or amount <= 0 or unit not in OZ_PER:
+        raise ActionError("How much water, in glasses, cups, bottles, ounces or liters?")
+    _call(_store(context).log_water, amount * OZ_PER[unit], params.get("day") or None)
+    total = _store(context).water_on(params.get("day") or None)
+    return f"Logged. {total:g} oz of water today (about {total / 8:.1f} glasses)." if not params.get("day") else \
+        f"Logged. {total:g} oz of water on {params['day']}."
+
+
+def _steps_log(context, params) -> str:
+    """Does steps.log: the day's steps (a day said again is replaced)."""
+    steps = _num(params.get("steps"))
+    if not steps or steps <= 0:
+        raise ActionError("How many steps?")
+    entry = _call(_store(context).log_steps, steps, params.get("day") or None)
+    return f"Logged {entry['steps']:,} steps for {'today' if not params.get('day') else entry['day']}."
 
 
 def _sleep_delete(context, params) -> str:
@@ -189,6 +216,10 @@ HEALTH_ACTIONS = {a.kind: a for a in (
     ActionType("sleep.log", "Log Sleep", {"hours": "hours slept", "rested": "1 to 5", "night": "the date", "note": "a note"},
                lambda c, p: f"Log {p.get('hours')} hours of sleep", _sleep_log),
     ActionType("sleep.delete", "Delete", {"sleep_id": "the night"}, _sleep_d("Take out the night of"), _sleep_delete),
+    ActionType("water.log", "Log Water", {"amount": "how much", "unit": "glasses, cups, bottles, oz, liters", "day": "the date"},
+               lambda c, p: f"Log {p.get('amount')} {p.get('unit') or 'glass'} of water", _water_log),
+    ActionType("steps.log", "Log Steps", {"steps": "the day's steps", "day": "the date"},
+               lambda c, p: f"Log {p.get('steps')} steps", _steps_log),
     ActionType("visit.add", "Add Visit", {"kind": "doctor, dentist...", "when": "the date", "who": "who",
                                           "what_for": "what for", "notes": "notes", "next_due": "next due"},
                lambda c, p: f"Save a {str(p.get('kind') or 'doctor').lower()} visit on {p.get('when')}", _visit_add),

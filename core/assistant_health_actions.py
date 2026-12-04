@@ -74,7 +74,8 @@ def _add_record(context, a: dict) -> str:
 
 
 def _summary(context, a: dict) -> str:
-    """Tool get_health: the week's sleep, the medications and doses today, visits coming up, or the records."""
+    """Tool get_health: the week's sleep, today's water and steps (DEC-0302), the medications and doses today, visits
+    coming up, or the records."""
     store = _store(context)
     if store is None:
         return "Health isn't set up on this MIA."
@@ -85,6 +86,14 @@ def _summary(context, a: dict) -> str:
         logged = [n for n in week["nights"] if n["hours"] is not None]
         parts.append(f"Sleep: {len(logged)} of the last 7 nights logged, averaging {week['average']:g} hours."
                      if logged else "Sleep: no nights logged this week.")
+    if what in ("water", "all"):  # DEC-0302
+        oz = store.water_on()
+        parts.append(f"Water today: {oz:g} oz (about {oz / 8:.1f} glasses)." if oz else "Water: none logged today.")
+    if what in ("steps", "all"):
+        today_steps, week = store.steps_on(), store.steps_week()
+        parts.append((f"Steps today: {today_steps:,}." if today_steps is not None else "Steps: none logged today.")
+                     + (f" This week, {week['logged']} day{'s' if week['logged'] != 1 else ''} logged, averaging "
+                        f"{week['average']:,}." if week["logged"] else ""))
     if what in ("meds", "medications", "all"):
         active = [m for m in store.meds if m.get("active", True)]
         parts.append("Medications and supplements: " + "; ".join(
@@ -107,8 +116,8 @@ def _summary(context, a: dict) -> str:
 
 
 def register_health_actions(registry) -> None:
-    """Registers log_sleep, add_health_visit, add_medication, took_medication, stop_medication, add_health_record and
-    get_health (domain health), and get_wallet (the ID wallet's names and expiry dates, never a number)."""
+    """Registers log_sleep, log_water and log_steps (DEC-0302), add_health_visit, add_medication, took_medication,
+    stop_medication, add_health_record and get_health (domain health), and get_wallet (the ID wallet's names and expiry dates, never a number)."""
     s, n, b = {"type": "string"}, {"type": "number"}, {"type": "boolean"}
     reg = lambda name, desc, props, req, handler, phrases: registry.register(AssistantAction(  # noqa: E731
         name=name, domain="health", description=desc,
@@ -136,8 +145,17 @@ def register_health_actions(registry) -> None:
         {"kind": {**s, "description": "Test result, Vaccination, Allergy, Document or Other."}, "name": s,
          "when": {**s, "description": "YYYY-MM-DD."}, "value": {**s, "description": "The result, with units."}},
         ["name"], _add_record, ("vaccination", "allergic to", "test result", "lab result"))
-    reg("get_health", "The user's own health records: the week's sleep, medications and doses today, visits coming "
-        "up, or the records.", {"what": {**s, "description": "sleep, meds, visits, records or all."}}, [], _summary,
+    reg("log_water", "Logs water he drank: how much and in what (glasses, cups, bottles, ounces, liters).",
+        {"amount": {"type": "number", "description": "how much"},
+         "unit": {**s, "description": "glass, cup, bottle, oz or liter"}}, ["amount"],
+        lambda c, a: _run(c, "water.log", {k: a.get(k) for k in ("amount", "unit") if a.get(k) not in (None, "")}),
+        ("drank", "glasses of water", "bottle of water", "water today"))
+    reg("log_steps", "Logs the day's steps he walked (the day's total).",
+        {"steps": {"type": "number", "description": "the day's steps"}}, ["steps"],
+        lambda c, a: _run(c, "steps.log", {"steps": a.get("steps")}), ("steps today", "walked steps", "my steps"))
+    reg("get_health", "The user's own health records: the week's sleep, today's water and steps, medications and "
+        "doses today, visits coming up, or the records.",
+        {"what": {**s, "description": "sleep, water, steps, meds, visits, records or all."}}, [], _summary,
         ("how have i been sleeping", "what medications", "my health", "when is my next"))
     reg("get_wallet", "The user's ID wallet: each card's name and when it expires (never a number). To show a card, "
         "they say 'show my' and its name.", {}, [], lambda c, a: __import__("core.id_wallet", fromlist=["describe"]).describe(c),

@@ -1413,6 +1413,18 @@ _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.
 _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|got) (?:about |around |maybe |only |just |"
                     r"barely |like )?(?P<n>\d{1,2}(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
                     r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night)?\s*[.!]?\s*$", re.I)
+# water drunk and steps walked (DEC-0302, Zac 2026-12-04): said and asked
+_COUNT_WORD = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "half a": 0.5}
+_DRANK = re.compile(r"^\s*(?:i |i've |i have )?(?:just )?(?:drank|drunk|had|finished) (?:another )?(?P<n>\d+(?:\.\d+)?|a|an|"
+                    r"one|two|three|four|five|six|half a) (?P<unit>glass(?:es)?|cups?|bottles?|oz|ounces?|liters?|litres?|"
+                    r"quarts?|pints?) of water(?: today| this morning| so far)?\s*[.!]?\s*$", re.I)
+_STEPS_SAID = re.compile(r"^\s*(?:i |i've |i have )?(?:walked|did|got|hit|took|logged) (?P<n>\d{1,3}(?:,\d{3})+|\d{3,6}) steps"
+                         r"(?: today| so far| so far today)?\s*[.!]?\s*$|^\s*(?:my )?steps (?:today )?(?:were|are|is|was) "
+                         r"(?P<n2>\d{1,3}(?:,\d{3})+|\d{3,6})\s*[.!]?\s*$", re.I)
+_WATER_STEPS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?P<water>water) (?:have i|did i) (?:drunk|drink|drank|had)(?: today)?|"
+                              r"how many (?P<steps>steps) (?:have i|did i) (?:taken|take|walked|walk|done|do|got|get)"
+                              r"(?: today)?|how many (?P<steps2>steps) today|how(?:'s| is) my (?P<water2>water) today)\s*"
+                              r"[?.!]*\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
                         r"(?: (?:this|the last|the past) week| lately| recently| last night)?\s*[?.!]*\s*$", re.I)
@@ -1457,7 +1469,8 @@ def _everyday_reply(context, prompt: str):
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
-    today?": core/did_it.did_ask; "when did I last feed the fish?", did_it.last_did), what to learn next (core/paths.learn_next), whether to run the generator (from his
+    today?": core/did_it.did_ask; "when did I last feed the fish?", did_it.last_did), water drunk and steps walked said
+    and asked (`_DRANK`, `_STEPS_SAID`, `_WATER_STEPS_ASK`: log_water, log_steps, get_health; DEC-0302), what to learn next (core/paths.learn_next), whether to run the generator (from his
     battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one)."""
@@ -1568,6 +1581,21 @@ def _everyday_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't log the sleep")
                 return None
+    health_ok = getattr(context, "health", None) is not None
+    tools = getattr(getattr(context, "assistant_actions", None), "_actions", {})
+    drank = _DRANK.match(said)
+    if drank and health_ok and "log_water" in tools:  # "I drank 2 glasses of water" (DEC-0302)
+        n = drank.group("n").lower()
+        return context.assistant_actions.execute(context, "log_water", {
+            "amount": float(n) if n[0].isdigit() else _COUNT_WORD.get(n, 1), "unit": drank.group("unit").lower()})
+    walked = _STEPS_SAID.match(said)
+    if walked and health_ok and "log_steps" in tools:  # "I walked 8,000 steps today" (DEC-0302)
+        return context.assistant_actions.execute(context, "log_steps", {
+            "steps": int((walked.group("n") or walked.group("n2")).replace(",", ""))})
+    asked_body = _WATER_STEPS_ASK.match(said)
+    if asked_body and health_ok and "get_health" in tools:
+        what = "water" if (asked_body.group("water") or asked_body.group("water2")) else "steps"
+        return context.assistant_actions.execute(context, "get_health", {"what": what})
     if _SLEEP_ASK.match(said) and getattr(context, "health", None) is not None and "get_health" in getattr(context.assistant_actions, "_actions", {"get_health": 1}):
         try:
             return context.assistant_actions.execute(context, "get_health", {"what": "sleep"})

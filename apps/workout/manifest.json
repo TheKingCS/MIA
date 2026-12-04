@@ -60,7 +60,9 @@
       "set_weight_goal",
       "stop_medication",
       "took_medication",
-      "weight_trend"
+      "weight_trend",
+      "log_water",
+      "log_steps"
     ],
     "actions": [
       "exercise.add",
@@ -98,7 +100,9 @@
       "visit.delete",
       "visit.edit",
       "workout.delete",
-      "workout.log"
+      "workout.log",
+      "water.log",
+      "steps.log"
     ],
     "tiers": {
       "add_health_record": "act_within_grant",
@@ -158,7 +162,11 @@
       "log_meal_eaten": "act_within_grant",
       "nutrition_in": "observe",
       "work_burn": "observe",
-      "body_rule": "observe"
+      "body_rule": "observe",
+      "log_water": "act_within_grant",
+      "log_steps": "act_within_grant",
+      "water.log": "act_within_grant",
+      "steps.log": "act_within_grant"
     },
     "outside": []
   },
