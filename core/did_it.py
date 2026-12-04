@@ -19,7 +19,8 @@ usual, and afterwards the activities are kept and the one offer made (`offer_aft
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
 private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects) and
 never "I didn't". "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
-feed the fish?" too (`last_did`).
+feed the fish?" too (`last_did`), and "how many books have I read this year?" from the books he said he finished
+(`books_said`).
 """
 
 from __future__ import annotations
@@ -334,6 +335,67 @@ def _day_said(iso: str, today: date) -> str:
     if gap == 1:
         return "yesterday"
     return f"{day:%A}" if gap < 7 else f"{day:%b} {day.day}"
+
+
+# "how many books have I read this year?" (a whole-turn sweep, 2026-12-04: it went to the model): the books he said
+# he finished, from his `did` history
+BOOKS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many books (?:have|did) (?:i|we) (?:read|finish(?:ed)?)|what books "
+                       r"(?:have|did) (?:i|we) (?:read|finish(?:ed)?))(?: (?P<when>this year|this month|so far(?: this "
+                       r"year)?|lately|in \d{4}))?\s*[?.!]*\s*$", re.I)
+_BOOK_DONE = re.compile(r"^(?:finished reading|finished the book|read the book|done reading) (?P<title>.{2,80})$", re.I)
+
+
+_SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
+
+
+def _title(said: str) -> str:
+    """Pure logic. A book's title as he said it, capitalized as titles are ("the encyclopedia of country living" is
+    "The Encyclopedia of Country Living"); a word he capitalized himself is left as he wrote it."""
+    words = said.split()
+    return " ".join(w if w[:1].isupper() else w if (i and w.lower() in _SMALL) else w[:1].upper() + w[1:]
+                    for i, w in enumerate(words))
+
+
+def books_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """For "how many books have I read this year?": the books he said he finished ("I finished reading ...", kept as
+    his `did` history) in the period asked (this year by default, this month, a year named), each once, newest
+    first. None when the words aren't this; with none, how to tell her."""
+    from core.life_events import events_for
+
+    found = BOOKS_ASK.match((text or "").replace("\u2019", "'"))
+    if not found:
+        return None
+    today = today or date.today()
+    when = (found.group("when") or "this year").lower()
+    year = re.search(r"\d{4}", when)
+    if year:
+        start, end, span = date(int(year.group(0)), 1, 1), date(int(year.group(0)), 12, 31), f"in {year.group(0)}"
+    elif when == "this month":
+        start, end, span = today.replace(day=1), today, "this month"
+    elif when == "lately":
+        start, end, span = today - timedelta(days=90), today, "in the last three months"
+    else:
+        start, end, span = today.replace(month=1, day=1), today, "this year"
+    try:
+        events = events_for(context, since=start.isoformat(), until=end.isoformat(), types=[EVENT])
+    except Exception:  # noqa: BLE001 - a history that can't be read says nothing, never a wrong count
+        log.exception("Couldn't read the books finished")
+        return None
+    titles: dict = {}
+    for e in sorted(events, key=lambda e: e.at, reverse=True):
+        what = str(e.summary or "").removeprefix("Did: ").strip().rstrip(".")
+        book = _BOOK_DONE.match(what)
+        if book:
+            title = book.group("title").strip()
+            titles.setdefault(title.lower(), (title, e.at[:10]))
+    if not titles:
+        return (f"No books finished {span} that you've told me about. When you finish one, say \"I finished reading "
+                "The Encyclopedia of Country Living\" and I'll keep it.")
+    rows = list(titles.values())
+    named = "; ".join(f"{_title(t)} ({date.fromisoformat(on):%b} {date.fromisoformat(on).day})"
+                      for t, on in rows[:10])
+    return (f"{len(rows)} book{'s' if len(rows) != 1 else ''} finished {span}: {named}"
+            + (f", and {len(rows) - 10} more" if len(rows) > 10 else "") + ".")
 
 
 def _keep(context, what: str) -> None:

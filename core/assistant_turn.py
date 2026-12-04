@@ -1476,7 +1476,8 @@ def _everyday_reply(context, prompt: str):
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one), the rain his gauge logged ("how much rain did we get this month?",
     core/weather_watch.rain_said), one thing's upkeep ("what's due on the truck?", core/maintenance_said.due_for,
-    only for one thing of his named), and how long his stores carry him off grid (core/offgrid_runway)."""
+    only for one thing of his named), how long his stores carry him off grid (core/offgrid_runway), and the books he
+    said he finished (core/did_it.books_said)."""
     from datetime import datetime as _dt
 
     said = prompt.replace("’", "'")
@@ -1495,6 +1496,11 @@ def _everyday_reply(context, prompt: str):
     runway = offgrid_runway.reply(context, said)  # "how long can I go off grid?": his stores, the weakest first
     if runway is not None:
         return runway
+    from core.did_it import books_said
+
+    books = books_said(context, said)  # "how many books have I read this year?": the ones he said he finished
+    if books is not None:
+        return books
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
