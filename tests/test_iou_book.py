@@ -1,0 +1,86 @@
+"""
+tests.test_iou_book
+=====================
+
+Money people owe him (DEC-0301): the store (core/iou_book.py: add, pay back in part or all, remove, read by person),
+its actions (core/iou_actions.py: iou.add, iou.paid, iou.delete, each refused in plain words when it can't be done),
+"who owes me?" with his orders' and his IOUs together (core/receivables.say), and the words that reach them
+(core/assistant_turn: `_IOU_SAID`, `_IOU_PAID`, `_IOU_ASK`).
+"""
+
+from __future__ import annotations
+
+from types import SimpleNamespace as E
+
+import pytest
+
+from core import assistant_turn, iou_book
+from core.actions import ACTION_TYPES, ActionError
+from core.iou_book import IouBook
+
+
+def test_owed_paid_back_and_said(tmp_path):
+    """Added, paid back in part then the rest, said by person and in all; more than is left refused."""
+    book = IouBook(E(), data_dir=tmp_path)
+    mike = book.add("Mike Smith", 50, "the saw", "2026-11-01")
+    book.add("My brother", 200, owed_on="2026-11-20")
+    assert iou_book.say(book) == ("Owed to you: Mike Smith $50.00 for the saw (since 2026-11-01); My brother $200.00 "
+                                  "(since 2026-11-20). $250.00 in all.")
+    assert book.pay(mike.iou_id, 20).left == 30
+    with pytest.raises(ValueError):
+        book.pay(mike.iou_id, 40)
+    assert book.pay(mike.iou_id).left == 0 and book.get(mike.iou_id).paid_on
+    assert iou_book.say(book, "mike") == "Mike doesn't owe you anything I know of."
+    assert [i.who for i in IouBook(E(), data_dir=tmp_path).open_ious()] == ["My brother"]  # kept on disk
+    with pytest.raises(ValueError):
+        book.add("", 10)
+    with pytest.raises(ValueError):
+        book.add("Tom", 0)
+
+
+def test_the_actions(tmp_path):
+    """Each kind's sentence and result; a person with two open IOUs is asked which."""
+    context = E(ious=IouBook(E(), data_dir=tmp_path))
+    assert ACTION_TYPES["iou.add"].describe(context, {"who": "Mike", "amount": "$50", "what": "the saw"}) == \
+        "Note that Mike owes you $50.00 for the saw"
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 50, "what": "the saw"})
+    assert ACTION_TYPES["iou.paid"].execute(context, {"who": "Mike", "amount": 20}) == \
+        "Noted. Mike still owes you $30.00 for the saw."
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 10, "what": "lunch"})
+    with pytest.raises(ActionError, match="Which one"):
+        ACTION_TYPES["iou.paid"].describe(context, {"who": "Mike"})
+    with pytest.raises(ActionError):
+        ACTION_TYPES["iou.add"].describe(context, {"who": "Mike", "amount": "lots"})
+
+
+def test_who_owes_me_has_both(tmp_path):
+    """No business book: his IOUs alone; nobody owing: the orders' sentence."""
+    from core import receivables
+
+    book = IouBook(E(), data_dir=tmp_path)
+    book.add("Mike", 50)
+    assert receivables.say(E(ious=book, business=None)).startswith("Owed to you: Mike $50.00")
+    assert receivables.say(E(ious=IouBook(E(), data_dir=tmp_path / "none"), business=None)).startswith(
+        "There are no orders here yet.")
+
+
+def test_the_words():
+    """Said, paid back and asked, by a name or who he is to him; "the bank owes me" and a lowercase name never."""
+    found = assistant_turn._IOU_SAID.match("Mike owes me $50 for the saw")
+    assert found.group("who") == "Mike" and found.group("n") == "50" and found.group("what") == "the saw"
+    assert assistant_turn._IOU_SAID.match("I lent my brother $200").group("who2") == "my brother"
+    assert assistant_turn._IOU_PAID.match("Mike paid me back $20").group("n2") == "20"
+    assert assistant_turn._IOU_ASK.match("How much does Mike owe me?").group("who") == "Mike"
+    for said in ("the bank owes me $50", "it owes me $5"):
+        assert not assistant_turn._IOU_SAID.match(said), said
+
+
+def test_paid_back_only_by_someone_who_owes_him(tmp_path):
+    """"Sarah paid me back" with no IOU of hers is never iou_paid (an order's payment, the model's)."""
+    ran = []
+    context = E(ious=IouBook(E(), data_dir=tmp_path),
+                assistant_actions=E(_actions={"iou_paid": 1, "add_iou": 1}, execute=lambda c, n, a: ran.append(n) or "ok"))
+    assistant_turn._told_reply(context, "Sarah paid me back $20")
+    assert ran == []
+    context.ious.add("Sarah", 30)
+    assert assistant_turn._told_reply(context, "Sarah paid me back $20") == "ok" and ran == ["iou_paid"]

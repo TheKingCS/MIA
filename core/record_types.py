@@ -106,6 +106,7 @@ TYPES: dict[str, RecordType] = {k.kind: k for k in (
 
 # The kinds the history's refs use that can't be read back by id yet: why each, so the read-back skips it.
 HISTORY_ONLY: dict[str, str] = {
+    "iou": "money owed him is read back by person through core/iou_book, never fetched by id (DEC-0301)",
     "alarm": "alarms live in the alarm manager's own list; no lister by id yet",
     "browser_routine": "a routine's file is per person and read through the browser's own store",
     "business_use": "a business-use split is a field on another record, not a record of its own",

@@ -81,15 +81,16 @@ def to_chase(lines: list) -> list:
 def say(context, today: Optional[date] = None) -> str:
     """For "who owes me?": the total, then each unpaid order oldest due first (a delivered one said as delivered and
     unpaid; one past its date and not delivered yet said as that, never as money overdue), the delivered one longest
-    past due named to chase (`to_chase`), orders with no price yet ("and N more" past three), and a rental with no
-    rent logged yet this month (`_rent_not_in`)."""
+    past due named to chase (`to_chase`), orders with no price yet ("and N more" past three), money people owe him
+    personally (`_ious`, DEC-0301), and a rental with no rent logged yet this month (`_rent_not_in`)."""
     from core.business_actions import _paid
     from core.region import money
 
     today = today or date.today()
     book = getattr(context, "business", None)
+    lent = _ious(context)
     if book is None:
-        return "There are no orders here yet." + _rent_not_in(context, today)
+        return (lent if lent else "There are no orders here yet.") + _rent_not_in(context, today)
     customers = {c.customer_id: c.name for c in getattr(book, "customers", [])}
     got = owed(list(book.orders), lambda o: _paid(context, o), today, customers)
     fmt = lambda a: money(a, ",.2f")  # noqa: E731
@@ -105,7 +106,17 @@ def say(context, today: Optional[date] = None) -> str:
     if got["unpriced"]:
         more = len(got["unpriced"]) - 3
         said += " No price set yet on " + ", ".join(got["unpriced"][:3]) + (f" and {more} more" if more > 0 else "") + "."
-    return said + _rent_not_in(context, today)
+    return said + (" " + lent if lent else "") + _rent_not_in(context, today)
+
+
+def _ious(context) -> str:
+    """Money people owe him personally (core/iou_book, DEC-0301), "" when nobody does."""
+    book = getattr(context, "ious", None)
+    if book is None or not book.open_ious():
+        return ""
+    from core import iou_book
+
+    return iou_book.say(book)
 
 
 def _rent_not_in(context, today: date) -> str:

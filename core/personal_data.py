@@ -104,6 +104,7 @@ from core.condition_watch import WatchList
 from core.standing_reports import ReportList
 from core.requirements import RequirementBook
 from core.price_book import PriceBook
+from core.iou_book import IouBook
 from core.taught_skills import SkillBook
 from core.the_loop import LoopBook
 from core.training_session import TrainingStore
@@ -190,6 +191,7 @@ PERSONAL_STORES: tuple[tuple[str, type], ...] = (
     ("condition_watches", WatchList),  # "tell me when..." in their own world (core/condition_watch.py)
     ("standing_reports", ReportList),  # "every Sunday tell me what's due" (core/standing_reports.py)
     ("prices", PriceBook),  # prices they've seen, per product (DEC-0172)
+    ("ious", IouBook),  # money people owe them (DEC-0301)
     ("taught_skills", SkillBook),  # what they taught her, and how practised each is (DEC-0123)
     ("loop", LoopBook),
     ("training", TrainingStore),  # the live workout session (DEC-0055)

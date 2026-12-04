@@ -1759,6 +1759,21 @@ def _unit_one(unit) -> str:
     return u[:-1] if u.endswith("s") and not u.endswith("ss") else u
 
 
+# money owed to him (DEC-0301, Zac 2026-12-04): "Mike owes me $50 for the saw", "I lent Mike $50", "Mike paid me back
+# $20", "how much does Mike owe me?" (core/iou_book); a person by name or by who he is to him
+_IOU_WHO = (r"(?P<who>(?:my |our )?(?:brother|sister|son|daughter|dad|father|mom|mother|uncle|aunt|cousin|friend|"
+            r"neighbou?r|buddy|boss|coworker|landlord|tenant)(?: [A-Z][a-z]+)?|[A-Z][a-z]+(?: [A-Z][a-z]+)?)")
+_IOU_SAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:" + _IOU_WHO + r" (?:still )?owes me|[Ii] (?:lent|loaned|fronted|spotted) "
+                       + _IOU_WHO.replace("?P<who>", "?P<who2>") + r") \$\s?(?P<n>\d[\d,]*(?:\.\d\d)?)(?: (?:for|on) "
+                       r"(?P<what>[a-z][a-z0-9' -]{1,60}?))?\s*[.!]?\s*$")
+_IOU_PAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?" + _IOU_WHO + r" (?:paid|gave) me (?:back )?(?:\$\s?(?P<n>\d[\d,]*(?:\.\d\d)?) "
+                       r"back|back(?: \$\s?(?P<n2>\d[\d,]*(?:\.\d\d)?))?|the (?:money|\$\s?\d[\d,]*) (?:back|he owed|she "
+                       r"owed|they owed))\s*[.!]?\s*$")
+_IOU_ASK = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Hh]ow much (?:money )?(?:does|do) " + _IOU_WHO + r" (?:still )?owe me|[Ww]hat "
+                      r"(?:does|do) " + _IOU_WHO.replace("?P<who>", "?P<who2>") + r" (?:still )?owe me|[Dd]oes "
+                      + _IOU_WHO.replace("?P<who>", "?P<who3>") + r" (?:still )?owe me (?:anything|money))\s*\??\s*$")
+
+
 # a unit's own word never names a material alone ("I used a can": the review)
 _UNIT_WORDS = {"can", "sheet", "box", "board", "bag", "roll", "tube", "bottle", "stick", "piece", "length", "yard", "foot",
                "ft", "pound", "lb", "gallon", "quart", "cup", "coupon", "pack", "set", "pair"}
@@ -1988,7 +2003,9 @@ def _told_reply(context, prompt: str):
     his stock (`_MADE_PRODUCT`: adjust_product_stock, his words its own name and nothing more: "made dinner", "for
     Mike", "as gifts" or "an order" never). "I used 2 boards of walnut" takes a material of
     his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said, never a unit's
-    word alone; a unit said must be the stock's own, none said only for a stock counted in pieces)."""
+    word alone; a unit said must be the stock's own, none said only for a stock counted in pieces). Money owed to him (DEC-0301): "Mike owes me $50
+    for the saw" or "I lent Mike $50" is add_iou (`_IOU_SAID`), "Mike paid me back $20" iou_paid (`_IOU_PAID`, only
+    for someone who owes him)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2167,6 +2184,17 @@ def _told_reply(context, prompt: str):
 
             return actions.execute(context, "start_broilers", {"birds": int(found.group("n")),
                                                                "breed": breed_of(found.group("b")) or "cornish cross"})
+        owes = _IOU_SAID.match(said)
+        if owes and has("add_iou"):  # "Mike owes me $50 for the saw": kept, undoable (DEC-0301)
+            who = owes.group("who") or owes.group("who2")
+            return actions.execute(context, "add_iou", {"who": who[:1].upper() + who[1:], "what": owes.group("what") or "",
+                                                         "amount": float(owes.group("n").replace(",", ""))})
+        repaid = _IOU_PAID.match(said)
+        book = getattr(context, "ious", None)
+        if repaid and has("iou_paid") and book is not None and book.owed_by(repaid.group("who")):
+            amount = repaid.group("n") or repaid.group("n2")  # only someone who owes him: an order's payment isn't this
+            return actions.execute(context, "iou_paid", {"who": repaid.group("who"),
+                                                          "amount": float(amount.replace(",", "")) if amount else ""})
         used = _USED_MATERIAL.match(said)
         materials = getattr(context, "materials", None)
         if used and materials is not None and has("adjust_material_quantity"):
@@ -5442,7 +5470,8 @@ def _own_tool_reply(context, prompt: str):
     order's invoice card (`_INVOICE_TO`: draft_invoice, only drafted for his press), "should I buy or build a chicken
     coop?" her build's cost against a bought one (`_BUY_OR_BUILD`: core/assistant_plan_actions.buy_or_build), and
     "when is Mike's order due?" a customer of his open orders (`_ORDER_DUE`: list_orders, only for a name in his
-    business book, as the invoice is), "add an order for 2 birdhouses for Mike" or "Mike ordered a bench" (a customer of his: `_ORDER_ADD`,
+    business book, as the invoice is), "how much does Mike owe me?" (`_IOU_ASK`: core/iou_book.say), "add an order
+    for 2 birdhouses for Mike" or "Mike ordered a bench" (a customer of his: `_ORDER_ADD`,
     `_ORDER_ORDERED`: add_order, which asks
     for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
     order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
@@ -5853,6 +5882,11 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't check his materials")
             return None
+    owe_ask = _IOU_ASK.match(said)
+    if owe_ask and getattr(context, "ious", None) is not None:  # "how much does Mike owe me?" (core/iou_book.say)
+        from core import iou_book
+
+        return iou_book.say(context.ious, owe_ask.group("who") or owe_ask.group("who2") or owe_ask.group("who3"))
     sold = _SOLD_HOW_MANY.match(said)
     if sold:  # "how many birdhouses have I sold?": a product of his, by its whole name (core/money_periods.sold_of)
         from core.assistant_business_voice_actions import product_exactly

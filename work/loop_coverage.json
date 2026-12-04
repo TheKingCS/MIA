@@ -588,6 +588,14 @@
   "action:production": {
    "status": "none",
    "why": "a store price is his own number, kept as he says it; nothing for MIA to learn from it"
+  },
+  "action:iou": {
+   "status": "none",
+   "why": "iou.add, iou.paid and iou.delete are him saying who owes him what and what came back (DEC-0301); his own record, nothing of MIA's to improve"
+  },
+  "store:ious": {
+   "status": "none",
+   "why": "money people owe him (DEC-0301): his own words kept as said, read back in code; nothing MIA infers to get better at"
   }
  }
 }

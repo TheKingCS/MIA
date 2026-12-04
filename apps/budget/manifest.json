@@ -35,6 +35,7 @@
       "budget",
       "business_use",
       "finance",
+      "ious",
       "net_worth",
       "plaid"
     ],
@@ -103,7 +104,10 @@
       "debt_free",
       "money_made",
       "savings_rate",
-      "money_rule"
+      "money_rule",
+      "add_iou",
+      "iou_paid",
+      "list_ious"
     ],
     "actions": [
       "bill.add",
@@ -132,7 +136,10 @@
       "savings_goal.add",
       "savings_goal.edit",
       "savings_goal.delete",
-      "savings_goal.put_in"
+      "savings_goal.put_in",
+      "iou.add",
+      "iou.paid",
+      "iou.delete"
     ],
     "tiers": {
       "buying_price": "observe",
@@ -221,7 +228,13 @@
       "debt_free": "observe",
       "money_made": "observe",
       "savings_rate": "observe",
-      "money_rule": "observe"
+      "money_rule": "observe",
+      "add_iou": "act_within_grant",
+      "iou_paid": "act_within_grant",
+      "list_ious": "observe",
+      "iou.add": "act_within_grant",
+      "iou.paid": "act_within_grant",
+      "iou.delete": "act_with_approval"
     },
     "outside": [
       "get_receipt"
@@ -232,6 +245,7 @@
     "stores.write:budget",
     "stores.write:business_use",
     "stores.write:finance",
+    "stores.write:ious",
     "stores.write:net_worth",
     "stores.write:plaid"
   ],

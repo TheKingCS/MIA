@@ -124,6 +124,7 @@ if TYPE_CHECKING:
     from core.standing_reports import ReportList
     from core.requirements import RequirementBook
     from core.price_book import PriceBook
+    from core.iou_book import IouBook
     from core.taught_skills import SkillBook
     from core.runs import RunBook
     from core.the_loop import LoopBook
@@ -152,7 +153,8 @@ if TYPE_CHECKING:
 class AppContext:
     """Shared services passed to modules and GUI components (the device's own among them: the model, the voice, the
     sensors that send readings), the one store lock the server and the background schedule share, each person's
-    stores, the skills they taught her among them (core/taught_skills.py) and the record of everything she runs in
+    stores, the skills they taught her among them (core/taught_skills.py), the money people owe them (core/iou_book.py)
+    and the record of everything she runs in
     steps (core/runs.py), what he's working on (core/activity_watch.py), his recall index (core/recall_index.py) and
     the plans made together (core/project_plans.py), his homestead tech ideas from sketch to design
     (core/inventions.py), what he asked her to watch in his own world
@@ -303,6 +305,7 @@ class AppContext:
     standing_reports: Optional["ReportList"] = field(default=None, repr=False)  # "every Sunday tell me ..."
     requirements: Optional["RequirementBook"] = field(default=None, repr=False)  # DEC-0172 what each project needs
     prices: Optional["PriceBook"] = field(default=None, repr=False)  # DEC-0172 prices seen, per product
+    ious: Optional["IouBook"] = field(default=None, repr=False)  # DEC-0301 money people owe him
     taught_skills: Optional["SkillBook"] = field(default=None, repr=False)  # DEC-0123 what the person taught her
     runs: Optional["RunBook"] = field(default=None, repr=False)  # DEC-0188 what runs in steps, where, why it ended
     loop: Optional["LoopBook"] = field(default=None, repr=False)  # DEC-0047 the loop: what recurs, and when

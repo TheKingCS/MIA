@@ -46,7 +46,7 @@ class StubModel:
 def probe(sentences: list[str]) -> list[tuple[str, str, str]]:
     """Each sentence through a whole turn on throwaway data: (sentence, "code" or "model", the reply's start). A
     sentence starting "> " continues the conversation before it (a follow-up: "> what about for 4 people?"); any other
-    starts a new one."""
+    starts a new one. Throwaway health and IOU stores are added (the live check has neither)."""
     from core import assistant_turn
     from tests import live_model_check
 
@@ -59,6 +59,12 @@ def probe(sentences: list[str]) -> list[tuple[str, str, str]]:
         from core.health_manager import HealthStore
 
         context.health = HealthStore(context, data_dir=Path(tempfile.mkdtemp(prefix="mia_turn_probe_health_")))
+    if getattr(context, "ious", None) is None:  # money owed to him (DEC-0301): a person's own store, so a throwaway one
+        import tempfile
+
+        from core.iou_book import IouBook
+
+        context.ious = IouBook(context, data_dir=Path(tempfile.mkdtemp(prefix="mia_turn_probe_ious_")))
     rows = []
     conversation = None
     for said in sentences:

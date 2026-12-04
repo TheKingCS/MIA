@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2265 files, 469,500 lines; 2265 files describe themselves; 24,767 of 24,913 classes and functions are documented.
+2269 files, 470,039 lines; 2269 files describe themselves; 24,804 of 24,950 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,740 lines; 11,993 of 12,071 classes and functions documented
+853 files, 257,184 lines; 12,025 of 12,103 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -70,6 +70,7 @@
 - `core/assistant_household_actions.py`: The Household by voice, for what its screen added (DEC-0125: full use both ways). "Pause the vacuum routine", "start the trash routine again": the same `routine.pause` / `routine.resume` action kinds the Household screen's buttons use (core/routine_actions.py), so "undo that" brings it back. Adding,
 - `core/assistant_humor_actions.py`: "Be funnier", "tone down the jokes", "no jokes for now" (Zac, 2026-11-07): the person sets how funny MIA is with them, in chat. One tool, set_humor, moving their own level (core/personality.py HUMOR_LEVELS: off, rare, sometimes, often, lots) up or down a step or to a level by name. Only the speaker'
 - `core/assistant_inbox_actions.py`: Assistant tools for the document inbox (core/inbox_manager.py): what's waiting, "file it" (with MIA's proposal, or the owner's correction of which tool or build it's for), and "throw that one out". Filing by voice adds every maintenance step MIA found in a manual unless the owner says "without the t
+- `core/assistant_iou_actions.py`: Money owed to him by voice (DEC-0301): `add_iou` ("Mike owes me $50 for the saw"), `iou_paid` ("Mike paid me back $20"), each through its action (core/iou_actions.py: the same check, sentence and "undo that" as the screen), and `list_ious` ("who owes me money?", "how much does Mike owe me?") read in
 - `core/assistant_lab_actions.py`: The Lab by voice, for what the web Lab added (DEC-0125: full use both ways). "Delete the last soil moisture reading" takes out the newest reading in that series with the same action kind the Lab's Delete button uses (core/lab_reading_actions.py), so "undo that" brings it back. Logging and listing re
 - `core/assistant_library_actions.py`: Her offline library, by voice (core/offline_library.py): "how do I purify water", "how deep should fence posts go", "what's wrong with my tomato leaves" are looked up in the packs on this computer, with no internet (`look_up_offline`, observe: it only reads); "tell me more about that" reads one sour
 - `core/assistant_life_actions.py`: Assistant actions for the personal side of MIA (2026-09-27, following docs/ASSISTANT_AUDIT.md): workouts, people and pets, household routines, and Classroom learning. Same contract as core/assistant_domain_actions.py: handlers are pure functions of (context, arguments), find records from the user's 
@@ -382,6 +383,8 @@
 - `core/intent_manager.py`: Intent — the "why" layer in the connective-infrastructure pass that followed the "My Hero's Path" architecture review (see docs/ROADMAP.md's dated entry for the full reasoning). An Intent is a long-running, open-ended goal ("Homestead Independence," "Get really good at making things") that a core.pr
 - `core/inventions.py`: Homestead tech from his own ideas (docs/future/HOMESTEAD_TECH_PLAN.md; Zac, 2026-11-30, sending a sketch of a collapsible per-plant greenhouse: "I want to be able to send MIA pictures like this and brainstorm, design and build hardware and software for all kinds of homestead tech ... affordable and 
 - `core/inventory_manager.py`: Backs the Inventory tool (modules/toolbox/tools/inventory_tool.py) — milestone 3.5 in docs/ROADMAP.md. Same persisted-JSON pattern as core.calendar_manager.CalendarManager / core.alarm_manager.AlarmManager: data/inventory_items.json, a dataclass with to_dict/from_dict, a manager class wrapping load/
+- `core/iou_actions.py`: Money owed to him on the action contract (DEC-0301, core/iou_book.py): proposed in plain words, approved, run, undoable (the store writes through atomic_write_text).
+- `core/iou_book.py`: Money people owe him (DEC-0301, Zac 2026-12-04: "Mike owes me $50"). Each IOU is who owes it, how much, what for, and since when, and what's been paid back, in part or all; customer orders stay the business book's (core/receivables).
 - `core/job_manager.py`: MIA Home's fabrication jobs — the second slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section and `core/material_manager.py`'s docstring for the first slice), adapted to this project's persisted-JSON-manager convention. Same shape as every other man
 - `core/job_quote.py`: A quote from a job's words (brainstorm round 14; Zac's vision: "my businesses skills ... automation of as much as possible"): "write a quote for Sarah's 12 by 16 deck" works the job out in code and drafts the quote for his yes.
 - `core/journal_manager.py`: Backs the Notes module (modules/notes/module.py) — milestone 3.4 in docs/ROADMAP.md, which upgrades that module from a placeholder into the "Notes/Journal Engine" described in ROADMAP.md's shared core services table: dated, searchable, taggable entries. It's a core service (not module-local) specifi
@@ -1096,7 +1099,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-49 files, 5,524 lines; 169 of 169 classes and functions documented
+49 files, 5,530 lines; 169 of 169 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1150,7 +1153,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1000 files, 129,188 lines; 10,392 of 10,460 classes and functions documented
+1001 files, 129,277 lines; 10,397 of 10,465 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1567,6 +1570,7 @@
 - `tests/test_inventory_manager.py`: Unit tests for core.inventory_manager. Isolates _DATA_DIR/_ITEMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_inventory_tool.py`: Unit test for modules.toolbox.tools.inventory_tool.format_item_row — pure formatting logic, no Qt event loop needed.
 - `tests/test_invoice_email.py`: An order's invoice (core/business_actions.invoice_email, brainstorm 5.1): what, the price, what's been paid, the balance and when it's due, drafted for his Send, never sent; a paid-up order's is a receipt; a delivered order can be invoiced, a cancelled one can't; by voice too (draft_invoice). *(1 undocumented)*
+- `tests/test_iou_book.py`: Money people owe him (DEC-0301): the store (core/iou_book.py: add, pay back in part or all, remove, read by person), its actions (core/iou_actions.py: iou.add, iou.paid, iou.delete, each refused in plain words when it can't be done), "who owes me?" with his orders' and his IOUs together (core/receiv
 - `tests/test_jarvis_round20.py`: Jarvis brainstorm round 20 (docs/future/JARVIS_BRAINSTORM.md): a need said in his words becomes the part that answers it at the size he said (core/print_catalog.suggest), and a filament spool running low is said once a week through the communication gate with what to buy (core/filament.offer).
 - `tests/test_job_manager.py`: Unit tests for core.job_manager. Isolates _DATA_DIR/_JOBS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. consume_material() total_cost()/produce_product() also need core.material_manager core.product_manager isolated in the same tmp_path, s
 - `tests/test_job_quote.py`: A quote from a job's words (core/job_quote.py; brainstorm round 14): "write a quote for Sarah's 12 by 16 deck" reads the customer and the structure with its size, works the materials out with the calculators, prices what the workshop has prices for (never guessing the rest), and drafts the quote (qu
