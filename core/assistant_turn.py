@@ -4936,6 +4936,16 @@ _OWN_TOOLS = (
                                  r"my missions)\s*[?.!]*\s*$", re.I), False),
     ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
                                      r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
+    # his shop asked plainly (sweep 164, 2026-12-04: each went to the model): one product's cost, hour or time a piece
+    # (product_margin reads his finished jobs for the one his words name), the open orders, and what to make more of
+    ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the) (?:cost|hourly(?: rate)?) (?:to make|on|for) "
+                                  r"(?:a |an |one |each |my |the )?[a-z][a-z' -]{2,40}?|how long (?:does|do) (?:a |an |one |"
+                                  r"each |my )?[a-z][a-z' -]{2,40}? take (?:me|us)(?: to make)?)\s*[?.!]*\s*$", re.I), True),
+    ("list_orders", re.compile(r"^\s*(?:hey mia,? )?(?:what orders (?:are|do (?:i|we) have) (?:open|outstanding|waiting|left)|"
+                               r"what(?:'s| is) (?:due|left) to (?:ship|deliver|make)(?: this week| soon)?|(?:show|list) "
+                               r"(?:me )?(?:my )?open orders)\s*[?.!]*\s*$", re.I), False),
+    ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|build) more of(?: for the (?:shop|"
+                                     r"market))?\s*[?.!]*\s*$", re.I), False),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year| this month| last month)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "
