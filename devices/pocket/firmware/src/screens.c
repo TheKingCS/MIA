@@ -2,12 +2,14 @@
  * MIA Pocket: the two screens (app.h). Top: a status bar (clock, link, Wi-Fi, battery), MIA's companion (the robot
  * cat from Zac's concept, companion.c; its glow the link's state) and the module's own view. Bottom: the module's
  * buttons above a tab bar of the five modules. Home shows what MIA sent (link.c's last status) and the pairing steps;
- * Chat shows the conversation and opens the keyboard; the other three say they come in Phase 3. Nothing is invented:
+ * Chat shows the conversation and opens the keyboard (each press a request to the link's thread, worker.c, so the
+ * screens never wait on the network); the other three say they come in Phase 3. Nothing is invented:
  * what isn't from MIA says so.
  */
 #include "app.h"
 #include "companion.h"
 #include "theme.h"
+#include "worker.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -87,6 +89,10 @@ static void top_home(const App *app)
     theme_text(100, 52, 0.9f, COL_TEXT, l->state == LINK_ONLINE ? hello : "Home");
     theme_text(100, 84, 0.5f, COL_TEXT_DIM, APP_NAME " " APP_VERSION "  -  " DEVICE_ID);
     theme_panel(12, 116, TOP_W - 24, 114);
+    if (app->busy && l->state != LINK_PAIRING) {
+        theme_text_wrapped(24, 126, 0.6f, COL_TEXT, TOP_W - 48, "Asking MIA...");
+        return;
+    }
     if (l->state == LINK_PAIRING) {
         theme_text(24, 124, 0.55f, COL_TEXT, "Your code (it lasts 5 minutes):");
         theme_text_centred(TOP_W / 2, 146, 1.4f, COL_ACCENT, l->pair_code);
@@ -120,6 +126,13 @@ static void top_chat(const App *app)
         else if (l->msgs[i].role == 'u' && his < 0)
             his = i;
     }
+    if (app->busy && app->pending[0]) { /* his message is with MIA: show it now, her answer when it comes */
+        char you[96];
+        snprintf(you, sizeof you, "You: %.80s%s", app->pending, strlen(app->pending) > 80 ? "..." : "");
+        theme_text(24, 122, 0.45f, COL_TEXT_DIM, you);
+        theme_text(24, 142, 0.5f, COL_ACCENT, "MIA is thinking...");
+        return;
+    }
     if (his < 0) {
         theme_text_wrapped(24, 126, 0.6f, COL_TEXT_DIM, TOP_W - 48, "Tap Talk to MIA below to write to her.");
         return;
@@ -133,7 +146,7 @@ static void top_chat(const App *app)
 void screens_top(const App *app)
 {
     status_bar(app); /* main.c clears each screen before it's drawn */
-    companion_draw(52, 78, 0.85f, app->frame, app->link.state == LINK_ONLINE);
+    companion_draw(52, 78, 0.85f, app->frame, app->link.state == LINK_ONLINE); /* it keeps moving while MIA works */
     if (app->module == MOD_HOME) {
         top_home(app);
     } else if (app->module == MOD_CHAT) {
@@ -220,23 +233,23 @@ static void press(App *app, int which)
     const char *first, *second;
     buttons_of(app, &first, &second);
     const char *words = which == 1 ? first : second;
-    if (!words[0])
+    if (!words[0] || app->busy || !app->net) /* one request at a time; none without the link's thread */
         return;
-    Link *l = &app->link;
+    const Link *l = &app->link;
     char typed[LINK_TEXT];
     if (strstr(words, "address")) {
         if (ask("MIA's address, like 192.168.1.20:8766", l->store.host, true, typed, STORE_HOST_MAX))
-            link_set_host(l, typed);
+            worker_request(REQ_SET_HOST, typed);
     } else if (strcmp(words, "Pair with MIA") == 0) {
         if (app->wifi)
-            link_start_pairing(l);
+            worker_request(REQ_PAIR, NULL);
     } else if (strcmp(words, "Check MIA now") == 0) {
-        l->last_poll = 0;
+        worker_request(REQ_CHECK, NULL);
     } else if (strstr(words, "Talk to MIA")) {
         if (ask("Say something to MIA", NULL, false, typed, 500))
-            link_send(l, typed);
+            worker_request(REQ_SEND, typed);
     } else if (strcmp(words, "Unpair this device") == 0) {
-        link_forget(l);
+        worker_request(REQ_FORGET, NULL);
     }
 }
 

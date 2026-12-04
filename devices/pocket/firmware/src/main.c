@@ -1,10 +1,11 @@
 /*
  * MIA Pocket: the entry point. Starts the services it needs (graphics, battery, Wi-Fi status, sockets), reads the
- * link from the SD card, runs one loop a frame (input, the link's polls while Wi-Fi is up, then both screens drawn with
- * citro2d) and closes cleanly on START.
+ * link from the SD card on its own thread (worker.c: every call to MIA runs there), runs one loop a frame (input, a
+ * copy of the link, then both screens drawn with citro2d) and closes cleanly on START.
  */
 #include "app.h"
 #include "net.h"
+#include "worker.h"
 #include "theme.h"
 
 int main(void)
@@ -22,8 +23,7 @@ int main(void)
 
     static App app; /* the link holds the chat: kept off the stack */
     app.module = MOD_HOME;
-    app.net = net_init();
-    link_init(&app.link);
+    app.net = net_init() && worker_start();
     app_poll_system(&app);
 
     while (aptMainLoop()) {
@@ -36,8 +36,10 @@ int main(void)
         app_input(&app, down, &touch);
         if (app.frame % 60 == 0)
             app_poll_system(&app);
-        if (app.net && app.wifi)
-            link_tick(&app.link, osGetTime());
+        if (app.net) {
+            worker_set_wifi(app.wifi);
+            worker_snapshot(&app.link, &app.busy, app.pending, sizeof app.pending);
+        }
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         theme_frame();
@@ -52,6 +54,7 @@ int main(void)
     }
 
     theme_exit();
+    worker_stop();
     net_exit();
     acExit();
     ptmuExit();

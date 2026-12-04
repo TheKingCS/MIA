@@ -56,6 +56,8 @@ is git-ignored.
 - `src/json.h`, `src/json.c`: a small reader for MIA's flat answers (no dependency).
 - `src/store.h`, `src/store.c`: MIA's address and the device key, `sdmc:/3ds/mia-pocket/link.txt`.
 - `src/link.h`, `src/link.c`: pairing, the status polls, chat, unpair, 401 and 410.
+- `src/worker.h`, `src/worker.c`: the link's own thread; the frame loop sends requests and draws a copy taken each
+  frame, so the screens and the companion never wait on the network.
 
 ## Linking it to MIA
 
