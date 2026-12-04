@@ -74,8 +74,8 @@ def _add_record(context, a: dict) -> str:
 
 
 def _summary(context, a: dict) -> str:
-    """Tool get_health: the week's sleep, today's water and steps (DEC-0302), the medications and doses today, visits
-    coming up, or the records."""
+    """Tool get_health: the week's sleep, today's water and steps with the week's average (DEC-0302; none at all is
+    said for today and the week), the medications and doses today, visits coming up, or the records."""
     store = _store(context)
     if store is None:
         return "Health isn't set up on this MIA."
@@ -91,7 +91,8 @@ def _summary(context, a: dict) -> str:
         parts.append(f"Water today: {oz:g} oz (about {oz / 8:.1f} glasses)." if oz else "Water: none logged today.")
     if what in ("steps", "all"):
         today_steps, week = store.steps_on(), store.steps_week()
-        parts.append((f"Steps today: {today_steps:,}." if today_steps is not None else "Steps: none logged today.")
+        parts.append((f"Steps today: {today_steps:,}." if today_steps is not None else
+                      "Steps: none logged today." if week["logged"] else "Steps: none logged today or this week.")
                      + (f" This week, {week['logged']} day{'s' if week['logged'] != 1 else ''} logged, averaging "
                         f"{week['average']:,}." if week["logged"] else ""))
     if what in ("meds", "medications", "all"):

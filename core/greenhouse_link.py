@@ -373,7 +373,10 @@ def tick(context, link: GreenhouseLink, now: Optional[datetime] = None, get=None
 
 _TAKE = re.compile(r"\b(?:take over|watch|monitor|connect to|hook (?:up|into)) (?:the )?greenhouse\b")
 _URL = re.compile(r"\bhttps?://[\w.\-:]+\b|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b")
-_HOW = re.compile(r"\b(?:how'?s|how is|status of|check on) (?:the )?greenhouse\b|\bgreenhouse status\b")
+_HOW = re.compile(r"\b(?:how'?s|how is|status of|check on) (?:the )?greenhouse\b|\bgreenhouse status\b|"
+                  # a whole-turn sweep, 2026-12-04: went to the model
+                  r"\b(?:is )?(?:anything|something) wrong (?:in|with) (?:the )?greenhouse\b|"
+                  r"\bis (?:the )?greenhouse (?:ok|okay|alright|all right|fine)\b")
 _WHAT = re.compile(r"\bwhat (?:are you|do you) (?:watching|monitoring) in the greenhouse\b")
 _LIVE = re.compile(r"\b(?:show me|open|pull up) (?:the )?greenhouse(?:'?s)? (?:live|dashboard|twin)\b|"
                    r"\bgreenhouse (?:live|dashboard)\b|\b(?:the )?greenhouse'?s digital twin\b")

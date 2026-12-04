@@ -135,13 +135,13 @@ class _FakeServer:
 
 
 def test_the_access_switch_is_a_card_and_says_the_address():
-    """pocket_access never switches on by itself (a card for his yes); approved, it switches the listener and says
+    """pocket_access never switches on by itself (a card for his press, said so); approved, it switches the listener and says
     the address to type into the 3DS; a listener that can't start is said, and off is off."""
     proposed = []
     ctx = E(config=E(get=lambda key, default=None: False), phone_server=_FakeServer(),
             actions=E(propose=lambda c, kind, params: proposed.append((kind, params)) or E(summary="Let MIA Pocket in")))
     said = pocket_pairing._access_tool(ctx, {"on": True})
-    assert proposed == [("pocket.access", {"on": True})] and "waiting for your yes" in said
+    assert proposed == [("pocket.access", {"on": True})] and "waiting for your press" in said
     assert ctx.phone_server.calls == []
     assert "already off" in pocket_pairing._access_tool(ctx, {"on": "off"})
     assert "192.168.1.20:8766" in pocket_pairing._execute_access(ctx, {"on": True})

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2274 files, 471,297 lines; 2274 files describe themselves; 24,872 of 25,018 classes and functions are documented.
+2275 files, 471,388 lines; 2275 files describe themselves; 24,877 of 25,023 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-855 files, 257,852 lines; 12,061 of 12,139 classes and functions documented
+855 files, 257,878 lines; 12,061 of 12,139 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1155,7 +1155,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1004 files, 129,721 lines; 10,426 of 10,494 classes and functions documented
+1005 files, 129,786 lines; 10,431 of 10,499 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1529,6 +1529,7 @@
 - `tests/test_hundred_seventh_sweep.py`: Personal money and stored food and water (2026-12-03): retirement savings, a 401(k), debt or savings first, building credit and a good score, the house and rent he can afford, making a budget, groceries, tipping and an LLC's cost (core/money_rules), storing water long term (core/homestead_sums.water
 - `tests/test_hundred_sixteenth_sweep.py`: Everyday sentences through a whole turn (a sweep, 2026-12-03): "I slept 6 hours last night", "how did I sleep this week?", "we burned a cord of wood", "how much propane will I use this winter?", "how much lye for 2 pounds of oil?" and "how much does a cow eat a day?" all went to the model. Now a nig
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
+- `tests/test_hundred_sixtieth_sweep.py`: A whole-turn sweep (2026-12-04, after DEC-0299 to DEC-0303): "how many steps this week?", "what did the greenhouse produce this year?", "is anything wrong in the greenhouse?", "pair my 3DS" and "turn on MIA Pocket" went to the model. Now steps this week are his health record's (get_health), the gree
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
 - `tests/test_hundred_thirteenth_sweep.py`: More of what he tells MIA as he goes (a whole-turn sweep, 2026-12-03): "worked 3 hours on the garage rewire today" (no "I"), "I owe Mike $200" and "the freezer is at 15 degrees" went to the model. Now the hours are logged on his project as before, a debt to a person said with a name and an amount go

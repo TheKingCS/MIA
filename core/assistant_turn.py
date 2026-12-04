@@ -1423,7 +1423,8 @@ _STEPS_SAID = re.compile(r"^\s*(?:i |i've |i have )?(?:walked|did|got|hit|took|l
                          r"(?P<n2>\d{1,3}(?:,\d{3})+|\d{3,6})\s*[.!]?\s*$", re.I)
 _WATER_STEPS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?P<water>water) (?:have i|did i) (?:drunk|drink|drank|had)(?: today)?|"
                               r"how many (?P<steps>steps) (?:have i|did i) (?:taken|take|walked|walk|done|do|got|get)"
-                              r"(?: today)?|how many (?P<steps2>steps) today|how(?:'s| is) my (?P<water2>water) today)\s*"
+                              r"(?: today| this week)?|how many (?P<steps2>steps) (?:today|this week)|how(?:'s| is) my "
+                              r"(?P<water2>water) today)\s*"
                               r"[?.!]*\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
@@ -1803,6 +1804,13 @@ _IOU_ASK = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Hh]ow much (?:money )?(?:do
                       r"(?:does|do) " + _IOU_WHO.replace("?P<who>", "?P<who2>") + r" (?:still )?owe me|[Dd]oes "
                       + _IOU_WHO.replace("?P<who>", "?P<who3>") + r" (?:still )?owe me (?:anything|money))\s*\??\s*$")
 
+# MIA Pocket by voice (DEC-0299; a whole-turn sweep, 2026-12-04: both went to the model): its switch and pairing by the
+# code its screen shows, each a card for his press (core/pocket_pairing.py); "pair my 3DS" with no code says how
+_POCKET_SWITCH = re.compile(r"^\s*(?:hey mia,? )?(?:(?:turn|switch) (?P<on>on|off) (?:mia )?pocket(?: access)?|(?:turn|switch) "
+                            r"(?:mia )?pocket (?P<on2>on|off)|(?P<allow>let) (?:mia pocket|my 3ds) (?:reach|in|connect))"
+                            r"\s*[.!]?\s*$", re.I)
+_POCKET_PAIR = re.compile(r"^\s*(?:hey mia,? )?pair (?:the device|the 3ds|my 3ds|mia pocket|my pocket)(?: with)?(?: (?:code|"
+                          r"number))?(?: (?P<code>\d{3} ?\d{3}))?\s*[.!]?\s*$", re.I)
 
 # a unit's own word never names a material alone ("I used a can": the review)
 _UNIT_WORDS = {"can", "sheet", "box", "board", "bag", "roll", "tube", "bottle", "stick", "piece", "length", "yard", "foot",
@@ -2036,7 +2044,8 @@ def _told_reply(context, prompt: str):
     word alone; a unit said must be the stock's own, none said only for a stock counted in pieces). Money owed to him (DEC-0301): "Mike owes me $50
     for the saw" or "I lent Mike $50" is add_iou (`_IOU_SAID`), "Mike paid me back $20" iou_paid (`_IOU_PAID`, only
     for someone who owes him; "gave me the $20 back" pays $20; a pronoun is never a person; "...back for
-    the saw" names which debt)."""
+    the saw" names which debt). MIA Pocket (DEC-0299): "turn on MIA Pocket" is pocket_access (`_POCKET_SWITCH`) and
+    "pair the device 482915" pair_device (`_POCKET_PAIR`), each a card for his press; with no code, how to get one."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2227,6 +2236,16 @@ def _told_reply(context, prompt: str):
             amount = repaid.group("n") or repaid.group("n2") or repaid.group("n3")
             return actions.execute(context, "iou_paid", {"who": repaid.group("who"), "what": repaid.group("what") or "",
                                                           "amount": float(amount.replace(",", "")) if amount else ""})
+        pocket = _POCKET_SWITCH.match(said)
+        if pocket and has("pocket_access"):  # "turn on MIA Pocket": a card for his press, never switched by her
+            on = (pocket.group("on") or pocket.group("on2") or "on").lower() == "on"
+            return actions.execute(context, "pocket_access", {"on": on})
+        pairing = _POCKET_PAIR.match(said)
+        if pairing and has("pair_device"):  # "pair the device 482915": the code read off the 3DS's own screen
+            if not pairing.group("code"):
+                return ("Open MIA Pocket on the 3DS and press Pair with MIA: it shows a 6-digit code. Then tell me "
+                        "\"pair the device\" and that code, and press Approve.")
+            return actions.execute(context, "pair_device", {"code": pairing.group("code").replace(" ", "")})
         used = _USED_MATERIAL.match(said)
         materials = getattr(context, "materials", None)
         if used and materials is not None and has("adjust_material_quantity"):
@@ -3509,8 +3528,10 @@ _OWN_TOOLS = (
     # "does the garden pay for itself?" the "discussed" plan): the harvest, worth at his store prices
     ("harvest_this_year", re.compile(r"^\s*(?:hey mia,? )?(?:(?:does|is|did) (?:the|my|our) garden (?:pay|paying|paid) for "
                                      r"itself|is (?:the|my|our) garden worth it|how much (?:did|has|does) (?:the|my|our) "
-                                     r"garden save(?:d)? (?:me|us)|how much (?:did|has) (?:the|my|our) garden (?:produce|produced|"
-                                     r"grow|grown|yield|yielded|give|given)(?: (?:us|me))?|what (?:did|have) (?:i|we) "
+                                     r"garden save(?:d)? (?:me|us)|how much (?:did|has) (?:the|my|our) (?:garden|greenhouse) "
+                                     r"(?:produce|produced|grow|grown|yield|yielded|give|given|harvest|harvested)(?: (?:us|me))?|"
+                                     r"what (?:did|has) (?:the|my|our) greenhouse (?:produce|produced|grow|grown|harvest|"
+                                     r"harvested)|what (?:did|have) (?:i|we) "
                                      r"harvest(?:ed)?|how much (?:did|have) (?:i|we) harvest(?:ed)?|"
                                      # a whole-turn sweep, 2026-12-03: each went to the model
                                      r"how much is (?:the|my|our) garden worth|how much (?:did|have) (?:i|we) save(?:d)? "

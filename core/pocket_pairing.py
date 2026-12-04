@@ -153,7 +153,8 @@ def _execute(context, params) -> str:
 
 
 def _pair_tool(context, arguments: dict) -> str:
-    """Tool pair_device: puts the pairing up as a card for his yes (device.pair); never approves it itself."""
+    """Tool pair_device: puts the pairing up as a card for his press (device.pair, press-only: never a spoken yes);
+    never approves it itself."""
     from core.actions import ActionError
 
     actions = getattr(context, "actions", None)
@@ -163,7 +164,7 @@ def _pair_tool(context, arguments: dict) -> str:
         card = actions.propose(context, "device.pair", {"code": str(arguments.get("code") or "").strip()})
     except ActionError as problem:
         return str(problem)
-    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
+    return (f"{card.summary}. It's waiting for your press: Approve it on this screen or your phone (a device let in is never a spoken yes).")
 
 
 def _on_of(params) -> bool:
@@ -195,7 +196,7 @@ def _execute_access(context, params) -> str:
 
 
 def _access_tool(context, arguments: dict) -> str:
-    """Tool pocket_access: says where the switch stands and puts a change up as a card for his yes."""
+    """Tool pocket_access: says where the switch stands and puts a change up as a card for his press (press-only)."""
     from core.actions import ActionError
 
     server = getattr(context, "phone_server", None)
@@ -210,7 +211,7 @@ def _access_tool(context, arguments: dict) -> str:
         card = actions.propose(context, "pocket.access", {"on": on})
     except ActionError as problem:
         return str(problem)
-    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
+    return (f"{card.summary}. It's waiting for your press: Approve it on this screen or your phone (a device let in is never a spoken yes).")
 
 
 def register_pocket_actions(registry) -> None:
