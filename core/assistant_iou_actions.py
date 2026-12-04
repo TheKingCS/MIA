@@ -23,8 +23,8 @@ def _add(context, arguments: dict) -> str:
 
 
 def _paid(context, arguments: dict) -> str:
-    """Tool iou_paid."""
-    return _run(context, "iou.paid", {k: arguments.get(k) for k in ("who", "amount")})
+    """Tool iou_paid: who paid, how much (blank: all) and what it was for, when they owe for more than one thing."""
+    return _run(context, "iou.paid", {k: arguments.get(k) for k in ("who", "what", "amount")})
 
 
 def _list(context, arguments: dict) -> str:
@@ -38,7 +38,8 @@ def _list(context, arguments: dict) -> str:
 
 
 def register_iou_actions(registry) -> None:
-    """Registers add_iou and iou_paid (each its action) and list_ious (read only)."""
+    """Registers add_iou and iou_paid (each its action; iou_paid takes what it was for, to tell two debts apart) and
+    list_ious (read only)."""
     from core.assistant_actions import AssistantAction
 
     s = {"type": "string"}
@@ -54,7 +55,8 @@ def register_iou_actions(registry) -> None:
         name="iou_paid", domain="budget",
         description="Someone paid back money they owed him, some or all of it.",
         parameters={"type": "object", "properties": {
-            "who": {**s, "description": "who paid"}, "amount": {"type": "number", "description": "how much, if not all"}},
+            "who": {**s, "description": "who paid"}, "amount": {"type": "number", "description": "how much, if not all"},
+            "what": {**s, "description": "what that money was for, when they owe for more than one thing"}},
             "required": ["who"]},
         handler=_paid, trigger_phrases=("paid me back", "paid back"),
     ))

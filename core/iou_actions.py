@@ -35,8 +35,24 @@ def _amount(value, required: bool = True):
     return round(number, 2)
 
 
+def _which(rows: list, what: str, amount) -> list:
+    """Pure logic. Of one person's open IOUs, those `what` names (every word of it in the IOU's own "what", "the" and
+    "for" aside; one kept with no "what" stays in), else, with no `what`, the one whose amount left is exactly the `amount` paid; else all of them."""
+    words = {w for w in what.lower().replace("'", " ").split() if w not in ("the", "a", "an", "for", "my", "his", "her")}
+    if words:  # an IOU kept with no "what" may be the one he means, so it stays in
+        return [i for i in rows if not i.what or words <= set(i.what.lower().replace("'", " ").split())]
+    try:
+        paid = round(float(amount), 2) if amount not in (None, "") else None
+    except (TypeError, ValueError):
+        paid = None
+    exact = [i for i in rows if paid is not None and abs(i.left - paid) < 0.005]
+    return exact if len(exact) == 1 else rows
+
+
 def _one(context, params):
-    """The IOU the parameters name: by `iou_id`, else the one open IOU of `who`; ActionError for none or two."""
+    """The IOU the parameters name: by `iou_id`, else the one open IOU of `who`, narrowed by `what` it was for ("Mike
+    paid me back for the saw") or by an amount that is exactly what one of them has left; ActionError for none, or for
+    two still alike, saying how to name one."""
     book = _book(context)
     if params.get("iou_id"):
         iou = book.get(str(params["iou_id"]))
@@ -49,11 +65,18 @@ def _one(context, params):
     rows = book.owed_by(who)
     if not rows:
         raise ActionError(f"{who.title()} doesn't owe you anything I know of.")
+    if len(rows) > 1 or params.get("what"):  # what it was for is checked even against one: never the wrong debt
+        named = _which(rows, " ".join(str(params.get("what") or "").split()), params.get("amount"))
+        if not named and params.get("what"):
+            raise ActionError(f"{who.title()} doesn't owe you for {params['what']} that I know of.")
+        rows = named
     if len(rows) > 1:
         from core.region import money
 
+        first = next((i.what for i in rows if i.what), "")
         raise ActionError(f"{who.title()} owes you for {len(rows)} things: " + "; ".join(
-            f"{money(i.left)}" + (f" for {i.what}" if i.what else "") for i in rows) + ". Which one?")
+            f"{money(i.left)}" + (f" for {i.what}" if i.what else "") for i in rows) + ". Which one? Say what it was "
+            + (f"for, like \"{who} paid me back for {first}\"." if first else "for."))
     return rows[0]
 
 
@@ -122,11 +145,13 @@ def _delete_execute(context, params) -> str:
 
 
 def _register() -> None:
-    """Adds the IOU kinds to ACTION_TYPES. Runs once, when this module is imported."""
+    """Adds the IOU kinds to ACTION_TYPES (iou.paid takes `what`, to name one of two debts). Runs once, when this
+    module is imported."""
     for k in (
         ActionType("iou.add", "Money Owed", {"who": "who owes it", "amount": "how much", "what": "what for (optional)",
                                              "owed_on": "since when (optional)"}, _add_describe, _add_execute),
-        ActionType("iou.paid", "Paid Back", {"iou_id": "the IOU", "who": "or who paid", "amount": "how much (blank: all)"},
+        ActionType("iou.paid", "Paid Back", {"iou_id": "the IOU", "who": "or who paid", "what": "what it was for, when "
+                                             "they owe for more than one thing", "amount": "how much (blank: all)"},
                    _paid_describe, _paid_execute),
         ActionType("iou.delete", "Remove an IOU", {"iou_id": "the IOU", "who": "or whose"},
                    _delete_describe, _delete_execute),

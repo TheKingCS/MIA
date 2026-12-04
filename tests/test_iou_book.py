@@ -5,7 +5,8 @@ tests.test_iou_book
 Money people owe him (DEC-0301): the store (core/iou_book.py: add, pay back in part or all, remove, read by person),
 its actions (core/iou_actions.py: iou.add, iou.paid, iou.delete, each refused in plain words when it can't be done),
 "who owes me?" with his orders' and his IOUs together (core/receivables.say), and the words that reach them
-(core/assistant_turn: `_IOU_SAID`, `_IOU_PAID`, `_IOU_ASK`), never a pronoun as a person and a part paid back as part.
+(core/assistant_turn: `_IOU_SAID`, `_IOU_PAID`, `_IOU_ASK`), never a pronoun as a person and a part paid back as part, and
+two debts of one person told apart by what each was for or by the exact amount left.
 """
 
 from __future__ import annotations
@@ -93,3 +94,21 @@ def test_a_pronoun_is_never_a_person_and_part_paid_is_part():
         assert not assistant_turn._IOU_SAID.match(said), said
     assert assistant_turn._IOU_SAID.match("My brother owes me $1,000").group("who") == "My brother"
     assert assistant_turn._IOU_PAID.match("Mike gave me the $20 back").group("n3") == "20"
+
+
+def test_two_iou_for_one_person_are_told_apart_by_what_or_by_amount(tmp_path):
+    """Mike owes for the saw and for lunch: "paid me back for lunch" pays lunch's; $30, exactly what the saw has
+    left, pays the saw's; "for the boat" is said back as nothing owed for that; nothing named still asks, with how."""
+    context = E(ious=IouBook(E(), data_dir=tmp_path))
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 30, "what": "the saw"})
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 10, "what": "lunch"})
+    assert ACTION_TYPES["iou.paid"].execute(context, {"who": "Mike", "what": "lunch"}) == \
+        "Mike has paid it all back (lunch)."
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 12, "what": "gas"})
+    assert "(the saw)" in ACTION_TYPES["iou.paid"].execute(context, {"who": "Mike", "amount": 30})
+    with pytest.raises(ActionError, match="for the boat"):
+        ACTION_TYPES["iou.paid"].describe(context, {"who": "Mike", "what": "the boat", "amount": 5})
+    ACTION_TYPES["iou.add"].execute(context, {"who": "Mike", "amount": 8, "what": "the drill"})
+    with pytest.raises(ActionError, match="paid me back for"):
+        ACTION_TYPES["iou.paid"].describe(context, {"who": "Mike"})
+    assert assistant_turn._IOU_PAID.match("Mike paid me back for the saw").group("what") == "the saw"

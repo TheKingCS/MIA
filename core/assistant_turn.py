@@ -1798,7 +1798,7 @@ _IOU_SAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:" + _IOU_WHO + r" (?:still 
                        r"(?P<what>[a-z][a-z0-9' -]{1,60}?))?\s*[.!]?\s*$")
 _IOU_PAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?" + _IOU_WHO + r" (?:paid|gave) me (?:back )?(?:\$\s?(?P<n>\d[\d,]*(?:\.\d\d)?) "
                        r"back|back(?: \$\s?(?P<n2>\d[\d,]*(?:\.\d\d)?))?|the (?:money|\$\s?(?P<n3>\d[\d,]*(?:\.\d\d)?)) (?:back|he owed|she "
-                       r"owed|they owed))\s*[.!]?\s*$")
+                       r"owed|they owed))(?: for (?P<what>[a-z][a-z0-9' -]{1,60}?))?\s*[.!]?\s*$")  # "...for the saw"
 _IOU_ASK = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Hh]ow much (?:money )?(?:does|do) " + _IOU_WHO + r" (?:still )?owe me|[Ww]hat "
                       r"(?:does|do) " + _IOU_WHO.replace("?P<who>", "?P<who2>") + r" (?:still )?owe me|[Dd]oes "
                       + _IOU_WHO.replace("?P<who>", "?P<who3>") + r" (?:still )?owe me (?:anything|money))\s*\??\s*$")
@@ -2035,7 +2035,8 @@ def _told_reply(context, prompt: str):
     his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said, never a unit's
     word alone; a unit said must be the stock's own, none said only for a stock counted in pieces). Money owed to him (DEC-0301): "Mike owes me $50
     for the saw" or "I lent Mike $50" is add_iou (`_IOU_SAID`), "Mike paid me back $20" iou_paid (`_IOU_PAID`, only
-    for someone who owes him; "gave me the $20 back" pays $20; a pronoun is never a person)."""
+    for someone who owes him; "gave me the $20 back" pays $20; a pronoun is never a person; "...back for
+    the saw" names which debt)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2224,7 +2225,7 @@ def _told_reply(context, prompt: str):
         if repaid and has("iou_paid") and book is not None and book.owed_by(repaid.group("who")):
             # only someone who owes him: an order's payment isn't this; "the $20 back" pays $20, not all of it
             amount = repaid.group("n") or repaid.group("n2") or repaid.group("n3")
-            return actions.execute(context, "iou_paid", {"who": repaid.group("who"),
+            return actions.execute(context, "iou_paid", {"who": repaid.group("who"), "what": repaid.group("what") or "",
                                                           "amount": float(amount.replace(",", "")) if amount else ""})
         used = _USED_MATERIAL.match(said)
         materials = getattr(context, "materials", None)
