@@ -51,5 +51,7 @@ is git-ignored.
 - `src/screens.c`: the top screen (status, companion, the module's view) and the bottom (controls, the tab bar).
 - `src/theme.h`, `src/theme.c`: the Aquatic glass look and drawing helpers.
 
-Phase 2 adds `src/net.c` (HTTP over `soc:U`), `src/json.c` (jsmn) and `src/store.c` (the device key and settings on
-the SD card, `sdmc:/3ds/mia-pocket/`).
+- `src/companion.h`, `src/companion.c`: MIA herself, the robot cat from Zac's concept (DEC-0303), drawn in code.
+
+Phase 2 adds `src/net.c` (HTTP over `soc:U`), `src/json.c` (jsmn) and `src/store.c` (the device key and settings
+on the SD card, `sdmc:/3ds/mia-pocket/`).

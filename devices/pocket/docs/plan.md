@@ -13,12 +13,12 @@ tested on hardware, fully integrated).
 
 ## Phase 1: the app's foundation
 
-- [x] Implemented and compiled (2026-12-03): two screens, the five modules, the tab bar and L/R, the companion orb,
-  the clock, battery and Wi-Fi status, the Aquatic look. `mia-pocket.3dsx`, no compiler warnings.
+- [x] Implemented and compiled (2026-12-03): two screens, the five modules, the tab bar and L/R, MIA's companion
+  (the robot cat from Zac's concept, DEC-0303, 2026-12-04), the clock, battery and Wi-Fi status, the Aquatic look. `mia-pocket.3dsx`, no compiler warnings.
 - [ ] Simulated: run in Azahar (Zac installs it: it asks Windows for permission).
 - [ ] Tested on hardware: Zac installs Luma3DS by the guide and copies the `.3dsx` to `/3ds/`.
 
-## Phase 2: connectivity (waits on Zac's yes to the proposal)
+## Phase 2: connectivity (approved: DEC-0299, 2026-12-04)
 
 - [ ] On the PC: `core/pocket_bridge.py` (the LAN listener, Pocket routes only), the `pocket` scope in
   `core/linked_devices.py`, the `device.pair` action and the Sign-ins page's approve card; tests for each route,
@@ -28,6 +28,12 @@ tested on hardware, fully integrated).
 - [ ] Fully integrated: a message typed on the 3DS answered by MIA on the PC and shown.
 
 ## Phase 3: the modules
+
+Zac's concept (docs/design/concept.png, 2026-12-04) sets the shape: a home dashboard with MIA's avatar, the
+time, the weather and today's overview above, and an icon grid below (Calendar, Planner, Bills & Finances,
+Notepad, Camera, Missions, MIA Assistant, Homestead, Settings); each module a top view and a bottom control
+panel with tabs (Month/Week/Day, Tasks/Goals/Projects, Summary/History/Budgets, Active/Completed/Rewards,
+Sensors/Projects/Inventory); Chat with MIA's avatar beside her messages and "tap to speak".
 
 Home, Chat (history, scrolling, the keyboard, quick replies), Missions (a quest journal), Homestead (read only,
 simulated readings marked), Tools (only approved devices, each change a card for his yes).

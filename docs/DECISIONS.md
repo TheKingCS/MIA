@@ -4241,3 +4241,46 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   brainstormed how he wants it laid out (his answer the same evening).
 - Record: core/agent_activity.line, web/welcome.js, web/index.html
 - Related: DEC-0153
+
+### DEC-0299: MIA Pocket reaches MIA through a narrow bridge on the home Wi-Fi
+- Status: APPROVED (Zac, 2026-12-04: chose "Yes, build it (Recommended)" when asked about the Pocket plan)
+- Proposed by: claude (Opus), 2026-12-03, devices/pocket/docs/architecture.md
+- Decision: The 3DS is one more linked device. A small listener on the PC's home-network address (port 8766) serves
+  only `/api/pocket/v1/*`, never the rest of MIA; its key's scope reaches only those routes. It pairs by a 6-digit
+  code shown on the 3DS that a person approves on the PC or phone (no password typed on the 3DS). Plain HTTP on the
+  home Wi-Fi for the first version; TLS with the PC's own certificate pinned at pairing later. `devices/pocket/` is
+  its home.
+- Record: devices/pocket/docs/architecture.md, devices/pocket/docs/api-contract.md
+- Related: DEC-0015, DEC-0022, DEC-0242
+
+### DEC-0300: Every task is a mission
+- Status: APPROVED (Zac, 2026-12-04: "Something like fix the gate should become a mission. Basically all tasks are
+  missions.")
+- Proposed by: claude (Opus), 2026-12-04, asked where "add fix the gate to my list" should go
+- Decision: A loose job he says ("add fix the gate to my list", "I need to fix the gate") becomes a mission, not a
+  separate to-do list; Missions is where his tasks live.
+- Related: DEC-0112
+
+### DEC-0301: MIA keeps a record of money people owe him
+- Status: APPROVED (Zac, 2026-12-04: chose "Yes (Recommended)")
+- Proposed by: claude (Opus), 2026-12-03
+- Decision: A small IOU record, his own: who owes him, how much, what for, when, and paid back; said and asked by voice
+  and on screen ("Mike owes me $50", "who owes me money?", "Mike paid me back"). Customer orders stay the business
+  book's.
+
+### DEC-0302: MIA tracks the water he drinks and his steps
+- Status: APPROVED (Zac, 2026-12-04: chose both "Water drunk" and "Steps")
+- Proposed by: claude (Opus), 2026-12-04
+- Decision: His health record keeps water drunk ("I drank 2 glasses of water") and steps ("I walked 8,000 steps"), a
+  day at a time, said back by voice and on screen; personal and sealed like the rest of his health record.
+- Related: DEC-0129
+
+### DEC-0303: MIA's avatar is the robot cat from the Pocket concept
+- Status: APPROVED (Zac, 2026-12-04: "I like the avatar used here for MIA, we should adopt that", with his MIA Pocket
+  concept picture)
+- Proposed by: zac, 2026-12-04
+- Decision: MIA appears as the small robot cat in his concept (devices/pocket/docs/design/concept.png): a rounded
+  helmet head with pointed ears lined in cyan, a dark visor with glowing cyan eyes, a small body with a chest light.
+  MIA Pocket draws it first (devices/pocket/firmware/src/companion.c); the desktop and phone's own avatar (the web
+  front end's orb, Muse's look) to follow.
+- Related: DEC-0183, DEC-0299

@@ -10,7 +10,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### MIA Pocket (2026-12-03): the 3DS
 
-0zzB. [ ] **Say yes (or change) the four Pocket decisions** in `devices/pocket/docs/architecture.md` ("Decisions to
+0zzB. [x] **(Done 2026-12-04: yes, DEC-0299.) Say yes (or change) the four Pocket decisions** in `devices/pocket/docs/architecture.md` ("Decisions to
    ask Zac for"): a small listener on your home Wi-Fi (port 8766) that serves only Pocket's own routes, never the
    rest of MIA; pairing by a 6-digit code you approve on the PC or phone, so you never type your password on the
    3DS; plain HTTP at home for the first version (TLS with a pinned certificate later); and `devices/pocket/` as its

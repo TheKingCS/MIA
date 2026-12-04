@@ -1,10 +1,11 @@
 /*
- * MIA Pocket: the two screens (app.h). Top: a status bar (clock, link, Wi-Fi, battery), MIA's companion (an orb
- * that breathes, its colour the link's state) and the module's own view. Bottom: the module's controls above a tab
+ * MIA Pocket: the two screens (app.h). Top: a status bar (clock, link, Wi-Fi, battery), MIA's companion (the robot
+ * cat from Zac's concept, companion.c; its glow the link's state) and the module's own view. Bottom: the module's controls above a tab
  * bar of the five modules. Phase 1 shows each module's shape with no data: what it will hold, and that MIA isn't
  * linked yet. Nothing here is MIA's data until Phase 2 brings it from the PC.
  */
 #include "app.h"
+#include "companion.h"
 #include "theme.h"
 
 #include <math.h>
@@ -43,17 +44,6 @@ static void status_bar(const App *app)
     theme_text(TOP_W - 170, 3, 0.5f, app->link == LINK_ONLINE ? COL_ACCENT : COL_TEXT_DIM, right);
 }
 
-static void companion(const App *app, float cx, float cy)
-{
-    /* The orb breathes: a slow sine on its glow. Cyan when linked, dim when not. */
-    float breath = 0.5f + 0.5f * sinf(app->frame / 40.0f);
-    u32 core = app->link == LINK_ONLINE ? COL_ACCENT : COL_TEXT_DIM;
-    C2D_DrawCircleSolid(cx, cy, 0, 30 + 6 * breath, COL_ACCENT_SOFT);
-    C2D_DrawCircleSolid(cx, cy, 0, 22, COL_BG_DEEP);
-    C2D_DrawCircleSolid(cx, cy, 0, 18, core);
-    C2D_DrawCircleSolid(cx - 6, cy - 6, 0, 5, C2D_Color32(0xFF, 0xFF, 0xFF, 0x90));
-}
-
 /* What each module will show, said plainly until it's linked (Phase 2 onward fills these from MIA). */
 static const char *MODULE_LINES[MOD_COUNT][3] = {
     {"Your day from MIA: the briefing,", "what's due, notifications, weather.", "Pair with MIA to see it."},
@@ -66,7 +56,7 @@ static const char *MODULE_LINES[MOD_COUNT][3] = {
 void screens_top(const App *app)
 {
     status_bar(app); /* main.c clears each screen before it's drawn */
-    companion(app, 52, 80);
+    companion_draw(52, 78, 0.85f, app->frame, app->link == LINK_ONLINE);
     theme_text(100, 52, 0.9f, COL_TEXT, MODULE_NAMES[app->module]);
     theme_text(100, 84, 0.5f, COL_TEXT_DIM, APP_NAME " " APP_VERSION "  -  " DEVICE_ID);
 
