@@ -1675,6 +1675,18 @@ _PROJECT_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?next 
                            r"(?P<what>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?|what (?:do|should) (?:i|we) do next on (?:the |"
                            r"my |our )?(?P<what2>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?|what(?:'s| is) left (?:to do )?on "
                            r"(?:the |my |our )?(?P<what3>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?)\s*[?.!]*\s*$", re.I)
+# "add fix the gate to my list": a job is a mission (DEC-0300, Zac 2026-12-04: "basically all tasks are missions"); only
+# a job said with its verb, so "add milk to my list" (groceries?) stays the model's to ask
+_JOB_VERBS = (r"fix|repair|clean|call|build|paint|mow|split|stack|order|check|replace|change|finish|start|plant|prune|"
+              r"weed|haul|move|sort|organi[sz]e|wash|sharpen|oil|grease|patch|seal|hang|install|clear|cut|trim|dig|"
+              r"pick up|drop off|return|mail|email|text|write|sell|list|post|price|measure|inspect|winteri[sz]e|"
+              r"cover|feed|water|harvest|can|freeze|split|chop|cook|bake|research|look into|set up|tune up|test|"
+              r"service|sweep|vacuum|declutter|tidy|deworm|vaccinate|trim|shear|butcher|fence|frame|roof|pour")
+_JOB_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<what>(?:" + _JOB_VERBS +
+                      r")\b[\w' ,-]{1,60}?) (?:to|on|onto) (?:my|the) (?:to[- ]?do |task |job |chore |mission(?:s)? )?"
+                      r"(?:list|missions)\s*[.!?]*\s*$|^\s*(?:hey mia,? )?(?:please )?(?:make|add|start|create) (?:a )?"
+                      r"(?:mission|task|to[- ]?do) (?:to |for )?(?P<what2>(?:" + _JOB_VERBS + r")\b[\w' ,-]{1,60}?)\s*"
+                      r"[.!?]*\s*$", re.I)
 # "when is Mike's order due?": that customer's open orders (list_orders, a sweep, 2026-12-03: it went to the model)
 _ORDER_DUE = re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is|are|'s) (?P<who>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s? orders? "
                         r"due|when do (?:i|we) (?:owe|need to (?:deliver|finish|have)) (?P<who2>[A-Za-z][a-z]+(?: "
@@ -5434,7 +5446,8 @@ def _own_tool_reply(context, prompt: str):
     `_ORDER_ORDERED`: add_order, which asks
     for a customer he doesn't have and a price it can't read) and "mark Mike's order done" (`_ORDER_MARK`:
     order_status, only for a customer of his; "done" and "finished" are Ready, made but not handed over), and
-    "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his), and
+    "what's the next step on the shed?" (`_PROJECT_NEXT`: core/project_manager.next_step, only a project of his),
+    "add fix the gate to my list" a mission (`_JOB_ADD`: add_mission, DEC-0300; a job said with its verb only), and
     a timer, an alarm at a time and a note said plainly (`_TIMER`: an alarm that far ahead; `_WAKE_AT`: add_alarm at
     `_clock_of`'s time; seconds in a timer the model's; a timer's time left or cancelled, `_TIMER_ASK`; `_NOTE_THAT`: add_note, a statement only, never a recipe
     or ideas for her to write; a project's next step never by a money word, "my truck loan"). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
@@ -6142,6 +6155,14 @@ def _own_tool_reply(context, prompt: str):
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
+    job = _JOB_ADD.match(said)
+    if job and "add_mission" in getattr(actions, "_actions", {"add_mission": 1}):
+        what = " ".join((job.group("what") or job.group("what2")).split()).strip(" ,.")
+        try:  # "add fix the gate to my list": a mission (DEC-0300), undoable
+            return actions.execute(context, "add_mission", {"name": what[:1].upper() + what[1:]})
+        except Exception:
+            log.exception("Couldn't make the job a mission")
+            return None
     if _COMMAND_FIRST.match(said):
         return None  # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis
     taught = _TEACH_ABOUT.match(said)

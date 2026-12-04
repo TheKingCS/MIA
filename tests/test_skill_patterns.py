@@ -44,7 +44,9 @@ from core.skill_patterns import (
     xp_earned_in_category_between,
 )
 
-TODAY = date(2026, 9, 14)
+# the real date: the XP log drops events more than 90 days before the real clock (core/skill_manager), so a
+# fixed day here once let a backdated event be pruned as the calendar moved on (2026-12-04)
+TODAY = date.today()
 
 
 @pytest.fixture

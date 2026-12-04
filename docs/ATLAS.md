@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2264 files, 469,444 lines; 2264 files describe themselves; 24,765 of 24,911 classes and functions are documented.
+2265 files, 469,500 lines; 2265 files describe themselves; 24,767 of 24,913 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-850 files, 256,718 lines; 11,993 of 12,071 classes and functions documented
+850 files, 256,740 lines; 11,993 of 12,071 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1150,7 +1150,7 @@
 
 ## tests/: the test suite: what each part must do
 
-999 files, 129,154 lines; 10,390 of 10,458 classes and functions documented
+1000 files, 129,188 lines; 10,392 of 10,460 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1499,6 +1499,7 @@
 - `tests/test_hundred_fifty_fifth_sweep.py`: The shop's work by voice (a sweep, 2026-12-03): "start a build of 3 birdhouses", "I used 2 boards of walnut" and "what materials am I low on?" went to the model. Now a build of his recipe is put up as the Workshop's craft.start card for his yes (core/craft_recipes.start_build), a material of his use
 - `tests/test_hundred_fifty_first_sweep.py`: A timer once it's set (a sweep, 2026-12-03): "how much time is left on the timer?" and "cancel the timer" went to the model. Now they read his timers still to go off today (core/reminders_view: alarms named "Timer", or the thing it was for, "Bread"): the minutes left and when it goes off, or cancell
 - `tests/test_hundred_fifty_fourth_sweep.py`: His recipe against his stock (a sweep, 2026-12-03): "what materials do I need for 5 birdhouses?" and "how many cutting boards can I make with what I have?" went to the model. Now his recipe named whole (core/craft_recipes.recipe_exactly) is checked against his materials (`check`): what that many tak
+- `tests/test_hundred_fifty_ninth_sweep.py`: Every task is a mission (DEC-0300, Zac 2026-12-04): "add fix the gate to my list" had nowhere to go. Now a job said with its verb ("add fix the gate to my list", "put call the vet on my to-do list", "make a mission to clean the coop") is a mission (add_mission, undoable); "add milk to my list" (groc
 - `tests/test_hundred_fifty_second_sweep.py`: The workshop's making, through a whole turn (a sweep, 2026-12-03): "I made 2 birdhouses today" and "I finished a cutting board" were only noted as done, and "do I have any birdhouses?" went to the model. Now a product of his made is added to its stock (adjust_product_stock, its name said whole, neve
 - `tests/test_hundred_fifty_seventh_sweep.py`: His health asked plainly (a sweep, 2026-12-03): "how did I sleep last night?" and "how much do I weigh?" went to the model. Now the first is his sleep record (get_health) and the second his weight's trend (weight_trend), the last weigh-in first. ("I practiced guitar for 30 minutes" was already logge
 - `tests/test_hundred_fifty_sixth_sweep.py`: The greenhouse and the fish tank asked plainly (a sweep, 2026-12-03): "what's the greenhouse temperature?", "what's the ammonia level?", "how are the fish?" and "any alerts from the greenhouse?" went to the model, and "when did I last feed the fish?" got the upkeep tool's "which task on which thing?
