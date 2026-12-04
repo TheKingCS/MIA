@@ -1474,10 +1474,22 @@ def _everyday_reply(context, prompt: str):
     and asked (`_DRANK`, `_STEPS_SAID`, `_WATER_STEPS_ASK`: log_water, log_steps, get_health; DEC-0302), what to learn next (core/paths.learn_next), whether to run the generator (from his
     battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
-    Chickens records, only when he keeps one)."""
+    Chickens records, only when he keeps one), the rain his gauge logged ("how much rain did we get this month?",
+    core/weather_watch.rain_said), and one thing's upkeep ("what's due on the truck?", core/maintenance_said.due_for,
+    only for one thing of his named)."""
     from datetime import datetime as _dt
 
     said = prompt.replace("’", "'")
+    from core.weather_watch import rain_said
+
+    rain = rain_said(context, said)  # "how much rain did we get this month?": his gauge's log (a sweep, 2026-12-04)
+    if rain is not None:
+        return rain
+    from core.maintenance_said import due_for
+
+    upkeep = due_for(context, said)  # "what's due on the truck?": that one thing's upkeep (a sweep, 2026-12-04)
+    if upkeep is not None:
+        return upkeep
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):

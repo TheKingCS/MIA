@@ -37,7 +37,8 @@ anything planted or kept, there's nothing to say.
 "Should I water the garden today?" (`watering`, `say_watering`) is read from the same forecast: rain now or likely
 tomorrow says hold off, a hot dry day says water deeply in the morning, and every answer ends with the soil check.
 His rain gauge's readings ("I got half an inch of rain", `log_rain`) are kept in the data logger (`RAIN_SERIES`, in
-inches), so the watering answer counts the week's real rain, not only the forecast.
+inches), so the watering answer counts the week's real rain, not only the forecast; "how much rain did we get this
+month?" (`rain_said`) adds them up for the period asked.
 """
 
 from __future__ import annotations
@@ -385,6 +386,46 @@ def rain_inches(said: str) -> Optional[float]:
         return round(float(m.group(1)) * _unit_factor(m.group(0)), 2)
     bare = _BARE.findall(text)
     return float(bare[0]) if len(bare) == 1 else None
+
+
+# "how much rain did we get this month?" (a whole-turn sweep, 2026-12-04: it went to the model); his gauge's own
+# readings, never the forecast's
+_RAIN_ASK = re.compile(r"^\s*(?:hey mia,? )?how much (?:rain|rainfall) (?:did|have) (?:we|i) (?:get|got|gotten|had|have)"
+                       r"(?: (?P<when>today|yesterday|this week|this month|this year|so far(?: this (?:week|month|year))?|"
+                       r"lately))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how much (?:rain|rainfall) (?:fell|came down)"
+                       r"(?: (?P<when2>today|yesterday|this week|this month|this year|lately))?\s*[?.!]*\s*$", re.I)
+
+
+def rain_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """What his rain gauge logged, said (a period asked: today, yesterday, this week (the last seven days), this month,
+    this year; "lately" and none said are the week): the total, the days it fell, the biggest day. None when the words
+    aren't a rain question or there's no data logger; with nothing logged, how to log it."""
+    found = _RAIN_ASK.match((text or "").replace("\u2019", "'"))
+    logger = getattr(context, "data_logger", None)
+    if not found or logger is None:
+        return None
+    today = today or date.today()
+    when = (found.group("when") or found.group("when2") or "this week").lower().replace("so far this ", "this ")
+    when = {"so far": "this year", "lately": "this week"}.get(when, when)
+    start = {"today": today, "yesterday": today - timedelta(days=1), "this week": today - timedelta(days=6),
+             "this month": today.replace(day=1), "this year": today.replace(month=1, day=1)}[when]
+    end = today - timedelta(days=1) if when == "yesterday" else today
+    days: dict = {}
+    for r in logger.readings_for(RAIN_SERIES):
+        day = str(r.timestamp)[:10]
+        if start.isoformat() <= day <= end.isoformat():
+            days[day] = days.get(day, 0.0) + float(r.value or 0)
+    span = "in the last seven days" if when == "this week" else when
+    if not days:
+        return (f"No rain logged {span}. Tell me what the gauge reads when it rains (\"we got half an inch\") and I'll "
+                "keep it for the garden's watering.")
+    total = round(sum(days.values()), 2)
+    wettest = max(days.items(), key=lambda kv: kv[1])
+    line = f"{total:g} inches of rain logged {span}"
+    if len(days) > 1:
+        line += f", over {len(days)} days; the most was {wettest[1]:g} inches on {date.fromisoformat(wettest[0]):%A, %B} " \
+                f"{date.fromisoformat(wettest[0]).day}"
+    return line + "."
 
 
 def rain_this_week(context, today: Optional[date] = None) -> Optional[float]:

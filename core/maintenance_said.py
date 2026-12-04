@@ -12,6 +12,8 @@ core/assistant_turn's `_NOT_DONE`):
 - **What's due** (`due`): every task due by its meter or its reading, every calendar task (or a compound task's
   calendar fallback) overdue or due within two weeks, most overdue first; open one-time jobs and the ones never logged
   said as that.
+- **One thing's upkeep** (`due_for`, a sweep 2026-12-04): "what's due on the truck?": every task of the one
+  thing of his named, dated, overdue first; a meter task with no reading by when it was last done.
 
 - **How often** (`how_often`): his own task's interval (days, or so many miles or hours), else the usual interval
   for the job and thing his words name (`TYPICAL`: a car's oil, a furnace filter, a septic tank, a tractor's or a
@@ -335,6 +337,66 @@ def due(context, today: Optional[date] = None) -> str:
         parts.append("Never logged as done, so I can't say when they're due: " + ", ".join(never[:5])
                      + (f" and {len(never) - 5} more" if len(never) > 5 else "") + ".")
     return " ".join(parts)
+
+
+# "what's due on the truck?", "what does the mower need?" (a whole-turn sweep, 2026-12-04: it went to the model)
+_DUE_FOR = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:due|coming up|next|overdue) (?:on|for) (?:the |my |our )?"
+                      r"(?P<thing>[a-z0-9][a-z0-9' -]{1,30}?)|what (?:does|do) (?:the |my |our )?(?P<thing2>[a-z0-9][a-z0-9' -]"
+                      r"{1,30}?) need(?: next| done)?|what maintenance (?:does|do) (?:the |my |our )?(?P<thing3>[a-z0-9]"
+                      r"[a-z0-9' -]{1,30}?) need)\s*[?.!]*\s*$", re.I)
+
+
+def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """For "what's due on the truck?": every task of the one thing of his the words name (its name's words all said,
+    one asset only), each with when it's next due by the calendar (overdue first), or by its meter, when it was
+    last done (a meter task with no reading yet), or that it was never logged. None when the words aren't this or name none of his things (or two), so the model has it."""
+    from core.maintenance_manager import calendar_fallback_due_date, is_meter_task_due, next_due_date
+
+    found = _DUE_FOR.match((text or "").replace("\u2019", "'"))
+    maint = getattr(context, "maintenance", None)
+    if not found or maint is None:
+        return None
+    thing = _words(found.group("thing") or found.group("thing2") or found.group("thing3") or "")
+    named = [a for a in maint.all_assets() if thing and thing <= _words(a.name) | _words(getattr(a, "category", "") or "")]
+    if len(named) != 1:
+        return None
+    asset = named[0]
+    today = today or date.today()
+    rows, never = [], []
+    for task in maint.tasks_for_asset(asset.asset_id) if hasattr(maint, "tasks_for_asset") else []:
+        title = task.title.lower()
+        try:
+            readings = maint.readings_for_task(task.task_id) if hasattr(maint, "readings_for_task") else []
+            if getattr(task, "is_meter_task", False) and is_meter_task_due(task, readings):
+                rows.append((-10**6, f"{title} due now by its {task.meter_unit or 'meter'}"))
+                continue
+        except Exception:  # noqa: BLE001 - its calendar date still counts
+            log.exception("Maintenance due for %s: readings couldn't be read", asset.name)
+        when = next_due_date(task)
+        if when is None:
+            try:
+                when = calendar_fallback_due_date(task)
+            except Exception:  # noqa: BLE001
+                when = None
+        if when is None:
+            if task.last_completed:  # done, its next set by a meter with no reading yet: when it was last done
+                done = date.fromisoformat(str(task.last_completed)[:10])
+                unit = getattr(task, "meter_unit", "") or ""
+                rows.append((10**6, f"{title} last done {done:%b} {done.day}, {done.year}"
+                             + (f" (next by its {unit}: log a reading)" if unit else "")))
+            else:
+                never.append(title)
+            continue
+        days = (when - today).days
+        rows.append((days, f"{title} " + (f"{-days} days overdue" if days < 0 else "due today" if days == 0 else
+                                          f"due in {days} days ({when:%b} {when.day})")))
+    if not rows and not never:
+        return f"Nothing's set up for {asset.name} yet: add its upkeep in Maintenance (\"oil change every 5,000 miles\")."
+    rows.sort()
+    line = f"{asset.name}: " + ("; ".join(r for _d, r in rows) + "." if rows else "nothing with a date yet.")
+    if never:
+        line += " Never logged as done, so not dated: " + ", ".join(never) + "."
+    return line
 
 
 def _last_done_tool(context, arguments: dict) -> str:
