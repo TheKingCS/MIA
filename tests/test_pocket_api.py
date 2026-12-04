@@ -6,7 +6,8 @@ MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): p
 (core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope
 reaching only /api/pocket/v1 (core/linked_devices.allows), the listener's gate answering nothing else on its port
 (server/app.py pocket_listener_gate), status and messages (core/pocket_view.py), a long answer cut for its screen, the
-quest journal and the greenhouse (read only), and the access switch as a card for his yes.
+quest journal and the greenhouse (read only), the access switch as a card for his yes, and what the review closed: no
+waiting card approved from the 3DS, no code in the notification, one waiting request an address, no private message.
 """
 
 from __future__ import annotations
@@ -73,9 +74,11 @@ def test_a_code_runs_out():
 
 
 def test_the_listener_answers_only_pocket(context):  # noqa: F811
-    """On Pocket's port (the test client's own, 80, standing in), anything but /api/pocket/v1 is 404."""
-    context.config.set("pocket.port", 80)
-    client = TestClient(server_app_module.create_app(context))
+    """On Pocket's port (the port its listener bound, kept as the app's pocket_port; the test client's own, 80, standing
+    in), anything but /api/pocket/v1 is 404."""
+    app = server_app_module.create_app(context)
+    app.state.pocket_port = 80  # as core/phone_server.start_pocket sets it, the port it really bound
+    client = TestClient(app)
     assert client.get("/api/setup").status_code == 404
     assert client.post("/api/pocket/v1/pair", json={"device_id": "mia-pocket-01"}).status_code == 200
 
@@ -169,3 +172,33 @@ def test_the_quest_journal_and_the_greenhouse_for_the_3ds(context):  # noqa: F81
     assert read["available"] and read["readings"][0]["value"] == 6.8 and read["alerts"][0]["message"] == "Water low"
     assert read["line"].startswith("Greenhouse: Pilot: ph 6.8")
     assert client.get("/api/pocket/v1/missions").status_code == 401
+
+
+def test_the_3ds_never_approves_a_waiting_card_and_never_sees_a_private_message(context):  # noqa: F811
+    """The review's findings: "approve it" from the 3DS refuses a card already waiting (here a second device's
+    pairing, which then stays unpaired); the pairing notification never carries the code; one address holds one
+    waiting request; a private message stays off the 3DS."""
+    context.voice, context.llm = _FakeVoice(), _FakeLLM()
+    told = []
+    context.notifications = E(notify=lambda title, body, **kw: told.append(body))
+    client = TestClient(server_app_module.create_app(context))
+    auth = {"Authorization": f"Bearer {_paired(client, context)}"}
+    other = client.post("/api/pocket/v1/pair", json={"device_id": "someone-else"}).json()
+    assert told and all(other["code"] not in body for body in told)
+    view = server_app_module.view_for(context, _profile_id(context))
+    card = view.actions.propose(view, "device.pair", {"code": other["code"]})
+    said = client.post("/api/pocket/v1/messages", json={"text": "approve it"}, headers=auth).json()["reply"]["text"]
+    assert "needs your press" in said  # a device let in is a press on a screen, never a voice (spoken_approval)
+    assert view.actions.get(card.proposal_id, _profile_id(context)).status == "proposed"
+    assert client.get(f"/api/pocket/v1/pair/{other['request']}").json()["state"] == "waiting"
+    view.actions.reject(view, card.proposal_id)
+    owed = view.actions.propose(view, "iou.add", {"who": "Mike", "amount": 50})  # an ordinary card, voice-approvable
+    said = client.post("/api/pocket/v1/messages", json={"text": "approve it"}, headers=auth).json()["reply"]["text"]
+    assert "phone or the PC" in said  # refused by actions.waiting_cards_held: it was waiting before the 3DS spoke
+    assert view.actions.get(owed.proposal_id, _profile_id(context)).status == "proposed"
+    again = client.post("/api/pocket/v1/pair", json={"device_id": "someone-else"}).json()  # same address: replaced
+    assert client.get(f"/api/pocket/v1/pair/{other['request']}").json()["state"] == "expired" and again["code"]
+    convo = E(messages=[E(role="user", content="my secret", timestamp="t1", privacy="private"),
+                        E(role="assistant", content="Kept private.", timestamp="t2", privacy="private"),
+                        E(role="user", content="hi", timestamp="t3", privacy="")])
+    assert [r["text"] for r in pocket_view.messages(convo)] == ["hi"]

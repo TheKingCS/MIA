@@ -24,6 +24,8 @@ Once it has run, its effect is read back (DEC-0218, core/read_back.py). A
 failure is one of four kinds (DEC-0283, `ERROR_KINDS`): `Refused` (a tier,
 a grant, the stop), invalid (a plain `ActionError`), `Unavailable` (a
 service or device away), or failed (anything else); the proposal keeps it.
+`waiting_cards_held()` marks a turn from a device that may not approve a
+card already waiting (MIA Pocket): only cards proposed inside it run.
 
 An approval is for the card exactly as it was shown (WP-02, REQ-SEC-016): each
 proposal carries a binding (`binding_of`: its kind, params and sentence),
@@ -43,8 +45,10 @@ The shape of a proposal is published in
 
 from __future__ import annotations
 
+import contextvars
 import threading
 import uuid
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Callable, Optional
@@ -75,6 +79,24 @@ class Refused(ActionError):
 class Unavailable(ActionError):
     """Something it needs is away: a service, a device, the network, or it ran out of time."""
     kind = "unavailable"
+
+
+# A turn from a device that may not approve waiting cards (MIA Pocket, the 3DS: its key sits on an SD card): only the
+# cards proposed inside that turn may run (her own tools' immediate changes); one already waiting needs his phone or
+# the PC. None outside such a turn; else the ids proposed during it (core/pocket_pairing, server/app.py pocket_send).
+_THIS_TURN_ONLY: contextvars.ContextVar = contextvars.ContextVar("mia_this_turn_only", default=None)
+
+
+@contextmanager
+def waiting_cards_held():
+    """While it's open, `ActionCenter.approve` refuses any card that was already waiting when it opened, and any card
+    proposed elsewhere meanwhile; the cards proposed inside it run as usual. For turns from a device whose key could
+    be taken with it (MIA Pocket)."""
+    token = _THIS_TURN_ONLY.set(set())
+    try:
+        yield
+    finally:
+        _THIS_TURN_ONLY.reset(token)
 
 
 def binding_of(kind: str, params: dict, summary: str) -> str:
@@ -700,7 +722,7 @@ class ActionCenter:
         card exactly as it's shown (WP-02). `hold` (DEC-0293): it waits on its card for a
         person even when its kind was approved from now on (a change started by something MIA read), and is marked
         `held` so Home says so. A card of MIA's left waiting bumps core/live, so Home's Waiting For Your Yes shows it
-        at once.
+        at once. Inside `waiting_cards_held()` the card is noted as this turn's own, so it may run there.
         """
         from core.child_accounts import is_child
 
@@ -728,6 +750,9 @@ class ActionCenter:
         with self._lock:
             self._expire()
             self._proposals[proposal.proposal_id] = proposal
+        this_turn = _THIS_TURN_ONLY.get()
+        if this_turn is not None:
+            this_turn.add(proposal.proposal_id)  # made inside a held turn: it may run there
         if not hold and proposal.proposed_by == "mia" and _granted_ahead(context, kind) and _may_run_now(kind):
             # He approved this kind from now on (DEC-0215): done at once, with an Undo, never waiting on a card.
             proposal.auto = True  # set first, so a caller that then approves gets this result back, done or failed
@@ -774,7 +799,8 @@ class ActionCenter:
         (core/orb_state.py). Once it has run, its effect is read back
         (`_read_back`, DEC-0218) and the result says what didn't; a failure keeps its kind (`error`, DEC-0283). One
         decision per card: a second approval
-        arriving while the first runs is refused. `_auto` is propose's own
+        arriving while the first runs is refused. Inside `waiting_cards_held()` (a turn from MIA Pocket) only a card
+        proposed in that turn may run; one already waiting is refused. `_auto` is propose's own
         call for a standing yes; any later caller gets that result back.
         After a kind that removes something, the recall index drops
         what's gone at once (core/recall_index.drop_gone). A change that
@@ -794,6 +820,9 @@ class ActionCenter:
             return proposal  # already run on his standing yes: the caller gets what happened, done or failed
         if proposal.status != PROPOSED:
             raise ActionError(f"That was already {proposal.status}.")
+        this_turn = _THIS_TURN_ONLY.get()
+        if this_turn is not None and proposal_id not in this_turn:
+            raise Refused("Approve that on your phone or the PC: MIA Pocket can't approve a waiting card.")
         # The card as shown (WP-02, REQ-SEC-016): an approval is for exactly that card. Its kind, parameters or
         # sentence changed since it was made, or the screen approving it saw another card: nothing is done.
         if proposal.binding and binding_of(proposal.kind, proposal.params, proposal.summary) != proposal.binding:

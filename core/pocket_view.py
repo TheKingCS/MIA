@@ -69,10 +69,11 @@ def status(view) -> dict:
 
 def messages(conversation, after: str = "") -> list[dict]:
     """His conversation's messages for the 3DS: {id, role (user or mia), text, at}, the newest MESSAGES_SHOWN, or
-    those after the message whose id is `after` (an id is its place in the conversation)."""
+    those after the message whose id is `after` (an id is its place in the conversation). A message kept private or
+    personal is never sent, as the phone's history leaves it out."""
     rows = [{"id": f"m{i}", "role": "mia" if m.role == "assistant" else "user", "text": short(m.content),
              "at": m.timestamp} for i, m in enumerate(getattr(conversation, "messages", []) or [])
-            if m.role in ("user", "assistant")]
+            if m.role in ("user", "assistant") and not getattr(m, "privacy", "")]  # private and personal stay off it
     if after:
         found = next((i for i, r in enumerate(rows) if r["id"] == after), None)
         if found is not None:

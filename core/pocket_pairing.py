@@ -37,8 +37,9 @@ def _expire(now: float) -> None:
         _requests.pop(rid, None)
 
 
-def request(device_id: str, name: str = "", now: Optional[float] = None) -> dict:
-    """A new pairing request from a device: {request, code, expires_in}; ValueError with too many waiting or no device
+def request(device_id: str, name: str = "", now: Optional[float] = None, source: str = "") -> dict:
+    """A new pairing request from a device: {request, code, expires_in}; ValueError with too many waiting, one already
+    waiting from the same address (`source`: a second ask replaces it, so one host can't hold every slot), or no device
     id."""
     now = time.time() if now is None else now
     device_id = " ".join(str(device_id or "").split())[:40]
@@ -46,12 +47,15 @@ def request(device_id: str, name: str = "", now: Optional[float] = None) -> dict
         raise ValueError("Which device is pairing?")
     with _lock:
         _expire(now)
+        if source:  # one waiting request an address: asking again replaces it
+            for rid in [r for r, q in _requests.items() if q["state"] == "waiting" and q.get("source") == source]:
+                _requests.pop(rid, None)
         if sum(1 for q in _requests.values() if q["state"] == "waiting") >= MAX_OPEN:
             raise ValueError("Too many devices are waiting to pair; try again in a few minutes.")
         rid = secrets.token_urlsafe(12)
         code = f"{secrets.randbelow(1_000_000):06d}"
         _requests[rid] = {"device_id": device_id, "name": " ".join(str(name or "").split())[:60] or "MIA Pocket",
-                          "code": code, "at": now, "state": "waiting", "key": "", "profile_id": ""}
+                          "code": code, "at": now, "state": "waiting", "key": "", "profile_id": "", "source": source}
     return {"request": rid, "code": code, "expires_in": CODE_SECONDS}
 
 

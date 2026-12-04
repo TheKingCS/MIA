@@ -12,10 +12,11 @@ JSON, UTF-8. Every answer carries `"v": 1`; a 3DS app that sees a higher major v
 ## POST /api/pocket/v1/pair
 
 Asks to pair. No key needed. Body: `{"device_id": "mia-pocket-01", "name": "MIA Pocket"}`.
-Answer: `{"v": 1, "request": "<id>", "code": "482915", "expires_in": 300}`. MIA raises a notification with the
-code; Zac approves it by telling MIA "pair the device 482915" on the PC or the phone, which proposes the action
-`device.pair` (tier act_with_approval: a card only a person approves; the model can't). At most 3 requests wait
-at once (then 429). Codes live in memory only and run out after 5 minutes.
+Answer: `{"v": 1, "request": "<id>", "code": "482915", "expires_in": 300}`. MIA raises a notification that a
+device asks, never with the code: Zac reads the code off the 3DS's own screen and tells MIA "pair the device
+482915" on the PC or the phone, which proposes the action `device.pair` (act_with_approval, and press-only: a card
+pressed on a screen, never a spoken "approve it", never the model). One waiting request an address (asking again
+replaces it), at most 3 in all (then 429). Codes live in memory only and run out after 5 minutes.
 
 ## GET /api/pocket/v1/pair/{request}
 
@@ -45,7 +46,9 @@ His conversation with MIA (the same one as the phone's), the newest 20 or those 
 
 Body: `{"text": "how many eggs this week?"}` (500 characters at most). Runs the same turn as the phone, on his
 own view, waits for it (the 3DS gives up at 60 s and says so), and answers
-`{"v": 1, "reply": {"role": "mia", "text": "..."}}`.
+`{"v": 1, "reply": {"role": "mia", "text": "..."}}`. A turn from the 3DS never approves a card that was already
+waiting ("approve it" there answers "approve that on your phone or the PC"); her own changes inside the turn run as
+on the phone. Private and personal messages are never in `GET /messages`.
 
 ## GET /api/pocket/v1/missions
 

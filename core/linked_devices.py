@@ -46,8 +46,10 @@ PERSON, HOUSEHOLD, POCKET = "person", "household", "pocket"
 # What a household device's key may reach (WP-10): its live updates only, until the household display's own view is
 # built (WP-20) and its routes are added here. Anything else answers 403.
 HOUSEHOLD_ROUTES = ("/api/live",)
-# What MIA Pocket's key may reach (DEC-0299): its own routes only, so a lost 3DS reads his day and talks to MIA, never
-# anything else of his (settings, email, money, the browser).
+# What MIA Pocket's key may reach (DEC-0299): its own routes only (no settings, email or money routes). Its chat is a
+# turn with MIA like the phone's, so what he can ask her he can ask there; but a turn from it never approves a card
+# that was already waiting (core/actions.waiting_cards_held), never sees a private message, and pairing another device
+# is a press on a screen only. A lost 3DS: report it lost on the Sign-ins page and its key answers 410.
 POCKET_ROUTES = ("/api/pocket/v1",)
 
 

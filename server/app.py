@@ -670,7 +670,7 @@ SECURITY_HEADERS = {
 
 
 def create_app(context: AppContext) -> FastAPI:
-    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
+    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; a turn from it never approves a card already waiting; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
     /api/sensors/reading with their own key (core/sensors.py), a sketch sent to /api/inventions/sketch is read in
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
@@ -756,7 +756,7 @@ def create_app(context: AppContext) -> FastAPI:
         """MIA Pocket's listener on the home network (DEC-0299, core/phone_server.py's second listener, port
         `pocket.port`) serves only /api/pocket/v1: anything else that arrives on that port is answered 404, so the
         rest of MIA never leaves loopback."""
-        pocket_port = int(context.config.get("pocket.port", 0) or 0) if getattr(context, "config", None) else 0
+        pocket_port = getattr(app.state, "pocket_port", 0)  # the port its listener really bound (phone_server)
         here = (request.scope.get("server") or (None, None))[1]
         if pocket_port and here == pocket_port and not request.url.path.startswith("/api/pocket/v1/"):
             from fastapi.responses import JSONResponse
@@ -1395,19 +1395,22 @@ def create_app(context: AppContext) -> FastAPI:
     # "v": 1. Pairing needs no key (a person approves the code it shows: core/pocket_pairing.py); the rest take the
     # device key, whose "pocket" scope reaches nothing else (core/linked_devices.POCKET_ROUTES).
     @app.post("/api/pocket/v1/pair")
-    def pocket_pair(body: dict) -> dict:
+    def pocket_pair(body: dict, request: Request) -> dict:
         from core import pocket_pairing
 
         try:
-            asked = pocket_pairing.request(str(body.get("device_id") or ""), str(body.get("name") or ""))
+            asked = pocket_pairing.request(str(body.get("device_id") or ""), str(body.get("name") or ""),
+                                           source=request.client.host if request.client else "")
         except ValueError as problem:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS if "waiting" in str(problem)
                                 else status.HTTP_400_BAD_REQUEST, str(problem)) from None
         if context.notifications is not None:  # he pressed Pair on it just now: told directly, not through the gate
+            # Never the code itself: he approves by reading it off the 3DS's own screen, so a device that only
+            # asked can't be approved from this notification (a code here would prove nothing).
             context.notifications.notify(
-                "MIA Pocket wants to pair", f"A device asks to pair with MIA: code {asked['code']}. Approve it by "
-                f"saying \"pair the device {asked['code']}\" if that's yours; the code lasts 5 minutes.",
-                source="pocket")
+                "MIA Pocket wants to pair", "A device asks to pair with MIA. If it's yours, tell MIA \"pair the device\" "
+                "and the 6-digit code its screen shows, then press Approve; if it isn't, ignore this: the code runs out "
+                "in 5 minutes.", source="pocket")
         return {"v": 1, **asked}
 
     @app.get("/api/pocket/v1/pair/{request_id}")
@@ -1447,7 +1450,11 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "Type something first.")
         view = view_for(context, profile_id)
         conversation = conversation_for(profile_id, view)
-        with conversation_lock((profile_id, conversation.conversation_id)), app.state.turn_lock:
+        from core.actions import waiting_cards_held
+
+        # The 3DS's key sits on its SD card: a turn from it never approves a card that was already waiting
+        # ("approve it" there would pair another device or run his cards); her own in-turn changes run as usual.
+        with conversation_lock((profile_id, conversation.conversation_id)), app.state.turn_lock, waiting_cards_held():
             turn: AssistantTurn = run_assistant_turn(view, conversation, text, "pocket")
             after_phone_turn(conversation, text, view)
         replies = turn.replies if turn.llm_available else turn.replies + [LLM_UNAVAILABLE_REPLY]

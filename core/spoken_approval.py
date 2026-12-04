@@ -49,7 +49,7 @@ def parse(text: str) -> Optional[tuple[str, Optional[int], bool]]:
 
 NUMBERS_LAST = 120  # seconds the numbers he was read stay his to use
 _read_out: dict = {}  # person -> (when, [proposal ids in the order read])
-_NEEDS_PRESS = frozenset({"lab.approve", "browser.commit"})
+_NEEDS_PRESS = frozenset({"lab.approve", "browser.commit", "device.pair", "pocket.access"})  # a device let in: a press
 
 
 def needs_press(kind: str) -> bool:

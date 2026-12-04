@@ -5,7 +5,7 @@ tests.test_iou_book
 Money people owe him (DEC-0301): the store (core/iou_book.py: add, pay back in part or all, remove, read by person),
 its actions (core/iou_actions.py: iou.add, iou.paid, iou.delete, each refused in plain words when it can't be done),
 "who owes me?" with his orders' and his IOUs together (core/receivables.say), and the words that reach them
-(core/assistant_turn: `_IOU_SAID`, `_IOU_PAID`, `_IOU_ASK`).
+(core/assistant_turn: `_IOU_SAID`, `_IOU_PAID`, `_IOU_ASK`), never a pronoun as a person and a part paid back as part.
 """
 
 from __future__ import annotations
@@ -84,3 +84,12 @@ def test_paid_back_only_by_someone_who_owes_him(tmp_path):
     assert ran == []
     context.ious.add("Sarah", 30)
     assert assistant_turn._told_reply(context, "Sarah paid me back $20") == "ok" and ran == ["iou_paid"]
+
+
+def test_a_pronoun_is_never_a_person_and_part_paid_is_part():
+    """The review's cases: "He owes me $50" or "Everyone owes me $5" keep no IOU for "He"; "My brother" with a capital
+    counts; "gave me the $20 back" pays $20, not the whole of it."""
+    for said in ("He owes me $50", "She owes me $20 for lunch", "Everyone owes me $5", "They owe me $10"):
+        assert not assistant_turn._IOU_SAID.match(said), said
+    assert assistant_turn._IOU_SAID.match("My brother owes me $1,000").group("who") == "My brother"
+    assert assistant_turn._IOU_PAID.match("Mike gave me the $20 back").group("n3") == "20"

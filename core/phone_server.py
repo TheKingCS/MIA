@@ -262,8 +262,8 @@ class PhoneServer:
     def start_pocket(self) -> bool:
         """MIA Pocket's listener (DEC-0299): when `pocket.enabled`, the same app served on the home network (the
         PC's own address on it, or `pocket.host`) at `pocket.port`, where server/app.py's gate answers only
-        /api/pocket/v1 and the device key's scope reaches nothing else. Off by default; never raises (problems land in
-        last_error). Returns whether it's running."""
+        /api/pocket/v1 (on the port it really bound, kept as the app's `pocket_port`) and the device key's scope
+        reaches nothing else. Off by default; never raises (problems land in last_error). Returns whether it's running."""
         if not bool(self.config.get("pocket.enabled", False)) or self._app is None:
             return False
         if getattr(self, "_pocket_thread", None) is not None and self._pocket_thread.is_alive():
@@ -285,19 +285,23 @@ class PhoneServer:
             self.last_error = f"MIA Pocket couldn't start: {problem}"
             log.exception("MIA Pocket listener: couldn't start")
             return False
+        self._app.state.pocket_port = port  # the gate answers only Pocket's routes on the port it really bound
         self._pocket_thread = threading.Thread(target=self._pocket_server.run, daemon=True, name="mia-pocket-listener")
         self._pocket_thread.start()
         log.info("MIA Pocket listener on %s:%d (Pocket routes only).", host, port)
         return True
 
     def stop_pocket(self) -> None:
-        """Stops MIA Pocket's listener (the phone server stays), waiting up to 5 seconds for its thread."""
+        """Stops MIA Pocket's listener (the phone server stays), waiting up to 5 seconds for its thread, and clears the
+        app's `pocket_port` so the gate stops matching it."""
         pocket = getattr(self, "_pocket_server", None)
         if pocket is not None:
             pocket.should_exit = True
             if getattr(self, "_pocket_thread", None) is not None:
                 self._pocket_thread.join(timeout=5)
         self._pocket_server = self._pocket_thread = None
+        if self._app is not None:
+            self._app.state.pocket_port = 0
 
     @property
     def pocket_running(self) -> bool:

@@ -1789,13 +1789,15 @@ def _unit_one(unit) -> str:
 
 # money owed to him (DEC-0301, Zac 2026-12-04): "Mike owes me $50 for the saw", "I lent Mike $50", "Mike paid me back
 # $20", "how much does Mike owe me?" (core/iou_book); a person by name or by who he is to him
-_IOU_WHO = (r"(?P<who>(?:my |our )?(?:brother|sister|son|daughter|dad|father|mom|mother|uncle|aunt|cousin|friend|"
-            r"neighbou?r|buddy|boss|coworker|landlord|tenant)(?: [A-Z][a-z]+)?|[A-Z][a-z]+(?: [A-Z][a-z]+)?)")
+# a person: "my brother", "Mike", "Uncle Jim"; never a pronoun or "everyone" (the review: "He owes me $50" kept "He")
+_IOU_WHO = (r"(?P<who>(?:[Mm]y |[Oo]ur )?(?:brother|sister|son|daughter|dad|father|mom|mother|uncle|aunt|cousin|friend|"
+            r"neighbou?r|buddy|boss|coworker|landlord|tenant)(?: [A-Z][a-z]+)?|(?!(?:He|She|They|It|We|You|I|Everyone|"
+            r"Everybody|Someone|Somebody|Nobody|That|This|There|What|Who)\b)[A-Z][a-z]+(?: [A-Z][a-z]+)?)")
 _IOU_SAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:" + _IOU_WHO + r" (?:still )?owes me|[Ii] (?:lent|loaned|fronted|spotted) "
                        + _IOU_WHO.replace("?P<who>", "?P<who2>") + r") \$\s?(?P<n>\d[\d,]*(?:\.\d\d)?)(?: (?:for|on) "
                        r"(?P<what>[a-z][a-z0-9' -]{1,60}?))?\s*[.!]?\s*$")
 _IOU_PAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?" + _IOU_WHO + r" (?:paid|gave) me (?:back )?(?:\$\s?(?P<n>\d[\d,]*(?:\.\d\d)?) "
-                       r"back|back(?: \$\s?(?P<n2>\d[\d,]*(?:\.\d\d)?))?|the (?:money|\$\s?\d[\d,]*) (?:back|he owed|she "
+                       r"back|back(?: \$\s?(?P<n2>\d[\d,]*(?:\.\d\d)?))?|the (?:money|\$\s?(?P<n3>\d[\d,]*(?:\.\d\d)?)) (?:back|he owed|she "
                        r"owed|they owed))\s*[.!]?\s*$")
 _IOU_ASK = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Hh]ow much (?:money )?(?:does|do) " + _IOU_WHO + r" (?:still )?owe me|[Ww]hat "
                       r"(?:does|do) " + _IOU_WHO.replace("?P<who>", "?P<who2>") + r" (?:still )?owe me|[Dd]oes "
@@ -2033,7 +2035,7 @@ def _told_reply(context, prompt: str):
     his off its stock (`_USED_MATERIAL`: adjust_material_quantity, its name's words said, never a unit's
     word alone; a unit said must be the stock's own, none said only for a stock counted in pieces). Money owed to him (DEC-0301): "Mike owes me $50
     for the saw" or "I lent Mike $50" is add_iou (`_IOU_SAID`), "Mike paid me back $20" iou_paid (`_IOU_PAID`, only
-    for someone who owes him)."""
+    for someone who owes him; "gave me the $20 back" pays $20; a pronoun is never a person)."""
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
@@ -2220,7 +2222,8 @@ def _told_reply(context, prompt: str):
         repaid = _IOU_PAID.match(said)
         book = getattr(context, "ious", None)
         if repaid and has("iou_paid") and book is not None and book.owed_by(repaid.group("who")):
-            amount = repaid.group("n") or repaid.group("n2")  # only someone who owes him: an order's payment isn't this
+            # only someone who owes him: an order's payment isn't this; "the $20 back" pays $20, not all of it
+            amount = repaid.group("n") or repaid.group("n2") or repaid.group("n3")
             return actions.execute(context, "iou_paid", {"who": repaid.group("who"),
                                                           "amount": float(amount.replace(",", "")) if amount else ""})
         used = _USED_MATERIAL.match(said)
