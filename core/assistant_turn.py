@@ -4903,6 +4903,16 @@ _OWN_TOOLS = (
                              r"what needs doing (?:today|this morning)|what(?:'s| is) on (?:my|the) (?:list|plate|to-?do "
                              r"list) (?:for )?today|what (?:do|have) (?:i|we) got (?:going on )?today)\s*[?.!]*\s*$", re.I),
      False),
+    # a whole-turn sweep, 2026-12-04 (sweep 160): each went to the model; each its own row, so the older ones stay
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:do|work on|get done|tackle) (?:today|this "
+                             r"morning)\s*[?.!]*\s*$", re.I), False),
+    ("solar_made", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my|our|the) solar (?:making|producing|putting out|"
+                              r"generating)(?: (?:today|right now|now))?\s*[?.!]*\s*$", re.I), False),
+    ("list_missions", re.compile(r"^\s*(?:hey mia,? )?(?:what missions (?:do (?:i|we) have|have (?:i|we) got|are (?:open|active))|what(?:'s| is|"
+                                 r" are) (?:my|our) (?:next |current |active |open )?missions?|(?:show|list|read) (?:me )?"
+                                 r"my missions)\s*[?.!]*\s*$", re.I), False),
+    ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
+                                     r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
                                     r"for itself|how much (?:money )?(?:does|did) (?:the |my |our )?(?:homestead|farm) "
                                     r"(?:make|bring in|earn)(?: (?:me|us))?(?: a year| this year| this month| last month)?|is (?:the |my |our )?(?:homestead|farm) (?:worth it|making (?:money|a "

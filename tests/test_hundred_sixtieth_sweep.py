@@ -7,6 +7,9 @@ produce this year?", "is anything wrong in the greenhouse?", "pair my 3DS" and "
 model. Now steps this week are his health record's (get_health), the greenhouse's produce is the year's harvest (the
 node's included, harvest_this_year), "anything wrong" is the greenhouse's status, and MIA Pocket's switch and pairing
 are their cards (pocket_access, pair_device), each for his press; "pair my 3DS" with no code says how to get one.
+Then "what should I do today?" (the today plan), "what's my solar making today?", "what missions do I have?" and
+"how much have I saved toward the tractor?" (his savings goals), each its own new row; "how many eggs this week?"
+stays the egg count's (core/assistant_actions direct_lookup).
 """
 
 from __future__ import annotations
@@ -63,3 +66,20 @@ def test_pocket_said_reaches_its_card(monkeypatch):
     assert assistant_turn._told_reply(context, "pair the device 482 915") == "card"
     assert ran == [("pocket_access", {"on": False}), ("pair_device", {"code": "482915"})]
     assert "6-digit code" in assistant_turn._told_reply(context, "pair my 3DS") and len(ran) == 2
+
+
+def test_the_rest_of_the_sweep():
+    """"What should I do today?" is the today plan, "what's my solar making today?" the solar's, "what missions do I
+    have?" the journal, "how much have I saved toward the tractor?" his savings goals; their near misses never, and
+    "how many eggs this week?" stays the egg count's (never the flock's summary, tests/test_twenty_first_sweep.py)."""
+    rows = {"get_today": ("what should I do today?", "what should we tackle this morning?"),
+            "solar_made": ("what's my solar making today?", "what is the solar producing right now?"),
+            "list_missions": ("what missions do I have?", "what's my next mission?", "show me my missions"),
+            "get_savings_goals": ("how much have I saved toward the tractor?", "how much did we save for a new roof?")}
+    for name, sentences in rows.items():
+        for said in sentences:
+            assert any(n == name and r.search(said) for n, r, *_ in assistant_turn._OWN_TOOLS), (name, said)
+    for said in ("what should I do today with the kids?", "how many eggs in a dozen?", "what's my mission in life?",
+                 "how much have I saved?"):
+        assert not any(n in rows and r.search(said) for n, r, *_ in assistant_turn._OWN_TOOLS), said
+    assert not any(n == "get_eggs" and r.search("how many eggs this week?") for n, r, *_ in assistant_turn._OWN_TOOLS)
