@@ -335,8 +335,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
   own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
   into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs
-  MSYS2's gcc). Next: Phase 3's module grid from the concept (Missions, Homestead read only), once the screens have
-  been seen in Azahar (0zzC). Every call to MIA runs on the link's own thread (src/worker.c), so the screens never
+  MSYS2's gcc; Windows' Smart App Control now refuses the just-built test program, so on the PC it skips and says
+  so). Phase 3's first cut built (1c77c561): Missions (the quest journal) and Homestead (the greenhouse, read only)
+  on the PC and the 3DS. Next: the concept's icon grid on Home, Chat history scrolling, Tools, POST /actions; and
+  marking simulated greenhouse readings needs the node's export to say so (homestead/). See the screens in Azahar
+  first (0zzC). Every call to MIA runs on the link's own thread (src/worker.c), so the screens never
   wait on the network; the thread itself is compiled only (the host simulation drives link.c directly).
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity

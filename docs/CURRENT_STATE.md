@@ -254,7 +254,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (`mia-pocket.3dsx`, devkitPro through MSYS2 at C:\msys64). Phase 2 (DEC-0299, 2026-12-04) implemented and
   compiled: PC routes, pocket key scope, pairing by an approved code, Settings switch; on the 3DS address entry,
   pairing, Home status, Chat, unpair. The link's C code passes the whole flow against the real server on the PC
-  (tests/test_pocket_client_sim.py); the screens not yet seen in Azahar (0zzC) or on the console (Luma3DS, 0zzD).
+  (tests/test_pocket_client_sim.py); Phase 3's first cut (Missions, Homestead read only) built the same way; every call
+  on the link's own thread (worker.c). The screens not yet seen in Azahar (0zzC) or on the console (Luma3DS, 0zzD).
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
