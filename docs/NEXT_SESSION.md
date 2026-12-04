@@ -332,6 +332,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then (sweeps 155 to 158): builds, materials used, the greenhouse's readings, his last time, sleep, weight,
   habits. Still the model's: water drunk and steps (no record of either: a feature to ask Zac about), "quiz me",
   books read, the greenhouse's fan (the node's to switch, with his yes), what the greenhouse produced.
+  Then (sweeps 159 and 160, 2026-12-04): every task a mission (DEC-0300), money owed (DEC-0301), water and steps
+  (DEC-0302); steps this week, the greenhouse's year and status, MIA Pocket by voice, today's plan, solar now,
+  missions, savings toward a thing (559c7243, d9a183af). tools/turn_probe needs PYTHONIOENCODING=utf-8 on Windows
+  (an arrow in a reply stopped it). Still the model's: "quiz me", books read, the greenhouse's fan, how long off
+  grid, "what's due on the truck?", rain so far, "what's the battery at?" (whose battery: left alone).
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
   own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
   into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs
