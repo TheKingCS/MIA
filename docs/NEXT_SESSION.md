@@ -337,6 +337,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   missions, savings toward a thing (559c7243, d9a183af). tools/turn_probe needs PYTHONIOENCODING=utf-8 on Windows
   (an arrow in a reply stopped it). Still the model's: "quiz me", books read, the greenhouse's fan, how long off
   grid, "what's due on the truck?", rain so far, "what's the battery at?" (whose battery: left alone).
+  Then (sweeps 161 and 162): rain so far from his gauge (weather_watch.rain_said), one thing's upkeep
+  (maintenance_said.due_for), and how long his stores carry him off grid (core/offgrid_runway: power, water,
+  propane, the weakest named; 9d5a6ada, 708022bf). Next for the runway: food stores (no days-of-food figure exists:
+  the pantry has no calories per unit), and the greenhouse's fan stays the node's.
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
   own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
   into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs
