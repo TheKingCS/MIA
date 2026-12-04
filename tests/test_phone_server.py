@@ -1,6 +1,7 @@
 """
 Phone access from Settings (core/phone_server.py): starting and stopping
-the real server live, the Tailscale checks, and the status checklist.
+the real server live, the Tailscale checks, the status checklist, and MIA
+Pocket's switch (saved, never on loopback, DEC-0299).
 """
 
 import json
@@ -190,3 +191,18 @@ def test_mia_gives_herself_a_console_when_there_is_none(monkeypatch):
     print("goes nowhere")  # no crash
     sys.stdout.isatty(), sys.stderr.isatty()  # asking is what crashed; the answer differs (Windows' NUL says yes)
     assert sys.stdout is not None and sys.stderr is not None
+
+
+def test_mia_pocket_is_switched_saved_and_never_on_loopback(ctx, tmp_path):
+    """MIA Pocket's switch saves pocket.enabled; its listener refuses a loopback address (it's for the home network,
+    and the PC's address is what the 3DS needs), and switching off stops it with the phone server left as it was."""
+    ctx.config.set("pocket.host", "127.0.0.1")
+    ctx.config.set("pocket.port", free_port())
+    assert ctx.phone_server.pocket_address() == ""
+    assert not ctx.phone_server.set_pocket_enabled(True)
+    assert json.loads((tmp_path / "config.json").read_text())["pocket"]["enabled"] is True
+    assert "home-network address" in ctx.phone_server.last_error and not ctx.phone_server.pocket_running
+    assert ctx.phone_server.running  # it started the phone server it needs (loopback only)
+    assert not ctx.phone_server.set_pocket_enabled(False)
+    assert json.loads((tmp_path / "config.json").read_text())["pocket"]["enabled"] is False
+    ctx.phone_server.stop()

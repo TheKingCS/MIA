@@ -52,6 +52,21 @@ is git-ignored.
 - `src/theme.h`, `src/theme.c`: the Aquatic glass look and drawing helpers.
 
 - `src/companion.h`, `src/companion.c`: MIA herself, the robot cat from Zac's concept (DEC-0303), drawn in code.
+- `src/net.h`, `src/net.c`: plain HTTP/1.1 to MIA over `soc:U`, connecting without blocking (4 s), each wait bounded.
+- `src/json.h`, `src/json.c`: a small reader for MIA's flat answers (no dependency).
+- `src/store.h`, `src/store.c`: MIA's address and the device key, `sdmc:/3ds/mia-pocket/link.txt`.
+- `src/link.h`, `src/link.c`: pairing, the status polls, chat, unpair, 401 and 410.
 
-Phase 2 adds `src/net.c` (HTTP over `soc:U`), `src/json.c` (jsmn) and `src/store.c` (the device key and settings
-on the SD card, `sdmc:/3ds/mia-pocket/`).
+## Linking it to MIA
+
+1. On the PC, Settings > MIA Pocket: tick "Let MIA Pocket (the 3DS) reach MIA on the home network" (or tell MIA
+   "turn on MIA Pocket" and approve the card). It shows the address to type, like `192.168.1.20:8766`. Windows may
+   ask once whether Python may accept connections on private networks: allow it.
+2. On the 3DS, Home > Set MIA's address (the number pad has `.` and `:`), then Pair with MIA. It shows a code.
+3. Tell MIA "pair the device" and the code, and approve the card. The 3DS collects its key within 3 seconds.
+
+## Testing the link without a 3DS
+
+`tests/test_pocket_client_sim.py` builds `src/link.c`, `net.c`, `json.c` and `store.c` for the PC with
+`firmware/host` (a stand-in for `<3ds.h>` and a driver, `link_sim.c`) and runs them against MIA's real server over
+a socket. On Windows it uses MSYS2's own gcc (`pacman -S gcc` in MSYS2; MinGW's has no `poll()`); on Linux any gcc.

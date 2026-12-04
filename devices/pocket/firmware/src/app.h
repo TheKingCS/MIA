@@ -1,7 +1,8 @@
 /*
  * MIA Pocket: the application's state, the five modules and the screens that draw them (screens.c). Navigation is
  * the bottom screen's tab bar (touch) or L and R; the top screen is MIA's: the companion, status and the module's
- * view. Until Phase 2 links it to MIA, every module says so honestly rather than show made-up data.
+ * view. Home and Chat are linked to MIA (Phase 2, link.c); Missions, Homestead and Tools say plainly that they come
+ * in Phase 3 rather than show made-up data.
  */
 #ifndef MIA_POCKET_APP_H
 #define MIA_POCKET_APP_H
@@ -9,8 +10,10 @@
 #include <3ds.h>
 #include <stdbool.h>
 
+#include "link.h"
+
 #define APP_NAME "MIA Pocket"
-#define APP_VERSION "0.1.0"
+#define APP_VERSION "0.2.0"
 #define DEVICE_ID "mia-pocket-01"
 
 typedef enum {
@@ -22,15 +25,10 @@ typedef enum {
     MOD_COUNT
 } Module;
 
-typedef enum {
-    LINK_NOT_PAIRED = 0, /* no device key yet (Phase 2: pairing) */
-    LINK_OFFLINE,        /* paired, MIA not reachable */
-    LINK_ONLINE          /* paired and reachable */
-} LinkState;
-
 typedef struct {
     Module module;
-    LinkState link;
+    Link link;          /* MIA on the PC: address, key, her answers (link.h) */
+    bool net;           /* the socket service started */
     u32 frame;          /* frames since start, for the companion's animation */
     u8 battery_level;   /* 0..5 from PTMU, 0 when unknown */
     bool charging;
@@ -42,7 +40,8 @@ extern const char *MODULE_NAMES[MOD_COUNT];
 
 /* Reads the battery and Wi-Fi state into the app (cheap: once a second is plenty). */
 void app_poll_system(App *app);
-/* Handles one frame's input: L/R and touch on the tab bar. */
+/* Handles one frame's input: L/R and touch on the tab bar, and the module's buttons (A or touch), which may open the
+ * keyboard or call MIA. Runs between frames, never while one is drawn. */
 void app_input(App *app, u32 down, const touchPosition *touch);
 
 /* Draws the upper screen (MIA's: status, companion, the module's view) and the lower one (controls). */

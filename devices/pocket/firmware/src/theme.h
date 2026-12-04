@@ -28,6 +28,8 @@ void theme_panel(float x, float y, float w, float h);
 void theme_round(float x, float y, float w, float h, float r, u32 colour);
 /* Text in the system font at (x, y), scale s, in colour c. */
 void theme_text(float x, float y, float s, u32 c, const char *text);
+/* Text wrapped at words to `width` pixels. */
+void theme_text_wrapped(float x, float y, float s, u32 c, float width, const char *text);
 /* Text centred on x. */
 void theme_text_centred(float x, float y, float s, u32 c, const char *text);
 /* Loads the system font and the text buffer; frees them. */

@@ -600,6 +600,14 @@
   "action:water": {
    "status": "none",
    "why": "water.log is him saying what he drank (DEC-0302); his own word, nothing of MIA's to improve"
+  },
+  "action:device": {
+   "status": "none",
+   "why": "device.pair is a person approving a device's code (DEC-0299); a yes or no to a security step, nothing of MIA's to improve"
+  },
+  "action:pocket": {
+   "status": "none",
+   "why": "pocket.access is a person switching MIA Pocket's listener on or off (DEC-0299); a security switch, nothing of MIA's to improve"
   }
  }
 }

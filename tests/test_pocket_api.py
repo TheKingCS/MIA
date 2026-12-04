@@ -1,0 +1,148 @@
+"""
+tests.test_pocket_api
+=======================
+
+MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): pairing by a code a person approves
+(core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope
+reaching only /api/pocket/v1 (core/linked_devices.allows), the listener's gate answering nothing else on its port
+(server/app.py pocket_listener_gate), status and messages (core/pocket_view.py), and a long answer cut for its screen.
+"""
+
+from __future__ import annotations
+
+from types import SimpleNamespace as E
+
+import pytest
+from fastapi.testclient import TestClient
+
+import server.app as server_app_module
+from core import linked_devices, pocket_pairing, pocket_view
+from tests.test_server_app import _FakeLLM, _FakeVoice, _profile_id, context  # noqa: F401  (the fixture)
+
+
+@pytest.fixture(autouse=True)
+def _no_requests_left():
+    """Each test starts with no pairing waiting."""
+    pocket_pairing._reset()
+    yield
+    pocket_pairing._reset()
+
+
+def _paired(client, context) -> str:
+    """Pairs a 3DS the way it would: asks, a person approves the code, it collects its key."""
+    asked = client.post("/api/pocket/v1/pair", json={"device_id": "mia-pocket-01", "name": "Zac's 3DS"}).json()
+    assert asked["v"] == 1 and len(asked["code"]) == 6
+    assert client.get(f"/api/pocket/v1/pair/{asked['request']}").json()["state"] == "waiting"
+    pocket_pairing.approve(context.config, asked["code"], _profile_id(context))
+    got = client.get(f"/api/pocket/v1/pair/{asked['request']}").json()
+    assert got["state"] == "approved" and got["key"]
+    assert client.get(f"/api/pocket/v1/pair/{asked['request']}").json()["state"] == "expired"  # once only
+    return got["key"]
+
+
+def test_pairing_by_a_code_and_the_key_reaches_only_pocket(context):  # noqa: F811
+    """The key collected once, kept as a hash of kind pocket; it reads status, and is refused anywhere else."""
+    context.voice, context.llm = _FakeVoice(), _FakeLLM()
+    client = TestClient(server_app_module.create_app(context))
+    key = _paired(client, context)
+    entry = context.config.get(linked_devices.KEY)[linked_devices.key_hash(key)]
+    assert entry["kind"] == "pocket" and entry["scope"] == linked_devices.POCKET
+    assert key not in str(context.config.get(linked_devices.KEY))
+    auth = {"Authorization": f"Bearer {key}"}
+    status = client.get("/api/pocket/v1/status", headers=auth)
+    assert status.status_code == 200 and status.json()["v"] == 1 and "live" in status.json()
+    assert client.get("/api/today", headers=auth).status_code == 403
+    assert client.get("/api/pocket/v1/status").status_code == 401
+
+
+def test_a_wrong_code_and_too_many_waiting():
+    """No request waits with a wrong code; a fourth waiting request is refused."""
+    with pytest.raises(ValueError):
+        pocket_pairing.approve(E(get=lambda k, d=None: {}, set=lambda k, v: None, save=lambda: None), "000000", "p1")
+    for n in range(pocket_pairing.MAX_OPEN):
+        pocket_pairing.request(f"device-{n}")
+    with pytest.raises(ValueError):
+        pocket_pairing.request("one-more")
+
+
+def test_a_code_runs_out():
+    """Past CODE_SECONDS a request is gone."""
+    asked = pocket_pairing.request("mia-pocket-01", now=1000.0)
+    assert pocket_pairing.poll(asked["request"], now=1000.0 + pocket_pairing.CODE_SECONDS + 1)["state"] == "expired"
+
+
+def test_the_listener_answers_only_pocket(context):  # noqa: F811
+    """On Pocket's port (the test client's own, 80, standing in), anything but /api/pocket/v1 is 404."""
+    context.config.set("pocket.port", 80)
+    client = TestClient(server_app_module.create_app(context))
+    assert client.get("/api/setup").status_code == 404
+    assert client.post("/api/pocket/v1/pair", json={"device_id": "mia-pocket-01"}).status_code == 200
+
+
+def test_pocket_scope_routes():
+    """The scope's own routes only."""
+    assert linked_devices.allows(linked_devices.POCKET, "/api/pocket/v1/status")
+    assert linked_devices.allows(linked_devices.POCKET, "/api/pocket/v1/messages?after=m3")
+    assert not linked_devices.allows(linked_devices.POCKET, "/api/actions")
+    assert not linked_devices.allows(linked_devices.POCKET, "/api/pocket/v1x")
+
+
+def test_short_and_messages():
+    """A long answer cut at a sentence with where to read the rest; the newest messages, or those after an id."""
+    long = "One. " * 200
+    cut = pocket_view.short(long)
+    assert cut.endswith("(more on your phone)") and len(cut) <= pocket_view.SHORT_CHARS + 25
+    convo = E(messages=[E(role="user", content="hi", timestamp="t1"), E(role="assistant", content="Hello.", timestamp="t2"),
+                        E(role="system", content="x", timestamp="t3")])
+    rows = pocket_view.messages(convo)
+    assert [r["role"] for r in rows] == ["user", "mia"]
+    assert pocket_view.messages(convo, "m0") == [rows[1]]
+
+
+def test_a_message_from_the_3ds_is_answered(context):  # noqa: F811
+    """A paired 3DS sends a message; MIA's turn answers it (here a sentence answered in code), and it's in the
+    conversation the 3DS reads back."""
+    context.voice, context.llm = _FakeVoice(), _FakeLLM()
+    client = TestClient(server_app_module.create_app(context))
+    auth = {"Authorization": f"Bearer {_paired(client, context)}"}
+    sent = client.post("/api/pocket/v1/messages", json={"text": "what time is it?"}, headers=auth)
+    assert sent.status_code == 200 and sent.json()["v"] == 1
+    assert sent.json()["reply"]["role"] == "mia" and sent.json()["reply"]["text"].startswith("It's ")
+    read = client.get("/api/pocket/v1/messages", headers=auth).json()["messages"]
+    assert [m["role"] for m in read[-2:]] == ["user", "mia"] and read[-2]["text"] == "what time is it?"
+    assert client.post("/api/pocket/v1/messages", json={"text": "  "}, headers=auth).status_code == 400
+
+
+class _FakeServer:
+    """A phone server that records the Pocket switch instead of listening."""
+
+    def __init__(self, starts: bool = True):
+        """`starts`: whether switching it on succeeds."""
+        self.starts, self.calls, self.last_error = starts, [], "port 8766 is already in use"
+
+    def set_pocket_enabled(self, on):
+        """Records the switch; whether it's listening after."""
+        self.calls.append(on)
+        return on and self.starts
+
+    def pocket_address(self):
+        """A home-network address, as the 3DS would type it."""
+        return "192.168.1.20:8766"
+
+
+def test_the_access_switch_is_a_card_and_says_the_address():
+    """pocket_access never switches on by itself (a card for his yes); approved, it switches the listener and says
+    the address to type into the 3DS; a listener that can't start is said, and off is off."""
+    proposed = []
+    ctx = E(config=E(get=lambda key, default=None: False), phone_server=_FakeServer(),
+            actions=E(propose=lambda c, kind, params: proposed.append((kind, params)) or E(summary="Let MIA Pocket in")))
+    said = pocket_pairing._access_tool(ctx, {"on": True})
+    assert proposed == [("pocket.access", {"on": True})] and "waiting for your yes" in said
+    assert ctx.phone_server.calls == []
+    assert "already off" in pocket_pairing._access_tool(ctx, {"on": "off"})
+    assert "192.168.1.20:8766" in pocket_pairing._execute_access(ctx, {"on": True})
+    assert "off" in pocket_pairing._execute_access(ctx, {"on": False}) and ctx.phone_server.calls == [True, False]
+    from core.actions import ActionError
+
+    with pytest.raises(ActionError, match="already in use"):
+        pocket_pairing._execute_access(E(phone_server=_FakeServer(starts=False)), {"on": True})

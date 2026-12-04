@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2270 files, 470,229 lines; 2270 files describe themselves; 24,814 of 24,960 classes and functions are documented.
+2274 files, 471,054 lines; 2274 files describe themselves; 24,864 of 25,010 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-853 files, 257,313 lines; 12,032 of 12,110 classes and functions documented
+855 files, 257,729 lines; 12,057 of 12,135 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -551,6 +551,8 @@
 - `core/plan_price.py`: What a Planner build would cost, and what to charge for it (Jarvis brainstorm 5.1; Zac, 2026-11-23: "my businesses skills"): from the build's own material list at his size (core/plan_library.detail, its quantities from core/build_calcs.py), every material priced at what it costs him (the workshop's 
 - `core/planting_now.py`: What to plant now, and when to plant one crop (Jarvis brainstorm, round 5), for crops he hasn't planned yet: "what can I plant now?", "when should I plant potatoes?", "is it too late for tomatoes?". The Planner's crop calendar (core/garden_plans.py `CROPS`, from US land-grant extension planting cale
 - `core/play_actions.py`: Recreation (core/recreation.py, DEC-0098) through the action contract (core/actions.py): `play.log` (a game or sport played) and `play.delete`. The log writes through atomic_write_text, so "undo that" takes it back. Children play too: both are child-safe.
+- `core/pocket_pairing.py`: Pairing MIA Pocket, the 3DS, with a code instead of a password (DEC-0299, devices/pocket/docs/api-contract.md).
+- `core/pocket_view.py`: What MIA Pocket, the 3DS, is sent (DEC-0299, devices/pocket/docs/api-contract.md): small answers for a small screen and a 64 MB console, assembled from what MIA already says elsewhere, never a second copy of anything.
 - `core/port_scanner.py`: Pure-Python TCP connect-scan port scanner — docs/ROADMAP.md milestone 11.5, Field Kit's Security/Network Toolkit. Deliberately doesn't wrap `nmap`: `nmap` isn't installed in this dev sandbox and can't be added without sudo (the same "no sudo" wall as every other missing system package this project h
 - `core/portal_pictures.py`: The picture inside each portal in the Nexus, chosen by the person (DEC-0140's "portal pictures painted by MIA"; since DEC-0153 the Nexus's portals are the person's Living Worlds stories, core/web_nexus.worlds, and the word "area" in the setting and the action means a portal's id).
 - `core/post_queue.py`: Posts drafted (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 7): his finished builds and products as short posts for him to share, kept in a queue for his yes. Nothing is posted by MIA: he copies one and posts it himself, then marks it posted, or skips it.
@@ -864,7 +866,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,301 lines; 68 of 68 classes and functions documented
+2 files, 5,383 lines; 68 of 68 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1001,7 +1003,7 @@
 
 ## modules/: the desktop's apps, one folder each
 
-93 files, 22,641 lines; 1,025 of 1,025 classes and functions documented
+93 files, 22,682 lines; 1,028 of 1,028 classes and functions documented
 
 - `modules/__init__.py`: Every feature of MIA (Assistant, Files, Notes, Maps, etc.) lives here as an independent package. Each module package must:
 - `modules/assistant/__init__.py`: The assistant app's package: its screen and behaviour are in module.py (Assistant Chat UI — docs/ROADMAP.md milestones 5.2 (text chat), 5.3 (voice), 5.4 (device-help grounding), and 5.5 (tool use / action execution). A chat screen (). core/module_manager.py finds it by that file.
@@ -1153,7 +1155,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1002 files, 129,338 lines; 10,400 of 10,468 classes and functions documented
+1004 files, 129,624 lines; 10,422 of 10,490 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1749,7 +1751,7 @@
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
 - `tests/test_phone_history.py`: Phone conversations in the desktop's History, open screens refreshing after changes made elsewhere (core/main_thread.py, ModuleBase.refresh, MainWindow), and per-turn timings for the phone.
 - `tests/test_phone_ready.py`: DEC-0019 (2026-10-07): MIA's engine runs on the phone. The phone has no Qt, no desktop voice, no Plaid, no psutil, no offline library and no Web Push sender, so the engine and server must start, serve every screen and take an action without any of them. This builds both in a fresh process with those
-- `tests/test_phone_server.py`: Phone access from Settings (core/phone_server.py): starting and stopping the real server live, the Tailscale checks, and the status checklist.
+- `tests/test_phone_server.py`: Phone access from Settings (core/phone_server.py): starting and stopping the real server live, the Tailscale checks, the status checklist, and MIA Pocket's switch (saved, never on loopback, DEC-0299).
 - `tests/test_phone_voice_js.py`: Runs server/static/voice.js (the phone's microphone/end-of-speech/WAV code) under Node via tests/js/voice_harness.js, and checks the WAV it produces against the server's own validator — so the phone and the computer at home are proven to agree on the audio format. Skipped when Node isn't installed.
 - `tests/test_picture_of_you.py`: The picture of him (core/picture_of_you.py, DEC-0290): his memories grouped with how each is known and where from, his skills by level, what he's learning, how he likes answers; said in a few sentences for "what do you know about me?", and the page wired in; his learning read from his own path book, *(1 undocumented)*
 - `tests/test_places.py`: Location quests (DEC-0028 #13): places with what arriving does; the phone only gets them when the person switched noticing on; arriving records it and clears the map's fog there; and the same by voice (core/assistant_game_actions.py).
@@ -1760,6 +1762,8 @@
 - `tests/test_plan_library.py`: The Library's plans shelf (core/plan_library.py) and the material lists behind it (core/build_calcs.py): boards packed into stock lengths, each calculator's counts checked by hand, plans found by name, kept and read from files, a shopping list against the workshop's stock, the tools, the homestead, 
 - `tests/test_plan_price.py`: What a Planner build costs and what to charge (core/plan_price.py, brainstorm 5.1): its materials priced from his workshop (whole quantities: what's on hand gets used too), those with no price named, his hours at his rate, his margin, through his quotes' own arithmetic; without his labor in it, a fl *(1 undocumented)*
 - `tests/test_planting_now.py`: What to plant now and when to plant one crop (core/planting_now.py), from his last spring frost: each crop's next step (start indoors, transplant or sow) and its date, a step just past still fine, a window long past said so, the coming spring used once this one is well behind (a date saved with its 
+- `tests/test_pocket_api.py`: MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): pairing by a code a person approves (core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope reaching only /api/pocket/v1 (core/linked_devices.allows), the listener
+- `tests/test_pocket_client_sim.py`: MIA Pocket's own C link code (devices/pocket/firmware/src: net.c, json.c, store.c, link.c, unchanged) built for this computer (firmware/host: a stand-in for libctru's header, and link_sim.c driving it like the app's buttons) and run against MIA's real server over a real socket (DEC-0299): it pairs b
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c
 - `tests/test_portal_pictures.py`: Portal Pictures (core/portal_pictures.py, DEC-0140; the Nexus's portals are the person's stories since DEC-0153): the person puts one of their own paintings in a story's portal in the Nexus, or has MIA paint one for it, and can put it back to the original; each person's Nexus is their own. Uses the 
 - `tests/test_post_queue.py`: Posts drafted (core/post_queue.py; BUSINESS_DESK plan step 7): a build he finished in the last month is a post waiting for him, a recipe counted once however many times it's built, in words from his records only; he marks one posted or skips it, and nothing is posted by MIA; by voice too.

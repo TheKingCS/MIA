@@ -69,7 +69,9 @@
       "set_text_size",
       "theme_from_picture",
       "tweak_theme",
-      "use_backdrop"
+      "use_backdrop",
+      "pair_device",
+      "pocket_access"
     ],
     "actions": [
       "app.favorite",
@@ -90,7 +92,9 @@
       "system.restart_service",
       "theme.delete",
       "theme.import",
-      "theme.save"
+      "theme.save",
+      "device.pair",
+      "pocket.access"
     ],
     "tiers": {
       "add_starter_set": "act_within_grant",
@@ -145,7 +149,11 @@
       "theme_from_picture": "act_within_grant",
       "tweak_theme": "act_within_grant",
       "use_backdrop": "act_within_grant",
-      "restart_to_update": "act_with_approval"
+      "restart_to_update": "act_with_approval",
+      "pair_device": "act_with_approval",
+      "device.pair": "act_with_approval",
+      "pocket_access": "act_with_approval",
+      "pocket.access": "act_with_approval"
     },
     "outside": []
   },

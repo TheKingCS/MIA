@@ -18,7 +18,9 @@ Settings page:
 - when a phone last used MIA.
 
 Why it runs in-process on a thread, loopback-only, is unchanged; see
-start() below.
+start() below. MIA Pocket, the 3DS (DEC-0299), gets a second listener on the
+home network when `pocket.enabled` is on (`start_pocket`): the same app, whose
+gate answers only /api/pocket/v1 on that port.
 """
 
 from __future__ import annotations
@@ -38,6 +40,19 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 DEFAULT_PORT = 8765
+
+
+def lan_address() -> str:
+    """This PC's address on the home network (the one its default route uses; nothing is sent), or "" when it has
+    none. For MIA Pocket's listener (DEC-0299)."""
+    probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        probe.connect(("192.0.2.1", 9))  # TEST-NET-1: never routed anywhere, only picks the interface
+        return probe.getsockname()[0]
+    except OSError:
+        return ""
+    finally:
+        probe.close()
 _START_WAIT_SECONDS = 5.0
 
 
@@ -197,7 +212,8 @@ class PhoneServer:
         GUI thread with no new locking, an accepted simplification scoped
         to this opt-in feature. Loopback by default: the phone reaches MIA
         through `tailscale serve`, which adds HTTPS (needed for the phone's
-        microphone). Never raises: problems land in last_error."""
+        microphone). Never raises: problems land in last_error. Once started, MIA Pocket's
+        listener too when it's switched on (`start_pocket`)."""
         if self.running:
             return True
         self.last_error = ""
@@ -236,11 +252,78 @@ class PhoneServer:
             log.warning("Phone server: didn't start on %s:%d.", host, port)
             return False
         log.info("Phone server started on %s:%d.", host, port)
+        self.start_pocket()
         if not self._relay_registered:
             # Notifications also go out as phone push (Mobile Phase 2).
             register_notification_relay(self.context)
             self._relay_registered = True
         return True
+
+    def start_pocket(self) -> bool:
+        """MIA Pocket's listener (DEC-0299): when `pocket.enabled`, the same app served on the home network (the
+        PC's own address on it, or `pocket.host`) at `pocket.port`, where server/app.py's gate answers only
+        /api/pocket/v1 and the device key's scope reaches nothing else. Off by default; never raises (problems land in
+        last_error). Returns whether it's running."""
+        if not bool(self.config.get("pocket.enabled", False)) or self._app is None:
+            return False
+        if getattr(self, "_pocket_thread", None) is not None and self._pocket_thread.is_alive():
+            return True
+        import uvicorn
+
+        host = str(self.config.get("pocket.host", "") or "") or lan_address()
+        port = int(self.config.get("pocket.port", 8766) or 8766)
+        if not host or host.startswith("127."):
+            self.last_error = "MIA Pocket: this PC has no home-network address to listen on."
+            return False
+        if not port_free(host, port):
+            self.last_error = f"MIA Pocket: port {port} is already in use."
+            return False
+        try:
+            self._pocket_server = uvicorn.Server(uvicorn.Config(self._app, host=host, port=port, log_level="warning",
+                                                                log_config=None))
+        except Exception as problem:  # never take the desktop down with it
+            self.last_error = f"MIA Pocket couldn't start: {problem}"
+            log.exception("MIA Pocket listener: couldn't start")
+            return False
+        self._pocket_thread = threading.Thread(target=self._pocket_server.run, daemon=True, name="mia-pocket-listener")
+        self._pocket_thread.start()
+        log.info("MIA Pocket listener on %s:%d (Pocket routes only).", host, port)
+        return True
+
+    def stop_pocket(self) -> None:
+        """Stops MIA Pocket's listener (the phone server stays), waiting up to 5 seconds for its thread."""
+        pocket = getattr(self, "_pocket_server", None)
+        if pocket is not None:
+            pocket.should_exit = True
+            if getattr(self, "_pocket_thread", None) is not None:
+                self._pocket_thread.join(timeout=5)
+        self._pocket_server = self._pocket_thread = None
+
+    @property
+    def pocket_running(self) -> bool:
+        """Whether MIA Pocket's listener thread is alive."""
+        thread = getattr(self, "_pocket_thread", None)
+        return thread is not None and thread.is_alive()
+
+    def pocket_address(self) -> str:
+        """The address to type into MIA Pocket ("192.168.1.20:8766"), or "" when this PC has none on a home
+        network."""
+        host = str(self.config.get("pocket.host", "") or "") or lan_address()
+        if not host or host.startswith("127."):
+            return ""
+        return f"{host}:{int(self.config.get('pocket.port', 8766) or 8766)}"
+
+    def set_pocket_enabled(self, enabled: bool) -> bool:
+        """The switch for MIA Pocket (DEC-0299): saves `pocket.enabled` and starts or stops its listener now (it needs
+        the phone server running, for the desktop's web view or the phone). Returns whether it's listening after."""
+        self.config.set("pocket.enabled", bool(enabled))
+        self.config.save()
+        if not enabled:
+            self.stop_pocket()
+            return False
+        if self._app is None and not self.start():
+            return False
+        return self.start_pocket()
 
     def ensure_local(self) -> bool:
         """For the desktop's own web view (Phase 2, DEC-0012): make sure
@@ -278,7 +361,8 @@ class PhoneServer:
         return f"http://127.0.0.1:{self.port}"
 
     def stop(self) -> None:
-        """Asks the server to exit and waits for its thread (up to 5 seconds)."""
+        """Asks the server (and MIA Pocket's listener) to exit and waits for their threads (up to 5 seconds each)."""
+        self.stop_pocket()
         if self._server is not None:
             self._server.should_exit = True
         if self._thread is not None:

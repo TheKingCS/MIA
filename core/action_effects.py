@@ -47,6 +47,9 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     "system.restart_service": ("system", "compensable", "restarts one of her system services; it comes back up"),
     "system.power": ("system", "irreversible", "powers off or restarts the computer: whatever was open closes"),
     "system.apply_update": ("system", "compensable", "restarts into the staged update; the previous one stays bootable"),
+    # MIA Pocket (DEC-0299): a device given a key, a listener opened on the home network
+    "device.pair": ("system", "compensable", "gives a device a key to MIA's Pocket routes; unlinking it takes it back"),
+    "pocket.access": ("system", "compensable", "opens or closes MIA Pocket's listener on the home network"),
     # REQ-HW-014: her models in the model server's store, never his records
     "model.remove": ("device", "compensable", "removes one of her models from the model server; it can be fetched again"),
     "model.fetch": ("device", "compensable", "downloads one of her models again into the model server; it can be removed"),

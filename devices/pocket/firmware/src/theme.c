@@ -11,7 +11,7 @@ static C2D_Font g_font;
 
 void theme_init(void)
 {
-    g_text_buf = C2D_TextBufNew(4096);
+    g_text_buf = C2D_TextBufNew(8192);
     g_font = C2D_FontLoadSystem(CFG_REGION_USA);
 }
 
@@ -60,6 +60,14 @@ static void draw(float x, float y, float s, u32 c, const char *text, u32 flags)
 void theme_text(float x, float y, float s, u32 c, const char *text)
 {
     draw(x, y, s, c, text, 0);
+}
+
+void theme_text_wrapped(float x, float y, float s, u32 c, float width, const char *text)
+{
+    C2D_Text t;
+    C2D_TextFontParse(&t, g_font, g_text_buf, text);
+    C2D_TextOptimize(&t);
+    C2D_DrawText(&t, C2D_WithColor | C2D_WordWrap, x, y, 0, s, s, c, width);
 }
 
 void theme_text_centred(float x, float y, float s, u32 c, const char *text)

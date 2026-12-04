@@ -440,6 +440,7 @@ class SettingsModule(ModuleBase):
         self._refresh_breaks()
 
         self._build_phone_section(outer)
+        self._build_pocket_section(outer)
 
         backup_section = QLabel("Backup & Restore")
         backup_section.setObjectName("SettingsSectionHeader")
@@ -724,6 +725,46 @@ class SettingsModule(ModuleBase):
         tailscale = tailscale_info(status.port) if status.enabled else None
         self._phone_status_label.setText("\n".join(describe_status(status, tailscale, time.time())))
         self._copy_serve_button.setVisible(bool(tailscale and tailscale.running and not tailscale.serving_mia))
+
+    def _build_pocket_section(self, outer: QVBoxLayout) -> None:
+        """MIA Pocket (the 3DS, DEC-0299): the switch for its listener on the home network and the address to type
+        into it. Pairing itself is by the code the 3DS shows ("pair the device <code>")."""
+        header = QLabel("MIA Pocket")
+        header.setObjectName("SettingsSectionHeader")
+        outer.addWidget(header)
+        self._pocket_checkbox = QCheckBox("Let MIA Pocket (the 3DS) reach MIA on the home network")
+        server = self.context.phone_server
+        self._pocket_checkbox.setChecked(bool(self.context.config.get("pocket.enabled", False)))
+        self._pocket_checkbox.setEnabled(server is not None)
+        self._pocket_checkbox.toggled.connect(self._on_pocket_toggled)
+        outer.addWidget(self._pocket_checkbox)
+        self._pocket_status_label = QLabel("")
+        self._pocket_status_label.setWordWrap(True)
+        self._pocket_status_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        outer.addWidget(self._pocket_status_label)
+        self._refresh_pocket_status()
+
+    def _on_pocket_toggled(self, checked: bool) -> None:
+        """Switches MIA Pocket's listener on or off, then shows where it stands."""
+        server = self.context.phone_server
+        if server is None:
+            return
+        server.set_pocket_enabled(checked)
+        self._refresh_pocket_status()
+
+    def _refresh_pocket_status(self) -> None:
+        """Says whether MIA Pocket can reach MIA and the address to type into it, or why it isn't listening."""
+        server = self.context.phone_server
+        if server is None:
+            self._pocket_status_label.setText("MIA Pocket isn't available in this mode.")
+        elif not self.context.config.get("pocket.enabled", False):
+            self._pocket_status_label.setText("Off. Only its own routes are ever served: your day and chat.")
+        elif server.pocket_running:
+            self._pocket_status_label.setText(
+                f"On. On the 3DS, set MIA's address to {server.pocket_address()} and press Pair; then tell MIA "
+                "\"pair the device\" and the code it shows.")
+        else:
+            self._pocket_status_label.setText(f"Not listening: {server.last_error or 'MIA is still starting.'}")
 
     def _on_copy_serve_command(self) -> None:
         """Copies the Tailscale command that serves MIA to the phone, and says to paste it then check again."""

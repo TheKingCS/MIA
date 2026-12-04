@@ -22,7 +22,7 @@ when it linked, and `kind`), its key's `scope`, and on the page whether it's
 `stale` (not seen for STALE_DAYS). A person's key can do what that person
 can (`PERSON`); a household device's key (`HOUSEHOLD`, the household display
 to come, WP-20) reaches only `HOUSEHOLD_ROUTES` and is refused anywhere else
-(`allows`).
+(`allows`); MIA Pocket's (`POCKET`, the 3DS, DEC-0299) only `POCKET_ROUTES`.
 
 **A lost device** (Q-90): reported lost on the Sign-ins page (`mark_lost`),
 its key is refused at once, like an unlinked one, and its hash is kept on
@@ -42,10 +42,13 @@ LOST_KEY = "home_link.lost"
 DEVICE_ID_CHARS = 12
 STALE_DAYS = 90
 LOST_KEPT_DAYS = 180  # how long a lost device's hash waits for it to reconnect
-PERSON, HOUSEHOLD = "person", "household"
+PERSON, HOUSEHOLD, POCKET = "person", "household", "pocket"
 # What a household device's key may reach (WP-10): its live updates only, until the household display's own view is
 # built (WP-20) and its routes are added here. Anything else answers 403.
 HOUSEHOLD_ROUTES = ("/api/live",)
+# What MIA Pocket's key may reach (DEC-0299): its own routes only, so a lost 3DS reads his day and talks to MIA, never
+# anything else of his (settings, email, money, the browser).
+POCKET_ROUTES = ("/api/pocket/v1",)
 
 
 import threading
@@ -91,26 +94,27 @@ def _for_key(config, key: str, today: Optional[date] = None) -> Optional[str]:
 
 
 def record(profile_id: str, name: str = "", kind: str = "phone", scope: str = PERSON) -> dict:
-    """Pure logic. A new device's record: whose, what it is (its name in words, its kind), its key's scope, and when
-    it linked."""
+    """Pure logic. A new device's record: whose, what it is (its name in words, its kind), its key's scope (a
+    person's, a household device's or MIA Pocket's), and when it linked."""
     return {"profile_id": profile_id, "name": (name or "")[:80], "kind": kind or "phone",
-            "scope": HOUSEHOLD if scope == HOUSEHOLD else PERSON, "linked": linked_at()}
+            "scope": scope if scope in (HOUSEHOLD, POCKET) else PERSON, "linked": linked_at()}
 
 
 def scope_of(config, key: str) -> str:
-    """A linked device's key scope (a person's, unless it says household); "" for a key that isn't linked."""
+    """A linked device's key scope (a person's, unless it says household or pocket); "" for a key that isn't
+    linked."""
     entry = _devices(config).get(key_hash(key))
     if not isinstance(entry, dict):
         return ""
-    return HOUSEHOLD if entry.get("scope") == HOUSEHOLD else PERSON
+    return entry.get("scope") if entry.get("scope") in (HOUSEHOLD, POCKET) else PERSON
 
 
 def allows(scope: str, path: str) -> bool:
     """Pure logic. Whether a key of this scope may reach this path: a person's anywhere they can, a household
-    device's only HOUSEHOLD_ROUTES (REQ-DST-029)."""
-    if scope == HOUSEHOLD:
-        return any(path == route or path.startswith(route + "/") or path.startswith(route + "?")
-                   for route in HOUSEHOLD_ROUTES)
+    device's only HOUSEHOLD_ROUTES (REQ-DST-029), MIA Pocket's only POCKET_ROUTES (DEC-0299)."""
+    if scope in (HOUSEHOLD, POCKET):
+        routes = HOUSEHOLD_ROUTES if scope == HOUSEHOLD else POCKET_ROUTES
+        return any(path == route or path.startswith(route + "/") or path.startswith(route + "?") for route in routes)
     return scope == PERSON
 
 

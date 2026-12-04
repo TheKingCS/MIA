@@ -1,8 +1,10 @@
 /*
- * MIA Pocket: the entry point. Starts the services it needs (graphics, battery, Wi-Fi status), runs one loop a frame
- * (input, then both screens drawn with citro2d) and closes cleanly on START. Phase 1: no networking yet.
+ * MIA Pocket: the entry point. Starts the services it needs (graphics, battery, Wi-Fi status, sockets), reads the
+ * link from the SD card, runs one loop a frame (input, the link's polls while Wi-Fi is up, then both screens drawn with
+ * citro2d) and closes cleanly on START.
  */
 #include "app.h"
+#include "net.h"
 #include "theme.h"
 
 int main(void)
@@ -18,7 +20,10 @@ int main(void)
     C3D_RenderTarget *top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     C3D_RenderTarget *bottom = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
 
-    App app = {.module = MOD_HOME, .link = LINK_NOT_PAIRED};
+    static App app; /* the link holds the chat: kept off the stack */
+    app.module = MOD_HOME;
+    app.net = net_init();
+    link_init(&app.link);
     app_poll_system(&app);
 
     while (aptMainLoop()) {
@@ -31,6 +36,8 @@ int main(void)
         app_input(&app, down, &touch);
         if (app.frame % 60 == 0)
             app_poll_system(&app);
+        if (app.net && app.wifi)
+            link_tick(&app.link, osGetTime());
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         theme_frame();
@@ -45,6 +52,7 @@ int main(void)
     }
 
     theme_exit();
+    net_exit();
     acExit();
     ptmuExit();
     C2D_Fini();

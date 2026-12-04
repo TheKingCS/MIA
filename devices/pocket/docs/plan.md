@@ -20,11 +20,17 @@ tested on hardware, fully integrated).
 
 ## Phase 2: connectivity (approved: DEC-0299, 2026-12-04)
 
-- [ ] On the PC: `core/pocket_bridge.py` (the LAN listener, Pocket routes only), the `pocket` scope in
-  `core/linked_devices.py`, the `device.pair` action and the Sign-ins page's approve card; tests for each route,
-  the scope's refusals and pairing's expiry.
-- [ ] On the 3DS: `net.c`, `json.c`, `store.c`; pairing (show the code, poll), status, chat send and receive,
-  offline and reconnect states.
+- [x] On the PC (2026-12-04): the Pocket routes in `server/app.py` on a second listener whose port serves
+  nothing else (`core/phone_server.start_pocket`, `pocket.enabled`), the `pocket` scope in
+  `core/linked_devices.py`, pairing (`core/pocket_pairing.py`: the `device.pair` action, approved by a person
+  from "pair the device <code>"), the status and messages (`core/pocket_view.py`); `tests/test_pocket_api.py`
+  covers pairing, the scope's refusals, the listener's gate and a message answered. Tested with the test
+  client only, not over the network.
+- [x] On the 3DS (2026-12-04, compiled, not yet run): `net.c`, `json.c`, `store.c`, `link.c`; the address by
+  the number pad, pairing (show the code, poll), status on Home, Chat by the keyboard, unpair on Tools, offline
+  and reconnect (a minute between tries), 401 (pair again) and 410 (key erased).
+  The link's C files are also built for the PC (`firmware/host`) and run against MIA's real server in
+  `tests/test_pocket_client_sim.py`: the whole flow passes over a real socket; the screens wait on the emulator.
 - [ ] Fully integrated: a message typed on the 3DS answered by MIA on the PC and shown.
 
 ## Phase 3: the modules
