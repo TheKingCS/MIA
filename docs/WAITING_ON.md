@@ -20,7 +20,9 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
    Load File > `devices\pocket\firmware\mia-pocket.3dsx` (build it first: `devices/pocket/docs/development.md`).
 0zzD. [ ] **Put custom firmware on the 3DS** (Luma3DS, by https://3ds.hacks.guide/ for its firmware version), then
    copy `mia-pocket.3dsx` to the SD card's `/3ds/` folder. Nothing I do touches the console. Also check your router's
-   Wi-Fi mode: the 3DS only joins WPA2 (or older), never WPA3-only.
+   Wi-Fi mode: the 3DS only joins WPA2 (or older), never WPA3-only. Then link it (Phase 2 is built): Settings >
+   MIA Pocket, tick the box (allow Python on private networks if Windows asks); on the 3DS type the address it
+   shows and press Pair; tell MIA "pair the device" and the code, and approve.
 
 ### The screens' layout (2026-12-01): your brainstorm first
 

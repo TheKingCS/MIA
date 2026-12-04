@@ -332,9 +332,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Then (sweeps 155 to 158): builds, materials used, the greenhouse's readings, his last time, sleep, weight,
   habits. Still the model's: water drunk and steps (no record of either: a feature to ask Zac about), "quiz me",
   books read, the greenhouse's fan (the node's to switch, with his yes), what the greenhouse produced.
-  **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 waits on Zac's yes to the four decisions (WAITING_ON 0zzB);
-  then build core/pocket_bridge.py (the LAN listener, Pocket routes only), the pocket scope in linked_devices,
-  the device.pair action, and on the 3DS net.c / json.c / store.c (docs/plan.md). Build: docs/development.md.
+  **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
+  own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
+  into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs
+  MSYS2's gcc). Next: Phase 3's module grid from the concept (Missions, Homestead read only), once the screens have
+  been seen in Azahar (0zzC). Pocket's status/chat polls block the frame up to a few seconds; a worker thread
+  (libctru threadCreate) would keep the companion moving: worth doing before Phase 4.
   Zac then asked for the screens to flow as one intelligent AI OS: findings and a proposal in
   docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout first (WAITING_ON 0zzA). Done now: Agent Activity
   folded to one line (DEC-0298), a stray "null" on the Dashboard and Missions.

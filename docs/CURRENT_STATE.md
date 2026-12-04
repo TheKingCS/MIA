@@ -251,8 +251,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - **MIA Pocket** (2026-12-03, Zac's brief): an original 3DS as a handheld for MIA, `devices/pocket/`. Phase 0 done
   (docs/architecture.md: reuse linked devices; the server is loopback only, so a narrow LAN bridge serving only
   /api/pocket/v1, pairing by a code; waiting on Zac, WAITING_ON 0zzB). Phase 1 implemented and compiled
-  (`mia-pocket.3dsx`, devkitPro through MSYS2 at C:\msys64); not yet simulated (Azahar needs Zac's UAC yes,
-  0zzC) or on the console (Luma3DS, 0zzD).
+  (`mia-pocket.3dsx`, devkitPro through MSYS2 at C:\msys64). Phase 2 (DEC-0299, 2026-12-04) implemented and
+  compiled: PC routes, pocket key scope, pairing by an approved code, Settings switch; on the 3DS address entry,
+  pairing, Home status, Chat, unpair. The link's C code passes the whole flow against the real server on the PC
+  (tests/test_pocket_client_sim.py); the screens not yet seen in Azahar (0zzC) or on the console (Luma3DS, 0zzD).
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
