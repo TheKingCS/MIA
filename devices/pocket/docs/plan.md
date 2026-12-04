@@ -44,6 +44,14 @@ Sensors/Projects/Inventory); Chat with MIA's avatar beside her messages and "tap
 Home, Chat (history, scrolling, the keyboard, quick replies), Missions (a quest journal), Homestead (read only,
 simulated readings marked), Tools (only approved devices, each change a card for his yes).
 
+- [x] Missions and Homestead, first cut (2026-12-04, compiled, the reading code simulated against the real
+  server): `GET /missions` (the Missions screen's own cards, cut), `GET /homestead` (the greenhouse node's latest
+  readings and open alerts, read only); on the 3DS the journal's list (D-pad or touch to pick) with the picked
+  mission's progress and objectives, and the greenhouse's line, readings and alerts; each read once a visit and
+  again with A. The node's export doesn't say whether a reading is real or simulated, so nothing is marked yet:
+  that needs the node to say it (homestead/).
+- [ ] The concept's icon grid on Home, Chat history scrolling, Tools, `POST /actions`.
+
 ## Phase 4: personality and the device's own features
 
 The companion's moods from `/status`'s `orb`, the microphone to `/api/voice/turn`, sounds, the camera, motion, 3D.

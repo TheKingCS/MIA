@@ -56,6 +56,14 @@ static void run(void *arg)
         case REQ_CHECK:
             g_work.last_poll = 0;
             break;
+        case REQ_MISSIONS:
+            if (wifi)
+                link_read_missions(&g_work);
+            break;
+        case REQ_HOMESTEAD:
+            if (wifi)
+                link_read_homestead(&g_work);
+            break;
         default:
             break;
         }

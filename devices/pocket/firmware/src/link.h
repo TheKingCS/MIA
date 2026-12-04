@@ -27,6 +27,20 @@ typedef struct {
     char text[LINK_TEXT];
 } LinkMessage;
 
+#define LINK_MISSIONS 8
+#define LINK_OBJECTIVES 4
+#define LINK_READINGS 10
+#define LINK_ALERTS 3
+
+typedef struct {
+    char name[64];
+    int done, total, percent;
+    bool ready;
+    char objectives[LINK_OBJECTIVES][84];
+    bool objective_done[LINK_OBJECTIVES];
+    int objective_count;
+} LinkMission;
+
 typedef struct {
     Store store;
     LinkState state;
@@ -40,6 +54,17 @@ typedef struct {
     LinkMessage msgs[LINK_MSGS];
     int msg_count;
     char error[120]; /* the last problem, said plainly ("" when none) */
+    /* Missions (GET /missions): the quest journal, as last read. */
+    bool missions_read;
+    LinkMission missions[LINK_MISSIONS];
+    int mission_count;
+    /* Homestead (GET /homestead): the greenhouse node, read only, as last read. */
+    bool homestead_read, homestead_available;
+    char homestead_line[320], homestead_as_of[24];
+    char readings[LINK_READINGS][112];
+    int reading_count;
+    char alerts[LINK_ALERTS][144];
+    int alert_count;
 } Link;
 
 /* Reads the SD card's address and key and sets the starting state. */
@@ -52,6 +77,10 @@ void link_start_pairing(Link *l);
 void link_tick(Link *l, u64 now_ms);
 /* Sends a message and adds his words and MIA's answer to the chat (blocks up to a minute). */
 void link_send(Link *l, const char *text);
+/* Reads the quest journal (blocks a few seconds). */
+void link_read_missions(Link *l);
+/* Reads the greenhouse node's latest state (blocks a few seconds). */
+void link_read_homestead(Link *l);
 /* Forgets the key (unpair). */
 void link_forget(Link *l);
 

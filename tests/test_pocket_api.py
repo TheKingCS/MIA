@@ -5,7 +5,8 @@ tests.test_pocket_api
 MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): pairing by a code a person approves
 (core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope
 reaching only /api/pocket/v1 (core/linked_devices.allows), the listener's gate answering nothing else on its port
-(server/app.py pocket_listener_gate), status and messages (core/pocket_view.py), and a long answer cut for its screen.
+(server/app.py pocket_listener_gate), status and messages (core/pocket_view.py), a long answer cut for its screen, the
+quest journal and the greenhouse (read only), and the access switch as a card for his yes.
 """
 
 from __future__ import annotations
@@ -146,3 +147,25 @@ def test_the_access_switch_is_a_card_and_says_the_address():
 
     with pytest.raises(ActionError, match="already in use"):
         pocket_pairing._execute_access(E(phone_server=_FakeServer(starts=False)), {"on": True})
+
+
+def test_the_quest_journal_and_the_greenhouse_for_the_3ds(context):  # noqa: F811
+    """Missions come from the Missions screen's own cards, cut for the 3DS; the Homestead tab says plainly when the
+    greenhouse hasn't been heard from, and reads the node's state when it has."""
+    context.voice, context.llm = _FakeVoice(), _FakeLLM()
+    client = TestClient(server_app_module.create_app(context))
+    auth = {"Authorization": f"Bearer {_paired(client, context)}"}
+    server_app_module.view_for(context, _profile_id(context)).missions.add_mission("Fix the gate",
+                                                                              profile_id=_profile_id(context))
+    got = client.get("/api/pocket/v1/missions", headers=auth).json()
+    assert got["v"] == 1 and got["available"]
+    assert "Fix the gate" in [m["name"] for m in got["active"]]
+    home = client.get("/api/pocket/v1/homestead", headers=auth).json()
+    assert home["v"] == 1 and not home["available"] and "haven't heard" in home["line"]
+    state = {"cells": [{"name": "Pilot", "readings": [{"type": "ph", "unit": "", "value": 6.8, "is_stale": False}]}],
+             "alerts": [{"severity": "warning", "message": "Water low", "resolved": False}]}
+    view = E(greenhouse_link=E(state=state, fetched_at="2026-12-04T09:00:00"))
+    read = pocket_view.homestead(view)
+    assert read["available"] and read["readings"][0]["value"] == 6.8 and read["alerts"][0]["message"] == "Water low"
+    assert read["line"].startswith("Greenhouse: Pilot: ph 6.8")
+    assert client.get("/api/pocket/v1/missions").status_code == 401

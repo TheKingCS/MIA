@@ -58,6 +58,25 @@ bool json_number(const char *json, const char *key, long *out)
     return true;
 }
 
+bool json_true(const char *json, const char *key)
+{
+    const char *p = value_of(json, key);
+    return p && strncmp(p, "true", 4) == 0;
+}
+
+bool json_number_text(const char *json, const char *key, char *out, size_t out_size)
+{
+    const char *p = value_of(json, key);
+    if (!p || out_size == 0 || !((*p >= '0' && *p <= '9') || *p == '-'))
+        return false;
+    size_t n = 0;
+    while (n < out_size - 1 && ((*p >= '0' && *p <= '9') || *p == '-' || *p == '.' || *p == 'e' || *p == 'E' ||
+                                *p == '+'))
+        out[n++] = *p++;
+    out[n] = 0;
+    return true;
+}
+
 bool json_next_object(const char *json, const char *key, const char **cursor, char *out, size_t out_size)
 {
     const char *p = *cursor;

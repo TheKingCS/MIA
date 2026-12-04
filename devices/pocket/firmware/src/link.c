@@ -15,7 +15,7 @@
 #define POLL_PAIR_MS 3000
 #define POLL_STATUS_MS 15000
 #define POLL_OFFLINE_MS 60000 /* a PC that's off costs a few seconds' wait: tried less often */
-#define BODY_MAX 8192
+#define BODY_MAX 16384
 
 static char g_body[BODY_MAX];
 
@@ -168,6 +168,79 @@ void link_send(Link *l, const char *text)
         if (status == 0)
             l->state = LINK_OFFLINE;
     }
+}
+
+void link_read_missions(Link *l)
+{
+    int status = net_request(l->store.host, "GET", "/api/pocket/v1/missions", l->store.key, NULL, g_body,
+                             sizeof g_body, 10);
+    if (key_refused(l, status))
+        return;
+    if (status != 200) {
+        say_error(l, status == 0 ? "MIA isn't reachable just now." : "MIA couldn't read the missions.");
+        return;
+    }
+    static char one[2048], objective[256];
+    const char *cursor = NULL;
+    l->mission_count = 0;
+    while (l->mission_count < LINK_MISSIONS && json_next_object(g_body, "active", &cursor, one, sizeof one)) {
+        LinkMission *m = &l->missions[l->mission_count];
+        memset(m, 0, sizeof *m);
+        long n = 0;
+        json_string(one, "name", m->name, sizeof m->name);
+        m->done = json_number(one, "done", &n) ? (int)n : 0;
+        m->total = json_number(one, "total", &n) ? (int)n : 0;
+        m->percent = json_number(one, "percent", &n) ? (int)n : 0;
+        m->ready = json_true(one, "ready");
+        const char *inner = NULL;
+        while (m->objective_count < LINK_OBJECTIVES &&
+               json_next_object(one, "objectives", &inner, objective, sizeof objective)) {
+            json_string(objective, "text", m->objectives[m->objective_count], sizeof m->objectives[0]);
+            m->objective_done[m->objective_count] = json_true(objective, "done");
+            m->objective_count++;
+        }
+        l->mission_count++;
+    }
+    l->missions_read = true;
+    l->error[0] = 0;
+}
+
+void link_read_homestead(Link *l)
+{
+    int status = net_request(l->store.host, "GET", "/api/pocket/v1/homestead", l->store.key, NULL, g_body,
+                             sizeof g_body, 10);
+    if (key_refused(l, status))
+        return;
+    if (status != 200) {
+        say_error(l, status == 0 ? "MIA isn't reachable just now." : "MIA couldn't read the greenhouse.");
+        return;
+    }
+    l->homestead_available = json_true(g_body, "available");
+    json_string(g_body, "line", l->homestead_line, sizeof l->homestead_line);
+    json_string(g_body, "as_of", l->homestead_as_of, sizeof l->homestead_as_of);
+    static char one[512];
+    const char *cursor = NULL;
+    l->reading_count = 0;
+    while (l->reading_count < LINK_READINGS && json_next_object(g_body, "readings", &cursor, one, sizeof one)) {
+        char cell[32], type[32], unit[12], value[16];
+        if (!json_string(one, "cell", cell, sizeof cell) || !json_string(one, "type", type, sizeof type) ||
+            !json_number_text(one, "value", value, sizeof value))
+            continue;
+        if (!json_string(one, "unit", unit, sizeof unit))
+            unit[0] = 0;
+        snprintf(l->readings[l->reading_count++], sizeof l->readings[0], "%s %s: %s%s%s%s", cell, type, value,
+                 unit[0] ? " " : "", unit, json_true(one, "stale") ? " (stale)" : "");
+    }
+    cursor = NULL;
+    l->alert_count = 0;
+    while (l->alert_count < LINK_ALERTS && json_next_object(g_body, "alerts", &cursor, one, sizeof one)) {
+        char severity[16], message[124];
+        if (json_string(one, "severity", severity, sizeof severity) &&
+            json_string(one, "message", message, sizeof message))
+            snprintf(l->alerts[l->alert_count++], sizeof l->alerts[0], "%s: %s", severity, message);
+    }
+    l->homestead_read = true;
+    l->error[0] = 0;
 }
 
 void link_forget(Link *l)

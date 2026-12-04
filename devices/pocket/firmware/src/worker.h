@@ -17,7 +17,9 @@ typedef enum {
     REQ_PAIR,
     REQ_SEND,     /* text: his message */
     REQ_FORGET,
-    REQ_CHECK     /* read the status now */
+    REQ_CHECK,    /* read the status now */
+    REQ_MISSIONS, /* read the quest journal */
+    REQ_HOMESTEAD /* read the greenhouse */
 } Request;
 
 /* Starts the thread (it reads the link from the SD card first); whether it started. */

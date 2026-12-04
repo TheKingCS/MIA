@@ -11,6 +11,8 @@ and a 64 MB console, assembled from what MIA already says elsewhere, never a sec
   MESSAGES_SHOWN or those after a message id, each cut for the screen (`short`). A private turn is never saved, so
   never sent.
 - `short(text)`: an answer cut at a sentence to SHORT_CHARS, with "(more on your phone)" when it was cut.
+- `missions(view)`, `homestead(view)`: the Missions and Homestead tabs (Phase 3), cut from the Missions screen's own
+  cards and the greenhouse node's latest state; read only.
 """
 
 from __future__ import annotations
@@ -76,3 +78,53 @@ def messages(conversation, after: str = "") -> list[dict]:
         if found is not None:
             return rows[found + 1:]
     return rows[-MESSAGES_SHOWN:]
+
+
+MISSIONS_SHOWN = 8
+
+
+def missions(view) -> dict:
+    """The Missions tab (Phase 3): the same cards the Missions screen builds (core/web_progress.missions_page, so the
+    3DS never counts anything itself), cut to what a quest journal shows: {active: [{id, name, done, total, percent,
+    ready, daily, from_mia, objectives: [{text, progress, target, done}]}], completed: [names], counts}. Never raises:
+    a page that can't be read is an empty journal with `available` false."""
+    try:
+        from core.web_progress import missions_page
+
+        page = missions_page(view)
+    except Exception:  # noqa: BLE001 - the 3DS shows "not available", never an error page
+        return {"available": False, "active": [], "completed": [], "counts": {}}
+    if not page.get("available"):
+        return {"available": False, "active": [], "completed": [], "counts": {}}
+
+    def card(c: dict) -> dict:
+        return {"id": c["id"], "name": short(c["name"], 60), "done": c["done"], "total": c["total"],
+                "percent": c["percent"], "ready": c["ready"], "daily": c["daily"] or c["weekly"],
+                "from_mia": c["from_mia"],
+                "objectives": [{"text": short(o["description"], 80), "progress": o["progress"], "target": o["target"],
+                                "done": o["done"]} for o in c["objectives"][:4]]}
+
+    active = [card(c) for c in (page.get("daily", []) + page.get("active", []))][:MISSIONS_SHOWN]
+    return {"available": True, "active": active,
+            "completed": [short(c["name"], 60) for c in page.get("completed", [])[:5]],
+            "counts": page.get("counts", {})}
+
+
+def homestead(view) -> dict:
+    """The Homestead tab (Phase 3), read only: the greenhouse node's latest state as MIA last fetched it
+    (core/greenhouse_link): {available, as_of, line (status_line, her own words), readings: [{cell, type, unit, value,
+    stale}], alerts: [{severity, message}]}. The node's export doesn't say whether its sensors are real or its
+    simulator's, so `as_of` and each reading's `stale` are what the 3DS can show; nothing here is guessed."""
+    link = getattr(view, "greenhouse_link", None)
+    state = getattr(link, "state", None) if link is not None else None
+    if not state:
+        return {"available": False, "as_of": "", "line": "I haven't heard from the greenhouse yet.", "readings": [],
+                "alerts": []}
+    from core.greenhouse_link import monitors, status_line
+
+    readings = [{"cell": short(m["cell"], 30), "type": m["type"].replace("_", " "), "unit": m["unit"],
+                 "value": m["value"], "stale": m["stale"]} for m in monitors(state) if m["value"] is not None][:12]
+    alerts = [{"severity": str(a.get("severity", "")), "message": short(str(a.get("message", "")), 120)}
+              for a in state.get("alerts") or [] if not a.get("resolved")][:5]
+    return {"available": True, "as_of": str(getattr(link, "fetched_at", "") or ""), "line": short(status_line(state), 300),
+            "readings": readings, "alerts": alerts}

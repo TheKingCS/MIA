@@ -72,3 +72,6 @@ is git-ignored.
 `tests/test_pocket_client_sim.py` builds `src/link.c`, `net.c`, `json.c` and `store.c` for the PC with
 `firmware/host` (a stand-in for `<3ds.h>` and a driver, `link_sim.c`) and runs them against MIA's real server over
 a socket. On Windows it uses MSYS2's own gcc (`pacman -S gcc` in MSYS2; MinGW's has no `poll()`); on Linux any gcc.
+Windows' Smart App Control may refuse to run the just-built, unsigned test program (WinError 4551): the test then
+skips and says so; it is never worked around. It passed on Zac's PC (2026-12-04) before the policy started
+refusing it; on Linux it always runs.

@@ -670,7 +670,7 @@ SECURITY_HEADERS = {
 
 
 def create_app(context: AppContext) -> FastAPI:
-    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
+    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
     /api/sensors/reading with their own key (core/sensors.py), a sketch sent to /api/inventions/sketch is read in
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
@@ -1456,6 +1456,22 @@ def create_app(context: AppContext) -> FastAPI:
         if turn.followup is not None:
             background.add_task(followup_locked, conversation, turn.followup, view)
         return {"v": 1, "reply": {"role": "mia", "text": pocket_view.short(reply)}}
+
+    @app.get("/api/pocket/v1/missions")
+    def pocket_missions(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The 3DS's quest journal: his active missions with their objectives, cut from the Missions screen's cards."""
+        from core import pocket_view
+
+        with app.state.turn_lock:
+            return {"v": 1, **pocket_view.missions(view_for(context, profile_id))}
+
+    @app.get("/api/pocket/v1/homestead")
+    def pocket_homestead(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The 3DS's Homestead tab, read only: the greenhouse node's latest readings and open alerts."""
+        from core import pocket_view
+
+        with app.state.turn_lock:
+            return {"v": 1, **pocket_view.homestead(view_for(context, profile_id))}
 
     # Document inbox (core/inbox_manager.py): a file sent from the phone
     # (a receipt photo, a manual PDF). Raw body + X-Filename header, so no

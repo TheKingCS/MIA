@@ -55,14 +55,73 @@ static void status_bar(const App *app)
     theme_text(TOP_W - 170, 3, 0.5f, app->link.state == LINK_ONLINE ? COL_ACCENT : COL_TEXT_DIM, right);
 }
 
-/* The three modules Phase 3 fills, said plainly until then. */
-static const char *LATER_LINES[MOD_COUNT][2] = {
-    {"", ""},
-    {"", ""},
-    {"Your missions and habits, like a", "quest journal. Coming in Phase 3."},
-    {"The greenhouse, sensors and homestead", "projects, read only. Coming in Phase 3."},
-    {"Approved devices: lights, music, the PC.", "Changes ask for your yes. Phase 3."},
-};
+/* Tools comes later (Phase 3's last part: only approved devices, each change a card for his yes). */
+static const char *TOOLS_LINES[2] = {"Approved devices: lights, music, the PC.", "Changes ask for your yes. Coming later."};
+
+static bool linked(const Link *l)
+{
+    return l->state == LINK_ONLINE || l->state == LINK_OFFLINE;
+}
+
+/* A tab's line when its data isn't there: why, plainly. */
+static const char *not_there(const App *app, bool read)
+{
+    if (!linked(&app->link))
+        return "Pair with MIA on Home first.";
+    if (app->busy)
+        return "Asking MIA...";
+    if (app->link.error[0])
+        return app->link.error;
+    return read ? "" : "Press A to read it from MIA.";
+}
+
+static void top_missions(const App *app)
+{
+    const Link *l = &app->link;
+    char sub[48];
+    snprintf(sub, sizeof sub, "%d active", l->mission_count);
+    theme_text(100, 52, 0.9f, COL_TEXT, "Missions");
+    theme_text(100, 84, 0.5f, COL_TEXT_DIM, l->missions_read ? sub : "Your quest journal");
+    theme_panel(12, 116, TOP_W - 24, 114);
+    const char *why = not_there(app, l->missions_read);
+    if (why[0] && (app->busy || !l->missions_read)) {
+        theme_text_wrapped(24, 126, 0.6f, COL_TEXT_DIM, TOP_W - 48, why);
+        return;
+    }
+    if (l->mission_count == 0) {
+        theme_text_wrapped(24, 126, 0.6f, COL_TEXT, TOP_W - 48, "No active missions. Tell MIA \"add fix the gate\".");
+        return;
+    }
+    const LinkMission *m = &l->missions[app->pick < l->mission_count ? app->pick : 0];
+    char head[96];
+    snprintf(head, sizeof head, "%.60s  %d/%d", m->name, m->done, m->total);
+    theme_text(24, 122, 0.55f, m->ready ? COL_WARN : COL_TEXT, head);
+    theme_round(24, 142, TOP_W - 48, 6, 3, COL_GLASS);
+    theme_round(24, 142, (TOP_W - 48) * (m->percent > 100 ? 100 : m->percent) / 100.0f, 6, 3, COL_ACCENT);
+    for (int i = 0; i < m->objective_count; i++) {
+        char line[96];
+        snprintf(line, sizeof line, "%s %.80s", m->objective_done[i] ? "[x]" : "[ ]", m->objectives[i]);
+        theme_text(24, 154 + i * 18, 0.45f, m->objective_done[i] ? COL_TEXT_DIM : COL_TEXT, line);
+    }
+    if (m->ready)
+        theme_text(24, 210, 0.45f, COL_WARN, "Ready to claim: tell MIA \"complete it\".");
+}
+
+static void top_homestead(const App *app)
+{
+    const Link *l = &app->link;
+    char sub[48];
+    snprintf(sub, sizeof sub, "As of %.16s", l->homestead_as_of);
+    theme_text(100, 52, 0.9f, COL_TEXT, "Homestead");
+    theme_text(100, 84, 0.5f, COL_TEXT_DIM, l->homestead_read && l->homestead_as_of[0] ? sub : "The greenhouse, read only");
+    theme_panel(12, 116, TOP_W - 24, 114);
+    const char *why = not_there(app, l->homestead_read);
+    if (why[0] && (app->busy || !l->homestead_read)) {
+        theme_text_wrapped(24, 126, 0.6f, COL_TEXT_DIM, TOP_W - 48, why);
+        return;
+    }
+    theme_text_wrapped(24, 124, 0.5f, l->alert_count ? COL_WARN : COL_TEXT, TOP_W - 48, l->homestead_line);
+}
 
 /* What to do next on Home, in a line (the bottom screen has the button for it). */
 static const char *home_next(const Link *l)
@@ -151,11 +210,15 @@ void screens_top(const App *app)
         top_home(app);
     } else if (app->module == MOD_CHAT) {
         top_chat(app);
+    } else if (app->module == MOD_MISSIONS) {
+        top_missions(app);
+    } else if (app->module == MOD_HOMESTEAD) {
+        top_homestead(app);
     } else {
         theme_text(100, 52, 0.9f, COL_TEXT, MODULE_NAMES[app->module]);
         theme_panel(12, 130, TOP_W - 24, 98);
         for (int i = 0; i < 2; i++)
-            theme_text(24, 146 + i * 30, 0.6f, COL_TEXT, LATER_LINES[app->module][i]);
+            theme_text(24, 146 + i * 30, 0.6f, COL_TEXT, TOOLS_LINES[i]);
     }
 }
 
@@ -183,9 +246,35 @@ static void buttons_of(const App *app, const char **first, const char **second)
         }
     } else if (app->module == MOD_CHAT && (l->state == LINK_ONLINE || l->state == LINK_OFFLINE)) {
         *first = "Talk to MIA (A)";
-    } else if (app->module == MOD_TOOLS && (l->state == LINK_ONLINE || l->state == LINK_OFFLINE)) {
+    } else if ((app->module == MOD_MISSIONS || app->module == MOD_HOMESTEAD) && linked(l)) {
+        *first = "Read it again (A)"; /* A only: the bottom screen holds the list (bottom_list) */
+    } else if (app->module == MOD_TOOLS && linked(l)) {
         *second = "Unpair this device";
     }
+}
+
+/* Missions: the journal's names, the picked one lit (D-pad or touch); Homestead: the readings and open alerts. */
+static void bottom_list(const App *app)
+{
+    const Link *l = &app->link;
+    if (app->module == MOD_MISSIONS) {
+        for (int i = 0; i < l->mission_count && i < 5; i++) {
+            const LinkMission *m = &l->missions[i];
+            char row[80];
+            snprintf(row, sizeof row, "%.48s  %d%%", m->name, m->percent);
+            if (i == app->pick)
+                theme_round(16, 16 + i * 30, BOTTOM_W - 32, 26, 8, COL_ACCENT_SOFT);
+            theme_text(24, 20 + i * 30, 0.5f, m->ready ? COL_WARN : COL_TEXT, row);
+        }
+        return;
+    }
+    int y = 18;
+    for (int i = 0; i < l->alert_count && y < 160; i++, y += 18)
+        theme_text(20, y, 0.42f, COL_WARN, l->alerts[i]);
+    for (int i = 0; i < l->reading_count && y < 160; i++, y += 16)
+        theme_text(20, y, 0.42f, COL_TEXT, l->readings[i]);
+    if (l->homestead_read && !l->homestead_available)
+        theme_text(20, y, 0.45f, COL_TEXT_DIM, "No readings from the greenhouse node yet.");
 }
 
 void screens_bottom(const App *app)
@@ -193,6 +282,13 @@ void screens_bottom(const App *app)
     const char *first, *second;
     buttons_of(app, &first, &second);
     theme_panel(10, 10, BOTTOM_W - 20, TAB_Y - 20);
+    if ((app->module == MOD_MISSIONS && app->link.missions_read) ||
+        (app->module == MOD_HOMESTEAD && app->link.homestead_read)) {
+        bottom_list(app);
+        theme_text_centred(BOTTOM_W / 2, 164, 0.45f, COL_TEXT_DIM, "A reads it again. Up and down pick a mission.");
+        first = second = ""; /* drawn as a list, not buttons */
+        goto tabs;
+    }
     if (first[0])
         button(BTN1_Y, first, true);
     if (second[0])
@@ -202,6 +298,7 @@ void screens_bottom(const App *app)
     theme_text_centred(BOTTOM_W / 2, 164, 0.45f, COL_TEXT_DIM,
                        app->wifi ? "START closes MIA Pocket." : "Wi-Fi is off: MIA can't be reached.");
 
+tabs:
     /* The tab bar. */
     float w = (float)BOTTOM_W / MOD_COUNT;
     theme_round(0, TAB_Y, BOTTOM_W, TAB_H, 0, COL_BG_DEEP);
@@ -250,28 +347,49 @@ static void press(App *app, int which)
             worker_request(REQ_SEND, typed);
     } else if (strcmp(words, "Unpair this device") == 0) {
         worker_request(REQ_FORGET, NULL);
+    } else if (strstr(words, "Read it again")) {
+        worker_request(app->module == MOD_MISSIONS ? REQ_MISSIONS : REQ_HOMESTEAD, NULL);
     }
 }
 
 void app_input(App *app, u32 down, const touchPosition *touch)
 {
+    Module was = app->module;
     if (down & KEY_R)
         app->module = (app->module + 1) % MOD_COUNT;
     if (down & KEY_L)
         app->module = (app->module + MOD_COUNT - 1) % MOD_COUNT;
     if (down & KEY_A)
         press(app, 1);
+    int count = app->link.mission_count < 5 ? app->link.mission_count : 5;
+    if (app->module == MOD_MISSIONS && count) {
+        if (down & KEY_DOWN)
+            app->pick = (app->pick + 1) % count;
+        if (down & KEY_UP)
+            app->pick = (app->pick + count - 1) % count;
+    }
     if (down & KEY_TOUCH) {
         if (touch->py >= TAB_Y) {
             int i = touch->px * MOD_COUNT / BOTTOM_W;
             if (i >= 0 && i < MOD_COUNT)
                 app->module = (Module)i;
+        } else if (app->module == MOD_MISSIONS && app->link.missions_read) {
+            int i = (touch->py - 16) / 30;
+            if (touch->py >= 16 && i < count)
+                app->pick = i;
         } else if (touch->px >= BTN_X && touch->px < BTN_X + BTN_W) {
             if (touch->py >= BTN1_Y && touch->py < BTN1_Y + BTN_H)
                 press(app, 1);
             else if (touch->py >= BTN2_Y && touch->py < BTN2_Y + BTN_H)
                 press(app, 2);
         }
+    }
+    /* Opening Missions or Homestead reads it from MIA once a visit. */
+    if (app->module != was)
+        app->asked = false;
+    if (!app->asked && app->net && !app->busy && app->link.state == LINK_ONLINE &&
+        (app->module == MOD_MISSIONS || app->module == MOD_HOMESTEAD)) {
+        app->asked = worker_request(app->module == MOD_MISSIONS ? REQ_MISSIONS : REQ_HOMESTEAD, NULL);
     }
 }
 

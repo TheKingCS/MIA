@@ -8,6 +8,8 @@
  *   LINKED <state> <name>     after polling: online, his name read from /status
  *   TODAY <words>             the home screen's line
  *   REPLY <words>             MIA's answer to <message>
+ *   MISSIONS <n>|<first>|<objective>  the quest journal: how many, the first's name and first objective
+ *   HOMESTEAD <0|1>|<line>    whether the greenhouse was heard from, and her line for it
  *   RELOADED <state>          a fresh start reading the key from the store, then polling
  *   AFTER <state> <error>     after the test reports it lost ("go"): the key erased, the error said
  */
@@ -66,6 +68,11 @@ int main(int argc, char **argv)
 
     link_send(&link, argv[2]);
     printf("REPLY %s\n", link.msg_count ? link.msgs[link.msg_count - 1].text : "");
+    link_read_missions(&link);
+    printf("MISSIONS %d|%s|%s\n", link.mission_count, link.mission_count ? link.missions[0].name : "",
+           link.mission_count && link.missions[0].objective_count ? link.missions[0].objectives[0] : "");
+    link_read_homestead(&link);
+    printf("HOMESTEAD %d|%s\n", (int)link.homestead_available, link.homestead_line);
 
     static Link again;
     link_init(&again);

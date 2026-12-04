@@ -1,8 +1,8 @@
 /*
  * MIA Pocket: the application's state, the five modules and the screens that draw them (screens.c). Navigation is
  * the bottom screen's tab bar (touch) or L and R; the top screen is MIA's: the companion, status and the module's
- * view. Home and Chat are linked to MIA (Phase 2, link.c, run on its own thread by worker.c); Missions, Homestead
- * and Tools say plainly that they come in Phase 3 rather than show made-up data.
+ * view. Home, Chat, Missions and Homestead are linked to MIA (link.c, run on its own thread by worker.c); Tools says
+ * plainly that it comes later rather than show made-up data.
  */
 #ifndef MIA_POCKET_APP_H
 #define MIA_POCKET_APP_H
@@ -31,6 +31,8 @@ typedef struct {
     bool busy;          /* a request to MIA is running (pairing asked, a message waiting for her answer) */
     char pending[LINK_TEXT]; /* his message while MIA answers it */
     bool net;           /* the socket service and the link's thread started */
+    int pick;           /* the mission picked on the Missions tab (D-pad up and down) */
+    bool asked;         /* this tab's data was asked for since he opened it (read once per visit; A reads again) */
     u32 frame;          /* frames since start, for the companion's animation */
     u8 battery_level;   /* 0..5 from PTMU, 0 when unknown */
     bool charging;

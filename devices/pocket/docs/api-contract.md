@@ -1,7 +1,7 @@
 # MIA Pocket API (v1)
 
 *Phase 2 routes built and tested on the PC (DEC-0299, 2026-12-04: `server/app.py`, `core/pocket_pairing.py`,
-`core/pocket_view.py`, `tests/test_pocket_api.py`). Missions, homestead and actions are still proposals (Phase 3).*
+`core/pocket_view.py`, `tests/test_pocket_api.py`). Missions and homestead built too (Phase 3's first cut); actions are still a proposal.*
 
 Served on the PC's home-network address by a second listener (`core/phone_server.start_pocket`, port 8766 by
 default, on only when `pocket.enabled` is true), whose port answers nothing but `/api/pocket/v1/` (404 for
@@ -47,10 +47,22 @@ Body: `{"text": "how many eggs this week?"}` (500 characters at most). Runs the 
 own view, waits for it (the 3DS gives up at 60 s and says so), and answers
 `{"v": 1, "reply": {"role": "mia", "text": "..."}}`.
 
-## Proposed for Phase 3
+## GET /api/pocket/v1/missions
 
-- `GET /api/pocket/v1/missions`, `GET /api/pocket/v1/homestead`: compact read-only projections of `/api/state`,
-  each section with its REAL/DERIVED/SIMULATED status so the 3DS can mark simulated readings.
+The quest journal, cut from the Missions screen's own cards (`core/web_progress.missions_page`):
+`{"v": 1, "available": true, "active": [{"id", "name", "done", "total", "percent", "ready", "daily", "from_mia",
+"objectives": [{"text", "progress", "target", "done"}]}], "completed": ["name"], "counts": {...}}`, at most 8
+active missions and 4 objectives each.
+
+## GET /api/pocket/v1/homestead
+
+The greenhouse node, read only, as MIA last fetched it (`core/greenhouse_link`): `{"v": 1, "available": bool,
+"as_of": "...", "line": "Greenhouse: ...", "readings": [{"cell", "type", "unit", "value", "stale"}], "alerts":
+[{"severity", "message"}]}`. Not available: "I haven't heard from the greenhouse yet." The node's export doesn't
+say whether a reading is real or simulated, so neither does this.
+
+## Proposed
+
 - `POST /api/pocket/v1/actions`: `{"proposal": "<id>", "decision": "approve"|"decline"}`, only for kinds whose
   grant tier lets a device approve; anything `never` or outward (email, money moved, the browser's commit)
   answers 403 "approve that on your phone or the PC".
