@@ -1475,8 +1475,8 @@ def _everyday_reply(context, prompt: str):
     battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one), the rain his gauge logged ("how much rain did we get this month?",
-    core/weather_watch.rain_said), and one thing's upkeep ("what's due on the truck?", core/maintenance_said.due_for,
-    only for one thing of his named)."""
+    core/weather_watch.rain_said), one thing's upkeep ("what's due on the truck?", core/maintenance_said.due_for,
+    only for one thing of his named), and how long his stores carry him off grid (core/offgrid_runway)."""
     from datetime import datetime as _dt
 
     said = prompt.replace("’", "'")
@@ -1490,6 +1490,11 @@ def _everyday_reply(context, prompt: str):
     upkeep = due_for(context, said)  # "what's due on the truck?": that one thing's upkeep (a sweep, 2026-12-04)
     if upkeep is not None:
         return upkeep
+    from core import offgrid_runway
+
+    runway = offgrid_runway.reply(context, said)  # "how long can I go off grid?": his stores, the weakest first
+    if runway is not None:
+        return runway
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
