@@ -341,6 +341,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   (maintenance_said.due_for), and how long his stores carry him off grid (core/offgrid_runway: power, water,
   propane, the weakest named; 9d5a6ada, 708022bf). Next for the runway: food stores (no days-of-food figure exists:
   the pantry has no calories per unit), and the greenhouse's fan stays the node's.
+  Sweep 163: the books he finished (did_it.books_said, 0080d9c0). "quiz me" is the model's by design: it opens the
+  textbook quiz mode (core/conversation_modes QUIZ), and "quiz me on first aid" a drill (core/drills). Every miss
+  from the 2026-12-04 fifty-sentence sweep is now answered or decided; next sweep: a fresh list of his questions.
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
   own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
   into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs
