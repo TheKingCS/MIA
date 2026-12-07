@@ -1,0 +1,7 @@
+#!/bin/sh
+# os/files/mia-open <id> <page>: one of her apps in a window of its own (gui/app_window.py, D4), from its desktop entry
+# (core/desktop_entries.py writes them). Its own process, so its own taskbar icon (D0).
+export MIA_DESKTOP_SESSION_FILE="${XDG_RUNTIME_DIR}/mia/desktop.json"
+export MIA_HOME="${MIA_HOME:-$HOME/.local/share/mia}"
+cd /usr/lib/mia || exit 1
+exec /usr/lib/mia/venv/bin/python -m gui.app_window "$@"

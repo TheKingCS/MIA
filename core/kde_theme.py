@@ -21,6 +21,8 @@ What it makes (`files()`, path -> text, pure):
   taskbar along the bottom (start menu, search, pinned Files and Terminal, icons-only task manager, the tray and the
   clock). Her orb (D2) and her apps' launchers and desktop icons (D4) are added by their own stages.
 - `look-and-feel/.../splash/Splash.qml`: the start-up splash, her orb breathing on the dim room.
+- `icons/hicolor/scalable/apps/mia-<name>.svg`: her apps' icons for the start menu and the taskbar (D4): each line
+  icon from web/icons.js (`web_icons`) in the accent on a glass tile.
 - `xdg/kdeglobals`, `xdg/plasmarc`, `xdg/kwinrc`, `xdg/ksplashrc`: the system defaults that make it the look for
   every new account (he can still change any of it in System Settings).
 
@@ -31,8 +33,10 @@ Segoe UI Variable, which isn't on Linux.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
+from typing import Optional
 
 from core import themes
 
@@ -317,9 +321,31 @@ Rectangle {{
 """
 
 
+ICONS_JS = Path(__file__).resolve().parent.parent / "web" / "icons.js"
+
+
+def web_icons(text: Optional[str] = None) -> dict[str, str]:
+    """Her line icons from web/icons.js (`P`: name -> SVG markup on a 24 grid), the one set the web frame uses, so the
+    desktop's app icons are the same drawings. Pure given the file's text."""
+    text = ICONS_JS.read_text(encoding="utf-8") if text is None else text
+    return dict(re.findall(r"^    ([a-z_0-9]+): '([^']*)',?$", text, re.M))
+
+
+def icon_svg(markup: str, p: dict) -> str:
+    """An app icon for the desktop: her line icon in the accent on a glass tile (the panel colour with a thin light
+    edge and her corner radius, scaled to a 48 grid). Pure."""
+    r, g, b = _rgb_of(p["panel"])
+    lr, lg, lb = _rgb_of(p["line"])
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">'
+            f'<rect x="1" y="1" width="46" height="46" rx="11" fill="rgb({r},{g},{b})" fill-opacity="0.96" '
+            f'stroke="rgb({lr},{lg},{lb})" stroke-opacity="{max(p["border"], 0.2):.2f}"/>'
+            f'<g transform="translate(9 9) scale(1.25)" fill="none" stroke="{p["accent"]}" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round">{markup}</g></svg>\n')
+
+
 def files(theme_id: str = THEME_ID) -> dict[str, str]:
     """Pure logic. Every generated file, path (under os/plasma/) -> text: the scheme, the desktop theme, the
-    wallpaper, the global theme with its layout and splash, and the system defaults."""
+    wallpaper, the global theme with its layout and splash, her app icons, and the system defaults."""
     p = palette(theme_id)
     meta_desktop = {"KPlugin": {"Id": DESKTOP_THEME, "Name": "MIA Aquatic",
                                 "Description": "Graphite glass with a cyan edge: MIA OS's taskbar and popups.",
@@ -346,7 +372,9 @@ def files(theme_id: str = THEME_ID) -> dict[str, str]:
                 f"[kwinrc][Plugins]\nblurEnabled=true\ncontrastEnabled=true\n\n"
                 f"[ksplashrc][KSplash]\nEngine=KSplashQML\nTheme={LOOK}\n\n"
                 f"[Wallpaper]\nImage={WALLPAPER}\n")
-    return {
+    icons = {f"icons/hicolor/scalable/apps/mia-{name}.svg": icon_svg(markup, p)
+             for name, markup in sorted(web_icons().items())}
+    return icons | {
         f"color-schemes/{SCHEME}.colors": scheme,
         f"{dt}/metadata.json": json.dumps(meta_desktop, indent=2) + "\n",
         f"{dt}/colors": scheme,

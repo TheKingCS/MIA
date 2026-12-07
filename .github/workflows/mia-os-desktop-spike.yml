@@ -18,6 +18,7 @@ on:
       - "os/files/mia-krunner"
       - "os/files/org.mia.search.*"
       - "gui/desktop_companion.py"
+      - "gui/app_window.py"
       - ".github/workflows/mia-os-desktop-spike.yml"
   workflow_dispatch:
 

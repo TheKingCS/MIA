@@ -377,7 +377,8 @@ class Runtime(BackgroundJobs, AssistantTools):
         """Starts the schedule on its own thread and, with `serve`, the phone server when it's switched on
         (server.enabled). A phone server that can't start is logged and doesn't stop the rest. In MIA's own desktop
         session (`MIA_DESKTOP_SESSION_FILE` set), her server starts on 127.0.0.1 and the session file is written for
-        her shell (tried again later when her server couldn't start: `_keep_session`). Once up, she tells systemd
+        her shell (tried again later when her server couldn't start: `_keep_session`), with her apps' desktop entries
+        and, once, the eight destinations on his desktop (core/desktop_entries.py, D4). Once up, she tells systemd
         she's ready (`READY=1`, core/sd_notify.py)."""
         if self._thread is not None:
             return
@@ -407,6 +408,9 @@ class Runtime(BackgroundJobs, AssistantTools):
             where = desktop_session.path_from_env()
             if where is not None:
                 self._session_written = desktop_session.write(self.context, where)
+                from core import desktop_entries  # her apps in his start menu, the destinations on his desktop (D4)
+
+                desktop_entries.write_for_session(self.context)
         log.info("The MIA Runtime is up: %d services, %d tools, %d scheduled jobs.", len(self.services()),
                  len(self.context.assistant_actions._actions), len(JOBS))
         from core import sd_notify
