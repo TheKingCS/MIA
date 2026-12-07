@@ -65,21 +65,20 @@ EOF
 cat > /home/hands/session.sh <<'EOF'
 cd ~
 printf '{"url": "http://127.0.0.1:1", "token": "t"}' > "$MIA_DESKTOP_SESSION_FILE"
-# H3: a program already open before accessibility is switched on (her companion switches it on as it starts)
+# H3: a program already open before accessibility is switched on. Her runtime switches it on when she first reads a
+# window (core/desktop_access.enable), not at login: switched on as the session started, KWin crashed (the fifth
+# run, 2026-12-07); switched on later, with windows open, it never did.
 QT_QPA_PLATFORM=wayland python3 order_form.py "Early form — probe" > w0.log 2>&1 &
 sleep 3
 QT_QPA_PLATFORM=offscreen python3 -m gui.desktop_companion --once 120 > companion.log 2>&1 &
 for i in $(seq 1 30); do gdbus introspect --session --dest org.mia.Desktop --object-path / >/dev/null 2>&1 && break; sleep 1; done
-sleep 1
-gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Get \
-  org.a11y.Status IsEnabled 2>&1 | grep -q true && echo "H3 companion-switched-it-on: yes" || echo "H3 companion-switched-it-on: no"
 QT_QPA_PLATFORM=wayland python3 probe_window.py "Budget 2026.ods — probe" > w1.log 2>&1 &
 QT_QPA_PLATFORM=wayland python3 probe_window.py "Field notes — probe" > w2.log 2>&1 &
 sleep 4
 python3 /repo/os/poc/desktop/windows_probe.py
 echo "-- companion:"; tail -n 8 companion.log | sed 's/^/  /'
 echo "-- windows:"; tail -n 4 w1.log w2.log 2>/dev/null | sed 's/^/  /'
-# H3: accessibility is on (her companion set it at start; set again here to report it), then programs started after
+# H3: accessibility switched on the way her runtime does (the a11y bus's IsEnabled), then programs started after it
 gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Set \
   org.a11y.Status IsEnabled "<true>" > a11y.log 2>&1 && echo "H3 a11y-enabled: yes" || echo "H3 a11y-enabled: no ($(head -c 200 a11y.log))"
 QT_QPA_PLATFORM=wayland python3 order_form.py > w3.log 2>&1 &

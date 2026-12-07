@@ -13,8 +13,6 @@ D3), the taskbar orb (D2) and the desktop icons (D4) call:
 - `Ask(words)`: the Talk panel open with the words typed in (her front end's `?talk=`);
 - `ToggleTalk()`: the Talk panel shown, or hidden when it is;
 - `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M);
-- at start it switches accessibility on for the session (`ACCESSIBILITY_ON`, DEC-0305 H3), so the programs he opens
-  share their controls with her hands, as with a screen reader running;
 - `WindowsReport(token, json)` and `TakeReport(token) -> s`: a KWin script's answer, kept until her runtime takes it
   (DEC-0305 H2, core/desktop_windows.py; `ReportBox`, base64 so gdbus passes it as plain ASCII);
 - `Notify(title, message, id)`: one of her notifications in the desktop's tray (D5, core/desktop_notify.py), whose
@@ -51,9 +49,6 @@ TALK_WIDTH = 440
 TALK_MARGIN = 12
 FULLSCREEN = "/usr/lib/mia/os/files/mia-fullscreen"
 TASKBAR = 64  # room left for the floating taskbar under the Talk panel (D1's layout)
-# The accessibility bus's switch (what a screen reader sets): programs share their controls once it's on (H3).
-ACCESSIBILITY_ON = ["gdbus", "call", "--session", "--dest", "org.a11y.Bus", "--object-path", "/org/a11y/bus",
-                    "--method", "org.freedesktop.DBus.Properties.Set", "org.a11y.Status", "IsEnabled", "<true>"]
 
 
 class ReportBox:
@@ -152,7 +147,7 @@ def action_of(line: str) -> Optional[tuple]:
 
 def main(argv: Optional[list] = None) -> int:
     """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen, Notify, WindowsReport,
-    TakeReport), switches accessibility on for the session (H3), and serves until his session ends (or `--once
+    TakeReport), and serves until his session ends (or `--once
     SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
     args = list(sys.argv[1:] if argv is None else argv)
     once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
@@ -291,13 +286,6 @@ def main(argv: Optional[list] = None) -> int:
         return 1
     service = Service()
     bus.registerObject("/", service, QDBusConnection.RegisterOption.ExportAllSlots)
-    # Accessibility on from the start of his session (DEC-0305 H3), so every program he opens shares its buttons and
-    # fields with her hands, as with a screen reader running.
-    try:
-        subprocess.run(ACCESSIBILITY_ON, capture_output=True, timeout=6, check=False,
-                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    except (OSError, subprocess.TimeoutExpired):
-        log.warning("Couldn't switch accessibility on; her hands can't read programs' controls until it is")
     # The desktop's notification actions (D5): a click on "Open" or "Why?" of one of hers opens her Notifications
     # page. gdbus monitor prints each signal as a line; only ActionInvoked for an id she posted is acted on.
     from PySide6.QtCore import QProcess
