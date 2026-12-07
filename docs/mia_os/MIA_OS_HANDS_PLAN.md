@@ -106,7 +106,13 @@ Save, Send, Delete, Buy, Apply, Install, or an OK in a window asking to delete o
 read_window, press_in_window, fill_in_window (`controls` domain, Settings' manifest). The spike
 (os/poc/desktop/atspi_probe.py, in windows.sh's KWin session) runs the real helper. **Left:** whether Save should
 ask every time for a document he's working on (today it does: Save writes over his file, which undo can't reach);
-GTK and Chromium-based programs, and LibreOffice, in the same spike.
+GTK programs and LibreOffice. A Qt program open *before* accessibility was switched on is read and used as well
+(the spike, three runs). But in the spike's headless KWin (a virtual screen drawn in software), with accessibility
+on, a GTK 3 window and LibreOffice (on its KDE front end) each crashed KWin as they opened (runs 47878107214,
+47879485362, 47880866007); with accessibility switched on as the session started, KWin crashed before any window
+(47876611016), so her runtime switches it on only when she first reads a window (`desktop_access.enable`), never at
+login. Whether that's the headless KWin or real Plasma too is settled only on real Plasma: the MIA OS VM (D9) or the
+USB stick, before H3 is trusted with GTK programs and LibreOffice.
 
 ## 6. The model
 

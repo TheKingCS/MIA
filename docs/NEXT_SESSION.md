@@ -19,7 +19,11 @@ Plan and progress: `docs/mia_os/MIA_OS_HANDS_PLAN.md` (§5b). Built on this bran
   step sorted by browser_safety.classify. **Passed in a real session** (spike run 47873413136): the order form
   read, a field filled, Save pressed and its result read back, a changed control refused.
 - Also: Qwen4 tested (QWEN4_EVALUATION §6), the USB stick made (WAITING_ON 0m), Ollama found already on the GPU.
-**Next:** H3 in GTK, Chromium and LibreOffice windows; H5 (jobs of several steps shown as a checklist in Talk); H4 waits on
+  A Qt program open before accessibility was on works too. **Open finding:** in the spike's headless KWin, a GTK 3
+  window and LibreOffice each crash KWin as they open with accessibility on (and switching it on at login crashed
+  KWin outright, so the companion doesn't): check on real Plasma (the D9 VM or the USB stick) before trusting H3
+  with GTK programs or LibreOffice (HANDS_PLAN §5b).
+**Next:** that check on real Plasma; H5 (jobs of several steps shown as a checklist in Talk); H4 waits on
 WAITING_ON 0zzG. Whether Save should ask every time (today it does) is worth asking Zac once he's tried it.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
