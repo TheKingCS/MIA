@@ -11,6 +11,8 @@ reads the label back.
 
 The first run (2026-12-07) found the window and its field and label, but no buttons, and reading text failed: these
 bindings take AT-SPI's interface functions as `Atspi.Text.get_text(node, start, end)`, not as the node's methods.
+The second passed (read, fill, press, refuse). Then: a program opened before accessibility was switched on, a GTK
+form (zenity) and LibreOffice Writer, each read through the helper.
 
 Prints one "H3 <check>: yes|no (...)" line each; never raises.
 """
@@ -108,6 +110,19 @@ def main():
         say("helper-press", False, "no Save in the outline")
     stale = helper("press", title, save["path"] if save else "0", "push button", "Not what it was")
     say("helper-refuses-changed", not stale.get("ok"), stale.get("why", ""))
+    # A program open before accessibility was switched on (most of his will be), then other toolkits.
+    for check, words, want in (("early-program", "Early form", "Save"), ("gtk", "GTK form", "Pickup day"),
+                               ("libreoffice-writer", "LibreOffice Writer", "Bold")):
+        found = {}
+        for _ in range(10):
+            found = helper("outline", words)
+            if found.get("controls"):
+                break
+            time.sleep(2)
+        controls = found.get("controls") or []
+        sample = ", ".join(f"{c['role']}:{c['name'][:20]}" for c in controls[:8])
+        hit = any(want.lower() in (c.get("name") or "").lower() for c in controls)
+        say(check, hit, (found.get("why") or f"{len(controls)} controls; {sample}")[:300])
     return 0
 
 
