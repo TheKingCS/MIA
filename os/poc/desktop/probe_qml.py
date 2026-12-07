@@ -5,7 +5,7 @@ os/poc/desktop/probe_qml.py
 Runs D0's probe.qml in PySide6's own QML engine, offscreen (the base image has no `qml` runner: the second run said
 "no qml runtime"), adding Qt's system QML folder so Plasma's org.kde.plasma.workspace.dbus module is found. The QML
 prints "PROBE qml-dbus ..." through console.log; this prints D0's line from it, and quits after 20 seconds if the
-call never answers. Run by spike.sh on a session bus, as a person.
+call never answers; on a failure, the engine's own warnings and how many roots loaded. Run by spike.sh on a session bus, as a person.
 """
 
 import sys
@@ -35,7 +35,9 @@ def main() -> None:
     engine = QQmlApplicationEngine()
     for folder in ("/usr/lib64/qt6/qml", "/usr/lib/qt6/qml"):
         engine.addImportPath(folder)
+    engine.warnings.connect(lambda errors: seen.extend(f"engine: {e.toString()}" for e in errors))
     engine.load(QUrl.fromLocalFile("probe.qml"))
+    seen.append(f"loaded roots: {len(engine.rootObjects())}; import paths: {engine.importPathList()[:4]}")
     QTimer.singleShot(20000, app.quit)
     app.exec()
     ok = [m for m in seen if "PROBE qml-dbus ok" in m]
