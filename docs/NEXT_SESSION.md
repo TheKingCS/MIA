@@ -361,8 +361,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   tray (core/desktop_notify.py + the companion's Notify, "Why?" opens her page), D6 the file manager (right-click
   Ask/Keep/Receipt through os/files/mia-file, her Place, a new read_my_file tool) and D7 the switch (Plasma the
   default login, "MIA (full screen)" kept, Meta+M toggles full-screen MIA, "Back to the desktop"). Progress per
-  stage in the plan's "D5 to D7 progress". Left: the orb widget (D2), the login screen look (D1), D8, D9, and the
-  VM checks. The VM run on this branch (started by hand,
+  stage in the plan's "D5 to D7 progress"; D8's Today card, taskbar line and sound theme; the login screen's
+  wallpaper and Plasma preselected (plasma-login-manager's [Greeter] keys). Every container check (D1-D3, D6, D8)
+  passes in the base image. VM run 47798036253 (theme only): boots, her session's front end in 4.2 s, Plasma's
+  desktop in 7 s; the suite in the image failed only on two skill XP tests with fixed September dates (fixed,
+  b624a26). VM run 47822479104 on b624a26 has D9's checks of every stage: read its "D9" lines and the
+  SHOT-PNG-BASE64 screenshots when it ends. The VM run on this branch (started by hand,
   mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
   tried in the VM's real session at D2 (fallback written). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the
