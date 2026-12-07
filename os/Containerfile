@@ -69,6 +69,9 @@ COPY os/plasma/xdg/ /etc/xdg/
 COPY os/files/org.mia.search.desktop /usr/share/krunner/dbusplugins/org.mia.search.desktop
 COPY os/files/org.mia.search.dbus-service /usr/share/dbus-1/services/org.mia.search.service
 
+# Her desktop companion (D2): org.mia.Desktop, her windows on the desktop, started with his Plasma session only.
+COPY os/files/mia-companion.desktop /etc/xdg/autostart/mia-companion.desktop
+
 # Her runtime as a user service (the same unit as deploy/mia-runtime.service, with the image's paths filled in).
 COPY os/files/mia-runtime.service /usr/lib/systemd/user/mia-runtime.service
 # Updates apply at shutdown only with /boot mounted: it stays mounted once it is, and the finalizing waits for it.

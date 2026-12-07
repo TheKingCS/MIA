@@ -1,0 +1,11 @@
+# os/files/mia-companion.desktop: starts her desktop companion (os/files/mia-companion, D2) with his Plasma session
+# only (her own full-screen session has its shell instead). Installed in /etc/xdg/autostart.
+[Desktop Entry]
+Type=Application
+Name=MIA
+Comment=Her windows on the desktop: Talk, her pages, and her part of the search
+Exec=/usr/lib/mia/os/files/mia-companion
+Icon=dialog-messages
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

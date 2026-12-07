@@ -1234,6 +1234,9 @@
       loading();
       await refresh();
       backToPlace();  // the scroll and Talk you left, after the phone locked or the app was closed
+      // ?talk=<words> (MIA OS's start-menu "Ask MIA", D3, through the desktop companion): Talk open with them
+      const askedHere = new URLSearchParams(location.search).get("talk");
+      if (askedHere != null) toggleTalk(true, askedHere);
       cards.check();  // an achievement earned while away (by voice, on the phone) gets its card here
       if (!options || options.refreshOnChange !== false) {
         MIA.onChange(async () => {

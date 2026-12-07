@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2289 files, 473,391 lines; 2289 files describe themselves; 24,968 of 25,114 classes and functions are documented.
+2291 files, 473,623 lines; 2291 files describe themselves; 24,975 of 25,121 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -879,7 +879,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-125 files, 22,406 lines; 1,120 of 1,120 classes and functions documented
+126 files, 22,597 lines; 1,124 of 1,124 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -932,6 +932,7 @@
 - `gui/conversation_history_dialog.py`: A small popup listing every saved conversation, letting the user pick one to make active again — the "way to access previous conversations" `gui/character_panel.py`'s sidebar needs now that it starts fresh on every app launch instead of showing whatever was last active (real user ask, 2026-07-18: "I
 - `gui/dashboard_customize_dialog.py`: Lets the user enable/disable and reorder Home dashboard widgets — 2026-07-15, the UI half of core/dashboard_widgets.py's "framework first" build (see that module's docstring for the full reasoning). Deliberately a checkable list + up/down move buttons, not drag-and-drop — matches this project's own 
 - `gui/delete_confirm_dialog.py`: Requires typing the exact item name before Delete is enabled — used for permanent, unrecoverable deletions (modules/files_mod/module.py). Chosen over a plain Yes/No confirmation because a real file manager's delete is genuinely irreversible (no trash/recycle bin — see modules/files_mod/file_operatio
+- `gui/desktop_companion.py`: MIA's companion in the MIA OS desktop (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D2): a small Qt program, started with his Plasma session, that owns her windows on the desktop and offers the session D-Bus service `org.mia.Desktop` (object `/`, interface `org.mia.Desktop`), which the start m
 - `gui/easter_egg.py`: A hidden credits screen, triggered by Ctrl+Shift+Z from anywhere in the main window. Purely cosmetic — no config, no logic, nothing else in the system depends on this file existing.
 - `gui/email_draft_dialog.py`: The email draft window (2026-10-01, core/email_drafts.py): what MIA wrote, editable, with **Send** (only here, only when pressed, from your own address, core/mail_send.py), **Copy**, and **Open in my mail app**. Closing keeps the draft. `SendingSetupDialog` sets up sending (Settings → Sending Email)
 - `gui/file_preview_dialog.py`: A read-only preview dialog for the Files module (modules/files_mod module.py) — text content in a monospace view, or an image scaled to fit, depending on which classmethod constructs it. Kept as one dialog class with two display modes rather than two separate classes since the surrounding chrome (ti
@@ -1161,7 +1162,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1013 files, 130,379 lines; 10,472 of 10,540 classes and functions documented
+1014 files, 130,417 lines; 10,475 of 10,543 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1323,6 +1324,7 @@
 - `tests/test_degraded_intelligence.py`: FW-12, the first version's part (REQ-AI-013, REQ-HW-029, DEC-0204): when the chosen local model fails or times out, the next one the computer has answers and MIA says which; and one model call runs at a time, a conversation before background work, so his turn waits at most for the one call already r
 - `tests/test_dependency_audit.py`: Known vulnerabilities in MIA's packages (docs/SECURITY.md step 5): OSV's answer is read into one finding per package and advisory with the fixing version (tools/dependency_audit.py); the weekly check is due after a week; findings are said once, plainly, and none means nothing is said (core/dependenc
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
+- `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
 - `tests/test_dev_checks.py`: The development checks that need a real run (core/dev_checks.py, build plan step 2): the committed code's suite against the known failures, reverts per merge, and the dependency audit; the loops that read them are heavy, so the app's own check never runs them.
 - `tests/test_dev_evolution.py`: MIA's Development Evolution Timeline (core/dev_evolution.py, T-0023): counted month by month from the shared history, the activity log and the benchmark runs, never kept on its own.
@@ -2179,7 +2181,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,315 lines
+127 files, 24,318 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

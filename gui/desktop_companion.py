@@ -1,0 +1,191 @@
+"""
+gui.desktop_companion
+=======================
+
+MIA's companion in the MIA OS desktop (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D2): a small Qt program,
+started with his Plasma session, that owns her windows on the desktop and offers the session D-Bus service
+`org.mia.Desktop` (object `/`, interface `org.mia.Desktop`), which the start menu's search (os/files/mia-krunner,
+D3), the taskbar orb (D2) and the desktop icons (D4) call:
+
+- `Ping() -> s`: "MIA" (that she's here);
+- `OpenPage(page)`: one of her web pages in a window of its own, signed in (D4 gives each app its own process and
+  taskbar icon; until then each page opens as a window of this one);
+- `Ask(words)`: the Talk panel open with the words typed in (her front end's `?talk=`);
+- `ToggleTalk()`: the Talk panel shown, or hidden when it is.
+
+The Talk panel is her own Talk in a narrow, frameless window at the right edge above the taskbar (the mockup's).
+Only her own pages open, as `core/desktop_search.target_of` and `page_url` decide: an address leaving her server
+never opens in her windows (it goes to his browser, as in the full-screen shell). Where she is comes from her
+session file (core/desktop_session.py); with her runtime not running, a call opens nothing and says why in the log.
+
+    python -m gui.desktop_companion          # in his Plasma session (os/files/mia-companion.desktop starts it)
+
+Qt is imported only inside `main`, so the pure parts (`safe_page`, `page_url`, `talk_geometry`) test without a
+display.
+"""
+
+from __future__ import annotations
+
+import sys
+import urllib.parse
+from typing import Optional
+
+from core import desktop_session
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+SERVICE = "org.mia.Desktop"
+IFACE = "org.mia.Desktop"
+TALK_WIDTH = 440
+TALK_MARGIN = 12
+TASKBAR = 64  # room left for the floating taskbar under the Talk panel (D1's layout)
+
+
+def safe_page(page: str) -> Optional[str]:
+    """Pure logic. The page when it is one of her own (a relative address in her web folder, like "projects.html" or
+    "hub.html?area=garage"); None for anything that could leave her pages (a scheme, an absolute path, "..")."""
+    page = str(page or "").strip()
+    if not page or "://" in page or page.startswith(("/", "\\")) or ".." in page or page.lower().startswith(
+            ("javascript:", "data:", "file:")):
+        return None
+    return page
+
+
+def page_url(session: Optional[dict], page: str, talk: Optional[str] = None) -> Optional[str]:
+    """Pure logic. The address that opens her page signed in (her token in the fragment, which her front end keeps
+    for that window only and clears from the address), with `?talk=<words>` to open Talk with them; None without a
+    session or for a page that isn't hers."""
+    page = safe_page(page)
+    base = str((session or {}).get("url") or "").rstrip("/")
+    if page is None or not base.startswith("http://127.0.0.1"):
+        return None
+    if talk is not None:
+        page += ("&" if "?" in page else "?") + "talk=" + urllib.parse.quote(talk)
+    token = (session or {}).get("token")
+    return f"{base}/web/{page}" + (f"#token={token}" if token else "")
+
+
+def talk_geometry(screen_x: int, screen_y: int, screen_w: int, screen_h: int) -> tuple:
+    """Pure logic. The Talk panel's (x, y, width, height): at the right edge with a margin, full height above the
+    taskbar, never wider than the screen."""
+    width = min(TALK_WIDTH, max(200, screen_w - 2 * TALK_MARGIN))
+    height = max(200, screen_h - TASKBAR - 2 * TALK_MARGIN)
+    return (screen_x + screen_w - width - TALK_MARGIN, screen_y + TALK_MARGIN, width, height)
+
+
+def main(argv: Optional[list] = None) -> int:
+    """Claims org.mia.Desktop on his session bus and serves until his session ends (or `--once SECONDS` passes, for
+    a test). Exits 1 when another companion already holds the name."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
+    path = desktop_session.path_from_env()
+
+    from PySide6.QtCore import ClassInfo, QObject, Qt, QTimer, QUrl, Slot
+    from PySide6.QtDBus import QDBusConnection
+    from PySide6.QtGui import QDesktopServices
+    from PySide6.QtWebEngineCore import QWebEnginePage
+    from PySide6.QtWebEngineWidgets import QWebEngineView
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication(sys.argv[:1])
+    app.setDesktopFileName("mia")
+    app.setQuitOnLastWindowClosed(False)  # her windows come and go; the companion stays for his session
+    windows: list = []
+    talk: dict = {"view": None}
+
+    def session() -> Optional[dict]:
+        """Her session file now, or None (her runtime isn't running)."""
+        return desktop_session.read(path) if path else None
+
+    class Page(QWebEnginePage):
+        """Her page: an address leaving her server opens in his browser instead (a window of hers has no way back)."""
+
+        def acceptNavigationRequest(self, url, kind, main_frame):  # noqa: N802 - Qt's name
+            """Lets her own server's pages load here; anything else goes to his browser."""
+            base = str((session() or {}).get("url") or "")
+            if main_frame and base and not url.toString().startswith(base) and url.scheme() in ("http", "https"):
+                QDesktopServices.openUrl(url)
+                return False
+            return super().acceptNavigationRequest(url, kind, main_frame)
+
+    def window(url: str, title: str):
+        """A window of hers showing `url`."""
+        view = QWebEngineView()
+        view.setPage(Page(view))
+        view.setWindowTitle(title)
+        view.setUrl(QUrl(url))
+        windows.append(view)
+        view.destroyed.connect(lambda *_: windows.remove(view) if view in windows else None)
+        view.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        return view
+
+    def show_talk(words: Optional[str]) -> bool:
+        """The Talk panel at the right edge, opened fresh with the words when there are some."""
+        url = page_url(session(), "index.html", talk=words if words is not None else "")
+        if url is None:
+            log.warning("Talk can't open: her runtime isn't running (no session file)")
+            return False
+        view = talk["view"]
+        if view is None or words is not None:
+            if view is not None:
+                view.close()
+            view = window(url, "Talk to MIA")
+            view.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Tool)
+            view.destroyed.connect(lambda *_: talk.update(view=None))
+            talk["view"] = view
+        screen = app.primaryScreen().availableGeometry()
+        view.setGeometry(*talk_geometry(screen.x(), screen.y(), screen.width(), screen.height()))
+        view.show()
+        view.raise_()
+        view.activateWindow()
+        return True
+
+    @ClassInfo({"D-Bus Interface": IFACE})
+    class Service(QObject):
+        """org.mia.Desktop: what the search runner, the orb and the desktop icons ask of her windows."""
+
+        @Slot(result=str)
+        def Ping(self) -> str:  # noqa: N802 - the D-Bus method's name
+            """That she's here."""
+            return "MIA"
+
+        @Slot(str)
+        def OpenPage(self, page: str) -> None:  # noqa: N802 - the D-Bus method's name
+            """One of her pages in a window of its own, signed in; nothing for a page that isn't hers."""
+            url = page_url(session(), page)
+            if url is None:
+                log.warning("Not opening %r: not one of her pages, or her runtime isn't running", page)
+                return
+            view = window(url, "MIA")
+            view.resize(1200, 800)
+            view.show()
+
+        @Slot(str)
+        def Ask(self, words: str) -> None:  # noqa: N802 - the D-Bus method's name
+            """Talk open with the words typed in (he presses Enter: nothing is sent for him)."""
+            show_talk(str(words))
+
+        @Slot()
+        def ToggleTalk(self) -> None:  # noqa: N802 - the D-Bus method's name
+            """The Talk panel shown, or hidden when it is."""
+            view = talk["view"]
+            if view is not None and view.isVisible():
+                view.hide()
+            else:
+                show_talk(None)
+
+    bus = QDBusConnection.sessionBus()
+    if not bus.registerService(SERVICE):
+        print(f"{SERVICE} is already taken: another companion is running", flush=True)
+        return 1
+    service = Service()
+    bus.registerObject("/", service, QDBusConnection.RegisterOption.ExportAllSlots)
+    print(f"serving {SERVICE}", flush=True)
+    if once:
+        QTimer.singleShot(int(once * 1000), app.quit)
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

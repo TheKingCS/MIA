@@ -1,0 +1,8 @@
+#!/bin/sh
+# os/files/mia-companion: her desktop companion (gui/desktop_companion.py, D2) in his Plasma session, on the image's
+# own Python, from her code's folder; started by /etc/xdg/autostart/mia-companion.desktop. It offers org.mia.Desktop
+# (her windows: a page, Talk) to the start menu's search, the orb and the desktop icons.
+export MIA_DESKTOP_SESSION_FILE="${XDG_RUNTIME_DIR}/mia/desktop.json"
+export MIA_HOME="${MIA_HOME:-$HOME/.local/share/mia}"
+cd /usr/lib/mia || exit 1
+exec /usr/lib/mia/venv/bin/python -m gui.desktop_companion "$@"

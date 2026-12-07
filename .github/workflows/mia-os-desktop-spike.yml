@@ -17,6 +17,7 @@ on:
       - "os/plasma/**"
       - "os/files/mia-krunner"
       - "os/files/org.mia.search.*"
+      - "gui/desktop_companion.py"
       - ".github/workflows/mia-os-desktop-spike.yml"
   workflow_dispatch:
 
@@ -56,6 +57,11 @@ jobs:
           BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
           sudo podman run --rm -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/runner.sh 2>&1 | tee /tmp/d1/d3.log
           { echo "### D3 findings"; echo '```'; grep -E '^D3 ' /tmp/d1/d3.log || echo "no D3 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Her desktop companion (D2)
+        run: |
+          BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
+          sudo podman run --rm -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/companion.sh 2>&1 | tee /tmp/d1/d2.log
+          { echo "### D2 findings"; echo '```'; grep -E '^D2 ' /tmp/d1/d2.log || echo "no D2 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
