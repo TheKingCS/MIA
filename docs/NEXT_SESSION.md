@@ -23,7 +23,9 @@ Plan and progress: `docs/mia_os/MIA_OS_HANDS_PLAN.md` (§5b). Built on this bran
   window and LibreOffice each crash KWin as they open with accessibility on (and switching it on at login crashed
   KWin outright, so the companion doesn't): check on real Plasma (the D9 VM or the USB stick) before trusting H3
   with GTK programs or LibreOffice (HANDS_PLAN §5b).
-**Next:** that check on real Plasma; H5 (jobs of several steps shown as a checklist in Talk); H4 waits on
+- **H5 jobs:** desktop jobs teach by watching and rerun through taught skills (tried live); the claim check now
+  catches "I've moved the PDFs" with nothing done (3c941b21).
+**Next:** that check on real Plasma; a running job shown as a checklist in Talk (the web's look); H4 waits on
 WAITING_ON 0zzG. Whether Save should ask every time (today it does) is worth asking Zac once he's tried it.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
