@@ -146,8 +146,9 @@ def action_of(line: str) -> Optional[tuple]:
 
 
 def main(argv: Optional[list] = None) -> int:
-    """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen, Notify) and serves
-    until his session ends (or `--once SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
+    """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen, Notify, WindowsReport,
+    TakeReport), and serves until his session ends (or `--once
+    SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
     args = list(sys.argv[1:] if argv is None else argv)
     once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
     path = desktop_session.path_from_env()

@@ -93,6 +93,47 @@ base64-encoded with `TakeReport`). A script holds only values Python chose, JSON
 title says it has unsaved work is a card (`desktop.close_window`). **Left:** the check in the VM against real KWin
 (D9), which also confirms Plasma 6's script object path (`/Scripting/Script<n>`).
 
+**H3 built, and passed in a real session (2026-12-07, spike run 47873413136):** with accessibility switched on,
+the helper read the order form (a field, Save, Send, a label), typed into the field, pressed Save (the label then
+said "saved: Zac's order"), and refused a control that had changed. Two findings fixed on the way: GLib's bindings
+take AT-SPI's interfaces as functions given the node, and Qt 6 names a push button's role "button". `os/files/mia-atspi` (the system's Python with GLib's bindings, as the
+system helper: her venv has none) reads a window's controls through AT-SPI and presses or fills one, only while it
+still has the role and name she read. `core/desktop_access.py` runs it, switches accessibility on (the a11y bus's
+`IsEnabled`), numbers the controls as he'd point ("press 3"), finds one by name, and sorts each step with her
+browser's own rules (`browser_safety.classify`, AT-SPI's roles mapped onto the browser's): a tab or menu runs;
+Save, Send, Delete, Buy, Apply, Install, or an OK in a window asking to delete or send, goes on a card
+(`desktop.press`); a password, card or ID field is never typed into or read. `core/assistant_access_actions.py`:
+read_window, press_in_window, fill_in_window (`controls` domain, Settings' manifest). The spike
+(os/poc/desktop/atspi_probe.py, in windows.sh's KWin session) runs the real helper. **Left:** whether Save should
+ask every time for a document he's working on (today it does: Save writes over his file, which undo can't reach);
+GTK programs and LibreOffice. A Qt program open *before* accessibility was switched on is read and used as well
+(the spike, three runs). But in the spike's headless KWin (a virtual screen drawn in software), with accessibility
+on, a GTK 3 window and LibreOffice (on its KDE front end) each crashed KWin as they opened (runs 47878107214,
+47879485362, 47880866007); with accessibility switched on as the session started, KWin crashed before any window
+(47876611016), so her runtime switches it on only when she first reads a window (`desktop_access.enable`), never at
+login. Whether that's the headless KWin or real Plasma too is settled only on real Plasma: the MIA OS VM (D9) or the
+USB stick, before H3 is trusted with GTK programs and LibreOffice. **Later the same day:** opening his home folder
+(Dolphin, with accessibility not yet on) crashed it too (run 47889152792), so the crashes look like full desktop
+programs opening in the container's headless KWin, not accessibility; only the plain Qt test windows never crash
+it. The USB stick's `hands_check.sh` (Firefox, Writer, a screenshot) settles it on real Plasma.
+
+**H5, jobs of several steps (2026-12-07).** No new engine was needed: a reply with several changes already runs them
+in order, each its own undo (core/assistant_turn.py), and her file tools are ordinary taught-skill steps
+(core/taught_skills.py). Tried live through Talk's real turn on the PC: "watch me: file the receipts", "move all the
+PDFs in Desktop/MIA hands test into a folder called Receipts", "that's it"; two new receipts dropped in; "run file
+the receipts" asked first (practising), and "yes" filed them, one clean run of two. One run of the same request
+without the skill book had the model answer "yes" with "I've moved all the PDFs..." and no tool run: the claim check
+(core/claim_check.py) now counts his files, folders and windows as his records, said back as nothing moved
+(`HONEST_FILES`). **Left:** showing a running job as a checklist in Talk (the web's look, Muse's), and a desktop
+step that needs his hands ("you:" steps already wait for "done").
+
+**H4's first part, looking (2026-12-07).** "What's on my screen?" (`look_at_screen`, core/desktop_look.py): one
+screenshot (Spectacle on MIA OS, Pillow on Windows), made smaller and read by her local vision model through
+core/sight.py with a screen prompt, said as outside text. Looking needs no Remote Desktop permission; only moving
+the mouse and typing (H4's second part) waits on WAITING_ON 0zzG. Tried live on the PC through Talk: an accurate
+description of what was showing, in 39 s (most of it the vision model loading). The day's plan had taken "what's on
+my screen right now?" ("right now"); its NOT_FOR now gives his screen, a window or a folder to her hands.
+
 ## 6. The model
 
 qwen2.5:14b picks a single named tool well (307 of 316 on the golden set, 2026-12-07) and that covers H1 and H2.

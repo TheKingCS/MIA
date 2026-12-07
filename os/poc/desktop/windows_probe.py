@@ -28,6 +28,30 @@ def find(title_word: str):
     return next((w for w in dw.windows() if title_word in w["title"]), None)
 
 
+def open_folder() -> int:
+    """H1 on the desktop: her "open my home folder" (core/computer_files.open_path), then the file manager's window
+    looked for in KWin's list. Run last (`windows_probe.py open`): opening Dolphin crashed this headless KWin once
+    (2026-12-07), and a crash loses every check after it."""
+    from pathlib import Path
+
+    from core import computer_files
+
+    before = {w["id"] for w in dw.windows()}
+    try:
+        said = computer_files.open_path(Path.home())
+    except computer_files.FileProblem as problem:
+        said = f"refused: {problem}"
+    opened = []
+    for _ in range(15):
+        opened = [w for w in dw.windows() if w["id"] not in before]
+        if opened:
+            break
+        time.sleep(1)
+    print(f"H1 open-folder: {'yes' if opened else 'no'} ({said}; new: "
+          f"{', '.join(w['app'] + ' ' + w['title'] for w in opened) or 'none'})", flush=True)
+    return 0
+
+
 def main() -> int:
     """Each step, read back from KWin's own list."""
     try:
@@ -77,4 +101,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(open_folder() if sys.argv[1:] == ["open"] else main())

@@ -1585,8 +1585,10 @@ NOT_FOR = {
     # what she did on her own today is "catch me up"'s (her own changes), not today's list
     # what's on his grocery list is list_grocery_list's (the live sweep, 2026-11-25: the day's plan had said it didn't
     # know)
+    # and what's on his screen, in a window or a folder right now is her hands' (DEC-0305: "what's on my screen right
+    # now?" had been given the day's plan)
     "today": re.compile(rf"\b(on your own|you been up to|while i was (out|gone|away)|{_LEARNING}|(?:grocery|shopping) "
-                        r"list)\b"
+                        r"list|(?:my|the|this) (?:screen|window|desktop|folder|downloads)|error message|pop-?up)\b"
                         r"|\bwhat did i miss\b(?!.*\b(do|deadlines?|priorit\w*|supposed)\b)", re.I),
     # quitting a habit or a club isn't quitting the job
     "quit by": re.compile(r"\b(smoking|drinking|vaping|chew|caffeine|coffee|soda|sugar|gym|band|team|club|league|"

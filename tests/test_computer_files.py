@@ -4,7 +4,8 @@ tests.test_computer_files
 
 Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she
 may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside
-text, every write, copy and move put back exactly by "undo that", and the Trash and a folder move only ever proposed
+text, every write, copy and move (one file or all the PDFs at once) put back exactly by "undo that", and the Trash
+and a folder move only ever proposed
 as a card. Everything runs in a temporary home; nothing on the real computer is touched.
 """
 
@@ -247,6 +248,24 @@ def test_she_never_moves_or_copies_over_a_file_already_there(his_home, context):
     assert (his_home / "Documents" / "a.txt").read_text(encoding="utf-8") == "old"
 
 
+def test_all_the_pdfs_go_into_a_new_folder_at_once_and_one_undo_puts_them_all_back(his_home, context):
+    from core.assistant_computer_files_actions import _move_many
+
+    box = his_home / "Desktop" / "box"
+    box.mkdir()
+    for name in ("feed 1.pdf", "fuel 2.PDF", "notes.txt", "passwords.pdf"):
+        (box / name).write_bytes(b"x")
+    with undo_log.recording("tool", "zac") as change:
+        said = _move_many(context, {"from_folder": "Desktop/box", "kind": "pdf", "to_folder": "Receipts"})
+    assert said.startswith("Moved 2 files into Receipts")
+    assert sorted(p.name for p in (box / "Receipts").iterdir()) == ["feed 1.pdf", "fuel 2.PDF"]
+    assert (box / "notes.txt").exists() and (box / "passwords.pdf").exists()  # a secret-looking name is left
+    _undo(change)
+    assert sorted(p.name for p in box.iterdir()) == ["feed 1.pdf", "fuel 2.PDF", "notes.txt", "passwords.pdf"]
+    assert "no files like that" in _move_many(context, {"from_folder": "Desktop/box", "kind": "mp3",
+                                                        "to_folder": "Music"})
+
+
 def test_a_copy_is_undone_by_removing_only_the_copy(his_home, context):
     source = his_home / "Documents" / "plan.txt"
     source.write_text("plan", encoding="utf-8")
@@ -291,6 +310,19 @@ def test_opening_goes_through_the_desktops_own_opener_in_his_session(his_home, c
     monkeypatch.setattr(cf, "open_path", lambda path: ran.append(path) or f"Opened {path.name}.")
     assert _open(context, {"path": "Downloads"}) == "Opened Downloads."
     assert cf.focus("zac") == (his_home / "Downloads").resolve()
+
+
+def test_opening_falls_back_to_the_opener_alone_and_never_claims_what_didnt_open(his_home):
+    ran = []
+    assert cf.open_path(his_home / "Documents", run=lambda argv: ran.append(argv) or True,
+                        platform="linux").startswith("Opened Documents")
+    assert ran[0][0] == "systemd-run" and len(ran) == 1
+    ran.clear()
+    assert cf.open_path(his_home / "Documents", run=lambda argv: ran.append(argv) or argv[0] == "gio",
+                        platform="linux").startswith("Opened")
+    assert [a[0] for a in ran] == ["systemd-run", "gio"]
+    with pytest.raises(cf.FileProblem, match="didn't take it"):
+        cf.open_path(his_home / "Documents", run=lambda argv: False, platform="linux")
 
 
 def test_the_nine_tools_register_in_their_own_domain_with_the_trash_marked_destructive():

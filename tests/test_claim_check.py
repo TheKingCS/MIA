@@ -36,6 +36,17 @@ def test_asked_for_it_is_said_honestly_and_offhand_it_is_dropped():
     assert claim_check.honest(context, "How are you?", "I'm well, thanks.") == "I'm well, thanks."
 
 
+def test_a_claim_about_his_files_with_nothing_moved_is_said_as_nothing_moved():
+    context = SimpleNamespace(failures=SimpleNamespace(record=lambda kind, **f: None))
+    claimed = "I've moved all the PDFs from the Desktop/MIA hands test folder into a new folder called Receipts."
+    assert claim_check.claims_done(claimed)
+    assert claim_check.honest(context, "yes", claimed) == claim_check.HONEST_FILES
+    assert claim_check.honest(context, "move the PDFs into Receipts", claimed) == claim_check.HONEST_FILES
+    for text in ("I can move the PDFs into a Receipts folder.", "Want me to close the window?",
+                 "Your Downloads folder has 12 files, the newest from today."):
+        assert not claim_check.claims_done(text), text
+
+
 def test_the_day_his_words_name_wins_over_the_models():
     today = date(2026, 11, 25)  # a Wednesday
     args = assistant_turn.with_his_day("add_calendar_event", {"title": "vet", "date": "2024-03-15"},

@@ -7,7 +7,9 @@ was offered only the alarms, called no tool, and the model answered "You've been
 notification to your device at the scheduled time"). A reply of the model's that reaches the person with no tool run
 that changes anything (core/assistant_turn.py: the tool loop only looks things up) and says it did something, or will
 send something, isn't true; it's replaced with what is (`honest`): nothing was set up, and how to say it so it can be.
-Each one is kept in the Fix-It Log (`claimed_done`), where it becomes a capability gap.
+Each one is kept in the Fix-It Log (`claimed_done`), where it becomes a capability gap. His files, folders and
+windows count as his records too (DEC-0305: "I've moved all the PDFs into Receipts" with no tool run, a live run on
+2026-12-07), said back as nothing moved (`HONEST_FILES`).
 
 `claims_done(text)` (pure): first person, a change done to one of his records ("I've added a reminder", "I set an
 alarm", "I'll send a notification"), or, when he asked for a change, "it's set" ("your reminder is set for Saturday",
@@ -34,7 +36,16 @@ _RECORD = re.compile(r"\b(?:reminders?|alarms?|timers?|events?|calendar|appointm
                      # his other records (the conversation check, 2026-11-26: "I've added the lumber cost to your
                      # Garage Rewire project" with nothing done)
                      r"projects?|expenses?|costs?|inventory|pantry|stock|ledger|bills?|debts?|shopping list|grocery "
-                     r"list|maintenance|upkeep|flock|garden plan|watch list|records?)\b", re.I)
+                     r"list|maintenance|upkeep|flock|garden plan|watch list|records?|"
+                     # his files and windows, which her hands change (DEC-0305; a live run, 2026-12-07: "I've moved
+                     # all the PDFs ... into a new folder called Receipts" with no tool run)
+                     r"files?|folders?|pdfs?|documents?|pictures?|photos?|spreadsheets?|windows?|desktop|downloads|"
+                     r"trash)\b", re.I)
+# A claim about his files or windows gets its own honest words (nothing moved), never the calendar's example
+_HIS_FILES = re.compile(r"\b(?:files?|folders?|pdfs?|documents?|pictures?|photos?|spreadsheets?|windows?|desktop|"
+                        r"downloads|trash)\b", re.I)
+HONEST_FILES = ("I haven't done that: nothing was moved or changed. Say it again, like \"move the PDFs in Downloads "
+                "into a folder called Receipts\", and I'll do it.")
 # The "it's set" forms ("your alarm is set for 6:30") also say what a lookup found, so they count only when he asked
 # for a change (a lookup's "Your alarm is set for 6:30 tomorrow" stays)
 _PASSIVE = re.compile(r"\byou(?:'ve| have) been reminded\b|\b(?:reminder|alarm|event|task|appointment|note)\s+(?:is|has "
@@ -72,7 +83,7 @@ HONEST = ("I didn't set that up: I couldn't do it from what you said, so nothing
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 # He asked for something done: "remind me...", "add...", "can you put...", "please set..."
 _ASKED = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+|can you\s+|could you\s+|would you\s+|i need you to\s+)?"
-                    r"(?:remind|add|put|schedule|log|record|delete|remove|cancel|move|book|mark|note that|write down|"
+                    r"(?:remind|add|put|schedule|log|record|delete|remove|cancel|move|rename|copy|book|mark|note that|write down|"
                     r"make a note|(?:set|create|make|change|update|reset) (?:an? |the |my )?(?:\w+ )?(?:alarm|timer|"
                     r"reminder|task|to-?do|note|event|appointment|list|entry|budget|routine|mission))\b",
                     re.I)  # a record asked for, not a story (the eighth review: "create a task", "change my alarm")
@@ -119,6 +130,9 @@ def honest(context, prompt: str, text: str, keep: bool = True) -> str:
     # HONEST only when he asked for a change: otherwise a reply whose every sentence claims is said as nothing
     # done, never as a refusal of something he didn't ask (the Fable review)
     said = HONEST if asked else (" ".join(kept) if kept else "I haven't set anything up.")
+    claimed = " ".join(s for s in _SENTENCES.split(str(text or "")) if _claiming(s, asked))
+    if _HIS_FILES.search(claimed) and (asked or not kept):
+        said = HONEST_FILES  # his files or windows: nothing moved, said as that
     book = getattr(context, "failures", None) if keep else None
     if book is not None:
         try:

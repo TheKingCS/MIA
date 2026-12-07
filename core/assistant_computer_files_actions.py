@@ -4,7 +4,9 @@ core.assistant_computer_files_actions
 
 The computer's files from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): "open my Downloads", "find the
 spreadsheet I made last week", "what's in that PDF", "rename it to the date", "make a folder for the taxes and move
-these into it", "add a line to my shopping list file". Nine tools in the `computer_files` domain, each a thin call
+these into it", "add a line to my shopping list file". Ten tools in the `computer_files` domain (one,
+move_computer_files, takes "all the PDFs in there" at once, so the model never names each file: asked to name
+them, it once made names up), each a thin call
 into core/computer_files.py, which holds the rules (where she may reach, what she never touches) and keeps every
 change for "undo that".
 
@@ -207,6 +209,30 @@ def _move(context, arguments: dict) -> str:
     return said + " Say \"undo that\" to put it back."
 
 
+def _move_many(context, arguments: dict) -> str:
+    """Tool move_computer_files: every file in a folder that fits a description (a kind, words in the name) moved or
+    copied into another folder in one go, so the model never has to name each one (it once made names up)."""
+    from core import computer_files as cf
+
+    try:
+        source = cf.locate(str(arguments.get("from_folder") or ""), _person(context)) if arguments.get(
+            "from_folder") else cf.focus(_person(context))
+        if not source.is_dir():
+            return f"{source.name} is a file, not a folder."
+        paths = cf.matching(source, str(arguments.get("name") or ""), str(arguments.get("kind") or ""))
+        words = str(arguments.get("to_folder") or "").strip()
+        if not words:
+            return "Which folder should they go into?"
+        target = source / words if "/" not in words and "\\" not in words and words.lower().rstrip(":") not in \
+            cf.places() else cf.resolve(words, _person(context))
+        cf.check(target if target.exists() else target.parent)
+        said = cf.move_many(paths, target, copy=bool(arguments.get("copy")))
+    except FileProblem as problem:
+        return str(problem)
+    cf.set_focus(_person(context), target)
+    return said
+
+
 def _copy(context, arguments: dict) -> str:
     """Tool copy_computer_file: copies a file (undo removes the copy)."""
     from core import computer_files as cf
@@ -241,7 +267,8 @@ PATH_WORDS = ("A place and name (Documents/taxes.pdf, Downloads, Desktop/notes.t
 
 
 def register_computer_files_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the nine computer-file tools (list, find, read, open, write, make a folder, move, copy, Trash) and
+    """Registers the ten computer-file tools (list, find, read, open, write, make a folder, move one, move or copy
+    many, copy, Trash) and
     the words that bring them: places on the computer, not her own MIA folder."""
     registry.register_domain_keywords(DOMAIN, (
         "documents", "downloads", "downloaded", "desktop", "my computer", "on the computer", "this computer", "usb",
@@ -328,6 +355,24 @@ def register_computer_files_actions(registry: AssistantActionRegistry) -> None:
         handler=_move,
         trigger_phrases=("rename the file", "rename it", "rename that", "move the file", "move it to", "move that to",
                          "move these", "rename the folder", "move the folder"),
+    ))
+    registry.register(AssistantAction(
+        name="move_computer_files", domain=DOMAIN,
+        description="Move (or copy) every item in a folder that fits a description, such as all the PDFs or the "
+                    "photos named IMG, into another folder, without naming each one. Undoable as one step.",
+        parameters={"type": "object", "properties": {
+            "from_folder": _path_param("The folder they're in (Downloads, Desktop/MIA hands test), or empty for the "
+                                       "current one."),
+            "kind": _path_param("pdf, picture, document, spreadsheet, music, video, 3d model, or an ending like "
+                                "csv; empty for any."),
+            "name": _path_param("Words every name must hold, or empty."),
+            "to_folder": _path_param("Where they go: a folder's name inside the first folder, or a place "
+                                     "(Documents/taxes). Made if it isn't there."),
+            "copy": {"type": "boolean", "description": "True to copy instead of move."},
+        }, "required": ["to_folder"]},
+        handler=_move_many,
+        trigger_phrases=("move all the", "move the pdfs", "move all my", "move the photos", "move the pictures",
+                         "sort the", "put all the", "copy all the", "move every"),
     ))
     registry.register(AssistantAction(
         name="copy_computer_file", domain=DOMAIN,

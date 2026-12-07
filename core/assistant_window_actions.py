@@ -135,13 +135,23 @@ def _put_back(context, arguments: dict) -> str:
     return f"Put {moved} window{'s' if moved != 1 else ''} back where {'they were' if moved != 1 else 'it was'}."
 
 
+def _look(context, arguments: dict) -> str:
+    """Tool look_at_screen: one screenshot, read by her local vision model (core/desktop_look.py); on MIA OS and on
+    Windows, never needing the permission to move the mouse."""
+    from core.desktop_look import look_at_screen
+
+    which = str(arguments.get("which") or "screen").strip().lower()
+    return look_at_screen(context, str(arguments.get("question") or ""), window=which.startswith("window"))
+
+
 WHICH = "Which window: its program or words in its title (firefox, the spreadsheet, budget), or 'the second one'."
 
 
 def register_window_actions(registry: AssistantActionRegistry) -> None:
-    """Registers list_open_windows, arrange_window, windows_side_by_side, close_window and put_windows_back, and the
-    words that bring them."""
+    """Registers list_open_windows, arrange_window, windows_side_by_side, close_window, look_at_screen and
+    put_windows_back, and the words that bring them."""
     registry.register_domain_keywords(DOMAIN, ("window", "windows", "minimise", "minimize", "maximise", "maximize",
+                                               "my screen", "the screen", "error message", "pop-up", "popup",
                                                "side by side", "left half", "right half", "on the left",
                                                "on the right", "what's open", "bring up", "switch to"))
     registry.register(AssistantAction(
@@ -179,6 +189,19 @@ def register_window_actions(registry: AssistantActionRegistry) -> None:
                     "required": ["window"]},
         handler=_close,
         trigger_phrases=("close the window", "close firefox", "close that window", "close it", "close the"),
+    ))
+    registry.register(AssistantAction(
+        name="look_at_screen", domain=DOMAIN,
+        description="Look at the user's screen (or the window in front) and say what's on it, reading its words: "
+                    "an error, a message, a form. Only looks.",
+        parameters={"type": "object", "properties": {
+            "question": {"type": "string", "description": "What he wants to know about what's showing."},
+            "which": {"type": "string", "enum": ["screen", "window"],
+                      "description": "The whole screen, or just the window in front."},
+        }},
+        handler=_look,
+        trigger_phrases=("on my screen", "on the screen", "what's on my screen", "look at my screen", "read the error",
+                         "read me the error", "what does this error", "what does the screen say", "see my screen"),
     ))
     registry.register(AssistantAction(
         name="put_windows_back", domain=DOMAIN,

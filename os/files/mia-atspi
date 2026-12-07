@@ -1,0 +1,194 @@
+#!/usr/bin/python3
+"""
+os/files/mia-atspi
+====================
+
+MIA's hands inside a program (DEC-0305 H3, docs/mia_os/MIA_OS_HANDS_PLAN.md): reads a window's controls through
+AT-SPI, the accessibility bus screen readers use, and does one thing to one control. Run by her runtime
+(core/desktop_access.py) with the system's Python, which has GLib's bindings (her venv doesn't), with fixed arguments,
+never a shell; answers one line of JSON on stdout.
+
+    mia-atspi outline TITLE
+        {"window": ..., "app": ..., "controls": [{"path": "0.2.1", "role": "push button", "name": "Save",
+          "states": ["enabled", "focusable"], "actions": ["Press"], "value": "..."}...]}
+    mia-atspi press TITLE PATH ROLE NAME          -> {"ok": true} or {"ok": false, "why": ...}
+    mia-atspi fill TITLE PATH ROLE NAME TEXT      -> {"ok": true, "value": ...}
+
+TITLE is the window's title as the desktop shows it (core/desktop_windows.py's list); PATH is the control's place
+under the window, child indexes joined by dots, from the outline. ROLE and NAME must still match what's there before
+anything is done, so a window that changed since she read it is never acted on blindly. A password field's text is
+never read or written (role "password text"). Only what's showing is listed, at most `LIMIT` controls.
+"""
+
+import json
+import sys
+
+LIMIT = 300
+DEPTH = 30
+SKIP_ROLES = {"filler", "panel", "scroll pane", "viewport", "layered pane", "glass pane", "root pane", "split pane",
+              "section", "grouping", "redundant object", "unknown", "separator", "internal frame", "option pane"}
+
+
+def say(value):
+    """The answer, one JSON line."""
+    print(json.dumps(value, ensure_ascii=False))
+    return 0
+
+
+def atspi():
+    """AT-SPI's library through GLib's bindings."""
+    import gi
+
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+
+    return Atspi
+
+
+def window(Atspi, title):
+    """The top-level window with that title (exactly, else the one whose title holds it), and its app's name."""
+    desktop = Atspi.get_desktop(0)
+    exact, partial = None, None
+    for i in range(desktop.get_child_count()):
+        app = desktop.get_child_at_index(i)
+        if app is None:
+            continue
+        for j in range(app.get_child_count()):
+            frame = app.get_child_at_index(j)
+            name = (frame.get_name() or "") if frame is not None else ""
+            if name == title:
+                exact = exact or (frame, app.get_name() or "")
+            elif title and title.lower() in name.lower():
+                partial = partial or (frame, app.get_name() or "")
+    return exact or partial
+
+
+def states(Atspi, node):
+    """The states worth saying: enabled, focused, checked, selected, editable, expanded, showing."""
+    wanted = {"ENABLED": "enabled", "FOCUSED": "focused", "CHECKED": "checked", "SELECTED": "selected",
+              "EDITABLE": "editable", "EXPANDED": "expanded", "SHOWING": "showing", "VISIBLE": "visible",
+              "SENSITIVE": "sensitive"}
+    try:
+        set_ = node.get_state_set()
+    except Exception:  # noqa: BLE001 - a node that went away
+        return []
+    return [label for key, label in wanted.items() if set_.contains(getattr(Atspi.StateType, key))]
+
+
+# GLib's bindings take AT-SPI's interfaces as functions given the node (Atspi.Text.get_text(node, start, end)); as the
+# node's own methods they clash with Accessible's (the first run in a real session, 2026-12-07).
+def actions(Atspi, node):
+    """The node's action names ("Press", "Toggle", "SetFocus"...)."""
+    try:
+        return [Atspi.Action.get_action_name(node, i) for i in range(Atspi.Action.get_n_actions(node))]
+    except Exception:  # noqa: BLE001 - no Action interface
+        return []
+
+
+def value(Atspi, node, role):
+    """A text field's text (never a password field's), at most 300 characters."""
+    if role == "password text":
+        return None
+    try:
+        return Atspi.Text.get_text(node, 0, min(Atspi.Text.get_character_count(node), 300))
+    except Exception:  # noqa: BLE001 - no Text interface
+        return None
+
+
+def outline(Atspi, frame):
+    """Every showing control under the window that has a name or can be acted on, with its path."""
+    found = []
+
+    def walk(node, path, depth):
+        """One node and its children, depth first."""
+        if node is None or depth > DEPTH or len(found) >= LIMIT:
+            return
+        try:
+            role = node.get_role_name()
+            name = node.get_name() or ""
+            count = node.get_child_count()
+        except Exception:  # noqa: BLE001
+            return
+        st = states(Atspi, node)
+        if path and "showing" not in st and "visible" not in st:
+            return
+        acts = actions(Atspi, node)
+        if path and role not in SKIP_ROLES and (name or acts or "editable" in st):
+            row = {"path": ".".join(map(str, path)), "role": role, "name": name[:120], "states": st, "actions": acts}
+            text = value(Atspi, node, role) if ("editable" in st or role in ("text", "entry", "password text")) else None
+            if text is not None:
+                row["value"] = text
+            found.append(row)
+        for i in range(min(count, 500)):
+            try:
+                walk(node.get_child_at_index(i), path + [i], depth + 1)
+            except Exception:  # noqa: BLE001
+                continue
+
+    walk(frame, [], 0)
+    return found
+
+
+def node_at(frame, path):
+    """The node at a dotted path under the window, or None."""
+    node = frame
+    for part in [p for p in str(path).split(".") if p != ""]:
+        if node is None or not part.isdigit():
+            return None
+        node = node.get_child_at_index(int(part))
+    return node
+
+
+def checked(Atspi, title, path, role, name):
+    """The node at the path when it still has that role and name, else (None, why)."""
+    found = window(Atspi, title)
+    if found is None:
+        return None, "the window isn't open"
+    node = node_at(found[0], path)
+    if node is None:
+        return None, "that control isn't there any more"
+    if node.get_role_name() != role or (node.get_name() or "") != name:
+        return None, "the window changed since I read it"
+    return node, ""
+
+
+def main(argv):
+    """One command."""
+    if len(argv) < 2 or argv[0] not in ("outline", "press", "fill"):
+        return say({"ok": False, "why": "usage: outline TITLE | press TITLE PATH ROLE NAME | fill ... TEXT"})
+    try:
+        Atspi = atspi()
+    except Exception as problem:  # noqa: BLE001
+        return say({"ok": False, "why": f"no accessibility library: {problem}"})
+    command, title = argv[0], argv[1]
+    if command == "outline":
+        found = window(Atspi, title)
+        if found is None:
+            return say({"ok": False, "why": "the window isn't open, or it doesn't share its controls"})
+        frame, app = found
+        return say({"ok": True, "window": frame.get_name() or "", "app": app, "controls": outline(Atspi, frame)})
+    if len(argv) < 5 or (command == "fill" and len(argv) < 6):
+        return say({"ok": False, "why": "missing arguments"})
+    node, why = checked(Atspi, title, argv[2], argv[3], argv[4])
+    if node is None:
+        return say({"ok": False, "why": why})
+    if command == "press":
+        names = actions(Atspi, node)
+        if not names:
+            return say({"ok": False, "why": "that control can't be pressed"})
+        pick = next((i for i, n in enumerate(names) if n.lower() in ("press", "click", "activate", "toggle")), 0)
+        Atspi.Action.do_action(node, pick)
+        return say({"ok": True, "did": names[pick]})
+    if argv[3] == "password text":
+        return say({"ok": False, "why": "a password field: you type that yourself"})
+    if "editable" not in states(Atspi, node):
+        return say({"ok": False, "why": "that control doesn't take typing"})
+    try:
+        Atspi.EditableText.set_text_contents(node, argv[5])
+    except Exception as problem:  # noqa: BLE001 - said, never a crash
+        return say({"ok": False, "why": f"it wouldn't take the text: {problem}"})
+    return say({"ok": True, "value": value(Atspi, node, argv[3])})
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
