@@ -1,0 +1,16 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.mia.aquatic",
+    "Name": "MIA Aquatic",
+    "Description": "MIA OS: a Windows-like desktop in the Aquatic look, with MIA built in.",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "Version": "1",
+    "Website": ""
+  },
+  "X-Plasma-APIVersion": "2"
+}

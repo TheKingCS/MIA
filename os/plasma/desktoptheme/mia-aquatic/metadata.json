@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "mia-aquatic",
+    "Name": "MIA Aquatic",
+    "Description": "Graphite glass with a cyan edge: MIA OS's taskbar and popups.",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "Version": "1",
+    "Website": ""
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

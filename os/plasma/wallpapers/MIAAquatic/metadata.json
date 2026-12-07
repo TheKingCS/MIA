@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "MIAAquatic",
+    "Name": "MIA Aquatic",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "License": "",
+    "Version": "1"
+  }
+}

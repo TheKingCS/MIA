@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# os/poc/desktop/look.sh: D1's check (docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D1): the generated Aquatic look
+# (os/plasma/, from core/kde_theme.py) placed where the image puts it, Plasma's own tools asked whether they accept
+# it, then a real Plasma session started headless (KWin's virtual output, 1920x1080) for a new account and its
+# screen saved as /out/desktop.png: the look with no MIA running, which D1's "done when" asks for.
+#
+# Run as root inside the pinned Kinoite base image by .github/workflows/mia-os-desktop-spike.yml, with os/plasma
+# mounted at /plasma and an output folder at /out. Prints "D1 <check>: yes|no" lines; never fails the job, so every
+# finding is read.
+set -u
+say() { echo "D1 $1: $2"; }
+
+echo "== what Fedora already sets in /etc/xdg (the image's copy must keep what matters)"
+for f in kdeglobals plasmarc kwinrc; do
+  if [ -f "/etc/xdg/$f" ]; then echo "-- /etc/xdg/$f:"; sed 's/^/  /' "/etc/xdg/$f"; else echo "-- /etc/xdg/$f: none"; fi
+done
+grep -rl LookAndFeelPackage /etc/xdg /usr/share/kde-settings 2>/dev/null | sed 's/^/  sets the look: /'
+
+echo "== placed as the image places them"
+cp -r /plasma/color-schemes/. /usr/share/color-schemes/
+cp -r /plasma/desktoptheme/. /usr/share/plasma/desktoptheme/
+cp -r /plasma/look-and-feel/. /usr/share/plasma/look-and-feel/
+cp -r /plasma/wallpapers/. /usr/share/wallpapers/
+cp -r /plasma/xdg/. /etc/xdg/
+kpackagetool6 --type Plasma/LookAndFeel --show org.mia.aquatic >/tmp/lf.log 2>&1 \
+  && say look-and-feel-package "yes" || { say look-and-feel-package "no"; sed 's/^/  /' /tmp/lf.log; }
+kpackagetool6 --type Plasma/Theme --show mia-aquatic >/tmp/dt.log 2>&1 \
+  && say desktop-theme-package "yes" || { say desktop-theme-package "no"; sed 's/^/  /' /tmp/dt.log; }
+kpackagetool6 --type Wallpaper/Images --show MIAAquatic >/tmp/wp.log 2>&1 \
+  && say wallpaper-package "yes" || { say wallpaper-package "no ($(head -n 1 /tmp/wp.log))"; }
+
+echo "== fonts"
+dnf -q install -y --setopt=install_weak_deps=False rsms-inter-fonts jetbrains-mono-fonts dbus-daemon >/tmp/f.log 2>&1 \
+  || tail -n 3 /tmp/f.log
+fc-list | grep -qi 'Inter' && say font-inter yes || say font-inter no
+
+echo "== a new account's first Plasma session, headless"
+id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
+mkdir -p /run/user/look && chown look /run/user/look && chmod 700 /run/user/look
+for tool in kwin_wayland plasmashell spectacle; do command -v "$tool" >/dev/null && say "$tool" yes || say "$tool" no; done
+runuser -u look -- env HOME=/home/look XDG_RUNTIME_DIR=/run/user/look KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 \
+  QT_QUICK_BACKEND=software KWIN_COMPOSE=Q dbus-run-session -- \
+  kwin_wayland --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
+  "bash -c 'plasmashell >/tmp/plasmashell.log 2>&1 & sleep 40; spectacle --background --nonotify --fullscreen --output /home/look/desktop.png >/tmp/spectacle.log 2>&1; sleep 3'" \
+  >/tmp/kwin.log 2>&1
+if [ -s /home/look/desktop.png ]; then
+  cp /home/look/desktop.png /out/desktop.png && say screenshot "yes (/out/desktop.png)"
+else
+  say screenshot no
+  echo "-- kwin:"; tail -n 15 /tmp/kwin.log | sed 's/^/  /'
+  echo "-- plasmashell:"; tail -n 15 /tmp/plasmashell.log 2>/dev/null | sed 's/^/  /'
+  echo "-- spectacle:"; tail -n 8 /tmp/spectacle.log 2>/dev/null | sed 's/^/  /'
+fi
+grep -h 'LookAndFeelPackage\|ColorScheme' /home/look/.config/kdeglobals 2>/dev/null | sed 's/^/  his kdeglobals: /'
+cp /tmp/kwin.log /tmp/plasmashell.log /out/ 2>/dev/null
+echo "== done"

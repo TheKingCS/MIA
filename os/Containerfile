@@ -32,8 +32,9 @@ ARG BASE=quay.io/fedora-ostree-desktops/kinoite@sha256:77339ff90b9b52b23efd25414
 FROM ${BASE}
 
 # The model server from Fedora (ROCm backend for the RX 7900 XTX), a Python MIA supports, and cage for PoC 3's
-# fallback session. Kept in one layer, with the package cache removed.
-RUN dnf -y install python3.13 ollama ollama-rocm cage greenboot \
+# fallback session, and the desktop's fonts (Inter, JetBrains Mono: D1, checked in D0). Kept in one layer, with the
+# package cache removed.
+RUN dnf -y install python3.13 ollama ollama-rocm cage greenboot rsms-inter-fonts jetbrains-mono-fonts \
  && dnf clean all && rm -rf /var/cache/dnf /var/lib/dnf
 
 # MIA's code (the repository, without its development folders) and her locked environment beside it. The build tools
@@ -54,6 +55,14 @@ RUN rm -rf /usr/lib/mia/.github /usr/lib/mia/android-phone /usr/lib/mia/homestea
  && find /usr/lib/mia -name __pycache__ -prune -exec rm -rf {} +
 # (The compiled-Python cache is removed last: anything run after it, pip included, writes one again, and each
 # holds the time it was made, so two builds would differ: the first two-build check, 2026-11-18.)
+
+# The desktop in the Aquatic look (DEC-0304, D1): generated from her theme by core/kde_theme.py into os/plasma/,
+# placed where Plasma looks, and made the default for every new account; he can change any of it in System Settings.
+COPY os/plasma/color-schemes/ /usr/share/color-schemes/
+COPY os/plasma/desktoptheme/ /usr/share/plasma/desktoptheme/
+COPY os/plasma/look-and-feel/ /usr/share/plasma/look-and-feel/
+COPY os/plasma/wallpapers/ /usr/share/wallpapers/
+COPY os/plasma/xdg/ /etc/xdg/
 
 # Her runtime as a user service (the same unit as deploy/mia-runtime.service, with the image's paths filled in).
 COPY os/files/mia-runtime.service /usr/lib/systemd/user/mia-runtime.service
