@@ -43,6 +43,32 @@ dnf -q install -y --setopt=install_weak_deps=False rsms-inter-fonts jetbrains-mo
   || tail -n 3 /tmp/f.log
 fc-list | grep -qi 'Inter' && say font-inter yes || say font-inter no
 
+echo "== the splash, rendered by Qt Quick offscreen"
+dnf -q install -y --setopt=install_weak_deps=False python3-pyside6 >/tmp/ps.log 2>&1 || tail -n 3 /tmp/ps.log
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 - <<'PY'
+import sys
+from PySide6.QtCore import QTimer, QUrl
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtQuick import QQuickView
+app = QGuiApplication(sys.argv)
+view = QQuickView()
+view.setResizeMode(QQuickView.SizeRootObjectToView)
+view.resize(1920, 1080)
+view.setSource(QUrl.fromLocalFile("/usr/share/plasma/look-and-feel/org.mia.aquatic/contents/splash/Splash.qml"))
+errors = [e.toString() for e in view.errors()]
+if view.rootObject() is not None:
+    view.rootObject().setProperty("stage", 4)
+view.show()
+def grab():
+    ok = view.grabWindow().save("/out/splash.png")
+    print(f"D1 splash: {'yes (/out/splash.png)' if ok and not errors else 'no'}")
+    for e in errors:
+        print(f"  {e}")
+    app.quit()
+QTimer.singleShot(1500, grab)
+app.exec()
+PY
+
 echo "== a new account's first Plasma session, headless"
 id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
 mkdir -p /run/user/look && chown look /run/user/look && chmod 700 /run/user/look
@@ -61,7 +87,7 @@ if [ -s /home/look/desktop.png ]; then
   cp /home/look/desktop.png /out/desktop.png && say screenshot "yes (/out/desktop.png)"
 else
   say screenshot no
-  echo "-- kwin:"; tail -n 15 /tmp/kwin.log | sed 's/^/  /'
+  echo "-- kwin:"; grep -v 'portal-WARNING' /tmp/kwin.log | grep -v '^\s*$' | tail -n 25 | sed 's/^/  /'
   echo "-- plasmashell:"; tail -n 15 /tmp/plasmashell.log 2>/dev/null | sed 's/^/  /'
   echo "-- spectacle:"; tail -n 8 /tmp/spectacle.log 2>/dev/null | sed 's/^/  /'
 fi

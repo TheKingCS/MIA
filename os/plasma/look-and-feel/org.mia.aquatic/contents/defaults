@@ -23,5 +23,9 @@ theme=Breeze
 blurEnabled=true
 contrastEnabled=true
 
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=org.mia.aquatic
+
 [Wallpaper]
 Image=MIAAquatic

@@ -104,6 +104,24 @@ What changes: nothing in D1 to D7's shape. Two details:
   the small labels, as the mockup uses.
 - **Done when:** the VM's Plasma session screenshot looks like the mockup's desktop with no MIA running yet.
 
+#### D1 progress (2026-12-07)
+
+Built: `core/kde_theme.py` generates the colour scheme, the glass desktop theme (nine-part frames with blur masks;
+taskbar in the primary tier, popups and tooltips in the floating tier), the dim-room wallpaper, and the global
+theme `org.mia.aquatic` with its bottom taskbar (start menu, icons-only task manager with Files and Terminal pinned,
+tray, clock), into `os/plasma/`; `tests/test_kde_theme.py` keeps the committed files equal to what it makes, every
+colour from a token or a meaning colour, every text pair at 4.5:1. The image installs them and makes them the default
+for a new account (`/etc/xdg`, read before Fedora's own profile, which sets nothing there: checked), with Inter and
+JetBrains Mono.
+
+Checked in the base image (`os/poc/desktop/look.sh`): Plasma's own tool accepts the global theme and the desktop
+theme; the wallpaper is packaged as Fedora's own are; Inter is installed. A headless Plasma session in a container
+runs (KWin needs its CAP_SYS_NICE) but crashes when a screenshot is taken, so the screenshot comes from the VM test's
+real Plasma login (`mia-os-vm.yml`, shot "5-plasma").
+
+Left in D1: the login screen (plasma-login-manager, D0) and the start-up splash in the same look. Her orb is D2's;
+her apps' launchers and the eight desktop icons are D4's (they open her app windows, which D4 makes).
+
 ### D2. MIA on the taskbar: the orb and the Talk panel
 
 - **The desktop companion** (`gui/desktop_companion.py`), started with his session: a small Qt program that reads
