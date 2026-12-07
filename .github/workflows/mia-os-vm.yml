@@ -229,6 +229,28 @@ jobs:
           as_mia 'pgrep -x plasmashell'
           for i in $(seq 1 90); do [ "$(as_mia 'systemctl --user is-active mia-runtime')" = active ] && break; sleep 2; done
           as_mia 'systemctl --user is-active mia-runtime'
+          # D9 (DEC-0304): MIA built into the desktop, each stage checked in this real Plasma session. Findings, not
+          # failures: each prints "D9 <check>: yes|no", and the screenshots go with the rest.
+          d9() { if as_mia "$2" > /tmp/d9.out 2>&1; then echo "D9 $1: yes ($(head -c 200 /tmp/d9.out | tr '\n' ' '))"; else echo "D9 $1: no ($(head -c 300 /tmp/d9.out | tr '\n' ' '))"; fi; }
+          sleep 20  # her runtime writes the session file, the entries and the Place once it serves the desktop
+          d9 look-and-feel "kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage | grep -x org.mia.aquatic"
+          d9 sound-theme "kreadconfig6 --file kdeglobals --group Sounds --key Theme | grep -x mia && ls /usr/share/sounds/mia/stereo"
+          d9 widgets-in-layout "grep -l -e org.mia.orb -e org.mia.status -e org.mia.today ~/.config/plasma-org.kde.plasma.desktop-appletsrc"
+          d9 companion "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.Ping"
+          d9 search-runner "gdbus call --session --dest org.mia.search --object-path /runner --method org.kde.krunner1.Match garage | grep -q Garage && echo Garage"
+          d9 app-entries "ls ~/.local/share/applications | grep -c ^org.mia."
+          d9 desktop-icons "ls ~/Desktop | grep -c org.mia."
+          d9 today-card "/usr/lib/mia/os/files/mia-today | grep -q greeting && /usr/lib/mia/os/files/mia-today"
+          d9 her-place "grep -c MIA ~/.local/share/user-places.xbel"
+          d9 service-menus "ls /usr/share/kio/servicemenus/org.mia.*"
+          d9 notification "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.Notify \"A test from MIA\" \"D9 checks the tray\" t1"
+          sleep 2; shot 6-notification
+          d9 full-screen-on "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.FullScreen; sleep 10; pgrep -f \"gui.os_shell --over-desktop\""
+          shot 7-full-screen
+          d9 full-screen-off "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.FullScreen; sleep 4; ! pgrep -f \"gui.os_shell --over-desktop\""
+          d9 app-window "WAYLAND_DISPLAY=wayland-0 /usr/lib/mia/os/files/mia-open garage \"hub.html?area=garage\" > /dev/null 2>&1 & sleep 15; pgrep -af gui.app_window"
+          shot 8-app-window
+          as_mia 'pkill -f gui.app_window' || true
           # Back as it was for the steps after: no automatic login.
           vm 'rm -f /etc/sddm.conf.d/zz-test-autologin.conf /etc/plasmalogin.conf.d/zz-test-autologin.conf; loginctl terminate-user mia || true; systemctl restart display-manager'
           sleep 5; as_mia 'systemctl --user start mia-runtime' || true
@@ -239,6 +261,10 @@ jobs:
         run: |
           f=/tmp/shots/5-plasma.png
           if [ -s "$f" ]; then convert "$f" -resize 960x /tmp/5-plasma-small.png && echo "PLASMA-PNG-BASE64 $(base64 -w0 /tmp/5-plasma-small.png)"; fi
+          for n in 6-notification 7-full-screen 8-app-window; do
+            f=/tmp/shots/$n.png
+            if [ -s "$f" ]; then convert "$f" -resize 960x "/tmp/$n-small.png" && echo "SHOT-PNG-BASE64 $n $(base64 -w0 "/tmp/$n-small.png")"; fi
+          done
       - name: The login screen's screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
