@@ -26,8 +26,10 @@ plasmoid=$(find /usr/lib64/qt6/qml -type d -path '*org/kde/plasma/plasmoid' 2>/d
 have /usr/bin/kpackagetool6 && say kpackagetool6 yes || say kpackagetool6 no
 
 echo "== 3. search: KRunner's D-Bus runners"
-iface=$(ls /usr/share/dbus-1/interfaces/*krunner1*.xml 2>/dev/null | head -n 1)
-[ -n "$iface" ] && say krunner-dbus-interface "yes ($iface)" || say krunner-dbus-interface "no"
+# Plasma ships no interface XML for org.kde.krunner1 (the first run looked for one: a false "no"): a runner implements
+# the interface itself, so Plasma's own runners declaring X-Plasma-API=DBus are the proof KRunner loads them.
+n=$(grep -rl 'X-Plasma-API=DBus' /usr/share/krunner 2>/dev/null | wc -l)
+[ "$n" -gt 0 ] && say krunner-dbus-runners "yes ($n of Plasma's own)" || say krunner-dbus-runners "no"
 # A D-Bus runner is a .desktop file with X-Plasma-API=DBus; where Plasma's own D-Bus runners are installed says the
 # folder KRunner reads them from.
 grep -rl 'X-Plasma-API=DBus' /usr/share/krunner /usr/share/kservices6 2>/dev/null | head -n 3 | sed 's/^/  example: /'
@@ -39,7 +41,9 @@ echo "== 4. one taskbar icon per app: the window's app id"
 say app-id-per-process "yes (Qt sets it from QGuiApplication.desktopFileName; one process per MIA app window)"
 
 echo "== 5. the full-screen shortcut: KGlobalAccel"
-(have /usr/libexec/kglobalacceld || have /usr/bin/kglobalacceld) && say kglobalaccel yes || say kglobalaccel no
+# the daemon is wherever its package put it (the first run looked only in /usr/libexec and /usr/bin: a false "no")
+kga=$(rpm -ql kglobalacceld 2>/dev/null | grep -E '/kglobalacceld$|kglobalacceld\.service$' | head -n 2 | tr '\n' ' ')
+[ -n "$kga" ] && say kglobalaccel "yes ($kga)" || say kglobalaccel no
 
 echo "== 6. the look and the default taskbar: a global theme and its layout script"
 ls -d /usr/share/plasma/look-and-feel/* 2>/dev/null | sed 's/^/  /'
@@ -59,7 +63,7 @@ dnf -q install -y --setopt=install_weak_deps=False rsms-inter-fonts jetbrains-mo
   && say fonts "yes (rsms-inter-fonts, jetbrains-mono-fonts)" || { say fonts "no"; tail -n 5 /tmp/fonts.log; }
 
 echo "== 9. working: a QML D-Bus call and MIA's D-Bus service (as a person, on a session bus)"
-dnf -q install -y --setopt=install_weak_deps=False python3-pyside6 qt6-qtdeclarative >/tmp/pyside.log 2>&1 \
+dnf -q install -y --setopt=install_weak_deps=False python3-pyside6 qt6-qtdeclarative dbus-daemon >/tmp/pyside.log 2>&1 \
   || { echo "  (python3-pyside6 not installed:)"; tail -n 5 /tmp/pyside.log; }
 id spike >/dev/null 2>&1 || useradd -m spike
 cp probe.qml probe_dbus.py /home/spike/ && chown spike /home/spike/probe.*
