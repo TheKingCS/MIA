@@ -69,7 +69,8 @@ that stage is built.
   colour comes from a token; text meets 4.5:1 on its panel, as `tests/test_appearance.py` checks for the web).
 - A **global theme** (`org.mia.aquatic`) bundles them with the **default layout**: the taskbar along the bottom
   (start button, MIA's orb, the search box, pinned apps: Files, Browser, Homestead, Finances, Terminal; the tray with
-  "needs you", Wi-Fi, sound, clock), icons-only task manager, desktop icons (Home, Homestead, Plans, Downloads, Trash).
+  "needs you", Wi-Fi, sound, clock), icons-only task manager, desktop icons for the eight destinations (Dashboard, Home, Garage, Finances, Health and Fitness, AI Tools, Missions,
+  Settings: question 4), plus Trash; more can be added later.
 - The **login screen** (SDDM) and the **start-up splash** in the same look, with her orb.
 - Installed in the image (`os/Containerfile`) and set as the default for a new account; he can still change any of
   it in System Settings like any KDE user.
@@ -199,6 +200,15 @@ D1 and D2 can go in either order after the spike; D3 to D6 in any order after D2
   updates and rollback (FW-04) work as before, and he can switch any of it off in System Settings.
 
 ## 7. Questions for Zac
+
+**Answered (Zac, 2026-12-07: "Yes yes yes, and we can do the ones we have talked about like Dashboard, AI Tools,
+Settings, Garage, Home, Finances, Health and Fitness, and Missions and we may add more later"):** 1, keep the old
+full-screen-only login as a second choice; 2, Meta+M; 3, yes, MIA OS on the USB stick after the graphics card test;
+4, the desktop icons are the eight destinations (DEC-0153: Dashboard, Home, Garage, Finances, Health and Fitness, AI
+Tools, Missions, Settings), each opening its destination as a window, with more added later. D1's layout and D4's
+entries follow that.
+
+The questions as asked:
 
 1. **The old full-screen-only session:** keep it as a second login choice while the new desktop settles (my
    recommendation), or remove it?

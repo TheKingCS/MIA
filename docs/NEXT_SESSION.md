@@ -348,6 +348,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   style, in the Aquatic look, with full-screen MIA a mode of it. Mockup approved ("so freaking good"):
   https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH. Plan: `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061), D0 a
   spike in the VM first. He has the USB stick now (graphics card test first, WAITING_ON 0m); the SSD is only for MV-01.
+  Desktop answers (Zac, 2026-12-07): keep the old login as a fallback, Meta+M, MIA OS on the USB stick after the
+  graphics card test, the eight destinations as desktop icons. Qwen4 (released 2026-12-04): findings and a test
+  plan in `docs/future/QWEN4_EVALUATION.md` (WAITING_ON 0zzF), run on the PC once Ollama is reinstalled.
   Also queued, his yes: the sweep's open misses (last week's sales, build progress and materials, hay).
   Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
   Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a

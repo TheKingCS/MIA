@@ -10,7 +10,10 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### MIA OS desktop (2026-12-07)
 
-0zzE. [ ] **The desktop plan's four questions** (DEC-0304, `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` §7): keep the
+0zzF. [ ] **Try Qwen4 on the PC** (`docs/future/QWEN4_EVALUATION.md`, DEC-0291's way): after reinstalling Ollama
+   (0zz9, the newest version), pull Qwen4-35B-A3B and run its speed, memory and MIA's model test beside qwen2.5:14b;
+   about an hour, a Claude session can walk you through it. Nothing switches until you say.
+0zzE. [x] ~~**The desktop plan's four questions**~~ (answered 2026-12-07: yes to 1-3; the eight destinations as icons) (DEC-0304, `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` §7): keep the
    old full-screen-only login as a fallback; the key for full-screen MIA (Meta+M suggested); try MIA OS from the USB
    stick before the SSD comes (after the graphics card test); the five desktop icons or a clean desktop.
 
