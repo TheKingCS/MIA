@@ -1,0 +1,48 @@
+# .github/workflows/mia-os-desktop-spike.yml
+#
+# D0 of MIA OS's desktop build plan (docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md, DEC-0304): on MIA OS's own base image
+# (the Kinoite digest os/Containerfile pins), check each KDE extension point the desktop builds on: KWin's blur,
+# QML D-Bus for the orb widget, KRunner's D-Bus runners, KGlobalAccel, the global theme's layout script, the login
+# manager, Fedora's fonts, and a working D-Bus service from PySide6. Runs as a container, no VM, in a few minutes.
+# A "no" is a finding, not a failure: the D0 lines go to the run's summary and its log artifact.
+name: MIA OS desktop spike (D0)
+
+on:
+  push:
+    branches: [master, "ccr-*", "claude/**"]
+    paths:
+      - "os/poc/desktop/**"
+      - ".github/workflows/mia-os-desktop-spike.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read  # FW-02: read the code, nothing more
+
+concurrency:
+  group: mia-os-desktop-spike-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Room for the base image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: The checks, inside MIA OS's own base image
+        run: |
+          BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
+          echo "base: $BASE"
+          sudo podman run --rm -v "$PWD/os/poc/desktop:/spike:ro,Z" "$BASE" bash -c 'cp -r /spike /tmp/spike && /tmp/spike/spike.sh' \
+            2>&1 | tee /tmp/d0.log
+          { echo "### D0 findings"; echo '```'; grep -E '^D0 ' /tmp/d0.log || echo "no D0 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: d0-desktop-spike
+          path: /tmp/d0.log
+          if-no-files-found: ignore
