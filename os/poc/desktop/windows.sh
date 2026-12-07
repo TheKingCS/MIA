@@ -8,9 +8,29 @@
 set -u
 dnf -q install -y --setopt=install_weak_deps=False python3-pyside6 dbus-daemon python3-gobject at-spi2-core \
   >/tmp/w.log 2>&1 || tail -n 3 /tmp/w.log
-# other toolkits for H3, best effort (a "no" is a finding): GTK's zenity, LibreOffice Writer
-dnf -q install -y --setopt=install_weak_deps=False zenity libreoffice-writer >/tmp/w2.log 2>&1 \
+# other toolkits for H3, best effort (a "no" is a finding): a GTK 3 form, LibreOffice Writer on its KDE front end
+# (MIA OS's Plasma uses it). Not zenity: GTK 4 loads icons in a bwrap sandbox this container can't make, and aborts
+# (the third run, 2026-12-07); LibreOffice's GTK front end went down the same way.
+dnf -q install -y --setopt=install_weak_deps=False gtk3 libreoffice-writer libreoffice-kf6 >/tmp/w2.log 2>&1 \
   && echo "H3 other-toolkits-installed: yes" || { echo "H3 other-toolkits-installed: no"; tail -n 3 /tmp/w2.log; }
+cat > /home/hands/gtk_form.py <<'EOF'
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+w = Gtk.Window(title="GTK form — probe")
+box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+entry = Gtk.Entry()
+entry.get_accessible().set_name("Pickup day")
+done = Gtk.Label(label="not yet")
+save = Gtk.Button(label="Save")
+save.connect("clicked", lambda b: done.set_text("saved: " + entry.get_text()))
+for widget in (entry, save, done):
+    box.add(widget)
+w.add(box)
+w.connect("destroy", Gtk.main_quit)
+w.show_all()
+Gtk.main()
+EOF
 rpm -q python3-gobject at-spi2-core 2>&1 | sed 's/^/  /'
 id hands >/dev/null 2>&1 || useradd -m hands 2>/dev/null
 mkdir -p /run/user/hands/mia && chown -R hands /run/user/hands && chmod 700 /run/user/hands
@@ -45,23 +65,27 @@ EOF
 cat > /home/hands/session.sh <<'EOF'
 cd ~
 printf '{"url": "http://127.0.0.1:1", "token": "t"}' > "$MIA_DESKTOP_SESSION_FILE"
-QT_QPA_PLATFORM=offscreen python3 -m gui.desktop_companion --once 90 > companion.log 2>&1 &
+# H3: a program already open before accessibility is switched on (her companion switches it on as it starts)
+QT_QPA_PLATFORM=wayland python3 order_form.py "Early form — probe" > w0.log 2>&1 &
+sleep 3
+QT_QPA_PLATFORM=offscreen python3 -m gui.desktop_companion --once 120 > companion.log 2>&1 &
 for i in $(seq 1 30); do gdbus introspect --session --dest org.mia.Desktop --object-path / >/dev/null 2>&1 && break; sleep 1; done
+sleep 1
+gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Get \
+  org.a11y.Status IsEnabled 2>&1 | grep -q true && echo "H3 companion-switched-it-on: yes" || echo "H3 companion-switched-it-on: no"
 QT_QPA_PLATFORM=wayland python3 probe_window.py "Budget 2026.ods — probe" > w1.log 2>&1 &
 QT_QPA_PLATFORM=wayland python3 probe_window.py "Field notes — probe" > w2.log 2>&1 &
-# H3: a program already open before accessibility is switched on, as most of his will be
-QT_QPA_PLATFORM=wayland python3 order_form.py "Early form — probe" > w0.log 2>&1 &
 sleep 4
 python3 /repo/os/poc/desktop/windows_probe.py
 echo "-- companion:"; tail -n 8 companion.log | sed 's/^/  /'
 echo "-- windows:"; tail -n 4 w1.log w2.log 2>/dev/null | sed 's/^/  /'
-# H3: accessibility switched on the way MIA OS would (the a11y bus's IsEnabled), then a program started after it
+# H3: accessibility is on (her companion set it at start; set again here to report it), then programs started after
 gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Set \
   org.a11y.Status IsEnabled "<true>" > a11y.log 2>&1 && echo "H3 a11y-enabled: yes" || echo "H3 a11y-enabled: no ($(head -c 200 a11y.log))"
 QT_QPA_PLATFORM=wayland python3 order_form.py > w3.log 2>&1 &
 # other toolkits: GTK (zenity's form) and LibreOffice Writer, when they installed
-command -v zenity >/dev/null && GDK_BACKEND=wayland zenity --forms --title "GTK form — probe" --add-entry "Pickup day" > w4.log 2>&1 &
-command -v soffice >/dev/null && soffice --writer --norestore --nologo > w5.log 2>&1 &
+GDK_BACKEND=wayland /usr/bin/python3 gtk_form.py > w4.log 2>&1 &
+command -v soffice >/dev/null && SAL_USE_VCLPLUGIN=kf6 soffice --writer --norestore --nologo > w5.log 2>&1 &
 sleep 12
 /usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py
 echo "-- order form:"; tail -n 4 w3.log 2>/dev/null | sed 's/^/  /'

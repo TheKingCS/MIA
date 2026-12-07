@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2311 files, 478,162 lines; 2311 files describe themselves; 25,240 of 25,386 classes and functions are documented.
+2311 files, 478,175 lines; 2311 files describe themselves; 25,240 of 25,386 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -890,7 +890,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,861 lines; 1,135 of 1,135 classes and functions documented
+127 files, 22,874 lines; 1,135 of 1,135 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
