@@ -64,8 +64,8 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   said with a date and their week, a failing freezer's first steps, winter eggs, the week's off-grid step, and a side
   business with his budget from what he already has. Then (the twenty-first) a build he plans priced at his size,
   and solar for the loads he names; and his week fitted to the hours he has free (core/week_fit.py).
-- Her model is slow right now: Ollama has run on the processor since a failed update on 2026-11-30 (WAITING_ON 0zz9,
-  reinstall Ollama); her answers say so. The live checks now use his own model settings.
+- Her model is back on the graphics card (2026-12-07): Ollama's failed 2026-11-30 update finished by itself; 0.40.21,
+  ROCm on the RX 7900 XTX, qwen2.5:14b 100% GPU (0zz9 closed). Live sweeps can judge the model's answers again. The live checks now use his own model settings.
 - Livestock in code: pasture per animal and how many fit his acres, water a day, a steer's cost
   (core/livestock_sums.py); planting depth, honey ready and canned food's life (core/garden_facts.py); what to make
   and sell from wood (core/wood_sell.py), with the small builds' typical prices fixed.
@@ -277,7 +277,7 @@ homestead and for my life ... self sufficiency and off grid living and making mo
 - The interface (Zac, 2026-12-01: "look more like a supremely intelligent AI OS and less like a collection of
   features and apps"): findings and a proposal in docs/INTERFACE_CONSOLIDATION_PLAN.md; he'll brainstorm the layout
   first (WAITING_ON 0zzA). Done: Agent Activity folded to one line (DEC-0298), a stray "null" on two screens.
-- Waiting on Zac (docs/WAITING_ON.md): his layout brainstorm (0zzA), reinstall Ollama (0zz9), the printer and Etsy
+- Waiting on Zac (docs/WAITING_ON.md): his layout brainstorm (0zzA), the printer and Etsy
   steps, 0zz3 to 0zz6 and 0zu.
 
 **2026-11-30, last: the business desk and the printer finished out** (Zac's goal: "build MIA out completely

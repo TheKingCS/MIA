@@ -71,9 +71,9 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   freezer", "all my essentials"). Then "I only have 10 hours free this week" (core/week_fit.py: the week's list and
   his missions fitted to his hours at typical times, overdue first, the rest left for later). The slow, empty model
   answers: every live check so far had run on the defaults' llama3.2 (the harness redirects the config; it now uses
-  his qwen2.5:14b), and his Ollama has been on the processor since a failed update on 2026-11-30 (WAITING_ON 0zz9:
-  reinstall Ollama; K-0512). Her answers now say "on the processor" when it happens. After he reinstalls: re-run a
-  sweep on the GPU to judge the model's own answers again. Then livestock in code (core/livestock_sums.py): pasture
+  his qwen2.5:14b), and his Ollama was on the processor from a failed update on 2026-11-30 until 2026-12-07, when the update
+  had finished by itself (0.40.21, ROCm on the RX 7900 XTX, 100% GPU; 0zz9 closed; K-0512). Her answers say "on the
+  processor" when it happens. Next: re-run a sweep on the GPU to judge the model's own answers again. Then livestock in code (core/livestock_sums.py): pasture
   per animal and how many fit his acres (hens in square feet), water a day, a steer's cost; hay a day; "when do I
   need to start my tomatoes?". A stubbed-model sweep (review21/probe.py in the scratchpad) finds what falls to the
   model fast while Ollama is slow. Then planting depth, honey ready and canned food's life (core/garden_facts.py).
@@ -369,7 +369,7 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   SHOT-PNG-BASE64 screenshots when it ends. The VM run on this branch (started by hand,
   mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
-  tried in the VM's real session at D2 (fallback written). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the
+  tried in the VM's real session at D2 (fallback written). With Zac at the PC today: Ollama is back on the card (0zz9 closed), the Qwen4 test (0zzF, running), the
   graphics card test from the USB stick (0m).
   Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
   Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a
@@ -398,7 +398,7 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   NREL data for his place); from the 2026-12-02 probes, still: biodiesel, and the dozens of phrasings no probe has
   tried yet (run another: tools/live_sweep after Ollama, or the stubbed probe in the scratchpad's sweep100.py way). Sweep method that works: review21/probe.py (full turn, model stubbed) for the route,
   then where.py for the plans with real embeddings on what shows "model". Next: more multi-turn sweeps; after
-  Ollama's reinstall (0zz9), a live sweep on the GPU to judge the model's own answers.
+  Ollama back on the card (2026-12-07), a live sweep on the GPU to judge the model's own answers.
   Next: run another live sweep (tests/live_model_check) after any new routes, and have a fresh reviewer try everyday
   sentences against them (K-0506).
 - Waiting on Zac (docs/WAITING_ON.md): the printer and Etsy steps, 0zz3 to 0zz6 and 0zu.
