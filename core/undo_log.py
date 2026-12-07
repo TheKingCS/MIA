@@ -17,8 +17,11 @@ Kept in memory, the last `KEEP` changes per person: undo is for "oops,
 just now". Every change is also kept on disk for 30 days by the lasting
 history (core/change_history.py, UI-3), which `add` writes to, `forget`
 answers (changes it already put back leave memory) and `undo_last` marks. A change made on someone's phone is
-theirs to undo. Undo can't reach outside MIA's files: a sent email (only
-ever by pressing Send) stays sent. A log of what happened written during a
+theirs to undo. Beyond her own stores it reaches only his files her file
+tools change (core/computer_files.py, DEC-0305), which keep their bytes
+here the same way through `before_write`, and the folders they make
+(`made_dir`: removed on undo while empty). Nothing else outside: a sent
+email (only ever by pressing Send) stays sent. A log of what happened written during a
 change (the Fix-It Log's stumbles) is written inside `outside_undo()`, so
 undo never takes it back.
 
@@ -60,7 +63,8 @@ class Change:
     """One undoable change: what MIA did, whose it was, when, each file's bytes before it (None for a file it made),
     the life events it recorded, who made it (the person, or MIA herself), its description for the lasting history
     (the approved sentence, or a tool's name and arguments), its id there, the trace id of what caused it, and for
-    the read-back (core/read_back.py) the hash of each file it left and what each of its life events named.
+    the read-back (core/read_back.py) the hash of each file it left and what each of its life events named; and the
+    folders it made in his files (`made_dir`), removed on undo while they're empty.
     """
     label: str  # what MIA did, e.g. "add_expense"
     profile_id: Optional[str]
@@ -73,6 +77,7 @@ class Change:
     trace: str = field(default_factory=lambda: __import__("core.trace", fromlist=["current"]).current())  # DEC-0280
     wrote: dict = field(default_factory=dict)  # Path -> sha256 of the bytes it left there (the read-back, LS-05)
     touched: list = field(default_factory=list)  # (event type, refs) of each life event it recorded
+    dirs: list = field(default_factory=list)  # folders it made, outermost first; undo removes each one left empty
 
 
 @contextmanager
@@ -124,6 +129,14 @@ def after_write(path: Path) -> None:
         change.wrote[Path(path)] = ""
 
 
+def made_dir(path: Path) -> None:
+    """A folder the change made (his files, core/computer_files.py, DEC-0305): undo removes it again once the files
+    in it are put back, and only if nothing else is in it by then. Only while a change is being recorded."""
+    change = getattr(_local, "change", None)
+    if change is not None:
+        change.dirs.append(Path(path))
+
+
 def before_write(path: Path) -> None:
     """Called by atomic_write_text before it replaces a file."""
     change = getattr(_local, "change", None)
@@ -146,8 +159,9 @@ class UndoLog:
 
     def add(self, change: Change) -> None:
         """Keeps a change for its person (one that touched no file is dropped), and in the person's lasting history
-        on disk (core/change_history.py, UI-3), where "undo what you did this afternoon" finds it after a restart."""
-        if not change.files:
+        on disk (core/change_history.py, UI-3), where "undo what you did this afternoon" finds it after a restart.
+        One that only made folders is kept in memory alone (the history keeps files)."""
+        if not change.files and not change.dirs:
             return
         with self._lock:
             self._changes.setdefault(change.profile_id, deque(maxlen=KEEP)).append(change)
@@ -242,6 +256,8 @@ def _restore(change: Change) -> list[Path]:
     """Puts each file back as it was before a change (a file the change made is deleted), through a temporary file
     so a restore is never half-written; returns the files touched. The config file keeps today's stop and standing
     yeses (`keep_sticky`), and the print queue keeps every print counted since (core/print_queue.merge_on_undo).
+    Then each folder the change made is removed, innermost first, when it's empty (`made_dir`); one with anything
+    else in it stays.
     """
     from core.print_queue import merge_on_undo
 
@@ -255,6 +271,11 @@ def _restore(change: Change) -> list[Path]:
             tmp = path.with_name(f".{path.name}.undo")
             tmp.write_bytes(old)
             tmp.replace(path)
+    for folder in reversed(getattr(change, "dirs", None) or []):
+        try:
+            Path(folder).rmdir()  # only ever an empty one
+        except OSError:
+            pass
     return list(change.files)
 
 

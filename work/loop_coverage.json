@@ -221,6 +221,14 @@
    "status": "none",
    "why": "removing or fetching one of her models (REQ-HW-014) is his choice on a card, done by the model server; the outcome is the server's and is told, with no judgement of MIA's in it to improve"
   },
+  "action:computer": {
+   "status": "none",
+   "why": "putting one of his files in the Trash or moving a folder (DEC-0305 H1) is his choice on a card, done by the desktop's own Trash and file system; whether it happened is the action's own record and he can restore it from the Trash, with no judgement of MIA's in it to improve (her file tools' choices are in the turn's own loops)"
+  },
+  "action:desktop": {
+   "status": "none",
+   "why": "closing a window with unsaved work (DEC-0305 H2) is his choice on a card, done by KWin and the program (which asks about saving); there is no judgement of MIA's in it to improve"
+  },
   "action:system": {
    "status": "none",
    "why": "the system helper's three operations (FW-06) each need his yes on the card and his password in the OS's dialog; whether one was done is the helper's journal and the action's own record, with no judgement of MIA's in it to improve"

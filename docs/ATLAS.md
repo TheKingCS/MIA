@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2302 files, 475,094 lines; 2302 files describe themselves; 25,042 of 25,188 classes and functions are documented.
+2308 files, 477,292 lines; 2308 files describe themselves; 25,182 of 25,328 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-866 files, 260,173 lines; 12,142 of 12,220 classes and functions documented
+870 files, 261,792 lines; 12,230 of 12,308 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -52,6 +52,7 @@
 - `core/assistant_chat.py`: The pure, non-Qt logic for one Assistant chat turn — moved here from `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4, docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py` needed the exact same request-building and tool-call-safety logic as the full-screen Assistant modu
 - `core/assistant_closet_actions.py`: Smart Closet by voice (DEC-0162): "What should I wear today?" "Add my navy hoodie to the closet" "Save the hoodie and jeans as an outfit" "I wore the hoodie and jeans" "Rate that outfit 4 stars" "Laundry's done" "What haven't I worn in ages?"
 - `core/assistant_comm_actions.py`: Assistant tools for the communication gate (core/communication_gate.py, Cognitive Extension slice C): asking what MIA chose not to say, and changing how often she speaks up on her own.
+- `core/assistant_computer_files_actions.py`: The computer's files from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): "open my Downloads", "find the spreadsheet I made last week", "what's in that PDF", "rename it to the date", "make a folder for the taxes and move these into it", "add a line to my shopping list file". Nine tools in the 
 - `core/assistant_connection_actions.py`: Connections by voice (DEC-0146, DEC-0125's both-ways rule; the screen is web/connections.html): "don't bring that up" after MIA ties something you said to a project from weeks ago (it runs `connection.decline` on the connection she just raised, or the newest one waiting), and "what connections have 
 - `core/assistant_cooking_actions.py`: Cook mode by voice (DEC-0113 cook mode, DEC-0125: full use both ways). With flour on your hands: "start cooking the chili", "next step", "go back", "what step am I on", "go to step 4", "set a rice timer for 18 minutes", "stop the rice timer", "I made it", "stop cooking". Each tool runs the same acti
 - `core/assistant_correction_actions.py`: Fixing and planning by voice what the screens already let you change (DEC-0125: every action has a voice twin; 2026-11-08). Measuring the screens' 332 action kinds against her tools showed everyday ones with no voice twin: taking something off the grocery list, clearing what's checked off, a pantry 
@@ -108,6 +109,7 @@
 - `core/assistant_voice_choice_actions.py`: MIA's own voice, by voice (DEC-0125; the same change as Settings' Voice, core/web_voice.py): "which voices do you have?", "switch to the British voice", "turn your voice effect off", "speak louder". Device-wide, so only the PC's owner changes it; anyone can ask which voices there are.
 - `core/assistant_waypoint_actions.py`: Waypoints by voice, for what Navigation's page added (DEC-0125: full use both ways). "Rename the spring waypoint to Upper Spring", "mark the old gate as a hazard", "note on the spring: dry in August": the same `waypoint.edit` action kind as the page's Edit (core/waypoint_actions.py), so "undo that" 
 - `core/assistant_why_actions.py`: Assistant tools for the owner's chain of reasons, slice B ("Remember Why") of docs/COGNITIVE_EXTENSION_PROPOSAL.md. The chain lives on Intents (core/intent_manager.py: `serves_intent_id`, `reason`); the evidence is computed by core/why_graph.py.
+- `core/assistant_window_actions.py`: The desktop's windows from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H2): "what's open?", "bring up Firefox", "minimise the spreadsheet", "put Firefox on the left and the budget on the right", "maximise it", "close the second one", "put them back". Six tools in the `windows` domain, each a th
 - `core/assistant_world_actions.py`: Living Worlds by voice (DEC-0134 Phase 1, DEC-0125's both-ways rule; the screen is web/worlds.html): "what worlds do I have?", "make a world called Emberfall, a fantasy frontier", "start a campaign in Emberfall called The Salt Road", "set a quest in The Salt Road: find the lost cartographer", "I fin
 - `core/assistant_world_intel_actions.py`: World Intelligence by voice (DEC-0170, DEC-0125: everything the World page does, said): "What have you found?" (`world_finds`): the best new finds, each with its source. "Watch for greenhouse panels" (`watch_for`): proposes `world_watch.add` in the person's own words. "What are you watching for?" (`
 - `core/at_rest.py`: MIA encrypts her own data at rest (DEC-0126, docs/SECURITY.md step 2): the most private stores' files are sealed with AES-256-GCM under one data key, so a drive read on another computer (a stolen PC, a pulled disk, a backup copied off) shows nothing but noise.
@@ -188,6 +190,7 @@
 - `core/code_atlas.py`: Documentation for everything MIA is made of (DEC-0104, Zac 2026-11-06: "every line of code ... should have documentation that explains what it is and what it does and how it does it, so that if MIA ever needed to redo this entire process herself, she could. And this should be an ongoing thing").
 - `core/communication_gate.py`: "Know when to speak", slice C of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the one path every proactive (unprompted) message from MIA goes through, so a context-aware assistant never turns into a nag.
 - `core/component_manager.py`: Backs the Component DB (modules/workshop/module.py) — docs/ROADMAP.md milestone 8.3. Same persisted-JSON pattern as core/inventory_manager.py: data/components.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
+- `core/computer_files.py`: MIA's hands on the computer's files (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): from Talk she finds, lists, opens, reads, writes, renames, moves, copies and puts in the Trash the person's own files and folders, the way he would in the file manager. This module is the rules and the doing; the to
 - `core/condition_watch.py`: "Tell me when..." (brainstorm round 16, 2026-11-25): a condition in his own world he asks her to watch, checked in code every day and said through the communication gate when it comes true. World Intelligence watches the news (core/world_intel); this watches his own records and his forecast:
 - `core/config_manager.py`: Handles reading, writing, and defaulting MIA's configuration.
 - `core/connections.py`: The magic is in the connections (Zac, 2026-11-08). Something said in passing ("picked up chicken feed today") can matter to a project started three weeks ago, an idea set aside, a goal still open. MIA notices that tie, holds it, and brings it up naturally in a later conversation, once, then lets it 
@@ -237,6 +240,7 @@
 - `core/desktop_search.py`: MIA in MIA OS's start-menu search (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D3): what she adds to Plasma's search (KRunner, which the start menu asks) for the words typed, matched here in core so the runner (the desktop companion, over D-Bus) only passes words in and results out.
 - `core/desktop_session.py`: How MIA's own desktop session finds her (FW-03, DEC-0278; `docs/mia_os/MIA_OS_FINAL_IMPLEMENTATION_ROADMAP.md` §4). On MIA OS her runtime is a systemd user service, separate from the window that shows her, so the window can't be handed a sign-in token in-process the way the Windows desktop app does 
 - `core/desktop_today.py`: The "Today" card on MIA OS's desktop and her status line on the taskbar (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8): her greeting, the date, the weather, what needs him now (a count and the first few), what's next, and the greenhouse in one line, read from what Home and the greenhouse li
+- `core/desktop_windows.py`: MIA's hands on the desktop's windows (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H2): what's open, bring one forward, minimise, maximise, put it on the left or right half, back to how it was, and close it, the way he would with the taskbar and the window's own buttons. The tools that call this are i
 - `core/dev_checks.py`: The development checks that need a real run (build plan step 2, DEC-0094): the measures behind the loops `dev.suite`, `dev.suite_time`, `dev.reverts`, `dev.vulnerable` and `dev.outdated` in core/loops.py.
 - `core/dev_evolution.py`: MIA's Development Evolution Timeline (T-0023, DEC-0071's "Future" item): how she has grown, month by month, built from the shared history and not kept as a record of its own. Everything is counted from what's already recorded; nothing here is written or guessed.
 - `core/dev_history.py`: One shared development history (T-0021, DEC-0071 point 2; DEC-0068): the activity log already holds tasks, claims, reviews and resolves; this adds what happened around them, so every agent reads the same history before starting.
@@ -884,7 +888,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,814 lines; 1,131 of 1,131 classes and functions documented
+127 files, 22,861 lines; 1,135 of 1,135 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1168,7 +1172,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1019 files, 130,766 lines; 10,504 of 10,572 classes and functions documented
+1021 files, 131,298 lines; 10,552 of 10,620 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1285,6 +1289,7 @@
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
+- `tests/test_computer_files.py`: Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside text, every write, copy and move put back exactly by "undo that", a
 - `tests/test_condition_watch.py`: "Tell me when..." (core/condition_watch.py, 2026-11-25): his words read in code into a watch on tonight's low, tomorrow's rain, a pantry item, the feed or his supplies; checked each day and said once through the gate (every day it's true when he said "whenever"); kept in his own folder, added and st *(1 undocumented)*
 - `tests/test_config_manager.py`: Unit tests for core.config_manager.ConfigManager.
 - `tests/test_connections.py`: The magic is in the connections (core/connections.py, Zac 2026-11-08): a remark that ties into something started weeks ago is noticed, held, raised once in a later conversation if it fits, then let go. These check the two ways a tie is found (the link graph, shared words), the guards (a week old at 
@@ -1336,6 +1341,7 @@
 - `tests/test_desktop_notify.py`: Tests for D5, her notifications in the desktop's tray: core/desktop_notify.py builds the calls and gui/desktop_companion.py's helpers read the desktop's replies. Pure logic, no session bus needed.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
 - `tests/test_desktop_today.py`: Tests for D8's Today card and status line on MIA OS's desktop (core/desktop_today.py, os/files/mia-today and the widgets core/kde_theme.py makes): only what Home and the greenhouse link already have, nothing guessed.
+- `tests/test_desktop_windows.py`: Her hands on the desktop's windows (DEC-0305 H2, core/desktop_windows.py, core/assistant_window_actions.py and the companion's ReportBox): the KWin scripts hold only values Python chose (a title can't break out), which window "the spreadsheet" or "the second one" means, unsaved work spotted from a t
 - `tests/test_dev_checks.py`: The development checks that need a real run (core/dev_checks.py, build plan step 2): the committed code's suite against the known failures, reverts per merge, and the dependency audit; the loops that read them are heavy, so the app's own check never runs them.
 - `tests/test_dev_evolution.py`: MIA's Development Evolution Timeline (core/dev_evolution.py, T-0023): counted month by month from the shared history, the activity log and the benchmark runs, never kept on its own.
 - `tests/test_dev_history.py`: The shared development history (core/dev_history.py, T-0021, DEC-0071 point 2): decisions, commits, failures and experiments read from their records, each kept once (again on a change of status), git asked only for what's new, nothing the person said carried in, and an agent's briefing read from the

@@ -28,7 +28,7 @@ change the code, then regenerate. `tests/test_event_catalog.py` fails when it's 
 | `module.opened` | `gui/main_window.py` | `core/activity_log_manager.py`, `core/usage_tracker.py`, `gui/character_panel.py` |
 | `modules.enabled_changed` | `core/module_manager.py` | `gui/main_window.py` |
 | `modules.rescanned` | `core/module_manager.py` | `gui/main_window.py` |
-| `notification.created` | `core/notification_manager.py` | `core/activity_log_manager.py`, `core/web_push.py`, `gui/character_panel.py`, `gui/main_window.py` |
+| `notification.created` | `core/notification_manager.py` | `core/activity_log_manager.py`, `core/desktop_notify.py`, `core/web_push.py`, `gui/character_panel.py`, `gui/main_window.py` |
 | `notification.dismissed` | `core/notification_manager.py` | `core/communication_gate.py` |
 | `notification.opened` | `core/notification_manager.py` | `core/communication_gate.py` |
 | `notification.updated` | `core/notification_manager.py` | `gui/main_window.py` |

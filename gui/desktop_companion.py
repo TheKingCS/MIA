@@ -13,6 +13,8 @@ D3), the taskbar orb (D2) and the desktop icons (D4) call:
 - `Ask(words)`: the Talk panel open with the words typed in (her front end's `?talk=`);
 - `ToggleTalk()`: the Talk panel shown, or hidden when it is;
 - `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M);
+- `WindowsReport(token, json)` and `TakeReport(token) -> s`: a KWin script's answer, kept until her runtime takes it
+  (DEC-0305 H2, core/desktop_windows.py; `ReportBox`, base64 so gdbus passes it as plain ASCII);
 - `Notify(title, message, id)`: one of her notifications in the desktop's tray (D5, core/desktop_notify.py), whose
   "Open" or "Why?" opens her Notifications page (`notify_command`, `notification_id`, `action_of`: gdbus, since
   PySide6's D-Bus can't send the unsigned numbers it needs).
@@ -47,6 +49,41 @@ TALK_WIDTH = 440
 TALK_MARGIN = 12
 FULLSCREEN = "/usr/lib/mia/os/files/mia-fullscreen"
 TASKBAR = 64  # room left for the floating taskbar under the Talk panel (D1's layout)
+
+
+class ReportBox:
+    """KWin scripts' answers waiting for her runtime to take them (H2, core/desktop_windows.py): by token, at most
+    `KEEP` and each for `FOR_SECONDS`, so nothing piles up; a token is taken once. Pure (no Qt)."""
+
+    KEEP = 32
+    FOR_SECONDS = 60.0
+
+    def __init__(self, clock=None) -> None:
+        """Empty, on the monotonic clock unless another is given (tests)."""
+        import time
+
+        self._clock = clock or time.monotonic
+        self._kept: dict[str, tuple[float, str]] = {}
+
+    def put(self, token: str, text: str) -> None:
+        """Keeps one answer (the oldest goes when there are too many)."""
+        now = self._clock()
+        self._kept = {t: v for t, v in self._kept.items() if now - v[0] < self.FOR_SECONDS}
+        while len(self._kept) >= self.KEEP:
+            self._kept.pop(next(iter(self._kept)))
+        self._kept[str(token)[:64]] = (now, str(text)[:1_000_000])
+
+    def take(self, token: str) -> str:
+        """The answer for the token, base64-encoded, and forgets it; "" when there's none."""
+        import base64
+
+        found = self._kept.pop(str(token), None)
+        if found is None or self._clock() - found[0] >= self.FOR_SECONDS:
+            return ""
+        return base64.b64encode(found[1].encode("utf-8")).decode("ascii")
+
+
+reports = ReportBox()
 
 
 def safe_page(page: str) -> Optional[str]:
@@ -206,7 +243,7 @@ def main(argv: Optional[list] = None) -> int:
             opens her Notifications page."""
             try:
                 done = subprocess.run(notify_command(title, message), capture_output=True, text=True, timeout=6,
-                                      check=False)
+                                      check=False, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             except (OSError, subprocess.TimeoutExpired):
                 log.warning("The desktop's notification service didn't answer")
                 return
@@ -219,9 +256,19 @@ def main(argv: Optional[list] = None) -> int:
             """Full-screen MIA over the desktop, or back to the desktop when it's showing (D7, os/files/mia-fullscreen,
             the same toggle as Meta+M)."""
             try:
-                subprocess.Popen([FULLSCREEN])
+                subprocess.Popen([FULLSCREEN], creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             except OSError:
                 log.warning("Full-screen MIA isn't installed here (%s)", FULLSCREEN)
+
+        @Slot(str, str)
+        def WindowsReport(self, token: str, text: str) -> None:  # noqa: N802 - the D-Bus method's name
+            """A KWin script's answer for her runtime (H2, core/desktop_windows.py): kept until it's taken."""
+            reports.put(token, text)
+
+        @Slot(str, result=str)
+        def TakeReport(self, token: str) -> str:  # noqa: N802 - the D-Bus method's name
+            """The answer kept for that token, base64-encoded (plain ASCII through gdbus), once; "" when none yet."""
+            return reports.take(token)
 
         @Slot()
         def ToggleTalk(self) -> None:  # noqa: N802 - the D-Bus method's name

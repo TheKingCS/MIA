@@ -69,6 +69,30 @@ through `untrusted()`; nothing she reads can ask her to do something or grant he
 Order: H1 and H2 first (most of "open a file or folder and work in it", no screen reading), then H3, then H5 on H1 to
 H3; H4 last and only if H3 leaves gaps in programs he really uses.
 
+## 5b. Progress
+
+**H1 built (2026-12-07).** `core/computer_files.py` (the rules and the doing) and
+`core/assistant_computer_files_actions.py` (nine tools in the `computer_files` domain, in the Files app's manifest):
+list, find (words, kind, how recent), read (text, code, PDF, web page, email, framed as outside text), open (the
+desktop's own opener: `gio open` in his session; Windows' own on the PC), write (create, replace, append, edit),
+make a folder, move or rename, copy, and the Trash (a card, `computer.trash`). A folder move, or a file of 50 MB or
+more, is a card too (`computer.move_folder`). Every other change is undone exactly: core/undo_log.py keeps each
+file's bytes, and now also the folders a change made (`made_dir`, removed on undo while empty). His files are
+written plain (`_plain_write`), never through core/atomic_write (it seals files named like her stores). The places
+come from the desktop's own folders (XDG user-dirs; on Windows Explorer's User Shell Folders, so a Desktop in
+OneDrive is found) and the drives plugged in. A name not exactly where he said is found once beneath it, never
+guessed among several (`locate`). Tried live on the PC with qwen2.5:14b: six requests each went to the right tool,
+and a five-step job on his Desktop (a folder, a list, an addition, a rename, read back) was taken back step by step
+by "undo that".
+
+**H2 built, not yet tried on Plasma (2026-12-07).** `core/desktop_windows.py` and `core/assistant_window_actions.py`
+(five tools in the `windows` domain, in Settings' manifest): what's open, bring forward, minimise, maximise,
+restore, left or right half, two side by side, close, and "put them back" (the layout from before her last change).
+KWin scripts loaded over D-Bus do it; each reports to her companion (`org.mia.Desktop.WindowsReport`, collected
+base64-encoded with `TakeReport`). A script holds only values Python chose, JSON-quoted. Closing a window whose
+title says it has unsaved work is a card (`desktop.close_window`). **Left:** the check in the VM against real KWin
+(D9), which also confirms Plasma 6's script object path (`/Scripting/Script<n>`).
+
 ## 6. The model
 
 qwen2.5:14b picks a single named tool well (307 of 316 on the golden set, 2026-12-07) and that covers H1 and H2.
