@@ -16,7 +16,8 @@ His reminders and the small everyday turns around them, in code (the live sweep,
 - `greeting`: "good morning" (it had said "I didn't get an answer together for that one"): back in kind, with the
   morning briefing's day when it's morning (core/morning_briefing.briefing);
 - `yesterday`: "what did I do yesterday?" (it had said nothing's kept): yesterday's wins in a few words
-  (core/life_events.WINS, as the evening wrap counts them), never something taken back since;
+  (core/life_events.WINS, as the evening wrap counts them), never something taken back since; `week` the same for
+  "what did I get done this week?" or "last week" (sweep 165);
 - `last_done` ("when did I last change the oil?", from his maintenance record) and `in_a_while` ("remind me in 2
   hours to ...", the clock worked out in code), from the full sweep of 2026-11-26; and `at_time` ("remind me to feed
   the chickens at 6pm", a time with no day: an alarm at the next time that hour comes, a sweep of 2026-12-03); a
@@ -213,29 +214,47 @@ def greeting(context, words: str, now: Optional[datetime] = None) -> str:
 
 def yesterday(context, today: Optional[date] = None) -> str:
     """For "what did I do yesterday?": yesterday's wins counted by kind (core/life_events.WINS), never one taken
-    back since."""
+    back since, counted by `done_between` as the week's are."""
+    day = (today or date.today()) - timedelta(days=1)
+    return done_between(context, day, day, f"yesterday ({day:%A})", "Yesterday")
+
+
+def week(context, last: bool = False, today: Optional[date] = None) -> str:
+    """For "what did I get done this week?" (Monday to today) or "last week" (its Monday to Sunday): the week's wins
+    counted by kind, as `yesterday` counts a day (sweep 165, 2026-12-07: both went to the model)."""
+    today = today or date.today()
+    monday = today - timedelta(days=today.weekday())
+    if last:
+        first, end = monday - timedelta(days=7), monday - timedelta(days=1)
+        return done_between(context, first, end, f"last week ({first:%b} {first.day} to {end:%b} {end.day})",
+                            f"Last week ({first:%b} {first.day} to {end:%b} {end.day})")
+    return done_between(context, monday, today, "this week", f"This week (since Monday, {monday:%b} {monday.day})")
+
+
+def done_between(context, first: date, last: date, none_label: str, label: str) -> str:
+    """The wins logged from `first` to `last` (core/life_events.WINS) counted by kind, the six biggest, never one
+    taken back since; with none, that's said under `none_label` with how to keep them."""
     from core import life_events
 
-    day = (today or date.today()) - timedelta(days=1)
     try:
-        events = [e for e in life_events.events_for(context, since=day.isoformat(), until=day.isoformat())
+        events = [e for e in life_events.events_for(context, since=first.isoformat(), until=last.isoformat())
                   if e.type not in life_events.AUDIT_ONLY]
     except Exception:  # noqa: BLE001
-        log.exception("Yesterday couldn't be read")
+        log.exception("The days couldn't be read")
         events = []
     try:  # what's been taken back since, today included, doesn't count
-        later = life_events.events_for(context, since=day.isoformat())
+        later = life_events.events_for(context, since=first.isoformat())
     except Exception:  # noqa: BLE001
         later = events
     taken_back = life_events.reversed_ids(later)
     kept = [e for e in events if e.event_id not in taken_back and e.type in life_events.WINS]
     if not kept:
-        return f"Nothing's logged for yesterday ({day:%A}). Tell me what you do as you go, and I'll keep the day."
+        return f"Nothing's logged for {none_label}. Tell me what you do as you go, and I'll keep the day."
     from core.evening_wrap import _count
 
     totals = life_events.counts(kept)
     said = ", ".join(_count(n, life_events.TYPES.get(t, t)) for t, n in sorted(totals.items(), key=lambda kv: -kv[1])[:6])
-    return f"Yesterday ({day:%A}): {said}."
+    return f"{label}: {said}."
 
 
 TRACK_SPENDING = ("Not from your bank yet: bank linking stays off until MIA's further along, so nothing comes in on its "

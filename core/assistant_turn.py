@@ -3224,7 +3224,10 @@ _OWN_TOOLS = (
                                   r"in 20\d\d| so far)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what are|how many are) my "
                                   r"business miles(?: this year| last year| in 20\d\d)?\s*[?.!]*\s*$", re.I), True),
     ("whats_in_the_freezer", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:meat|food|venison|beef|pork|chicken) (?:do|have) "
-                                        r"(?:i|we) (?:have|got) (?:left )?in (?:the|my|our) (?:chest |deep )?freezer|what(?:'s| "
+                                        r"(?:i|we) (?:have|got) (?:left )?in (?:the|my|our) (?:chest |deep )?freezer|"
+                                        # sweep 165: "how much meat is in the freezer?" went to the model
+                                        r"how much (?:meat|food|venison|beef|pork|chicken) (?:is|(?:do|have) we got) (?:there )?"
+                                        r"(?:left )?in (?:the|my|our) (?:chest |deep )?freezer|what(?:'s| "
                                         r"is) in (?:the|my|our) (?:chest |deep )?freezer)\s*[?.!]*\s*$", re.I), True),
     # the tenth live sweep (2026-12-01): "where am I losing money?" got an overdue bill, "my biggest waste of money" a
     # guess at his materials, "what should I stop doing?" "you can't say for sure"
@@ -5176,7 +5179,8 @@ _EVENT_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|rem
                            r"tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?\s*[.!]*\s*$", re.I)
 _GREETING = re.compile(r"^\s*(?:good (?:morning|afternoon|evening)|morning|hi|hello|hey|howdy|yo)(?:,? (?:mia|there))?"
                        r"\s*[.!]*\s*$", re.I)
-_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what did (?:i|we) (?:do|get done|accomplish) yesterday\s*[?.!]*\s*$", re.I)
+_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?) "
+                        r"(?P<when>yesterday|this week|last week)\s*[?.!]*\s*$", re.I)
 _DUE_MONTH = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have| do i have) (?:due|coming due|"
                         r"coming up)(?: for)? (?:this month|the rest of the month|in the next (?:30|thirty) days|next "
                         r"month|this coming month)\s*[?.!]*\s*$|^\s*what bills are due (?:this month|the rest of the "
@@ -5521,7 +5525,9 @@ def _own_tool_reply(context, prompt: str):
     afford plan's), "should I pay
     off the card or the truck first?" his own debts compared (get_debt_payoff_plan), his reminders listed and one
     cancelled by its words (never all on one sentence), "good morning" back in kind with the day, and "what did I do
-    yesterday?" (core/reminders_view), "what's due this month?" to the month's end, overdue first
+    yesterday?" (or this week, or last week: sweep 165) (core/reminders_view), his hens counted or when they came
+    (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), and last, after every other route,
+    one thing in his pantry (core/pantry_said), "what's due this month?" to the month's end, overdue first
     (core/assistant_today_actions.due_through), and the automation asks she can't or mustn't claim (core/reminders_view:
     "stop reminding me to ..." only stops one that's there, "when did I last change the oil?" from his maintenance
     record (or his history: "when did I last work out?"), "remind me in 2 hours to ..." (or "an hour and a half") with the clock worked out, spending tracked automatically, a morning routine,
@@ -5712,6 +5718,18 @@ def _own_tool_reply(context, prompt: str):
         found = _run_own(context, "get_debt_payoff_plan", {"question": said})
         if found:
             return found
+    from core import flock as _flock, harvest_log as _harvest_log
+
+    if _flock.HENS_ASK.match(said) or _harvest_log.CROP_YEAR_ASK.match(said) or _harvest_log.PLANTED_ASK.match(said):
+        # his hens counted or their age (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said):
+        # sweep 165, 2026-12-07, each had gone to the model
+        try:
+            found = _flock.hens_said(context, said) or _harvest_log.crop_said(context, said)
+        except Exception:  # noqa: BLE001 - the model answers instead
+            log.exception("Couldn't answer about the hens or a crop")
+            found = None
+        if found:
+            return found
     stopping = _REMINDER_CANCEL.match(said)
     if stopping and re.match(r"\s*(?:hey mia,? )?(?:please )?(?:turn off|stop|kill)\b", said, re.I) and \
             re.search(r"\balarms?\b", stopping.group("what"), re.I):
@@ -5725,8 +5743,12 @@ def _own_tool_reply(context, prompt: str):
                 return reminders_view.listing(context)
             if _GREETING.match(said):
                 return reminders_view.greeting(context, said)
-            if _YESTERDAY.match(said):
-                return reminders_view.yesterday(context)
+            asked = _YESTERDAY.match(said)
+            if asked:  # yesterday, this week or last week (sweep 165)
+                when = asked.group("when").lower()
+                if when == "yesterday":
+                    return reminders_view.yesterday(context)
+                return reminders_view.week(context, last=when == "last week")
             found = reminders_view.cancel(context, stopping.group("what"))
             if found:
                 return found
@@ -6381,7 +6403,15 @@ def _own_tool_reply(context, prompt: str):
             return None
     found = _own_tool_for(context, said)
     if found is None:
-        return None
+        # last, one thing in his pantry asked plainly (core/pantry_said, sweep 165), after every other route had its
+        # chance: "how many jars of salsa do I have?"
+        from core import pantry_said
+
+        try:
+            return pantry_said.said(context, said)
+        except Exception:  # noqa: BLE001 - the model answers instead
+            log.exception("Couldn't read the pantry")
+            return None
     name, words = found
     try:
         return actions.execute(context, name, {"question": said} if words else {})

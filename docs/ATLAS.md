@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2280 files, 471,989 lines; 2280 files describe themselves; 24,899 of 25,045 classes and functions are documented.
+2282 files, 472,357 lines; 2282 files describe themselves; 24,917 of 25,063 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-856 files, 258,243 lines; 12,070 of 12,148 classes and functions documented
+857 files, 258,507 lines; 12,081 of 12,159 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -526,6 +526,7 @@
 - `core/outdoor_work.py`: "Is it safe to work outside today?" (Jarvis brainstorm, round 12; asked for, so no unprompted message): the day's hourly forecast (core/weather.py `hours`) read for heat and cold, with the National Weather Service's own formulas, worked out here and never by the model.
 - `core/ownership.py`: Whose is it? (2026-10-01) In a shared household some things belong to one person: the truck is Zac's, the sewing machine is Faith's, the tractor is everyone's. A maintenance item (vehicle, tool, appliance) can name its owner (`MaintenanceAsset.owner_profile_id`; None means shared by the household).
 - `core/pack_index.py`: Her own search index for the offline packs Kiwix didn't index (core/offline_library.py). Many of the most useful ones have no full-text index of their own: iFixit's repair guides, the USDA canning guide, the LibreTexts textbooks, and the preppers' collections, which are PDFs inside the pack (water t
+- `core/pantry_said.py`: One thing in his pantry asked plainly (sweep 165, 2026-12-07: "how many jars of salsa do I have?" went to the model, which can only guess): read from the Kitchen's pantry (core/kitchen_manager.PantryItem), never made up.
 - `core/parity.py`: Full use both ways, on every device (DEC-0125, Zac 2026-11-07: "MIA should be absolutely 100% voice capable but I also want 100% capable for use on the phone too. Full use when I feel like talking and full use when I don't on all devices"). This measures it, app by app:
 - `core/part_specs.py`: What MIA knows about each electronics part's pins and limits, so his own hardware can be wired in the simulator (Zac, 2026-11-25: "be able to tell what hardware I have and simulate connecting it. She could fetch the specs online and import them"). His parts themselves, with how many and where, stay 
 - `core/party.py`: Party and guild (DEC-0028, the game layer's tenth idea; Zac, 2026-10-17): the household plays together.
@@ -1156,7 +1157,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1009 files, 130,022 lines; 10,444 of 10,512 classes and functions documented
+1010 files, 130,126 lines; 10,451 of 10,519 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1531,6 +1532,7 @@
 - `tests/test_hundred_sixteenth_sweep.py`: Everyday sentences through a whole turn (a sweep, 2026-12-03): "I slept 6 hours last night", "how did I sleep this week?", "we burned a cord of wood", "how much propane will I use this winter?", "how much lye for 2 pounds of oil?" and "how much does a cow eat a day?" all went to the model. Now a nig
 - `tests/test_hundred_sixth_sweep.py`: The poultry, bees and garden's open questions (2026-12-03): a duck's, quail's or goose's feed, quail for a family's eggs and when quail and ducks start laying (core/livestock_sums.bird_feed, through lay_rate), what starting bees takes, a hive's harvest and hives an acre (core/more_sums.hives_for_hon
 - `tests/test_hundred_sixtieth_sweep.py`: A whole-turn sweep (2026-12-04, after DEC-0299 to DEC-0303): "how many steps this week?", "what did the greenhouse produce this year?", "is anything wrong in the greenhouse?", "pair my 3DS" and "turn on MIA Pocket" went to the model. Now steps this week are his health record's (get_health), the gree
+- `tests/test_hundred_sixty_fifth_sweep.py`: A whole-turn sweep of fifty homestead questions (2026-12-07): what fell to the model and is now answered from his own records. "How many hens do I have?" and "how old are my chickens?" his flocks (core/flock.hens_said, never an age it doesn't know); "how many tomatoes did we get this year?" and "whe
 - `tests/test_hundred_sixty_first_sweep.py`: A whole-turn sweep (2026-12-04): "how much rain did we get this month?" and "what's due on the truck?" went to the model. Now the rain is his gauge's log for the period asked (core/weather_watch.rain_said: today, yesterday, the last seven days, this month, this year; never the forecast), and one thi
 - `tests/test_hundred_sixty_fourth_sweep.py`: His shop asked plainly (a whole-turn sweep of making money and producing things, 2026-12-04): "what's my cost to make a birdhouse?", "what's my hourly rate on birdhouses?" and "how long does a cutting board take me?" are the product's own figures from his finished jobs (product_margin, gated on a pr
 - `tests/test_hundred_sixty_second_sweep.py`: "How long can I go off grid?" (a whole-turn sweep, 2026-12-04: it went to the model) is core/offgrid_runway: the days his battery, his stored water and his propane each carry him, from what he has logged, the first to run out named, and each part with nothing logged said as not counted with how to a

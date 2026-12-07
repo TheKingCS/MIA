@@ -22,6 +22,9 @@ core/greenhouse_link.keep_harvests) are in it too, its produce beside the garden
 **Buy or grow** (`buy_or_grow`, the tool `buy_or_grow`): that worth against the garden's costs this year (its
 plantings' seeds and starts, and the expenses naming the garden's things, `garden_spent`), and which crops usually
 pay (a sweep, 2026-12-01: it went to the model).
+
+**One crop** (`crop_said`, sweep 165): "how many tomatoes did we get this year?" that crop's row of `year`, and "when
+did I plant the tomatoes?" his batches of it with their dates and places; honey and milk say where they're kept.
 """
 
 from __future__ import annotations
@@ -316,3 +319,75 @@ def buy_or_grow(context, today: Optional[date] = None) -> str:
         out += (f" Not priced: {', '.join(unvalued[:5])}, so its worth is missing from that"
                 + (" and the garden did better than it says." if cost else "."))
     return out + rule
+
+
+# one crop asked plainly (sweep 165, 2026-12-07: both went to the model)
+CROP_YEAR_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many)(?: pounds of)? (?P<a>[a-z][a-z' -]{1,30}?) (?:did|have) (?:i|we) "
+                           r"(?:get|got(?:ten)?|harvest(?:ed)?|pick(?:ed)?|grow|grown|put up)|how much (?:did|has) "
+                           r"(?:the|my|our) (?P<b>[a-z][a-z' -]{1,30}?) (?:give|given|produce[d]?|yield(?:ed)?) (?:me|us)?)"
+                           r"(?: (?:this year|so far(?: this year)?|this season))?\s*[?.!]*\s*$", re.I)
+PLANTED_ASK = re.compile(r"^\s*(?:hey mia,? )?when did (?:i|we) (?:plant|put in|sow|seed|start) (?:the |my |our )?"
+                         r"(?P<crop>[a-z][a-z' -]{1,30}?)(?: in)?\s*[?.!]*\s*$", re.I)
+
+
+def _his_crop(context, words: str):
+    """The crop his words name: one of his grow lab's batches (its own name, a plural the same), else one MIA's
+    garden tables know (core/planting_now.crop_named, garlic too); None for anything else ("money", "the mail")."""
+    from core.garden_facts import names_garlic
+    from core.planting_now import crop_named
+
+    lab = getattr(context, "grow_lab", None)
+    for b in (lab.batches if lab is not None else []):
+        if _same_crop(b.crop, words):
+            return b.crop
+    crop = crop_named(words)
+    if crop is not None:
+        return crop.name
+    return "Garlic" if names_garlic(words) else None
+
+
+def crop_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """For "how many tomatoes did we get this year?" (this year's harvest of that crop, from `year`) and "when did I
+    plant the tomatoes?" (his batches of it, each with its date and place, newest first). Honey, eggs, milk and meat
+    aren't crops: honey's and milk's say where they're kept, eggs and meat are left to their own answers. None when
+    the words name no crop of his or MIA's."""
+    today = today or date.today()
+    asked = CROP_YEAR_ASK.match(text or "")
+    planted = PLANTED_ASK.match(text or "") if asked is None else None
+    if asked is None and planted is None:
+        return None
+    words = (asked.group("a") or asked.group("b")) if asked else planted.group("crop")
+    for word in singular(words).split():
+        if word in ("egg", "meat"):
+            return None  # the flock's and the freezer's own answers
+        if word in NOT_CROPS:
+            return NOT_CROPS[word] + " So there's no year's total of it."
+    crop = _his_crop(context, words)
+    if crop is None:
+        return None
+    lab = getattr(context, "grow_lab", None)
+    if planted:
+        batches = sorted((b for b in (lab.batches if lab is not None else []) if _same_crop(b.crop, crop)),
+                         key=lambda b: b.planted or "", reverse=True)
+        if not batches:
+            return (f"No {singular(crop)} planting is in your records. Add it in the Greenhouse with the day it went in, "
+                    "or log a harvest of it and I'll ask when it was planted.")
+        rows = []
+        for b in batches[:4]:
+            when = date.fromisoformat(b.planted[:10]) if b.planted else None
+            place = lab.place_name(b.asset_id or b.system) if lab is not None else ""
+            rows.append((b.variety + " " if b.variety else "") + b.crop.lower() + (
+                f" on {when:%B} {when.day}, {when.year} ({(today - when).days} days ago)" if when else
+                ", no date recorded") + (f" in {place}" if place else "") + (f" ({b.status.lower()})" if b.status
+                                                                              else ""))
+        return "You planted " + "; ".join(rows) + "."
+    rows = [r for r in year(context, today) if _same_crop(r["crop"], crop)]
+    if not rows:
+        return (f"No {singular(crop)} harvest logged in {today.year}. Say one as you pick, like \"I harvested 3 pounds "
+                f"of {crop.lower()}\", and I'll keep the year's total.")
+    from core.region import money
+
+    said = "; ".join(_amount(r) + (f" (about {money(r['value'])} at {r['price_from']}'s price)"
+                                   if r["value"] is not None else "") for r in rows)
+    times = sum(r["times"] for r in rows)
+    return f"{crop} so far in {today.year}: {said}, over {times} picking{'s' if times != 1 else ''}."

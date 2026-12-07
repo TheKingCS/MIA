@@ -18,6 +18,8 @@ Chickens (DEC-0037): a flock log that turns eggs into money you can see.
   **Eaten at home** just takes them off the count.
 - **What feeding them costs** (`say_feed_cost`): each flock's feed over the last 90 days as a month's cost, a hen's
   share and a dozen eggs' feed against his store price, for "how much does it cost to feed my chickens?".
+- **His hens asked plainly** (`hens_said`): "how many hens do I have?" each flock's count, "how old are my
+  chickens?" when each came (never an age it doesn't know).
 
 The numbers are worked out from the log (pure functions below), never
 kept twice. A household store, written through atomic_write_text so
@@ -29,6 +31,7 @@ from __future__ import annotations
 from core.data_root import DATA_DIR
 
 import json
+import re
 import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
@@ -305,3 +308,47 @@ def say_feed_cost(context, today: Optional[date] = None) -> str:
                              "I'll set yours against them.")
     return ". ".join(lines) + "." + tail
 
+
+
+HENS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?P<count>how many (?:hens|chickens|layers|birds|roosters) (?:do|have) (?:i|we) "
+                      r"(?:have|got)(?: now| left| right now)?)|(?P<age>how old (?:are|is) (?:my|our|the) (?:hens|chickens|"
+                      r"layers|flock|birds|girls)))\s*[?.!]*\s*$", re.I)
+
+
+def _ago(then: date, today: date) -> str:
+    """How long ago in plain words: days under two months, then months, then years and months."""
+    days = (today - then).days
+    if days < 60:
+        return f"{days} day{'s' if days != 1 else ''}"
+    months = (today.year - then.year) * 12 + today.month - then.month - (today.day < then.day)
+    if months < 24:
+        return f"{months} months"
+    return f"{months // 12} years" + (f" and {months % 12} month{'s' if months % 12 != 1 else ''}" if months % 12 else "")
+
+
+def hens_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """For "how many hens do I have?" and "how old are my chickens?" (sweep 165, 2026-12-07: both went to the model):
+    each flock's hens and roosters from his Chickens page, or when it came to him and how long ago. A flock's
+    `started` is when it came, not when it hatched, so its age is never claimed. None when the words ask neither."""
+    asked = HENS_ASK.match(text or "")
+    if not asked:
+        return None
+    today = today or date.today()
+    book = getattr(context, "flock", None)
+    flocks = list(getattr(book, "flocks", None) or [])
+    if not flocks:
+        return "No flock in MIA yet: add your hens under Apps → Chickens and I'll keep their count."
+    if asked.group("count"):
+        rows = [f"{f.name}: {f.hens} hen{'s' if f.hens != 1 else ''}" + (
+            f" and {f.roosters} rooster{'s' if f.roosters != 1 else ''}" if f.roosters else "") +
+            (f" ({f.breed})" if f.breed else "") for f in flocks]
+        hens = sum(max(0, int(f.hens)) for f in flocks)
+        lead = f"{hens} hen{'s' if hens != 1 else ''}" if len(flocks) > 1 else ""
+        return (f"{lead} in all. " if lead else "") + "; ".join(rows) + "."
+    rows = []
+    for f in flocks:
+        came = _day(f.started)
+        rows.append(f"{f.name}: came to you {came:%B} {came.day}, {came.year}, {_ago(came, today)} ago" if came
+                    else f"{f.name}: no date they came is recorded")
+    return ("; ".join(rows) + ". That's when they came, not when they hatched; add their hatch age to the flock's "
+            "notes and I'll count from it.")
