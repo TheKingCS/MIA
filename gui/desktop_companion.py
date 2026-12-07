@@ -12,7 +12,10 @@ D3), the taskbar orb (D2) and the desktop icons (D4) call:
   taskbar icon; until then each page opens as a window of this one);
 - `Ask(words)`: the Talk panel open with the words typed in (her front end's `?talk=`);
 - `ToggleTalk()`: the Talk panel shown, or hidden when it is;
-- `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M).
+- `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M);
+- `Notify(title, message, id)`: one of her notifications in the desktop's tray (D5, core/desktop_notify.py), whose
+  "Open" or "Why?" opens her Notifications page (`notify_command`, `notification_id`, `action_of`: gdbus, since
+  PySide6's D-Bus can't send the unsigned numbers it needs).
 
 The Talk panel is her own Talk in a narrow, frameless window at the right edge above the taskbar (the mockup's).
 Only her own pages open, as `core/desktop_search.target_of` and `page_url` decide: an address leaving her server
@@ -21,12 +24,14 @@ session file (core/desktop_session.py); with her runtime not running, a call ope
 
     python -m gui.desktop_companion          # in his Plasma session (os/files/mia-companion.desktop starts it)
 
-Qt is imported only inside `main`, so the pure parts (`safe_page`, `page_url`, `talk_geometry`) test without a
-display.
+Qt is imported only inside `main`, so the pure parts (`safe_page`, `page_url`, `talk_geometry`, the notification
+helpers) test without a display.
 """
 
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
 import urllib.parse
 from typing import Optional
@@ -76,9 +81,34 @@ def talk_geometry(screen_x: int, screen_y: int, screen_w: int, screen_h: int) ->
     return (screen_x + screen_w - width - TALK_MARGIN, screen_y + TALK_MARGIN, width, height)
 
 
+NOTIFY_ACTIONS = "['default', 'Open', 'why', 'Why?']"
+
+
+def notify_command(title: str, message: str) -> list:
+    """Pure logic. The gdbus call that shows one of her notifications in the desktop's tray with "Open" (a click on
+    it) and "Why?", her name and icon; each part its own argument, never read by a shell."""
+    return ["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.freedesktop.Notifications",
+            "--object-path", "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
+            "MIA", "0", "mia-mia", str(title or "")[:120], str(message or "")[:400], NOTIFY_ACTIONS,
+            "{'desktop-entry': <'org.mia.notifications'>}", "-1"]
+
+
+def notification_id(reply: str) -> Optional[int]:
+    """Pure logic. The desktop's id for a notification from gdbus's reply ("(uint32 42,)"), or None."""
+    found = re.search(r"uint32 (\d+)", str(reply or ""))
+    return int(found.group(1)) if found else None
+
+
+def action_of(line: str) -> Optional[tuple]:
+    """Pure logic. (desktop id, action) from one `gdbus monitor` line of the desktop's ActionInvoked signal, or None
+    for any other line."""
+    found = re.search(r"org\.freedesktop\.Notifications\.ActionInvoked \(uint32 (\d+), '([a-z]+)'\)", str(line or ""))
+    return (int(found.group(1)), found.group(2)) if found else None
+
+
 def main(argv: Optional[list] = None) -> int:
-    """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen) and serves until his
-    session ends (or `--once SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
+    """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen, Notify) and serves
+    until his session ends (or `--once SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
     args = list(sys.argv[1:] if argv is None else argv)
     once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
     path = desktop_session.path_from_env()
@@ -168,12 +198,24 @@ def main(argv: Optional[list] = None) -> int:
             """Talk open with the words typed in (he presses Enter: nothing is sent for him)."""
             show_talk(str(words))
 
+        @Slot(str, str, str)
+        def Notify(self, title: str, message: str, mia_id: str) -> None:  # noqa: N802 - the D-Bus method's name
+            """One of her notifications in the desktop's tray (D5, from core/desktop_notify.py): "Open" or "Why?"
+            opens her Notifications page."""
+            try:
+                done = subprocess.run(notify_command(title, message), capture_output=True, text=True, timeout=6,
+                                      check=False)
+            except (OSError, subprocess.TimeoutExpired):
+                log.warning("The desktop's notification service didn't answer")
+                return
+            shown = notification_id(done.stdout)
+            if shown is not None:
+                posted[shown] = str(mia_id)
+
         @Slot()
         def FullScreen(self) -> None:  # noqa: N802 - the D-Bus method's name
             """Full-screen MIA over the desktop, or back to the desktop when it's showing (D7, os/files/mia-fullscreen,
             the same toggle as Meta+M)."""
-            import subprocess
-
             try:
                 subprocess.Popen([FULLSCREEN])
             except OSError:
@@ -194,6 +236,21 @@ def main(argv: Optional[list] = None) -> int:
         return 1
     service = Service()
     bus.registerObject("/", service, QDBusConnection.RegisterOption.ExportAllSlots)
+    # The desktop's notification actions (D5): a click on "Open" or "Why?" of one of hers opens her Notifications
+    # page. gdbus monitor prints each signal as a line; only ActionInvoked for an id she posted is acted on.
+    from PySide6.QtCore import QProcess
+
+    posted: dict = {}
+    monitor = QProcess()
+
+    def heard() -> None:
+        """Each line the monitor printed: an action on one of hers opens her page."""
+        while monitor.canReadLine():
+            found = action_of(bytes(monitor.readLine()).decode(errors="replace"))
+            if found and found[0] in posted:
+                service.OpenPage("notifications.html")
+    monitor.readyReadStandardOutput.connect(heard)
+    monitor.start("gdbus", ["monitor", "--session", "--dest", "org.freedesktop.Notifications"])
     print(f"serving {SERVICE}", flush=True)
     if once:
         QTimer.singleShot(int(once * 1000), app.quit)

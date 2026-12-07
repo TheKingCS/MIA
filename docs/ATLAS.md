@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2294 files, 474,092 lines; 2294 files describe themselves; 24,995 of 25,141 classes and functions are documented.
+2296 files, 474,281 lines; 2296 files describe themselves; 25,007 of 25,153 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-862 files, 259,522 lines; 12,123 of 12,201 classes and functions documented
+863 files, 259,610 lines; 12,127 of 12,205 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -232,6 +232,7 @@
 - `core/deck_sim.py`: The framing sim's deck (the house plan's step 3, more structures; Zac, 2026-11-28: "simulation for building structures and projects ... sizing and materials and assembly"). A deck against the house, `width` ft out from it (the joists' span) and `length` ft along it, its surface `DECK_HEIGHT_IN` abov
 - `core/dependency_audit.py`: The weekly check for known vulnerabilities in the packages MIA runs on (docs/SECURITY.md step 5). The check itself is tools/dependency_audit.py (it asks OSV over the internet, a few seconds' work); this is the part MIA's daily checks use: whether a check is `due` (none in the last CHECK_DAYS), `laun
 - `core/desktop_entries.py`: Her destinations and apps as real apps on the MIA OS desktop (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D4): a freedesktop desktop entry for each, so the start menu, its search and the taskbar treat them like any app (pin them, search them, Alt+Tab to them), and the eight destinations as ic
+- `core/desktop_notify.py`: Her notifications in MIA OS's desktop tray too (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D5): each one she raises (`notification.created`, core/notification_manager.py, so only what already passed her gate or is a direct reply, alarm or warning) is also shown by Plasma's own notification s
 - `core/desktop_search.py`: MIA in MIA OS's start-menu search (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D3): what she adds to Plasma's search (KRunner, which the start menu asks) for the words typed, matched here in core so the runner (the desktop companion, over D-Bus) only passes words in and results out.
 - `core/desktop_session.py`: How MIA's own desktop session finds her (FW-03, DEC-0278; `docs/mia_os/MIA_OS_FINAL_IMPLEMENTATION_ROADMAP.md` §4). On MIA OS her runtime is a systemd user service, separate from the window that shows her, so the window can't be handed a sign-in token in-process the way the Windows desktop app does 
 - `core/dev_checks.py`: The development checks that need a real run (build plan step 2, DEC-0094): the measures behind the loops `dev.suite`, `dev.suite_time`, `dev.reverts`, `dev.vulnerable` and `dev.outdated` in core/loops.py.
@@ -880,7 +881,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,755 lines; 1,128 of 1,128 classes and functions documented
+127 files, 22,812 lines; 1,131 of 1,131 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1164,7 +1165,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1015 files, 130,483 lines; 10,479 of 10,547 classes and functions documented
+1016 files, 130,527 lines; 10,484 of 10,552 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1328,6 +1329,7 @@
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
 - `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar.
 - `tests/test_desktop_entries.py`: Her destinations and apps as desktop apps on MIA OS (D4, core/desktop_entries.py; gui/app_window.py's app id): an entry per destination and app with her icon and its page in a window of its own, the eight destinations on his desktop in Zac's order and only once, her old entries removed and anyone el
+- `tests/test_desktop_notify.py`: Tests for D5, her notifications in the desktop's tray: core/desktop_notify.py builds the calls and gui/desktop_companion.py's helpers read the desktop's replies. Pure logic, no session bus needed.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
 - `tests/test_dev_checks.py`: The development checks that need a real run (core/dev_checks.py, build plan step 2): the committed code's suite against the known failures, reverts per merge, and the dependency audit; the loops that read them are heavy, so the app's own check never runs them.
 - `tests/test_dev_evolution.py`: MIA's Development Evolution Timeline (core/dev_evolution.py, T-0023): counted month by month from the shared history, the activity log and the benchmark runs, never kept on its own.
