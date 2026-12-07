@@ -145,6 +145,14 @@ jobs:
           export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus
           export QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu
           for i in $(seq 1 30); do test -s "$XDG_RUNTIME_DIR/mia/desktop.json" && break; sleep 2; done
+          if ! test -s "$XDG_RUNTIME_DIR/mia/desktop.json"; then
+            # Not written in a minute (2026-12-07, once): say why, then start her once more before failing.
+            systemctl --user status mia-runtime --no-pager -l | head -n 20 || true
+            journalctl --user -u mia-runtime -n 40 --no-pager || true
+            ls -la "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR/mia" || true
+            systemctl --user restart mia-runtime
+            for i in $(seq 1 45); do test -s "$XDG_RUNTIME_DIR/mia/desktop.json" && break; sleep 2; done
+          fi
           ls -l "$XDG_RUNTIME_DIR/mia/desktop.json"
           run_session() {
             MIA_SHELL_ARGS="--screenshot /var/tmp/shell-$1.png --after $2" timeout 150 kwin_wayland --virtual \

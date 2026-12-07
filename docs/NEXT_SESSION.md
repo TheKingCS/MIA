@@ -367,8 +367,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   desktop in 7 s; the suite in the image failed only on two skill XP tests with fixed September dates (fixed,
   b624a26). VM run 47822479104 (D9's checks): 10 of 14 yes; the four no's
   were the test's own gaps (no one signed in, Dolphin never run, a pgrep pattern killed by pkill) and the
-  screenshot step lacked ImageMagick: fixed, with her Place now retried every 30 s (the plan's D9). The next VM run
-  (dispatched by hand) should be all yes: read its "D9" lines and SHOT-PNG-BASE64. The VM run on this branch (started by hand,
+  screenshot step lacked ImageMagick: fixed, with her Place now retried every 30 s (the plan's D9). VM run 47869908152
+  (f5e198b) stopped earlier, at the session step: her session file wasn't written in a minute (it is in a minute
+  here, and was in the run before); the step now prints her runtime's status and log and starts her once more. The
+  next run (dispatched by hand) should be all yes: read its "D9" lines and SHOT-PNG-BASE64. The VM run on this branch (started by hand,
   mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
   tried in the VM's real session at D2 (fallback written). With Zac at the PC today: Ollama is back on the card (0zz9 closed), the Qwen4 test (0zzF, running), the
