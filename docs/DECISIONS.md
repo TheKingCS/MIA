@@ -4284,3 +4284,20 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   MIA Pocket draws it first (devices/pocket/firmware/src/companion.c); the desktop and phone's own avatar (the web
   front end's orb, Muse's look) to follow.
 - Related: DEC-0183, DEC-0299
+
+### DEC-0304: MIA OS is a normal Windows-style desktop in the Aquatic look, with full-screen MIA a mode of it
+- Status: APPROVED (Zac, 2026-12-07: "I want MIA to function as a normal OS with a desktop, file system, taskbar,
+  etc but be integrated with all the AI features. It should have the Aquatic look but kind of be based on a windows
+  or Mac os as far as function"; then chose "Both, switchable" and "Windows-like" when asked)
+- Proposed by: zac, 2026-12-07; shaped with claude
+- Decision: MIA OS's everyday session is a full desktop on KDE Plasma (already MIA OS's base, DEC-0189): desktop
+  icons, a taskbar along the bottom with a start menu, pinned apps, system tray and clock, a file manager, ordinary
+  windows. It wears the Aquatic look (DEC-0183: glass panels, cyan accent, graphite) on Plasma's panels, menus,
+  window frames and wallpaper. MIA is built in rather than beside it: her orb beside the start button opens a Talk
+  panel; the start menu's search searches her too; her apps (Dashboard, Homestead, Finances...) open as real windows
+  from the start menu; her notifications and the system's are one history; her files are in the file manager.
+  Today's full-screen MIA view (DEC-0227's shell) stays as a mode he switches into and back from.
+- Amends: DEC-0227 (the shell was the session's one full-screen client, with Plasma a separate login choice).
+- First step: a clickable mockup to agree the look (https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH), then a plan
+  in docs/mia_os/ before any image change.
+- Related: DEC-0183, DEC-0189, DEC-0227, DEC-0228, DEC-0231, DEC-0232, DEC-0233
