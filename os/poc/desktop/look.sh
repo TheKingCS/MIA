@@ -93,7 +93,15 @@ for f in /usr/lib/plasmalogin.conf.d/* /etc/plasmalogin.conf /usr/share/plasma-l
   [ -f "$f" ] && { echo "  -- $f"; grep -v '^\s*$' "$f" | head -n 40 | sed 's/^/    /'; }
 done
 ls /usr/share/plasma/look-and-feel/*/contents/ 2>/dev/null | sed 's/^/  laf: /' | head -n 30
-plasmalogin --help 2>&1 | head -n 15 | sed 's/^/  help: /'
+# (never run plasmalogin itself here: it starts the login daemon and waits, which hung the run.) What its greeter and
+# wallpaper tool read, from their strings: the config keys and theme names a look for it would set.
+for b in /usr/libexec/plasma-login-greeter /usr/bin/plasma-login-wallpaper /usr/bin/plasmalogin; do
+  echo "  -- strings of $b"
+  timeout 20 strings "$b" 2>/dev/null | grep -iE 'theme|wallpaper|lookandfeel|colorscheme|kdeglobals|\.conf|DefaultSession|plasmalogin.*rc' \
+    | sort -u | head -n 40 | sed 's/^/    /'
+done
+cat /usr/lib/systemd/user/plasma-wallpaper.service 2>/dev/null | sed 's/^/  wallpaper.service: /'
+ls /usr/lib/plasmalogin/plasmalogin.conf.d/ 2>/dev/null && cat /usr/lib/plasmalogin/plasmalogin.conf.d/* 2>/dev/null | sed 's/^/  lib conf: /'
 
 echo "== a new account's first Plasma session, headless"
 id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
