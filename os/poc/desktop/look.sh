@@ -60,7 +60,13 @@ if view.rootObject() is not None:
     view.rootObject().setProperty("stage", 4)
 view.show()
 def grab():
-    ok = view.grabWindow().save("/out/splash.png")
+    image = view.grabWindow()
+    ok = image.save("/out/splash.png")
+    # a small copy in the log too, for readers who can't download the run's artifact
+    from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt
+    data = QByteArray(); buf = QBuffer(data); buf.open(QIODevice.WriteOnly)
+    image.scaled(960, 540, Qt.KeepAspectRatio, Qt.SmoothTransformation).save(buf, "PNG")
+    print("SPLASH-PNG-BASE64 " + bytes(data.toBase64()).decode())
     print(f"D1 splash: {'yes (/out/splash.png)' if ok and not errors else 'no'}")
     for e in errors:
         print(f"  {e}")

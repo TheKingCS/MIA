@@ -234,6 +234,11 @@ jobs:
           sleep 5; as_mia 'systemctl --user start mia-runtime' || true
           # How /boot is mounted after a desktop session (the update after this needs it remountable).
           vm 'findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS /boot /boot/efi; systemctl is-active boot.automount boot-efi.automount' || true
+      - name: Plasma's screenshot, small, in the log (for readers who can't download artifacts)
+        if: always()
+        run: |
+          f=/tmp/shots/5-plasma.png
+          if [ -s "$f" ]; then convert "$f" -resize 960x /tmp/5-plasma-small.png && echo "PLASMA-PNG-BASE64 $(base64 -w0 /tmp/5-plasma-small.png)"; fi
       - name: The login screen's screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
