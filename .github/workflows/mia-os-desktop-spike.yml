@@ -24,6 +24,8 @@ on:
       - "gui/desktop_companion.py"
       - "gui/app_window.py"
       - "core/desktop_windows.py"
+      - "core/desktop_access.py"
+      - "os/files/mia-atspi"
       - ".github/workflows/mia-os-desktop-spike.yml"
   workflow_dispatch:
 
@@ -78,7 +80,7 @@ jobs:
           BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
           sudo podman run --rm --cap-add SYS_NICE -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/windows.sh \
             2>&1 | tee /tmp/d1/h2.log
-          { echo "### H2 findings"; echo '```'; grep -E '^H2 ' /tmp/d1/h2.log || echo "no H2 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### H2 and H3 findings"; echo '```'; grep -E '^H[23] ' /tmp/d1/h2.log || echo "no H2 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4

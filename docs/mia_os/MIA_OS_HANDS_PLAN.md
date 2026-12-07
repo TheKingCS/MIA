@@ -93,6 +93,18 @@ base64-encoded with `TakeReport`). A script holds only values Python chose, JSON
 title says it has unsaved work is a card (`desktop.close_window`). **Left:** the check in the VM against real KWin
 (D9), which also confirms Plasma 6's script object path (`/Scripting/Script<n>`).
 
+**H3 built, its spike pending (2026-12-07).** `os/files/mia-atspi` (the system's Python with GLib's bindings, as the
+system helper: her venv has none) reads a window's controls through AT-SPI and presses or fills one, only while it
+still has the role and name she read. `core/desktop_access.py` runs it, switches accessibility on (the a11y bus's
+`IsEnabled`), numbers the controls as he'd point ("press 3"), finds one by name, and sorts each step with her
+browser's own rules (`browser_safety.classify`, AT-SPI's roles mapped onto the browser's): a tab or menu runs;
+Save, Send, Delete, Buy, Apply, Install, or an OK in a window asking to delete or send, goes on a card
+(`desktop.press`); a password, card or ID field is never typed into or read. `core/assistant_access_actions.py`:
+read_window, press_in_window, fill_in_window (`controls` domain, Settings' manifest). The spike
+(os/poc/desktop/atspi_probe.py, in windows.sh's KWin session) checks the library loads, a Qt window is seen once
+accessibility is on, and a field fills and a button presses. **Left:** its results; whether Save should ask every
+time for a document he's working on (today it does: Save writes over his file, which undo can't reach).
+
 ## 6. The model
 
 qwen2.5:14b picks a single named tool well (307 of 316 on the golden set, 2026-12-07) and that covers H1 and H2.

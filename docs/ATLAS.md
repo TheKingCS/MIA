@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2308 files, 477,335 lines; 2308 files describe themselves; 25,185 of 25,331 classes and functions are documented.
+2311 files, 478,024 lines; 2311 files describe themselves; 25,235 of 25,381 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-870 files, 261,808 lines; 12,231 of 12,309 classes and functions documented
+872 files, 262,247 lines; 12,256 of 12,334 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -37,6 +37,7 @@
 - `core/arduino_path.py`: Build With Arduino, the second interactive lab course (Zac, 2026-11-25: "I also have an arduino ELEGOO MEGA R3 kit and a bunch of arduino nanos that she should be able to teach me with"), on the standard Build With ESP32 set (docs/future/INTERACTIVE_LABS_PLAN.md): real labs, each with its parts, wir
 - `core/art_studio.py`: MIA paints (DEC-0140, Zac 2026-11-08: "She should also be able to be prompted to generate art assets and use them in her program, like if you wanted the background to show a fantasy castle/village scene"). A description becomes a picture on the PC's own graphics card, through a local image engine (C
 - `core/asset_parts.py`: Parts per asset (2026-11-07; the asset page's "parts aren't tracked per asset yet", PLANNED since 2026-10-06): the oil filters, blades, belts and fluids a vehicle, tool or appliance uses, from the household's own inventory, workshop materials and parts bins.
+- `core/assistant_access_actions.py`: Inside a program from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H3): "what's in this window?", "type Zac's order into the customer name", "press Save", "click the second tab". Three tools in the `controls` domain, each a thin call into core/desktop_access.py, which reads windows through AT-SP
 - `core/assistant_accessibility_actions.py`: "Make the text bigger", "turn on high contrast", "read this screen to me" (core/accessibility.py, 2026-10-01), and "switch to the cards look" (core/display_style.py, DEC-0135), "make it cyberpunk" (core/themes.py, DEC-0136). Each changes only the speaker's own look.
 - `core/assistant_achievement_actions.py`: Achievements by voice and from the screen (the game layer, 2026-11-24; DEC-0125, both ways). The tool `my_achievements` says what the Achievements page shows (core/achievement_cards.say): how many he's unlocked, the latest, and the next he's closest to. `my_homestead` and `homestead_next` say what M
 - `core/assistant_actions.py`: The Assistant's tool-use/action-execution registry — docs/ROADMAP.md milestone 5.5. Lets the LLM actually DO things in MIA (open a module, add an alarm, a note, an inventory item), not just answer questions, via Ollama's structured tool-calling API (core/llm_manager.py's `chat_with_tools()`).
@@ -234,6 +235,7 @@
 - `core/debt_missions.py`: His debt payoff plan as a mission (Jarvis brainstorm 6.2; Zac, 2026-11-23: "finance skills"): the order to pay them off and the month each is gone, worked out in code (core/budget_manager.rank_debts for the order, his strategy; core/debt_math.simulate for the months, with any extra he names), made i
 - `core/deck_sim.py`: The framing sim's deck (the house plan's step 3, more structures; Zac, 2026-11-28: "simulation for building structures and projects ... sizing and materials and assembly"). A deck against the house, `width` ft out from it (the joists' span) and `length` ft along it, its surface `DECK_HEIGHT_IN` abov
 - `core/dependency_audit.py`: The weekly check for known vulnerabilities in the packages MIA runs on (docs/SECURITY.md step 5). The check itself is tools/dependency_audit.py (it asks OSV over the internet, a few seconds' work); this is the part MIA's daily checks use: whether a check is `due` (none in the last CHECK_DAYS), `laun
+- `core/desktop_access.py`: MIA's hands inside a program (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H3): she reads what's in a window (its buttons, fields, menus, tabs and labels, through AT-SPI, the accessibility bus screen readers use) and presses or fills one, the way he'd click or type. The tools are in core/assistant_acc
 - `core/desktop_entries.py`: Her destinations and apps as real apps on the MIA OS desktop (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D4): a freedesktop desktop entry for each, so the start menu, its search and the taskbar treat them like any app (pin them, search them, Alt+Tab to them), and the eight destinations as ic
 - `core/desktop_notify.py`: Her notifications in MIA OS's desktop tray too (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D5): each one she raises (`notification.created`, core/notification_manager.py, so only what already passed her gate or is a direct reply, alarm or warning) is also shown by Plasma's own notification s
 - `core/desktop_places.py`: Her folder in the MIA OS file manager's sidebar (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D6): the signed-in person's own MIA files folder (core/my_files.py, the one her Files page shows) as a Place named "MIA · Kept", with her icon, beside Home, Desktop and Downloads in Dolphin and every 
@@ -1172,7 +1174,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1021 files, 131,325 lines; 10,554 of 10,622 classes and functions documented
+1022 files, 131,575 lines; 10,579 of 10,647 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1335,6 +1337,7 @@
 - `tests/test_degraded_intelligence.py`: FW-12, the first version's part (REQ-AI-013, REQ-HW-029, DEC-0204): when the chosen local model fails or times out, the next one the computer has answers and MIA says which; and one model call runs at a time, a conversation before background work, so his turn waits at most for the one call already r
 - `tests/test_dependency_audit.py`: Known vulnerabilities in MIA's packages (docs/SECURITY.md step 5): OSV's answer is read into one finding per package and advisory with the fixing version (tools/dependency_audit.py); the weekly check is due after a week; findings are said once, plainly, and none means nothing is said (core/dependenc
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
+- `tests/test_desktop_access.py`: Her hands inside a program (DEC-0305 H3: core/desktop_access.py, core/assistant_access_actions.py and the helper os/files/mia-atspi): a window's controls listed as he'd point at them, the control he means found by number or name, every press and fill sorted by her browser's rules (Save, Send and an 
 - `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar.
 - `tests/test_desktop_entries.py`: Her destinations and apps as desktop apps on MIA OS (D4, core/desktop_entries.py; gui/app_window.py's app id): an entry per destination and app with her icon and its page in a window of its own, the eight destinations on his desktop in Zac's order and only once, her old entries removed and anyone el
 - `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py), added once and looked for again until his Places file appears (the runtime's `_keep_place`), and the read_my_file tool "Ask MIA about this" leads to.

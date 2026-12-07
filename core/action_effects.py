@@ -62,6 +62,8 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     # DEC-0305 H2: a window on the desktop, through KWin
     "desktop.close_window": ("device", "compensable", "asks a program with unsaved work to close (it asks about "
                                                       "saving); the program can be opened again"),
+    "desktop.press": ("outside", "irreversible", "presses a control in one of his programs that may send, save, "
+                                                 "delete, buy or install"),
     # device: can't be put back
     "myfile.delete": ("device", "irreversible", "deletes one of his files or folders for good"),
     # his 3D printer (core/printer.py): plastic laid down can't be taken back
