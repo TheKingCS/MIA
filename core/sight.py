@@ -149,9 +149,10 @@ def _tesseract(context, image: bytes) -> str:
 
 
 def look(context, image: bytes, question: str = "what is this?", ask: Optional[Callable] = None,
-         read_text: Optional[Callable] = None) -> dict:
+         read_text: Optional[Callable] = None, prompt: Optional[str] = None) -> dict:
     """One look: {"kind", "said", "how", "seconds"}. Raises SightError for what it won't or can't do.
-    An electronics part the answer names is tied to its spec, or to how to get one (`_part_note`)."""
+    An electronics part the answer names is tied to its spec, or to how to get one (`_part_note`).
+    `prompt` replaces the photo prompts for a picture that isn't a photo (his screen: core/desktop_look.py)."""
     if not image:
         raise SightError("No photo came through.")
     if len(image) > MAX_BYTES:
@@ -169,14 +170,14 @@ def look(context, image: bytes, question: str = "what is this?", ask: Optional[C
             said, how = f"It says:\n{text.strip()}", "read"
     if not said:
         try:
-            answer = (ask or _ollama)(model, PROMPTS[kind] + f"\n\nThe person asked: {question}", image)
+            answer = (ask or _ollama)(model, (prompt or PROMPTS[kind]) + f"\n\nThe person asked: {question}", image)
         except Exception as problem:
             _note(context, kind, False, time.monotonic() - started)
             raise SightError(f"My eyes ({model}) aren't answering on this PC: {problem}") from problem
         if not answer:
             _note(context, kind, False, time.monotonic() - started)
             raise SightError("I couldn't make anything out in that photo.")
-        said = answer if kind == READ else "From the photo: " + answer
+        said = answer if kind == READ or prompt else "From the photo: " + answer
         how = "vision model"
     seconds = round(time.monotonic() - started, 1)
     _note(context, kind, True, seconds)

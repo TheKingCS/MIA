@@ -23,6 +23,12 @@ Plan and progress: `docs/mia_os/MIA_OS_HANDS_PLAN.md` (§5b). Built on this bran
   window and LibreOffice each crash KWin as they open with accessibility on (and switching it on at login crashed
   KWin outright, so the companion doesn't): check on real Plasma (the D9 VM or the USB stick) before trusting H3
   with GTK programs or LibreOffice (HANDS_PLAN §5b).
+  The USB stick's card now has step 9, `hands_check.sh`: Firefox and LibreOffice read on real Plasma.
+- **Looking at the screen** (`look_at_screen`, core/desktop_look.py): a screenshot read by her local vision model,
+  no Remote Desktop permission needed; tried live on the PC (accurate, 39 s).
+- **Flaky, not ours:** in two of three full suite runs on the PC (2026-12-07), Python aborted in native code under
+  tests/test_glasses_voice.py::test_the_endpoint_and_the_home_computer's TestClient call; it passes alone, with
+  everything before it, and with the whole suite collected. Watch for it.
 - **H5 jobs:** desktop jobs teach by watching and rerun through taught skills (tried live); the claim check now
   catches "I've moved the PDFs" with nothing done (3c941b21).
 **Next:** that check on real Plasma; a running job shown as a checklist in Talk (the web's look); H4 waits on

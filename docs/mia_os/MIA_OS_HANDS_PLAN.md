@@ -124,6 +124,13 @@ without the skill book had the model answer "yes" with "I've moved all the PDFs.
 (`HONEST_FILES`). **Left:** showing a running job as a checklist in Talk (the web's look, Muse's), and a desktop
 step that needs his hands ("you:" steps already wait for "done").
 
+**H4's first part, looking (2026-12-07).** "What's on my screen?" (`look_at_screen`, core/desktop_look.py): one
+screenshot (Spectacle on MIA OS, Pillow on Windows), made smaller and read by her local vision model through
+core/sight.py with a screen prompt, said as outside text. Looking needs no Remote Desktop permission; only moving
+the mouse and typing (H4's second part) waits on WAITING_ON 0zzG. Tried live on the PC through Talk: an accurate
+description of what was showing, in 39 s (most of it the vision model loading). The day's plan had taken "what's on
+my screen right now?" ("right now"); its NOT_FOR now gives his screen, a window or a folder to her hands.
+
 ## 6. The model
 
 qwen2.5:14b picks a single named tool well (307 of 316 on the golden set, 2026-12-07) and that covers H1 and H2.
