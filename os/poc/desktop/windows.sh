@@ -85,8 +85,10 @@ QT_QPA_PLATFORM=wayland python3 order_form.py > w3.log 2>&1 &
 sleep 5
 /usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py qt
 echo "-- order form:"; tail -n 4 w3.log 2>/dev/null | sed 's/^/  /'
-# other toolkits one at a time, so a crash only loses the checks after it: a GTK 3 window crashes this headless,
-# software-drawn KWin as it opens (the seventh run, 2026-12-07), so it goes last
+# Full desktop programs one at a time, so a crash only loses the checks after it: this headless, software-drawn KWin
+# crashed as Dolphin, LibreOffice or a GTK 3 window opened (2026-12-07), with accessibility on or not; only the plain
+# Qt test windows never crashed it. Her "open my home folder" (H1, which starts Dolphin), then Writer, then GTK.
+python3 /repo/os/poc/desktop/windows_probe.py open
 command -v soffice >/dev/null && SAL_USE_VCLPLUGIN=kf6 soffice --writer --norestore --nologo > w5.log 2>&1 &
 sleep 15
 /usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py writer
