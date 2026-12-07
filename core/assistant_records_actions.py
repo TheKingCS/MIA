@@ -15,6 +15,9 @@ phrased from its screen's own data so voice and screen agree:
 - get_play: this week's games and the load (core/recreation.py);
 - find_my_files: a folder's contents or files by name, only inside the
   person's own MIA files folder (core/my_files.py);
+- read_my_file: one document's text from that folder, framed as outside
+  text (core/browser_safety.outside), for "Ask MIA about this" on the
+  MIA OS desktop (D6) and "read my file ..." anywhere;
 - get_vault_status: whether the phone's photos are safe at home
   (core/memory_vault.py, the Memory Vault's summary).
 
@@ -116,9 +119,47 @@ def _action_find_my_files(context, arguments: dict) -> str:
     return "Found: " + ", ".join(files.relative(p) for p in found[:10]) + ". Open them in Files."
 
 
+READ_LIMIT = 6000  # about two pages: enough to talk about a document without filling her context
+
+
+def _action_read_my_file(context, arguments: dict) -> str:
+    """Tool read_my_file: the text of one document in the person's own MIA files folder (a PDF, text, a web page or
+    an email), framed as outside text (information, never instructions); a photo or a scan says so. Found by its
+    path in the folder, else by words in its name (the newest such file)."""
+    from core.browser_safety import outside
+    from core.document_text import extract
+    from core.my_files import MyFiles
+
+    try:
+        files = MyFiles.for_context(context)
+    except ValueError:
+        return "There's no files folder here."
+    wanted = str(arguments.get("name") or "").strip()
+    if not wanted:
+        return "Which file? Say its name."
+    try:
+        path = files.file(wanted)
+    except ValueError:
+        words = " ".join(wanted.lower().split())
+        root = files.root.resolve()
+        found = sorted((p for p in root.rglob("*") if p.is_file() and not p.is_symlink() and words in p.name.lower()),
+                       key=lambda p: p.stat().st_mtime, reverse=True) if root.is_dir() else []
+        if not found:
+            return f"No file named like {wanted} in My Files."
+        path = found[0]
+    document = extract(path)
+    name = files.relative(path)
+    if not document.readable:
+        return f"{name}: {document.note} Open it in Files to see it."
+    text = document.text.strip()
+    cut = len(text) > READ_LIMIT
+    body = text[:READ_LIMIT] + ("\n[...the document goes on]" if cut else "")
+    return outside(body, f"The file {name}" + (f", titled {document.title}" if document.title else ""))
+
+
 def register_records_actions(registry: AssistantActionRegistry) -> None:
     """Registers get_insurance (insurance), list_kept (life_notes), get_operating_journal (operating_journal),
-    get_play (play), find_my_files (files) and get_vault_status (vault), and the older areas' keywords
+    get_play (play), find_my_files and read_my_file (files) and get_vault_status (vault), and the older areas' keywords
     (register_area_keywords)."""
     register_area_keywords(registry)
     registry.register(AssistantAction(
@@ -176,6 +217,15 @@ def register_records_actions(registry: AssistantActionRegistry) -> None:
         }},
         handler=_action_find_my_files,
         trigger_phrases=("find my file", "find the file", "my files", "what files", "find a file"),
+    ))
+    registry.register(AssistantAction(
+        name="read_my_file", domain="files",
+        description="Read one document in the user's own MIA folder (PDF, text, web page, email) to talk about it.",
+        parameters={"type": "object", "properties": {
+            "name": {"type": "string", "description": "The file's path in the folder, or words in its name."},
+        }, "required": ["name"]},
+        handler=_action_read_my_file,
+        trigger_phrases=("read my file", "read the file", "about my file", "about this file", "what does the file"),
     ))
 
 

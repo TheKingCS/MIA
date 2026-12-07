@@ -1,0 +1,150 @@
+#!/usr/bin/python3
+"""
+os/files/mia-file
+===================
+
+MIA in the file manager's right-click menu (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D6), run by
+org.mia.servicemenu.desktop (/usr/share/kio/servicemenus) with the files he chose:
+- `mia-file ask FILE...`: "Ask MIA about this": the file is saved in his MIA files (her Files page, core/my_files.py)
+  and Talk opens asking her to read it (her read_my_file tool; nothing is shared without this click);
+- `mia-file keep FILE...`: "Keep in MIA": saved in his MIA files, as her Files page's Upload does, and her Files page
+  opens;
+- `mia-file receipt FILE...`: "Read this receipt": sent to her document inbox (core/inbox_manager.py), which reads
+  it and waits for his yes before anything is filed, as it does for one from the phone; her Inbox opens.
+
+How: Fedora's own Python, standard library only. Where she is comes from her session file
+($XDG_RUNTIME_DIR/mia/desktop.json, core/desktop_session.py): her local address and his sign-in token, sent only to
+127.0.0.1. Each file goes up as a raw body with an X-Filename header (her server's /api/files/upload and
+/api/inbox/upload). Her pages open through her desktop companion (`gdbus`, org.mia.Desktop, D2). Anything that
+can't be done (she isn't running, a file too big) is said in a desktop notification, never silently dropped.
+`plan(...)` and `ask_words(...)` are pure and tested.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+VERBS = {"ask", "keep", "receipt"}
+MAX_BYTES = {"ask": 50 * 1024 * 1024, "keep": 50 * 1024 * 1024, "receipt": 25 * 1024 * 1024}
+TIMEOUT = 60
+
+
+def session() -> dict:
+    """Her session file's contents ({} when she isn't running): her local address and the sign-in token."""
+    path = os.environ.get("MIA_DESKTOP_SESSION_FILE") or os.path.join(
+        os.environ.get("XDG_RUNTIME_DIR", "/run/user/%d" % os.getuid()), "mia", "desktop.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def plan(verb: str, paths: list, sizes: dict) -> tuple:
+    """Pure logic. (files to send, problems to say) for a verb and the chosen paths, `sizes` being each path's size
+    in bytes (None when it isn't a readable file). Folders and unreadable paths are said, never sent."""
+    send, problems = [], []
+    for path in paths:
+        size = sizes.get(path)
+        name = os.path.basename(path.rstrip("/")) or path
+        if size is None:
+            problems.append(f"{name} isn't a file MIA can take.")
+        elif size == 0:
+            problems.append(f"{name} is empty.")
+        elif size > MAX_BYTES[verb]:
+            problems.append(f"{name} is over {MAX_BYTES[verb] // (1024 * 1024)} MB.")
+        else:
+            send.append(path)
+    return send, problems
+
+
+def ask_words(saved: list) -> str:
+    """Pure logic. What Talk opens with after "Ask MIA about this": her asked to read what he shared."""
+    if len(saved) == 1:
+        return f'Read my file "{saved[0]}" and tell me what it is.'
+    return "Read my files " + ", ".join(f'"{s}"' for s in saved) + " and tell me what they are."
+
+
+def upload(base: str, token: str, endpoint: str, path: str) -> dict:
+    """Sends one file to her server as a raw body; her reply, or {"error": why}."""
+    with open(path, "rb") as f:
+        data = f.read()
+    request = urllib.request.Request(
+        f"{base}{endpoint}", data=data, method="POST",
+        headers={"Authorization": f"Bearer {token}", "X-Filename": urllib.parse.quote(os.path.basename(path)),
+                 "Content-Type": "application/octet-stream"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
+            return json.load(reply)
+    except urllib.error.HTTPError as problem:
+        try:
+            return {"error": json.load(problem).get("detail") or str(problem)}
+        except ValueError:
+            return {"error": str(problem)}
+    except (OSError, ValueError) as problem:
+        return {"error": str(problem)}
+
+
+def companion(method: str, argument: str) -> bool:
+    """Asks her desktop companion (org.mia.Desktop) to open a page or Talk; False when it isn't running."""
+    try:
+        done = subprocess.run(["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.mia.Desktop",
+                               "--object-path", "/", "--method", f"org.mia.Desktop.{method}", argument],
+                              capture_output=True, check=False, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return done.returncode == 0
+
+
+def say(message: str) -> None:
+    """A desktop notification from her (the file manager's menu has no window of its own to answer in)."""
+    try:
+        subprocess.run(["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.freedesktop.Notifications",
+                        "--object-path", "/org/freedesktop/Notifications", "--method",
+                        "org.freedesktop.Notifications.Notify", "MIA", "0", "mia-mia", "MIA", message[:400], "[]",
+                        "{}", "-1"], capture_output=True, check=False, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        print(message, file=sys.stderr)  # no desktop to say it on: at least the log has it
+
+
+def main(argv: list) -> int:
+    """Runs one verb on the files given; 0 when every file was taken, 1 otherwise."""
+    if len(argv) < 2 or argv[0] not in VERBS:
+        print("usage: mia-file ask|keep|receipt FILE...", file=sys.stderr)
+        return 2
+    verb, paths = argv[0], argv[1:]
+    s = session()
+    base, token = str(s.get("url") or "").rstrip("/"), s.get("token")
+    if not base.startswith("http://127.0.0.1") or not token:
+        say("MIA isn't running yet, so she couldn't take that. Try again in a moment.")
+        return 1
+    sizes = {p: (os.path.getsize(p) if os.path.isfile(p) and os.access(p, os.R_OK) else None) for p in paths}
+    send, problems = plan(verb, paths, sizes)
+    saved = []
+    for path in send:
+        endpoint = "/api/inbox/upload" if verb == "receipt" else "/api/files/upload?path="
+        reply = upload(base, token, endpoint, path)
+        if "error" in reply:
+            problems.append(f"{os.path.basename(path)}: {reply['error']}")
+        else:
+            saved.append(reply.get("path") or reply.get("received") or os.path.basename(path))
+    if saved:
+        if verb == "ask":
+            companion("Ask", ask_words(saved))
+        elif verb == "keep":
+            companion("OpenPage", "files.html")
+            say("Kept in MIA: " + ", ".join(saved) + ".")
+        else:
+            companion("OpenPage", "inbox.html")
+            say("MIA is reading " + ", ".join(saved) + ". Nothing is filed until you say so.")
+    if problems:
+        say(" ".join(problems))
+    return 0 if not problems else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

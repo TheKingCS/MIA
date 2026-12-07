@@ -379,8 +379,8 @@ class Runtime(BackgroundJobs, AssistantTools):
         session (`MIA_DESKTOP_SESSION_FILE` set), her server starts on 127.0.0.1 and the session file is written for
         her shell (tried again later when her server couldn't start: `_keep_session`), with her apps' desktop entries
         and, once, the eight destinations on his desktop (core/desktop_entries.py, D4), and her notifications shown in
-        his desktop's tray too (core/desktop_notify.py, D5). Once up, she tells systemd
-        she's ready (`READY=1`, core/sd_notify.py)."""
+        his desktop's tray too (core/desktop_notify.py, D5), and her folder in his file manager's sidebar
+        (core/desktop_places.py, D6). Once up, she tells systemd she's ready (`READY=1`, core/sd_notify.py)."""
         if self._thread is not None:
             return
         self.started_at = datetime.now().isoformat(timespec="seconds")
@@ -415,6 +415,9 @@ class Runtime(BackgroundJobs, AssistantTools):
                 from core import desktop_notify  # her notifications in his desktop's tray too (D5)
 
                 desktop_notify.install(self.context)
+                from core import desktop_places  # her folder in his file manager's sidebar (D6)
+
+                desktop_places.write_for_session(self.context)
         log.info("The MIA Runtime is up: %d services, %d tools, %d scheduled jobs.", len(self.services()),
                  len(self.context.assistant_actions._actions), len(JOBS))
         from core import sd_notify

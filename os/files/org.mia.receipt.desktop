@@ -1,0 +1,11 @@
+# "Read this receipt" in the file manager's right-click menu, for pictures and PDFs only (DEC-0304, D6).
+[Desktop Entry]
+Type=Service
+MimeType=image/jpeg;image/png;image/heic;image/webp;application/pdf;
+Actions=readReceipt;
+X-KDE-Submenu=MIA
+
+[Desktop Action readReceipt]
+Name=Read this receipt
+Icon=mia-mia
+Exec=/usr/lib/mia/os/files/mia-file receipt %F

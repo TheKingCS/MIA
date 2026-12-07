@@ -4,7 +4,9 @@ os/poc/desktop/fake_runtime.py
 
 A stand-in for her runtime in D3's runner check (os/poc/desktop/runner.sh): answers GET /api/desktop/search on
 127.0.0.1 with what core/desktop_search.as_krunner would for "garage" (a destination and the Ask MIA line), and logs
-each request's Authorization header to fake_runtime.log so the check can see the runner signed in. Standard library
+each request's Authorization header to fake_runtime.log so the check can see the runner signed in. D6's check
+(os/poc/desktop/files.sh) also posts files to it: /api/files/upload and /api/inbox/upload are logged with the file's
+name and size and answered as her server would. Standard library
 only (Fedora's own Python, like the runner).
 """
 
@@ -36,6 +38,28 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_POST(self) -> None:  # noqa: N802 - http.server's name
+        """A file sent by the right-click helper: logged (path, name, size, sign-in) and answered as her server would."""
+        size = int(self.headers.get("Content-Length") or 0)
+        self.rfile.read(size)
+        name = self.headers.get("X-Filename", "")
+        with open("fake_runtime.log", "a", encoding="utf-8") as log:
+            log.write(f"POST {self.path} {name} {size} {self.headers.get('Authorization', '')}\n")
+        path = urlparse(self.path).path
+        if path == "/api/files/upload":
+            body = {"message": f"Saved {name}.", "path": name}
+        elif path == "/api/inbox/upload":
+            body = {"received": name, "message": f"Sent {name} to your inbox."}
+        else:
+            self.send_error(404)
+            return
+        data = json.dumps(body).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
 
     def log_message(self, *args) -> None:
         """Quiet: the check reads fake_runtime.log instead."""

@@ -33,7 +33,8 @@
   },
   "capabilities": {
     "tools": [
-      "find_my_files"
+      "find_my_files",
+      "read_my_file"
     ],
     "actions": [
       "myfile.delete",
@@ -44,7 +45,8 @@
       "find_my_files": "observe",
       "myfile.delete": "act_with_approval",
       "myfile.folder": "act_within_grant",
-      "myfile.rename": "act_within_grant"
+      "myfile.rename": "act_within_grant",
+      "read_my_file": "observe"
     },
     "outside": []
   },

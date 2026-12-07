@@ -76,6 +76,10 @@ COPY os/files/mia-companion.desktop /etc/xdg/autostart/mia-companion.desktop
 # Full-screen MIA over the desktop (D7): in the start menu, and Meta+M by default (he can change it).
 COPY os/files/org.mia.fullscreen.desktop /usr/share/applications/org.mia.fullscreen.desktop
 COPY os/files/kglobalshortcutsrc /etc/xdg/kglobalshortcutsrc
+# Her part of the file manager (D6): "Ask MIA about this", "Keep in MIA" and, on a picture or PDF, "Read this
+# receipt" in the right-click menu (os/files/mia-file, Fedora's own Python); her Place is added by her runtime.
+COPY os/files/org.mia.servicemenu.desktop /usr/share/kio/servicemenus/org.mia.servicemenu.desktop
+COPY os/files/org.mia.receipt.desktop /usr/share/kio/servicemenus/org.mia.receipt.desktop
 
 # Her runtime as a user service (the same unit as deploy/mia-runtime.service, with the image's paths filled in).
 COPY os/files/mia-runtime.service /usr/lib/systemd/user/mia-runtime.service

@@ -17,6 +17,9 @@ on:
       - "os/plasma/**"
       - "os/files/mia-krunner"
       - "os/files/org.mia.search.*"
+      - "os/files/mia-file"
+      - "os/files/org.mia.servicemenu.desktop"
+      - "os/files/org.mia.receipt.desktop"
       - "gui/desktop_companion.py"
       - "gui/app_window.py"
       - ".github/workflows/mia-os-desktop-spike.yml"
@@ -63,6 +66,11 @@ jobs:
           BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
           sudo podman run --rm -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/companion.sh 2>&1 | tee /tmp/d1/d2.log
           { echo "### D2 findings"; echo '```'; grep -E '^D2 ' /tmp/d1/d2.log || echo "no D2 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: MIA in the file manager (D6)
+        run: |
+          BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
+          sudo podman run --rm -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/files.sh 2>&1 | tee /tmp/d1/d6.log
+          { echo "### D6 findings"; echo '```'; grep -E '^D6 ' /tmp/d1/d6.log || echo "no D6 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
