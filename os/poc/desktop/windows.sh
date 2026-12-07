@@ -85,16 +85,16 @@ QT_QPA_PLATFORM=wayland python3 order_form.py > w3.log 2>&1 &
 sleep 5
 /usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py qt
 echo "-- order form:"; tail -n 4 w3.log 2>/dev/null | sed 's/^/  /'
-# other toolkits one at a time (with a GTK 3 form and LibreOffice's KDE front end both started together, KWin crashed
-# in the sixth run), so a crash only loses the checks after it
-GDK_BACKEND=wayland /usr/bin/python3 gtk_form.py > w4.log 2>&1 &
-sleep 6
-/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py gtk
-echo "-- gtk:"; tail -n 3 w4.log 2>/dev/null | sed 's/^/  /'
+# other toolkits one at a time, so a crash only loses the checks after it: a GTK 3 window crashes this headless,
+# software-drawn KWin as it opens (the seventh run, 2026-12-07), so it goes last
 command -v soffice >/dev/null && SAL_USE_VCLPLUGIN=kf6 soffice --writer --norestore --nologo > w5.log 2>&1 &
 sleep 15
 /usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py writer
 echo "-- writer:"; tail -n 3 w5.log 2>/dev/null | sed 's/^/  /'
+GDK_BACKEND=wayland /usr/bin/python3 gtk_form.py > w4.log 2>&1 &
+sleep 6
+/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py gtk
+echo "-- gtk:"; tail -n 3 w4.log 2>/dev/null | sed 's/^/  /'
 EOF
 chown hands /home/hands/*.py /home/hands/session.sh
 command -v kwin_wayland >/dev/null && echo "H2 kwin: yes" || echo "H2 kwin: no"
