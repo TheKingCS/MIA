@@ -344,6 +344,11 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Sweep 163: the books he finished (did_it.books_said, 0080d9c0). "quiz me" is the model's by design: it opens the
   textbook quiz mode (core/conversation_modes QUIZ), and "quiz me on first aid" a drill (core/drills). Every miss
   from the 2026-12-04 fifty-sentence sweep is now answered or decided; next sweep: a fresh list of his questions.
+  **MIA OS desktop (2026-12-07, DEC-0304):** Zac wants MIA OS a normal desktop (taskbar, files, windows), Windows-
+  style, in the Aquatic look, with full-screen MIA a mode of it. Mockup approved ("so freaking good"):
+  https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH. Plan: `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061), D0 a
+  spike in the VM first. He has the USB stick now (graphics card test first, WAITING_ON 0m); the SSD is only for MV-01.
+  Also queued, his yes: the sweep's open misses (last week's sales, build progress and materials, hay).
   Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
   Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a
   three-line wrapper): his hens counted and when they came (flock.hens_said, never an age it doesn't know), one

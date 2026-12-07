@@ -5,7 +5,10 @@
 session. Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth), by
 claude.*
 
-**Latest (2026-12-07, sweep 165):** fifty homestead questions through a whole turn; his hens, one crop's harvest and
+**Latest (2026-12-07): MIA OS as a normal desktop (DEC-0304).** Windows-style KDE Plasma in the Aquatic look with
+MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).
+
+**Sweep 165 (2026-12-07):** fifty homestead questions through a whole turn; his hens, one crop's harvest and
 planting, the week's wins, the freezer's meat and the pantry now answered from his records (c8a260d). Open misses are
 listed in `docs/NEXT_SESSION.md` under sweep 165.
 

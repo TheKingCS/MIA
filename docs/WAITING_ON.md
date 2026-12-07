@@ -4,9 +4,15 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-12-03*
+*Last updated: 2026-12-07*
 
 ## Zac
+
+### MIA OS desktop (2026-12-07)
+
+0zzE. [ ] **The desktop plan's four questions** (DEC-0304, `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` §7): keep the
+   old full-screen-only login as a fallback; the key for full-screen MIA (Meta+M suggested); try MIA OS from the USB
+   stick before the SSD comes (after the graphics card test); the five desktop icons or a clean desktop.
 
 ### MIA Pocket (2026-12-03): the 3DS
 

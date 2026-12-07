@@ -4,6 +4,12 @@
 
 **Phase:** planning.
 
+**2026-12-07: the desktop (DEC-0304).** MIA OS becomes a normal Windows-style desktop (KDE Plasma in the Aquatic
+look, MIA's orb on the taskbar, her search in the start menu, her apps as real windows) with full-screen MIA a mode of
+it; DEC-0227 amended. The mockup: https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH. The plan: D0 to D9 in
+`MIA_OS_DESKTOP_BUILD_PLAN.md` (task T-0061); first D0, a spike in the VM. Four questions for Zac in its section 7.
+The SSD is needed only for the install (MV-01), not for any of D0 to D8.
+
 **Where we are:**
 - Prompt 01 is done and reviewed.
 - Prompt 02 (the feature ecosystem) is done.

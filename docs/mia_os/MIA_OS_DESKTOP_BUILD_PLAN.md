@@ -1,0 +1,218 @@
+# MIA OS: the desktop build plan (DEC-0304)
+
+*Written 2026-12-07 by Claude (Opus), on Zac's go ("yes start the desktop build plan"). The look it builds is the
+clickable mockup he approved: https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH ("The mockup looks so freaking
+good").*
+
+## 1. What he asked for
+
+> "I want MIA to function as a normal OS with a desktop, file system, taskbar, etc but be integrated with all the AI
+> features. It should have the Aquatic look but kind of be based on a windows or Mac os as far as function."
+
+He then chose **Windows-like** (a taskbar along the bottom with a start menu) and **both, switchable** (a normal
+desktop every day, and today's full-screen MIA as a mode he goes into and comes back from). DEC-0304 records it and
+amends DEC-0227.
+
+## 2. The approach in one paragraph
+
+MIA OS is already Fedora's KDE desktop (Kinoite, DEC-0189) with MIA added as ordinary files. KDE Plasma already does
+everything a normal OS desktop does: a taskbar, a start menu (Kickoff), windows, a file manager (Dolphin), a system
+tray, notifications and search (KRunner). So we **don't write a desktop**: we dress Plasma in the Aquatic look and
+plug MIA into the places Plasma already lets programs plug in: a taskbar widget for her orb, a search runner for the
+start menu, desktop entries for her apps, the standard notification service, Dolphin's menus and places, and a
+global shortcut for full-screen MIA. Every one of those is a supported, documented extension point, so an update to
+Plasma doesn't break her. Nothing is forked or patched.
+
+## 3. What exists to build on (checked in the code, 2026-12-07)
+
+| Piece | Where | What it does now | What changes |
+|---|---|---|---|
+| Her runtime as a user service | `os/files/mia-runtime.service`, `core/core_runtime.py` | Runs her engine and web server, tells systemd when it's ready | Nothing; it gains a D-Bus service (D2) |
+| The session file | `core/desktop_session.py` | Tells the desktop where her server is and holds a sign-in token, owner-only, in memory | Read by the desktop companion (D2) instead of only the shell |
+| Her full-screen shell | `gui/os_shell.py`, `os/files/mia-shell` | Her web front end in one frameless full-screen window; the "MIA is starting" and recovery pages | Becomes the full-screen **mode**, opened from the desktop (D7) |
+| Her own session | `os/files/mia-session`, `os/files/mia.desktop` | KWin with her shell as the one client; Plasma a separate login choice | The login's default becomes Plasma with MIA built in (D7) |
+| Linux apps in MIA | `core/linux_apps.py` | Lists the computer's apps and opens System Settings pages from MIA | Unchanged; the other direction (her apps in the start menu) is D4 |
+| Her apps | `apps/<id>/manifest.json` (58) | Each app's name, icon, page and tools | The source for her start-menu entries (D4) |
+| Her look | `core/themes.py` (Aquatic is `DEFAULT_THEME`), `web/tokens.css` | The theme's colours as tokens | The source for Plasma's colour scheme, so there is one look, not two (D1) |
+| Her notifications | `core/notification_manager.py`, `core/communication_gate.py` | Kept and shown in her own pages | Also sent to the desktop's notification service (D5) |
+| The VM test | `.github/workflows/mia-os-vm.yml` | Installs the image, boots it, screenshots her session under KWin | Gains a Plasma session screenshot and checks for each stage |
+
+## 4. The stages
+
+Each stage is built and tested in the VM before the next. Each ends with a VM screenshot added to the test's
+artifacts, so Zac sees it without being at the PC. A **pure** part (generators, matching) is unit-tested on any
+machine, in the normal suite; a **desktop** part is checked in the VM.
+
+### D0. Spike: confirm the extension points on Fedora 45's Plasma (in the VM, about a day)
+
+Before building, prove each assumption in a throwaway test, and write down what was found:
+1. A **Plasma theme with blur**: panels and popups translucent with the background blurred (KWin's blur effect,
+   which honours a theme's translucent backgrounds). This is the glass.
+2. A **taskbar widget (plasmoid) in QML** that can call a session D-Bus service and receive its signals: the orb's
+   link to her. If QML D-Bus isn't available on this Plasma, the fallback is the widget reading her presence from a
+   small local file the companion keeps up to date.
+3. A **KRunner D-Bus runner** (a `.desktop` file with the DBus API, no compiled plugin): her search in the start menu.
+4. **One taskbar icon per MIA app**: each app window has its own Wayland app id, so the taskbar groups and pins them
+   like normal apps. If one process can't give its windows different ids, each app opens as its own small process.
+5. A **global shortcut** registered for full-screen MIA (KGlobalAccel).
+6. The **default layout script** in a global theme sets the bottom panel for a new user.
+
+The spike's result decides the small details of D1 to D7; anything that fails is said to Zac with its fallback before
+that stage is built.
+
+### D1. The Aquatic look on the whole desktop
+
+- `core/kde_theme.py` **generates** Plasma's files from `core/themes.py`'s Aquatic tokens: a colour scheme
+  (`MIAAquatic.colors`), a Plasma desktop theme (panel, popup and dialog backgrounds: graphite glass, a thin light
+  edge, the cyan accent), window title bars, and the wallpaper (the mockup's dim room, cyan and violet light, a faint
+  grid). Generated, never hand-copied, so a change to Aquatic is one change. Its generator is unit-tested (every
+  colour comes from a token; text meets 4.5:1 on its panel, as `tests/test_appearance.py` checks for the web).
+- A **global theme** (`org.mia.aquatic`) bundles them with the **default layout**: the taskbar along the bottom
+  (start button, MIA's orb, the search box, pinned apps: Files, Browser, Homestead, Finances, Terminal; the tray with
+  "needs you", Wi-Fi, sound, clock), icons-only task manager, desktop icons (Home, Homestead, Plans, Downloads, Trash).
+- The **login screen** (SDDM) and the **start-up splash** in the same look, with her orb.
+- Installed in the image (`os/Containerfile`) and set as the default for a new account; he can still change any of
+  it in System Settings like any KDE user.
+- Fonts: the theme's Segoe UI Variable stack isn't on Linux; Inter (Fedora-packaged) stands in, JetBrains Mono for
+  the small labels, as the mockup uses.
+- **Done when:** the VM's Plasma session screenshot looks like the mockup's desktop with no MIA running yet.
+
+### D2. MIA on the taskbar: the orb and the Talk panel
+
+- **The desktop companion** (`gui/desktop_companion.py`), started with his session: a small Qt program that reads
+  the session file, owns MIA's desktop windows (the Talk panel, her app windows, full-screen mode) and offers the
+  session D-Bus service `org.mia.Desktop`: `ToggleTalk()`, `OpenApp(id)`, `FullScreen(on)`, `Ask(text)`, and the
+  signal `PresenceChanged(state, words)` (from `/api/live`'s presence events, `core/orb_state.py`). One owner of
+  her windows, so the runtime stays a background service.
+- **The orb widget** (`os/plasma/org.mia.orb/`, QML): her orb beside the start button, in her live state (idle,
+  listening, thinking, "needs you"), from `PresenceChanged`. Click: `ToggleTalk()`. Its look is the mockup's.
+- **The Talk panel**: her existing Talk page (`web/`) in a frameless glass window on the right edge, above the
+  taskbar, the mockup's layout (orb, the conversation, suggestions, the input and microphone). Closes on Escape or a
+  click outside. "Hey MIA" opens it too (her voice already listens; it now calls `ToggleTalk()`).
+- **What she can see:** nothing on the screen by default. "Share this window" is explicit, shown and revocable
+  (DEC-0230), as the panel's line in the mockup says.
+- **Done when:** in the VM, clicking the orb opens Talk, a question gets her answer, and the orb shows "thinking"
+  while she works.
+
+### D3. Search: the start menu asks MIA
+
+- **A KRunner runner** (`org.mia.search`, D-Bus, served by the companion): the start menu's and KRunner's search
+  includes her: her apps by name, her own records through `core/search_manager.py`'s providers (a bill, a plan, a
+  recipe, a person), and an "Ask MIA: …" line that opens Talk with the words. Each result says what it is and where
+  it opens. Search never changes anything (DEC-0229): running a result only opens it.
+- The **matching** (which results, in what order, at most how many) lives in core (`core/desktop_search.py`), pure
+  and unit-tested; the runner only passes words in and results out.
+- **Done when:** in the VM, typing "coop" in the start menu shows the coop plan from MIA beside any file named coop.
+
+### D4. Her apps as real windows in the start menu
+
+- **Desktop entries generated from the app manifests** (`core/desktop_entries.py` writes
+  `~/.local/share/applications/org.mia.<id>.desktop` at sign-in, and removes ones for apps that are gone): name,
+  icon (from `web/icons.js`'s set, exported as SVG), category "MIA", and `Exec` that asks the companion to
+  `OpenApp(<id>)`. So the start menu, KRunner and the taskbar treat her apps like any app: pin them, search them,
+  Alt+Tab to them.
+- **Each app opens in its own window** (her app's web page in a Qt WebEngine view, the Aquatic title bar, its own
+  taskbar icon), not a tab inside a single MIA window. Remembering size and place is KWin's, as for any window.
+- Apps that only exist on the old Qt desktop stay where they are (the "PC-only apps" link), until they have web
+  screens.
+- **Done when:** in the VM, Homestead and Finances open from the start menu as two windows with their own taskbar
+  icons, and closing one leaves the other.
+
+### D5. One notification history
+
+- Her messages that already pass her gate (`core/communication_gate.py`) **also** go to the desktop's standard
+  notification service, so they pop up and sit in Plasma's tray like any app's, with her icon, and a "Why?" action
+  that opens her reason (the history page's). Replies to what he just did, alarms and low battery stay direct, as
+  now.
+- Other apps' notifications stay Plasma's own; her Notifications page shows both in one list where the desktop
+  allows reading them (DEC-0232). If it can't be read, her page says so rather than pretending.
+- The tray's "2 need you" chip is the orb widget's second part: her count of what needs him, a click opens Talk on
+  them.
+- **Done when:** in the VM, a test notification from her appears in Plasma's tray and its "Why?" opens her page.
+
+### D6. Files: the file manager knows MIA
+
+- Dolphin is the file manager (the mockup's Files window). MIA's own folder is a **Place** in its sidebar
+  ("MIA · Kept").
+- **Right-click menus** (Dolphin service menus): "Ask MIA about this" (opens Talk with that file shared, explicitly),
+  "Keep in MIA" (files it as her Files page does), "Read this receipt" for a picture or PDF (her existing receipt
+  reading, waiting for his yes as it does now).
+- The mockup's "Ask MIA about this folder" box and MIA's note inside the window are the **one part Dolphin can't do
+  as drawn**: a program can't be drawn inside another program's window. The service menu does the asking; her note
+  ("the coop plan's material list is out of date") comes as a notification instead. Said here so it's no surprise.
+- **Done when:** in the VM, right-clicking a PDF and choosing "Ask MIA about this" opens Talk with it shared.
+
+### D7. The switch: desktop every day, full-screen MIA one press away
+
+- The **login's default becomes Plasma with MIA built in** (her runtime and the companion start with the session).
+  The old MIA-only session stays as a second login entry, "MIA (full screen)", as a fallback while this settles
+  (question 1).
+- **Full-screen MIA** is `gui/os_shell.py` shown over the desktop: from the start menu's "Full-screen MIA" button,
+  the orb's menu, a keyboard shortcut (question 2) or "MIA, full screen". "Back to the desktop" (or the shortcut, or
+  Escape held) closes it; the desktop and its windows are exactly as left.
+- His second monitor's ambient view (DEC-0231) keeps working in both.
+- **Done when:** in the VM, the shortcut opens full-screen MIA and "Back to the desktop" returns to the open windows.
+
+### D8. The finishing touches from the mockup
+
+- The **"Today" card** on the desktop: a desktop widget showing her greeting, what needs him and the night's
+  weather warning, from `/api/ambient` (`core/ambient.py`), so nothing new is worked out for it.
+- The **status line** on the taskbar's left (the greenhouse's temperature, "fish fed"): her one-line status from the
+  greenhouse link, left out when there's none.
+- **Sounds**: her interface sounds (WP-06) as the desktop's sound theme for her events.
+
+### D9. Acceptance in the VM, then on his hardware
+
+- The VM test gains a **Plasma session screenshot** for each stage and checks for: the theme in use, the orb widget
+  loaded, the runner answering on D-Bus, her desktop entries present, a notification delivered, full-screen mode in
+  and out.
+- On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
+  install the rest of the foundation already plans.
+
+## 5. Order and size
+
+| Stage | Needs | Rough size | Zac needed? |
+|---|---|---|---|
+| D0 spike | the VM | 1 session | no |
+| D1 the look | D0 | 1 to 2 sessions | look at the screenshot |
+| D2 orb and Talk | D0 | 2 sessions | no |
+| D3 search | D2 | 1 session | no |
+| D4 apps as windows | D2 | 1 to 2 sessions | no |
+| D5 notifications | D2 | 1 session | no |
+| D6 files | D2 | 1 session | no |
+| D7 the switch | D2, D4 | 1 session | questions 1 and 2 |
+| D8 touches | D1, D2 | 1 session | no |
+| D9 acceptance | all | 1 session, then his PC | the USB or the SSD |
+
+D1 and D2 can go in either order after the spike; D3 to D6 in any order after D2. Muse is asked to review D1's look
+(her role, `docs/COLLABORATION.md`) before D8.
+
+## 6. What doesn't change
+
+- **Windows today**: his current PC keeps running MIA as it does (the desktop app opening on the web front end,
+  DEC-0124). This plan is MIA OS only.
+- **The phone, the glasses and MIA Pocket**: untouched; they talk to the same runtime.
+- **Her safety rules**: approvals, grants (DEC-0156), the browser gate, the communication gate, sealed data: the
+  desktop reaches her only through her existing server and actions, never around them. The companion runs as him,
+  never root (DEC-0253); the system helper (FW-06) stays the only way to change the system.
+- **Plasma itself**: unmodified Fedora packages; everything MIA adds is files and her own programs, so the image's
+  updates and rollback (FW-04) work as before, and he can switch any of it off in System Settings.
+
+## 7. Questions for Zac
+
+1. **The old full-screen-only session:** keep it as a second login choice while the new desktop settles (my
+   recommendation), or remove it?
+2. **The full-screen shortcut:** which key? My suggestion is Meta+M (the Windows key and M); any free key works.
+3. **Trying it before the SSD:** MIA OS can be installed onto the 512 GB USB stick itself and booted from it, so you
+   see the real desktop on your PC without touching your Windows drive. It's slower than an internal drive, and it
+   means the stick holds MIA OS instead of the Fedora live image for the graphics card test, so the test goes first.
+   Want that once D7 is done?
+4. **Desktop icons:** the mockup's five (Home, Homestead, Plans, Downloads, Trash), or a clean desktop?
+
+## 8. Sources
+
+DEC-0304 (this direction), DEC-0227 (amended), DEC-0183 (Aquatic), DEC-0189 (Kinoite), DEC-0229 to DEC-0233 (search,
+context, modes, notifications, apps), `docs/mia_os/MIA_OS_DESKTOP_ARCHITECTURE.md`, the mockup above. KDE's extension
+points named here (Plasma themes and global themes, plasmoids, KRunner D-Bus runners, desktop entries, Dolphin
+service menus, KGlobalAccel, the freedesktop notification service) are standard and documented by KDE; which
+versions Fedora 45 ships, and the exact behaviour of each, is what D0 confirms before anything depends on it.
