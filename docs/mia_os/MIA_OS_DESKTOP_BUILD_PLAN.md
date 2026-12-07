@@ -236,9 +236,12 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   `os/files/kglobalshortcutsrc`, `gui/os_shell.py --over-desktop`): the login's default is Plasma; "MIA (full
   screen)" stays as the second entry (Zac, question 1). Meta+M (question 2) toggles full-screen MIA over the
   desktop; its "Back to the desktop" button or Ctrl+Escape closes it; "full screen" by voice (`full_screen_mia`)
-  and the orb's right-click menu do the same. **To check:** Fedora's `/etc/plasmalogin.conf` has no `DefaultSession`
-  key, only `RememberLastSession` (spike, 2026-12-07), so `mia-login.conf`'s default may be ignored; the VM's first
-  login shows which session a new account lands in. **Left:** that, and the VM check (D9's checks are in
+  and the orb's right-click menu do the same. **Login manager:** Fedora's `/etc/plasmalogin.conf` has no `DefaultSession`
+  key; the spike read the greeter's own names from its binaries (UTF-16 strings, 2026-12-07): it reads
+  `/usr/lib/plasmalogin/defaults.conf` then `/etc/plasmalogin.conf.d/`, and `[Greeter] PreselectedSession` and
+  `WallpaperPluginId`. `mia-login.conf` now sets those, and her wallpaper on the login screen (D1's login look;
+  its colours come from the /etc/xdg defaults). **To check:** the VM's login screenshots and which session a new
+  account lands in. **Left:** that, and the VM check (D9's checks are in
   `mia-os-vm.yml`).
 - **D8** (`core/desktop_today.py`, `/api/desktop/today`, `os/files/mia-today`, the `org.mia.today` and
   `org.mia.status` widgets, `core/kde_sounds.py`): the Today card at the desktop's top right, the taskbar line ("2

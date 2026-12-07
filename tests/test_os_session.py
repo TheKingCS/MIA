@@ -127,12 +127,14 @@ def test_the_shell_says_what_it_shows_beside_the_session_file_with_the_time(tmp_
 
 def test_the_shell_comes_back_by_itself_and_the_login_screen_defaults_to_plasma_with_her_built_in():
     """mia-shell restarts the shell when it dies (not on a clean exit or a test's one run); the image ships the login
-    screen's default session as Plasma with MIA built in (DEC-0304, D7), for Plasma Login Manager and SDDM alike, her
+    screen's default session as Plasma with MIA built in (DEC-0304, D7), for Plasma Login Manager (its greeter's
+    PreselectedSession, on her wallpaper) and SDDM alike, her
     full-screen session kept as "MIA (full screen)", and Meta+M toggles full-screen MIA over the desktop."""
     shell = (ROOT / "os" / "files" / "mia-shell").read_text(encoding="utf-8")
     assert "while :; do" in shell and "&& exit 0" in shell and '[ -n "$MIA_SHELL_ARGS" ] && exit 1' in shell
     conf = (ROOT / "os" / "files" / "mia-login.conf").read_text(encoding="utf-8")
     assert "[General]\nDefaultSession=plasma.desktop" in conf
+    assert "[Greeter]\nPreselectedSession=plasma.desktop" in conf and "MIAAquatic" in conf
     assert "Name=MIA (full screen)" in (ROOT / "os" / "files" / "mia.desktop").read_text(encoding="utf-8")
     assert "_launch=Meta+M" in (ROOT / "os" / "files" / "kglobalshortcutsrc").read_text(encoding="utf-8")
     toggle = (ROOT / "os" / "files" / "mia-fullscreen").read_text(encoding="utf-8")

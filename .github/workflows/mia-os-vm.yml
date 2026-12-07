@@ -187,6 +187,7 @@ jobs:
           # What runs the login screen here, and its settings (the session's name on inspection). Whether it knows a
           # default-session setting at all isn't proved by this test, which logs in automatically into a named one.
           vm 'strings /usr/bin/plasmalogin 2>/dev/null | grep -i -m 5 "DefaultSession\|LastSession" || echo "no DefaultSession setting found in plasmalogin"' || true
+          vm 'echo "-- the greeter defaults Fedora ships:"; cat /usr/lib/plasmalogin/defaults.conf 2>&1 | grep -v "^#" | grep -v "^$"' || true
           vm 'rpm -qa | grep -iE "sddm|plasmalogin|plasma-login" ; systemctl status display-manager --no-pager | head -n 4; ls /usr/share/wayland-sessions /etc/sddm.conf.d /etc/plasmalogin.conf.d 2>&1; cat /etc/sddm.conf.d/*mia* /etc/plasmalogin.conf.d/*mia* 2>&1' || true
           # Log in at the login screen as the test person, into MIA's session.
           vm 'for d in /etc/sddm.conf.d /etc/plasmalogin.conf.d; do mkdir -p $d; printf "[Autologin]\nUser=mia\nSession=mia.desktop\nRelogin=true\n" > $d/zz-test-autologin.conf; done'
