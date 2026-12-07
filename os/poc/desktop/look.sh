@@ -31,7 +31,8 @@ kpackagetool6 --type Plasma/Theme --show mia-aquatic >/tmp/dt.log 2>&1 \
   && say desktop-theme-package "yes" || { say desktop-theme-package "no"; sed 's/^/  /' /tmp/dt.log; }
 kpackagetool6 --type Wallpaper/Images --show MIAAquatic >/tmp/wp.log 2>&1 \
   && say wallpaper-package "yes" || { say wallpaper-package "no ($(head -n 1 /tmp/wp.log))"; }
-# how Fedora's own wallpapers are packaged, for comparison (the first run's "no" for ours)
+# how Fedora's own wallpapers are packaged, for comparison: kpackagetool6 can't show Fedora's own either (the second
+# run), so a wallpaper is found by its folder (metadata.json and contents/images), not as a package
 w=$(ls -d /usr/share/wallpapers/*/ 2>/dev/null | head -n 1)
 [ -n "$w" ] && { echo "  Fedora's: $w"; ls "$w" | sed 's/^/    /'; head -c 400 "$w/metadata.json" 2>/dev/null | sed 's/^/    /'; echo;
   kpackagetool6 --type Wallpaper/Images --show "$(basename "$w")" 2>&1 | head -n 2 | sed 's/^/    kpackagetool6: /'; }
@@ -49,10 +50,12 @@ for tool in kwin_wayland plasmashell spectacle; do command -v "$tool" >/dev/null
 # permitted", the first D1 run): a plain copy, without them, runs the same compositor.
 cp "$(command -v kwin_wayland)" /tmp/kwin_wayland_plain && chmod 755 /tmp/kwin_wayland_plain
 runuser -u look -- env HOME=/home/look XDG_RUNTIME_DIR=/run/user/look KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 \
-  QT_QUICK_BACKEND=software KWIN_COMPOSE=Q dbus-run-session -- \
+  QT_QUICK_BACKEND=software KWIN_COMPOSE=Q QT_LOGGING_RULES="kwin_*.debug=true" dbus-run-session -- \
   /tmp/kwin_wayland_plain --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
   "bash -c 'plasmashell >/tmp/plasmashell.log 2>&1 & sleep 40; spectacle --background --nonotify --fullscreen --output /home/look/desktop.png >/tmp/spectacle.log 2>&1; sleep 3'" \
   >/tmp/kwin.log 2>&1
+echo "  kwin exited: $?"
+/tmp/kwin_wayland_plain --version 2>&1 | head -n 2 | sed 's/^/  /'
 if [ -s /home/look/desktop.png ]; then
   cp /home/look/desktop.png /out/desktop.png && say screenshot "yes (/out/desktop.png)"
 else
