@@ -57,7 +57,9 @@ def with_place(xbel: str, href: str, title: str = TITLE, icon: str = ICON) -> Op
 
 def write_for_session(context) -> bool:
     """Adds her Place for the signed-in person's files folder to his Places file when it exists (making the folder
-    if needed); True when it was added. Never raises: his file manager works without it."""
+    if needed); True when her Place is in it (added now or already there), False while there's no Places file yet
+    (his file manager hasn't run: her runtime tries again, `Runtime._keep_place`) or it couldn't be written. Never
+    raises: his file manager works without it."""
     from core.my_files import MyFiles
 
     try:
@@ -66,9 +68,10 @@ def write_for_session(context) -> bool:
         places = Path(os.environ.get("XDG_DATA_HOME") or home / ".local" / "share") / "user-places.xbel"
         if not places.is_file():
             return False
-        updated = with_place(places.read_text(encoding="utf-8"), href_of(folder))
+        text = places.read_text(encoding="utf-8")
+        updated = with_place(text, href_of(folder))
         if updated is None:
-            return False
+            return href_of(folder) in text
         folder.mkdir(parents=True, exist_ok=True)
         atomic_write_text(places, updated, live=False)  # his settings, not one of her stores
         return True

@@ -262,6 +262,15 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
 - The VM test gains a **Plasma session screenshot** for each stage and checks for: the theme in use, the orb widget
   loaded, the runner answering on D-Bus, her desktop entries present, a notification delivered, full-screen mode in
   and out.
+- **First VM run with the checks (47822479104, 2026-12-07)**, in the real Plasma session: yes for the look
+  (org.mia.aquatic), the sound theme "mia", the widgets in the layout, the companion on D-Bus, 115 app entries, the
+  8 desktop icons, both service menus, a notification and an app window. No for: the search runner and the Today
+  card (nobody was signed in on the test machine, so both rightly answered nothing: the next run signs in a made-up
+  person, `os/poc/vm/test_person.py`); her Place (his Places file only appears once Dolphin first runs: her runtime
+  now looks again every 30 seconds, `Runtime._keep_place`, and the check opens Dolphin first); full screen in and
+  out (the check's own `pgrep -f` pattern was in its command line, so `mia-fullscreen`'s `pkill -f` killed the
+  check: the pattern is now `gui.os_shel[l]`). The screenshot step failed (no ImageMagick on the runner), so the
+  shots go into the log as they are. Plasma's desktop 8 s after login; the login conf with `PreselectedSession` read.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 

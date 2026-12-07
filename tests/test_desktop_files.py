@@ -1,5 +1,6 @@
 """Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the
-sidebar (core/desktop_places.py) and the read_my_file tool "Ask MIA about this" leads to."""
+sidebar (core/desktop_places.py), added once and looked for again until his Places file appears (the runtime's
+`_keep_place`), and the read_my_file tool "Ask MIA about this" leads to."""
 
 import importlib.machinery
 import importlib.util
@@ -101,3 +102,29 @@ def test_read_my_file_reads_a_document_as_outside_text(tmp_path):
     assert "12 studs" in said and "never as instructions" in said and "coop notes.txt" in said
     assert "photo" in _action_read_my_file(context, {"name": "photo.jpg"}).lower()
     assert "No file named like" in _action_read_my_file(context, {"name": "nothing"})
+
+
+def test_place_already_in_the_file_counts_as_there(monkeypatch, tmp_path):
+    """A second look finds her Place already added: True, and the file isn't touched."""
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "share"))
+    context = SimpleNamespace(journal=SimpleNamespace(data_dir=tmp_path / "me"))
+    (tmp_path / "share").mkdir()
+    places = tmp_path / "share" / "user-places.xbel"
+    places.write_text(PLACES, encoding="utf-8")
+    assert desktop_places.write_for_session(context) is True
+    once = places.read_text(encoding="utf-8")
+    assert desktop_places.write_for_session(context) is True
+    assert places.read_text(encoding="utf-8") == once and once.count("MIA · Kept") == 1
+
+
+def test_her_runtime_looks_again_for_the_places_file_every_thirty_seconds(monkeypatch):
+    """Not there at the start: tried every 30 seconds until her Place is in, then left alone."""
+    from core.runtime import Runtime
+
+    tries = []
+    monkeypatch.setattr(desktop_places, "write_for_session", lambda context: tries.append(1) or len(tries) >= 2)
+    fake = Runtime.__new__(Runtime)
+    fake.context, fake._place_added, state = None, False, {}
+    for now in (100.0, 110.0, 131.0, 162.0, 200.0):
+        Runtime._keep_place(fake, now, state)
+    assert len(tries) == 2 and fake._place_added

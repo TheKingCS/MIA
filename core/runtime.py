@@ -380,7 +380,7 @@ class Runtime(BackgroundJobs, AssistantTools):
         her shell (tried again later when her server couldn't start: `_keep_session`), with her apps' desktop entries
         and, once, the eight destinations on his desktop (core/desktop_entries.py, D4), and her notifications shown in
         his desktop's tray too (core/desktop_notify.py, D5), and her folder in his file manager's sidebar
-        (core/desktop_places.py, D6). Once up, she tells systemd she's ready (`READY=1`, core/sd_notify.py)."""
+        (core/desktop_places.py, D6; tried again until his Places file appears: `_keep_place`). Once up, she tells systemd she's ready (`READY=1`, core/sd_notify.py)."""
         if self._thread is not None:
             return
         self.started_at = datetime.now().isoformat(timespec="seconds")
@@ -417,7 +417,7 @@ class Runtime(BackgroundJobs, AssistantTools):
                 desktop_notify.install(self.context)
                 from core import desktop_places  # her folder in his file manager's sidebar (D6)
 
-                desktop_places.write_for_session(self.context)
+                self._place_added = desktop_places.write_for_session(self.context)
         log.info("The MIA Runtime is up: %d services, %d tools, %d scheduled jobs.", len(self.services()),
                  len(self.context.assistant_actions._actions), len(JOBS))
         from core import sd_notify
@@ -521,10 +521,21 @@ class Runtime(BackgroundJobs, AssistantTools):
         if where is not None:
             self._session_written = desktop_session.write(self.context, where)
 
+    def _keep_place(self, now: float, state: dict) -> None:
+        """On his desktop: his Places file only appears once his file manager first runs, so until her folder is in
+        it (core/desktop_places.py, D6) she looks again every 30 seconds and adds it then."""
+        if getattr(self, "_place_added", True) or now - state.get("place_tried", 0.0) < 30:
+            return
+        state["place_tried"] = now
+        from core import desktop_places
+
+        self._place_added = desktop_places.write_for_session(self.context)
+
     def run_until_stopped(self) -> None:
         """Starts, then waits for Ctrl+C or a stop signal (SIGTERM, what a service manager sends), telling systemd
         each second what it should hear (`_tell_systemd`) and trying again for her desktop session's file when it
-        couldn't be written (`_keep_session`), and stops."""
+        couldn't be written (`_keep_session`) and for her Place in his file manager until it's there
+        (`_keep_place`), and stops."""
         import signal
 
         def asked(*_args) -> None:
@@ -541,6 +552,7 @@ class Runtime(BackgroundJobs, AssistantTools):
             while not self._stop.wait(1.0):
                 self._tell_systemd(time.monotonic(), told)
                 self._keep_session(time.monotonic(), told)
+                self._keep_place(time.monotonic(), told)
         finally:
             self.stop()
             log.info("The MIA Runtime has stopped.")

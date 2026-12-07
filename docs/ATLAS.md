@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2302 files, 475,094 lines; 2302 files describe themselves; 25,042 of 25,188 classes and functions are documented.
+2302 files, 475,136 lines; 2302 files describe themselves; 25,045 of 25,191 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-866 files, 260,173 lines; 12,142 of 12,220 classes and functions documented
+866 files, 260,188 lines; 12,143 of 12,221 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1168,7 +1168,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1019 files, 130,766 lines; 10,504 of 10,572 classes and functions documented
+1019 files, 130,793 lines; 10,506 of 10,574 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1332,7 +1332,7 @@
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
 - `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar.
 - `tests/test_desktop_entries.py`: Her destinations and apps as desktop apps on MIA OS (D4, core/desktop_entries.py; gui/app_window.py's app id): an entry per destination and app with her icon and its page in a window of its own, the eight destinations on his desktop in Zac's order and only once, her old entries removed and anyone el
-- `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py) and the read_my_file tool "Ask MIA about this" leads to.
+- `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py), added once and looked for again until his Places file appears (the runtime's `_keep_place`), and the read_my_file tool "Ask MIA about this" leads to.
 - `tests/test_desktop_notify.py`: Tests for D5, her notifications in the desktop's tray: core/desktop_notify.py builds the calls and gui/desktop_companion.py's helpers read the desktop's replies. Pure logic, no session bus needed.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
 - `tests/test_desktop_today.py`: Tests for D8's Today card and status line on MIA OS's desktop (core/desktop_today.py, os/files/mia-today and the widgets core/kde_theme.py makes): only what Home and the greenhouse link already have, nothing guessed.
