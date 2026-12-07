@@ -114,6 +114,16 @@ on, a GTK 3 window and LibreOffice (on its KDE front end) each crashed KWin as t
 login. Whether that's the headless KWin or real Plasma too is settled only on real Plasma: the MIA OS VM (D9) or the
 USB stick, before H3 is trusted with GTK programs and LibreOffice.
 
+**H5, jobs of several steps (2026-12-07).** No new engine was needed: a reply with several changes already runs them
+in order, each its own undo (core/assistant_turn.py), and her file tools are ordinary taught-skill steps
+(core/taught_skills.py). Tried live through Talk's real turn on the PC: "watch me: file the receipts", "move all the
+PDFs in Desktop/MIA hands test into a folder called Receipts", "that's it"; two new receipts dropped in; "run file
+the receipts" asked first (practising), and "yes" filed them, one clean run of two. One run of the same request
+without the skill book had the model answer "yes" with "I've moved all the PDFs..." and no tool run: the claim check
+(core/claim_check.py) now counts his files, folders and windows as his records, said back as nothing moved
+(`HONEST_FILES`). **Left:** showing a running job as a checklist in Talk (the web's look, Muse's), and a desktop
+step that needs his hands ("you:" steps already wait for "done").
+
 ## 6. The model
 
 qwen2.5:14b picks a single named tool well (307 of 316 on the golden set, 2026-12-07) and that covers H1 and H2.
