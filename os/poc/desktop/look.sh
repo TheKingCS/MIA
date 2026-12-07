@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # os/poc/desktop/look.sh: D1's check (docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D1): the generated Aquatic look
 # (os/plasma/, from core/kde_theme.py) placed where the image puts it, Plasma's own tools asked whether they accept
-# it, then a real Plasma session started headless (KWin's virtual output, 1920x1080) for a new account and its
+# it, then a real Plasma session started headless (KWin's virtual output, 1920x1080, OpenGL in software: the
+# software painter has no blur, and crashed on the screenshot in the fourth run) for a new account and its
 # screen saved as /out/desktop.png: the look with no MIA running, which D1's "done when" asks for.
 #
 # Run as root inside the pinned Kinoite base image by .github/workflows/mia-os-desktop-spike.yml, with os/plasma
@@ -50,7 +51,7 @@ for tool in kwin_wayland plasmashell spectacle; do command -v "$tool" >/dev/null
 # holds it ("Operation not permitted", the first D1 run; a plain copy aborted, code 134): the workflow adds it.
 getcap "$(command -v kwin_wayland)" 2>/dev/null | sed 's/^/  /'
 runuser -u look -- env HOME=/home/look XDG_RUNTIME_DIR=/run/user/look KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 \
-  QT_QUICK_BACKEND=software KWIN_COMPOSE=Q QT_LOGGING_RULES="kwin_*.debug=true" dbus-run-session -- \
+  LIBGL_ALWAYS_SOFTWARE=1 QT_LOGGING_RULES="kwin_*.debug=true" dbus-run-session -- \
   kwin_wayland --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
   "bash -c 'plasmashell >/tmp/plasmashell.log 2>&1 & sleep 40; spectacle --background --nonotify --fullscreen --output /home/look/desktop.png >/tmp/spectacle.log 2>&1; sleep 3'" \
   >/tmp/kwin.log 2>&1
