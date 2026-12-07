@@ -46,16 +46,16 @@ echo "== a new account's first Plasma session, headless"
 id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
 mkdir -p /run/user/look && chown look /run/user/look && chmod 700 /run/user/look
 for tool in kwin_wayland plasmashell spectacle; do command -v "$tool" >/dev/null && say "$tool" yes || say "$tool" no; done
-# kwin_wayland carries file capabilities (to raise its priority) that a container refuses to exec ("Operation not
-# permitted", the first D1 run): a plain copy, without them, runs the same compositor.
-cp "$(command -v kwin_wayland)" /tmp/kwin_wayland_plain && chmod 755 /tmp/kwin_wayland_plain
+# kwin_wayland carries a file capability (CAP_SYS_NICE, to raise its priority) a container refuses to exec unless it
+# holds it ("Operation not permitted", the first D1 run; a plain copy aborted, code 134): the workflow adds it.
+getcap "$(command -v kwin_wayland)" 2>/dev/null | sed 's/^/  /'
 runuser -u look -- env HOME=/home/look XDG_RUNTIME_DIR=/run/user/look KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 \
   QT_QUICK_BACKEND=software KWIN_COMPOSE=Q QT_LOGGING_RULES="kwin_*.debug=true" dbus-run-session -- \
-  /tmp/kwin_wayland_plain --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
+  kwin_wayland --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
   "bash -c 'plasmashell >/tmp/plasmashell.log 2>&1 & sleep 40; spectacle --background --nonotify --fullscreen --output /home/look/desktop.png >/tmp/spectacle.log 2>&1; sleep 3'" \
   >/tmp/kwin.log 2>&1
 echo "  kwin exited: $?"
-/tmp/kwin_wayland_plain --version 2>&1 | head -n 2 | sed 's/^/  /'
+runuser -u look -- env XDG_RUNTIME_DIR=/run/user/look kwin_wayland --version 2>&1 | head -n 3 | sed 's/^/  /'
 if [ -s /home/look/desktop.png ]; then
   cp /home/look/desktop.png /out/desktop.png && say screenshot "yes (/out/desktop.png)"
 else
