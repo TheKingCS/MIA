@@ -312,6 +312,19 @@ def test_opening_goes_through_the_desktops_own_opener_in_his_session(his_home, c
     assert cf.focus("zac") == (his_home / "Downloads").resolve()
 
 
+def test_opening_falls_back_to_the_opener_alone_and_never_claims_what_didnt_open(his_home):
+    ran = []
+    assert cf.open_path(his_home / "Documents", run=lambda argv: ran.append(argv) or True,
+                        platform="linux").startswith("Opened Documents")
+    assert ran[0][0] == "systemd-run" and len(ran) == 1
+    ran.clear()
+    assert cf.open_path(his_home / "Documents", run=lambda argv: ran.append(argv) or argv[0] == "gio",
+                        platform="linux").startswith("Opened")
+    assert [a[0] for a in ran] == ["systemd-run", "gio"]
+    with pytest.raises(cf.FileProblem, match="didn't take it"):
+        cf.open_path(his_home / "Documents", run=lambda argv: False, platform="linux")
+
+
 def test_the_nine_tools_register_in_their_own_domain_with_the_trash_marked_destructive():
     from core.assistant_actions import AssistantActionRegistry
 

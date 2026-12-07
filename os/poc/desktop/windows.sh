@@ -103,6 +103,6 @@ runuser -u hands -- env HOME=/home/hands XDG_RUNTIME_DIR=/run/user/hands MIA_HOM
   kwin_wayland --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session "bash /home/hands/session.sh" \
   > /tmp/kwin-hands.log 2>&1
 echo "  kwin exited: $?"
-grep -E '^(H[23] |-- |  )' /tmp/kwin-hands.log
-echo "-- kwin (last lines):"; grep -vE '^(H[23] |-- |  )' /tmp/kwin-hands.log | grep -v portal-WARNING | tail -n 15 | sed 's/^/  /'
+grep -E '^(H[123] |-- |  )' /tmp/kwin-hands.log
+echo "-- kwin (last lines):"; grep -vE '^(H[123] |-- |  )' /tmp/kwin-hands.log | grep -v portal-WARNING | tail -n 15 | sed 's/^/  /'
 echo "== done"

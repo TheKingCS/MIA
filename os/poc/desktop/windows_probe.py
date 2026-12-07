@@ -70,6 +70,24 @@ def main() -> int:
             say("gone-window-said", False, "no problem raised")
         except dw.WindowProblem as problem:
             say("gone-window-said", True, str(problem))
+        # H1 on the desktop: her "open my home folder" (core/computer_files.open_path), then the file manager's window
+        from pathlib import Path
+
+        from core import computer_files
+
+        before = {w["id"] for w in dw.windows()}
+        try:
+            said = computer_files.open_path(Path.home())
+        except computer_files.FileProblem as problem:
+            said = f"refused: {problem}"
+        opened = []
+        for _ in range(15):
+            opened = [w for w in dw.windows() if w["id"] not in before]
+            if opened:
+                break
+            time.sleep(1)
+        print(f"H1 open-folder: {'yes' if opened else 'no'} ({said}; new: "
+              f"{', '.join(w['app'] + ' ' + w['title'] for w in opened) or 'none'})", flush=True)
     except Exception as problem:  # noqa: BLE001 - the finding, not a crash
         say("ran", False, f"{type(problem).__name__}: {problem}")
         traceback.print_exc()

@@ -600,9 +600,15 @@ class NeedsYes(Exception):
 # ------------------------------------------------------------------ opening and the Trash
 
 
-def _run(argv: list[str]) -> None:
-    """Starts a desktop command and doesn't wait for it (an opened app stays open)."""
-    subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+def _run(argv: list[str]) -> bool:
+    """Runs a desktop command that hands the opening on and returns (systemd-run, gio open, open): whether it said it
+    worked. The opened app stays open on its own."""
+    try:
+        done = subprocess.run(argv, capture_output=True, timeout=20, check=False, start_new_session=True,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return done.returncode == 0
 
 
 def opener(path: Path, platform: str = sys.platform) -> Optional[list[str]]:
@@ -619,13 +625,15 @@ def opener(path: Path, platform: str = sys.platform) -> Optional[list[str]]:
     raise FileProblem("I can't open things on this computer.")
 
 
-def open_path(path: Path, run: Callable[[list[str]], None] = _run, platform: str = sys.platform) -> str:
-    """Opens a file in the app he'd open it in, or a folder in the file manager, in his desktop session."""
+def open_path(path: Path, run: Callable[[list[str]], bool] = _run, platform: str = sys.platform) -> str:
+    """Opens a file in the app he'd open it in, or a folder in the file manager, in his desktop session; when his
+    session's manager can't take it (systemd-run fails: a test, a developer's session), the opener alone; FileProblem
+    when neither did, so she never says she opened something that didn't open."""
     argv = opener(path, platform)
     if argv is None:
         os.startfile(str(path))  # noqa: S606 - Windows' own opener, on a path checked before
-    else:
-        run(argv)
+    elif not run(argv) and not (argv[0] == "systemd-run" and "--" in argv and run(argv[argv.index("--") + 1:])):
+        raise FileProblem(f"I couldn't open {path.name or path}: the desktop didn't take it.")
     return f"Opened {path.name or path}{' in the file manager' if path.is_dir() else ''}."
 
 
