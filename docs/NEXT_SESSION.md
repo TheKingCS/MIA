@@ -20,9 +20,9 @@ Plan and progress: `docs/mia_os/MIA_OS_HANDS_PLAN.md` (§5b). Built on this bran
   read, a field filled, Save pressed and its result read back, a changed control refused.
 - Also: Qwen4 tested (QWEN4_EVALUATION §6), the USB stick made (WAITING_ON 0m), Ollama found already on the GPU.
   A Qt program open before accessibility was on works too. **Open finding:** in the spike's headless KWin, a GTK 3
-  window and LibreOffice each crash KWin as they open with accessibility on (and switching it on at login crashed
-  KWin outright, so the companion doesn't): check on real Plasma (the D9 VM or the USB stick) before trusting H3
-  with GTK programs or LibreOffice (HANDS_PLAN §5b).
+  window, LibreOffice and Dolphin (opened by her "open my home folder", accessibility off) each crashed KWin as they
+  opened: full desktop programs in the container's KWin, it seems, not accessibility; check on real Plasma (the USB
+  stick's hands_check.sh) before trusting H3 with GTK programs or LibreOffice (HANDS_PLAN §5b).
   The USB stick's card now has step 9, `hands_check.sh`: Firefox and LibreOffice read on real Plasma.
 - **Looking at the screen** (`look_at_screen`, core/desktop_look.py): a screenshot read by her local vision model,
   no Remote Desktop permission needed; tried live on the PC (accurate, 39 s).

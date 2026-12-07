@@ -112,7 +112,10 @@ on, a GTK 3 window and LibreOffice (on its KDE front end) each crashed KWin as t
 47879485362, 47880866007); with accessibility switched on as the session started, KWin crashed before any window
 (47876611016), so her runtime switches it on only when she first reads a window (`desktop_access.enable`), never at
 login. Whether that's the headless KWin or real Plasma too is settled only on real Plasma: the MIA OS VM (D9) or the
-USB stick, before H3 is trusted with GTK programs and LibreOffice.
+USB stick, before H3 is trusted with GTK programs and LibreOffice. **Later the same day:** opening his home folder
+(Dolphin, with accessibility not yet on) crashed it too (run 47889152792), so the crashes look like full desktop
+programs opening in the container's headless KWin, not accessibility; only the plain Qt test windows never crash
+it. The USB stick's `hands_check.sh` (Firefox, Writer, a screenshot) settles it on real Plasma.
 
 **H5, jobs of several steps (2026-12-07).** No new engine was needed: a reply with several changes already runs them
 in order, each its own undo (core/assistant_turn.py), and her file tools are ordinary taught-skill steps
