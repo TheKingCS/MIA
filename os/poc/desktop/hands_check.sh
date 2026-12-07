@@ -23,6 +23,10 @@ out="$HOME/hands_result.txt"
     /usr/bin/python3 "$here/mia-atspi" outline "$title" | head -c 3000
     echo
   done
+  echo "=== a screenshot as MIA takes one (Spectacle in the background; only its size is kept here)"
+  spectacle --background --nonotify --fullscreen --output "$HOME/mia_look.png" >/dev/null 2>&1
+  [ -s "$HOME/mia_look.png" ] && echo "screenshot: yes ($(stat -c %s "$HOME/mia_look.png") bytes)" || echo "screenshot: no"
+  rm -f "$HOME/mia_look.png"
   echo "=== still running (kwin, plasmashell):"
   pgrep -l kwin_wayland; pgrep -l plasmashell
 } > "$out" 2>&1
