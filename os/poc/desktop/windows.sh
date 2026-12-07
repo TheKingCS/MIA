@@ -82,13 +82,19 @@ echo "-- windows:"; tail -n 4 w1.log w2.log 2>/dev/null | sed 's/^/  /'
 gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.freedesktop.DBus.Properties.Set \
   org.a11y.Status IsEnabled "<true>" > a11y.log 2>&1 && echo "H3 a11y-enabled: yes" || echo "H3 a11y-enabled: no ($(head -c 200 a11y.log))"
 QT_QPA_PLATFORM=wayland python3 order_form.py > w3.log 2>&1 &
-# other toolkits: GTK (zenity's form) and LibreOffice Writer, when they installed
-GDK_BACKEND=wayland /usr/bin/python3 gtk_form.py > w4.log 2>&1 &
-command -v soffice >/dev/null && SAL_USE_VCLPLUGIN=kf6 soffice --writer --norestore --nologo > w5.log 2>&1 &
-sleep 12
-/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py
+sleep 5
+/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py qt
 echo "-- order form:"; tail -n 4 w3.log 2>/dev/null | sed 's/^/  /'
-echo "-- gtk, writer:"; tail -n 3 w4.log w5.log 2>/dev/null | sed 's/^/  /'
+# other toolkits one at a time (with a GTK 3 form and LibreOffice's KDE front end both started together, KWin crashed
+# in the sixth run), so a crash only loses the checks after it
+GDK_BACKEND=wayland /usr/bin/python3 gtk_form.py > w4.log 2>&1 &
+sleep 6
+/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py gtk
+echo "-- gtk:"; tail -n 3 w4.log 2>/dev/null | sed 's/^/  /'
+command -v soffice >/dev/null && SAL_USE_VCLPLUGIN=kf6 soffice --writer --norestore --nologo > w5.log 2>&1 &
+sleep 15
+/usr/bin/python3 /repo/os/poc/desktop/atspi_probe.py writer
+echo "-- writer:"; tail -n 3 w5.log 2>/dev/null | sed 's/^/  /'
 EOF
 chown hands /home/hands/*.py /home/hands/session.sh
 command -v kwin_wayland >/dev/null && echo "H2 kwin: yes" || echo "H2 kwin: no"

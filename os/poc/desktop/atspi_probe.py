@@ -110,21 +110,31 @@ def main():
         say("helper-press", False, "no Save in the outline")
     stale = helper("press", title, save["path"] if save else "0", "push button", "Not what it was")
     say("helper-refuses-changed", not stale.get("ok"), stale.get("why", ""))
-    # A program open before accessibility was switched on (most of his will be), then other toolkits.
-    for check, words, want in (("early-program", "Early form", "Save"), ("gtk", "GTK form", "Pickup day"),
-                               ("libreoffice-writer", "LibreOffice Writer", "Bold")):
-        found = {}
-        for _ in range(10):
-            found = helper("outline", words)
-            if found.get("controls"):
-                break
-            time.sleep(2)
-        controls = found.get("controls") or []
-        sample = ", ".join(f"{c['role']}:{c['name'][:20]}" for c in controls[:8])
-        hit = any(want.lower() in (c.get("name") or "").lower() for c in controls)
-        say(check, hit, (found.get("why") or f"{len(controls)} controls; {sample}")[:300])
+    # A program open before accessibility was switched on (most of his will be).
+    look("early-program", "Early form", "Save")
     return 0
 
 
+TOOLKITS = {"gtk": ("gtk", "GTK form", "Pickup day"), "writer": ("libreoffice-writer", "LibreOffice Writer", "Bold")}
+
+
+def look(check, words, want):
+    """One window read through the real helper: whether a control named like `want` is among its controls."""
+    found = {}
+    for _ in range(10):
+        found = helper("outline", words)
+        if found.get("controls"):
+            break
+        time.sleep(2)
+    controls = found.get("controls") or []
+    sample = ", ".join(f"{c['role']}:{c['name'][:20]}" for c in controls[:8])
+    hit = any(want.lower() in (c.get("name") or "").lower() for c in controls)
+    say(check, hit, (found.get("why") or f"{len(controls)} controls; {sample}")[:300])
+
+
 if __name__ == "__main__":
+    step = sys.argv[1] if len(sys.argv) > 1 else "qt"  # qt (the order form and the early one), gtk or writer
+    if step in TOOLKITS:
+        look(*TOOLKITS[step])
+        sys.exit(0)
     sys.exit(main())
