@@ -41,9 +41,9 @@ echo "== 4. one taskbar icon per app: the window's app id"
 say app-id-per-process "yes (Qt sets it from QGuiApplication.desktopFileName; one process per MIA app window)"
 
 echo "== 5. the full-screen shortcut: KGlobalAccel"
-# the daemon is wherever its package put it (the first run looked only in /usr/libexec and /usr/bin: a false "no")
-kga=$(rpm -ql kglobalacceld 2>/dev/null | grep -E '/kglobalacceld$|kglobalacceld\.service$' | head -n 2 | tr '\n' ' ')
-[ -n "$kga" ] && say kglobalaccel "yes ($kga)" || say kglobalaccel no
+# Plasma 6 runs the shortcut daemon from its package (kglobalacceld), started with the session: installed is the
+# check (the first run looked for a binary in /usr/libexec and /usr/bin and said a false "no")
+kga=$(rpm -q kglobalacceld 2>/dev/null) && say kglobalaccel "yes ($kga)" || say kglobalaccel no
 
 echo "== 6. the look and the default taskbar: a global theme and its layout script"
 ls -d /usr/share/plasma/look-and-feel/* 2>/dev/null | sed 's/^/  /'
@@ -66,16 +66,10 @@ echo "== 9. working: a QML D-Bus call and MIA's D-Bus service (as a person, on a
 dnf -q install -y --setopt=install_weak_deps=False python3-pyside6 qt6-qtdeclarative dbus-daemon >/tmp/pyside.log 2>&1 \
   || { echo "  (python3-pyside6 not installed:)"; tail -n 5 /tmp/pyside.log; }
 id spike >/dev/null 2>&1 || useradd -m spike
-cp probe.qml probe_dbus.py /home/spike/ && chown spike /home/spike/probe.*
+cp probe.qml probe_dbus.py probe_qml.py /home/spike/ && chown spike /home/spike/probe.*
 runuser -u spike -- env HOME=/home/spike QT_QPA_PLATFORM=offscreen dbus-run-session -- bash -c '
   cd ~
-  qml=$(command -v qml6 || command -v qml || ls /usr/lib64/qt6/bin/qml 2>/dev/null)
-  if [ -n "$qml" ]; then
-    timeout 30 "$qml" probe.qml > qml.log 2>&1
-    grep -q "PROBE qml-dbus ok" qml.log && echo "D0 qml-dbus-call: yes" || { echo "D0 qml-dbus-call: no"; tail -n 8 qml.log | sed "s/^/  /"; }
-  else
-    echo "D0 qml-dbus-call: no (no qml runtime)"
-  fi
+  timeout 40 python3 probe_qml.py 2>&1 | sed "s/^/  /"
   timeout 60 python3 probe_dbus.py 2>&1 | sed "s/^/  /"
 ' 2>&1 | sed 's/^  D0/D0/'
 

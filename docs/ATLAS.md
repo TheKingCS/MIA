@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2282 files, 472,357 lines; 2282 files describe themselves; 24,917 of 25,063 classes and functions are documented.
+2285 files, 472,716 lines; 2285 files describe themselves; 24,933 of 25,079 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-857 files, 258,507 lines; 12,081 of 12,159 classes and functions documented
+859 files, 258,761 lines; 12,090 of 12,168 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -139,6 +139,7 @@
 - `core/build_calcs.py`: Material lists worked out in code (Zac, 2026-11-07: "references for all kinds of stuff like woodworking plans, structure blueprints, material lists"). Each calculator takes a structure's size and gives what to buy and what to cut: a stud wall, a floor or deck frame, a raised garden bed, a fence run,
 - `core/build_cost.py`: What a build's materials cost, by phase (the house plan, step 2: docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "be able to generate costs"). From a calculator's material list (core/build_calcs), each item priced:
 - `core/build_media.py`: Photos and videos of a workshop build (DEC-0030 phase B): the before and after of a furniture flip, the build in progress, the finished piece for the portfolio. They live with the household's workshop data, in `<jobs folder>/workshop_media/<job_id>/`; a name starting "before-" or "after-" is shown a
+- `core/build_questions.py`: A build's questions answered from his own records (sweep 165, 2026-12-07: each went to the model): "what materials do I need for the shed?" that project's open needs (core/assistant_requirement_actions.needs_sentence), "do I have enough lumber for the coop?" its lumber lines against what he has of e
 - `core/build_sequence.py`: A house build in the order it has to happen, and the weather each phase needs (Zac, 2026-11-29: "she should understand when laying the foundation, doing the plumbing, walls, roof, insulation, etc should be done and even be able to take into consideration the weather and how the structure will sit un
 - `core/buildable.py`: What he could build with what he has (Jarvis brainstorm round 7, 2026-11-24; one intelligence: his stock read against the Library's plans, docs/future/UNIFIED_INTELLIGENCE.md): "what can I build with what I have?", "what could I build with the lumber in the shop?".
 - `core/bushcraft.py`: Survival and bushcraft, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Survival bushcraft"): priorities and the kit, fire and water, shelter and navigation. Stages of lessons with why and what to watch for, checks said, counted or read from his own records (a GPS track for
@@ -346,6 +347,7 @@
 - `core/harvest_log.py`: Harvests by voice, and what the garden has produced (Jarvis brainstorm round 7, 2026-11-24; one intelligence: the garden, the grow lab and his price book read together). The grow lab already keeps harvests on its batches (core/grow_lab.py, the action `batch.harvest`); until now only its screen could
 - `core/hash_identifier.py`: Identifies the plausible algorithm(s) for a hash string, by prefix (for self-describing formats like bcrypt/crypt) or length+charset (for bare hex digests) — docs/ROADMAP.md milestone 11.5, Field Kit's Security/Network Toolkit. This is pattern-matching, not verification: there is no way to truly det
 - `core/hatch_tracker.py`: Eggs in the incubator, as a mission (Jarvis brainstorm, round 4: homestead). "I set 12 chicken eggs in the incubator today" makes one mission whose steps are the dated milestones of that bird's incubation: candling, lockdown (stop turning, raise the humidity) and hatch day, each with its date worked
+- `core/hay_said.py`: "How much hay do I have?" and "how long will my hay last?" (sweep 165, 2026-12-07: both went to the model) from his household inventory, the only place hay is kept: every item whose name says hay (or straw, asked for) added up with where it sits. How long it lasts takes how fast it's fed, which no r
 - `core/health_actions.py`: Every change to Health (core/health_manager.py) as an action, so the page, the phone, the glasses and voice agree and undo takes each one back, and the Health page's data (`health_page`) with its forms.
 - `core/health_manager.py`: Health and Fitness's records (DEC-0129, Zac 2026-11-08: "sleep, doctor and dentist visits, medications and supplements, health records... are good"). One personal store, `health.json` in the person's own folder, sealed at rest (core/at_rest.SEALED, DEC-0126), never on a shared screen and never sent 
 - `core/heat_cost.py`: "What's the cheapest way to heat my house?" worked out in code (a live sweep, 2026-12-01: the model said "Third one? Natural gas." and once nothing at all; Zac's goal: self-sufficiency and off-grid living). Each fuel's cost for a million BTU of heat delivered into the house, cheapest first:
@@ -1157,7 +1159,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1010 files, 130,126 lines; 10,451 of 10,519 classes and functions documented
+1011 files, 130,231 lines; 10,458 of 10,526 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1536,6 +1538,7 @@
 - `tests/test_hundred_sixty_first_sweep.py`: A whole-turn sweep (2026-12-04): "how much rain did we get this month?" and "what's due on the truck?" went to the model. Now the rain is his gauge's log for the period asked (core/weather_watch.rain_said: today, yesterday, the last seven days, this month, this year; never the forecast), and one thi
 - `tests/test_hundred_sixty_fourth_sweep.py`: His shop asked plainly (a whole-turn sweep of making money and producing things, 2026-12-04): "what's my cost to make a birdhouse?", "what's my hourly rate on birdhouses?" and "how long does a cutting board take me?" are the product's own figures from his finished jobs (product_margin, gated on a pr
 - `tests/test_hundred_sixty_second_sweep.py`: "How long can I go off grid?" (a whole-turn sweep, 2026-12-04: it went to the model) is core/offgrid_runway: the days his battery, his stored water and his propane each carry him, from what he has logged, the first to run out named, and each part with nothing logged said as not counted with how to a
+- `tests/test_hundred_sixty_sixth_sweep.py`: Sweep 165's open misses (2026-12-07), now answered from his own records: "what did I sell at the market last week?" the period's sales (core/money_periods.sold_in), "what materials do I need for the shed?", "do I have enough lumber for the coop?", "what tools do I need to borrow for the shed?" and "
 - `tests/test_hundred_sixty_third_sweep.py`: "How many books have I read this year?" (a whole-turn sweep, 2026-12-04: it went to the model) is the books he said he finished ("I finished reading ...", kept in his `did` history), in the period asked, each once, titled as titles are (core/did_it.books_said); "how many books are in the library?" i
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi
 - `tests/test_hundred_third_sweep.py`: Heat and power sources (2026-12-02): a greenhouse's heat, a creek's micro hydro, a wind turbine's month and a deep-cycle battery's years each went to the model; now a greenhouse's heat is core/house_sums.greenhouse_heat's (through core/eng_calcs' greenhouse_heat), and the other three are core/power_
