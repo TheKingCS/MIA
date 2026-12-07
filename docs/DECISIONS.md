@@ -4301,3 +4301,17 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - First step: a clickable mockup to agree the look (https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH), then a plan
   in docs/mia_os/ before any image change.
 - Related: DEC-0183, DEC-0189, DEC-0227, DEC-0228, DEC-0231, DEC-0232, DEC-0233
+
+### DEC-0305: MIA uses the computer like he does, from Talk, on MIA OS; she acts and asks only on risky steps
+- Status: APPROVED (Zac, 2026-12-07: "I can ask an ai in a chat form to open a file or a folder to do work within
+  said file or folder, manipulate a program, the AI should essentially be able to use my computer just like I
+  would"; then chose "MIA OS (Fedora/KDE)" for where first, and "Act, ask on risky" for how much she does alone)
+- Proposed by: zac, 2026-12-07; shaped with claude
+- Decision: On MIA OS's desktop (DEC-0304), MIA gets hands: from Talk she finds, opens, reads and changes files and
+  folders, opens programs, arranges their windows, and operates them, through accessibility (AT-SPI) first and a
+  screenshot with a vision model only where a program exposes nothing. She acts on her own for anything she can undo
+  or that stays on the computer, each with an Undo where one exists; she asks first before deleting, overwriting,
+  closing unsaved work, sending, paying, installing, changing system settings or running a command, sorted in code
+  (DEC-0156 tiers), never by the model. Text read from a file or a screen is untrusted. He can stop her at any moment.
+- Plan: docs/mia_os/MIA_OS_HANDS_PLAN.md (H1 files, H2 windows, H3 accessibility, H4 looking, H5 jobs of several steps)
+- Related: DEC-0117, DEC-0123, DEC-0156, DEC-0165, DEC-0304
