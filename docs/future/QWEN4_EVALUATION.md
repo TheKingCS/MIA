@@ -81,3 +81,39 @@ out, it goes through the phone's own model test (`docs/PHONE_MODEL_TEST.md`) the
 - https://vdf.ai/blog/qwen-4/
 - https://www.yottalabs.ai/post/qwen-4-release-date-what-is-known-how-to-prepare-2026
 - https://atomic.chat/blog/guides/how-to-run-qwen-4-35b-locally
+
+## 6. Results on his PC (2026-12-07, Claude at the PC)
+
+Ollama 0.40.21 (CLI and server), on the RX 7900 XTX through ROCm 7.1. Tag: **`qwen4:35b-a3b`** (Qwen's own upload in
+Ollama's library, the same as `latest` and `35b-a3b-q4_K_M`): Q4_K_M, a 36 GB download (33.6 GiB of weights and a
+0.84 GiB vision part), "requires 0.40.21".
+
+| | qwen2.5:14b (today) | qwen4:35b-a3b |
+|---|---|---|
+| On the card | 11.4 GiB, 100% GPU | 20.7 GiB, 100% GPU (all 42 layers); its 13.1 GiB n-gram table stays in system memory, as designed |
+| With the embedding model too | fits | fits: 21.0 GiB, both 100% GPU (no room for the vision model beside it) |
+| First load | 16 s | 70 s |
+| Writes (tokens a second, warm) | 69 | 41 |
+| Reads a prompt (tokens a second) | ~2,900 | ~500 |
+| Golden set, right tool (`core/model_bench.py`, 316 cases, 29 in code) | **307** | **282** |
+| Golden set, median per case | 0.7 s | 3.8 s |
+| Intelligence Benchmark, 112 questions: flagged | 0 | 4 (a number it made up, caught and replaced) |
+| Intelligence Benchmark: median, whole run | 1.3 s, 4 min | 8.9 s, 21 min |
+| Receipt (synthetic test picture) | right (Qwen2.5-VL 7B, 44 s) | right (97 s with its first load) |
+| Bed sketch: how many 8 ft 2x10s (answer 6) | 3, wrong (Qwen2.5-VL 7B) | **6, right**, with the working shown |
+
+What else showed:
+- **It thinks by default** (briefly); `think: false` turns it off cleanly. Every test above ran with it off, as Talk would.
+- **Runaway answers**: once it wrote 3,900 tokens without stopping until the five-minute limit (golden-set case
+  "delete task"). Typical of a new family's first builds.
+- **Where it missed the right tool**, it mostly looked something up instead of doing what was asked ("delete the
+  calendar event" → list the calendar; "record a sale" → list products; "buy one" → list rewards), and left
+  calculators unused (units, Ohm's law).
+- The 3B-active design didn't make it faster here: the reading speed is the cost, and MIA's prompts are long.
+
+**Verdict for Zac (his call, DEC-0291):** keep qwen2.5:14b for Talk; it's right more often and several times faster.
+Qwen4 is the better *picture* reader (it did the sketch's sum the 7B vision model got wrong) and fits beside the
+embedding model, so it's the candidate for reading pictures and for MIA OS's "hands by looking" (DEC-0305 H4), and
+worth testing again when the 27B or fixed builds come out. The answers side by side are in `pc-check/`
+(`intelligence-qwen4-35b-a3b.md` beside today's `intelligence-qwen2.5-14b.md`; they hold his real records, so they
+stay out of git).
