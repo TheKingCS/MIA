@@ -19,7 +19,8 @@ lists the person's files and exports or deletes the account behind the password.
 Good News Radio's page reports an episode played, only for a signed-in person.
 A selection's actions (the Universal Action Layer) and a taught skill's run are
 checked end to end: nothing changes before the person's yes. MIA OS's start-menu
-search (/api/desktop/search, D3) answers only a signed-in person.
+search (/api/desktop/search, D3) and its Today card (/api/desktop/today, D8)
+answer only a signed-in person.
 
 Builds a real AppContext via core.core_runtime.build_core_context(),
 same fixture pattern as tests/test_core_runtime.py — proving
@@ -1182,3 +1183,12 @@ def test_the_desktop_search_answers_signed_in_with_krunner_shaped_matches(client
     body = client.get("/api/desktop/search?q=garage", headers={"Authorization": f"Bearer {token}"}).json()
     assert body["matches"][0][1] == "Garage" and body["matches"][-1][1] == "Ask MIA: garage"
     assert body["matches"][-1][0] == "ask:garage" and set(body["matches"][0][5]) == {"subtext"}
+
+
+def test_the_desktop_today_card_answers_signed_in_with_its_parts(client, context):
+    """/api/desktop/today (D8): signed in only; the card's parts are all there."""
+    assert client.get("/api/desktop/today").status_code == 401
+    token = client.post("/api/login", json={"profile_id": _profile_id(context), "password": "hunter2"}).json()["token"]
+    body = client.get("/api/desktop/today", headers={"Authorization": f"Bearer {token}"}).json()
+    assert set(body) == {"greeting", "date", "weather", "needs", "due", "next", "status"}
+    assert body["greeting"] and isinstance(body["needs"], int)

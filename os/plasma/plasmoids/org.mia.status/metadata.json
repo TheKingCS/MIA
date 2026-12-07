@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.mia.status",
+    "Name": "MIA: status",
+    "Description": "The greenhouse in one line.",
+    "Icon": "mia-mia",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "Version": "1",
+    "Website": "",
+    "Category": "Utilities",
+    "FormFactors": [
+      "panel"
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

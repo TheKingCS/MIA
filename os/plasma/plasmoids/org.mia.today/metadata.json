@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.mia.today",
+    "Name": "MIA: Today",
+    "Description": "What needs you today, from MIA.",
+    "Icon": "mia-mia",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "Version": "1",
+    "Website": "",
+    "Category": "Utilities",
+    "FormFactors": [
+      "desktop"
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

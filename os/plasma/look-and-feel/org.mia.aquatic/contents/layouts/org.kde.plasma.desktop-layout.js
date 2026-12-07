@@ -6,6 +6,10 @@ for (var j = 0; j < desktopsArray.length; j++) {
     desktopsArray[j].currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
     desktopsArray[j].writeConfig("Image", "file:///usr/share/wallpapers/MIAAquatic/contents/images/3840x2160.svg");
 }
+if (desktopsArray.length > 0) {
+    var screen = screenGeometry(desktopsArray[0].screen);
+    desktopsArray[0].addWidget("org.mia.today", screen.width - 460, 48, 420, 280);
+}
 var panel = new Panel;
 panel.location = "bottom";
 panel.height = 2 * Math.floor(gridUnit * 2.5 / 2);
@@ -13,11 +17,12 @@ panel.floating = true;
 panel.alignment = "center";
 var w0 = panel.addWidget("org.kde.plasma.kickoff");
 var w1 = panel.addWidget("org.mia.orb");
-var w2 = panel.addWidget("org.kde.plasma.icontasks");
-var w3 = panel.addWidget("org.kde.plasma.marginsseparator");
-var w4 = panel.addWidget("org.kde.plasma.systemtray");
-var w5 = panel.addWidget("org.kde.plasma.digitalclock");
-var w6 = panel.addWidget("org.kde.plasma.showdesktop");
-w2.currentConfigGroup = ["General"];
-w2.writeConfig("launchers", "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop");
-w2.writeConfig("showOnlyCurrentDesktop", "false");
+var w2 = panel.addWidget("org.mia.status");
+var w3 = panel.addWidget("org.kde.plasma.icontasks");
+var w4 = panel.addWidget("org.kde.plasma.marginsseparator");
+var w5 = panel.addWidget("org.kde.plasma.systemtray");
+var w6 = panel.addWidget("org.kde.plasma.digitalclock");
+var w7 = panel.addWidget("org.kde.plasma.showdesktop");
+w3.currentConfigGroup = ["General"];
+w3.writeConfig("launchers", "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop");
+w3.writeConfig("showOnlyCurrentDesktop", "false");

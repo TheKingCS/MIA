@@ -18,6 +18,7 @@ on:
       - "os/files/mia-krunner"
       - "os/files/org.mia.search.*"
       - "os/files/mia-file"
+      - "os/files/mia-today"
       - "os/files/org.mia.servicemenu.desktop"
       - "os/files/org.mia.receipt.desktop"
       - "gui/desktop_companion.py"
@@ -55,7 +56,7 @@ jobs:
           mkdir -p /tmp/d1 && chmod 777 /tmp/d1
           sudo podman run --rm --cap-add SYS_NICE -v "$PWD/os/poc/desktop:/spike:ro,Z" -v "$PWD/os/plasma:/plasma:ro,Z" -v "/tmp/d1:/out:Z" \
             "$BASE" bash -c 'cp -r /spike /tmp/spike && /tmp/spike/look.sh' 2>&1 | tee /tmp/d1/d1.log
-          { echo "### D1 findings"; echo '```'; grep -E '^D1 ' /tmp/d1/d1.log || echo "no D1 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### D1 findings"; echo '```'; grep -E '^D[18] ' /tmp/d1/d1.log || echo "no D1 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Her start-menu search runner (D3)
         run: |
           BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)

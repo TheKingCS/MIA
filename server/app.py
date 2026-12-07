@@ -675,7 +675,7 @@ def create_app(context: AppContext) -> FastAPI:
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop/search is MIA OS's start-menu search (core/desktop_search.py, D3) and /api/desktop/today the desktop's Today card and status line (core/desktop_today.py, D8). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -3476,6 +3476,15 @@ def create_app(context: AppContext) -> FastAPI:
         with app.state.turn_lock:
             found = desktop_search.matches(view, q)
         return {"query": q, "matches": [list(m) for m in desktop_search.as_krunner(found)]}
+
+    @app.get("/api/desktop/today")
+    def desktop_today_card(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The "Today" card on MIA OS's desktop and her status line (D8, core/desktop_today.py), read only."""
+        from core import desktop_today
+
+        view = view_for(context, profile_id)
+        with app.state.turn_lock:
+            return desktop_today.today(view)
 
     @app.post("/api/missions/idea")
     async def web_mission_idea(profile_id: str = Depends(require_profile_id)) -> dict:

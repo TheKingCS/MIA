@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2298 files, 474,514 lines; 2298 files describe themselves; 25,019 of 25,165 classes and functions are documented.
+2300 files, 474,832 lines; 2300 files describe themselves; 25,031 of 25,177 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-864 files, 259,740 lines; 12,131 of 12,209 classes and functions documented
+865 files, 259,974 lines; 12,136 of 12,214 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -236,6 +236,7 @@
 - `core/desktop_places.py`: Her folder in the MIA OS file manager's sidebar (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D6): the signed-in person's own MIA files folder (core/my_files.py, the one her Files page shows) as a Place named "MIA · Kept", with her icon, beside Home, Desktop and Downloads in Dolphin and every 
 - `core/desktop_search.py`: MIA in MIA OS's start-menu search (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D3): what she adds to Plasma's search (KRunner, which the start menu asks) for the words typed, matched here in core so the runner (the desktop companion, over D-Bus) only passes words in and results out.
 - `core/desktop_session.py`: How MIA's own desktop session finds her (FW-03, DEC-0278; `docs/mia_os/MIA_OS_FINAL_IMPLEMENTATION_ROADMAP.md` §4). On MIA OS her runtime is a systemd user service, separate from the window that shows her, so the window can't be handed a sign-in token in-process the way the Windows desktop app does 
+- `core/desktop_today.py`: The "Today" card on MIA OS's desktop and her status line on the taskbar (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8): her greeting, the date, the weather, what needs him now (a count and the first few), what's next, and the greenhouse in one line, read from what Home and the greenhouse li
 - `core/dev_checks.py`: The development checks that need a real run (build plan step 2, DEC-0094): the measures behind the loops `dev.suite`, `dev.suite_time`, `dev.reverts`, `dev.vulnerable` and `dev.outdated` in core/loops.py.
 - `core/dev_evolution.py`: MIA's Development Evolution Timeline (T-0023, DEC-0071's "Future" item): how she has grown, month by month, built from the shared history and not kept as a record of its own. Everything is counted from what's already recorded; nothing here is written or guessed.
 - `core/dev_history.py`: One shared development history (T-0021, DEC-0071 point 2; DEC-0068): the activity log already holds tasks, claims, reviews and resolves; this adds what happened around them, so every agent reads the same history before starting.
@@ -875,7 +876,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,417 lines; 68 of 68 classes and functions documented
+2 files, 5,426 lines; 68 of 68 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1166,7 +1167,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1017 files, 130,630 lines; 10,492 of 10,560 classes and functions documented
+1018 files, 130,705 lines; 10,499 of 10,567 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1333,6 +1334,7 @@
 - `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py) and the read_my_file tool "Ask MIA about this" leads to.
 - `tests/test_desktop_notify.py`: Tests for D5, her notifications in the desktop's tray: core/desktop_notify.py builds the calls and gui/desktop_companion.py's helpers read the desktop's replies. Pure logic, no session bus needed.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
+- `tests/test_desktop_today.py`: Tests for D8's Today card and status line on MIA OS's desktop (core/desktop_today.py, os/files/mia-today and the widgets core/kde_theme.py makes): only what Home and the greenhouse link already have, nothing guessed.
 - `tests/test_dev_checks.py`: The development checks that need a real run (core/dev_checks.py, build plan step 2): the committed code's suite against the known failures, reverts per merge, and the dependency audit; the loops that read them are heavy, so the app's own check never runs them.
 - `tests/test_dev_evolution.py`: MIA's Development Evolution Timeline (core/dev_evolution.py, T-0023): counted month by month from the shared history, the activity log and the benchmark runs, never kept on its own.
 - `tests/test_dev_history.py`: The shared development history (core/dev_history.py, T-0021, DEC-0071 point 2): decisions, commits, failures and experiments read from their records, each kept once (again on a change of status), git asked only for what's new, nothing the person said carried in, and an agent's briefing read from the

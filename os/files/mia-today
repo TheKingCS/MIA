@@ -1,0 +1,52 @@
+#!/usr/bin/python3
+"""
+os/files/mia-today
+====================
+
+What her desktop widgets show (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8): prints her "Today" card as
+one line of JSON for the Today card on the desktop and the status line on the taskbar (org.mia.today and
+org.mia.status, made by core/kde_theme.py), which run it every few minutes through Plasma's command data source.
+
+How: Fedora's own Python, standard library only. Where she is comes from her session file
+($XDG_RUNTIME_DIR/mia/desktop.json, core/desktop_session.py): her local address and his sign-in token, sent only to
+127.0.0.1; the card itself is core/desktop_today.py's, served at /api/desktop/today. When she isn't running or
+doesn't answer in a few seconds it prints `{}` (the card then says she isn't running yet; the status line hides).
+"""
+
+import json
+import os
+import sys
+import urllib.request
+
+TIMEOUT = 4
+
+
+def session() -> dict:
+    """Her session file's contents ({} when she isn't running): her local address and the sign-in token."""
+    path = os.environ.get("MIA_DESKTOP_SESSION_FILE") or os.path.join(
+        os.environ.get("XDG_RUNTIME_DIR", "/run/user/%d" % os.getuid()), "mia", "desktop.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def card() -> dict:
+    """Her Today card from her runtime, or {} when she can't be asked."""
+    s = session()
+    base, token = str(s.get("url") or "").rstrip("/"), s.get("token")
+    if not base.startswith("http://127.0.0.1") or not token:
+        return {}
+    request = urllib.request.Request(f"{base}/api/desktop/today", headers={"Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
+            found = json.load(reply)
+    except (OSError, ValueError):
+        return {}
+    return found if isinstance(found, dict) else {}
+
+
+if __name__ == "__main__":
+    print(json.dumps(card()))
+    sys.exit(0)
