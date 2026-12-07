@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 
 PlasmoidItem {
@@ -10,6 +11,13 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     toolTipMainText: "MIA"
     toolTipSubText: "Talk to MIA"
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: "Full-screen MIA"
+            icon.name: "view-fullscreen"
+            onTriggered: run.call("/usr/lib/mia/os/files/mia-fullscreen")
+        }
+    ]
 
     P5Support.DataSource {
         id: run

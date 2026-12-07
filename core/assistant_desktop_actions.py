@@ -5,6 +5,8 @@ core.assistant_desktop_actions
 MIA OS's own desktop by voice (FW-11, DEC-0125: every feature by voice and on a screen): "open the display settings"
 opens KDE's System Settings at that page (REQ-DSK-023), and "open Krita" opens one of the computer's Linux apps
 (REQ-DSK-007), both through core/linux_apps.py. Neither changes a record; both happen on the computer itself.
+"Full screen" switches to full-screen MIA over the desktop and back (DEC-0304 D7, `full_screen_mia`, through her
+desktop companion, like Meta+M).
 "Remove the 7b model" and "fetch it again" put up a card for one of her models (core/model_store.py, REQ-HW-014).
 """
 
@@ -79,9 +81,29 @@ def _update_card(context, arguments: dict) -> str:
     return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
 
 
+def _full_screen(context, arguments: dict) -> str:
+    """Tool full_screen_mia: full-screen MIA over the desktop, or back to the desktop (D7, the same toggle as Meta+M),
+    through her desktop companion (gui/desktop_companion.py's FullScreen); only on MIA OS's desktop."""
+    import subprocess
+
+    from core import desktop_session
+
+    if desktop_session.path_from_env() is None:
+        return "Full-screen MIA is on MIA OS's desktop; here I'm already in my own window."
+    try:
+        done = subprocess.run(["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.mia.Desktop",
+                               "--object-path", "/", "--method", "org.mia.Desktop.FullScreen"],
+                              capture_output=True, check=False, timeout=8)
+    except (OSError, subprocess.TimeoutExpired):
+        return "I couldn't reach the desktop just now. Meta+M does the same."
+    if done.returncode != 0:
+        return "I couldn't reach the desktop just now. Meta+M does the same."
+    return "Done. Say it again, or press Meta+M, to switch back."
+
+
 def register_desktop_actions(registry) -> None:
-    """Registers open_system_setting, open_linux_app, restart_to_update (Q-114), remove_ai_model and
-    fetch_ai_model."""
+    """Registers open_system_setting, open_linux_app, full_screen_mia (D7), restart_to_update (Q-114),
+    remove_ai_model and fetch_ai_model."""
     registry.register(AssistantAction(
         name="open_system_setting", domain="apps",
         description="Open a page of the computer's own System Settings: display, network, sound, bluetooth, users, "
@@ -100,6 +122,13 @@ def register_desktop_actions(registry) -> None:
                     "required": ["name"]},
         handler=_open_app,
         trigger_phrases=("open the app", "launch", "start the program"),
+    ))
+    registry.register(AssistantAction(
+        name="full_screen_mia", domain="apps",
+        description="On MIA OS's desktop: switch to full-screen MIA, or back to the desktop (the same as Meta+M).",
+        parameters={"type": "object", "properties": {}},
+        handler=_full_screen,
+        trigger_phrases=("full screen", "fullscreen", "back to the desktop", "show the desktop"),
     ))
     registry.register(AssistantAction(
         name="restart_to_update", domain="apps",

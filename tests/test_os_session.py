@@ -8,7 +8,7 @@ end when she answers and a recovery page when she doesn't, whose links act only 
 carries the session entry, its scripts and the runtime's setting, tested in a VM under KWin's virtual display.
 The shell says what it shows with the time, comes back by itself when it dies, and the login screen defaults to
 Plasma with her built in (DEC-0304, D7), her own session kept as "MIA (full screen)", with Meta+M toggling
-full-screen MIA over the desktop.
+full-screen MIA over the desktop (and "full screen" by voice, through her companion).
 The image keeps /boot mounted, so an update staged in the VM applies at shutdown. The shell notices a restarted
 runtime, and its own links act only from its recovery page.
 """
@@ -166,3 +166,19 @@ def test_the_shells_own_links_act_only_from_its_recovery_page():
     handler = source[source.index("def acceptNavigationRequest"):source.index("view = QWebEngineView()")]
     assert handler.index('if not state.get("recovery")') < handler.index("run_action(action)")
     assert 'state["recovery"] = True' in source and 'state["recovery"], state["loaded"] = False, None' in source
+
+
+def test_full_screen_by_voice_works_only_on_the_desktop_and_asks_the_companion(monkeypatch, tmp_path):
+    """"Full screen" (D7) says where it works off MIA OS's desktop, and on it asks her companion's FullScreen."""
+    import subprocess
+    from types import SimpleNamespace
+
+    from core.assistant_desktop_actions import _full_screen
+
+    monkeypatch.delenv("MIA_DESKTOP_SESSION_FILE", raising=False)
+    assert "MIA OS's desktop" in _full_screen(None, {})
+    monkeypatch.setenv("MIA_DESKTOP_SESSION_FILE", str(tmp_path / "desktop.json"))
+    calls = []
+    monkeypatch.setattr(subprocess, "run", lambda argv, **_: calls.append(argv) or SimpleNamespace(returncode=0))
+    assert _full_screen(None, {}).startswith("Done")
+    assert calls[0][-1] == "org.mia.Desktop.FullScreen"
