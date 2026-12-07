@@ -13,7 +13,7 @@ that file's real content.
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -517,21 +517,27 @@ def _backdate_last_event(manager, when_iso):
     manager._save_xp_log()
 
 
+def _day(n: int) -> date:
+    """Day n of a test window that starts 40 days ago, so every event stays inside the XP log's 90 days whenever the
+    suite runs (fixed September dates fell out of it in December)."""
+    return date.today() - timedelta(days=40) + timedelta(days=n - 1)
+
+
 def test_xp_earned_between_zero_when_no_events(isolated_paths):
     _write_definitions(isolated_paths, [{"skill_id": "strength", "name": "Strength", "category": "Body"}])
     manager = SkillManager(_make_context())
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 0
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 0
 
 
 def test_xp_earned_between_sums_events_inside_the_window(isolated_paths):
     _write_definitions(isolated_paths, [{"skill_id": "strength", "name": "Strength", "category": "Body"}])
     manager = SkillManager(_make_context())
     manager.add_skill_xp("p1", "strength", 10)
-    _backdate_last_event(manager, "2026-09-05T10:00:00")
+    _backdate_last_event(manager, _day(5).isoformat() + "T10:00:00")
     manager.add_skill_xp("p1", "strength", 20)
-    _backdate_last_event(manager, "2026-09-06T10:00:00")
+    _backdate_last_event(manager, _day(6).isoformat() + "T10:00:00")
 
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 30
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 30
 
 
 def test_xp_earned_between_excludes_events_outside_the_window(isolated_paths):
@@ -540,7 +546,7 @@ def test_xp_earned_between_excludes_events_outside_the_window(isolated_paths):
     manager.add_skill_xp("p1", "strength", 10)
     _backdate_last_event(manager, "2026-08-01T10:00:00")  # before the window
 
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 0
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 0
 
 
 def test_xp_earned_between_window_is_half_open_at_the_end(isolated_paths):
@@ -550,10 +556,10 @@ def test_xp_earned_between_window_is_half_open_at_the_end(isolated_paths):
     _write_definitions(isolated_paths, [{"skill_id": "strength", "name": "Strength", "category": "Body"}])
     manager = SkillManager(_make_context())
     manager.add_skill_xp("p1", "strength", 10)
-    _backdate_last_event(manager, "2026-09-08T10:00:00")
+    _backdate_last_event(manager, _day(8).isoformat() + "T10:00:00")
 
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 0
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 8), date(2026, 9, 15)) == 10
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 0
+    assert manager.xp_earned_between("p1", "strength", _day(8), _day(15)) == 10
 
 
 def test_xp_earned_between_ignores_a_different_skill(isolated_paths):
@@ -567,7 +573,7 @@ def test_xp_earned_between_ignores_a_different_skill(isolated_paths):
     manager = SkillManager(_make_context())
     manager.add_skill_xp("p1", "cooking", 999)
 
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 0
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 0
 
 
 def test_xp_earned_between_ignores_a_different_profile(isolated_paths):
@@ -575,17 +581,17 @@ def test_xp_earned_between_ignores_a_different_profile(isolated_paths):
     manager = SkillManager(_make_context())
     manager.add_skill_xp("p2", "strength", 999)
 
-    assert manager.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 0
+    assert manager.xp_earned_between("p1", "strength", _day(1), _day(8)) == 0
 
 
 def test_xp_log_persists_across_a_fresh_load(isolated_paths):
     _write_definitions(isolated_paths, [{"skill_id": "strength", "name": "Strength", "category": "Body"}])
     manager = SkillManager(_make_context())
     manager.add_skill_xp("p1", "strength", 10)
-    _backdate_last_event(manager, "2026-09-05T10:00:00")
+    _backdate_last_event(manager, _day(5).isoformat() + "T10:00:00")
 
     reloaded = SkillManager(_make_context())
-    assert reloaded.xp_earned_between("p1", "strength", date(2026, 9, 1), date(2026, 9, 8)) == 10
+    assert reloaded.xp_earned_between("p1", "strength", _day(1), _day(8)) == 10
 
 
 def test_xp_log_trims_events_older_than_the_retention_window(isolated_paths):
