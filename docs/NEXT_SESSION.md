@@ -354,6 +354,12 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   The sweep's open misses are done (2dead54): "what did I sell last week?" (money_periods.sold_in), a build's
   materials, lumber, tools and progress from its needs list (core/build_questions), and hay from the inventory
   (core/hay_said). Still open: "when is the goat due?" (no breeding record yet).
+  **Desktop build, 2026-12-07 (while Zac was away):** D1 look (core/kde_theme.py -> os/plasma/: scheme, glass
+  theme, wallpaper, global theme with a bottom taskbar, splash, app icons), D2 companion (org.mia.Desktop),
+  D3 search (core/desktop_search.py + os/files/mia-krunner), D4 app entries and windows (core/desktop_entries.py,
+  gui/app_window.py) are built and checked in the base image (spike workflow). Left: the orb widget (D2), the
+  login screen look (D1), D5 to D9, and the VM checks. The VM run on this branch (started by hand,
+  mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
   tried in the VM's real session at D2 (fallback written). **Next: D1, the Aquatic look** (login screen is
   plasma-login-manager). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the

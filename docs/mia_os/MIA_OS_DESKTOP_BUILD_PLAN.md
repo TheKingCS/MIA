@@ -163,6 +163,25 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
 - **Done when:** in the VM, Homestead and Finances open from the start menu as two windows with their own taskbar
   icons, and closing one leaves the other.
 
+#### D2 to D4 progress (2026-12-07)
+
+- **D2, the companion** (`gui/desktop_companion.py`, autostarted in his Plasma session): `org.mia.Desktop` with
+  `Ping`, `OpenPage(page)`, `Ask(words)` and `ToggleTalk()`. Talk is her own Talk (`?talk=` opens it with the words,
+  `web/shell.js`) in a narrow frameless panel at the right edge. Only her own pages open; others go to his browser.
+  Checked in the base image: every call works, her pages load with the token kept out of the requests, an outside
+  address is refused, and a second companion steps aside. **Left:** the orb widget (QML) on the taskbar, and
+  `PresenceChanged`.
+- **D3, search** (`core/desktop_search.py`, `/api/desktop/search`, `os/files/mia-krunner`): matching in core; the
+  runner is a KRunner D-Bus runner on Fedora's own Python, started by D-Bus on the first search. Checked in the base
+  image: Fedora ships its D-Bus library, it answers through KRunner's interface signed in, says nothing when she
+  isn't running, and refuses outside addresses. **Left:** "coop in the start menu" in the VM.
+- **D4, apps as windows** (`core/desktop_entries.py`, `gui/app_window.py`, `os/files/mia-open`): an entry per
+  destination, subdashboard and app (115 for a new account), with her icons (62 exported from `web/icons.js` by
+  `core/kde_theme.py`; apps without their own drawing use her orb's); each opens as its own process with app id
+  `org.mia.<id>`, so it has its own taskbar icon. Her runtime writes the entries when it serves his desktop, and
+  puts the eight destinations on his desktop once (a deleted icon stays deleted). **Left:** the VM check (two app
+  windows with their own icons).
+
 ### D5. One notification history
 
 - Her messages that already pass her gate (`core/communication_gate.py`) **also** go to the desktop's standard

@@ -15,7 +15,9 @@ due date (no breeding record).
 
 **D0 desktop spike (2026-12-07):** done on GitHub in the pinned base image (Plasma 6.8.3): blur, plasmoids, KRunner
 D-Bus runners, KGlobalAccel, the layout script, theme tools, service menus and fonts are all there; MIA's D-Bus
-service works from PySide6. The QML widget's live D-Bus call is for D2 in a real session (fallback written). Next: D1.
+service works from PySide6. The QML widget's live D-Bus call is for D2 in a real session (fallback written).
+Then the same day: D1 (the look, generated from Aquatic), D2's companion, D3's search runner and D4's app
+entries and windows, each checked in the base image; the VM run gives the first real screenshot.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
