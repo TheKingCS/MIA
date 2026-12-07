@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2287 files, 473,190 lines; 2287 files describe themselves; 24,955 of 25,101 classes and functions are documented.
+2289 files, 473,370 lines; 2289 files describe themselves; 24,967 of 25,113 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-860 files, 259,166 lines; 12,107 of 12,185 classes and functions documented
+861 files, 259,277 lines; 12,111 of 12,189 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -231,6 +231,7 @@
 - `core/debt_missions.py`: His debt payoff plan as a mission (Jarvis brainstorm 6.2; Zac, 2026-11-23: "finance skills"): the order to pay them off and the month each is gone, worked out in code (core/budget_manager.rank_debts for the order, his strategy; core/debt_math.simulate for the months, with any extra he names), made i
 - `core/deck_sim.py`: The framing sim's deck (the house plan's step 3, more structures; Zac, 2026-11-28: "simulation for building structures and projects ... sizing and materials and assembly"). A deck against the house, `width` ft out from it (the joists' span) and `length` ft along it, its surface `DECK_HEIGHT_IN` abov
 - `core/dependency_audit.py`: The weekly check for known vulnerabilities in the packages MIA runs on (docs/SECURITY.md step 5). The check itself is tools/dependency_audit.py (it asks OSV over the internet, a few seconds' work); this is the part MIA's daily checks use: whether a check is `due` (none in the last CHECK_DAYS), `laun
+- `core/desktop_search.py`: MIA in MIA OS's start-menu search (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D3): what she adds to Plasma's search (KRunner, which the start menu asks) for the words typed, matched here in core so the runner (the desktop companion, over D-Bus) only passes words in and results out.
 - `core/desktop_session.py`: How MIA's own desktop session finds her (FW-03, DEC-0278; `docs/mia_os/MIA_OS_FINAL_IMPLEMENTATION_ROADMAP.md` §4). On MIA OS her runtime is a systemd user service, separate from the window that shows her, so the window can't be handed a sign-in token in-process the way the Windows desktop app does 
 - `core/dev_checks.py`: The development checks that need a real run (build plan step 2, DEC-0094): the measures behind the loops `dev.suite`, `dev.suite_time`, `dev.reverts`, `dev.vulnerable` and `dev.outdated` in core/loops.py.
 - `core/dev_evolution.py`: MIA's Development Evolution Timeline (T-0023, DEC-0071's "Future" item): how she has grown, month by month, built from the shared history and not kept as a record of its own. Everything is counted from what's already recorded; nothing here is written or guessed.
@@ -1160,7 +1161,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1012 files, 130,300 lines; 10,463 of 10,531 classes and functions documented
+1013 files, 130,369 lines; 10,471 of 10,539 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1322,6 +1323,7 @@
 - `tests/test_degraded_intelligence.py`: FW-12, the first version's part (REQ-AI-013, REQ-HW-029, DEC-0204): when the chosen local model fails or times out, the next one the computer has answers and MIA says which; and one model call runs at a time, a conversation before background work, so his turn waits at most for the one call already r
 - `tests/test_dependency_audit.py`: Known vulnerabilities in MIA's packages (docs/SECURITY.md step 5): OSV's answer is read into one finding per package and advisory with the fixing version (tools/dependency_audit.py); the weekly check is due after a week; findings are said once, plainly, and none means nothing is said (core/dependenc
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
+- `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T
 - `tests/test_dev_checks.py`: The development checks that need a real run (core/dev_checks.py, build plan step 2): the committed code's suite against the known failures, reverts per merge, and the dependency audit; the loops that read them are heavy, so the app's own check never runs them.
 - `tests/test_dev_evolution.py`: MIA's Development Evolution Timeline (core/dev_evolution.py, T-0023): counted month by month from the shared history, the activity log and the benchmark runs, never kept on its own.
 - `tests/test_dev_history.py`: The shared development history (core/dev_history.py, T-0021, DEC-0071 point 2): decisions, commits, failures and experiments read from their records, each kept once (again on a change of status), git asked only for what's new, nothing the person said carried in, and an agent's briefing read from the
