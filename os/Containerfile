@@ -73,6 +73,9 @@ COPY os/files/org.mia.search.dbus-service /usr/share/dbus-1/services/org.mia.sea
 
 # Her desktop companion (D2): org.mia.Desktop, her windows on the desktop, started with his Plasma session only.
 COPY os/files/mia-companion.desktop /etc/xdg/autostart/mia-companion.desktop
+# Full-screen MIA over the desktop (D7): in the start menu, and Meta+M by default (he can change it).
+COPY os/files/org.mia.fullscreen.desktop /usr/share/applications/org.mia.fullscreen.desktop
+COPY os/files/kglobalshortcutsrc /etc/xdg/kglobalshortcutsrc
 
 # Her runtime as a user service (the same unit as deploy/mia-runtime.service, with the image's paths filled in).
 COPY os/files/mia-runtime.service /usr/lib/systemd/user/mia-runtime.service

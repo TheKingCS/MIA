@@ -7,6 +7,7 @@ showing her web front end, run by KWin as the session's one client (`os/files/mi
 beside it.
 
     python -m gui.os_shell                          # in the MIA session
+    python -m gui.os_shell --over-desktop           # full-screen MIA over his Plasma desktop (D7, Meta+M)
     python -m gui.os_shell --screenshot out.png --after 25   # for the VM test: save what it shows, then quit
 
 **How it finds her.** It reads the session file her runtime writes (`core/desktop_session.py`), which holds the local
@@ -152,12 +153,37 @@ def run_action(action: str) -> None:
         print(f"couldn't run {command[0]}: {problem}", flush=True)
 
 
+# The "Back to the desktop" button over full-screen MIA (D7): the Aquatic floating tier's glass, its text and edge
+# (core/themes.py's Aquatic tokens; a Qt style sheet can't read the web's tokens)
+BACK_BUTTON_STYLE = ("QPushButton { background: rgba(40, 50, 62, 0.92); color: #f2f7fa; border: 1px solid "
+                     "rgba(200, 225, 240, 0.18); border-radius: 10px; padding: 6px 14px; font-size: 13px; }"
+                     "QPushButton:hover { border-color: rgba(53, 212, 255, 0.6); }")
+
+
+def _on_resize(callback: Callable[[], None]):
+    """A Qt event filter that calls `callback` whenever the watched window is resized (Qt imported here only)."""
+    from PySide6.QtCore import QEvent, QObject
+
+    class Filter(QObject):
+        """Calls back on a resize."""
+
+        def eventFilter(self, obj, event):  # noqa: N802 - Qt's name
+            """A resize calls back; every event goes on as usual."""
+            if event.type() == QEvent.Type.Resize:
+                callback()
+            return False
+    return Filter()
+
+
 def main(argv: Optional[list] = None) -> int:
-    """Opens the shell full screen; with `--screenshot PATH --after SECONDS`, saves what it shows and quits. Each
+    """Opens the shell full screen (with `--over-desktop`, over his Plasma desktop, with a "Back to the desktop"
+    button and Ctrl+Escape that close only it: D7); with `--screenshot PATH --after SECONDS`, saves what it shows and
+    quits. Each
     state it reaches (front end, front end loaded, recovery) is announced beside the session file. While her front
     end shows, it checks every few seconds that her runtime is still the one it loaded from (`watch`); an address
     outside her server opens in his browser."""
     args = list(sys.argv[1:] if argv is None else argv)
+    over_desktop = "--over-desktop" in args  # full-screen MIA over his Plasma desktop (D7), not her own session
     shot = args[args.index("--screenshot") + 1] if "--screenshot" in args else ""
     after = float(args[args.index("--after") + 1]) if "--after" in args else 20.0
     path = desktop_session.path_from_env()
@@ -239,6 +265,26 @@ def main(argv: Optional[list] = None) -> int:
         else:
             QTimer.singleShot(WATCH_SECONDS * 1000, watch)
 
+    if over_desktop:
+        # "Back to the desktop" (D7): a small glass button in the top-right corner, and Ctrl+Escape, close this
+        # window only; the desktop and its windows are as he left them. (Meta+M toggles it too: os/files/mia-fullscreen.)
+        from PySide6.QtGui import QKeySequence, QShortcut
+        from PySide6.QtWidgets import QPushButton
+
+        back = QPushButton("Back to the desktop", view)
+        back.setCursor(Qt.CursorShape.PointingHandCursor)
+        back.setStyleSheet(BACK_BUTTON_STYLE)
+        back.adjustSize()
+        back.clicked.connect(app.quit)
+
+        def place() -> None:
+            """Keeps the button in the top-right corner."""
+            back.move(view.width() - back.width() - 16, 12)
+            back.raise_()
+        state["resize_filter"] = _on_resize(place)  # kept: Qt doesn't own a filter made in Python
+        view.installEventFilter(state["resize_filter"])
+        QTimer.singleShot(0, place)
+        QShortcut(QKeySequence("Ctrl+Escape"), view, activated=app.quit)
     view.showFullScreen()
     show()
     if shot:

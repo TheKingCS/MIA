@@ -1,0 +1,10 @@
+#!/bin/sh
+# os/files/mia-fullscreen: full-screen MIA over his Plasma desktop (D7), toggled: Meta+M (by default,
+# os/files/org.mia.fullscreen.desktop), the start menu's "Full-screen MIA" or her companion's FullScreen. When it's
+# showing, this closes it ("Back to the desktop"); otherwise it opens gui/os_shell.py --over-desktop. The desktop and
+# its windows are as he left them either way.
+if pkill -u "$(id -u)" -f "gui.os_shell --over-desktop"; then exit 0; fi
+export MIA_DESKTOP_SESSION_FILE="${XDG_RUNTIME_DIR}/mia/desktop.json"
+export MIA_HOME="${MIA_HOME:-$HOME/.local/share/mia}"
+cd /usr/lib/mia || exit 1
+exec /usr/lib/mia/venv/bin/python -m gui.os_shell --over-desktop

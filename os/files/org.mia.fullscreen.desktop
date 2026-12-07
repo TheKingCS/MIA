@@ -1,0 +1,11 @@
+# os/files/org.mia.fullscreen.desktop: "Full-screen MIA" in the start menu, with Meta+M as its default shortcut (D7,
+# Zac 2026-12-07); pressing it again goes back to the desktop. Installed in /usr/share/applications.
+[Desktop Entry]
+Type=Application
+Name=Full-screen MIA
+Comment=MIA over the whole screen; press Meta+M again to go back to the desktop
+Icon=mia-mia
+Exec=/usr/lib/mia/os/files/mia-fullscreen
+Categories=MIA;Utility;
+Keywords=MIA;full screen;
+X-KDE-Shortcuts=Meta+M

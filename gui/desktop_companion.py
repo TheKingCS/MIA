@@ -11,7 +11,8 @@ D3), the taskbar orb (D2) and the desktop icons (D4) call:
 - `OpenPage(page)`: one of her web pages in a window of its own, signed in (D4 gives each app its own process and
   taskbar icon; until then each page opens as a window of this one);
 - `Ask(words)`: the Talk panel open with the words typed in (her front end's `?talk=`);
-- `ToggleTalk()`: the Talk panel shown, or hidden when it is.
+- `ToggleTalk()`: the Talk panel shown, or hidden when it is;
+- `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M).
 
 The Talk panel is her own Talk in a narrow, frameless window at the right edge above the taskbar (the mockup's).
 Only her own pages open, as `core/desktop_search.target_of` and `page_url` decide: an address leaving her server
@@ -39,6 +40,7 @@ SERVICE = "org.mia.Desktop"
 IFACE = "org.mia.Desktop"
 TALK_WIDTH = 440
 TALK_MARGIN = 12
+FULLSCREEN = "/usr/lib/mia/os/files/mia-fullscreen"
 TASKBAR = 64  # room left for the floating taskbar under the Talk panel (D1's layout)
 
 
@@ -75,8 +77,8 @@ def talk_geometry(screen_x: int, screen_y: int, screen_w: int, screen_h: int) ->
 
 
 def main(argv: Optional[list] = None) -> int:
-    """Claims org.mia.Desktop on his session bus and serves until his session ends (or `--once SECONDS` passes, for
-    a test). Exits 1 when another companion already holds the name."""
+    """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen) and serves until his
+    session ends (or `--once SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
     args = list(sys.argv[1:] if argv is None else argv)
     once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
     path = desktop_session.path_from_env()
@@ -165,6 +167,17 @@ def main(argv: Optional[list] = None) -> int:
         def Ask(self, words: str) -> None:  # noqa: N802 - the D-Bus method's name
             """Talk open with the words typed in (he presses Enter: nothing is sent for him)."""
             show_talk(str(words))
+
+        @Slot()
+        def FullScreen(self) -> None:  # noqa: N802 - the D-Bus method's name
+            """Full-screen MIA over the desktop, or back to the desktop when it's showing (D7, os/files/mia-fullscreen,
+            the same toggle as Meta+M)."""
+            import subprocess
+
+            try:
+                subprocess.Popen([FULLSCREEN])
+            except OSError:
+                log.warning("Full-screen MIA isn't installed here (%s)", FULLSCREEN)
 
         @Slot()
         def ToggleTalk(self) -> None:  # noqa: N802 - the D-Bus method's name

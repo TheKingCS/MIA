@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=MIA
-Comment=MIA full screen, with ordinary windows beside her
+Name=MIA (full screen)
+Comment=MIA full screen, with ordinary windows beside her (Plasma, with MIA built in, is the everyday choice)
 Exec=/usr/lib/mia/os/files/mia-session
 TryExec=/usr/lib/mia/os/files/mia-session
 Type=Application

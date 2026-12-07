@@ -5,4 +5,9 @@
 export MIA_DESKTOP_SESSION_FILE="${XDG_RUNTIME_DIR}/mia/desktop.json"
 export MIA_HOME="${MIA_HOME:-$HOME/.local/share/mia}"
 cd /usr/lib/mia || exit 1
+# In his Plasma session her runtime starts too (D7: Plasma with MIA built in), as her own session starts it
+# (os/files/mia-session), and gets his display for the apps she opens.
+systemctl --user enable mia-runtime >/dev/null 2>&1 || true
+systemctl --user start --no-block mia-runtime >/dev/null 2>&1 || true
+systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null || true
 exec /usr/lib/mia/venv/bin/python -m gui.desktop_companion "$@"

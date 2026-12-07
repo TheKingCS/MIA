@@ -1,0 +1,4 @@
+# os/files/kglobalshortcutsrc: MIA OS's default global shortcut (D7): Meta+M toggles full-screen MIA. Installed in
+# /etc/xdg; he can change it in System Settings, Shortcuts.
+[services][org.mia.fullscreen.desktop]
+_launch=Meta+M
