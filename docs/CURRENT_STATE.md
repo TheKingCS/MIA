@@ -9,8 +9,13 @@ claude.*
 MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).
 
 **Sweep 165 (2026-12-07):** fifty homestead questions through a whole turn; his hens, one crop's harvest and
-planting, the week's wins, the freezer's meat and the pantry now answered from his records (c8a260d). Open misses are
-listed in `docs/NEXT_SESSION.md` under sweep 165.
+planting, the week's wins, the freezer's meat and the pantry now answered from his records (c8a260d). Its open
+misses followed (2dead54): a period's sales, a build's materials, lumber, tools and progress, and hay. Left: a goat's
+due date (no breeding record).
+
+**D0 desktop spike (2026-12-07):** done on GitHub in the pinned base image (Plasma 6.8.3): blur, plasmoids, KRunner
+D-Bus runners, KGlobalAccel, the layout script, theme tools, service menus and fonts are all there; MIA's D-Bus
+service works from PySide6. The QML widget's live D-Bus call is for D2 in a real session (fallback written). Next: D1.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:

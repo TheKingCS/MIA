@@ -60,6 +60,32 @@ Before building, prove each assumption in a throwaway test, and write down what 
 The spike's result decides the small details of D1 to D7; anything that fails is said to Zac with its fallback before
 that stage is built.
 
+#### D0 results (2026-12-07, four runs on GitHub, `.github/workflows/mia-os-desktop-spike.yml`)
+
+Checked inside the pinned Kinoite base image (`os/poc/desktop/spike.sh`), Plasma 6.8.3, KWin 6.8.3, Qt 6.11.2,
+without a screen: what's installed and where, plus two working calls on a real session bus.
+
+| Assumption | Result |
+|---|---|
+| 1. Glass: KWin's blur effect | **yes**, built in |
+| 2. Orb widget: QML plasmoids, kpackagetool6, Plasma's QML D-Bus module | **yes, installed**; the live QML call **not yet proven**: the module loads, but with no Plasma session running the call never answered in 20 seconds |
+| 2. MIA's D-Bus service from PySide6 (`org.mia.Desktop`) | **yes, working**: registered on the session bus and answered a call from another program ("pong from MIA") |
+| 3. KRunner D-Bus runners | **yes**: Plasma ships 5 of its own in `/usr/share/krunner/dbusplugins` |
+| 4. One taskbar icon per app | **yes**, one process per MIA app window (decided; the toolkit sets the app id) |
+| 5. Global shortcut (KGlobalAccel) | **yes**, kglobalacceld 6.8.3 installed |
+| 6. Default layout script | **yes**: Fedora's global theme has one to copy |
+| Theme tools (`plasma-apply-lookandfeel`, colour scheme, desktop theme, wallpaper) | **yes**, all four |
+| Dolphin service menus | **yes**, folder present |
+| Login screen | **plasma-login-manager** (not SDDM): D1's login look targets it |
+| Fonts | **yes**: Inter and JetBrains Mono from Fedora's own packages |
+
+What changes: nothing in D1 to D7's shape. Two details:
+- **D1** themes the login screen through plasma-login-manager, not SDDM.
+- **D2** first tries the QML D-Bus call inside the VM's real Plasma session. If it still doesn't answer, the
+  fallback (above) is used: the companion keeps her presence in a small file the widget reads, and a click runs
+  `gdbus call ... org.mia.Desktop.ToggleTalk` through the widget's command data source. The service side is
+  already proven.
+
 ### D1. The Aquatic look on the whole desktop
 
 - `core/kde_theme.py` **generates** Plasma's files from `core/themes.py`'s Aquatic tokens: a colour scheme

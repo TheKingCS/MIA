@@ -351,7 +351,13 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Desktop answers (Zac, 2026-12-07): keep the old login as a fallback, Meta+M, MIA OS on the USB stick after the
   graphics card test, the eight destinations as desktop icons. Qwen4 (released 2026-12-04): findings and a test
   plan in `docs/future/QWEN4_EVALUATION.md` (WAITING_ON 0zzF), run on the PC once Ollama is reinstalled.
-  Also queued, his yes: the sweep's open misses (last week's sales, build progress and materials, hay).
+  The sweep's open misses are done (2dead54): "what did I sell last week?" (money_periods.sold_in), a build's
+  materials, lumber, tools and progress from its needs list (core/build_questions), and hay from the inventory
+  (core/hay_said). Still open: "when is the goat due?" (no breeding record yet).
+  D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
+  tried in the VM's real session at D2 (fallback written). **Next: D1, the Aquatic look** (login screen is
+  plasma-login-manager). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the
+  graphics card test from the USB stick (0m).
   Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
   Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a
   three-line wrapper): his hens counted and when they came (flock.hens_said, never an age it doesn't know), one
