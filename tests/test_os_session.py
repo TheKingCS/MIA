@@ -7,7 +7,8 @@ FW-03, MIA's own desktop session on MIA OS (DEC-0227, DEC-0278): her runtime wri
 end when she answers and a recovery page when she doesn't, whose links act only through its own scheme; and the image
 carries the session entry, its scripts and the runtime's setting, tested in a VM under KWin's virtual display.
 The shell says what it shows with the time, comes back by itself when it dies, and the login screen defaults to
-her session.
+Plasma with her built in (DEC-0304, D7), her own session kept as "MIA (full screen)", with Meta+M toggling
+full-screen MIA over the desktop.
 The image keeps /boot mounted, so an update staged in the VM applies at shutdown. The shell notices a restarted
 runtime, and its own links act only from its recovery page.
 """
