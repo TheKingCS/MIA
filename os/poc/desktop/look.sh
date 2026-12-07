@@ -100,6 +100,13 @@ for b in /usr/libexec/plasma-login-greeter /usr/bin/plasma-login-wallpaper /usr/
   timeout 20 strings "$b" 2>/dev/null | grep -iE 'theme|wallpaper|lookandfeel|colorscheme|kdeglobals|\.conf|DefaultSession|plasmalogin.*rc' \
     | sort -u | head -n 40 | sed 's/^/    /'
 done
+# Where those settings live: any file in the image naming them (a kcfg, a default config), and the greeter's group
+# names next to them.
+timeout 60 grep -rlI -e WallpaperPluginId -e defaultSession /usr/share/config.kcfg /usr/share/plasmalogin /etc /usr/lib/plasmalogin 2>/dev/null | head -n 10 | sed 's/^/  names them: /'
+for f in $(timeout 60 grep -rlI WallpaperPluginId /usr/share/config.kcfg 2>/dev/null | head -n 3); do sed 's/^/    /' "$f" | head -n 60; done
+timeout 20 strings /usr/libexec/plasma-login-greeter | grep -E '^(\[)?[A-Z][A-Za-z]+(\])?$' | grep -iE 'greeter|general|theme|wallpaper|users|session' | sort -u | head -n 20 | sed 's/^/  group?: /'
+timeout 20 strings /usr/libexec/plasma-login-greeter | grep -iE 'rc$|\.conf|config' | sort -u | head -n 20 | sed 's/^/  config?: /'
+getent passwd plasmalogin | sed 's/^/  greeter user: /'
 cat /usr/lib/systemd/user/plasma-wallpaper.service 2>/dev/null | sed 's/^/  wallpaper.service: /'
 ls /usr/lib/plasmalogin/plasmalogin.conf.d/ 2>/dev/null && cat /usr/lib/plasmalogin/plasmalogin.conf.d/* 2>/dev/null | sed 's/^/  lib conf: /'
 
