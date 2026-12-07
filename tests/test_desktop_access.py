@@ -51,6 +51,14 @@ def test_the_control_he_means_by_number_or_name(words, path):
     assert da.pick(da.interesting(CONTROLS), words)["path"] == path
 
 
+def test_qt6s_button_role_is_a_button_too():
+    rows = [{"path": "0", "role": "text", "name": "Save as", "states": ["editable", "enabled"], "actions": ["SetFocus"]},
+            {"path": "1", "role": "button", "name": "Save", "states": ["enabled"], "actions": ["Press"]}]
+    assert da.pick(rows, "the save button")["path"] == "1"
+    assert da.verdict(rows[1], "click").level == COMMIT
+    assert da.describe("Order form", rows).endswith('2. button "Save"')
+
+
 def test_nothing_is_guessed_when_no_control_fits():
     assert da.pick(da.interesting(CONTROLS), "the print button") is None
     assert da.pick([], "save") is None

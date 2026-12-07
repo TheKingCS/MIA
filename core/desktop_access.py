@@ -163,7 +163,7 @@ def pick(controls: list[dict], words: str) -> Optional[dict]:
     number = re.fullmatch(r"(?:number |no\.? |#)?(\d+)", said.strip(". "))
     if number and 1 <= int(number.group(1)) <= len(controls):
         return controls[int(number.group(1)) - 1]
-    role_words = {"button": ("push button", "toggle button"), "field": ("text", "entry", "spin button"),
+    role_words = {"button": ("button", "push button", "toggle button"),  # Qt 6 says "button" (the spike, 2026-12-07) "field": ("text", "entry", "spin button"),
                   "box": ("text", "entry", "check box", "combo box"), "checkbox": ("check box",),
                   "tab": ("page tab",), "menu": ("menu", "menu item"), "link": ("link",)}
     wanted_roles = {r for word, roles in role_words.items() if re.search(rf"\b{word}\b", said) for r in roles}

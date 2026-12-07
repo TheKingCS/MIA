@@ -93,7 +93,10 @@ base64-encoded with `TakeReport`). A script holds only values Python chose, JSON
 title says it has unsaved work is a card (`desktop.close_window`). **Left:** the check in the VM against real KWin
 (D9), which also confirms Plasma 6's script object path (`/Scripting/Script<n>`).
 
-**H3 built, its spike pending (2026-12-07).** `os/files/mia-atspi` (the system's Python with GLib's bindings, as the
+**H3 built, and passed in a real session (2026-12-07, spike run 47873413136):** with accessibility switched on,
+the helper read the order form (a field, Save, Send, a label), typed into the field, pressed Save (the label then
+said "saved: Zac's order"), and refused a control that had changed. Two findings fixed on the way: GLib's bindings
+take AT-SPI's interfaces as functions given the node, and Qt 6 names a push button's role "button". `os/files/mia-atspi` (the system's Python with GLib's bindings, as the
 system helper: her venv has none) reads a window's controls through AT-SPI and presses or fills one, only while it
 still has the role and name she read. `core/desktop_access.py` runs it, switches accessibility on (the a11y bus's
 `IsEnabled`), numbers the controls as he'd point ("press 3"), finds one by name, and sorts each step with her
@@ -101,9 +104,9 @@ browser's own rules (`browser_safety.classify`, AT-SPI's roles mapped onto the b
 Save, Send, Delete, Buy, Apply, Install, or an OK in a window asking to delete or send, goes on a card
 (`desktop.press`); a password, card or ID field is never typed into or read. `core/assistant_access_actions.py`:
 read_window, press_in_window, fill_in_window (`controls` domain, Settings' manifest). The spike
-(os/poc/desktop/atspi_probe.py, in windows.sh's KWin session) checks the library loads, a Qt window is seen once
-accessibility is on, and a field fills and a button presses. **Left:** its results; whether Save should ask every
-time for a document he's working on (today it does: Save writes over his file, which undo can't reach).
+(os/poc/desktop/atspi_probe.py, in windows.sh's KWin session) runs the real helper. **Left:** whether Save should
+ask every time for a document he's working on (today it does: Save writes over his file, which undo can't reach);
+GTK and Chromium-based programs, and LibreOffice, in the same spike.
 
 ## 6. The model
 

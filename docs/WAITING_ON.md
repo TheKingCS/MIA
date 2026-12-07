@@ -10,9 +10,11 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### MIA OS desktop (2026-12-07)
 
-0zzF. [ ] **Try Qwen4 on the PC** (`docs/future/QWEN4_EVALUATION.md`, DEC-0291's way): after reinstalling Ollama
-   (0zz9, the newest version), pull Qwen4-35B-A3B and run its speed, memory and MIA's model test beside qwen2.5:14b;
-   about an hour, a Claude session can walk you through it. Nothing switches until you say.
+0zzG. [ ] **Before her hands look at the screen** (DEC-0305 H4, `docs/mia_os/MIA_OS_HANDS_PLAN.md` §8): may she use
+   the desktop's Remote Desktop permission (it lets her move the mouse and type anywhere; the desktop asks you once)?
+   Only for programs that don't share their buttons. Files, windows and buttons (H1 to H3) don't need it.
+0zzF. [x] ~~**Try Qwen4 on the PC**~~ (done 2026-12-07, `docs/future/QWEN4_EVALUATION.md` §6: right tool 282 of 316
+   against qwen2.5:14b's 307, slower, the better picture reader; your call: keep qwen2.5:14b for Talk, or not).
 0zzE. [x] ~~**The desktop plan's four questions**~~ (answered 2026-12-07: yes to 1-3; the eight destinations as icons) (DEC-0304, `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` §7): keep the
    old full-screen-only login as a fallback; the key for full-screen MIA (Meta+M suggested); try MIA OS from the USB
    stick before the SSD comes (after the graphics card test); the five desktop icons or a clean desktop.
@@ -282,7 +284,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### From the Fable run (2026-11-16)
 0n. [x] ~~**MIA OS architecture: five questions**~~ (answered 2026-11-16) (Q-47 to Q-51, `docs/mia_os/MIA_OS_CORE_ARCHITECTURE_OPEN_QUESTIONS.md` section 1). In short: is the PC's base Fedora's KDE desktop as an image built from the repository (Ubuntu the fallback)? Should MIA's own screen run on KDE's window manager so ordinary programs can open beside her? May the tests be run? Should system changes always ask your password? Should MIA keep running when you're signed out?
-0m. [ ] **The graphics card test** (part of Q-49): start the PC from a Fedora 45 KDE USB stick, install nothing, and run MIA's three models to measure their speed. About an hour; a Claude session can talk you through it. It decides Fedora or Ubuntu. **2026-11-22: the stick is here** (Zac: "That USB is for you, it will be for the linux fedora thing and then eventually will house the whole program/OS we build"; the 512 GB removable drive). The Fedora 45 KDE live image is downloaded and checked (Fedora's signed checksum) in Downloads, "MIA OS". Left for you: writing it to the stick needs your Windows yes (an administrator prompt): with Fedora Media Writer, or with Ventoy so the stick keeps room for MIA OS's files later; then start the PC from it.
+0m. [ ] **The graphics card test** (part of Q-49): start the PC from a Fedora 45 KDE USB stick, install nothing, and run MIA's three models to measure their speed. About an hour; a Claude session can talk you through it. It decides Fedora or Ubuntu. **2026-11-22: the stick is here** (Zac: "That USB is for you, it will be for the linux fedora thing and then eventually will house the whole program/OS we build"; the 512 GB removable drive). **2026-12-07: the stick is ready** (Ventoy 1.1.18 on it, the Fedora 45 KDE image copied and checked, the maker's files kept in Downloads\MIA OS\stick-backup). Left for you: open `D:\mia\START_HERE.txt`, Restart (not Shut down), F12, pick the stick, Fedora, and follow the card; the result saves back onto the stick, so no photo is needed.
 0l. [ ] **Prompt 23, Universal Intelligence: four questions** (Q-43 to Q-46, `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` section 13): what the shelf may keep; whether MIA may note which program is in front of you (recommended: not yet); whose browsing Recall may search; when the work runs.
 
 ### Start here (2026-11-08 evening: the short list, in order; everything else is below)

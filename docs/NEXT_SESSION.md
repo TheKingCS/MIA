@@ -5,7 +5,22 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth)*
+*Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth; MIA OS hands H1 to H3)*
+
+**2026-12-07, the PC session (Claude on Opus, at the PC with Zac): MIA uses his computer like he does (DEC-0305).**
+Zac: "the AI should essentially be able to use my computer just like I would"; MIA OS first; "act, ask on risky".
+Plan and progress: `docs/mia_os/MIA_OS_HANDS_PLAN.md` (§5b). Built on this branch:
+- **H1 files** (core/computer_files.py, core/assistant_computer_files_actions.py): ten tools; every change undone
+  exactly (undo_log now also removes folders it made); the Trash and folder moves are cards; "move all the PDFs in
+  there" in one call (the model made names up when it had to name each file). Tried live on the PC.
+- **H2 windows** (core/desktop_windows.py): KWin scripts over D-Bus reporting to the companion. **Passed in a real
+  headless KWin** (the desktop spike's H2 step: list, match, left half, maximise, minimise, focus, close).
+- **H3 inside programs** (os/files/mia-atspi, core/desktop_access.py): AT-SPI through the system's Python, every
+  step sorted by browser_safety.classify. **Passed in a real session** (spike run 47873413136): the order form
+  read, a field filled, Save pressed and its result read back, a changed control refused.
+- Also: Qwen4 tested (QWEN4_EVALUATION §6), the USB stick made (WAITING_ON 0m), Ollama found already on the GPU.
+**Next:** H3 in GTK, Chromium and LibreOffice windows; H5 (jobs of several steps shown as a checklist in Talk); H4 waits on
+WAITING_ON 0zzG. Whether Save should ask every time (today it does) is worth asking Zac once he's tried it.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
