@@ -107,6 +107,13 @@ for f in $(timeout 60 grep -rlI WallpaperPluginId /usr/share/config.kcfg 2>/dev/
 timeout 20 strings /usr/libexec/plasma-login-greeter | grep -E '^(\[)?[A-Z][A-Za-z]+(\])?$' | grep -iE 'greeter|general|theme|wallpaper|users|session' | sort -u | head -n 20 | sed 's/^/  group?: /'
 timeout 20 strings /usr/libexec/plasma-login-greeter | grep -iE 'rc$|\.conf|config' | sort -u | head -n 20 | sed 's/^/  config?: /'
 getent passwd plasmalogin | sed 's/^/  greeter user: /'
+# Qt keeps its string literals as UTF-16, which plain `strings` misses: the config file's name and its groups.
+for b in /usr/libexec/plasma-login-greeter /usr/bin/plasmalogin /usr/bin/plasma-login-wallpaper; do
+  timeout 20 strings -el "$b" 2>/dev/null | grep -iE 'rc$|\.conf|greeter|wallpaper|session|theme|general|users|plasmalogin' \
+    | sort -u | head -n 40 | sed "s|^|  utf16 $(basename $b): |"
+done
+rpm -qa | grep -iE 'login|kcm' | sed 's/^/  package: /'
+ls /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/ 2>/dev/null | grep -iE 'login|sddm' | sed 's/^/  kcm: /'
 cat /usr/lib/systemd/user/plasma-wallpaper.service 2>/dev/null | sed 's/^/  wallpaper.service: /'
 ls /usr/lib/plasmalogin/plasmalogin.conf.d/ 2>/dev/null && cat /usr/lib/plasmalogin/plasmalogin.conf.d/* 2>/dev/null | sed 's/^/  lib conf: /'
 
