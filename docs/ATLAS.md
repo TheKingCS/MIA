@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2311 files, 478,024 lines; 2311 files describe themselves; 25,235 of 25,381 classes and functions are documented.
+2311 files, 478,136 lines; 2311 files describe themselves; 25,239 of 25,385 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-872 files, 262,247 lines; 12,256 of 12,334 classes and functions documented
+872 files, 262,340 lines; 12,259 of 12,337 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -53,7 +53,7 @@
 - `core/assistant_chat.py`: The pure, non-Qt logic for one Assistant chat turn — moved here from `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4, docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py` needed the exact same request-building and tool-call-safety logic as the full-screen Assistant modu
 - `core/assistant_closet_actions.py`: Smart Closet by voice (DEC-0162): "What should I wear today?" "Add my navy hoodie to the closet" "Save the hoodie and jeans as an outfit" "I wore the hoodie and jeans" "Rate that outfit 4 stars" "Laundry's done" "What haven't I worn in ages?"
 - `core/assistant_comm_actions.py`: Assistant tools for the communication gate (core/communication_gate.py, Cognitive Extension slice C): asking what MIA chose not to say, and changing how often she speaks up on her own.
-- `core/assistant_computer_files_actions.py`: The computer's files from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): "open my Downloads", "find the spreadsheet I made last week", "what's in that PDF", "rename it to the date", "make a folder for the taxes and move these into it", "add a line to my shopping list file". Nine tools in the 
+- `core/assistant_computer_files_actions.py`: The computer's files from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): "open my Downloads", "find the spreadsheet I made last week", "what's in that PDF", "rename it to the date", "make a folder for the taxes and move these into it", "add a line to my shopping list file". Ten tools in the `
 - `core/assistant_connection_actions.py`: Connections by voice (DEC-0146, DEC-0125's both-ways rule; the screen is web/connections.html): "don't bring that up" after MIA ties something you said to a project from weeks ago (it runs `connection.decline` on the connection she just raised, or the newest one waiting), and "what connections have 
 - `core/assistant_cooking_actions.py`: Cook mode by voice (DEC-0113 cook mode, DEC-0125: full use both ways). With flour on your hands: "start cooking the chili", "next step", "go back", "what step am I on", "go to step 4", "set a rice timer for 18 minutes", "stop the rice timer", "I made it", "stop cooking". Each tool runs the same acti
 - `core/assistant_correction_actions.py`: Fixing and planning by voice what the screens already let you change (DEC-0125: every action has a voice twin; 2026-11-08). Measuring the screens' 332 action kinds against her tools showed everyday ones with no voice twin: taking something off the grocery list, clearing what's checked off, a pantry 
@@ -191,7 +191,7 @@
 - `core/code_atlas.py`: Documentation for everything MIA is made of (DEC-0104, Zac 2026-11-06: "every line of code ... should have documentation that explains what it is and what it does and how it does it, so that if MIA ever needed to redo this entire process herself, she could. And this should be an ongoing thing").
 - `core/communication_gate.py`: "Know when to speak", slice C of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the one path every proactive (unprompted) message from MIA goes through, so a context-aware assistant never turns into a nag.
 - `core/component_manager.py`: Backs the Component DB (modules/workshop/module.py) — docs/ROADMAP.md milestone 8.3. Same persisted-JSON pattern as core/inventory_manager.py: data/components.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
-- `core/computer_files.py`: MIA's hands on the computer's files (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): from Talk she finds, lists, opens, reads, writes, renames, moves, copies and puts in the Trash the person's own files and folders, the way he would in the file manager. This module is the rules and the doing; the to
+- `core/computer_files.py`: MIA's hands on the computer's files (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): from Talk she finds, lists, opens, reads, writes, renames, moves, copies and puts in the Trash the person's own files and folders, the way he would in the file manager, and moves or copies many at once ("all the PDF
 - `core/condition_watch.py`: "Tell me when..." (brainstorm round 16, 2026-11-25): a condition in his own world he asks her to watch, checked in code every day and said through the communication gate when it comes true. World Intelligence watches the news (core/world_intel); this watches his own records and his forecast:
 - `core/config_manager.py`: Handles reading, writing, and defaulting MIA's configuration.
 - `core/connections.py`: The magic is in the connections (Zac, 2026-11-08). Something said in passing ("picked up chicken feed today") can matter to a project started three weeks ago, an idea set aside, a goal still open. MIA notices that tie, holds it, and brings it up naturally in a later conversation, once, then lets it 
@@ -1174,7 +1174,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1022 files, 131,575 lines; 10,579 of 10,647 classes and functions documented
+1022 files, 131,594 lines; 10,580 of 10,648 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1291,7 +1291,7 @@
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
-- `tests/test_computer_files.py`: Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside text, every write, copy and move put back exactly by "undo that", a
+- `tests/test_computer_files.py`: Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside text, every write, copy and move (one file or all the PDFs at once)
 - `tests/test_condition_watch.py`: "Tell me when..." (core/condition_watch.py, 2026-11-25): his words read in code into a watch on tonight's low, tomorrow's rain, a pantry item, the feed or his supplies; checked each day and said once through the gate (every day it's true when he said "whenever"); kept in his own folder, added and st *(1 undocumented)*
 - `tests/test_config_manager.py`: Unit tests for core.config_manager.ConfigManager.
 - `tests/test_connections.py`: The magic is in the connections (core/connections.py, Zac 2026-11-08): a remark that ties into something started weeks ago is noticed, held, raised once in a later conversation if it fits, then let go. These check the two ways a tie is found (the link graph, shared words), the guards (a week old at 

@@ -4,7 +4,8 @@ core.computer_files
 
 MIA's hands on the computer's files (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): from Talk she finds, lists,
 opens, reads, writes, renames, moves, copies and puts in the Trash the person's own files and folders, the way he
-would in the file manager. This module is the rules and the doing; the tools that call it are in
+would in the file manager, and moves or copies many at once ("all the PDFs in there": `matching`, `move_many`, one
+change that one undo puts back). This module is the rules and the doing; the tools that call it are in
 core/assistant_computer_files_actions.py.
 
 **Where she may reach** (`resolve`): his home folder and the drives plugged in (on MIA OS, /run/media/<him>/...),
@@ -523,6 +524,53 @@ def move_file(source: Path, target: Path) -> str:
     _wrote(target)
     where = "Renamed" if source.parent == target.parent else "Moved"
     return f"{where} {source.name} to {target.name if where == 'Renamed' else target.parent.name + '/' + target.name}."
+
+
+MANY_LIMIT = 200  # files one "move all the PDFs" takes at once
+
+
+def matching(folder: Path, words: str = "", kind: str = "") -> list[Path]:
+    """The files directly in a folder (not in folders below) whose names hold every one of the words and are of the
+    kind ("pdf", "pictures", an ending like "csv"), oldest first, skipping hidden and secret ones."""
+    wanted = [w for w in re.split(r"[\s_\-.]+", str(words or "").lower()) if w]
+    kind = str(kind or "").strip().lower()
+    suffixes = KINDS.get(kind) or KINDS.get(kind.rstrip("s")) or (
+        {"." + kind.lstrip(".")} if kind and kind.lstrip(".").isalnum() else None)
+    found = []
+    for path in folder.iterdir():
+        if not path.is_file() or not visible(path):
+            continue
+        if wanted and not all(w in path.name.lower() for w in wanted):
+            continue
+        if suffixes and path.suffix.lower() not in suffixes:
+            continue
+        found.append(path)
+    return sorted(found, key=lambda p: p.stat().st_mtime)
+
+
+def move_many(paths: list[Path], target: Path, copy: bool = False) -> str:
+    """Moves (or copies) every one of the files into a folder, each kept for undo in the same change, so one "undo
+    that" puts them all back; one already there, or too big to keep for undo, is left and said."""
+    if not paths:
+        raise FileProblem("There are no files like that there.")
+    if len(paths) > MANY_LIMIT:
+        raise FileProblem(f"That's {len(paths)} files; I move up to {MANY_LIMIT} at once. Narrow it down a little.")
+    if target.exists() and not target.is_dir():
+        raise FileProblem(f"{target.name} is a file, not a folder.")
+    _make_folders(target)
+    done, left = [], []
+    for path in paths:
+        try:
+            (copy_file if copy else move_file)(path, target)
+            done.append(path.name)
+        except (FileProblem, NeedsYes):
+            left.append(path.name)
+    verb = "Copied" if copy else "Moved"
+    said = f"{verb} {len(done)} file{'s' if len(done) != 1 else ''} into {target.name}"
+    said += (": " + ", ".join(done[:8]) + ("..." if len(done) > 8 else "")) if done else ""
+    if left:
+        said += f". Left {', '.join(left[:5])} (already there, or too big for me to undo)"
+    return said + ". Say \"undo that\" to put them back."
 
 
 def copy_file(source: Path, target: Path) -> str:

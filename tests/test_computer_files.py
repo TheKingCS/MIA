@@ -4,7 +4,8 @@ tests.test_computer_files
 
 Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she
 may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside
-text, every write, copy and move put back exactly by "undo that", and the Trash and a folder move only ever proposed
+text, every write, copy and move (one file or all the PDFs at once) put back exactly by "undo that", and the Trash
+and a folder move only ever proposed
 as a card. Everything runs in a temporary home; nothing on the real computer is touched.
 """
 
@@ -245,6 +246,24 @@ def test_she_never_moves_or_copies_over_a_file_already_there(his_home, context):
     assert "won't write over it" in _move(context, {"source": "Downloads/a.txt", "target": "Documents"})
     assert "won't write over it" in _copy(context, {"source": "Downloads/a.txt", "target": "Documents"})
     assert (his_home / "Documents" / "a.txt").read_text(encoding="utf-8") == "old"
+
+
+def test_all_the_pdfs_go_into_a_new_folder_at_once_and_one_undo_puts_them_all_back(his_home, context):
+    from core.assistant_computer_files_actions import _move_many
+
+    box = his_home / "Desktop" / "box"
+    box.mkdir()
+    for name in ("feed 1.pdf", "fuel 2.PDF", "notes.txt", "passwords.pdf"):
+        (box / name).write_bytes(b"x")
+    with undo_log.recording("tool", "zac") as change:
+        said = _move_many(context, {"from_folder": "Desktop/box", "kind": "pdf", "to_folder": "Receipts"})
+    assert said.startswith("Moved 2 files into Receipts")
+    assert sorted(p.name for p in (box / "Receipts").iterdir()) == ["feed 1.pdf", "fuel 2.PDF"]
+    assert (box / "notes.txt").exists() and (box / "passwords.pdf").exists()  # a secret-looking name is left
+    _undo(change)
+    assert sorted(p.name for p in box.iterdir()) == ["feed 1.pdf", "fuel 2.PDF", "notes.txt", "passwords.pdf"]
+    assert "no files like that" in _move_many(context, {"from_folder": "Desktop/box", "kind": "mp3",
+                                                        "to_folder": "Music"})
 
 
 def test_a_copy_is_undone_by_removing_only_the_copy(his_home, context):
