@@ -141,3 +141,4 @@
 {"at": "2026-11-07T06:14:56+00:00", "who": "MIA (self-audit)", "action": "audit", "task": "", "detail": "187 code findings, 69 connections to make, 2 tasks opened"}
 {"at": "2026-11-07T06:15:45+00:00", "who": "MIA (self-audit)", "action": "audit", "task": "", "detail": "187 code findings, 65 connections to make, 2 tasks opened"}
 {"at": "2026-12-07T08:46:54+00:00", "who": "claude", "action": "new", "task": "T-0061", "detail": "MIA OS desktop: Plasma in the Aquatic look with MIA built in (D0 to D9)"}
+{"at": "2026-12-07T09:33:39+00:00", "who": "claude", "action": "note", "task": "T-0061", "detail": "D0 done 2026-12-07: all extension points present in the base image (Plasma 6.8.3); MIA's D-Bus service works from PySide6; QML widget's live D-Bus call deferred to D2 in a real session, fallback written. Login manager is plasma-login-manager. Results in the plan's D0 section. Next: D1."}
