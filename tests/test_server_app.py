@@ -18,7 +18,8 @@ only on the PC itself, with the password, and logged (DEC-0126). Your Data
 lists the person's files and exports or deletes the account behind the password.
 Good News Radio's page reports an episode played, only for a signed-in person.
 A selection's actions (the Universal Action Layer) and a taught skill's run are
-checked end to end: nothing changes before the person's yes.
+checked end to end: nothing changes before the person's yes. MIA OS's start-menu
+search (/api/desktop/search, D3) answers only a signed-in person.
 
 Builds a real AppContext via core.core_runtime.build_core_context(),
 same fixture pattern as tests/test_core_runtime.py — proving
