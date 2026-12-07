@@ -14,7 +14,10 @@ echo "== what Fedora already sets in /etc/xdg (the image's copy must keep what m
 for f in kdeglobals plasmarc kwinrc; do
   if [ -f "/etc/xdg/$f" ]; then echo "-- /etc/xdg/$f:"; sed 's/^/  /' "/etc/xdg/$f"; else echo "-- /etc/xdg/$f: none"; fi
 done
-grep -rl LookAndFeelPackage /etc/xdg /usr/share/kde-settings 2>/dev/null | sed 's/^/  sets the look: /'
+for f in $(grep -rl LookAndFeelPackage /etc/xdg /usr/share/kde-settings 2>/dev/null); do
+  echo "  sets the look: $f"; grep -n 'LookAndFeelPackage\|ColorScheme' "$f" | sed 's/^/    /'
+done
+grep -rh 'XDG_CONFIG_DIRS' /etc/profile.d /usr/share/kde-settings /etc/xdg/plasma-workspace 2>/dev/null | sed 's/^/  /' | head -n 5
 
 echo "== placed as the image places them"
 cp -r /plasma/color-schemes/. /usr/share/color-schemes/
@@ -38,9 +41,12 @@ echo "== a new account's first Plasma session, headless"
 id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
 mkdir -p /run/user/look && chown look /run/user/look && chmod 700 /run/user/look
 for tool in kwin_wayland plasmashell spectacle; do command -v "$tool" >/dev/null && say "$tool" yes || say "$tool" no; done
+# kwin_wayland carries file capabilities (to raise its priority) that a container refuses to exec ("Operation not
+# permitted", the first D1 run): a plain copy, without them, runs the same compositor.
+cp "$(command -v kwin_wayland)" /usr/local/bin/kwin_wayland_plain
 runuser -u look -- env HOME=/home/look XDG_RUNTIME_DIR=/run/user/look KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 \
   QT_QUICK_BACKEND=software KWIN_COMPOSE=Q dbus-run-session -- \
-  kwin_wayland --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
+  kwin_wayland_plain --virtual --width 1920 --height 1080 --no-lockscreen --exit-with-session \
   "bash -c 'plasmashell >/tmp/plasmashell.log 2>&1 & sleep 40; spectacle --background --nonotify --fullscreen --output /home/look/desktop.png >/tmp/spectacle.log 2>&1; sleep 3'" \
   >/tmp/kwin.log 2>&1
 if [ -s /home/look/desktop.png ]; then

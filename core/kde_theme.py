@@ -274,7 +274,7 @@ def files(theme_id: str = THEME_ID) -> dict[str, str]:
                              "Description": "MIA OS: a Windows-like desktop in the Aquatic look, with MIA built in.",
                              "Authors": [{"Name": "MIA"}], "Version": "1", "Website": ""},
                  "X-Plasma-APIVersion": "2"}
-    meta_wall = {"KPlugin": {"Id": WALLPAPER, "Name": "MIA Aquatic", "Authors": [{"Name": "MIA"}],
+    meta_wall = {"KPackageStructure": "Wallpaper/Images", "KPlugin": {"Id": WALLPAPER, "Name": "MIA Aquatic", "Authors": [{"Name": "MIA"}],
                              "License": "", "Version": "1"}}
     scheme = color_scheme(p)
     dt = f"desktoptheme/{DESKTOP_THEME}"
