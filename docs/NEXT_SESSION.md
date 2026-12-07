@@ -357,12 +357,15 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   **Desktop build, 2026-12-07 (while Zac was away):** D1 look (core/kde_theme.py -> os/plasma/: scheme, glass
   theme, wallpaper, global theme with a bottom taskbar, splash, app icons), D2 companion (org.mia.Desktop),
   D3 search (core/desktop_search.py + os/files/mia-krunner), D4 app entries and windows (core/desktop_entries.py,
-  gui/app_window.py) are built and checked in the base image (spike workflow). Left: the orb widget (D2), the
-  login screen look (D1), D5 to D9, and the VM checks. The VM run on this branch (started by hand,
+  gui/app_window.py) are built and checked in the base image (spike workflow); then D5 notifications in Plasma's
+  tray (core/desktop_notify.py + the companion's Notify, "Why?" opens her page), D6 the file manager (right-click
+  Ask/Keep/Receipt through os/files/mia-file, her Place, a new read_my_file tool) and D7 the switch (Plasma the
+  default login, "MIA (full screen)" kept, Meta+M toggles full-screen MIA, "Back to the desktop"). Progress per
+  stage in the plan's "D5 to D7 progress". Left: the orb widget (D2), the login screen look (D1), D8, D9, and the
+  VM checks. The VM run on this branch (started by hand,
   mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be
-  tried in the VM's real session at D2 (fallback written). **Next: D1, the Aquatic look** (login screen is
-  plasma-login-manager). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the
+  tried in the VM's real session at D2 (fallback written). With Zac at the PC today: reinstall Ollama (0zz9), the Qwen4 test (0zzF), the
   graphics card test from the USB stick (0m).
   Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
   Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a

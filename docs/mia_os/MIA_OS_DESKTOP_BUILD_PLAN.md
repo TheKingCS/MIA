@@ -217,6 +217,27 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
 - His second monitor's ambient view (DEC-0231) keeps working in both.
 - **Done when:** in the VM, the shortcut opens full-screen MIA and "Back to the desktop" returns to the open windows.
 
+#### D5 to D7 progress (2026-12-07)
+
+- **D5, notifications** (`core/desktop_notify.py`): every notification she raises (`notification.created`, so only
+  what passed her gate or is a direct reply, alarm or warning) is also posted to Plasma's notification service, by
+  `gdbus` from her runtime: through the companion's `Notify(title, message, id)`, which adds "Open" and "Why?" (both
+  open her Notifications page; the companion watches the desktop's `ActionInvoked` with `gdbus monitor`, since
+  PySide6's D-Bus can't send the unsigned numbers Notify needs), else straight to the desktop without actions.
+  **Left:** reading other apps' notifications into her page (DEC-0232), the "2 need you" chip, and the VM check.
+- **D6, files** (`os/files/mia-file`, `os/files/org.mia.servicemenu.desktop`, `os/files/org.mia.receipt.desktop`,
+  `core/desktop_places.py`): "Ask MIA about this" saves the file in his MIA files and opens Talk asking her to read
+  it (a new `read_my_file` tool, observe tier, the text framed as outside text); "Keep in MIA" saves it there;
+  "Read this receipt" (pictures and PDFs only) sends it to her inbox, which waits for his yes as before. Her folder
+  is a Place named "MIA · Kept", added to his Places file by her runtime once Plasma has made that file (on the very
+  first login it appears from the next one, so Plasma's own default Places aren't lost). Checked in the base image
+  by `os/poc/desktop/files.sh`. **Left:** the VM check (right-click a PDF).
+- **D7, the switch** (`os/files/mia-login.conf`, `os/files/mia-fullscreen`, `os/files/org.mia.fullscreen.desktop`,
+  `os/files/kglobalshortcutsrc`, `gui/os_shell.py --over-desktop`): the login's default is Plasma; "MIA (full
+  screen)" stays as the second entry (Zac, question 1). Meta+M (question 2) toggles full-screen MIA over the
+  desktop; its "Back to the desktop" button or Ctrl+Escape closes it. **Left:** "MIA, full screen" by voice, the
+  orb's menu entry, and the VM check.
+
 ### D8. The finishing touches from the mockup
 
 - The **"Today" card** on the desktop: a desktop widget showing her greeting, what needs him and the night's
