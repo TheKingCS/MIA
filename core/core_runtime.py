@@ -409,7 +409,8 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
 
 def _register_core_assistant_actions(context: AppContext) -> None:
     """Registers Core's curated Assistant action subset — see this module's docstring (the inventory look-up hears
-    "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes the read
+    "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes her
+    hands on his files and the desktop's windows (DEC-0305), and the read
     tools
     for what going off grid costs (core/offgrid_cost), what homestead goods sell for (core/farm_prices), a log's
     board feet and a sawmill's sums (core/log_scale), fill-ups and gas mileage (core/fuel_log), the jars a bushel makes
@@ -595,6 +596,12 @@ def _register_core_assistant_actions(context: AppContext) -> None:
 
     register_more_twins_actions(registry)  # remember, orders paid, weigh-ins, missions, journal lines (DEC-0125)
     register_records_actions(registry)  # Insurance, Kept, Operating Journal, Play, Files by voice (DEC-0125)
+    from core.assistant_computer_files_actions import register_computer_files_actions
+
+    register_computer_files_actions(registry)  # her hands on his files and folders (DEC-0305 H1)
+    from core.assistant_window_actions import register_window_actions
+
+    register_window_actions(registry)  # her hands on the desktop's windows (DEC-0305 H2)
     from core.assistant_energy_actions import register_energy_actions
 
     register_energy_actions(registry)  # solar, generator, propane: read and logged by voice (DEC-0125)

@@ -54,6 +54,14 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     "model.remove": ("device", "compensable", "removes one of her models from the model server; it can be fetched again"),
     "model.fetch": ("device", "compensable", "downloads one of her models again into the model server; it can be removed"),
     "library.fetch": ("device", "compensable", "downloads reference packs into her offline library; each can be deleted"),
+    # DEC-0305 H1: his own files and folders on the computer (core/computer_files.py), outside MIA's stores
+    "computer.trash": ("device", "compensable", "puts one of his files or folders in the desktop's Trash; he can "
+                                                "restore it from there"),
+    "computer.move_folder": ("device", "compensable", "moves or renames one of his folders (or a very big file); "
+                                                      "moving it back reverses it"),
+    # DEC-0305 H2: a window on the desktop, through KWin
+    "desktop.close_window": ("device", "compensable", "asks a program with unsaved work to close (it asks about "
+                                                      "saving); the program can be opened again"),
     # device: can't be put back
     "myfile.delete": ("device", "irreversible", "deletes one of his files or folders for good"),
     # his 3D printer (core/printer.py): plastic laid down can't be taken back

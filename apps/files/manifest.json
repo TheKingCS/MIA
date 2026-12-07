@@ -12,7 +12,8 @@
   "retired": false,
   "ask": "What's in my MIA folder?",
   "domains": [
-    "files"
+    "files",
+    "computer_files"
   ],
   "entry": "web:files.html",
   "components": {
@@ -33,20 +34,42 @@
   },
   "capabilities": {
     "tools": [
+      "copy_computer_file",
+      "find_computer_files",
       "find_my_files",
-      "read_my_file"
+      "list_computer_folder",
+      "make_computer_folder",
+      "move_computer_file",
+      "open_on_computer",
+      "read_computer_file",
+      "read_my_file",
+      "trash_computer_file",
+      "write_computer_file"
     ],
     "actions": [
+      "computer.move_folder",
+      "computer.trash",
       "myfile.delete",
       "myfile.folder",
       "myfile.rename"
     ],
     "tiers": {
+      "computer.move_folder": "act_with_approval",
+      "computer.trash": "act_with_approval",
+      "copy_computer_file": "act_within_grant",
+      "find_computer_files": "observe",
       "find_my_files": "observe",
+      "list_computer_folder": "observe",
+      "make_computer_folder": "act_within_grant",
+      "move_computer_file": "act_within_grant",
       "myfile.delete": "act_with_approval",
       "myfile.folder": "act_within_grant",
       "myfile.rename": "act_within_grant",
-      "read_my_file": "observe"
+      "open_on_computer": "act_within_grant",
+      "read_computer_file": "observe",
+      "read_my_file": "observe",
+      "trash_computer_file": "act_with_approval",
+      "write_computer_file": "act_within_grant"
     },
     "outside": []
   },

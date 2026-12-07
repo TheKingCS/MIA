@@ -93,7 +93,7 @@ def _full_screen(context, arguments: dict) -> str:
     try:
         done = subprocess.run(["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.mia.Desktop",
                                "--object-path", "/", "--method", "org.mia.Desktop.FullScreen"],
-                              capture_output=True, check=False, timeout=8)
+                              capture_output=True, check=False, timeout=8, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except (OSError, subprocess.TimeoutExpired):
         return "I couldn't reach the desktop just now. Meta+M does the same."
     if done.returncode != 0:

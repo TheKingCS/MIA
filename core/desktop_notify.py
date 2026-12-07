@@ -60,7 +60,7 @@ def send(title: str, message: str, notification_id: str = "") -> bool:
     to_companion, to_desktop = commands(title, message, notification_id)
     for argv in (to_companion, to_desktop):
         try:
-            done = subprocess.run(argv, capture_output=True, text=True, timeout=TIMEOUT + 1, check=False)
+            done = subprocess.run(argv, capture_output=True, text=True, timeout=TIMEOUT + 1, check=False, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, subprocess.TimeoutExpired):
             continue
         if done.returncode == 0:

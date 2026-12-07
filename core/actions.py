@@ -583,6 +583,10 @@ import core.sensors  # noqa: E402,F401  (sensor.remove: a sensor that sends its 
 import core.lab_actions  # noqa: E402,F401  (the development lab, DEC-0058)
 import core.first_boot  # noqa: E402,F401  (meeting MIA, docs/GLASSES_FIRST_BOOT_PLAN.md)
 import core.trip_packing  # noqa: E402,F401  (gear.copy_last: a trip's packing list from the last like one)
+import core.computer_files  # noqa: E402,F401  (computer.trash, computer.move_folder: his files, DEC-0305)
+import core.desktop_windows  # noqa: E402  (desktop.close_window: a window with unsaved work, DEC-0305)
+
+core.desktop_windows.register(ACTION_TYPES, ActionType)
 
 
 # ------------------------------------------------------------------ the five steps

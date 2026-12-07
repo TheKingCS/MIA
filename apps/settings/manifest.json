@@ -17,7 +17,8 @@
     "starters",
     "humor",
     "backup",
-    "answer_style"
+    "answer_style",
+    "windows"
   ],
   "entry": "qt",
   "components": {
@@ -39,6 +40,8 @@
       "add_starter_set",
       "adjust_theme",
       "answer_two_ways",
+      "arrange_window",
+      "close_window",
       "delete_picture",
       "delete_theme",
       "design_theme",
@@ -48,6 +51,7 @@
       "get_app_focus",
       "get_backup_status",
       "list_mia_voices",
+      "list_open_windows",
       "list_starter_sets",
       "mix_themes",
       "open_linux_app",
@@ -55,6 +59,7 @@
       "paint_picture",
       "pair_device",
       "pocket_access",
+      "put_windows_back",
       "read_screen",
       "remove_ai_model",
       "reset_answer_style",
@@ -72,15 +77,19 @@
       "set_text_size",
       "theme_from_picture",
       "tweak_theme",
-      "use_backdrop"
+      "use_backdrop",
+      "windows_side_by_side"
     ],
     "actions": [
       "app.favorite",
       "app.visibility",
       "connect.file",
       "connect.rental_calendar",
+      "desktop.close_window",
+      "device.pair",
       "model.fetch",
       "model.remove",
+      "pocket.access",
       "profile.edit",
       "setting.set",
       "starter.add",
@@ -93,9 +102,7 @@
       "system.restart_service",
       "theme.delete",
       "theme.import",
-      "theme.save",
-      "device.pair",
-      "pocket.access"
+      "theme.save"
     ],
     "tiers": {
       "add_starter_set": "act_within_grant",
@@ -103,11 +110,14 @@
       "answer_two_ways": "act_within_grant",
       "app.favorite": "act_within_grant",
       "app.visibility": "act_within_grant",
+      "arrange_window": "act_within_grant",
+      "close_window": "act_with_approval",
       "connect.file": "act_within_grant",
       "connect.rental_calendar": "act_within_grant",
       "delete_picture": "act_with_approval",
       "delete_theme": "act_with_approval",
       "design_theme": "act_within_grant",
+      "desktop.close_window": "act_with_approval",
       "device.pair": "act_with_approval",
       "fetch_ai_model": "act_with_approval",
       "full_screen_mia": "act_within_grant",
@@ -115,6 +125,7 @@
       "get_app_focus": "observe",
       "get_backup_status": "observe",
       "list_mia_voices": "observe",
+      "list_open_windows": "observe",
       "list_starter_sets": "observe",
       "mix_themes": "act_within_grant",
       "model.fetch": "act_with_approval",
@@ -126,6 +137,7 @@
       "pocket.access": "act_with_approval",
       "pocket_access": "act_with_approval",
       "profile.edit": "act_with_approval",
+      "put_windows_back": "act_within_grant",
       "read_screen": "observe",
       "remove_ai_model": "act_with_approval",
       "reset_answer_style": "act_with_approval",
@@ -155,7 +167,8 @@
       "theme.save": "act_within_grant",
       "theme_from_picture": "act_within_grant",
       "tweak_theme": "act_within_grant",
-      "use_backdrop": "act_within_grant"
+      "use_backdrop": "act_within_grant",
+      "windows_side_by_side": "act_within_grant"
     },
     "outside": []
   },

@@ -32,8 +32,9 @@ ICON = "mia-mia"
 
 
 def href_of(folder: Path) -> str:
-    """Pure logic. A folder as the file:// address a Place uses (spaces and the like percent-encoded)."""
-    return "file://" + quote(str(Path(folder)))
+    """Pure logic. A folder as the file:// address a Place uses (forward slashes, spaces and the like
+    percent-encoded), the same whichever system works it out."""
+    return "file://" + quote(Path(folder).as_posix())
 
 
 def with_place(xbel: str, href: str, title: str = TITLE, icon: str = ICON) -> Optional[str]:
