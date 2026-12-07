@@ -11,6 +11,8 @@ sheet's words). From his own records:
 - `biggest`: the biggest category in the period (this year when none is said);
 - `shop_made`: the workshop ledger's revenue, expenses and profit in the period (core/ledger_manager).
 - `sold_of`: one product's units sold and their money in the period ("how many birdhouses have I sold?").
+- `sold_in`: everything sold in the period ("what did I sell at the market last week?", sweep 165): products by
+  units with their money, other income by what it was for, and the total (`SOLD_ASK` is its question).
 - `compare`: this month so far against last month at the same day, and last month whole, with the categories
   that moved most, or one category's (brainstorm round 19: "did I spend more this month than last month?" got "I
   don't have last month's spending").
@@ -447,6 +449,53 @@ def sold_of(context, product, words: str = "", today: Optional[date] = None) -> 
         return (f"No {product.name} sales logged {said_when}. Tell me when you sell one (\"I sold 2 {product.name.lower()}s "
                 f"for {_money(80)}\") and I'll keep count.")
     return f"{units:g} {product.name} sold {said_when}, {_money(money_in)} in all."
+
+
+SOLD_ASK = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:sell|sold)(?: at (?:the )?(?:farmers'? )?(?:market|"
+                      r"shop|stand|sale|fair))?(?P<when> (?:today|yesterday|this (?:week|month|year)|last (?:week|month|"
+                      r"year)|in (?:january|february|march|april|may|june|july|august|september|october|november|"
+                      r"december)(?: \d{4})?))\s*[?.!]*\s*$", re.I)
+
+
+def sold_in(context, words: str, today: Optional[date] = None) -> str:
+    """For "what did I sell at the market last week?" (sweep 165, 2026-12-07: it went to the model): every sale the
+    ledger holds for the period said, products by units with what they brought in, then other income by what it was
+    for, biggest first, and the total. Only revenue: money moved between his own accounts is never in the ledger."""
+    today = today or date.today()
+    found = period(words, today)
+    if found is None:
+        return "Which time: today, last week, this month?"
+    start, end, label = found
+    ledger = getattr(context, "ledger", None)
+    if ledger is None:
+        return "The workshop ledger isn't on this MIA."
+    s, e = start.isoformat(), end.isoformat()
+    said_when = label if label.split()[0].lower() in ("this", "last", "today", "yesterday", "so") else f"in {label}"
+    rows = [x for x in ledger.all_revenue() if s <= (x.date or "")[:10] <= e]
+    if not rows:
+        return (f"No sales logged {said_when}. Tell me as you sell (\"sold 3 dozen eggs for {_money(15)}\") and I'll "
+                "keep them.")
+    products = getattr(context, "products", None)
+    units, money_in, other = {}, {}, {}
+    for x in rows:
+        if x.product_id and (x.quantity_sold or 0) > 0:
+            units[x.product_id] = units.get(x.product_id, 0) + (x.quantity_sold or 0)
+            money_in[x.product_id] = money_in.get(x.product_id, 0) + (x.amount or 0)
+        else:
+            what = (x.description or "other income").strip()
+            other[what] = other.get(what, 0) + (x.amount or 0)
+
+    def name(pid: str) -> str:
+        """The product's name, or that it's no longer on the list."""
+        got = products.get_product(pid) if products is not None and hasattr(products, "get_product") else None
+        return got.name if got is not None else "a product no longer listed"
+
+    parts = [f"{units[p]:g} {name(p)} ({_money(money_in[p])})" for p in sorted(units, key=lambda p: -money_in[p])]
+    parts += [f"{w} ({_money(a)})" for w, a in sorted(other.items(), key=lambda kv: -kv[1])]
+    total = sum(x.amount or 0 for x in rows)
+    shown = parts[:8]
+    more = f", and {len(parts) - 8} more" if len(parts) > 8 else ""
+    return f"You sold {said_when}: " + "; ".join(shown) + more + f". {_money(total)} in all."
 
 
 FIXED = {"Mortgage/Rent", "Insurance", "Taxes", "Bank Fees", "Medical", "Debt Payment"}  # never a cut

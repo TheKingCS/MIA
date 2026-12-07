@@ -5526,8 +5526,9 @@ def _own_tool_reply(context, prompt: str):
     off the card or the truck first?" his own debts compared (get_debt_payoff_plan), his reminders listed and one
     cancelled by its words (never all on one sentence), "good morning" back in kind with the day, and "what did I do
     yesterday?" (or this week, or last week: sweep 165) (core/reminders_view), his hens counted or when they came
-    (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), and last, after every other route,
-    one thing in his pantry (core/pantry_said), "what's due this month?" to the month's end, overdue first
+    (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), "what did I sell last week?" the
+    period's sales (core/money_periods.sold_in), and last, after every other route, a build's materials, lumber,
+    tools or progress (core/build_questions), his hay (core/hay_said) and one thing in his pantry (core/pantry_said), "what's due this month?" to the month's end, overdue first
     (core/assistant_today_actions.due_through), and the automation asks she can't or mustn't claim (core/reminders_view:
     "stop reminding me to ..." only stops one that's there, "when did I last change the oil?" from his maintenance
     record (or his history: "when did I last work out?"), "remind me in 2 hours to ..." (or "an hour and a half") with the clock worked out, spending tracked automatically, a morning routine,
@@ -5685,6 +5686,16 @@ def _own_tool_reply(context, prompt: str):
             return money_periods.afford(context, float(once.group("amount").replace(",", "")))
         except Exception:
             log.exception("Couldn't say whether it's affordable")
+            return None
+    from core import money_periods as _mp
+
+    sold_when = _mp.SOLD_ASK.match(said)
+    if sold_when:  # "what did I sell at the market last week?": the period's sales what sold, before the shop's totals
+        # (money_periods.sold_in, sweep 165)
+        try:
+            return _mp.sold_in(context, sold_when.group("when"))
+        except Exception:
+            log.exception("Couldn't list the period's sales")
             return None
     asked = _SHOP_MADE.match(said) or _BIGGEST_CATEGORY.match(said) or _SPENT_PERIOD.match(said)
     if asked:  # money over a period (core/money_periods), only when what follows is a period
@@ -6405,10 +6416,10 @@ def _own_tool_reply(context, prompt: str):
     if found is None:
         # last, one thing in his pantry asked plainly (core/pantry_said, sweep 165), after every other route had its
         # chance: "how many jars of salsa do I have?"
-        from core import pantry_said
+        from core import build_questions, hay_said, pantry_said
 
-        try:
-            return pantry_said.said(context, said)
+        try:  # then a build's needs and his hay (core/build_questions, core/hay_said; sweep 165)
+            return build_questions.said(context, said) or hay_said.said(context, said) or pantry_said.said(context, said)
         except Exception:  # noqa: BLE001 - the model answers instead
             log.exception("Couldn't read the pantry")
             return None
