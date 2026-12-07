@@ -26,6 +26,13 @@ cp -r /plasma/desktoptheme/. /usr/share/plasma/desktoptheme/
 cp -r /plasma/look-and-feel/. /usr/share/plasma/look-and-feel/
 cp -r /plasma/wallpapers/. /usr/share/wallpapers/
 cp -r /plasma/xdg/. /etc/xdg/
+mkdir -p /usr/share/plasma/plasmoids && cp -r /plasma/plasmoids/. /usr/share/plasma/plasmoids/
+mkdir -p /usr/share/icons && cp -r /plasma/icons/. /usr/share/icons/
+kpackagetool6 --type Plasma/Applet --show org.mia.orb >/tmp/orb.log 2>&1 \
+  && echo "D1 orb-widget-package: yes" || { echo "D1 orb-widget-package: no"; sed 's/^/  /' /tmp/orb.log; }
+ls /usr/lib64/qt6/qml/org/kde/plasma/plasma5support >/dev/null 2>&1 \
+  && echo "D1 plasma5support-qml (the orb's command source): yes" || echo "D1 plasma5support-qml: no"
+command -v gdbus >/dev/null && echo "D1 gdbus: yes" || echo "D1 gdbus: no"
 kpackagetool6 --type Plasma/LookAndFeel --show org.mia.aquatic >/tmp/lf.log 2>&1 \
   && say look-and-feel-package "yes" || { say look-and-feel-package "no"; sed 's/^/  /' /tmp/lf.log; }
 kpackagetool6 --type Plasma/Theme --show mia-aquatic >/tmp/dt.log 2>&1 \

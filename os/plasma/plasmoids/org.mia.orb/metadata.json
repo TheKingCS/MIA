@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.mia.orb",
+    "Name": "MIA",
+    "Description": "Her orb: click to talk to MIA.",
+    "Icon": "mia-mia",
+    "Authors": [
+      {
+        "Name": "MIA"
+      }
+    ],
+    "Version": "1",
+    "Website": "",
+    "Category": "Utilities"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
