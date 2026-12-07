@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth)*
+*Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth)*
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
@@ -344,6 +344,16 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   Sweep 163: the books he finished (did_it.books_said, 0080d9c0). "quiz me" is the model's by design: it opens the
   textbook quiz mode (core/conversation_modes QUIZ), and "quiz me on first aid" a drill (core/drills). Every miss
   from the 2026-12-04 fifty-sentence sweep is now answered or decided; next sweep: a fresh list of his questions.
+  Sweep 164: his shop asked plainly (a product's cost, hour and time, open orders; 4b467d61).
+  Sweep 165 (2026-12-07, a cloud session: tools/turn_probe runs there through tools.cloud_tests.stub_missing(), a
+  three-line wrapper): his hens counted and when they came (flock.hens_said, never an age it doesn't know), one
+  crop's year and its planting (harvest_log.crop_said), the week's wins this week and last (reminders_view.week),
+  meat in the freezer, one thing in his pantry (core/pantry_said, asked last). Left to the model, each checked:
+  "how many eggs did we get this week?" with no flock (get_eggs leaves it to the pantry: fine with a flock),
+  propane and the water tank (only for a source he tracks), "this weekend" (the question plan's). Still open, a
+  fresh look each: what he sold last week (no sales-by-period answer yet), a goat's due date (no breeding record
+  exists: animal_facts needs the date said), hay on hand and how long it lasts (no hay store; the inventory?), a
+  build's progress, materials, enough lumber and tools to borrow (project_needs / what_can_i_build by name).
   **MIA Pocket** (the 3DS, devices/pocket/): Phase 2 built (2026-12-04, 93ae09c6): the PC's /api/pocket/v1 on its
   own listener (Settings > MIA Pocket, off by default), pairing by a code, and the 3DS's net/json/store/link wired
   into Home and Chat; the link's C is also run against the real server (tests/test_pocket_client_sim.py, needs

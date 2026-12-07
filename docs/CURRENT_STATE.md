@@ -2,8 +2,12 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth), by
+session. Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth), by
 claude.*
+
+**Latest (2026-12-07, sweep 165):** fifty homestead questions through a whole turn; his hens, one crop's harvest and
+planting, the week's wins, the freezer's meat and the pantry now answered from his records (c8a260d). Open misses are
+listed in `docs/NEXT_SESSION.md` under sweep 165.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
