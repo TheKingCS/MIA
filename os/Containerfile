@@ -65,6 +65,8 @@ COPY os/plasma/wallpapers/ /usr/share/wallpapers/
 COPY os/plasma/xdg/ /etc/xdg/
 COPY os/plasma/icons/ /usr/share/icons/
 COPY os/plasma/plasmoids/ /usr/share/plasma/plasmoids/
+# Her interface sounds as the desktop's sound theme "mia" (D8, core/kde_sounds.py; xdg/kdeglobals names it).
+RUN cd /usr/lib/mia && /usr/lib/mia/venv/bin/python -m core.kde_sounds /usr/share/sounds/mia
 
 # Her part of the start menu's search (D3): a KRunner D-Bus runner, started by D-Bus on the first search, on
 # Fedora's own Python and D-Bus library; it asks her runtime (/api/desktop/search) and opens only her pages or Talk.

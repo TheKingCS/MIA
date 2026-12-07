@@ -29,6 +29,8 @@ log = get_logger(__name__)
 
 TIMEOUT = 5
 MAX_TEXT = 400  # Plasma shows a few lines; her page has the whole message
+# Her app's entry, and her "message" tone from the desktop's sound theme (core/kde_sounds.py, D8).
+HINTS = "{'desktop-entry': <'org.mia.notifications'>, 'sound-name': <'message-new-instant'>}"
 
 
 def _clip(text: str, limit: int = MAX_TEXT) -> str:
@@ -39,8 +41,8 @@ def _clip(text: str, limit: int = MAX_TEXT) -> str:
 
 def commands(title: str, message: str, notification_id: str) -> tuple[list[str], list[str]]:
     """Pure logic. The two gdbus calls: her companion's Notify (with the id, for its "Why?"), and the desktop's own
-    Notify as the fallback (her name and icon, no actions, the desktop's usual timeout). Each argument is its own
-    argv item: nothing in a title or message is ever read by a shell."""
+    Notify as the fallback (her name and icon, her "message" tone (HINTS), no actions, the desktop's usual
+    timeout). Each argument is its own argv item: nothing in a title or message is ever read by a shell."""
     title, message = _clip(title, 120), _clip(message)
     to_companion = ["gdbus", "call", "--session", "--timeout", str(TIMEOUT), "--dest", "org.mia.Desktop",
                     "--object-path", "/", "--method", "org.mia.Desktop.Notify", title, message,
@@ -48,7 +50,7 @@ def commands(title: str, message: str, notification_id: str) -> tuple[list[str],
     to_desktop = ["gdbus", "call", "--session", "--timeout", str(TIMEOUT), "--dest", "org.freedesktop.Notifications",
                   "--object-path", "/org/freedesktop/Notifications", "--method",
                   "org.freedesktop.Notifications.Notify", "MIA", "0", "mia-mia", title, message, "[]",
-                  "{'desktop-entry': <'org.mia.notifications'>}", "-1"]
+                  HINTS, "-1"]
     return to_companion, to_desktop
 
 

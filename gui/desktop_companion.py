@@ -82,15 +82,17 @@ def talk_geometry(screen_x: int, screen_y: int, screen_w: int, screen_h: int) ->
 
 
 NOTIFY_ACTIONS = "['default', 'Open', 'why', 'Why?']"
+NOTIFY_HINTS = "{'desktop-entry': <'org.mia.notifications'>, 'sound-name': <'message-new-instant'>}"
 
 
 def notify_command(title: str, message: str) -> list:
     """Pure logic. The gdbus call that shows one of her notifications in the desktop's tray with "Open" (a click on
-    it) and "Why?", her name and icon; each part its own argument, never read by a shell."""
+    it) and "Why?", her name and icon, and her "message" tone (core/kde_sounds.py); each part its own argument,
+    never read by a shell."""
     return ["gdbus", "call", "--session", "--timeout", "5", "--dest", "org.freedesktop.Notifications",
             "--object-path", "/org/freedesktop/Notifications", "--method", "org.freedesktop.Notifications.Notify",
             "MIA", "0", "mia-mia", str(title or "")[:120], str(message or "")[:400], NOTIFY_ACTIONS,
-            "{'desktop-entry': <'org.mia.notifications'>}", "-1"]
+            NOTIFY_HINTS, "-1"]
 
 
 def notification_id(reply: str) -> Optional[int]:

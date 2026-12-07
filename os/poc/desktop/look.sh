@@ -86,6 +86,15 @@ QTimer.singleShot(1500, grab)
 app.exec()
 PY
 
+echo "== the login screen (D1's last part): how plasma-login-manager is themed"
+rpm -q plasma-login-manager 2>&1 | sed 's/^/  /'
+rpm -ql plasma-login-manager 2>/dev/null | grep -Ev '/locale/|/doc/|\.mo$' | head -n 60 | sed 's/^/  file: /'
+for f in /usr/lib/plasmalogin.conf.d/* /etc/plasmalogin.conf /usr/share/plasma-login-manager/*.conf; do
+  [ -f "$f" ] && { echo "  -- $f"; grep -v '^\s*$' "$f" | head -n 40 | sed 's/^/    /'; }
+done
+ls /usr/share/plasma/look-and-feel/*/contents/ 2>/dev/null | sed 's/^/  laf: /' | head -n 30
+plasmalogin --help 2>&1 | head -n 15 | sed 's/^/  help: /'
+
 echo "== a new account's first Plasma session, headless"
 id look >/dev/null 2>&1 || useradd -m look 2>/dev/null
 mkdir -p /run/user/look && chown look /run/user/look && chmod 700 /run/user/look

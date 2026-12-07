@@ -9,3 +9,6 @@ Theme=breeze-dark
 [KDE]
 LookAndFeelPackage=org.mia.aquatic
 widgetStyle=Breeze
+
+[Sounds]
+Theme=mia

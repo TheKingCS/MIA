@@ -28,7 +28,8 @@ What it makes (`files()`, path -> text, pure):
 - `icons/hicolor/scalable/apps/mia-<name>.svg`: her apps' icons for the start menu and the taskbar (D4): each line
   icon from web/icons.js (`web_icons`) in the accent on a glass tile.
 - `xdg/kdeglobals`, `xdg/plasmarc`, `xdg/kwinrc`, `xdg/ksplashrc`: the system defaults that make it the look for
-  every new account (he can still change any of it in System Settings).
+  every new account (he can still change any of it in System Settings); kdeglobals also names her sound theme,
+  "mia", which core/kde_sounds.py writes when the image is built (D8).
 
 Fonts: Inter for text, JetBrains Mono for the small labels (Fedora's own packages, D0), standing in for Aquatic's
 Segoe UI Variable, which isn't on Linux.
@@ -556,7 +557,7 @@ PlasmoidItem {{
 def files(theme_id: str = THEME_ID) -> dict[str, str]:
     """Pure logic. Every generated file, path (under os/plasma/) -> text: the scheme, the desktop theme, the
     wallpaper, the global theme with its layout and splash, her orb widget, her Today card and status line widgets
-    (D8), her app icons, and the system defaults."""
+    (D8), her app icons, and the system defaults (naming her sound theme, core/kde_sounds.py)."""
     p = palette(theme_id)
     meta_desktop = {"KPlugin": {"Id": DESKTOP_THEME, "Name": "MIA Aquatic",
                                 "Description": "Graphite glass with a cyan edge: MIA OS's taskbar and popups.",
@@ -627,7 +628,8 @@ def files(theme_id: str = THEME_ID) -> dict[str, str]:
         f"look-and-feel/{LOOK}/contents/layouts/org.kde.plasma.desktop-layout.js": layout_js(),
         f"look-and-feel/{LOOK}/contents/splash/Splash.qml": splash_qml(p),
         "xdg/kdeglobals": (f"[General]\nColorScheme={SCHEME}\nfont={FONT}\nfixed={FIXED_FONT}\n\n"
-                           f"[Icons]\nTheme=breeze-dark\n\n[KDE]\nLookAndFeelPackage={LOOK}\nwidgetStyle=Breeze\n"),
+                           f"[Icons]\nTheme=breeze-dark\n\n[KDE]\nLookAndFeelPackage={LOOK}\nwidgetStyle=Breeze\n\n"
+                           f"[Sounds]\nTheme=mia\n"),
         "xdg/plasmarc": f"[Theme]\nname={DESKTOP_THEME}\n",
         "xdg/kwinrc": "[Plugins]\nblurEnabled=true\ncontrastEnabled=true\n",
         "xdg/ksplashrc": f"[KSplash]\nEngine=KSplashQML\nTheme={LOOK}\n",

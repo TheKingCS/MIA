@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2300 files, 474,832 lines; 2300 files describe themselves; 25,031 of 25,177 classes and functions are documented.
+2302 files, 475,002 lines; 2302 files describe themselves; 25,039 of 25,185 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-865 files, 259,974 lines; 12,136 of 12,214 classes and functions documented
+866 files, 260,105 lines; 12,141 of 12,219 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -396,6 +396,7 @@
 - `core/job_quote.py`: A quote from a job's words (brainstorm round 14; Zac's vision: "my businesses skills ... automation of as much as possible"): "write a quote for Sarah's 12 by 16 deck" works the job out in code and drafts the quote for his yes.
 - `core/journal_manager.py`: Backs the Notes module (modules/notes/module.py) — milestone 3.4 in docs/ROADMAP.md, which upgrades that module from a placeholder into the "Notes/Journal Engine" described in ROADMAP.md's shared core services table: dated, searchable, taggable entries. It's a core service (not module-local) specifi
 - `core/journal_reflection.py`: The opt-in weekly journal reflection (2026-09-28), the follow-up to Cognitive Extension slice C: once a week (Sunday evening by default), if the owner journaled that week, MIA says a reflection is ready. The details (what came up most, how the mood moved) are given only when the owner asks ("how was
+- `core/kde_sounds.py`: Her interface sounds as MIA OS's desktop sound theme (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8; her sounds are WP-06's, web/sound.js): the same soft tones, so a notification of hers in Plasma's tray sounds like her on her pages, and so does the desktop's own "message" and "warning" when
 - `core/kde_theme.py`: MIA OS's desktop in the Aquatic look (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D1): KDE Plasma's own theme files generated from `core/themes.py`'s Aquatic tokens, so the desktop and her web screens are one look and a change to Aquatic is one change. Never hand-copied: `python -m core.kde_t
 - `core/key_unlock.py`: Where the secret that opens MIA's data key comes from on Linux (DEC-0126's Linux step, for MIA OS and the Pi: DEC-0168). On Windows the data key in data/.keys/ is protected by DPAPI; Linux has no DPAPI, so there `core.at_rest` wraps the data key under an **unlock secret**, and this module is the onl
 - `core/kind_grants.py`: "Approve From Now On" (DEC-0215, amended by Zac 2026-11-17: "MIA should offer an approve for now or Approve going forward option"). On a card for a change MIA may make within a grant, the person can approve this once, or approve it from now on: then each time MIA herself proposes that kind of change
@@ -883,7 +884,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,812 lines; 1,131 of 1,131 classes and functions documented
+127 files, 22,814 lines; 1,131 of 1,131 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1167,7 +1168,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1018 files, 130,705 lines; 10,499 of 10,567 classes and functions documented
+1019 files, 130,742 lines; 10,502 of 10,570 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1603,6 +1604,7 @@
 - `tests/test_job_quote.py`: A quote from a job's words (core/job_quote.py; brainstorm round 14): "write a quote for Sarah's 12 by 16 deck" reads the customer and the structure with its size, works the materials out with the calculators, prices what the workshop has prices for (never guessing the rest), and drafts the quote (qu
 - `tests/test_journal_manager.py`: Unit tests for core.journal_manager. Isolates _DATA_DIR/_ENTRIES_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_journal_reflection.py`: The opt-in weekly journal reflection (core/journal_reflection.py): when it's due, the content-free notice, the reflection itself, and that asking for it is a private turn.
+- `tests/test_kde_sounds.py`: Tests for her desktop sound theme (core/kde_sounds.py, D8): the tunes are web/sound.js's, the files are real WAVs, and the same notes always make the same bytes.
 - `tests/test_kde_theme.py`: MIA OS's desktop look (D1, core/kde_theme.py): the Plasma files in os/plasma/ are exactly what the generator makes from Aquatic's tokens (so nobody hand-edits one look into two), every text colour reads at 4.5:1, every colour in the scheme comes from the theme or the fixed meaning colours, the frame
 - `tests/test_kept_opening.py`: A library answer trimmed of figures the text didn't give keeps the trim only with its first sentence (core/tool_loop .kept_its_opening, the live sweep 2026-11-26: the potato answer was left starting "This allows...").
 - `tests/test_key_unlock.py`: MIA's data key on Linux (DEC-0126's Linux step; core/key_unlock.py, core/at_rest.py): where there's no DPAPI the data key is wrapped under an unlock secret that systemd keeps for this user on this machine. Checked here, with stand-ins for systemd so it runs on any system: the key file holds only the
