@@ -1,0 +1,149 @@
+#!/usr/bin/python3
+"""
+os/files/mia-krunner
+======================
+
+MIA in MIA OS's start-menu search (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D3): a KRunner D-Bus runner.
+Plasma's search (the start menu and KRunner) calls `Match(words)` as he types; this asks her runtime's
+`/api/desktop/search` (core/desktop_search.py matches, in core) and hands back what it says, unchanged. Choosing a
+result calls `Run(id)`: her page opens through her desktop companion (`org.mia.Desktop.OpenPage`, D2) when it is
+running, else in the browser (her web asks him to sign in there); "Ask MIA" opens Talk with the words
+(`org.mia.Desktop.Ask`). Search never changes anything (DEC-0229).
+
+How: Fedora's own Python with its D-Bus library (python3-dbus, GLib's main loop), not her venv, so it starts fast and
+PySide6's D-Bus types (which can't return KRunner's list of records) aren't needed. D-Bus starts it on the first
+search (/usr/share/dbus-1/services/org.mia.search.service) and it exits after IDLE_SECONDS without one. Where she is
+comes from her session file ($XDG_RUNTIME_DIR/mia/desktop.json, core/desktop_session.py): her local address and the
+person's sign-in token. No session file (her runtime isn't running): no results, never an error in his search.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+
+import dbus
+import dbus.service
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
+
+BUS_NAME = "org.mia.search"
+PATH = "/runner"
+IFACE = "org.kde.krunner1"
+IDLE_SECONDS = 120
+TIMEOUT = 1.5  # a search that waits longer than this on her is answered with nothing, so typing never stalls
+
+
+def session() -> dict:
+    """Her session file's contents ({} when she isn't running): her local address and the sign-in token."""
+    path = os.environ.get("MIA_DESKTOP_SESSION_FILE") or os.path.join(
+        os.environ.get("XDG_RUNTIME_DIR", "/run/user/%d" % os.getuid()), "mia", "desktop.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def ask_her(words: str) -> list:
+    """Her matches for the words from /api/desktop/search, as KRunner's replies; [] when she can't be asked."""
+    s = session()
+    base, token = str(s.get("url") or "").rstrip("/"), s.get("token")
+    if not base.startswith("http://127.0.0.1") or not token:
+        return []
+    request = urllib.request.Request(f"{base}/api/desktop/search?q={urllib.parse.quote(words)}",
+                                     headers={"Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
+            return json.load(reply).get("matches") or []
+    except (OSError, ValueError):
+        return []
+
+
+def companion(method: str, argument: str) -> bool:
+    """Asks her desktop companion (org.mia.Desktop) to open something; False when it isn't running."""
+    try:
+        proxy = dbus.SessionBus().get_object("org.mia.Desktop", "/")
+        getattr(proxy, method)(argument, dbus_interface="org.mia.Desktop")
+        return True
+    except dbus.DBusException:
+        return False
+
+
+class Runner(dbus.service.Object):
+    """The org.kde.krunner1 interface: Actions, Match, Run (Plasma's D-Bus runner API)."""
+
+    def __init__(self, bus, loop) -> None:
+        """Registers at /runner and starts the idle clock."""
+        super().__init__(bus, PATH)
+        self.loop = loop
+        self.idle = None
+        self.touch()
+
+    def touch(self) -> None:
+        """Restarts the idle clock: it quits IDLE_SECONDS after the last call."""
+        if self.idle is not None:
+            GLib.source_remove(self.idle)
+        self.idle = GLib.timeout_add_seconds(IDLE_SECONDS, self.loop.quit)
+
+    @dbus.service.method(IFACE, in_signature="", out_signature="a(sss)")
+    def Actions(self):  # noqa: N802 - KRunner's name
+        """No extra actions on a result: choosing it opens it."""
+        self.touch()
+        return dbus.Array([], signature="(sss)")
+
+    @dbus.service.method(IFACE, in_signature="s", out_signature="a(sssida{sv})")
+    def Match(self, query):  # noqa: N802 - KRunner's name
+        """Her results for what he typed, passed on as she shaped them (core/desktop_search.as_krunner)."""
+        self.touch()
+        out = dbus.Array([], signature="(sssida{sv})")
+        for m in ask_her(str(query)):
+            try:
+                match_id, text, icon, kind, relevance, props = m
+                out.append(dbus.Struct((str(match_id), str(text), str(icon), dbus.Int32(int(kind)),
+                                        dbus.Double(float(relevance)),
+                                        dbus.Dictionary({str(k): str(v) for k, v in (props or {}).items()},
+                                                        signature="sv"))))
+            except (TypeError, ValueError):
+                continue
+        return out
+
+    @dbus.service.method(IFACE, in_signature="ss", out_signature="")
+    def Run(self, match_id, action_id):  # noqa: N802 - KRunner's name
+        """Opens what he chose: Talk with the words, or her page (in her companion, else the browser)."""
+        self.touch()
+        match_id = str(match_id)
+        if match_id.startswith("ask:"):
+            if not companion("Ask", match_id[4:]):
+                self.browse("")
+            return
+        if match_id.startswith("mia:"):
+            page = match_id[4:]
+            if not page or "://" in page or page.startswith(("/", "\\")) or ".." in page:
+                return  # only her own pages, as core/desktop_search.target_of decides
+            if not companion("OpenPage", page):
+                self.browse(page)
+
+    @staticmethod
+    def browse(page: str) -> None:
+        """Her page in the default browser, without the sign-in token (never put in a browser's history)."""
+        base = str(session().get("url") or "").rstrip("/")
+        if base.startswith("http://127.0.0.1"):
+            subprocess.Popen(["xdg-open", f"{base}/web/{page}"])
+
+
+def main() -> int:
+    """Claims org.mia.search on his session bus and serves until idle."""
+    DBusGMainLoop(set_as_default=True)
+    bus = dbus.SessionBus()
+    name = dbus.service.BusName(BUS_NAME, bus, do_not_queue=True)  # noqa: F841 - held while it runs
+    loop = GLib.MainLoop()
+    Runner(bus, loop)
+    loop.run()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

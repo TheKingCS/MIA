@@ -15,6 +15,8 @@ on:
     paths:
       - "os/poc/desktop/**"
       - "os/plasma/**"
+      - "os/files/mia-krunner"
+      - "os/files/org.mia.search.*"
       - ".github/workflows/mia-os-desktop-spike.yml"
   workflow_dispatch:
 
@@ -49,6 +51,11 @@ jobs:
           sudo podman run --rm --cap-add SYS_NICE -v "$PWD/os/poc/desktop:/spike:ro,Z" -v "$PWD/os/plasma:/plasma:ro,Z" -v "/tmp/d1:/out:Z" \
             "$BASE" bash -c 'cp -r /spike /tmp/spike && /tmp/spike/look.sh' 2>&1 | tee /tmp/d1/d1.log
           { echo "### D1 findings"; echo '```'; grep -E '^D1 ' /tmp/d1/d1.log || echo "no D1 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Her start-menu search runner (D3)
+        run: |
+          BASE=$(sed -n 's/^ARG BASE=//p' os/Containerfile)
+          sudo podman run --rm -v "$PWD:/repo:ro,Z" "$BASE" bash /repo/os/poc/desktop/runner.sh 2>&1 | tee /tmp/d1/d3.log
+          { echo "### D3 findings"; echo '```'; grep -E '^D3 ' /tmp/d1/d3.log || echo "no D3 lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4

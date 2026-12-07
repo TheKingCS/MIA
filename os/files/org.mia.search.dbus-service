@@ -1,0 +1,5 @@
+# os/files/org.mia.search.dbus-service: started by D-Bus on the first search (D3); installed as
+# /usr/share/dbus-1/services/org.mia.search.service. It exits by itself when idle.
+[D-BUS Service]
+Name=org.mia.search
+Exec=/usr/lib/mia/os/files/mia-krunner

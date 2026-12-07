@@ -1,0 +1,15 @@
+# os/files/org.mia.search.desktop: MIA in Plasma's search (D3): KRunner finds her runner here and calls it over
+# D-Bus (os/files/mia-krunner, started by os/files/org.mia.search.service). Installed in /usr/share/krunner/dbusplugins.
+[Desktop Entry]
+Name=MIA
+Comment=Her places, apps and your own records, and Ask MIA
+Icon=dialog-messages
+Type=Service
+X-KDE-ServiceTypes=Plasma/Runner
+X-KDE-PluginInfo-Name=org.mia.search
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=org.mia.search
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2

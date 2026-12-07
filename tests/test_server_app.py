@@ -1172,3 +1172,12 @@ def test_the_bench_checks_his_free_build_and_needs_a_sign_in(client, context):
     assert got["problems"][0]["level"] == "stop" and "D18" in got["problems"][0]["text"]
     bad = dict(body, parts=[{"id": "p1", "spec": "nope"}])
     assert client.post("/api/bench/check", headers=auth, json=bad).status_code == 422
+
+
+def test_the_desktop_search_answers_signed_in_with_krunner_shaped_matches(client, context):
+    """/api/desktop/search (D3): signed in only; a destination by name first, the Ask MIA line last."""
+    assert client.get("/api/desktop/search?q=garage").status_code == 401
+    token = client.post("/api/login", json={"profile_id": _profile_id(context), "password": "hunter2"}).json()["token"]
+    body = client.get("/api/desktop/search?q=garage", headers={"Authorization": f"Bearer {token}"}).json()
+    assert body["matches"][0][1] == "Garage" and body["matches"][-1][1] == "Ask MIA: garage"
+    assert body["matches"][-1][0] == "ask:garage" and set(body["matches"][0][5]) == {"subtext"}

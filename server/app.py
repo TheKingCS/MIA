@@ -3466,6 +3466,17 @@ def create_app(context: AppContext) -> FastAPI:
         with app.state.turn_lock:
             return search(view, q)
 
+    @app.get("/api/desktop/search")
+    def desktop_search_matches(q: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """MIA's results for MIA OS's start-menu search (D3, core/desktop_search.py), already shaped as KRunner's
+        replies, for the runner (os/files/mia-krunner) to pass on; read only."""
+        from core import desktop_search
+
+        view = view_for(context, profile_id)
+        with app.state.turn_lock:
+            found = desktop_search.matches(view, q)
+        return {"query": q, "matches": [list(m) for m in desktop_search.as_krunner(found)]}
+
     @app.post("/api/missions/idea")
     async def web_mission_idea(profile_id: str = Depends(require_profile_id)) -> dict:
         """Asks the model for a mission idea (core/web_proposals.suggest); it waits for the person's yes or no."""
