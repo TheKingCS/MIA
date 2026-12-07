@@ -66,7 +66,8 @@ def window(Atspi, title):
 def states(Atspi, node):
     """The states worth saying: enabled, focused, checked, selected, editable, expanded, showing."""
     wanted = {"ENABLED": "enabled", "FOCUSED": "focused", "CHECKED": "checked", "SELECTED": "selected",
-              "EDITABLE": "editable", "EXPANDED": "expanded", "SHOWING": "showing", "SENSITIVE": "sensitive"}
+              "EDITABLE": "editable", "EXPANDED": "expanded", "SHOWING": "showing", "VISIBLE": "visible",
+              "SENSITIVE": "sensitive"}
     try:
         set_ = node.get_state_set()
     except Exception:  # noqa: BLE001 - a node that went away
@@ -74,25 +75,23 @@ def states(Atspi, node):
     return [label for key, label in wanted.items() if set_.contains(getattr(Atspi.StateType, key))]
 
 
-def actions(node):
+# GLib's bindings take AT-SPI's interfaces as functions given the node (Atspi.Text.get_text(node, start, end)); as the
+# node's own methods they clash with Accessible's (the first run in a real session, 2026-12-07).
+def actions(Atspi, node):
     """The node's action names ("Press", "Toggle", "SetFocus"...)."""
     try:
-        iface = node.get_action_iface()
-        return [iface.get_action_name(i) for i in range(iface.get_n_actions())] if iface else []
-    except Exception:  # noqa: BLE001
+        return [Atspi.Action.get_action_name(node, i) for i in range(Atspi.Action.get_n_actions(node))]
+    except Exception:  # noqa: BLE001 - no Action interface
         return []
 
 
-def value(node, role):
+def value(Atspi, node, role):
     """A text field's text (never a password field's), at most 300 characters."""
     if role == "password text":
         return None
     try:
-        text = node.get_text_iface()
-        if text is None:
-            return None
-        return text.get_text(0, min(text.get_character_count(), 300))
-    except Exception:  # noqa: BLE001
+        return Atspi.Text.get_text(node, 0, min(Atspi.Text.get_character_count(node), 300))
+    except Exception:  # noqa: BLE001 - no Text interface
         return None
 
 
@@ -111,12 +110,12 @@ def outline(Atspi, frame):
         except Exception:  # noqa: BLE001
             return
         st = states(Atspi, node)
-        if path and "showing" not in st:
+        if path and "showing" not in st and "visible" not in st:
             return
-        acts = actions(node)
+        acts = actions(Atspi, node)
         if path and role not in SKIP_ROLES and (name or acts or "editable" in st):
             row = {"path": ".".join(map(str, path)), "role": role, "name": name[:120], "states": st, "actions": acts}
-            text = value(node, role) if ("editable" in st or role in ("text", "entry", "password text")) else None
+            text = value(Atspi, node, role) if ("editable" in st or role in ("text", "entry", "password text")) else None
             if text is not None:
                 row["value"] = text
             found.append(row)
@@ -174,19 +173,21 @@ def main(argv):
     if node is None:
         return say({"ok": False, "why": why})
     if command == "press":
-        names = actions(node)
+        names = actions(Atspi, node)
         if not names:
             return say({"ok": False, "why": "that control can't be pressed"})
         pick = next((i for i, n in enumerate(names) if n.lower() in ("press", "click", "activate", "toggle")), 0)
-        node.get_action_iface().do_action(pick)
+        Atspi.Action.do_action(node, pick)
         return say({"ok": True, "did": names[pick]})
     if argv[3] == "password text":
         return say({"ok": False, "why": "a password field: you type that yourself"})
-    editable = node.get_editable_text_iface()
-    if editable is None:
+    if "editable" not in states(Atspi, node):
         return say({"ok": False, "why": "that control doesn't take typing"})
-    editable.set_text_contents(argv[5])
-    return say({"ok": True, "value": value(node, argv[3])})
+    try:
+        Atspi.EditableText.set_text_contents(node, argv[5])
+    except Exception as problem:  # noqa: BLE001 - said, never a crash
+        return say({"ok": False, "why": f"it wouldn't take the text: {problem}"})
+    return say({"ok": True, "value": value(Atspi, node, argv[3])})
 
 
 if __name__ == "__main__":

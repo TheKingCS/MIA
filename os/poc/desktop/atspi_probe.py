@@ -5,17 +5,22 @@ os.poc.desktop.atspi_probe
 The spike for her hands inside a program (DEC-0305 H3, docs/mia_os/MIA_OS_HANDS_PLAN.md), run with the system's
 Python (GLib's bindings, as her system helper) inside the KWin session os/poc/desktop/windows.sh starts, after
 accessibility is switched on (org.a11y.Status IsEnabled). With a test window open ("Order form — probe": a name
-field, a Save button that writes "saved" into a label, a Send button), it checks what the plan assumes:
+field, a Save button that writes "saved: ..." into a label, a Send button), it prints the window's whole tree (role,
+name, states, actions), then drives the real helper (os/files/mia-atspi): outline, fill the field, press Save, and
+reads the label back.
 
-- AT-SPI's library loads (gi.repository.Atspi) and sees the Qt window by its title;
-- the window reads as an outline: roles, names, states, actions;
-- a text field can be filled (EditableText), a button pressed (Action "Press"), and the result read back.
+The first run (2026-12-07) found the window and its field and label, but no buttons, and reading text failed: these
+bindings take AT-SPI's interface functions as `Atspi.Text.get_text(node, start, end)`, not as the node's methods.
 
 Prints one "H3 <check>: yes|no (...)" line each; never raises.
 """
 
+import json
+import subprocess
 import sys
 import time
+
+HELPER = "/repo/os/files/mia-atspi"
 
 
 def say(check, ok, detail=""):
@@ -23,22 +28,35 @@ def say(check, ok, detail=""):
     print(f"H3 {check}: {'yes' if ok else 'no'}" + (f" ({detail})" if detail else ""), flush=True)
 
 
-def walk(node, depth=0, out=None):
-    """Every node under `node` with its depth (bounded)."""
-    out = [] if out is None else out
-    if node is None or depth > 25 or len(out) > 400:
-        return out
-    out.append((depth, node))
+def helper(*args):
+    """The real helper's answer to one command."""
+    done = subprocess.run(["/usr/bin/python3", HELPER, *args], capture_output=True, text=True, timeout=30)
     try:
-        count = node.get_child_count()
-    except Exception:  # noqa: BLE001 - a node that went away
-        return out
-    for i in range(count):
+        return json.loads(done.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return {"ok": False, "why": (done.stderr or done.stdout)[-300:]}
+
+
+def dump(Atspi, node, depth=0, lines=None):
+    """Every node under the window: role, name, states that matter, action names, child count."""
+    lines = [] if lines is None else lines
+    if node is None or depth > 12 or len(lines) > 60:
+        return lines
+    try:
+        role, name, count = node.get_role_name(), node.get_name(), node.get_child_count()
+        st = node.get_state_set()
+        flags = [s for s in ("SHOWING", "VISIBLE", "ENABLED", "EDITABLE", "FOCUSABLE")
+                 if st.contains(getattr(Atspi.StateType, s))]
         try:
-            walk(node.get_child_at_index(i), depth + 1, out)
-        except Exception:  # noqa: BLE001
-            pass
-    return out
+            acts = [Atspi.Action.get_action_name(node, i) for i in range(Atspi.Action.get_n_actions(node))]
+        except Exception:  # noqa: BLE001 - no Action interface
+            acts = []
+        lines.append(f"{'  ' * depth}{role}: {name!r} {flags} actions={acts} children={count}")
+        for i in range(count):
+            dump(Atspi, node.get_child_at_index(i), depth + 1, lines)
+    except Exception as problem:  # noqa: BLE001
+        lines.append(f"{'  ' * depth}(error: {problem})")
+    return lines
 
 
 def main():
@@ -67,52 +85,29 @@ def main():
     say("sees-window", frame is not None, frame.get_name() if frame else "no frame named Order form")
     if frame is None:
         return 0
-    nodes = walk(frame)
-    outline = []
-    for depth, node in nodes:
-        try:
-            role, name = node.get_role_name(), node.get_name()
-        except Exception:  # noqa: BLE001
-            continue
-        if name or role in ("push button", "text", "entry"):
-            outline.append(f"{'  ' * depth}{role}: {name!r}")
-    print("\n".join("  " + line for line in outline[:30]), flush=True)
-    say("outline", any("push button" in line for line in outline), f"{len(outline)} named nodes")
-
-    def find(role, name):
-        """The first node with that role and name."""
-        return next((n for _, n in nodes if n.get_role_name() == role and (name is None or n.get_name() == name)),
-                    None)
-
-    field = next((n for _, n in nodes if n.get_role_name() in ("text", "entry")), None)
-    if field is not None:
-        try:
-            editable = field.get_editable_text_iface()
-            editable.set_text_contents("Zac's order")
-            time.sleep(0.5)
-            text = field.get_text_iface()
-            value = text.get_text(0, text.get_character_count())
-            say("fill-field", value == "Zac's order", repr(value))
-        except Exception as problem:  # noqa: BLE001
-            say("fill-field", False, str(problem))
+    print("\n".join("  | " + line for line in dump(Atspi, frame)), flush=True)
+    title = frame.get_name()
+    outline = helper("outline", title)
+    controls = outline.get("controls") or []
+    print("  helper outline: " + json.dumps(controls, ensure_ascii=False)[:1500], flush=True)
+    say("helper-outline", bool(controls), outline.get("why") or f"{len(controls)} controls")
+    field = next((c for c in controls if "editable" in c.get("states", [])), None)
+    if field:
+        filled = helper("fill", title, field["path"], field["role"], field["name"], "Zac's order")
+        say("helper-fill", filled.get("ok") and filled.get("value") == "Zac's order", json.dumps(filled))
     else:
-        say("fill-field", False, "no text field found")
-    save = find("push button", "Save")
-    if save is not None:
-        try:
-            action = save.get_action_iface()
-            names = [action.get_action_name(i) for i in range(action.get_n_actions())]
-            action.do_action(0)
-            time.sleep(1)
-            label = next((n for _, n in walk(frame) if n.get_role_name() == "label" and "saved" in (n.get_name() or "")),
-                         None)
-            say("press-button", label is not None, f"actions={names}")
-        except Exception as problem:  # noqa: BLE001
-            say("press-button", False, str(problem))
+        say("helper-fill", False, "no editable control in the outline")
+    save = next((c for c in controls if c.get("name") == "Save"), None)
+    if save:
+        pressed = helper("press", title, save["path"], save["role"], save["name"])
+        time.sleep(1)
+        after = helper("outline", title).get("controls") or []
+        label = next((c for c in after if str(c.get("name", "")).startswith("saved")), None)
+        say("helper-press", pressed.get("ok") and label is not None, f"{json.dumps(pressed)} label={label and label['name']}")
     else:
-        say("press-button", False, "no Save button found")
-    send = find("push button", "Send")
-    say("send-button-seen", send is not None, "a commit-like button is visible to classify (never pressed here)")
+        say("helper-press", False, "no Save in the outline")
+    stale = helper("press", title, save["path"] if save else "0", "push button", "Not what it was")
+    say("helper-refuses-changed", not stale.get("ok"), stale.get("why", ""))
     return 0
 
 

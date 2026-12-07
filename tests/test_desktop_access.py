@@ -207,7 +207,8 @@ class _Node:
 
 @pytest.fixture
 def tree(monkeypatch):
-    """A stand-in desktop: one app with the order form."""
+    """A stand-in desktop: one app with the order form, and AT-SPI's interfaces shaped as GLib's bindings give them
+    (functions given the node, raising when it lacks one)."""
     helper = _helper()
     save = _Node("push button", "Save", actions=["Press"])
     field = _Node("text", "Customer name", states=("SHOWING", "ENABLED", "EDITABLE"), text="Sam")
@@ -215,10 +216,27 @@ def tree(monkeypatch):
     hidden = _Node("push button", "Hidden", states=("ENABLED",), actions=["Press"])
     frame = _Node("frame", "Order form — probe", [_Node("filler", "", [field, secret, save, hidden])])
     app = _Node("application", "python3", [frame])
-    Atspi = SimpleNamespace(get_desktop=lambda n: _Node("desktop", "", [app]),
-                            StateType=SimpleNamespace(**{k: k for k in ("ENABLED", "FOCUSED", "CHECKED", "SELECTED",
-                                                                         "EDITABLE", "EXPANDED", "SHOWING",
-                                                                         "SENSITIVE")}))
+    def no_iface(node, name):
+        """The real bindings raise when a node lacks an interface."""
+        found = getattr(node, name)()
+        if found is None:
+            raise TypeError("not implemented")
+        return found
+
+    # As GLib's bindings take them: interface functions given the node (Atspi.Text.get_text(node, start, end)).
+    Atspi = SimpleNamespace(
+        get_desktop=lambda n: _Node("desktop", "", [app]),
+        StateType=SimpleNamespace(**{k: k for k in ("ENABLED", "FOCUSED", "CHECKED", "SELECTED", "EDITABLE",
+                                                     "EXPANDED", "SHOWING", "VISIBLE", "SENSITIVE")}),
+        Action=SimpleNamespace(
+            get_n_actions=lambda node: no_iface(node, "get_action_iface").get_n_actions(),
+            get_action_name=lambda node, i: no_iface(node, "get_action_iface").get_action_name(i),
+            do_action=lambda node, i: no_iface(node, "get_action_iface").do_action(i)),
+        Text=SimpleNamespace(
+            get_character_count=lambda node: no_iface(node, "get_text_iface").get_character_count(),
+            get_text=lambda node, a, b: no_iface(node, "get_text_iface").get_text(a, b)),
+        EditableText=SimpleNamespace(
+            set_text_contents=lambda node, t: no_iface(node, "get_editable_text_iface").set_text_contents(t)))
     monkeypatch.setattr(helper, "atspi", lambda: Atspi)
     return helper, save, field
 
