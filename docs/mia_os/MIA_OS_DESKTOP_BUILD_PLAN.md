@@ -290,6 +290,11 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   conversation without a project, two new sealed files missing from the retention registry, the frame's exports
   check, and the runtime's no-Qt check, whose reason the log cut off): fixed, and the suite step now prints each
   failure's error lines.
+- **Fourth VM run (48012729857), 13 of 14 yes:** the runtime's no-Qt check passed (it was the earlier run's chance),
+  and the suite was 10348 passed, 1 failed: the printer test raced the simulated printer, which answered a stop before
+  its report said so (core/bambu_sim.py now sends the report first). Her Place said no because Dolphin never started
+  (empty log, no process): the check now launches it detached up to three times, waits for Plasma's Places file, and
+  keeps Dolphin's exit code.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 

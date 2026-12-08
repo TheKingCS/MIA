@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2319 files, 480,638 lines; 2319 files describe themselves; 25,376 of 25,522 classes and functions are documented.
+2319 files, 480,640 lines; 2319 files describe themselves; 25,376 of 25,522 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-876 files, 263,680 lines; 12,343 of 12,421 classes and functions documented
+876 files, 263,682 lines; 12,343 of 12,421 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.

@@ -2,8 +2,14 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth), by
+session. Last updated: 2026-12-08 (chats in projects, files in projects, the D9 VM checks), by
 claude.*
+
+**Latest (2026-12-08): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
+projects (folders with their own instructions), search, rename, move and delete, by voice too; a project's files
+(PDFs, documents, text, up to 20) are read once and given to her in its chats as information, never instructions.
+D9 in the VM: all 14 desktop checks have each passed; the latest run's two misses (Dolphin not starting for her
+Place check, a printer-simulator race in the suite) are fixed and wait on the next run.
 
 **Latest (2026-12-07): MIA OS as a normal desktop (DEC-0304).** Windows-style KDE Plasma in the Aquatic look with
 MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).

@@ -261,7 +261,8 @@ jobs:
           # His Places file appears when his file manager first runs; she adds her folder within 30 seconds of it.
           # Run 47951117974 found no Places file after Dolphin's 10 seconds: this run gives it longer, ends it
           # gently, and keeps what it said, so the "no" says whether Dolphin ran or ran without making the file.
-          d9 her-place "WAYLAND_DISPLAY=wayland-0 dolphin > /tmp/dolphin.log 2>&1 & sleep 25; pgrep -x dolphin > /dev/null && echo dolphin-ran; pkill -TERM -x dolphin; sleep 40; grep -c MIA ~/.local/share/user-places.xbel || { tail -c 600 /tmp/dolphin.log; ls ~/.local/share; false; }"
+          # Dolphin once never started (empty log): up to three tries, each detached, waiting for Plasma's places file.
+          d9 her-place "f=~/.local/share/user-places.xbel; for t in 1 2 3; do [ -e \$f ] && break; (WAYLAND_DISPLAY=wayland-0 setsid dolphin > /tmp/dolphin.log 2>&1; echo dolphin-exit-\$? >> /tmp/dolphin.log) < /dev/null > /dev/null 2>&1 & for w in \$(seq 30); do [ -e \$f ] && break; sleep 1; done; pgrep -x dolphin > /dev/null && echo dolphin-ran-\$t; pkill -TERM -x dolphin; sleep 3; done; for w in \$(seq 45); do grep -q MIA \$f 2>/dev/null && break; sleep 1; done; grep -c MIA \$f || { tail -c 600 /tmp/dolphin.log; ls ~/.local/share; false; }"
           d9 service-menus "ls /usr/share/kio/servicemenus/org.mia.*"
           d9 notification "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.Notify \"A test from MIA\" \"D9 checks the tray\" t1"
           sleep 2; shot 6-notification

@@ -140,7 +140,8 @@ class SimulatedP1P:
             sock.close()
 
     def _request(self, sock: socket.socket, message: dict) -> None:
-        """A request on the printer's request topic: pushall, a print command, the light."""
+        """A request on the printer's request topic: pushall, a print command, the light. A command's changed report is
+        sent before its answer, so a caller that returns on the answer reads the new state (a test once raced it)."""
         self.commands.append(message)
         if (message.get("pushing") or {}).get("command") == "pushall":
             with self.lock:
@@ -157,7 +158,6 @@ class SimulatedP1P:
         if not self.developer_mode:
             self._reply(sock, "system" if system else "print", what, sequence, "failed", "auth verify failed")
             return
-        self._reply(sock, "system" if system else "print", what, sequence, "success")
         if what == "pause" and self.state["gcode_state"] == "RUNNING":
             self._change(gcode_state="PAUSE")
         elif what == "resume" and self.state["gcode_state"] == "PAUSE":
@@ -175,6 +175,8 @@ class SimulatedP1P:
                              total_layer_num=100, subtask_name=print_part.get("subtask_name", name),
                              gcode_file=name, nozzle_target_temper=220.0, bed_target_temper=55.0, print_error=0,
                              hms=[])
+        # the changed report goes out before the answer, so whoever waits on the answer already reads the new state
+        self._reply(sock, "system" if system else "print", what, sequence, "success")
 
     def _reply(self, sock: socket.socket, part: str, what, sequence, result: str, reason: str = "") -> None:
         """A command's reply on the report topic, as the printer sends one (its sequence id and result)."""
