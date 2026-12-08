@@ -230,6 +230,10 @@ jobs:
           as_mia 'pkill -x konsole; systemctl --user start mia-runtime' || true
           # Plasma, one choice away: the same login into Plasma, timed to its shell.
           vm 'for d in /etc/sddm.conf.d /etc/plasmalogin.conf.d; do sed -i "s/^Session=.*/Session=plasma.desktop/" $d/zz-test-autologin.conf; done; loginctl terminate-user mia || true'
+          # Run 48101350228: his Plasma session was "closing" and inactive with its splash frozen at 2 of 6 (5 of 6 the run
+          # before): terminate-user still ending his MIA session as the login manager started the next one. Wait for it.
+          for i in $(seq 1 60); do vm 'loginctl list-sessions --no-legend | grep -q " mia  *seat0"' || break; sleep 1; done
+          echo "his MIA session ended after ${i} s"
           start=$(date +%s)
           vm 'systemctl restart display-manager'
           for i in $(seq 1 120); do as_mia 'pgrep -x plasmashell' > /dev/null 2>&1 && break; sleep 1; done
@@ -285,6 +289,9 @@ jobs:
           vm 'loginctl list-sessions --no-legend; for x in $(loginctl list-sessions --no-legend | cut -c1-8); do loginctl show-session $x -p Name -p Type -p Class -p VTNr -p Active -p State; done; echo "active console: $(cat /sys/class/tty/tty0/active)"' || true
           vm 'x=$(loginctl list-sessions --no-legend | awk "\$3==\"mia\" {print \$1}" | while read i; do [ "$(loginctl show-session $i -p Type --value)" = wayland ] && echo $i; done | tail -n 1); echo "his Plasma session: $x"; [ -n "$x" ] && [ "$(loginctl show-session $x -p Active --value)" != yes ] && loginctl activate $x && echo activated' || true
           sleep 5; shot 9b-after-activate
+          vm 'for x in $(loginctl list-sessions --no-legend | awk "\$3==\"mia\" {print \$1}"); do loginctl session-status $x --no-pager | head -n 40; done' || true
+          vm 'journalctl -b --no-pager -o short-monotonic -t plasmalogin -t plasmalogin-helper -t systemd-logind | tail -n 60' || true
+          as_mia 'journalctl --user -b --no-pager -o short-monotonic -t startplasma-wayland -t plasma_session -t startplasma | tail -n 40' || true
           as_mia 'pgrep -af "plasmashell|ksplash|kwin_wayland" | cut -c1-160' || true
           as_mia 'gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.supportInformation | tr "\\\\" "\\n" | grep -iE "compositing|opengl|qpainter|platform|renderer|output" | head -n 30' || true
           as_mia 'journalctl --user -b --no-pager -o short-monotonic | grep -iE "plasmashell|ksplash|kwin|qml|org.mia" | grep -iE "error|warn|fail|crash|cannot|not found|undefined|abort" | tail -n 80' || true

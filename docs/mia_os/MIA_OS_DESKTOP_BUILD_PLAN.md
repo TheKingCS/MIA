@@ -308,6 +308,12 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   that display. The test now runs windows with the session's own display (`/var/tmp/in-plasma`), prints the login
   sessions and the active console, and activates his Plasma session if it isn't the active one (the frozen frame's
   likeliest cause), with a shot after. The job may now take 350 minutes.
+- **Seventh VM run (48101350228), all 14 yes, suite 10349 passed:** with windows on Plasma's display her Place passed
+  by itself (Dolphin ran first try). The frozen screen's cause: his Plasma session was "closing" and inactive, its
+  splash frozen at 2 of 6 (5 of 6 the run before), KWin and plasmashell still running as his services; activating it
+  changed nothing. Likeliest: the test ends his MIA session (`loginctl terminate-user`) and restarts the login
+  manager in the same breath, so the ending catches the new session's start. The test now waits for his MIA session
+  to end first, and prints the session's processes and the login manager's and startplasma's journals.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
