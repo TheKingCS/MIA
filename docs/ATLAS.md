@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2313 files, 478,621 lines; 2313 files describe themselves; 25,266 of 25,412 classes and functions are documented.
+2315 files, 478,817 lines; 2315 files describe themselves; 25,279 of 25,425 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-873 files, 262,546 lines; 12,268 of 12,346 classes and functions documented
+874 files, 262,647 lines; 12,275 of 12,353 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -401,6 +401,7 @@
 - `core/iou_book.py`: Money people owe him (DEC-0301, Zac 2026-12-04: "Mike owes me $50"). Each IOU is who owes it, how much, what for, and since when, and what's been paid back, in part or all; customer orders stay the business book's (core/receivables).
 - `core/job_manager.py`: MIA Home's fabrication jobs — the second slice of the proposed `mia_home_schema.sql` (see `docs/VISION.md`'s "MIA Home's expanded scope" section and `core/material_manager.py`'s docstring for the first slice), adapted to this project's persisted-JSON-manager convention. Same shape as every other man
 - `core/job_quote.py`: A quote from a job's words (brainstorm round 14; Zac's vision: "my businesses skills ... automation of as much as possible"): "write a quote for Sarah's 12 by 16 deck" works the job out in code and drafts the quote for his yes.
+- `core/job_steps.py`: A job of several steps, shown as a checklist in Talk (DEC-0305 H5, docs/mia_os/MIA_OS_HANDS_PLAN.md §5b: "a running job shown as a checklist in Talk"). When one reply of hers runs two or more changes (core/assistant_turn.py, each its own undo), each is one step: while it runs her orb says "Step 2 of
 - `core/journal_manager.py`: Backs the Notes module (modules/notes/module.py) — milestone 3.4 in docs/ROADMAP.md, which upgrades that module from a placeholder into the "Notes/Journal Engine" described in ROADMAP.md's shared core services table: dated, searchable, taggable entries. It's a core service (not module-local) specifi
 - `core/journal_reflection.py`: The opt-in weekly journal reflection (2026-09-28), the follow-up to Cognitive Extension slice C: once a week (Sunday evening by default), if the owner journaled that week, MIA says a reflection is ready. The details (what came up most, how the mood moved) are given only when the owner asks ("how was
 - `core/kde_sounds.py`: Her interface sounds as MIA OS's desktop sound theme (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8; her sounds are WP-06's, web/sound.js): the same soft tones, so a notification of hers in Plasma's tray sounds like her on her pages, and so does the desktop's own "message" and "warning" when
@@ -884,7 +885,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,426 lines; 68 of 68 classes and functions documented
+2 files, 5,427 lines; 68 of 68 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1175,7 +1176,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1023 files, 131,758 lines; 10,593 of 10,661 classes and functions documented
+1024 files, 131,837 lines; 10,599 of 10,667 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1613,6 +1614,7 @@
 - `tests/test_jarvis_round20.py`: Jarvis brainstorm round 20 (docs/future/JARVIS_BRAINSTORM.md): a need said in his words becomes the part that answers it at the size he said (core/print_catalog.suggest), and a filament spool running low is said once a week through the communication gate with what to buy (core/filament.offer).
 - `tests/test_job_manager.py`: Unit tests for core.job_manager. Isolates _DATA_DIR/_JOBS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. consume_material() total_cost()/produce_product() also need core.material_manager core.product_manager isolated in the same tmp_path, s
 - `tests/test_job_quote.py`: A quote from a job's words (core/job_quote.py; brainstorm round 14): "write a quote for Sarah's 12 by 16 deck" reads the customer and the structure with its size, works the materials out with the calculators, prices what the workshop has prices for (never guessing the rest), and drafts the quote (qu
+- `tests/test_job_steps.py`: A job of several steps shown as a checklist in Talk (core/job_steps.py, DEC-0305 H5): each change in one reply is a step said in her own first sentence, marked done, waiting for his yes (a card went up) or failed (the registry's own words); one change is no checklist; her orb says "Step 2 of 3" whil
 - `tests/test_journal_manager.py`: Unit tests for core.journal_manager. Isolates _DATA_DIR/_ENTRIES_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_journal_reflection.py`: The opt-in weekly journal reflection (core/journal_reflection.py): when it's due, the content-free notice, the reflection itself, and that asking for it is a private turn.
 - `tests/test_kde_sounds.py`: Tests for her desktop sound theme (core/kde_sounds.py, D8): the tunes are web/sound.js's, the files are real WAVs, and the same notes always make the same bytes.
@@ -2203,7 +2205,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,318 lines
+127 files, 24,333 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

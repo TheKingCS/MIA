@@ -1463,6 +1463,12 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .chron-teaser h3 { margin: 0 0 4px; color: rgb(var(--rgb-win)); }
 
 /* What I Used (DEC-0029, claude 2026-10-17): the memories behind an answer. */
+.talk-steps { margin: -4px 0 8px; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--text-xs); }
+.talk-step { display: flex; gap: 8px; align-items: baseline; color: var(--text-dim); }
+.talk-step-mark { flex: none; width: 1.2em; text-align: center; font-family: var(--font-mono); color: var(--accent); }
+.talk-step[data-status="waiting"] .talk-step-mark { color: var(--attention); }
+.talk-step[data-status="failed"] .talk-step-mark { color: var(--bad); }
+.talk-step[data-status="failed"] .talk-step-words { color: var(--text); }
 .talk-used { margin: -4px 0 8px; font-size: var(--text-xs); color: var(--text-dim); }
 .talk-used summary { cursor: pointer; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .talk-used ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }

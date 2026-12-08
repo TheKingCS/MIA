@@ -843,6 +843,8 @@
         if (turn.open) setTimeout(() => { location.href = turn.open; }, 900);  // e.g. show-off mode's tour
         const used = usedList(turn.used);
         if (used) thinking.after(used);
+        const steps = stepList(turn.steps);
+        if (steps) thinking.after(steps);  // a job of several changes: its checklist, right under her reply
         // Which brain answered (DEC-0022): the home computer's model or this device's.
         if (turn.level) thinking.append(el("small", { class: "talk-level", title: "Answered by the model on " + turn.level.toLowerCase() }, turn.level));
         thinking.append(copyButton(turn.reply_text || ""), notRight(asked || turn.transcript || "", turn.reply_text));
@@ -1012,6 +1014,19 @@
   }
   window.addEventListener("error", (e) => reportPageError(e.message + (e.filename ? " @" + e.filename.split("/").pop() + ":" + e.lineno : "")));
   window.addEventListener("unhandledrejection", (e) => reportPageError("Unhandled: " + ((e.reason && e.reason.message) || e.reason)));
+
+  // A job of several changes in one reply (core/job_steps.py, DEC-0305 H5): each step as she said it, with how it
+  // ended: done, waiting for his yes (a card), or didn't work. Shown by the engine's words, never worked out here.
+  const STEP_MARKS = { done: ["\u2713", "Done"], waiting: ["\u2026", "Waiting for your yes"], failed: ["\u2715", "Didn't work"] };
+  function stepList(steps) {
+    if (!steps || steps.length < 2) return null;
+    return el("ol", { class: "talk-steps", "aria-label": "The job's steps" }, steps.map((s) => {
+      const [mark, said] = STEP_MARKS[s.status] || STEP_MARKS.done;
+      return el("li", { class: "talk-step", "data-status": s.status || "done" },
+        el("span", { class: "talk-step-mark", "aria-label": said, title: said }, mark),
+        el("span", { class: "talk-step-words" }, s.words || ""));
+    }));
+  }
 
   // What I Used (DEC-0029): the memories MIA's answer was given, under the
   // reply; each can be fixed or forgotten (memory.fix / memory.forget).

@@ -124,8 +124,11 @@ PDFs in Desktop/MIA hands test into a folder called Receipts", "that's it"; two 
 the receipts" asked first (practising), and "yes" filed them, one clean run of two. One run of the same request
 without the skill book had the model answer "yes" with "I've moved all the PDFs..." and no tool run: the claim check
 (core/claim_check.py) now counts his files, folders and windows as his records, said back as nothing moved
-(`HONEST_FILES`). **Left:** showing a running job as a checklist in Talk (the web's look, Muse's), and a desktop
-step that needs his hands ("you:" steps already wait for "done").
+(`HONEST_FILES`). **A job as a checklist in Talk (2026-12-08, core/job_steps.py):** when one reply runs two or
+more changes, her orb says "Step 2 of 3: move file" while each runs (so Talk's thinking line shows the progress),
+and her reply carries the steps (`steps` in the turn's answer), each in her own first sentence, marked done, waiting
+for his yes (a card went up while it ran) or didn't work; Talk lists them under her reply (`.talk-steps`, plain
+tokens: Muse may restyle it). **Left:** a desktop step that needs his hands ("you:" steps already wait for "done").
 
 **H4's first part, looking (2026-12-07).** "What's on my screen?" (`look_at_screen`, core/desktop_look.py): one
 screenshot (Spectacle on MIA OS, Pillow on Windows), made smaller and read by her local vision model through

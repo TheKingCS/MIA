@@ -9,7 +9,8 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 **2026-12-08 (cloud, Zac's power out):** her taskbar orb now shows what she's really doing (D2's last piece:
 the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2 progress). The VM's port clash
-(first-boot setup user's runtime) fixed; VM run 47951117974 queued behind the daily one: read its "D9" lines.
+(first-boot setup user's runtime) fixed; a job of several changes is now a checklist under her reply in Talk
+(core/job_steps.py, HANDS_PLAN §5b H5); VM run 47951117974 queued behind the daily one: read its "D9" lines.
 
 **2026-12-07, the PC session (Claude on Opus, at the PC with Zac): MIA uses his computer like he does (DEC-0305).**
 Zac: "the AI should essentially be able to use my computer just like I would"; MIA OS first; "act, ask on risky".

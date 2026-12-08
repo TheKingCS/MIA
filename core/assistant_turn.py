@@ -45,8 +45,9 @@ log = get_logger(__name__)
 @dataclass
 class AssistantTurn:
     """What one turn produced: each thing MIA says in order, a follow-up job to run in the background, whether
-    the model answered, the memories it used (What I Used), a page to open, and for the trace how it was answered
-    and the tools offered and called.
+    the model answered, the memories it used (What I Used), a page to open, a job's checklist when one reply ran
+    several changes (`steps`, core/job_steps.py), and for the trace how it was answered and the tools offered and
+    called.
     """
     replies: list[str] = field(default_factory=list)  # each thing MIA should say, in order
     followup: Optional[Followup] = None  # background job for run_followup(), if any
@@ -60,6 +61,8 @@ class AssistantTurn:
     route: str = ""
     tools_offered: list[str] = field(default_factory=list)
     tools_called: list[str] = field(default_factory=list)
+    # A job of several changes in one reply, as Talk's checklist (core/job_steps.py): [{tool, words, status}].
+    steps: list[dict] = field(default_factory=list)
 
 
 def add_message(conversation: Conversation, role: str, content: str) -> None:
@@ -7802,7 +7805,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
-    answer twice is said once.
+    answer twice is said once. Two or more changes in one reply are a job: each is said on her orb as it runs
+    ("Step 2 of 3: ...") and kept as a checklist step with how it ended (core/job_steps.py, `AssistantTurn.steps`).
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
     A reply that only echoes the question is never said as an answer (ECHO_REPLY).
@@ -8094,6 +8098,9 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         replies = list(notices)
         seen_calls = set()
         said_by: dict = {}
+        from core import job_steps, orb_state
+
+        steps: list = []
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
             if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
@@ -8111,8 +8118,14 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
                 log.warning("The model called %s, which wasn't offered this turn; not run.", tool_call.name)
                 confirmation = "I got that mixed up on my end. Could you say it another way?"
             else:
-                confirmation = context.assistant_actions.execute(context, tool_call.name,
-                                                                 with_his_day(tool_call.name, tool_call.arguments, prompt))
+                # each change a step of the job: said live on her orb, kept with how it ended (core/job_steps.py)
+                cards_before = job_steps.pending_count(context)
+                with orb_state.doing(job_steps.running_words(len(steps) + 1, len(calls_to_execute), tool_call.name)):
+                    confirmation = context.assistant_actions.execute(context, tool_call.name,
+                                                                     with_his_day(tool_call.name, tool_call.arguments,
+                                                                                  prompt))
+                steps.append(job_steps.step(tool_call.name, confirmation, cards_before,
+                                            job_steps.pending_count(context)))
             if confirmation in said_by.get(tool_call.name, ()):
                 continue  # the same tool to the same answer twice: said once (a write that ran is still said)
             if not tool_call.name.startswith(("log_", "add_", "record_")):
@@ -8125,7 +8138,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         if offer:
             replies.append(offer)
         return AssistantTurn(replies=replies, used=used, route="model, tools", tools_offered=offered,
-                             tools_called=[c.name for c in calls_to_execute])
+                             tools_called=[c.name for c in calls_to_execute], steps=job_steps.checklist(steps))
 
     from core.response_composer import polish, without_sheet_words
 
