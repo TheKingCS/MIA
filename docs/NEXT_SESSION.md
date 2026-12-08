@@ -10,7 +10,7 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 **2026-12-08 (cloud, Zac's power out):** her taskbar orb now shows what she's really doing (D2's last piece:
 the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2 progress). The VM's port clash
 (first-boot setup user's runtime) fixed; a job of several changes is now a checklist under her reply in Talk
-(core/job_steps.py, HANDS_PLAN §5b H5); VM run 47951117974 queued behind the daily one: read its "D9" lines.
+(core/job_steps.py, HANDS_PLAN §5b H5); VM run 47951117974: **D9 13 of 14 yes** (only her Place in Dolphin's sidebar: no Places file was made; the check now says why, next VM run; plan D9).
 **Chats like ChatGPT's, with projects (DEC-0306, Zac's ask):** the Assistant page now has a sidebar (New Chat,
 search, Projects, chats under date headings, a ⋯ menu to rename, move or delete); a project is a folder of chats
 with instructions MIA is given in each of its chats; voice tools for all of it (core/assistant_chat_project_actions.py).

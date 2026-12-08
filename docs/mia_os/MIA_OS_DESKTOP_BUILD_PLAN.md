@@ -277,6 +277,14 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   out (the check's own `pgrep -f` pattern was in its command line, so `mia-fullscreen`'s `pkill -f` killed the
   check: the pattern is now `gui.os_shel[l]`). The screenshot step failed (no ImageMagick on the runner), so the
   shots go into the log as they are. Plasma's desktop 8 s after login; the login conf with `PreselectedSession` read.
+- **Second VM run (47951117974, 2026-12-08), after those fixes:** 13 of 14 yes. Now yes: the search runner
+  (answered "Garage"), the Today card (greeted the made-up person), full screen in and out, and every check from the
+  first run; the first-boot setup user no longer holds her port (her companion starts only for a real person, K-0548),
+  and the whole suite passed inside the image (10313). **Still no: her Place**: his Places file was never made in
+  the 10 seconds Dolphin was given, so there was nothing to add her folder to. Her code waits for that file on
+  purpose (writing it first would leave out Plasma's own Places). The check now gives Dolphin 25 seconds, ends it
+  gently and prints what it said. The run's last step (two broken updates rolling back) was cut off at the job's
+  4-hour limit, after every D9 step.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
