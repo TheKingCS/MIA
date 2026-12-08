@@ -285,6 +285,11 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   purpose (writing it first would leave out Plasma's own Places). The check now gives Dolphin 25 seconds, ends it
   gently and prints what it said. The run's last step (two broken updates rolling back) was cut off at the job's
   4-hour limit, after every D9 step.
+- **Third VM run (48007097230, attempt 2), all 14 yes:** her Place too ("MIA · Kept" in his Places once Dolphin had
+  25 seconds to make the file). Its suite inside the image found four tests broken by the day's chat work (a stand-in
+  conversation without a project, two new sealed files missing from the retention registry, the frame's exports
+  check, and the runtime's no-Qt check, whose reason the log cut off): fixed, and the suite step now prints each
+  failure's error lines.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 

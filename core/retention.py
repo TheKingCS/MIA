@@ -55,7 +55,7 @@ REGISTRY: dict[str, Retention] = {
     **_many("""alarms.json art.json bills.json boss_battles.json boss_book.json browser_routines.json
         budget_expenses.json budget_targets.json business.json business_entities.json business_use.json
         calendar_events.json classroom_courses.json classroom_lessons.json classroom_subjects.json components.json
-        connections.json conversations.json cooking_session.json craft_recipes.json creations.json debts.json savings_goals.json
+        connections.json conversations.json chat_projects.json chat_project_files.json cooking_session.json craft_recipes.json creations.json debts.json savings_goals.json
         directions.json email_drafts.json energy_sources.json expeditions.json expenses.json fitness.json flock.json
         gps_tracks.json grow_lab.json health.json id_wallet.json inbox.json income.json income_sources.json
         insurance.json intents.json inventory_items.json jobs.json journal_entries.json kitchen.json

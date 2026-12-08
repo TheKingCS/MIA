@@ -342,6 +342,8 @@ jobs:
           export QT_QPA_PLATFORM=offscreen PYTHONDONTWRITEBYTECODE=1
           timeout 3000 /usr/lib/mia/venv/bin/python -m pytest -q -p no:cacheprovider > /var/tmp/suite.log 2>&1
           code=$?
+          # Each failure's own error lines first (the tail alone names a failed test but not why)
+          grep -E "^(E  |_{5,} test_)" /var/tmp/suite.log | head -n 120
           tail -n 40 /var/tmp/suite.log
           exit $code
           EOS

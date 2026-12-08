@@ -65,11 +65,18 @@ def matches(conversation, shown: list, query: str) -> bool:
     return all(w in text for w in words)
 
 
+def _project_of(conversation) -> str:
+    """The project a conversation is in ("" for none, or for a stand-in without one)."""
+    return getattr(conversation, "project_id", None) or ""
+
+
 def history(context, current_id: str = "", query: str = "", project_id: str = "") -> dict:
     """The person's past conversations with something kept in them, newest first: id, title, when, the date heading
     it sits under (`when_group`), how many kept messages, its project, and which one Talk is in now; only those
     matching `query` (`matches`) and, with `project_id`, only that project's. Beside them, every project with how
-    many chats it holds and its files (Projects, 2026-12-08)."""
+    many chats it holds and its files (Projects, 2026-12-08).
+    A conversation without a project (or a stand-in without the field) is in none (`_project_of`).
+    """
     from core.project_files import row
     from core.conversation_export import kept  # here, not above: core.actions imports that module and this one
 
@@ -82,21 +89,22 @@ def history(context, current_id: str = "", query: str = "", project_id: str = ""
     names = {p.project_id: p.name for p in projects}
     counts: dict = {}
     for c, _shown in rows:
-        if c.project_id in names:
-            counts[c.project_id] = counts.get(c.project_id, 0) + 1
+        if _project_of(c) in names:
+            counts[_project_of(c)] = counts.get(_project_of(c), 0) + 1
     if project_id:
-        rows = [(c, shown) for c, shown in rows if c.project_id == project_id]
+        rows = [(c, shown) for c, shown in rows if _project_of(c) == project_id]
     rows = [(c, shown) for c, shown in rows if matches(c, shown, query)]
     return {"available": True, "total": len(rows), "query": str(query or ""), "project_id": str(project_id or ""),
             "projects": [{"id": p.project_id, "name": p.name, "instructions": p.instructions,
                           "count": counts.get(p.project_id, 0),
-                          "files": [row(f) for f in manager.project_files(p.project_id)]} for p in projects],
+                          "files": [row(f) for f in (manager.project_files(p.project_id) if hasattr(manager, "project_files")
+                                                     else [])]} for p in projects],
             "conversations": [{
                 "id": c.conversation_id, "title": c.title, "when": (c.updated_at or c.created_at or "")[:16],
                 "group": when_group(c.updated_at or c.created_at or ""), "count": len(shown),
                 "current": c.conversation_id == current_id,
-                "project_id": c.project_id if c.project_id in names else "",
-                "project": names.get(c.project_id or "", ""),
+                "project_id": _project_of(c) if _project_of(c) in names else "",
+                "project": names.get(_project_of(c) or "", ""),
                 "first": next((m.content[:90] for m in shown if m.role == "user"), "")} for c, shown in rows[:SHOWN]]}
 
 
@@ -104,6 +112,7 @@ def one(context, conversation_id: str) -> Optional[dict]:
     """One conversation to read: its title and its kept messages (the person's and MIA's, each with when it was
     said), or None.
     With the project it's in (`project_id`, `project`: its name), if any.
+    Its project is read the same way (`_project_of`).
     """
     from core.conversation_export import kept
 
@@ -111,7 +120,7 @@ def one(context, conversation_id: str) -> Optional[dict]:
     c = manager.get_conversation(conversation_id) if manager is not None else None
     if c is None:
         return None
-    project = manager.get_project(c.project_id) if c.project_id and hasattr(manager, "get_project") else None
+    project = manager.get_project(_project_of(c)) if _project_of(c) and hasattr(manager, "get_project") else None
     return {"id": c.conversation_id, "title": c.title, "when": (c.updated_at or "")[:16],
             "project_id": project.project_id if project else "", "project": project.name if project else "",
             "messages": [{"role": m.role, "content": m.content, "at": m.timestamp} for m in kept(c)]}

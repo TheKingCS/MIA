@@ -16,7 +16,8 @@ def test_the_recorder_shows_the_microphone_while_it_records_and_lets_go_after():
     body = SHELL[SHELL.index("function voiceRecorder(onCancel)"):]
     body = body[:body.index("\n  }\n")]
     assert 'release = capture("microphone", cancel);' in body and body.count("release();") >= 2
-    assert "capture };" in SHELL
+    exported = SHELL[SHELL.index("window.MIAShell = {"):]
+    assert " capture," in exported[:exported.index("};")] or " capture }" in exported[:exported.index("};") + 2]
 
 
 def test_one_press_on_stop_closes_every_stream_and_the_indicator_goes():
