@@ -295,6 +295,8 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   its report said so (core/bambu_sim.py now sends the report first). Her Place said no because Dolphin never started
   (empty log, no process): the check now launches it detached up to three times, waits for Plasma's Places file, and
   keeps Dolphin's exit code.
+- **Fifth VM run (48048618161), all green:** all 14 D9 checks yes, and the suite inside the image 10349 passed,
+  0 failed. D9 is done in the VM; what's left of it is on his PC.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
