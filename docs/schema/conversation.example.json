@@ -1,7 +1,9 @@
 {
  "id": "c2",
- "title": "📱 Seed starting in the greenhouse",
+ "title": "Seed starting in the greenhouse",
  "when": "2026-11-07T19:40",
+ "project_id": "p1",
+ "project": "Homestead",
  "messages": [
   {
    "role": "user",

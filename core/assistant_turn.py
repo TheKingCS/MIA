@@ -7749,15 +7749,19 @@ def run_assistant_turn(context: AppContext, conversation: Conversation, prompt: 
     ("glasses", "phone"; "" for the PC), for the glasses.voice loop. After the reply, one offer: a note to keep
     (core/life_notes.py), else a way to track what they said they did (core/did_it.py). The whole turn runs under
     one trace id (core/trace.py, DEC-0280), so what it proposed, changed and recorded can be found from it.
-    The turn's follow-up note is cleared when it ends, so it is never another turn's."""
+    The turn's follow-up note is cleared when it ends, so it is never another turn's. For its length the
+    conversation is "this chat" to the tools (core/conversation_manager.THIS_CHAT: "put this chat in a project")."""
     from core import trace
+    from core.conversation_manager import THIS_CHAT
     from core.conversation_state import clear_turn_follow_up
 
+    chat = THIS_CHAT.set(conversation)
     with trace.tracing():
         try:
             return _traced_turn(context, conversation, prompt, surface)
         finally:
             clear_turn_follow_up()  # the note is this turn's alone
+            THIS_CHAT.reset(chat)
 
 
 def _traced_turn(context: AppContext, conversation: Conversation, prompt: str, surface: str) -> AssistantTurn:

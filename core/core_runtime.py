@@ -444,7 +444,9 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     The homestead sums too (core/homestead_sums.py).
     list_calendar_events takes his words.
     The hours he puts into his projects too (log_project_time, project_hours: core/project_time.py). The land's sums (core/land_sums: mulch, seed, fertilizer, hay, clearing, land's price) and a trip's
-    fuel (core/truck_facts.trip_cost) too."""
+    fuel (core/truck_facts.trip_cost) too.
+    Chat projects' tools (core/assistant_chat_project_actions.py) are among them.
+    """
     registry = context.assistant_actions
     registry.register(connectivity_action())
     register_journal_actions(registry)
@@ -561,6 +563,9 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_drill_tools(registry)  # scenario drills (core/drills.py)
     register_part_spec_tools(registry)  # part specs for the free build (core/part_specs.py)
     register_screen_tools(registry)  # look it up online, what isn't working, past conversations (DEC-0125)
+    from core.assistant_chat_project_actions import register_chat_project_actions
+
+    register_chat_project_actions(registry)  # chats and their projects by voice (2026-12-08)
     register_dungeon_actions(registry)  # the Dungeon: shifts, loot, quests (DEC-0046)
     register_closet_actions(registry)  # Smart Closet: what to wear, outfits, ratings (DEC-0162)
     register_world_intel_actions(registry)  # World Intelligence: watches and finds (DEC-0170)

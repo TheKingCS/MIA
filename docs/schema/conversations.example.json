@@ -1,30 +1,77 @@
 {
  "available": true,
- "total": 3,
+ "total": 5,
+ "query": "",
+ "project_id": "",
+ "projects": [
+  {
+   "id": "p1",
+   "name": "Homestead",
+   "instructions": "Short answers. Use my own prices.",
+   "count": 2
+  },
+  {
+   "id": "p2",
+   "name": "Garage builds",
+   "instructions": "",
+   "count": 1
+  }
+ ],
  "conversations": [
   {
    "id": "c1",
    "title": "Truck oil and the tires",
    "when": "2026-11-08T08:14",
+   "group": "Today",
    "count": 6,
    "current": true,
+   "project_id": "p2",
+   "project": "Garage builds",
    "first": "What does the truck need this week?"
   },
   {
    "id": "c2",
-   "title": "📱 Seed starting in the greenhouse",
+   "title": "Seed starting in the greenhouse",
    "when": "2026-11-07T19:40",
+   "group": "Yesterday",
    "count": 12,
    "current": false,
+   "project_id": "p1",
+   "project": "Homestead",
    "first": "When should I start the tomatoes?"
   },
   {
    "id": "c3",
    "title": "Budget for the shed",
    "when": "2026-11-05T21:02",
+   "group": "Previous 7 Days",
    "count": 8,
    "current": false,
+   "project_id": "",
+   "project": "",
    "first": "How much would a 10 by 12 shed cost?"
+  },
+  {
+   "id": "c4",
+   "title": "Egg prices at the market",
+   "when": "2026-11-02T10:11",
+   "group": "Previous 7 Days",
+   "count": 4,
+   "current": false,
+   "project_id": "p1",
+   "project": "Homestead",
+   "first": "What should I charge for a dozen?"
+  },
+  {
+   "id": "c5",
+   "title": "Winter wood estimate",
+   "when": "2026-10-12T18:30",
+   "group": "Previous 30 Days",
+   "count": 5,
+   "current": false,
+   "project_id": "",
+   "project": "",
+   "first": "How many cords for the winter?"
   }
  ]
 }

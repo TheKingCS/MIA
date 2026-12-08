@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2315 files, 478,817 lines; 2315 files describe themselves; 25,279 of 25,425 classes and functions are documented.
+2317 files, 479,930 lines; 2317 files describe themselves; 25,334 of 25,480 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-874 files, 262,647 lines; 12,275 of 12,353 classes and functions documented
+875 files, 263,236 lines; 12,313 of 12,391 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -51,6 +51,7 @@
 - `core/assistant_business_voice_actions.py`: His business by voice (DEC-0125: every feature by voice and on screen), the Business page's quotes, orders and customers: what quotes are still out, what orders are open, a customer's details, adding a customer, making a quote, a quote accepted (it becomes an order), an order added from his words (a
 - `core/assistant_camera_actions.py`: The cameras by voice (DEC-0125, 2026-11-07): the Security screen (core/security_cams.py, DEC-0033) had no tool, so "are the cameras working?" reached the network utilities that share its area. Two tools, in their own area `cameras`:
 - `core/assistant_chat.py`: The pure, non-Qt logic for one Assistant chat turn — moved here from `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4, docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py` needed the exact same request-building and tool-call-safety logic as the full-screen Assistant modu
+- `core/assistant_chat_project_actions.py`: Chats and their projects by voice (Zac, 2026-12-08: "model the chats ... after ChatGPT but also include ... folders like projects"; DEC-0125: every feature by voice and on a screen). The chat page does the same with buttons (web/assistant.html, the actions in core/web_conversations.py); these are it
 - `core/assistant_closet_actions.py`: Smart Closet by voice (DEC-0162): "What should I wear today?" "Add my navy hoodie to the closet" "Save the hoodie and jeans as an outfit" "I wore the hoodie and jeans" "Rate that outfit 4 stars" "Laundry's done" "What haven't I worn in ages?"
 - `core/assistant_comm_actions.py`: Assistant tools for the communication gate (core/communication_gate.py, Cognitive Extension slice C): asking what MIA chose not to say, and changing how often she speaks up on her own.
 - `core/assistant_computer_files_actions.py`: The computer's files from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H1): "open my Downloads", "find the spreadsheet I made last week", "what's in that PDF", "rename it to the date", "make a folder for the taxes and move these into it", "add a line to my shopping list file". Ten tools in the `
@@ -885,7 +886,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,427 lines; 68 of 68 classes and functions documented
+2 files, 5,461 lines; 69 of 69 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1176,7 +1177,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1024 files, 131,837 lines; 10,599 of 10,667 classes and functions documented
+1025 files, 132,068 lines; 10,615 of 10,683 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1280,6 +1281,7 @@
 - `tests/test_character_module.py`: Unit tests for modules.character.module's pure functions, same style as tests/test_household_module.py (no Qt event loop, no fixtures).
 - `tests/test_character_panel.py`: Unit test for gui.character_panel.reaction_for_module — pure lookup logic, no Qt event loop needed. The reactive subscribe/unsubscribe widget behavior itself was verified with a headless offscreen-QPA smoke test (this project's convention for Qt widget behavior — see tests/test_assistant_module.py's
 - `tests/test_character_stats.py`: Real character stats (DEC-0028): six attributes, 1 to 20, from skills (training) and the last 30 days (recent), never falling below training.
+- `tests/test_chat_project_tools.py`: Chats and their projects by voice (core/assistant_chat_project_actions.py): "this chat" is the turn's own conversation; it's put in a project by name (made when there's none, refused when several match), taken out with "none", renamed; a project is made, listed with its chats counted, and given inst
 - `tests/test_child_accounts.py`: Child accounts (core/child_accounts.py), 2026-10-01: a parent looks after a child's MIA; grown-up apps and tools say "ask a parent", the Assistant is told it's talking with a child, and the safety floor also asks the child to tell an adult.
 - `tests/test_chronicle.py`: The Chronicle (DEC-0028): each week (and year) told as a story from what really happened. Never made up, never a failure. And the game layer threads: the homestead (eggs once a day), music and wins.
 - `tests/test_chronicle_issue.py`: The Chronicles' weekly issue (build plan step 17, core/chronicle_issue.py): told from approved series events, oldest first; captions in code with the event named; lines from the model in the characters' voices; the Story Bible's five rules checked in code; Zac's approval marks the events as told and
@@ -2132,7 +2134,7 @@
 - `tests/test_web_changes.py`: Recent Changes on the web (core/web_changes.py, DEC-0125): what MIA can put back, newest first, in the history's own words; the fortnight's history by day with undone ones marked; and Undo as the action undo.last, which never leaves a change of its own behind.
 - `tests/test_web_comms.py`: Communications (DEC-0129, core/web_comms.py): people to catch up with (longest first, only those you can write to), and the message limit and breaks as undoable actions on the real communication gate.
 - `tests/test_web_connections.py`: Connections on the web and by voice (DEC-0146): what each ties into and what she found about it first, and "don't bring that up", which settles a connection as declined and keeps its thing quiet past the cooldown, until it's allowed again.
-- `tests/test_web_conversations.py`: Past conversations on the web: listed newest first with what's in them, one read, one picked back up, one deleted through its action.
+- `tests/test_web_conversations.py`: Past conversations on the web: listed newest first with what's in them, one read, one picked back up, one deleted through its action. Chats in date groups and searched; renamed; projects made, edited and deleted, chats moved in and out, and a project's instructions in its chats' system message.
 - `tests/test_web_directions.py`: My Directions (DEC-0141/0143): the screen, its direction.* actions and the voice tools that run the same actions.
 - `tests/test_web_environments.py`: An area's own space (DEC-0130 M3, core/web_environments.py): the Garage environment's bays come from the Garage's own assets (never the house's), most overdue first; the parts running low are gathered across them, each once with what uses it; the hub carries the Garage's own space, and every other a
 - `tests/test_web_equipment.py`: DEC-0017 (2026-10-06): Garage, Property, Greenhouse and Maintenance on the web, and one page per asset (Zac's mower concept): the data (core/web_equipment.py) and every change as an action kind (core/equipment_actions.py, maintenance.done with a meter value); and the design canvas's Garage card and 
@@ -2205,7 +2207,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,333 lines
+127 files, 24,592 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

@@ -799,10 +799,18 @@
     twoStepOff: (password, code) => demo ? demoOnly() : call("POST", "/api/account/two-step/off", { password, code }),
     homeDisconnect: () => demo ? demoOnly() : call("POST", "/api/home_pc/disconnect"),
     syncNow: () => demo ? demoOnly() : call("POST", "/api/sync/now"),
-    newChat: () => demo ? Promise.resolve({ reset: true }) : call("POST", "/api/voice/reset"),
-    conversations: () => read("/api/talk/conversations", "conversations"),  // past conversations (core/web_conversations.py)
+    // New chat, inside a project when one is given (core/conversation_manager.py's projects).
+    newChat: (projectId) => demo ? Promise.resolve({ reset: true }) : call("POST", "/api/voice/reset", { project_id: projectId || "" }),
+    // Past conversations under their date headings, with the projects (core/web_conversations.py); q searches them,
+    // project lists one project's.
+    conversations: (q, project) => demo
+      ? read("", "conversations").then((d) => project
+        ? ((list) => Object.assign({}, d, { conversations: list, total: list.length }))(
+          (d.conversations || []).filter((c) => c.project_id === project)) : d)
+      : read("/api/talk/conversations?q=" + encodeURIComponent(q || "") + "&project="
+        + encodeURIComponent(project || ""), "conversations"),
     conversation: (id) => demo ? read("", "conversation") : call("GET", "/api/talk/conversations/" + encodeURIComponent(id)),
-    continueChat: (id) => demo ? demoOnly() : call("POST", "/api/talk/continue", { conversation_id: id }),
+    continueChat: (id) => demo ? Promise.resolve({ conversation_id: id }) : call("POST", "/api/talk/continue", { conversation_id: id }),
     // One conversation taken out of the chat (core/conversation_export.py); id "current" is the one Talk is in.
     exportConversation: (id, form) => demo ? read("", "conversation_export")
       : call("GET", "/api/talk/conversations/" + encodeURIComponent(id) + "/export?form=" + encodeURIComponent(form || "markdown")),

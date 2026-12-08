@@ -164,10 +164,10 @@ def test_phone_turns_are_saved_for_the_desktop_history(phone):
     first = phone.client.post("/api/voice/text", json={"text": "What's on my schedule today?"}).json()
     phone.client.post("/api/voice/text", json={"text": "And tomorrow?"})
     [conversation] = phone.conversations.all_conversations()
-    assert conversation.title == "\U0001F4F1 What's on my schedule today?"
+    assert conversation.title == "What's on my schedule today?"
     assert [m.role for m in conversation.messages] == ["user", "assistant", "user", "assistant"]
     saved = json.loads(open_text(phone.file))  # sealed on disk (DEC-0126)
-    assert saved[0]["title"].startswith("\U0001F4F1") and len(saved[0]["messages"]) == 4
+    assert saved[0]["title"] == "What's on my schedule today?" and len(saved[0]["messages"]) == 4
     # Screens heard about it on the GUI thread, not the server's.
     assert updates == [] and len(phone.handed) >= 2
     for fn in phone.handed:
@@ -204,8 +204,10 @@ def test_voice_turns_report_hearing_time(phone):
 def test_timing_and_title_wording():
     assert turn_timings(1.23, 3.41, 0.84) == {"hearing": 1.2, "thinking": 3.4, "speaking": 0.8}
     assert describe_timings(turn_timings(None, 2.0, 0.5)) == "thought 2.0s · spoke 0.5s"
-    assert phone_title("  what's   on my schedule  ") == "\U0001F4F1 what's on my schedule"
-    assert phone_title("x" * 60).endswith("…") and len(phone_title("x" * 60)) == 43
+    assert phone_title("  what's   on my schedule  ") == "What's on my schedule"
+    assert phone_title("x" * 60).endswith("…") and len(phone_title("x" * 60)) == 41
+    assert phone_title("how many eggs did the hens lay this week and last week") == "How many eggs did the hens lay this…"
+    assert phone_title("") == "New chat"
 
 
 def test_one_conversation_everywhere(phone):
@@ -240,3 +242,36 @@ def test_the_glasses_log_goes_back_past_a_new_chat(phone):
     phone.client.post("/api/voice/text", json={"text": "Something new"})
     said = [m["content"] for m in phone.client.get("/api/talk/thread?earlier=1").json()["messages"]]
     assert "Let's plan the garden" in said and said.index("Let's plan the garden") < said.index("Something new")
+
+
+def test_a_new_chat_started_in_a_project_is_kept_in_it_and_listed_with_it(phone):
+    """New Chat inside a project: the next turn's conversation is in that project, and the chat list says so with
+    the project counted; search finds it by what was said."""
+    project = phone.conversations.create_project("Garden", "Short answers.")
+    assert phone.client.post("/api/voice/reset", json={"project_id": project.project_id}).json() == \
+        {"reset": True, "project_id": project.project_id}
+    phone.client.post("/api/voice/text", json={"text": "When do I plant garlic?"})
+    [chat] = phone.conversations.all_conversations()
+    assert chat.project_id == project.project_id and chat.title == "When do I plant garlic?"
+    page = phone.client.get("/api/talk/conversations").json()
+    assert page["projects"][0]["count"] == 1 and page["conversations"][0]["project"] == "Garden"
+    assert page["conversations"][0]["group"] == "Today" and page["conversations"][0]["current"]
+    assert phone.client.get("/api/talk/conversations?q=garlic").json()["total"] == 1
+    assert phone.client.get("/api/talk/conversations?q=tomatoes").json()["total"] == 0
+    assert phone.client.get(f"/api/talk/conversations?project={project.project_id}").json()["total"] == 1
+    phone.client.post("/api/voice/reset")
+    assert not any(c["current"] for c in phone.client.get("/api/talk/conversations").json()["conversations"])
+
+
+def test_an_old_chat_opened_from_the_list_is_continued_however_long_it_has_been_quiet(phone):
+    """A chat quiet for days, opened on purpose, gets the next message (it isn't split into a new chat), and opening
+    it alone doesn't move it up the list."""
+    old = phone.conversations.create_conversation()
+    phone.conversations.add_message(old.conversation_id, "user", "Plan the chicken coop.")
+    old.updated_at = "2026-01-01T09:00:00"
+    phone.conversations.save()
+    assert phone.client.post("/api/talk/continue", json={"conversation_id": old.conversation_id}).status_code == 200
+    assert old.updated_at == "2026-01-01T09:00:00"
+    phone.client.post("/api/voice/text", json={"text": "How big should the run be?"})
+    assert [m.content for m in old.messages][-2] == "How big should the run be?"
+    assert len(phone.conversations.all_conversations()) == 1

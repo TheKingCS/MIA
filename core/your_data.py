@@ -30,6 +30,7 @@ log = get_logger(__name__)
 # What a file holds, in words. A file not named here shows by its own name.
 LABELS = {
     "conversations.json": "Conversations with MIA",
+    "chat_projects.json": "Your chat projects and their instructions",
     "user_memories.json": "What MIA remembers about you",
     "memory_corrections.jsonl": "Memories you corrected (kind and age only)",
     "journal_entries.json": "Your notes",

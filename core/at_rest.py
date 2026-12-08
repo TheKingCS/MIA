@@ -70,6 +70,7 @@ SCRYPT = {"n": 2 ** 17, "r": 8, "p": 1}  # the cost of deriving the wrapping key
 # The files sealed, most private first (DEC-0126: moved store by store). A name here is sealed in every folder.
 SEALED = frozenset({
     "conversations.json",  # every conversation with MIA
+    "chat_projects.json",  # the projects his chats are kept in, and their instructions (2026-12-08)
     "user_memories.json",  # what she remembers about the person
     "journal_entries.json",  # their notes
     "life_notes.json",  # promises, decisions, ideas set aside

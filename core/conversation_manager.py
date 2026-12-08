@@ -30,6 +30,12 @@ between the two surfaces never shows a different, disconnected
 conversation. Publishes `"conversation.updated"` on every mutation so
 whichever surface *isn't* the one that just wrote to it can refresh
 without the two widgets needing a direct reference to each other.
+
+**Projects** (Zac, 2026-12-08: "organize chats into folders like projects"): a project is a named folder of
+conversations with optional instructions that come along to the model in each of its chats
+(core/assistant_chat.build_chat_request). Kept beside the conversations in chat_projects.json, in the same folder,
+written the same way; a conversation names its project by `project_id` (None: in no project). Deleting a project
+keeps its chats: they go back to the main list.
 """
 
 from __future__ import annotations
@@ -53,6 +59,9 @@ log = get_logger(__name__)
 
 _DATA_DIR = DATA_DIR
 _CONVERSATIONS_FILE = _DATA_DIR / "conversations.json"
+_PROJECTS_NAME = "chat_projects.json"  # projects, beside conversations.json
+PROJECT_NAME_MAX = 60
+PROJECT_INSTRUCTIONS_MAX = 2000
 
 DEFAULT_TITLE = "New Conversation"
 
@@ -98,6 +107,7 @@ class Conversation:
     """One conversation: its messages, title, mode (companion, journal...), whether it's journaling or off the record,
     the textbook chapter it's studying, and this run's transient state (a private turn, the open journal session, an
     offer waiting for a yes, a support choice asked), none of which is saved.
+    It may sit in a project (`project_id`, a ChatProject), which is saved with it.
     """
     conversation_id: str
     title: str = DEFAULT_TITLE
@@ -113,6 +123,8 @@ class Conversation:
     # study or quiz conversation is on. Persisted, like the mode.
     study_book_id: Optional[str] = None
     study_chapter: Optional[int] = None
+    # The project (folder) it's in, or None (Projects, 2026-12-08).
+    project_id: Optional[str] = None
     # Transient, this run only: the current turn reads private data
     # (the private journal), so its messages must not be persisted.
     private_turn: bool = field(default=False, repr=False, compare=False)
@@ -150,7 +162,9 @@ class Conversation:
         return PRIVACY_NONE
 
     def to_dict(self) -> dict:
-        """The conversation as saved: only messages with no privacy are written."""
+        """The conversation as saved: only messages with no privacy are written.
+        Its project is saved when it has one.
+        """
         return {
             "conversation_id": self.conversation_id,
             "title": self.title,
@@ -162,11 +176,14 @@ class Conversation:
             "off_record": self.off_record,
             "study_book_id": self.study_book_id,
             "study_chapter": self.study_chapter,
+            "project_id": self.project_id,
         }
 
     @staticmethod
     def from_dict(data: dict) -> "Conversation":
-        """A conversation from its saved dict."""
+        """A conversation from its saved dict.
+        An older save without a project is in none.
+        """
         return Conversation(
             conversation_id=data.get("conversation_id", uuid.uuid4().hex[:10]),
             title=data.get("title", DEFAULT_TITLE),
@@ -178,7 +195,49 @@ class Conversation:
             off_record=bool(data.get("off_record", False)),
             study_book_id=data.get("study_book_id"),
             study_chapter=data.get("study_chapter"),
+            project_id=data.get("project_id") or None,
         )
+
+
+@dataclass
+class ChatProject:
+    """A project: a named folder of conversations, with instructions for the model in each of its chats."""
+    project_id: str
+    name: str
+    instructions: str = ""
+    created_at: str = ""
+
+    def to_dict(self) -> dict:
+        """The project as saved."""
+        return {"project_id": self.project_id, "name": self.name, "instructions": self.instructions,
+                "created_at": self.created_at}
+
+    @staticmethod
+    def from_dict(data: dict) -> "ChatProject":
+        """A project from its saved dict."""
+        return ChatProject(project_id=str(data.get("project_id") or uuid.uuid4().hex[:10]),
+                           name=str(data.get("name") or "Project"), instructions=str(data.get("instructions") or ""),
+                           created_at=str(data.get("created_at") or ""))
+
+
+import contextvars
+
+# The conversation a turn is answering (set by core/assistant_turn.run_assistant_turn for the turn's length), so a
+# tool can act on "this chat" (move it into a project, rename it) without being handed it.
+THIS_CHAT: contextvars.ContextVar = contextvars.ContextVar("mia_this_chat", default=None)
+
+
+def this_chat():
+    """The conversation the running turn answers, or None outside a turn."""
+    return THIS_CHAT.get()
+
+
+def project_name(name: str) -> str:
+    """Pure logic. A project's name, tidied (spaces, length); ValueError when empty."""
+    name = " ".join(str(name or "").split())[:PROJECT_NAME_MAX]
+    if not name:
+        raise ValueError("A project needs a name.")
+    return name
 
 
 class ConversationManager:
@@ -188,11 +247,16 @@ class ConversationManager:
     def __init__(self, context: AppContext, data_dir: Optional[Path] = None) -> None:
         # Whose data: a person's own folder (core/personal_data.py), or the
         # shared data/ folder by default.
-        """Points at the person's file (data/ by default) and loads it."""
+        """Points at the person's file (data/ by default) and loads it.
+        Its chat projects are in a file beside it (`_projects_file`, an attribute so undo finds the store).
+        """
         self.data_dir = Path(data_dir) if data_dir is not None else _CONVERSATIONS_FILE.parent
         self._conversations_file = self.data_dir / _CONVERSATIONS_FILE.name if data_dir is not None else _CONVERSATIONS_FILE
+        # chat_projects.json, beside it: an attribute, so undo finds this store by the file (core/undo_log.py)
+        self._projects_file = self._conversations_file.parent / _PROJECTS_NAME
         self.context = context
         self._conversations: list[Conversation] = []
+        self._projects: list[ChatProject] = []
         self._load()
 
     # ------------------------------------------------------------------
@@ -200,8 +264,9 @@ class ConversationManager:
     # ------------------------------------------------------------------
 
     def _load(self) -> None:
-        """Reads the conversations; a damaged file is logged, reported (notify_data_corruption) and starts empty. The file is sealed on disk (DEC-0126); open_text reads it sealed or plain, and one that won't open is
+        """Reads the projects (`_load_projects`), then the conversations; a damaged file is logged, reported (notify_data_corruption) and starts empty. The file is sealed on disk (DEC-0126); open_text reads it sealed or plain, and one that won't open is
         copied aside first and counts as damaged (never stopping MIA from starting)."""
+        self._load_projects()
         if not self._conversations_file.exists():
             self._conversations = []
             return
@@ -212,6 +277,25 @@ class ConversationManager:
             log.exception("Failed to load conversations.json — starting with an empty list.")
             notify_data_corruption(self.context, "conversations.json")
             self._conversations = []
+
+    def _load_projects(self) -> None:
+        """Reads the projects; a damaged file is logged and reported, and starts with none (the chats keep their
+        project ids, shown in no project until it's back)."""
+        self._projects = []
+        if not self._projects_file.exists():
+            return
+        try:
+            self._projects = [ChatProject.from_dict(d) for d in json.loads(open_text(self._projects_file))]
+        except (ValueError, OSError, AttributeError, TypeError):
+            log.exception("Failed to load %s — starting with no projects.", _PROJECTS_NAME)
+            notify_data_corruption(self.context, _PROJECTS_NAME)
+            self._projects = []
+
+    def _save_projects(self) -> None:
+        """Writes the projects atomically."""
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(self._projects_file, json.dumps([p.to_dict() for p in self._projects], indent=2),
+                          encoding="utf-8")
 
     def _save(self) -> None:
         """Writes every conversation atomically (private messages left out by to_dict)."""
@@ -297,6 +381,93 @@ class ConversationManager:
         return conversation
 
     # ------------------------------------------------------------------
+    # Projects: folders of conversations (2026-12-08)
+    # ------------------------------------------------------------------
+
+    def projects(self) -> list[ChatProject]:
+        """Every project, by name."""
+        return sorted(self._projects, key=lambda p: p.name.lower())
+
+    def get_project(self, project_id: str) -> Optional[ChatProject]:
+        """The project with this id, or None."""
+        return next((p for p in self._projects if p.project_id == project_id), None)
+
+    def find_project(self, name: str) -> Optional[ChatProject]:
+        """The project called this (any case), else the one whose name starts with it, else the only one whose name
+        contains it; None when there's none or several."""
+        wanted = " ".join(str(name or "").lower().split())
+        if not wanted:
+            return None
+        for test in (lambda n: n == wanted, lambda n: n.startswith(wanted), lambda n: wanted in n):
+            found = [p for p in self._projects if test(p.name.lower())]
+            if len(found) == 1:
+                return found[0]
+            if found:
+                return None
+        return None
+
+    def create_project(self, name: str, instructions: str = "") -> ChatProject:
+        """Makes a project (ValueError without a name or with a name already used)."""
+        name = project_name(name)
+        if any(p.name.lower() == name.lower() for p in self._projects):
+            raise ValueError(f"There's already a project called “{name}”.")
+        project = ChatProject(uuid.uuid4().hex[:10], name, str(instructions or "").strip()[:PROJECT_INSTRUCTIONS_MAX],
+                              datetime.now().isoformat(timespec="seconds"))
+        self._projects.append(project)
+        self._save_projects()
+        self._publish_updated("")
+        return project
+
+    def update_project(self, project_id: str, name: Optional[str] = None,
+                       instructions: Optional[str] = None) -> ChatProject:
+        """Renames a project or changes its instructions (ValueError when it's gone, the name is empty or taken)."""
+        project = self.get_project(project_id)
+        if project is None:
+            raise ValueError("That project isn't here.")
+        if name is not None:
+            name = project_name(name)
+            if any(p.name.lower() == name.lower() and p is not project for p in self._projects):
+                raise ValueError(f"There's already a project called “{name}”.")
+            project.name = name
+        if instructions is not None:
+            project.instructions = str(instructions).strip()[:PROJECT_INSTRUCTIONS_MAX]
+        self._save_projects()
+        self._publish_updated("")
+        return project
+
+    def delete_project(self, project_id: str) -> int:
+        """Deletes a project; its chats are kept and go back to the main list. Returns how many chats moved out."""
+        if self.get_project(project_id) is None:
+            raise ValueError("That project isn't here.")
+        moved = 0
+        for conversation in self._conversations:
+            if conversation.project_id == project_id:
+                conversation.project_id, moved = None, moved + 1
+        self._projects = [p for p in self._projects if p.project_id != project_id]
+        if moved:
+            self._save()
+        self._save_projects()
+        self._publish_updated("")
+        return moved
+
+    def move_conversation(self, conversation_id: str, project_id: Optional[str]) -> Conversation:
+        """Puts a conversation in a project, or out of any (None). ValueError when either isn't here."""
+        conversation = self.get_conversation(conversation_id)
+        if conversation is None:
+            raise ValueError("That conversation isn't here.")
+        if project_id and self.get_project(project_id) is None:
+            raise ValueError("That project isn't here.")
+        conversation.project_id = project_id or None
+        self._save()
+        self._publish_updated(conversation_id)
+        return conversation
+
+    def project_instructions(self, conversation) -> str:
+        """The instructions of the project a conversation is in ("" when none)."""
+        project = self.get_project(getattr(conversation, "project_id", None) or "")
+        return project.instructions if project is not None else ""
+
+    # ------------------------------------------------------------------
     # Active conversation — the one both chat surfaces read/append to.
     # ------------------------------------------------------------------
 
@@ -339,8 +510,12 @@ class ConversationManager:
         self.set_active_conversation_id(conversation.conversation_id)
         return conversation
 
-    def start_new_active_conversation(self) -> Conversation:
-        """Explicit "New Conversation" action — always creates a fresh thread and makes it active."""
+    def start_new_active_conversation(self, project_id: Optional[str] = None) -> Conversation:
+        """Explicit "New Conversation" action — always creates a fresh thread and makes it active, in a project when
+        one is given (and still there)."""
         conversation = self.create_conversation()
+        if project_id and self.get_project(project_id) is not None:
+            conversation.project_id = project_id
+            self._save()
         self.set_active_conversation_id(conversation.conversation_id)
         return conversation

@@ -107,6 +107,7 @@ connected (core/etsy_api.py): POST /api/printer/etsy/keys (EtsyKeysRequest) and 
 and /api/printer/etsy/callback (Etsy's redirect, checked by its state).
 YouTube in Music: GET /api/music/youtube/search and POST /api/music/youtube/key (YouTubeKeyRequest); the
 Content-Security-Policy allows YouTube's privacy-enhanced player and its thumbnails, nothing else from outside.
+Chats can be kept in projects, like ChatGPT's (core/web_conversations.py): a new chat can start in one, and an old chat opened again is carried on.
 """
 
 from __future__ import annotations
@@ -516,6 +517,11 @@ class MusicControlRequest(BaseModel):
     seconds: Optional[float] = Field(None, ge=0, le=86400)
 
 
+class NewChatRequest(BaseModel):
+    """A new chat, optionally started inside a project (Projects, 2026-12-08)."""
+    project_id: str = Field("", max_length=40)
+
+
 class ContinueRequest(BaseModel):
     """A past conversation for Talk to pick back up (core/web_conversations.pick_up)."""
     conversation_id: str = Field(..., max_length=40)
@@ -630,9 +636,17 @@ def _idle_too_long(conversation: Conversation, now: Optional[datetime] = None) -
 
 
 def phone_title(prompt: str) -> str:
-    """Pure logic. '📱 What's on my schedule today' from the first thing said."""
-    words = " ".join(prompt.split())
-    return "\U0001F4F1 " + (words[:40].rstrip() + "…" if len(words) > 40 else words or "Phone")
+    """Pure logic. A new chat's name in the list, from the first thing said, as ChatGPT names one: capitalised, cut
+    at a word within 40 letters ("What's on my schedule today?"). Until 2026-12-08 it began with a phone (📱): the
+    web is now MIA's own screen on the PC as well, so it no longer means the phone."""
+    words = " ".join(str(prompt or "").split())
+    if not words:
+        return "New chat"
+    words = words[0].upper() + words[1:]
+    if len(words) <= 40:
+        return words
+    cut = words[:40].rsplit(" ", 1)[0] if " " in words[:40] else words[:40]
+    return cut.rstrip(" ,.;:") + "…"
 
 
 def turn_timings(hearing: Optional[float], thinking: float, speaking: float) -> dict:
@@ -715,7 +729,9 @@ def create_app(context: AppContext) -> FastAPI:
     My Bench, the free build: GET /api/bench, POST /api/bench/check and /api/bench/draft (core/free_build.py,
     core/part_specs.py).
     "Build me a ..." on My Bench is POST /api/bench/design (core/bench_designs.py).
-    A bench design can report its reading to MIA as a sensor (`report`)."""
+    A bench design can report its reading to MIA as a sensor (`report`).
+    Chats are kept like ChatGPT's: /api/talk/conversations takes a search (`q`) and a project (`project`) and gives the projects and each chat's date group (core/web_conversations.history); POST /api/voice/reset takes a `project_id` to start the next chat in that project (`app.state.fresh_project`), and a chat opened with /api/talk/continue stays that chat however long it sat (`app.state.opened`).
+    """
     app = FastAPI(title="MIA Mobile API")
     app.state.context = context
     app.state.sessions: dict[str, str] = {}  # token -> profile_id
@@ -1135,6 +1151,8 @@ def create_app(context: AppContext) -> FastAPI:
 
     app.state.voice_conversations: dict[str, Conversation] = {}
     app.state.fresh_talk: set[str] = set()  # "New chat" asked for: the next turn starts one
+    app.state.fresh_project: dict[str, str] = {}  # ...in this project (a new chat started inside a project)
+    app.state.opened: dict[str, str] = {}  # the chat each person opened on purpose: continued however long it's been
     from core.store_lock import StoreLock, conversation_lock
 
     # Held while a request reads or changes stores; a turn lets it go while the model thinks (core/store_lock.py).
@@ -1165,9 +1183,10 @@ def create_app(context: AppContext) -> FastAPI:
 
     def conversation_for(profile_id: str, view=None) -> Conversation:
         """2026-09-28: phone conversations are saved with the desktop's
-        (the Assistant's History, titled "📱 ..."), so a drive-home chat
+        (the Assistant's History, named from their first words), so a drive-home chat
         can be picked up at the desk. A new one after PHONE_CONVERSATION_IDLE
-        of quiet, like starting a new chat. Without a conversation store
+        of quiet, like starting a new chat, unless it's the chat they opened on purpose (/api/talk/continue: an old
+        chat opened from the list is continued, as ChatGPT's are). Without a conversation store
         (tests, headless), kept in memory as before."""
         conversations = app.state.voice_conversations
         current = conversations.get(profile_id)
@@ -1181,10 +1200,11 @@ def create_app(context: AppContext) -> FastAPI:
                 and desk.profile_id == profile_id:
             if profile_id in app.state.fresh_talk:
                 app.state.fresh_talk.discard(profile_id)
-                active = manager.start_new_active_conversation()
+                active = manager.start_new_active_conversation(app.state.fresh_project.pop(profile_id, None))
             else:
                 active = manager.get_or_create_active_conversation()
-                if active.messages and _idle_too_long(active):
+                if active.messages and _idle_too_long(active) \
+                        and app.state.opened.get(profile_id) != active.conversation_id:
                     active = manager.start_new_active_conversation()
             conversations[profile_id] = active
             return active
@@ -1192,9 +1212,13 @@ def create_app(context: AppContext) -> FastAPI:
             if current is None:
                 current = conversations[profile_id] = Conversation(conversation_id=f"phone-{profile_id}")
             return current
+        app.state.fresh_talk.discard(profile_id)  # New Chat is answered here by the new conversation made below
         stored = manager.get_conversation(current.conversation_id) if current is not None else None
-        if stored is None or _idle_too_long(stored):
+        if stored is None or (_idle_too_long(stored) and app.state.opened.get(profile_id) != stored.conversation_id):
             stored = manager.create_conversation()
+            project = app.state.fresh_project.pop(profile_id, None)
+            if project and manager.get_project(project) is not None:
+                manager.move_conversation(stored.conversation_id, project)  # a new chat started inside a project
             conversations[profile_id] = stored
         return stored
 
@@ -5286,21 +5310,28 @@ def create_app(context: AppContext) -> FastAPI:
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.post("/api/voice/reset")
-    def voice_reset(profile_id: str = Depends(require_profile_id)) -> dict:
+    def voice_reset(body: Optional[NewChatRequest] = None, profile_id: str = Depends(require_profile_id)) -> dict:
+        """New chat: the next turn starts a fresh conversation, inside the project named when there is one."""
         app.state.voice_conversations.pop(profile_id, None)
         app.state.fresh_talk.add(profile_id)
-        return {"reset": True}
+        if body is not None and body.project_id:
+            app.state.fresh_project[profile_id] = body.project_id
+        else:
+            app.state.fresh_project.pop(profile_id, None)
+        return {"reset": True, "project_id": (body.project_id if body is not None else "") or ""}
 
     @app.get("/api/talk/conversations")
-    def talk_conversations(profile_id: str = Depends(require_profile_id)) -> dict:
-        """The person's past conversations with MIA, newest first (core/web_conversations.history), and which one Talk
-        is in now."""
+    def talk_conversations(q: str = "", project: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """The person's past conversations with MIA, newest first under their date headings, with their projects
+        (core/web_conversations.history), and which one Talk is in now (none just after New Chat); `q` searches them,
+        `project` lists one project's."""
         from core.web_conversations import history
 
         with app.state.turn_lock:
             view = view_for(context, profile_id)
-            current = app.state.voice_conversations.get(profile_id)
-            return history(view, current.conversation_id if current is not None else "")
+            current = None if profile_id in app.state.fresh_talk else app.state.voice_conversations.get(profile_id)
+            return history(view, current.conversation_id if current is not None else "", query=q[:200],
+                           project_id=project[:40])
 
     @app.get("/api/talk/conversations/{conversation_id}")
     def talk_conversation(conversation_id: str, profile_id: str = Depends(require_profile_id)) -> dict:
@@ -5365,7 +5396,8 @@ def create_app(context: AppContext) -> FastAPI:
 
     @app.post("/api/talk/continue")
     def talk_continue(body: ContinueRequest, profile_id: str = Depends(require_profile_id)) -> dict:
-        """Talk picks a past conversation back up: the next turn, here or on the phone, continues it."""
+        """Talk picks a past conversation back up: the next turn, here or on the phone, continues it, however long
+        it's been quiet (`app.state.opened`); opening it doesn't move it up the list (only something said does)."""
         from core.web_conversations import pick_up
 
         with app.state.turn_lock:
@@ -5378,6 +5410,8 @@ def create_app(context: AppContext) -> FastAPI:
             if manager is not None and manager is getattr(context, "conversations", None):
                 manager.set_active_conversation_id(picked.conversation_id)  # the desk's own active one, too
             app.state.fresh_talk.discard(profile_id)
+            app.state.fresh_project.pop(profile_id, None)
+            app.state.opened[profile_id] = picked.conversation_id  # continued however long it's been quiet
             app.state.voice_conversations[profile_id] = picked
         return {"conversation_id": picked.conversation_id, "title": picked.title}
 

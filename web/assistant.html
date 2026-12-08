@@ -19,36 +19,56 @@
     (/api/voice/text, /api/voice/turn); anything she changes is recorded and
     undoable ("undo that"). ?ask= sends a question when one of MIA's own
     pages sent it (MIAShell.askedHere) and only fills the box otherwise,
-    ?draft= starts one,
-    ?voice=1 starts listening. MIA's face: presence.html. History lists past
-    conversations to read, pick back up or delete (core/web_conversations.py).
-    The conversation uses the page's width; every answer of hers has Copy;
-    Summary reads the whole conversation and Export gives it as Markdown or
-    JSON, to copy or to save in Files (core/conversation_export.py).
+    ?draft= starts one, ?voice=1 starts listening, ?c= opens a chat and ?p=
+    a project. MIA's face: presence.html.
+    As ChatGPT's (Zac, 2026-12-08): the chat list beside the conversation:
+    New Chat, search, projects (folders of chats with instructions for her
+    in each), then the chats under their date headings, each with a menu to
+    rename, move to a project or delete (core/web_conversations.py, every
+    change undoable). Every answer of hers has Copy; Summary reads the whole
+    conversation and Export gives it as Markdown or JSON, to copy or to save
+    in Files (core/conversation_export.py).
   -->
   <div class="layout" id="app" hidden>
     <nav class="side" aria-label="Apps"></nav>
-    <main class="layout-main chat-main">
-      <header class="chat-head">
-        <a class="chat-orb-link" href="presence.html" aria-label="MIA's presence"><span class="mia-orb" id="chat-orb" data-state="idle"></span></a>
-        <div><h1>MIA</h1><span class="mia-orb-label" id="chat-state" aria-live="polite">Ready</span></div>
-        <div class="row-buttons chat-head-actions">
-          <button type="button" class="btn btn-ghost btn-small" id="summary-btn" aria-controls="panel">Summary</button>
-          <button type="button" class="btn btn-ghost btn-small" id="export-btn" aria-controls="panel">Export</button>
-          <button type="button" class="btn btn-ghost btn-small" id="history-btn" aria-expanded="false" aria-controls="history">History</button>
-          <button type="button" class="btn btn-ghost btn-small" id="new-chat">New Chat</button>
+    <main class="layout-main chat-main chat-two">
+      <aside class="glass chat-list" id="chat-list" aria-label="Your chats">
+        <div class="chat-list-top">
+          <button type="button" class="btn btn-small chat-new" id="new-chat">+ New Chat</button>
+          <button type="button" class="btn btn-quiet btn-small chat-list-close" id="list-close" aria-label="Close the chat list">✕</button>
         </div>
-      </header>
-      <section class="glass chat-history" id="history" hidden aria-label="Past conversations"></section>
-      <section class="glass chat-history" id="panel" hidden aria-label="Summary or export"></section>
-      <div class="chat-log" id="log" aria-live="polite"></div>
-      <div class="chat-chips" id="chips"></div>
-      <form class="chat-form" id="form">
-        <input id="input" placeholder="Type a message…" autocomplete="off" aria-label="Message MIA">
-        <button type="button" class="chat-mic" id="mic" aria-label="Talk"></button>
-        <button type="submit" class="btn btn-green">Send</button>
-      </form>
-      <p class="dim chat-note" id="note" hidden></p>
+        <input type="search" class="chat-search" id="chat-search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
+        <div class="chat-list-head"><span class="pw-label">Projects</span>
+          <button type="button" class="btn btn-quiet btn-small" id="new-project" aria-label="New project">+ New</button></div>
+        <div class="chat-projects" id="project-list"></div>
+        <div class="chat-groups" id="chat-groups" aria-live="polite"></div>
+      </aside>
+      <section class="chat-pane" aria-label="Conversation">
+        <header class="chat-head">
+          <button type="button" class="btn btn-ghost btn-small chat-list-open" id="list-open" aria-controls="chat-list" aria-label="Your chats">☰</button>
+          <a class="chat-orb-link" href="presence.html" aria-label="MIA's presence"><span class="mia-orb" id="chat-orb" data-state="idle"></span></a>
+          <div class="chat-title-box">
+            <a class="chat-crumb" id="chat-crumb" href="#" hidden></a>
+            <h1 id="chat-title">New chat</h1>
+            <span class="mia-orb-label" id="chat-state" aria-live="polite">Ready</span>
+          </div>
+          <div class="row-buttons chat-head-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="summary-btn" aria-controls="panel">Summary</button>
+            <button type="button" class="btn btn-ghost btn-small" id="export-btn" aria-controls="panel">Export</button>
+            <button type="button" class="btn btn-ghost btn-small" id="chat-menu-btn" aria-haspopup="menu" hidden aria-label="This chat: rename, move or delete">⋯</button>
+          </div>
+        </header>
+        <section class="chat-project-view" id="project-view" hidden aria-label="Project"></section>
+        <section class="glass chat-history" id="panel" hidden aria-label="Summary or export"></section>
+        <div class="chat-log" id="log" aria-live="polite"></div>
+        <div class="chat-chips" id="chips"></div>
+        <form class="chat-form" id="form">
+          <input id="input" placeholder="Type a message…" autocomplete="off" aria-label="Message MIA">
+          <button type="button" class="chat-mic" id="mic" aria-label="Talk"></button>
+          <button type="submit" class="btn btn-green">Send</button>
+        </form>
+        <p class="dim chat-note" id="note" hidden></p>
+      </section>
     </main>
   </div>
   <script src="mia.js"></script>

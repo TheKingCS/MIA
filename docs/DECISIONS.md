@@ -4315,3 +4315,18 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   (DEC-0156 tiers), never by the model. Text read from a file or a screen is untrusted. He can stop her at any moment.
 - Plan: docs/mia_os/MIA_OS_HANDS_PLAN.md (H1 files, H2 windows, H3 accessibility, H4 looking, H5 jobs of several steps)
 - Related: DEC-0117, DEC-0123, DEC-0156, DEC-0165, DEC-0304
+
+### DEC-0306: Her chats work like ChatGPT's, with projects as folders for them
+- Status: APPROVED (Zac, 2026-12-08: "Can we model the chats and functionality of the chat system after ChatGPT but
+  also include your ability to organize chats into folders like projects.")
+- Proposed by: zac, 2026-12-08; built by claude
+- Decision: The MIA Assistant page is a chat app like ChatGPT's: a sidebar with New Chat, a search over every chat,
+  Projects, and past chats under date headings (Today, Yesterday, Previous 7 Days, Previous 30 Days, then by month);
+  each chat can be renamed, moved into or out of a project, or deleted from its ⋯ menu, and opening an old chat
+  carries it on. A project is a folder of chats with its own instructions, which MIA is given in every chat in it.
+  All of it works by voice too (list, make, move a chat, set instructions, rename: DEC-0125). Deleting a project
+  asks first and keeps its chats (they move out).
+- Code: core/conversation_manager.py (ChatProject), core/web_conversations.py, core/assistant_chat_project_actions.py,
+  web/assistant.html and web/assistant.js.
+- Not yet: files in a project, editing or regenerating a message, titles written by the model, streamed replies.
+- Related: DEC-0017, DEC-0125, DEC-0156

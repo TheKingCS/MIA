@@ -374,7 +374,7 @@ def test_voice_turn_keeps_conversation_history_between_turns(voice_client, conte
 
 def test_voice_reset_starts_a_fresh_conversation(voice_client, context):
     voice_client.post("/api/voice/text", json={"text": "first question"})
-    assert voice_client.post("/api/voice/reset").json() == {"reset": True}
+    assert voice_client.post("/api/voice/reset").json() == {"reset": True, "project_id": ""}
     voice_client.post("/api/voice/text", json={"text": "second question"})
     second_call_contents = [m.get("content") for m in context.llm.chat_calls[1]]
     assert not any("first question" in (c or "") for c in second_call_contents)

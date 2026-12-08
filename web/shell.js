@@ -1528,7 +1528,7 @@
   }
 
   window.MIAShell = { askedHere, look, theme, roomLight, previewTheme: (t) => applyTheme(t, true), start, act, say, el, refresh, frame, form, search: openSearch, levelCard, conditionBar, buffChips, showDraft, confirm: confirmBox, talk: toggleTalk, copy, copyButton,
-    notRight, voiceRecorder, playReply, stopSpeaking, currentVoice, twoWays, capture };
+    notRight, voiceRecorder, playReply, stopSpeaking, currentVoice, twoWays, capture, stepList };
   // An achievement's card shown again (the Achievements log's rows): never counted as a new one seen.
   window.MIAShell.achievementCard = (c) => cards.show(Object.assign({}, c, { id: "", replay: true }));
 

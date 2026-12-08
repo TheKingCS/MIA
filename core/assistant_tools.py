@@ -358,6 +358,7 @@ class AssistantTools:
         add_calendar_event offers a daily repeat.
         The hours he puts into his projects too (core/project_time.py).
         complete_maintenance_task is never for a problem he describes (a squealing noise).
+        Chat projects (folders for chats: list, make, move a chat in or out, their instructions, renaming a chat) come from core/assistant_chat_project_actions.py.
         """
         self.context.assistant_actions.register(connectivity_action())
         self.context.assistant_actions.register(remind_when_online_action())
@@ -502,6 +503,9 @@ class AssistantTools:
         register_drill_tools(self.context.assistant_actions)  # scenario drills
         register_part_spec_tools(self.context.assistant_actions)  # part specs for the free build
         register_screen_tools(self.context.assistant_actions)  # look it up online, what isn't working, past conversations
+        from core.assistant_chat_project_actions import register_chat_project_actions
+
+        register_chat_project_actions(self.context.assistant_actions)  # chats and their projects by voice
         register_dungeon_actions(self.context.assistant_actions)  # the Dungeon: shifts, loot, quests (DEC-0046)
         register_closet_actions(self.context.assistant_actions)  # Smart Closet: what to wear, outfits, ratings (DEC-0162)
         register_world_intel_actions(self.context.assistant_actions)  # World Intelligence: watches and finds (DEC-0170)
