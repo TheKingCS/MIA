@@ -14,8 +14,11 @@ the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2
 **Chats like ChatGPT's, with projects (DEC-0306, Zac's ask):** the Assistant page now has a sidebar (New Chat,
 search, Projects, chats under date headings, a ⋯ menu to rename, move or delete); a project is a folder of chats
 with instructions MIA is given in each of its chats; voice tools for all of it (core/assistant_chat_project_actions.py).
-Checked in demo mode in a browser; **not tried with the real model on the PC yet.** Not built: files in a project,
-editing or regenerating a message, model-written titles, streamed replies.
+Checked in demo mode in a browser; **not tried with the real model on the PC yet.** **Files in projects** (same day): Add Files on a
+project's page or "add <file> to <project>" by voice; her text of each (sealed) goes into that project's chats,
+whole or the nearest parts (core/project_files.py). Known gap: a question answered in code (a crop's planting
+time) never reaches the model, so a project's file can't change that answer. Pictures and scans aren't read yet.
+Not built: editing or regenerating a message, model-written titles, streamed replies.
 
 **2026-12-07, the PC session (Claude on Opus, at the PC with Zac): MIA uses his computer like he does (DEC-0305).**
 Zac: "the AI should essentially be able to use my computer just like I would"; MIA OS first; "act, ask on risky".

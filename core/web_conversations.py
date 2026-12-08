@@ -10,7 +10,9 @@ undoable because the store writes through atomic_write_text).
 As ChatGPT's list (Zac, 2026-12-08): each chat under its date heading (`when_group`: Today, Yesterday, Previous 7
 Days...), found by search (`matches`), renamed (`conversation.rename`) and kept in **projects**, folders of chats
 with instructions for the model in each (`conversation.move`, `chat_project.create`, `chat_project.update`,
-`chat_project.delete`, which keeps its chats; core/conversation_manager.py). Every one undoable.
+`chat_project.delete`, which keeps its chats; core/conversation_manager.py). Every one undoable. A project's files
+(their text, core/project_files.py) are listed with it and taken out with `chat_project.remove_file`; they're put
+in through POST /api/talk/projects/{id}/files (server/app.py), since a file's bytes don't travel in an action.
 
 Only what was kept is shown: off-the-record and private messages are never written (core/conversation_manager.py),
 so they never appear here. Everything comes from the person's own conversations store (their view).
@@ -67,7 +69,8 @@ def history(context, current_id: str = "", query: str = "", project_id: str = ""
     """The person's past conversations with something kept in them, newest first: id, title, when, the date heading
     it sits under (`when_group`), how many kept messages, its project, and which one Talk is in now; only those
     matching `query` (`matches`) and, with `project_id`, only that project's. Beside them, every project with how
-    many chats it holds (Projects, 2026-12-08)."""
+    many chats it holds and its files (Projects, 2026-12-08)."""
+    from core.project_files import row
     from core.conversation_export import kept  # here, not above: core.actions imports that module and this one
 
     manager = _manager(context)
@@ -86,7 +89,8 @@ def history(context, current_id: str = "", query: str = "", project_id: str = ""
     rows = [(c, shown) for c, shown in rows if matches(c, shown, query)]
     return {"available": True, "total": len(rows), "query": str(query or ""), "project_id": str(project_id or ""),
             "projects": [{"id": p.project_id, "name": p.name, "instructions": p.instructions,
-                          "count": counts.get(p.project_id, 0)} for p in projects],
+                          "count": counts.get(p.project_id, 0),
+                          "files": [row(f) for f in manager.project_files(p.project_id)]} for p in projects],
             "conversations": [{
                 "id": c.conversation_id, "title": c.title, "when": (c.updated_at or c.created_at or "")[:16],
                 "group": when_group(c.updated_at or c.created_at or ""), "count": len(shown),
@@ -261,6 +265,28 @@ def _project_delete(context, params) -> str:
                                                       "; its chat is back in your list." if moved else ".")
 
 
+def _file_named(context, params):
+    """The project file `params` names (file_id), or ActionError."""
+    manager = _manager(context)
+    item = manager.get_project_file(str((params or {}).get("file_id") or "")) if manager is not None else None
+    if item is None:
+        raise ActionError("Which file? It isn't in a project.")
+    return item
+
+
+def _describe_remove_file(context, params) -> str:
+    """The approval sentence for `chat_project.remove_file`."""
+    item = _file_named(context, params)
+    project = _manager(context).get_project(item.project_id)
+    return f"Take “{item.name}” out of " + (f"the project “{project.name}”" if project else "its project")
+
+
+def _remove_file(context, params) -> str:
+    """Does `chat_project.remove_file`: the file's text is no longer kept or given to her; Undo puts it back."""
+    item = _manager(context).remove_project_file(_file_named(context, params).file_id)
+    return f"Took “{item.name}” out of the project."
+
+
 CONVERSATION_ACTIONS = {a.kind: a for a in (
     ActionType("conversation.delete", "Delete", {"conversation_id": "the conversation"}, _describe_delete, _delete,
                child_ok=True),
@@ -277,5 +303,7 @@ CONVERSATION_ACTIONS = {a.kind: a for a in (
                _describe_project_update, _project_update),
     ActionType("chat_project.delete", "Delete Project", {"project_id": "the project"}, _describe_project_delete,
                _project_delete),
+    ActionType("chat_project.remove_file", "Remove File", {"file_id": "the file"}, _describe_remove_file,
+               _remove_file),
 )}
 ACTION_TYPES.update(CONVERSATION_ACTIONS)

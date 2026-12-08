@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2317 files, 479,930 lines; 2317 files describe themselves; 25,334 of 25,480 classes and functions are documented.
+2319 files, 480,628 lines; 2319 files describe themselves; 25,375 of 25,521 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-875 files, 263,236 lines; 12,313 of 12,391 classes and functions documented
+876 files, 263,671 lines; 12,342 of 12,420 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -603,6 +603,7 @@
 - `core/production.py`: What the homestead produced this month, and what it's worth (the goal Zac set 2026-12-01: MIA as the most useful tool for self-sufficiency, making money and producing things). One picture across the apps that each keep a part:
 - `core/profile_manager.py`: Manages MIA user profiles — distinct from ConfigManager, which holds app-wide settings (theme, kiosk mode, etc.) that apply regardless of who's using the device. A "profile" is a person: their display name, when they were created, an optional password, and (going forward) the namespace their persona
 - `core/progress_history.py`: A prestige reached or a reward unlocked, kept in that person's history (2026-11-09, from the self-audit's unheard events). The profile manager publishes `profile.prestiged` and `profile.reward_unlocked`, and until now nothing heard either: a toast said it, and then it was gone, so the Chronicle and 
+- `core/project_files.py`: Files in a chat project, as ChatGPT's projects have them (Zac, 2026-12-08: "add files to projects next"; DEC-0306). A person puts a file in a project from its page (web/assistant.js, POST /api/talk/projects/{id}/files) or by voice from his computer (add_file_to_chat_project, core/assistant_chat_proj
 - `core/project_manager.py`: Project Manager — the v1.0+-bucket "Project Manager" tool listed in docs/ROADMAP.md's Toolbox section, buildable with zero real hardware (same rationale as Activity Log/Navigation/Field Kit/Expedition Mode before it). Top-level container for a Project; each Project can hold multiple core.task_manage
 - `core/project_plans.py`: Plans made together, then missions (T-0060; Zac, 2026-11-22: "making MIA super capable for teaching homestead and construction thoroughly step by step offline ... I want to be able to have auto generated missions for plans we confirm together for different builds or gardens, projects, etc"; his answ
 - `core/project_ripple.py`: What a project touches (Zac, 2026-11-24: "You tell MIA you're planning to build a greenhouse. MIA understands that this involves your available budget, your existing building materials, your garden and growing plans, your water and electrical systems, your available time, your long-term agricultural
@@ -886,7 +887,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,461 lines; 69 of 69 classes and functions documented
+2 files, 5,494 lines; 69 of 69 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1177,7 +1178,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1025 files, 132,068 lines; 10,615 of 10,683 classes and functions documented
+1026 files, 132,254 lines; 10,627 of 10,695 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1792,7 +1793,7 @@
 - `tests/test_pc_tools.py`: The home-PC kit (DEC-0022): the readiness check says what's missing, and the model comparison recommends the most accurate model, the faster of two that are about as accurate.
 - `tests/test_personal_data.py`: Each person's own MIA (core/personal_data.py): conversations, memories, journal, notes, reasons and MIA's message log belong to the person, not the device; the formerly shared files move to the owner once.
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
-- `tests/test_phone_history.py`: Phone conversations in the desktop's History, open screens refreshing after changes made elsewhere (core/main_thread.py, ModuleBase.refresh, MainWindow), and per-turn timings for the phone.
+- `tests/test_phone_history.py`: Phone conversations in the desktop's History, open screens refreshing after changes made elsewhere (core/main_thread.py, ModuleBase.refresh, MainWindow), and per-turn timings for the phone. A file put in a project from the page: read, listed, and given to her in that project's chats.
 - `tests/test_phone_ready.py`: DEC-0019 (2026-10-07): MIA's engine runs on the phone. The phone has no Qt, no desktop voice, no Plaid, no psutil, no offline library and no Web Push sender, so the engine and server must start, serve every screen and take an action without any of them. This builds both in a fresh process with those
 - `tests/test_phone_server.py`: Phone access from Settings (core/phone_server.py): starting and stopping the real server live, the Tailscale checks, the status checklist, and MIA Pocket's switch (saved, never on loopback, DEC-0299).
 - `tests/test_phone_voice_js.py`: Runs server/static/voice.js (the phone's microphone/end-of-speech/WAV code) under Node via tests/js/voice_harness.js, and checks the WAV it produces against the server's own validator — so the phone and the computer at home are proven to agree on the audio format. Skipped when Node isn't installed.
@@ -1833,6 +1834,7 @@
 - `tests/test_production.py`: What the homestead made this month and what it's worth (core/production.py): each kind counted from its own records for the month alone, against last month to the same day; eggs, harvest and jars valued only at his own store prices (one he hasn't given said as not valued, never made up); sales and t
 - `tests/test_profile_manager.py`: Unit tests for the birthday field added to core.profile_manager.Profile (2026-07-14 aesthetic pass part 5) — not a full ProfileManager test suite (none existed before this addition; out of scope to backfill here). Isolates config_manager's _CONFIG_FILE into a tmp_path scratch area, same "config.save
 - `tests/test_progress_history.py`: A prestige reached or a reward unlocked is kept in that person's history (core/progress_history.py, 2026-11-09): heard on the bus, recorded in their own folder, the reward named from its tier, and nothing for a profile that's gone.
+- `tests/test_project_files.py`: Files in chat projects (core/project_files.py, Zac 2026-12-08): a file's text is read (a photo, a kind MIA can't read or one with no text refused, the temporary copy always removed) and kept in the project (at most PROJECT_FILES_MAX, sealed on disk, read back, gone with its project); the model gets 
 - `tests/test_project_manager.py`: Unit tests for core.project_manager. Isolates _DATA_DIR/_PROJECTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_expedition_manager.py's isolated_paths).
 - `tests/test_project_plans.py`: Plans made together, then missions (core/project_plans.py, core/garden_plans.py, T-0060; Zac, 2026-11-22: builds and gardens both together): a garden's dates worked out from his frosts, plants and soil worked out in code, a build from the Library's shelf walked by Trade Master, a draft changed, then
 - `tests/test_project_ripple.py`: What a project touches (core/project_ripple.py, Zac 2026-11-24): "I'm planning to build a greenhouse" reaches the project picture, whose sheet carries the build's materials and cost against the workshop's stock, his money and freedom date, and each area a greenhouse touches (growing, water, power, t
@@ -2207,7 +2209,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,592 lines
+127 files, 24,636 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

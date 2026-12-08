@@ -2535,6 +2535,9 @@ body.sel-card { background: var(--bg); color: var(--text); margin: 0; font-famil
 .chat-project-card { display: grid; gap: 8px; padding: 14px 16px; }
 .chat-project-card .pw-label { margin: 0; }
 .chat-project-instructions { margin: 0; white-space: pre-wrap; line-height: 1.5; }
+.chat-project-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.chat-project-file { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(var(--rgb-accent), 0.12); }
+.chat-project-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-project-chat { display: flex; align-items: center; gap: 6px; }
 .chat-project-chat .chat-past { flex: 1; min-width: 0; }
 @media (max-width: 900px) {

@@ -8,13 +8,30 @@
    "id": "p1",
    "name": "Homestead",
    "instructions": "Short answers. Use my own prices.",
-   "count": 2
+   "count": 2,
+   "files": [
+    {
+     "id": "f1",
+     "name": "Seed order 2027.pdf",
+     "size": 184320,
+     "added": "2026-11-06T09:12:00",
+     "chars": 5210
+    },
+    {
+     "id": "f2",
+     "name": "Egg prices.csv",
+     "size": 2048,
+     "added": "2026-11-02T10:20:00",
+     "chars": 1630
+    }
+   ]
   },
   {
    "id": "p2",
    "name": "Garage builds",
    "instructions": "",
-   "count": 1
+   "count": 1,
+   "files": []
   }
  ],
  "conversations": [

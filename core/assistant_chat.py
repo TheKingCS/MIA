@@ -43,7 +43,7 @@ risk for zero user-visible benefit — the user never sees this system
 message, only the tool's own (separately-worded) confirmation text.
 Re-verify against the full golden set after any further wording change
 here, not just a subjective read of the prompt.
-A chat in a project gets the project's name and instructions in its system message (`project_note`), as ChatGPT's projects do.
+A chat in a project gets the project's name, instructions and files in its system message (`project_note`), as ChatGPT's projects do.
 """
 
 from __future__ import annotations
@@ -827,9 +827,10 @@ def _from_her_records(context, prompt: str) -> bool:
         return False
 
 
-def project_note(context, conversation) -> str:
+def project_note(context, conversation, prompt: str = "") -> str:
     """The note the model gets in a chat kept in a project (Projects, 2026-12-08): the project's name and, when the
-    person wrote some, its instructions, as theirs to follow in this chat; "" outside a project or without a store."""
+    person wrote some, its instructions, as theirs to follow in this chat, then its files' text (all of it, or the
+    parts nearest `prompt`: core/project_files.note_for); "" outside a project or without a store."""
     manager = getattr(context, "conversations", None)
     project_id = getattr(conversation, "project_id", None)
     if not project_id or manager is None or not hasattr(manager, "get_project"):
@@ -841,7 +842,9 @@ def project_note(context, conversation) -> str:
     if project.instructions.strip():
         note += (" Their instructions for every chat in this project (follow them unless this message asks "
                  f"otherwise):\n{project.instructions.strip()}")
-    return note
+    from core.project_files import note_for
+
+    return note + note_for(context, conversation, prompt)
 
 
 def build_chat_request(context, conversation: "Conversation", prompt: str) -> tuple[list[dict], list[dict]]:
@@ -881,7 +884,7 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     follow-up's words in its "question" (core/assistant_actions._with_follow_up).
     The turn is noted as a follow-up, with the question it follows, for the lookup and the tool it settles on.
     The turn's note names the tools the followed question brought, the only lookups its words may go to.
-    A chat in a project (core/conversation_manager.ChatProject) has the project's name and instructions added to its system message (project_note).
+    A chat in a project (core/conversation_manager.ChatProject) has the project's name, instructions and files' text added to its system message (project_note).
     """
     mode = getattr(conversation, "mode", COMPANION) if conversation is not None else COMPANION
     if mode in PERSONAL_MODES or getattr(conversation, "journal", False):
@@ -958,7 +961,7 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     if said:  # what this person taught MIA they mean (core/failure_log.py)
         system += "\n\nIn this person's own words: " + "; ".join(
             f"“{p['said']}” means {p['meaning'] or p['tool']}" for p in said) + "."
-    system += project_note(context, conversation)  # the project this chat is in: its instructions (2026-12-08)
+    system += project_note(context, conversation, prompt)  # the project this chat is in: its instructions (2026-12-08)
     messages = [{"role": "system", "content": system}]
     messages.extend({"role": m.role, "content": m.content} for m in history)
     messages.append({"role": "user", "content": llm_prompt})

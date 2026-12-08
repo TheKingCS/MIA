@@ -800,6 +800,9 @@
     homeDisconnect: () => demo ? demoOnly() : call("POST", "/api/home_pc/disconnect"),
     syncNow: () => demo ? demoOnly() : call("POST", "/api/sync/now"),
     // New chat, inside a project when one is given (core/conversation_manager.py's projects).
+    // A file put in a chat project (core/project_files.py): its text is read and kept; answers the file's row.
+    projectFile: (projectId, file) => window.MIA.upload("/api/talk/projects/" + encodeURIComponent(projectId)
+      + "/files?name=" + encodeURIComponent(file.name || "file"), file),
     newChat: (projectId) => demo ? Promise.resolve({ reset: true }) : call("POST", "/api/voice/reset", { project_id: projectId || "" }),
     // Past conversations under their date headings, with the projects (core/web_conversations.py); q searches them,
     // project lists one project's.

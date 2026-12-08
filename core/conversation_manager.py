@@ -36,6 +36,7 @@ conversations with optional instructions that come along to the model in each of
 (core/assistant_chat.build_chat_request). Kept beside the conversations in chat_projects.json, in the same folder,
 written the same way; a conversation names its project by `project_id` (None: in no project). Deleting a project
 keeps its chats: they go back to the main list.
+A project's files are kept as their text (ProjectFile, chat_project_files.json beside it, sealed), at most PROJECT_FILES_MAX in a project; core/project_files.py reads them and chooses what the model sees.
 """
 
 from __future__ import annotations
@@ -60,6 +61,9 @@ log = get_logger(__name__)
 _DATA_DIR = DATA_DIR
 _CONVERSATIONS_FILE = _DATA_DIR / "conversations.json"
 _PROJECTS_NAME = "chat_projects.json"  # projects, beside conversations.json
+_PROJECT_FILES_NAME = "chat_project_files.json"  # the text of the files put in projects (2026-12-08)
+PROJECT_FILES_MAX = 20  # files in one project
+PROJECT_FILE_CHARS = 300_000  # text kept from one file
 PROJECT_NAME_MAX = 60
 PROJECT_INSTRUCTIONS_MAX = 2000
 
@@ -200,6 +204,36 @@ class Conversation:
 
 
 @dataclass
+class ProjectFile:
+    """A file put in a project: its name, size and when it was added, and the text read from it (its pages), which
+    is what MIA reads; the file itself isn't kept (the person still has it)."""
+    file_id: str
+    project_id: str
+    name: str
+    size: int = 0
+    added_at: str = ""
+    pages: list = field(default_factory=list)
+
+    @property
+    def chars(self) -> int:
+        """How much text it holds."""
+        return sum(len(p) for p in self.pages)
+
+    def to_dict(self) -> dict:
+        """The file as saved, its text included."""
+        return {"file_id": self.file_id, "project_id": self.project_id, "name": self.name, "size": self.size,
+                "added_at": self.added_at, "pages": list(self.pages)}
+
+    @staticmethod
+    def from_dict(data: dict) -> "ProjectFile":
+        """A file from its saved dict."""
+        return ProjectFile(file_id=str(data.get("file_id") or uuid.uuid4().hex[:10]),
+                           project_id=str(data.get("project_id") or ""), name=str(data.get("name") or "file"),
+                           size=int(data.get("size") or 0), added_at=str(data.get("added_at") or ""),
+                           pages=[str(p) for p in data.get("pages") or []])
+
+
+@dataclass
 class ChatProject:
     """A project: a named folder of conversations, with instructions for the model in each of its chats."""
     project_id: str
@@ -248,12 +282,16 @@ class ConversationManager:
         # Whose data: a person's own folder (core/personal_data.py), or the
         # shared data/ folder by default.
         """Points at the person's file (data/ by default) and loads it.
-        Its chat projects are in a file beside it (`_projects_file`, an attribute so undo finds the store).
+        Its chat projects are in a file beside it (`_projects_file`, an attribute so undo finds the store), and the
+        text of their files in another (`_project_files_file`).
         """
         self.data_dir = Path(data_dir) if data_dir is not None else _CONVERSATIONS_FILE.parent
         self._conversations_file = self.data_dir / _CONVERSATIONS_FILE.name if data_dir is not None else _CONVERSATIONS_FILE
         # chat_projects.json, beside it: an attribute, so undo finds this store by the file (core/undo_log.py)
         self._projects_file = self._conversations_file.parent / _PROJECTS_NAME
+        # chat_project_files.json, the text of the projects' files: an attribute for undo too
+        self._project_files_file = self._conversations_file.parent / _PROJECT_FILES_NAME
+        self._project_files: list[ProjectFile] = []
         self.context = context
         self._conversations: list[Conversation] = []
         self._projects: list[ChatProject] = []
@@ -280,8 +318,9 @@ class ConversationManager:
 
     def _load_projects(self) -> None:
         """Reads the projects; a damaged file is logged and reported, and starts with none (the chats keep their
-        project ids, shown in no project until it's back)."""
+        project ids, shown in no project until it's back). Then their files' text (`_load_project_files`)."""
         self._projects = []
+        self._load_project_files()
         if not self._projects_file.exists():
             return
         try:
@@ -290,6 +329,25 @@ class ConversationManager:
             log.exception("Failed to load %s — starting with no projects.", _PROJECTS_NAME)
             notify_data_corruption(self.context, _PROJECTS_NAME)
             self._projects = []
+
+    def _load_project_files(self) -> None:
+        """Reads the text of the projects' files; a damaged file is logged and reported, and starts with none."""
+        self._project_files = []
+        path = getattr(self, "_project_files_file", None)
+        if path is None or not path.exists():
+            return
+        try:
+            self._project_files = [ProjectFile.from_dict(d) for d in json.loads(open_text(path))]
+        except (ValueError, OSError, AttributeError, TypeError):
+            log.exception("Failed to load %s — starting with no project files.", _PROJECT_FILES_NAME)
+            notify_data_corruption(self.context, _PROJECT_FILES_NAME)
+            self._project_files = []
+
+    def _save_project_files(self) -> None:
+        """Writes the projects' files' text atomically (sealed on disk, core/at_rest.py)."""
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(self._project_files_file, json.dumps([f.to_dict() for f in self._project_files]),
+                          encoding="utf-8")
 
     def _save_projects(self) -> None:
         """Writes the projects atomically."""
@@ -436,7 +494,8 @@ class ConversationManager:
         return project
 
     def delete_project(self, project_id: str) -> int:
-        """Deletes a project; its chats are kept and go back to the main list. Returns how many chats moved out."""
+        """Deletes a project and its files' text; its chats are kept and go back to the main list. Returns how many
+        chats moved out."""
         if self.get_project(project_id) is None:
             raise ValueError("That project isn't here.")
         moved = 0
@@ -444,6 +503,9 @@ class ConversationManager:
             if conversation.project_id == project_id:
                 conversation.project_id, moved = None, moved + 1
         self._projects = [p for p in self._projects if p.project_id != project_id]
+        if any(f.project_id == project_id for f in self._project_files):
+            self._project_files = [f for f in self._project_files if f.project_id != project_id]
+            self._save_project_files()
         if moved:
             self._save()
         self._save_projects()
@@ -461,6 +523,48 @@ class ConversationManager:
         self._save()
         self._publish_updated(conversation_id)
         return conversation
+
+    def project_files(self, project_id: str) -> list[ProjectFile]:
+        """The files in a project, oldest first."""
+        return [f for f in self._project_files if f.project_id == project_id]
+
+    def get_project_file(self, file_id: str) -> Optional[ProjectFile]:
+        """The project file with this id, or None."""
+        return next((f for f in self._project_files if f.file_id == file_id), None)
+
+    def add_project_file(self, project_id: str, name: str, pages: list, size: int = 0) -> ProjectFile:
+        """Keeps a file's text in a project (cut at PROJECT_FILE_CHARS). ValueError when the project is gone, it
+        already holds PROJECT_FILES_MAX files, or there's no text."""
+        if self.get_project(project_id) is None:
+            raise ValueError("That project isn't here.")
+        if len(self.project_files(project_id)) >= PROJECT_FILES_MAX:
+            raise ValueError(f"A project holds {PROJECT_FILES_MAX} files; remove one first.")
+        kept, room = [], PROJECT_FILE_CHARS
+        for page in pages or []:
+            page = str(page or "")
+            if room <= 0:
+                break
+            kept.append(page[:room])
+            room -= len(kept[-1])
+        if not any(p.strip() for p in kept):
+            raise ValueError("There's no text in that file for me to read.")
+        name = " ".join(str(name or "file").split())[:120] or "file"
+        item = ProjectFile(uuid.uuid4().hex[:10], project_id, name, int(size or 0),
+                           datetime.now().isoformat(timespec="seconds"), kept)
+        self._project_files.append(item)
+        self._save_project_files()
+        self._publish_updated("")
+        return item
+
+    def remove_project_file(self, file_id: str) -> ProjectFile:
+        """Takes a file out of its project (ValueError when it isn't here)."""
+        item = self.get_project_file(file_id)
+        if item is None:
+            raise ValueError("That file isn't in a project.")
+        self._project_files = [f for f in self._project_files if f is not item]
+        self._save_project_files()
+        self._publish_updated("")
+        return item
 
     def project_instructions(self, conversation) -> str:
         """The instructions of the project a conversation is in ("" when none)."""

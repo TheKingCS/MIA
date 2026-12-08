@@ -176,6 +176,8 @@ def test_a_key_file_that_won_t_open_is_never_replaced(tmp_path):
 
 SEALED_STORES = [
     ("core.conversation_manager", "ConversationManager", "conversations.json"),
+    ("core.conversation_manager", "ConversationManager", "chat_projects.json"),
+    ("core.conversation_manager", "ConversationManager", "chat_project_files.json"),
     ("core.journal_manager", "JournalManager", "journal_entries.json"),
     ("core.user_memory_manager", "UserMemoryManager", "user_memories.json"),
     ("core.life_notes", "LifeNotes", "life_notes.json"),

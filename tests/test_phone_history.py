@@ -2,6 +2,7 @@
 Phone conversations in the desktop's History, open screens refreshing
 after changes made elsewhere (core/main_thread.py, ModuleBase.refresh,
 MainWindow), and per-turn timings for the phone.
+A file put in a project from the page: read, listed, and given to her in that project's chats.
 """
 
 import json
@@ -275,3 +276,26 @@ def test_an_old_chat_opened_from_the_list_is_continued_however_long_it_has_been_
     phone.client.post("/api/voice/text", json={"text": "How big should the run be?"})
     assert [m.content for m in old.messages][-2] == "How big should the run be?"
     assert len(phone.conversations.all_conversations()) == 1
+
+
+def test_a_file_put_in_a_project_from_the_page_is_read_listed_and_given_to_her_in_its_chats(phone):
+    """The upload keeps the file's text (a picture is refused with why, one too big as it comes in), the chat list
+    shows it with its project, and the next turn in that project's chat hands it to the model."""
+    import core.project_files as pf
+
+    project = phone.conversations.create_project("Garden")
+    url = f"/api/talk/projects/{project.project_id}/files"
+    got = phone.client.post(url + "?name=seeds.txt", content=b"Garlic: plant the hardneck in October.")
+    assert got.status_code == 200 and got.json()["name"] == "seeds.txt" and got.json()["size"] == 38
+    refused = phone.client.post(url + "?name=coop.jpg", content=b"\xff\xd8")
+    assert refused.status_code == 422 and "pictures" in refused.json()["detail"]
+    assert phone.client.post(f"/api/talk/projects/nope/files?name=a.txt", content=b"x").status_code == 422
+    big = phone.client.post(url + "?name=big.txt", content=b"x" * (pf.UPLOAD_MAX + 1))
+    assert big.status_code == 413
+    [listed] = phone.client.get("/api/talk/conversations").json()["projects"]
+    assert [f["name"] for f in listed["files"]] == ["seeds.txt"]
+    phone.client.post("/api/voice/reset", json={"project_id": project.project_id})
+    said = phone.client.post("/api/voice/text", json={"text": "What does my file say?"}).json()
+    assert phone.context.llm.chat_calls, said
+    system = phone.context.llm.chat_calls[-1][0]["content"]
+    assert "Their file “seeds.txt”" in system and "hardneck in October" in system

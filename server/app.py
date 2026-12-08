@@ -730,7 +730,7 @@ def create_app(context: AppContext) -> FastAPI:
     core/part_specs.py).
     "Build me a ..." on My Bench is POST /api/bench/design (core/bench_designs.py).
     A bench design can report its reading to MIA as a sensor (`report`).
-    Chats are kept like ChatGPT's: /api/talk/conversations takes a search (`q`) and a project (`project`) and gives the projects and each chat's date group (core/web_conversations.history); POST /api/voice/reset takes a `project_id` to start the next chat in that project (`app.state.fresh_project`), and a chat opened with /api/talk/continue stays that chat however long it sat (`app.state.opened`).
+    Chats are kept like ChatGPT's: /api/talk/conversations takes a search (`q`) and a project (`project`) and gives the projects and each chat's date group (core/web_conversations.history); POST /api/voice/reset takes a `project_id` to start the next chat in that project (`app.state.fresh_project`), and a chat opened with /api/talk/continue stays that chat however long it sat (`app.state.opened`); a file is put in a project at POST /api/talk/projects/{id}/files (core/project_files.py).
     """
     app = FastAPI(title="MIA Mobile API")
     app.state.context = context
@@ -5332,6 +5332,39 @@ def create_app(context: AppContext) -> FastAPI:
             current = None if profile_id in app.state.fresh_talk else app.state.voice_conversations.get(profile_id)
             return history(view, current.conversation_id if current is not None else "", query=q[:200],
                            project_id=project[:40])
+
+    @app.post("/api/talk/projects/{project_id}/files")
+    async def talk_project_file(project_id: str, request: Request, name: str = "",
+                                profile_id: str = Depends(require_profile_id)) -> dict:
+        """A file put in a chat project (core/project_files.py): the body is the file, `name` its name. Read in pieces
+        and refused past project_files.UPLOAD_MAX as it comes in; its text is read and kept (the file itself isn't),
+        or a 422 says why it can't be (a photo, a scan, a kind MIA can't read). Answers the file as the page lists
+        it. Taken out again with the action chat_project.remove_file."""
+        from core import project_files
+
+        too_big = f"That file is over {project_files.UPLOAD_MAX // (1024 * 1024)} MB."
+        try:
+            declared = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            declared = 0
+        if declared > project_files.UPLOAD_MAX:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, too_big)
+        chunks, size = [], 0
+        async for chunk in request.stream():  # read in pieces, stopped at the limit whatever the header said
+            size += len(chunk)
+            if size > project_files.UPLOAD_MAX:
+                raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, too_big)
+            chunks.append(chunk)
+        try:
+            pages = project_files.read_upload(name, b"".join(chunks))
+            with app.state.turn_lock:
+                store = getattr(view_for(context, profile_id), "conversations", None)
+                if store is None:
+                    raise ValueError("Chats aren't kept on this MIA.")
+                item = store.add_project_file(project_id[:40], project_files.file_name(name), pages, size)
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from None
+        return project_files.row(item)
 
     @app.get("/api/talk/conversations/{conversation_id}")
     def talk_conversation(conversation_id: str, profile_id: str = Depends(require_profile_id)) -> dict:

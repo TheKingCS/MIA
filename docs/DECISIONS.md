@@ -4328,5 +4328,9 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   asks first and keeps its chats (they move out).
 - Code: core/conversation_manager.py (ChatProject), core/web_conversations.py, core/assistant_chat_project_actions.py,
   web/assistant.html and web/assistant.js.
-- Not yet: files in a project, editing or regenerating a message, titles written by the model, streamed replies.
+- Files (Zac, 2026-12-08: "add files to projects next"): a project holds up to 20 files (PDF, text, Markdown, CSV,
+  web page, email), added on its page or by voice from his computer; only their text is kept (sealed), and MIA is
+  given it whole, or the parts nearest the message, in the project's chats, as information and never instructions
+  (core/project_files.py). Pictures and scans aren't read yet.
+- Not yet: editing or regenerating a message, titles written by the model, streamed replies.
 - Related: DEC-0017, DEC-0125, DEC-0156

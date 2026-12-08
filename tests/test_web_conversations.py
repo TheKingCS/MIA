@@ -104,7 +104,7 @@ def test_projects_hold_chats_list_with_counts_filter_the_list_and_keep_their_cha
     [project] = ctx.conversations.projects()
     page = wc.history(ctx)
     assert page["projects"] == [{"id": project.project_id, "name": "Homestead", "instructions": "Short answers.",
-                                 "count": 1}]
+                                 "count": 1, "files": []}]
     row = next(c for c in page["conversations"] if c["title"] == "Truck")
     assert (row["project_id"], row["project"]) == (project.project_id, "Homestead")
     assert [c["title"] for c in wc.history(ctx, project_id=project.project_id)["conversations"]] == ["Truck"]

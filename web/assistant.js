@@ -14,6 +14,10 @@
  * or deletes it; a project's page shows its instructions (said to her in each
  * of its chats) and its chats, and starts a new chat inside it. Every change
  * is an action (MIAShell.act), so each is undoable.
+ * A project's files (core/project_files.py): Add Files sends each to
+ * POST /api/talk/projects/{id}/files (MIA.projectFile), where its text is read
+ * and kept for her to use in the project's chats; Remove is the action
+ * chat_project.remove_file.
  */
 (function () {
   "use strict";
@@ -300,6 +304,7 @@
           el("button", { type: "button", class: "btn btn-small", onclick: () => startNew(p.id) }, "+ New Chat in " + p.name),
           el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => editProject(p) }, "Edit"),
           el("button", { type: "button", class: "btn btn-quiet btn-small", onclick: () => deleteProject(p) }, "Delete Project"))),
+      filesCard(p),
       el("p", { class: "pw-label" }, "Chats in this project" + (page.total ? " · " + page.total : "")),
       ...(page.conversations.length ? page.conversations.map((c) => el("div", { class: "chat-project-chat" },
         el("button", { type: "button", class: "chat-past", onclick: () => openChat(c.id) },
@@ -309,6 +314,42 @@
           onclick: (e) => { e.stopPropagation(); chatMenu(e.currentTarget, c); } }, "⋯")))
         : [el("p", { class: "dim" }, "No chats here yet. Start one above, or move one in from its ⋯ menu.")]));
   }
+  // The project's files: what's in each (its name, size), Add Files, and Remove on each.
+  const FILE_KINDS = ".pdf,.txt,.md,.markdown,.csv,.html,.htm,.eml";
+  function fileSize(bytes) {
+    if (!bytes) return "";
+    if (bytes < 1024) return bytes + " bytes";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  function filesCard(p) {
+    const files = p.files || [];
+    const picker = el("input", { type: "file", multiple: true, accept: FILE_KINDS, hidden: true,
+      onchange: () => { addFiles(p, Array.from(picker.files || [])); picker.value = ""; } });
+    return el("div", { class: "glass chat-project-card" },
+      el("p", { class: "pw-label" }, "Files" + (files.length ? " · " + files.length : "")),
+      files.length ? el("ul", { class: "chat-project-files" }, ...files.map((f) => el("li", { class: "chat-project-file" },
+        el("span", { class: "chat-project-file-name" }, f.name),
+        el("span", { class: "dim" }, fileSize(f.size)),
+        el("button", { type: "button", class: "btn btn-quiet btn-small", "aria-label": "Remove “" + f.name + "”",
+          onclick: () => removeFile(f) }, "Remove"))))
+        : el("p", { class: "dim" }, "None yet. Files here (PDF, text, Markdown, CSV, web pages, emails) are read, and I use what's in them in every chat in this project."),
+      el("div", { class: "row-buttons" },
+        el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => picker.click() }, "+ Add Files"),
+        picker));
+  }
+  async function addFiles(p, files) {
+    let added = 0;
+    for (const f of files) {
+      say("Reading " + f.name + "…");
+      try { await MIA.projectFile(p.id, f); added += 1; } catch (e) { say(f.name + ": " + e.message); }
+    }
+    if (added) { say(added === 1 ? "Added." : "Added " + added + " files."); await loadList(); }
+  }
+  async function removeFile(f) {
+    if (await MIAShell.act({ kind: "chat_project.remove_file", params: { file_id: f.id } }, { quick: true })) loadList();
+  }
+
   async function editProject(p) {
     const v = await MIAShell.form("Edit Project", [
       { name: "name", label: "Name", required: true },

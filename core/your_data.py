@@ -31,6 +31,7 @@ log = get_logger(__name__)
 LABELS = {
     "conversations.json": "Conversations with MIA",
     "chat_projects.json": "Your chat projects and their instructions",
+    "chat_project_files.json": "The text of the files you put in your chat projects",
     "user_memories.json": "What MIA remembers about you",
     "memory_corrections.jsonl": "Memories you corrected (kind and age only)",
     "journal_entries.json": "Your notes",
