@@ -5,7 +5,8 @@ tests.test_kde_theme
 MIA OS's desktop look (D1, core/kde_theme.py): the Plasma files in os/plasma/ are exactly what the generator makes
 from Aquatic's tokens (so nobody hand-edits one look into two), every text colour reads at 4.5:1, every colour in the
 scheme comes from the theme or the fixed meaning colours, the frames carry the nine parts Plasma looks for with their
-blur masks, and the default layout puts one taskbar along the bottom with Files and Terminal pinned.
+blur masks, the default layout puts one taskbar along the bottom with Files and Terminal pinned, and the taskbar
+orb asks her companion what she's doing each second (D2).
 """
 
 from __future__ import annotations
@@ -67,3 +68,17 @@ def test_the_default_layout_is_one_bottom_taskbar_with_files_and_terminal_pinned
     assert f"LookAndFeelPackage={kde_theme.LOOK}" in made["xdg/kdeglobals"]
     assert f"name={kde_theme.DESKTOP_THEME}" in made["xdg/plasmarc"]
     assert kde_theme.WALLPAPER in js
+
+
+def test_the_taskbar_orb_asks_her_companion_what_she_is_doing_each_second():
+    """The orb polls org.mia.Desktop.Presence, shows its words, tints amber for needs-you and grey when she's off,
+    and its click still opens Talk."""
+    from core import kde_theme as k
+
+    qml = k.orb_qml(k.palette())
+    assert k.PRESENCE_COMMAND in qml and f"interval: {k.PRESENCE_EVERY_MS}" in qml
+    assert "org.mia.Desktop.Presence" in k.PRESENCE_COMMAND and "org.mia.Desktop.ToggleTalk" in qml
+    assert '"needs-you"' in qml and k.palette()["soon"] in qml and '"off"' in qml
+    assert "toolTipSubText: words" in qml
+    for state in k.BUSY_STATES:
+        assert f'"{state}"' in qml

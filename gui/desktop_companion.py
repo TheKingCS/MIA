@@ -15,6 +15,9 @@ D3), the taskbar orb (D2) and the desktop icons (D4) call:
 - `FullScreen()`: full-screen MIA over the desktop, or back to the desktop (D7; the same toggle as Meta+M);
 - `WindowsReport(token, json)` and `TakeReport(token) -> s`: a KWin script's answer, kept until her runtime takes it
   (DEC-0305 H2, core/desktop_windows.py; `ReportBox`, base64 so gdbus passes it as plain ASCII);
+- `Presence() -> s` and the signal `PresenceChanged(state, words)`: what she's doing, from her live stream's
+  presence events (`/api/live`, core/orb_state.py; `LiveReader`), "off" while her runtime isn't there; the taskbar
+  orb asks `Presence` each second (D2);
 - `Notify(title, message, id)`: one of her notifications in the desktop's tray (D5, core/desktop_notify.py), whose
   "Open" or "Why?" opens her Notifications page (`notify_command`, `notification_id`, `action_of`: gdbus, since
   PySide6's D-Bus can't send the unsigned numbers it needs).
@@ -27,7 +30,7 @@ session file (core/desktop_session.py); with her runtime not running, a call ope
     python -m gui.desktop_companion          # in his Plasma session (os/files/mia-companion.desktop starts it)
 
 Qt is imported only inside `main`, so the pure parts (`safe_page`, `page_url`, `talk_geometry`, the notification
-helpers) test without a display.
+helpers, `live_url`, `LiveReader`, `presence_words`) test without a display.
 """
 
 from __future__ import annotations
@@ -145,15 +148,79 @@ def action_of(line: str) -> Optional[tuple]:
     return (int(found.group(1)), found.group(2)) if found else None
 
 
+OFF = "off"  # her orb's state when her runtime isn't there (no session file, or her server doesn't answer)
+RETRY_SECONDS = 5
+
+
+def live_url(session: Optional[dict]) -> Optional[str]:
+    """Pure logic. Her live stream's address (`/api/live`, which says what she's doing as `presence` events), signed
+    in with her token; None without a session or for a server that isn't on this computer."""
+    base = str((session or {}).get("url") or "").rstrip("/")
+    token = str((session or {}).get("token") or "")
+    if not base.startswith("http://127.0.0.1") or not token:
+        return None
+    return f"{base}/api/live?token={urllib.parse.quote(token)}"
+
+
+def presence_words(state: str, detail: str = "") -> str:
+    """Pure logic. What the orb's tooltip says: the state's own words (core/orb_state.LOOK, the same as every page's
+    orb) and what she's doing when a lookup says ("Thinking · Reading your library"); "MIA isn't running" when off."""
+    from core import orb_state
+
+    if state == OFF:
+        return "MIA isn't running"
+    label = orb_state.LOOK.get(state, orb_state.LOOK["idle"])[0]
+    detail = " ".join(str(detail or "").split())[:60]
+    return f"{label} · {detail}" if detail else label
+
+
+class LiveReader:
+    """Her live stream read as it arrives (D2, `PresenceChanged`): bytes in, in any pieces, and each `presence`
+    event's (state, detail) out. Other events (`state`, pings) are skipped. Pure (no Qt)."""
+
+    def __init__(self) -> None:
+        """Nothing read yet."""
+        self._buffer = b""
+        self._event = ""
+        self._data = ""
+
+    def feed(self, chunk: bytes) -> list:
+        """The presence events completed by this piece of the stream: [(state, detail)], oldest first."""
+        import json
+
+        self._buffer += bytes(chunk or b"")
+        out = []
+        while b"\n" in self._buffer:
+            raw, self._buffer = self._buffer.split(b"\n", 1)
+            line = raw.decode("utf-8", errors="replace").rstrip("\r")
+            if line.startswith("event:"):
+                self._event = line[6:].strip()
+            elif line.startswith("data:"):
+                self._data += line[5:].strip()
+            elif not line:  # an event ends at a blank line
+                if self._event == "presence" and self._data:
+                    try:
+                        said = json.loads(self._data)
+                        state = str(said.get("state") or "idle")[:20]
+                        out.append((state, " ".join(str(said.get("detail") or "").split())[:60]))
+                    except (ValueError, AttributeError):
+                        pass
+                self._event, self._data = "", ""
+        if len(self._buffer) > 65536:  # a line that never ends isn't hers
+            self._buffer = b""
+        return out
+
+
 def main(argv: Optional[list] = None) -> int:
     """Claims org.mia.Desktop on his session bus (Ping, OpenPage, Ask, ToggleTalk, FullScreen, Notify, WindowsReport,
-    TakeReport), and serves until his session ends (or `--once
+    TakeReport, Presence and the PresenceChanged signal, kept from her live stream), and serves until his session ends (or `--once
     SECONDS` passes, for a test). Exits 1 when another companion already holds the name."""
     args = list(sys.argv[1:] if argv is None else argv)
     once = float(args[args.index("--once") + 1]) if "--once" in args else 0.0
     path = desktop_session.path_from_env()
 
-    from PySide6.QtCore import ClassInfo, QObject, Qt, QTimer, QUrl, Slot
+    from PySide6.QtCore import ClassInfo, QObject, Qt, QTimer, QUrl, Signal, Slot
+    from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
     from PySide6.QtDBus import QDBusConnection
     from PySide6.QtGui import QDesktopServices
     from PySide6.QtWebEngineCore import QWebEnginePage
@@ -165,6 +232,7 @@ def main(argv: Optional[list] = None) -> int:
     app.setQuitOnLastWindowClosed(False)  # her windows come and go; the companion stays for his session
     windows: list = []
     talk: dict = {"view": None}
+    presence: dict = {"state": OFF, "detail": ""}  # what she's doing now (her live stream), for the orb
 
     def session() -> Optional[dict]:
         """Her session file now, or None (her runtime isn't running)."""
@@ -215,7 +283,16 @@ def main(argv: Optional[list] = None) -> int:
 
     @ClassInfo({"D-Bus Interface": IFACE})
     class Service(QObject):
-        """org.mia.Desktop: what the search runner, the orb and the desktop icons ask of her windows."""
+        """org.mia.Desktop: what the search runner, the orb and the desktop icons ask of her windows, and the signal
+        that says what she's doing (`PresenceChanged`)."""
+
+        PresenceChanged = Signal(str, str)  # (state, its words), whenever her live stream says she changed
+
+        @Slot(result=str)
+        def Presence(self) -> str:  # noqa: N802 - the D-Bus method's name
+            """What she's doing now, as "state|words" ("thinking|Thinking · Reading your library"; "off|MIA isn't
+            running"): the taskbar orb asks each second (D2), as Plasma's command data source can't hear a signal."""
+            return f"{presence['state']}|{presence_words(presence['state'], presence['detail'])}"
 
         @Slot(result=str)
         def Ping(self) -> str:  # noqa: N802 - the D-Bus method's name
@@ -285,7 +362,44 @@ def main(argv: Optional[list] = None) -> int:
         print(f"{SERVICE} is already taken: another companion is running", flush=True)
         return 1
     service = Service()
-    bus.registerObject("/", service, QDBusConnection.RegisterOption.ExportAllSlots)
+    bus.registerObject("/", service, QDBusConnection.RegisterOption.ExportAllSlots
+                       | QDBusConnection.RegisterOption.ExportAllSignals)
+
+    # What she's doing (D2): her live stream's presence events, kept for Presence() and sent as PresenceChanged.
+    # When the stream ends (her runtime stopped or restarted) she's "off" until it's back, tried every 5 seconds.
+    network = QNetworkAccessManager()
+    live: dict = {"reply": None, "reader": None}
+
+    def tell(state: str, detail: str) -> None:
+        """Keeps what she's doing and signals it when it changed."""
+        if (state, detail) != (presence["state"], presence["detail"]):
+            presence.update(state=state, detail=detail)
+            service.PresenceChanged.emit(state, presence_words(state, detail))
+
+    def listen() -> None:
+        """Opens her live stream, or tries again in a few seconds when she isn't there."""
+        url = live_url(session())
+        if url is None:
+            tell(OFF, "")
+            QTimer.singleShot(RETRY_SECONDS * 1000, listen)
+            return
+        reader = LiveReader()
+        reply = network.get(QNetworkRequest(QUrl(url)))
+        live.update(reply=reply, reader=reader)
+
+        def arrived() -> None:
+            """Each piece of the stream: the presence events it completes."""
+            for state, detail in reader.feed(bytes(reply.readAll())):
+                tell(state, detail)
+
+        def ended() -> None:
+            """The stream ended: she's off until it opens again."""
+            tell(OFF, "")
+            reply.deleteLater()
+            QTimer.singleShot(RETRY_SECONDS * 1000, listen)
+        reply.readyRead.connect(arrived)
+        reply.finished.connect(ended)
+    listen()
     # The desktop's notification actions (D5): a click on "Open" or "Why?" of one of hers opens her Notifications
     # page. gdbus monitor prints each signal as a line; only ActionInvoked for an id she posted is acted on.
     from PySide6.QtCore import QProcess

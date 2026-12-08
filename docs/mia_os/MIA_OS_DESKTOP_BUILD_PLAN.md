@@ -169,8 +169,14 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   `Ping`, `OpenPage(page)`, `Ask(words)` and `ToggleTalk()`. Talk is her own Talk (`?talk=` opens it with the words,
   `web/shell.js`) in a narrow frameless panel at the right edge. Only her own pages open; others go to his browser.
   Checked in the base image: every call works, her pages load with the token kept out of the requests, an outside
-  address is refused, and a second companion steps aside. **Left:** the orb widget (QML) on the taskbar, and
-  `PresenceChanged`.
+  address is refused, and a second companion steps aside. The orb widget (`org.mia.orb`, from core/kde_theme.py) is
+  on the taskbar. **2026-12-08:** the companion follows her live stream (`/api/live`'s presence events,
+  `LiveReader`) and offers `Presence()` and the `PresenceChanged(state, words)` signal ("off" while her runtime isn't
+  there, the stream tried again every 5 s); the orb asks `Presence` each second (Plasma's command data source can't
+  hear a signal) and breathes faster while she works, turns amber when something needs him, grey when she's off,
+  with the words in its tooltip. Checked against a fake stream on a real session bus (gdbus): every change
+  signalled, "off" when the stream ended, back when it reopened. **Left:** seeing the orb change in real Plasma
+  (the VM's D9 or the USB stick).
 - **D3, search** (`core/desktop_search.py`, `/api/desktop/search`, `os/files/mia-krunner`): matching in core; the
   runner is a KRunner D-Bus runner on Fedora's own Python, started by D-Bus on the first search. Checked in the base
   image: Fedora ships its D-Bus library, it answers through KRunner's interface signed in, says nothing when she

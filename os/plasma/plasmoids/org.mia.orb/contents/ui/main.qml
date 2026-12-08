@@ -8,9 +8,15 @@ import org.kde.plasma.plasma5support as P5Support
 
 PlasmoidItem {
     id: root
+    property string state_: "off"
+    property string words: "MIA isn't running"
+    readonly property bool busy: ["thinking", "working", "council"].indexOf(state_) >= 0
+    readonly property color tint: (state_ === "needs-you" || state_ === "warning") ? "#f2b33d"
+                                  : state_ === "success" ? "#4fc48c" : state_ === "off" ? "#93a3b2"
+                                  : "#35d4ff"
     preferredRepresentation: fullRepresentation
     toolTipMainText: "MIA"
-    toolTipSubText: "Talk to MIA"
+    toolTipSubText: words + " · click to talk"
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
             text: "Full-screen MIA"
@@ -26,6 +32,19 @@ PlasmoidItem {
         onNewData: (source, data) => disconnectSource(source)
         function call(command) { connectSource(command) }
     }
+    // What she's doing: her companion's Presence ("state|words", gdbus prints it as ('state|words',)).
+    P5Support.DataSource {
+        engine: "executable"
+        connectedSources: ["gdbus call --session --timeout 2 --dest org.mia.Desktop --object-path / --method org.mia.Desktop.Presence"]
+        interval: 1000
+        onNewData: (source, data) => {
+            const found = /^\((['"])(.*)\1,\)\s*$/.exec((data["stdout"] || "").trim())
+            const said = found ? found[2] : "off|MIA isn't running"
+            const cut = said.indexOf("|")
+            root.state_ = cut > 0 ? said.slice(0, cut) : "off"
+            root.words = cut > 0 ? said.slice(cut + 1) : "MIA isn't running"
+        }
+    }
 
     fullRepresentation: Item {
         Layout.preferredWidth: Layout.preferredHeight
@@ -37,16 +56,19 @@ PlasmoidItem {
             anchors.centerIn: parent
             width: Math.round(Math.min(parent.width, parent.height) * 0.72); height: width; radius: width / 2
             color: "transparent"
-            border.color: "#35d4ff"; border.width: Math.max(2, Math.round(width * 0.09))
+            border.color: root.tint; border.width: Math.max(2, Math.round(width * 0.09))
+            Behavior on border.color { ColorAnimation { duration: 300 } }
             Rectangle {
                 anchors.centerIn: parent
                 width: parent.width * 0.5; height: width; radius: width / 2
-                color: "#35d4ff"; opacity: hover.containsMouse ? 0.55 : 0.3
+                color: root.tint; opacity: hover.containsMouse ? 0.55 : 0.3
+                Behavior on color { ColorAnimation { duration: 300 } }
             }
             SequentialAnimation on opacity {
                 loops: Animation.Infinite
-                NumberAnimation { from: 1.0; to: 0.6; duration: 1800; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 0.6; to: 1.0; duration: 1800; easing.type: Easing.InOutSine }
+                running: root.state_ !== "off"
+                NumberAnimation { from: 1.0; to: 0.6; duration: root.busy ? 500 : 1800; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 0.6; to: 1.0; duration: root.busy ? 500 : 1800; easing.type: Easing.InOutSine }
             }
         }
         MouseArea {

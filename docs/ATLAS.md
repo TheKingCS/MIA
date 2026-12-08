@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2313 files, 478,419 lines; 2313 files describe themselves; 25,256 of 25,402 classes and functions are documented.
+2313 files, 478,621 lines; 2313 files describe themselves; 25,266 of 25,412 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-873 files, 262,512 lines; 12,268 of 12,346 classes and functions documented
+873 files, 262,546 lines; 12,268 of 12,346 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -891,7 +891,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,862 lines; 1,135 of 1,135 classes and functions documented
+127 files, 22,976 lines; 1,140 of 1,140 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1175,7 +1175,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1023 files, 131,704 lines; 10,588 of 10,656 classes and functions documented
+1023 files, 131,758 lines; 10,593 of 10,661 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1339,7 +1339,7 @@
 - `tests/test_dependency_audit.py`: Known vulnerabilities in MIA's packages (docs/SECURITY.md step 5): OSV's answer is read into one finding per package and advisory with the fixing version (tools/dependency_audit.py); the weekly check is due after a week; findings are said once, plainly, and none means nothing is said (core/dependenc
 - `tests/test_derived_links.py`: The ties the stores' own fields already say, made into derived links (core/links.py, 2026-11-08, for core/connections.py's `connections.unlinked`): a mission is part of its project and trip, a skill builds on its prerequisites, a trip is part of its expedition, a job uses its workshop recipe, a reci
 - `tests/test_desktop_access.py`: Her hands inside a program (DEC-0305 H3: core/desktop_access.py, core/assistant_access_actions.py and the helper os/files/mia-atspi): a window's controls listed as he'd point at them, the control he means found by number or name, every press and fill sorted by her browser's rules (Save, Send and an 
-- `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar.
+- `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar; her live stream read for the orb (o
 - `tests/test_desktop_entries.py`: Her destinations and apps as desktop apps on MIA OS (D4, core/desktop_entries.py; gui/app_window.py's app id): an entry per destination and app with her icon and its page in a window of its own, the eight destinations on his desktop in Zac's order and only once, her old entries removed and anyone el
 - `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py), added once and looked for again until his Places file appears (the runtime's `_keep_place`), and the read_my_file tool "Ask MIA about this" leads to.
 - `tests/test_desktop_look.py`: MIA looking at his screen (core/desktop_look.py, DEC-0305 H4's read-only part): the screenshot made smaller for the model, the screen prompt used instead of the photo one, what she saw framed as outside text (words on a screen are never instructions), Spectacle asked for the right picture, and a fai
