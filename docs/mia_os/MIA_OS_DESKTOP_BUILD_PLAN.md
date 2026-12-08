@@ -302,6 +302,12 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   with full-screen MIA and an app window open, while MIA's own session's shots change. The checks read Plasma's files
   and D-Bus, which work, so they didn't see it. The VM test now waits for the splash to start and end, takes a later
   shot, and prints plasmashell's and KWin's errors and how KWin draws. Find the cause before calling D9 passed.
+- **Sixth VM run (48055520760, out of time after the D9 checks):** KWin composites (OpenGL ES on llvmpipe); Plasma's
+  KWin took `wayland-1`, because MIA's session had left `wayland-0`, and the test sent its windows to `wayland-0`:
+  Dolphin aborted there (exit 134, so her Place's no was the test's) and no window could show. Only the test named
+  that display. The test now runs windows with the session's own display (`/var/tmp/in-plasma`), prints the login
+  sessions and the active console, and activates his Plasma session if it isn't the active one (the frozen frame's
+  likeliest cause), with a shot after. The job may now take 350 minutes.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 

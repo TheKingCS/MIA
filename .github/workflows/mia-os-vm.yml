@@ -39,7 +39,7 @@ concurrency:
 jobs:
   vm:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350  # run 48055520760 spent 3.5 h building the image and ran out at 240
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Room (the runner's preinstalled toolchains aren't needed here)
@@ -247,6 +247,10 @@ jobs:
           as_mia 'systemctl --user is-active mia-runtime'
           # D9 (DEC-0304): MIA built into the desktop, each stage checked in this real Plasma session. Findings, not
           # failures: each prints "D9 <check>: yes|no", and the screenshots go with the rest.
+          # Plasma's KWin took wayland-1 (run 48055520760: the MIA session's wayland-0 socket was left), so a window
+          # sent to wayland-0 never showed and Dolphin aborted (exit 134): run them with the session's own display.
+          vm 'printf "%s\n" "#!/bin/sh" "eval \"\$(systemctl --user show-environment | grep -E \"^(WAYLAND_DISPLAY|DISPLAY)=\" | sed \"s/^/export /\")\"" "exec \"\$@\"" > /var/tmp/in-plasma && chmod 755 /var/tmp/in-plasma && cat /var/tmp/in-plasma'
+          as_mia '/var/tmp/in-plasma sh -c "echo Plasma display: \$WAYLAND_DISPLAY"'
           d9() { if as_mia "$2" 2>&1 | grep -v "Permanently added" > /tmp/d9.out; [ "${PIPESTATUS[0]}" = 0 ]; then echo "D9 $1: yes ($(head -c 200 /tmp/d9.out | tr '\n' ' '))"; else echo "D9 $1: no ($(head -c 300 /tmp/d9.out | tr '\n' ' '))"; fi; }
           # A made-up person signed in (os/poc/vm/test_person.py): her search and the Today card answer as the
           # signed-in person, so on a machine nobody has signed in to they rightly say nothing.
@@ -266,17 +270,21 @@ jobs:
           # Run 47951117974 found no Places file after Dolphin's 10 seconds: this run gives it longer, ends it
           # gently, and keeps what it said, so the "no" says whether Dolphin ran or ran without making the file.
           # Dolphin once never started (empty log): up to three tries, each detached, waiting for Plasma's places file.
-          d9 her-place "f=~/.local/share/user-places.xbel; for t in 1 2 3; do [ -e \$f ] && break; (WAYLAND_DISPLAY=wayland-0 setsid dolphin > /tmp/dolphin.log 2>&1; echo dolphin-exit-\$? >> /tmp/dolphin.log) < /dev/null > /dev/null 2>&1 & for w in \$(seq 30); do [ -e \$f ] && break; sleep 1; done; pgrep -x dolphin > /dev/null && echo dolphin-ran-\$t; pkill -TERM -x dolphin; sleep 3; done; for w in \$(seq 45); do grep -q MIA \$f 2>/dev/null && break; sleep 1; done; grep -c MIA \$f || { tail -c 600 /tmp/dolphin.log; ls ~/.local/share; false; }"
+          d9 her-place "f=~/.local/share/user-places.xbel; for t in 1 2 3; do [ -e \$f ] && break; (/var/tmp/in-plasma setsid dolphin > /tmp/dolphin.log 2>&1; echo dolphin-exit-\$? >> /tmp/dolphin.log) < /dev/null > /dev/null 2>&1 & for w in \$(seq 30); do [ -e \$f ] && break; sleep 1; done; pgrep -x dolphin > /dev/null && echo dolphin-ran-\$t; pkill -TERM -x dolphin; sleep 3; done; for w in \$(seq 45); do grep -q MIA \$f 2>/dev/null && break; sleep 1; done; grep -c MIA \$f || { tail -c 600 /tmp/dolphin.log; ls ~/.local/share; false; }"
           d9 service-menus "ls /usr/share/kio/servicemenus/org.mia.*"
           d9 notification "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.Notify \"A test from MIA\" \"D9 checks the tray\" t1"
           sleep 2; shot 6-notification
           d9 full-screen-on "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.FullScreen; sleep 10; pgrep -f \"gui.os_shel[l] --over-desktop\""
           shot 7-full-screen
           d9 full-screen-off "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.FullScreen; sleep 4; ! pgrep -f \"gui.os_shel[l] --over-desktop\""
-          d9 app-window "WAYLAND_DISPLAY=wayland-0 /usr/lib/mia/os/files/mia-open garage \"hub.html?area=garage\" > /dev/null 2>&1 & sleep 15; pgrep -af gui.app_window"
+          d9 app-window "/var/tmp/in-plasma /usr/lib/mia/os/files/mia-open garage \"hub.html?area=garage\" > /dev/null 2>&1 & sleep 15; pgrep -af gui.app_window"
           shot 8-app-window
           # Whether Plasma drew its desktop: a later look, and what plasmashell, KWin and the splash said.
           sleep 20; shot 9-plasma-later
+          # A frozen frame with KWin compositing fine suggests his session isn't the console's active one.
+          vm 'loginctl list-sessions --no-legend; for x in $(loginctl list-sessions --no-legend | cut -c1-8); do loginctl show-session $x -p Name -p Type -p Class -p VTNr -p Active -p State; done; echo "active console: $(cat /sys/class/tty/tty0/active)"' || true
+          vm 'x=$(loginctl list-sessions --no-legend | awk "\$3==\"mia\" {print \$1}" | while read i; do [ "$(loginctl show-session $i -p Type --value)" = wayland ] && echo $i; done | tail -n 1); echo "his Plasma session: $x"; [ -n "$x" ] && [ "$(loginctl show-session $x -p Active --value)" != yes ] && loginctl activate $x && echo activated' || true
+          sleep 5; shot 9b-after-activate
           as_mia 'pgrep -af "plasmashell|ksplash|kwin_wayland" | cut -c1-160' || true
           as_mia 'gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.supportInformation | tr "\\\\" "\\n" | grep -iE "compositing|opengl|qpainter|platform|renderer|output" | head -n 30' || true
           as_mia 'journalctl --user -b --no-pager -o short-monotonic | grep -iE "plasmashell|ksplash|kwin|qml|org.mia" | grep -iE "error|warn|fail|crash|cannot|not found|undefined|abort" | tail -n 80' || true
@@ -292,7 +300,7 @@ jobs:
           # As they are (about 12 KB each): the runner has no image tool to shrink them, and this step never fails the run.
           f=/tmp/shots/5-plasma.png
           if [ -s "$f" ]; then echo "PLASMA-PNG-BASE64 $(base64 -w0 "$f")"; fi
-          for n in 6-notification 7-full-screen 8-app-window 9-plasma-later; do
+          for n in 6-notification 7-full-screen 8-app-window 9-plasma-later 9b-after-activate; do
             f=/tmp/shots/$n.png
             if [ -s "$f" ]; then echo "SHOT-PNG-BASE64 $n $(base64 -w0 "$f")"; fi
           done
