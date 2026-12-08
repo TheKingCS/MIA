@@ -234,9 +234,13 @@ jobs:
           vm 'systemctl restart display-manager'
           for i in $(seq 1 120); do as_mia 'pgrep -x plasmashell' > /dev/null 2>&1 && break; sleep 1; done
           echo "login to Plasma's shell started: $(( $(date +%s) - start )) s"
-          # Usable when the splash screen has gone.
+          # Usable when the splash screen has gone. Runs 48012729857 and 48048618161 left this loop at once (the splash
+          # hadn't started) and their shots showed a black screen, then her splash stuck near its end: so it waits for
+          # the splash to start, then to end, and says which happened.
+          for i in $(seq 1 30); do as_mia 'pgrep -x ksplashqml' > /dev/null 2>&1 && break; sleep 1; done
+          echo "splash seen after $(( $(date +%s) - start )) s: $(as_mia 'pgrep -x ksplashqml' > /dev/null 2>&1 && echo yes || echo no)"
           for i in $(seq 1 120); do as_mia 'pgrep -x ksplashqml' > /dev/null 2>&1 || break; sleep 1; done
-          echo "login to Plasma's desktop, splash gone: $(( $(date +%s) - start )) s"
+          echo "login to Plasma's desktop, splash gone: $(( $(date +%s) - start )) s ($(as_mia 'pgrep -x ksplashqml' > /dev/null 2>&1 && echo still showing || echo gone))"
           sleep 3; shot 5-plasma
           as_mia 'pgrep -x plasmashell'
           for i in $(seq 1 90); do [ "$(as_mia 'systemctl --user is-active mia-runtime')" = active ] && break; sleep 2; done
@@ -271,6 +275,11 @@ jobs:
           d9 full-screen-off "gdbus call --session --dest org.mia.Desktop --object-path / --method org.mia.Desktop.FullScreen; sleep 4; ! pgrep -f \"gui.os_shel[l] --over-desktop\""
           d9 app-window "WAYLAND_DISPLAY=wayland-0 /usr/lib/mia/os/files/mia-open garage \"hub.html?area=garage\" > /dev/null 2>&1 & sleep 15; pgrep -af gui.app_window"
           shot 8-app-window
+          # Whether Plasma drew its desktop: a later look, and what plasmashell, KWin and the splash said.
+          sleep 20; shot 9-plasma-later
+          as_mia 'pgrep -af "plasmashell|ksplash|kwin_wayland" | cut -c1-160' || true
+          as_mia 'gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.supportInformation | tr "\\\\" "\\n" | grep -iE "compositing|opengl|qpainter|platform|renderer|output" | head -n 30' || true
+          as_mia 'journalctl --user -b --no-pager -o short-monotonic | grep -iE "plasmashell|ksplash|kwin|qml|org.mia" | grep -iE "error|warn|fail|crash|cannot|not found|undefined|abort" | tail -n 80' || true
           as_mia 'pkill -f gui.app_window' || true
           # Back as it was for the steps after: no automatic login.
           vm 'rm -f /etc/sddm.conf.d/zz-test-autologin.conf /etc/plasmalogin.conf.d/zz-test-autologin.conf; loginctl terminate-user mia || true; systemctl restart display-manager'
@@ -283,7 +292,7 @@ jobs:
           # As they are (about 12 KB each): the runner has no image tool to shrink them, and this step never fails the run.
           f=/tmp/shots/5-plasma.png
           if [ -s "$f" ]; then echo "PLASMA-PNG-BASE64 $(base64 -w0 "$f")"; fi
-          for n in 6-notification 7-full-screen 8-app-window; do
+          for n in 6-notification 7-full-screen 8-app-window 9-plasma-later; do
             f=/tmp/shots/$n.png
             if [ -s "$f" ]; then echo "SHOT-PNG-BASE64 $n $(base64 -w0 "$f")"; fi
           done

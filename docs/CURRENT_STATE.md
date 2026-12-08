@@ -8,8 +8,8 @@ claude.*
 **Latest (2026-12-08): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
 projects (folders with their own instructions), search, rename, move and delete, by voice too; a project's files
 (PDFs, documents, text, up to 20) are read once and given to her in its chats as information, never instructions.
-D9 in the VM: done. Run 48048618161 passed all 14 desktop checks, and the whole suite passed inside the image
-(10349).
+D9 in the VM: run 48048618161 passed all 14 desktop checks and the whole suite inside the image (10349), but its
+screenshots show the screen frozen from the Plasma login on (her splash stuck); being found out (the plan's D9).
 
 **Latest (2026-12-07): MIA OS as a normal desktop (DEC-0304).** Windows-style KDE Plasma in the Aquatic look with
 MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).

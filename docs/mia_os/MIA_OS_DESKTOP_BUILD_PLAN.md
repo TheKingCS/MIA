@@ -296,7 +296,12 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   (empty log, no process): the check now launches it detached up to three times, waits for Plasma's Places file, and
   keeps Dolphin's exit code.
 - **Fifth VM run (48048618161), all green:** all 14 D9 checks yes, and the suite inside the image 10349 passed,
-  0 failed. D9 is done in the VM; what's left of it is on his PC.
+  0 failed. D9's checks are done in the VM; what's left of it is on his PC.
+- **But the screen never showed Plasma's desktop** (found reading the shots, 2026-12-08): from the Plasma login on,
+  every shot is one frame, black with the pointer (48012729857) or her splash stuck near its end (48048618161), even
+  with full-screen MIA and an app window open, while MIA's own session's shots change. The checks read Plasma's files
+  and D-Bus, which work, so they didn't see it. The VM test now waits for the splash to start and end, takes a later
+  shot, and prints plasmashell's and KWin's errors and how KWin draws. Find the cause before calling D9 passed.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
