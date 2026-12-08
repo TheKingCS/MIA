@@ -396,7 +396,10 @@ homestead and for my life ... self sufficiency and off grid living and making mo
   were the test's own gaps (no one signed in, Dolphin never run, a pgrep pattern killed by pkill) and the
   screenshot step lacked ImageMagick: fixed, with her Place now retried every 30 s (the plan's D9). VM run 47869908152
   (f5e198b) stopped earlier, at the session step: her session file wasn't written in a minute (it is in a minute
-  here, and was in the run before); the step now prints her runtime's status and log and starts her once more. The
+  here, and was in the run before); the step now prints her runtime's status and log and starts her once more.
+  Run 47911150914 (e49e431) showed why: port 8765 was taken by a second runtime, started as Fedora's first-boot
+  setup user (plasma-setup) by her companion's autostart in its Plasma session. Fixed 2026-12-08: os/files/mia-companion
+  runs only for login accounts (UID 1000+), and the VM checks no python runs as plasma-setup. The
   next run (dispatched by hand) should be all yes: read its "D9" lines and SHOT-PNG-BASE64. The VM run on this branch (started by hand,
   mia-os-vm.yml) gives the first real Plasma screenshot in the look (shot 5-plasma; small copy in its log).
   D0 done (results in the plan's D0 section): all yes except the QML widget's live D-Bus call, which is to be

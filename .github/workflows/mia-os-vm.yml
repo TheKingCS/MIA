@@ -118,6 +118,8 @@ jobs:
           as_mia 'grep "The MIA Runtime is up" ~/.local/share/mia/logs/mia.log; systemctl --user is-active mia-runtime'
           as_mia 'echo kept-by-him > ~/his-file.txt'
           vm 'ps -o user= -C python | sort -u; id -u mia'
+          # Her runtime runs for people only: not for the first-boot setup's own user (it took her port, 2026-12-08).
+          ! vm 'ps -o user= -C python' | grep -qx plasma-setup
       - name: FW-04 health after boot, readiness and the watchdog
         run: |
           . ~/vm.sh
@@ -150,6 +152,7 @@ jobs:
             systemctl --user status mia-runtime --no-pager -l | head -n 20 || true
             journalctl --user -u mia-runtime -n 40 --no-pager || true
             ls -la "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR/mia" || true
+            ss -ltnp 2>/dev/null | grep 8765 || true  # whoever holds her server's port
             systemctl --user restart mia-runtime
             for i in $(seq 1 45); do test -s "$XDG_RUNTIME_DIR/mia/desktop.json" && break; sleep 2; done
           fi

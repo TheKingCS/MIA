@@ -4,6 +4,9 @@
 # (her windows: a page, Talk) to the start menu's search, the orb and the desktop icons.
 export MIA_DESKTOP_SESSION_FILE="${XDG_RUNTIME_DIR}/mia/desktop.json"
 export MIA_HOME="${MIA_HOME:-$HOME/.local/share/mia}"
+# Only a person's own session (a login account, UID 1000 and up): Fedora's first-boot setup runs Plasma as its own
+# system user (plasma-setup), and her runtime started there took her server's port before his could (2026-12-08).
+[ "$(id -u)" -ge 1000 ] || exit 0
 cd /usr/lib/mia || exit 1
 # In his Plasma session her runtime starts too (D7: Plasma with MIA built in), as her own session starts it
 # (os/files/mia-session), and gets his display for the apps she opens.
