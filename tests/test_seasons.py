@@ -62,7 +62,8 @@ def test_closed_months_are_kept_once(tmp_path, monkeypatch):
 
 def test_the_kept_seasons_are_sealed_on_disk_and_read_back(tmp_path, monkeypatch):
     """DEC-0126: the seasons are worked out from the sealed memories and history, so the kept file is sealed too; a
-    plain file from before still reads."""
+    plain file from before still reads. The sealed text is checked for the whole line: its base64 can spell a short
+    name by chance (the Windows CI's "SamvAb9..." on 2026-12-09)."""
     from core import at_rest
 
     monkeypatch.setattr(seasons, "season", lambda context, kind, today=None: (kind, ["Started guitar with Sam"]))
@@ -71,5 +72,5 @@ def test_the_kept_seasons_are_sealed_on_disk_and_read_back(tmp_path, monkeypatch
                                               encoding="utf-8")
     seasons.close_past(person, TODAY)
     raw = (tmp_path / seasons.FILE_NAME).read_text(encoding="utf-8")
-    assert at_rest.is_sealed(raw) and "Sam" not in raw
+    assert at_rest.is_sealed(raw) and "Started guitar with Sam" not in raw  # the line, not "Sam": base64 can spell that
     assert set(seasons.kept(person)) == {"2026-09", "2026-10", "2025"}
