@@ -7,6 +7,8 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth; MIA OS hands H1 to H3)*
 
+**2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. **Waiting on Zac's six answers** (the plan's §6: which drive is coming, MIA OS on the PC's SSD too or not, the passphrase at every start, the PC's disks, what counts as his project device, NVIDIA). Then: the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
+
 **2026-12-08 (cloud, Zac's power out):** her taskbar orb now shows what she's really doing (D2's last piece:
 the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2 progress). The VM's port clash
 (first-boot setup user's runtime) fixed; a job of several changes is now a checklist under her reply in Talk

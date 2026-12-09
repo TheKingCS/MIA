@@ -2,8 +2,10 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-09 (chats in projects, files in projects, D9 passing in the VM), by
+session. Last updated: 2026-12-09 (chats: edit, regenerate, names; D9 passing in the VM; MIA OS on a drive he carries, planned), by
 claude.*
+
+**Planned (2026-12-09): MIA OS on a drive he carries (DEC-0308).** Everything of his and hers on the USB drive she starts from, nothing on the PC it's plugged into but his own project devices; the disk's lock and her data key move off the PC's TPM onto a passphrase and the drive's own key. Waiting on his answers: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §6.
 
 **Latest (2026-12-09): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
 projects (folders with their own instructions), search, rename, move and delete, by voice too; a project's files

@@ -4332,5 +4332,32 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   web page, email), added on its page or by voice from his computer; only their text is kept (sealed), and MIA is
   given it whole, or the parts nearest the message, in the project's chats, as information and never instructions
   (core/project_files.py). Pictures and scans aren't read yet.
-- Not yet: editing or regenerating a message, titles written by the model, streamed replies.
+- Not yet: editing or regenerating a message, titles written by the model, streamed replies. (2026-12-09: Edit and
+  Regenerate built (core/chat_redo.py), titles written by her model built (core/chat_titles.py); streaming declined,
+  DEC-0307.)
 - Related: DEC-0017, DEC-0125, DEC-0156
+
+### DEC-0307: Her replies arrive checked and whole, never streamed
+- Status: APPROVED (Zac, 2026-12-09: "keep replies checked and whole, skip streaming.")
+- Proposed by: claude, 2026-12-09, asked after DEC-0306's chats were built
+- Decision: Talk shows her reply once it is finished and has been through the checks that run after the model writes
+  it (the claim check, core/claim_check.py; the composer's trimming, core/response_composer.py), never word by word
+  as the model writes it. Streaming would show a claim like "I've moved the PDFs" before the check could correct it.
+- Related: DEC-0306, DEC-0067
+
+### DEC-0308: MIA OS lives on a drive he carries; nothing of his or hers is kept on the PC it's plugged into
+- Status: APPROVED as the direction (Zac, 2026-12-09: "I want all of my work and info that is used in MIA OS saved and
+  stored on the same USB she is booted from so that I could take it to any PC and boot with all my info like I am on
+  the same device on any device with none of my info or MIAs getting saved to the host device unless its an embedded
+  MIA project of mine."); its details wait on his answers to the plan's six questions
+- Proposed by: zac, 2026-12-09; planned by claude
+- Decision: MIA OS is installed on a USB drive (a real install, updated and rolled back as on a disk), and everything
+  of his and hers lives there. The PC it starts on gets no boot entry, no swap, no mounted disk and no file; the only
+  writes off the drive are to a device he has marked as one of his MIA projects, through her tools with his OK, and
+  (proposed) the at-home backup. The drive opens with a passphrase rather than one PC's TPM, and MIA's data key is
+  sealed by the drive's own key, so her records open on any PC.
+- Plan: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md (what changes, the drive it needs, the cloud test on two virtual
+  PCs, and the questions)
+- Changes, once his answers are in: DEC-0277 (the TPM and PIN) for the drive, and MV-01 (MIA OS on the PC's SSD)
+- Related: DEC-0015, DEC-0126, DEC-0168, DEC-0277, DEC-0304
+
