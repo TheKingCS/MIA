@@ -75,6 +75,10 @@ COPY os/files/org.mia.search.dbus-service /usr/share/dbus-1/services/org.mia.sea
 
 # Her desktop companion (D2): org.mia.Desktop, her windows on the desktop, started with his Plasma session only.
 COPY os/files/mia-companion.desktop /etc/xdg/autostart/mia-companion.desktop
+# Fedora's Welcome Center opened over her desktop at the first login (the VM test's shots, run 48193151401): hidden,
+# her own Start Here is the welcome. He can still open it from the start menu.
+RUN f=/etc/xdg/autostart/org.kde.plasma-welcome.desktop; if [ -f "$f" ]; then sed -i '/^\[Desktop Entry\]/a Hidden=true' "$f" \
+    && grep -q '^Hidden=true' "$f" && echo "Welcome Center: hidden at login"; else echo "Welcome Center: not installed"; fi
 # Full-screen MIA over the desktop (D7): in the start menu, and Meta+M by default (he can change it).
 COPY os/files/org.mia.fullscreen.desktop /usr/share/applications/org.mia.fullscreen.desktop
 COPY os/files/kglobalshortcutsrc /etc/xdg/kglobalshortcutsrc

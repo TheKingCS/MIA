@@ -2,14 +2,15 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-08 (chats in projects, files in projects, the D9 VM checks), by
+session. Last updated: 2026-12-09 (chats in projects, files in projects, D9 passing in the VM), by
 claude.*
 
-**Latest (2026-12-08): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
+**Latest (2026-12-09): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
 projects (folders with their own instructions), search, rename, move and delete, by voice too; a project's files
 (PDFs, documents, text, up to 20) are read once and given to her in its chats as information, never instructions.
-D9 in the VM: run 48048618161 passed all 14 desktop checks and the whole suite inside the image (10349), but its
-screenshots show the screen frozen from the Plasma login on (her splash stuck); being found out (the plan's D9).
+D9 in the VM truly passes (run 48193151401, 2026-12-09): all 14 desktop checks, the whole suite inside the image
+(10349), and the screenshots show Plasma's desktop, full-screen MIA and her app windows. The frozen screen of earlier
+runs was the test's own relogin into Plasma, not the image. Left for his PC: the graphics card test and D9 there.
 
 **Latest (2026-12-07): MIA OS as a normal desktop (DEC-0304).** Windows-style KDE Plasma in the Aquatic look with
 MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).
