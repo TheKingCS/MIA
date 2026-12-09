@@ -2194,6 +2194,13 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Open: gmail.readonly vs metadata scope; keep only facts vs optionally file receipts; which extractors first (orders
   + service receipts highest value); polling cadence; later providers.
 - Related: DEC-0128 (device fabric), DEC-0126, DEC-0127; core/connectors.py, core/inbox_classify.py, core/actions.py
+- **Parser and preview committed 2026-12-09** (claude, built 2026-11-08 and left uncommitted on the PC): `core/email_extract.py`
+  (purchases, services, bills with a due date, warranty notices, deliveries, card and account numbers stripped), `core/email_inbox.py`
+  (a read-only IMAP fetch) and `python -m tools.watch_email` (a preview that writes nothing). Not wired into any record.
+  Since then DEC-0120's Inbox mail reader (`core/inbox_mail.fetch_receipts`, a sealed password, filing with Undo) already
+  takes receipts, orders, services, invoices and warranties from the everyday mailbox, so the wiring left is the part it
+  doesn't: a bill notice ("your bill is ready") updating his own bill, through that reader rather than a second IMAP path.
+  Status stays PROPOSED until Zac says yes to that.
 
 ### DEC-0134: Living Worlds & The Convergence (interactive RPG / world-sim / experiential learning)
 - Status: APPROVED for Phase 1 (Zac, 2026-11-08: "approve Living Worlds Phase 1 and start building the world/character

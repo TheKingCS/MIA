@@ -4,7 +4,7 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-12-03*
+*Last updated: 2026-12-09*
 
 ## Zac
 
@@ -299,7 +299,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 4. [ ] **Your history's older lines** (DEC-0126): seal them (close MIA, then
        `.venv\Scripts\python -m tools.data_key seal --history`) or say leave them plain.
 5. [ ] **Start SearXNG** for online lookups (`docs/ONLINE_LOOKUP.md`: Docker Desktop and one command).
-6. [ ] **Commit the DEC-0133 email files and finish Plaid** on the PC (both are your uncommitted work: details below).
+6. [ ] **(DEC-0133 files committed 2026-12-09.) Finish Plaid** on the PC (both are your uncommitted work: details below).
    **Plaid deferred (Zac, 2026-11-17):** "I will not be connecting Plaid until this is much further along and secure."
 7. [ ] **Encrypt the PC's drive** (Windows 11 Home has Device Encryption: details under Security).
 
@@ -354,7 +354,7 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
       pack (seven assets with their maintenance tasks, three properties — all in your profile, nothing committed to
       the repo). Your memories and directions are written plain so MIA seals them under her own key on first run;
       then do the "Save MIA's recovery key" step below.
-- [ ] **Commit the DEC-0133 files from your PC.** The new `email_*` modules under `core/`, the `watch_email` tool and
+- [x] **(Done 2026-12-09: committed by Claude on the PC.) Commit the DEC-0133 files from your PC.** The new `email_*` modules under `core/`, the `watch_email` tool and
       their two tests are built and passing locally, but a cloud session can't commit them (the safety classifier
       holds them back). `git status` on your PC lists them as untracked — `git add` those five and commit.
 
