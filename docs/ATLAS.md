@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2329 files, 482,826 lines; 2329 files describe themselves; 25,512 of 25,658 classes and functions are documented.
+2330 files, 483,042 lines; 2330 files describe themselves; 25,521 of 25,667 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -898,7 +898,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-128 files, 23,380 lines; 1,163 of 1,163 classes and functions documented
+129 files, 23,570 lines; 1,170 of 1,170 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1027,6 +1027,7 @@
 - `gui/widgets/toggle_switch.py`: ToggleSwitch: a small pill-shaped on/off switch — the "Quick Bus" widget's toggle rows in the 2026-07-15 "ForMIA" design handoff's `WIDGET_STENCIL.md` ("28×15px teal pill with a 11×11 dark knob offset 2px from the active edge").
 - `gui/widgets/volume_quick_control.py`: A compact mute-button + slider, meant to live inside a `QWidgetAction` in `gui/main_window.py`'s new profile-avatar dropdown menu.
 - `gui/widgets/waypoint_map_canvas.py`: A schematic 2D plot of core.waypoint_manager.Waypoint points — built for modules/maps/module.py, replacing that module's placeholder screen.
+- `gui/windows_today.py`: The Today window of MIA's Windows app (docs/mia_os/MIA_WINDOWS_APP_PLAN.md W2): the same card as MIA OS's Today card on the desktop (core/desktop_today.py: her greeting, the date, the weather, what needs him and the first few, what's next, the greenhouse in one line), in a small window above the tra
 - `gui/windows_tray.py`: MIA in the Windows tray (docs/mia_os/MIA_WINDOWS_APP_PLAN.md, stage W1; core/windows_desktop.py is the half without a window). When MIA runs as his Windows app, she stays in the tray like any app that keeps running:
 
 ## modules/: the desktop's apps, one folder each
@@ -1183,7 +1184,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1031 files, 132,931 lines; 10,685 of 10,753 classes and functions documented
+1031 files, 132,957 lines; 10,687 of 10,755 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven

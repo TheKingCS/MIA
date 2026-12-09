@@ -6,7 +6,8 @@ MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view
 runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a
 stand-in registry), the pure parts of the tray (which notifications pop, and what they say), a second launch's
 request, and the Start menu shortcuts' script. On Windows (the Windows CI) the real tray registers its hotkey, takes a
-press and a second launch's request, and PowerShell makes the real shortcuts.
+press and a second launch's request and opens its Today card, and PowerShell makes the real shortcuts. The Today
+window's words and place (gui/windows_today.py) are tested everywhere.
 """
 
 import ctypes
@@ -162,7 +163,7 @@ def test_the_start_menu_is_rewritten_only_when_her_areas_changed(tmp_path):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the tray and RegisterHotKey are Windows' (the Windows CI runs it)")
-def test_the_real_tray_registers_its_hotkey_and_takes_a_press_and_a_second_launch(monkeypatch):
+def test_the_real_tray_takes_a_hotkey_press_a_second_launch_and_opens_today(monkeypatch):
     from PySide6.QtWidgets import QApplication
 
     from core.event_bus import EventBus
@@ -197,6 +198,10 @@ def test_the_real_tray_registers_its_hotkey_and_takes_a_press_and_a_second_launc
         # one of her notifications, with no window open: shown in the tray without an error
         context.events.publish("notification.created", notification=SimpleNamespace(title="Test", message="Hello"))
         qt.processEvents()
+        # the tray's Today card opens (this stand-in context has no Home, so it says just "MIA")
+        tray.show_today()
+        qt.processEvents()
+        assert tray.today.isVisible()
     finally:
         tray._end()
         qt.setQuitOnLastWindowClosed(True)
@@ -208,3 +213,24 @@ def test_the_real_start_menu_shortcuts_are_made_in_a_folder(tmp_path):
     folder = tmp_path / "MIA"
     assert wd.write_start_menu(folder)
     assert {p.name for p in folder.glob("*.lnk")} == {name for name, *_ in wd.start_menu_links()}
+
+
+def test_the_today_window_says_the_card_and_leaves_out_what_it_has_not_got():
+    from gui.windows_today import lines
+
+    card = {"greeting": "Good morning", "date": "Wed, Dec 9", "weather": "", "needs": 2,
+            "due": ["Feed the hens", "Pay the power bill"], "next": "Dentist at 3", "status": ""}
+    assert lines(card) == [("title", "Good morning"), ("quiet", "Wed, Dec 9"), ("line", "2 things need you"),
+                           ("item", "• Feed the hens"), ("item", "• Pay the power bill"),
+                           ("quiet", "Next: Dentist at 3")]
+    assert lines({}) == [("title", "MIA"), ("line", "Nothing needs you right now.")]
+    assert ("line", "1 thing needs you") in lines({"needs": 1})
+
+
+def test_the_today_window_sits_above_the_taskbar_in_the_corner():
+    from gui.windows_today import MARGIN, place
+
+    assert place(0, 0, 1920, 1040, 200) == (1920 - 360 - MARGIN, 1040 - 200 - MARGIN, 360, 200)
+    assert place(0, 40, 1920, 1040, 200)[1] == 40 + 1040 - 200 - MARGIN  # a taskbar at the top
+    x, y, width, height = place(0, 0, 300, 200, 900)
+    assert width <= 300 - 2 * MARGIN and height <= 200 - 2 * MARGIN and x >= 0 and y >= 0

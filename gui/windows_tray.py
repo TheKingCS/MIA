@@ -20,7 +20,9 @@ a window). When MIA runs as his Windows app, she stays in the tray like any app 
   core/windows_desktop.channel_name), and a second launch (the MIA shortcut, a Start menu area, `--ask`) hands its
   request there (`hand_to_running`) and quits, so her window comes forward on that page instead of a "MIA is
   already running" box;
-- **her areas in the Start menu** (W2): core/windows_desktop.write_start_menu, on a thread after she starts.
+- **her areas in the Start menu** (W2): core/windows_desktop.write_start_menu, on a thread after she starts;
+- **Today** (W2): her Today card above the tray (gui/windows_today.py), from the menu, and at a sign-in start when
+  something needs him.
 
 `WindowsTray(app)` is made by core/application.py when core/windows_desktop.wanted() says so. The parts without Qt
 (`should_pop`, `notice_of`) are pure and tested; Qt and ctypes are imported only when the tray is made.
@@ -37,6 +39,7 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 HANDOFF_MS = 1500
+SIGN_IN_TODAY_MS = 20_000  # after a sign-in start, once she's up: the Today card if something needs him
 HOTKEY_ID = 0x4D49  # "MI": this app's own id for its one hotkey
 WM_HOTKEY = 0x0312
 NOTICE_MS = 8000
@@ -127,8 +130,8 @@ class WindowsTray:
 
     def __init__(self, app) -> None:
         """Puts her icon in the tray with its menu, listens for her notifications, registers the hotkey, listens for a
-        second launch and puts her areas in the Start menu (on a thread); the app then keeps running with no window
-        open (Quit MIA ends it)."""
+        second launch, puts her areas in the Start menu (on a thread) and, at a sign-in start, plans the Today card;
+        the app then keeps running with no window open (Quit MIA ends it)."""
         from PySide6.QtGui import QAction, QIcon
         from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
@@ -147,7 +150,7 @@ class WindowsTray:
         self.icon.setToolTip("MIA")
         menu = QMenu()
         hotkey_text = str(self.context.config.get("windows.ask_hotkey", windows_desktop.DEFAULT_HOTKEY) or "")
-        for label, handler in (("Open MIA", self.open_window),
+        for label, handler in (("Today", self.show_today), ("Open MIA", self.open_window),
                                (f"Ask MIA\t{hotkey_text}" if hotkey_text else "Ask MIA", self.ask),
                                ("Notifications", self.open_notifications)):
             action = QAction(label, menu)
@@ -177,6 +180,11 @@ class WindowsTray:
         import sys
 
         self._first_request = windows_desktop.launch_request(sys.argv)  # this launch's own --page or --ask
+        self.today = None
+        if windows_desktop.background(sys.argv):  # the sign-in start: the Today card, when something needs him
+            from PySide6.QtCore import QTimer
+
+            QTimer.singleShot(SIGN_IN_TODAY_MS, self._today_at_sign_in)
         threading.Thread(target=windows_desktop.write_start_menu, name="mia-start-menu", daemon=True).start()
         app.qt_app.aboutToQuit.connect(self._end)
 
@@ -348,6 +356,38 @@ class WindowsTray:
         if module is not None:
             module.open_page("notifications.html")
 
+    def _today_window(self):
+        """The Today window (gui/windows_today.py), made the first time it's wanted."""
+        if self.today is None:
+            from gui.windows_today import make_window
+
+            self.today = make_window(self.context, self.open_home)
+        return self.today
+
+    def show_today(self) -> None:
+        """The tray menu's "Today": her Today card above the tray."""
+        self._today_window().show_card()
+
+    def _today_at_sign_in(self) -> None:
+        """At a sign-in start, the Today card for a while, only when something needs him."""
+        from core import desktop_today
+
+        try:
+            needs = int(desktop_today.today(self.context).get("needs") or 0)
+        except Exception:  # noqa: BLE001 (nothing shown is better than a failed start)
+            log.exception("Couldn't read the Today card at sign-in.")
+            return
+        if needs > 0:
+            from gui.windows_today import SIGN_IN_SHOWN_MS
+
+            self._today_window().show_card(for_ms=SIGN_IN_SHOWN_MS)
+
+    def open_home(self) -> None:
+        """Her window on Home (the Today card's click)."""
+        module = self._web_home()
+        if module is not None:
+            module.open_page("index.html")
+
     def _activated(self, reason) -> None:
         """A click on her tray icon shows her window, or hides it when it's the one he's using; the menu opens
         on a right-click by itself."""
@@ -393,12 +433,14 @@ class WindowsTray:
         self.app.qt_app.quit()
 
     def _end(self) -> None:
-        """As she quits: the hotkey back to Windows, the second-launch channel closed, her icon out of the tray, no
-        more notifications here."""
+        """As she quits: the hotkey back to Windows, the second-launch channel and the Today card closed, her icon
+        out of the tray, no more notifications here."""
         self.quitting = True
         self.context.events.unsubscribe("notification.created", self._on_notification_created)
         if self.server is not None:
             self.server.close()
         if self.hotkey is not None:
             self.hotkey.unregister()
+        if self.today is not None:
+            self.today.close()
         self.icon.hide()

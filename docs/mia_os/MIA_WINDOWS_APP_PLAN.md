@@ -15,7 +15,7 @@ so everything built in her core shows up in both.
 | Starting with his session | Starting when he signs in (his own Run entry), into the tray | W1 (built) |
 | "Ask MIA" from the start menu's search | A global hotkey, Ctrl+Alt+Space by default | W1 (built) |
 | Closing a window keeps her running | Closing her window hides it to the tray; Quit MIA ends her | W1 (built) |
-| The Today card on the desktop | A small Today window (her greeting, what's due, what's next) | W2 |
+| The Today card on the desktop | A small Today window (her greeting, what's due, what's next) | W2 (built) |
 | Her areas as apps (pin, search, Alt+Tab) | Start menu shortcuts that open each area | W2 (built) |
 | Windows and controls (KWin scripts, AT-SPI) | UI Automation: list, focus, move, close windows; press buttons | W3 |
 | Reading the screen | Already works on Windows | done |
@@ -49,10 +49,9 @@ Built 2026-12-09:
 - **Start menu**: her 19 areas (core/web_areas.AREAS) as shortcuts in his Start menu's "MIA" folder, each opening
   her window on that area; rewritten only when the set of areas changes.
 
-Next:
-- A small frameless window near the tray showing the same Today card data as MIA OS's card (`/api/state`'s
-  greeting, what's due, what's next), opened from the tray icon's menu and shown at sign-in when there's something
-  due.
+- **Today** (gui/windows_today.py): MIA OS's Today card (core/desktop_today.py: greeting, date, weather, what
+  needs him, what's next, the greenhouse) in a small window above the tray, from the tray menu's "Today", and for 30
+  seconds at a sign-in start when something needs him; a click opens her Home.
 
 ## W3: windows and controls through UI Automation (after W2)
 
