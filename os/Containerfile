@@ -135,5 +135,13 @@ COPY os/files/org.mia.System1.service /usr/share/dbus-1/system-services/org.mia.
 COPY os/files/mia-system-helper.service /usr/lib/systemd/system/mia-system-helper.service
 RUN chmod 755 /usr/libexec/mia/mia-system-helper
 
+# Her portable drive (DEC-0308): she boots from a USB SSD on any PC, and nothing of his or hers is kept on the PC.
+# The mark makes her data key's secret sealed with the drive's own key, never a PC's TPM (core/key_unlock.py); the
+# PC's own disks never mount by themselves (the polkit rule); no hibernation, so memory is never written out.
+RUN mkdir -p /usr/share/mia /usr/lib/systemd/sleep.conf.d \
+ && echo "MIA OS on a portable drive (DEC-0308): core/key_unlock.py seals with the drive's key" > /usr/share/mia/portable
+COPY os/files/50-mia-host-disks.rules /usr/share/polkit-1/rules.d/50-mia-host-disks.rules
+COPY os/files/mia-no-hibernate.conf /usr/lib/systemd/sleep.conf.d/50-mia-no-hibernate.conf
+
 # The image passes bootc's own checks, or the build fails.
 RUN bootc container lint

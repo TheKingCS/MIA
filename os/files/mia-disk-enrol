@@ -10,6 +10,11 @@
 #   mia-disk-enrol finish     3. Asks for the recovery key as you wrote it down and checks it opens the disk; only
 #                                then is the install's passphrase removed. From here only the PIN (with this TPM) or
 #                                the recovery key open it.
+#   mia-disk-enrol portable   Instead of all of the above, for MIA OS on her portable drive (DEC-0308: the drive he
+#                                carries from PC to PC, each with a different TPM): no TPM at all. A recovery key is
+#                                made and shown ONCE, typed back to check it; then his own passphrase, asked at every
+#                                start on any PC, is enrolled and checked; only then is the install's passphrase (and
+#                                any TPM enrolment) removed. One run, no restart.
 #   mia-disk-enrol again      After a firmware or Secure Boot update the TPM may refuse (see below): opened with the
 #                                recovery key, this enrols the TPM and PIN afresh.
 #
@@ -20,11 +25,12 @@
 #
 # The device is the one holding the root filesystem, or the last argument when it starts with /dev/. At a keyboard
 # every secret is asked for. For the VM test only, with no terminal: PASSWORD gives the current passphrase or
-# recovery key (systemd-cryptenroll reads it), MIA_DISK_PIN the new PIN, MIA_DISK_RECOVERY the recovery key to check.
+# recovery key (systemd-cryptenroll reads it), MIA_DISK_PIN the new PIN, MIA_DISK_RECOVERY the recovery key to check,
+# MIA_DISK_PASSPHRASE the portable drive's new passphrase (and MIA_DISK_RECOVERY=as-shown checks the key just made).
 set -euo pipefail
 mode="start"; dev=""
 for arg in "$@"; do
-  case "$arg" in finish|again) mode="$arg" ;; /dev/*) dev="$arg" ;; esac
+  case "$arg" in finish|again|portable) mode="$arg" ;; /dev/*) dev="$arg" ;; esac
 done
 if [ -z "$dev" ]; then
   mapper=$(findmnt -no SOURCE /sysroot 2>/dev/null || findmnt -no SOURCE /)
@@ -43,7 +49,37 @@ enrol_tpm() {  # extra arguments go to systemd-cryptenroll (again: --wipe-slot=t
 }
 slots() { systemd-cryptenroll "$dev"; }
 
+check() {  # opens nothing: checks that a key ($1, or typed when empty) opens the disk
+  if [ -n "$1" ]; then printf '%s' "$1" | cryptsetup open --test-passphrase --key-file - "$dev"
+  else cryptsetup open --test-passphrase "$dev"; fi
+}
+
 case "$mode" in
+portable)
+  if slots | grep -q "recovery"; then
+    echo "A recovery key is already enrolled on $dev; this drive is already set up." >&2
+    exit 1
+  fi
+  old=$(slots | awk '$2 == "password" {print $1}')  # the install's passphrase: removed last, by its slot alone
+  echo "== The recovery key for $dev (write it down now and keep it away from the drive; it isn't kept anywhere):"
+  shown=$(systemd-cryptenroll --recovery-key "$dev")  # a failure stops here (set -e), before anything is removed
+  printf '%s\n' "$shown"
+  echo "== Type the recovery key as you wrote it down (it is checked, not kept):"
+  typed="${MIA_DISK_RECOVERY:-}"
+  if [ "$typed" = "as-shown" ]; then  # the VM test only: it has no one to read the key off the screen
+    typed=$(printf '%s\n' "$shown" | grep -oE '([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}' | head -n 1)
+  fi
+  check "$typed"
+  echo "== Your passphrase, asked at every start on any PC (a long sentence you'll remember is best):"
+  if [ -n "${MIA_DISK_PASSPHRASE:-}" ]; then NEWPASSWORD="$MIA_DISK_PASSPHRASE" systemd-cryptenroll --password "$dev"
+  else systemd-cryptenroll --password "$dev"; fi
+  echo "== Type it once more (checked, not kept):"
+  check "${MIA_DISK_PASSPHRASE:-}"
+  for n in $old; do systemd-cryptenroll --wipe-slot="$n" "$dev"; done
+  if slots | grep -q "tpm2"; then systemd-cryptenroll --wipe-slot=tpm2 "$dev"; fi
+  echo "== Done: your passphrase or the recovery key open this drive, on any PC. The install's passphrase is gone."
+  slots
+  ;;
 start)
   # The start only asks for the PIN when it was told to look for the TPM: say so now, before anything is enrolled.
   if ! grep -q "tpm2-device=auto" /proc/cmdline /etc/crypttab 2>/dev/null; then

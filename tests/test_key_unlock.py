@@ -9,7 +9,8 @@ secret; without the secret (or with another) it's locked and never replaced; a k
 is while the recovery key adds this system's own entry beside it, and Windows still opens its own entry in a file
 Linux has added to; a MIA with no window doesn't start over sealed files she can't open; the secret is read from
 the service's credential folder or opened by systemd-creds, a cut-off one refused; making the secret never
-replaces one that's there and removes one that doesn't read back; and the command-line tool's `protect` and
+replaces one that's there and removes one that doesn't read back; on MIA OS's portable drive (DEC-0308) the
+secret is sealed with the drive's own key, never a TPM, and `protect` says it opens on any PC; and the command-line tool's `protect` and
 `restore`.
 """
 
@@ -168,7 +169,7 @@ def test_a_mia_with_no_window_does_not_start_over_files_she_cannot_open(monkeypa
 
 def _systemd(monkeypatch, tmp_path, opens=True):
     """A stand-in for systemd-creds: `encrypt` writes the secret to the file reversed, `decrypt` gives it back (or
-    fails when `opens` is False). Returns the list of commands it was given."""
+    fails when `opens` is False). Not the portable drive unless a test says so. Returns the commands it was given."""
     ran = []
 
     def run(args, given=None):
@@ -186,6 +187,7 @@ def _systemd(monkeypatch, tmp_path, opens=True):
     monkeypatch.setattr(key_unlock.shutil, "which", lambda name: "/usr/bin/" + name)
     monkeypatch.setenv(key_unlock.ENV_FILE, str(tmp_path / "config" / "data-key.cred"))
     monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
+    monkeypatch.setenv(key_unlock.ENV_PORTABLE, "0")
     return ran
 
 
@@ -210,6 +212,38 @@ def test_a_terminal_has_systemd_open_the_secret_and_never_passes_it_as_an_argume
     assert path == key_unlock.credential_file() and len(secret) == 64 and why == ""
     assert all(secret.decode() not in " ".join(args) for args in ran)
     assert all("--user" in args and f"--name={key_unlock.NAME}" in args for args in ran)
+
+
+def test_on_the_portable_drive_the_secret_is_sealed_with_the_drive_key_never_a_tpm(tmp_path, monkeypatch):
+    ran = _systemd(monkeypatch, tmp_path)
+    key_unlock.make()
+    assert not any("--with-key=host" in args for args in ran)  # a PC of its own: systemd's choice, the TPM if any
+    key_unlock.credential_file().unlink()
+    monkeypatch.setenv(key_unlock.ENV_PORTABLE, "1")
+    ran.clear()
+    key_unlock.make()
+    encrypt = next(args for args in ran if "encrypt" in args)
+    assert "--with-key=host" in encrypt and not any("tpm" in arg for arg in encrypt)
+    assert key_unlock.find()[1] == ""
+
+
+def test_the_drive_marks_itself_portable_and_the_setting_overrides_the_mark(tmp_path, monkeypatch):
+    mark = tmp_path / "portable"
+    monkeypatch.setattr(key_unlock, "PORTABLE_MARK", mark)
+    monkeypatch.delenv(key_unlock.ENV_PORTABLE, raising=False)
+    assert not key_unlock.portable()
+    mark.write_text("")
+    assert key_unlock.portable()
+    monkeypatch.setenv(key_unlock.ENV_PORTABLE, "0")
+    assert not key_unlock.portable()
+
+
+def test_protect_on_the_portable_drive_says_it_opens_on_any_pc(tmp_path, monkeypatch, capsys):
+    _systemd(monkeypatch, tmp_path)
+    monkeypatch.setenv(key_unlock.ENV_PORTABLE, "1")
+    monkeypatch.setattr(at_rest, "dpapi_available", lambda: False)
+    assert data_key.main(["protect"]) == 0
+    assert "opens on any PC" in capsys.readouterr().out
 
 
 def test_making_the_secret_never_replaces_one_that_is_there(tmp_path, monkeypatch):

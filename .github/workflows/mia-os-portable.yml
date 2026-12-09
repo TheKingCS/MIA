@@ -1,0 +1,159 @@
+# MIA OS on her portable drive, started on two different PCs (DEC-0308, docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §5):
+# one virtual USB drive (the image installed with bootc's --generic-image onto LUKS2 with a temporary passphrase) is
+# started on PC A (Secure Boot, its own software TPM, its own "internal" disk), set up with `mia-disk-enrol portable`
+# (his passphrase and the recovery key, no TPM), and MIA's runtime makes her unlock secret there and seals a file. Then
+# the same drive is started on PC B (Secure Boot off, another TPM, another internal disk). Checked on each:
+#   1. the passphrase opens the drive (no TPM, no PIN);
+#   2. the file sealed on PC A opens on PC B (her data key isn't tied to either PC);
+#   3. the PC's internal disk is never mounted, and is byte-for-byte the same after (hashed on the host);
+#   4. no boot entry naming her is added to the PC's firmware (efibootmgr), and swap is only in memory (zram);
+#   5. no hibernation.
+# The results are printed as "PORTABLE <check>: yes|NO" lines, and the last step fails on any NO.
+name: MIA OS portable drive on two PCs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "os/files/mia-disk-enrol"
+      - "os/files/50-mia-host-disks.rules"
+      - "os/files/mia-no-hibernate.conf"
+      - "core/key_unlock.py"
+      - ".github/workflows/mia-os-portable.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mia-os-portable
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Room, KVM, QEMU with Secure Boot firmware, software TPMs
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools socat gdisk \
+            dosfstools btrfs-progs parted cryptsetup
+          ls -l /dev/kvm && sudo chmod 666 /dev/kvm
+      - name: Build the image
+        run: |
+          mkdir -p /tmp/mia-ctx && git archive --format=tar HEAD | tar -x -C /tmp/mia-ctx
+          sudo podman build -f /tmp/mia-ctx/os/Containerfile -t localhost/mia-os:poc /tmp/mia-ctx
+          sudo podman build -f os/poc/vm/Containerfile.test --build-arg MARK=v1 -t localhost/mia-os:test-v1 os/poc/vm
+      - name: The drive (LUKS2 root, no TPM in its start options), and each PC's own internal disk
+        run: |
+          ssh-keygen -t ed25519 -N "" -f ~/.ssh/poc
+          mkdir -p /tmp/out && cp ~/.ssh/poc.pub /tmp/out/poc.pub
+          truncate -s 40G /tmp/out/drive.raw
+          LOOP=$(sudo losetup -Pf --show /tmp/out/drive.raw)
+          sudo sgdisk -n1:0:+1M -t1:ef02 -c1:BIOS -n2:0:+600M -t2:ef00 -c2:EFI -n3:0:+1G -t3:8300 -c3:boot \
+            -n4:0:0 -t4:8304 -c4:root "$LOOP"
+          sudo partprobe "$LOOP"; sleep 2
+          printf 'install-temporary' | sudo cryptsetup luksFormat --type luks2 --batch-mode "${LOOP}p4" -
+          printf 'install-temporary' | sudo cryptsetup open "${LOOP}p4" root --key-file -
+          LUKS_UUID=$(sudo cryptsetup luksUUID "${LOOP}p4")
+          sudo mkfs.vfat -F 32 -n EFI "${LOOP}p2" && sudo mkfs.ext4 -q -L boot "${LOOP}p3" && sudo mkfs.btrfs -q -L root /dev/mapper/root
+          sudo mkdir -p /mnt/target && sudo mount /dev/mapper/root /mnt/target
+          sudo mkdir -p /mnt/target/boot && sudo mount "${LOOP}p3" /mnt/target/boot
+          sudo mkdir -p /mnt/target/boot/efi && sudo mount "${LOOP}p2" /mnt/target/boot/efi
+          BOOT_UUID=$(sudo blkid -s UUID -o value "${LOOP}p3")
+          sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t \
+            -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v /mnt/target:/target -v /tmp/out:/output \
+            localhost/mia-os:test-v1 \
+            bootc install to-filesystem --generic-image --boot-mount-spec "UUID=$BOOT_UUID" \
+            --karg "rd.luks.uuid=$LUKS_UUID" --root-ssh-authorized-keys /output/poc.pub /target
+          echo "-- the drive's EFI partition (the removable-media path, and whether shim's fallback is there):"
+          sudo find /mnt/target/boot/efi -type f | sort
+          sudo umount -R /mnt/target && sudo cryptsetup close root && sudo losetup -d "$LOOP"
+          sudo chown "$(id -u)" /tmp/out/drive.raw
+          for pc in a b; do  # each PC's own disk: a filesystem with a file of the PC's owner on it
+            truncate -s 2G /tmp/out/internal-$pc.raw
+            mkfs.ext4 -q -L "PC-$pc" -d os/poc/vm /tmp/out/internal-$pc.raw
+            sha256sum /tmp/out/internal-$pc.raw | cut -d' ' -f1 > /tmp/out/internal-$pc.sha
+          done
+      - name: Start the drive on PC A (Secure Boot, its own TPM); the install's passphrase opens it the first time
+        run: |
+          cat > ~/vm.sh <<'EOS'
+          vm() { ssh -i ~/.ssh/poc -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 root@localhost "$@"; }
+          as_mia() { vm "runuser -l mia -c 'export XDG_RUNTIME_DIR=/run/user/\$(id -u); $1'"; }
+          pc() {
+            # pc a|b: the drive in that PC: its own firmware settings, its own software TPM, its own internal disk.
+            pkill -f qemu-system-x86_64 || true; pkill -f "swtpm socket" || true; sleep 2
+            mkdir -p /tmp/tpm-$1 && swtpm socket --tpm2 --tpmstate dir=/tmp/tpm-$1 --ctrl type=unixio,path=/tmp/tpm-$1/sock -d
+            if [ "$1" = a ]; then code=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd; [ -f /tmp/vars-a.fd ] || cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd /tmp/vars-a.fd
+            else code=/usr/share/OVMF/OVMF_CODE_4M.fd; [ -f /tmp/vars-b.fd ] || cp /usr/share/OVMF/OVMF_VARS_4M.fd /tmp/vars-b.fd; fi
+            qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
+              -global driver=cfi.pflash01,property=secure,value=on \
+              -drive if=pflash,format=raw,unit=0,file=$code,readonly=on -drive if=pflash,format=raw,unit=1,file=/tmp/vars-$1.fd \
+              -chardev socket,id=chrtpm,path=/tmp/tpm-$1/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-tis,tpmdev=tpm0 \
+              -drive file=/tmp/out/internal-$1.raw,format=raw,if=none,id=internal -device virtio-blk-pci,drive=internal \
+              -device qemu-xhci -drive file=/tmp/out/drive.raw,format=raw,if=none,id=usb -device usb-storage,drive=usb,removable=on,bootindex=0 \
+              -netdev user,id=n0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=n0 \
+              -display none -chardev socket,id=ser0,path=/tmp/serial.sock,server=on,wait=off,logfile=/tmp/serial-$1.log \
+              -serial chardev:ser0 -monitor unix:/tmp/mon.sock,server,nowait -daemonize
+            ln -sf /tmp/serial-$1.log /tmp/serial.log
+          }
+          up() { for i in $(seq 1 90); do vm true 2>/dev/null && return 0; sleep 10; done; return 1; }
+          down() { vm 'systemctl poweroff' || true; for i in $(seq 1 60); do pgrep -f qemu-system-x86_64 > /dev/null || return 0; sleep 3; done; }
+          check() { if eval "$2"; then echo "PORTABLE $1: yes"; else echo "PORTABLE $1: NO"; fi | tee -a /tmp/portable.txt; }
+          on_this_pc() {
+            # The checks made on whichever PC the drive is in.
+            vm 'lsblk -o NAME,TRAN,RM,SIZE,FSTYPE,LABEL,MOUNTPOINTS; swapon --show; efibootmgr || true'
+            check "$1: its internal disk not mounted" "! vm 'findmnt -rno SOURCE' | grep -q '^/dev/vd'"
+            check "$1: no boot entry for her in the PC's firmware" "! vm 'efibootmgr' | grep -iqE 'fedora|mia'"
+            check "$1: swap only in memory" "! vm 'swapon --show=NAME --noheadings' | grep -qv zram"
+            check "$1: no hibernation" "vm 'busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager CanHibernate' | grep -q '\"na\"\|\"no\"'"
+          }
+          EOS
+          . ~/vm.sh
+          chmod +x os/poc/vm/type_at_prompt.sh
+          pc a
+          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase for" install-temporary
+          up
+          vm 'mokutil --sb-state; cat /usr/share/mia/portable; cat /proc/cmdline'
+      - name: Set the drive up for carrying (his passphrase and the recovery key, no TPM); MIA seals a file on PC A
+        run: |
+          . ~/vm.sh
+          vm 'PASSWORD=install-temporary MIA_DISK_RECOVERY=as-shown MIA_DISK_PASSPHRASE=carry-me-anywhere-271828 /usr/lib/mia/os/files/mia-disk-enrol portable' | tee /tmp/enrol.txt
+          sed -n '/SLOT/,$p' /tmp/enrol.txt | tail -n +2 > /tmp/slots.txt
+          check "the drive opens with a passphrase and the recovery key only" "grep -q recovery /tmp/slots.txt && test \$(grep -c password /tmp/slots.txt) = 1 && ! grep -q tpm2 /tmp/slots.txt"
+          vm '[ -z "$(ls -A /var/home)" ] && rmdir /var/home && btrfs subvolume create /var/home && restorecon -v /var/home' || true
+          vm 'useradd -m mia && loginctl enable-linger mia && sleep 5'
+          as_mia 'systemctl --user daemon-reload; systemctl --user enable --now mia-runtime'
+          for i in $(seq 1 60); do as_mia 'grep -q "The MIA Runtime is up" ~/.local/share/mia/logs/mia.log' 2>/dev/null && break; sleep 5; done
+          as_mia 'ls -l ~/.config/mia/data-key.cred; journalctl --user -b --no-pager -u mia-runtime | grep -i -m 2 "unlock secret" || true'
+          as_mia 'systemctl --user stop mia-runtime'
+          as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -c "from core import at_rest; print(at_rest.seal(\"sealed on PC A\"))" > ~/sealed.txt; head -c 60 ~/sealed.txt; echo'
+          check "a file sealed on PC A" "as_mia 'grep -q . ~/sealed.txt && ! grep -q \"sealed on PC A\" ~/sealed.txt'"
+          on_this_pc "PC A"
+          down
+      - name: Start the same drive on PC B (Secure Boot off, another TPM, another internal disk)
+        run: |
+          . ~/vm.sh
+          pc b
+          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase for" carry-me-anywhere-271828
+          up
+          check "PC B: his passphrase opened the drive, with no PIN asked" "! grep -qiE 'PIN' /tmp/serial-b.log"
+          as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -c "from core import at_rest; print(at_rest.unseal(open(\"/var/home/mia/sealed.txt\").read().strip()))"' | tee /tmp/opened.txt || true
+          check "PC B: the file sealed on PC A opens" "grep -qx 'sealed on PC A' /tmp/opened.txt"
+          as_mia 'systemctl --user start mia-runtime; sleep 20; systemctl --user is-active mia-runtime' || true
+          on_this_pc "PC B"
+          down
+      - name: Each PC's internal disk is byte-for-byte as it was
+        run: |
+          . ~/vm.sh
+          for pc in a b; do
+            check "PC $pc: its internal disk unchanged" "test \"\$(sha256sum /tmp/out/internal-$pc.raw | cut -d' ' -f1)\" = \"\$(cat /tmp/out/internal-$pc.sha)\""
+          done
+      - name: The results
+        if: always()
+        run: |
+          cat /tmp/portable.txt || true
+          for pc in a b; do echo "== PC $pc's serial log"; tail -n 60 /tmp/serial-$pc.log || true; done
+          test -s /tmp/portable.txt && ! grep -q ": NO" /tmp/portable.txt

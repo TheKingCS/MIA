@@ -1,0 +1,12 @@
+// os/files/50-mia-host-disks.rules: on MIA OS's portable drive (DEC-0308) the disks inside the PC she was started
+// on belong to that PC. The desktop (Dolphin, Plasma's device notifier, any program as him) may not mount or unlock
+// them: udisks2 asks for "-system" actions on a PC's own, non-removable disks, and those are refused here, with no
+// password that could say yes. Removable devices (his project devices, a USB stick) ask for the ordinary actions and
+// are untouched. MIA reaches a PC disk only when he asks and approves it, through her own tools and their approval
+// card (Zac, 2026-12-09), never through the desktop's automount.
+polkit.addRule(function (action, subject) {
+    if (action.id === "org.freedesktop.udisks2.filesystem-mount-system" ||
+        action.id === "org.freedesktop.udisks2.encrypted-unlock-system") {
+        return polkit.Result.NO;
+    }
+});

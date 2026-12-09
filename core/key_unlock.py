@@ -26,6 +26,12 @@ Linux, until its Keystore step) gets the plain reason that nothing here keeps a 
 credential file is never replaced, even one that won't open: the data key is wrapped under it, so replacing it
 would lock every sealed file until the recovery key was entered.
 
+**On MIA OS's portable drive** (DEC-0308: she boots from a USB SSD on any PC) the TPM is never used: a secret bound
+to one PC's chip would lock her files on every other PC. There `make` asks systemd for the drive's own key
+(`--with-key=host`: a key file under /var on the drive, which the drive's passphrase already encrypts), so the secret
+opens wherever the drive is opened. `portable()` says which: the image marks itself (`PORTABLE_MARK`, written by
+os/Containerfile), or `MIA_PORTABLE=1` for a test. A secret made before the mark still opens; it isn't remade.
+
 What it can't do: a machine with no TPM and no disk encryption (the Pi as it ships) keeps the machine's key on the
 same drive as the data, so a drive read elsewhere can open both. There the protection is against a copy of MIA's
 folder (a backup, a sync), not a stolen drive. Not yet run on a real Linux machine: the tests stand in for systemd.
@@ -48,6 +54,8 @@ log = get_logger(__name__)
 NAME = "mia-data-key"  # the credential's name: in the unit, in the file, and in $CREDENTIALS_DIRECTORY
 ENV_FILE = "MIA_DATA_KEY_CRED"  # another place for the credential file (tests, an unusual install)
 TOOL = "systemd-creds"
+PORTABLE_MARK = Path("/usr/share/mia/portable")  # written by os/Containerfile: this system lives on a drive that moves
+ENV_PORTABLE = "MIA_PORTABLE"  # "1" acts as if the mark were there (tests); "0" as if it weren't
 MIN_SECRET = 16  # bytes: a shorter "secret" (an empty or cut-off file) is refused, never used to wrap a key
 
 
@@ -58,6 +66,18 @@ class UnlockError(ValueError):
 def supported() -> bool:
     """Whether this system can keep an unlock secret at all: Linux with systemd's credential tool."""
     return sys.platform.startswith("linux") and shutil.which(TOOL) is not None
+
+
+def portable() -> bool:
+    """Whether this system is MIA OS on her portable drive, so the secret must open on any PC (never the TPM):
+    `MIA_PORTABLE` when set to 1 or 0, else whether the image's `PORTABLE_MARK` is there."""
+    asked = (os.environ.get(ENV_PORTABLE) or "").strip()
+    if asked in ("0", "1"):
+        return asked == "1"
+    try:
+        return PORTABLE_MARK.is_file()
+    except OSError:
+        return False
 
 
 def credential_file() -> Path:
@@ -122,7 +142,7 @@ def has_tpm() -> bool:
 
 def make() -> Path:
     """Makes this machine's unlock secret and keeps it encrypted in `credential_file()`, then opens it again to be
-    sure it reads back. Returns the file. UnlockError when the system can't keep one, when a file is already there
+    sure it reads back. On the portable drive (`portable()`) it's sealed with the drive's own key, never a TPM. Returns the file. UnlockError when the system can't keep one, when a file is already there
     (never replaced: see the module's opening), or when it didn't read back (the new file is then removed)."""
     path = credential_file()
     if path.exists():
@@ -136,7 +156,8 @@ def make() -> Path:
         pass
     secret = secrets.token_hex(32).encode("ascii")
     try:
-        done = _run(["--user", "encrypt", f"--name={NAME}", "-", str(path)], given=secret)
+        how = ["--with-key=host"] if portable() else []
+        done = _run(["--user", "encrypt", f"--name={NAME}", *how, "-", str(path)], given=secret)
     except (OSError, subprocess.SubprocessError) as problem:
         raise UnlockError(f"{TOOL} couldn't be run ({type(problem).__name__})") from None
     if done.returncode != 0 or not path.is_file():

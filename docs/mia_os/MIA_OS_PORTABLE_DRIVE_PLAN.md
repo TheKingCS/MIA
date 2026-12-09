@@ -68,6 +68,19 @@ Code it touches: `os/Containerfile` (the polkit rule, zram, no hibernation), `os
 mode for the drive), `core/key_unlock.py` (`--with-key=host` on the drive), `core/computer_files.py` (refuse the PC's
 own disks, allow his marked devices), a first-start check that sizes her models to the card found, and the VM workflow.
 
+### Built so far (2026-12-09, in the cloud; not yet run)
+
+- `core/key_unlock.py`: on the drive (the image's mark, `/usr/share/mia/portable`) her unlock secret is sealed with
+  `--with-key=host`, never a TPM; made at her first start (`ExecStartPre` in `os/files/mia-runtime.service`).
+- `os/files/mia-disk-enrol portable`: recovery key shown once and typed back, his passphrase enrolled and checked,
+  then the install's passphrase and any TPM enrolment removed. One run, no restart.
+- `os/files/50-mia-host-disks.rules`: the desktop can't mount or unlock the PC's own disks; `mia-no-hibernate.conf`.
+- `.github/workflows/mia-os-portable.yml`: the drive on PC A and PC B (step 2 above), every result a
+  "PORTABLE ...: yes|NO" line. Its first run also shows whether shim's fallback (`fbx64.efi`) writes a boot entry
+  into a PC's firmware; if it does, the drive's EFI partition needs it taken out.
+- Still to build: her file tools reaching a PC disk only through an approval card, his marked project devices, and
+  sizing her models to the card found.
+
 ## 6. Questions for Zac (only he decides)
 
 **His answers, 2026-12-09:** (1) a USB SSD; (3) the passphrase at every start, on every PC; (4) a PC's own disks

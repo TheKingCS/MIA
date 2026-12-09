@@ -39,7 +39,8 @@ def folders(data: Path = DATA) -> list[Path]:
 
 
 def protect() -> int:
-    """`protect`: makes this machine's unlock secret on Linux (once), and says how the data key is protected."""
+    """`protect`: makes this machine's unlock secret on Linux (once), and says how the data key is protected (on
+    MIA OS's portable drive: by the drive's own key, so it opens on any PC). Run at her first start on MIA OS."""
     from core import key_unlock
 
     if at_rest.dpapi_available():
@@ -59,9 +60,13 @@ def protect() -> int:
     except key_unlock.UnlockError as problem:
         print(f"No unlock secret was made: {problem}")
         return 1
-    print(f"Made this machine's unlock secret ({path}), kept encrypted by systemd for you on this machine, "
-          + ("bound to its TPM chip." if key_unlock.has_tpm() else
-             "with the machine's own key (it has no TPM chip: a drive read elsewhere isn't protected by this)."))
+    if key_unlock.portable():
+        print(f"Made the drive's unlock secret ({path}), kept encrypted by systemd with the drive's own key, so it "
+              "opens on any PC this drive starts (never a PC's TPM chip: the drive's passphrase protects it).")
+    else:
+        print(f"Made this machine's unlock secret ({path}), kept encrypted by systemd for you on this machine, "
+              + ("bound to its TPM chip." if key_unlock.has_tpm() else
+                 "with the machine's own key (it has no TPM chip: a drive read elsewhere isn't protected by this)."))
     print("Sealed files from another computer open once its recovery key is entered: python -m tools.data_key restore")
     return 0
 

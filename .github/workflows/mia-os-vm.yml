@@ -117,6 +117,15 @@ jobs:
           for i in $(seq 1 60); do as_mia 'grep -q "The MIA Runtime is up" ~/.local/share/mia/logs/mia.log' 2>/dev/null && break; sleep 5; done
           as_mia 'grep "The MIA Runtime is up" ~/.local/share/mia/logs/mia.log; systemctl --user is-active mia-runtime'
           as_mia 'echo kept-by-him > ~/his-file.txt'
+          # The portable drive (DEC-0308): her unlock secret was made at her first start, sealed with the drive's own key
+          # (never a TPM), so her sealed files work; the PC's own disks can't be mounted from the desktop; no hibernation.
+          vm 'cat /usr/share/mia/portable'
+          as_mia 'ls -l ~/.config/mia/data-key.cred && journalctl --user -b --no-pager -u mia-runtime | grep -m 1 "unlock secret" || true'
+          as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -m tools.data_key | head -n 3'
+          as_mia 'cd /usr/lib/mia && /usr/lib/mia/venv/bin/python -c "from core import key_unlock as k; s, why = k.find_in_file(); print(\"secret opens:\", s is not None, why, \"portable:\", k.portable())"' | tee /tmp/portable.out
+          grep -q "secret opens: True .*portable: True" /tmp/portable.out && echo "portable secret: yes" || echo "portable secret: NO"
+          echo "PC disk mount from the desktop: $(vm 'pkcheck --action-id org.freedesktop.udisks2.filesystem-mount-system --process $(pgrep -u mia -o systemd) > /dev/null 2>&1 && echo allowed || echo refused')"
+          echo "hibernation: $(vm 'busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager CanHibernate')"
           vm 'ps -o user= -C python | sort -u; id -u mia'
           # Her runtime runs for people only: not for the first-boot setup's own user (it took her port, 2026-12-08).
           ! vm 'ps -o user= -C python' | grep -qx plasma-setup
