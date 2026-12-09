@@ -251,6 +251,8 @@ jobs:
           echo "login to Plasma's desktop, splash gone: $(( $(date +%s) - start )) s ($(as_mia 'pgrep -x ksplashqml' > /dev/null 2>&1 && echo still showing || echo gone))"
           sleep 3; shot 5-plasma
           as_mia 'pgrep -x plasmashell'
+          # Fedora's Welcome Center is off in the image (os/Containerfile); the shots showed it over her desktop before.
+          sleep 5; echo "Welcome Center at login: $(as_mia 'pgrep -x plasma-welcome' > /dev/null 2>&1 && echo shown || echo not shown)"
           for i in $(seq 1 90); do [ "$(as_mia 'systemctl --user is-active mia-runtime')" = active ] && break; sleep 2; done
           as_mia 'systemctl --user is-active mia-runtime'
           # D9 (DEC-0304): MIA built into the desktop, each stage checked in this real Plasma session. Findings, not

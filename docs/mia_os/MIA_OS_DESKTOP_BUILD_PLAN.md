@@ -325,7 +325,9 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   plasmashell left, the splash showed and was gone in 13 s, all 14 checks yes and the suite inside the image passed
   (10349). The shots show Plasma's desktop in the Aquatic look: her icons and panel, full-screen MIA over it, the
   Garage in its own window. One thing on screen she didn't put there: Fedora's Welcome Center at the first login,
-  now hidden at login in the image (he can still open it from the start menu).
+  now off at login in the image (he can still open it from the start menu). Run 48242414863 (all 14 yes, suite
+  10349) still showed it: Plasma starts it from a kded module, not the autostart file first tried; the module is now
+  turned off in /etc/xdg/kded5rc and the test prints whether it showed.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
