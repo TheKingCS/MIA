@@ -4349,12 +4349,14 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Status: APPROVED as the direction (Zac, 2026-12-09: "I want all of my work and info that is used in MIA OS saved and
   stored on the same USB she is booted from so that I could take it to any PC and boot with all my info like I am on
   the same device on any device with none of my info or MIAs getting saved to the host device unless its an embedded
-  MIA project of mine."); its details wait on his answers to the plan's six questions
+  MIA project of mine."); his answers the same day: a USB SSD, a passphrase at every start, a PC's own disks read
+  or written only when he asks and approves each; the drive alone (no install on the PC's SSD) as recommended, which
+  he leaned to; project devices and NVIDIA keep the plan's recommendations
 - Proposed by: zac, 2026-12-09; planned by claude
 - Decision: MIA OS is installed on a USB drive (a real install, updated and rolled back as on a disk), and everything
   of his and hers lives there. The PC it starts on gets no boot entry, no swap, no mounted disk and no file; the only
-  writes off the drive are to a device he has marked as one of his MIA projects, through her tools with his OK, and
-  (proposed) the at-home backup. The drive opens with a passphrase rather than one PC's TPM, and MIA's data key is
+  writes off the drive are to a device he has marked as one of his MIA projects, through her tools with his OK, to a
+  PC's disk when he asks and approves, and (proposed) the at-home backup. The drive opens with a passphrase rather than one PC's TPM, and MIA's data key is
   sealed by the drive's own key, so her records open on any PC.
 - Plan: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md (what changes, the drive it needs, the cloud test on two virtual
   PCs, and the questions)

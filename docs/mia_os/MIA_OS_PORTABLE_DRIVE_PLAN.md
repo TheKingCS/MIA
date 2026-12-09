@@ -28,7 +28,7 @@ Both locks have to move to the drive itself, or MIA's data won't open anywhere e
 | Opening the drive at start | the TPM plus his PIN (DEC-0277) | **a passphrase** typed at each start, plus the printed recovery key; no TPM, because every PC's chip is different |
 | MIA's own data key (core/at_rest.py) | wrapped by systemd's credential, sealed by the TPM where there is one (core/key_unlock.py) | **sealed by the drive's own key** (`systemd-creds --with-key=host`: a key file on the encrypted drive), so it opens on any PC once the drive is open; never the TPM |
 | Starting up | the PC's firmware gets a boot entry | **no boot entry written to the PC**: installed with `bootc install --generic-image` (the drive's own EFI partition, the removable-media path `EFI/BOOT/BOOTX64.EFI`), chosen from the PC's boot menu (F12 and the like); Secure Boot through Fedora's signed shim, so most PCs start it as they are |
-| The PC's own drives | his to use | **never mounted by themselves**: a polkit rule refuses mounting the PC's internal disks, swap stays in memory (zram) and never on them, no hibernation; MIA's file tools refuse a path on them |
+| The PC's own drives | his to use | **never mounted by themselves** (a polkit rule refuses the desktop's automount of the PC's internal disks); swap stays in memory (zram) and never on them, no hibernation. **Read or written only when he asks and approves** (Zac, 2026-12-09): her file tools mount a PC disk only through an approval card (`act_with_approval`), and each write to it is a card too; nothing of hers (logs, caches, models) ever goes there |
 | Devices of his projects | written to as now | the same, but only a device he has marked as his (by its serial number) and only through MIA's tools with his OK |
 | Graphics and models | one known card (his 7900 XTX) | **found at each start**: her models sized to the card she finds (AMD and Intel work as they are; an NVIDIA card needs a driver Fedora doesn't ship, so she'd run smaller models on the processor there until that's decided) |
 
@@ -69,6 +69,14 @@ mode for the drive), `core/key_unlock.py` (`--with-key=host` on the drive), `cor
 own disks, allow his marked devices), a first-start check that sizes her models to the card found, and the VM workflow.
 
 ## 6. Questions for Zac (only he decides)
+
+**His answers, 2026-12-09:** (1) a USB SSD; (3) the passphrase at every start, on every PC; (4) a PC's own disks
+read or written only when he asks and approves each. (2) he leaned to the drive only but wondered whether her model
+depends on the PC: it does use the PC's graphics card wherever the drive is plugged in, but its files load from the
+drive (a few seconds once per start from a USB SSD), so installing on the PC's SSD wouldn't make her faster or
+smarter there. Planned as the drive only unless he says otherwise. (5) and (6) keep their recommendations until he
+says.
+
 
 1. **Which drive is coming?** (Its make and size: a USB SSD as in §3, or a stick? A stick works for trying it, not
    for living on.)
