@@ -13,7 +13,8 @@ name: MIA OS portable drive on two PCs
 
 on:
   push:
-    branches: [master]
+    # The session branch too, until this file is on master (a workflow can only be started by hand from master).
+    branches: [master, ccr-3cbebc99-nsf0wz]
     paths:
       - "os/files/mia-disk-enrol"
       - "os/files/50-mia-host-disks.rules"
