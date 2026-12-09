@@ -2500,6 +2500,11 @@ body.sel-card { background: var(--bg); color: var(--text); margin: 0; font-famil
 .chat-search { width: 100%; min-height: 36px; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line);
   background: rgba(var(--rgb-panel), 0.7); color: var(--text); font: inherit; font-size: var(--text-sm); }
 .chat-search:focus { outline: none; border-color: rgba(var(--rgb-accent), 0.7); }
+/* Edit and Regenerate on the latest exchange (core/chat_redo.py): his Edit sits under his message, at its right */
+.chat-bubble.me > .chat-tools { justify-content: flex-end; margin-top: 4px; }
+.chat-edit { width: min(36rem, 72vw); min-height: 72px; padding: 8px 10px; border-radius: var(--radius-sm); resize: vertical;
+  border: 1px solid rgba(var(--rgb-accent), 0.7); background: rgba(var(--rgb-panel), 0.7); color: var(--text); font: inherit; }
+.chat-edit:focus { outline: none; }
 .chat-list-head { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
 .chat-list-head .pw-label, .chat-group-label { margin: 0; }
 .chat-projects, .chat-groups { display: grid; gap: 2px; }

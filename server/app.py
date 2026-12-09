@@ -522,6 +522,11 @@ class NewChatRequest(BaseModel):
     project_id: str = Field("", max_length=40)
 
 
+class RedoRequest(BaseModel):
+    """Talk's Edit or Regenerate (core/chat_redo.py): his latest message again, or `text` in its place."""
+    text: str = Field("", max_length=8000)
+
+
 class ContinueRequest(BaseModel):
     """A past conversation for Talk to pick back up (core/web_conversations.pick_up)."""
     conversation_id: str = Field(..., max_length=40)
@@ -684,7 +689,7 @@ SECURITY_HEADERS = {
 
 
 def create_app(context: AppContext) -> FastAPI:
-    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a turn's reply carries a job's checklist when it ran several changes (`steps`, core/job_steps.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; a turn from it never approves a card already waiting; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
+    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a turn's reply carries a job's checklist when it ran several changes (`steps`, core/job_steps.py) and whether it may be edited or asked again (`can_redo`; /api/talk/redo, core/chat_redo.py: only the latest exchange, only one that changed nothing); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; a turn from it never approves a card already waiting; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
     /api/sensors/reading with their own key (core/sensors.py), a sketch sent to /api/inventions/sketch is read in
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
@@ -1153,6 +1158,8 @@ def create_app(context: AppContext) -> FastAPI:
     app.state.fresh_talk: set[str] = set()  # "New chat" asked for: the next turn starts one
     app.state.fresh_project: dict[str, str] = {}  # ...in this project (a new chat started inside a project)
     app.state.opened: dict[str, str] = {}  # the chat each person opened on purpose: continued however long it's been
+    # Each person's latest exchange that may be edited or asked again (core/chat_redo.py): (conversation, messages)
+    app.state.redoable: dict[str, tuple] = {}
     from core.store_lock import StoreLock, conversation_lock
 
     # Held while a request reads or changes stores; a turn lets it go while the model thinks (core/store_lock.py).
@@ -1273,10 +1280,19 @@ def create_app(context: AppContext) -> FastAPI:
         started = time.monotonic()
         drafts = getattr(view, "email_drafts", None)
         # One conversation's turns in order (its own lock), the store lock let go while the model thinks.
+        from core import chat_redo
+
         with conversation_lock((profile_id, conversation.conversation_id)), app.state.turn_lock:
             before = drafts.latest() if drafts is not None else None
+            as_was = chat_redo.snapshot(view, profile_id)
             turn: AssistantTurn = run_assistant_turn(view, conversation, transcript, surface)
             after_phone_turn(conversation, transcript, view)
+            # Edit and Regenerate only for an exchange that changed nothing (core/chat_redo.py)
+            can_redo = chat_redo.redoable(conversation, turn, as_was, chat_redo.snapshot(view, profile_id))
+            if can_redo:
+                app.state.redoable[profile_id] = (conversation.conversation_id, len(conversation.messages))
+            else:
+                app.state.redoable.pop(profile_id, None)
             # An email MIA drafted this turn, shown with Send / Copy / mail app
             # (core/email_drafts.py); sent only when the phone's Send is pressed.
             after = drafts.latest() if drafts is not None else None
@@ -1319,6 +1335,7 @@ def create_app(context: AppContext) -> FastAPI:
             # Whether this reply may be offered a second way (DEC-0138): never after the safety floor or a fixed reply,
             # never in a private or personal conversation (the same line Kept draws, core/life_notes._private).
             "comparable": turn.llm_available and turn.route != "fixed" and not _private_conversation(conversation),
+            "can_redo": can_redo,  # Talk's Edit and Regenerate on this exchange (core/chat_redo.py)
         }
 
     def transcribe_bytes(audio: bytes) -> Optional[str]:
@@ -5426,6 +5443,26 @@ def create_app(context: AppContext) -> FastAPI:
             view = view_for(context, profile_id)
             found = talk_conversation_named(view, profile_id, conversation_id)
         return summary_of(view, found)
+
+    @app.post("/api/talk/redo")
+    def talk_redo(body: RedoRequest, background: BackgroundTasks, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Talk's Edit and Regenerate (core/chat_redo.py): his latest exchange taken back and the turn run again, on
+        `text` when he edited it or on what he said before. Only while it's still the latest and changed nothing
+        (409 otherwise, the reason said)."""
+        from core import chat_redo
+
+        text = body.text.strip()
+        with app.state.turn_lock:
+            view = view_for(context, profile_id)
+            conversation = conversation_for(profile_id, view)
+            if app.state.redoable.get(profile_id) != (conversation.conversation_id, len(conversation.messages)):
+                raise HTTPException(status.HTTP_409_CONFLICT, chat_redo.NOT_REDOABLE)
+            said = chat_redo.rewind(conversation)
+            app.state.redoable.pop(profile_id, None)
+            manager = getattr(view, "conversations", None)
+            if manager is not None and manager.get_conversation(conversation.conversation_id) is conversation:
+                manager.save()
+        return respond(profile_id, text or said, background)
 
     @app.post("/api/talk/continue")
     def talk_continue(body: ContinueRequest, profile_id: str = Depends(require_profile_id)) -> dict:

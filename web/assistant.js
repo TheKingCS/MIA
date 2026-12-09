@@ -80,18 +80,71 @@
     tools(reply, asked);
   }
 
+  // Edit and Regenerate, as ChatGPT's chats have them (core/chat_redo.py): on the latest exchange only, and only
+  // when the engine says it changed nothing (`can_redo`): asked again, a change would happen twice.
+  function clearRedo() { document.querySelectorAll("#log .redo").forEach((b) => b.remove()); }
+  function redoControls(mine, reply, turn) {
+    clearRedo();
+    if (!turn.can_redo || !mine) return;
+    const row = reply.parentElement.querySelector(".chat-tools");
+    if (row) row.append(el("button", { type: "button", class: "btn btn-ghost btn-small redo", title: "Ask her again",
+      onclick: () => again(mine, reply.parentElement, "") }, "↻ Regenerate"));
+    mine.append(el("div", { class: "chat-tools redo" }, el("button", { type: "button", class: "btn btn-ghost btn-small",
+      title: "Change what you said, and she answers that instead", onclick: () => editMine(mine, reply.parentElement) }, "✎ Edit")));
+  }
+  function editMine(mine, hers) {
+    clearRedo();
+    const said = mine.querySelector("p");
+    const box = el("textarea", { class: "chat-edit", rows: "3", "aria-label": "Your message" });
+    box.value = said.textContent;
+    const done = (text) => { row.remove(); box.remove(); said.hidden = false; if (text) { said.textContent = text; again(mine, hers, text); } };
+    const row = el("div", { class: "chat-tools" },
+      el("button", { type: "button", class: "btn btn-small", onclick: () => done(box.value.trim()) }, "Send"),
+      el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => done("") }, "Cancel"));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); done(box.value.trim()); }
+      if (e.key === "Escape") done("");
+    });
+    said.hidden = true;
+    said.after(box, row);
+    box.focus();
+  }
+  // Her answer (and anything after it) taken off, and the turn run again on what he said or his edit.
+  async function again(mine, hers, text) {
+    clearRedo();
+    MIAShell.stopSpeaking();
+    let next = hers;
+    while (next) { const after = next.nextElementSibling; next.remove(); next = after; }
+    const reply = bubble("mia thinking", "…");
+    orb("thinking", "Thinking");
+    try {
+      const turn = await MIA.redo(text);
+      answered(reply, turn, text || mine.querySelector("p").textContent);
+      redoControls(mine, reply, turn);
+      MIAShell.refresh();
+      orb("idle", "Ready");
+      loadList();
+    } catch (e) {
+      reply.textContent = e.message;
+      orb("idle", "Ready");
+    }
+    reply.parentElement.classList.remove("thinking");
+  }
+
   async function send(text) {
     text = (text || "").trim();
     if (!text) return;
     showChat();
     MIAShell.stopSpeaking();  // a new turn: she stops what she was saying (brainstorm 1.1)
     $("chips").hidden = true;
-    bubble("me", text);
+    clearRedo();
+    const mine = bubble("me", text).parentElement;
     const reply = bubble("mia thinking", "…");
     orb("thinking", "Thinking");
     try {
       const turn = await MIA.talk(text);
       answered(reply, turn, text);
+      redoControls(mine, reply, turn);
       if (turn.comparable) MIAShell.twoWays(turn.reply_text, reply.parentElement, reply.parentElement.parentElement);  // DEC-0138
       MIAShell.refresh();
       orb("idle", "Ready");
@@ -118,13 +171,16 @@
     note("");
     showChat();
     $("chips").hidden = true;
+    clearRedo();
     const reply = bubble("mia thinking", "…");
     orb("thinking", "Thinking");
     const epoch = MIAShell.currentVoice();  // cut in again before she answers, and this answer isn't spoken
     try {
       const turn = await MIA.voice(await recorder.stop(), { split: true });  // her first words sooner (1.1(c))
-      if (turn.transcript) reply.parentElement.before(el("div", { class: "chat-bubble me" }, el("p", {}, turn.transcript)));
+      const mine = turn.transcript ? el("div", { class: "chat-bubble me" }, el("p", {}, turn.transcript)) : null;
+      if (mine) reply.parentElement.before(mine);
       answered(reply, turn, turn.transcript || "");
+      redoControls(mine, reply, turn);
       orb("idle", "Ready");
       // her voice, with the orb speaking while it plays; through the shell's one voice, so the mic, a new turn or
       // Escape cuts her off (brainstorm 1.1)
