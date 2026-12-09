@@ -4,13 +4,18 @@ mia-system-helper
 ===================
 
 MIA's system helper (FW-06, PoC 5; DEC-0194, REQ-ARC-010, REQ-AGT-024, REQ-SEC-022): the only way MIA changes the
-system, a small D-Bus service on the system bus, `org.mia.System1`, with three fixed operations and nothing else:
+system, a small D-Bus service on the system bus, `org.mia.System1`, with five fixed operations and nothing else:
 
 - `ApplyUpdate()`: restart into the update already staged (core: mia-update-stage), only when one is staged;
 - `RestartUnit(s unit)`: restart one of `ALLOWED_UNITS` (the model server, the update stager);
-- `Power(s what)`: power off or restart, `what` one of `POWER`.
+- `Power(s what)`: power off or restart, `what` one of `POWER`;
+- `OpenPCDisk(s device, s mode)`, `ClosePCDisk(s device)`: on MIA OS's portable drive (DEC-0308), one of the disks
+  inside the PC she was started on, opened (mounted) under `PC_DISK_ROOT` for reading or for writing, and closed
+  again. Only when he asked and approved (Zac, 2026-12-09: "only if requested and approved"); never her own drive,
+  never a removable device (the desktop opens those as usual), never a disk locked with BitLocker. `pc_disk` decides
+  from lsblk's own listing, here, whatever the caller says. Closing asks no password: it only gives the disk back.
 
-**Each is checked twice.** First here, against its own fixed rules (`check`: the method one of the three, its arguments
+**Each is checked twice.** First here, against its own fixed rules (`check`: the method one of its five, its arguments
 exactly what it takes); then by polkit, for the caller, as `org.mia.system1.<operation>`, with the person's own
 password asked in the operating system's dialog (the policy's `auth_self`). A caller that isn't authorised gets an
 error and nothing happens. It trusts no caller: whoever calls, only these operations, only these arguments.
@@ -25,6 +30,8 @@ It never runs a shell: the systemd, logind and bootc calls are made with fixed a
 from __future__ import annotations
 
 import json
+import os
+import re
 import subprocess
 import sys
 
@@ -34,18 +41,27 @@ ACTION_PREFIX = "org.mia.system1."
 IDLE_SECONDS = 60
 ALLOWED_UNITS = ("ollama.service", "mia-update-stage.service")
 POWER = ("poweroff", "reboot")
-# The three operations: (polkit action, the D-Bus signature of their arguments).
+# The operations: (polkit action, the D-Bus signature of their arguments).
 OPERATIONS = {
     "ApplyUpdate": ("apply-update", ""),
     "RestartUnit": ("restart-unit", "s"),
     "Power": ("power", "s"),
+    "OpenPCDisk": ("pc-disk", "ss"),
+    "ClosePCDisk": ("pc-disk-close", "s"),
 }
+PC_DISK_ROOT = "/run/mia-pc"  # where a PC disk he opened is mounted: /run/mia-pc/<its name>, gone at the next start
+PC_DISK_MODES = ("read", "write")
+PC_FILESYSTEMS = {"ntfs": "ntfs3", "vfat": "vfat", "exfat": "exfat", "ext4": "ext4", "btrfs": "btrfs", "xfs": "xfs"}
+OWNED_BY_MOUNT = ("ntfs3", "vfat", "exfat")  # filesystems with no owners of their own: mounted as his
+DEVICE = re.compile(r"^/dev/[a-z][a-z0-9]{1,30}$")
 INTERFACE = """
 <node>
   <interface name="org.mia.System1">
     <method name="ApplyUpdate"><arg type="s" name="outcome" direction="out"/></method>
     <method name="RestartUnit"><arg type="s" name="unit" direction="in"/><arg type="s" name="outcome" direction="out"/></method>
     <method name="Power"><arg type="s" name="what" direction="in"/><arg type="s" name="outcome" direction="out"/></method>
+    <method name="OpenPCDisk"><arg type="s" name="device" direction="in"/><arg type="s" name="mode" direction="in"/><arg type="s" name="outcome" direction="out"/></method>
+    <method name="ClosePCDisk"><arg type="s" name="device" direction="in"/><arg type="s" name="outcome" direction="out"/></method>
   </interface>
 </node>
 """
@@ -56,7 +72,7 @@ class Refused(Exception):
 
 
 def check(method: str, args: tuple) -> str:
-    """Pure logic. The polkit action a call needs, after checking it against the helper's own rules: one of the three
+    """Pure logic. The polkit action a call needs, after checking it against the helper's own rules: one of the five
     methods, with exactly its arguments, each from its fixed list. Refused for anything else."""
     if method not in OPERATIONS:
         raise Refused(f"{method!r} isn't one of the helper's operations")
@@ -67,7 +83,53 @@ def check(method: str, args: tuple) -> str:
         raise Refused(f"{args[0][:60]!r} isn't a unit MIA may restart")
     if method == "Power" and args[0] not in POWER:
         raise Refused(f"{args[0][:60]!r} isn't poweroff or reboot")
+    if method in ("OpenPCDisk", "ClosePCDisk") and not DEVICE.match(args[0]):
+        raise Refused(f"{args[0][:60]!r} isn't a disk's name (/dev/...)")
+    if method == "OpenPCDisk" and args[1] not in PC_DISK_MODES:
+        raise Refused(f"{args[1][:60]!r} isn't read or write")
     return ACTION_PREFIX + action
+
+
+def _mounted(node: dict) -> bool:
+    """Pure logic. Whether lsblk shows this device, or anything inside it, mounted somewhere other than PC_DISK_ROOT."""
+    here = [m for m in (node.get("mountpoints") or []) if m and not m.startswith(PC_DISK_ROOT + "/")]
+    return bool(here) or any(_mounted(child) for child in node.get("children") or [])
+
+
+def pc_disk(lsblk_json: str, device: str) -> tuple[str, str]:
+    """Pure logic. For `lsblk --json -o PATH,TYPE,FSTYPE,RM,TRAN,MOUNTPOINTS` and a device: the filesystem driver to
+    mount it with and the folder name under PC_DISK_ROOT, when it's one of the PC's own disks he may open. Refused,
+    with the reason in words, when it's her own drive (anything on that disk is mounted), a removable or USB device,
+    locked, or a filesystem she can't open."""
+    try:
+        disks = json.loads(lsblk_json).get("blockdevices") or []
+    except (ValueError, AttributeError):
+        raise Refused("the disks couldn't be listed") from None
+    for disk in disks:
+        nodes = [disk] + list(disk.get("children") or [])
+        node = next((n for n in nodes if n.get("path") == device), None)
+        if node is None:
+            continue
+        if _mounted(disk):  # first: her own drive is a USB one too
+            raise Refused("that's on the drive MIA OS runs from")
+        if disk.get("rm") in (True, "1", 1) or (disk.get("tran") or "") == "usb":
+            raise Refused("that's a removable device: open it from the desktop as usual")
+        kind = (node.get("fstype") or "").lower()
+        if kind == "bitlocker":
+            raise Refused("it's locked with BitLocker, so it can't be opened here")
+        if kind not in PC_FILESYSTEMS:
+            raise Refused(f"its filesystem ({kind or 'none'}) isn't one MIA opens")
+        return PC_FILESYSTEMS[kind], device.rsplit("/", 1)[1]
+    raise Refused(f"there's no {device} on this PC")
+
+
+def mount_options(driver: str, mode: str, uid: int, gid: int) -> str:
+    """Pure logic. The mount options for a PC disk: read-only unless he approved writing, never running programs or
+    honouring device files or set-user-ID bits from it, and his own where the filesystem has no owners."""
+    options = ["ro" if mode == "read" else "rw", "nosuid", "nodev", "noexec"]
+    if driver in OWNED_BY_MOUNT:
+        options += [f"uid={uid}", f"gid={gid}"]
+    return ",".join(options)
 
 
 def staged(status_json: str) -> bool:
@@ -84,7 +146,7 @@ def _log(line: str) -> None:
 
 
 def main() -> int:
-    """Owns org.mia.System1 on the system bus, answers the three operations, and exits when idle."""
+    """Owns org.mia.System1 on the system bus, answers its operations, and exits when idle."""
     from gi.repository import Gio, GLib
 
     bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
@@ -117,8 +179,51 @@ def main() -> int:
                       "PowerOff" if what == "poweroff" else "Reboot", GLib.Variant("(b)", (False,)), None,
                       Gio.DBusCallFlags.NONE, 30000, None)
 
-    def run(method: str, args: tuple) -> str:
+    def caller_ids(sender: str) -> tuple[int, int]:
+        """The user and group of whoever called (a PC disk without owners of its own is mounted as theirs)."""
+        uid = bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                            "GetConnectionUnixUser", GLib.Variant("(s)", (sender,)), GLib.VariantType("(u)"),
+                            Gio.DBusCallFlags.NONE, 10000, None).unpack()[0]
+        import pwd
+        return uid, pwd.getpwuid(uid).pw_gid
+
+    def fixed(argv: list) -> None:
+        """Runs one fixed command (no shell); Refused with its own words when it fails."""
+        done = subprocess.run(argv, capture_output=True, text=True, timeout=60)
+        if done.returncode != 0:
+            said = (done.stderr or done.stdout or "").strip()
+            if "hibernat" in said.lower() or "unclean" in said.lower():
+                said = "Windows left it hibernated (Fast Startup): shut Windows down fully, then try again"
+            raise Refused(said[:200] or f"{argv[0]} failed")
+
+    def open_pc_disk(device: str, mode: str, sender: str) -> str:
+        """Mounts one of the PC's own disks under PC_DISK_ROOT, read-only or writable (closed first if open)."""
+        listing = subprocess.run(["lsblk", "--json", "-o", "PATH,TYPE,FSTYPE,RM,TRAN,MOUNTPOINTS"],
+                                 capture_output=True, text=True, timeout=30).stdout
+        driver, name = pc_disk(listing, device)
+        point = os.path.join(PC_DISK_ROOT, name)
+        os.makedirs(point, mode=0o755, exist_ok=True)
+        if os.path.ismount(point):
+            fixed(["umount", point])
+        uid, gid = caller_ids(sender)
+        fixed(["mount", "-t", driver, "-o", mount_options(driver, mode, uid, gid), device, point])
+        return f"opened {device} at {point} for {'reading' if mode == 'read' else 'reading and writing'}"
+
+    def close_pc_disk(device: str) -> str:
+        """Unmounts a PC disk he opened (only under PC_DISK_ROOT)."""
+        point = os.path.join(PC_DISK_ROOT, device.rsplit("/", 1)[1])
+        if not os.path.ismount(point):
+            return f"{device} wasn't open"
+        fixed(["umount", point])
+        os.rmdir(point)
+        return f"closed {device}"
+
+    def run(method: str, args: tuple, sender: str = "") -> str:
         """Does one checked and authorised operation; its outcome in words."""
+        if method == "OpenPCDisk":
+            return open_pc_disk(args[0], args[1], sender)
+        if method == "ClosePCDisk":
+            return close_pc_disk(args[0])
         if method == "RestartUnit":
             systemd("RestartUnit", GLib.Variant("(ss)", (args[0], "replace")))
             return f"restarted {args[0]}"
@@ -149,7 +254,7 @@ def main() -> int:
                 return
             if not authorised(sender, action):
                 raise Refused("not authorised (the dialog was refused or no one could be asked)")
-            outcome = run(method, args)
+            outcome = run(method, args, sender)
         except Refused as why:
             _log(f"refused {method}{args!r} from {sender}: {why}")
             invocation.return_dbus_error("org.mia.System1.Error.Refused", str(why))

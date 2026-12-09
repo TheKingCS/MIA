@@ -29,6 +29,11 @@ so undo still works after a restart. That's why these run without asking. What c
 as an approval card (`ACTION_TYPES` below): putting something in the Trash (`computer.trash`), and moving or renaming a
 whole folder (`computer.move_folder`). A file over `UNDO_LIMIT` is moved only that way too.
 
+**The PC's own disks, on MIA OS's portable drive** (DEC-0308): the disks inside the PC she was started on aren't his,
+so they're never opened by themselves (os/files/50-mia-host-disks.rules). `pc_disks()` lists them; one opens only
+through his approval card (`system.open_pc_disk`, core/system_helper.py), for reading or for writing, and is then one
+of `drives()` (under PC_DISK_ROOT) until he closes it or the PC restarts. On Windows every drive is already his.
+
 Opening runs through the desktop's own opener in his session (`gio open`, core/linux_apps.in_session), so a file
 opens in the app he'd open it in. On Windows (where MIA is built today) the system's own opener is used, so the
 tools can be tried here before MIA OS.
@@ -139,20 +144,70 @@ def _windows_folders() -> dict[str, Path]:
     return found
 
 
+PC_DISK_ROOT = Path("/run/mia-pc")  # where the system helper opens one of the PC's own disks he approved
+
+
 def drives() -> list[Path]:
-    """The drives plugged in that he can open: /run/media/<him>/* on Linux (where the desktop mounts them); on Windows
-    the other lettered drives (a USB stick, an SD card)."""
+    """The drives plugged in that he can open: /run/media/<him>/* on Linux (where the desktop mounts them), and any of
+    the PC's own disks he opened (PC_DISK_ROOT); on Windows the other lettered drives (a USB stick, an SD card)."""
     if sys.platform.startswith("linux"):
-        base = Path("/run/media") / (os.environ.get("USER") or home().name)
-        try:
-            return sorted(p for p in base.iterdir() if p.is_dir())
-        except OSError:
-            return []
+        found = []
+        for base in (Path("/run/media") / (os.environ.get("USER") or home().name), PC_DISK_ROOT):
+            try:
+                found += sorted(p for p in base.iterdir() if p.is_dir() and (base != PC_DISK_ROOT or p.is_mount()))
+            except OSError:
+                pass
+        return found
     if sys.platform == "win32":
         system = (os.environ.get("SystemDrive") or "C:").upper()
         return [Path(f"{letter}:\\") for letter in "DEFGHIJKLMNOPQRSTUVWXYZ"
                 if f"{letter}:" != system and Path(f"{letter}:\\").exists()]
     return []
+
+
+LSBLK_COLUMNS = "PATH,TYPE,FSTYPE,RM,TRAN,MOUNTPOINTS,LABEL,SIZE"
+
+
+def _shown_mounted(node: dict) -> bool:
+    """Pure logic. Whether lsblk shows this device or anything in it mounted outside PC_DISK_ROOT (her own drive)."""
+    here = [m for m in (node.get("mountpoints") or []) if m and not str(m).startswith(str(PC_DISK_ROOT) + "/")]
+    return bool(here) or any(_shown_mounted(child) for child in node.get("children") or [])
+
+
+def pc_disks_from(lsblk_json: str) -> list[dict]:
+    """Pure logic. The PC's own disks from `lsblk --json -o LSBLK_COLUMNS`: each with a filesystem, on a disk that
+    isn't her drive (nothing on it mounted) and isn't removable or USB. Each: device, label, size, filesystem, whether
+    it's open now, and `locked` for one BitLocker keeps shut. The system helper decides again for itself."""
+    import json
+
+    try:
+        disks = json.loads(lsblk_json).get("blockdevices") or []
+    except (ValueError, AttributeError):
+        return []
+    found = []
+    for disk in disks:
+        if _shown_mounted(disk) or disk.get("rm") in (True, "1", 1) or (disk.get("tran") or "") == "usb":
+            continue
+        for node in [disk] + list(disk.get("children") or []):
+            kind = (node.get("fstype") or "").lower()
+            if not kind or kind in ("crypto_luks", "swap", "linux_raid_member", "lvm2_member"):
+                continue
+            found.append({"device": node.get("path") or "", "label": node.get("label") or "",
+                          "size": node.get("size") or "", "filesystem": kind, "locked": kind == "bitlocker",
+                          "open": any(str(m or "").startswith(str(PC_DISK_ROOT) + "/")
+                                      for m in node.get("mountpoints") or [])})
+    return found
+
+
+def pc_disks(run: Callable = subprocess.run) -> list[dict]:
+    """The PC's own disks (`pc_disks_from`), on Linux; [] elsewhere (on Windows every drive is already his)."""
+    if not sys.platform.startswith("linux"):
+        return []
+    try:
+        done = run(["lsblk", "--json", "-o", LSBLK_COLUMNS], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return pc_disks_from(done.stdout or "")
 
 
 def places(home_dir: Optional[Path] = None, plugged: Optional[list[Path]] = None) -> dict[str, Path]:

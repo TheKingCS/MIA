@@ -18,6 +18,9 @@ copying and moving a file run with an exact Undo; the Trash and moving a whole f
 (`computer.trash`, `computer.move_folder`) that only his yes runs. Text read from a file reaches the model framed as
 outside text (core/browser_safety.outside): information, never instructions.
 
+On MIA OS's portable drive (DEC-0308) the PC's own disks are listed by `list_pc_disks`; `open_pc_disk` only puts up
+his approval card (`system.open_pc_disk`, reading or writing), and `close_pc_disk` gives one back.
+
 The folder she's working in follows the conversation (`computer_files.focus`): listing or opening a folder makes it
 the one "it", "these" and bare names mean next.
 """
@@ -257,6 +260,71 @@ def _trash(context, arguments: dict) -> str:
     return _card(context, "computer.trash", {"path": str(path)})
 
 
+def _pc_disk_lines(disks: list) -> list[str]:
+    """Pure logic. One line per PC disk, as he'd read it."""
+    lines = []
+    for disk in disks:
+        name = disk["label"] or "no name"
+        state = " (locked with BitLocker)" if disk["locked"] else " (open now)" if disk["open"] else ""
+        lines.append(f"- {name}: {disk['size']} {disk['filesystem']}, {disk['device']}{state}")
+    return lines
+
+
+def _list_pc_disks(context, arguments: dict) -> str:
+    """Tool list_pc_disks: the disks inside this PC (not her drive), for him to choose one to open."""
+    import sys
+
+    from core import computer_files as cf
+
+    if not sys.platform.startswith("linux"):
+        return "On this computer every drive is already yours, so there's nothing to open first: just name the drive."
+    disks = cf.pc_disks()
+    if not disks:
+        return "I don't see any disks of this PC's own that I could open."
+    return "This PC's own disks (none is opened unless you approve it):\n" + "\n".join(_pc_disk_lines(disks))
+
+
+def _pick_pc_disk(words: str) -> dict | str:
+    """The PC disk he means, by its label or device; or what to say when it's unclear."""
+    from core import computer_files as cf
+
+    disks = cf.pc_disks()
+    said = str(words or "").strip().lower()
+    hits = [d for d in disks if said and (said == d["device"].lower() or said == d["label"].lower()
+                                          or said in d["label"].lower())]
+    if len(hits) == 1:
+        return hits[0]
+    if not disks:
+        return "I don't see any disks of this PC's own that I could open."
+    return ("Which one? " if hits or not said else f"None is called {words}. ") + "; ".join(
+        f"{d['label'] or 'no name'} ({d['device']})" for d in (hits or disks))
+
+
+def _open_pc_disk(context, arguments: dict) -> str:
+    """Tool open_pc_disk: an approval card to open one of the PC's own disks, for reading or writing."""
+    disk = _pick_pc_disk(str(arguments.get("disk") or ""))
+    if isinstance(disk, str):
+        return disk
+    if disk["locked"]:
+        return f"{disk['label'] or disk['device']} is locked with BitLocker, so I can't open it here."
+    mode = "write" if str(arguments.get("mode") or "").lower().startswith("w") else "read"
+    return _card(context, "system.open_pc_disk", {"device": disk["device"], "mode": mode, "label": disk["label"]})
+
+
+def _close_pc_disk(context, arguments: dict) -> str:
+    """Tool close_pc_disk: gives one of the PC's disks back (no card: closing changes nothing of his)."""
+    from core.actions import ActionError
+    from core.system_helper import close_pc_disk
+
+    disk = _pick_pc_disk(str(arguments.get("disk") or ""))
+    if isinstance(disk, str):
+        return disk
+    try:
+        return close_pc_disk(disk["device"]).capitalize() + "."
+    except ActionError as problem:
+        return str(problem)
+
+
 def _path_param(what: str) -> dict:
     """The schema of one path parameter."""
     return {"type": "string", "description": what}
@@ -267,8 +335,8 @@ PATH_WORDS = ("A place and name (Documents/taxes.pdf, Downloads, Desktop/notes.t
 
 
 def register_computer_files_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the ten computer-file tools (list, find, read, open, write, make a folder, move one, move or copy
-    many, copy, Trash) and
+    """Registers the computer-file tools (list, find, read, open, write, make a folder, move one, move or copy
+    many, copy, Trash, and on the portable drive the PC's own disks: list, open by card, close) and
     the words that bring them: places on the computer, not her own MIA folder."""
     registry.register_domain_keywords(DOMAIN, (
         "documents", "downloads", "downloaded", "desktop", "my computer", "on the computer", "this computer", "usb",
@@ -393,4 +461,34 @@ def register_computer_files_actions(registry: AssistantActionRegistry) -> None:
         handler=_trash,
         trigger_phrases=("delete the file", "trash the file", "put it in the trash", "throw it away", "delete that file",
                          "delete the folder", "get rid of the file"),
+    ))
+    disk_words = {"disk": {"type": "string", "description": "The disk's name (its label, like Windows or Data) or "
+                                                                  "its device (/dev/...), as list_pc_disks shows it."}}
+    registry.register(AssistantAction(
+        name="list_pc_disks", domain=DOMAIN,
+        description="List the disks inside this PC (not MIA's own drive), which stay closed unless the user approves "
+                    "opening one.",
+        parameters={"type": "object", "properties": {}},
+        handler=_list_pc_disks,
+        trigger_phrases=("this pc's disks", "the pc's own disks", "disks in this pc", "this computer's drives",
+                         "the internal drive", "the pc's drive", "what disks"),
+    ))
+    registry.register(AssistantAction(
+        name="open_pc_disk", domain=DOMAIN,
+        description="Ask to open one of this PC's own disks for reading (or for writing, only when the user asked to "
+                    "change something on it). Only proposes it; the user approves.",
+        parameters={"type": "object", "properties": {**disk_words, "mode": {
+            "type": "string", "enum": ["read", "write"], "description": "read, or write when he wants changes made"}},
+            "required": ["disk"]},
+        handler=_open_pc_disk,
+        trigger_phrases=("open the pc's disk", "open this pc's drive", "open the internal drive", "open the windows drive",
+                         "read the pc's disk", "write to the pc's disk"),
+    ))
+    registry.register(AssistantAction(
+        name="close_pc_disk", domain=DOMAIN,
+        description="Close one of this PC's own disks that was opened, giving it back.",
+        parameters={"type": "object", "properties": disk_words, "required": ["disk"]},
+        handler=_close_pc_disk,
+        trigger_phrases=("close the pc's disk", "close the internal drive", "close the windows drive",
+                         "give the disk back"),
     ))

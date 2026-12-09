@@ -6,12 +6,14 @@ Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_c
 may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside
 text, every write, copy and move (one file or all the PDFs at once) put back exactly by "undo that", and the Trash
 and a folder move only ever proposed
-as a card. Everything runs in a temporary home; nothing on the real computer is touched.
+as a card; on the portable drive (DEC-0308) the PC's own disks listed without her drive or removable ones, and
+opening one only ever his card. Everything runs in a temporary home; nothing on the real computer is touched.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -349,3 +351,44 @@ def test_every_tool_and_card_has_a_tier_in_the_files_app():
     assert tiers["trash_computer_file"] == tiers["computer.trash"] == tiers["computer.move_folder"] == \
         "act_with_approval"
     assert tiers["read_computer_file"] == "observe" and tiers["write_computer_file"] == "act_within_grant"
+
+
+# ------------------------------------------------------------------ the PC's own disks (DEC-0308, the portable drive)
+
+PC_LSBLK = json.dumps({"blockdevices": [
+    {"path": "/dev/sda", "type": "disk", "rm": False, "tran": "usb", "mountpoints": [None], "children": [
+        {"path": "/dev/sda2", "type": "part", "fstype": "vfat", "label": "EFI", "mountpoints": ["/boot/efi"]}]},
+    {"path": "/dev/nvme0n1", "type": "disk", "rm": False, "tran": "nvme", "mountpoints": [None], "children": [
+        {"path": "/dev/nvme0n1p3", "type": "part", "fstype": "ntfs", "label": "Windows", "size": "930G",
+         "mountpoints": [None]},
+        {"path": "/dev/nvme0n1p4", "type": "part", "fstype": "BitLocker", "label": "", "size": "20G",
+         "mountpoints": [None]},
+        {"path": "/dev/nvme0n1p5", "type": "part", "fstype": "ext4", "label": "Data", "size": "100G",
+         "mountpoints": ["/run/mia-pc/nvme0n1p5"]}]},
+    {"path": "/dev/sdb", "type": "disk", "rm": True, "tran": "usb", "mountpoints": [None], "children": [
+        {"path": "/dev/sdb1", "type": "part", "fstype": "exfat", "label": "Stick", "mountpoints": [None]}]},
+]})
+
+
+def test_the_pcs_own_disks_are_listed_without_her_drive_or_removable_ones_and_say_locked_or_open():
+    from core.computer_files import pc_disks_from
+
+    disks = {d["device"]: d for d in pc_disks_from(PC_LSBLK)}
+    assert set(disks) == {"/dev/nvme0n1p3", "/dev/nvme0n1p4", "/dev/nvme0n1p5"}
+    assert disks["/dev/nvme0n1p4"]["locked"] and disks["/dev/nvme0n1p5"]["open"] and not disks["/dev/nvme0n1p3"]["open"]
+    assert pc_disks_from("not json") == []
+
+
+def test_opening_a_pc_disk_is_only_ever_his_card_and_a_locked_one_is_refused(monkeypatch):
+    from core import assistant_computer_files_actions as tools
+    from core import computer_files as cf
+
+    monkeypatch.setattr(cf, "pc_disks", lambda: cf.pc_disks_from(PC_LSBLK))
+    proposed = []
+    context = SimpleNamespace(actions=SimpleNamespace(
+        propose=lambda ctx, kind, params: proposed.append((kind, params)) or SimpleNamespace(summary="Open it")))
+    said = tools._open_pc_disk(context, {"disk": "windows", "mode": "write"})
+    assert proposed == [("system.open_pc_disk", {"device": "/dev/nvme0n1p3", "mode": "write", "label": "Windows"})]
+    assert "waiting for your yes" in said
+    assert "BitLocker" in tools._open_pc_disk(context, {"disk": "/dev/nvme0n1p4"})
+    assert "Which one?" in tools._open_pc_disk(context, {"disk": ""}) and len(proposed) == 1

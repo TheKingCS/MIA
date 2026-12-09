@@ -46,6 +46,8 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     # FW-06: through the system helper, his password asked again in the operating system's dialog
     "system.restart_service": ("system", "compensable", "restarts one of her system services; it comes back up"),
     "system.power": ("system", "irreversible", "powers off or restarts the computer: whatever was open closes"),
+    "system.open_pc_disk": ("system", "compensable", "opens one of the PC's own disks for her (DEC-0308); closing it "
+                                                     "gives it back, but what she wrote to it stays"),
     "system.apply_update": ("system", "compensable", "restarts into the staged update; the previous one stays bootable"),
     # MIA Pocket (DEC-0299): a device given a key, a listener opened on the home network
     "device.pair": ("system", "compensable", "gives a device a key to MIA's Pocket routes; unlinking it takes it back"),

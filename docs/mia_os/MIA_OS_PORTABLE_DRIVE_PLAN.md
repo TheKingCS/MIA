@@ -78,8 +78,12 @@ own disks, allow his marked devices), a first-start check that sizes her models 
 - `.github/workflows/mia-os-portable.yml`: the drive on PC A and PC B (step 2 above), every result a
   "PORTABLE ...: yes|NO" line. Its first run also shows whether shim's fallback (`fbx64.efi`) writes a boot entry
   into a PC's firmware; if it does, the drive's EFI partition needs it taken out.
-- Still to build: her file tools reaching a PC disk only through an approval card, his marked project devices, and
-  sizing her models to the card found.
+- The PC's own disks: `list_pc_disks`, `open_pc_disk` (only his card, `system.open_pc_disk`, for reading or for
+  writing, then his password) and `close_pc_disk`; the system helper's `OpenPCDisk`/`ClosePCDisk` decide from lsblk
+  themselves (never her drive, a removable one or a BitLocker one), mount under /run/mia-pc read-only unless writing
+  was approved, never running programs from it. A Windows disk left hibernated by Fast Startup is refused with that
+  reason. Writing is one approval until he closes it, not a card per file.
+- Still to build: his marked project devices, and sizing her models to the card found.
 
 ## 6. Questions for Zac (only he decides)
 
