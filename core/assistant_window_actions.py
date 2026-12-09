@@ -149,13 +149,46 @@ def _look(context, arguments: dict) -> str:
 WHICH = "Which window: its program or words in its title (firefox, the spreadsheet, budget), or 'the second one'."
 
 
+def _hands(do) -> str:
+    """Runs one mouse-or-keyboard step (core/desktop_hands.py), or says where it works; a problem said plainly."""
+    from core import desktop_hands as dh
+
+    if not dh.available():
+        return dh.NOT_HERE
+    try:
+        return do(dh)
+    except dh.HandsProblem as problem:
+        return str(problem)
+
+
+def _click(context, arguments: dict) -> str:
+    """Tool click_on_screen: finds what he named on the screen (her vision model) and clicks it; a card first when it
+    might send, save, delete or buy."""
+    how = str(arguments.get("how") or "click").lower()
+    return _hands(lambda dh: dh.click(context, str(arguments.get("target") or ""), double=how.startswith("double"),
+                                      right=how.startswith("right")))
+
+
+def _type(context, arguments: dict) -> str:
+    """Tool type_on_screen: types into whatever has the keyboard; never a password field."""
+    return _hands(lambda dh: dh.type_text(context, str(arguments.get("text") or "")))
+
+
+def _keys(context, arguments: dict) -> str:
+    """Tool press_keys: a key combination; a card first for one that might send, save, delete or close."""
+    return _hands(lambda dh: dh.press_keys(context, str(arguments.get("keys") or "")))
+
+
 def register_window_actions(registry: AssistantActionRegistry) -> None:
-    """Registers list_open_windows, arrange_window, windows_side_by_side, close_window, look_at_screen and
-    put_windows_back, and the words that bring them."""
+    """Registers list_open_windows, arrange_window, windows_side_by_side, close_window, look_at_screen,
+    put_windows_back and the mouse and keyboard (click_on_screen, type_on_screen, press_keys), and the words that
+    bring them."""
     registry.register_domain_keywords(DOMAIN, ("window", "windows", "minimise", "minimize", "maximise", "maximize",
                                                "my screen", "the screen", "error message", "pop-up", "popup",
                                                "side by side", "left half", "right half", "on the left",
-                                               "on the right", "what's open", "bring up", "switch to"))
+                                               "on the right", "what's open", "bring up", "switch to",
+                                               "click on", "double-click", "right-click", "type in", "press ctrl",
+                                               "press enter", "press tab", "keyboard shortcut"))
     registry.register(AssistantAction(
         name="list_open_windows", domain=DOMAIN,
         description="List the windows open on the desktop, numbered, and which is in front.",
@@ -211,4 +244,35 @@ def register_window_actions(registry: AssistantActionRegistry) -> None:
         parameters={"type": "object", "properties": {}},
         handler=_put_back,
         trigger_phrases=("put them back", "put the windows back", "put it back where", "undo the windows"),
+    ))
+    registry.register(AssistantAction(
+        name="click_on_screen", domain=DOMAIN,
+        description="Click something on the screen he names by its words or look (for a program whose buttons "
+                    "read_window can't see): she finds it with her eyes and clicks. Prefer press_in_window when the "
+                    "window's controls can be read. Anything that might send, save, delete or buy asks first.",
+        parameters={"type": "object", "properties": {
+            "target": {"type": "string", "description": "What to click, as it shows: \"the Play button\", "
+                                                        "\"Settings\", \"the red X\"."},
+            "how": {"type": "string", "enum": ["click", "double-click", "right-click"]},
+        }, "required": ["target"]},
+        handler=_click,
+        trigger_phrases=("click on", "click the", "double-click", "right-click", "tap on the screen"),
+    ))
+    registry.register(AssistantAction(
+        name="type_on_screen", domain=DOMAIN,
+        description="Type text into whatever has the keyboard now (the field or window in front). Never a password.",
+        parameters={"type": "object", "properties": {"text": {"type": "string", "description": "What to type."}},
+                    "required": ["text"]},
+        handler=_type,
+        trigger_phrases=("type in", "type this", "type out", "write in the box", "enter the text"),
+    ))
+    registry.register(AssistantAction(
+        name="press_keys", domain=DOMAIN,
+        description="Press a key or key combination in the window in front: \"ctrl+s\", \"enter\", \"tab\", "
+                    "\"alt+tab\". Ones that might send, save, delete or close ask first.",
+        parameters={"type": "object", "properties": {"keys": {"type": "string", "description": "Like ctrl+s."}},
+                    "required": ["keys"]},
+        handler=_keys,
+        trigger_phrases=("press ctrl", "press enter", "press tab", "press escape", "hit enter", "keyboard shortcut",
+                         "press the key"),
     ))

@@ -72,3 +72,22 @@ anything that might send, save, delete or buy), "type Ada into the name field" (
 
 To try on the PC: "what windows are open?", "put Excel on the left", "put them back", "what's in the Calculator
 window?", "press 7".
+
+## W3b: the mouse and keyboard, when nothing else works (built 2026-12-09)
+
+Zac's yes (WAITING_ON 0zzG). For programs that don't share their buttons with UI Automation (games, older programs,
+apps that draw everything themselves): "click the gear icon", "double-click the song", "type Ada", "press Tab".
+
+- core/desktop_hands.py: one screenshot read by her vision model (core/sight.py) with a prompt asking for a JSON
+  point, scaled from the picture to the whole virtual screen; then SetCursorPos and SendInput through ctypes
+  (Unicode typing, so any letter goes in).
+- A click is sorted by the browser gate (core/browser_safety.classify, as a button with that name): what plainly
+  only shows or moves happens; anything else, unknown names included, becomes a desktop.click card, and on his yes
+  she looks again before clicking (the screen may have moved). Keys that might commit (Enter, Ctrl+S, Delete,
+  Alt+F4...) are a desktop.keys card. Typing never goes into a password field (UI Automation's IsPassword).
+- Tools: click_on_screen, type_on_screen, press_keys (apps/settings manifest: clicks and keys act_with_approval,
+  typing act_within_grant). Off Windows they say where they work.
+- Tests: tests/test_desktop_hands.py; on the Windows CI a real Qt window is clicked and typed into ("héllo").
+
+To try on the PC: in a program her button tools can't see, "click the gear icon" (expect a card), "type hello",
+"press Tab".

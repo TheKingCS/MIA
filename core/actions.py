@@ -590,6 +590,8 @@ core.desktop_windows.register(ACTION_TYPES, ActionType)
 import core.desktop_access  # noqa: E402  (desktop.press: a control in a program that might commit, DEC-0305)
 
 core.desktop_access.register(ACTION_TYPES, ActionType)
+import core.desktop_hands  # noqa: E402  (desktop.click and desktop.keys: the mouse and keyboard that might commit, H4)
+core.desktop_hands.register(ACTION_TYPES, ActionType)
 
 
 # ------------------------------------------------------------------ the five steps

@@ -13,6 +13,8 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 0zzG. [ ] **Before her hands look at the screen** (DEC-0305 H4, `docs/mia_os/MIA_OS_HANDS_PLAN.md` §8): may she use
    the desktop's Remote Desktop permission (it lets her move the mouse and type anywhere; the desktop asks you once)?
    Only for programs that don't share their buttons. Files, windows and buttons (H1 to H3) don't need it.
+   **2026-12-09: you said yes to the mouse and keyboard** ("yes build the mouse and keyboard step"); it's built on
+   Windows (core/desktop_hands.py), where no permission is needed. On MIA OS the portal step is still to build.
 0zzF. [x] ~~**Try Qwen4 on the PC**~~ (done 2026-12-07, `docs/future/QWEN4_EVALUATION.md` §6: right tool 282 of 316
    against qwen2.5:14b's 307, slower, the better picture reader; your call: keep qwen2.5:14b for Talk, or not).
 0zzE. [x] ~~**The desktop plan's four questions**~~ (answered 2026-12-07: yes to 1-3; the eight destinations as icons) (DEC-0304, `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` §7): keep the

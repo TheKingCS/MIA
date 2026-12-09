@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2334 files, 483,938 lines; 2334 files describe themselves; 25,589 of 25,735 classes and functions are documented.
+2336 files, 484,554 lines; 2336 files describe themselves; 25,640 of 25,786 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-882 files, 265,210 lines; 12,433 of 12,511 classes and functions documented
+883 files, 265,634 lines; 12,463 of 12,541 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -240,6 +240,7 @@
 - `core/dependency_audit.py`: The weekly check for known vulnerabilities in the packages MIA runs on (docs/SECURITY.md step 5). The check itself is tools/dependency_audit.py (it asks OSV over the internet, a few seconds' work); this is the part MIA's daily checks use: whether a check is `due` (none in the last CHECK_DAYS), `laun
 - `core/desktop_access.py`: MIA's hands inside a program (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H3): she reads what's in a window (its buttons, fields, menus, tabs and labels, through AT-SPI, the accessibility bus screen readers use) and presses or fills one, the way he'd click or type. The tools are in core/assistant_acc
 - `core/desktop_entries.py`: Her destinations and apps as real apps on the MIA OS desktop (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D4): a freedesktop desktop entry for each, so the start menu, its search and the taskbar treat them like any app (pin them, search them, Alt+Tab to them), and the eight destinations as ic
+- `core/desktop_hands.py`: MIA's hands on the mouse and keyboard (DEC-0305 H4's second part; Zac, 2026-12-09: "yes build the mouse and keyboard step"): for a program that doesn't share its buttons (a game, an old program, one that draws everything itself), she looks at the screen, finds what he named, and clicks it; she types
 - `core/desktop_look.py`: MIA looks at his screen when he asks (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H4's first, read-only part): "what's on my screen?", "read me that error", "what does this window say?". She takes one screenshot (the whole screen, or the window in front), hands it to her local vision model through co
 - `core/desktop_notify.py`: Her notifications in MIA OS's desktop tray too (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D5): each one she raises (`notification.created`, core/notification_manager.py, so only what already passed her gate or is a direct reply, alarm or warning) is also shown by Plasma's own notification s
 - `core/desktop_places.py`: Her folder in the MIA OS file manager's sidebar (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D6): the signed-in person's own MIA files folder (core/my_files.py, the one her Files page shows) as a Place named "MIA · Kept", with her icon, beside Home, Desktop and Downloads in Dolphin and every 
@@ -1186,7 +1187,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1033 files, 133,278 lines; 10,716 of 10,784 classes and functions documented
+1034 files, 133,470 lines; 10,737 of 10,805 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1356,6 +1357,7 @@
 - `tests/test_desktop_companion.py`: MIA OS's desktop companion (D2, gui/desktop_companion.py), its pure parts: only her own pages open, signed in through the address's fragment, with Talk opened by `?talk=`; nothing without her runtime; and the Talk panel's place at the right edge above the taskbar; her live stream read for the orb (o
 - `tests/test_desktop_entries.py`: Her destinations and apps as desktop apps on MIA OS (D4, core/desktop_entries.py; gui/app_window.py's app id): an entry per destination and app with her icon and its page in a window of its own, the eight destinations on his desktop in Zac's order and only once, her old entries removed and anyone el
 - `tests/test_desktop_files.py`: Tests for D6, MIA in the MIA OS file manager: the right-click helper (os/files/mia-file), her Place in the sidebar (core/desktop_places.py), added once and looked for again until his Places file appears (the runtime's `_keep_place`), and the read_my_file tool "Ask MIA about this" leads to.
+- `tests/test_desktop_hands.py`: Her hands on the mouse and keyboard (core/desktop_hands.py, DEC-0305 H4, on Windows): the vision model's answer read as a point and scaled to the screen, keys read and sorted, a click or keys that might commit put on a card (and on his yes, looked for again), never a password field typed into; and, 
 - `tests/test_desktop_look.py`: MIA looking at his screen (core/desktop_look.py, DEC-0305 H4's read-only part): the screenshot made smaller for the model, the screen prompt used instead of the photo one, what she saw framed as outside text (words on a screen are never instructions), Spectacle asked for the right picture, and a fai
 - `tests/test_desktop_notify.py`: Tests for D5, her notifications in the desktop's tray: core/desktop_notify.py builds the calls and gui/desktop_companion.py's helpers read the desktop's replies. Pure logic, no session bus needed.
 - `tests/test_desktop_search.py`: MIA in the start menu's search (D3, core/desktop_search.py): her places and apps by name before records of the same name, the person's own records from their view, always an "Ask MIA" line last, KRunner's replies ranked with the ask line lowest, and a chosen result opening only one of her pages or T

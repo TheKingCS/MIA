@@ -132,8 +132,9 @@ tokens: Muse may restyle it). **Left:** a desktop step that needs his hands ("yo
 
 **H4's first part, looking (2026-12-07).** "What's on my screen?" (`look_at_screen`, core/desktop_look.py): one
 screenshot (Spectacle on MIA OS, Pillow on Windows), made smaller and read by her local vision model through
-core/sight.py with a screen prompt, said as outside text. Looking needs no Remote Desktop permission; only moving
-the mouse and typing (H4's second part) waits on WAITING_ON 0zzG. Tried live on the PC through Talk: an accurate
+core/sight.py with a screen prompt, said as outside text. Looking needs no Remote Desktop permission; moving the
+mouse and typing (H4's second part) is built on Windows (core/desktop_hands.py, 2026-12-09, Zac's yes to 0zzG);
+on MIA OS it still needs the Remote Desktop portal step. Tried live on the PC through Talk: an accurate
 description of what was showing, in 39 s (most of it the vision model loading). The day's plan had taken "what's on
 my screen right now?" ("right now"); its NOT_FOR now gives his screen, a window or a folder to her hands.
 

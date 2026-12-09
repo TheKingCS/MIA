@@ -66,6 +66,11 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
                                                       "saving); the program can be opened again"),
     "desktop.press": ("outside", "irreversible", "presses a control in one of his programs that may send, save, "
                                                  "delete, buy or install"),
+    # DEC-0305 H4: the mouse and keyboard, on Windows (DEC-0309)
+    "desktop.click": ("outside", "irreversible", "clicks something on his screen that may send, save, delete, buy or "
+                                                 "install"),
+    "desktop.keys": ("outside", "irreversible", "presses keys (Enter, Ctrl+S, Delete...) in the window in front that "
+                                                "may send, save, delete or close"),
     # device: can't be put back
     "myfile.delete": ("device", "irreversible", "deletes one of his files or folders for good"),
     # his 3D printer (core/printer.py): plastic laid down can't be taken back
