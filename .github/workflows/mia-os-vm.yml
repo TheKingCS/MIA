@@ -39,7 +39,7 @@ concurrency:
 jobs:
   vm:
     runs-on: ubuntu-latest
-    timeout-minutes: 350  # run 48055520760 spent 3.5 h building the image and ran out at 240
+    timeout-minutes: 360  # GitHub's most; run 48055520760 spent 3.5 h building the image and ran out at 240
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Room (the runner's preinstalled toolchains aren't needed here)
@@ -456,7 +456,9 @@ jobs:
             vm 'systemctl reboot' || true
             up_again
             seen=""
-            for i in $(seq 1 120); do
+            # Up to 40 minutes: greenboot boots a broken version a few times before rolling it back (about 10 minutes
+            # on a usual runner, over 20 on the slow one of run 48331432219, which this wait then cut short).
+            for i in $(seq 1 240); do
               mark=$(vm cat /usr/lib/mia/POC_IMAGE_MARK 2>/dev/null || true)
               [ -n "$mark" ] && [ "$mark" != "${seen##* }" ] && seen="$seen $mark" && echo "booted: $mark"
               if [ "$mark" = v2 ] && vm 'systemctl is-active --quiet greenboot-healthcheck.service' 2>/dev/null; then break; fi

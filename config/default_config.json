@@ -51,6 +51,11 @@
     "power": {
         "low_battery_threshold_percent": 20
     },
+    "windows": {
+        "tray": true,
+        "ask_hotkey": "Ctrl+Alt+Space",
+        "close_to_tray": true
+    },
     "gui": {
         "theme": "dark_field",
         "window_width": 1100,

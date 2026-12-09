@@ -11,6 +11,11 @@ this sequencing in one class (rather than spread across main.py) means
 main.py can stay a two-line entry point forever, which matters because
 main.py is the first file every new contributor reads.
 
+On Windows it is also his Windows app (core/windows_desktop.py,
+gui/windows_tray.py): her tray icon, Windows notifications and the
+"Ask MIA" hotkey, and at a sign-in start (--background) every screen is
+held back until he opens her from the tray.
+
 main.py should never import PySide6 widgets directly or contain any
 startup logic — it only constructs and runs MIAApplication.
 """
@@ -309,7 +314,8 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         module manager and search), each person's look, the registries (search providers,
         calculators, the Assistant's tools, dashboard widgets) and the schedule of periodic jobs
         (core/background_jobs.py on core/scheduler.py, asked what's due by one QTimer). Only
-        construction happens here; run() shows the splash and boots.
+        construction happens here (the Windows tray's place is kept empty); run() puts her in the tray on Windows,
+        shows the splash and boots.
         """
         _console_or_nothing()
         self.qt_app = QApplication(sys.argv)
@@ -382,6 +388,11 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         self.setup_wizard: SetupWizard | None = None
         self.profile_select: ProfileSelectScreen | None = None
         self.lock_screen: LockScreen | None = None
+        # The Windows app (core/windows_desktop.py, gui/windows_tray.py): her tray icon and hotkey, made in run(); at
+        # a sign-in start (--background) every screen is held back (_held) until he opens her from the tray.
+        self.tray = None
+        self._background = False
+        self._held = None
 
         # MIA's background schedule (core/background_jobs.py on core/scheduler.py, DEC-0155): alarms, the battery,
         # the daily checks, the watched folders, the inbox, the connection and missions she assigns. They were ten
@@ -406,6 +417,9 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         """
         Show a top-level screen, going fullscreen if kiosk_mode is on; the main window opens maximized unless
         `gui.start_maximized` is off (a screen class says it wants that with START_MAXIMIZED).
+
+        At a sign-in start of the Windows app (`--background`, core/windows_desktop.py) nothing shows: the splash is
+        skipped and the first real screen is held (`_held`) until he opens her from the tray (show_held_screen).
 
         This is the single place kiosk-mode display behavior lives.
         Previously, only MainWindow applied fullscreen (in its own
@@ -435,6 +449,10 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         docs/KNOWN_ISSUES.md's other real-hardware-only entries);
         needs confirming on the machine that actually hit the crash.
         """
+        if self._background:
+            if widget is not self.splash:
+                self._held = widget
+            return
         if self.config.get("system.kiosk_mode", False):
             screen = widget.screen() or self.qt_app.primaryScreen()
             if screen is not None:
@@ -444,6 +462,33 @@ class MIAApplication(BackgroundJobs, AssistantTools):
             widget.showMaximized()  # Zac, 2026-11-17: the fixed 1100 x 700 window left the page too long to see
         else:
             widget.show()
+
+    def _start_tray(self) -> None:
+        """On Windows (core/windows_desktop.wanted), her tray icon, Windows notifications and "Ask MIA" hotkey
+        (gui/windows_tray.py), and whether this is the sign-in start (`--background`). A tray that can't start is
+        logged and she opens as a plain window."""
+        from core import windows_desktop
+
+        if not windows_desktop.wanted(self.config):
+            return
+        try:
+            from gui.windows_tray import WindowsTray
+
+            self.tray = WindowsTray(self)
+            self._background = windows_desktop.background(sys.argv)
+        except Exception:  # noqa: BLE001 (the tray is a convenience: never stop her starting)
+            log.exception("Couldn't put MIA in the Windows tray; she opens as a plain window.")
+            self.tray = None
+            self._background = False
+
+    def show_held_screen(self):
+        """Ends a sign-in start's hiding: shows the screen held back since (through _display), and returns it; None
+        when nothing was held."""
+        self._background = False
+        held, self._held = self._held, None
+        if held is not None:
+            self._display(held)
+        return held
 
     def _on_theme_changed(self, theme_id: str, **_kwargs) -> None:
         """Live theme swap — published by modules/settings/module.py's Theme dropdown. No restart required."""
@@ -603,8 +648,10 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         return results
 
     def run(self) -> int:
-        """Start the boot sequence and enter the Qt event loop (her browser windows close when it ends)."""
+        """Puts her in the Windows tray where she runs as his Windows app (_start_tray), starts the boot sequence and
+        enters the Qt event loop (her browser windows close when it ends)."""
         log.info("MIA starting up (version %s)", self.config.get("system.version"))
+        self._start_tray()
 
         self.splash = SplashScreen()
         self._display(self.splash)
@@ -819,10 +866,13 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         Unlike the boot-time flow, this always shows the profile
         selector regardless of how many profiles exist — it's also the
         entry point for adding a second profile to a previously
-        single-profile device.
+        single-profile device. The Windows tray lets this close through
+        (it would otherwise hide the window to the tray).
         """
         log.info("Switch User requested.")
         if self.main_window is not None:
+            if self.tray is not None:
+                self.tray.detach()  # this close is real: the window is made again for whoever is next
             self.main_window.close()
             self.main_window.deleteLater()
             self.main_window = None
@@ -832,8 +882,8 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         self._display(self.profile_select)
 
     def _show_main_window(self) -> None:
-        """Closes the splash and shows the main window (through _display(), so kiosk fullscreen holds), wiring its Switch
-        User button. When gui.boot_orb is on, opens on MIA's floating orb first and waits for a click.
+        """Closes the splash and shows the main window (through _display(), so kiosk fullscreen holds, and a Windows
+        sign-in start holds it back), wiring its Switch User button and, on Windows, the tray (closing it hides it). When gui.boot_orb is on, opens on MIA's floating orb first and waits for a click.
         """
         if self._should_show_orb():
             self._show_orb()
@@ -842,6 +892,8 @@ class MIAApplication(BackgroundJobs, AssistantTools):
             self.splash.close()
         self.main_window = MainWindow(self.context, self.module_manager)
         self.main_window.switch_profile_requested.connect(self._on_switch_profile_requested)
+        if self.tray is not None:
+            self.tray.attach(self.main_window)  # closing it hides it to the tray
         self._display(self.main_window)
 
     def _should_show_orb(self) -> bool:

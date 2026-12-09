@@ -25,6 +25,10 @@ Apps page's "Open on this PC") is caught here and opened in the window.
 That hid the character panel and its hold-to-talk, so Talk's own mic
 (web/shell.js, DEC-0125) is how the PC is talked to: this window lets MIA's
 own page, and only it, use the microphone (`grants_microphone`).
+
+The Windows app's tray and hotkey (gui/windows_tray.py) open Talk
+(`open_talk`) and her other pages (`open_page`, at `page_address`, with
+Home's settings and sign-in kept) in this same view.
 """
 
 from __future__ import annotations
@@ -52,6 +56,18 @@ def web_home_url(base: str, token: str, scale: float = 1.0, high_contrast: bool 
     if high_contrast:
         query["contrast"] = "high"
     return f"{base}/web/" + (f"?{urlencode(query)}" if query else "") + f"#token={token}"
+
+
+def page_address(home_url: str, page: str) -> str:
+    """Pure logic. Another of her pages at the same server, with Home's settings (in the desktop window, text size,
+    contrast) and sign-in kept: `http://127.0.0.1:8765/web/?desktop=1#token=t` and "notifications.html" give
+    `http://127.0.0.1:8765/web/notifications.html?desktop=1#token=t`."""
+    address, _, fragment = str(home_url).partition("#")
+    root, _, rest = address.partition("/web/")
+    query = rest.partition("?")[2]
+    page_path, _, page_query = page.partition("?")
+    joined = "&".join(q for q in (page_query, query) if q)
+    return f"{root}/web/{page_path}" + (f"?{joined}" if joined else "") + (f"#{fragment}" if fragment else "")
 
 
 class WebHomeModule(ModuleBase):
@@ -103,6 +119,21 @@ class WebHomeModule(ModuleBase):
             self._view.setUrl(QUrl(self._url))
         elif self._message is not None:
             self._message.setText(self._explain())
+
+    def open_talk(self) -> None:
+        """Her Talk panel open on the page that's showing (the Windows app's "Ask MIA" hotkey and tray item,
+        gui/windows_tray.py), through her front end's own `MIAShell.talk`; nothing before the page is open."""
+        if self._view is not None:
+            self._view.page().runJavaScript("window.MIAShell && window.MIAShell.talk(true)")
+
+    def open_page(self, page: str) -> None:
+        """One of her own pages ("notifications.html") in the window, signed in and looking as before
+        (page_address); an address that isn't one of her pages (a scheme, a path up, an absolute path) is ignored."""
+        page = str(page or "").strip()
+        if self._view is None or not self._url or not page or "://" in page or ".." in page or page.startswith(
+                ("/", "\\", "javascript:", "data:", "file:")):
+            return
+        self._view.setUrl(QUrl(page_address(self._url, page)))
 
     def _explain(self) -> str:
         """Why Home can't show: the local server's last problem, or that someone needs to sign in."""

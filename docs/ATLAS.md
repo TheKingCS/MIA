@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2326 files, 481,823 lines; 2326 files describe themselves; 25,441 of 25,587 classes and functions are documented.
+2329 files, 482,529 lines; 2329 files describe themselves; 25,494 of 25,640 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-879 files, 264,277 lines; 12,371 of 12,449 classes and functions documented
+880 files, 264,491 lines; 12,385 of 12,463 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -862,6 +862,7 @@
 - `core/welcome.py`: What comes after User Sync (slice 5 of docs/GLASSES_FIRST_BOOT_PLAN.md): the first mission, the tour of Home, the app menu with its optional tours, and the moment MIA hands over.
 - `core/whimsy.py`: A little grounded inspiration toward the slow, made, hand-crafted life — the whimsy and art Zac asked MIA to keep alive (2026-11-08: "slow down, draw, create, think about forest creatures, make stuff, dream, do", and his shift from consumer to producer). The standing directions (`core/direction.py`)
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
+- `core/windows_desktop.py`: MIA as an app on his Windows PC, without MIA OS (Zac, 2026-12-09: "everything that we are building with the OS but as the MIA app I am able to run on my Windows PC"; docs/mia_os/MIA_WINDOWS_APP_PLAN.md, stage W1). What MIA OS's desktop gives her on Plasma (her tray presence, notifications, starting 
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
 - `core/wood_sell.py`: "What can I make and sell from wood?" from what MIA knows, in code (a stubbed sweep, 2026-12-01: it went to the model). One answer across the parts that each know some of it, nothing guessed:
@@ -897,7 +898,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-127 files, 22,976 lines; 1,140 of 1,140 classes and functions documented
+128 files, 23,291 lines; 1,159 of 1,159 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1026,10 +1027,11 @@
 - `gui/widgets/toggle_switch.py`: ToggleSwitch: a small pill-shaped on/off switch — the "Quick Bus" widget's toggle rows in the 2026-07-15 "ForMIA" design handoff's `WIDGET_STENCIL.md` ("28×15px teal pill with a 11×11 dark knob offset 2px from the active edge").
 - `gui/widgets/volume_quick_control.py`: A compact mute-button + slider, meant to live inside a `QWidgetAction` in `gui/main_window.py`'s new profile-avatar dropdown menu.
 - `gui/widgets/waypoint_map_canvas.py`: A schematic 2D plot of core.waypoint_manager.Waypoint points — built for modules/maps/module.py, replacing that module's placeholder screen.
+- `gui/windows_tray.py`: MIA in the Windows tray (docs/mia_os/MIA_WINDOWS_APP_PLAN.md, stage W1; core/windows_desktop.py is the half without a window). When MIA runs as his Windows app, she stays in the tray like any app that keeps running:
 
 ## modules/: the desktop's apps, one folder each
 
-93 files, 22,682 lines; 1,028 of 1,028 classes and functions documented
+93 files, 22,713 lines; 1,031 of 1,031 classes and functions documented
 
 - `modules/__init__.py`: Every feature of MIA (Assistant, Files, Notes, Maps, etc.) lives here as an independent package. Each module package must:
 - `modules/assistant/__init__.py`: The assistant app's package: its screen and behaviour are in module.py (Assistant Chat UI — docs/ROADMAP.md milestones 5.2 (text chat), 5.3 (voice), 5.4 (device-help grounding), and 5.5 (tool use / action execution). A chat screen (). core/module_manager.py finds it by that file.
@@ -1181,7 +1183,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1030 files, 132,721 lines; 10,663 of 10,731 classes and functions documented
+1031 files, 132,867 lines; 10,680 of 10,748 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2187,6 +2189,7 @@
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
 - `tests/test_why_graph.py`: Slice B, "Remember Why": the reason chain on Intents, the evidence builder (core/why_graph.py), the tools (core/assistant_why_actions.py), and the Perspective path. Checks facts and structure, never wording.
+- `tests/test_windows_desktop.py`: MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a stand-in registry), and the pure parts of the tray (which notifications p
 - `tests/test_wood_and_weekend.py`: "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model), the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had made a firewood rack $766 (concrete blocks as a yard of concrete
 - `tests/test_wood_plans.py`: Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Zac 2026-11-29, from the Woodsense app): every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the letters run in order and the steps name them, sizes outside a plan's
 - `tests/test_work_activity.py`: Who did what to the development work (DEC-0068, core/work_activity.py): an append-only log, searchable, that says where an interrupted task got to, and closing a task gathers its evidence.

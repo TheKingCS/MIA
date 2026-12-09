@@ -4363,3 +4363,17 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Changes, once his answers are in: DEC-0277 (the TPM and PIN) for the drive, and MV-01 (MIA OS on the PC's SSD)
 - Related: DEC-0015, DEC-0126, DEC-0168, DEC-0277, DEC-0304
 
+
+### DEC-0309: MIA as his Windows app now, the same MIA as MIA OS with a Windows desktop layer
+- Status: APPROVED (Zac, 2026-12-09: "One thing I think I need is for MIA to be usable to me now without the full OS.
+  Like everything that we are building with the OS but as the MIA app I am able to run on my Windows PC ( And this
+  can use my whole PC)"; on the plan proposed: "yes go ahead with the Windows app")
+- Proposed by: zac, 2026-12-09; planned by claude
+- Decision: what MIA OS's desktop gives her on Plasma, the Windows app gives through Windows' own parts, on the same
+  engine, web front end, tools and data: her tray icon, Windows notifications, starting at his sign-in, an "Ask MIA"
+  hotkey (W1); a Today window and Start menu entries for her areas (W2); moving and closing windows and pressing
+  buttons in other programs through UI Automation, behind her approval cards (W3). Anything that changes something
+  still goes through her grants and cards. Only MIA OS gives updates that roll back by themselves and carrying her on
+  the drive (DEC-0308).
+- Plan: docs/mia_os/MIA_WINDOWS_APP_PLAN.md
+- Related: DEC-0124, DEC-0125, DEC-0156, DEC-0304, DEC-0305, DEC-0308
