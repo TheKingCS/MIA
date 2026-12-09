@@ -10,7 +10,8 @@ core/assistant_domain_actions.py: handlers are pure functions of
 core.assistant_lookup, never delete, and return one sentence to speak.
 A spoken workout ("I did 30 pushups and a 2 mile run") is logged from his words in code (`spoken_workout`), and
 cardio with a distance or a time is a note, never sets (`_CARDIO`). "How many pushups did I do this week?" is that
-exercise's reps over the period (`exercise_total`).
+exercise's reps over the period (`exercise_total`; "how many workouts" is the week's count instead), and "when did I
+last go for a run?" his newest session whose notes say it (`last_activity`, sweep 167).
 """
 
 from __future__ import annotations
@@ -212,11 +213,11 @@ def exercise_total(context, words: str, today: Optional[date] = None) -> Optiona
     """"How many pushups did I do this week?" (a whole-turn sweep, 2026-12-03: it went to the model): that exercise's
     reps and sets over the period his words say (this week unless said), from his logged sessions, or that none is
     logged; a word of an exercise's name finds it ("curls" is Bicep Curls) and "reps" counts every exercise; None
-    when his words ask no count."""
+    when his words ask no count, or count workouts or times (sweep 167: the week's summary answers those)."""
     found = _REPS_ASK.search(str(words or ""))
     workout = getattr(context, "workout", None)
-    if not found or workout is None:
-        return None
+    if not found or workout is None or found.group("what").lower().rstrip("s") in ("workout", "session", "time"):
+        return None  # "how many workouts did I do?" is the week's count (sweep 167), never an exercise named "workouts"
     said = found.group("what").lower()
     wanted = said.replace("-", "").replace(" ", "").rstrip("s")
 
@@ -251,6 +252,44 @@ def exercise_total(context, words: str, today: Optional[date] = None) -> Optiona
     if every:
         return f"{reps:,} reps {when}, in {sets} set{'s' if sets != 1 else ''} across your exercises."
     return f"{reps:,} {label} {when}, in {sets} set{'s' if sets != 1 else ''}."
+
+
+# "when did I last go for a run?" (sweep 167, 2026-12-09: it was told "that isn't one of your upkeep tasks"): a
+# workout, the gym or lifting is his last session; a run, walk, hike, ride or swim the last session whose notes say it
+_LAST_ACTIVITY = re.compile(r"\bwhen (?:did|have) (?:i|we) last (?:go (?:for )?(?:a |on a )?|went (?:for )?(?:a |on a )?|do "
+                            r"(?:a |my )?|have (?:a |my )?)?(?P<what>run|ran|jog|walk|hike|bike ride|ride|bike|swim|"
+                            r"workout|work out|worked out|gym|lift|lifted|to the gym)\b", re.I)
+_ACTIVITY_WORDS = {"run": r"\b(?:ran|run|running|jog|jogged|jogging)\b", "jog": r"\b(?:ran|run|running|jog|jogged|jogging)\b",
+                   "walk": r"\bwalk(?:ed|ing)?\b", "hike": r"\bhik(?:e|ed|ing)\b",
+                   "ride": r"\b(?:rode|ride|biked|bike|cycled|cycling)\b", "swim": r"\bsw(?:am|im|imming)\b"}
+
+
+def last_activity(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """"When did I last go for a run?" from his workout log: for a run, walk, hike, ride or swim, the newest session
+    whose notes say it (cardio is kept as a note, "ran 3 miles"); for a workout, the gym or lifting, his newest
+    session. Its day and how long ago, with the note; none logged is said with how to log one. None when his words
+    ask neither (the caller then says what it says of upkeep)."""
+    found = _LAST_ACTIVITY.search(str(words or ""))
+    workout = getattr(context, "workout", None)
+    if not found or workout is None:
+        return None
+    what = found.group("what").lower()
+    kind = {"ran": "run", "bike ride": "ride", "bike": "ride"}.get(what, what)
+    sessions = sorted(workout.all_sessions(), key=lambda s: s.date, reverse=True)
+    if kind in _ACTIVITY_WORDS:
+        sessions = [s for s in sessions if re.search(_ACTIVITY_WORDS[kind], s.notes or "", re.I)]
+        label = kind
+    else:
+        label = "workout"
+    if not sessions:
+        return f"No {label} logged yet. Tell me when you do one (\"I ran 3 miles\") and I'll keep it."
+    last = sessions[0]
+    day = date.fromisoformat(last.date[:10])
+    ago = ((today or date.today()) - day).days
+    when = "today" if ago == 0 else "yesterday" if ago == 1 else f"{ago} days ago"
+    note = next((line for line in (last.notes or "").splitlines()
+                 if kind not in _ACTIVITY_WORDS or re.search(_ACTIVITY_WORDS[kind], line, re.I)), "")
+    return f"Your last {label} was {day:%A, %b} {day.day} ({when})" + (f": {note.strip()}." if note.strip() else ".")
 
 
 def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:

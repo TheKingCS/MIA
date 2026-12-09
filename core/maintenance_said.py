@@ -400,13 +400,16 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
 
 
 def _last_done_tool(context, arguments: dict) -> str:
-    """Tool maintenance_last_done: an upkeep task's last time (`last_done`), else the last time he said he did it
+    """Tool maintenance_last_done: an upkeep task's last time (`last_done`), else his last run, walk or workout from his
+    workout log (core/assistant_life_actions.last_activity, sweep 167), else the last time he said he did it
     (core/did_it.last_did), else that it's no upkeep task of his and how to keep it: never a claim about what he said
     that wasn't checked (the review)."""
     from core import did_it
 
+    from core.assistant_life_actions import last_activity
+
     question = str(arguments.get("question") or "")
-    return (last_done(context, question) or did_it.last_did(context, question) or
+    return (last_done(context, question) or last_activity(context, question) or did_it.last_did(context, question) or
             "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") "
             "and I'll keep the day.")
 

@@ -89,7 +89,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     nothing then and the next one coming up; with no day named, what's coming up from today (never what's past), the
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
-    appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat."""
+    appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat; "when's
+    my next dentist appointment?" the soonest whose title names it (sweep 167)."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -106,6 +107,19 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         return f"Nothing on your calendar for {named}." + (f" Next: {ahead[0][1].title} on {ahead[0][0].isoformat()}."
                                                             if ahead else "")
     ahead = _coming(events, today)
+    kind = re.search(r"\bnext (?P<kind>[a-z]{3,20}) (?:appointment|visit|checkup|check-up)\b", str(words or ""), re.I)
+    if kind and kind.group("kind").lower() not in ("big", "real", "one", "important"):
+        # "when's my next dentist appointment?" (sweep 167, 2026-12-09): the soonest event whose title says it, never
+        # the next of anything
+        word = kind.group("kind").lower()
+        stem = word[:-1] if word.endswith("s") else word
+        named = [(d, e) for d, e in ahead if re.search(rf"\b{re.escape(stem)}", str(e.title or ""), re.I)]
+        if not named:
+            return f"No {word} appointment on your calendar."
+        first_day, first = named[0]
+        when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
+            first_day.strftime("%A, %B ") + str(first_day.day)
+        return f"Your next {word} appointment: {_line(first, first_day).lstrip('- ')} ({when})."
     if not ahead:
         return "Nothing coming up on your calendar."
     if re.search(r"\bnext (?:appointment|event|meeting|thing)\b", str(words or ""), re.I):

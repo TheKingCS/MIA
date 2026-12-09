@@ -4937,6 +4937,26 @@ _OWN_TOOLS = (
                              r"morning)\s*[?.!]*\s*$", re.I), False),
     ("solar_made", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my|our|the) solar (?:making|producing|putting out|"
                               r"generating)(?: (?:today|right now|now))?\s*[?.!]*\s*$", re.I), False),
+    # sweep 167 (2026-12-09, an ordinary weekday): each went to the model, its answer in his records
+    ("budget_left", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:do (?:i|we) have|is|have (?:i|we) got) left (?:in|on) (?:my|"
+                               r"the|our) budgets?|what(?:'s| is) left (?:in|on) (?:my|the|our) budgets?)(?: this month| for "
+                               r"the month)?\s*[?.!]*\s*$", re.I), False),
+    ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many workouts (?:did|have) (?:i|we) (?:do|done|did|get in|"
+                                       r"had)|how many times (?:did|have) (?:i|we) work(?:ed)? out)(?: this week)?\s*[?.!]*\s*$",
+                                       re.I), True),
+    ("get_character", re.compile(r"^\s*(?:hey mia,? )?(?:what level am i(?: at)?(?: now)?|what(?:'s| is) my level(?: now)?|how "
+                                 r"much (?:more )?xp (?:do i need|until|to get)(?: (?:for|to|until) (?:the )?next level| to "
+                                 r"level up)?|how (?:far|close) am i (?:from|to) (?:the )?next level|how many missions (?:have|"
+                                 r"did) i (?:finish|finished|complete|completed|done))\s*[?.!]*\s*$", re.I), True),
+    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our) next [a-z]{3,20} (?:appointment|"
+                                        r"visit|checkup|check-up)|what time is (?:my|our|the) [a-z ]{0,20}?(?:appointment|"
+                                        r"meeting) (?:on |this |next )?(?:today|tomorrow|monday|tuesday|wednesday|thursday|"
+                                        r"friday|saturday|sunday))\s*[?.!]*\s*$", re.I), True),
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:left|still) (?:to do|on my list) (?:for )?today\s*[?.!]*\s*$",
+                             re.I), False),
+    ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes)) (?:have|did) (?:i|we) "
+                                     r"practiced? (?:my )?[a-z0-9' -]{3,30}?(?: this week| today| so far| this month)?"
+                                     r"\s*[?.!]*\s*$", re.I), True),
     ("list_missions", re.compile(r"^\s*(?:hey mia,? )?(?:what missions (?:do (?:i|we) have|have (?:i|we) got|are (?:open|active))|what(?:'s| is|"
                                  r" are) (?:my|our) (?:next |current |active |open )?missions?|(?:show|list|read) (?:me )?"
                                  r"my missions)\s*[?.!]*\s*$", re.I), False),
@@ -5183,7 +5203,7 @@ _EVENT_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|rem
 _GREETING = re.compile(r"^\s*(?:good (?:morning|afternoon|evening)|morning|hi|hello|hey|howdy|yo)(?:,? (?:mia|there))?"
                        r"\s*[.!]*\s*$", re.I)
 _YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?) "
-                        r"(?P<when>yesterday|this week|last week)\s*[?.!]*\s*$", re.I)
+                        r"(?P<when>yesterday|today|this week|last week)\s*[?.!]*\s*$", re.I)
 _DUE_MONTH = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have| do i have) (?:due|coming due|"
                         r"coming up)(?: for)? (?:this month|the rest of the month|in the next (?:30|thirty) days|next "
                         r"month|this coming month)\s*[?.!]*\s*$|^\s*what bills are due (?:this month|the rest of the "
@@ -5528,7 +5548,7 @@ def _own_tool_reply(context, prompt: str):
     afford plan's), "should I pay
     off the card or the truck first?" his own debts compared (get_debt_payoff_plan), his reminders listed and one
     cancelled by its words (never all on one sentence), "good morning" back in kind with the day, and "what did I do
-    yesterday?" (or this week, or last week: sweep 165) (core/reminders_view), his hens counted or when they came
+    yesterday?" (or today, this week, or last week: sweeps 165 and 167) (core/reminders_view), his hens counted or when they came
     (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), "what did I sell last week?" the
     period's sales (core/money_periods.sold_in), and last, after every other route, a build's materials, lumber,
     tools or progress (core/build_questions), his hay (core/hay_said) and one thing in his pantry (core/pantry_said), "what's due this month?" to the month's end, overdue first
@@ -5762,6 +5782,8 @@ def _own_tool_reply(context, prompt: str):
                 when = asked.group("when").lower()
                 if when == "yesterday":
                     return reminders_view.yesterday(context)
+                if when == "today":  # sweep 167
+                    return reminders_view.today(context)
                 return reminders_view.week(context, last=when == "last week")
             found = reminders_view.cancel(context, stopping.group("what"))
             if found:

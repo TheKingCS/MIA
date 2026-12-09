@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2323 files, 481,100 lines; 2323 files describe themselves; 25,401 of 25,547 classes and functions are documented.
+2324 files, 481,276 lines; 2324 files describe themselves; 25,409 of 25,555 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-878 files, 263,839 lines; 12,351 of 12,429 classes and functions documented
+878 files, 263,934 lines; 12,353 of 12,431 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1180,7 +1180,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1028 files, 132,441 lines; 10,643 of 10,711 classes and functions documented
+1029 files, 132,522 lines; 10,649 of 10,717 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1572,6 +1572,7 @@
 - `tests/test_hundred_sixty_first_sweep.py`: A whole-turn sweep (2026-12-04): "how much rain did we get this month?" and "what's due on the truck?" went to the model. Now the rain is his gauge's log for the period asked (core/weather_watch.rain_said: today, yesterday, the last seven days, this month, this year; never the forecast), and one thi
 - `tests/test_hundred_sixty_fourth_sweep.py`: His shop asked plainly (a whole-turn sweep of making money and producing things, 2026-12-04): "what's my cost to make a birdhouse?", "what's my hourly rate on birdhouses?" and "how long does a cutting board take me?" are the product's own figures from his finished jobs (product_margin, gated on a pr
 - `tests/test_hundred_sixty_second_sweep.py`: "How long can I go off grid?" (a whole-turn sweep, 2026-12-04: it went to the model) is core/offgrid_runway: the days his battery, his stored water and his propane each carry him, from what he has logged, the first to run out named, and each part with nothing logged said as not counted with how to a
+- `tests/test_hundred_sixty_seventh_sweep.py`: A whole-turn sweep of an ordinary weekday (2026-12-09): money, the truck and the house, appointments, workouts, learning. What fell to the model, or to the wrong answer, and is now said from his records. "When did I last go for a run?" was told it isn't an upkeep task: it's his workout log now (assi
 - `tests/test_hundred_sixty_sixth_sweep.py`: Sweep 165's open misses (2026-12-07), now answered from his own records: "what did I sell at the market last week?" the period's sales (core/money_periods.sold_in), "what materials do I need for the shed?", "do I have enough lumber for the coop?", "what tools do I need to borrow for the shed?" and "
 - `tests/test_hundred_sixty_third_sweep.py`: "How many books have I read this year?" (a whole-turn sweep, 2026-12-04: it went to the model) is the books he said he finished ("I finished reading ...", kept in his `did` history), in the period asked, each once, titled as titles are (core/did_it.books_said); "how many books are in the library?" i
 - `tests/test_hundred_tenth_sweep.py`: His own power and projects asked plainly, probed through a whole turn (tools/turn_probe, 2026-12-03): "how full is my battery bank?", "how much solar did I make today?" and "what projects am I working on?" went to the model. Now the bank's charge is a new read-only tool (battery_level: core/power_pi

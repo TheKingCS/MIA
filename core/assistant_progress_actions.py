@@ -16,17 +16,27 @@ core/game_layer.py), so voice and screen never disagree:
 
 from __future__ import annotations
 
+import re
+
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
 
 
 def _action_get_character(context, arguments: dict) -> str:
-    """Tool get_character: the person's level, XP into it, credits, attributes and missions done."""
+    """Tool get_character: the person's level, XP into it, credits, attributes and missions done; asked in his words
+    about missions or his level alone (sweep 167), just that."""
     from core.web_progress import character_page
 
     page = character_page(context)
     if not page.get("available", True) and not page.get("me"):
         return "There's no character here yet."
     me = page["me"]
+    asked = str(arguments.get("question") or "").lower()
+    if re.search(r"\bmissions?\b", asked):  # "how many missions have I finished?" (sweep 167): that alone
+        done = int(page.get("missions_completed") or 0)
+        return f"You've completed {done} mission{'' if done == 1 else 's'}." if done else "No missions completed yet."
+    if re.search(r"\b(?:level|xp)\b", asked):  # "what level am I?", "how much XP to the next level?" (sweep 167)
+        return (f"Level {me['level']}: {me['xp_into_level']:,} of {me['xp_for_level']:,} XP into it, "
+                f"{max(me['xp_for_level'] - me['xp_into_level'], 0):,} more to the next level.")
     lines = [f"Level {me['level']}: {me['xp_into_level']:,} of {me['xp_for_level']:,} XP to the next, "
              f"{me['total_xp']:,} XP in all, {me['credits']:,} credits."]
     attributes = [f"{a['name']} {a['value']}/{a['max']}" for a in page.get("attributes", [])]
