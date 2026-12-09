@@ -21,7 +21,11 @@ a "●") is an approval card (`desktop.close_window`, core/actions.py); closing 
 program asks to save), but he said to ask before closing unsaved work, so she does. Everything else here is undone
 by doing the opposite ("put it back": `restore` from the layout kept before her last change, `last_layout`).
 
-Off MIA OS (Windows today, a test) there is no KWin: `available()` is False and the tools say so.
+**On Windows** (the Windows app, DEC-0309 W3) there's no KWin and no need for one: Windows lets a program arrange
+another's windows, so `windows()` and `act()` call core/win_windows.py (Windows' own window functions) instead, with
+the same list and actions; everything above them (matching, "put them back", the card for unsaved work) is shared.
+
+Elsewhere (the Pi, a test) `available()` is False and the tools say so.
 """
 
 from __future__ import annotations
@@ -30,6 +34,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -45,6 +50,7 @@ KWIN = "org.kde.KWin"
 COMPANION = "org.mia.Desktop"
 ACTIONS = ("focus", "minimize", "maximize", "restore", "left", "right", "close", "place")
 REPLY_WAIT = 3.0  # seconds to wait for a script's report
+BACKEND = "windows" if sys.platform == "win32" else "kwin"  # whose window functions: Windows' own, or KWin's
 
 _layouts: dict[str, list] = {}  # person -> the windows' places before her last change ("put it back")
 _layouts_lock = threading.Lock()
@@ -201,9 +207,12 @@ def _gdbus(args: list[str], timeout: float = 8) -> str:
 
 
 def available(which: Callable[[str], Optional[str]] = None) -> bool:
-    """Whether her hands can reach the windows here: MIA OS's desktop (her session file says so) with gdbus."""
+    """Whether her hands can reach the windows here: Windows (core/win_windows.py), or MIA OS's desktop (her
+    session file says so) with gdbus."""
     import shutil
 
+    if _on_windows():
+        return True
     from core import desktop_session
 
     which = which or shutil.which
@@ -278,15 +287,32 @@ def _ask(text_for: Callable[[str], str], call: Optional[Callable[[list[str]], st
         sleep(0.1)
 
 
+def _on_windows(call=None) -> bool:
+    """Whether to use Windows' own window functions (BACKEND "windows"), unless a KWin call is handed in."""
+    return call is None and BACKEND == "windows"
+
+
 def windows(call: Optional[Callable[[list[str]], str]] = None) -> list[dict]:
-    """The ordinary windows open on the desktop, in KWin's order."""
+    """The ordinary windows open on the desktop, in KWin's order (on Windows, the taskbar's, front first)."""
+    if _on_windows(call):
+        from core import win_windows
+
+        return win_windows.windows()
     call = call or _gdbus
     found = _ask(list_script, call)
     return [w for w in found if isinstance(w, dict) and w.get("id")]
 
 
 def act(window: dict, action: str, rect: Optional[dict] = None, call: Optional[Callable[[list[str]], str]] = None) -> None:
-    """Does one action to one window; WindowProblem when it's gone."""
+    """Does one action to one window; WindowProblem when it's gone (on Windows, through core/win_windows.py)."""
+    if _on_windows(call):
+        from core import win_windows
+
+        try:
+            win_windows.act(window, action, rect)
+        except win_windows.Problem as problem:
+            raise WindowProblem(str(problem)) from problem
+        return
     call = call or _gdbus
     answer = _ask(lambda token: act_script(token, window["id"], action, rect), call)
     if not (isinstance(answer, dict) and answer.get("ok")):

@@ -78,7 +78,8 @@ def test_every_step_is_sorted_by_the_browsers_rules():
 
 @pytest.fixture
 def desktop(monkeypatch):
-    """MIA OS's desktop with one program open and a stand-in helper; records what was pressed and typed."""
+    """MIA OS's desktop with one program open and a stand-in helper (its way even on the Windows CI); records what was
+    pressed and typed."""
     from core import desktop_windows as dw
 
     done = []
@@ -93,6 +94,7 @@ def desktop(monkeypatch):
     monkeypatch.setattr(da, "available", lambda: True)
     monkeypatch.setattr(da, "enable", lambda call=None: None)
     monkeypatch.setattr(da, "run", run)
+    monkeypatch.setattr(dw, "BACKEND", "kwin")  # mia-atspi's way even on the Windows CI
     monkeypatch.setattr(dw, "windows", lambda call=None: [
         {"id": "{m}", "title": "MIA", "app": "mia", "active": True},
         {"id": "{o}", "title": "Order form", "app": "python3", "active": False}])

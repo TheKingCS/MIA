@@ -10,7 +10,7 @@ pip's `--require-hashes`, so a changed or substituted package fails the build.
     python os/lock_requirements.py          # needs uv on the PATH (pip install uv)
 
 **What goes in.** Every line of `requirements.txt` except `IMAGE_EXCLUDED` (Piper: Zac's Q-108 answer keeps it out
-of the image until the repository has a licence), resolved for `PYTHON` on `PLATFORM` (Fedora 45's glibc is newer than
+of the image until the repository has a licence; comtypes: Windows only), resolved for `PYTHON` on `PLATFORM` (Fedora 45's glibc is newer than
 manylinux 2.39, so every wheel built for it runs there). **Why two files.** `SOURCE_ONLY` packages publish no wheel, so
 the image builds them; pip would fetch their build tools without checking a hash, so the tools are locked separately,
 installed first, and the main install runs with `--no-build-isolation`. Run it again whenever `requirements.txt`
@@ -32,7 +32,8 @@ LOCK = ROOT / "os" / "requirements.lock"
 BUILD_LOCK = ROOT / "os" / "requirements-build.lock"
 PYTHON = "3.13"
 PLATFORM = "x86_64-manylinux_2_39"
-IMAGE_EXCLUDED = {"piper-tts": "GPL-3.0; not bundled until the repository has a licence, Zac's Q-108 answer of 2026-11-18"}
+IMAGE_EXCLUDED = {"piper-tts": "GPL-3.0; not bundled until the repository has a licence, Zac's Q-108 answer of 2026-11-18",
+                  "comtypes": "Windows only (the Windows app's UI Automation, core/win_controls.py)"}
 SOURCE_ONLY = ("plaid-python", "http-ece", "srt")  # no wheel published; all three pure Python
 BUILD_TOOLS = ("setuptools", "wheel")
 

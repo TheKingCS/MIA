@@ -17,7 +17,7 @@ so everything built in her core shows up in both.
 | Closing a window keeps her running | Closing her window hides it to the tray; Quit MIA ends her | W1 (built) |
 | The Today card on the desktop | A small Today window (her greeting, what's due, what's next) | W2 (built) |
 | Her areas as apps (pin, search, Alt+Tab) | Start menu shortcuts that open each area | W2 (built) |
-| Windows and controls (KWin scripts, AT-SPI) | UI Automation: list, focus, move, close windows; press buttons | W3 |
+| Windows and controls (KWin scripts, AT-SPI) | Windows' window functions and UI Automation: list, focus, move, close windows; press buttons, fill fields | W3 (built) |
 | Reading the screen | Already works on Windows | done |
 | Updates that roll back by themselves; carrying her on the drive | Not on Windows: MIA OS only | n/a |
 
@@ -53,8 +53,22 @@ Built 2026-12-09:
   needs him, what's next, the greenhouse) in a small window above the tray, from the tray menu's "Today", and for 30
   seconds at a sign-in start when something needs him; a click opens her Home.
 
-## W3: windows and controls through UI Automation (after W2)
+## W3: windows and controls (built 2026-12-09)
 
-The Windows half of the hands plan (DEC-0305): list his windows, focus, move, minimise and close them, and press a
-named button in another program, through Windows' UI Automation (comtypes, or pywinauto's UIA backend). Every one
-is a tool with a tier in its app's manifest and a card for anything that changes something, the same as MIA OS's.
+The Windows half of the hands plan (DEC-0305), under the same tools, so nothing above them changed: "what's open?",
+"bring up Excel", "put the budget on the left and Firefox on the right", "put them back", "close the second one"
+(a card first when its title says it has unsaved work), "what's in this window?", "press Save" (a card first for
+anything that might send, save, delete or buy), "type Ada into the name field" (never a password field).
+
+- **Windows** (core/win_windows.py): Windows' own window functions through ctypes (no extra library): the list the
+  taskbar shows, bring forward, minimise, maximise, restore, left or right half of the screen's work area, put at a
+  place, close (WM_CLOSE, so the program asks about saving). core/desktop_windows.py uses it when BACKEND is
+  "windows" (on Windows) instead of KWin.
+- **Controls** (core/win_controls.py): Windows' UI Automation through comtypes (Windows only), answering in
+  mia-atspi's shape and role names; core/desktop_access.py uses it on Windows.
+- Tests: tests/test_win_windows.py and tests/test_win_controls.py; on the Windows CI a real window is listed,
+  halved, minimised, restored and closed, and a real button pressed and field filled through UI Automation (from
+  another process, as MIA reading another program would).
+
+To try on the PC: "what windows are open?", "put Excel on the left", "put them back", "what's in the Calculator
+window?", "press 7".

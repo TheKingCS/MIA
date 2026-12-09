@@ -134,11 +134,12 @@ class _FakeKWin:
 
 @pytest.fixture
 def kwin(monkeypatch, tmp_path):
-    """MIA OS's desktop, with a stand-in KWin behind gdbus."""
+    """MIA OS's desktop, with a stand-in KWin behind gdbus (KWin's way even on the Windows CI)."""
     fake = _FakeKWin(WINDOWS)
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
     monkeypatch.setattr(dw, "available", lambda which=None: True)
     monkeypatch.setattr(dw, "_gdbus", fake)
+    monkeypatch.setattr(dw, "BACKEND", "kwin")  # KWin's way even on the Windows CI
     dw._layouts.clear()
     return fake
 

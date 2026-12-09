@@ -19,7 +19,10 @@ about one of those...) goes on an approval card (`desktop.press`); a password, c
 or read. What she reads from a window reaches the model as outside text: information, never instructions.
 
 **Which control:** the outline is numbered as he'd point ("press 3"), kept per person (`remember`, `last`); a name
-("the Save button", "customer name") is matched in code (`pick`). Off MIA OS's desktop `available()` is False.
+("the Save button", "customer name") is matched in code (`pick`).
+
+**On Windows** (the Windows app, DEC-0309 W3) the reading and doing is core/win_controls.py, through Windows' UI
+Automation, with mia-atspi's answers and role names, so everything above is shared. Elsewhere `available()` is False.
 """
 
 from __future__ import annotations
@@ -70,9 +73,14 @@ def helper() -> Path:
 
 
 def available() -> bool:
-    """Whether she can reach programs' controls here: MIA OS's desktop, the system's Python and the helper."""
+    """Whether she can reach programs' controls here: Windows with comtypes (UI Automation), or MIA OS's desktop,
+    the system's Python and the helper."""
     from core import desktop_windows
 
+    if _on_windows():
+        import importlib.util
+
+        return importlib.util.find_spec("comtypes") is not None
     return desktop_windows.available() and SYSTEM_PYTHON.exists() and helper().exists()
 
 
@@ -106,19 +114,48 @@ def enable(call=None) -> None:
         log.info("Couldn't switch accessibility on")
 
 
+def _on_windows() -> bool:
+    """Whether her hands reach controls through Windows' UI Automation (core/desktop_windows.BACKEND "windows")."""
+    from core import desktop_windows
+
+    return desktop_windows.BACKEND == "windows"
+
+
+def _windows(name: str, *args) -> dict:
+    """One of core/win_controls' outline, press or fill; AccessProblem when it can't."""
+    from core import win_controls
+
+    try:
+        return getattr(win_controls, name)(*args)
+    except win_controls.Problem as problem:
+        raise AccessProblem(str(problem)) from problem
+    except Exception as problem:  # noqa: BLE001 (UI Automation's own errors, said plainly)
+        log.info("UI Automation %s failed: %s", name, problem)
+        raise AccessProblem("I couldn't read that window just now.") from problem
+
+
 def outline(title: str) -> dict:
-    """A window's controls: {"window", "app", "controls": [...]} (see os/files/mia-atspi)."""
+    """A window's controls: {"window", "app", "controls": [...]} (see os/files/mia-atspi; on Windows,
+    core/win_controls)."""
+    if _on_windows():
+        return _windows("outline", title)
     enable()
     return run(["outline", title])
 
 
 def press(title: str, control: dict) -> dict:
-    """Presses one control, while it still has the role and name she read."""
+    """Presses one control, while it still has the role and name she read (mia-atspi, or UI Automation on
+    Windows)."""
+    if _on_windows():
+        return _windows("press", title, control["path"], control["role"], control["name"])
     return run(["press", title, control["path"], control["role"], control["name"]])
 
 
 def fill(title: str, control: dict, text: str) -> dict:
-    """Types text into one field (all of it replaced), while it still has the role and name she read."""
+    """Types text into one field (all of it replaced), while it still has the role and name she read (mia-atspi, or
+    UI Automation on Windows)."""
+    if _on_windows():
+        return _windows("fill", title, control["path"], control["role"], control["name"], str(text))
     return run(["fill", title, control["path"], control["role"], control["name"], str(text)])
 
 

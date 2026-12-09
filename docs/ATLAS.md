@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2330 files, 483,053 lines; 2330 files describe themselves; 25,521 of 25,667 classes and functions are documented.
+2334 files, 483,937 lines; 2334 files describe themselves; 25,589 of 25,735 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-880 files, 264,637 lines; 12,394 of 12,472 classes and functions documented
+882 files, 265,210 lines; 12,433 of 12,511 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -862,6 +862,8 @@
 - `core/welcome.py`: What comes after User Sync (slice 5 of docs/GLASSES_FIRST_BOOT_PLAN.md): the first mission, the tour of Home, the app menu with its optional tours, and the moment MIA hands over.
 - `core/whimsy.py`: A little grounded inspiration toward the slow, made, hand-crafted life — the whimsy and art Zac asked MIA to keep alive (2026-11-08: "slow down, draw, create, think about forest creatures, make stuff, dream, do", and his shift from consumer to producer). The standing directions (`core/direction.py`)
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
+- `core/win_controls.py`: MIA's hands inside a program in the Windows app (DEC-0309 W3): the Windows twin of os/files/mia-atspi, which core/desktop_access.py uses when she runs on Windows. She reads a window's controls (buttons, fields, menus, tabs, labels) through Windows' UI Automation, the interface screen readers like Na
+- `core/win_windows.py`: MIA's hands on his windows in the Windows app (DEC-0309, docs/mia_os/MIA_WINDOWS_APP_PLAN.md W3): the Windows half of core/desktop_windows.py, which uses this when she runs on Windows. The same list (each window's id, title, program, whether it's minimised or in front, where it is) and the same acti
 - `core/windows_desktop.py`: MIA as an app on his Windows PC, without MIA OS (Zac, 2026-12-09: "everything that we are building with the OS but as the MIA app I am able to run on my Windows PC"; docs/mia_os/MIA_WINDOWS_APP_PLAN.md, stage W1). What MIA OS's desktop gives her on Plasma (her tray presence, notifications, starting 
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
@@ -1184,7 +1186,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1031 files, 132,966 lines; 10,687 of 10,755 classes and functions documented
+1033 files, 133,277 lines; 10,716 of 10,784 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2190,6 +2192,8 @@
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
 - `tests/test_why_graph.py`: Slice B, "Remember Why": the reason chain on Intents, the evidence builder (core/why_graph.py), the tools (core/assistant_why_actions.py), and the Perspective path. Checks facts and structure, never wording.
+- `tests/test_win_controls.py`: Her hands inside a program in the Windows app (core/win_controls.py, DEC-0309 W3): UI Automation's controls read in mia-atspi's shape and role names, structural ones walked through, a password field's text never read or typed, nothing done to a control that changed since she read it; and, on Windows
+- `tests/test_win_windows.py`: Her hands on his windows in the Windows app (core/win_windows.py, DEC-0309 W3): which of Windows' windows are the taskbar's, the halves of a work area, and each action as the Windows calls it makes (through a stand-in), plus, on Windows itself (the Windows CI), a real window of the test's own listed
 - `tests/test_windows_desktop.py`: MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a stand-in registry), the pure parts of the tray (which notifications pop, 
 - `tests/test_wood_and_weekend.py`: "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model), the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had made a firewood rack $766 (concrete blocks as a yard of concrete
 - `tests/test_wood_plans.py`: Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Zac 2026-11-29, from the Woodsense app): every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the letters run in order and the steps name them, sizes outside a plan's

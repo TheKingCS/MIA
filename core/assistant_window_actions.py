@@ -5,13 +5,14 @@ core.assistant_window_actions
 The desktop's windows from Talk (DEC-0305, docs/mia_os/MIA_OS_HANDS_PLAN.md H2): "what's open?", "bring up
 Firefox", "minimise the spreadsheet", "put Firefox on the left and the budget on the right", "maximise it", "close
 the second one", "put them back". Six tools in the `windows` domain, each a thin call into core/desktop_windows.py,
-which talks to KWin and decides which window he means from KWin's own list.
+which talks to KWin (on Windows, Windows' own window functions, core/win_windows.py) and decides which window he
+means from that list.
 
 What runs and what asks (his "act, ask on risky"): looking runs; bringing forward, minimising, maximising and
 arranging run, and "put them back" restores the layout from before her last change; closing runs, except a window
 whose title says it has unsaved work, which goes on an approval card (`desktop.close_window`).
 
-Off MIA OS's desktop each tool says the windows are MIA OS's (`desktop_windows.available`).
+Elsewhere (not MIA OS's desktop, not Windows) each tool says where it works (`desktop_windows.available`).
 """
 
 from __future__ import annotations
@@ -20,7 +21,8 @@ from core.assistant_actions import AssistantAction, AssistantActionRegistry
 from core.desktop_windows import WindowProblem
 
 DOMAIN = "windows"
-NOT_HERE = "Moving windows is something I do on MIA OS's desktop; here I can open files and programs for you."
+NOT_HERE = ("Moving windows is something I do on MIA OS's desktop and on Windows; here I can open files and programs "
+            "for you.")
 
 
 def _person(context):

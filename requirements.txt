@@ -117,3 +117,7 @@ httpx2>=2.12,<3.0
 # MIA's own browser (core/browser.py, DEC-0117): drives Microsoft Edge in a
 # profile of her own. Optional: without it her browser tools say so.
 playwright>=1.45,<2.0
+
+# Her hands inside programs in the Windows app (core/win_controls.py, DEC-0309 W3): Windows' UI Automation, the
+# interface screen readers use, has no stdlib binding; comtypes is pure Python and is only installed on Windows.
+comtypes>=1.4,<2.0; sys_platform == "win32"
