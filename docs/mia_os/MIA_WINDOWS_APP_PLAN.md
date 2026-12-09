@@ -16,7 +16,7 @@ so everything built in her core shows up in both.
 | "Ask MIA" from the start menu's search | A global hotkey, Ctrl+Alt+Space by default | W1 (built) |
 | Closing a window keeps her running | Closing her window hides it to the tray; Quit MIA ends her | W1 (built) |
 | The Today card on the desktop | A small Today window (her greeting, what's due, what's next) | W2 |
-| Her areas as apps (pin, search, Alt+Tab) | Start menu shortcuts that open each area | W2 |
+| Her areas as apps (pin, search, Alt+Tab) | Start menu shortcuts that open each area | W2 (built) |
 | Windows and controls (KWin scripts, AT-SPI) | UI Automation: list, focus, move, close windows; press buttons | W3 |
 | Reading the screen | Already works on Windows | done |
 | Updates that roll back by themselves; carrying her on the drive | Not on Windows: MIA OS only | n/a |
@@ -40,15 +40,19 @@ To try on the PC: start MIA as usual; her icon is in the tray (it may be in the 
 Press Ctrl+Alt+Space from any program; close her window and see she keeps running; tick "Start when I sign in" and
 sign out and in.
 
-## W2: the Today window and Start menu entries (next)
+## W2: the Today window and Start menu entries
 
+Built 2026-12-09:
+- **One MIA, found again**: the running copy listens on a local channel (a named pipe only his account can open, one
+  per data folder); a second launch (the MIA shortcut, a Start menu area, `main.py --ask`, `main.py --page <page>`)
+  hands its request there and quits, so her window comes forward instead of the "MIA is already running" box.
+- **Start menu**: her 19 areas (core/web_areas.AREAS) as shortcuts in his Start menu's "MIA" folder, each opening
+  her window on that area; rewritten only when the set of areas changes.
+
+Next:
 - A small frameless window near the tray showing the same Today card data as MIA OS's card (`/api/state`'s
   greeting, what's due, what's next), opened from the tray icon's menu and shown at sign-in when there's something
   due.
-- Start menu shortcuts (his own Start menu folder, "MIA") for her main areas, each opening her window on that page
-  (`main.py --page <page>` handed to the running copy).
-- A second launch (a shortcut while she's in the tray) brings the running copy forward instead of the "already
-  running" message.
 
 ## W3: windows and controls through UI Automation (after W2)
 

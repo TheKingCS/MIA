@@ -306,7 +306,8 @@ class MIAApplication(BackgroundJobs, AssistantTools):
 
     def __init__(self) -> None:
         """Builds the whole app before anything is shown: the Qt application and fonts, the one-MIA-per-data-folder
-        check (core/instance_lock.py: a second copy says so and quits), a restore chosen before the restart
+        check (core/instance_lock.py: a second copy hands its launch to the Windows app's running copy, else says so,
+        and quits), a restore chosen before the restart
         (core/backup_manager.apply_pending_restore, before anything reads its files), config, the event bus, the store
         lock shared with the phone server (each scheduled job runs under it or waits) and AppContext, the
         theme, then every core service onto the context through core/runtime.build_services (the same function the
@@ -330,6 +331,10 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         from core import instance_lock
 
         if not instance_lock.acquire():  # one MIA per data folder: a second copy would save over the first's changes
+            from gui.windows_tray import hand_to_running
+
+            if hand_to_running(sys.argv):  # the Windows app in the tray: it brings her forward (or opens the page)
+                sys.exit(0)
             from PySide6.QtWidgets import QMessageBox
 
             QMessageBox.information(None, "MIA is already running",

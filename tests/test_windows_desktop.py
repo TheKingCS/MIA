@@ -4,7 +4,9 @@ tests.test_windows_desktop
 
 MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray
 runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a
-stand-in registry), and the pure parts of the tray (which notifications pop, and what they say).
+stand-in registry), the pure parts of the tray (which notifications pop, and what they say), a second launch's
+request, and the Start menu shortcuts' script. On Windows (the Windows CI) the real tray registers its hotkey, takes a
+press and a second launch's request, and PowerShell makes the real shortcuts.
 """
 
 import ctypes
@@ -113,8 +115,54 @@ def test_her_other_pages_keep_home_settings_and_sign_in():
         "http://127.0.0.1:8765/web/index.html?talk=hi&desktop=1&scale=1.2#token=t")
 
 
+def test_a_launch_asks_the_running_copy_for_ask_a_page_or_its_window():
+    assert wd.launch_request(["main.py"]) == "open"
+    assert wd.launch_request(["main.py", "--ask"]) == "ask"
+    assert wd.launch_request(["main.py", "--page", "hub.html?area=garage"]) == "page hub.html?area=garage"
+    assert wd.launch_request(["main.py", "--page", "https://example.com"]) == "open"
+    assert wd.launch_request(["main.py", "--page"]) == "open"
+    assert wd.read_request("page hub.html?area=garage\n") == ("page", "hub.html?area=garage")
+    assert wd.read_request("ask") == ("ask", "")
+    for line in ("page ../secrets", "page javascript:alert(1)", "page C:\\Windows", "format c:", ""):
+        assert wd.read_request(line) == ("open", ""), line
+
+
+def test_each_data_folder_has_its_own_channel(tmp_path):
+    assert wd.channel_name(tmp_path / "a") != wd.channel_name(tmp_path / "b")
+    assert wd.channel_name(tmp_path / "a") == wd.channel_name(tmp_path / "a")
+    assert wd.channel_name(tmp_path / "a").startswith("mia-")
+
+
+def test_her_areas_become_start_menu_shortcuts_with_every_value_quoted():
+    links = wd.start_menu_links()
+    assert links[0][0] == "Dashboard.lnk" and any(page == "hub.html?area=garage" for *_, page in links)
+    assert all(not any(c in name for c in '<>:"/\\|?*') for name, *_ in links)
+    script = wd.link_script([("It's.lnk", "It's", "Bob's $(whoami) line", "hub.html?area=x")], r"C:\Start\MIA",
+                            r"C:\MIA\.venv\Scripts\pythonw.exe", r"C:\My MIA\main.py", r"C:\MIA\mia.ico")
+    assert "(Join-Path $folder 'It''s.lnk')" in script
+    assert "$link.Description = 'Bob''s $(whoami) line'" in script  # single quotes: PowerShell runs nothing in it
+    assert """$link.Arguments = '"C:\\My MIA\\main.py" --page "hub.html?area=x"'""" in script
+    assert "$link.WorkingDirectory = 'C:\\My MIA'" in script
+
+
+def test_the_start_menu_is_rewritten_only_when_her_areas_changed(tmp_path):
+    calls = []
+
+    def run(argv, **kwargs):
+        """A stand-in PowerShell that records the script and succeeds."""
+        calls.append(kwargs["input"])
+        return SimpleNamespace(returncode=0, stderr="")
+
+    assert wd.write_start_menu(tmp_path, run=run) and len(calls) == 1
+    for name, *_ in wd.start_menu_links():
+        (tmp_path / name).write_text("")
+    assert not wd.write_start_menu(tmp_path, run=run) and len(calls) == 1
+    (tmp_path / "Old area.lnk").write_text("")
+    assert wd.write_start_menu(tmp_path, run=run) and len(calls) == 2
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="the tray and RegisterHotKey are Windows' (the Windows CI runs it)")
-def test_the_real_tray_registers_its_hotkey_and_a_press_opens_ask(monkeypatch):
+def test_the_real_tray_registers_its_hotkey_and_takes_a_press_and_a_second_launch(monkeypatch):
     from PySide6.QtWidgets import QApplication
 
     from core.event_bus import EventBus
@@ -124,6 +172,8 @@ def test_the_real_tray_registers_its_hotkey_and_a_press_opens_ask(monkeypatch):
     monkeypatch.setattr(wd, "starts_at_sign_in", lambda *args, **kwargs: False)
     pressed = []
     monkeypatch.setattr(windows_tray.WindowsTray, "ask", lambda self: pressed.append("ask"))
+    monkeypatch.setattr(windows_tray.WindowsTray, "handle", lambda self, line: pressed.append(line.strip()))
+    monkeypatch.setattr(wd, "write_start_menu", lambda *args, **kwargs: False)
     context = SimpleNamespace(config=Config({"windows.ask_hotkey": "Ctrl+Alt+Shift+F12"}), events=EventBus(),
                               profiles=None)
     app = SimpleNamespace(qt_app=qt, context=context, main_window=None, show_held_screen=lambda: None)
@@ -137,6 +187,13 @@ def test_the_real_tray_registers_its_hotkey_and_a_press_opens_ask(monkeypatch):
             if pressed:
                 break
         assert pressed == ["ask"]
+        # a second launch for the Garage hands its request to this copy
+        assert windows_tray.hand_to_running(["main.py", "--page", "hub.html?area=garage"])
+        for _ in range(50):
+            qt.processEvents()
+            if len(pressed) > 1:
+                break
+        assert pressed == ["ask", "page hub.html?area=garage"]
         # one of her notifications, with no window open: shown in the tray without an error
         context.events.publish("notification.created", notification=SimpleNamespace(title="Test", message="Hello"))
         qt.processEvents()
@@ -144,3 +201,10 @@ def test_the_real_tray_registers_its_hotkey_and_a_press_opens_ask(monkeypatch):
         tray._end()
         qt.setQuitOnLastWindowClosed(True)
     assert not tray.hotkey.registered
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="the shortcuts are made by Windows' PowerShell")
+def test_the_real_start_menu_shortcuts_are_made_in_a_folder(tmp_path):
+    folder = tmp_path / "MIA"
+    assert wd.write_start_menu(folder)
+    assert {p.name for p in folder.glob("*.lnk")} == {name for name, *_ in wd.start_menu_links()}

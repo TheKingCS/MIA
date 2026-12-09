@@ -15,7 +15,12 @@ a window). When MIA runs as his Windows app, she stays in the tray like any app 
 - **closing her window keeps her running** (`windows.close_to_tray`, on by default): the window hides to the tray, and
   she keeps her schedule (alarms, reminders, daily checks); Quit MIA in the tray's menu ends her;
 - **starting at sign-in**: Windows starts her with `--background`, so she boots into the tray and her window first
-  shows when he opens it (core/application.py holds the screen back until then).
+  shows when he opens it (core/application.py holds the screen back until then);
+- **one MIA, found again** (W2): the running copy listens on a local channel (QLocalServer, a named pipe:
+  core/windows_desktop.channel_name), and a second launch (the MIA shortcut, a Start menu area, `--ask`) hands its
+  request there (`hand_to_running`) and quits, so her window comes forward on that page instead of a "MIA is
+  already running" box;
+- **her areas in the Start menu** (W2): core/windows_desktop.write_start_menu, on a thread after she starts.
 
 `WindowsTray(app)` is made by core/application.py when core/windows_desktop.wanted() says so. The parts without Qt
 (`should_pop`, `notice_of`) are pure and tested; Qt and ctypes are imported only when the tray is made.
@@ -23,6 +28,7 @@ a window). When MIA runs as his Windows app, she stays in the tray like any app 
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -30,6 +36,7 @@ from core.logger import get_logger
 
 log = get_logger(__name__)
 
+HANDOFF_MS = 1500
 HOTKEY_ID = 0x4D49  # "MI": this app's own id for its one hotkey
 WM_HOTKEY = 0x0312
 NOTICE_MS = 8000
@@ -92,12 +99,36 @@ def hotkey_filter(on_press):
     return HotkeyFilter()
 
 
+def hand_to_running(argv: list, name: Optional[str] = None) -> bool:
+    """A second launch's request (core/windows_desktop.launch_request) handed to the copy already running, over its
+    local channel; True when it took it (this launch then just quits), False off Windows or when nothing answers."""
+    import sys
+
+    if sys.platform != "win32":
+        return False
+    from core import windows_desktop
+
+    try:
+        from PySide6.QtNetwork import QLocalSocket
+    except ImportError:
+        return False
+    socket = QLocalSocket()
+    socket.connectToServer(name or windows_desktop.channel_name())
+    if not socket.waitForConnected(HANDOFF_MS):
+        return False
+    socket.write((windows_desktop.launch_request(argv) + "\n").encode("utf-8"))
+    sent = socket.waitForBytesWritten(HANDOFF_MS)
+    socket.disconnectFromServer()
+    return bool(sent)
+
+
 class WindowsTray:
     """Her tray icon, Windows notifications, the "Ask MIA" hotkey and close-to-tray, for one MIAApplication."""
 
     def __init__(self, app) -> None:
-        """Puts her icon in the tray with its menu, listens for her notifications and registers the hotkey; the app
-        then keeps running with no window open (Quit MIA ends it)."""
+        """Puts her icon in the tray with its menu, listens for her notifications, registers the hotkey, listens for a
+        second launch and puts her areas in the Start menu (on a thread); the app then keeps running with no window
+        open (Quit MIA ends it)."""
         from PySide6.QtGui import QAction, QIcon
         from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
@@ -141,6 +172,12 @@ class WindowsTray:
         self.context.events.subscribe("notification.created", self._on_notification_created)
         self.hotkey = None
         self._register_hotkey(hotkey_text)
+        self.server = None
+        self._listen(windows_desktop.channel_name())
+        import sys
+
+        self._first_request = windows_desktop.launch_request(sys.argv)  # this launch's own --page or --ask
+        threading.Thread(target=windows_desktop.write_start_menu, name="mia-start-menu", daemon=True).start()
         app.qt_app.aboutToQuit.connect(self._end)
 
     # -- the hotkey ---------------------------------------------------------------------------------------------
@@ -167,10 +204,54 @@ class WindowsTray:
         except Exception:  # noqa: BLE001 (a hotkey is a convenience: never stop her starting)
             log.exception("Couldn't set up the Ask MIA hotkey.")
 
+    # -- a second launch ----------------------------------------------------------------------------------------
+
+    def _listen(self, name: str) -> None:
+        """Listens on the local channel for a second launch's request (only his own account can connect: Windows
+        gives a named pipe to its owner)."""
+        try:
+            from PySide6.QtNetwork import QLocalServer
+
+            QLocalServer.removeServer(name)
+            self.server = QLocalServer()
+            self.server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
+            if not self.server.listen(name):
+                log.warning("A second launch can't reach MIA: %s", self.server.errorString())
+                return
+            self.server.newConnection.connect(self._take_requests)
+        except Exception:  # noqa: BLE001 (a convenience: never stop her starting)
+            log.exception("Couldn't listen for a second launch of MIA.")
+
+    def _take_requests(self) -> None:
+        """Reads each waiting launch's one line and does what it asks."""
+        while self.server is not None and self.server.hasPendingConnections():
+            socket = self.server.nextPendingConnection()
+            if socket is None:
+                break
+            if socket.waitForReadyRead(HANDOFF_MS):
+                self.handle(bytes(socket.readLine(200).data()).decode("utf-8", "replace"))
+            socket.disconnectFromServer()
+            socket.deleteLater()
+
+    def handle(self, line: str) -> None:
+        """One request (core/windows_desktop.read_request): Ask, a page of hers, or her window brought forward."""
+        from core import windows_desktop
+
+        kind, page = windows_desktop.read_request(line)
+        if kind == "ask":
+            self.ask()
+        elif kind == "page":
+            module = self._web_home()
+            if module is not None:
+                module.open_page(page)
+        else:
+            self.open_window()
+
     # -- her window ---------------------------------------------------------------------------------------------
 
     def attach(self, window) -> None:
-        """Watches her main window (made again on Switch User): closing it hides it to the tray instead."""
+        """Watches her main window (made again on Switch User): closing it hides it to the tray instead. The first
+        time, a page or Ask this launch was started for (`--page`, `--ask`) opens once the window is up."""
         from PySide6.QtCore import QEvent, QObject
 
         tray = self
@@ -191,6 +272,11 @@ class WindowsTray:
         self._window = window
         self._close_filter = CloseToTray(window)
         window.installEventFilter(self._close_filter)
+        first, self._first_request = self._first_request, "open"
+        if first != "open":  # this launch came from a Start menu area or --ask: once her window is up
+            from PySide6.QtCore import QTimer
+
+            QTimer.singleShot(1500, lambda: self.handle(first))
 
     def detach(self) -> None:
         """Stops watching her main window, so its next close really closes it (Switch User makes a new one)."""
@@ -307,9 +393,12 @@ class WindowsTray:
         self.app.qt_app.quit()
 
     def _end(self) -> None:
-        """As she quits: the hotkey back to Windows, her icon out of the tray, no more notifications here."""
+        """As she quits: the hotkey back to Windows, the second-launch channel closed, her icon out of the tray, no
+        more notifications here."""
         self.quitting = True
         self.context.events.unsubscribe("notification.created", self._on_notification_created)
+        if self.server is not None:
+            self.server.close()
         if self.hotkey is not None:
             self.hotkey.unregister()
         self.icon.hide()
