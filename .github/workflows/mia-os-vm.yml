@@ -229,13 +229,17 @@ jobs:
           as_mia 'pgrep -x konsole' && echo "a terminal opened by keyboard alone"
           as_mia 'pkill -x konsole; systemctl --user start mia-runtime' || true
           # Plasma, one choice away: the same login into Plasma, timed to its shell.
-          vm 'for d in /etc/sddm.conf.d /etc/plasmalogin.conf.d; do sed -i "s/^Session=.*/Session=plasma.desktop/" $d/zz-test-autologin.conf; done; loginctl terminate-user mia || true'
-          # Run 48101350228: his Plasma session was "closing" and inactive with its splash frozen at 2 of 6 (5 of 6 the run
-          # before): terminate-user still ending his MIA session as the login manager started the next one. Wait for it.
+          # The test's autologin has Relogin=true: ending his MIA session with the login manager running logged him
+          # straight back in, into Plasma, and the restart after killed that session but not its KWin and plasmashell
+          # (his user services, his manager lingering), which the next login's startplasma then reused without the
+          # screen: the frozen splash and black frames of runs 48012729857 to 48154618218. So the login manager stops
+          # first, his sessions end, his user manager starts afresh, and only then does it start, into Plasma.
+          vm 'systemctl stop display-manager; for d in /etc/sddm.conf.d /etc/plasmalogin.conf.d; do sed -i "s/^Session=.*/Session=plasma.desktop/" $d/zz-test-autologin.conf; done; loginctl terminate-user mia || true'
           for i in $(seq 1 60); do vm 'loginctl list-sessions --no-legend | grep -q " mia  *seat0"' || break; sleep 1; done
           echo "his MIA session ended after ${i} s"
+          as_mia 'pgrep -a -x "kwin_wayland|kwin_wayland_wrapper|plasmashell" || echo "no KWin or plasmashell left"' || true
           start=$(date +%s)
-          vm 'systemctl restart display-manager'
+          vm 'systemctl start display-manager'
           for i in $(seq 1 120); do as_mia 'pgrep -x plasmashell' > /dev/null 2>&1 && break; sleep 1; done
           echo "login to Plasma's shell started: $(( $(date +%s) - start )) s"
           # Usable when the splash screen has gone. Runs 48012729857 and 48048618161 left this loop at once (the splash

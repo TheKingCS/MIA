@@ -26,6 +26,14 @@ from core.today import OVERDUE, SOON, TODAY, WAITING, describe, today_items
 DAY = date.today()
 
 
+@pytest.fixture(autouse=True)
+def _today_when_it_runs():
+    """Sets DAY to the day each test runs, not the day the file was loaded: a suite that started before midnight
+    and ran this after it (the MIA OS VM, run 48154618218) compared yesterday's date with the code's today."""
+    global DAY
+    DAY = date.today()
+
+
 def iso(days: int = 0) -> str:
     """The day `days` after DAY, as an ISO date."""
     return (DAY + timedelta(days=days)).isoformat()

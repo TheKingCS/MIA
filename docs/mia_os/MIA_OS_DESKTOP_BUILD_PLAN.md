@@ -314,6 +314,13 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   changed nothing. Likeliest: the test ends his MIA session (`loginctl terminate-user`) and restarts the login
   manager in the same breath, so the ending catches the new session's start. The test now waits for his MIA session
   to end first, and prints the session's processes and the login manager's and startplasma's journals.
+- **Eighth VM run (48154618218), all 14 yes, the cause found:** his new Plasma session was active but held only the
+  login helper and startplasma; the KWin and plasmashell running were older, his user services from a Plasma login
+  the test never meant: its autologin has `Relogin=true`, so ending his MIA session with the login manager running
+  logged him straight back in, into Plasma, and the restart after killed that session but not its services (his
+  user manager lingers), which the next startplasma reused without the screen. Only the test switches sessions this
+  way. It now stops the login manager, ends his sessions, and starts it again. Its five suite failures were tests
+  that read today's date when loaded (the suite crossed midnight): each now reads it when it runs.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 

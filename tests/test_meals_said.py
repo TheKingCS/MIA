@@ -21,6 +21,14 @@ from core.config_manager import ConfigManager
 TODAY = date.today()
 
 
+@pytest.fixture(autouse=True)
+def _today_when_it_runs():
+    """Sets TODAY to the day each test runs, not the day the file was loaded: a suite that started before midnight
+    and ran this after it (the MIA OS VM, run 48154618218) compared yesterday's date with the code's today."""
+    global TODAY
+    TODAY = date.today()
+
+
 @pytest.fixture
 def context(tmp_path, monkeypatch):
     """A context with one person's fitness store and one recipe; the food action applied straight to the store."""
