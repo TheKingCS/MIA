@@ -36,7 +36,9 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### MIA's speed (2026-12-01): Ollama isn't using your graphics card
 
-0zz9. [ ] **Reinstall Ollama, then restart MIA.** Ollama's automatic update on Nov 30 at 4:55 PM failed partway (a
+0zz9. [x] **(Done by itself, checked 2026-12-09: Ollama updated to 0.40.21, finds the RX 7900 XTX on ROCm again;
+   os/poc/gpu_bench.py on Windows: llama3.2 216.8 tok/s, qwen2.5:14b 71.4 tok/s, both 100% GPU, load 4.7 s and
+   16.9 s. No reinstall needed.) Reinstall Ollama, then restart MIA.** Ollama's automatic update on Nov 30 at 4:55 PM failed partway (a
    file was in use, it rolled back) and left a mixed install: since then it finds no graphics card, so qwen2.5:14b runs
    on the processor and her answers take 100 to 300 seconds instead of a few. Until Nov 29 it ran fully on the RX 7900
    XTX. To fix: quit MIA and Ollama (the llama in the system tray: Quit Ollama), download the current installer from
