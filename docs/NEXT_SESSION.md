@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth; MIA OS hands H1 to H3)*
+*Last updated: 2026-12-09 (the portable drive, the Windows app W1 and W2)*
 
 **2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. Zac's answers (§6): a USB SSD, a passphrase every start, a PC's disks only when he asks and approves; the drive alone (he leaned to it, asking whether her model depends on the PC: it runs on whatever card is there, loaded from the drive). Next: build it and the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
 **Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key sealed with the drive's own key,
@@ -14,9 +14,15 @@ the recovery key); the PC's own disks never mounted by the desktop, and opened f
 password (`open_pc_disk`, the helper's OpenPCDisk, read-only unless he approved writing); no hibernation; her model
 fitted to the card found (core/model_fit.py). Test: `.github/workflows/mia-os-portable.yml`, one virtual drive on two
 virtual PCs (run 48356922490). Still to build: his marked project devices.
-**Zac asked (2026-12-09): MIA as a Windows app using his whole PC, now, without the OS.** Answered: very doable;
-proposed the tray icon, Windows notifications, start at sign-in and a global "Ask MIA" hotkey first, then a Today
-window, then window control through UI Automation. Waiting on his go-ahead.
+**MIA as his Windows app (DEC-0309, Zac: "yes go ahead with the Windows app"):** plan
+`docs/mia_os/MIA_WINDOWS_APP_PLAN.md`. **W1 and W2 built** (gui/windows_tray.py, gui/windows_today.py,
+core/windows_desktop.py): her tray icon and menu, Windows notifications while her window isn't in use, Ctrl+Alt+Space
+opens Talk from anywhere, closing her window keeps her in the tray, "Start when I sign in" (his Run entry, starts in
+the tray), a second launch brings her forward, her 19 areas in his Start menu's MIA folder, the Today card above the
+tray. Real tray, hotkey, handoff and shortcuts tested on the Windows CI (tests/test_windows_desktop.py). **Zac to try
+on the PC** (the plan's "To try"). **Next: W3**, windows and controls through UI Automation, behind her cards.
+VM run 48331432219 (Today card fix): D9 all yes, the card shows her greeting, suite 10350 passed; FW-04 timed out on
+a slow runner waiting for the broken-login rollback (wait now 40 min; rerun the VM workflow to confirm).
 
 **2026-12-08 (cloud, Zac's power out):** her taskbar orb now shows what she's really doing (D2's last piece:
 the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2 progress). The VM's port clash
