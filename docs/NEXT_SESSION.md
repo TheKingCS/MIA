@@ -8,6 +8,15 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 *Last updated: 2026-12-07 (the homestead OS sweeps, through the hundred and sixty-fifth; MIA OS hands H1 to H3)*
 
 **2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. Zac's answers (§6): a USB SSD, a passphrase every start, a PC's disks only when he asks and approves; the drive alone (he leaned to it, asking whether her model depends on the PC: it runs on whatever card is there, loaded from the drive). Next: build it and the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
+**Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key sealed with the drive's own key,
+never a PC's TPM (core/key_unlock.portable, made at her first start); `mia-disk-enrol portable` (his passphrase and
+the recovery key); the PC's own disks never mounted by the desktop, and opened for her only by his card plus his
+password (`open_pc_disk`, the helper's OpenPCDisk, read-only unless he approved writing); no hibernation; her model
+fitted to the card found (core/model_fit.py). Test: `.github/workflows/mia-os-portable.yml`, one virtual drive on two
+virtual PCs (run 48356922490). Still to build: his marked project devices.
+**Zac asked (2026-12-09): MIA as a Windows app using his whole PC, now, without the OS.** Answered: very doable;
+proposed the tray icon, Windows notifications, start at sign-in and a global "Ask MIA" hotkey first, then a Today
+window, then window control through UI Automation. Waiting on his go-ahead.
 
 **2026-12-08 (cloud, Zac's power out):** her taskbar orb now shows what she's really doing (D2's last piece:
 the companion's `Presence`/`PresenceChanged` from her live stream; the plan's D2 progress). The VM's port clash
