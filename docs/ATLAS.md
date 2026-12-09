@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2324 files, 481,633 lines; 2324 files describe themselves; 25,429 of 25,575 classes and functions are documented.
+2326 files, 481,823 lines; 2326 files describe themselves; 25,441 of 25,587 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-878 files, 264,151 lines; 12,365 of 12,443 classes and functions documented
+879 files, 264,277 lines; 12,371 of 12,449 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -490,6 +490,7 @@
 - `core/mission_trophies.py`: What a mission rewards besides XP and credits, and missions that count themselves from his records (the game layer, step 2, docs/future/GAME_LAYER_PLAN.md; Zac 2026-11-24: "Some times the mission reward is a crafted item and xp, sometimes its a structure built for the homestead, sometimes its a song
 - `core/mission_trophy_actions.py`: A mission's rewards beyond XP, and its objectives counted from records, from the screen and by voice (the game layer, step 2; DEC-0125, both ways). The actions `mission.trophy` (add an item, structure, song, knowledge, recipe or skill as a reward) and `objective.count` (an objective that counts a li
 - `core/model_bench.py`: "Can the model on this device do MIA's job?" (2026-10-07, DEC-0019, docs/PHONE_MODEL_TEST.md). Replays MIA's golden set (tests live_model_check.py) against a model and reports two things:
+- `core/model_fit.py`: Her model fitted to the graphics card she finds (DEC-0308, docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §2): on MIA OS's portable drive she starts on whatever PC the drive is plugged into, and the model he chose (qwen2.5:14b with a 32k context, sized for his 7900 XTX) may not fit another PC's card. So 
 - `core/model_forge.py`: MIA's model forge (DEC-0106, stage 1): where she trains small models of her own, measures them honestly, and keeps a card saying what each one is.
 - `core/model_inspection.py`: Claude inspects MIA's models before they're used (DEC-0200; Zac, 2026-11-17: "MIA should have the ability to have her models inspected by Claude to test and approve them. This is similar to the Night School detail we have discussed."). The Specialist Forge's F6 (`docs/mia_os/MIA_OS_SPECIALIST_FORGE.
 - `core/model_queue.py`: One model job at a time on this computer's GPU, the conversation first (FW-12, DEC-0204: "MIA keeps one model job per GPU at a time, conversation first, then specialists, the Workroom, background work"; REQ-HW-029: "a conversation he's in shall never wait behind background model work for more than o
@@ -1180,7 +1181,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1029 files, 132,657 lines; 10,657 of 10,725 classes and functions documented
+1030 files, 132,721 lines; 10,663 of 10,731 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1709,6 +1710,7 @@
 - `tests/test_mission_trophies.py`: A mission's rewards beyond XP and its objectives counted from records (core/mission_trophies.py, the game layer's step 2): a structure, song or skill earned once on completion and kept in the history, a recipe unlocked, and "put up 20 jars" counted from the jars logged after it was set, said ready t
 - `tests/test_missions_module.py`: Unit tests for modules.missions.module's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).
 - `tests/test_model_bench.py`: The model test (core/model_bench.py) and the llama.cpp backend (core/llm_manager.OpenAIBackend), 2026-10-07, DEC-0019: scoring follows the live check's rules, the frozen cases match the golden set, and the backend speaks llama-server's chat API, tested against a tiny fake server on 127.0.0.1.
+- `tests/test_model_fit.py`: Her model fitted to the graphics card on whatever PC the portable drive starts (DEC-0308, core/model_fit.py): the cards read from Linux's own listing (an AMD card's memory; Intel and an NVIDIA card without its driver not usable), the step down from his choice to what fits, never up past it, a model 
 - `tests/test_model_forge.py`: MIA's model forge (core/model_forge.py, DEC-0106): the features, a router that learns from its tools' own words and is scored honestly on requests it never saw, its card, and saving and loading it.
 - `tests/test_model_inspection.py`: Claude inspects MIA's models (DEC-0200, core/model_inspection.py): every specialist's chosen model is pending until a verdict on its current bench results; a re-run of the bench makes it pending again; the inspector is shown the bench counts and the problems it got wrong, never asked to change anyth
 - `tests/test_model_registry.py`: MIA about herself (core/model_registry.py): "What AI model are you using?" answered from the runtime, saying where each fact came from, never from the model's guess.

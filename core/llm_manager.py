@@ -468,14 +468,23 @@ class OpenAIBackend:
 
 def make_backend(config) -> "LLMBackend":
     """The backend `llm.backend` names: "ollama" (default) or "openai"
-    (llama.cpp's server on the phone)."""
+    (llama.cpp's server on the phone). On MIA OS's portable drive the Ollama model and context are fitted to the
+    graphics card found there (core/model_fit.py); his setting itself is never changed."""
     base_url = config.get("llm.base_url", _DEFAULT_BASE_URL)
     model = config.get("llm.model", _DEFAULT_MODEL)
     temperature = float(config.get("llm.temperature", _DEFAULT_TEMPERATURE))
     if config.get("llm.backend", "ollama") == "openai":
         return OpenAIBackend(base_url, model, temperature)
+    num_ctx = int(config.get("llm.num_ctx", 0) or 0)
+    try:
+        from core.model_fit import fitted
+
+        model, num_ctx = fitted(config)
+        model = model or config.get("llm.model", _DEFAULT_MODEL)
+    except Exception:  # noqa: BLE001 - reading the card never stops her starting: his choice as it is
+        log.exception("Couldn't fit the model to this PC's card; running %s as chosen", model)
     return OllamaBackend(base_url, model, config.get("llm.keep_alive", _DEFAULT_KEEP_ALIVE), temperature,
-                         num_ctx=int(config.get("llm.num_ctx", 0) or 0), think=config.get("llm.think", None))
+                         num_ctx=num_ctx, think=config.get("llm.think", None))
 
 
 class LLMManager:

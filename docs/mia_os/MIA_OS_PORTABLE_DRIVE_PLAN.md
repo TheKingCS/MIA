@@ -83,7 +83,11 @@ own disks, allow his marked devices), a first-start check that sizes her models 
   themselves (never her drive, a removable one or a BitLocker one), mount under /run/mia-pc read-only unless writing
   was approved, never running programs from it. A Windows disk left hibernated by Fast Startup is refused with that
   reason. Writing is one approval until he closes it, not a card per file.
-- Still to build: his marked project devices, and sizing her models to the card found.
+- `core/model_fit.py`: at her start on the drive she reads the card (AMD's memory from Linux; Intel and NVIDIA
+  without its driver run her on the processor) and steps down from his choice to what fits: 14b at 32k, 14b at 16k,
+  7b, then 3b on the processor. For that start only; his setting is never changed. The drive should carry qwen2.5:7b
+  and 3b beside 14b, so a step down has its model.
+- Still to build: his marked project devices.
 
 ## 6. Questions for Zac (only he decides)
 
