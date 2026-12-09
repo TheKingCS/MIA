@@ -1,0 +1,44 @@
+#!/bin/bash
+# os/files/mia-no-fallback: run once while the MIA OS image is built (os/Containerfile).
+#
+# Her portable drive (DEC-0308) must leave no boot entry in the firmware of a PC it starts on. Started from the
+# removable-media path (EFI/BOOT/BOOTX64.EFI, shim), shim runs its fallback (fbx64.efi) when that is beside it, and
+# the fallback writes a "Fedora" entry into the PC's firmware from EFI/fedora/BOOTX64.CSV (the two-PC test, run
+# 48356922490, saw it). Without the fallback, shim starts grubx64.efi from its own folder; Fedora's signed GRUB then
+# reads its configuration from EFI/fedora as before.
+#
+# What it does, in each EFI payload bootupd installs from (the older /usr/lib/bootupd/updates/EFI, or the newer
+# /usr/lib/efi/<package>/<version>/EFI): removes fbx64.efi and fbia32.efi, and copies grubx64.efi (and grubia32.efi)
+# into the folder of shim's BOOTX64.EFI; then remakes bootupd's metadata where it has some. It lists what it found
+# first, so the build log shows the layout, and fails the build if no fallback was found to remove or GRUB couldn't
+# be put beside shim (a layout it doesn't know: better a failed build than a drive that writes to PCs).
+set -euo pipefail
+roots=()
+[ -d /usr/lib/bootupd/updates/EFI ] && roots+=(/usr/lib/bootupd/updates)
+for d in /usr/lib/efi/*/*; do [ -d "$d/EFI" ] && roots+=("$d"); done
+echo "EFI payloads: ${roots[*]:-none}"
+find /usr/lib/bootupd /usr/lib/efi -iname '*.efi' -o -iname '*.csv' 2>/dev/null | sort || true
+removed=0
+for root in "${roots[@]}"; do
+  for fb in "$root"/EFI/BOOT/fbx64.efi "$root"/EFI/BOOT/fbia32.efi; do
+    [ -f "$fb" ] && rm -f "$fb" && echo "removed $fb" && removed=$((removed + 1))
+  done
+done
+placed=0
+for root in "${roots[@]}"; do
+  [ -f "$root/EFI/BOOT/BOOTX64.EFI" ] || continue
+  for arch in x64 ia32; do
+    grub=$(find /usr/lib/bootupd/updates /usr/lib/efi -path '*/EFI/fedora/grub'"$arch"'.efi' 2>/dev/null | head -n 1 || true)
+    if [ -n "$grub" ]; then
+      cp -f "$grub" "$root/EFI/BOOT/grub$arch.efi" && echo "GRUB beside shim: $root/EFI/BOOT/grub$arch.efi"
+      [ "$arch" = x64 ] && placed=1
+    fi
+  done
+done
+if [ "$removed" -eq 0 ] || [ "$placed" -eq 0 ]; then
+  echo "mia-no-fallback: removed $removed fallback(s), GRUB placed: $placed; a layout this doesn't know" >&2
+  exit 1
+fi
+if [ -d /usr/lib/bootupd/updates ] && command -v bootupctl > /dev/null; then
+  bootupctl backend generate-update-metadata / && echo "bootupd metadata remade"
+fi

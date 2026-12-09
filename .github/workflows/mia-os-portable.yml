@@ -138,7 +138,8 @@ jobs:
         run: |
           . ~/vm.sh
           pc b
-          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase for" carry-me-anywhere-271828
+          # 10 minutes (run 48356922490 saw no prompt on PC B in 5: the results step now shows why from its whole log)
+          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase for" carry-me-anywhere-271828 600
           up
           check "PC B: his passphrase opened the drive, with no PIN asked" "! grep -qiE 'PIN' /tmp/serial-b.log"
           as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -c "from core import at_rest; print(at_rest.unseal(open(\"/var/home/mia/sealed.txt\").read().strip()))"' | tee /tmp/opened.txt || true
@@ -147,6 +148,7 @@ jobs:
           on_this_pc "PC B"
           down
       - name: Each PC's internal disk is byte-for-byte as it was
+        if: always()  # even when the drive didn't start on PC B: whatever ran on it must have left its disk alone
         run: |
           . ~/vm.sh
           for pc in a b; do
@@ -157,4 +159,10 @@ jobs:
         run: |
           cat /tmp/portable.txt || true
           for pc in a b; do echo "== PC $pc's serial log"; tail -n 60 /tmp/serial-$pc.log || true; done
+          # The disk, USB, encryption, firmware and failure lines from each whole log (PC B stalled before its prompt
+          # in run 48356922490; the tail alone didn't say where).
+          for pc in a b; do
+            echo "== PC $pc: disks, USB, encryption, fallback and failures"
+            grep -aE "sd [0-9]|sd[a-z]|usb [0-9]|crypt|LUKS|assphrase|fallback|Shim|shim|BdsDxe|Timed out|Failed|emergency|dracut-initqueue|Reached target" /tmp/serial-$pc.log | cut -c1-200 | tail -n 80 || true
+          done
           test -s /tmp/portable.txt && ! grep -q ": NO" /tmp/portable.txt
