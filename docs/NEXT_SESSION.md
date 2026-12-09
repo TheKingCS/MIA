@@ -20,7 +20,7 @@ core/windows_desktop.py): her tray icon and menu, Windows notifications while he
 opens Talk from anywhere, closing her window keeps her in the tray, "Start when I sign in" (his Run entry, starts in
 the tray), a second launch brings her forward, her 19 areas in his Start menu's MIA folder, the Today card above the
 tray. Real tray, hotkey, handoff and shortcuts tested on the Windows CI (tests/test_windows_desktop.py). **Zac to try
-on the PC** (the plan's "To try"). **Next: W3**, windows and controls through UI Automation, behind her cards.
+on the PC** (the plan's "To try"). W3 (windows and controls) and W3b (mouse and keyboard, Zac's yes 2026-12-09) are built and pass on real Windows in CI (run 48405621945); **all of W1 to W3b wait on Zac trying them on the PC** (each plan section's "To try"). MIA OS input (the portal step) is still to build.
 VM run 48331432219 (Today card fix): D9 all yes, the card shows her greeting, suite 10350 passed; FW-04 timed out on
 a slow runner waiting for the broken-login rollback (wait now 40 min; rerun the VM workflow to confirm).
 
