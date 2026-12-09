@@ -148,7 +148,7 @@ def test_utf16_units_cover_letters_beyond_the_keyboard():
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows' own input (the Windows CI runs it)")
-def test_a_real_window_is_clicked_and_typed_into():
+def test_a_real_window_in_another_process_is_clicked_and_typed_into():
     import time
 
     from tests.real_window import RealWindow

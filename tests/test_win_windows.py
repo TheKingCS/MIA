@@ -115,7 +115,7 @@ def test_on_windows_the_window_tools_go_to_windows_own_functions(monkeypatch):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows' own window functions (the Windows CI runs it)")
-def test_a_real_window_is_listed_arranged_and_closed():
+def test_a_real_window_in_another_process_is_listed_arranged_and_closed():
     import ctypes
     import time
 

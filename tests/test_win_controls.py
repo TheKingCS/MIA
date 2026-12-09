@@ -103,7 +103,7 @@ def test_on_windows_the_controls_tools_go_to_ui_automation(monkeypatch):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows' UI Automation (the Windows CI runs it)")
-def test_a_real_windows_button_is_pressed_and_field_filled_through_ui_automation():
+def test_a_real_window_in_another_process_has_its_button_pressed_and_field_filled_through_ui_automation():
     from tests.real_window import RealWindow
 
     title = "MIA controls test 4712"
