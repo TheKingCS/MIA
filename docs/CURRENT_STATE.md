@@ -9,7 +9,8 @@ claude.*
 projects (folders with their own instructions), search, rename, move and delete, by voice too; a project's files
 (PDFs, documents, text, up to 20) are read once and given to her in its chats as information, never instructions.
 Edit your last message or have her answer again (Regenerate), as in ChatGPT, when that answer changed nothing
-(core/chat_redo.py): one that did is never asked twice; "undo that" first.
+(core/chat_redo.py): one that did is never asked twice; "undo that" first. A new chat is named by her model from
+its first exchange (core/chat_titles.py), as ChatGPT names one.
 D9 in the VM truly passes (run 48193151401, 2026-12-09): all 14 desktop checks, the whole suite inside the image
 (10349), and the screenshots show Plasma's desktop, full-screen MIA and her app windows. The frozen screen of earlier
 runs was the test's own relogin into Plasma, not the image. Left for his PC: the graphics card test and D9 there.

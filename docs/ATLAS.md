@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2321 files, 480,927 lines; 2321 files describe themselves; 25,391 of 25,537 classes and functions are documented.
+2323 files, 481,100 lines; 2323 files describe themselves; 25,401 of 25,547 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-877 files, 263,748 lines; 12,346 of 12,424 classes and functions documented
+878 files, 263,839 lines; 12,351 of 12,429 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -180,6 +180,7 @@
 - `core/change_history.py`: The lasting history of what MIA changed, with undo by time and subject (prompt 23's review, UI-3; DEC-0188; REQ-TRU-001, REQ-TRU-002; `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` sections 3 and 14). "Undo that" (core/undo_log.py) keeps the last 20 changes in memory, so it's for "oops, just 
 - `core/character_stats.py`: Real character stats (DEC-0028, the game layer's fourth piece): six RPG attributes, each 1 to 20, made from what the person has really done. Every point says where it came from.
 - `core/chat_redo.py`: Edit and Regenerate in Talk, as ChatGPT's chats have them (DEC-0306's chats): the person changes the last thing he said, or asks for her last answer again, and the exchange is replaced instead of added to.
+- `core/chat_titles.py`: A chat's name written by her model from its first exchange, as ChatGPT names one ("Bee facts for kids" rather than "Tell me something about bees for my"), DEC-0306's chats. Until it comes, and whenever it can't, the chat keeps the name made at once from his first words (server/app.py's phone_title).
 - `core/chat_worker.py`: Runs a single `AppContext.llm.chat_with_tools()` call off the GUI thread — docs/ROADMAP.md milestones 5.2/5.5. A blocking HTTP call to Ollama (core/llm_manager.py) on the GUI thread would freeze the whole app for the duration of every reply. This is the first module to need the scoped worker-thread 
 - `core/chickens_path.py`: Backyard chickens, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: homesteading skills "structure[d] as missions"): the coop and run, raising chicks, daily care and eggs, and the flock's health through the year. The egg checks pass from the flock book (core/flock.py, `SOURCE
 - `core/child_accounts.py`: Child accounts (2026-10-01): a young person in a household gets their own MIA, set up and looked after by a parent (their guardian).
@@ -888,7 +889,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,531 lines; 70 of 70 classes and functions documented
+2 files, 5,547 lines; 70 of 70 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1179,7 +1180,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1027 files, 132,379 lines; 10,638 of 10,706 classes and functions documented
+1028 files, 132,441 lines; 10,643 of 10,711 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1285,6 +1286,7 @@
 - `tests/test_character_stats.py`: Real character stats (DEC-0028): six attributes, 1 to 20, from skills (training) and the last 30 days (recent), never falling below training.
 - `tests/test_chat_project_tools.py`: Chats and their projects by voice (core/assistant_chat_project_actions.py): "this chat" is the turn's own conversation; it's put in a project by name (made when there's none, refused when several match), taken out with "none", renamed; a project is made, listed with its chats counted, and given inst
 - `tests/test_chat_redo.py`: Talk's Edit and Regenerate (core/chat_redo.py, server/app.py's /api/talk/redo): the latest exchange taken back and asked again, on the same or edited words, only when that turn changed nothing; a change, a card, a fixed reply or a journal session keeps it from being asked twice.
+- `tests/test_chat_titles.py`: A new chat named by her model from its first exchange (core/chat_titles.py): the answer cleaned to one short line, asked only for a chat still under its first name with one message of his and nothing private, put on only if he hasn't renamed it meanwhile; through the server, the name arrives after t
 - `tests/test_child_accounts.py`: Child accounts (core/child_accounts.py), 2026-10-01: a parent looks after a child's MIA; grown-up apps and tools say "ask a parent", the Assistant is told it's talking with a child, and the safety floor also asks the child to tell an adult.
 - `tests/test_chronicle.py`: The Chronicle (DEC-0028): each week (and year) told as a story from what really happened. Never made up, never a failure. And the game layer threads: the homestead (eggs once a day), music and wins.
 - `tests/test_chronicle_issue.py`: The Chronicles' weekly issue (build plan step 17, core/chronicle_issue.py): told from approved series events, oldest first; captions in code with the event named; lines from the model in the characters' voices; the Story Bible's five rules checked in code; Zac's approval marks the events as told and
@@ -2211,7 +2213,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,696 lines
+127 files, 24,700 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

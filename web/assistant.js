@@ -581,4 +581,8 @@
       if (!state.chat) history.replaceState(null, "", location.pathname);
     }
   }, { refreshOnChange: false, talk: false });
+  // A chat's name from her model arrives a few seconds after her reply (core/chat_titles.py): the list (and the
+  // open chat's title) are re-read when MIA's data changes, at most once a second.
+  let relist = 0;
+  MIA.onChange(() => { clearTimeout(relist); relist = setTimeout(loadList, 1000); });
 })();

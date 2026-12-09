@@ -689,7 +689,7 @@ SECURITY_HEADERS = {
 
 
 def create_app(context: AppContext) -> FastAPI:
-    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a turn's reply carries a job's checklist when it ran several changes (`steps`, core/job_steps.py) and whether it may be edited or asked again (`can_redo`; /api/talk/redo, core/chat_redo.py: only the latest exchange, only one that changed nothing); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; a turn from it never approves a card already waiting; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
+    """MIA's web server (FastAPI) for the phone, the glasses and the desktop's web view: sign-in sessions by bearer token (or a linked phone's device key), the access switch that turns away forwarded requests when phone access is off, every /api route (each runs on the signed-in person's own view, view_for), and the web front end served fresh at /web/. Your Data (/api/your-data, export and delete) and the sealed-files recovery key sit beside the security log here; the Theme Studio (now Appearance, with "Your look") reads /api/themes and asks /api/themes/design and /api/themes/picture for a theme from words or a picture (DEC-0136, DEC-0184, A7); the live stream (/api/live) also says what MIA is doing for her orb (a presence event: the state, and in a few words what a lookup is for, core/orb_state.py); a turn's reply carries a job's checklist when it ran several changes (`steps`, core/job_steps.py) and whether it may be edited or asked again (`can_redo`; /api/talk/redo, core/chat_redo.py: only the latest exchange, only one that changed nothing); a new chat is named by her model once the reply has gone (core/chat_titles.py); a page that asks (/api/voice/turn?split=1) gets the reply's first part voiced and the rest as text to voice while it plays (core/speech_split.py; only when this computer has a voice of its own for the rest); /api/knowledge/article also reads a PDF's page (`page`, from a source her answer named, core/show_source.py); /api/picture is the Picture of You (core/picture_of_you.py, DEC-0290); MIA paints through /api/art (DEC-0140), Portal Pictures is /api/portals, Look It Up Online is /api/lookup (DEC-0053), Trade Master is /api/trades (DEC-0149), Tracks is /api/tracks (DEC-0099), the second monitor's ambient view reads /api/ambient (core/ambient.py, DEC-0231), MIA Pocket (the 3DS, DEC-0299) has its own /api/pocket/v1 routes (pairing by a code, status, messages, the quest journal and the greenhouse read only; a turn from it never approves a card already waiting; core/pocket_pairing.py, core/pocket_view.py) and a gate that answers only those on its own listener's port, sensors send their readings to
     /api/sensors/reading with their own key (core/sensors.py), a sketch sent to /api/inventions/sketch is read in
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
@@ -1265,6 +1265,17 @@ def create_app(context: AppContext) -> FastAPI:
             if manager is not None and manager.get_conversation(conversation.conversation_id) is conversation:
                 manager.save()
 
+    def name_chat(conversation: Conversation, said: str, answer: str, first_name: str, view=None) -> None:
+        """A new chat's name from her model (core/chat_titles.py), asked outside the lock (it's slow) and put on the
+        chat inside it, unless he renamed it meanwhile; the screens hear on the main thread."""
+        from core import chat_titles
+
+        name = chat_titles.ask(context, said, answer)
+        with app.state.turn_lock:
+            manager = getattr(view if view is not None else context, "conversations", None)
+            if chat_titles.apply(manager, conversation, first_name, name):
+                publish_on_main_thread(context, "conversation.updated", conversation_id=conversation.conversation_id)
+
     def _private_conversation(conversation) -> bool:
         """Whether this conversation is off the record, the private journal, a private turn or a personal mode."""
         from core.life_notes import _private
@@ -1310,6 +1321,11 @@ def create_app(context: AppContext) -> FastAPI:
         reply_text = " ".join(replies)
         if turn.followup is not None:
             background.add_task(followup_locked, conversation, turn.followup, view)
+        from core import chat_titles
+
+        first_name = phone_title(transcript)
+        if chat_titles.wanted(conversation, first_name):  # her model names a new chat once the reply has gone
+            background.add_task(name_chat, conversation, transcript, reply_text, first_name, view)
         started = time.monotonic()
         # A page that asks (`split`, brainstorm 1.1(c)) gets the first part's audio now and voices the rest itself while
         # it plays (core/speech_split.py); the phone app gets the whole answer's audio as before.
