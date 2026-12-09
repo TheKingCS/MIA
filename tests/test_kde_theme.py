@@ -6,7 +6,8 @@ MIA OS's desktop look (D1, core/kde_theme.py): the Plasma files in os/plasma/ ar
 from Aquatic's tokens (so nobody hand-edits one look into two), every text colour reads at 4.5:1, every colour in the
 scheme comes from the theme or the fixed meaning colours, the frames carry the nine parts Plasma looks for with their
 blur masks, the default layout puts one taskbar along the bottom with Files and Terminal pinned, and the taskbar
-orb asks her companion what she's doing each second (D2).
+orb asks her companion what she's doing each second (D2); the Today card and status line ask every 15 s until she
+first answers.
 """
 
 from __future__ import annotations
@@ -82,3 +83,16 @@ def test_the_taskbar_orb_asks_her_companion_what_she_is_doing_each_second():
     assert "toolTipSubText: words" in qml
     for state in k.BUSY_STATES:
         assert f'"{state}"' in qml
+
+
+def test_the_today_card_and_status_line_ask_often_until_she_first_answers():
+    """At login Plasma draws them before her runtime is up: each re-reads every 15 s until she answers, then every
+    five minutes (the card said she wasn't running for five minutes in the VM test, run 48287529949)."""
+    from core import kde_theme as k
+
+    assert k.TODAY_WAITING_MS < k.TODAY_EVERY_MS
+    today = k.today_qml(k.palette())
+    assert f"interval: root.card.greeting ? {k.TODAY_EVERY_MS} : {k.TODAY_WAITING_MS}" in today
+    status = k.status_qml(k.palette())
+    assert f"interval: root.answered ? {k.TODAY_EVERY_MS} : {k.TODAY_WAITING_MS}" in status
+    assert "root.answered = !!card.greeting" in status

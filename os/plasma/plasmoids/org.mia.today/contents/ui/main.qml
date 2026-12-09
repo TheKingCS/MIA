@@ -16,7 +16,7 @@ PlasmoidItem {
         id: feed
         engine: "executable"
         connectedSources: ["/usr/lib/mia/os/files/mia-today"]
-        interval: 300000
+        interval: root.card.greeting ? 300000 : 15000
         onNewData: (source, data) => {
             try { root.card = JSON.parse(data["stdout"] || "{}") } catch (e) { root.card = {} }
         }

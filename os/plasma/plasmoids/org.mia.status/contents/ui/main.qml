@@ -10,6 +10,7 @@ PlasmoidItem {
     id: root
     property string line: ""
     property int needs: 0
+    property bool answered: false
     preferredRepresentation: fullRepresentation
     toolTipMainText: "MIA"
     toolTipSubText: line
@@ -18,11 +19,11 @@ PlasmoidItem {
     P5Support.DataSource {
         engine: "executable"
         connectedSources: ["/usr/lib/mia/os/files/mia-today"]
-        interval: 300000
+        interval: root.answered ? 300000 : 15000
         onNewData: (source, data) => {
             try {
                 const card = JSON.parse(data["stdout"] || "{}")
-                root.line = card.status || ""; root.needs = card.needs || 0
+                root.line = card.status || ""; root.needs = card.needs || 0; root.answered = !!card.greeting
             } catch (e) { root.line = ""; root.needs = 0 }
         }
     }

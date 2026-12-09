@@ -328,6 +328,10 @@ her apps' launchers and the eight desktop icons are D4's (they open her app wind
   now off at login in the image (he can still open it from the start menu). Run 48242414863 (all 14 yes, suite
   10349) still showed it: Plasma starts it from a kded module, not the autostart file first tried; the module is now
   turned off in /etc/xdg/kded5rc and the test prints whether it showed.
+- **Tenth VM run (48287529949): all 14 yes, suite 10349, Welcome Center not shown;** the desktop is clean. Its shot
+  showed one more thing: the Today card said "MIA isn't running yet" while she was up (Plasma draws it before her
+  runtime starts and it re-read only every five minutes). The card and the status line now ask every 15 s until she
+  first answers.
 - On his PC: **before the SSD**, optionally from the USB stick (question 3); **with the SSD**, as part of MV-01, the
   install the rest of the foundation already plans.
 
