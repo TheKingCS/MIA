@@ -138,10 +138,11 @@ jobs:
         run: |
           . ~/vm.sh
           pc b
-          # 10 minutes (run 48356922490 saw no prompt on PC B in 5: the results step now shows why from its whole log)
-          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase for" carry-me-anywhere-271828 600
+          # Once a recovery key is enrolled, systemd asks "passphrase or recovery key for disk" (runs 48356922490 and
+          # 48394880206 had the prompt on screen and waited for "passphrase for", which no longer matches).
+          SINCE=0 os/poc/vm/type_at_prompt.sh "assphrase( or recovery key)? for" carry-me-anywhere-271828 600
           up
-          check "PC B: his passphrase opened the drive, with no PIN asked" "! grep -qiE 'PIN' /tmp/serial-b.log"
+          check "PC B: his passphrase opened the drive, with no PIN asked" "! grep -qiE '(enter|tpm2?) PIN' /tmp/serial-b.log"
           as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -c "from core import at_rest; print(at_rest.unseal(open(\"/var/home/mia/sealed.txt\").read().strip()))"' | tee /tmp/opened.txt || true
           check "PC B: the file sealed on PC A opens" "grep -qx 'sealed on PC A' /tmp/opened.txt"
           as_mia 'systemctl --user start mia-runtime; sleep 20; systemctl --user is-active mia-runtime' || true
