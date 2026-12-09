@@ -12,6 +12,7 @@ window's words and place (gui/windows_today.py) are tested everywhere.
 
 import ctypes
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -163,7 +164,7 @@ def test_the_start_menu_is_rewritten_only_when_her_areas_changed(tmp_path):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the tray and RegisterHotKey are Windows' (the Windows CI runs it)")
-def test_the_real_tray_takes_a_hotkey_press_a_second_launch_and_opens_today(monkeypatch):
+def test_the_real_tray_takes_a_hotkey_press_a_launch_from_another_process_and_opens_today(monkeypatch):
     from PySide6.QtWidgets import QApplication
 
     from core.event_bus import EventBus
@@ -188,12 +189,20 @@ def test_the_real_tray_takes_a_hotkey_press_a_second_launch_and_opens_today(monk
             if pressed:
                 break
         assert pressed == ["ask"]
-        # a second launch for the Garage hands its request to this copy
-        assert windows_tray.hand_to_running(["main.py", "--page", "hub.html?area=garage"])
-        for _ in range(50):
+        # a second launch for the Garage (its own process, as a real one is) hands its request to this copy
+        import subprocess
+        import time
+
+        launch = subprocess.Popen([sys.executable, "-c",
+                                   "import sys; from PySide6.QtCore import QCoreApplication; app = QCoreApplication([]); "
+                                   "from gui.windows_tray import hand_to_running; "
+                                   "sys.exit(0 if hand_to_running(['main.py', '--page', 'hub.html?area=garage']) else 3)"],
+                                  cwd=str(Path(__file__).resolve().parent.parent))
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline and (launch.poll() is None or len(pressed) < 2):
             qt.processEvents()
-            if len(pressed) > 1:
-                break
+            time.sleep(0.02)
+        assert launch.wait(5) == 0
         assert pressed == ["ask", "page hub.html?area=garage"]
         # one of her notifications, with no window open: shown in the tray without an error
         context.events.publish("notification.created", notification=SimpleNamespace(title="Test", message="Hello"))

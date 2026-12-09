@@ -145,6 +145,7 @@ def _windows_folders() -> dict[str, Path]:
 
 
 PC_DISK_ROOT = Path("/run/mia-pc")  # where the system helper opens one of the PC's own disks he approved
+PC_DISK_PREFIX = "/run/mia-pc/"  # the same, as lsblk writes it (Path's str would be backslashed on Windows)
 
 
 def drives() -> list[Path]:
@@ -170,14 +171,15 @@ LSBLK_COLUMNS = "PATH,TYPE,FSTYPE,RM,TRAN,MOUNTPOINTS,LABEL,SIZE"
 
 def _shown_mounted(node: dict) -> bool:
     """Pure logic. Whether lsblk shows this device or anything in it mounted outside PC_DISK_ROOT (her own drive)."""
-    here = [m for m in (node.get("mountpoints") or []) if m and not str(m).startswith(str(PC_DISK_ROOT) + "/")]
+    here = [m for m in (node.get("mountpoints") or []) if m and not str(m).startswith(PC_DISK_PREFIX)]
     return bool(here) or any(_shown_mounted(child) for child in node.get("children") or [])
 
 
 def pc_disks_from(lsblk_json: str) -> list[dict]:
     """Pure logic. The PC's own disks from `lsblk --json -o LSBLK_COLUMNS`: each with a filesystem, on a disk that
     isn't her drive (nothing on it mounted) and isn't removable or USB. Each: device, label, size, filesystem, whether
-    it's open now, and `locked` for one BitLocker keeps shut. The system helper decides again for itself."""
+    it's open now, and `locked` for one BitLocker keeps shut. lsblk's paths are compared as it writes them
+    (PC_DISK_PREFIX), so the same answer on any machine. The system helper decides again for itself."""
     import json
 
     try:
@@ -194,7 +196,7 @@ def pc_disks_from(lsblk_json: str) -> list[dict]:
                 continue
             found.append({"device": node.get("path") or "", "label": node.get("label") or "",
                           "size": node.get("size") or "", "filesystem": kind, "locked": kind == "bitlocker",
-                          "open": any(str(m or "").startswith(str(PC_DISK_ROOT) + "/")
+                          "open": any(str(m or "").startswith(PC_DISK_PREFIX)
                                       for m in node.get("mountpoints") or [])})
     return found
 
