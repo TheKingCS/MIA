@@ -117,30 +117,28 @@ def test_on_windows_the_window_tools_go_to_windows_own_functions(monkeypatch):
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows' own window functions (the Windows CI runs it)")
 def test_a_real_window_is_listed_arranged_and_closed():
     import ctypes
+    import time
 
-    from PySide6.QtWidgets import QApplication, QWidget
+    from tests.real_window import RealWindow
 
-    qt = QApplication.instance() or QApplication([])
-    widget = QWidget()
-    widget.setWindowTitle("MIA window test 4711")
-    widget.resize(400, 300)
-    widget.show()
-    for _ in range(20):
-        qt.processEvents()
-    mine = next(w for w in ww.windows() if w["title"] == "MIA window test 4711")
-    hwnd = int(mine["id"])
-    ww.act(mine, "left")
-    qt.processEvents()
-    left, top, right, bottom = ww.Win32().work_area(hwnd)
-    listed = next(w for w in ww.windows() if w["id"] == mine["id"])
-    assert abs(listed["x"] - left) <= 16 and abs(listed["width"] - (right - left) // 2) <= 32
-    ww.act(mine, "minimize")
-    qt.processEvents()
-    assert ctypes.windll.user32.IsIconic(ctypes.c_void_p(hwnd))
-    ww.act(mine, "restore")
-    qt.processEvents()
-    assert not ctypes.windll.user32.IsIconic(ctypes.c_void_p(hwnd))
-    ww.act(mine, "close")
-    for _ in range(20):
-        qt.processEvents()
-    assert not widget.isVisible()
+    window = RealWindow("MIA window test 4711")
+    try:
+        assert window.wait_for("shown"), window.said
+        mine = next(w for w in ww.windows() if w["title"] == "MIA window test 4711")
+        hwnd = int(mine["id"])
+        ww.act(mine, "left")
+        time.sleep(0.5)
+        left, top, right, bottom = ww.Win32().work_area(hwnd)
+        listed = next(w for w in ww.windows() if w["id"] == mine["id"])
+        assert abs(listed["x"] - left) <= 16 and abs(listed["width"] - (right - left) // 2) <= 32
+        ww.act(mine, "minimize")
+        time.sleep(0.5)
+        assert ctypes.windll.user32.IsIconic(ctypes.c_void_p(hwnd))
+        ww.act(mine, "restore")
+        time.sleep(0.5)
+        assert not ctypes.windll.user32.IsIconic(ctypes.c_void_p(hwnd))
+        ww.act(mine, "close")
+        assert window.wait_for("closed"), window.said
+    finally:
+        problems = window.close()
+    assert "Traceback" not in problems, problems

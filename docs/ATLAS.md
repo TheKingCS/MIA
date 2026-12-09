@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2336 files, 484,554 lines; 2336 files describe themselves; 25,640 of 25,786 classes and functions are documented.
+2337 files, 484,614 lines; 2337 files describe themselves; 25,646 of 25,792 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-883 files, 265,634 lines; 12,463 of 12,541 classes and functions documented
+883 files, 265,635 lines; 12,463 of 12,541 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1187,7 +1187,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1034 files, 133,470 lines; 10,737 of 10,805 classes and functions documented
+1035 files, 133,529 lines; 10,743 of 10,811 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1199,6 +1199,7 @@
 - `tests/intelligence_bench.py`: Zac's Intelligence Benchmark (docs/INTELLIGENCE_BENCHMARK.md, Draft 1, 2026-10-30): every question MIA should be able to answer, by ID. Pure data, shared by the routing audit (tools/bench_audit.py), the unit tests and the live bench on the PC's model (tests/live_model_check.py).
 - `tests/live_model_check.py`: Golden-set regression check for the Assistant's tool-gating/grounding decision (`modules.assistant.module.build_chat_request()`) against a REAL running Ollama server — milestone 5.11. Not a pytest test (no `test_` prefix, so pytest never collects it): every prior round of this kind of verification (
 - `tests/live_sweep_corpus.py`: The everyday phrasings tools/live_sweep.py asks through the whole turn on the PC's model, by area: the ones the sweeps of 2026-11-25 found answered wrong, kept so each fix stays checked against the real model, plus a few conversations (a list of turns in one conversation). Not a pytest test (no `tes
+- `tests/real_window.py`: A real Windows window for the Windows-only tests of her hands (core/win_windows.py, core/win_controls.py, core/desktop_hands.py). The suite draws Qt off-screen (tests/conftest.py), where Windows can't see a window at all, so the window is shown by a separate Python in Qt's normal Windows mode: run a
 - `tests/run_module.py`: tests/run_module.py
 - `tests/test_accessibility.py`: Accessibility (core/accessibility.py, gui/theme_manager.py, gui/read_aloud.py), 2026-10-01: text size, high contrast, and reading a screen aloud; each person's own.
 - `tests/test_accounts_households.py`: Accounts and households (2026-10-01): sign in with an email, recover a forgotten password with a recovery code, and share household things only after joining a household with a current member's approval (core/profile_manager.py, core/household_manager.py, core/personal_data.py).

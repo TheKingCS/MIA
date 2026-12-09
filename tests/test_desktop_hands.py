@@ -151,42 +151,18 @@ def test_utf16_units_cover_letters_beyond_the_keyboard():
 def test_a_real_window_is_clicked_and_typed_into():
     import time
 
-    from PySide6.QtWidgets import QApplication, QLineEdit, QPushButton, QVBoxLayout, QWidget
+    from tests.real_window import RealWindow
 
-    qt = QApplication.instance() or QApplication([])
-    widget = QWidget()
-    widget.setWindowTitle("MIA hands test 4713")
-    layout = QVBoxLayout(widget)
-    field = QLineEdit()
-    button = QPushButton("Big button")
-    button.setMinimumHeight(80)
-    clicks = []
-    button.clicked.connect(lambda: clicks.append(True))
-    layout.addWidget(field)
-    layout.addWidget(button)
-    widget.resize(500, 300)
-    widget.show()
-    widget.activateWindow()
-    widget.raise_()
-    for _ in range(30):
-        qt.processEvents()
-    hands = dh.WinInput()
+    window = RealWindow("MIA hands test 4713")
     try:
-        middle = button.mapToGlobal(button.rect().center())
-        ratio = button.devicePixelRatioF()
-        hands.click(int(middle.x() * ratio), int(middle.y() * ratio))
-        deadline = time.monotonic() + 5
-        while not clicks and time.monotonic() < deadline:
-            qt.processEvents()
-        assert clicks
-        field.setFocus()
-        widget.activateWindow()
-        for _ in range(10):
-            qt.processEvents()
+        assert window.wait_for("shown"), window.said
+        hands = dh.WinInput()
+        hands.click(*window.middle("field"))
+        time.sleep(0.3)
         hands.type("héllo")
-        deadline = time.monotonic() + 5
-        while field.text() != "héllo" and time.monotonic() < deadline:
-            qt.processEvents()
-        assert field.text() == "héllo"
+        assert window.wait_for("text héllo"), window.said
+        hands.click(*window.middle("button"))
+        assert window.wait_for("clicked"), window.said
     finally:
-        widget.close()
+        problems = window.close()
+    assert "Traceback" not in problems, problems

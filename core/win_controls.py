@@ -148,11 +148,12 @@ class Element:
         self._children = None
 
     def children(self) -> list["Element"]:
-        """Its children in the control view (what screen readers show), read once."""
+        """Its children in the control view (what screen readers show), read once; the walker answers a NULL
+        pointer (falsy, not None) after the last one."""
         if self._children is None:
             walker = self.uia.ControlViewWalker
             found, child = [], walker.GetFirstChildElement(self.element)
-            while child is not None and len(found) < LIMIT:
+            while child and len(found) < LIMIT:  # a NULL COM pointer (no more siblings) is falsy, not None
                 found.append(Element(self.uia, child))
                 child = walker.GetNextSiblingElement(child)
             self._children = found

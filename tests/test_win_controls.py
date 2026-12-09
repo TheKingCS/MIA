@@ -102,61 +102,22 @@ def test_on_windows_the_controls_tools_go_to_ui_automation(monkeypatch):
         da.press("Ledger", {"path": "0", "role": "push button", "name": "Save"})
 
 
-def _in_another_process(qt, code: str) -> dict:
-    """Runs `code` (which prints one JSON line) in a separate Python while this one keeps its window answering, as
-    MIA's own window would be when she reads another program; its answer."""
-    import json
-    import subprocess
-    import time
-    from pathlib import Path
-
-    done = subprocess.Popen([sys.executable, "-c", "import json; from core import win_controls as wc; " + code],
-                            cwd=str(Path(__file__).resolve().parent.parent), stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True)
-    deadline = time.monotonic() + 60
-    while done.poll() is None and time.monotonic() < deadline:
-        qt.processEvents()
-        time.sleep(0.02)
-    out, err = done.communicate(timeout=10)
-    assert done.returncode == 0, err[-2000:]
-    return json.loads(out.strip().splitlines()[-1])
-
-
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows' UI Automation (the Windows CI runs it)")
 def test_a_real_windows_button_is_pressed_and_field_filled_through_ui_automation():
-    import json
+    from tests.real_window import RealWindow
 
-    from PySide6.QtWidgets import QApplication, QLineEdit, QPushButton, QVBoxLayout, QWidget
-
-    qt = QApplication.instance() or QApplication([])
-    widget = QWidget()
-    widget.setWindowTitle("MIA controls test 4712")
-    layout = QVBoxLayout(widget)
-    field = QLineEdit()
-    field.setAccessibleName("Customer name")
-    button = QPushButton("Say hello")
-    pressed = []
-    button.clicked.connect(lambda: pressed.append(True))
-    layout.addWidget(field)
-    layout.addWidget(button)
-    widget.show()
-    for _ in range(30):
-        qt.processEvents()
     title = "MIA controls test 4712"
+    window = RealWindow(title)
     try:
-        read = _in_another_process(qt, f"print(json.dumps(wc.outline({title!r})))")
+        assert window.wait_for("shown"), window.said
+        read = wc.outline(title)
         controls = {c["name"]: c for c in read["controls"]}
         hello, name = controls["Say hello"], controls["Customer name"]
         assert hello["role"] == "push button" and name["role"] == "text"
-        args = json.dumps([title, hello["path"], hello["role"], hello["name"]])
-        assert _in_another_process(qt, f"print(json.dumps(wc.press(*json.loads({args!r}))))")["ok"]
-        for _ in range(30):
-            qt.processEvents()
-        assert pressed
-        args = json.dumps([title, name["path"], name["role"], name["name"], "Ada"])
-        assert _in_another_process(qt, f"print(json.dumps(wc.fill(*json.loads({args!r}))))")["ok"]
-        for _ in range(30):
-            qt.processEvents()
-        assert field.text() == "Ada"
+        assert wc.press(title, hello["path"], hello["role"], hello["name"])["ok"]
+        assert window.wait_for("clicked"), window.said
+        assert wc.fill(title, name["path"], name["role"], name["name"], "Ada")["ok"]
+        assert window.wait_for("text Ada"), window.said
     finally:
-        widget.close()
+        problems = window.close()
+    assert "Traceback" not in problems, problems
