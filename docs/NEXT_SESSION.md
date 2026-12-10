@@ -36,7 +36,8 @@ offline, naming only the packs installed on his shelf. A staged walkthrough "Bui
 (core/salvage_rocket_path.py): four stages, the minutes to boil a gallon counted; and "Build a solar water heater"
 (core/salvage_solar_heat_path.py): four stages, the day's rise counted; and "Build a pedal generator"
 (core/salvage_pedal_path.py): four stages, the volts a 1,000 rpm and the charging amps counted; and "Build a creek generator"
-(core/salvage_hydro_path.py): four stages, the fall, the flow and the first amps counted. **What can I build with what I've got** (core/junk_pile.py,
+(core/salvage_hydro_path.py): four stages, the fall, the flow and the first amps counted; and "Build a ram pump" (core/salvage_ram_path.py): water lifted
+with no power, the fall and the delivery counted. **What can I build with what I've got** (core/junk_pile.py,
 `salvage_from_parts`, and first on the Salvage tab): try "I have an old bike, a treadmill motor and a car battery,
 what can I build?" or "what can I build with my junk?" (it reads salvage parts in your inventory too). Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the

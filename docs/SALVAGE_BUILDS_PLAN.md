@@ -59,6 +59,7 @@ core/build_calcs.py rather than by the model.
 | — | "Build a solar water heater" walkthrough (core/salvage_solar_heat_path.py): spot and weight, strip and blacken the tank, box and tempered glass, relief and mixing valves and the day's rise (°F counted) | built 2026-12-10 |
 | — | "Build a pedal generator" walkthrough (core/salvage_pedal_path.py): choose and test the generator (volts counted), stand and guarded roller, diode, fuse and meter, an hour's charge (amps counted) | built 2026-12-10 |
 | — | "Build a creek generator" walkthrough (core/salvage_hydro_path.py): fall, flow (both counted) and the water's rights, screened intake and pipe, wheel with dump load, first run (amps counted) | built 2026-12-10 |
+| — | "Build a ram pump" walkthrough (core/salvage_ram_path.py): fall (counted) and the water's rights, a straight rigid drive pipe, the ram from fittings tuned to beat, delivery to the tank (gallons a minute counted) | built 2026-12-10 |
 | — | What he could build with what he's got: core/junk_pile.py, `salvage_from_parts` (Power, observe) and the Salvage tab's first entry: his parts from his words and his inventory matched to the builds, ready or one part short, with what each also needs, its walkthrough and its question, and his land's say. The parts finder now lets the longest match win ("windshield washer pump") | built 2026-12-10 |
 | — | Read more offline: each answer names the installed offline packs that cover the build (improvise.read_more) | built 2026-12-10 |
 
