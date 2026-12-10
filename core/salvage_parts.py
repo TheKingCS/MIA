@@ -23,16 +23,17 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class Part:
-    """One kind of salvaged part. `kind` is pump, drive, generator, store, pipe or material. Numbers are None when they don't apply:
-    `suction_ft` how far it pulls water up from below it (0 for one that must sit in the water), `head_ft` the
-    highest it pushes water (its shut-off head), `gpm` its usual flow at low head, `rpm` the shaft speed it wants
-    (low, high), `volts` and `watts` what it runs on (or, for a drive, what it gives). `potable` is whether it can
-    carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds the rest: a
-    store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water pump" is a
-    coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for what makes
-    power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock, "glazing" for glass
-    that can cover a solar collector, "stove" for what a part is in a stove (a tube, the chamber, a body, or never
-    inside the fire)."""
+    """One kind of salvaged part. `kind` is pump, drive, generator, panel, store, pipe or material. Numbers are None
+    when they don't apply: `suction_ft` how far it pulls water up from below it (0 for one that must sit in the
+    water), `head_ft` the highest it pushes water (its shut-off head), `gpm` its usual flow at low head, `rpm` the
+    shaft speed it wants (low, high), `volts` and `watts` what it runs on (or, for a drive, what it gives). `potable`
+    is whether it can carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds
+    the rest: a store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water
+    pump" is a coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for
+    what makes power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock,
+    "glazing" for glass that can cover a solar collector, "danger_first" for a part whose dangers come before
+    anything else (a microwave's transformer, lithium cells), "stove" for what a part is in a stove (a tube, the
+    chamber, a body, or never inside the fire)."""
 
     key: str
     name: str
@@ -335,6 +336,82 @@ PARTS: tuple[Part, ...] = (
                     "explodes",),
          dangers=("an 'empty' tank still holds enough gas to explode when cut",),
          extras={"stove": "body"}),
+    Part("microwave_transformer", "a microwave oven's transformer (and the microwave itself)",
+         ("microwave(?: oven)?(?:'s)? transformer", "\\bmot\\b", "microwave ovens?", "old microwaves?"),
+         "material", "a heavy transformer that steps mains up to about 2,000 V for the magnetron, beside a capacitor "
+         "that holds a deadly charge after it's unplugged",
+         good_for=("its fan motor, turntable motor, switches and wire",
+                   "the transformer's iron core, rewound with thick wire, for a spot welder, but only by someone "
+                   "trained in mains work"),
+         never_for=("running the transformer as it comes: its 2,000 V output kills at once, and many people have died "
+                    "trying 'fractal burning' with one",),
+         dangers=("the high-voltage capacitor can hold a lethal charge long after unplugging: never open one unless "
+                  "you know how to discharge it safely",
+                  "the magnetron's ceramic may contain beryllium oxide: never break or grind it"),
+         extras={"danger_first": True}),
+    Part("fridge_compressor", "a refrigerator or freezer compressor",
+         ("(?:fridge|refrigerator|freezer|air ?conditioner|a/?c) compressor", "compressor from (?:a|an|the|my|old) "
+          "(?:fridge|refrigerator|freezer)"),
+         "pump", "a sealed motor-and-pump that moves refrigerant; out of the fridge it pumps air",
+         needs=("the refrigerant recovered by a licensed technician before any line is cut (venting it is illegal in "
+                "many places)", "its oil drained and a filter on its intake"),
+         good_for=("a small vacuum pump (vacuum bagging, degassing, a vacuum chamber)",
+                   "a quiet low-flow air pump, with a tank and a pressure switch"),
+         never_for=("water: it's made for gas and oil, and water ruins it",
+                    "high-pressure air without a rated tank and a relief valve"),
+         dangers=("the pressure in a closed line or tank: a relief valve before any tank",
+                  "oil mist from its outlet: a filter, and never breathe it"),
+         volts="120 V AC"),
+    Part("satellite_dish", "a satellite TV dish",
+         ("satellite dish(?:es)?", "dish antenna", "tv dish"),
+         "material", "a shallow metal or plastic dish that focuses whatever it catches onto a point",
+         good_for=("a solar cooker or kettle heater once lined with mirror film (it focuses enough sun to boil "
+                   "water)", "a rain collector or a parabolic microphone"),
+         never_for=("leaving mirrored and pointed at the sun unattended: it starts fires and melts plastic",),
+         dangers=("a mirrored dish's focus burns skin and blinds instantly: welding-dark glasses, and never look "
+                  "into it or put a hand at its focus",)),
+    Part("solar_panel", "an old solar panel",
+         ("solar panels?", "pv panels?", "photovoltaic panels?", "solar modules?"),
+         "panel", "a panel that makes DC in daylight: about 20 V open-circuit for a '12 V' panel, more for house "
+         "panels (30 to 50 V)",
+         needs=("a charge controller between it and any battery", "its watts and volts read from its label, then "
+                "checked with a meter in full sun"),
+         good_for=("charging a 12 V battery through a controller", "running a 12 V pump directly by day"),
+         never_for=("wiring straight to a battery with no controller: it overcharges it",),
+         dangers=("panels make power whenever light hits them: cover one before working on its wires",
+                  "several in series reach dangerous DC voltages, which arc and don't let go"),
+         volts="18 to 50 V DC", watts=100),
+    Part("lithium_cells", "lithium cells from laptop, drill or e-bike batteries",
+         ("18650s?", "lithium cells?", "laptop batter(?:y|ies)", "drill batter(?:y|ies)", "power tool batter(?:y|ies)",
+          "e-?bike batter(?:y|ies)", "li-?ion batter(?:y|ies)"),
+         "drive", "rechargeable lithium-ion cells, 3.6 V each, packed in series and parallel",
+         needs=("a battery management board (BMS) for any pack you build", "every cell tested for voltage and "
+                "capacity first, and one under 2.5 V thrown out"),
+         good_for=("a small power bank or light with a bought BMS and charger", "reusing a whole tool pack on its "
+                   "own tool"),
+         never_for=("charging without a BMS, or mixing old and new cells",),
+         dangers=("a shorted, punctured or overcharged cell burns fiercely and can't be put out with water: build "
+                  "and charge on a non-flammable surface, never indoors unattended",
+                  "spot-weld or use holders; never solder straight onto a cell"),
+         extras={"danger_first": True}),
+    Part("golf_cart_batteries", "golf-cart batteries",
+         ("golf ?cart batter(?:y|ies)", "6 ?v(?:olt)? batter(?:y|ies)", "forklift batter(?:y|ies)",
+          "deep[- ]cycle batter(?:y|ies)"),
+         "drive", "6 V deep-cycle lead-acid batteries made to be drained and recharged daily",
+         needs=("pairs in series for 12 V, fours for 24 V", "watering with distilled water, and a charge "
+                "controller set for flooded lead-acid"),
+         good_for=("an off-grid battery bank: far longer-lived than car batteries for daily use",),
+         never_for=("being left flat: a lead-acid battery left discharged sulphates and dies",),
+         dangers=("acid: goggles and gloves when watering", "hydrogen while charging: a vented box, no sparks",
+                  "about 60 lb each: lift with your legs"),
+         volts="6 V DC"),
+    Part("starter_motor", "a car's starter motor",
+         ("starter motors?", "(?:car|truck)(?:'s)? starters?"),
+         "drive", "a powerful 12 V motor made to run for seconds, not minutes",
+         good_for=("short, heavy jobs on a 12 V battery: a winch, a log splitter's quick pull",),
+         never_for=("anything that runs for minutes: it overheats", "a generator: spun, it makes little"),
+         dangers=("it draws 100 to 200 A: heavy cable and a fuse, and its gear and shaft snatch fingers",),
+         volts="12 V DC", watts=1500),
     Part("pvc_pipe", "PVC pipe (for blades)",
          ("pvc pipe", "pvc", "drain pipe", "sewer pipe"),
          "material", "plastic pipe; cut lengthwise, a 6 to 10 in pipe gives curved blades already shaped like a "
@@ -426,8 +503,11 @@ def limits(part: Part) -> str:
 
 def card(part: Part) -> str:
     """Pure logic. One part said whole: what it is, its numbers, what it needs, what it's good and never for, its
-    dangers and what to do to it first."""
+    dangers and what to do to it first; a part that can kill (`extras["danger_first"]`: a microwave's transformer,
+    lithium cells) says its dangers right after what it is."""
     out = [f"{part.name[0].upper()}{part.name[1:]} is {part.what}."]
+    if part.extras.get("danger_first") and part.dangers:
+        out.append("Careful first: " + _list(part.dangers) + ".")
     numbers = limits(part)
     if numbers:
         out.append(numbers)
@@ -437,7 +517,7 @@ def card(part: Part) -> str:
         out.append("Good for " + _list(part.good_for) + ".")
     if part.never_for:
         out.append("Not for " + _list(part.never_for) + ".")
-    if part.dangers:
+    if part.dangers and not part.extras.get("danger_first"):
         out.append("Careful: " + _list(part.dangers) + ".")
     if part.prep:
         out.append("First: " + _list(part.prep) + ".")

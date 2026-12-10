@@ -28,7 +28,9 @@ finished by evidence (his average wind, the generator's volts spun at a known sp
 `rig_filter`): S5's list is done. **S6:** power from a creek (core/hydro_power.py, `rig_hydro`), with his creek's
 flow kept beside its fall ("my creek runs 40 gallons a minute"). **S7:** "what could my land give me?"
 (core/land_options.py, `land_options`): his well, creek, wind and roof from his records, in numbers, and what to measure. **S8:** all of it on the
-Power screen's Salvage tab too (web/power.js), so it works without voice. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
+Power screen's Salvage tab too (web/power.js), so it works without voice. The parts catalogue gained a
+microwave's transformer, a fridge compressor, a satellite dish, solar panels, lithium cells, golf-cart batteries and a
+starter motor; the ones that can kill say their dangers first. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

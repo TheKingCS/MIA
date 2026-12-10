@@ -3878,7 +3878,15 @@ _OWN_TOOLS = (
                                 r"(?:with|from|out of)|what (?:is|'s) (?:an? |the )?[^?]{0,30}\b(?:good for|useful for)|is "
                                 r"(?:an? |my |the |this )?[^?]{0,40}\bgood for anything)\b[^?]{0,50}\b(?:pumps?|motors?|"
                                 r"engines?|batter(?:y|ies)|barrels?|drums?|totes?|radiators?|water heaters?|hoses?|bikes?|"
-                                r"bicycles?|treadmills?)\b[^?]{0,60}\s*[?.!]*\s*$", re.I), True),
+                                r"bicycles?|treadmills?|microwaves?|compressors?|satellite dish(?:es)?|dish(?:es)?|solar panels?|panels?|18650s?|"
+                                r"cells?|starter motors?|transformers?)\b[^?]{0,60}\s*[?.!]*\s*$", re.I), True),
+    # the part first: "what can I use laptop batteries for?", "is an old satellite dish good for anything?"
+    ("salvage_part", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could) (?:i|we) use|is|are) (?:an? |my |the |this |"
+                                r"these |old |some |used )*[^?]{0,30}\b(?:pumps?|motors?|engines?|batter(?:y|ies)|"
+                                r"barrels?|drums?|radiators?|water heaters?|treadmills?|microwaves?(?: ovens?)?|"
+                                r"compressors?|satellite dish(?:es)?|solar panels?|18650s?|lithium cells?|transformers?)"
+                                r"\s+(?:for|good for anything|any good|worth keeping|useful for anything)\s*[?.!]*\s*$",
+                                re.I), True),
     # a well's and a house's water system (core/water_system, a sweep 2026-12-02), only for a figure its table has
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size (?:pressure tank|pipe|water line|pump)[^?]{0,50}?|how big (?:a |of a )?"
                               r"(?:pressure tank|pump|pipe)[^?]{0,50}?|what should (?:my|the) (?:well )?pressure switch be set (?:at|"

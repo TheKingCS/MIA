@@ -11,7 +11,8 @@ until cleaned), with what works instead; the safety stops said first whenever th
 his words here, never a question that isn't one of these. The windmill (S3, core/wind_sums.py): the wind's power,
 the rotor's speed, where a generator starts charging, the step-up it needs, the wire to the battery, and each
 junkyard generator judged honestly. His land (S4): his records fill only what his words left out, said as his
-records, and setting them keeps each number in range.
+records, and setting them keeps each number in range. Junk that can kill (a microwave's transformer, lithium
+cells) says its dangers first, and questions that name the part first reach its card.
 """
 
 from types import SimpleNamespace
@@ -39,7 +40,7 @@ def test_the_water_sums_match_the_usual_figures():
     assert ws.daily_gallons(2, {"goat": 2, "chicken": 10}) == 2 * 5 + 6 + 1
 
 
-def test_parts_are_found_by_the_names_people_use_the_most_particular_first_generators_and_blade_stock_too():
+def test_parts_are_found_by_the_names_people_use_the_most_particular_first_of_every_kind_panels_too():
     assert [p.key for p in sp.find("I could take the water pump out of an old truck to use for my well")] == \
         ["coolant_pump"]
     assert [p.key for p in sp.find("a car battery, a bike and an RV pump")] == ["car_battery", "bicycle", "rv_pump"]
@@ -48,7 +49,7 @@ def test_parts_are_found_by_the_names_people_use_the_most_particular_first_gener
     for part in sp.PARTS:
         for words in ("names", "needs", "good_for", "never_for", "dangers", "prep"):
             assert isinstance(getattr(part, words), tuple), (part.key, words)  # never a bare string
-        assert part.kind in ("pump", "drive", "store", "pipe", "generator", "material")
+        assert part.kind in ("pump", "drive", "store", "pipe", "generator", "panel", "material")
 
 
 def test_a_parts_card_says_what_it_really_is_its_limits_and_its_dangers():
@@ -217,3 +218,26 @@ def test_setting_his_land_keeps_each_number_in_range_and_a_bank_only_at_12_24_or
     kept.clear()
     said = ta._action_set_preparedness(SimpleNamespace(), {"battery_volts": 36, "average_wind_mph": 90})
     assert kept == {} and "12, 24 or 48" in said
+
+
+def test_junk_that_can_kill_says_its_dangers_right_after_what_it_is():
+    microwave = im.part_said("what can I do with an old microwave oven")
+    assert microwave.index("Careful first") < microwave.index("Good for")
+    assert "lethal charge" in microwave and "beryllium" in microwave and "2,000 V" in microwave
+    cells = im.part_said("what can I use laptop batteries for")
+    assert cells.index("Careful first") < cells.index("Good for") and "BMS" in cells
+    assert [p.key for p in sp.find("a fridge compressor, a satellite dish and old solar panels")] == \
+        ["fridge_compressor", "satellite_dish", "solar_panel"]
+    assert sp.find("what can I do with my sourdough starter") == []
+
+
+@pytest.mark.parametrize("words", ["what can I use laptop batteries for", "is an old satellite dish good for anything",
+                                   "are golf cart batteries worth keeping", "what could I make with a fridge compressor"])
+def test_naming_the_junk_first_or_last_reaches_its_card(words):
+    assert assistant_turn._own_tool_for(SimpleNamespace(), words)[0] == "salvage_part"
+
+
+@pytest.mark.parametrize("words", ["what can I do with my sourdough starter", "what can I use my free time for",
+                                   "what can I make with a dish"])
+def test_a_starter_a_dish_or_free_time_never_reach_a_parts_card(words):
+    assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "salvage_part"

@@ -558,7 +558,8 @@ def part_said(words: str) -> Optional[str]:
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
     rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
-    (core/hydro_power.py), land_options (core/land_options.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    (core/hydro_power.py), land_options (core/land_options.py) and salvage_part (the Power app's, power domain):
+    read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
