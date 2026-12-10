@@ -46,8 +46,8 @@ well with no power?", "is my place windy enough for a windmill?", "is it safe to
 tote, what can I use it for?" and "how far along am I with my windmill?". **Survival sweep (2026-12-10, tests/test_survival_sweep.py)**: of 40
 "power's out / living off what you have" questions, 36 now reach code (24 before), with their safety lines: try "can I run a
 generator in the garage?", "how do I hook a generator up to my house safely?", "how do I purify water with sunlight?",
-"how do I preserve meat without a fridge?" and "how much rice and beans for a family of 4 for a month?". Still the
-model's: how long chickens go without food. Ideas for after:
+"how do I preserve meat without a fridge?" and "how much rice and beans for a family of 4 for a month?". "How long can
+chickens go without food?" too (37 of 40). Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

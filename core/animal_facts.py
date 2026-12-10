@@ -13,7 +13,7 @@ land-grant extension guides, said as typical:
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
-  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **when to order chicks**
+  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **when to order chicks**
   (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
@@ -177,6 +177,11 @@ WATER_FROZEN = ("Keeping the hens' water open in a freeze: a heated base under a
                 "waterer, on a GFCI outlet with the cord out of their reach; or two waterers swapped morning and "
                 "evening, the frozen one thawing inside. A black rubber pan in the sun thaws first. Never a heat lamp "
                 "for it: they start coop fires.")
+HENS_WITHOUT = ("Hens can live a few days without feed, but even a day or two without it can throw them into a molt and "
+                "stop the eggs for weeks; water matters more: a day without it in summer heat can kill them, and they "
+                "stop laying sooner. Going away, leave more feed than they'll eat (about 1/4 lb a hen a day) and "
+                "double the water, in two waterers in the shade so one tipped over isn't all of it, or have someone "
+                "check them each day.")
 ORDER_CHICKS = ("Order chicks in January or February: hatcheries sell out of the popular breeds early. Chicks arriving "
                 "in March to May are feathered and outside by early summer and laying by fall (about 18 to 24 weeks); "
                 "have the brooder set up and at 95 F the day before they come.")
@@ -408,7 +413,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
     with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
-    water in a freeze, when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
+    water in a freeze, hens left without food or water (`HENS_WITHOUT`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own)."""
     today = today or date.today()
@@ -465,6 +470,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:chickens?|hens?|flock|coop)\b", said, re.I) and re.search(r"\bwater\w*\b[^?]*\bfreez\w*|"
                                                                                 r"\bfreez\w*\b[^?]*\bwater", said, re.I):
         return WATER_FROZEN
+    if re.search(r"\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|last|survive|be left|live|manage)\b[^?]*\bwithout (?:any )?"
+                 r"(?:food|feed|water)\b", said, re.I):  # a survival sweep, 2026-12-10: it went to the model
+        return HENS_WITHOUT
     if re.search(r"\b(?:order|buy|get)\b[^?]*\bchicks\b", said, re.I) and re.search(r"\bwhen\b", said, re.I):
         return ORDER_CHICKS
     if re.search(r"\b(?:bees?|hives?|beehives?)\b", said, re.I) and re.search(r"\bwinter\w*\b|\bto bed\b", said, re.I):

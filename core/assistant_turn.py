@@ -2518,6 +2518,9 @@ _OWN_TOOLS = (
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
+        # a survival sweep, 2026-12-10: hens without food or water
+        r"how long (?:can|will|do|does|could) (?:my |the |our )?(?:chickens|hens|chicken|hen|flock) (?:go|last|survive|"
+        r"be left|live)(?: for)? without (?:any )?(?:food|feed|water)(?: (?:or|and) (?:food|feed|water))?|"
         # a whole-turn sweep, 2026-12-03: these went to the model
         r"how many (?:rabbits|kits|bunnies|fryers|litters) (?:does|do|can|will) (?:a|one|my|each|the) (?:doe|"
         r"rabbit|female rabbit|rabbit doe) (?:have|raise|give|produce|make)(?: (?:a|per|each|in a) year)?|how many "

@@ -4,7 +4,7 @@ through whole turns with a stubbed model; the ones the code could answer, or sho
 Each is routed by `core.assistant_turn._own_tool_for` (so the gates run too), or answered by core/outage_plan's
 `reply` for the fridge; the new answers (core/fix_rules: a generator's place and hookup, pipes, a phone, cooking;
 core/offgrid_rules: cords a winter, water by sunlight, an outhouse, gasoline, meat without a fridge, finding water,
-a well's depth; core/preparedness: food for weeks or months) carry their safety lines; and questions that only
+a well's depth; core/preparedness: food for weeks or months; core/animal_facts: hens without food or water) carry their safety lines; and questions that only
 sound like them stay with their own tools.
 """
 
@@ -14,7 +14,8 @@ import tools.cloud_tests as ct
 
 ct.stub_missing()
 
-from core import assistant_turn as at, fix_rules, lesson_answer, offgrid_rules, outage_plan, preparedness  # noqa: E402
+from core import animal_facts, assistant_turn as at, fix_rules, lesson_answer, offgrid_rules, outage_plan  # noqa: E402
+from core import preparedness  # noqa: E402
 
 ROUTED = [
     ("how do I hook a generator up to my house safely?", "fix_rule"),
@@ -32,6 +33,7 @@ ROUTED = [
     ("how much food should we store for a month?", "food_for_a_year"),
     ("how much rice and beans for a family of 4 for a month?", "food_for_a_year"),
     ("how do I sharpen an axe?", "woods_rule"),
+    ("how long can chickens go without food?", "animal_facts"),
 ]
 
 AWAY = [("how do I keep my pipes from freezing this winter?", "keep_pipes"), ("can I run my generator for 8 hours?", None),
@@ -94,3 +96,9 @@ def test_food_for_weeks_or_months_is_its_share_of_the_year():
     assert "For 4 people for a month" in said and "133 lb of grains" in said and "20 lb of beans" in said
     assert "for 2 weeks" in preparedness.year_supply(context, "how much sugar for two weeks")
     assert "A year's basic storage" in preparedness.year_supply(context, "how much food do I need for a year?")
+
+
+def test_hens_without_food_or_water_put_water_first_and_lifespan_stays_its_own():
+    said = animal_facts.say(SimpleNamespace(), "how long can my hens go without water?")
+    assert "water matters more" in said and "molt" in said
+    assert "lives 5 to 10 years" in animal_facts.say(SimpleNamespace(), "how long do chickens live?")
