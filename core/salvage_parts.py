@@ -33,7 +33,8 @@ class Part:
     what makes power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock,
     "glazing" for glass that can cover a solar collector, "danger_first" for a part whose dangers come before
     anything else (a microwave's transformer, lithium cells), "stove" for what a part is in a stove (a tube, the
-    chamber, a body, or never inside the fire)."""
+    chamber, a body, or never inside the fire), "dryer" for what a part is in a solar food dryer (glazing, a vent's
+    screen, the frame, the absorber, or never touching food)."""
 
     key: str
     name: str
@@ -306,7 +307,7 @@ PARTS: tuple[Part, ...] = (
          good_for=("glazing a solar water heater, a cold frame or a greenhouse",),
          never_for=("plain window glass facing hail or kids: it breaks into knife-edged shards",),
          dangers=("a door panel weighs 50 to 100 lb and shatters if an edge is knocked: carry it upright, two people",),
-         extras={"glazing": True}),
+         extras={"glazing": True, "dryer": "glazing"}),
     Part("steel_can", "steel cans (a #10 can, a coffee can, a paint can)",
          ("(?:#|number )10 cans?", "coffee cans?", "paint cans?", "tin cans?", "steel cans?"),
          "material", "thin plain steel, about 4 to 7 in across",
@@ -337,7 +338,33 @@ PARTS: tuple[Part, ...] = (
          good_for=("a wind shield, a stand or anything kept away from the fire",),
          never_for=("anything that gets hot: heated zinc gives off fumes that cause metal fume fever",),
          dangers=("zinc fumes when it's heated or welded",),
-         extras={"stove": "never_inside"}),
+         extras={"stove": "never_inside", "dryer": "never_food"}),
+    Part("window_screen", "window screen (fiberglass, aluminum or wire mesh)",
+         ("window screens?", "screen doors?", "insect screens?", "fly screens?", "screen mesh", "hardware cloth"),
+         "material", "a fine mesh: fiberglass or aluminum from a window, galvanized wire as hardware cloth",
+         good_for=("a solar dryer's vents, keeping flies and wasps out of the cabinet",),
+         never_for=("a tray that food lies on: window screen, aluminum and galvanized mesh aren't food-safe "
+                    "(acidic fruit takes zinc and aluminum up)",),
+         dangers=("cut wire mesh has sharp ends",),
+         extras={"dryer": "vent"}),
+    Part("pallet", "wooden pallets",
+         ("pallets?", "pallet wood", "skids?"),
+         "material", "rough hardwood or pine boards; the stamp says how it was treated (HT heat-treated, MB methyl "
+                     "bromide)",
+         needs=("an HT stamp, never MB, and no stains or spills on it",),
+         good_for=("a dryer's or a cold frame's frame and legs, outside where food touches",),
+         never_for=("anything food touches, and never burning an MB one",),
+         dangers=("nails and splinters: pull the nails and wear gloves",),
+         extras={"dryer": "frame"}),
+    Part("roof_tin", "corrugated metal roofing (tin)",
+         ("corrugated (?:metal|tin|steel|roofing)", "roofing tin", "roof(?:ing)? panels?", "metal roofing",
+          "sheet metal", "tin roof(?:ing)?"),
+         "material", "thin steel or aluminum sheet, often galvanized",
+         needs=("painting black on the sun side with high-heat paint, cured and aired out for a few days",),
+         good_for=("a solar dryer's or a solar heater's absorber, under the glass, out of the food's way",),
+         never_for=("anything food touches",),
+         dangers=("cut edges are razor sharp: gloves",),
+         extras={"dryer": "absorber"}),
     Part("propane_tank", "an old propane tank (a 20 lb grill tank or bigger)",
          ("propane (?:tank|bottle|cylinder)s?", "(?:grill|bbq|lp) tanks?", "(?:20|30|100) ?lb tanks?"),
          "store", "thick steel, a good body for a stove or a heater once it's made safe",

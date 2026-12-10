@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2394 files, 493,315 lines; 2394 files describe themselves; 25,941 of 26,087 classes and functions are documented.
+2396 files, 493,615 lines; 2396 files describe themselves; 25,956 of 26,102 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 271,558 lines; 12,559 of 12,637 classes and functions documented
+905 files, 271,784 lines; 12,566 of 12,644 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -726,6 +726,7 @@
 - `core/smart_closet.py`: Smart Closet (DEC-0162; Zac, 2026-11-15: "an inventory of my clothes ... suggest outfits, let me rate them, maybe let me see what they would look like together"). The design is `docs/specs/SMART_CLOSET.md`.
 - `core/smart_suggestions.py`: Pure decision logic for a proactive "Smart Suggestions" daily check — docs/VISION.md's principle 3 ("Proactive, not just reactive") names three concrete examples: "recovery after intense workouts, a grocery trip when supplies run low, a birthday gift reminder before the date."
 - `core/soap_said.py`: "How much lye do I need for a batch of soap?" in his words (a sweep, 2026-12-01: it went to the model, though the soap lye calculator was built: core/eng_calcs' soap_lye). His oils and their weights as he says them ("24 oz lard, 6 oz coconut and 2 oz castor", ounces, pounds, grams or kilograms; "at 
+- `core/solar_dryer.py`: A solar food dryer from salvage (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5): an old window or a glass door over a black absorber heats air that rises through screened trays in a box, drying fruit, vegetables and herbs without power. Its sizes and its days are worked out here, never by the model:
 - `core/solar_heat.py`: Hot water from the sun out of salvaged parts (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5's first build): an old water heater's tank stripped and painted black in a glazed box (a batch heater), a black drum for a solar shower, a radiator or old glass worked in. The heat is worked out here, never by the
 - `core/solar_size.py`: "How many solar panels would I need?" (Jarvis brainstorm, round 12; his power, docs/future/SMART_AG_PLAN.md): the array and battery worked out in code (core/eng_calcs.py `solar_array`), from his own use:
 - `core/soldering_path.py`: Soldering and the meter, a learning program on core/paths.py's method (2026-11-25: the live sweeps found soldering a gap, and his Arduino Nanos often come with their headers loose; Build With Arduino and Build With ESP32 are breadboard labs that need neither). Through-hole soldering (a good joint, t
@@ -1208,7 +1209,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1071 files, 136,270 lines; 10,942 of 11,010 classes and functions documented
+1072 files, 136,344 lines; 10,950 of 11,018 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2058,6 +2059,7 @@
 - `tests/test_slicing.py`: Slicing for his printer (core/slicing.py): the printer read from Bambu Studio's settings, its stock profiles found, the print time and grams read from the G-code's header, a slice run through Bambu's command line (a stand-in here: never the real program in a test), and plain words when Bambu or a pr
 - `tests/test_smart_closet.py`: Smart Closet (DEC-0162): pieces and outfits, ratings, the day's suggestion worked out in code (weather, occasion, rest, colour), insights, the actions with undo, the page and the voice tools.
 - `tests/test_smart_suggestions.py`: Unit tests for core.smart_suggestions — no Qt, no manager instances, same shape as tests/test_budget_nudges.py.
+- `tests/test_solar_dryer.py`: A solar food dryer from salvage (core/solar_dryer.py, DEC-0310 S5): the water to take out, the trays and the clear days worked out in code; the food-safety stops said first (food-safe trays only, meat never dried raw, screened vents, damp nights, insects' eggs) and the glass's, a pallet's and old pa
 - `tests/test_solar_heat.py`: Hot water from the sun out of salvaged parts (core/solar_heat.py, DEC-0310 S5): the heat worked out in code against the usual figures; the safety stops said first (a relief valve on a tank, scalding, the weight for his gallons, frost, tempered glass when he names glass); "solar water heater" never r
 - `tests/test_solar_size.py`: "How many solar panels would I need?" (core/solar_size.py): from the kWh a month he says, else his meter's months, else he's asked for the kWh; the essentials off-grid with two days of battery, typical ones said as typical; his sun hours and panel size used, else 4 hours said as an assumption. A fol
 - `tests/test_sound.py`: Sound (DEC-0028 #11): the engine says which win it was and MIA's line for it; the person's settings say whether to play and speak.

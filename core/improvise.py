@@ -345,6 +345,7 @@ READ_MORE = {
     "hot_water": ("solar water heater", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
     "pedal": ("pedal power", ("solar.lowtechmagazine.com_mul_all", "energypedia_en_all")),
     "rocket": ("rocket stove", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "dryer": ("solar dryer", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
     "filter": ("slow sand filter", ("zimgit-water_en", "armypubs_en_all")),
 }
 _PACK_NAMES = {"zimgit-water_en": "the water collection", "armypubs_en_all": "the Army's field manuals",
@@ -629,7 +630,7 @@ def part_said(words: str) -> Optional[str]:
 
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
-    rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
+    rig_rocket (core/rocket_stove.py), rig_dryer (core/solar_dryer.py), rig_filter (core/water_filter.py), rig_hydro
     (core/hydro_power.py), land_options (core/land_options.py), salvage_from_parts (core/junk_pile.py: what he
     could build with the parts he has) and salvage_part (the Power app's, power domain):
     read only; the water and wind rigging tools fill what his words leave out from his land records
@@ -732,6 +733,21 @@ def register_improvise_actions(registry) -> None:
             "Tell me what you have to build it from (cans, bricks, an old tank) and the pipe's size."),
         prompt_arg="question",
         trigger_phrases=("build a rocket stove", "make a rocket stove", "rocket stove out of")))
+
+    from core.solar_dryer import rig_dryer
+
+    registry.register(AssistantAction(
+        name="rig_dryer", domain="power",
+        description="A solar food dryer from salvage (an old window or glass door, roofing tin, window screen, "
+                    "pallets): what each part is for or why it never touches food, the trays and clear days for the "
+                    "food and pounds he says, and the food-safety stops first (food-safe trays, meat never dried raw, "
+                    "screened vents, damp nights, insects' eggs).",
+        parameters=words,
+        handler=lambda c, a: _with_more(rig_dryer(str(a.get("question") or "")), c, "dryer") or (
+            "Tell me what you'd build it from (an old window, roofing tin, screen) or what you want to dry and how "
+            "many pounds."),
+        prompt_arg="question",
+        trigger_phrases=("build a solar dryer", "solar food dehydrator", "dry food with the sun")))
 
     registry.register(AssistantAction(
         name="rig_pedal", domain="power",

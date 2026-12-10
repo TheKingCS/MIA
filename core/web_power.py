@@ -43,21 +43,24 @@ SALVAGE_BUILDS = (
     ("hot_water", "Hot water from the sun", "an old 40 gallon water heater tank and a sliding glass door"),
     ("pedal", "Pedal power", "a bike and a direct-drive washer motor, 12 volt"),
     ("rocket", "A rocket cookstove", "coffee cans, 4 inch"),
+    ("dryer", "A solar food dryer", "an old window and roofing tin, for 10 lb of apples"),
     ("filter", "A sand water filter", "a 55 gallon drum, for 4 people"),
 )
 # what each build's answer needs his words to say, so what he typed alone is enough
 _SALVAGE_LEAD = {"water": "could I rig a pump: ", "wind": "could I build a windmill with ",
                  "creek": "could I build micro hydro on my creek: ", "hot_water": "could I build a solar water heater with ",
                  "pedal": "could I build a pedal generator with ", "rocket": "could I build a rocket stove from ",
+                 "dryer": "could I build a solar dryer from ",
                  "filter": "could I build a sand filter with ", "pile": ""}
 
 
 def salvage(context, build: str, words: str) -> dict:
     """One salvage build's answer from what he typed (`SALVAGE_BUILDS`): {answer}, the same words its voice tool
     says (his land records filling what he left out, and where to read more offline), or {error} in plain words for
-    an unknown build or one the words don't answer. "pile" is what he could build with what he's got
+    an unknown build or one the words don't answer (the builds include a solar food dryer, core/solar_dryer). "pile" is what he could build with what he's got
     (core/junk_pile.say: what he typed and his inventory). Nothing is kept."""
-    from core import hydro_power, improvise, junk_pile, pedal_power, rocket_stove, solar_heat, water_filter
+    from core import (hydro_power, improvise, junk_pile, pedal_power, rocket_stove, solar_dryer, solar_heat,
+                      water_filter)
 
     if build not in _SALVAGE_LEAD:
         return {"error": "Pick one of the builds."}
@@ -66,6 +69,7 @@ def salvage(context, build: str, words: str) -> dict:
     answer = {"water": lambda: improvise.rig_water(said, records), "wind": lambda: improvise.rig_wind(said, records),
               "creek": lambda: hydro_power.rig_hydro(said, records), "hot_water": lambda: solar_heat.rig_hot_water(said),
               "pedal": lambda: pedal_power.rig_pedal(said), "rocket": lambda: rocket_stove.rig_rocket(said),
+              "dryer": lambda: solar_dryer.rig_dryer(said),
               "filter": lambda: water_filter.rig_filter(said),
               "pile": lambda: junk_pile.say(context, said, records)}[build]()
     if not answer:
