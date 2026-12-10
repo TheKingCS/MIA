@@ -28,7 +28,7 @@ class Part:
     water), `head_ft` the highest it pushes water (its shut-off head), `gpm` its usual flow at low head, `rpm` the
     shaft speed it wants (low, high), `volts` and `watts` what it runs on (or, for a drive, what it gives). `potable`
     is whether it can carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds
-    the rest: a store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water
+    the rest: a store's "gallons" (and "cellar" for what can be buried as a root cellar), a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water
     pump" is a coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for
     what makes power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock,
     "glazing" for glass that can cover a solar collector, "danger_first" for a part whose dangers come before
@@ -191,7 +191,7 @@ PARTS: tuple[Part, ...] = (
          dangers=("a full drum weighs about 460 lb: a stand up high must be built for it",),
          prep=("wash it with soap, then a little bleach, and rinse", "screen the inlet against mosquitoes",
                "keep it out of the sun or painted, so nothing grows in it"),
-         extras={"gallons": 55}),
+         extras={"gallons": 55, "cellar": "drum"}),
     Part("trash_can", "a plastic trash can",
          ("(?:plastic |rubbermaid |brute )?(?:trash|garbage) ?cans?",),
          "store", "a 32 to 45 gallon plastic can, often HDPE, with a loose lid",
@@ -202,7 +202,7 @@ PARTS: tuple[Part, ...] = (
                     "holding water up high: its thin walls bulge"),
          dangers=("a full 32-gallon can weighs about 270 lb: set it on a solid, level base",),
          prep=("wash it with soap and rinse it", "keep it in the shade or painted, so nothing grows in it"),
-         extras={"gallons": 32}),
+         extras={"gallons": 32, "cellar": "drum"}),
     Part("ibc_tote", "an IBC tote",
          ("ibc tote", "ibc", "tote tank", "275 ?gal(?:lon)? tote", "330 ?gal(?:lon)? tote", "totes?"),
          "store", "a 275 or 330 gallon plastic tank in a steel cage, with a valve at the bottom",
@@ -339,6 +339,17 @@ PARTS: tuple[Part, ...] = (
          never_for=("anything that gets hot: heated zinc gives off fumes that cause metal fume fever",),
          dangers=("zinc fumes when it's heated or welded",),
          extras={"stove": "never_inside", "dryer": "never_food"}),
+    Part("old_freezer", "an old chest freezer or refrigerator (its body)",
+         ("chest freezers?", "old freezers?", "dead freezers?", "old (?:fridge|refrigerator)s?",
+          "dead (?:fridge|refrigerator)s?", "broken (?:fridge|refrigerator|freezer)s?"),
+         "store", "an insulated, sealed box; a chest freezer's lid opens on top",
+         needs=("its refrigerant recovered by a certified technician before any line is cut",
+                "its latch and lock taken off, or the door off",),
+         good_for=("a buried root cellar for a few bushels, lid up, below the frost line",),
+         never_for=("cutting its lines yourself: venting refrigerant is illegal and some are flammable",
+                    "leaving it anywhere with a door or latch a child could close from outside",),
+         dangers=("a child shut inside suffocates: latch off, door off or a lid that can't lock",),
+         extras={"cellar": "freezer", "danger_first": True}),
     Part("window_screen", "window screen (fiberglass, aluminum or wire mesh)",
          ("window screens?", "screen doors?", "insect screens?", "fly screens?", "screen mesh", "hardware cloth"),
          "material", "a fine mesh: fiberglass or aluminum from a window, galvanized wire as hardware cloth",

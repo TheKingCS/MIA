@@ -84,12 +84,13 @@ def test_the_battery_when_the_device_has_one(home):
 
 
 def test_the_salvage_tab_answers_each_build_and_what_he_has_from_what_was_typed_and_says_what_his_land_could_give():
-    """Each build on the Salvage tab, a solar food dryer's among them, answers from what was typed."""
+    """Each build on the Salvage tab, a solar food dryer's and a root cellar's among them, answers from what was
+    typed."""
     from core import web_power
 
     context = SimpleNamespace()
     panel = web_power._salvage_panel(context)
-    assert [b["id"] for b in panel["builds"]] == ["pile", "water", "wind", "creek", "hot_water", "pedal", "rocket", "dryer",
+    assert [b["id"] for b in panel["builds"]] == ["pile", "water", "wind", "creek", "hot_water", "pedal", "rocket", "cellar", "dryer",
                                                   "filter"]
     assert "And the sun" in panel["land"]
     pile = web_power.salvage(context, "pile", panel["builds"][0]["example"])["answer"]

@@ -345,6 +345,7 @@ READ_MORE = {
     "hot_water": ("solar water heater", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
     "pedal": ("pedal power", ("solar.lowtechmagazine.com_mul_all", "energypedia_en_all")),
     "rocket": ("rocket stove", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "cellar": ("root cellar", ("solar.lowtechmagazine.com_mul_all", "armypubs_en_all")),
     "dryer": ("solar dryer", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
     "filter": ("slow sand filter", ("zimgit-water_en", "armypubs_en_all")),
 }
@@ -630,7 +631,7 @@ def part_said(words: str) -> Optional[str]:
 
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
-    rig_rocket (core/rocket_stove.py), rig_dryer (core/solar_dryer.py), rig_filter (core/water_filter.py), rig_hydro
+    rig_rocket (core/rocket_stove.py), rig_dryer (core/solar_dryer.py), rig_cellar (core/root_cellar.py), rig_filter (core/water_filter.py), rig_hydro
     (core/hydro_power.py), land_options (core/land_options.py), salvage_from_parts (core/junk_pile.py: what he
     could build with the parts he has) and salvage_part (the Power app's, power domain):
     read only; the water and wind rigging tools fill what his words leave out from his land records
@@ -734,7 +735,20 @@ def register_improvise_actions(registry) -> None:
         prompt_arg="question",
         trigger_phrases=("build a rocket stove", "make a rocket stove", "rocket stove out of")))
 
+    from core.root_cellar import rig_cellar
     from core.solar_dryer import rig_dryer
+
+    registry.register(AssistantAction(
+        name="rig_cellar", domain="power",
+        description="A root cellar from salvage (a buried 55-gallon drum, a trash can or an old chest freezer): what "
+                    "it holds in bushels, how deep for his frost line, how to keep the crops he names (temperature, "
+                    "dampness, months; apples apart; onions and squash never in one), and the safety stops first "
+                    "(811, a trench never deeper than his waist alone, an old freezer's refrigerant and latch).",
+        parameters=words,
+        handler=lambda c, a: _with_more(rig_cellar(str(a.get("question") or "")), c, "cellar") or (
+            "Tell me what you'd bury (a drum, a trash can, an old chest freezer) and what you want to keep."),
+        prompt_arg="question",
+        trigger_phrases=("build a root cellar", "bury a drum for storage", "root cellar out of")))
 
     registry.register(AssistantAction(
         name="rig_dryer", domain="power",
