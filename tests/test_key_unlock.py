@@ -222,7 +222,9 @@ def test_on_the_portable_drive_the_secret_is_a_private_file_never_systemd_or_a_t
     monkeypatch.setenv(key_unlock.ENV_PORTABLE, "1")
     path = key_unlock.make()
     assert path == key_unlock.secret_file() == key_unlock.kept_file() and not ran  # systemd never asked
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600 and not key_unlock.credential_file().exists()
+    if sys.platform != "win32":  # Windows has no owner-only mode bits; the secret only exists on Linux
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert not key_unlock.credential_file().exists()
     secret, why = key_unlock.find()
     assert len(secret) == 64 and why == "" and not ran
     with pytest.raises(key_unlock.UnlockError, match="never replaced"):
