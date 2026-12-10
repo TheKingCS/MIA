@@ -11,7 +11,9 @@ Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12
   range), a hitch ball by the trailer's coupler and weight, gravel and firewood by the load (by weight, not by what
   fits), a trailer's tire pressure, greasing a tractor, jump-starting safely, a small engine's oil; and (a sweep,
   2026-12-02) tires' life, a truck's usual mpg, backing a trailer, a trailer's weight, a tractor's hours and
-  sharpening a mower's blade (a brush hog's horsepower is core/equipment_rules').
+  sharpening a mower's blade (a brush hog's horsepower is core/equipment_rules'); and (a vehicle sweep, 2026-12-10,
+  the first rows) a start that only clicks, tire pressure (never a trailer's or towing), a battery that keeps dying,
+  overheating, squeaking brakes, cleaning a carburetor, an oil leak, a spare's limits and a failing alternator.
 - **A trip's fuel** (`trip_cost`): the gallons and cost for the miles said, at his own mpg and fuel price (core/
   price_book's settings) or a typical half-ton's, said as such.
 
@@ -66,6 +68,59 @@ def tongue_weight(context, words: str = "") -> str:
 # (what his words ask, the answer), checked in order; each asks for its own subject, so a tow truck, a ball joint,
 # "carry over" or jumping a fence never gets a hitch's answer (the review, 2026-12-02)
 RULES = (
+    # a vehicle sweep, 2026-12-10: each went to the model
+    (r"\b(?:won'?t|doesn'?t|will not|does not) start\b[^?]*\bclick\w*\b|\bjust click\w*\b|\bclick\w*\b[^?]*\b(?:won'?t|"
+     r"doesn'?t) start\b",
+     "Clicking but not cranking is nearly always the battery or its connections: a fast click is a weak battery, a "
+     "single click can be the starter. Look at the terminals: clean white or green corrosion off with a wire brush "
+     "and baking soda in water, and tighten the clamps (negative off first, back on last). Then jump it or charge it; "
+     "a battery under about 12.4 V at rest is low, and one over 4 or 5 years old is often done. If it cranks with a "
+     "jump but won't restart later, test the alternator."),
+    # never a trailer's tires or towing: trailer tires have their own row, and towing is the model's (older reviews)
+    (r"^(?![^?]*\b(?:trailers?|tow\w*|pull\w*|haul\w*|full weight|loaded)\b)[^?]*(?:\b(?:how much|what) (?:air|pressure|"
+     r"psi)\b[^?]*\btires?\b|\btire pressure\b)",
+     "Tire pressure: the figure on the sticker inside the driver's door jamb (or the manual), never the number molded "
+     "on the tire, which is its maximum. Check them cold, before driving, once a month and before a long trip or a "
+     "heavy load; pressure drops about 1 psi for every 10 F colder. A loaded truck often wants the door's higher "
+     "figure for a load."),
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:keeps? (?:dying|going dead|draining)|(?:is|keeps) dead|won'?t hold a charge)\b",
+     "A battery that keeps dying, by the usual causes: something staying on (a glove box or trunk light, a dash cam, "
+     "a charger left in), a battery that's worn out (over 4 or 5 years, or it won't hold 12.6 V after a full charge), "
+     "loose or corroded terminals, or a weak alternator. A parked tractor or truck that sits for weeks drains on its "
+     "own: a battery maintainer (trickle charger) or pulling the negative cable keeps it. A meter across the negative "
+     "cable with everything off should read under about 50 mA; more is a draw to hunt down, fuse by fuse."),
+    (r"\boverheat\w*\b|\b(?:temp(?:erature)? gauge)\b[^?]*\b(?:high|hot|red)\b",
+     "Overheating: pull over safely and turn the engine off; turning the heater on full hot first takes heat away "
+     "while you get off the road. Never open the radiator cap hot: the coolant is under pressure and scalds. Once "
+     "it's cool, check the coolant level, look for leaks, a broken belt, and whether the fan runs. Low coolant, a "
+     "stuck thermostat, a failing water pump or a clogged radiator are the usual causes. Driving on while it's "
+     "overheating can warp the head."),
+    (r"\bbrak\w*\b[^?]*\b(?:squeak\w*|squeal\w*)\b|\b(?:squeak\w*|squeal\w*)\b[^?]*\bbrak\w*",
+     "Squeaking brakes: a high squeal that stops when you press the pedal is often the pads' wear indicator, a small "
+     "metal tab that squeals when the pads are getting thin: have them checked soon. A squeak on damp mornings that "
+     "goes away is surface rust, harmless. Squeal all the time can be glazed pads or no anti-squeal grease on the "
+     "pad backs. Grinding, metal on metal, is past that: get it in now."),
+    (r"\bclean\w*\b[^?]*\bcarb(?:uretor|urettor|s)?\b",
+     "Cleaning a small engine's carburetor: fuel shut off or drained, the spark plug wire pulled. Take the air "
+     "filter off, then the carburetor (photo the linkage first). Pull the bowl, and clean the main jet and the "
+     "emulsion tube's tiny holes with carb cleaner and a fine wire or a single bristle, never a drill. Blow every "
+     "passage with carb cleaner until it sprays through, check the float and needle, and put it back with a new "
+     "bowl gasket. Fresh, stabilized gas after, or it gums again."),
+    (r"\b(?:leak\w*|drip\w*)\b[^?]*\boil\b|\boil\b[^?]*\b(?:leak\w*|drip\w*)\b",
+     "An oil leak: put cardboard under it overnight to see where and how much. The usual spots: the drain plug and "
+     "its washer, the oil filter (loose or a doubled gasket), the valve cover gasket (oil down the side of the engine), "
+     "and the rear main seal (between engine and transmission). Clean the area with degreaser, drive, and look for "
+     "where it's fresh. Keep the level up meanwhile: check the dipstick every few days. Oil dripping on the exhaust "
+     "smokes and can catch fire: get that one fixed now."),
+    (r"\b(?:spare|donut|doughnut)\b[^?]*\b(?:how (?:long|far|fast)|miles|drive)\b|\b(?:how (?:long|far|fast))\b[^?]*\b(?:spare|donut)\b",
+     "A temporary spare (the small donut): no faster than about 50 mph and about 50 to 70 miles, enough to reach a "
+     "tire shop; check its pressure, which is often 60 psi (on its sidewall). A full-size spare drives like any tire, "
+     "if its pressure and age are good (tires past 6 to 10 years go hard even unused)."),
+    (r"\balternator\b[^?]*\b(?:bad|going|failing|dying|test\w*|check\w*)\b",
+     "A failing alternator: a battery light on the dash, lights that dim or flicker, a whining or grinding from the "
+     "front, or a car that runs on a jump and dies. Test it with a meter at the battery: about 12.6 V engine off, and "
+     "13.8 to 14.7 V running. Under 13 V running, it isn't charging; over about 15, it's overcharging. Check the belt "
+     "and the connections first; most parts stores test alternators free."),
     # a whole-turn sweep, 2026-12-03: it went to the model
     (r"\b(?:grind\w*|scrap\w*|metal on metal)\b[^?]*\bbrak\w*|\bbrak\w*[^?]*\b(?:grind\w*|scrap\w*|metal on metal)\b",
      "Grinding when you brake is usually the pads worn through to their steel backing, metal on the rotor: get it in "
