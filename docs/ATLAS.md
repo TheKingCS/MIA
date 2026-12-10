@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2382 files, 491,188 lines; 2382 files describe themselves; 25,885 of 26,031 classes and functions are documented.
+2383 files, 491,357 lines; 2383 files describe themselves; 25,890 of 26,036 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,302 lines; 12,557 of 12,635 classes and functions documented
+904 files, 270,416 lines; 12,558 of 12,636 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1059 files, 135,399 lines; 10,888 of 10,956 classes and functions documented
+1060 files, 135,454 lines; 10,892 of 10,960 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1696,6 +1696,7 @@
 - `tests/test_lite_captures_tool.py`: Unit tests for modules.toolbox.tools.lite_captures_tool's pure format_capture_card_text(), same style as tests/test_discovery_tool.py (no Qt event loop, no fixtures).
 - `tests/test_live_sweep.py`: The live sweep's checks (tools/live_sweep.py, 2026-11-25): each sign the day's sweeps found is flagged, and a plain good answer is flagged with nothing; the corpus holds only strings and conversations of strings.
 - `tests/test_livestock_sums.py`: Livestock's land, water and a steer's cost in code (core/livestock_sums.py; a stubbed sweep, 2026-12-01: each had gone to the model), and the hay a goat eats a year and "when do I need to start my tomatoes?" reaching their existing answers. Typical figures only.
+- `tests/test_livestock_sweep.py`: A sweep of everyday livestock questions (2026-12-10): what an animal can eat ("can chickens eat potato peels?", "can goats eat tomato plants?") and telling a broody hen had gone to the model. Each now reaches core/animal_facts.py (`can_eat`, `BROODY`). A food the table doesn't have goes to the model
 - `tests/test_living_system.py`: The Living System doctrine's invariants that had no test yet (DEC-0173, `docs/mia_os/MIA_OS_LIVING_SYSTEM.md` section 8): Identity:** MIA's identity is written in one place (core/personality.py). The files that already frame a task prompt as "You are MIA" in their own words are listed here and may o
 - `tests/test_living_worlds.py`: Living Worlds Phase 1 (core/living_worlds.py, DEC-0134): universes, campaigns, characters and per-universe versions are created and persisted so a campaign survives sessions; a version's growth is its own and never touches another's; ids are validated; and a campaign can be paused and resumed. The s
 - `tests/test_llm_manager.py`: Unit tests for core.llm_manager. No real Ollama server involved — urllib.request.urlopen is monkeypatched to a fake so these exercise the manager/backend's success and graceful-degradation paths in isolation, same fake-dependency approach as test_reference_library_manager.py's _FakeConfig. And (T-00

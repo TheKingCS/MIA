@@ -2518,6 +2518,14 @@ _OWN_TOOLS = (
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
+        # what the animals can eat (a livestock sweep, 2026-12-10), answered only for a food and animal its table has
+        r"(?:can|could|should|do|will) (?:i |we )?(?:my |the |our )?[a-z]+(?: and [a-z]+)? (?:eat|have|be fed) [^?]{2,40}|"
+        # a broody hen (a livestock sweep, 2026-12-10)
+        r"how (?:do|can) (?:i|you|we) (?:tell|know) if (?:a|my|the|our) (?:hen|chicken) is broody|"
+        r"(?:how (?:do|can) (?:i|we) )?(?:break|stop) (?:a|my|the|our) broody hen|(?:my|a|the|our) hen is broody[^?]{0,30}|"
+        r"(?:can|should) (?:i|we) (?:feed|give) [^?]{2,40}? to (?:my |the |our )?[a-z]+|"
+        r"(?:can|should) (?:i|we) (?:feed|give) (?:my |the |our )?[a-z]+ [^?]{2,40}|"
+        r"(?:is|are) [^?]{2,40}? (?:safe|ok(?:ay)?|bad|toxic|poisonous|harmful) (?:for|to) (?:my |the |our )?[a-z]+|"
         # a sweep of homestead trouble, 2026-12-10: eggs still good, bees swarming
         r"how (?:do|can) (?:i|you|we) (?:tell|know) if (?:my |the |an? )?eggs? (?:is |are )?(?:still good|bad|fresh|rotten)|"
         r"(?:is|are) (?:my |the |these |this )?eggs? (?:still good|bad|fresh|rotten|ok(?:ay)? to eat)|"

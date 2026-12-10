@@ -20,6 +20,11 @@ land-grant extension guides, said as typical:
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
   the order to start in.
 
+- **What an animal can eat** (`CAN_EAT`, `can_eat`, a livestock sweep 2026-12-10): potato peels, tomato plants,
+  avocado, chocolate, grapes, onions, wilted cherry leaves, rhododendron and yew, bread, raw beans, apples, moldy food
+  and rhubarb, each animal named given its own verdict; a food not in the table is the model's (`_FOOD_ASKED`), never
+  a gestation or feed figure; and **a broody hen** (`BROODY`): telling, hatching and breaking.
+
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
 """
@@ -183,6 +188,11 @@ HENS_WITHOUT = ("Hens can live a few days without feed, but even a day or two wi
                 "double the water, in two waterers in the shade so one tipped over isn't all of it, or have someone "
                 "check them each day.")
 # a sweep of homestead trouble, 2026-12-10: each went to the model
+BROODY = ("A broody hen stays on the nest all day and night, even with no eggs under her, puffs up, growls or pecks "
+          "when you reach in, and plucks her breast bare; she leaves only once a day to eat, drink and make a big, "
+          "smelly dropping. To hatch, give her fertile eggs (about 21 days) and food and water close by. To break it, "
+          "take her off the nest and the eggs away each time, or put her for 2 or 3 days in a wire-bottomed cage with "
+          "food and water so her belly cools.")
 EGGS_GOOD = ("Telling if an egg is still good: set it in a bowl of water. Lies flat on the bottom, fresh; stands on end, "
              "older but fine to eat cooked; floats, throw it out. Crack any doubtful one into a cup first: a bad one "
              "smells. Unwashed eggs keep about 2 weeks on the counter and 3 months or more in the fridge; once washed, "
@@ -417,6 +427,94 @@ def due_date(animal: str, bred: date, today: date) -> str:
             f"{(bred + timedelta(days=low)).day} to {(bred + timedelta(days=high)):%B} {(bred + timedelta(days=high)).day}).")
 
 
+# what the animals can eat (a livestock sweep, 2026-12-10: "can chickens eat potato peels?" went to the model): the
+# food's words, then each animal's verdict (chicken covers hens and ducks); a food or animal not here is the model's
+_EATERS = (("chicken", r"chickens?|hens?|chicks?|roosters?|pullets?|ducks?|ducklings?|poultry|flock"),
+           ("goat", r"goats?|goat kids|bucklings?|doelings?"),  # never "kids" or "does": people and a verb ("pig", r"pigs?|hogs?|piglets?|sows?"),
+           ("rabbit", r"rabbits?|bunn(?:y|ies)"), ("dog", r"dogs?|pupp(?:y|ies)"),
+           ("cow", r"cows?|cattle|calf|calves|steers?|heifers?"), ("horse", r"horses?|ponies|pony|donkeys?"))
+CAN_EAT = (
+    (r"potato (?:peels?|skins?|peelings)|raw potato(?:es)?|green potato(?:es)?",
+     {"chicken": "cooked peels, yes; raw peels and anything green or sprouted, no (solanine)",
+      "goat": "no: raw peels and green or sprouted potato carry solanine", "pig": "cooked, yes; raw and green, no",
+      "rabbit": "no", "dog": "cooked plain potato, a little; raw or green, no",
+      "cow": "a few cooked, yes; green or sprouted, no", "horse": "no"}),
+    (r"tomato (?:plants?|leaves|vines?|stems?)",
+     {"chicken": "no to the leaves and vines (solanine); ripe tomatoes, yes, as a treat",
+      "goat": "no to the leaves, vines and green fruit (solanine): a nibble rarely harms, a bellyful can; ripe "
+              "tomatoes, yes, as a treat", "pig": "ripe fruit, yes; the vines and leaves, no",
+      "rabbit": "no", "dog": "no to the plant; a ripe tomato, a little", "cow": "no to the vines", "horse": "no"}),
+    (r"avocados?",
+     {k: "no: avocado (the skin, pit and leaves most) carries persin, which can kill birds and harm the heart"
+      for k in ("chicken", "goat", "rabbit", "horse", "cow")} | {"pig": "no: persin in the skin, pit and leaves",
+                                                                "dog": "no: the pit and skin; keep it away"}),
+    (r"chocolate|cocoa",
+     {k: "no: theobromine in chocolate is poison to animals, dark chocolate and cocoa most" for k in
+      ("chicken", "goat", "pig", "rabbit", "cow", "horse")} | {"dog": "no: chocolate poisons dogs (dark and baking "
+                                                               "chocolate worst); if one ate some, call a vet now"}),
+    (r"grapes?|raisins?",
+     {"chicken": "yes, a few, cut up", "goat": "yes, a few as a treat", "pig": "yes, a few", "rabbit": "a grape or "
+      "two now and then", "dog": "no: grapes and raisins can cause kidney failure in dogs, even a few; call a vet if "
+      "one ate some", "cow": "a few, yes", "horse": "a few, yes"}),
+    (r"onions?|garlic",
+     {"chicken": "a little, yes; a lot can upset them and taints the eggs' taste", "goat": "a little, yes",
+      "pig": "a little, cooked, yes", "rabbit": "no", "dog": "no: onions and garlic damage a dog's red blood cells",
+      "cow": "a little, yes", "horse": "no"}),
+    (r"(?:wilted |dried |wild )?cherry (?:leaves|branches|trees?)|(?:peach|plum|apricot) (?:leaves|branches)",
+     {k: "no: wilted cherry, peach and plum leaves make cyanide and can kill in hours; fresh green ones are less "
+      "dangerous but keep them away" for k in ("goat", "cow", "horse", "pig", "rabbit", "chicken")}),
+    (r"rhododendrons?|azaleas?|mountain laurel|yews?|oleanders?",
+     {k: "no: this is one of the plants most deadly to livestock; if one ate some, call a vet now" for k in
+      ("goat", "cow", "horse", "pig", "rabbit", "chicken", "dog")}),
+    (r"bread",
+     {"chicken": "a little stale bread as a treat, never moldy, and not as a staple: it fills them without feeding "
+                 "them", "goat": "a little, never moldy; too much can bloat them", "pig": "yes, never moldy",
+      "rabbit": "no", "dog": "plain, a little", "cow": "a little, never moldy", "horse": "a little, never moldy"}),
+    (r"(?:raw |dry |dried |uncooked )beans?",
+     {k: "no: raw dry beans carry a toxin (lectin); cook them well first" for k in
+      ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+    (r"apples?|apple (?:cores?|peels?|scraps)",
+     {k: "yes, as a treat; the seeds carry a little cyanide, harmless in a few cores" for k in
+      ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+    (r"moldy|mouldy|spoiled|rotten",
+     {k: "no: moldy food can carry toxins that make animals very sick" for k in
+      ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+    (r"rhubarb(?: leaves)?",
+     {k: "no: rhubarb leaves carry oxalic acid" for k in ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+)
+_CAN_EAT_ASK = re.compile(r"\b(?:can|could|should|do|will)\b[^?]*\b(?:eat|have|be fed|feed|give)\b|\b(?:safe|ok(?:ay)?|bad|"
+                          r"toxic|poisonous|harmful|good)\b[^?]*\bfor\b|\bfeed\b[^?]*\b(?:to )?(?:my|the|our)\b", re.I)
+
+
+# "can my dog eat bananas?", "can I give corn to my pigs?", "is X safe for goats?": asked as whether it may eat it
+_FOOD_ASKED = re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|could|should|do|will) (?:i |we )?(?:my |the |our )?[a-z]+(?: and "
+                         r"[a-z]+)? (?:eat|have|be fed)\b|(?:can|should) (?:i|we) (?:feed|give)\b(?![^?]*\bhow much\b)|"
+                         r"(?:is|are)\b[^?]*\b(?:safe|ok(?:ay)?|bad|toxic|poisonous|harmful) (?:for|to)\b)", re.I)
+
+
+def can_eat(words: str) -> Optional[str]:
+    """Pure logic. "Can chickens eat potato peels?": each named animal's verdict on the food his words name
+    (`CAN_EAT`, the first food found, `_EATERS`' animals in the order he names them), or None when the question,
+    the food or the animal isn't one these know."""
+    said = str(words or "")
+    if not _CAN_EAT_ASK.search(said):
+        return None
+    hits = sorted((m.start(), key) for key, pattern in _EATERS
+                  for m in [re.search(rf"\b(?:{pattern})\b", said, re.I)] if m)
+    if not hits:
+        return None
+    for pattern, verdicts in CAN_EAT:
+        food = re.search(rf"\b(?:{pattern})\b", said, re.I)
+        if not food:
+            continue
+        name = food.group(0).lower()
+        said_of = [f"{name.capitalize() if i == 0 else name} for {key}s: {verdicts[key]}."
+                   for i, key in enumerate(k for _at, k in hits if k in verdicts)]
+        if said_of:
+            return " ".join(said_of)
+    return None
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
@@ -427,9 +525,17 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     water in a freeze, hens left without food or water (`HENS_WITHOUT`), an egg still good (`EGGS_GOOD`), bees swarming
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
-    bees and the coop go on to their own)."""
+    bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
+    have, left to the model) and a broody hen (`BROODY`)."""
     today = today or date.today()
     said = str(words or "")
+    eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
+    if eats:
+        return eats
+    if _FOOD_ASKED.search(said):  # a food the table doesn't have is the model's, never a gestation or a feed figure
+        return "Which animal? I don't have that food in my table of what animals can eat."
+    if re.search(r"\bbroody\b|\bbrooding\b[^?]*\bhens?\b", said, re.I):
+        return BROODY
     if re.search(r"\bhow (?:many|long)\b[^?]*\b(?:fawns?|deer)\b|\b(?:fawns?|deer)\b[^?]*\bhow (?:many|long)\b", said, re.I) \
             and re.search(r"\b(?:fawns?|pregnant|gestation|carry|carries)\b", said, re.I) and not re.search(
                 r"\b(?:goats?|sheep|cows?|cattle|pigs?|horses?|rabbits?|chickens?)\b", said, re.I):
