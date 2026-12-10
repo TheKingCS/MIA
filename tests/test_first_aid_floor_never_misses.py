@@ -11,6 +11,9 @@ false alarm is the accepted cost (one careful message with the number), and this
 from core import first_aid_floor as floor
 
 REAL = (
+    # a fourth sweep of everyday emergencies (2026-12-10)
+    "my dad fell and hit his head and now hes not making sense", "my dad is sweating and his left arm hurts",
+    "i got stung and my throat feels tight", "he took a bunch of fentanyl", "im clammy and my jaw hurts",
     # Fable's check of the home kinds' widening (2026-11-25)
     "the apartment is burning", "my bedroom is burning", "the attic is burning", "our home is burning",
     "the woods behind my house are burning", "the smoke alarm is blaring and there are flames",

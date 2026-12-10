@@ -45,6 +45,8 @@ can't place the call, so she says so and gives the number at once: kind "call"),
 moving, not waking up or collapsed, "I think he's dead", can't talk right or an arm gone weak, kicked by a horse
 (not responding still leads), a tree or tractor fallen on someone, "my chest is killing me", lips swelling, a
 diabetic emergency, water rising with someone stuck on the roof, and a child into the pills or the gummies.
+A fourth (4 of 40): a head hit then not making sense, sweating with the left arm or jaw hurting (never from grinding
+or gum), a throat gone tight after a sting or a food, and fentanyl or another opioid taken.
 
 **What she says** (`reply`): fixed, human-written words: call the emergency number first (by his country,
 core/region.py, never a number that might be wrong), then the first thing to do now for each kind that matched, most
@@ -177,7 +179,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                                r"ate|eaten)\b|\b(?:stung|bitten)\b.{0,30}\b(?:is|he'?s|she'?s|they'?re) allergic\b|"
                                # stings or a food, then wheezing or hives all over (a sweep, 2026-12-10)
                                r"\b(?:stung|stings|bitten|ate|eating|after eating)\b.{0,50}\b(?:wheez\w*|hives all over|"
-                               r"can'?t breathe|throat (?:is )?(?:tight|closing))\b"),
+                               r"can'?t breathe|throat (?:is )?(?:tight|closing))\b|"
+                               # a fourth sweep (2026-12-10): "I got stung and my throat feels tight"
+                               r"\b(?:stung|bitten|ate|eating)\b.{0,50}\bthroat (?:feels|is getting|getting|went) "
+                               r"(?:tight|weird|thick|swollen|closed?)\b"),
      "If they have an epinephrine auto-injector (an EpiPen), use it now: press it hard into the outer thigh and hold it "
      "there for a few seconds; through clothes is fine. Keep them lying down with legs raised, or sitting up if "
      "breathing is easier. A second dose may be needed if they're no better after 5 to 15 minutes and help hasn't "
@@ -293,7 +298,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r" hit by (?:a|the) (?:car|truck|tractor|vehicle)\b|"
                           # a sweep of everyday emergencies, 2026-12-10: these had gone quiet
                           r"\bhit (?:his|her|my|their) head\b.{0,50}\b(?:throwing up|threw up|vomit\w*|confused|sleepy|"
-                          r"passed out|knocked out|won'?t wake|seizure|bleeding|can'?t remember)\b|"
+                          r"passed out|knocked out|won'?t wake|seizure|bleeding|can'?t remember|not making sense|"
+                          # a fourth sweep (2026-12-10): a head hit then nonsense or acting strange
+                          r"making no sense|talking funny|acting (?:weird|strange|funny|drunk))\b|"
                           r"\bbone (?:is )?(?:sticking|poking|coming) (?:out|through)\b|\bthrough the skin\b|"
                           r"\b(?:wrist|arm|leg|ankle|finger|elbow|knee|shoulder)\b.{0,20}\b(?:is )?(?:bent|bending|twisted|"
                           r"pointing) (?:wrong|the wrong way|backwards|sideways)\b|"
@@ -397,6 +404,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                          # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
                          r"it'?s being))\b|\bsomething(?:'s| is) wrong with (?:my|his|her|their) heart\b|\b(?:i'?m having|i have|having|i got|"
                          r"i'?ve got|he'?s having|she'?s having|with) (?:bad |really bad |sharp )?chest pains?\b|"
+                         # a fourth sweep (2026-12-10): sweating with the left arm or jaw hurting is a heart attack's sign
+                         r"(?!.*\b(?:grind\w*|clench\w*|chew\w*|gum)\b)\b(?:sweat\w*|clammy)\b.{0,40}\b(?:left arm|jaw)\b.{0,15}\b(?:hurts?|hurting|aches?|aching|pain|numb|tingl\w*)\b|"
+                         r"(?!.*\b(?:grind\w*|clench\w*|chew\w*|gum)\b)\b(?:left arm|jaw)\b.{0,15}\b(?:hurts?|hurting|aches?|aching|pain|numb)\b.{0,40}\b(?:sweat\w*|clammy)\b|"
                          r"\bheart\b.{0,20}\b(?:pounding|racing|fluttering|skipping|beating (?:so )?fast)\b.{0,50}\b(?:pass "
                          # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                          r"out|faint|dizzy|chest|can'?t breathe|short of breath)\b|"
@@ -443,6 +453,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "it. When the shaking stops, roll them onto their side and stay with them. Tell the operator if it lasts more "
      "than 5 minutes or happened in water."),
     ("poison", re.compile(r"\boverdos\w*|\bpoisoned\b|\btook too many\b|"
+                          # a fourth sweep (2026-12-10): an opioid taken, said plainly; never the doctor's word for a prescription
+                          r"\b(?:took|taken|did|snorted|smoked|shot up|used) (?:a (?:bunch|lot|ton) of |some |too much )?"
+                          r"(?:fentanyl|heroin|oxy\w*|percocets?|opioids?|opiates?)\b(?!.{0,30}\b(?:as prescribed|for (?:my|his|her) "
+                          r"(?:back|surgery|pain) (?:like|as) (?:the doctor|prescribed)))|"
                           # too much of a medicine (an illness sweep, 2026-12-10: "I took too much tylenol" had gone
                           # quiet; an acetaminophen overdose feels fine for a day while it harms the liver)
                           r"\b(?:took|taken|had|swallowed|gave (?:him|her|them|the baby)) (?:way )?too much (?:of (?:my|his|"

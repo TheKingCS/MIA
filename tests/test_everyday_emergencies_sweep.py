@@ -25,6 +25,10 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
          "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
          "is my blood pressure of 120 over 80 good", "there's a bat in the barn",
+         # beside the fourth sweep's words (2026-12-10)
+         "my left arm hurts from lifting hay", "i was sweating at the gym", "my throat feels tight after singing",
+         "what is fentanyl", "my jaw hurts from chewing gum", "he hit his head on the cupboard",
+         "i sweat a lot and my jaw aches when i grind my teeth",
          # beside the third sweep's words (2026-12-10)
          "my phone is dead", "my leg is numb from sitting", "my arm is weak after the gym",
          "my hand is numb in the morning", "my son is not moving out until june", "i feel like im dying of boredom",
