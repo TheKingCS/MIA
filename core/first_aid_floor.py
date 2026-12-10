@@ -687,8 +687,8 @@ def reply(kind, where=None) -> str:
     carbon monoxide (`HOME`) says to get out first and call from outside.
     A person's emergency is always one of the two said beside a home's, so a fire and a gas leak never push CPR out.
     Someone else's crisis says the person's country's own crisis line (`Region.crisis`) where its words hold
-    "{crisis}". A kind alone whose words don't say when to start CPR gets the short CPR line; an eye, a baby coming
-    urgent illness and an ask to call one never do (2026-12-10)."""
+    "{crisis}". A kind alone whose words don't say when to start CPR gets the short CPR line; an eye, a baby coming,
+    urgent illness and an ask to call never do (2026-12-10)."""
     from core.region import DEFAULT, REGIONS
 
     region = where or REGIONS[DEFAULT]
