@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2350 files, 487,000 lines; 2350 files describe themselves; 25,743 of 25,889 classes and functions are documented.
+2352 files, 487,239 lines; 2352 files describe themselves; 25,753 of 25,899 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-891 files, 267,581 lines; 12,521 of 12,599 classes and functions documented
+892 files, 267,763 lines; 12,525 of 12,603 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -661,6 +661,7 @@
 - `core/retention.py`: The retention registry (DEC-0286, LS-03): one table of every data file MIA keeps, with its class, how long it's kept, what happens at its end, and whether sync carries it. Sync reads it (`core/sync.syncable`), and `tests/test_retention.py` fails on a `.json` or `.jsonl` file named in core/ or module
 - `core/reward_shop.py`: The Reward Shop (DEC-0028, the game layer's first piece; Zac 2026-10-17): spend the credits you earn on real rewards you set yourself ("new bike pedals = 3,000", "guilt-free gaming night = 500").
 - `core/rewards_manager.py`: Rewards — real lifetime stats (mower hours, workout hours, missions completed, ...) unlocking real cosmetic/emblem rewards at thresholds, the "Call of Duty headshots/kills/bloodthirstys" motivational-stats system the user asked for (2026-09-14), alongside a character customization vision (a hat unlo
+- `core/rocket_stove.py`: A rocket cookstove from salvage (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5): steel cans, bricks or an old propane tank made into an L-shaped stove that burns small sticks hot and clean. Its sizes and its fuel are worked out here, never by the model:
 - `core/routine_actions.py`: The Household's routines changed from the screen (DEC-0113 canvas Household, DEC-0125: routines could only be added by voice). `routine.add` sets one up (core/household_routines.add_routine, the same as the add_household_routine voice tool); `routine.pause` stops it making new missions while keeping
 - `core/runs.py`: One record for anything MIA runs in steps (prompt 23's review, UI-1; DEC-0188; `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` sections 3, 6 and 14): a browser routine, a taught skill, a workflow, later a plan across apps. Three engines already ran steps, each keeping its own state its own way
 - `core/runtime.py`: The MIA Runtime (DEC-0155; step 4 of `docs/mia_os/preliminary/MIA_OS_INITIAL_IMPLEMENTATION_PLAN.md`): the whole MIA, running with no window.
@@ -1195,7 +1196,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1040 files, 133,968 lines; 10,782 of 10,850 classes and functions documented
+1041 files, 134,025 lines; 10,788 of 10,856 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1951,6 +1952,7 @@
 - `tests/test_review_sweep_6.py`: The sixth review's findings (2026-11-25), each kept fixed: a model's own argument for a tool other than the four calculators is never replaced by the prompt; the materials route never answers something done or paid, a count of posts, a perimeter, posts for a deck or a fence the calculator doesn't bu
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
 - `tests/test_rewards_manager.py`: Unit tests for core.rewards_manager. Isolates every real manager's own file constants into a tmp_path scratch area, same monkeypatch pattern as tests/test_kitchen_manager.py's own isolated_paths. The homestead stats (produce, eggs, jars) are among every stat listed; their own tests are tests/test_ac
+- `tests/test_rocket_stove.py`: A rocket cookstove from salvage (core/rocket_stove.py, DEC-0310 S5): its sizes and a boil's wood worked out in code; the safety stops said first (outdoors only, no galvanized steel or concrete in the fire, an old propane tank made safe before it's cut, sharp edges, the footing); each part's place in
 - `tests/test_route_anchors.py`: Every own-tool route (core/assistant_turn._OWN_TOOLS) answers his question whole: each of its alternatives ends at the end of his words (K-0523). A new alternative appended after a route's group instead of inside it leaves the old ones unanchored, and they then take any sentence that merely contains
 - `tests/test_runs.py`: The run record (prompt 23's review, UI-1, DEC-0188; core/runs.py): one record for anything MIA runs in steps. A run moves through running, waiting and an end, keeping each step with what she said; a restart never leaves a cut-off run looking alive or calls it done (shown with a real process killed m
 - `tests/test_runtime.py`: The MIA Runtime (core/runtime.py, DEC-0155): the whole MIA built with no window, the same services and tools the desktop has, her schedule on a thread, and how she says she's doing.

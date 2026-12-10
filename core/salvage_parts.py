@@ -31,7 +31,8 @@ class Part:
     store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water pump" is a
     coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for what makes
     power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock, "glazing" for glass
-    that can cover a solar collector."""
+    that can cover a solar collector, "stove" for what a part is in a stove (a tube, the chamber, a body, or never
+    inside the fire)."""
 
     key: str
     name: str
@@ -293,6 +294,47 @@ PARTS: tuple[Part, ...] = (
          never_for=("plain window glass facing hail or kids: it breaks into knife-edged shards",),
          dangers=("a door panel weighs 50 to 100 lb and shatters if an edge is knocked: carry it upright, two people",),
          extras={"glazing": True}),
+    Part("steel_can", "steel cans (a #10 can, a coffee can, a paint can)",
+         ("(?:#|number )10 cans?", "coffee cans?", "paint cans?", "tin cans?", "steel cans?"),
+         "material", "thin plain steel, about 4 to 7 in across",
+         needs=("burning or scrubbing off any coating or paint first, outdoors and upwind",),
+         good_for=("a rocket cookstove's feed tube and riser, packed in a bigger can with insulation",),
+         never_for=("a stove's inside if it's galvanized (a dull, crystal-patterned zinc coat)",),
+         dangers=("cut edges are razor sharp: gloves, and fold or file them",),
+         extras={"stove": "tube"}),
+    Part("bricks", "bricks",
+         ("fire ?bricks?", "red bricks?", "clay bricks?", "bricks?"),
+         "material", "fired clay; firebrick (pale, light) is made for fire, ordinary red brick takes a cooking fire",
+         needs=("firebrick, or ordinary clay brick, for the burn chamber; never concrete",),
+         good_for=("a rocket stove's burn chamber, laid dry or with clay mortar",),
+         never_for=("a wood-burning heater's firebox if they're ordinary hollow-core or cracked bricks",),
+         dangers=("a dry-laid stack shifts: keep it low and level, on stone or dirt",),
+         extras={"stove": "chamber"}),
+    Part("cinder_block", "concrete or cinder blocks",
+         ("cinder ?blocks?", "concrete blocks?", "cement blocks?", "breeze ?blocks?"),
+         "material", "concrete: strong cold, but it cracks and can burst in a fire's heat",
+         good_for=("a stand or a wind shield around a stove, outside the fire",),
+         never_for=("the fire's own walls: concrete holds water and can crack or spall, throwing chips, in a hot "
+                    "fire",),
+         dangers=("flying chips when it bursts in a hot fire",),
+         extras={"stove": "never_inside"}),
+    Part("galvanized_steel", "galvanized steel (pipe, duct, a bucket)",
+         ("galvani[sz]ed", "galvanised", "metal bucket", "duct ?work", "metal duct"),
+         "material", "steel coated with zinc: dull grey with a crystal pattern",
+         good_for=("a wind shield, a stand or anything kept away from the fire",),
+         never_for=("anything that gets hot: heated zinc gives off fumes that cause metal fume fever",),
+         dangers=("zinc fumes when it's heated or welded",),
+         extras={"stove": "never_inside"}),
+    Part("propane_tank", "an old propane tank (a 20 lb grill tank or bigger)",
+         ("propane (?:tank|bottle|cylinder)s?", "(?:grill|bbq|lp) tanks?", "(?:20|30|100) ?lb tanks?"),
+         "store", "thick steel, a good body for a stove or a heater once it's made safe",
+         needs=("emptying, the valve removed by a professional or with it open outside for days, then filled to "
+                "the brim with water before any cutting",),
+         good_for=("a wood stove's or a forge's body, once made safe",),
+         never_for=("cutting, drilling or heating before it's been emptied and filled with water: what's left in it "
+                    "explodes",),
+         dangers=("an 'empty' tank still holds enough gas to explode when cut",),
+         extras={"stove": "body"}),
     Part("pvc_pipe", "PVC pipe (for blades)",
          ("pvc pipe", "pvc", "drain pipe", "sewer pipe"),
          "material", "plastic pipe; cut lengthwise, a 6 to 10 in pipe gives curved blades already shaped like a "
