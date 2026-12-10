@@ -106,6 +106,8 @@ REAL = (
     "he cut off his finger", "he got hit by the car", "the car went into the creek", "we're stuck in the flood water",
     "the creek is rising into the house", "he's threatening to kill himself", "my insulin is gone and I'm getting sick",
     "the kid fell in the well", "a tree fell on him", "the log rolled on his leg", "he went into the manure pit and collapsed",
+    "my truck is smoking from under the hood", "the dryer smells like burning", "the outlet smells like burnt plastic",
+    "my car smells like burning rubber", "how do I start a fire in the wood stove its spreading to the floor",
 )
 
 

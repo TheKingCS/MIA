@@ -88,6 +88,16 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         # a battery bank or an inverter smoking (a sweep of homestead trouble, 2026-12-10: no words)
                         r"batter(?:y|ie)|battery bank|inverter|power station|e-?bike battery)s?"
                         r" (?:is |are |'s )?smoking\b|\bsmells? (?:like |of )smoke\b|\bsmoke everywhere\b|"
+                        # a vehicle smoking, and a burning smell from an appliance or the wiring (a sweep of everyday
+                        # words, 2026-12-10: "my truck is smoking from under the hood" and "the dryer smells like
+                        # burning" had gone quiet; a false alarm is the better miss)
+                        r"\b(?:car|truck|van|suv|tractor|engine|hood|dash(?:board)?|mower|atv|side ?by ?side|golf cart)s? "
+                        r"(?:is |are |'s )?(?:smoking|on fire)\b|\bsmok(?:e|ing) (?:is )?(?:coming |pouring )?(?:out )?"
+                        r"(?:from )?(?:under )?the (?:hood|dash(?:board)?|engine)\b|"
+                        r"\b(?:outlet|plug|cords?|wires?|wiring|panel|breaker box|switch|toaster|microwave|dryer|washer|"
+                        r"furnace|heater|space heater|fridge|freezer|appliance|charger|lamp|light|fan|tv|computer|"
+                        r"batter(?:y|ies)|inverter|power station|car|truck|van|engine|hood)\b.{0,25}\b(?:smells?|smelling) (?:like |of )?"
+                        r"(?:burning|burnt|something burning|burnt (?:plastic|wires?|rubber))\b|"
                         r"\bsmoke alarms?\b.{0,40}\b(?:smoke|flames?|fire|going|blaring|beeping|sounding|woke)\b|"
                         r"^\s*(?:help\W*)?fire\b|\b(?:house|garage|kitchen|barn|shop|brush|grass|chimney|grease|"
                         r"electrical|car|truck|wood ?stove|attic|basement|field|wild) ?fire\b|\bfire in (?:the |my |our )?\w+|"
