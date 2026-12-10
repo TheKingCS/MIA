@@ -158,7 +158,7 @@ def _builtins() -> None:
     (core/salvage_filter_path.py, its third) and Build a rocket cookstove (core/salvage_rocket_path.py) and
     Build a solar water heater (core/salvage_solar_heat_path.py) and Build a pedal generator
     (core/salvage_pedal_path.py) and Build a creek generator (core/salvage_hydro_path.py) and Build a ram pump
-    (core/salvage_ram_path.py)."""
+    (core/salvage_ram_path.py) and Build a spring box (core/salvage_spring_path.py)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -184,6 +184,7 @@ def _builtins() -> None:
     import core.salvage_pedal_path  # noqa: F401  (Build a pedal generator, DEC-0310, 2026-12-10)
     import core.salvage_hydro_path  # noqa: F401  (Build a creek generator, DEC-0310, 2026-12-10)
     import core.salvage_ram_path  # noqa: F401  (Build a ram pump, DEC-0310, 2026-12-10)
+    import core.salvage_spring_path  # noqa: F401  (Build a spring box, DEC-0310, 2026-12-10)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:

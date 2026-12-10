@@ -85,3 +85,4 @@ def test_progress_on_a_salvage_build_he_started_reaches_his_learning_progress_an
         assert at._own_tool_for(started, said) == ("learning_progress", True), said
     none = SimpleNamespace(paths=paths.PathBook(None, data_dir=tempfile.mkdtemp()))
     assert at._own_tool_for(none, "how far along am I with my windmill?") is None
+

@@ -86,5 +86,6 @@ def test_asking_to_be_taught_a_salvage_build_starts_its_walkthrough(monkeypatch)
                           ("teach me how to build a solar water heater", "salvage_solar_heat"),
                           ("I'd like to learn how to build a windmill", "salvage_wind"),
                           ("I’d like to learn about micro hydro", "salvage_hydro"),
-                          ("I want to learn how to build a bike generator", "salvage_pedal")):
+                          ("I want to learn how to build a bike generator", "salvage_pedal"),
+                          ("teach me how to build a spring box", "salvage_spring")):
         assert assistant_turn._own_tool_reply(context, words) == course, words
