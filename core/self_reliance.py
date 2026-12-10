@@ -144,7 +144,7 @@ AREAS: tuple[Area, ...] = (
          (), None, (), (11, 12, 1, 2), "the cold months are for shop work"),
     Area("power", "Water and power", "☀️", "Water caught or pumped, and power of your own.",
          ("offgrid", "salvage_water", "salvage_filter", "salvage_rocket", "salvage_solar_heat",
-          "salvage_pedal", "salvage_wind", "salvage_hydro", "salvage_ram", "salvage_spring", "salvage_rain", "salvage_dryer",
+          "salvage_pedal", "salvage_wind", "salvage_hydro", "salvage_ram", "salvage_spring", "salvage_rain", "salvage_dryer", "salvage_cellar",
           "soldering"),
          ("built_water_system", "built_well_pump", "built_power_station"), None,
          (("build", "building comes before the install"),), (4, 5, 6, 7, 8, 9, 10),

@@ -64,7 +64,8 @@ def test_each_creek_generator_stage_finishes_on_evidence_before_the_next(tmp_pat
 
 
 def test_asking_to_be_taught_a_salvage_build_starts_its_walkthrough(monkeypatch):
-    """Asking to be taught any salvage build (the solar food dryer's too) starts its walkthrough, said any way."""
+    """Asking to be taught any salvage build (the solar food dryer's and the root cellar's too) starts its
+    walkthrough, said any way."""
     import tools.cloud_tests as ct
 
     ct.stub_missing()
@@ -90,5 +91,6 @@ def test_asking_to_be_taught_a_salvage_build_starts_its_walkthrough(monkeypatch)
                           ("I want to learn how to build a bike generator", "salvage_pedal"),
                           ("teach me how to build a spring box", "salvage_spring"),
                           ("teach me how to make rainwater safe to drink", "salvage_rain"),
-                          ("teach me how to build a solar dryer", "salvage_dryer")):
+                          ("teach me how to build a solar dryer", "salvage_dryer"),
+                          ("teach me how to build a root cellar", "salvage_cellar")):
         assert assistant_turn._own_tool_reply(context, words) == course, words

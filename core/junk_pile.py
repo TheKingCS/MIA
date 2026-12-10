@@ -61,7 +61,7 @@ BUILDS: tuple[Build, ...] = (
           "could I pump my well with {part}"),
     Build("cellar", "a root cellar", (("a drum, a trash can or an old chest freezer",
                                        frozenset({"barrel", "trash_can", "old_freezer"})),),
-          "a shovel, gravel for drainage, straw and a vent pipe", "",
+          "a shovel, gravel for drainage, straw and a vent pipe", "teach me to build a root cellar",
           "how do I make a root cellar out of {part}"),
     Build("filter", "a sand water filter", (("a food-grade drum or tote", frozenset({"barrel", "ibc_tote"})),),
           "washed sand and gravel and a tap", "teach me to build a sand filter",
