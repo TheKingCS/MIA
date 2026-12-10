@@ -6,7 +6,7 @@ What he could build with what he's got (core/junk_pile.py, DEC-0310): his parts 
 inventory (each once, with where it was read); the builds he's ready for and one part short of, a part filling one
 role only and a part two builds share said; his land's say (too little wind, no creek measured); dangerous parts said
 first; how to tell her what he has when there's nothing; every part's spoken name finds that part and every suggested
-question reaches its tool; and the route takes two parts or his junk, never one part (salvage_part's), dinner, or "what can I build with
+question reaches its tool; and the route takes two parts or his junk, never one part (salvage_part's), dinner, scrap wood, or "what can I build with
 what I have?" (the plans shelf's).
 Also the parts finder's longest-match rule (core/salvage_parts.find).
 """
@@ -83,7 +83,7 @@ def test_the_longest_name_he_said_wins_whatever_its_patterns_length():
     assert [p.key for p in sp.find("a washer pump")] == ["washer_drain_pump"]
 
 
-def test_the_route_takes_two_parts_or_his_junk_never_one_part_or_dinner():
+def test_the_route_takes_two_parts_or_his_junk_never_one_part_dinner_or_scrap_wood():
     def route(words):
         found = assistant_turn._own_tool_for(SimpleNamespace(), words)
         return found[0] if found else None
