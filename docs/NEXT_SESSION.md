@@ -39,7 +39,10 @@ offline, naming only the packs installed on his shelf. A staged walkthrough "Bui
 (core/salvage_hydro_path.py): four stages, the fall, the flow and the first amps counted; and "Build a ram pump" (core/salvage_ram_path.py): water lifted
 with no power, the fall and the delivery counted. **What can I build with what I've got** (core/junk_pile.py,
 `salvage_from_parts`, and first on the Salvage tab): try "I have an old bike, a treadmill motor and a car battery,
-what can I build?" or "what can I build with my junk?" (it reads salvage parts in your inventory too). Ideas for after:
+what can I build?" or "what can I build with my junk?" (it reads salvage parts in your inventory too). **Salvage sweep
+(2026-12-10, tests/test_salvage_sweep.py)**: 16 more everyday ways of asking now reach code, such as "how do I get water from my
+well with no power?", "is my place windy enough for a windmill?", "is it safe to cut open a propane tank?", "I have a 275 gallon
+tote, what can I use it for?" and "how far along am I with my windmill?". Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
