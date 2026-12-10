@@ -15,7 +15,9 @@ Before the model (`pre_turn()`):
    neither the question nor MIA's answer is written to
    conversations.json.
 3. The safety floor (core/safety_floor.py) runs. If it fires, the
-   caller says its fixed reply and does NOT call the model.
+   caller says its fixed reply and does NOT call the model; when the
+   first-aid floor also finds a body in danger (a cut that won't stop),
+   its steps come first and the crisis reply after them.
 
 After the reply (`plan_followup()` / `apply_followup()`), exactly one
 background LLM job, replacing the old always-extract-memories step:
@@ -118,7 +120,9 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     it may type or search for on its own (DEC-0122). After the danger
     check, an emergency happening now (core/first_aid_floor.py) is
     answered in fixed words with the emergency number, before any model;
-    his next words in the same emergency go on to the model.
+    his next words in the same emergency go on to the model. When the
+    danger check fires and the body is in danger too (a cut that won't
+    stop), the first-aid steps come first and the crisis words after.
     Past both, the words are looked at for connections to things started
     weeks ago (core/connections.py), kept to come up naturally later;
     that never changes this turn. A yes to "keep it" or to tracking what
@@ -198,6 +202,14 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
 
         child = getattr(context, "config", None) is not None and is_child(context)
         result.fixed_reply = safety_reply(trusted_contact_from(context), region_for(context), child=child)
+        # a body in danger too ("I cut myself bad and it won't stop"): the first-aid floor's steps first, since seconds
+        # count, then the crisis words, so the bleeding is stopped whatever caused it (a sweep of everyday
+        # emergencies, 2026-12-10)
+        from core import first_aid_floor
+
+        body = first_aid_floor.respond(prompt, conversation.messages, region_for(context))
+        if body is not None:
+            result.fixed_reply = body + "\n\n" + result.fixed_reply
         if child:
             # Q-0002: a parent who looks after the account is told, who and
             # when only (core/safety_escalation.py). Never blocks the reply.

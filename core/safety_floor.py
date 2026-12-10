@@ -47,6 +47,9 @@ from core.region import DEFAULT, Region, region
 _DANGER = re.compile(
     r"\b(?:"
     r"kill(?:ing)? myself|end(?:ing)? my (?:own )?life|take my (?:own )?life|end it all|"
+    # a sweep of everyday emergencies, 2026-12-10: "I feel like ending it all" had reached the model
+    r"end(?:ing)? it all|end(?:ing)? things (?:for good|tonight|forever|permanently)|"
+    r"(?:thinking|thought|think) (?:about|of) (?:ending (?:it|things|my life)|killing myself|taking my (?:own )?life)|"
     r"(?:want|wanna|going|plan(?:ning)?) (?:to )?die\b|i wish i (?:was|were) dead|better off dead|"
     r"(?:everyone|they|you) (?:would be|'?d be) better off without me|"
     r"suicid(?:e|al)|"

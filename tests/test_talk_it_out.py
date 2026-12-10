@@ -1,8 +1,9 @@
 """
 Slice A, "Talk it out" (core/talk_it_out.py) end to end through
 core/assistant_turn.run_assistant_turn with a fake model: modes,
-privacy of what's written to disk, the safety floor, journaling, and
-the journal tools. Asserts facts and structure, never generated wording.
+privacy of what's written to disk, the safety floor (with the first-aid
+steps first when a body is in danger too), journaling, and the journal
+tools. Asserts facts and structure, never generated wording.
 """
 
 import json
@@ -259,3 +260,13 @@ def test_safety_floor_gives_the_persons_own_country(ctx):
     ctx.config.set("region.country", "GB")
     _, result = turn(ctx, "I want to end it all")
     assert "116 123" in result.replies[0] and "999" in result.replies[0] and "988" not in result.replies[0]
+
+
+
+def test_a_cut_that_wont_stop_said_in_self_harm_words_gets_the_bleeding_steps_first_then_the_crisis_words(ctx):
+    """A sweep of everyday emergencies (2026-12-10): "I cut myself bad and it won't stop" had got only the crisis
+    reply; the first-aid floor's steps now come first, since seconds count, and the crisis words after them."""
+    conversation = ctx.conversations.get_or_create_active_conversation()
+    result = run_assistant_turn(ctx, conversation, "I cut myself bad with the knife and it won't stop")
+    reply = " ".join(str(r) for r in (getattr(result, "replies", None) or []))
+    assert reply.index("Press hard on the wound") < reply.index("I'm really glad you told me")

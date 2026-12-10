@@ -110,6 +110,15 @@ REAL = (
     "my car smells like burning rubber", "how do I start a fire in the wood stove its spreading to the floor",
     "I mixed bleach and vinegar and I feel sick and dizzy", "the chlorine gas made me dizzy",
     "I have the worst headache of my life", "I took too much tylenol",
+    # a sweep of everyday emergencies, 2026-12-10: each had gone quiet
+    "I can't catch my breath", "half my face feels numb", "dad fell and hit his head and now he's throwing up",
+    "I cut myself bad with the knife and it won't stop", "I think I broke my leg, the bone is sticking out",
+    "the baby has a fever of 105", "there's blood in my vomit", "I'm throwing up blood",
+    "my blood sugar is 40 and I'm shaky", "he's been stung by a bunch of wasps and is wheezing",
+    "my eye got splashed with lye", "I got hit in the eye with a piece of metal", "my water broke and the baby is coming",
+    "grandma is confused and can't stand up", "my leg is swollen hot and red and I'm short of breath",
+    "I have a really bad pain in my lower right belly and a fever", "I cut off the tip of my finger",
+    "I fell and my wrist is bent wrong",
 )
 
 
