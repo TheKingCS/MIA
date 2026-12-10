@@ -2,8 +2,20 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-09 (chats: edit, regenerate, names; D9 passing in the VM; MIA OS on a drive he carries, planned), by
-claude.*
+session. Last updated: 2026-12-10 (salvage builds, survival and homestead sweeps, the farm emergencies on her safety
+floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-10): a survival resource (DEC-0310) and a day of sweeps.** Salvage builds: her parts catalogue
+(core/salvage_parts.py), the water, wind, solar-heat, pedal, rocket, filter, creek and ram sums in code, what his
+land and his junk pile could give, and ten staged walkthroughs in Water and power (water, windmill, sand filter,
+rocket stove, solar water heater, pedal generator, creek generator, ram pump, spring box, rainwater to drink), each
+stage finished by evidence, safety lines in code. Her safety floor (core/first_aid_floor.py) now catches the farm's
+own emergencies (trapped in a machine or grain bin, lightning, floods, falls and kicks, someone else threatening
+suicide, insulin): 59 phrasings that used to get nothing, kept in its never-miss test; a wet basement stays
+home_urgent's. Sweeps of salvage, survival, trouble, water, power and garden questions put most everyday questions
+on her own answers (tests/test_*_sweep.py). The business and content tools from his Artisan Homestead session had a
+day's test on sample data (docs/HANDOFFS/H-0104): they work, but most of them aren't reached by voice; whether
+Claude fixes that or that session does waits on Zac. The two-PC drive test passes in the VM.
 
 **Planned (2026-12-09): MIA OS on a drive he carries (DEC-0308).** Everything of his and hers on the USB drive she starts from, nothing on the PC it's plugged into but his own project devices; the disk's lock and her data key move off the PC's TPM onto a passphrase and the drive's own key. Waiting on his answers: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §6.
 
