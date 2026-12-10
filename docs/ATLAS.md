@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2352 files, 487,239 lines; 2352 files describe themselves; 25,753 of 25,899 classes and functions are documented.
+2354 files, 487,404 lines; 2354 files describe themselves; 25,760 of 25,906 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-892 files, 267,763 lines; 12,525 of 12,603 classes and functions documented
+893 files, 267,881 lines; 12,527 of 12,605 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -809,6 +809,7 @@
 - `core/warranty_watch.py`: A heads-up before a warranty runs out (2026-09-28). Machines got a "Warranty until" date (MaintenanceAsset.warranty_until), typed in or filled from a filed warranty/manual (core/inbox_classify.py). About a month before, and again a week before, MIA mentions it through the communication gate, so anyt
 - `core/water_budget.py`: The whole property's water (Zac, 2026-11-24: "will manage ... my water systems"; docs/future/SMART_AG_PLAN.md phase A2): what the place drinks a day and a month, what's stored, and what the roof brings in, from his own records.
 - `core/water_day.py`: A day without safe water (Jarvis brainstorm, round 10): the water's off, or there's a boil-water notice. What he has and how to make water safe, from his own records and the CDC's guidance, offline.
+- `core/water_filter.py`: A gravity sand filter from salvage (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5): a food-grade drum or a bucket filled with gravel and washed sand that clears cloudy water slowly, and, once a living layer has grown on the sand, takes out much of what makes people sick. What it never does is make water 
 - `core/water_sums.py`: The physics of moving water, worked out in code for improvising with salvaged parts (DEC-0310, docs SALVAGE_BUILDS_PLAN.md S1), so the model only phrases it. Pure functions in feet, gallons a minute, psi, rpm and watts; usual figures, said as such by the callers (core/improvise.py).
 - `core/water_system.py`: A well's and a house's water system, the usual figures, in code (a water sweep, 2026-12-02: each went to the model). `water_rule` answers by what his words ask (`RULES`, each needing its own subject: a pressure tank, the pressure switch, the house's gallons a minute, a long water line's pipe size, a
 - `core/waypoint_actions.py`: Waypoints (core/waypoint_manager.py) through the action contract (core/actions.py), for the web's Maps and Navigation pages: `waypoint.add` (a name and where: from a tap on the map, or typed), `waypoint.edit` (its name, kind and notes; where it is stays) and `waypoint.delete`. The store writes throu
@@ -1196,7 +1197,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1041 files, 134,025 lines; 10,788 of 10,856 classes and functions documented
+1042 files, 134,072 lines; 10,793 of 10,861 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2152,6 +2153,7 @@
 - `tests/test_watchdog_lab.py`: The ESP32 course's capstone, the greenhouse's safety brain (core/esp32_path.py stage 7, core/esp32_sim.py `_watchdog`): a watchdog that goes safe on its own after 15 seconds without a heartbeat, refuses a dose while safe or mid-dose, recovers on a heartbeat, and stays stopped after BOOT whatever com
 - `tests/test_water_and_steps.py`: Water drunk and steps walked (DEC-0302, Zac 2026-12-04), in his health record (core/health_manager.py): each drink adds to the day's water (glasses, cups, bottles, ounces, liters as ounces: core/health_actions.OZ_PER), a day's steps are its total (said again, replaced), each through its action (wate
 - `tests/test_water_budget.py`: The whole property's water (core/water_budget.py): the house, garden, orchard and flock a day from his records (each estimate said as one), the greenhouse said as not counted, tanks at their latest logged level, the days the stored water carries the outdoor uses, the roof's catch from his logged rai
+- `tests/test_water_filter.py`: A gravity sand filter from a drum or a bucket (core/water_filter.py, DEC-0310 S5): its flow worked out in code at a slow sand filter's proper rate; the safety stops said first and always (boil or bleach what it gives; never water with fuel or chemicals; a food-grade container); a bucket's shallow sa
 - `tests/test_water_on_hand.py`: "How many days of water do I have?" is answered both ways it can mean (core/assistant_turn._water_on_hand_reply; live check, 2026-11-25: three tools matched and the model asked for the catchment roof): the pantry's drinking water against his target (core/preparedness.water_lines, the same words "how
 - `tests/test_watering.py`: "Should I water the garden today?" (core/weather_watch.watering): rain now or likely tomorrow says hold off, a hot dry day says water deeply in the morning, the crops in the ground named, every answer ending with the soil check, no forecast still giving the soil check; tomorrow's words read when the
 - `tests/test_waypoint_actions.py`: Waypoints from the web (core/waypoint_actions.py): added from a tap on the map, taken out from Navigation.

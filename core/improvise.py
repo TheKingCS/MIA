@@ -556,7 +556,7 @@ def part_said(words: str) -> Optional[str]:
 
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
-    rig_rocket (core/rocket_stove.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
@@ -598,6 +598,18 @@ def register_improvise_actions(registry) -> None:
         trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
     from core.pedal_power import rig_pedal
     from core.rocket_stove import rig_rocket
+    from core.water_filter import rig_filter
+
+    registry.register(AssistantAction(
+        name="rig_filter", domain="power",
+        description="A gravity sand filter from a drum or a bucket: its layers, what it gives an hour and a day "
+                    "against his people's need, the weeks it takes to ripen, and the safety stops first (always "
+                    "boil or bleach what it gives; never water with fuel or chemicals).",
+        parameters=words,
+        handler=lambda c, a: rig_filter(str(a.get("question") or "")) or (
+            "Tell me what you'd build it in (a drum or a bucket) and how many people it's for."),
+        prompt_arg="question",
+        trigger_phrases=("sand filter", "make a water filter", "biosand filter", "filter creek water")))
 
     registry.register(AssistantAction(
         name="rig_rocket", domain="power",
