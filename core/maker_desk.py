@@ -30,6 +30,8 @@ TABS = (("today", "Today"), ("make", "Make"), ("stock", "Stock & Listings"), ("s
 SOON_DAYS = 30  # how far ahead Today and Events look
 MONTHS = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+SAYING_DAYS, SAYING_ROWS = 14, 6  # Today's "What My Customers Are Saying": the last two weeks, six at most
+POST_ROWS = 10  # the posts listed on Marketing
 
 
 def _safe(what: str, build: Callable, default):
@@ -53,9 +55,12 @@ def _num(n, t: str, tone: str = "") -> dict:
     return {"n": str(n), "t": t, "tone": tone}
 
 
-def _row(title: str, sub: str = "", right: str = "", tone: str = "", link: str = "") -> dict:
-    """One row of a list."""
-    return {"title": title, "sub": sub, "right": right, "tone": tone, "link": link}
+def _row(title: str, sub: str = "", right: str = "", tone: str = "", link: str = "", lines: Optional[list] = None,
+         note: bool = False) -> dict:
+    """One row of a list: `lines` are more lines under its sub (a post's sites, a site's numbers); a `note` is a
+    sentence of help or summary, drawn as plain text rather than a row's bold title."""
+    return {"title": title, "sub": sub, "right": right, "tone": tone, "link": link, "lines": list(lines or []),
+            "note": note}
 
 
 def _tab(tab_id: str, numbers: list, attention: list, lists: list, ask: list, **extra) -> dict:
@@ -218,9 +223,150 @@ def _said(context, module: str) -> str:
 
 
 def _extras(context, title: str, modules: tuple) -> dict:
-    """A list of the maker extras that belong on a tab, each its own summary in a row."""
-    rows = [_row(text) for text in (_said(context, m) for m in modules) if text]
+    """A list of the maker extras that belong on a tab, each its own summary as a note (plain text, not a row)."""
+    rows = [_row(text, note=True) for text in (_said(context, m) for m in modules) if text]
     return _list(title, rows, "")
+
+
+def _count(x: float) -> str:
+    """Pure logic. A whole count with thousands marked ("1,240")."""
+    return f"{int(round(x)):,}"
+
+
+def _saying(context, today: date) -> list:
+    """What customers have said lately, from every site and email (core/engagement), newest first: a row each, the
+    site and topic under it, "Waiting" on one still waiting for his answer."""
+    from core import engagement
+
+    since = (today.toordinal() - SAYING_DAYS)
+    out = []
+    items = sorted(engagement.store_for(context).all(), key=lambda i: str(i.get("when") or ""), reverse=True)
+    waiting = {i["id"] for i in engagement.waiting(items)}
+    for item in items:
+        when = _day(str(item.get("when") or "")[:10])
+        if when is None or when.toordinal() < since:
+            continue
+        text = " ".join(str(item.get("text") or "").split())
+        topics = ", ".join(engagement.TOPIC_NAMES.get(t, t) for t in item.get("topics") or [])
+        out.append(_row(f"{item.get('author') or 'Someone'}: “{text[:90]}{'…' if len(text) > 90 else ''}”",
+                        " · ".join(x for x in (engagement.SOURCE_NAMES.get(item.get("source"), item.get("source")),
+                                               topics, when.isoformat()) if x),
+                        "Waiting" if item["id"] in waiting else "", "soon" if item["id"] in waiting else "",
+                        "#marketing"))
+        if len(out) >= SAYING_ROWS:
+            break
+    return out
+
+
+def _numbers_line(numbers: dict) -> str:
+    """Pure logic. A post's numbers in a line ("120 reached · 14 likes · 3 saves"); "" for none."""
+    from core.post_results import reach_of
+
+    parts = []
+    reach = reach_of(numbers)
+    if reach is not None:
+        parts.append(f"{_count(reach)} reached")
+    for key in ("likes", "comments", "shares", "saves", "clicks"):
+        if numbers.get(key):
+            parts.append(f"{_count(numbers[key])} {key}")
+    return " · ".join(parts)
+
+
+def _post_rows(context, today: date) -> list:
+    """Every post that went out, newest first, one row each: the piece, when, each site it's on with its numbers (or
+    why there are none), and the piece's sales in the week after (core/post_results)."""
+    from core import post_results
+
+    by_post: dict = {}
+    for r in post_results.rows(context, today):
+        by_post.setdefault(r["post_id"], []).append(r)
+    out = []
+    for parts in sorted(by_post.values(), key=lambda rs: max(r["at"] for r in rs), reverse=True)[:POST_ROWS]:
+        first = parts[0]
+        lines = []
+        for r in parts:
+            name = post_results.NAMES.get(r["platform"], r["platform"].title())
+            if r["platform"] in post_results.NO_NUMBERS:
+                said = "gives no numbers to apps"
+            else:
+                said = _numbers_line(r["numbers"]) or ("couldn't be read: " + r["error"] if r["error"]
+                                                       else "numbers come in within a day")
+            lines.append(f"{name}: {said}")
+        sales = first.get("sales") or {}
+        after = (f"{_money(sales['after_money'])} sold in the week after" + ("" if sales.get("complete") else " so far")
+                 if sales else "")
+        out.append(_row(first["product"] or "A post", min(r["at"] for r in parts).date().isoformat(), after,
+                        "ok" if sales and sales.get("after_money") else "", lines=lines))
+    return out
+
+
+def _sites(context, today: date) -> list:
+    """Each site's own picture (Facebook, Instagram, Pinterest, TikTok, Reddit, Marketplace, Etsy, markets and
+    Square, custom orders, direct sales): posts, people reached, interactions and the sales in the week after them
+    (core/post_results), comments, reviews and messages (core/engagement), and the year's sales there
+    (core/channel_profit). A row each with what's known, never a guessed number; the main sites always shown, the rest
+    once they have something."""
+    from collections import defaultdict
+
+    from core import channel_profit, post_results
+
+    posts = _safe("post results", lambda: post_results.rows(context, today), [])
+    social = defaultdict(lambda: {"posts": 0, "reach": 0.0, "acts": 0.0, "after": 0.0, "numbers": False})
+    for r in posts:
+        s = social[r["platform"]]
+        s["posts"] += 1
+        reach = post_results.reach_of(r["numbers"])
+        if reach is not None:
+            s["reach"] += reach
+            s["numbers"] = True
+        s["acts"] += sum(float(r["numbers"].get(k) or 0) for k in ("likes", "comments", "shares", "saves", "clicks"))
+        s["after"] += float((r.get("sales") or {}).get("after_money") or 0)
+
+    def heard() -> dict:
+        """How many comments, reviews and emails came from each source."""
+        from core import engagement
+
+        out = defaultdict(int)
+        for item in engagement.store_for(context).all(muted=True):
+            out[item.get("source")] += 1
+        return out
+
+    said = _safe("engagement", heard, {})
+    money = defaultdict(lambda: [0.0, 0.0])
+    for row in _safe("sales", lambda: channel_profit.sale_rows(context, today), []):
+        money[row["channel"]][0] += row["amount"]
+        money[row["channel"]][1] += row["pieces"]
+    connected = {c["name"]: c["connected"] for c in _safe("connections", lambda: _connections(context), [])}
+    sites = (("facebook", "Facebook", "Facebook & Instagram", "facebook", None, True),
+             ("instagram", "Instagram", "Facebook & Instagram", "instagram", None, True),
+             ("pinterest", "Pinterest", "Pinterest", None, None, True),
+             ("tiktok", "TikTok", None, None, None, False),
+             ("reddit", "Reddit", None, None, None, False),
+             ("marketplace", "Facebook Marketplace", None, None, None, False),
+             ("etsy", "Etsy", "Etsy", "etsy", channel_profit.ETSY, True),
+             ("", "Markets & Square", None, None, channel_profit.MARKET, True),
+             ("", "Custom Orders", None, None, channel_profit.ORDERS, False),
+             ("", "Direct Sales", None, None, channel_profit.DIRECT, False))
+    out = []
+    for platform, name, link_name, source, channel, always in sites:
+        lines = []
+        s = social.get(platform) if platform else None
+        if s and s["posts"]:
+            reach = f" · {_count(s['reach'])} reached · {_count(s['acts'])} interactions" if s["numbers"] else ""
+            lines.append(f"{s['posts']} post{'s' if s['posts'] != 1 else ''}{reach}"
+                         + (f" · {_money(s['after'])} sold in the week after" if s["after"] else ""))
+        if source and said.get(source):
+            n = said[source]
+            lines.append(f"{n} {'review' if source == 'etsy' else 'comment'}{'s' if n != 1 else ''} read")
+        if channel and money.get(channel):
+            total, pieces = money[channel]
+            lines.append(f"{_money(total)} in sales this year ({_count(pieces)} piece{'s' if pieces != 1 else ''})")
+        if not lines and not always:
+            continue
+        state = ("Connected" if connected.get(link_name) else "Not connected") if link_name else ""
+        out.append(_row(name, "" if lines else "Nothing yet", state, "ok" if connected.get(link_name) else "",
+                        lines=lines))
+    return out
 
 
 # ------------------------------------------------------------------ the tabs
@@ -228,7 +374,7 @@ def _extras(context, title: str, modules: tuple) -> dict:
 
 def _today(context, today: date, money_month: str) -> dict:
     """Today: the one Needs You list (listings to take down, posts to approve, packages to post, deadlines, events
-    coming, comments waiting) and the day's three numbers."""
+    coming, comments waiting), What My Customers Are Saying (`_saying`), and the day's three numbers."""
     needs = []
     for r in _safe("listing reminders", lambda: _reminders(context), []):
         needs.append(_row(r.get("message") or "Take a sold listing down", r.get("platform", ""), "Listings",
@@ -260,8 +406,12 @@ def _today(context, today: date, money_month: str) -> dict:
     week = sum(s["amount"] for s in sales if (today - s["date"]).days < 7)
     return _tab("today", [_num(_money(week), "Sold This Week", "ok"), _num(money_month, "In This Month"),
                           _num(len(needs), "Need You", "bad" if needs else "ok")],
-                [], [_list("Needs You", needs, "Nothing needs you right now.")],
-                ["What should I make next?", "How did this week go?", "Anything I need to do today?"])
+                [], [_list("Needs You", needs, "Nothing needs you right now."),
+                     _list("What My Customers Are Saying", _safe("customers saying", lambda: _saying(context, today), []),
+                           "Nothing from customers in the last two weeks. Comments, reviews and emails show here once "
+                           "Facebook, Instagram, Etsy or your email are connected.")],
+                ["What should I make next?", "How did this week go?", "Anything I need to do today?",
+                 "What are customers saying?"])
 
 
 def _make(context, today: date) -> dict:
@@ -329,8 +479,9 @@ def _sales_tab(context, today: date, money_month: str) -> dict:
 
 
 def _marketing(context, today: date) -> dict:
-    """Marketing: the content library (Add photo/video, a folder per craft), posts waiting and published, the
-    channels, and what customers are saying (`customers`: each waiting message, for Draft Reply and Done)."""
+    """Marketing: the content library (Upload Media for Content: a folder per craft), Content Awaiting Approval,
+    Posts (each with where it went, its numbers and the sales after, `_post_rows`), the channels, and what customers
+    are saying (`customers`: each waiting message, for Draft Reply and Done)."""
     from core import content_library
 
     folders = _safe("content folders", lambda: content_library.folders(context), [])
@@ -346,12 +497,13 @@ def _marketing(context, today: date) -> dict:
                                       "Post it", "soon") for p, platform in handed]
     return _tab("marketing", [_num(items, "Photos & Clips"), _num(len(waiting) + len(handed), "Posts Waiting",
                                                                   "soon" if waiting or handed else ""),
-                              _num(len(posted), "Posted")],
+                              _num(len(posted), "Posts")],
                 [_row(str(e.get("title") or "A customer is waiting"), str(e.get("where") or ""), tone="soon")
                  for e in talk[:3]],
-                [_list("Posts", rows, "No posts waiting. Open a craft's folder and press Make A Post."),
-                 _list("Posted", [_row(p.product_name or "A post", ", ".join(p.platforms), p.approved_at[:10])
-                                  for p in posted[:6]], "Nothing posted yet."),
+                [_list("Content Awaiting Approval", rows,
+                       "Nothing waiting for your yes. Open a craft's folder and press Make A Post."),
+                 _list("Posts", _safe("post results", lambda: _post_rows(context, today), []),
+                       "Nothing posted yet. Each post shows here with where it went, its numbers and the sales after."),
                  _extras(context, "Campaigns And Brand", ("maker_marketing", "brand_kit"))],
                 ["Make a stock photo with a white background", "Make a reel from this clip", "Any posts to approve?",
                  "What are customers saying?"],
@@ -385,7 +537,8 @@ def _events(context, today: date) -> dict:
 
 
 def _stats(context, today: date) -> dict:
-    """Statistics: when it sells (months, weekdays, seasons) and what, over the last year."""
+    """Statistics: each site's own picture (By Site, `_sites`), then when it sells (months, weekdays, seasons) over
+    the last year."""
     from core import sales_insights
 
     sales = _safe("sales", lambda: _sales(context, today), [])
@@ -397,7 +550,8 @@ def _stats(context, today: date) -> dict:
                           _num(MONTHS[best_month] if best_month else "—", "Best Month"),
                           _num(WEEKDAYS[best_day] if best_day is not None else "—", "Best Weekday")],
                 [],
-                [_list("By Month", [_row(MONTHS[m], "", _money(v)) for m, v in sorted(times["months"].items())],
+                [_list("By Site", _safe("sites", lambda: _sites(context, today), []), "Nothing yet."),
+                 _list("By Month", [_row(MONTHS[m], "", _money(v)) for m, v in sorted(times["months"].items())],
                        "No sales yet."),
                  _list("By Weekday", [_row(WEEKDAYS[d], "", _money(v)) for d, v in sorted(times["weekdays"].items())],
                        "No sales yet."),

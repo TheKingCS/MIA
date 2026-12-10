@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2356 files, 492,393 lines; 2356 files describe themselves; 26,125 of 26,271 classes and functions are documented.
+2356 files, 492,570 lines; 2356 files describe themselves; 26,130 of 26,276 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 273,988 lines; 13,016 of 13,094 classes and functions documented
+895 files, 274,156 lines; 13,021 of 13,099 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1196,7 +1196,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 133,975 lines; 10,720 of 10,788 classes and functions documented
+1043 files, 133,981 lines; 10,720 of 10,788 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1416,7 +1416,7 @@
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.
 - `tests/test_eng_bench.py`: The engineering bench (core/eng_bench.py, DEC-0197): each task's answer comes from MIA's own calculator, a reply is judged right, wrong, guessed, asked or unreadable, and a model is measured alone and with the calculators; a thinking model's working is left out, and only a readable value for a missi
 - `tests/test_eng_calcs.py`: MIA's engineering calculators and the numbers-with-units under them (core/eng_calcs.py, core/quantities.py; DEC-0197): each calculator against an example worked by hand, units that don't go together refused, a missing input named, never guessed, and no input's description offering a value a model co
-- `tests/test_engagement.py`: What customers are saying (core/engagement.py, core/engagement_actions.py, and the comment and review reads added to core/meta_api.py and core/etsy_api.py): comments, reviews and customer emails read (Meta, Etsy and the mailbox stood in for, no network), kept once, sorted in code, the ones needing a
+- `tests/test_engagement.py`: What customers are saying (core/engagement.py, core/engagement_actions.py, and the comment and review reads added to core/meta_api.py and core/etsy_api.py): comments, reviews and customer emails read (Meta, Etsy and the mailbox stood in for, no network), kept once, sorted in code (wanting a piece is
 - `tests/test_environment.py`: The real-vs-fictional boundary (core/environment.py + life_events, DEC-0137): `require_real` guards a real-authority sink (fictional/simulated raises DomainLeak); unknown/None normalises to real so nothing is fiction by accident; and a life event carries its environment, so a real-life view can filt
 - `tests/test_esp32_lab.py`: The ESP32 lab bench (core/esp32_lab.py): a lab's PlatformIO project written (its libraries, its sketch, a Wi-Fi secrets file with placeholders he fills in himself), never flashed with the placeholders still there or without PlatformIO or a board; a flash runs pio's upload on the board's port; the bo
 - `tests/test_esp32_path.py`: Build With ESP32 (core/esp32_path.py): the course has a sound shape, every lab its parts and a sketch that prints the marker its check reads, the check passes from what the board said (seen, a mark, a spread, a range), a pass is kept as an attempt on his path, and "I want to learn ESP32" finds it. A
@@ -2244,7 +2244,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 24,679 lines
+128 files, 24,682 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

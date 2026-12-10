@@ -1,6 +1,7 @@
 """What customers are saying (core/engagement.py, core/engagement_actions.py, and the comment and review reads added
 to core/meta_api.py and core/etsy_api.py): comments, reviews and customer emails read (Meta, Etsy and the mailbox
-stood in for, no network), kept once, sorted in code, the ones needing an answer flagged with how long they've
+stood in for, no network), kept once, sorted in code (wanting a piece is a custom request), the ones needing an
+answer flagged with how long they've
 waited, replies only ever drafted, and the gate told once a day and at once for a waiting complaint or buyer."""
 
 import time
@@ -86,12 +87,17 @@ def mailbox(days):
             {"from": "noreply@example.com", "subject": "Your order", "date": "", "body": "price list", "id": "m4"}]
 
 
-def test_messages_are_sorted_in_code_by_what_they_are_about():
+def test_messages_are_sorted_in_code_by_what_they_are_about_and_a_wanted_piece_is_a_request():
     assert eg.classify("How much is the oak wand? I'll take one!") == [eg.BUYING, eg.PRICE]
     assert eg.classify("Do you ship to Canada?") == [eg.QUESTION, eg.SHIPPING]
     assert eg.classify("Could you make a custom one?") == [eg.CUSTOM]
     assert eg.classify("It arrived broken, I want a refund") == [eg.COMPLAINT, eg.SHIPPING]
     assert eg.classify("So beautiful!") == [eg.PRAISE]
+    # wanting a piece is a custom request; wanting a refund, or loving a thing, isn't
+    assert eg.CUSTOM in eg.classify("I would love a dragon staff!")
+    assert eg.asked_for("I'd love a dragon staff!", []) == ["dragon staff"]
+    assert eg.asked_for("Looking for a cherry spoon for my mom", []) == ["cherry spoon"]
+    assert eg.CUSTOM not in eg.classify("I love a good spoon")
     assert eg.classify("Nice", rating=2) == [eg.COMPLAINT]
     assert eg.classify("ok", rating=5) == [eg.PRAISE]
     assert eg.needs_reply([eg.PRAISE]) is False

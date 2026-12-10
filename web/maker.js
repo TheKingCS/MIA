@@ -25,8 +25,11 @@
   const empty = (text) => el("p", { class: "empty" }, text);
   const small = (label, onclick, ghost) =>
     el("button", { type: "button", class: "btn btn-small" + (ghost ? " btn-ghost" : ""), onclick }, label);
+  // A row: its title, sub and more lines (a post's sites, a site's numbers); a note is a plain sentence, not a row.
   const row = (r) => {
-    const body = el("div", {}, el("div", { class: "row-title" }, r.title), r.sub ? el("div", { class: "row-sub" }, r.sub) : null);
+    if (r.note) return el("p", { class: "maker-note" }, r.title);
+    const body = el("div", {}, el("div", { class: "row-title" }, r.title), r.sub ? el("div", { class: "row-sub" }, r.sub) : null,
+      ...(r.lines || []).map((line) => el("div", { class: "row-sub row-line" }, line)));
     const right = r.right ? el("span", { class: "chip" + (r.tone === "bad" ? " chip-bad" : r.tone === "soon" ? " chip-soon" : "") }, r.right) : null;
     if (r.link && r.link.startsWith("#")) {
       return el("button", { type: "button", class: "row money-row row-link", onclick: () => go(r.link.slice(1)) }, body, right);
@@ -252,7 +255,7 @@
             if (v && await act({ kind: "content.from_inbox", params: { inbox_item_id: s.inbox_item_id, product_id: v.product_id, note: v.note } })) { await reload(); draw(); }
           }))))));
       }
-      parts.push(section("Content", el("div", { class: "row-buttons" }, small("Add Photo/Video", addMedia)), folders()));
+      parts.push(section("Upload Media for Content", el("div", { class: "row-buttons" }, small("Add Photo/Video", addMedia)), folders()));
     }
     parts.push(chart(t));
     t.lists.forEach((l) => parts.push(section(l.title,

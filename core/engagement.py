@@ -99,7 +99,8 @@ _RULES = {
             "in stock", "for sale", "do you sell", "do you have any", "any left", "sold out"),
     CUSTOM: ("custom", "commission", "personaliz", "personalis", "engrav", "made to order", "special order",
              "could you make", "can you make", "would you make", "do you make", "make me", "make one in",
-             "different size", "different color", "different colour", "in a bigger", "in a smaller"),
+             "different size", "different color", "different colour", "in a bigger", "in a smaller",
+             "wish you made", "do you ever make"),
     PRAISE: ("love", "beautiful", "gorgeous", "amazing", "stunning", "awesome", "wonderful", "great work",
              "great job", "so pretty", "so cute", "perfect", "talented", "thank you", "thanks so much", "nice work",
              "well made", "fantastic", "incredible", "favorite", "favourite", "😍", "❤", "🔥"),
@@ -115,12 +116,16 @@ _QUESTION_START = re.compile(r"^\s*(who|what|when|where|why|how|which|do|does|di
 _SKIP_SENDERS = ("noreply", "no-reply", "donotreply", "do-not-reply", "notification", "mailer-daemon", "newsletter",
                  "news@", "marketing", "info@", "updates@", "alerts@", "bounce")
 _QUOTED = re.compile(r"^\s*>.*$|^On .+ wrote:\s*$", re.M)
-_WANT = re.compile(r"\b(?:custom|commission(?:ed)?|personali[sz]ed|engraved|make(?: me)?|made)\s+(?:an?\s+|some\s+|"
+_WANT = re.compile(r"\b(?:custom|commission(?:ed)?|personali[sz]ed|engraved|make(?: me)?|made|"
+                   r"(?:love|want|need|looking for)(?=\s+an?\s))\s+(?:an?\s+|some\s+|"
                    r"the\s+|one\s+)?((?:[a-z][a-z'-]+\s+){0,2}[a-z][a-z'-]+)", re.I)
+_WANTING = re.compile(r"\b(?:(?:i'?d|would) love|want|need|looking for)\s+an?\s", re.I)  # wanting a thing (`classify`)
 _STOP = {"for", "with", "that", "this", "it", "me", "you", "one", "a", "an", "the", "of", "to", "in", "and", "please",
          "order", "request", "piece", "something", "anything", "like", "similar", "same", "my", "your", "if", "is",
          "be", "too", "also", "so", "just", "out", "up", "on", "as", "available", "possible", "custom", "commission",
-         "personalized", "personalised", "engraved", "made", "make"}
+         "personalized", "personalised", "engraved", "made", "make",
+         # what "I need a ..." asks for that isn't a piece
+         "refund", "replacement", "receipt", "tracking", "discount", "quote", "reply", "response", "call", "minute"}
 
 
 # ------------------------------------------------------------------ sorting, in code
@@ -128,7 +133,8 @@ _STOP = {"for", "with", "that", "this", "it", "me", "you", "one", "a", "an", "th
 
 def classify(text: str, rating: Optional[int] = None) -> list[str]:
     """Pure logic. What a message is about, by keyword rules (never the model): any of `TOPICS`, in that order; an
-    Etsy rating of 1-3 is a complaint and 4-5 praise."""
+    Etsy rating of 1-3 is a complaint and 4-5 praise. Wanting a thing ("I'd love a", "I want a", "looking for a")
+    is a custom request only when what's wanted is a piece (`asked_for` finds one past `_STOP`)."""
     low = " " + str(text or "").lower() + " "
     found = {topic for topic, words in _RULES.items() if any(w in low for w in words)}
     if "?" in low or _QUESTION_START.match(low.strip()):
@@ -141,6 +147,8 @@ def classify(text: str, rating: Optional[int] = None) -> list[str]:
             found.add(PRAISE)
     if COMPLAINT in found and PRAISE in found and rating is None and any(w in low for w in ("not ", "n't ", "never")):
         found.discard(PRAISE)  # "I don't love that it arrived broken"
+    if CUSTOM not in found and _WANTING.search(low) and asked_for(low, []):
+        found.add(CUSTOM)  # "I'd love a dragon staff" asks for a piece; "I want a refund" names none (_STOP)
     if found & {BUYING, PRICE, CUSTOM}:
         found.discard(QUESTION)  # the more telling topic says it
     return [t for t in TOPICS if t in found]
@@ -515,7 +523,8 @@ _reading = threading.Lock()
 
 def refresh_in_background(context, now: Optional[datetime] = None) -> bool:
     """For the periodic job: `refresh` on a thread of its own, one run at a time (False when one is already
-    running). Nothing is said from here: the daily check (`offers`) does that."""
+    running), then the custom requests found put in the requests log (core/maker_requests.add_from_engagement).
+    Nothing is said from here: the daily check (`offers`) does that."""
     if not _reading.acquire(blocking=False):
         return False
 
@@ -523,6 +532,9 @@ def refresh_in_background(context, now: Optional[datetime] = None) -> bool:
         """One run of `refresh`, the lock let go."""
         try:
             refresh(context, now)
+            from core.maker_requests import add_from_engagement
+
+            add_from_engagement(context)  # a piece someone asked for goes in the requests log now, not at day's end
         except Exception:  # noqa: BLE001 - a run that fails tries again next time
             log.exception("Reading customer messages failed")
         finally:

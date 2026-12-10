@@ -1916,3 +1916,9 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
   color: var(--text); text-decoration: none; font: 600 14px/1.2 var(--font); }
 .business-more .nav .ico { font-size: 18px; }
 .business-more .nav[aria-current="page"] { color: var(--accent); }
+
+/* The Maker Desk (web/maker.js): a note is a plain sentence of help or summary; a row's extra lines sit under it. */
+.maker-note { margin: 0; padding: 4px 2px; color: var(--text-dim); font-size: var(--text-sm); line-height: 1.5; }
+.row-sub.row-line { margin-top: 2px; }
+/* A section's heading at its top needs no space above it: the section's padding is enough (Zac's phone, 2026-12-10). */
+.money-section > .sect:first-child { margin-top: 0; }

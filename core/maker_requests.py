@@ -175,11 +175,13 @@ def _line(context, r: dict) -> str:
 
 
 def say(context, words: str = "") -> str:
-    """What people have asked for, the most asked first, and which are worth making."""
+    """What people have asked for, the most asked first, and which are worth making; with none, how asks get in
+    (comments, reviews and emails by themselves, in person by his words)."""
     found = ranked(context)
     if not found:
-        return ("No requests logged. When someone asks for something you don't have, say \"someone asked for a dragon "
-                "staff\" and I'll count it; three asks and it's worth making.")
+        return ("No requests logged. When someone asks for a piece in a comment, a review or an email, I log it; "
+                "when they ask you in person, say \"someone asked for a dragon staff\". Three asks and it's worth "
+                "making.")
     worth = [r for r in found if len(r["asks"]) >= WORTH_MAKING]
     parts = ["Asked for: " + "; ".join(_line(context, r) for r in found[:8]) + "."]
     if worth:
