@@ -5,7 +5,8 @@
  * that aren't the default. Only surfaces change: meaning colours (amber, red, green, gold) come from tokens a theme
  * can't set, and high contrast (tokens.css) wins over every material.
  */
-/* Glass (DEC-0183): each surface takes its tier's tokens (web/tokens.css), so a theme or a preset changes the
+/* Glass (DEC-0183): each surface takes its tier's tokens (the talk panel is floating: over the page, it must hide what's
+   behind it, 2026-12-10) (web/tokens.css), so a theme or a preset changes the
    look by numbers, never new rules. The panel colour sits under a light sheen; blur only on screens wider than
    860 px (frosting is costly to scroll on a phone, concept.css); reduced transparency makes every tier solid. */
 :root[data-material="glass"]:not([data-contrast="high"]) :is(.glass) {
@@ -23,7 +24,7 @@
   border: 1px solid rgba(var(--rgb-light), var(--surface-deep-border));
   box-shadow: inset 0 1px 0 rgba(var(--rgb-light), var(--surface-deep-light)), 0 10px 32px rgba(var(--rgb-shadow), var(--surface-deep-shadow));
 }
-:root[data-material="glass"]:not([data-contrast="high"]) :is(.confirm, .account-menu, #mia-status) {
+:root[data-material="glass"]:not([data-contrast="high"]) :is(.confirm, .account-menu, #mia-status, .talk-panel) {
   background: linear-gradient(160deg, rgba(var(--rgb-light), var(--surface-floating-tint)), rgba(var(--rgb-light), calc(var(--surface-floating-tint) / 3))), rgba(var(--rgb-panel), var(--surface-floating-alpha));
   border: 1px solid rgba(var(--rgb-light), var(--surface-floating-border));
   box-shadow: inset 0 1px 0 rgba(var(--rgb-light), var(--surface-floating-light)), 0 10px 32px rgba(var(--rgb-shadow), var(--surface-floating-shadow));
@@ -43,27 +44,34 @@
   :root[data-material="glass"]:not([data-contrast="high"]) :is(.holo, .n3-card) {
     backdrop-filter: blur(var(--surface-deep-blur)) saturate(1.25); -webkit-backdrop-filter: blur(var(--surface-deep-blur)) saturate(1.25);
   }
-  :root[data-material="glass"]:not([data-contrast="high"]) :is(.confirm, .account-menu, #mia-status) {
+  :root[data-material="glass"]:not([data-contrast="high"]) :is(.confirm, .account-menu, #mia-status, .talk-panel) {
     backdrop-filter: blur(var(--surface-floating-blur)) saturate(1.25); -webkit-backdrop-filter: blur(var(--surface-floating-blur)) saturate(1.25);
   }
   :root[data-material="glass"]:not([data-contrast="high"]) :is(.chip:not(.chip-ok, .chip-soon, .chip-bad), .btn-ghost) {
     backdrop-filter: blur(var(--surface-interactive-blur)) saturate(1.25); -webkit-backdrop-filter: blur(var(--surface-interactive-blur)) saturate(1.25);
   }
 }
+/* On a phone there's no blur (it's costly to scroll), so the talk panel, which sits over the page, is solid there:
+   the page's words never show through it. */
+@media (max-width: 860px) {
+  :root[data-material="glass"]:not([data-contrast="high"]) #talk-panel {
+    background: linear-gradient(160deg, rgba(var(--rgb-light), var(--surface-floating-tint)), rgba(var(--rgb-light), calc(var(--surface-floating-tint) / 3))), rgb(var(--rgb-panel));
+  }
+}
 @media (prefers-reduced-transparency: reduce) {  /* the OS asks for less see-through: every tier solid */
-  :root[data-material="glass"] :is(.glass, .row, .figure, .asset-card, .stat-tile, .strip .cell, .holo, .n3-card, .confirm, .account-menu, #mia-status, .chip:not(.chip-ok, .chip-soon, .chip-bad), .btn-ghost) {
+  :root[data-material="glass"] :is(.glass, .row, .figure, .asset-card, .stat-tile, .strip .cell, .holo, .n3-card, .confirm, .account-menu, #mia-status, .talk-panel, .chip:not(.chip-ok, .chip-soon, .chip-bad), .btn-ghost) {
     background: rgb(var(--rgb-panel)); backdrop-filter: none; -webkit-backdrop-filter: none;
   }
 }
 /* His effects level and reduced transparency (DEC-0184, core/appearance.py): light keeps the glass but drops the blur
    and the painting's layer; none, or reduced transparency, makes every tier solid. */
 :root[data-material="glass"][data-effects="light"] :is(.glass, .row, .figure, .asset-card, .stat-tile, .strip .cell, .holo,
-  .n3-card, .confirm, .account-menu, #mia-status, .chip:not(.chip-ok, .chip-soon, .chip-bad), .btn-ghost) {
+  .n3-card, .confirm, .account-menu, #mia-status, .talk-panel, .chip:not(.chip-ok, .chip-soon, .chip-bad), .btn-ghost) {
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 :root[data-effects="light"] .theme-art, :root[data-effects="none"] .theme-art { display: none; }
 :root[data-material="glass"]:is([data-effects="none"], [data-transparency="reduced"]) :is(.glass, .row, .figure, .asset-card,
-  .stat-tile, .strip .cell, .holo, .n3-card, .confirm, .account-menu, #mia-status, .chip:not(.chip-ok, .chip-soon, .chip-bad),
+  .stat-tile, .strip .cell, .holo, .n3-card, .confirm, .account-menu, #mia-status, .talk-panel, .chip:not(.chip-ok, .chip-soon, .chip-bad),
   .btn-ghost) {
   background: rgb(var(--rgb-panel)); backdrop-filter: none; -webkit-backdrop-filter: none;
 }

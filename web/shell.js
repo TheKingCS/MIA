@@ -607,16 +607,18 @@
 
   // ---------------------------------------------------------------- the phone's business app
   // The business icon on the phone (BusinessActivity.kt) shows only the business: its pages in the sidebar and the
-  // bottom bar, no Dashboard, Apps or Search into the rest of MIA. Talk stays: the Maker Desk's questions use it.
-  // The same pages BusinessActivity.kt lets open (with each business's own biz.html, labels and the checklist).
-  const BUSINESS_PAGES = [["maker.html", "Maker Desk", "🛠"], ["businesses.html", "Businesses", "▤"],
-    ["business.html", "Orders & Quotes", "🧾"], ["workshop.html", "Workshop", "🪵"], ["printer.html", "Etsy & Printer", "🛒"],
-    ["compliance.html", "Checklist", "✓"]];
+  // bottom bar, no Dashboard, Apps or Search into the rest of MIA. Ask stays (the Maker Desk's questions use it), and
+  // Stop, which is always in the frame. The same pages BusinessActivity.kt lets open (with each business's biz.html
+  // and labels): [page, name, icon (web/icons.js)].
+  const BUSINESS_PAGES = [["maker.html", "Maker Desk", "dashboard"], ["business.html", "Orders & Quotes", "business"],
+    ["workshop.html", "Workshop", "workshop"], ["businesses.html", "Businesses", "income"],
+    ["printer.html", "Etsy & Printer", "toolbox"], ["compliance.html", "Checklist", "compliance"]];
 
-  /** Draws the business app's frame: its pages in the sidebar (on a page with one) and the bottom bar. */
+  /** Draws the business app's frame: every business page in the sidebar (on a page with one); on the bottom bar the
+   *  Desk, Orders, Ask, More (a menu of the other pages) and Stop. */
   function businessFrame(layout) {
     const here = location.pathname.split("/").pop();
-    const link = ([href, label], cls) => el("a", { class: cls, href, "aria-current": here === href ? "page" : null }, label);
+    const current = (href) => (here === href ? "page" : null);
     if (layout) {
       let side = $("nav.side");
       if (!side) {
@@ -625,19 +627,26 @@
       }
       side.replaceChildren(el("a", { class: "brand", href: "maker.html" },
         el("span", { class: "brand-mark brand-reactor", "aria-hidden": "true" }), el("span", {}, "Business")),
-        ...BUSINESS_PAGES.map((p) => link(p, "nav")));
+        ...BUSINESS_PAGES.map(([href, label]) => el("a", { class: "nav", href, "aria-current": current(href) }, label)));
     }
     let bar = $("#mia-bottom-bar");
     if (!bar) {
       bar = el("nav", { id: "mia-bottom-bar", class: "bottom-bar", "aria-label": "Business" });
       document.body.append(bar);
     }
-    const tab = ([href, label, glyph]) => el("a", { href, "aria-current": here === href ? "page" : null },
-      el("span", { class: "ico", "aria-hidden": "true" }, glyph), label);
-    bar.replaceChildren(tab(BUSINESS_PAGES[0]), tab(BUSINESS_PAGES[2]),
+    const glyph = (name) => el("span", { class: "ico", "aria-hidden": "true" }, icon(name, "•"));
+    const tab = (href, label, name) => el("a", { href, "aria-current": current(href) }, glyph(name), label);
+    const others = BUSINESS_PAGES.slice(2);
+    const menu = el("div", { class: "account-dropdown business-more", hidden: true },
+      ...others.map(([href, label, name]) => el("a", { class: "nav", href, "aria-current": current(href) }, glyph(name), label)));
+    const more = el("div", { class: "business-more-wrap" },
+      el("button", { type: "button", class: "bottom-search", "aria-haspopup": "true", "aria-current": others.some(([h]) => h === here) ? "page" : null,
+        onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } }, glyph("apps"), "More"), menu);
+    document.addEventListener("click", () => { menu.hidden = true; });
+    bar.replaceChildren(tab("maker.html", "Desk", "dashboard"), tab("business.html", "Orders", "business"),
       el("button", { type: "button", class: "bottom-search bottom-mia", "aria-label": "Ask MIA", onclick: () => toggleTalk(true) },
-        el("span", { class: "ico", "aria-hidden": "true" }, icon("mia", "◎")), "Ask"),
-      tab(BUSINESS_PAGES[1]));
+        glyph("mia"), "Ask"),
+      more, stopButton("bottom-search bottom-stop"));
   }
 
   // ---------------------------------------------------------------- stop (core/stop.py, REQ-AUT-010)
