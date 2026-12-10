@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2344 files, 486,389 lines; 2344 files describe themselves; 25,721 of 25,867 classes and functions are documented.
+2346 files, 486,579 lines; 2346 files describe themselves; 25,724 of 25,870 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-888 files, 267,122 lines; 12,512 of 12,590 classes and functions documented
+889 files, 267,262 lines; 12,512 of 12,590 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -669,6 +669,7 @@
 - `core/saga_actions.py`: The moments kept for the Chronicles (core/saga.py, DEC-0084), seen and decided without voice (2026-11-09, DEC-0125). "Remember this for the Chronicles" keeps a moment private until the person marks it; this gives the Chronicle page the list (`kept_moments`) and one action, `saga.mark`, that marks on
 - `core/salvage_parts.py`: What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in numbers, what it's good for, what it must never be used for, its dangers 
 - `core/salvage_water_path.py`: Rig water from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S2; Zac, 2026-12-10, on a truck's water pump for his well: "I would want her to be able to help me rig up devices and pull from other things"). Five stages, each finished by evidence before the ne
+- `core/salvage_wind_path.py`: Build a windmill from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S3; Zac, 2026-12-10, after "The Boy Who Harnessed the Wind": a windmill from junkyard parts, built "right And safely"). Five stages, each finished by evidence before the next: know the wind
 - `core/savings_goals.py`: Savings goals: what's saved toward each, and what that means a month and a paycheck (the house plan's step 4, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "help me have savings goals for builds", and "smart suggestions for me to be able to save each paycheck, monthly"). The goals li
 - `core/scheduler.py`: MIA's background schedule, without Qt (the MIA Runtime, DEC-0155; step 2 of `docs/mia_os/preliminary/MIA_OS_INITIAL_IMPLEMENTATION_PLAN.md`).
 - `core/schema_check.py`: A small JSON Schema checker (2026-10-05, Engine Phase 1), standard library only, for the parts of draft 2020-12 MIA's published schemas use (docs/schema/): type, enum, required, properties, additionalProperties, items, pattern and local $ref. Other surfaces can validate the same schema with any full
@@ -1192,7 +1193,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1037 files, 133,816 lines; 10,769 of 10,837 classes and functions documented
+1038 files, 133,866 lines; 10,772 of 10,840 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1955,6 +1956,7 @@
 - `tests/test_saga.py`: The Chronicle Archive (DEC-0084, core/saga.py): story material found in the real records by rule, joined only by Zac, personal moments never in the repo.
 - `tests/test_saga_actions.py`: The moments kept for the Chronicles on the Chronicle page (core/saga_actions.py, 2026-11-09): listed newest first with the marks they don't have yet, marked through saga.mark (only "series" approves one for the comic), refused for an unknown moment or privacy, and shown on the Chronicle page's data.
 - `tests/test_salvage_water_path.py`: Rig water from salvage (core/salvage_water_path.py, DEC-0310 S2): the staged build is whole and his words find it; each stage is finished by evidence (the depth he measured and the flow he timed are counted, the rest said) before the next; its safety lines are in its lessons, not left to the model; 
+- `tests/test_salvage_wind_path.py`: Build a windmill from salvage (core/salvage_wind_path.py, DEC-0310 S3): the staged build is whole and his words find it; each stage is finished by evidence (his average wind, the generator's volts spun at a known speed and the first charge's amps are counted, the rest said) before the next; its safe
 - `tests/test_savings_goals.py`: Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them. MIA only counts: nothing here moves money. And the second Fable 
 - `tests/test_scheduler.py`: The plain-Python scheduler (core/scheduler.py, DEC-0155): jobs on intervals by a clock that's passed in, under the store lock or not now, one failure never stopping the rest, and no catching up after a sleep.
 - `tests/test_script_library_manager.py`: Unit tests for core.script_library_manager. Isolates _DATA_DIR/_SCRIPTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_journal_manager.py's isolated_paths) — same shape throughout, since ScriptLibraryManager is deliberately the same persisted-JSON CRUD pattern as JournalManager,

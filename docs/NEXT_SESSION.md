@@ -20,8 +20,10 @@ step-up, a month's kWh, wire for the run) and the tool `rig_wind` (Power app, ob
 blades and furling said first; a treadmill motor gets its step-up and diode, a direct-drive washer motor its
 rectifier, a car alternator is told it's a poor wind generator. **S4 built:** his land from his records
 (core/improvise.land_records): "the water in my well is 30 ft down", "my creek drops 6 ft", "average wind here is 11
-mph", "my battery bank is 24 volts" are kept (set_preparedness) and used when he leaves them out. **Next:** a staged
-windmill program like the water one, then S5 (solar water heating, filters, rocket stove, pedal power). Try on the PC: "I could take the
+mph", "my battery bank is 24 volts" are kept (set_preparedness) and used when he leaves them out. **Windmill
+walkthrough built:** "Build a windmill from salvage" (core/salvage_wind_path.py), five stages in Water and power, each
+finished by evidence (his average wind, the generator's volts spun at a known speed, the first charge's amps counted).
+**Next: S5** (solar water heating, filters, rocket stove, pedal power). Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
 
