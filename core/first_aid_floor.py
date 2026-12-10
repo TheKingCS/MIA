@@ -455,7 +455,7 @@ def _without(pattern: re.Pattern, text: str) -> str:
 # An animal and no person: the vet's work, not these words ("my dog is choking", "the hens are gasping").
 _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|rooster|horse|goat|cow|calf|pig|sheep|"
                      r"lamb|duck|rabbit|bird|birds|chicks?|deer|bull|steer|heifer|cattle)\b", re.I)
-_PERSON = re.compile(_WHO + r"\b|\b(?:me|him|her|them|us|i'm|i've|i)\b", re.I)
+_PERSON = re.compile(r"\b" + _WHO + r"\b|\b(?:me|him|her|them|us|i'm|i've|i)\b", re.I)
 # The floor's own reply, found again in the conversation (`floor_kind_of`).
 MARK = "or have someone else call while you help."
 

@@ -24,6 +24,10 @@ land-grant extension guides, said as typical:
   avocado, chocolate, grapes, onions, wilted cherry leaves, rhododendron and yew, bread, raw beans, apples, moldy food
   and rhubarb, each animal named given its own verdict; a food not in the table is the model's (`_FOOD_ASKED`), never
   a gestation or feed figure; and **a broody hen** (`BROODY`): telling, hatching and breaking.
+- **Dogs and cats** (`PETS`, `pet_answer`, a pet sweep 2026-12-10): poisonings (chocolate, xylitol, grapes, people's
+  pills, antifreeze, rat poison) and porcupine quills sent to the vet now, never a person's emergency number; cooked
+  bones, limping, a cat throwing up, ears, fleas, ticks, feeding, worming, baths, grass, nails, milk for cats, the
+  litter box, the cold, a dog chasing chickens, a puppy's shots and house training.
 
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
@@ -515,6 +519,116 @@ def can_eat(words: str) -> Optional[str]:
     return None
 
 
+_VET_NOW = ("Call your vet or an emergency vet now, or an animal poison control line, with the dog's weight and what "
+            "and how much it ate and when; don't make it throw up unless they tell you to. ")
+_PET = r"(?:dog|dogs|puppy|pup|cat|cats|kitten)"
+# Dogs and cats (a pet sweep, 2026-12-10: 19 of 20 went to the model, and "my dog ate rat poison" had got a
+# person's poisoning steps). An animal's emergency is the vet's, never the person's number. Checked in order.
+PETS = (
+    (r"\b" + _PET + r"\b[^?]*\b(?:ate|eaten|got into|chewed|licked|drank|swallowed)\b[^?]*\b(?:chocolate|cocoa|brownies?)\b",
+     _VET_NOW + "Chocolate is poison to dogs and cats, dark and baking chocolate worst: vomiting, a racing heart, "
+     "tremors and seizures can come 6 to 12 hours later, so don't wait for signs."),
+    (r"\b" + _PET + r"\b[^?]*\b(?:ate|eaten|got into|chewed|swallowed)\b[^?]*\b(?:xylitol|sugar[- ]free gum|gum|grapes?|"
+     r"raisins?|onions?|garlic|ibuprofen|advil|tylenol|acetaminophen|aleve|naproxen|pills|medicine|meds)\b",
+     _VET_NOW + "Xylitol (sugar-free gum, some peanut butters) drops a dog's blood sugar within an hour; grapes and "
+     "raisins can shut down its kidneys; onions and garlic damage its blood; people's pain pills poison dogs and "
+     "cats (Tylenol kills cats). Don't wait for signs."),
+    (r"\b" + _PET + r"\b[^?]*\b(?:ate|eaten|got into|chewed|licked|drank|swallowed)\b[^?]*\b(?:antifreeze|coolant|rat "
+     r"poison|mouse poison|rodenticide|bait|slug bait|snail bait|fertili[sz]er|weed killer|insecticide|pesticide)\b",
+     _VET_NOW + "Antifreeze and rat poison are life-and-death in hours: antifreeze shuts down the kidneys (treatment "
+     "works only early), rat poison can stop the blood clotting days later. Bring the package."),
+    (r"\b(?:give|giving|gave)\b[^?]*\b" + _PET + r"\b[^?]*\b(?:tylenol|acetaminophen|ibuprofen|advil|motrin|aleve|naproxen|"
+     r"aspirin|pain (?:pills?|meds|medicine|killers?))\b",
+     "No: never people's pain pills without the vet's say. Ibuprofen and naproxen cause stomach bleeding and kidney "
+     "failure in dogs at small doses, and Tylenol (acetaminophen) kills cats and harms dogs' livers. Already given: "
+     "call your vet or an animal poison control line now. For pain, the vet has dog-safe medicines."),
+    (r"\bporcupine\b|\bquills?\b",
+     "Porcupine quills: to the vet today. Most dogs need sedation to have them all out, including ones in the mouth and "
+     "throat, and a quill left in works deeper. Don't cut them (it makes them harder to pull). Keep the dog from pawing "
+     "at its face. A few in the muzzle of a calm dog: pliers, pulled straight out quickly at the base, then a vet check."),
+    (r"\b(?:cooked |chicken |turkey |pork |rib )?bones?\b[^?]*\b" + _PET + r"\b|\b" + _PET + r"\b[^?]*\b(?:chicken|turkey|"
+     r"cooked|pork|rib) bones?\b",
+     "Cooked bones, chicken and turkey above all, splinter and can cut or block a dog's gut: never feed them. Already "
+     "ate one: watch two or three days for vomiting, a hard belly, straining, blood in the stool or not eating, and call "
+     "the vet if any. Raw meaty bones under supervision are what some feed; never cooked."),
+    (r"\b" + _PET + r"\b[^?]*\b(?:limping|limp|lame|won'?t put weight)\b",
+     "A limping dog: check the paw first (a thorn, a cut pad, a torn nail, ice between the toes), then feel up the leg "
+     "for heat or swelling. Rest it, short leashed walks only, a day or two. To the vet today if it won't put any "
+     "weight on it, the leg hangs wrong, it's swollen or hot, or it cries when touched; never people's pain pills."),
+    (r"\bcat\b[^?]*\b(?:throwing up|vomit\w*|threw up|puking)\b",
+     "A cat throwing up: once now and then, often a hairball or eating too fast, is common; small meals and a "
+     "hairball food help. To the vet the same day if it's more than once or twice in a day, there's blood, it won't eat "
+     "or drink, it's lethargic, its belly hurts, or a male cat is straining in the litter box (a blocked bladder kills "
+     "in a day or two)."),
+    (r"\b" + _PET + r"\b[^?]*\b(?:scratch\w*|shak\w*)\b[^?]*\bears?\b|\bears?\b[^?]*\b" + _PET + r"\b[^?]*\bscratch",
+     "A dog scratching its ears: usually yeast, bacteria, ear mites or allergies, or something in the ear (grass awns). "
+     "Look: dark wax, a smell, redness or swelling mean the vet, who can tell which and give the right drops. Never "
+     "cotton swabs down the canal. Floppy-eared dogs that swim: dry the ears after."),
+    (r"\b(?:fleas?)\b[^?]*\b" + _PET + r"\b|\b" + _PET + r"\b[^?]*\bfleas?\b",
+     "Fleas: treat every dog and cat in the house with a vet-recommended product (a monthly chewable or a spot-on), "
+     "never a dog's product on a cat (permethrin kills cats). Wash the bedding hot, vacuum daily for a few weeks and "
+     "throw the bag out: most of the fleas are eggs and larvae in the house. Keep treating for three months to break "
+     "the cycle."),
+    (r"\b" + _PET + r"\b[^?]*\btick\b|\btick\b[^?]*\b" + _PET + r"\b",
+     "A tick on a dog: fine-tipped tweezers or a tick hook, grasped right at the skin, pulled straight out with steady "
+     "pressure, no twisting; clean the spot. No matches, petroleum jelly or nail polish. Watch for weeks: lameness, "
+     "fever or not eating can mean Lyme or another tick disease, so tell the vet. A monthly tick preventive helps."),
+    (r"\bhow much\b[^?]*\bfeed\b[^?]*\b" + _PET + r"\b|\bhow much\b[^?]*\b" + _PET + r"\b[^?]*\beat\b",
+     "Feeding a dog: start with the chart on its food bag for its ideal weight, split into two meals, then adjust by "
+     "its body: you should feel the ribs easily under a thin layer, with a waist seen from above. Working farm dogs "
+     "need more, older and fixed ones less. Treats under 10 percent."),
+    (r"\b(?:de-?worm|worm)\w*\b[^?]*\b" + _PET + r"\b|\b" + _PET + r"\b[^?]*\b(?:de-?worm|worm)\w*\b",
+     "Deworming: puppies and kittens every 2 weeks from 2 to 12 weeks old, then monthly to 6 months. Adults: most "
+     "monthly heartworm preventives also treat intestinal worms; otherwise a stool check or deworming every 3 months, "
+     "more for farm dogs that hunt, eat carcasses or are around livestock. The vet's fecal test tells which worms."),
+    (r"\b(?:bathe|bath|wash)\w*\b[^?]*\b" + _PET + r"\b",
+     "Bathing a dog: about once a month, or when it's dirty or smelly; too often dries the skin. Dog shampoo, never "
+     "people's (wrong pH), lukewarm water, rinse very well. Brushing between baths does more."),
+    (r"\b" + _PET + r"\b[^?]*\beat\w*\b[^?]*\bgrass\b",
+     "Dogs eating grass is common and mostly normal: they like it, or it's boredom or a mild upset stomach. It's a "
+     "worry only if it vomits often, won't eat food, or has diarrhea or seems sick; and only on grass without weed "
+     "killer or fertilizer."),
+    (r"\b(?:trim|cut|clip)\w*\b[^?]*\b" + _PET + r"'?s?\b[^?]*\bnails?\b|\b" + _PET + r"'?s? nails?\b",
+     "Trimming a dog's nails: sharp clippers or a grinder, a little at a time, cutting below the pink quick (on dark "
+     "nails, in small slices until you see a grey-pink dot in the center). Treats throughout, a few nails a day if it "
+     "hates it. A bleeding quick: styptic powder or cornstarch pressed on. About every 3 to 4 weeks."),
+    (r"\bcats?\b[^?]*\b(?:milk|dairy)\b",
+     "Cats and milk: most adult cats are lactose intolerant and get diarrhea from cow's milk. Water is all they need; "
+     "lactose-free cat milk is a treat if you want one. Kittens need kitten formula, never cow's milk."),
+    (r"\blitter ?box\b",
+     "The litter box: scoop it every day, and change all the litter and wash the box with mild soap (no ammonia or "
+     "strong scents) every 1 to 2 weeks for clumping litter, weekly for clay. One box per cat plus one. A cat going "
+     "outside the box, or a male straining with little coming out: the vet."),
+    (r"\b(?:cold|warm|freezing|temperature)\b[^?]*\b" + _PET + r"\b|\b" + _PET + r"\b[^?]*\b(?:too cold|cold outside|in "
+     r"the cold)\b",
+     "Too cold for a dog outside: below about 45 F short-coated and small dogs start to feel it, below 32 F watch them "
+     "closely, and below 20 F no dog should stay out long without a dry, draft-free, bedded shelter off the ground (and "
+     "unfrozen water). Thick-coated breeds handle more. Shivering, lifting paws or slowing down: bring it in."),
+    (r"\b" + _PET + r"\b[^?]*\b(?:chas\w*|kill\w*|after)\b[^?]*\b(?:chickens?|hens|ducks|livestock|goats|sheep)\b",
+     "Stopping a dog chasing chickens: it's on a leash or behind a fence around them until it's trained. Teach "
+     "\"leave it\" and a solid recall away from them first, then near the coop on a long line: calm or looking at you "
+     "earns a treat, a lunge gets a firm \"leave it\" and a step away. Short daily sessions for weeks. Some breeds never "
+     "become safe with birds alone; a dog that has killed one has learned it's fun."),
+    (r"\b(?:shots|vaccines?|vaccinations?)\b[^?]*\b(?:puppy|puppies|dog|kitten)\b|\b(?:puppy|kitten)\b[^?]*\b(?:shots|"
+     r"vaccines?)\b",
+     "A puppy's shots: the core combination (distemper, parvo, adenovirus, parainfluenza) at about 6 to 8, 10 to 12 and "
+     "14 to 16 weeks, and rabies at 12 to 16 weeks as your local law says; then boosters at a year. Leptospirosis is "
+     "advised for farm dogs. Keep it away from unknown dogs and their ground until the series is done: parvo kills "
+     "puppies."),
+    (r"\b(?:house ?train|potty ?train|housebreak)\w*\b",
+     "House training a puppy: out first thing, after every meal, nap and play, and every 1 to 2 hours, to the same "
+     "spot; praise and a treat the moment it goes. A crate when you can't watch it (dogs avoid soiling their bed). An "
+     "accident: interrupt it calmly and take it out; never punish after the fact, and clean with an enzyme cleaner. "
+     "Most are reliable by 4 to 6 months."),
+)
+
+
+def pet_answer(words: str) -> Optional[str]:
+    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`), or None."""
+    said = str(words or "")
+    return next((answer for pattern, answer in PETS if re.search(pattern, said, re.I)), None)
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
@@ -526,12 +640,15 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
-    have, left to the model) and a broody hen (`BROODY`)."""
+    have, left to the model), a dog's or cat's care or emergency (`pet_answer`) and a broody hen (`BROODY`)."""
     today = today or date.today()
     said = str(words or "")
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
     if eats:
         return eats
+    pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
+    if pet:
+        return pet
     if _FOOD_ASKED.search(said):  # a food the table doesn't have is the model's, never a gestation or a feed figure
         return "Which animal? I don't have that food in my table of what animals can eat."
     if re.search(r"\bbroody\b|\bbrooding\b[^?]*\bhens?\b", said, re.I):

@@ -103,7 +103,7 @@ def test_an_emergency_fund_from_a_new_budget_s_own_days():
 def test_the_review_of_the_hard_times_round():
     """A bare "the pump" (a sump pump in the basement) never the well's steps; a kitchen stove's or a chimney's smoke
     never the wood stove checklist, which names a chimney fire; a solar, standby or electric machine never the gas
-    checklist; bottled and tap water's keeping answered; "too cold out for" read; a dog never its gestation; a calf's
+    checklist; bottled and tap water's keeping answered; "too cold out for" read; a dog never its gestation (its own cold answer since the pet sweep, 2026-12-10); a calf's
     cold from about 50 F; a brooder's heat (the review, 2026-12-02)."""
     for words in ("the pump keeps running", "the pump in the basement keeps running"):
         said = home_trouble.reply(words)
@@ -115,6 +115,7 @@ def test_the_review_of_the_hard_times_round():
     for words in ("how long does bottled water last?", "how long does tap water last?"):
         assert _route(words) == ("fix_rule", True), words
     assert animal_facts.say(None, "is it too cold out for my chickens?").startswith("Grown, feathered hens")
-    assert animal_facts.say(None, "how cold is too cold for my dog?").startswith("I know how much cold")
+    # a dog has its own answer since the pet sweep (2026-12-10), never a livestock figure
+    assert animal_facts.say(None, "how cold is too cold for my dog?").startswith("Too cold for a dog outside")
     assert "about 50" in animal_facts.say(None, "how cold is too cold for calves?")
     assert "95 F the first week" in animal_facts.say(None, "how cold is too cold for chicks?")
