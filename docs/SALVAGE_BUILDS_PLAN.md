@@ -48,7 +48,7 @@ core/build_calcs.py rather than by the model.
 |---|---|---|
 | S1 | Water: parts catalogue (pumps, tanks, drives), water sums, matching, the water safety stops; tools `salvage_part` and `rig_water` (tests/test_improvise.py) | built 2026-12-10 |
 | S2 | Staged walkthroughs: "Rig water from salvage" (core/salvage_water_path.py, a learning-path program in Water and power: measure the water, choose by the numbers, bench test, plumb and guard, first run; depth and flow counted, the rest said) | built 2026-12-10 |
-| S3 | Power and wind: alternators, motors as generators, blades, tower, furling, brake and dump load, wire and fuses | to build |
+| S3 | Power and wind: alternators, motors as generators, blades, tower, furling, brake and dump load, wire and fuses (core/wind_sums.py; generators and PVC blade stock in core/salvage_parts.py; the tool `rig_wind`: safety stops first, the rotor's power at his wind, the tower's height, each generator's cut-in and step-up, the wire to the battery) | built 2026-12-10 |
 | S4 | His land read in: water depth, creek fall, roof area, wind, sun from MIA's own records | to build |
 | S5 | More builds through the same frame: solar water heating, filters, rocket stove, pedal power | later |
 

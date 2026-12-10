@@ -8,7 +8,9 @@ pressure, rain off a roof); the parts found by the names people use, the most pa
 from his words, each number by the words beside it; a truck's water pump judged honestly (it's a coolant
 circulator, it can't lift from a deep well, it needs a housing, a drive and a prime, and it's off drinking water
 until cleaned), with what works instead; the safety stops said first whenever they apply; and the routes that bring
-his words here, never a question that isn't one of these.
+his words here, never a question that isn't one of these. The windmill (S3, core/wind_sums.py): the wind's power,
+the rotor's speed, where a generator starts charging, the step-up it needs, the wire to the battery, and each
+junkyard generator judged honestly.
 """
 
 from types import SimpleNamespace
@@ -19,6 +21,7 @@ from core import assistant_turn
 from core import improvise as im
 from core import salvage_parts as sp
 from core import water_sums as ws
+from core import wind_sums as wd
 
 
 def test_the_water_sums_match_the_usual_figures():
@@ -35,7 +38,7 @@ def test_the_water_sums_match_the_usual_figures():
     assert ws.daily_gallons(2, {"goat": 2, "chicken": 10}) == 2 * 5 + 6 + 1
 
 
-def test_parts_are_found_by_the_names_people_use_the_most_particular_first():
+def test_parts_are_found_by_the_names_people_use_the_most_particular_first_generators_and_blade_stock_too():
     assert [p.key for p in sp.find("I could take the water pump out of an old truck to use for my well")] == \
         ["coolant_pump"]
     assert [p.key for p in sp.find("a car battery, a bike and an RV pump")] == ["car_battery", "bicycle", "rv_pump"]
@@ -44,7 +47,7 @@ def test_parts_are_found_by_the_names_people_use_the_most_particular_first():
     for part in sp.PARTS:
         for words in ("names", "needs", "good_for", "never_for", "dangers", "prep"):
             assert isinstance(getattr(part, words), tuple), (part.key, words)  # never a bare string
-        assert part.kind in ("pump", "drive", "store", "pipe")
+        assert part.kind in ("pump", "drive", "store", "pipe", "generator", "material")
 
 
 def test_a_parts_card_says_what_it_really_is_its_limits_and_its_dangers():
@@ -125,3 +128,52 @@ def test_his_words_reach_the_right_tool(words, route):
                                    "how much power does my well pump use near the creek"])
 def test_other_questions_about_pumps_and_free_time_are_never_routed_here(words):
     assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] not in ("rig_water", "salvage_part")
+
+
+def test_the_wind_sums_match_the_usual_figures():
+    assert wd.wind_watts(6, 20) == pytest.approx(287, abs=5)
+    assert wd.wind_watts(6, 20) / wd.wind_watts(6, 10) == pytest.approx(8, rel=0.01)
+    assert wd.air_density(5000) < wd.air_density(0)
+    assert wd.rotor_rpm(6, 10) == pytest.approx(233, abs=3)
+    assert wd.cut_in_rpm(0.026, 12) == pytest.approx(581, abs=2)
+    assert wd.month_kwh(6, 12) == pytest.approx(43, abs=1)
+    assert wd.wire_for(25, 100, 12) is None
+    assert wd.wire_for(10, 20, 48) is not None
+
+
+def test_a_windmill_says_its_safety_stops_first_every_time():
+    for words in ("could I build a windmill out of a treadmill motor", "can I use a car alternator for a wind turbine"):
+        said = im.rig_wind(words)
+        assert said.startswith("Safety first")
+        assert "never climb" in said and "dump load" in said and "furling" in said
+
+
+def test_a_treadmill_motor_gets_its_step_up_and_diode_and_a_long_12_volt_run_is_told_straight():
+    said = im.rig_wind("could I build a windmill out of a treadmill motor and some pvc pipe, battery 80 ft away, 12 volt")
+    assert "2.5 to 1" in said and "blocking diode" in said
+    assert "PVC pipe makes" in said
+    assert "battery near the tower" in said or "48 V" in said
+
+
+def test_a_car_alternator_is_called_a_poor_wind_generator():
+    said = im.rig_wind("can I use a car alternator for a wind turbine")
+    assert "poor wind generator" in said and "1,500 rpm" in said
+
+
+def test_a_direct_drive_washer_motor_with_his_numbers_gets_the_month_and_the_wire():
+    said = im.rig_wind("I want to build a wind turbine with a washing machine smart drive, average wind 9 mph, "
+                       "6 ft rotor, 24 volt battery 50 ft away")
+    assert "kWh a month" in said and "rectifier" in said and "4 AWG" in said
+
+
+@pytest.mark.parametrize("words", ["could I build a windmill out of a treadmill motor and some pvc pipe",
+                                   "can I use a car alternator for a wind turbine",
+                                   "I want to build a wind turbine with a fisher and paykel smart drive"])
+def test_building_a_windmill_reaches_rig_wind(words):
+    assert assistant_turn._own_tool_for(SimpleNamespace(), words)[0] == "rig_wind"
+
+
+@pytest.mark.parametrize("words", ["how much power does a 1000 watt wind turbine make at 12 mph",
+                                   "how much power does my wind turbine make", "what is a windmill"])
+def test_questions_about_a_bought_turbine_or_windmills_in_general_never_reach_rig_wind(words):
+    assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "rig_wind"

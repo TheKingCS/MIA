@@ -72,7 +72,8 @@
       "offgrid_cost",
       "panel_for_battery",
       "rig_water",
-      "salvage_part"
+      "salvage_part",
+      "rig_wind"
     ],
     "actions": [
       "energy.reading",
@@ -126,7 +127,8 @@
       "offgrid_cost": "observe",
       "panel_for_battery": "observe",
       "rig_water": "observe",
-      "salvage_part": "observe"
+      "salvage_part": "observe",
+      "rig_wind": "observe"
     },
     "outside": []
   },

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2343 files, 485,866 lines; 2343 files describe themselves; 25,694 of 25,840 classes and functions are documented.
+2344 files, 486,260 lines; 2344 files describe themselves; 25,715 of 25,861 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-887 files, 266,691 lines; 12,495 of 12,573 classes and functions documented
+888 files, 267,033 lines; 12,509 of 12,587 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -869,6 +869,7 @@
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
 - `core/win_controls.py`: MIA's hands inside a program in the Windows app (DEC-0309 W3): the Windows twin of os/files/mia-atspi, which core/desktop_access.py uses when she runs on Windows. She reads a window's controls (buttons, fields, menus, tabs, labels) through Windows' UI Automation, the interface screen readers like Na
 - `core/win_windows.py`: MIA's hands on his windows in the Windows app (DEC-0309, docs/mia_os/MIA_WINDOWS_APP_PLAN.md W3): the Windows half of core/desktop_windows.py, which uses this when she runs on Windows. The same list (each window's id, title, program, whether it's minimised or in front, where it is) and the same acti
+- `core/wind_sums.py`: The physics of a small homemade wind turbine, in code, for improvising one from salvaged parts (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S3), so the model only phrases it. Pure functions; usual figures, said as such by the callers (core/improvise.py's `rig_wind`).
 - `core/windows_desktop.py`: MIA as an app on his Windows PC, without MIA OS (Zac, 2026-12-09: "everything that we are building with the OS but as the MIA app I am able to run on my Windows PC"; docs/mia_os/MIA_WINDOWS_APP_PLAN.md, stage W1). What MIA OS's desktop gives her on Plasma (her tray presence, notifications, starting 
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
@@ -1191,7 +1192,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1037 files, 133,724 lines; 10,759 of 10,827 classes and functions documented
+1037 files, 133,776 lines; 10,766 of 10,834 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven

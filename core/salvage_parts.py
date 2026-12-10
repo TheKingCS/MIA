@@ -6,7 +6,8 @@ What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md
 and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in
 numbers, what it's good for, what it must never be used for, its dangers and what to do to it first. The water side
 first: pumps, tanks and containers, pipe, and the drives that turn a pump (a bicycle, a car battery, motors, a small
-engine). core/improvise.py matches them to a job; the numbers here are usual figures for the common sizes, said as
+engine); then power (S3): what makes power when it's spun (an alternator, a treadmill motor, a direct-drive washer
+motor, a bike dynamo) and blade stock. core/improvise.py matches them to a job; the numbers here are usual figures for the common sizes, said as
 such.
 
 `find(words)` gives the parts his words name (longest names first, so "truck water pump" is the coolant pump, never
@@ -22,13 +23,14 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class Part:
-    """One kind of salvaged part. `kind` is pump, drive, store or pipe. Numbers are None when they don't apply:
+    """One kind of salvaged part. `kind` is pump, drive, generator, store, pipe or material. Numbers are None when they don't apply:
     `suction_ft` how far it pulls water up from below it (0 for one that must sit in the water), `head_ft` the
     highest it pushes water (its shut-off head), `gpm` its usual flow at low head, `rpm` the shaft speed it wants
     (low, high), `volts` and `watts` what it runs on (or, for a drive, what it gives). `potable` is whether it can
     carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds the rest: a
     store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water pump" is a
-    coolant circulator), "not_water" when it must never pump water."""
+    coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for what makes
+    power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock."""
 
     key: str
     name: str
@@ -239,9 +241,58 @@ PARTS: tuple[Part, ...] = (
          ("treadmill motor", "treadmill"),
          "drive", "a permanent-magnet DC motor, about 90 to 130 V, 1 to 3 hp, 4,000 to 6,000 rpm",
          needs=("its controller board or a DC speed controller", "a pulley down to the speed the pump wants"),
-         good_for=("turning a pump at a speed set by its controller", "a generator (stage S3)"),
-         dangers=("mains-level DC voltage", "a heavy flywheel spinning fast"),
-         rpm=(4000, 6000), volts="90 to 130 V DC", watts=1500),
+         good_for=("turning a pump at a speed set by its controller",
+                   "a wind or water generator: spun, its magnets make DC, about 1 V for every 40 rpm (read its label: "
+                   "volts over rpm), so it charges a 12 V battery from about 600 rpm"),
+         dangers=("mains-level DC voltage", "a heavy flywheel spinning fast",
+                  "as a generator it motors the turbine from the battery without a blocking diode"),
+         rpm=(4000, 6000), volts="90 to 130 V DC", watts=1500,
+         extras={"volts_per_rpm": 0.026, "generator": "a permanent-magnet DC motor"}),
+    Part("car_alternator", "a car or truck alternator",
+         ("alternator",),
+         "generator", "a 12 V generator made for an engine: its magnetism comes from a field coil the battery feeds, "
+         "and it's geared to spin at 2,000 to 6,000 rpm",
+         needs=("about 2 to 4 A from the battery into its field (the wire to its regulator) before it makes anything",
+                "about 1,500 to 2,500 rpm on its shaft to charge (its own pulley is small: 2.5 in)",
+                "a fuse on its output and a solid ground"),
+         good_for=("charging a battery from a small engine, a water wheel with a big step-up, or a hard-pedalled "
+                   "bicycle for a short while",),
+         never_for=("a wind turbine driven directly: a rotor turns at a few hundred rpm, and in light wind its field "
+                    "drains more from the battery than it gives back",),
+         dangers=("its output stud is live whenever the battery is connected: disconnect the battery first",
+                  "a spinning pulley and fan"),
+         rpm=(1500, 2500), volts="12 V DC", watts=900,
+         extras={"generator": "a field-wound alternator (needs battery current to excite)"}),
+    Part("washer_direct_drive", "a direct-drive washing machine motor",
+         ("direct[- ]drive (?:washer|washing machine)?\\s*motor", "smart ?drive", "fisher (?:&|and) paykel",
+          "(?:lg|samsung) direct drive", "washer'?s (?:pancake|direct) motor"),
+         "generator", "a flat motor with dozens of magnet poles that turns the drum directly, so spun slowly it makes "
+         "three-phase AC at a useful voltage",
+         needs=("a three-phase bridge rectifier (from an electronics supplier) to turn its output into DC",
+                "a blocking diode or the rectifier's own, and a dump load controller for when the battery is full",
+                "a shaft and hub to mount the blades straight onto"),
+         good_for=("a direct-drive wind turbine (no gears or belts), the classic junkyard generator",
+                   "a slow water wheel"),
+         dangers=("its open-circuit voltage climbs high in strong wind: never disconnect it from its load while it "
+                  "spins",),
+         rpm=(150, 400), volts="three-phase AC, rectified to 12, 24 or 48 V", watts=500,
+         extras={"volts_per_rpm": 0.1, "generator": "a many-pole permanent-magnet motor"}),
+    Part("bike_dynamo", "a bicycle dynamo or hub generator",
+         ("bike dynamo", "bicycle dynamo", "hub dynamo", "dynohub", "bottle dynamo"),
+         "generator", "a 6 V, 3 W generator for a bicycle's lights",
+         good_for=("a light, or slowly charging a phone through a USB regulator",),
+         never_for=("charging a car battery or running a pump (3 W is tiny)",),
+         volts="6 V AC", watts=3, extras={"generator": "a bicycle dynamo"}),
+    Part("pvc_pipe", "PVC pipe (for blades)",
+         ("pvc pipe", "pvc", "drain pipe", "sewer pipe"),
+         "material", "plastic pipe; cut lengthwise, a 6 to 10 in pipe gives curved blades already shaped like a "
+                     "wing",
+         needs=("about a third of the pipe's circumference per blade, tapered toward the tip",
+                "balance the blades to the gram (a hanging rotor that stops anywhere is balanced)"),
+         good_for=("blades for a rotor up to about 5 or 6 ft (6 in pipe for about 4 ft, 8 to 10 in for 5 to 6 ft)",),
+         never_for=("big rotors, or years in hard sun and frost: PVC goes brittle and blades shatter",),
+         dangers=("a blade thrown from a rotor flies far and fast: never stand in the rotor's plane",),
+         extras={"blades": True}),
     Part("small_engine", "a small engine (a mower's or tiller's)",
          ("lawn ?mower engine", "mower engine", "small engine", "tiller engine", "go ?kart engine",
           "(?:3|5|6|6\\.5) ?hp engine", "lawn ?mower"),
@@ -287,7 +338,8 @@ def _list(items: tuple[str, ...]) -> str:
 
 
 def limits(part: Part) -> str:
-    """Pure logic. A part's numbers in one sentence, or "" when it has none."""
+    """Pure logic. A part's numbers in one sentence, or "" when it has none: a pump's lift, head and flow; a
+    generator's volts for every 1,000 rpm when spun and what it gives up to; any other part's volts and watts."""
     said = []
     if part.kind == "pump":
         if part.submersible:
@@ -304,9 +356,13 @@ def limits(part: Part) -> str:
         low, high = part.rpm
         said.append(f"{'wants' if part.kind == 'pump' else 'turns at'} about {low:,}"
                     + (f" to {high:,}" if high != low else "") + " rpm")
+    if part.extras.get("volts_per_rpm"):
+        said.append(f"spun, makes about {part.extras['volts_per_rpm'] * 1000:g} V for every 1,000 rpm")
     if part.volts:
-        said.append(f"runs on {part.volts}" if part.kind != "drive" or "V" in part.volts else part.volts)
-    if part.watts and part.kind == "drive":
+        said.append(f"makes {part.volts}" if part.kind == "generator" else f"runs on {part.volts}")
+    if part.watts and part.kind == "generator":
+        said.append(f"gives up to about {part.watts:,.0f} W")
+    elif part.watts and part.kind == "drive":
         said.append(f"gives about {part.watts:,.0f} W")
     elif part.watts:
         said.append(f"takes about {part.watts:,.0f} W")

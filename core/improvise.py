@@ -12,18 +12,24 @@ it still needs, and what works instead at that depth; the safety stops that appl
   it's for drinking. None of these are guessed: what isn't said is asked for or given as a range.
 - `safety(parts, job)`: the stops that apply (`STOPS`), in code, said before the how.
 - `rig_water(words)`: the whole answer, or None when the words aren't a water job with parts or a source.
+- `wind_job(words)` and `rig_wind(words)`: a homemade wind turbine from the parts named (S3): the safety stops first
+  (`WIND_STOPS`), what the rotor catches at his wind (core/wind_sums.py), the tower's height, each generator's
+  cut-in and the step-up it needs, and the wire to the battery.
 - `part_said(words)`: one salvaged part's card (core/salvage_parts.card) for "what can I do with ...?".
-- `register_improvise_actions(registry)`: the tools `rig_water` and `salvage_part` (the Power app's): read only.
+- `register_improvise_actions(registry)`: the tools `rig_water`, `rig_wind` and `salvage_part` (the Power app's): read
+  only.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from typing import Optional
 
 from core import salvage_parts as sp
 from core import water_sums as ws
+from core import wind_sums as wd
 from core.logger import get_logger
 
 log = get_logger(__name__)
@@ -35,9 +41,10 @@ _FEET = r"(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')"
 DRINKING = r"\b(?:drink\w*|potable|cook\w*|for (?:the|my|our) house|household|kitchen|tap water)\b"
 # rigging words: he means to use or rig up what he has, never how much his pump uses or why it stopped
 RIGGING = (r"\b(?:can|could|would|will|should) (?:i|we|it|that|this)\b|\b(?:i|we) (?:have|got|'ve got)\b|\b(?:i'?ve|"
-           r"we'?ve) got\b|\b(?:use|using|rig|set up|hook up|take|took|"
+           r"we'?ve) got\b|\b(?:use|using|rig|set up|hook up|take|took|build|building|make|making|"
            r"pull|lift|get water|pump water|run (?:it|a|the)|work for|enough)\b|\bram pumps?\b")
-NOT_RIGGING = (r"\bhow much (?:power|electricity|energy|does it cost)\b|\b(?:stopped|broke|broken|leak\w*|won'?t "
+NOT_RIGGING = (r"\bhow much (?:power|electricity|energy|does it cost|does (?:a|an|my|the|one)\b[^?]{0,40}\b(?:make|"
+               r"produce|generate|give))\b|\b(?:stopped|broke|broken|leak\w*|won'?t "
                r"(?:start|turn on|run)|isn'?t working|not working|keeps (?:running|cycling)|cost to run|watts does|"
                r"amps does|replace|repair|fix)\b")
 DRIVE_PULLEY_IN = {"bicycle": 26.0, "small_engine": 3.0, "washer_motor": 2.5, "treadmill_motor": 2.0}
@@ -322,6 +329,158 @@ def rig_water(words: str) -> Optional[str]:
     return " ".join(out) or None
 
 
+WIND = r"\b(?:wind ?(?:mill|turbine|generator|charger|power)s?|windmills?|turbines?)\b"
+WIND_STOPS = (
+    "The tower: raise it from the ground (a tilt-up tower on a hinge, held by guy wires) and never climb one while "
+    "the rotor can turn; nobody stands within one and a half times its height while it goes up or comes down.",
+    "Before it goes up: a brake switch that shorts the generator to stop it, and a dump load (a heater element through "
+    "a charge controller) so a full battery never leaves it spinning free. An unloaded rotor runs away and throws "
+    "blades.",
+    "The blades: balanced and checked for cracks before every raising, and nobody ever stands in line with their "
+    "spin.",
+    "Storms: a tail that swings the rotor out of strong wind (furling), or it comes down before the storm.",
+)
+
+
+@dataclass
+class WindJob:
+    """What his words said of a wind job; None where they said nothing."""
+
+    average_mph: Optional[float] = None
+    diameter_ft: Optional[float] = None
+    battery_volts: Optional[int] = None
+    distance_ft: Optional[float] = None
+    elevation_ft: Optional[float] = None
+
+
+def wind_job(words: str) -> WindJob:
+    """Pure logic. The wind job his words describe: the site's average wind (mph), the rotor's diameter (or its
+    blades' length, doubled), the battery's volts, the run to the battery and the elevation."""
+    said = " " + str(words or "").lower().replace(",", "") + " "
+    job = WindJob()
+    speed = re.search(r"(\d+(?:\.\d+)?)\s*(?:mph|miles an hour|miles per hour)", said)
+    if speed:
+        job.average_mph = float(speed.group(1))
+    blade = re.search(r"blades?\s*(?:are |of |about )*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s*long|(\d+(?:\.\d+)?)\s*(?:ft|"
+                      r"feet|foot)\s*(?:long )?blades?", said)
+    rotor = re.search(r"(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s*(?:wide |across |diameter )?(?:rotor|turbine|windmill|"
+                      r"wind turbine)|(?:rotor|turbine|windmill)\s*(?:is |of |about )*(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)",
+                      said)
+    if rotor:
+        job.diameter_ft = float(rotor.group(1) or rotor.group(2))
+    elif blade:
+        job.diameter_ft = 2 * float(blade.group(1) or blade.group(2))
+    volts = re.search(r"\b(12|24|48)\s*-?\s*v(?:olts?)?\b", said)
+    if volts:
+        job.battery_volts = int(volts.group(1))
+    far = re.search(r"(\d+(?:\.\d+)?)\s*(?:ft|feet|foot)\s*(?:away|from the (?:house|battery|batteries|cabin|shed)|to "
+                    r"the (?:house|battery|batteries|cabin|shed))", said)
+    if far:
+        job.distance_ft = float(far.group(1))
+    high = re.search(r"(\d+(?:\.\d+)?)\s*(?:ft|feet)\s*(?:of )?(?:elevation|above sea level)", said)
+    if high:
+        job.elevation_ft = float(high.group(1))
+    return job
+
+
+def _mph_at_rpm(rpm: float, diameter_ft: float) -> float:
+    """Pure logic. The wind at which a three-bladed rotor of `diameter_ft` turns at `rpm`."""
+    if diameter_ft <= 0:
+        return 0.0
+    return rpm * math.pi * diameter_ft * wd.FT_TO_M / (60 * wd.TIP_SPEED["three_blade"] * wd.MPH_TO_MS)
+
+
+def _generator_verdict(part: sp.Part, job: WindJob, diameter: float, volts: int) -> str:
+    """Pure logic. Whether this part makes a wind turbine's generator: where it starts charging, the step-up it
+    needs, and what's still to do."""
+    name = part.name[0].upper() + part.name[1:]
+    if part.key == "car_alternator":
+        return (f"{name} is a poor wind generator: it needs about {part.rpm[0]:,} rpm and current from the battery to "
+                f"excite it, while a {diameter:g} ft rotor turns about {wd.rotor_rpm(diameter, 10):.0f} rpm in a 10 mph "
+                "wind; in light wind it drains more than it makes. Keep it for an engine or a water wheel.")
+    if part.key == "bike_dynamo":
+        return f"{name} makes about 3 W: enough for a light, not a battery bank."
+    per = part.extras.get("volts_per_rpm")
+    if not per:
+        return ""
+    cut_in = wd.cut_in_rpm(per, volts)
+    starts = _mph_at_rpm(cut_in, diameter)
+    out = [f"{name} starts charging a {volts} V battery at about {cut_in:,.0f} rpm"]
+    if starts <= 9:
+        out.append(f": on a {diameter:g} ft rotor straight onto its shaft, that's about a {starts:.0f} mph wind, so it "
+                   "can drive direct, with no belt.")
+    else:
+        at10 = wd.rotor_rpm(diameter, 10)
+        ratio = wd.step_up(cut_in, at10)
+        out.append(f": straight onto a {diameter:g} ft rotor it wouldn't start until about {starts:.0f} mph, so it "
+                   f"needs a step-up of about {ratio:.1f} to 1 (a pulley {ratio * 2:.0f} in on the rotor's shaft "
+                   "driving a 2 in one on the motor, or a bike's chain and sprockets) to start charging at 10 mph.")
+    left = [need for need in part.needs if "controller board" not in need]
+    if part.key == "treadmill_motor":
+        left = ["a blocking diode (or it runs as a motor off the battery and spins the blades)",
+                "a dump load charge controller"]
+    if left:
+        out.append(" Still to do: " + sp._list(tuple(left)) + ".")
+    return "".join(out)
+
+
+def rig_wind(words: str) -> Optional[str]:
+    """Pure logic. A homemade wind turbine from the parts he named, or None when his words aren't about rigging
+    one: the safety stops first (`WIND_STOPS`, the battery's fuse), what the rotor catches at the wind he has (or at
+    10, 15 and 20 mph), the tower's height, each generator's verdict, the wire to the battery, and what's still
+    unknown."""
+    said = str(words or "")
+    if not re.search(WIND, said, re.I) or not re.search(RIGGING, said, re.I) or re.search(NOT_RIGGING, said, re.I):
+        return None
+    parts = sp.find(said)
+    job = wind_job(said)
+    diameter = job.diameter_ft or 6.0
+    volts = job.battery_volts or 12
+    out = ["Safety first: " + " ".join(WIND_STOPS) + " " + dict(STOPS)["battery"]]
+    if job.average_mph:
+        watts = wd.wind_watts(diameter, job.average_mph, elevation_ft=job.elevation_ft or 0)
+        cap = min((p.watts or 0) for p in parts if p.kind == "generator" or p.extras.get("volts_per_rpm")) \
+            if any(p.kind == "generator" or p.extras.get("volts_per_rpm") for p in parts) else None
+        month = wd.month_kwh(diameter, job.average_mph, cap, job.elevation_ft or 0)
+        out.append(f"A {diameter:g} ft rotor at your {job.average_mph:g} mph average catches about {watts:,.0f} W in a "
+                   f"steady wind and about {month:,.0f} kWh a month into the battery (homemade-rotor figures: about a "
+                   "quarter of the wind's power caught, about half of that reaching the battery).")
+    else:
+        rows = ", ".join(f"{wd.wind_watts(diameter, mph):,.0f} W at {mph} mph" for mph in (10, 15, 20))
+        out.append(f"A {diameter:g} ft rotor catches about {rows} (double the wind is eight times the power, so the "
+                   "site decides almost everything). What's your average wind? A year of an anemometer on site, or "
+                   "your area's wind map, says.")
+    if not job.diameter_ft:
+        out.append(f"I've used a {diameter:g} ft rotor (three PVC or carved blades about {diameter / 2:g} ft long); "
+                   "tell me yours.")
+    out.append("Put it about 30 ft above anything within 300 ft (trees, the house): wind near the ground is slow and "
+               "rough, and a low turbine makes little.")
+    generators = [p for p in parts if p.kind == "generator" or p.extras.get("volts_per_rpm")]
+    for part in generators:
+        verdict = _generator_verdict(part, job, diameter, volts)
+        if verdict:
+            out.append(verdict)
+    if not generators:
+        out.append("The best junkyard generators spin slowly with strong magnets: a direct-drive washing machine "
+                   "motor (no gears at all), or a treadmill motor with a step-up. A car alternator is a poor one.")
+    blades = next((p for p in parts if p.extras.get("blades")), None)
+    if blades:
+        out.append("PVC pipe makes " + sp._list(blades.good_for) + ". Cut " + sp._list(blades.needs) + ".")
+    peak = max([min(p.watts or 0, wd.wind_watts(diameter, 25)) for p in generators] or
+               [wd.wind_watts(diameter, 25)])
+    amps = peak / volts
+    run = job.distance_ft
+    if run:
+        awg = wd.wire_for(amps, run, volts)
+        out.append(f"The wire: at up to about {amps:.0f} A over {run:g} ft, " + (
+            f"{awg} AWG copper keeps the loss within 3%." if awg else
+            f"no ordinary wire keeps the loss down at {volts} V: put the battery near the tower, or build it for "
+            f"{48 if volts < 48 else volts} V."))
+    else:
+        out.append("How far is the tower from the battery? At 12 V a long run needs very thick wire.")
+    return " ".join(out)
+
+
 def part_said(words: str) -> Optional[str]:
     """Pure logic. The cards of the salvaged parts his words name (core/salvage_parts.card), or None."""
     parts = sp.find(words)
@@ -329,7 +488,7 @@ def part_said(words: str) -> Optional[str]:
 
 
 def register_improvise_actions(registry) -> None:
-    """Registers rig_water and salvage_part (the Power app's, power domain): read only."""
+    """Registers rig_water, rig_wind and salvage_part (the Power app's, power domain): read only."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -345,6 +504,17 @@ def register_improvise_actions(registry) -> None:
             "down the water stands, a pond, a creek, rain."),
         prompt_arg="question",
         trigger_phrases=("truck water pump for", "pump water from my well with", "rig a pump", "ram pump")))
+    registry.register(AssistantAction(
+        name="rig_wind", domain="power",
+        description="A homemade wind turbine from salvaged parts: what a rotor catches at his wind, the tower, "
+                    "whether a generator he has (a direct-drive washer motor, a treadmill motor, an alternator) "
+                    "charges his battery and the step-up it needs, the wire, and the safety stops first.",
+        parameters=words,
+        handler=lambda c, a: rig_wind(str(a.get("question") or "")) or (
+            "Tell me what you have for a generator and blades, your average wind if you know it, and how far the "
+            "tower would be from the battery."),
+        prompt_arg="question",
+        trigger_phrases=("build a windmill", "build a wind turbine", "homemade wind turbine")))
     registry.register(AssistantAction(
         name="salvage_part", domain="power",
         description="What a salvaged part really is and can do: its limits in numbers, what it needs, what it's good "

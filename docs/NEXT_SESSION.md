@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1)*
+*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S3)*
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
@@ -15,7 +15,13 @@ motors, small engine: what each really is, needs, limits, never-for, dangers, pr
 `salvage_part` in the Power app, observe: his job read from his words, each pump judged in numbers at its operating
 point, what works instead at that depth, safety stops first). Tests: tests/test_improvise.py. **S2 built:** "Rig water
 from salvage" (core/salvage_water_path.py), a five-stage program in Water and power, each stage finished by evidence
-(depth and flow counted). **Next: S3**, power and wind (the windmill). Try on the PC: "I could take the water pump out of an old truck for my well, the water is 30 ft down".
+(depth and flow counted). **S3 (the windmill) built:** core/wind_sums.py (the wind's power, rotor speed, cut-in,
+step-up, a month's kWh, wire for the run) and the tool `rig_wind` (Power app, observe): tower, brake and dump load,
+blades and furling said first; a treadmill motor gets its step-up and diode, a direct-drive washer motor its
+rectifier, a car alternator is told it's a poor wind generator. **Next: S4**, reading his land (well depth, creek,
+roof, wind) from his records; maybe a staged windmill program like the water one. Try on the PC: "I could take the
+water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
+treadmill motor and some PVC pipe".
 
 **2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. Zac's answers (§6): a USB SSD, a passphrase every start, a PC's disks only when he asks and approves; the drive alone (he leaned to it, asking whether her model depends on the PC: it runs on whatever card is there, loaded from the drive). Next: build it and the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
 **Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key's secret kept inside the drive's
