@@ -6,7 +6,8 @@ Build a creek generator (core/salvage_hydro_path.py, DEC-0310's staged walkthrou
 staged build is whole and his words find it; each stage is finished by evidence (the creek's fall and flow and the
 first amps counted, the rest said) before the next; its safety lines (the water's rights and fish, working in a
 creek, the pipe's pressure, a dump load, wire near water) are in its lessons; its figures agree with
-core/hydro_power.py's; and it's a course of the Water and power area.
+core/hydro_power.py's; it's a course of the Water and power area; and asking to be taught any salvage build
+("I'd like to learn how to build a windmill", with either apostrophe) starts its walkthrough.
 """
 
 from __future__ import annotations
@@ -60,3 +61,30 @@ def test_each_creek_generator_stage_finishes_on_evidence_before_the_next(tmp_pat
     assert paths.stage_of(book, program).number == 2
     counted = [c for s in program.stages for c in s.checks if c.how == "counted"]
     assert {c.id for c in counted} == {"creek_fall", "creek_flow", "hydro_amps"}
+
+
+def test_asking_to_be_taught_a_salvage_build_starts_its_walkthrough(monkeypatch):
+    import tools.cloud_tests as ct
+
+    ct.stub_missing()
+    from types import SimpleNamespace
+
+    from core import assistant_turn
+
+    class Actions:
+        """Starts nothing; says which course his words would start."""
+        _actions = {"start_learning": 1}
+
+        def execute(self, context, name, params):
+            """The course id `params["interest"]` finds."""
+            return paths.find_program(None, params["interest"]).id
+
+    context = SimpleNamespace(assistant_actions=Actions())
+    for words, course in (("teach me to build a rocket stove", "salvage_rocket"),
+                          ("I want to learn to build a sand filter", "salvage_filter"),
+                          ("teach me how to build a water wheel", "salvage_hydro"),
+                          ("teach me how to build a solar water heater", "salvage_solar_heat"),
+                          ("I'd like to learn how to build a windmill", "salvage_wind"),
+                          ("I’d like to learn about micro hydro", "salvage_hydro"),
+                          ("I want to learn how to build a bike generator", "salvage_pedal")):
+        assert assistant_turn._own_tool_reply(context, words) == course, words

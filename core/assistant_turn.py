@@ -6907,7 +6907,7 @@ def _own_tool_for(context, said: str):
     return None
 
 
-_TEACH_ABOUT = re.compile(r"^\s*(?:hey mia,? )?(?:teach me(?: about| how to| about how to)?|i (?:want|would like|'d like) "
+_TEACH_ABOUT = re.compile(r"^\s*(?:hey mia,? )?(?:teach me(?: about| how to| about how to)?|i(?: want| would like|['’]d like) "
                           r"to learn(?: about| how to)?|help me learn(?: about)?|how do i get started (?:with|in))\s+"
                           r"(?P<x>.+)$", re.I)
 
