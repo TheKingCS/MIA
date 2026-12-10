@@ -459,6 +459,8 @@
     connectPreview: (body) => demo ? demoOnly() : call("POST", "/api/connect/preview", body),
     // Power (core/web_power.py, DEC-0125): the battery and the energy sources tracked by hand.
     power: () => read("/api/power", "power"),
+    powerSalvage: (build, words) => demo ? Promise.resolve({ error: "The demo can't work out a build." })
+      : call("GET", "/api/power/salvage?" + new URLSearchParams({ build, words }).toString()),
     // The Lab (core/web_lab.py, DEC-0125): the Data Logger's series, and one in full (?series=).
     lab: (series = "") => read("/api/lab?series=" + encodeURIComponent(series), "lab"),
     // Notifications (core/web_notifications.py): newest first, with why MIA sent each one she sent on her own.

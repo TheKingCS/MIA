@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2358 files, 487,885 lines; 2358 files describe themselves; 25,782 of 25,928 classes and functions are documented.
+2358 files, 487,989 lines; 2358 files describe themselves; 25,785 of 25,931 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 268,250 lines; 12,538 of 12,616 classes and functions documented
+895 files, 268,303 lines; 12,540 of 12,618 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -906,7 +906,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,547 lines; 70 of 70 classes and functions documented
+2 files, 5,556 lines; 70 of 70 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1199,7 +1199,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1044 files, 134,184 lines; 10,804 of 10,872 classes and functions documented
+1044 files, 134,199 lines; 10,805 of 10,873 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2188,7 +2188,7 @@
 - `tests/test_web_more.py`: The Journal, Workshop, Expeditions (with what has to happen before a trip), Music, Files and People screens (Zac, 2026-10-16: on the phone they "are empty right now and just bring up a chat with MIA"): core/web_more.py builds each page, core/more_actions.py makes every change through Propose → Appro
 - `tests/test_web_nexus.py`: The Nexus (DEC-0130; Living Worlds only since DEC-0153, core/web_nexus.py): what needs you counted in each area and its destination, going to a destination, subdashboard, the Dashboard or the Nexus by voice, the screen's portals (each story, in play first, then "Make a World") with the HUD; a portal
 - `tests/test_web_notifications.py`: Notifications on the web (core/web_notifications.py, DEC-0125): newest first, a tone for each level (amber for a warning, red only for an error), why MIA sent the ones she sent on her own, Mark All Read and Dismiss as actions, and the same by voice (core/assistant_notification_actions.py); and the r
-- `tests/test_web_power.py`: Power on the web (DEC-0125, the design canvas's Power, DEC-0113: core/web_power.py and core/power_actions.py): energy sources with their latest reading per meter, a meter for a percent (amber when low), when it was logged, and every change as an action; the device's battery when it has one.
+- `tests/test_web_power.py`: Power on the web (DEC-0125, the design canvas's Power, DEC-0113: core/web_power.py and core/power_actions.py): energy sources with their latest reading per meter, a meter for a percent (amber when low), when it was logged, and every change as an action; the device's battery when it has one; and the 
 - `tests/test_web_progress.py`: DEC-0017/0018 (2026-10-06), H-0013: Missions, Skills and Character on the web. The pages (core/web_progress.py) and every change as an action kind (core/mission_actions.py), each proposed, approved, recorded and undoable, with rewards going to the person who approved it.
 - `tests/test_web_progress_tree.py`: The Skills page's tree (core/web_progress.skill_tree): a column per tier, prerequisites from other categories in a first column marked outside, and a line from each prerequisite to the skill it opens, lit once the prerequisite has XP.
 - `tests/test_web_projects.py`: Projects on the web (core/web_projects.py, DEC-0125: they were voice-only): each project with its money, reason and tasks, underway first; started, edited, budgeted, finished and deleted, and tasks added, ticked, reopened and taken off, all as actions the voice tools agree with; and the glasses' Pro
@@ -2248,7 +2248,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-127 files, 24,700 lines
+127 files, 24,727 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

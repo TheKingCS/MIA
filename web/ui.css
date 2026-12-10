@@ -1188,6 +1188,11 @@ h3.nw-title { margin: 0; font-size: var(--text-md); text-transform: none; letter
 .pw-src-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--text-sm); }
 .pw-src-foot .row-buttons { margin: 0; }
 .pw-hand { margin: 0 0 10px; font-size: var(--text-sm); }
+/* Salvage builds (DEC-0310): the box for what he has and her answer, which can run long */
+.pw-salvage-words { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 8px 10px; font: inherit;
+  background: rgba(var(--rgb-panel-2), 0.92); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  color: var(--text); }
+.pw-salvage-answer { white-space: pre-wrap; line-height: 1.5; }
 
 /* ---------------------------------------------------------------- Toolbox (DEC-0113 canvas, DEC-0125; web/toolbox.js) */
 .tb-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }

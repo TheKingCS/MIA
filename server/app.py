@@ -694,7 +694,7 @@ def create_app(context: AppContext) -> FastAPI:
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop/search is MIA OS's start-menu search (core/desktop_search.py, D3) and /api/desktop/today the desktop's Today card and status line (core/desktop_today.py, D8). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop/search is MIA OS's start-menu search (core/desktop_search.py, D3) and /api/desktop/today the desktop's Today card and status line (core/desktop_today.py, D8). /api/power/salvage answers one salvage build from what was typed (core/web_power.salvage, DEC-0310). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -2042,6 +2042,15 @@ def create_app(context: AppContext) -> FastAPI:
 
         with app.state.turn_lock:
             return power_page(view_for(context, profile_id))
+
+    @app.get("/api/power/salvage")
+    def power_salvage(build: str, words: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """One salvage build answered from what he typed (core/web_power.salvage), as its voice tool says it; nothing
+        is kept."""
+        from core.web_power import salvage
+
+        with app.state.turn_lock:
+            return salvage(view_for(context, profile_id), build[:40], words[:300])
 
     @app.get("/api/toolbox")
     def toolbox_screen(profile_id: str = Depends(require_profile_id)) -> dict:

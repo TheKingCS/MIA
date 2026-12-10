@@ -15,6 +15,11 @@ Two parts:
 
 Readings are entered by hand; no sensors are connected yet. Changes are the
 actions in core/power_actions.py. The web only draws.
+
+- **Salvage builds** (DEC-0310, DEC-0125's screen twin of the voice tools):
+  each build (`SALVAGE_BUILDS`) with an example of what to type, and what his
+  land could give (core/land_options.say); `salvage()` answers one build from
+  what he typed, the same words the voice tool says, nothing kept.
 """
 
 from __future__ import annotations
@@ -27,6 +32,53 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 LOW_PERCENT = 25
+
+# (id, name, an example of what to type): each build's answer is its voice tool's (core/improvise and its siblings)
+SALVAGE_BUILDS = (
+    ("water", "Water from salvage", "I have a truck water pump and the water is 18 ft down my well"),
+    ("wind", "A junkyard windmill", "a treadmill motor and PVC pipe, battery 40 ft away, 12 volt"),
+    ("creek", "Power from a creek", "it drops 40 ft and runs 60 gpm, with a treadmill motor"),
+    ("hot_water", "Hot water from the sun", "an old 40 gallon water heater tank and a sliding glass door"),
+    ("pedal", "Pedal power", "a bike and a direct-drive washer motor, 12 volt"),
+    ("rocket", "A rocket cookstove", "coffee cans, 4 inch"),
+    ("filter", "A sand water filter", "a 55 gallon drum, for 4 people"),
+)
+# what each build's answer needs his words to say, so what he typed alone is enough
+_SALVAGE_LEAD = {"water": "could I rig a pump: ", "wind": "could I build a windmill with ",
+                 "creek": "could I build micro hydro on my creek: ", "hot_water": "could I build a solar water heater with ",
+                 "pedal": "could I build a pedal generator with ", "rocket": "could I build a rocket stove from ",
+                 "filter": "could I build a sand filter with "}
+
+
+def salvage(context, build: str, words: str) -> dict:
+    """One salvage build's answer from what he typed (`SALVAGE_BUILDS`): {answer}, the same words its voice tool
+    says (his land records filling what he left out), or {error} in plain words for an unknown build or one the
+    words don't answer. Nothing is kept."""
+    from core import hydro_power, improvise, pedal_power, rocket_stove, solar_heat, water_filter
+
+    if build not in _SALVAGE_LEAD:
+        return {"error": "Pick one of the builds."}
+    said = _SALVAGE_LEAD[build] + str(words or "")[:300]
+    records = improvise.land_records(context)
+    answer = {"water": lambda: improvise.rig_water(said, records), "wind": lambda: improvise.rig_wind(said, records),
+              "creek": lambda: hydro_power.rig_hydro(said, records), "hot_water": lambda: solar_heat.rig_hot_water(said),
+              "pedal": lambda: pedal_power.rig_pedal(said), "rocket": lambda: rocket_stove.rig_rocket(said),
+              "filter": lambda: water_filter.rig_filter(said)}[build]()
+    if not answer:
+        return {"error": "Say what you have for it (the example shows how)."}
+    return {"answer": answer}
+
+
+def _salvage_panel(context) -> dict:
+    """The Salvage tab's data: each build {id, name, example} and what his land could give."""
+    from core import land_options
+
+    try:
+        land = land_options.say(context)
+    except Exception:  # noqa: BLE001 - the builds still work without his land
+        log.exception("Couldn't read his land's options")
+        land = ""
+    return {"builds": [{"id": i, "name": n, "example": e} for i, n, e in SALVAGE_BUILDS], "land": land}
 
 
 def ago(when: Optional[datetime], now: datetime) -> str:
@@ -80,7 +132,8 @@ def _battery(context) -> dict:
 def power_page(context, now: Optional[datetime] = None) -> dict:
     """The Power screen's data: the battery, and each energy source with its latest reading per meter (value, unit,
     when, a meter for percent readings, its Lab series for the history chart), most needing attention first; the forms;
-    and the outage clock (`outage`: whether the power's out, since when, and what it means now, core/outage.py)."""
+    and the outage clock (`outage`: whether the power's out, since when, and what it means now, core/outage.py);
+    and the Salvage tab's builds and what his land could give (`salvage`)."""
     from core.power_actions import forms
 
     now = now or datetime.now()
@@ -112,7 +165,7 @@ def power_page(context, now: Optional[datetime] = None) -> dict:
 
     out_since = outage.since(context)
     return {"available": energy is not None, "battery": _battery(context), "sources": sources, "forms": forms(),
-            "low_percent": LOW_PERCENT,
+            "low_percent": LOW_PERCENT, "salvage": _salvage_panel(context),
             # The outage clock (core/outage.py): what it means now while the power's out.
             "outage": {"out": out_since is not None, "since": out_since.isoformat(timespec="minutes") if out_since else "",
                        "status": outage.status(context, now) if out_since else ""}}

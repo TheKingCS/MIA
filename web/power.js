@@ -11,7 +11,7 @@
   "use strict";
   const { el, act, form } = MIAShell;
   const $ = (id) => document.getElementById(id);
-  const TABS = [["sources", "Energy Sources"], ["battery", "Battery"]];
+  const TABS = [["sources", "Energy Sources"], ["battery", "Battery"], ["salvage", "Salvage"]];
   let page = null;
   let tab = TABS.some(([t]) => t === location.hash.slice(1)) ? location.hash.slice(1) : "sources";
   const btn = (label, cls, onclick) => el("button", { type: "button", class: "btn " + cls, onclick }, label);
@@ -80,6 +80,31 @@
       el("p", {}, o.status));
   }
 
+  // Salvage builds: pick one, say what you have, and the answer is the voice tool's own words; then the land.
+  let build = null;
+  function salvagePanel() {
+    const sv = page.salvage || { builds: [], land: "" };
+    build = build || (sv.builds[0] || {}).id;
+    const chosen = sv.builds.find((b) => b.id === build) || {};
+    const answer = el("p", { class: "pw-salvage-answer", "aria-live": "polite" });
+    const box = el("textarea", { rows: 3, class: "pw-salvage-words", "aria-label": "What you have",
+      placeholder: "For example: " + (chosen.example || "") });
+    async function ask() {
+      answer.textContent = "Working it out…";
+      const r = await MIA.powerSalvage(build, box.value.trim() || chosen.example || "");
+      answer.textContent = r.answer || r.error || "";
+    }
+    return [
+      el("section", { class: "glass money-section" },
+        el("div", { class: "sect" }, el("h2", {}, "Build from salvage")),
+        el("div", { class: "row-buttons" }, sv.builds.map((b) =>
+          btn(b.name, b.id === build ? "btn-small" : "btn-ghost btn-small", () => { build = b.id; draw(); }))),
+        box, el("div", { class: "row-buttons" }, btn("Work it out", "", ask)), answer),
+      el("section", { class: "glass money-section" },
+        el("div", { class: "sect" }, el("h2", {}, "What your land could give")), el("p", {}, sv.land || "")),
+    ];
+  }
+
   function draw() {
     if (window.MIAIcons) MIAIcons.badge($("hero-icon"), "power");
     $("power-sub").textContent = page.sources.length ? page.sources.length + (page.sources.length === 1 ? " source" : " sources") + " tracked."
@@ -87,7 +112,7 @@
     $("tabs").hidden = false;
     $("tabs").replaceChildren(...TABS.map(([id, l]) => el("button", { type: "button", role: "tab", "aria-selected": String(id === tab),
       onclick: () => { tab = id; history.replaceState(null, "", "#" + id); draw(); } }, l)));
-    $("panel").replaceChildren(outageCard(), ...(tab === "battery" ? battery() : sources()));
+    $("panel").replaceChildren(outageCard(), ...(tab === "battery" ? battery() : tab === "salvage" ? salvagePanel() : sources()));
   }
 
   MIAShell.start(async () => {

@@ -1,6 +1,7 @@
 """Power on the web (DEC-0125, the design canvas's Power, DEC-0113: core/web_power.py and core/power_actions.py):
 energy sources with their latest reading per meter, a meter for a percent (amber when low), when it was logged,
-and every change as an action; the device's battery when it has one."""
+and every change as an action; the device's battery when it has one; and the Salvage tab (DEC-0310), each build
+answered from what was typed in the voice tool's own words, and what his land could give."""
 
 from __future__ import annotations
 
@@ -79,3 +80,17 @@ def test_the_battery_when_the_device_has_one(home):
                                  read=lambda: SimpleNamespace(percent=18.4, plugged_in=False, seconds_left=2700))
     b = power_page(home)["battery"]
     assert (b["percent"], b["minutes_left"], b["meter"]["tone"]) == (18, 45, "attention")
+
+
+def test_the_salvage_tab_answers_each_build_from_what_was_typed_and_says_what_his_land_could_give():
+    from core import web_power
+
+    context = SimpleNamespace()
+    panel = web_power._salvage_panel(context)
+    assert [b["id"] for b in panel["builds"]] == ["water", "wind", "creek", "hot_water", "pedal", "rocket", "filter"]
+    assert "And the sun" in panel["land"]
+    for build in panel["builds"]:
+        assert web_power.salvage(context, build["id"], build["example"])["answer"].startswith("Safety first"), build
+    assert "2.5 to 1" in web_power.salvage(context, "wind", "a treadmill motor and PVC pipe")["answer"]
+    assert web_power.salvage(context, "rocket", "") == {"error": "Say what you have for it (the example shows how)."}
+    assert web_power.salvage(context, "nuclear", "a reactor") == {"error": "Pick one of the builds."}

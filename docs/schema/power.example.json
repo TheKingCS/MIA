@@ -160,5 +160,45 @@
         }
       ]
     }
+  },
+  "salvage": {
+    "builds": [
+      {
+        "id": "water",
+        "name": "Water from salvage",
+        "example": "I have a truck water pump and the water is 18 ft down my well"
+      },
+      {
+        "id": "wind",
+        "name": "A junkyard windmill",
+        "example": "a treadmill motor and PVC pipe, battery 40 ft away, 12 volt"
+      },
+      {
+        "id": "creek",
+        "name": "Power from a creek",
+        "example": "it drops 40 ft and runs 60 gpm, with a treadmill motor"
+      },
+      {
+        "id": "hot_water",
+        "name": "Hot water from the sun",
+        "example": "an old 40 gallon water heater tank and a sliding glass door"
+      },
+      {
+        "id": "pedal",
+        "name": "Pedal power",
+        "example": "a bike and a direct-drive washer motor, 12 volt"
+      },
+      {
+        "id": "rocket",
+        "name": "A rocket cookstove",
+        "example": "coffee cans, 4 inch"
+      },
+      {
+        "id": "filter",
+        "name": "A sand water filter",
+        "example": "a 55 gallon drum, for 4 people"
+      }
+    ],
+    "land": "I don't know your land yet, so here's what I can already say. And the sun: an old water heater's tank in a glazed box warms 40 gallons about 41°F on a clear summer day. To say more, tell me how far down your well's water stands, your creek's fall and flow (if you have one), your average wind (an anemometer, or your area's wind map) and the roof you'd catch rain from, in square feet."
   }
 }
