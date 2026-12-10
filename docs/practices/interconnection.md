@@ -14,6 +14,23 @@
 
 ## Learned building her
 
+- **The Bambu P1P on his network: a kept-open link, confirmed commands** (K-0504): core/bambu.py speaks the P1P's local protocol with the standard library only (paho-mqtt couldn't be installed): MQTT 3.1.1 over TLS on 8883 (user bblp, the access code), implicit FTPS on 990 for the .3mf (data…
+- **Adventures: a project, event or his words as a guild quest** (K-0503): core/adventures.py turns a project (its open tasks as project_task objectives that tick themselves), a one-off event today, or his words ('today I'm building a bench') into a mission named for its guild and his rank.
+- **YouTube in Music: search with his key, the embedded player, songs saved as links** (K-0460): Game layer step 3.
+- **A held change must be held at propose, and read events must say so** (K-0362): A seventh fresh review of the event-triggered workflows (DEC-0293) and habit offers (DEC-0294) found: (1) a held run proposed records.add as MIA, and propose ran it at once whenever he had pressed Approve From Now On…
+- **The orb's states: words, still glyphs, and three more from real events** (K-0326): WP-07 (REQ-VIS-009/010, DEC-0255).
+- **A new kind: in a life event's refs goes in the record-type registry** (K-0307): core/record_types.py is the one table of record kinds (links.KINDS is the same object).
+- **Linked phones are listed and unlinked from the PC** (K-0198): core/linked_devices.py owns home_link.devices: for_key (stamps last_seen once a day), listed, unlink by a 12-character prefix of the key's hash (never the key), unlink_all.
+- **An elif isn't nesting: the self-audit's depth count was wrong** (K-0180): 2026-11-09.
+- **The self-audit's interconnection list, finished** (K-0178): 2026-11-09, the fourth pass (16 open, now 0).
+- **Links read dict records; the creative and game stores are life areas** (K-0177): 2026-11-09, the self-audit's store connections, third pass (20 open, now 16).
+- **Eight more link kinds, four more life areas, and what's by design** (K-0176): 2026-11-09, the self-audit's store connections, second pass (47 open, now 20).
+- **The self-audit's store connections, worked through** (K-0175): 2026-11-09.
+- **The greenhouse's live link: the node's own pages, served as exact files** (K-0171): DEC-0150 answer 3c ('C later'), 2026-11-09.
+- **The plain history repeated what sealed stores keep; now each line is sealed as appended** (K-0151): DEC-0126, 2026-11-08.
+- **A sealed store's history line says what happened, never its details** (K-0150): DEC-0108 interconnection audit, 2026-11-08: creations, art and the world map gained life events.
+- **MIA checks her docs against her repository every week** (K-0142): T-0020 (DEC-0071 point 1): core/inspection.py gained a `repository` subject.
+- **Real-life views read the history through events_for** (K-0135): DEC-0137's isolation: every real-life view (the Life State, the Chronicle, the glasses' feed, the seasons, the Operating Journal, the Memory Vault, creations) reads life events through events_for(), which is real-only…
 - **The rest of a life in the life state, as areas** (K-0054): the life state (assemble_life_state_v2, /api/state) had full sections for money, property, assets, kitchen, workouts, projects, goals and missions, and nothing for 50 other stores.
 - **One decorator puts a store in her history** (K-0052): the first self-audit found only 15 of 73 stores recorded life events.
 - **How the self-audit reads her code, and where it can be wrong** (K-0051): core/self_audit.py's two weekly audits.

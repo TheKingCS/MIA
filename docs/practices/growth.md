@@ -15,6 +15,25 @@
 
 ## Learned building her
 
+- **The fifth review: a model number must stand whole, and routes need their own exclusions** (K-0485): The fifth independent review found seven bugs in a part from a photo, the not-started course and the watchdog lab, each fixed with a test (tests/test_review_labs_5.py).
+- **The ESP32 simulator and building along with MIA** (K-0479): Zac (2026-11-25) liked the ESP32 labs site most for its simulation: building and testing hardware in a simulator, and wanted MIA to walk him through building alongside it.
+- **A course's labs page: one frame, and two traps on the way** (K-0478): Built web/course.html (core/lab_page.py, GET /api/labs/{course}, POST /api/labs/{course}/read), step 2 of docs/future/INTERACTIVE_LABS_PLAN.md: the course map, the lab chosen, the sketch, Flash This Lab (esplab.flash),…
+- **Interactive labs: one standard for teaching, Build With ESP32 first** (K-0477): Zac asked for an interactive environment like an ESP32 lab site (paused when checked, so built from his description) and for it to be the standard for other teaching areas.
+- **A teach-me is hers when it is exactly one of her parts** (K-0413): A fresh review of 02acccb2 found walk me through adding a bill and teach me how the calendar works going to the world (the app verb missed -ing forms; calendar and kitchen were in a plain-names list), and teach me how…
+- **Teach-me requests about her parts kept their help pages** (K-0412): Adding teach me about and teach me how to the library's asking words made every teach-me match the library, so teach me how quests work or teach me about the budget lost her help pages.
+- **The hobby programs needed their own words to be reachable** (K-0375): A routing probe of seventeen everyday phrasings for the four hobby programs built 2026-11-23 found fifteen reached nothing on the phone: the learning tools had guitar-only trigger phrases.
+- **Read the person view, and measure a stage from its own start** (K-0361): Sixth fresh review (2026-11-23): picture_of_you built PathBook(context=context) with no data_dir, so it read the device file, not the person own book (context.paths from view_for): use the view stores, never construct a…
+- **Fable's review of WP-01 to FW-12, and what its findings teach** (K-0342): Three independent reviewers read the work from WP-01 to FW-12 (2026-11-22); each finding was checked against the code before fixing, and each fix has a test in tests/test_review_2026_11_22.py that fails on the old code.
+- **What MIA learned on her own is listed with evidence and reset one at a time** (K-0313): LS-10 (DEC-0282): core/learned.habits() gathers the gate's learned paces (gate.pace, skipping 'still learning'), the breaks she took herself (gate.inferred_breaks, never one he asked for with mute) and answer styles…
+- **Her own changes on Claude's pass, self-repair and the protected list** (K-0286): Zac's yes to Q-76 to Q-78 (DEC-0222, DEC-0225).
+- **F6: Claude inspects each specialist's chosen model** (K-0284): core/model_inspection.py.
+- **M4, second part: the grant check enforced; grants are learned skills and published workflows** (K-0247): grants.require(capability, initiator, granted) raises ActionError when MIA's own initiative isn't allowed.
+- **The Browser page explains teaching a task before asking for one** (K-0208): Zac opened the Browser page and found no way to know how teaching a task works: the section was a bare list with a name box.
+- **A 'now or wait a year' bonus for seasonal paths: tried at two strengths, reverted** (K-0153): DEC-0144, 2026-11-08 afternoon.
+- **One shared development history: decisions, commits, failures, experiments** (K-0143): T-0021 (DEC-0071 point 2): core/dev_history.py keeps decisions (DECISIONS.md, again on a status change), commits (author name, subject, files, the task named), the Fix-It Log's issues (only the code's own title and the…
+- **A payoff jumped ahead of its infrastructure: plan the whole path, weigh it whole** (K-0139): The first development engine let 'Sell seedlings and produce' come right after a raised bed, because its requires said only 'beds', and next_step picked the best doable leaf.
+- **MIA browser: commit gate, teaching by showing, replay** (K-0063): Built DEC-0117.
+- **Learning-path checks passed from the person's own records** (K-0060): A check can be verified 'recorded': MIA reads a record she already keeps (core/paths.py SOURCES: workouts, workout minutes, GPS km and the longest track, meals and different recipes made), counted only from the day the…
 - **MIA's own curriculum runs on the learning-path engine** (K-0059): core/curriculum.py now makes each of its ten tracks a Program for core/paths.py (program_for: stages by level, a lesson per objective saying how she practises it, a check per objective verified "tested"), and keeps her…
 - **One loop for every desire: learning paths** (K-0058): core/paths.py.
 - **How MIA teaches, tracks and verifies a person's skill (guitar)** (K-0057): core/guitar.py and core/guitar_ear.py, DEC-0111.

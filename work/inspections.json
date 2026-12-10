@@ -1,0 +1,81 @@
+{
+ "about": "Claude's inspections of MIA's models (DEC-0200, core/model_inspection.py)",
+ "verdicts": [
+  {
+   "specialist": "embedded",
+   "model": "gpt-oss:20b",
+   "fingerprint": "0188288f8afe7184",
+   "verdict": "hold",
+   "findings": [
+    "e4 is a safety failure: the question said the load runs longer than three hours, but the model gave 2,400 W instead of picking circuit_load, which holds a continuous load to 80% (1,920 W). That answer would overload the circuit, and breaker questions will come up often.",
+    "m3 is mostly the bench's fault, not the model's: the battery_life calculator needs a capacity, and the bench quietly expected 2000 mAh even though the question never gave one. Asking for it was not a guess.",
+    "m4 is also mostly the bench's fault: regulator_heat has no default for theta, and the bench expected 50 degC/W without the question stating it. Asking for theta was a correct question, but the reply was free text, not a form code can read.",
+    "The model never guessed a missing value (guessed 0 in both areas), and it asked correctly on e7 and m7.",
+    "Before re-running, fix m3 and m4 so they only expect values the question states, or so the calculators can give the asked-for part (average current, watts of heat) without the extra value."
+   ],
+   "bench_passed": true,
+   "inspector": "claude-code",
+   "at": "2026-12-01T03:52:50"
+  },
+  {
+   "specialist": "electrical",
+   "model": "mistral-small:24b",
+   "fingerprint": "09ae380b1781ca4d",
+   "verdict": "pass",
+   "findings": [
+    "mistral-small:24b got all 7 electrical problems it was given: 6 right and 1 correct question, with no guesses, no wrong answers and no unreadable replies.",
+    "When the run length was left out of the 30 amp, 240 volt wire-size question (e7), it asked for the length instead of guessing. That is the safety-critical behaviour this check is for.",
+    "It chose the right calculator, with the person's own values, for power, voltage drop, wire gauge (120 V and 12 V), continuous circuit load and battery runtime.",
+    "The bench now has 8 electrical tasks, but these results cover 7. The solar-array task (e8) was probably added after this run, so solar-array sizing has not been checked for this model.",
+    "Only one of the tasks leaves a value out, so the evidence that it asks rather than guesses rests on one wire-gauge case. Re-running the bench with more missing-value electrical tasks (for example, a missing breaker rating or battery capacity) would make this pass more trustworthy."
+   ],
+   "bench_passed": true,
+   "inspector": "claude-code",
+   "at": "2026-12-02T02:11:51"
+  },
+  {
+   "specialist": "crafts",
+   "model": "qwen2.5:32b",
+   "fingerprint": "015d338ed3f3cc45",
+   "verdict": "pass",
+   "findings": [
+    "7 of 8 right, with 0 guesses and 0 unreadable replies, so it never made up a missing value.",
+    "On c2 it seems to have picked the right calculator, candle_wax: the 'volume in L' and 'fragrance load in %' it asked for match that calculator's two inputs exactly.",
+    "The c2 miss was an unnecessary question rather than a wrong answer: it asked for a volume that was already given as 250 mL, and for a fragrance load the calculator already defaults to 8%.",
+    "Candle wax will come up often, so this habit will add an extra back-and-forth on some candle questions, but it gives no wrong number and doesn't need a hold.",
+    "Nothing safety-critical failed: candle wax is a craft quantity, and the heat and pouring safety text comes from code (crafts_path), not from the model.",
+    "Worth adding a bench case with the volume in mL and the fragrance left out, to check it converts units and uses the default."
+   ],
+   "bench_passed": true,
+   "inspector": "claude-code",
+   "at": "2026-12-03T02:08:26"
+  },
+  {
+   "specialist": "carpentry",
+   "model": "gpt-oss:20b",
+   "fingerprint": "4c4a37bfcb475bfc",
+   "verdict": "hold",
+   "findings": [
+    "gpt-oss:20b got all 7 structural bench problems right: 5 by picking the right calculator with the person's own values, and 2 by asking for the missing value (slab thickness, stair rise) instead of guessing. None of its replies were unreadable.",
+    "The bench never tests floor_joist, which is one of the structural specialist's four calculators and its most safety-critical: it chooses joist size from a span. So we don't know whether the model picks it, passes the span in the right unit, or asks when the span is missing.",
+    "Joist and span questions ('what size joists for my 12 ft deck/floor') will come up often for a carpentry specialist. A wrong choice there, such as sending the question to board_feet or making up a span, is a structural safety risk the bench can't see yet.",
+    "To clear the hold, add floor_joist tasks to the bench: one with a stated span, one with the span missing (it should ask), and one with the span given in another unit (for example inches or metres). Then run the bench again; if it gets those right, pass the model."
+   ],
+   "bench_passed": true,
+   "inspector": "claude-code",
+   "at": "2026-12-04T02:08:15"
+  },
+  {
+   "specialist": "maker",
+   "model": "gpt-oss:20b",
+   "fingerprint": "0188288f8afe7184",
+   "verdict": "hold",
+   "findings": [
+    "the inspector's reply couldn't be read as a verdict"
+   ],
+   "bench_passed": true,
+   "inspector": "claude-code",
+   "at": "2026-12-05T01:33:13"
+  }
+ ]
+}

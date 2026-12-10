@@ -12,4 +12,35 @@
 
 ## Learned building her
 
+- **The sixth review: a safety exception on a bare word silenced real emergencies** (K-0490): The first-aid drills added a practice exception to the emergency floor on the bare words practice and drill, and real emergencies (she choked at soccer practice and cannot breathe; I cut my hand with the drill and it…
+- **Slicing through Bambu Studio's command line** (K-0455): core/slicing.py: the printer is read from Bambu Studio's settings (machine preset: a Bambu Lab P1P 0.4 nozzle on his PC), its stock machine, 0.20mm Standard process and PLA Basic profiles from the install's…
+- **The move rehearsed on synthetic data** (K-0338): FW-07b.
+- **MIA OS needs /boot as its own ext4 partition, or a broken update loops** (K-0314): FW-04 (2026-11-19).
+- **MIA OS disk: TPM (PCR 7) with a PIN, a recovery key, enrolled after install** (K-0315): FW-05 (2026-11-19).
+- **Typing at a VM's boot prompt: the serial line, and the prompt's real words** (K-0316): FW-05's VM test types at disk prompts.
+- **A new data file goes in the retention registry, which decides what syncs** (K-0309): LS-03 (DEC-0286): core/retention.py lists every .json/.jsonl file named in core/ and modules/ with its class (record, log, derived, device, mia, config), how long it's kept, what happens at the end, and whether sync…
+- **MIA OS session: the runtime writes a session file, the shell reads it** (K-0303): FW-03 (2026-11-18).
+- **CI is the gate: actions pinned by commit, least permissions, the suite inside the image** (K-0300): FW-02 (2026-11-18).
+- **The MIA OS image's Python packages are hash-locked from requirements.txt** (K-0295): FW-01 (2026-11-18).
+- **Check a research claim about a package against the installed package first** (K-0297): FW-01 (2026-11-18).
+- **F6: Claude inspects each specialist's chosen model** (K-0284): core/model_inspection.py.
+- **F1: the specialists' roster and the counts-as-added bar in code** (K-0283): core/specialist_roster.py.
+- **The hoodie's four specialists, and a temperature read as a difference** (K-0282): S4's second batch (DEC-0198): Acoustics and audio, Audio signal processing, Textiles and wearables, Portable power, each with charter, limits, caveat, starter questions, role, worksheet disciplines…
+- **The engineering bench on the PC, and choosing each specialist model from it** (K-0280): First full run of core/eng_bench.py on the 24 GB card (2026-11-17), four models, alone and with calculators.
+- **Specialists as agent roles (T1): ROLES beside the charters** (K-0278): The teams design's agent fields (department, task types, tools, reasoning, needs, reviews, caveat) live in ROLES in core/specialists.py, merged onto each charter by _as_agent with dataclasses.replace, so the charters…
+- **The specialist's worksheet: plan in JSON, compute in code, trace every number** (K-0276): What (DEC-0197, plan S1): core/specialist_work.work(context, question).
+- **MIA OS proofs of concept on GitHub's Linux machines: what they showed** (K-0263): .github/workflows/mia-os-poc.yml runs, on changes to os/, the runtime's unit and installer, four jobs: landlock (os/poc/landlock_probe.py: a worker restricts itself with Landlock through ctypes syscalls 444 to 446, then…
+- **MIA OS Prompt 05: the core operating system architecture, and how it was reasoned** (K-0262): fifteen documents in docs/mia_os/ (start at MIA_OS_CORE_ARCHITECTURE.md), DEC-0189 to DEC-0195 proposed, Q-47 to Q-51 for Zac, six proofs of concept described and not run.
+- **Sealed files on Linux: the data key wrapped under a secret systemd keeps** (K-0235): on Linux there's no DPAPI, so core/at_rest.py wraps the data key (scrypt n=2^17, AES-256-GCM, the key's id bound in) under an unlock secret.
+- **MIA_HOME: one setting for where a person's MIA lives** (K-0234): core/data_root.py reads the environment variable MIA_HOME once at import.
+- **Runtime extraction 2: one builder for the whole MIA, and a headless runtime** (K-0233): (1) core/assistant_tools.py: _register_assistant_actions and all 111 inline handlers (_action_*, _resolve_*), moved unchanged from MIAApplication (application.py went from 6,028 to about 900 lines) as the mixin…
+- **Nightly backups and a restore applied at the next start** (K-0201): core/auto_backup.py makes mia_auto_<date>.zip in the backups folder once a night after 2 a.m.
+- **Two of the deepest functions flattened; sync's file reconciliation left alone** (K-0181): 2026-11-09.
+- **What's Next's spring case solved: two urgencies added, not one multiplied** (K-0190): Follows K-0153 (DEC-0144), 2026-11-09.
+- **The workshop circuit: one 20 A branch circuit, homeowner only under a permit** (K-0186): DEC-0149 WANTED, 2026-11-08 night.
+- **Disagreements over decisions and designs, resolved and never dropped** (K-0144): T-0022 (DEC-0071 point 3): core/disagreements.py lets an agent object to a decision (DEC-0071) or a design doc (docs/X.md), checked against the repository; the author answers; an objection raised again after an answer…
+- **One shared development history: decisions, commits, failures, experiments** (K-0143): T-0021 (DEC-0071 point 2): core/dev_history.py keeps decisions (DECISIONS.md, again on a status change), commits (author name, subject, files, the task named), the Fix-It Log's issues (only the code's own title and the…
+- **Specialties are read from the code, never written as a brochure** (K-0132): capabilities.specialty_list() says what MIA is trained for, each line from the module that makes it true: the grow lab's measures and the person's own running batches and experiments, MIA Homestead only when…
+- **Recipe servings scaling, worked out in core; a demo page that was blank** (K-0076): The recipe page has a − N + servings stepper (the canvas's recipe).
+- **Cook mode: one recipe cooked step by step, timers that keep running** (K-0094): core/cooking_session.py (a personal store, context.cooking) holds the recipe being cooked: its steps (recipe_steps of the instructions), the step in focus, and named timers that keep running across steps.
 - **Why specialists keep sourced notes that a person confirms** (K-0053): core/specialists.py gives each area of what MIA knows a worker with a charter, limits and a workbook of notes.

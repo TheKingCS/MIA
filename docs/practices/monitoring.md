@@ -12,6 +12,20 @@
 
 ## Learned building her
 
+- **Never narrow the emergency floor to quiet a false alarm** (K-0494): Twice in one day (the eighth and ninth reviews, 2026-11-25) narrowing core/first_aid_floor.py words to stop false alarms (mom passed out the cookies; the movie had gushing blood) silenced real emergencies: grandma fell…
+- **First aid drills and how-tos, in the emergency floor's own words** (K-0484): Two survival drills (core/drills.py: deep_cut, choking) and a code answer for a first-aid how-to (core/first_aid_floor.teach, core/assistant_turn._first_aid_reply), all in the floor's own Red Cross and AHA words, so…
+- **The safety floor knows the common indirect signs** (K-0390): The floor caught only direct words (kill myself, want to die).
+- **A read-only tool must say so, or the PC's tool loop drops it** (K-0383): A thirteenth fresh review of a294f201 found customer_details counted as a change because of its name, so on the PC a question that called it was retried with lookups only, without it.
+- **A fresh review of the day's builds: the emergency floor missed most panicked words** (K-0356): A reviewer agent given only the code (2026-11-23) found 12 problems all tests had passed.
+- **The emergency floor answers before the model** (K-0352): core/first_aid_floor.py runs in talk_it_out.pre_turn right after detect_danger, as a fixed_reply: an emergency sign (regex per kind, most time-critical first: cpr, choking, anaphylaxis, bleeding, stroke, heart,…
+- **A safety floor must know what it guards: Fable on the canning rule, query explosion and stemming** (K-0348): Fable reviewed 27b264c8..116e218d (2026-11-23); 13 findings, fixed with tests.
+- **MIA OS needs /boot as its own ext4 partition, or a broken update loops** (K-0314): FW-04 (2026-11-19).
+- **The ambient view on a second monitor, flowing to one** (K-0288): core/ambient.py shapes Home's own data (web_surfaces.dashboard) into a glanceable view, served at /api/ambient and drawn by web/ambient.html (no sidebar, no Talk, the theme's tokens, the orb from ui.css).
+- **World Intelligence's source loop: each source judged, muting suggested** (K-0239): core/world_intel.source_stats (per source, the last 30 days: finds, saved, set aside, new) and mute_suggestions (eight or more finds, none saved, four or more set aside).
+- **Runtime extraction 1: the timers and daily checks left MIAApplication** (K-0232): the ten QTimers in MIAApplication.__init__ and their bodies (lines 685-1591 of core/application.py: every _check_* method, _offer, _while_stores_free, _capabilities_on_hand; 43 daily checks) moved unchanged into…
+- **Voice-only flows given a way without voice through Today's list** (K-0173): DEC-0125, 2026-11-09.
+- **Trade Master: jobs as data held to a standard in code; the session refuses to pass a hold** (K-0155): DEC-0149, 2026-11-08.
+- **Connections: how a remark is tied to something started weeks ago** (K-0130): core/connections.py runs in talk_it_out.pre_turn after the danger check, never in a private or personal turn (life_notes._private).
 - **One loop for every desire: learning paths** (K-0058): core/paths.py.
 - **The router runs in the shadow on every turn** (K-0049): core/turn_trace.py now notes, on each traced turn, the top five tools MIA's own router would have offered (shadow_picks in core/model_forge.py), beside the tools she actually called.
 - **Give each model an issue to serve, and judge it by that issue** (K-0047): every model the forge makes names what it serves on its card (loop:answers.no_tool, project:..., mission:..., gap:...).

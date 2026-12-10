@@ -15,4 +15,18 @@
 
 ## Learned building her
 
-- Nothing in the vault for this area yet.
+- **An independent review of the night's builds, and what it caught** (K-0294): a fresh reviewer read the night's commits (her own merges and Undo, self-repair, the protected list, voice approval, the ambient view, noting, recall, the message sorter) and found six real problems, all fixed the same…
+- **MIA OS Prompt 05: the core operating system architecture, and how it was reasoned** (K-0262): fifteen documents in docs/mia_os/ (start at MIA_OS_CORE_ARCHITECTURE.md), DEC-0189 to DEC-0195 proposed, Q-47 to Q-51 for Zac, six proofs of concept described and not run.
+- **Runtime extraction 2: one builder for the whole MIA, and a headless runtime** (K-0233): (1) core/assistant_tools.py: _register_assistant_actions and all 111 inline handlers (_action_*, _resolve_*), moved unchanged from MIAApplication (application.py went from 6,028 to about 900 lines) as the mixin…
+- **Runtime extraction 1: the timers and daily checks left MIAApplication** (K-0232): the ten QTimers in MIAApplication.__init__ and their bodies (lines 685-1591 of core/application.py: every _check_* method, _offer, _while_stores_free, _capabilities_on_hand; 43 daily checks) moved unchanged into…
+- **Upkeep is scheduled missions, one per task and due date** (K-0223): DEC-0153 (Zac, 2026-11-11).
+- **The store lock is let go while the model thinks** (K-0203): core/store_lock.py: StoreLock is a plain lock that records, per thread, that it's held; released() lets go of every StoreLock the thread holds for a block and takes them back in order.
+- **One MIA per data folder** (K-0204): core/instance_lock.py takes an operating-system lock on data/.mia.lock (msvcrt.locking on Windows, flock elsewhere) and keeps the file open for the process's life, so a crash leaves nothing stale.
+- **The file writer keeps a file's old contents before a large shrink** (K-0196): atomic_write_text copies a file of 512 bytes or more to .<name>.prev when the new contents are under half its size, and retries os.replace on PermissionError (Windows refuses it while a reader holds the file).
+- **The desktop's tool handlers share headless Core's bodies** (K-0174): 2026-11-09, from the self-audit's same_body findings.
+- **Voice for screens that had none: look it up online, what isn't working, past conversations** (K-0160): core/assistant_screen_tools.py registers four tools on both the desktop (core/application.py) and the headless core (core/core_runtime.py): look_up_online (the person asking is the yes core/online_lookup.OFFER waits…
+- **Boss battles and questlines by voice, from the page's own data** (K-0170): DEC-0028/DEC-0125, 2026-11-09, from the self-audit (no Assistant tool read boss_book or quest_book).
+- **Made by MIA by voice: the screens' actions through the same code** (K-0169): DEC-0091/DEC-0125, 2026-11-09, from the self-audit's 'no Assistant tool reads it' on creations.
+- **Account changes made anywhere reach the security log, without the web's double entry** (K-0195): docs/SECURITY.md step 3, 2026-11-09, from the self-audit's unheard events.
+- **Sealed files at rest: where and why there (DEC-0126)** (K-0105): The most private stores' files (at_rest.SEALED: conversations, memories, notes, life notes) are sealed with AES-256-GCM inside atomic_write_text, because every store already writes through it; reads go through…
+- **Voice twins read from the screen's own page builder** (K-0069): Each voice tool added for parity (core/assistant_progress_actions.py, core/assistant_records_actions.py) phrases its answer from the same function that builds the web page (character_page, skills_page, shop_page,…
