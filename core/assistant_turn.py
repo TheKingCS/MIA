@@ -4663,6 +4663,30 @@ _OWN_TOOLS = (
                               r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
+    # everyday cooking and keeping (a cooking sweep, 2026-12-10: each went to the model), only these shapes
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how long (?:can|does|do|will|is) (?:cooked )?rice (?:stay|last|keep|be good|good)(?: in the "
+                               r"fridge)?|"
+                               r"how (?:do|should|can) (?:i|we|you) (?:thaw|defrost) (?:a |the |my )?(?:frozen )?turkey|"
+                               r"how long (?:do|does|will|are|can) (?:hard[- ]?boiled|boiled) eggs (?:last|keep|be good|good|stay "
+                               r"good)(?: in the fridge)?|"
+                               r"can (?:i|you|we) freeze (?:milk|cream|raw milk|half and half)|"
+                               r"how (?:do|can) (?:i|we) (?:make|get) (?:my |the )?(?:bread|dough) (?:to )?rise (?:faster|"
+                               r"quicker)|"
+                               r"how long (?:do|should) (?:i|you|we) (?:boil|cook) (?:the )?corn(?: on the cob)?|"
+                               r"how long (?:is|does|will|can) (?:raw )?ground (?:beef|pork|turkey|meat|venison) (?:good|last|"
+                               r"keep|stay good)(?: in the fridge)?|"
+                               r"how (?:do|can) (?:i|we) keep (?:my |the )?brown sugar (?:soft|from (?:getting|going) hard)|"
+                               r"how (?:do|can|should) (?:i|we|you) make (?:a |the |some )?(?:pan )?gravy(?: from drippings)?|"
+                               r"how (?:do|should|can) (?:i|we|you) cook (?:venison|deer meat|elk)(?: so it (?:isn'?t|is not|"
+                               r"won'?t be) (?:tough|gamey|dry))?|"
+                               r"how long can (?:i|you|we) leave (?:the |my |cooked )?(?:chili|soup|stew|leftovers|food|pizza|"
+                               r"casserole|chicken|rice|meat) out|"
+                               r"(?:can|should) (?:i|you|we) (?:re-?freeze|freeze again) (?:thawed |defrosted )?(?:meat|chicken|"
+                               r"beef|pork|venison|turkey|fish)|"
+                               r"how much (?:dry |uncooked )?rice (?:per|for each|a) (?:person|serving)|"
+                               r"(?:why does )?my (?:sourdough )?starter (?:smells?|smell) (?:like|of) [^?]{3,30})"
+                               r"\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                # canning's own questions (a preservation sweep, 2026-12-10)
                                r"how (?:do|can) (?:i|you|we) (?:know|tell) if (?:my |the |a |home[- ])?(?:canned (?:food|goods)|"

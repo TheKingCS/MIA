@@ -9,7 +9,9 @@ ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer
 yogurt, butter, cheese, vinegar, and dehydrating by food; and (a sweep, 2026-12-03) a basic loaf, rice on the stove,
 bone broth, cooked rice kept and chicken pieces baked; and (a preservation sweep, 2026-12-10, the first rows) a
 jar gone bad (never tasted; botulism's signs in a person are an emergency), headspace, canning without a pressure
-canner (high-acid only) and honey's shelf life.
+canner (high-acid only) and honey's shelf life; and (a cooking sweep, 2026-12-10) food left out, refreezing
+meat, thawing a turkey, hard-boiled eggs, freezing milk, bread rising faster, corn on the cob, raw meat in the
+fridge, brown sugar, gravy, venison tender, rice per person and a sourdough starter's smell.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -26,6 +28,67 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # everyday cooking and keeping (a cooking sweep, 2026-12-10: each went to the model), food safety first
+    (r"\b(?:left|leave|sit|sat)\b[^?]*\b(?:chili|soup|stew|leftovers|cooked \w+|rice|pizza|casserole|meat|chicken|"
+     r"pasta|turkey|ham|takeout|food)\b[^?]*\b(?:out|counter|overnight|room temp\w*)\b|\b(?:chili|soup|stew|leftovers|"
+     r"cooked \w+|rice|pizza|casserole|meat|chicken|pasta|turkey|ham|takeout|food)\b[^?]*\b(?:left|sat|been) out\b|"
+     r"\bhow long can\b[^?]*\b(?:chili|soup|stew|food|meat|chicken|pizza|leftovers|casserole)\b[^?]*\b(?:out|sit)\b",
+     "Cooked food left out: 2 hours at room temperature, 1 hour above 90 F, then it goes in the fridge or the trash. "
+     "Overnight on the counter is out, even reheated: some bacteria make toxins that heat doesn't kill. A big pot of "
+     "chili or soup cools faster divided into shallow containers. Kept in the fridge, leftovers are good 3 to 4 days."),
+    (r"\b(?:re-?freeze|freeze (?:it |them )?again)\b",
+     "Refreezing meat: thawed in the fridge, it can go back in the freezer raw (a little texture lost). Thawed in cold "
+     "water or the microwave, cook it first, then you can freeze the cooked food. Left out over 2 hours: neither, it "
+     "goes. Cooked meat from frozen raw meat can be frozen once more."),
+    (r"\b(?:thaw|defrost)\w*\b[^?]*\bturkey\b|\bturkey\b[^?]*\b(?:thaw|defrost)\w*\b",
+     "Thawing a turkey: in the fridge, a day for every 4 to 5 pounds (a 16 lb bird takes 4 days), on a tray. Faster, "
+     "in cold water in its wrapper, breast down, 30 minutes a pound, changing the water every 30 minutes, then cook it "
+     "right away. Never on the counter. Still frozen inside on the day: it can be roasted from frozen, about half "
+     "again as long, to 165 F in the thickest part of the breast and thigh."),
+    (r"\b(?:hard[- ]?boiled|boiled) eggs?\b[^?]*\b(?:last|keep|good|fridge)\b",
+     "Hard-boiled eggs: a week in the fridge, peeled or not (peeled, in a covered container), refrigerated within 2 "
+     "hours of cooking. A sulfur smell when you peel one is normal; a slimy or sour one goes. They don't freeze well "
+     "whole (the white goes rubbery); the yolks alone freeze fine."),
+    (r"\bfreeze\b[^?]*\b(?:milk|cream|half and half)\b|\b(?:milk|cream)\b[^?]*\bfreeze\b",
+     "Freezing milk: yes, up to about 3 months. Pour a little out first (it expands), thaw it in the fridge and shake "
+     "it well, since the fat separates. Best for cooking and baking; drinking, it can be a little grainy. Cream "
+     "freezes for cooking but won't whip well after. Raw milk freezes the same way."),
+    (r"\b(?:bread|dough)\b[^?]*\brise\b[^?]*\b(?:faster|quicker|warm)\b|\b(?:make|get) (?:bread|dough) (?:to )?rise\b",
+     "Bread rising faster: a warm spot, 75 to 85 F. An oven with only the light on, or turned to its lowest for a "
+     "minute then off, with a pan of hot water on the rack below; or on top of the fridge. Water for the yeast at "
+     "about 105 to 110 F (warm, never hot: 130 F kills it). A little sugar feeds it, and too much salt touching the "
+     "yeast slows it. Slower rises taste better, though."),
+    (r"\bcorn on the cob\b|\b(?:boil|cook)\w*\b[^?]*\b(?:sweet )?corn\b",
+     "Corn on the cob: into a big pot of boiling water (no salt: it toughens the kernels), 4 to 7 minutes for fresh "
+     "sweet corn, until bright and tender. Grilled: husks on, soaked 15 minutes, 15 to 20 minutes turning. The sooner "
+     "after picking, the sweeter: its sugar turns to starch within a day."),
+    (r"^(?![^?]*\b(?:cooked|leftovers?|smoked|cured)\b)(?:[^?]*\bground (?:beef|pork|turkey|meat|venison)\b[^?]*\b(?:fridge|"
+     r"good|last|keep)\b|[^?]*\bhow long\b[^?]*\b(?:raw )?"
+     r"(?:chicken|steak|pork chops?|fish|hamburger)\b[^?]*\bfridge\b)",
+     "Raw meat in the fridge, at 40 F or below: ground meat and poultry 1 to 2 days, fish 1 to 2 days, steaks, chops "
+     "and roasts 3 to 5 days. Frozen, ground meat keeps its quality 3 to 4 months, steaks and roasts 4 to 12 months "
+     "(safe indefinitely at 0 F, only drier). Grey, slimy or sour-smelling: throw it out."),
+    (r"\bbrown sugar\b[^?]*\b(?:soft|hard|clump\w*|rock)\b",
+     "Brown sugar soft: an airtight container with a slice of bread, a few apple slices or a terra cotta sugar saver "
+     "(soaked 20 minutes) inside. Already hard: a damp paper towel over it in the microwave 20 to 30 seconds, or "
+     "overnight with a slice of bread in a sealed bag."),
+    (r"^(?![^?]*\b(?:sausage|biscuits? and|country|sawmill|milk) gravy\b)[^?]*\b(?:make|making)\b[^?]*\bgravy\b|\bgravy\b[^?]*\b(?:make|from drippings|lumpy)\b",
+     "Gravy from drippings: for each cup of gravy, 2 tablespoons of fat and 2 of flour, whisked in the pan over medium "
+     "heat a minute or two (longer and browner for a darker gravy), then a cup of broth or the pan juices whisked in "
+     "slowly. Simmer until it thickens, scraping up the browned bits, and season. Lumpy: strain it or whisk hard."),
+    (r"\b(?:venison|deer meat|elk)\b[^?]*\b(?:tough|tender|gamey|cook)\w*\b",
+     "Venison tender: it's very lean, so cook steaks and backstrap hot and fast to medium-rare (about 130 to 135 F) "
+     "and let them rest; well done goes tough and livery. Tough cuts (shoulder, shank, neck) low and slow, braised in "
+     "liquid for hours until they fall apart. Gamey taste comes mostly from fat and silver skin: trim them off. "
+     "Ground, add 10 to 20 percent pork fat."),
+    (r"\bhow much (?:dry |uncooked )?rice\b[^?]*\b(?:per|a|each) (?:person|people|serving)\b",
+     "Rice per person: about 1/4 to 1/3 cup uncooked for a side, 1/2 cup for a main dish; a cup of uncooked white "
+     "rice makes about 3 cups cooked, enough for 3 or 4 sides. For a crowd, about a pound uncooked for 8 to 10 people."),
+    (r"\b(?:sourdough )?starter\b[^?]*\b(?:smells?|smelling)\b|\bstarter\b[^?]*\b(?:nail polish|acetone|hooch|liquid "
+     r"on top)\b",
+     "A sourdough starter smelling of nail polish (acetone) or with grey liquid on top (hooch) is hungry, not bad: pour "
+     "off the liquid, keep a spoonful, and feed it equal weights of flour and water, twice a day for a day or two. "
+     "Pink, orange or fuzzy mould: throw it out and start again."),
     # canning's own questions (a preservation sweep, 2026-12-10: the first went to the pressure canner's lesson, the
     # rest to the model)
     (r"\b(?:know|tell)\b[^?]*\b(?:canned|jars?|home[- ]canned)\b[^?]*\b(?:bad|spoiled|safe|gone off)\b|\b(?:canned|"
