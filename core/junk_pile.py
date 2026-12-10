@@ -67,7 +67,7 @@ BUILDS: tuple[Build, ...] = (
           "wood ash or perlite to insulate it", "teach me to build a rocket stove",
           "could I build a rocket stove out of {part}"),
     Build("dryer", "a solar food dryer", (("glass (an old window or a door)", frozenset({"glass_door"})),),
-          "food-safe trays, screen for the vents and flat black paint", "",
+          "food-safe trays, screen for the vents and flat black paint", "teach me to build a solar dryer",
           "how would I build a solar dryer out of {part}"),
     Build("hot_water", "a solar water heater",
           (("a tank or drum", frozenset({"water_heater_tank", "barrel"})), ("glass", frozenset({"glass_door"}))),
