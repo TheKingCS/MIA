@@ -54,6 +54,7 @@ core/build_calcs.py rather than by the model.
 | S6 | Power from a creek: core/hydro_power.py, `rig_hydro` (half the creek taken; the pipe, a cup wheel, a pump run backwards or a water wheel for the fall; each generator at the wheel's speed; never unloaded, water rights, the pipe's pressure); his creek's flow kept with its fall | built 2026-12-10 |
 | S7 | What his land could give: core/land_options.py, `land_options` (his well, creek, wind and roof from his records, each in numbers from the builds' own sums, the sun always, and what to measure for the rest) | built 2026-12-10 |
 | S8 | On the screen too (DEC-0125): Power's Salvage tab (web/power.js, core/web_power.salvage, /api/power/salvage): each build answered from what he types in its voice tool's own words, and what his land could give | built 2026-12-10 |
+| — | Read more offline: each answer names the installed offline packs that cover the build (improvise.read_more) | built 2026-12-10 |
 
 ## Rules
 

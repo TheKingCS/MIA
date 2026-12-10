@@ -12,6 +12,7 @@ it still needs, and what works instead at that depth; the safety stops that appl
   it's for drinking. None of these are guessed: what isn't said is asked for or given as a range.
 - `safety(parts, job)`: the stops that apply (`STOPS`), in code, said before the how.
 - `rig_water(words, records)`: the whole answer, or None when the words aren't a water job with parts or a source.
+- `read_more(context, build)`: the packs on his offline shelf that cover a build, and what to ask her to look up.
 - `land_records(context)`: his land as MIA keeps it (S4): the well's depth, the creek's fall, the average wind, the
   battery's volts and his town's elevation, filling only what his words left out, and said as such.
 - `wind_job(words)` and `rig_wind(words, records)`: a homemade wind turbine from the parts named (S3): the safety stops first
@@ -331,6 +332,49 @@ def _from_records(job, records: Optional[dict], fields: dict) -> list:
     return used
 
 
+# each build's shelf in her offline library (core/offline_library.PACKS' keys) and what to look up there
+READ_MORE = {
+    "water": ("hand pump", ("zimgit-water_en", "armypubs_en_all", "energypedia_en_all")),
+    "wind": ("small wind turbine", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "creek": ("micro hydro", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "hot_water": ("solar water heater", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "pedal": ("pedal power", ("solar.lowtechmagazine.com_mul_all", "energypedia_en_all")),
+    "rocket": ("rocket stove", ("energypedia_en_all", "solar.lowtechmagazine.com_mul_all")),
+    "filter": ("slow sand filter", ("zimgit-water_en", "armypubs_en_all")),
+}
+_PACK_NAMES = {"zimgit-water_en": "the water collection", "armypubs_en_all": "the Army's field manuals",
+               "energypedia_en_all": "Energypedia", "solar.lowtechmagazine.com_mul_all": "Low-tech Magazine"}
+
+
+def read_more(context, build: str) -> str:
+    """Where to read more about a build in her offline library: the packs on his shelf that cover it
+    (`READ_MORE`, only the ones installed, core/offline_library.installed) and what to ask her to look up; "" with
+    none installed, no context, or an unknown build (never a pack he doesn't have)."""
+    if context is None or build not in READ_MORE:
+        return ""
+    topic, keys = READ_MORE[build]
+    try:
+        from core import offline_library
+
+        have = offline_library.installed(offline_library._root(context))
+    except Exception:  # noqa: BLE001 - no library folder: nothing to point to
+        return ""
+    names = [_PACK_NAMES[k] for k in keys if k in have]
+    if not names:
+        return ""
+    shelf = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    verb = "covers" if len(names) == 1 else "cover"
+    return f"To read more offline: {shelf} on your shelf {verb} it; ask me to look up \"{topic}\" offline."
+
+
+def _with_more(answer: Optional[str], context, build: str) -> Optional[str]:
+    """An answer with where to read more after it (`read_more`); None stays None."""
+    if not answer:
+        return answer
+    more = read_more(context, build)
+    return answer + (" " + more if more else "")
+
+
 def rig_water(words: str, records: Optional[dict] = None) -> Optional[str]:
     """Pure logic. The whole answer to a water job with the parts he named, or None when his words name neither a
     pump nor a water job, or aren't about using or rigging one (`RIGGING`, never what his pump uses or why it
@@ -560,7 +604,7 @@ def register_improvise_actions(registry) -> None:
     rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
     (core/hydro_power.py), land_options (core/land_options.py) and salvage_part (the Power app's, power domain):
     read only; the water and wind rigging tools fill what his words leave out from his land records
-    (`land_records`)."""
+    (`land_records`), and each build's answer ends with where to read more in his offline library (`read_more`)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -571,7 +615,7 @@ def register_improvise_actions(registry) -> None:
                     "sump pump...) can lift water from his well, pond or creek and push it where he needs it, why, "
                     "what it still needs and what works instead; a ram pump from a creek's fall; rain from a roof.",
         parameters=words,
-        handler=lambda c, a: rig_water(str(a.get("question") or ""), land_records(c)) or (
+        handler=lambda c, a: _with_more(rig_water(str(a.get("question") or ""), land_records(c)), c, "water") or (
             "Tell me what you have (a pump, a motor, a bike, a battery) and where the water is: a well and how far "
             "down the water stands, a pond, a creek, rain."),
         prompt_arg="question",
@@ -582,7 +626,7 @@ def register_improvise_actions(registry) -> None:
                     "whether a generator he has (a direct-drive washer motor, a treadmill motor, an alternator) "
                     "charges his battery and the step-up it needs, the wire, and the safety stops first.",
         parameters=words,
-        handler=lambda c, a: rig_wind(str(a.get("question") or ""), land_records(c)) or (
+        handler=lambda c, a: _with_more(rig_wind(str(a.get("question") or ""), land_records(c)), c, "wind") or (
             "Tell me what you have for a generator and blades, your average wind if you know it, and how far the "
             "tower would be from the battery."),
         prompt_arg="question",
@@ -595,7 +639,7 @@ def register_improvise_actions(registry) -> None:
                     "black drum as a solar shower, a radiator or a glass door worked in: how warm it gets in summer "
                     "and winter, and the safety stops first (relief valve, scalding, weight, frost, tempered glass).",
         parameters=words,
-        handler=lambda c, a: rig_hot_water(str(a.get("question") or "")) or (
+        handler=lambda c, a: _with_more(rig_hot_water(str(a.get("question") or "")), c, "hot_water") or (
             "Tell me what you have (an old water heater tank, a drum, a radiator, a glass door) and how big."),
         prompt_arg="question",
         trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
@@ -620,7 +664,7 @@ def register_improvise_actions(registry) -> None:
                     "it), the pipe, a cup wheel, a pump run backwards or a water wheel for that fall, whether a "
                     "salvaged generator charges at the wheel's speed, and the safety stops first.",
         parameters=words,
-        handler=lambda c, a: rig_hydro(str(a.get("question") or ""), land_records(c)) or (
+        handler=lambda c, a: _with_more(rig_hydro(str(a.get("question") or ""), land_records(c)), c, "creek") or (
             "Tell me your creek's fall (feet) and flow (gallons a minute), and the generator you have."),
         prompt_arg="question",
         trigger_phrases=("build a water wheel", "homemade micro hydro", "creek generator")))
@@ -631,7 +675,7 @@ def register_improvise_actions(registry) -> None:
                     "against his people's need, the weeks it takes to ripen, and the safety stops first (always "
                     "boil or bleach what it gives; never water with fuel or chemicals).",
         parameters=words,
-        handler=lambda c, a: rig_filter(str(a.get("question") or "")) or (
+        handler=lambda c, a: _with_more(rig_filter(str(a.get("question") or "")), c, "filter") or (
             "Tell me what you'd build it in (a drum or a bucket) and how many people it's for."),
         prompt_arg="question",
         trigger_phrases=("sand filter", "make a water filter", "biosand filter", "filter creek water")))
@@ -642,7 +686,7 @@ def register_improvise_actions(registry) -> None:
                     "tube, what each part is for or why it stays out of the fire (galvanized steel, cinder blocks), "
                     "the wood a boil takes, and the safety stops first. Outdoors only.",
         parameters=words,
-        handler=lambda c, a: rig_rocket(str(a.get("question") or "")) or (
+        handler=lambda c, a: _with_more(rig_rocket(str(a.get("question") or "")), c, "rocket") or (
             "Tell me what you have to build it from (cans, bricks, an old tank) and the pipe's size."),
         prompt_arg="question",
         trigger_phrases=("build a rocket stove", "make a rocket stove", "rocket stove out of")))
@@ -653,7 +697,7 @@ def register_improvise_actions(registry) -> None:
                     "motor, a car alternator, a bike dynamo): whether it charges his battery, the roller or pulley it "
                     "needs, what an hour of pedalling gives and runs, and the safety stops first.",
         parameters=words,
-        handler=lambda c, a: rig_pedal(str(a.get("question") or "")) or (
+        handler=lambda c, a: _with_more(rig_pedal(str(a.get("question") or "")), c, "pedal") or (
             "Tell me the generator you have (a treadmill motor, a washer motor, an alternator) and your battery's "
             "volts."),
         prompt_arg="question",

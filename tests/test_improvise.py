@@ -12,7 +12,8 @@ his words here, never a question that isn't one of these. The windmill (S3, core
 the rotor's speed, where a generator starts charging, the step-up it needs, the wire to the battery, and each
 junkyard generator judged honestly. His land (S4): his records fill only what his words left out, said as his
 records, and setting them keeps each number in range. Junk that can kill (a microwave's transformer, lithium
-cells) says its dangers first, and questions that name the part first reach its card.
+cells) says its dangers first, and questions that name the part first reach its card. Each build's answer ends
+with where to read more offline, naming only the packs on his shelf.
 """
 
 from types import SimpleNamespace
@@ -241,3 +242,17 @@ def test_naming_the_junk_first_or_last_reaches_its_card(words):
                                    "what can I make with a dish"])
 def test_a_starter_a_dish_or_free_time_never_reach_a_parts_card(words):
     assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "salvage_part"
+
+
+def test_each_build_points_to_the_offline_packs_he_has_and_never_one_he_hasnt(monkeypatch):
+    from core import offline_library
+
+    shelf = {"energypedia_en_all": "energypedia.zim"}
+    monkeypatch.setattr(offline_library, "_root", lambda context: "/library")
+    monkeypatch.setattr(offline_library, "installed", lambda root: dict(shelf))
+    said = im.read_more(SimpleNamespace(), "rocket")
+    assert said == 'To read more offline: Energypedia on your shelf covers it; ask me to look up "rocket stove" offline.'
+    assert im.read_more(SimpleNamespace(), "filter") == ""  # the water packs aren't on his shelf
+    assert im.read_more(None, "rocket") == "" and im.read_more(SimpleNamespace(), "nuclear") == ""
+    assert im._with_more("An answer.", SimpleNamespace(), "wind").startswith("An answer. To read more offline")
+    assert im._with_more(None, SimpleNamespace(), "wind") is None

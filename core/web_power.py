@@ -52,7 +52,7 @@ _SALVAGE_LEAD = {"water": "could I rig a pump: ", "wind": "could I build a windm
 
 def salvage(context, build: str, words: str) -> dict:
     """One salvage build's answer from what he typed (`SALVAGE_BUILDS`): {answer}, the same words its voice tool
-    says (his land records filling what he left out), or {error} in plain words for an unknown build or one the
+    says (his land records filling what he left out, and where to read more offline), or {error} in plain words for an unknown build or one the
     words don't answer. Nothing is kept."""
     from core import hydro_power, improvise, pedal_power, rocket_stove, solar_heat, water_filter
 
@@ -66,7 +66,7 @@ def salvage(context, build: str, words: str) -> dict:
               "filter": lambda: water_filter.rig_filter(said)}[build]()
     if not answer:
         return {"error": "Say what you have for it (the example shows how)."}
-    return {"answer": answer}
+    return {"answer": improvise._with_more(answer, context, build)}
 
 
 def _salvage_panel(context) -> dict:
