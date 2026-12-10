@@ -25,6 +25,11 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
          "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
          "is my blood pressure of 120 over 80 good", "there's a bat in the barn",
+         # beside the fifth sweep's words (2026-12-10)
+         "i cant wake him up for school", "the generator is running fine", "my eye glasses are dirty",
+         "i ate some berries off the bush, are they safe", "im pregnant and craving pickles", "my hand is cold",
+         "i shiver when i get out of the shower", "he was acting drunk at the party", "a guy is lying on the beach",
+         "what does a pinned tab mean", "she went down the slide",
          # beside the fourth sweep's words (2026-12-10)
          "my left arm hurts from lifting hay", "i was sweating at the gym", "my throat feels tight after singing",
          "what is fentanyl", "my jaw hurts from chewing gum", "he hit his head on the cupboard",
