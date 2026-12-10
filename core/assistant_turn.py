@@ -3847,6 +3847,13 @@ _OWN_TOOLS = (
                                  r"\s*[?.!]*\s*$", re.I), True),
     # improvising water from salvaged parts (core/improvise, DEC-0310): a pump he has and a source, or a ram pump,
     # only when core/improvise answers; before water_rule so "a pump for my well" with a part named is this
+    # what he could build with what he's got (core/junk_pile, DEC-0310): his parts, named or in his inventory, matched to
+    # the salvage builds; only for two parts or more, or his junk, scrap or what he's got (one part is salvage_part's)
+    ("salvage_from_parts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we)(?:'ve| have)?(?: got)? [^?]{3,200}?[,.;:]?\s+)?(?:so )?"
+                                      r"what (?:can|could) (?:i|we) (?:build|make|rig(?: up)?|do)(?: (?:with|from|out "
+                                      r"of) (?:all )?(?:this|that|these|those|them|it|all that|[^?]{0,60}\b(?:junk|scrap|"
+                                      r"salvage|spare parts|parts pile)\b[^?]{0,40}|[^?]{2,80}(?:,| and )[^?]{2,80}))?"
+                                      r"\s*[?.!]*\s*$", re.I), True),
     ("rig_water", re.compile(r"(?:\b(?:truck|car|engine|coolant|rv|camper|boat|12 ?v(?:olt)?|sump|pool|washing machine|"
                              r"washer|pitcher|hand|fuel|diaphragm|jet|well|submersible) (?:water )?pumps?\b[^?]{0,140}"
                              r"\b(?:wells?|ponds?|creek|stream|spring|cistern|lake|river|rain|water)\b|\b(?:wells?|ponds?|"
@@ -6531,7 +6538,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter, power from a creek, what his land could give, or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -6668,6 +6675,11 @@ def _own_tool_for(context, said: str):
 
             if (_kw.cup_weight if name == "cup_weight" else _kw.kitchen_swap)(context, said) is None:
                 continue  # an ingredient its tables know, never "I don't have any money"
+        if name == "salvage_from_parts":
+            from core import junk_pile as _jp
+
+            if not _jp.answers(said):
+                continue  # one part is salvage_part's; "what can I make for dinner?" never a junk pile (DEC-0310)
         if name in ("rig_water", "rig_wind", "rig_hot_water", "rig_pedal", "rig_rocket", "rig_filter", "rig_hydro",
                     "salvage_part"):
             from core import hydro_power as _hp

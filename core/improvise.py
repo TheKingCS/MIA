@@ -602,7 +602,8 @@ def part_said(words: str) -> Optional[str]:
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
     rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
-    (core/hydro_power.py), land_options (core/land_options.py) and salvage_part (the Power app's, power domain):
+    (core/hydro_power.py), land_options (core/land_options.py), salvage_from_parts (core/junk_pile.py: what he
+    could build with the parts he has) and salvage_part (the Power app's, power domain):
     read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`), and each build's answer ends with where to read more in his offline library (`read_more`)."""
     from core.assistant_actions import AssistantAction
@@ -656,6 +657,19 @@ def register_improvise_actions(registry) -> None:
         parameters={"type": "object", "properties": {}, "required": []},
         handler=lambda c, a: land_options.say(c),
         trigger_phrases=("what could my land give", "what can I do with my land", "use my creek and wind")))
+    from core import junk_pile
+
+    registry.register(AssistantAction(
+        name="salvage_from_parts", domain="power",
+        description="What he could build with what he's got: the salvage parts in his inventory and his words matched "
+                    "against the salvage builds (a pedal generator, a windmill, a sand filter, a rocket stove, a solar "
+                    "water heater, a creek generator, well water), what's ready and what's one part short, with what "
+                    "each also needs, its walkthrough, and his land's say (too little wind, no creek measured).",
+        parameters=words,
+        handler=lambda c, a: junk_pile.say(c, str(a.get("question") or "")),
+        prompt_arg="question",
+        trigger_phrases=("what can I build with what I have", "what can I make from my junk", "what can I build with "
+                         "my scrap")))
     from core.water_filter import rig_filter
 
     registry.register(AssistantAction(

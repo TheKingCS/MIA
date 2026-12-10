@@ -1,7 +1,8 @@
 """Power on the web (DEC-0125, the design canvas's Power, DEC-0113: core/web_power.py and core/power_actions.py):
 energy sources with their latest reading per meter, a meter for a percent (amber when low), when it was logged,
 and every change as an action; the device's battery when it has one; and the Salvage tab (DEC-0310), each build
-answered from what was typed in the voice tool's own words, and what his land could give."""
+answered from what was typed in the voice tool's own words, what he could build with the parts he typed
+(core/junk_pile), and what his land could give."""
 
 from __future__ import annotations
 
@@ -82,14 +83,18 @@ def test_the_battery_when_the_device_has_one(home):
     assert (b["percent"], b["minutes_left"], b["meter"]["tone"]) == (18, 45, "attention")
 
 
-def test_the_salvage_tab_answers_each_build_from_what_was_typed_and_says_what_his_land_could_give():
+def test_the_salvage_tab_answers_each_build_and_what_he_has_from_what_was_typed_and_says_what_his_land_could_give():
     from core import web_power
 
     context = SimpleNamespace()
     panel = web_power._salvage_panel(context)
-    assert [b["id"] for b in panel["builds"]] == ["water", "wind", "creek", "hot_water", "pedal", "rocket", "filter"]
+    assert [b["id"] for b in panel["builds"]] == ["pile", "water", "wind", "creek", "hot_water", "pedal", "rocket",
+                                                  "filter"]
     assert "And the sun" in panel["land"]
-    for build in panel["builds"]:
+    pile = web_power.salvage(context, "pile", panel["builds"][0]["example"])["answer"]
+    assert pile.startswith("What you have: a bicycle, a treadmill motor, a car battery and a 55-gallon drum.")
+    assert "Ready: a pedal generator" in pile and "Ready: a sand water filter" in pile
+    for build in panel["builds"][1:]:
         assert web_power.salvage(context, build["id"], build["example"])["answer"].startswith("Safety first"), build
     assert "2.5 to 1" in web_power.salvage(context, "wind", "a treadmill motor and PVC pipe")["answer"]
     assert web_power.salvage(context, "rocket", "") == {"error": "Say what you have for it (the example shows how)."}

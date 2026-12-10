@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2368 files, 489,052 lines; 2368 files describe themselves; 25,812 of 25,958 classes and functions are documented.
+2370 files, 489,411 lines; 2370 files describe themselves; 25,830 of 25,976 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-900 files, 268,993 lines; 12,542 of 12,620 classes and functions documented
+901 files, 269,246 lines; 12,552 of 12,630 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -410,6 +410,7 @@
 - `core/job_steps.py`: A job of several steps, shown as a checklist in Talk (DEC-0305 H5, docs/mia_os/MIA_OS_HANDS_PLAN.md §5b: "a running job shown as a checklist in Talk"). When one reply of hers runs two or more changes (core/assistant_turn.py, each its own undo), each is one step: while it runs her orb says "Step 2 of
 - `core/journal_manager.py`: Backs the Notes module (modules/notes/module.py) — milestone 3.4 in docs/ROADMAP.md, which upgrades that module from a placeholder into the "Notes/Journal Engine" described in ROADMAP.md's shared core services table: dated, searchable, taggable entries. It's a core service (not module-local) specifi
 - `core/journal_reflection.py`: The opt-in weekly journal reflection (2026-09-28), the follow-up to Cognitive Extension slice C: once a week (Sunday evening by default), if the owner journaled that week, MIA says a reflection is ready. The details (what came up most, how the mood moved) are given only when the owner asks ("how was
+- `core/junk_pile.py`: What he could build with what he's got (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"): the salvaged parts he has, read from his household inventory and from his words ("I've got an old bike, a treadmill motor and a car battery"), matched again
 - `core/kde_sounds.py`: Her interface sounds as MIA OS's desktop sound theme (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D8; her sounds are WP-06's, web/sound.js): the same soft tones, so a notification of hers in Plasma's tray sounds like her on her pages, and so does the desktop's own "message" and "warning" when
 - `core/kde_theme.py`: MIA OS's desktop in the Aquatic look (DEC-0304, docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md D1): KDE Plasma's own theme files generated from `core/themes.py`'s Aquatic tokens, so the desktop and her web screens are one look and a change to Aquatic is one change. Never hand-copied: `python -m core.kde_t
 - `core/key_unlock.py`: Where the secret that opens MIA's data key comes from on Linux (DEC-0126's Linux step, for MIA OS and the Pi: DEC-0168). On Windows the data key in data/.keys/ is protected by DPAPI; Linux has no DPAPI, so there `core.at_rest` wraps the data key under an **unlock secret**, and this module is the onl
@@ -1204,7 +1205,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1049 files, 134,572 lines; 10,830 of 10,898 classes and functions documented
+1050 files, 134,678 lines; 10,838 of 10,906 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1653,6 +1654,7 @@
 - `tests/test_job_steps.py`: A job of several steps shown as a checklist in Talk (core/job_steps.py, DEC-0305 H5): each change in one reply is a step said in her own first sentence, marked done, waiting for his yes (a card went up) or failed (the registry's own words); one change is no checklist; her orb says "Step 2 of 3" whil
 - `tests/test_journal_manager.py`: Unit tests for core.journal_manager. Isolates _DATA_DIR/_ENTRIES_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_journal_reflection.py`: The opt-in weekly journal reflection (core/journal_reflection.py): when it's due, the content-free notice, the reflection itself, and that asking for it is a private turn.
+- `tests/test_junk_pile.py`: What he could build with what he's got (core/junk_pile.py, DEC-0310): his parts read from his words and his inventory (each once, with where it was read); the builds he's ready for and one part short of, a part filling one role only and a part two builds share said; his land's say (too little wind, 
 - `tests/test_kde_sounds.py`: Tests for her desktop sound theme (core/kde_sounds.py, D8): the tunes are web/sound.js's, the files are real WAVs, and the same notes always make the same bytes.
 - `tests/test_kde_theme.py`: MIA OS's desktop look (D1, core/kde_theme.py): the Plasma files in os/plasma/ are exactly what the generator makes from Aquatic's tokens (so nobody hand-edits one look into two), every text colour reads at 4.5:1, every colour in the scheme comes from the theme or the fixed meaning colours, the frame
 - `tests/test_kept_opening.py`: A library answer trimmed of figures the text didn't give keeps the trim only with its first sentence (core/tool_loop .kept_its_opening, the live sweep 2026-11-26: the potato answer was left starting "This allows...").

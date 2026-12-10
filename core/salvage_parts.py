@@ -139,7 +139,8 @@ PARTS: tuple[Part, ...] = (
          dangers=("mains electricity: turn the breaker off before working on it",),
          suction_ft=25, head_ft=100, gpm=8, volts="120 or 240 V AC", watts=750, potable=True),
     Part("well_submersible", "a deep-well submersible pump",
-         ("submersible well pump", "deep well pump", "deep-well pump", "well pump", "submersible pump"),
+         ("submersible well pump", "deep[- ]well submersible(?: pump)?", "deep well pump", "deep-well pump", "well pump",
+          "submersible pump"),
          "pump", "a long thin pump that hangs down a drilled well in the water and pushes it all the way up",
          needs=("to hang below the water on its pipe with a safety rope", "its wire run (most are 240 V, a 3-wire "
                 "one needs its control box)", "a check valve, and a pressure tank and switch for a house"),
@@ -439,19 +440,21 @@ _NAMES = sorted(((name, part) for part in PARTS for name in part.names), key=lam
 
 
 def find(words: str) -> list[Part]:
-    """Pure logic. The parts his words name, in the order he names them, each once; a name inside a longer one
-    that's already matched ("battery" in "car battery") isn't counted again."""
+    """Pure logic. The parts his words name, in the order he names them, each once. Where names overlap, the one
+    matching the most of his words wins ("windshield washer pump" is the windshield washer's, not a washer's drain
+    pump; "battery" in "car battery" isn't counted again), whatever the length of the name's pattern."""
     said = str(words or "").lower()
+    found = [(match.start(), match.end(), part) for name, part in _NAMES
+             for match in re.finditer(rf"\b(?:{name})\b", said)]
+    found.sort(key=lambda item: (item[0] - item[1], item[0]))  # the longest match first, then the earliest
     taken: list[tuple[int, int]] = []
     hits: list[tuple[int, Part]] = []
-    for name, part in _NAMES:
-        for match in re.finditer(rf"\b(?:{name})\b", said):
-            start, end = match.span()
-            if any(start < t_end and end > t_start for t_start, t_end in taken):
-                continue
-            taken.append((start, end))
-            if all(part is not seen for _, seen in hits):
-                hits.append((start, part))
+    for start, end, part in found:
+        if any(start < t_end and end > t_start for t_start, t_end in taken):
+            continue
+        taken.append((start, end))
+        if all(part is not seen for _, seen in hits):
+            hits.append((start, part))
     return [part for _, part in sorted(hits, key=lambda item: item[0])]
 
 

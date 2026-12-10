@@ -17,7 +17,8 @@ Readings are entered by hand; no sensors are connected yet. Changes are the
 actions in core/power_actions.py. The web only draws.
 
 - **Salvage builds** (DEC-0310, DEC-0125's screen twin of the voice tools):
-  each build (`SALVAGE_BUILDS`) with an example of what to type, and what his
+  each build (`SALVAGE_BUILDS`, and first what he could build with what he's got,
+  core/junk_pile) with an example of what to type, and what his
   land could give (core/land_options.say); `salvage()` answers one build from
   what he typed, the same words the voice tool says, nothing kept.
 """
@@ -35,6 +36,7 @@ LOW_PERCENT = 25
 
 # (id, name, an example of what to type): each build's answer is its voice tool's (core/improvise and its siblings)
 SALVAGE_BUILDS = (
+    ("pile", "What you've got", "an old bike, a treadmill motor, a car battery and a 55 gallon drum"),
     ("water", "Water from salvage", "I have a truck water pump and the water is 18 ft down my well"),
     ("wind", "A junkyard windmill", "a treadmill motor and PVC pipe, battery 40 ft away, 12 volt"),
     ("creek", "Power from a creek", "it drops 40 ft and runs 60 gpm, with a treadmill motor"),
@@ -47,14 +49,15 @@ SALVAGE_BUILDS = (
 _SALVAGE_LEAD = {"water": "could I rig a pump: ", "wind": "could I build a windmill with ",
                  "creek": "could I build micro hydro on my creek: ", "hot_water": "could I build a solar water heater with ",
                  "pedal": "could I build a pedal generator with ", "rocket": "could I build a rocket stove from ",
-                 "filter": "could I build a sand filter with "}
+                 "filter": "could I build a sand filter with ", "pile": ""}
 
 
 def salvage(context, build: str, words: str) -> dict:
     """One salvage build's answer from what he typed (`SALVAGE_BUILDS`): {answer}, the same words its voice tool
-    says (his land records filling what he left out, and where to read more offline), or {error} in plain words for an unknown build or one the
-    words don't answer. Nothing is kept."""
-    from core import hydro_power, improvise, pedal_power, rocket_stove, solar_heat, water_filter
+    says (his land records filling what he left out, and where to read more offline), or {error} in plain words for
+    an unknown build or one the words don't answer. "pile" is what he could build with what he's got
+    (core/junk_pile.say: what he typed and his inventory). Nothing is kept."""
+    from core import hydro_power, improvise, junk_pile, pedal_power, rocket_stove, solar_heat, water_filter
 
     if build not in _SALVAGE_LEAD:
         return {"error": "Pick one of the builds."}
@@ -63,7 +66,8 @@ def salvage(context, build: str, words: str) -> dict:
     answer = {"water": lambda: improvise.rig_water(said, records), "wind": lambda: improvise.rig_wind(said, records),
               "creek": lambda: hydro_power.rig_hydro(said, records), "hot_water": lambda: solar_heat.rig_hot_water(said),
               "pedal": lambda: pedal_power.rig_pedal(said), "rocket": lambda: rocket_stove.rig_rocket(said),
-              "filter": lambda: water_filter.rig_filter(said)}[build]()
+              "filter": lambda: water_filter.rig_filter(said),
+              "pile": lambda: junk_pile.say(context, said, records)}[build]()
     if not answer:
         return {"error": "Say what you have for it (the example shows how)."}
     return {"answer": improvise._with_more(answer, context, build)}
