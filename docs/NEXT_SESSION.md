@@ -34,7 +34,8 @@ starter motor; the ones that can kill say their dangers first. Each build's answ
 offline, naming only the packs installed on his shelf. A staged walkthrough "Build a sand water filter"
 (core/salvage_filter_path.py, in Water and power): five stages, its flow and ripening days counted; and "Build a rocket cookstove"
 (core/salvage_rocket_path.py): four stages, the minutes to boil a gallon counted; and "Build a solar water heater"
-(core/salvage_solar_heat_path.py): four stages, the day's rise counted. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
+(core/salvage_solar_heat_path.py): four stages, the day's rise counted; and "Build a pedal generator"
+(core/salvage_pedal_path.py): four stages, the volts a 1,000 rpm and the charging amps counted. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

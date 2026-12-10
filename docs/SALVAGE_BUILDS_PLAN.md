@@ -57,6 +57,7 @@ core/build_calcs.py rather than by the model.
 | — | "Build a sand water filter" walkthrough (core/salvage_filter_path.py): water and container, wash and layer, outlet and flow (counted), ripening (days counted), disinfect and upkeep | built 2026-12-10 |
 | — | "Build a rocket cookstove" walkthrough (core/salvage_rocket_path.py): safe spot and materials, size and cut, insulate and set the pot's gap, light it and boil a gallon (minutes counted) | built 2026-12-10 |
 | — | "Build a solar water heater" walkthrough (core/salvage_solar_heat_path.py): spot and weight, strip and blacken the tank, box and tempered glass, relief and mixing valves and the day's rise (°F counted) | built 2026-12-10 |
+| — | "Build a pedal generator" walkthrough (core/salvage_pedal_path.py): choose and test the generator (volts counted), stand and guarded roller, diode, fuse and meter, an hour's charge (amps counted) | built 2026-12-10 |
 | — | Read more offline: each answer names the installed offline packs that cover the build (improvise.read_more) | built 2026-12-10 |
 
 ## Rules
