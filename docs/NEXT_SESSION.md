@@ -5,7 +5,9 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-09 (the maker business OS)*
+*Last updated: 2026-12-10 (the business app, Reddit)*
+
+**2026-12-10: the business app and Reddit.** The phone app has a second icon, Business (android-phone BusinessActivity.kt, 65794d59, build 1593): its own window on the same engine and data, showing only the business's pages (web/shell.js businessFrame); Zac chose one install with two icons over a separate app. Reddit posts are packages he posts himself, made only when he asks (ad883421). Two new checks to verify: the assumed name and an EIN (c36e97a6). Zac: sole proprietor for now; he'd skip insurance, Claude advised calling his home insurer about business activity and products first (bows and baked goods especially). Waiting on Zac: connecting Meta, Pinterest and Etsy in the Maker Desk (MIA held no keys on 2026-12-10), confirming the business name, then the seed import (data/_import). Not yet run on a device: the Business icon.
 
 **2026-12-09: the maker business OS** (Zac's homestead craft business; plan: docs/future/MAKER_BUSINESS_OS_PLAN.md).
 Built and committed (Zac, 2026-12-09: "build and commit"; he connects the social media and apps next): one inventory across channels with Marketplace reminders and a second
