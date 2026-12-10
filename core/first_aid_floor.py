@@ -304,8 +304,18 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"detergent|pods?|rat poison)\b|\bdrank\b.{0,20}\b(?:bleach|antifreeze|gas(?:oline)?|poison|"
                           r"cleaner|lye|chemicals?|weed killer|roundup|pesticide|herbicide|kerosene|paint thinner|"
                           r"windshield fluid)\b|\bate\b.{0,20}\b(?:rat poison|mushrooms? from the yard|pills|poisonous|wild "
-                          r"mushrooms?|mushrooms? (?:from|in) the woods)\b"),
-     "Don't make them throw up. Keep whatever they took (the bottle or package) to tell the operator; a swallowed "
+                          r"mushrooms?|mushrooms? (?:from|in) the woods)\b|"
+                          # fumes breathed in, bleach mixed with another cleaner above all (a cleaning sweep,
+                          # 2026-12-10: "I mixed bleach and vinegar and I feel sick and dizzy" had gone quiet)
+                          r"\b(?:mixed|mixing|combined)\b.{0,40}\b(?:bleach|ammonia|chemicals?|cleaners?)\b.{0,60}\b(?:sick|"
+                          r"dizzy|cough\w*|throat|chest|burn\w*|nause\w*|headache|vomit\w*|threw up|throwing up|wheez\w*|"
+                          r"can'?t breathe|hard to breathe|passed out|faint\w*)\b|"
+                          r"\b(?:breathed|breathing|inhaled|inhaling|smelled) (?:in )?(?:too much |a lot of |the )?(?:fumes|"
+                          r"chemicals?|bleach|chlorine|ammonia|chemical fumes|pool chemicals?)\b.{0,40}\b(?:sick|dizzy|cough\w*|"
+                          r"throat|chest|nause\w*|headache|vomit\w*|threw up|wheez\w*|breathe|passed out|faint\w*)\b|"
+                          r"\b(?:fumes|chlorine gas)\b.{0,30}\b(?:sick|dizzy|cough\w*|can'?t breathe|passed out|faint\w*)\b"),
+     "Breathed-in fumes (bleach mixed with another cleaner, chemicals in a closed room): get to fresh air first and "
+     "open the windows, and don't go back in. Don't make them throw up. Keep whatever they took (the bottle or package) to tell the operator; a swallowed "
      "button battery needs the emergency room right away. If they stop responding, roll them onto their side; if they "
      "aren't breathing normally, start CPR."),
     ("diabetes", re.compile(r"\b(?:out of|ran out of|no|lost|lost my|lost his|lost her|without)\b.{0,15}\binsulin\b|"

@@ -8,7 +8,10 @@ weak toilet, a clogged drain or toilet, a dripping faucet, a tripped or tripping
 hole in drywall, a squeaky or sticking door, a water heater with no hot water, a pilot light, a furnace that won't
 come on, a leaking roof, a drafty window, mold, mice, ants, a dryer vent, a jammed garbage disposal, a weak shower,
 and (a sweep, 2026-12-03) a tub or shower recaulked; and (a home-repair sweep, 2026-12-10) a smelly sink or drain,
-clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop.
+clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop. And (a cleaning
+sweep, 2026-12-10, `CLEANING`) never mixing bleach, rust off tools, cast iron, fruit flies, a carpet stain, the
+washing machine, sharpening knives, descaling a coffee maker, skunk smell on a dog, hard water stains, grease off
+hands, sap off a vehicle, spiders and a musty basement.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -263,13 +266,98 @@ HOT_ELECTRIC = ("Heat, burning smells, sparks or a melted outlet are a fire star
                 "before that circuit's used again.")
 
 
+# Cleaning and household chemicals (a cleaning sweep, 2026-12-10: each went to the model). Checked before
+# `_NOT_HOUSE`, since a dog's skunk smell or sap on a truck is cleaning, not a vehicle's or an animal's trouble.
+CLEANING = (
+    # never mixing bleach: first, since it's the dangerous one
+    (r"\bbleach\b[^?]*\b(?:mix|mixed|mixing|combine|together|with)\b[^?]*\b(?:vinegar|ammonia|alcohol|windex|"
+     r"cleaners?|toilet bowl cleaner|lysol|acid)\b|\b(?:mix|mixed|mixing|combine)\b[^?]*\b(?:vinegar|ammonia|alcohol)\b"
+     r"[^?]*\bbleach\b|\b(?:mix|mixed|mixing|combine)\b[^?]*\bbleach\b[^?]*\b(?:vinegar|ammonia|alcohol|windex|"
+     r"cleaners?|lysol|acid)\b",
+     "No, never. Bleach and vinegar (or any acid, like toilet bowl cleaner) make chlorine gas; bleach and ammonia "
+     "(glass cleaners, some floor cleaners, urine) make chloramine gas; bleach and rubbing alcohol make chloroform. "
+     "Use one cleaner, rinse, then the next. If you already mixed them: leave the room, open windows, and if anyone "
+     "coughs, wheezes or is short of breath, call poison control or your emergency number."),
+    (r"\brust\b[^?]*\b(?:off|remove|removing|clean)\b[^?]*\b(?:tools?|wrench\w*|pliers|saw|axe|blade|shovel|metal)\b|"
+     r"\b(?:remove|get|clean)\b[^?]*\brust\b(?![^?]*\bstains?\b)[^?]*\b(?:tools?|wrench\w*|pliers|axe|blade|"
+     r"shovel|chisel|file|vise|metal)\b",
+     "Rust off tools: light rust, a wire brush or steel wool with a little oil. Heavier, soak overnight in white "
+     "vinegar (or a citric acid bath), scrub, rinse, dry right away and oil it, or it flash-rusts. Electrolysis "
+     "(a battery charger, washing soda and a scrap of steel) for badly rusted pieces, outdoors. Keep them oiled and "
+     "dry after."),
+    (r"\bcast ?iron\b[^?]*\b(?:clean|cleaning|wash|season|seasoning|rust\w*|sticky)\b|\b(?:clean|season|wash)\w*\b[^?]*"
+     r"\bcast ?iron\b",
+     "Cast iron: wash it warm, with a little soap if you like (modern soap won't strip seasoning), scrub stuck food "
+     "with coarse salt or a chainmail scrubber, never soak it. Dry it on a burner until it's bone dry, then wipe a "
+     "thin coat of oil on while it's warm. Rusty: scrub the rust off, then season it: a very thin coat of oil all "
+     "over, wiped nearly off, upside down in a 450 to 500 F oven for an hour, two or three times."),
+    (r"\bfruit flies\b|\bgnats?\b[^?]*\b(?:kitchen|house|rid)\b",
+     "Fruit flies: get rid of what feeds them (ripe fruit out or in the fridge, the trash and compost bin emptied, the "
+     "drain cleaned with boiling water). Trap them: a jar of cider vinegar with a drop of dish soap, covered with "
+     "plastic wrap poked with small holes. A few days of both and they're gone; gnats around houseplants are fungus "
+     "gnats, from soil kept too wet."),
+    (r"\bstains?\b[^?]*\b(?:carpet|rug|couch|upholstery)\b|\b(?:carpet|rug)\b[^?]*\bstains?\b",
+     "A carpet stain: blot, never rub, from the outside in. Cold water first (hot sets protein stains like blood). "
+     "Then a few drops of dish soap in a cup of warm water, blot, rinse with plain water and blot dry. Pet urine: an "
+     "enzyme cleaner. Old or set stains: hydrogen peroxide works on light carpet, tested on a hidden spot first."),
+    (r"\bclean\w*\b[^?]*\b(?:washing machine|washer)\b|\b(?:washing machine|washer)\b[^?]*\b(?:smells?|stinks?|clean)\b",
+     "Cleaning a washing machine, monthly: run the hottest, longest empty cycle with 2 cups of white vinegar (or a "
+     "washer cleaner), then a second with half a cup of baking soda. A front loader: wipe the rubber door seal and "
+     "pull out what's in its folds, clean the soap drawer, empty the drain filter (a towel under it), and leave the "
+     "door open after each wash so it dries."),
+    (r"\bsharpen\w*\b[^?]*\b(?:kitchen )?knife\b|\bsharpen\w*\b[^?]*\bknives\b",
+     "Sharpening kitchen knives: a whetstone, soaked if it's water stone, at about a 15 to 20 degree angle (two "
+     "stacked coins under the spine is close). Coarse side until there's a burr along the whole edge, then the same "
+     "on the other side, then the fine side lightly, alternating strokes. A honing steel between sharpenings keeps "
+     "the edge straight. Never a knife in the dishwasher."),
+    (r"\b(?:descale|decalcify|clean)\w*\b[^?]*\b(?:coffee (?:maker|pot|machine)|keurig|kettle)\b",
+     "Descaling a coffee maker: fill the tank with equal parts white vinegar and water, run half a cycle, let it sit "
+     "30 minutes, then finish the cycle. Run two or three cycles of plain water after to rinse the taste out. Every "
+     "month or two with hard water. A single-serve machine: the same mix through the brew cycles without a pod."),
+    (r"\bskunk(?:ed)?\b[^?]*\b(?:smell|odou?r|stink|sprayed|off)\b|\bsprayed by a skunk\b",
+     "Skunk smell off a dog: 1 quart of 3 percent hydrogen peroxide, a quarter cup of baking soda and a teaspoon of "
+     "dish soap, mixed fresh and used right away (never stored in a closed bottle: it can burst). Work it in dry fur, "
+     "keep it out of the eyes, leave 5 minutes, rinse well, repeat if needed. It may lighten dark fur. Tomato juice "
+     "only masks it. Sprayed in the eyes: rinse with water and call the vet."),
+    (r"\bhard water\b[^?]*\b(?:stains?|spots?|build ?up|deposits?)\b|\b(?:lime ?scale|mineral (?:stains?|build ?up|"
+     r"deposits?))\b",
+     "Hard water stains: white vinegar, warmed, sprayed on and left 15 to 30 minutes (a vinegar-soaked rag or a bag "
+     "tied over a shower head), then scrub and rinse. Stubborn ones: a paste of baking soda and vinegar, or a "
+     "citric acid cleaner. Not on natural stone like marble or granite: acid etches it. A squeegee after each shower "
+     "keeps it from coming back."),
+    (r"\b(?:grease|oil|tar)\b[^?]*\boff (?:my |your |the )?hands\b",
+     "Grease off your hands: rub in dish soap or a hand cleaner (with pumice) dry, before any water, then add a little "
+     "water and scrub. Out of cleaner: a spoon of sugar or coarse salt with cooking oil, worked in, then soap. Nitrile "
+     "gloves or a barrier cream before the job make it easier next time."),
+    (r"\b(?:sap|pine sap|tree sap|pitch)\b[^?]*\boff\b|\b(?:remove|get rid of)\b[^?]*\bsap\b",
+     "Sap off a vehicle: soften it with rubbing alcohol (isopropyl) or hand sanitizer on a soft cloth, held a minute, "
+     "then wiped gently; a bug and tar remover works too. Wash the spot and wax it after, since alcohol strips wax. "
+     "Never scrape it. Sap on hands or tools: cooking oil or butter, then soap."),
+    (r"\b(?:keep|get rid of)\b[^?]*\bspiders?\b|\bspiders?\b[^?]*\b(?:out of|in) the house\b",
+     "Spiders out of the house: seal the gaps they come in by (door sweeps, screens, caulk around windows and pipes), "
+     "move woodpiles and leaf litter away from the walls, turn off or change outdoor lights to yellow (they draw the "
+     "bugs spiders eat), and vacuum webs and egg sacs. Peppermint oil may help a little. A bite with spreading "
+     "redness, a blister turning dark, or cramps and sweating: get it seen."),
+    (r"\bmusty\b[^?]*\b(?:smell|odou?r|basement|crawl ?space)\b|\b(?:basement|crawl ?space)\b[^?]*\b(?:smells?|stinks?|"
+     r"damp)\b",
+     "A musty basement: it's damp, so fix the water first (gutters and downspouts carrying water 6 feet away, the "
+     "ground sloping away from the house, cracks sealed). Then a dehumidifier set to 50 percent, drained to a floor "
+     "drain or pump, and air moving. Clean any mold you find, take out wet cardboard and carpet, and baking soda or "
+     "charcoal for what's left of the smell. Water coming through the walls: a waterproofing contractor."),
+)
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`)."""
+    said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) is checked before that exclusion: a dog's skunk smell or sap on
+    a truck is cleaning."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
+    for pattern, answer in CLEANING:
+        if re.search(pattern, said, re.I):
+            return answer
     if _NOT_HOUSE.search(said):
         return None
     for pattern, answer in RULES:

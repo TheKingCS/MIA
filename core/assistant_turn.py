@@ -4727,6 +4727,33 @@ _OWN_TOOLS = (
                              r"(?:grows?|can (?:i|we) grow|will grow) (?:well )?in (?:the )?shade)\s*[?.!]*\s*$", re.I), True),
     # the house's everyday fixes (core/house_fixes, a sweep 2026-12-02: each went to the model); the table decides
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
+    # cleaning and household chemicals (a cleaning sweep, 2026-12-10: each went to the model), only these shapes
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"(?:can|should) (?:i|you|we) mix bleach (?:and|with) \w+(?: \w+)?|"
+                             r"(?:is it (?:safe|ok|okay) to|what happens if (?:i|you)) mix bleach (?:and|with) \w+(?: \w+)?|"
+                             r"how (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:the )?rust (?:off|from) (?:my |the |"
+                             r"old )?(?:tools?|wrench\w*|pliers|axe|blades?|shovel|chisels?|files?|vise)|"
+                             r"how (?:do|should|can) (?:i|we|you) (?:clean|season|re-?season|wash|take care of) (?:a |my |the )?"
+                             r"cast ?iron(?: skillet| pan)?|"
+                             r"how (?:do|can) (?:i|we) (?:get rid of|kill|stop) (?:the )?(?:fruit flies|gnats)(?: in (?:the|my) "
+                             r"(?:kitchen|house))?|"
+                             r"how (?:do|can) (?:i|we) (?:get|clean) (?:a |the |this )?stains? (?:out of|off|from) (?:the |my )?"
+                             r"(?:carpet|rug|couch)|"
+                             r"how (?:do|should|can) (?:i|we) clean (?:my |the |a )?(?:washing machine|washer)|"
+                             r"how (?:do|should|can) (?:i|we) sharpen (?:my |the )?(?:kitchen )?knives|"
+                             r"how (?:do|should|can) (?:i|we) (?:descale|decalcify|clean) (?:my |the |a )?(?:coffee (?:maker|"
+                             r"pot|machine)|keurig|kettle)|"
+                             r"how (?:do|can) (?:i|we) get (?:rid of )?(?:the |a )?skunk (?:smell|odou?r|stink) (?:off|out of|"
+                             r"on|from) (?:my |the )?\w+|"
+                             r"how (?:do|can) (?:i|we) (?:clean|get rid of|remove|get) (?:the )?hard water (?:stains?|spots?|"
+                             r"build ?up)(?: (?:off|on|from|in) (?:the |my )?\w+(?: \w+)?)?|"
+                             r"how (?:do|can) (?:i|we) get (?:the )?(?:grease|oil|tar) off (?:my |your )?hands|"
+                             r"how (?:do|can) (?:i|we) (?:get|remove) (?:the )?(?:pine |tree )?sap (?:off|from) (?:my |the )?"
+                             r"\w+(?: \w+)?|"
+                             r"how (?:do|can) (?:i|we) (?:keep|get) (?:the )?spiders (?:out of|out from) (?:the|my) house|"
+                             r"how (?:do|can) (?:i|we) get rid of (?:the |a )?musty smell in (?:the|my) (?:basement|crawl ?space)|"
+                             r"how (?:do|can) (?:i|we) (?:get|remove|clean) (?:the )?mold (?:off|from) (?:the |my )?(?:bathroom )?"
+                             r"(?:ceiling|walls?|shower|grout|window sills?))\s*[?.!]*\s*$", re.I), True),
     ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|bath ?tubs?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
                              r"drywall|sheetrock|doors?|hinges?|water heater|pilot|furnace|heat|roofs?|windows?|mo(?:ld|uld)|"
                              r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer|switch(?:es)?|receptacles?|"

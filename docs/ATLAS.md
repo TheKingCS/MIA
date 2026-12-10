@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2389 files, 492,141 lines; 2389 files describe themselves; 25,912 of 26,058 classes and functions are documented.
+2390 files, 492,338 lines; 2390 files describe themselves; 25,917 of 26,063 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,850 lines; 12,558 of 12,636 classes and functions documented
+904 files, 270,975 lines; 12,558 of 12,636 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1066 files, 135,804 lines; 10,914 of 10,982 classes and functions documented
+1067 files, 135,876 lines; 10,919 of 10,987 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1325,6 +1325,7 @@
 - `tests/test_classroom_actions.py`: The Classroom's web screen (core/classroom_manager.screen, with the course to continue: DEC-0113) and its actions (core/classroom_actions.py), and a lesson's notes both ways: lesson.notes on the screen, add_lesson_notes and get_lesson_notes by voice; the skill a lesson trains (lesson.skill, set_less
 - `tests/test_classroom_manager.py`: Unit tests for core.classroom_manager. Isolates _DATA_DIR/the three per-level file constants into a tmp_path scratch area, same pattern as tests/test_workout_manager.py.
 - `tests/test_classroom_module.py`: Unit tests for modules.classroom.module's pure functions, same style as tests/test_pathway_tool.py (no Qt event loop, no fixtures).
+- `tests/test_cleaning_sweep.py`: A sweep of everyday cleaning and household-chemical questions (2026-12-10): never mixing bleach, rust off tools, cast iron, fruit flies, a carpet stain, the washing machine, sharpening knives, descaling a coffee maker, skunk smell on a dog, hard water stains, grease off hands, sap off a truck, spide
 - `tests/test_clock.py`: LS-07 (DEC-0284): one clock. Now is aware of his zone (his setting, else the computer's), tests can freeze it, the week runs Monday to Sunday, and the day a phrase means is worked out in code: the words life notes already knew, "in N days/weeks/months", month-name and ISO dates, and "the first Satur
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
