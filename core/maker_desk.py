@@ -453,10 +453,19 @@ def _office(context, today: date, dash: Optional[dict]) -> dict:
 
 
 def desk(context, entity_id: str = "", today: Optional[date] = None) -> dict:
-    """The Maker Desk: {id, name, type, tabs: [each tab's {id, title, numbers, attention, lists, ask}, Marketing's also
-    content and connections, Statistics' a chart]}. `entity_id` is his business in Money (its name and money); without
-    one the desk still shows the shop."""
+    """The Maker Desk: {id, name, type, choose, tabs: [each tab's {id, title, numbers, attention, lists, ask},
+    Marketing's also content and connections, Statistics' a chart]}. `entity_id` is his business in Money (its name and
+    money); without one, his only business is used, and with several `choose` lists them ({id, name}) for the page to
+    ask; with none the desk still shows the shop."""
     today = today or date.today()
+    choose = []
+    if not entity_id:  # opened with no business named (the phone's business icon): his only one, else he picks
+        found = _safe("businesses", lambda: [{"id": e.entity_id, "name": e.name}
+                                             for e in context.budget.all_business_entities()], [])
+        if len(found) == 1:
+            entity_id = found[0]["id"]
+        else:
+            choose = found
 
     def dashboard():
         """The business's money (core/web_businesses)."""
@@ -467,6 +476,7 @@ def desk(context, entity_id: str = "", today: Optional[date] = None) -> dict:
     dash = _safe("money", dashboard, None)
     money_month = dash["month"]["income"] if dash else "—"
     return {"id": entity_id, "name": dash["name"] if dash else "Maker Desk", "type": dash["type"] if dash else "",
+            "choose": choose,
             "generated": datetime.now().isoformat(timespec="seconds"),
             "tabs": [_today(context, today, money_month), _make(context, today), _stock(context, today),
                      _sales_tab(context, today, money_month), _marketing(context, today), _events(context, today),

@@ -569,6 +569,7 @@
     if (window.MIAPlaces) MIAPlaces.configure(shell.places);  // location quests, checked on this device
     const layout = $(".layout");
     document.body.classList.toggle("has-side", Boolean(layout));
+    if (window.MIABusinessApp) { businessFrame(layout); stoppedBanner(shell.stopped); return; }
     if (layout) {
       let side = $("nav.side");
       if (!side) {
@@ -602,6 +603,41 @@
       el("button", { type: "button", class: "bottom-search", onclick: () => openSearch() },
         el("span", { class: "ico", "aria-hidden": "true" }, icon("search", "⌕")), "Search"),
       stopButton("bottom-search bottom-stop"));
+  }
+
+  // ---------------------------------------------------------------- the phone's business app
+  // The business icon on the phone (BusinessActivity.kt) shows only the business: its pages in the sidebar and the
+  // bottom bar, no Dashboard, Apps or Search into the rest of MIA. Talk stays: the Maker Desk's questions use it.
+  // The same pages BusinessActivity.kt lets open (with each business's own biz.html, labels and the checklist).
+  const BUSINESS_PAGES = [["maker.html", "Maker Desk", "🛠"], ["businesses.html", "Businesses", "▤"],
+    ["business.html", "Orders & Quotes", "🧾"], ["workshop.html", "Workshop", "🪵"], ["printer.html", "Etsy & Printer", "🛒"],
+    ["compliance.html", "Checklist", "✓"]];
+
+  /** Draws the business app's frame: its pages in the sidebar (on a page with one) and the bottom bar. */
+  function businessFrame(layout) {
+    const here = location.pathname.split("/").pop();
+    const link = ([href, label], cls) => el("a", { class: cls, href, "aria-current": here === href ? "page" : null }, label);
+    if (layout) {
+      let side = $("nav.side");
+      if (!side) {
+        side = el("nav", { class: "side", "aria-label": "Business" });
+        layout.prepend(side);
+      }
+      side.replaceChildren(el("a", { class: "brand", href: "maker.html" },
+        el("span", { class: "brand-mark brand-reactor", "aria-hidden": "true" }), el("span", {}, "Business")),
+        ...BUSINESS_PAGES.map((p) => link(p, "nav")));
+    }
+    let bar = $("#mia-bottom-bar");
+    if (!bar) {
+      bar = el("nav", { id: "mia-bottom-bar", class: "bottom-bar", "aria-label": "Business" });
+      document.body.append(bar);
+    }
+    const tab = ([href, label, glyph]) => el("a", { href, "aria-current": here === href ? "page" : null },
+      el("span", { class: "ico", "aria-hidden": "true" }, glyph), label);
+    bar.replaceChildren(tab(BUSINESS_PAGES[0]), tab(BUSINESS_PAGES[2]),
+      el("button", { type: "button", class: "bottom-search bottom-mia", "aria-label": "Ask MIA", onclick: () => toggleTalk(true) },
+        el("span", { class: "ico", "aria-hidden": "true" }, icon("mia", "◎")), "Ask"),
+      tab(BUSINESS_PAGES[1]));
   }
 
   // ---------------------------------------------------------------- stop (core/stop.py, REQ-AUT-010)

@@ -1,6 +1,6 @@
 """The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on
 Today, and the content library's folders and each channel (TikTok and Reddit among them) on Marketing;
-a missing part of the business never breaks it."""
+his only business used when none is named (the phone's business app), several offered to pick; a missing part of the business never breaks it."""
 
 from tests.test_crafting import shop  # noqa: F401  (the fixture)
 
@@ -36,3 +36,19 @@ def test_a_listing_to_take_down_is_on_todays_needs_you_list(shop):  # noqa: F811
     assert today["lists"][0]["title"] == "Needs You"
     assert today["lists"][0]["rows"][0]["title"] == "Take the walnut wand off Marketplace"
     assert today["numbers"][2]["n"] == "1"
+
+
+def test_with_no_business_named_his_only_one_is_used_and_several_are_offered(shop, monkeypatch):  # noqa: F811
+    from types import SimpleNamespace
+
+    from core import maker_desk
+
+    one = [SimpleNamespace(entity_id="b1", name="The shop")]
+    monkeypatch.setattr(shop, "budget", SimpleNamespace(all_business_entities=lambda: one), raising=False)
+    asked = []
+    monkeypatch.setattr("core.web_businesses.business_dashboard", lambda c, e, t=None: asked.append(e))
+    got = maker_desk.desk(shop)
+    assert got["id"] == "b1" and asked == ["b1"] and got["choose"] == []
+    one.append(SimpleNamespace(entity_id="b2", name="Rentals"))
+    got = maker_desk.desk(shop)
+    assert got["id"] == "" and [c["id"] for c in got["choose"]] == ["b1", "b2"]

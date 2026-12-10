@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2355 files, 492,270 lines; 2355 files describe themselves; 26,124 of 26,270 classes and functions are documented.
+2356 files, 492,384 lines; 2356 files describe themselves; 26,125 of 26,271 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 273,978 lines; 13,016 of 13,094 classes and functions documented
+895 files, 273,988 lines; 13,016 of 13,094 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1196,7 +1196,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 133,959 lines; 10,719 of 10,787 classes and functions documented
+1043 files, 133,975 lines; 10,720 of 10,788 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1693,7 +1693,7 @@
 - `tests/test_make_next.py`: "What should I make next?" (core/make_next.py): products that sold in the last 90 days, the ones under a month of stock first, best per hour first among them; nothing that hasn't sold is suggested.
 - `tests/test_maker_balance.py`: The burnout guard (core/maker_balance.py): his business hours a week from builds finished, market days (booth hours from the debrief or his setting, else said as unknown) and what he logs, against his own weekly target; two weeks over is said gently, at most once a week.
 - `tests/test_maker_classes.py`: Teaching classes (core/maker_classes.py): a class with seats and a price, sign-ups until it's full, the materials for every student from its recipe, the money, cancelling a seat or the class, and the day-before reminder.
-- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on Today, and the content library's folders and each channel (TikTok and Reddit among them) on Marketing; a missing part of the business never breaks it.
+- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on Today, and the content library's folders and each channel (TikTok and Reddit among them) on Marketing; his only business used when none is named (the phone's business app), several offere
 - `tests/test_maker_experiments.py`: Small-batch experiments (core/maker_experiments.py): a new product made in a small batch, its sell-through read from the ledger in its window, and a verdict (keep, change, drop) with the numbers at the end.
 - `tests/test_maker_extras_actions.py`: The maker extras' action kinds (core/maker_extras_actions.py): every kind is on the action contract with a label, its params and both halves, and a refused one changes nothing.
 - `tests/test_maker_marketing.py`: Marketing from his records (core/maker_marketing.py): the "where we'll be" post from market days and accepted festivals, restock notes drafted to past buyers (never sent), the booth sign-up list, and the newsletter draft.
@@ -2244,7 +2244,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 24,628 lines
+128 files, 24,670 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -2377,9 +2377,10 @@
 
 ## android-phone/: the Android app that carries MIA's engine and the glasses' link
 
-19 files, 3,385 lines
+20 files, 3,431 lines
 
 - `android-phone/app/src/main/java/com/mia/phone/AutofillActivity.kt`: "Fill from MIA" (MiaAutofillService): the person's own choice of which login goes into the boxes. Asks MIA's engine on the phone (127.0.0.1, the signed-in person's session) for the logins that fit the site or app, titles and usernames only; with the vault locked it asks for the master password first
+- `android-phone/app/src/main/java/com/mia/phone/BusinessActivity.kt`: The business app: its own icon and its own window (its own task, so it sits beside MIA in recent apps) on the same MIA engine and data, showing only the business's screens (Zac, 2026-12-10: "it doesn't need to access the entirety of mia, just the business management stuff"). It opens on the Maker De
 - `android-phone/app/src/main/java/com/mia/phone/Engine.kt`: MIA's engine and server inside this app (mia_phone.py), started once per app process. Its own object, not MainActivity's, so the listening service (ListenService) can start MIA by itself when the glasses are tapped and the app isn't open: Android may have closed the screen, or the whole app, since M
 - `android-phone/app/src/main/java/com/mia/phone/Gallery.kt`: The memory vault's door to the camera roll (DEC-0030 E, core/memory_vault.py), for MIA's own screens as window.MIAAndroid. MIA's engine reads the photos itself once Android allows it; this only asks for that permission, and, when the person chooses to free space, hands the exact files to Android's o
 - `android-phone/app/src/main/java/com/mia/phone/GlassesCamera.kt`: One photo through the glasses' own camera, for Sight's "what am I looking at?" (core/sight.py; the parity gap sight:glasses). DEC-0062 keeps whatever needs Meta's toolkit in this app, so a look opens a camera-only session on the glasses, takes a single still through the camera stream (the toolkit's 

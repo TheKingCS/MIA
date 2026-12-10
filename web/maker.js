@@ -293,6 +293,12 @@
       $("panel").replaceChildren(empty("The Maker Desk couldn't be opened. "), el("a", { class: "btn btn-ghost btn-small", href: "businesses.html" }, "‹ Businesses"));
       return;
     }
+    if (page.choose && page.choose.length) {  // opened with no business named and he has several: which one?
+      $("panel").replaceChildren(section("Which business?", null, el("div", { class: "rows" }, page.choose.map((b) =>
+        el("a", { class: "row money-row row-link", href: "maker.html?id=" + encodeURIComponent(b.id) },
+          el("div", { class: "row-title" }, b.name))))));
+      return;
+    }
     document.title = page.name + " — Maker Desk";
     $("hero-name").textContent = page.name;
     $("desk-sub").textContent = "Maker Desk" + (page.type ? " · " + page.type : "");
