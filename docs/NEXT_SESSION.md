@@ -13,9 +13,9 @@ friction on schedule 40 inside diameters, head, watts, pulleys, ram pump, tank p
 needs, roof catchment), core/salvage_parts.py (pumps, tanks, drums, totes, radiators, hoses, bike, car battery,
 motors, small engine: what each really is, needs, limits, never-for, dangers, prep), core/improvise.py (`rig_water`,
 `salvage_part` in the Power app, observe: his job read from his words, each pump judged in numbers at its operating
-point, what works instead at that depth, safety stops first). Tests: tests/test_improvise.py. **Next: S2**, a staged
-walkthrough for rigging a well pump (core/paths.py pattern, checked by evidence), then S3 power and wind (the
-windmill). Try on the PC: "I could take the water pump out of an old truck for my well, the water is 30 ft down".
+point, what works instead at that depth, safety stops first). Tests: tests/test_improvise.py. **S2 built:** "Rig water
+from salvage" (core/salvage_water_path.py), a five-stage program in Water and power, each stage finished by evidence
+(depth and flow counted). **Next: S3**, power and wind (the windmill). Try on the PC: "I could take the water pump out of an old truck for my well, the water is 30 ft down".
 
 **2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. Zac's answers (§6): a USB SSD, a passphrase every start, a PC's disks only when he asks and approves; the drive alone (he leaned to it, asking whether her model depends on the PC: it runs on whatever card is there, loaded from the drive). Next: build it and the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
 **Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key's secret kept inside the drive's

@@ -153,7 +153,8 @@ def _builtins() -> None:
     Fishing basics (core/fishing_path.py) and Soldering and the meter (core/soldering_path.py); Greenhouse growing,
     Backyard chickens and Food preservation (core/greenhouse_path.py, core/chickens_path.py,
     core/preserving_path.py: the self-reliance skills, 2026-11-29), Homestead crafts (core/crafts_path.py), and
-    Off-grid water and power (core/offgrid_path.py, 2026-12-01)."""
+    Off-grid water and power (core/offgrid_path.py, 2026-12-01), and Rig water from salvage (core/salvage_water_path.py,
+    DEC-0310's staged build, 2026-12-10)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -171,6 +172,7 @@ def _builtins() -> None:
     import core.preserving_path  # noqa: F401  (Food preservation, 2026-11-29)
     import core.crafts_path  # noqa: F401  (Homestead crafts, 2026-11-29)
     import core.offgrid_path  # noqa: F401  (Off-grid water and power, 2026-12-01)
+    import core.salvage_water_path  # noqa: F401  (Rig water from salvage, DEC-0310, 2026-12-10)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:
