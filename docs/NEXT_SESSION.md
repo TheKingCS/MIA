@@ -5,15 +5,29 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-09 (the portable drive, the Windows app W1 and W2)*
+*Last updated: 2026-12-10 (the portable drive's secret, the Windows app W1 to W3b, salvage builds proposed)*
+
+**2026-12-10: salvage builds and improvising, proposed, waiting on Zac's yes (would be DEC-0310).** After "The Boy
+Who Harnessed the Wind": he wants MIA able to walk him through building things like a junkyard windmill, or a well
+pump from an old truck's water pump, safely, and to be smart about using parts and his surroundings as a survival
+resource. Proposed (not started): a salvaged-parts catalogue in code (what a part is, what it needs, its limits and
+dangers: a truck's coolant pump can't lift from a deep well, it needs a prime and a drive), matching parts to the job
+with the physics in code (lift, flow, rpm and pulley ratios, wire size, wind and sun), his land's features (wind, sun,
+water depth, slope, creek: a ram pump needs no power), staged walkthroughs with safety stops in code (the build_calcs
+and paths pattern), the offline library underneath (Energypedia, Appropedia, the field manuals). First: water (well
+pump), then the windmill. Ask him if he hasn't answered.
 
 **2026-12-09: MIA OS on a drive he carries (DEC-0308, Zac's ask):** everything of his and hers on the USB drive she starts from, nothing kept on the PC it's plugged into except his own MIA project devices. Planned, not built: `docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md`. The big catch found: both locks are tied to one PC's TPM today (the disk's PIN, DEC-0277, and MIA's data key through core/key_unlock.py's systemd credential), so her records wouldn't open on another PC: on the drive, a passphrase and the drive's own key instead. Zac's answers (§6): a USB SSD, a passphrase every start, a PC's disks only when he asks and approves; the drive alone (he leaned to it, asking whether her model depends on the PC: it runs on whatever card is there, loaded from the drive). Next: build it and the cloud test on two virtual PCs (§5). Streaming declined (DEC-0307: replies stay checked and whole). Zac is working on his Artisan Homestead business in another session (one of MIA's main purposes): leave its files to that session.
-**Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key sealed with the drive's own key,
-never a PC's TPM (core/key_unlock.portable, made at her first start); `mia-disk-enrol portable` (his passphrase and
+**Built for it the same day (in the cloud; plan §5 "Built so far"):** her data key's secret kept inside the drive's
+encryption, never a PC's TPM (core/key_unlock.portable, made at her first start; 2026-12-10: a mode-600 file,
+data-key.secret, because systemd bound a user's credential to PC A's TPM even when asked for the host key, K-0568); `mia-disk-enrol portable` (his passphrase and
 the recovery key); the PC's own disks never mounted by the desktop, and opened for her only by his card plus his
 password (`open_pc_disk`, the helper's OpenPCDisk, read-only unless he approved writing); no hibernation; her model
 fitted to the card found (core/model_fit.py). Test: `.github/workflows/mia-os-portable.yml`, one virtual drive on two
-virtual PCs (run 48356922490). Still to build: his marked project devices.
+virtual PCs (pinned to ubuntu-24.04: 26.04's runner image has no Ubuntu archive). Results so far: passphrase and
+recovery key only, no firmware boot entry (mia-no-fallback), PC disks unmounted and unchanged, swap in memory, no
+hibernation, his passphrase opens it on PC B; the sealed file opening on PC B is being re-run with the fix (run
+48462758351). Still to build: his marked project devices.
 **MIA as his Windows app (DEC-0309, Zac: "yes go ahead with the Windows app"):** plan
 `docs/mia_os/MIA_WINDOWS_APP_PLAN.md`. **W1 and W2 built** (gui/windows_tray.py, gui/windows_today.py,
 core/windows_desktop.py): her tray icon and menu, Windows notifications while her window isn't in use, Ctrl+Alt+Space
