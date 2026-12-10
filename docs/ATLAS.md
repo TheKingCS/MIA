@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2380 files, 490,940 lines; 2380 files describe themselves; 25,876 of 26,022 classes and functions are documented.
+2381 files, 491,080 lines; 2381 files describe themselves; 25,881 of 26,027 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,169 lines; 12,556 of 12,634 classes and functions documented
+904 files, 270,250 lines; 12,557 of 12,635 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1057 files, 135,284 lines; 10,880 of 10,948 classes and functions documented
+1058 files, 135,343 lines; 10,884 of 10,952 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1856,6 +1856,7 @@
 - `tests/test_power_module.py`: Unit tests for modules.power.module's pure formatting functions — no Qt event loop needed. Same shape as tests/test_system_health.py's format_system_health test.
 - `tests/test_power_picture.py`: The homestead's power (core/power_picture.py): the essentials a day (his own, else typical and said so), the battery's hours on them, his solar's last 30 days in kWh against them, the generator's line, a load he says kept or taken off, and the questions reaching the tools; and the project picture re
 - `tests/test_power_ready.py`: Power in "how prepared am I?" (core/power_ready.py): fuel read from his records by whole word and size (gas cans, propane by the pound or a unit of pounds, quarts or liters; never a gas grill, a generator, a heater or diesel exhaust fluid), none left skipped, days of running from his generator's bur
+- `tests/test_power_sweep.py`: A sweep of everyday power questions (2026-12-10): a generator's fuel and surging, a space heater on a power station, batteries for an inverter, PWM against MPPT, wiring a 12 V light, charging a car battery from solar and wire from the panels had gone to the model. Each now reaches core/offgrid_rules
 - `tests/test_power_web.py`: Power by voice (DEC-0125): a reading said out loud ("log the propane at 60 percent") is logged through the Power screen's own action, `energy.reading` (core/power_actions.py), so it's undoable. The screen itself is tested in tests/test_web_power.py.
 - `tests/test_preparedness.py`: How ready he is (core/preparedness.py, brainstorm 4.3): days of drinking water from his pantry at a gallon a person a day against his target (the ways water is really stored: sized bottles, gallon jugs, ounces; never coconut water or a filter), days of food from the staples by weight and their calor *(1 undocumented)*
 - `tests/test_presence.py`: What matters now across every app, with why (core/presence.py): it feeds every turn so MIA answers knowing the person's world. The five-places frame it came with (DEC-0044) was undone by Zac, 2026-10-24; the apps are the layout again.

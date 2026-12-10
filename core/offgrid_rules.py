@@ -12,6 +12,9 @@ the cheapest way to build, and a shed's permit; and (a water sweep, 2026-12-10) 
 drink, cleaning a barrel or tank, mosquitoes and algae in one, keeping one from freezing, creek water, and
 shock-chlorinating a well, never a fish tank (bleach kills them). A first-flush diverter's size and the barrels a roof
 fills are worked out from the roof he names (`_roof_sums`).
+And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
+wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
+batteries a 12 V bank needs for it are worked out from its watts (`_inverter_bank`).
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
 battery's runtime and a panel's size are core/power_sums'. Read only.
@@ -55,6 +58,48 @@ RULES = (
      "glazed roofs are best; asphalt shingles shed grit and are a poorer choice to drink from; never treated or tarred wood "
      "shakes, asbestos or lead flashing. Test it for bacteria a few times a year, and check your state's "
      "rules on collecting it."),
+    # power (a power sweep, 2026-12-10: each went to the model)
+    # its burn only, never storing gas for it (the gasoline rule below)
+    (r"\bhow much (?:gas|fuel|gasoline)\b[^?]*\bgenerators?\b[^?]*\b(?:use|burn)s?\b|\bgenerators?\b[^?]*\b(?:use|burn)s?\b"
+     r"[^?]*\b(?:gas|fuel|gasoline)\b",
+     "What a generator burns: a 5,000 to 7,500 W portable about 0.5 to 0.75 gallons of gas an hour at half load, so "
+     "6 to 9 gallons over 12 hours; a 2,000 W inverter generator about 0.1 to 0.2 gallons an hour. The load sets it "
+     "more than the size: half load burns about two-thirds of full. Your manual gives yours; tell MIA your "
+     "generator's gallons an hour and she counts the days your fuel lasts. Refuel only with it off and cool."),
+    (r"\b(?:space )?heaters?\b[^?]*\bpower stations?\b|\bpower stations?\b[^?]*\b(?:space )?heaters?\b",
+     "A space heater draws about 1,500 W on high and 750 W on low, so the power station's continuous output has to "
+     "be more than that, and its battery goes fast: a 1,000 Wh station runs 1,500 W for about 35 minutes, or 750 W "
+     "for about an hour and 10. Heat the person instead: an electric blanket or heated pad (50 to 100 W) runs all "
+     "night on the same station."),
+    (r"\bgenerators?\b[^?]*\b(?:surg\w*|hunt\w*|revving|rev up and down)\b",
+     "A generator surging is most often old gas gumming the carburetor's small jets: drain it, refill with fresh gas "
+     "and stabilizer, and clean the carburetor (or just its main jet). Next: a dirty air filter, low oil, or a sticky "
+     "governor linkage. On an eco-throttle with almost no load some hunting is normal; put a load on it and see. "
+     "Work on it only off and cool, with the plug wire pulled."),
+    (r"\bpwm\b[^?]*\bmppt\b|\bmppt\b[^?]*\bpwm\b",
+     "PWM against MPPT charge controllers: a PWM controller connects the panel straight to the battery, so the panel "
+     "works at the battery's voltage and wastes the rest; it's cheap and fine for a small 12 V panel matched to a "
+     "12 V battery. An MPPT controller turns the panel's extra voltage into extra amps, getting about 20 to 30% more "
+     "in cold weather and letting you wire panels in series on thin wire. Anything over about 200 W, or panels whose "
+     "voltage is well above the battery's, wants MPPT."),
+    (r"\bwire\b[^?]*\b12 ?v(?:olts?)?\b[^?]*\b(?:lights?|lamps?|leds?|bulbs?)\b",
+     "Wiring a 12 V light: battery positive through a fuse right at the battery (sized for the wire, often 5 to 10 A "
+     "for lights), then a switch on the positive side, then the light, and its negative back to the battery's "
+     "negative. 16 or 14 gauge wire covers a few LED lights over 20 ft or so; longer runs a size bigger. Connect the "
+     "battery last, and never leave the fuse out: a short in unfused wire burns."),
+    (r"\bcharg\w*\b[^?]*\b(?:car|truck|tractor|lead[- ]?acid|12 ?v(?:olt)?) batter(?:y|ies)\b[^?]*\bsolar\b|\bsolar\b[^?]*"
+     r"\bcharg\w*\b[^?]*\b(?:car|truck|tractor) batter(?:y|ies)\b",
+     "Yes. A small maintainer panel (5 to 10 W) can plug straight in to keep a battery topped up; anything bigger "
+     "needs a charge controller between the panel and the battery, or it overcharges it. A 100 W panel gives about "
+     "5 to 6 A in full sun, so a half-flat car battery (about 25 Ah down) takes about 5 hours of good sun. Fuse it "
+     "near the battery, and connect the controller to the battery before the panel."),
+    (r"\b(?:gauge|size|thick)\b[^?]*\bwire\b[^?]*\b(?:solar|panels?)\b|\b(?:solar|panels?)\b[^?]*\b(?:charge controller|"
+     r"controller)\b[^?]*\b(?:gauge|size|wire)\b",
+     "Wire from the panels to the charge controller: UV-rated PV wire, sized for the array's short-circuit amps "
+     "times 1.25, and big enough to keep the voltage drop under about 2 to 3%. For one string at 18 to 40 V and "
+     "under 10 A, 10 gauge covers runs up to about 50 ft; a 12 V panel or more amps needs bigger wire fast. Wiring "
+     "panels in series raises the volts and keeps the wire small (with an MPPT controller). Fuse or breaker it at "
+     "the controller, and cover the panels while you connect them: they're live in daylight."),
     # the tank and the barrel (a water sweep, 2026-12-10: each went to the model)
     # never a fish tank: on a homestead with aquaponics, bleach in "the tank" kills the fish
     (r"^(?![^?]*\b(?:fish|aquaponics|aquarium|grow ?beds?|sump)\b)[^?]*\bclean\w*\b[^?]*\b(?:rain ?barrels?|"
@@ -269,11 +314,30 @@ def _roof_sums(said: str) -> Optional[str]:
             f"them at the bottom, or use a bigger tank, and give the last one an overflow away from the house.")
 
 
+def _inverter_bank(said: str) -> Optional[str]:
+    """Pure logic. "How many batteries do I need for a 3000 watt inverter": the amps it draws at full load from a 12,
+    24 and 48 V bank (watts over volts, at about 90% inverter efficiency), and the 100 Ah lithium batteries (each with
+    a 100 A BMS, the usual) a 12 V bank needs to supply that; None when it's not that question or no watts are said."""
+    if not re.search(r"\bbatter(?:y|ies)\b[^?]*\binverter\b", said, re.I):
+        return None
+    found = re.search(r"\b(\d[\d,]*(?:\.\d+)?)\s*-?\s*(k?)(?:w|watts?)\b", said, re.I)
+    if not found:
+        return None
+    watts = float(found.group(1).replace(",", "")) * (1000 if found.group(2) else 1)
+    amps = {v: watts / v / 0.9 for v in (12, 24, 48)}
+    count = max(1, -(-int(amps[12]) // 100))
+    return (f"At full load a {watts:,.0f} W inverter draws about {amps[12]:,.0f} A from a 12 V bank "
+            f"({amps[24]:,.0f} A at 24 V, {amps[48]:,.0f} A at 48 V). A 12 V bank has to deliver that: at least "
+            f"{count} 100 Ah lithium batteries in parallel (each's BMS usually allows 100 A), or a 24 or 48 V bank, "
+            f"which is better past about 2,000 W. How long it runs is a separate sum: ask \"how many amp hours do I "
+            f"need for 3 kWh a day?\". Size the cables and the fuse by the inverter's manual: at 12 V they're thick.")
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The off-grid rule of thumb his words ask about (`RULES`), or the roof's first-flush or barrel sums
     (`_roof_sums`), or None."""
     said = str(words or "")
-    sums = _roof_sums(said)
+    sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
     for pattern, answer in RULES:

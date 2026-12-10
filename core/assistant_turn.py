@@ -4571,6 +4571,23 @@ _OWN_TOOLS = (
                                 r"river|pond|lake)|"
                                 r"how (?:do|should|often should) (?:i|we|you) (?:shock|chlorinate|disinfect|sanitize) "
                                 r"(?:chlorinate )?(?:my|the|a|our) well)\s*[?.!]*\s*$", re.I), True),
+    # power's own shapes (a power sweep, 2026-12-10)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how much (?:gas|fuel|gasoline) (?:does|will|would) (?:a|my|the) (?:portable |inverter )?"
+                                r"generator (?:use|burn)[^?]{0,25}|"
+                                r"can (?:i|we|you) run (?:a|my|the) (?:space )?heater (?:on|off|from) (?:a|my|the) power "
+                                r"station|"
+                                r"why (?:is|does) (?:my|the|our) generator (?:keep )?(?:surg\w*|hunt\w*|revving)[^?]{0,20}|"
+                                r"how many (?:batteries|lithium batteries) (?:do|would|will) (?:i|we) need for (?:a|an|my) "
+                                r"[\d,.]+ ?k?(?:w|watts?)(?: \w+)? inverter|"
+                                r"what(?:'s| is) the difference between (?:a )?(?:pwm and (?:an? )?mppt|mppt and (?:a )?pwm)"
+                                r"(?: charge controllers?| controllers?)?|"
+                                r"how (?:do|should|can) (?:i|we) wire (?:up )?(?:a |an |my )?12 ?v(?:olt)? (?:led )?"
+                                r"(?:lights?|lamps?|bulbs?)|"
+                                r"can (?:i|we|you) charge (?:a|my|the) (?:car|truck|tractor) battery (?:with|from|off) (?:a |my "
+                                r"|the )?solar(?: panels?)?|"
+                                r"what (?:gauge|size) (?:of )?wire (?:do (?:i|we) need )?(?:from|for) (?:my |the )?solar "
+                                r"panels?(?: to (?:my |the )?(?:charge )?controller)?)\s*[?.!]*\s*$", re.I), True),
     # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
     # goats" had asked which person)
     ("know_about", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|else do) you know about|what can you tell me about|what "
