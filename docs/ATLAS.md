@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2348 files, 486,794 lines; 2348 files describe themselves; 25,733 of 25,879 classes and functions are documented.
+2350 files, 487,000 lines; 2350 files describe themselves; 25,743 of 25,889 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-890 files, 267,426 lines; 12,516 of 12,594 classes and functions documented
+891 files, 267,581 lines; 12,521 of 12,599 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -561,6 +561,7 @@
 - `core/paths.py`: Learning paths: how MIA turns a desire into a skill (DEC-0112; Zac, 2026-11-07, after the guitar path: "That whole principle ... should be a principle she uses repeatedly when understanding a desire or interest, planning steps for implementing or improvement, tracking progress, monitoring statistics
 - `core/pathway_manager.py`: Mission Pathways — the user-driven counterpart to the "Discovery" concept from the connective-infrastructure architecture review (deferred, Phase 6: MIA inferring a pattern from history). Here the user picks a skill and MIA hands them a structured, pre-authored sequence of real Missions that build i
 - `core/paycheck_plan.py`: A plan for his next paycheck (the house plan's step 5, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "smart suggestions for me to be able to save each paycheck, monthly, etc and make investing and saving for those goals smooth and part of the routine"). Worked out in code from his ow
+- `core/pedal_power.py`: Electricity from a bicycle and a salvaged generator (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5): a bike on a stand turning a treadmill motor, a direct-drive washer motor, a car alternator or a bike dynamo to charge a battery. The numbers are worked out here, never by the model:
 - `core/person_settings.py`: Settings that belong to a person, not the device (2026-10-01, accounts): how many messages MIA may send you a day, the weekly journal reflection, whether she asks what kind of support you want (and what you usually pick), your trusted contact for the safety floor, and which apps you see first (core/
 - `core/personal_data.py`: Each person's own MIA (2026-10-01, "People and ownership" in docs/ROADMAP.md): MIA is built for any person or household, so what's personal belongs to the person, not the device.
 - `core/personality.py`: MIA's personality in one place (DEC-0067; the guide is docs/design/MIA_VOICE.md). Every prompt that speaks as her takes who she is from here: IDENTITY and CHARACTER. Zac's picks (2026-11-03): a companion, natural humor, independent initiative, with JARVIS's composure, EDITH's capability and Cortana'
@@ -1194,7 +1195,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1039 files, 133,917 lines; 10,777 of 10,845 classes and functions documented
+1040 files, 133,968 lines; 10,782 of 10,850 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1814,6 +1815,7 @@
 - `tests/test_pathway_tool.py`: Unit tests for modules.toolbox.tools.pathway_tool's pure functions, same style as tests/test_intent_tool.py (no Qt event loop, no fixtures).
 - `tests/test_paycheck_plan.py`: The next paycheck's plan (core/paycheck_plan, the house plan's step 5): the bills due before the next payday, the budgets' share, each goal's share and what's left; said, never moved.
 - `tests/test_pc_tools.py`: The home-PC kit (DEC-0022): the readiness check says what's missing, and the model comparison recommends the most accurate model, the faster of two that are about as accurate.
+- `tests/test_pedal_power.py`: Electricity from a bicycle and a salvaged generator (core/pedal_power.py, DEC-0310 S5): the legs' watts and the wheel's speed worked out in code; the safety stops said first (a guard, a diode, a fuse, never past the battery's full voltage for its volts, a treadmill motor's high voltage when it's nam
 - `tests/test_personal_data.py`: Each person's own MIA (core/personal_data.py): conversations, memories, journal, notes, reasons and MIA's message log belong to the person, not the device; the formerly shared files move to the owner once.
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
 - `tests/test_phone_history.py`: Phone conversations in the desktop's History, open screens refreshing after changes made elsewhere (core/main_thread.py, ModuleBase.refresh, MainWindow), and per-turn timings for the phone. A file put in a project from the page: read, listed, and given to her in that project's chats.

@@ -74,7 +74,8 @@
       "rig_water",
       "salvage_part",
       "rig_wind",
-      "rig_hot_water"
+      "rig_hot_water",
+      "rig_pedal"
     ],
     "actions": [
       "energy.reading",
@@ -130,7 +131,8 @@
       "rig_water": "observe",
       "salvage_part": "observe",
       "rig_wind": "observe",
-      "rig_hot_water": "observe"
+      "rig_hot_water": "observe",
+      "rig_pedal": "observe"
     },
     "outside": []
   },

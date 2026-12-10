@@ -555,8 +555,8 @@ def part_said(words: str) -> Optional[str]:
 
 
 def register_improvise_actions(registry) -> None:
-    """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py) and salvage_part (the Power app's, power
-    domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py) and
+    salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
@@ -596,6 +596,19 @@ def register_improvise_actions(registry) -> None:
             "Tell me what you have (an old water heater tank, a drum, a radiator, a glass door) and how big."),
         prompt_arg="question",
         trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
+    from core.pedal_power import rig_pedal
+
+    registry.register(AssistantAction(
+        name="rig_pedal", domain="power",
+        description="Electricity from a bicycle and a salvaged generator (a treadmill motor, a direct-drive washer "
+                    "motor, a car alternator, a bike dynamo): whether it charges his battery, the roller or pulley it "
+                    "needs, what an hour of pedalling gives and runs, and the safety stops first.",
+        parameters=words,
+        handler=lambda c, a: rig_pedal(str(a.get("question") or "")) or (
+            "Tell me the generator you have (a treadmill motor, a washer motor, an alternator) and your battery's "
+            "volts."),
+        prompt_arg="question",
+        trigger_phrases=("bike generator", "bicycle generator", "pedal generator", "pedal power")))
     registry.register(AssistantAction(
         name="salvage_part", domain="power",
         description="What a salvaged part really is and can do: its limits in numbers, what it needs, what it's good "
