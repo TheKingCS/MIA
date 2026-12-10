@@ -8,7 +8,10 @@ where they matter): a composting toilet and humanure, greywater, rainwater for d
 clearances and installing one, lithium against lead-acid batteries, panels in series or parallel, net metering,
 heating and keeping food cold without the grid, the cords a winter takes, water made safe by sunlight, an
 outhouse's siting, keeping meat without a fridge, finding water on his land and how deep a well goes, storing gasoline, a spring house, building a root cellar, a solar oven, a rocket stove,
-the cheapest way to build, and a shed's permit.
+the cheapest way to build, and a shed's permit; and (a water sweep, 2026-12-10) a rain barrel's or a roof's water to
+drink, cleaning a barrel or tank, mosquitoes and algae in one, keeping one from freezing, creek water, and
+shock-chlorinating a well, never a fish tank (bleach kills them). A first-flush diverter's size and the barrels a roof
+fills are worked out from the roof he names (`_roof_sums`).
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
 battery's runtime and a panel's size are core/power_sums'. Read only.
@@ -43,12 +46,60 @@ RULES = (
      "anything from diapers, and don't store it more than a day (it goes septic). A laundry-to-landscape setup is the "
      "simplest; many states have their own rules, some needing no permit for a small one."),
     (r"^(?![^?]*\b(?:garden|plants?|chickens?|animals?|livestock|lawn|trees?)\b)[^?]*?\brain ?water\b[^?]*\b(?:drink\w*|"
-     r"potable|safe to drink)\b|\b(?:drink\w*|potable)\b[^?]*\brain ?water\b|\bfilter\w*\b[^?]*\brain ?water\b",
+     r"potable|safe to drink)\b|\b(?:drink\w*|potable)\b[^?]*\brain ?water\b|\bfilter\w*\b[^?]*\brain ?water\b|"
+     # a rain barrel's water, or water off a roof (a water sweep, 2026-12-10)
+     r"\brain ?barrels?\b[^?]*\b(?:drink\w*|potable|safe to drink)\b|\b(?:drink\w*|potable)\b[^?]*\b(?:rain ?barrels?|roofs?)\b",
      "Rainwater to drink: it's clean falling but picks up bird droppings, dust and the roof's own on the way. A first "
      "flush diverter, a screened, dark, sealed tank, then filtering (sediment, then 1 micron or finer, then carbon) "
      "and disinfecting it every time (UV, boiling 1 minute, or 8 drops of unscented 6% bleach a gallon). Metal or "
-     "glazed roofs are best; skip treated wood shakes. Test it for bacteria a few times a year, and check your state's "
+     "glazed roofs are best; asphalt shingles shed grit and are a poorer choice to drink from; never treated or tarred wood "
+     "shakes, asbestos or lead flashing. Test it for bacteria a few times a year, and check your state's "
      "rules on collecting it."),
+    # the tank and the barrel (a water sweep, 2026-12-10: each went to the model)
+    # never a fish tank: on a homestead with aquaponics, bleach in "the tank" kills the fish
+    (r"^(?![^?]*\b(?:fish|aquaponics|aquarium|grow ?beds?|sump)\b)[^?]*\bclean\w*\b[^?]*\b(?:rain ?barrels?|"
+     r"rain(?:water)? tanks?|(?:water )?storage tanks?|drinking water tanks?|cisterns?|totes?)\b",
+     "Cleaning a rain barrel or tank: empty it, scrub the inside with a brush and soapy water, and rinse. To sanitize "
+     "one that holds drinking water, the CDC's mix is 1 teaspoon of unscented household bleach to a quart of water: "
+     "wet every inside surface with it, let it stand 30 seconds, pour it out and let it air-dry. Never climb into a "
+     "tank or cistern: it's a confined space with no air; clean it from outside with a long brush or a pressure "
+     "washer. Do it once a year, and check the screens and the first flush while you're there."),
+    (r"\bmosquito\w*\b[^?]*\b(?:rain ?barrels?|tanks?|cisterns?|totes?)\b|\b(?:rain ?barrels?|tanks?|cisterns?|"
+     r"totes?)\b[^?]*\b(?:mosquito\w*|wigglers?|larvae)\b",
+     "Mosquitoes in a barrel mean an opening: they go from egg to adult in about a week. Put fine mesh (window "
+     "screen) over every inlet and the overflow and keep the lid tight. For water that's there now: use it on the "
+     "garden within the week, or tip it out. In a barrel only for the garden, a Bti dunk kills the larvae and is safe "
+     "for plants, pets and wildlife; never put one in water you drink."),
+    (r"^(?![^?]*\b(?:fish|aquaponics|aquarium|grow ?beds?|sump|pool|pond)\b)[^?]*(?:\b(?:green|algae|slimy)\b[^?]*\b(?:"
+     r"rain ?barrels?|rain(?:water)? tanks?|(?:water )?storage tanks?|drinking water tanks?|cisterns?|totes?)\b|\b(?:"
+     r"rain ?barrels?|rain(?:water)? tanks?|(?:water )?storage tanks?|drinking water tanks?|cisterns?|totes?)\b[^?]*"
+     r"\b(?:green|algae|slimy)\b)",
+     "Water turning green means light is getting in and algae is growing. Paint the tank or wrap it in something "
+     "opaque (a white tote is clear enough to grow it), and make sure the lid is tight. Drain it, scrub it and "
+     "sanitize it (1 teaspoon of unscented bleach to a quart of water on every surface, then let it dry), then "
+     "refill. Green water isn't for drinking until it's filtered and disinfected; for the garden it's fine."),
+    (r"\b(?:freez\w*|froz\w*)\b[^?]*\b(?:water tanks?|tanks?|rain ?barrels?|cisterns?|totes?)\b|\b(?:water tanks?|"
+     r"rain ?barrels?|cisterns?|totes?)\b[^?]*\b(?:freez\w*|froz\w*)\b",
+     "Keeping water from freezing: a rain barrel is easiest emptied before the first hard freeze, its downspout "
+     "turned back to the drain and its valve left open, or it splits. A tank you need all winter: bury it below "
+     "frost, or set it in a shed or against the house and wrap it in insulation, with the pipes and valve wrapped "
+     "and heat-taped. A stock tank heater or a tank de-icer keeps the animals' water open; plug it into a GFCI "
+     "outlet. Moving water and a big volume freeze slowest."),
+    (r"^(?!.*\b(?:after|boil\w*|filter\w*|treat\w*)\b)[^?]*\bcan (?:i|we|you) (?:drink|use)\b[^?]*\b(?:creeks?|streams?|"
+     r"rivers?|ponds?|lakes?)\b",
+     "Not untreated, even clear water from a fast mountain stream: Giardia, Cryptosporidium and bacteria come from "
+     "animals upstream, and you can't see them. Filter it (a filter rated for those, or settle and strain cloudy "
+     "water through cloth), then boil it a full minute, or 8 drops of unscented 6% bleach a gallon and 30 minutes. "
+     "A pond or a creek below fields can also carry farm chemicals that boiling won't take out; a spring or a well "
+     "tested by a lab is better for every day."),
+    (r"\b(?:shock\w*|chlorinat\w*|disinfect\w*|sanitiz\w*)\b[^?]*\bwells?\b",
+     "Shock chlorinating a well, by your county health department's or extension's sheet for the amount (it goes by "
+     "the well's depth and width): bypass any filter or softener, mix unscented household bleach with water and pour "
+     "it down the casing, then run a hose from a tap back into the casing until you smell chlorine, to wash its "
+     "walls. Run every tap, hot and cold, until each smells of it, then leave it 12 to 24 hours unused. Flush it out "
+     "through a hose onto gravel or a ditch, away from the septic, the garden and any creek, until the smell is gone, "
+     "then have it lab-tested for coliform a week or two later. Never mix bleach with anything with ammonia, and keep "
+     "the well head open air while you work."),
     (r"\b(?:how many|how much)\b[^?]*\bsquare f(?:ee|oo)t\b[^?]*\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b|\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b[^?]*\b(?:heat|"
      r"warm)\b[^?]*\bsquare f(?:ee|oo)t\b",
      "What a wood stove heats, roughly: a small one (about 1.5 to 2 cubic feet of firebox) about 500 to 1,200 square "
@@ -192,9 +243,39 @@ RULES = (
 )
 
 
+def _roof_sums(said: str) -> Optional[str]:
+    """Pure logic. The two roof questions worked out from the roof he names (core/rain_catchment.py's `roof_sqft` and
+    `gallons`): a first-flush diverter's gallons (core/salvage_rain_path.py's `first_flush_gallons`) and how many
+    55-gallon barrels an inch of rain off it fills; None when it's neither, or no roof size is given."""
+    flush = re.search(r"\bfirst[- ]?flush\b", said, re.I)
+    barrels = re.search(r"\bhow many\b[^?]*\b(?:rain ?barrels?|barrels?|drums?)\b", said, re.I)
+    if not (flush or barrels):
+        return None
+    from core import rain_catchment, salvage_rain_path
+
+    sqft = rain_catchment.roof_sqft(said)
+    if not sqft:
+        return None
+    inch = rain_catchment.gallons(sqft, 1)
+    if flush:
+        size = salvage_rain_path.first_flush_gallons(sqft)
+        return (f"For a {sqft:,.0f} square foot roof, a first-flush diverter that dumps about {size:g} gallons: about "
+                f"1 gallon for each 100 square feet, never less than 2. In 4-inch pipe that's about "
+                f"{size / 0.65:.0f} ft (it holds about 0.65 gallons a foot); in 3-inch, about {size / 0.37:.0f} ft. "
+                f"Give it a slow drain at the foot so it's empty for the next rain.")
+    count = -(-inch // 55)
+    return (f"A {sqft:,.0f} square foot roof gives about {inch:,.0f} gallons from each inch of rain (0.623 gallons a "
+            f"square foot an inch, 80% kept), so about {count:.0f} 55-gallon barrels fill in a 1-inch rain. Link "
+            f"them at the bottom, or use a bigger tank, and give the last one an overflow away from the house.")
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The off-grid rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic. The off-grid rule of thumb his words ask about (`RULES`), or the roof's first-flush or barrel sums
+    (`_roof_sums`), or None."""
     said = str(words or "")
+    sums = _roof_sums(said)
+    if sums:
+        return sums
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer

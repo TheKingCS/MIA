@@ -2851,7 +2851,13 @@ _OWN_TOOLS = (
     ("water_to_store", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) store (?:drinking )?water(?: long[- ]"
                                   r"term| for (?:emergencies|years|an emergency))?)\s*[?.!]*\s*$", re.I), True),
     ("bleach_for_water", re.compile(r"^\s*(?:hey mia,? )?(?:how much bleach (?:to|do (?:i|we) (?:need to|use to)|should (?:i|we) "
-                                    r"use to) (?:purify|treat|disinfect|clean) (?:drinking )?water|how (?:long|old) (?:does|"
+                                    r"use to) (?:purify|treat|disinfect|clean) (?:drinking )?water|"
+                                    # into a tank or an amount, or a gallon's (a water sweep, 2026-12-10)
+                                    r"how much bleach (?:do (?:i|we) |should (?:i|we) |to )?(?:put|add|use|need)?\s*(?:in|into|"
+                                    r"for|per) (?:a |an |my |the |each |every )?(?:\d[\d,.]* ?(?:-?gallons?|gal|liters?|litres?)"
+                                    r"(?: of water)?(?: (?:water )?(?:tank|barrel|drum|tote|cistern|jug))?|(?:water )?(?:tank|"
+                                    r"barrel|drum|tote|cistern)|gallon of water|gallon)(?: of water)?(?: to make it (?:safe|"
+                                    r"drinkable)(?: to drink)?)?|how (?:long|old) (?:does|"
                                     r"can|will) (?:a (?:gallon|bottle|jug) of )?(?:household |liquid )?bleach (?:last|keep|"
                                     r"stay good)(?: for (?:treating|"
                                     r"purifying) water)?|does bleach (?:expire|go bad|lose (?:its )?strength))\s*[?.!]*\s*$",
@@ -4545,6 +4551,26 @@ _OWN_TOOLS = (
                                 r"solar (?:oven|cooker)|rocket (?:stove|mass heater)|cheapest|permits?)\b)\s*(?:hey mia,? )?"
                                 r"(?:how (?:do|does|can|should|would|far|big|many|much|deep) |what(?:'s| is| are) |can (?:i|we|you) |"
                                 r"is |should (?:i|we) |do (?:i|we) need )[^?]{3,70}?\s*[?.!]*\s*$", re.I), True),
+    # the barrel, the tank, the roof's first flush, the creek and the well's shock (a water sweep, 2026-12-10): each
+    # question's own shape, never the bare noun ("how much water do we keep in the rain barrels" is her records')
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"(?:is|can (?:i|we|you)) [^?]{0,30}\b(?:drink\w*|potable)\b[^?]{0,30}\b(?:rain ?barrels?|"
+                                r"roofs?)\b[^?]*|is (?:my |the )?rain ?barrel water (?:safe|ok|okay|good) to drink|"
+                                r"how (?:big|long|much) [^?]{0,30}\bfirst[- ]?flush\b[^?]*|"
+                                r"how many (?:rain )?(?:barrels|drums) [^?]{0,40}\broof\b[^?]*|"
+                                # never "the water tank" or "the tank": on a homestead with fish it can be the aquaponics tank, where
+                                # bleach kills them (the everyday corpus keeps "how do I clean the water tank" out)
+                                r"how (?:do|should|often should) (?:i|we|you) clean (?:a|my|the|our) (?:rain ?barrel|rain(?:water)? tank|(?:water )?storage tank|drinking water tank|cistern|tote)s?|"
+                                r"(?:my|the|our) (?:rain ?barrel|rain(?:water)? tank|(?:water )?storage tank|drinking water tank|cistern|tote)s? (?:has|have|is full of|is "
+                                r"crawling with) (?:mosquito\w*|wigglers|larvae)|"
+                                r"(?:the water in )?(?:my|the|our) (?:rain ?barrel|rain(?:water)? tank|(?:water )?storage tank|drinking water tank|cistern|tote)s? (?:is|are|has|"
+                                r"have|turned|went|going|is turning) (?:green|slimy|full of algae)|"
+                                r"how (?:do|can|should) (?:i|we) keep (?:my|the|our) (?:rain ?barrel|(?:water )?tank|cistern|"
+                                r"tote)s? from freezing|"
+                                r"can (?:i|we|you) drink (?:the )?water (?:from|out of|in) (?:the|a|my|our) (?:creek|stream|"
+                                r"river|pond|lake)|"
+                                r"how (?:do|should|often should) (?:i|we|you) (?:shock|chlorinate|disinfect|sanitize) "
+                                r"(?:chlorinate )?(?:my|the|a|our) well)\s*[?.!]*\s*$", re.I), True),
     # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
     # goats" had asked which person)
     ("know_about", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|else do) you know about|what can you tell me about|what "
