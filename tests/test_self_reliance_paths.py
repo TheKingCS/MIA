@@ -137,7 +137,7 @@ def test_soap_scum_or_wax_on_the_car_are_no_craft_lessons(words):
     ("how do I can tuna", ("preserving", "canner")), ("how do I can in an instant pot", ("preserving", "canner")),
     # a water bath asked of green beans is core/canning_times' plain no since the ninety-sixth sweep
     # (tests/test_ninety_sixth_sweep.py), never the canner's lesson
-    ("how do I know if my canned food is safe", ("preserving", "canner")),
+    # a jar's safety is core/kitchen_making's own answer since the preservation sweep (tests/test_preserving_sweep.py)
     ("how do I pickle eggs", ("preserving", "pickle")), ("how do I make pickles", ("preserving", "pickle")),
     ("how much space do chickens need", ("chickens", "space")),
     ("how many chickens in a 4x8 coop", ("chickens", "space")), ("how do I vent a coop", ("chickens", "space")),
@@ -165,5 +165,7 @@ def test_the_canning_answers_carry_the_safety_steps():
     assert "refrigerator-only" in eggs
     pot = lesson_answer.reply(None, "how do I can in an instant pot")
     assert "not a pressure canner" in pot
-    doubtful = lesson_answer.reply(None, "how do I know if my canned food is safe")
-    assert "Never taste a jar" in doubtful
+    from core import kitchen_making  # a jar's safety moved there, with its signs and never tasting (2026-12-10)
+
+    doubtful = kitchen_making.making_food(None, "how do I know if my canned food is safe")
+    assert "Never taste" in doubtful and "botulism" in doubtful
