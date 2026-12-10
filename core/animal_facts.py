@@ -13,7 +13,7 @@ land-grant extension guides, said as typical:
 - **Lifespans** (`LIFESPAN`): how long each lives, and its productive years.
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
-  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **when to order chicks**
+  **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
   (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
@@ -182,6 +182,17 @@ HENS_WITHOUT = ("Hens can live a few days without feed, but even a day or two wi
                 "stop laying sooner. Going away, leave more feed than they'll eat (about 1/4 lb a hen a day) and "
                 "double the water, in two waterers in the shade so one tipped over isn't all of it, or have someone "
                 "check them each day.")
+# a sweep of homestead trouble, 2026-12-10: each went to the model
+EGGS_GOOD = ("Telling if an egg is still good: set it in a bowl of water. Lies flat on the bottom, fresh; stands on end, "
+             "older but fine to eat cooked; floats, throw it out. Crack any doubtful one into a cup first: a bad one "
+             "smells. Unwashed eggs keep about 2 weeks on the counter and 3 months or more in the fridge; once washed, "
+             "keep them in the fridge (the USDA's rule) and use them within about 5 weeks.")
+BEES_SWARM = ("A swarm is the old queen and half the bees looking for a new home, and it's the calmest bees ever get: "
+              "full of honey, they rarely sting. Don't spray them. If it's yours, catch it: an empty hive box or a "
+              "cardboard box under the cluster, one hard shake of the branch, and leave the box till dusk so the rest "
+              "walk in (the queen inside keeps them). Not a beekeeper: call a local beekeepers' club, most keep a "
+              "swarm list and come free. Anyone allergic to stings stays well away. To stop the next one: give the "
+              "hive room before spring, or split it.")
 ORDER_CHICKS = ("Order chicks in January or February: hatcheries sell out of the popular breeds early. Chicks arriving "
                 "in March to May are feathered and outside by early summer and laying by fall (about 18 to 24 weeks); "
                 "have the brooder set up and at 95 F the day before they come.")
@@ -413,7 +424,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
     with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
-    water in a freeze, hens left without food or water (`HENS_WITHOUT`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
+    water in a freeze, hens left without food or water (`HENS_WITHOUT`), an egg still good (`EGGS_GOOD`), bees swarming
+    (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own)."""
     today = today or date.today()
@@ -470,6 +482,11 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:chickens?|hens?|flock|coop)\b", said, re.I) and re.search(r"\bwater\w*\b[^?]*\bfreez\w*|"
                                                                                 r"\bfreez\w*\b[^?]*\bwater", said, re.I):
         return WATER_FROZEN
+    if re.search(r"\b(?:eggs?)\b[^?]*\b(?:still good|gone bad|go bad|bad|fresh|rotten|float\w*|old)\b|\bfloat test\b", said,
+                 re.I) and not re.search(r"\b(?:sell|price|cost|charge|lay\w*|hatch\w*|incubat\w*)\b", said, re.I):
+        return EGGS_GOOD
+    if re.search(r"\b(?:bees?|hives?)\b[^?]*\bswarm\w*\b|\bswarm\w*\b[^?]*\b(?:bees?|hives?|tree|branch)\b", said, re.I):
+        return BEES_SWARM
     if re.search(r"\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|last|survive|be left|live|manage)\b[^?]*\bwithout (?:any )?"
                  r"(?:food|feed|water)\b", said, re.I):  # a survival sweep, 2026-12-10: it went to the model
         return HENS_WITHOUT

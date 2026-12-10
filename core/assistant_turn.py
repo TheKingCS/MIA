@@ -2518,6 +2518,10 @@ _OWN_TOOLS = (
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
+        # a sweep of homestead trouble, 2026-12-10: eggs still good, bees swarming
+        r"how (?:do|can) (?:i|you|we) (?:tell|know) if (?:my |the |an? )?eggs? (?:is |are )?(?:still good|bad|fresh|rotten)|"
+        r"(?:is|are) (?:my |the |these |this )?eggs? (?:still good|bad|fresh|rotten|ok(?:ay)? to eat)|"
+        r"(?:my |the |our )?bees (?:are|is|just) swarm\w*|(?:there(?:'s| is) )?a swarm of bees(?: [^?]{0,40})?|"
         # a survival sweep, 2026-12-10: hens without food or water
         r"how long (?:can|will|do|does|could) (?:my |the |our )?(?:chickens|hens|chicken|hen|flock) (?:go|last|survive|"
         r"be left|live)(?: for)? without (?:any )?(?:food|feed|water)(?: (?:or|and) (?:food|feed|water))?|"
@@ -4733,6 +4737,12 @@ _OWN_TOOLS = (
                             re.I), True),
     # the power out: a generator's place and hookup, pipes, a phone, cooking (a survival sweep, 2026-12-10), only
     # when core/fix_rules has the answer
+    # a hot battery, solar not charging, an electric fence, a septic backing up (a sweep of homestead trouble,
+    # 2026-12-10), only when core/fix_rules has the checks
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:is|are|does|do|won'?t|isn'?t|aren'?t) )?(?:my |the |our )?(?:"
+                            r"batter(?:y|ies)|battery bank|solar(?: panels?)?|panels|charge controller|electric fence|fence "
+                            r"charger|fence energi[sz]er|septic(?: tank| system)?|toilets?|drains?)\b[^?]{0,80}\s*[?.!]*\s*$",
+                            re.I), True),
     # well water that smells of rotten eggs or turns cloudy after rain (a sweep of homestead trouble, 2026-12-10)
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|is|did) )?(?:my |the |our )?(?:well |tap |hot |drinking )?"
                             r"water\b[^?]{0,60}\b(?:smells?|stinks?|reeks?|tastes?|smelling|cloudy|muddy|murky|brown|dirty|"

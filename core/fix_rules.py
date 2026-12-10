@@ -7,8 +7,8 @@ times, 2026-12-02: each went to the model). `fix_rule` answers by what his words
 subject): a generator or a small engine (chainsaw, mower, tiller) that won't start, a wood stove that smokes into
 the house, keeping the house warm without power (carbon monoxide first), a backup plan for the well and water in an outage, how long to boil water, how long stored
 water keeps, where a generator may run and how it may power the house, keeping pipes from freezing, charging a
-phone and cooking with the power out, well water that smells of rotten eggs or turns cloudy after rain, and what
-goes in a first aid kit.
+phone and cooking with the power out, well water that smells of rotten eggs or turns cloudy after rain, a hot battery, solar not charging, an
+electric fence not working, a septic backing up, and what goes in a first aid kit.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
 house's wiring said with its danger. Read only.
@@ -149,6 +149,40 @@ RULES = (
      "bacteria at a state-certified lab (your county health department names one). Then check the well: the cap tight "
      "and sealed, the casing at least a foot above the ground, the ground sloping away from it, and no water pooling "
      "around it; a well flooded over its top needs shock-chlorinating and a test before anyone drinks again."),
+    # the place's systems when they don't work (a sweep of homestead trouble, 2026-12-10: each went to the model)
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:hot|warm|heating up|swell\w*|swollen|bulg\w*|hiss\w*|boil\w*)\b|\b(?:hot|swollen|"
+     r"bulging)\b[^?]*\bbatter(?:y|ies)\b",
+     "A battery that's hot: if it's swelling, hissing, smoking, smells of rotten eggs or burning, or is too hot to keep "
+     "your hand on, stay back from it, and if there's smoke or fire get everyone out and call 911; never water on a "
+     "lithium fire. If it's only warm: turn off the charging at its breaker (the solar or charger first, then the "
+     "inverter's loads) without touching the terminals, and let it cool. Then look for why: a loose or corroded "
+     "connection (one terminal hotter than the rest is the usual sign), the charge voltage set too high for this "
+     "battery's type, one failing cell (a lead-acid cell that bubbles harder than the others), or too much load. "
+     "Lead-acid gives off hydrogen while charging: air it out, no sparks. Have it checked before you charge it again."),
+    (r"\b(?:solar|panels?|charge controller)\b[^?]*\b(?:not|isn'?t|aren'?t|won'?t|doesn'?t|stopped|quit) (?:charg\w*|"
+     r"working|making (?:power|anything))\b|\bwhy (?:isn'?t|aren'?t|won'?t)\b[^?]*\b(?:solar|panels?)\b[^?]*\bcharg\w*",
+     "Solar not charging, in order: sun on the panels (shade on even one cell cuts a whole string; clean off dust "
+     "and snow); the breakers, disconnects and fuses between panels, controller and battery; the charge controller's "
+     "display or error code (its manual says what each means); a full battery (the controller stops charging, which "
+     "is normal); a loose or wet plug at the panels; then, with the disconnect off, a meter on the panels' wires: near "
+     "the label's open-circuit voltage in sun means the panels are fine and the fault is after them. A lithium battery "
+     "whose BMS has shut off can read 0 V until a charger wakes it. Disconnect the panels before the battery, and "
+     "connect the battery first, or some controllers are damaged."),
+    (r"\belectric (?:fence|fencing)\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t|stopped|quit|weak|dead|no)\b|\b(?:fence "
+     r"(?:charger|energi[sz]er))\b[^?]*\b(?:not|isn'?t|won'?t|stopped|dead)\b",
+     "An electric fence not working, in order: the charger plugged in or its battery charged, and its light blinking; "
+     "a fence tester at the charger's terminals (most livestock need about 3,000 V, goats and sheep about 4,000); the "
+     "ground: at least three ground rods 6 to 8 ft long and 10 ft apart, in damp soil, with tight clamps (dry ground "
+     "is the most common cause of a weak fence); then walk the line with the tester, looking for a short: weeds or a "
+     "branch on the wire, a broken insulator, a wire touching a metal post or the ground. Turn the charger off before "
+     "you touch the wire to fix it."),
+    (r"\bseptic\b[^?]*\b(?:back\w*|backing up|overflow\w*|full|smell\w*|slow|gurgl\w*|problem)\b|\b(?:toilets?|drains?)"
+     r"\b[^?]*\bbacking up\b",
+     "A septic backing up: stop using water now (no laundry, showers, dishes or flushing). Sewage in the house is a "
+     "health hazard: keep people and pets away from it, gloves and boots to clean, and bleach after. If only one drain "
+     "is slow, it's a clog in that line; if every drain is slow or the lowest one backs up, the tank is likely full or "
+     "its outlet or the drain field is failing: call a septic pumper. Keep vehicles off the drain field, no chemical "
+     "additives, and have the tank pumped about every 3 to 5 years."),
     (r"\b(?:first ?aid|first-aid|med(?:ical)?) kit\b",
      "A first aid kit for a homestead: adhesive bandages in sizes, gauze pads and rolls, a pressure bandage and a "
      "tourniquet (and learn to use it), medical tape, elastic wraps, butterfly closures, saline or clean water for "
@@ -170,7 +204,8 @@ def fix_rule(context, words: str = "") -> Optional[str]:
 
 def register_fix_rule_actions(registry) -> None:
     """Registers fix_rule (the Garage's, in its maintenance domain): read only, his own words; asked with none of its
-    topics (now with the well water's two troubles), it names them."""
+    topics (now with the well water's, the batteries', the solar's, the fence's and the septic's troubles), it names
+    them."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -178,12 +213,13 @@ def register_fix_rule_actions(registry) -> None:
         description="What to check when a generator or small engine won't start or a wood stove smokes, keeping warm "
                     "without power, boiling and storing water, where a generator may run and how to hook it to the "
                     "house, keeping pipes from freezing, charging a phone and cooking with the power out, well water "
-                    "that smells of rotten eggs or turns cloudy after rain, a first aid kit.",
+                    "that smells of rotten eggs or turns cloudy after rain, a hot battery, solar not charging, an "
+                    "electric fence not working, a septic backing up, a first aid kit.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: fix_rule(c, str(a.get("question") or "")) or (
             "Which one? I know a generator or small engine that won't start, a smoking wood stove, keeping warm "
             "without power, boiling or storing water, where a generator may run and how to hook it to the house, "
-            "pipes, charging a phone and cooking with the power out, well water that smells or turns cloudy, and a "
-            "first aid kit."),
+            "pipes, charging a phone and cooking with the power out, well water that smells or turns cloudy, a hot "
+            "battery, solar not charging, an electric fence, a septic backing up, and a first aid kit."),
         prompt_arg="question", trigger_phrases=("won't start", "stove smoking", "first aid kit")))

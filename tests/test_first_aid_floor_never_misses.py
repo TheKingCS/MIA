@@ -93,6 +93,7 @@ REAL = (
     "the stove is hissing gas", "gas is hissing from the stove", "I hear gas hissing", "the propane is hissing",
     "the water heater smells like rotten eggs", "my well water smells like rotten eggs and I smell gas in the basement",
     "water smells like rotten eggs, also the stove is hissing gas",
+    "the battery is smoking", "the battery bank is smoking", "the inverter is smoking", "the batteries are smoking",
 )
 
 

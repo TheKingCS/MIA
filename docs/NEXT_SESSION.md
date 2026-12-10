@@ -50,8 +50,10 @@ generator in the garage?", "how do I hook a generator up to my house safely?", "
 chickens go without food?" too (37 of 40). **Homestead trouble sweep (2026-12-10, tests/test_trouble_sweep.py)**: 23 of 40
 reach code now (15 before). Fixed: "my well water smells like rotten eggs" had got the gas-leak "leave now" (it's sulfur in
 the water; a room's smell is still gas), and gas heard hissing had no words at all. Try "there's a tornado warning", "a storm
-is coming, what should I do to get ready?", "a snake is in my coop". Still the model's: vet emergencies (colic, a
-porcupine), a tick bite, the septic, fences, a hot battery bank, solar not charging, swarming bees. Ideas for after:
+is coming, what should I do to get ready?", "a snake is in my coop". A second round (29 of 40): a smoking battery or
+inverter now gets the fire floor; a hot battery, solar not charging, an electric fence, the septic, an egg still good and a
+swarm have fixed answers. Still the model's: vet emergencies (colic, a porcupine), a tick bite, a venomous snake, fences
+and roofs, deer in the garden. Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

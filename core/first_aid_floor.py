@@ -75,7 +75,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"\b(?:is|are|'s|s|was|were) (?:still )?burning\b|\b\w+s burning\b|"
                         r"\bflames?\b.{0,25}\b(?:coming|in the|out of|from|everywhere|shooting|spreading)\b|"
                         r"\b(?:there are|there'?s|i see|we see|see) (?:\w+ )?flames\b|\ba fire (?:started|broke out)\b|"
-                        r"\b(?:outlet|plug|cord|wire|wiring|panel|toaster|microwave|dryer|motor|heater|appliance|charger)s?"
+                        r"\b(?:outlet|plug|cord|wire|wiring|panel|toaster|microwave|dryer|motor|heater|appliance|charger|"
+                        # a battery bank or an inverter smoking (a sweep of homestead trouble, 2026-12-10: no words)
+                        r"batter(?:y|ie)|battery bank|inverter|power station|e-?bike battery)s?"
                         r" (?:is |are |'s )?smoking\b|\bsmells? (?:like |of )smoke\b|\bsmoke everywhere\b|"
                         r"\bsmoke alarms?\b.{0,40}\b(?:smoke|flames?|fire|going|blaring|beeping|sounding|woke)\b|"
                         r"^\s*(?:help\W*)?fire\b|\b(?:house|garage|kitchen|barn|shop|brush|grass|chimney|grease|"

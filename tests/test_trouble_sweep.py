@@ -5,7 +5,9 @@ heard hissing had no words at all, and the trouble her tables already had first 
 The emergency floor (core/first_aid_floor) stays wide: only the water's own smell is taken out, and the hissing is
 added; the well water's two troubles are core/fix_rules'; the animals' (something killing the hens, a pecked hen, a
 snake in the coop, a dog after the goats) core/animal_care's, by a route that never takes a request; a tornado
-warning is shelter now (core/storm_ready.TORNADO_NOW) and "a storm is coming" the storm checklist.
+warning is shelter now (core/storm_ready.TORNADO_NOW) and "a storm is coming" the storm checklist. A second round:
+a battery or inverter smoking is a fire on the floor, and a hot battery, solar not charging, an electric fence, a
+septic backing up (core/fix_rules), an egg still good and bees swarming (core/animal_facts) reach code.
 """
 
 from types import SimpleNamespace
@@ -14,7 +16,7 @@ import tools.cloud_tests as ct
 
 ct.stub_missing()
 
-from core import animal_care, assistant_turn as at, first_aid_floor, fix_rules, storm_ready  # noqa: E402
+from core import animal_care, animal_facts, assistant_turn as at, first_aid_floor, fix_rules, storm_ready  # noqa: E402
 
 ROUTED = [
     ("my well water smells like rotten eggs", "fix_rule"),
@@ -25,9 +27,17 @@ ROUTED = [
     ("how do I tell if a hen is egg bound?", "animal_care"),
     ("a dog keeps chasing my goats", "animal_care"),
     ("a snake is in my coop", "animal_care"),
+    # the second round
+    ("the battery bank is getting hot", "fix_rule"),
+    ("my solar panels aren't charging", "fix_rule"),
+    ("my electric fence isn't working", "fix_rule"),
+    ("my septic is backing up", "fix_rule"),
+    ("how do I tell if eggs are still good?", "animal_facts"),
+    ("my bees are swarming", "animal_facts"),
 ]
 
-REQUESTS = ["remind me to vaccinate the goats tomorrow", "add trim goat hooves to my list",
+REQUESTS = ["the batteries are full", "my battery is at 80 percent", "how much should I sell eggs for?",
+            "remind me to vaccinate the goats tomorrow", "add trim goat hooves to my list",
             "schedule worming the goats for friday", "how many eggs did my chickens lay this week?"]
 
 
@@ -42,9 +52,9 @@ def test_each_trouble_question_from_the_sweep_reaches_the_tool_with_its_first_st
         assert _routed(said) == tool, said
 
 
-def test_a_request_about_the_animals_is_never_taken_for_a_care_question():
+def test_a_request_or_a_reading_is_never_taken_for_a_trouble_question():
     for said in REQUESTS:
-        assert _routed(said) != "animal_care", said
+        assert _routed(said) not in ("animal_care", "fix_rule", "animal_facts"), said
 
 
 def test_the_waters_own_smell_of_rotten_eggs_is_sulfur_and_a_rooms_is_still_gas():
@@ -76,3 +86,18 @@ def test_a_tornado_warning_is_shelter_now_and_a_storm_coming_is_the_checklist():
     assert storm_ready.TORNADO_NOW.startswith("Take shelter now") and "mobile home" in storm_ready.TORNADO_NOW
     storm = at._STORM_READY.match("a storm is coming, what should I do to get ready?")
     assert storm and storm.group("coming") == "storm"
+
+
+def test_a_smoking_battery_is_a_fire_and_a_hot_one_gets_its_dangers_first():
+    for said in ("the battery is smoking", "the battery bank is smoking", "the inverter is smoking"):
+        assert first_aid_floor.detect(said) == "fire", said
+    hot = fix_rules.fix_rule(None, "the battery bank is getting hot")
+    assert hot.startswith("A battery that's hot: if it's swelling") and "never water on a lithium fire" in hot
+    assert "connect the battery first" in fix_rules.fix_rule(None, "my solar panels aren't charging")
+    assert "Turn the charger off" in fix_rules.fix_rule(None, "my electric fence isn't working")
+    assert "stop using water now" in fix_rules.fix_rule(None, "my septic is backing up")
+
+
+def test_eggs_and_a_swarm_get_their_fixed_answers():
+    assert "floats, throw it out" in animal_facts.say(SimpleNamespace(), "how do I tell if eggs are still good?")
+    assert "Don't spray them" in animal_facts.say(SimpleNamespace(), "my bees are swarming")
