@@ -370,6 +370,7 @@ _PREPARED = {  # argument: (setting, lowest, highest, whole number, how it's sai
     "battery_kwh": ("power.battery_kwh", 0.1, 500, False, "battery kWh"),
     "well_depth_ft": ("land.well_depth_ft", 1, 2000, False, "feet down to the water in the well"),
     "creek_fall_ft": ("land.creek_fall_ft", 0.5, 1000, False, "feet the creek falls across the land"),
+    "creek_gpm": ("land.creek_gpm", 0.5, 100000, False, "gallons a minute the creek runs in its driest month"),
     "average_wind_mph": ("land.average_wind_mph", 1, 40, False, "mph average wind"),
 }
 
@@ -378,7 +379,7 @@ def _action_set_preparedness(context, arguments: dict) -> str:
     """Sets what "how prepared am I?" counts with: how many people, the target days, and his generator's burn rate,
     hours a day and fuel (core/preparedness.py, core/power_ready.py), and the cords of firewood a winter takes him
     (core/firewood.py), and the roof he catches rain from (core/water_budget.py), and his land for salvage builds
-    (core/improvise.land_records: the water's depth in his well, his creek's fall, his average wind, and his battery
+    (core/improvise.land_records: the water's depth in his well, his creek's fall and flow, his average wind, and his battery
     bank's volts, 12, 24 or 48). A propane rate in pounds an hour
     (`generator_lb_per_hour`, as manuals give it) is turned to gallons; "gas" or "petrol" is gasoline, "LP" propane.
     Each is checked against a sensible range; one out of range is said and not kept. His battery bank's chemistry
@@ -541,7 +542,7 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
     """Registers food_for_a_year (core/preparedness.year_supply), debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
-    market_offer (what he has to sell, core/market_offer.py), set_preparedness (his battery bank's chemistry and volts too, and his land for salvage builds: his well's water depth, creek's fall and average wind), homestead_paying (whether it paid for
+    market_offer (what he has to sell, core/market_offer.py), set_preparedness (his battery bank's chemistry and volts too, and his land for salvage builds: his well's water depth, creek's fall and flow and average wind), homestead_paying (whether it paid for
     itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
@@ -797,6 +798,7 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
             "battery_volts": {"type": "number", "description": "His battery bank's volts: 12, 24 or 48."},
             "well_depth_ft": {"type": "number", "description": "Feet down to the water in his well, at rest."},
             "creek_fall_ft": {"type": "number", "description": "Feet his creek falls across his land."},
+            "creek_gpm": {"type": "number", "description": "Gallons a minute his creek runs in its driest month."},
             "average_wind_mph": {"type": "number", "description": "His site's average wind, mph."}},
             "required": []},
         handler=_action_set_preparedness,

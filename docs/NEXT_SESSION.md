@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S4)*
+*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S5)*
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
@@ -25,7 +25,8 @@ walkthrough built:** "Build a windmill from salvage" (core/salvage_wind_path.py)
 finished by evidence (his average wind, the generator's volts spun at a known speed, the first charge's amps counted).
 **S5 started:** solar water heating (core/solar_heat.py, `rig_hot_water`) and pedal power (core/pedal_power.py,
 `rig_pedal`), a rocket cookstove (core/rocket_stove.py, `rig_rocket`) and a gravity sand filter (core/water_filter.py,
-`rig_filter`): S5's list is done. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
+`rig_filter`): S5's list is done. **S6:** power from a creek (core/hydro_power.py, `rig_hydro`), with his creek's
+flow kept beside its fall ("my creek runs 40 gallons a minute"). Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

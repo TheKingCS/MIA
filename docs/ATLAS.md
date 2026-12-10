@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2354 files, 487,404 lines; 2354 files describe themselves; 25,760 of 25,906 classes and functions are documented.
+2356 files, 487,703 lines; 2356 files describe themselves; 25,775 of 25,921 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-893 files, 267,881 lines; 12,527 of 12,605 classes and functions documented
+894 files, 268,122 lines; 12,536 of 12,614 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -387,6 +387,7 @@
 - `core/house_sums.py`: A house's and a yard's everyday materials sums and rules of thumb, in code (a house and garage sweep, 2026-12-02: each went to the model, and "how many sheets of drywall for a 12 by 12 room?" had been answered as a stud wall):
 - `core/household_manager.py`: Households (2026-10-01, docs/ROADMAP.md "People and ownership"): MIA is built for anyone, so nothing is shared between people unless they choose it. Every new account starts in a household of its own. Two people share the household things (calendar, kitchen, budget, maintenance, builds, inventory, t
 - `core/household_routines.py`: The Household's web screen (web/household.html; the design canvas's Household, DEC-0113): the household's routines (recurring-mission templates in the "Household" category: laundry, dishes, the trash), each with its current occurrence (today's, or this week's for a weekly one), how far along it is a
+- `core/hydro_power.py`: Power from a creek with salvaged parts (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"): a pipe from higher up the creek to a nozzle on a homemade cup wheel, a centrifugal pump run backwards, or an old-style water wheel, turning a salvaged gener
 - `core/id_wallet.py`: The ID wallet (DEC-0129 follow-up, Zac 2026-11-08 00:25: "IDs and passports securely and safely stored and legally used or pulled up... same with insurance cards, registrations"). In Security.
 - `core/imports.py`: Bring your life with you (2026-10-01): a new person shouldn't start from an empty MIA. Three common exports from other apps:
 - `core/improvise.py`: Matching the salvaged parts he has to the job, with the physics in code (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1, the water side). "I could take the water pump out of an old truck for my 30 ft well" gives, for each pump he names, whether it works, works only if something is done, or won't, with the
@@ -1197,7 +1198,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1042 files, 134,072 lines; 10,793 of 10,861 classes and functions documented
+1043 files, 134,130 lines; 10,799 of 10,867 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1616,6 +1617,7 @@
 - `tests/test_hundred_twenty_seventh_sweep.py`: Producing things, through a whole turn (a sweep, 2026-12-03): "how much yeast for 5 gallons of beer?" got a loaf's yeast (now core/kitchen_sums.BREW_YEAST), "what welder should I buy for the farm?" got the projects' needs (now the shop rule it already had), and a maple boil's hours, hard cider, a si
 - `tests/test_hundred_twenty_sixth_sweep.py`: A whole-turn sweep (2026-12-03) found these going to the model: how much rice to store for a family (now core/preparedness._one_staple, one staple's row of the year, for months too), pectin for a batch and cheese's time (core/making_facts), the best dog for a homestead (core/animal_care), and egg pr
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
+- `tests/test_hydro_power.py`: Power from a creek built from salvage (core/hydro_power.py, DEC-0310): the water's power, the pipe and the wheel's speed worked out in code; half the creek left in it; the safety stops said first (never unloaded, the water's rights, working in a creek, the pipe's pressure only where there's a pipe, 
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
 - `tests/test_import_properties.py`: Importing properties into Real Estate (tools/import_properties.py): each is upserted by a generic name key (so an existing "Oak Rd" is matched by "Oak Dr", never duplicated), role maps to type/status, rent and provenance are carried, and a shared or unknown loan balance is never fabricated into a pe

@@ -4184,6 +4184,10 @@ _OWN_TOOLS = (
                                  r")?inverter (?:do (?:i|we) need|should (?:i|we) get|for|to run)[^?]{0,60}?\s*[?.!]*\s*$",
                                  re.I), True),
     # other power sources and a battery's years (a sweep, 2026-12-02: these went to the model); never a price or a permit
+    # power from a creek built from salvage (core/hydro_power.rig_hydro, DEC-0310), only when it answers: building one
+    # or a salvaged generator named; how much a creek could give stays micro_hydro's
+    ("rig_hydro", re.compile(r"^[^?]{0,160}\b(?:micro ?hydro|hydro|water ?wheel|creek|stream|brook|pelton)\b[^?]{0,160}"
+                             r"\s*[?.!]*\s*$", re.I), True),
     ("micro_hydro", re.compile(r"^(?=[^?]*\b(?:micro ?hydro|hydro ?(?:turbine|power|electric\w*|generator)|water ?(?:wheel|"
                                r"turbine)|creek|stream|brook)\b)(?=[^?]*\b(?:power|electricity|watts?|kwh|hydro)\b)"
                                r"(?![^?]*\b(?:cost|costs|price|buy|permit|legal|fish\w*|pump\w*|deeper|ponds?|money|lose|"
@@ -6511,7 +6515,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter, power from a creek or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -6648,7 +6652,9 @@ def _own_tool_for(context, said: str):
 
             if (_kw.cup_weight if name == "cup_weight" else _kw.kitchen_swap)(context, said) is None:
                 continue  # an ingredient its tables know, never "I don't have any money"
-        if name in ("rig_water", "rig_wind", "rig_hot_water", "rig_pedal", "rig_rocket", "rig_filter", "salvage_part"):
+        if name in ("rig_water", "rig_wind", "rig_hot_water", "rig_pedal", "rig_rocket", "rig_filter", "rig_hydro",
+                    "salvage_part"):
+            from core import hydro_power as _hp
             from core import improvise as _im
             from core import pedal_power as _pp
             from core import rocket_stove as _rs
@@ -6657,6 +6663,7 @@ def _own_tool_for(context, said: str):
 
             if {"rig_water": _im.rig_water, "rig_wind": _im.rig_wind, "rig_hot_water": _sh.rig_hot_water,
                 "rig_pedal": _pp.rig_pedal, "rig_rocket": _rs.rig_rocket, "rig_filter": _wf.rig_filter,
+                "rig_hydro": _hp.rig_hydro,
                 "salvage_part": _im.part_said}[name](said) is None:
                 continue  # a pump and a source, or a part, core/improvise knows (DEC-0310)
         if name == "water_rule":

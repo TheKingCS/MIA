@@ -281,14 +281,15 @@ def _pump_verdict(part: sp.Part, job: Job, drives: list[sp.Part]) -> str:
 LAND = {  # what MIA keeps of his land (core/person_settings, set by set_preparedness): name -> setting
     "well_depth_ft": "land.well_depth_ft",
     "creek_fall_ft": "land.creek_fall_ft",
+    "creek_gpm": "land.creek_gpm",
     "average_wind_mph": "land.average_wind_mph",
     "battery_volts": "power.battery_volts",
 }
 
 
 def land_records(context) -> dict:
-    """His land as MIA keeps it (S4): the well's water depth, the creek's fall, the average wind and the battery
-    bank's volts (`LAND`, his own settings), and his town's elevation in feet from the forecast kept with the weather
+    """His land as MIA keeps it (S4): the well's water depth, the creek's fall and flow, the average wind and the
+    battery bank's volts (`LAND`, his own settings), and his town's elevation in feet from the forecast kept with the weather
     (core/weather.card, never fetched for this). Only what's known; {} without a context."""
     if context is None:
         return {}
@@ -556,7 +557,8 @@ def part_said(words: str) -> Optional[str]:
 
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
-    rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
+    (core/hydro_power.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
@@ -598,7 +600,19 @@ def register_improvise_actions(registry) -> None:
         trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
     from core.pedal_power import rig_pedal
     from core.rocket_stove import rig_rocket
+    from core.hydro_power import rig_hydro
     from core.water_filter import rig_filter
+
+    registry.register(AssistantAction(
+        name="rig_hydro", domain="power",
+        description="Power from his creek built from salvage: what its fall and flow give (half the creek left in "
+                    "it), the pipe, a cup wheel, a pump run backwards or a water wheel for that fall, whether a "
+                    "salvaged generator charges at the wheel's speed, and the safety stops first.",
+        parameters=words,
+        handler=lambda c, a: rig_hydro(str(a.get("question") or ""), land_records(c)) or (
+            "Tell me your creek's fall (feet) and flow (gallons a minute), and the generator you have."),
+        prompt_arg="question",
+        trigger_phrases=("build a water wheel", "homemade micro hydro", "creek generator")))
 
     registry.register(AssistantAction(
         name="rig_filter", domain="power",
