@@ -555,8 +555,9 @@ def part_said(words: str) -> Optional[str]:
 
 
 def register_improvise_actions(registry) -> None:
-    """Registers rig_water, rig_wind and salvage_part (the Power app's, power domain): read only; the two rigging
-    tools fill what his words leave out from his land records (`land_records`)."""
+    """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py) and salvage_part (the Power app's, power
+    domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -583,6 +584,18 @@ def register_improvise_actions(registry) -> None:
             "tower would be from the battery."),
         prompt_arg="question",
         trigger_phrases=("build a windmill", "build a wind turbine", "homemade wind turbine")))
+    from core.solar_heat import rig_hot_water
+
+    registry.register(AssistantAction(
+        name="rig_hot_water", domain="power",
+        description="Hot water from the sun out of salvaged parts: a batch heater from an old water heater's tank, a "
+                    "black drum as a solar shower, a radiator or a glass door worked in: how warm it gets in summer "
+                    "and winter, and the safety stops first (relief valve, scalding, weight, frost, tempered glass).",
+        parameters=words,
+        handler=lambda c, a: rig_hot_water(str(a.get("question") or "")) or (
+            "Tell me what you have (an old water heater tank, a drum, a radiator, a glass door) and how big."),
+        prompt_arg="question",
+        trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
     registry.register(AssistantAction(
         name="salvage_part", domain="power",
         description="What a salvaged part really is and can do: its limits in numbers, what it needs, what it's good "

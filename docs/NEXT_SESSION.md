@@ -23,7 +23,8 @@ rectifier, a car alternator is told it's a poor wind generator. **S4 built:** hi
 mph", "my battery bank is 24 volts" are kept (set_preparedness) and used when he leaves them out. **Windmill
 walkthrough built:** "Build a windmill from salvage" (core/salvage_wind_path.py), five stages in Water and power, each
 finished by evidence (his average wind, the generator's volts spun at a known speed, the first charge's amps counted).
-**Next: S5** (solar water heating, filters, rocket stove, pedal power). Try on the PC: "I could take the
+**S5 started:** solar water heating (core/solar_heat.py, `rig_hot_water`). **Next:** filters, a rocket stove, pedal
+power. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
 

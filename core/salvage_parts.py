@@ -30,7 +30,8 @@ class Part:
     carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds the rest: a
     store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water pump" is a
     coolant circulator), "not_water" when it must never pump water, "volts_per_rpm" and "generator" for what makes
-    power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock."""
+    power when it's spun (a treadmill motor, a direct-drive washer motor), "blades" for blade stock, "glazing" for glass
+    that can cover a solar collector."""
 
     key: str
     name: str
@@ -283,6 +284,15 @@ PARTS: tuple[Part, ...] = (
          good_for=("a light, or slowly charging a phone through a USB regulator",),
          never_for=("charging a car battery or running a pump (3 W is tiny)",),
          volts="6 V AC", watts=3, extras={"generator": "a bicycle dynamo"}),
+    Part("glass_door", "a sliding glass door's panel",
+         ("sliding glass doors?", "patio doors?", "glass doors?", "storm doors?", "old windows?", "window glass",
+          "storm windows?"),
+         "material", "a big sheet of glass; a door's is tempered (marked in a corner) and often double-glazed",
+         needs=("checking the corner for the tempered mark before it faces the weather",),
+         good_for=("glazing a solar water heater, a cold frame or a greenhouse",),
+         never_for=("plain window glass facing hail or kids: it breaks into knife-edged shards",),
+         dangers=("a door panel weighs 50 to 100 lb and shatters if an edge is knocked: carry it upright, two people",),
+         extras={"glazing": True}),
     Part("pvc_pipe", "PVC pipe (for blades)",
          ("pvc pipe", "pvc", "drain pipe", "sewer pipe"),
          "material", "plastic pipe; cut lengthwise, a 6 to 10 in pipe gives curved blades already shaped like a "
