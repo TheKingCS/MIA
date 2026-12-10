@@ -4733,6 +4733,10 @@ _OWN_TOOLS = (
                             re.I), True),
     # the power out: a generator's place and hookup, pipes, a phone, cooking (a survival sweep, 2026-12-10), only
     # when core/fix_rules has the answer
+    # well water that smells of rotten eggs or turns cloudy after rain (a sweep of homestead trouble, 2026-12-10)
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|is|did) )?(?:my |the |our )?(?:well |tap |hot |drinking )?"
+                            r"water\b[^?]{0,60}\b(?:smells?|stinks?|reeks?|tastes?|smelling|cloudy|muddy|murky|brown|dirty|"
+                            r"silty)\b[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |our )?power(?:'s| is| went) out,? )?(?:how (?:do|can|should|would) "
                             r"(?:i|we)|can (?:i|we)|is it (?:ok|okay|safe|alright) to|should (?:i|we))\b[^?]{0,120}\b(?:"
                             r"generators?|pipes?|phones?|cook\w*|charg\w*)\b[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
@@ -5006,6 +5010,22 @@ _OWN_TOOLS = (
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:build|make|keep|get) (?:a |the |my |"
                                 r"our )?(?:chickens?'? |hens'? |coop |flock'?s? )?(?:water(?:er)?s?|drinkers?) (?:that "
                                 r"(?:won'?t|doesn'?t) freeze|from freezing|unfrozen|thawed)\s*[?.!]*\s*$", re.I), True),
+    # trouble with the animals the sweep found, each said its own way, only when core/animal_care has the first steps
+    # (a sweep of homestead trouble, 2026-12-10: "something is killing my chickens at night", "a snake is in my coop"
+    # went to the model); never a request ("remind me to vaccinate the goats")
+    ("animal_care", re.compile(r"^(?!\s*(?:hey mia,? )?(?:please )?(?:remind|add|log|record|note|schedule|set|put|sell|buy|"
+                               r"order|move|make|create|write|track|mark|plan|start)\b)\s*(?:hey mia,? )?(?:"
+                               r"[^?]{0,40}\b(?:something|an? animal|a predator)\b[^?]{0,40}\bkill\w*\b[^?]{0,20}\b(?:my |the "
+                               r"|our )?(?:chickens?|hens?|birds?|ducks?)\b|"
+                               r"(?=[^?]*\b(?:blood\w*|bleed\w*)\b)[^?]{0,60}\b(?:chickens?|hens?|birds?|others|flock)\b[^?]{0,60}"
+                               r"\bpeck\w*\b|"
+                               r"(?:there(?:'s| is) )?(?:a )?snakes? (?:is |are |got )?(?:in|inside|at|near|around|under) (?:my |the |"
+                               r"our )?(?:coop|hen ?house|nest(?:ing)? box(?:es)?|chickens?|barn)\b|"
+                               r"(?:a |the |my neighbou?r'?s? )?dogs? (?:keeps? |is |are |has been |have been )?(?:chas\w*|attack\w*|"
+                               r"kill\w*|going after|after) (?:my |the |our )?(?:goats?|sheep|chickens?|hens?|cows?|cattle|"
+                               r"calves|livestock|ducks?|pigs?)\b|"
+                               r"(?:how (?:do|can) (?:i|we) (?:tell|know) if )?(?:my |a |the )?(?:hen|chicken) (?:is |might be |"
+                               r"seems )?egg[- ]?bound\b)[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
     ("animal_care", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:get rid of|keep out|control|stop) (?:the )?(?:mice|"
                                r"rats|rodents) (?:in|out of|from|around) (?:the|my|our) (?:barn|coop|chicken coop|hen ?house|"
                                r"feed room|run)\s*[?.!]*\s*$", re.I), True),
@@ -5499,7 +5519,18 @@ _STORM_READY = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:prepared|ready) am i
                           r"(?:to get ready )?(?:before|for)|how (?:do|should|can) (?:i|we) (?:get ready|prepare|prep) for) "
                           r"(?:a |an |the )?(?:big |bad )?(?P<kind>(?:winter |ice |snow )?storm|snowstorm|"
                           r"thunderstorm|blizzard|ice storm|hurricane|tornado|power outage|outage)(?: this weekend| this week|"
-                          r" tomorrow| tonight)?\s*[?.!]*\s*$", re.I)
+                          r" tomorrow| tonight)?\s*[?.!]*\s*$|"
+                          # "a storm is coming, what should I do to get ready?" (a sweep of homestead trouble, 2026-12-10)
+                          r"^\s*(?:hey mia,? )?(?:there(?:'s| is) )?(?:a |an |the )?(?:big |bad )?(?P<coming>(?:winter |ice |snow )?"
+                          r"storm|snowstorm|thunderstorm|blizzard|ice storm|hurricane)(?: is)? (?:coming|on (?:the|its) way|"
+                          r"headed (?:our|my) way|forecast)(?: (?:this weekend|this week|tomorrow|tonight))?(?:,? (?:what "
+                          r"(?:should|do|can) (?:i|we) do(?: to get ready)?|how (?:do|should) (?:i|we) (?:get ready|"
+                          r"prepare)|get me ready))?\s*[?.!]*\s*$", re.I)
+# a tornado warning now: shelter first (core/storm_ready.TORNADO_NOW; a sweep of homestead trouble, 2026-12-10)
+_TORNADO_NOW = re.compile(r"^\s*(?:hey mia,? )?(?:(?:there(?:'s| is) |we have |we've got |we got )?(?:a |the )?tornado "
+                          r"(?:warning|siren|sirens|emergency|is coming|coming|on the ground|headed (?:our|my|this) way)|"
+                          r"the (?:tornado )?sirens? (?:are|is) (?:going off|sounding|on))(?:,? (?:what (?:do|should) "
+                          r"(?:i|we) do|help))?\s*[?.!]*\s*$", re.I)
 _CUT_BACK = re.compile(r"^\s*(?:hey mia,? )?(?:so\s+|ok(?:ay)?,?\s+)?(?:where|what) (?:can|could|should) (?:i|we) (?:(?:cut back|spend "
                        r"less|save money)(?: on| back on)?(?: spending| money)?|(?:cut|trim)(?: back)? (?:on )?(?:spending|"
                        r"money|costs|expenses))(?: this month)?\s*[?.!]*\s*$|"
@@ -5674,8 +5705,9 @@ def _own_tool_reply(context, prompt: str):
     electric bill" that bill of his marked paid (mark_bill_paid; never twice for one time round, and "pay the electric
     bill" is what's due and how to mark it, since she pays nothing),
     "where can I cut back?" his chosen spending against
-    his usual and his recurring bills (core/money_periods.cut_back), "how prepared am I for a winter storm?" the checklist
-    from his records (core/storm_ready.ready_for), "cancel the dentist appointment" that event of his, or a question first (core/reminders_view.cancel_event), "I practiced for 30 minutes today" a session on
+    his usual and his recurring bills (core/money_periods.cut_back), "how prepared am I for a winter storm?" (or "a storm
+    is coming, what should I do?") the checklist from his records (core/storm_ready.ready_for), "there's a tornado
+    warning" shelter now (core/storm_ready.TORNADO_NOW), "cancel the dentist appointment" that event of his, or a question first (core/reminders_view.cancel_event), "I practiced for 30 minutes today" a session on
     his
     course (log_practice: the course named whole, never "guitar hero"; unnamed only as "practiced", never a day or a
     game), "the tenant paid $1800 today" rent on his rental or investment property (record_rental_income; never his own rent,
@@ -6197,16 +6229,21 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't say where to cut back")
             return None
+    if _TORNADO_NOW.match(said):  # a tornado warning now: shelter, in fixed words, before anything else
+        from core import storm_ready
+
+        return storm_ready.TORNADO_NOW
     storm = _STORM_READY.match(said)
     if storm:  # "how prepared am I for a winter storm?": the checklist from his records (core/storm_ready.ready_for)
         from core import storm_ready
 
         try:
-            if storm.group("kind").lower().endswith("outage"):  # the outage plan's first steps (core/outage_plan)
+            kind = (storm.group("kind") or storm.group("coming")).lower()
+            if kind.endswith("outage"):  # the outage plan's first steps (core/outage_plan)
                 from core import outage_plan
 
                 return outage_plan.reply(context, "be ready for a power outage")
-            return storm_ready.ready_for(context, storm.group("kind").lower())
+            return storm_ready.ready_for(context, kind)
         except Exception:
             log.exception("Couldn't say how ready he is")
             return None

@@ -6,7 +6,8 @@ The animals' care, first steps when one is off, and the usual numbers, in code (
 to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the
 urgent first): a bloated goat or cow (a vet's emergency, said first), an egg-bound hen, a sneezing chicken, feather
 loss, a goat, pig or rabbit off its feed, the normal temperatures (`TEMPS`), trimming goat hooves, goats' vaccines, a
-cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens at night, a goat fence, chickens and
+cow in heat, a goat's pregnancy, bottle-feeding a kid, flies, what kills chickens at night, a pecked
+bleeding hen, a snake in the coop, a dog after the animals, a goat fence, chickens and
 ducks together, what chickens shouldn't eat, plants poisonous to goats, when to rotate a pasture, and mice or rats in the barn or coop.
 
 First steps and usual figures, said as such and never a diagnosis: a sick animal's real answer is a vet's, and where
@@ -80,6 +81,28 @@ RULES = (
      "the state poultry lab or a vet can tell you which it is (cheap, often free), and don't sell birds or hatching "
      "eggs until you know. Sudden deaths, or a swollen or purple comb and wattles, can be bird flu: report it to the "
      "state veterinarian or USDA (1-866-536-7593) right away. " + _VET),
+    # a sweep of homestead trouble, 2026-12-10: each went to the model
+    (r"\b(?:chickens?|hens?|birds?|flock|others)\b[^?]*\bpeck\w*\b[^?]*\b(?:blood\w*|wound\w*|bleed\w*|raw|open)\b|"
+     r"\b(?:blood\w*|bleed\w*|wound\w*)\b[^?]*\b(?:chickens?|hens?)?\b[^?]*\bpeck\w*\b",
+     "A pecked, bleeding hen: take her out of the flock now and keep her apart until it heals, since chickens keep "
+     "picking at anything red and can kill her. Rinse the wound with saline or clean water, then a wound spray made "
+     "for poultry that colours it purple or blue so it doesn't look red to them. Then find why: too little room (about "
+     "4 sq ft a bird inside, 10 in the run), boredom (things to scratch in, greens), too little protein, a bully, or "
+     "mites. A deep wound, or one that smells or swells, is a vet's."),
+    (r"\bsnakes?\b[^?]*\b(?:coop|hen ?house|nest(?:ing)? box\w*|chickens?|eggs?|barn)\b|\b(?:coop|nest(?:ing)? box\w*|"
+     r"hen ?house)\b[^?]*\bsnakes?\b",
+     "A snake in the coop is usually a rat snake after eggs or chicks, and most are harmless to people. Keep back "
+     "about 6 ft and don't pick it up unless you're sure what it is; with a long-handled tool or a broom, steer it "
+     "into a bin and carry it well away, or call your state's wildlife agency or a local snake removal service, "
+     "especially if it could be a venomous kind where you live. Then: collect eggs every day, and close gaps "
+     "bigger than 1/4 in with hardware cloth. If someone is bitten, call 911 and keep them still."),
+    (r"\bdogs?\b[^?]*\b(?:chas\w*|attack\w*|kill\w*|bit\w*|after|running)\b[^?]*\b(?:goats?|sheep|chickens?|hens?|"
+     r"cows?|cattle|calves|livestock|animals|ducks?|pigs?)\b",
+     "A dog after your animals: get them in or behind a fence now, and if one is hurt, a vet. If it's a neighbour's "
+     "dog, tell them and write down each time it happens; if it keeps on, or you don't know whose it is, call animal "
+     "control. Most states make the dog's owner pay for livestock it hurts, and each state has its own law on what "
+     "you may do to protect them: ask animal control or the county extension office what yours says. A fence with "
+     "a hot wire low on the outside, or a guardian animal, stops most dogs."),
     (r"\b(?:chickens?|hens?|roosters?|flock)\b[^?]*\b(?:losing|lost|missing|pulling|pecking (?:out )?)\s*(?:their |her |his )?"
      r"feathers?\b|\bfeathers?\b[^?]*\b(?:falling out|missing|bald)\b[^?]*\b(?:chickens?|hens?)\b|\bbald (?:spots?|backs?)\b"
      r"[^?]*\b(?:chickens?|hens?)\b",
@@ -148,7 +171,8 @@ RULES = (
      "predators (tiny wasps, released monthly from spring), sticky traps and jug traps, fans in the barn, and a "
      "feed-through larvicide for cattle or horses. On the animals, only a spray or pour-on labeled for that species "
      "(a cattle product can be wrong for goats), and never on dairy animals without checking the milk withdrawal."),
-    (r"\b(?:what|who)\b[^?]*\b(?:kill\w*|ate|eating|taking|getting)\b[^?]*\b(?:chickens?|hens?|birds?|ducks?)\b",
+    (r"\b(?:what|who|something|an? animal|a predator)\b[^?]*\b(?:kill\w*|ate|eating|taking|getting)\b[^?]*\b(?:chickens?|"
+     r"hens?|birds?|ducks?)\b",
      "Reading what got the birds: head gone and the body left inside the run, a raccoon (they reach through wire) or "
      "an owl; many killed with bites at the neck and little eaten, a weasel or mink (they get in through a 1 inch gap) "
      "or a dog; one bird gone with a few feathers, a fox (dawn and dusk), a coyote or a hawk (by day); eggs gone with "

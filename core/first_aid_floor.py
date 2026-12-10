@@ -97,7 +97,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "heat; never water."),
     ("gas", re.compile(r"\b(?:smell|smells|smelling|smelled|reeks?|reeking|stinks?|odor|odour)\b.{0,15}\b(?:gas|propane|"
                        r"natural gas|rotten eggs?)\b(?!\s+(?:station|prices?|mileage|tank fill))|\b(?:gas|propane)\s+"
-                       r"(?:smell|odou?r|leak\w*|is leaking|leaking)\b|\bleaking (?:gas|propane)\b|\bhissing (?:from|at|by) "
+                       r"(?:smell|odou?r|leak\w*|is leaking|leaking|(?:is )?hissing)\b|\b(?:leaking|hissing) (?:gas|propane)\b|\bhissing (?:from|at|by) "
                        r"the (?:gas|propane)\b|\b(?:hit|cut|broke|nicked|damaged|dug into|dug up|ruptured|punctured) "
                        r"(?:a |the |our )?gas (?:line|pipe|main)\b|\bgas (?:line|pipe|main) (?:is |was |has )?(?:broken|"
                        r"broke|cut|hit|damaged|leaking|ruptured|burst|split)\b|\bleft the gas on\b|\bgas (?:is )?in the "
@@ -279,6 +279,12 @@ _FIGURE = re.compile(r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|tips
                      r"cold|wet)| when it'?s (?:wet|raining|snowing|windy)| with wet wood| without (?:matches|a lighter))\b|"
                      r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to) (?:build|start|mak(?:e|ing)|light)(?:ing)? (?:a |"
                      r"the )?campfire\b|"
+                     # the water itself smelling of rotten eggs is sulfur in a well, never a gas leak (a sweep of
+                     # homestead trouble, 2026-12-10: "my well water smells like rotten eggs" got "leave now"); only the
+                     # water's own words: "the water heater smells like rotten eggs" and "the kitchen smells of rotten
+                     # eggs" still count
+                     r"\b(?:well |tap |hot |cold |drinking |faucet |shower |sink )?water (?:smells?|stinks?|reeks?|"
+                     r"tastes?|smelling)(?: like| of)? (?:rotten eggs?|sulfur|sulphur)\b|"
                      r"\b(?:i'm|i am|we're|you're|they're|you are)\s+on fire\s+(?:today|lately|"
                      r"this (?:week|month|season|year))\b|\bfire[- ](?:roasted|grilled|cooked|baked|pit|place|works?|"
                      r"wood|starter|drill)\b|\b(?:camp|bon)fires?\b|\bburning (?:question|sensation|desire|calories|"

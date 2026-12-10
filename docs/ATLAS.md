@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2376 files, 490,187 lines; 2376 files describe themselves; 25,856 of 26,002 classes and functions are documented.
+2377 files, 490,376 lines; 2377 files describe themselves; 25,864 of 26,010 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-903 files, 269,696 lines; 12,554 of 12,632 classes and functions documented
+903 files, 269,793 lines; 12,554 of 12,632 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1207,7 +1207,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1054 files, 135,004 lines; 10,862 of 10,930 classes and functions documented
+1055 files, 135,096 lines; 10,870 of 10,938 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2134,6 +2134,7 @@
 - `tests/test_trip_map_view.py`: Unit tests for gui.trip_map_view's pure functions (project_to_scene_xy, compute_bounds), same style as tests/test_navigation_module.py — no Qt event loop, no QGraphicsScene/View instantiated.
 - `tests/test_trip_packing.py`: A trip's packing list from the last one (core/trip_packing.py, brainstorm round 17): a new trip names the last trip of the same kind with a list, and "copy the packing list" puts its items on, unpacked, never twice. *(1 undocumented)*
 - `tests/test_trip_route.py`: A trip's route and checkpoints on the web and by voice (core/trip_route.py, core/assistant_trip_route_actions.py): stops from saved waypoints, "arrived" logged now, the legs walked, an out-and-back route, undo, the glasses' On The Trail panel, and a trip's log with its weather.
+- `tests/test_trouble_sweep.py`: A sweep of homestead trouble (2026-12-10): forty "something's wrong on the place" questions went through whole turns with a stubbed model. A smell of rotten eggs in the well water had been taken for a gas leak ("leave now"), gas heard hissing had no words at all, and the trouble her tables already h
 - `tests/test_turn_harness.py`: Turns through the real engine with a scripted model (roadmap 2.8, 2026-11-10): the server built on the real headless context (build_core_context), the real model manager with a backend that replies from a script, and the real tools. Each test says what was asked, what the model "chose", and checks w
 - `tests/test_turn_trace.py`: Turn traces (DEC-0067, core/turn_trace.py): one line per turn, how it was answered and how long it took; never a private turn, never a password.
 - `tests/test_twentieth_sweep.py`: The twentieth live sweep (2026-12-01): "I want to save $5000 by summer" is a savings goal and "how much a week is that?" its week (core/savings_goals); a freezer making a noise or going warm is fixed steps, the meat first (core/home_trouble); winter eggs and their light are code even with no flock l

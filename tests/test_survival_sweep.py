@@ -4,7 +4,8 @@ through whole turns with a stubbed model; the ones the code could answer, or sho
 Each is routed by `core.assistant_turn._own_tool_for` (so the gates run too), or answered by core/outage_plan's
 `reply` for the fridge; the new answers (core/fix_rules: a generator's place and hookup, pipes, a phone, cooking;
 core/offgrid_rules: cords a winter, water by sunlight, an outhouse, gasoline, meat without a fridge, finding water,
-a well's depth; core/preparedness: food for weeks or months; core/animal_facts: hens without food or water) carry their safety lines; and questions that only
+a well's depth; core/preparedness: food for weeks or months; core/animal_facts: hens without food or water)
+and well water smelling of rotten eggs is never the emergency floor's gas leak carry their safety lines; and questions that only
 sound like them stay with their own tools.
 """
 
@@ -102,3 +103,11 @@ def test_hens_without_food_or_water_put_water_first_and_lifespan_stays_its_own()
     said = animal_facts.say(SimpleNamespace(), "how long can my hens go without water?")
     assert "water matters more" in said and "molt" in said
     assert "lives 5 to 10 years" in animal_facts.say(SimpleNamespace(), "how long do chickens live?")
+
+
+def test_well_water_that_smells_of_rotten_eggs_is_never_a_gas_leak():
+    from core import first_aid_floor
+
+    for said in ("my well water smells like rotten eggs", "the hot water smells like rotten eggs"):
+        assert first_aid_floor.detect(said) is None, said
+    assert first_aid_floor.detect("the kitchen smells like rotten eggs") == "gas"

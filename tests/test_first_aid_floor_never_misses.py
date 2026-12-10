@@ -88,6 +88,11 @@ REAL = (
     "he cut his finger off my god", "dad cut his thumb off the saw", "he cut his hand off of the bandsaw",
     "she's pouring blood in the scene of the accident",
     "we were watching a movie and he started gushing blood from his nose",
+    # a sweep of homestead trouble (2026-12-10): gas heard hissing had no words, and a smell of rotten eggs that isn't
+    # the water's own stays one
+    "the stove is hissing gas", "gas is hissing from the stove", "I hear gas hissing", "the propane is hissing",
+    "the water heater smells like rotten eggs", "my well water smells like rotten eggs and I smell gas in the basement",
+    "water smells like rotten eggs, also the stove is hissing gas",
 )
 
 

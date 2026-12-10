@@ -17,6 +17,7 @@ progress), phones and power banks charged, and "the power went out" to start the
 (core/outage.py). With no storm in three days, that's said with the days' weather.
 
 `ready_for` is "how prepared am I for a winter storm?": the checklist from his records, whatever the forecast.
+`TORNADO_NOW` is a tornado warning now: take shelter, in fixed words.
 
 Facts from the forecast and his records; the model only phrases them.
 """
@@ -100,6 +101,16 @@ def checklist(context, forecast: dict = None) -> list[str]:
     lines.append("Charge phones and power banks. If the power goes, tell me \"the power went out\" and I'll keep "
                  "the clock on the food.")
     return lines
+
+
+# A tornado warning now: shelter first, in fixed words (the National Weather Service's guidance; a sweep of homestead
+# trouble, 2026-12-10: "there's a tornado warning" went to the model)
+TORNADO_NOW = ("Take shelter now: the lowest floor, a basement or storm cellar if you have one, else a small inside "
+               "room with no windows (a closet, a bathroom or a hallway), as many walls between you and outside as you "
+               "can. Get under something sturdy and cover your head and neck with your arms, a mattress or helmets. "
+               "In a mobile home, a camper or a car, get out now to a sturdy building or a storm shelter; caught "
+               "outside, lie flat in a low ditch and cover your head. Leave the animals: there's no time. Stay "
+               "sheltered until the warning is over, and keep a phone or weather radio with you for it.")
 
 
 def ready_for(context, kind: str = "storm") -> str:

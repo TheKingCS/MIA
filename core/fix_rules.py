@@ -7,7 +7,8 @@ times, 2026-12-02: each went to the model). `fix_rule` answers by what his words
 subject): a generator or a small engine (chainsaw, mower, tiller) that won't start, a wood stove that smokes into
 the house, keeping the house warm without power (carbon monoxide first), a backup plan for the well and water in an outage, how long to boil water, how long stored
 water keeps, where a generator may run and how it may power the house, keeping pipes from freezing, charging a
-phone and cooking with the power out, and what goes in a first aid kit.
+phone and cooking with the power out, well water that smells of rotten eggs or turns cloudy after rain, and what
+goes in a first aid kit.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
 house's wiring said with its danger. Read only.
@@ -131,6 +132,23 @@ RULES = (
      "to build a rocket stove\"), and a solar oven on a sunny day. Bring a pot to a boil, then wrap it in blankets "
      "or a cooler (retained-heat cooking) to finish beans and rice with little fuel; canned food is already cooked. "
      + _CO),
+    # well water gone wrong (a sweep of homestead trouble, 2026-12-10: each went to the model, and a smell of rotten
+    # eggs had been taken for a gas leak; core/first_aid_floor now leaves the water's own smell alone)
+    (r"\bwater\b[^?]*\b(?:smells?|stinks?|reeks?|tastes?|smelling)\b[^?]*\b(?:rotten eggs?|sulfur|sulphur)\b",
+     "Water that smells of rotten eggs is hydrogen sulfide, from the ground or from sulfur bacteria, not a gas leak. "
+     "Only the hot water: usually the water heater's magnesium anode rod reacting; an aluminum-zinc anode rod (or a "
+     "powered one) fixes it, and flushing the tank helps. All the water: shock-chlorinate the well by your county "
+     "health department's sheet, and if it comes back, a filter made for it (an air-injection iron and sulfur "
+     "filter, or a chlorinator). Strong enough to smell is usually not a health risk at that level, but have the well "
+     "tested for bacteria anyway, since the same bacteria can mean the well is open to the surface. If the smell is "
+     "in the air of a room and not the water, treat it as gas: get out and call from outside."),
+    (r"\b(?:well |tap |drinking )?water\b[^?]*\b(?:cloudy|muddy|murky|brown|dirty|silty)\b[^?]*\b(?:rain\w*|storm|flood\w*)\b|"
+     r"\b(?:rain\w*|storm|flood\w*)\b[^?]*\b(?:well |tap |drinking )?water\b[^?]*\b(?:cloudy|muddy|murky|brown|dirty|silty)\b",
+     "Well water that turns cloudy after rain means surface water is getting into the well, and germs can come with "
+     "it. Don't drink it until it's tested: boil it a full minute, or use bottled water. Have it tested for coliform "
+     "bacteria at a state-certified lab (your county health department names one). Then check the well: the cap tight "
+     "and sealed, the casing at least a foot above the ground, the ground sloping away from it, and no water pooling "
+     "around it; a well flooded over its top needs shock-chlorinating and a test before anyone drinks again."),
     (r"\b(?:first ?aid|first-aid|med(?:ical)?) kit\b",
      "A first aid kit for a homestead: adhesive bandages in sizes, gauze pads and rolls, a pressure bandage and a "
      "tourniquet (and learn to use it), medical tape, elastic wraps, butterfly closures, saline or clean water for "
@@ -152,19 +170,20 @@ def fix_rule(context, words: str = "") -> Optional[str]:
 
 def register_fix_rule_actions(registry) -> None:
     """Registers fix_rule (the Garage's, in its maintenance domain): read only, his own words; asked with none of its
-    topics, it names them."""
+    topics (now with the well water's two troubles), it names them."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="fix_rule", domain="maintenance",
         description="What to check when a generator or small engine won't start or a wood stove smokes, keeping warm "
                     "without power, boiling and storing water, where a generator may run and how to hook it to the "
-                    "house, keeping pipes from freezing, charging a phone and cooking with the power out, a first aid "
-                    "kit.",
+                    "house, keeping pipes from freezing, charging a phone and cooking with the power out, well water "
+                    "that smells of rotten eggs or turns cloudy after rain, a first aid kit.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: fix_rule(c, str(a.get("question") or "")) or (
             "Which one? I know a generator or small engine that won't start, a smoking wood stove, keeping warm "
             "without power, boiling or storing water, where a generator may run and how to hook it to the house, "
-            "pipes, charging a phone and cooking with the power out, and a first aid kit."),
+            "pipes, charging a phone and cooking with the power out, well water that smells or turns cloudy, and a "
+            "first aid kit."),
         prompt_arg="question", trigger_phrases=("won't start", "stove smoking", "first aid kit")))

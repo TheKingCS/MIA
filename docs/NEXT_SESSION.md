@@ -47,7 +47,11 @@ tote, what can I use it for?" and "how far along am I with my windmill?". **Surv
 "power's out / living off what you have" questions, 36 now reach code (24 before), with their safety lines: try "can I run a
 generator in the garage?", "how do I hook a generator up to my house safely?", "how do I purify water with sunlight?",
 "how do I preserve meat without a fridge?" and "how much rice and beans for a family of 4 for a month?". "How long can
-chickens go without food?" too (37 of 40). Ideas for after:
+chickens go without food?" too (37 of 40). **Homestead trouble sweep (2026-12-10, tests/test_trouble_sweep.py)**: 23 of 40
+reach code now (15 before). Fixed: "my well water smells like rotten eggs" had got the gas-leak "leave now" (it's sulfur in
+the water; a room's smell is still gas), and gas heard hissing had no words at all. Try "there's a tornado warning", "a storm
+is coming, what should I do to get ready?", "a snake is in my coop". Still the model's: vet emergencies (colic, a
+porcupine), a tick bite, the septic, fences, a hot battery bank, solar not charging, swarming bees. Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
