@@ -442,6 +442,14 @@ def _best_customers(context, arguments: dict) -> str:
     return best_customers.say(context)
 
 
+def _sales_insights(context, arguments: dict) -> str:
+    """Tool sales_insights: what sells best, where and when over the last year, and ideas from it
+    (core/sales_insights.py)."""
+    from core import sales_insights
+
+    return sales_insights.say(context, str(arguments.get("question") or ""))
+
+
 def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     """Registers customers_this_month (core/business_book.say_customers), check_my_prices (products selling under
     their materials and time at his rate,
@@ -449,6 +457,7 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
     core/business_morning.py), business_cash (the business's money against its usual, core/business_cash.py),
     ready_to_buy (repeat customers due for another order, scored, core/ready_to_buy.py), posts_ready (posts to
     share from his finished builds, core/post_queue.py),
+    sales_insights (what sells best, where and when, and ideas from it, core/sales_insights.py),
     best_customers (who's paid most on orders, all time, who's gone quiet, core/best_customers.py; a
     market's "regulars" aren't its), earnings_per_hour (what
     his work really makes an hour, core/hourly_earnings.py; the person's words
@@ -528,6 +537,15 @@ def register_business_voice_actions(registry: AssistantActionRegistry) -> None:
          "late on delivered orders, and whether this month's sales are on pace.", {}, [], _business_cash,
          ("business money", "business's money", "business cash", "money in the business", "business on pace",
           "business month", "odd charges"))
+    tool("sales_insights", "What sells best, where it sells best (each market, festival, Etsy, orders) and when (months, "
+         "weekdays, seasons) over the last year, with ideas worked out from those numbers to sell more.",
+         {"question": {"type": "string", "description": "the person's words"}}, [], _sales_insights,
+         ("sells best where", "where does it sell", "where do my things sell", "where things sell best",
+          "where it sells best", "where's it selling", "sells best at", "when does it sell", "when do my things sell",
+          "when things sell", "when it sells best", "selling best", "sales patterns", "sales trends",
+          "ideas to sell more", "sell more of", "capitalize on my sales", "what should i sell where",
+          "best market for", "which market sells", "which festival", "best selling month", "sales insights"),
+         prompt_arg="question")
     tool("best_customers", "His customers ranked by what they've paid on their orders, each one's share, and the "
          "regulars who haven't ordered in six months.", {}, [], _best_customers,
          ("best customers", "top customers", "biggest customers", "best clients", "top clients",

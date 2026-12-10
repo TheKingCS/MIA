@@ -5,6 +5,14 @@ core.goods_starters
 Starter recipes for homestead goods (DEC-0037): a cutting board, a
 planter, spice and herb blends, mixes in a jar, eggs, microgreens and
 plant starts, to copy into Workshop → Recipes and change to your own.
+Since 2026-12-09 (Zac: "all things should have crafting recipes and
+material lists"), also carving and whittling (spoons, spreaders,
+ornaments, a kitchen set), goods from the land (scented pine cones,
+fatwood, pine needle baskets), garden goods (paper-roll starts, printed
+plant tags, concrete planters) and fantasy and festival goods (wands,
+staves, totems, grimoires, wood rings, pendants, selfbows, arrows).
+Every one has a material list, so finishing its build uses its materials
+from the Workshop's Materials (core/craft_actions.py).
 Generic on purpose: no prices (yours to set), quantities a common
 starting point, allergens from the usual ingredients (check your own
 ingredients' labels). Baking recipes are in grams so labels can order
@@ -105,6 +113,129 @@ STARTERS: tuple[dict, ...] = (
      "materials": "1 bag Seed-starting mix\n36 pcs Pot 3.5in\n1 packet Tomato seed",
      "steps": "Sow in cells\nPot up at the first true leaves\nHarden off a week before selling",
      "notes": "Set your price. Spring's big seller; peppers and herbs the same way."},
+    {"id": "paper_roll_starts", "group": "From the coop & greenhouse", "name": "Starts in paper-roll pots",
+     "category": "plants", "makes": 24, "makes_unit": "starts",
+     "materials": "24 pcs Paper towel or toilet paper roll\n1 bag Seed-starting mix\n1 packet Vegetable seed\n"
+                  "1 pcs Seed tray",
+     "steps": "Cut the rolls to 3 in and fold the bottoms\nStand them in the tray and fill\nSow 2 seeds each, thin to 1\n"
+              "Water from below so the paper doesn't stay soggy\nHarden off a week; sell or plant roll and all",
+     "notes": "Set your price. Selling plants can need a nursery licence: check yours (Compliance)."},
+    {"id": "printed_plant_tags", "group": "From the coop & greenhouse", "name": "3D-printed plant tags",
+     "category": "garden goods", "makes": 20, "makes_unit": "tags", "est_hours": 0.5,
+     "materials": "60 g PLA or PETG filament",
+     "steps": "Print a plate of tags (PETG lasts outdoors)\nTrim and check the lettering\nBundle by ten",
+     "notes": "Set your price. Your logo on each, and one in every pot of starts you sell."},
+    {"id": "concrete_planter", "group": "From the coop & greenhouse", "name": "Concrete planter", "category":
+     "garden goods", "makes": 4, "makes_unit": "planters", "est_hours": 2, "shelf_days": 0,
+     "materials": "10 lb Concrete or hypertufa mix\n4 pcs Planter mold\n1 oz Mold release or cooking oil",
+     "steps": "Oil the molds\nMix and pack, vibrating out the air\nCure covered 2 days, out of the molds\n"
+              "Drill or keep a drain hole\nCure a week more before planting",
+     "notes": "Set your price. Wear a dust mask and gloves with dry mix; 3D-print your own molds."},
+    # ---------------------------------------------------------------- carving and whittling
+    {"id": "carved_spoon", "group": "Carving & whittling", "name": "Carved spoon", "category": "carved goods",
+     "makes": 1, "makes_unit": "spoons", "est_hours": 2.5,
+     "materials": "1 pcs Green hardwood spoon blank\n0.25 oz Food-safe oil\n1 sheets Sandpaper",
+     "tools": "Axe or saw, straight knife, hook knife, cut-resistant glove, thumb guard",
+     "steps": "Split a blank from fresh-cut hardwood, pith out\nDraw the shape, saw stop cuts at the neck\n"
+              "Axe or knife the rough shape\nHollow the bowl with the hook knife\nRefine with clean knife cuts\n"
+              "Dry a week in a paper bag\nOil",
+     "notes": "Set your price. Maple, cherry, birch, dogwood, walnut; not pine for food. Time each: you'll get "
+              "faster, and your hour's pay with you."},
+    {"id": "butter_spreader", "group": "Carving & whittling", "name": "Butter spreader", "category": "carved goods",
+     "makes": 1, "makes_unit": "spreaders", "est_hours": 1,
+     "materials": "1 pcs Hardwood spreader blank\n0.1 oz Food-safe oil",
+     "tools": "Straight knife, cut-resistant glove, thumb guard",
+     "steps": "Draw the outline\nCarve the blade thin and even\nShape the handle\nDry, oil",
+     "notes": "Set your price. The best first carving: they sell as gifts and in kitchen sets."},
+    {"id": "whittled_ornament", "group": "Carving & whittling", "name": "Whittled ornament", "category":
+     "carved goods", "makes": 1, "makes_unit": "ornaments", "est_hours": 1,
+     "materials": "1 pcs Basswood or pine block\n1 pcs Twine or ribbon 8in\n1 pcs Screw eye",
+     "tools": "Straight knife, detail knife, thumb guard",
+     "steps": "Draw the shape\nRough it out\nDetail\nSeal or paint\nAdd the hanger",
+     "notes": "Set your price. Trees, stars, gnomes and animals sell in November and December."},
+    {"id": "kitchen_set", "group": "Carving & whittling", "name": "Homestead kitchen set", "category":
+     "gift sets", "makes": 1, "makes_unit": "sets", "est_hours": 0.25,
+     "materials": "1 pcs Cutting board\n1 pcs Carved spoon\n1 pcs Butter spreader\n1 pcs Gift tag\n"
+                  "1 pcs Twine 24in",
+     "steps": "Pick a matching set\nTie with twine\nTag with care instructions",
+     "notes": "Set your price above the three apart: a set sells the slower pieces with the best one."},
+    # ---------------------------------------------------------------- from the land
+    {"id": "scented_pine_cones", "group": "From the land", "name": "Scented pine cones", "category": "seasonal",
+     "makes": 6, "makes_unit": "bags", "est_hours": 1,
+     "materials": "60 pcs Pine cone\n0.5 oz Essential oil (cinnamon, clove or balsam)\n6 pcs Cellophane bag\n"
+                  "6 pcs Gift tag",
+     "steps": "Gather open, dry cones\nBake 200°F 1 hour to clean and open them\nCool, toss with the oil\n"
+              "Seal in a bin 2 weeks to cure\nBag ten to a bag",
+     "notes": "Set your price. A fall and Christmas seller; keep oil off the skin."},
+    {"id": "fatwood_bundle", "group": "From the land", "name": "Fatwood fire starter bundle", "category": "seasonal",
+     "makes": 6, "makes_unit": "bundles", "est_hours": 1.5,
+     "materials": "6 lb Fatwood (resin-rich pine)\n6 pcs Jute twine 24in\n6 pcs Gift tag",
+     "tools": "Hatchet or saw, gloves",
+     "steps": "Cut the resin-soaked heart from old stumps and limb joints\nSplit to finger-thick sticks, 6-8 in\n"
+              "Dry\nBundle and tie, a pound each",
+     "notes": "Set your price. Sells all fall and winter, at festivals and beside firewood."},
+    {"id": "pine_needle_basket", "group": "From the land", "name": "Pine needle basket", "category": "fiber goods",
+     "makes": 1, "makes_unit": "baskets", "est_hours": 4,
+     "materials": "4 oz Long pine needles\n10 yd Waxed thread or raffia\n1 pcs Wood or stone center",
+     "tools": "Needle, gauge ring",
+     "steps": "Gather and dry the needles\nSoak to make them bend\nCoil from the center, stitching each row\n"
+              "Shape the walls\nFinish the rim",
+     "notes": "Set your price. Long-needle pines only (longleaf, slash, loblolly)."},
+    # ---------------------------------------------------------------- fantasy and festival
+    {"id": "carved_wand", "group": "Fantasy & festival", "name": "Carved wand", "category": "fantasy goods",
+     "makes": 1, "makes_unit": "wands", "est_hours": 2,
+     "materials": "1 pcs Hardwood wand blank 14in\n0.25 oz Oil or wax finish\n1 sheets Sandpaper",
+     "tools": "Knife, rasp, sandpaper, wood burner (optional)",
+     "steps": "Taper the shaft\nCarve the handle (bands, spirals, knots)\nSand\nBurn runes or stain\nFinish",
+     "notes": "Set your price. Name the wood and its lore on the tag: the story sells it."},
+    {"id": "walking_staff", "group": "Fantasy & festival", "name": "Walking staff or stave", "category":
+     "fantasy goods", "makes": 1, "makes_unit": "staves", "est_hours": 5,
+     "materials": "1 pcs Straight sapling or staff blank 5-6ft\n1 pcs Rubber or metal ferrule\n"
+                  "6 ft Leather lace\n2 oz Oil finish",
+     "tools": "Drawknife or knife, rasp, sandpaper",
+     "steps": "Cut in winter, seal the ends, dry for months\nStrip the bark\nCarve the head\nSand, finish\n"
+              "Wrap a grip, fit the ferrule",
+     "notes": "Set your price. A long dry; cut several at once and keep them ahead."},
+    {"id": "spirit_totem", "group": "Fantasy & festival", "name": "Spirit totem", "category": "fantasy goods",
+     "makes": 1, "makes_unit": "totems", "est_hours": 3,
+     "materials": "1 pcs Basswood block\n1 oz Paint or stain\n1 pcs Cord 24in",
+     "tools": "Knives, gouges, wood burner",
+     "steps": "Draw the animal\nRough out\nDetail\nBurn or paint\nSeal, add the cord",
+     "notes": "Set your price. Offer each animal's meaning on a card."},
+    {"id": "grimoire", "group": "Fantasy & festival", "name": "Leather-bound grimoire or journal", "category":
+     "books", "makes": 1, "makes_unit": "books", "est_hours": 4,
+     "materials": "1 pcs Leather piece 10x14in\n60 sheets Paper (tea-stained or parchment)\n"
+                  "5 yd Waxed linen thread\n2 ft Leather lace",
+     "tools": "Awl, bookbinding needles, bone folder, knife",
+     "steps": "Fold the signatures\nPunch the spine holes\nCut and shape the cover\nSew the signatures to the cover "
+              "(long stitch)\nAdd the wrap tie\nTool or burn the cover",
+     "notes": "Set your price. Plain journals at markets, grimoires at ren faires and festivals."},
+    {"id": "wood_ring", "group": "Fantasy & festival", "name": "Wood ring with a metal liner", "category":
+     "jewelry", "makes": 1, "makes_unit": "rings", "est_hours": 2,
+     "materials": "1 pcs Hardwood ring blank\n1 pcs Metal ring liner (stainless, silver or gold-plated)\n"
+                  "1 g CA glue\n0.1 oz Finish (CA or hardwax)",
+     "tools": "Drill press or lathe, sanding drums, ring mandrel",
+     "steps": "Bore the blank to the liner's size\nGlue in the liner\nShape and sand the outside\nFinish in thin coats",
+     "notes": "Set your price by size and metal. Dark woods (walnut, ebony, bog oak) look best against the band."},
+    {"id": "pendant", "group": "Fantasy & festival", "name": "Carved pendant", "category": "jewelry",
+     "makes": 1, "makes_unit": "pendants", "est_hours": 1,
+     "materials": "1 pcs Hardwood or antler piece\n1 pcs Cord or chain\n0.1 oz Finish",
+     "steps": "Draw it\nCut and carve\nDrill the hole\nSand, finish\nThread the cord",
+     "notes": "Set your price."},
+    {"id": "selfbow", "group": "Fantasy & festival", "name": "Selfbow", "category": "archery", "makes": 1,
+     "makes_unit": "bows", "est_hours": 15,
+     "materials": "1 pcs Bow stave (osage, hickory or ash) 6ft\n1 pcs Bowstring\n2 ft Leather for the grip\n"
+                  "2 oz Finish",
+     "tools": "Drawknife, rasp, scraper, tillering stick, scale",
+     "steps": "Follow one growth ring for the back\nLay out and rough the limbs\nFloor tiller, then tiller on the "
+              "stick a little at a time\nCut the nocks, string low, bring to weight\nFinish, wrap the grip",
+     "notes": "Set your price. Months to learn: make several before selling. Sell to adults; ask about "
+              "liability insurance."},
+    {"id": "arrows", "group": "Fantasy & festival", "name": "Arrows", "category": "archery", "makes": 6,
+     "makes_unit": "arrows", "est_hours": 3,
+     "materials": "6 pcs Arrow shaft\n18 pcs Feather fletching\n6 pcs Field point\n6 pcs Nock\n1 g Fletching glue",
+     "steps": "Cut to length\nFit nocks and points\nFletch three each\nCrest and seal",
+     "notes": "Set your price. Match the spine to the bow's draw weight."},
 )
 STARTERS_BY_ID = {s["id"]: s for s in STARTERS}
 

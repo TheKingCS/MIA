@@ -285,6 +285,21 @@ STARTERS: tuple[dict, ...] = (
      "authority": "Kentucky Department of Agriculture", "state": "KY", "source_url": "https://www.kyagr.com",
      "source_title": "Kentucky Department of Agriculture",
      "next_action": "Check egg sales rules for a small flock: registration or licence, cartons, labels, storage temperature."},
+    {"id": "ky_nursery", "title": "Kentucky nursery or nursery dealer licence (selling plants and trees)",
+     "kind": "licence", "jurisdiction": "state", "authority": "Kentucky Office of the State Entomologist",
+     "month_day": (12, 31), "recurrence": "yearly", "state": "KY", "source_url": "https://ose.uky.edu/licensing-information",
+     "source_title": "Kentucky Office of the State Entomologist: Licensing",
+     "next_action": "Ask whether selling your own starts or trees needs a nursery licence or a dealer's (Class A or "
+                    "B), the fee a location, and where stock must come from. It expires each December 31."},
+    {"id": "event_vendor", "title": "Selling at a festival, fair or market: vendor rules", "kind": "permit",
+     "jurisdiction": "other", "authority": "Each event's organizer, and the city or county it's in",
+     "next_action": "For each event: the vendor application and fee, whether they want your sales tax number, proof "
+                    "of liability insurance, a temporary vendor permit from the city, and food rules for anything "
+                    "edible."},
+    {"id": "liability_insurance", "title": "Product and vendor liability insurance", "kind": "insurance",
+     "jurisdiction": "other", "authority": "Your insurer", "recurrence": "yearly",
+     "next_action": "Get quotes for vendor or product liability cover (many markets and faires require it; bows, "
+                    "arrows and food carry the most risk) and keep the certificate for event applications."},
     {"id": "ky_annual_report", "title": "Kentucky LLC annual report", "kind": "annual report", "jurisdiction": "state",
      "authority": "Kentucky Secretary of State", "month_day": (6, 30), "recurrence": "yearly", "state": "KY",
      "source_url": "https://www.sos.ky.gov", "source_title": "Kentucky Secretary of State",

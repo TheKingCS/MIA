@@ -1,30 +1,6 @@
 {
  "about": "core/loop_coverage.py (DEC-0101): every process MIA has, with a loop or a reason. status: todo (needs a loop), proposed (a task drafts it), none (why: no loop needed).",
  "processes": {
-  "action:youtube": {
-   "status": "none",
-   "why": "youtube.save keeps a link to a song he chose; which songs he likes is his taste, nothing of MIA's to improve"
-  },
-  "action:song": {
-   "status": "none",
-   "why": "song.learned is him saying he can play a song; his own word, nothing of MIA's to improve"
-  },
-  "action:jars": {
-   "status": "none",
-   "why": "jars.correct is him fixing a count he said wrong; his own word about his own batch"
-  },
-  "action:greenhouse": {
-   "status": "none",
-   "why": "greenhouse.adjust is his approved change to a node target; the node itself checks and records every one, and its experiments loop judges targets"
-  },
-  "action:outage": {
-   "status": "none",
-   "why": "outage.start and outage.end are him saying when the power went out and came back; the food times are FoodSafety.gov's, nothing of MIA's to tune"
-  },
-  "action:catch": {
-   "status": "none",
-   "why": "catch.log is him saying what he caught; his own record, nothing of MIA's to improve"
-  },
   "action:activity": {
    "status": "none",
    "why": "turning noting on or off and erasing what was noted are his own choices about his privacy (DEC-0197); nothing of MIA's to improve in them"
@@ -41,6 +17,14 @@
    "status": "none",
    "why": "deleting a picture MIA painted is the person's own choice (DEC-0140); nothing of MIA's to improve"
   },
+  "action:benchbuild": {
+   "status": "none",
+   "why": "his own builds saved, opened and marked built from My Bench (core/bench_builds.py): each is his press, undoable, and marking one built changes his Component DB only on his approval with each count shown"
+  },
+  "action:broilers": {
+   "status": "none",
+   "why": "it makes one mission from fixed meat-breed weeks (core/broiler_batch.BREEDS); the steps are his to tick and the missions' own loops judge how missions go; no judgement of MIA's here to improve"
+  },
   "action:browser": {
    "status": "none",
    "why": "each held browser step is the person's own yes; one that fails counts in actions.failed, and taught tasks are watched by browser.runs"
@@ -53,6 +37,10 @@
    "status": "none",
    "why": "the person keeps or leaves out a recording (DEC-0125); a kept one is a journal entry, which has its own loop"
   },
+  "action:catch": {
+   "status": "none",
+   "why": "catch.log is him saying what he caught; his own record, nothing of MIA's to improve"
+  },
   "action:closet": {
    "status": "none",
    "why": "saving, wearing, rating and laundry are the person's own record; the ratings already change the suggestions in code (core/smart_closet.suggest)"
@@ -64,6 +52,10 @@
   "action:comms": {
    "status": "none",
    "why": "the person's own settings for how often MIA speaks up (DEC-0129); the communication gate already learns from dismissals and logs every decision"
+  },
+  "action:condition_watch": {
+   "status": "none",
+   "why": "adding or stopping a watch he asked for, read from his words in code and said back as it's kept; undo takes it back"
   },
   "action:connect": {
    "status": "none",
@@ -89,29 +81,61 @@
    "status": "none",
    "why": "readings and sources entered by hand (Power, DEC-0125): measurements, not her choices; nothing of MIA's to improve"
   },
+  "action:esplab": {
+   "status": "none",
+   "why": "flashing a lab is his choice on a card; whether the lab worked is the board's own output judged in code (core/esp32_path.judge), with no judgement of MIA's in it to tune"
+  },
   "action:firstboot": {
    "status": "none",
    "why": "once per device; the glasses first boot is watched through glasses.voice once it is done"
+  },
+  "action:framing": {
+   "status": "proposed",
+   "task": "T-0063"
   },
   "action:gps_track": {
    "status": "none",
    "why": "keeping a GPX file someone chose and deleting one; the numbers are worked out in code from the file (core/gps_tracks.stats), so there's nothing to learn"
   },
+  "action:grant": {
+   "status": "none",
+   "why": "taking a grant back is the person's own decision about what MIA may do alone; nothing to improve by measuring it"
+  },
+  "action:greenhouse": {
+   "status": "none",
+   "why": "greenhouse.adjust is his approved change to a node target; the node itself checks and records every one, and its experiments loop judges targets"
+  },
+  "action:hatch": {
+   "status": "none",
+   "why": "it makes one mission from fixed incubation days (core/hatch_tracker.BIRDS); the mission's steps are his to tick, and the missions' own loops judge how missions go; no judgement of MIA's here to improve"
+  },
   "action:history": {
    "status": "none",
    "why": "history.undo puts back changes he names by time and subject (UI-3, core/change_history.py); the changes it reverses are MIA's own work, already watched by the loops of the actions and tools that made them"
   },
-  "action:steps": {
-   "status": "none",
-   "why": "steps.plan_week, do, change, drop and drop_plan are him working through a plan (UI-7); the change each step makes is its own action kind's, already watched there"
+  "action:homestead": {
+   "status": "proposed",
+   "task": "T-0063"
   },
-  "action:shelf": {
+  "action:invention": {
+   "status": "proposed",
+   "task": "T-0063"
+  },
+  "action:jars": {
    "status": "none",
-   "why": "shelf.keep, remove and clear are him putting things on his own shelf and taking them off (UI-4); there is no work of MIA's in them to improve"
+   "why": "jars.correct is him fixing a count he said wrong; his own word about his own batch"
   },
   "action:lab_reading": {
    "status": "none",
    "why": "readings entered by hand in the Lab (DEC-0125): measurements, not her choices; nothing of MIA's to improve"
+  },
+  "action:learned": {
+   "status": "none",
+   "why": "forgetting a habit she learned is the person's own decision about what she learned; the habits themselves are loops already (the gate's pace, answer style)"
+  },
+  "action:library": {
+   "status": "none",
+   "why": "fetching offline packs is his choice on a card; each download is checked against Kiwix's hash and its outcome told, with no judgement of MIA's in it to improve (what her look-ups miss is for the library to learn from: T-0060)"
   },
   "action:listing": {
    "status": "none",
@@ -125,6 +149,10 @@
    "status": "none",
    "why": "the person's yes or no on an idea MIA made (DEC-0125); the mission it becomes has the missions loop, and a set-aside idea is kept as history"
   },
+  "action:model": {
+   "status": "none",
+   "why": "removing or fetching one of her models (REQ-HW-014) is his choice on a card, done by the model server; the outcome is the server's and is told, with no judgement of MIA's in it to improve"
+  },
   "action:notification": {
    "status": "none",
    "why": "reading and dismissing notifications by hand; a dismissal already teaches the communication gate (its gate.* loops)"
@@ -132,6 +160,14 @@
   "action:online": {
    "status": "none",
    "why": "reminders kept by hand for when the internet is back and delivered all at once when it is; nothing there to get better at"
+  },
+  "action:outage": {
+   "status": "none",
+   "why": "outage.start and outage.end are him saying when the power went out and came back; the food times are FoodSafety.gov's, nothing of MIA's to tune"
+  },
+  "action:partspec": {
+   "status": "none",
+   "why": "a part's spec he approved for the free build (core/part_specs.py); each is checked in code when drafted and confirmed by him against its datasheet, and a wrong one shows at once as a wrong check on his bench, fixed by removing it"
   },
   "action:path": {
    "status": "none",
@@ -141,6 +177,34 @@
    "status": "none",
    "why": "which painting is in a portal is the person's own look (DEC-0140); paintings are watched with the art studio's"
   },
+  "action:post": {
+   "status": "proposed",
+   "task": "T-0063"
+  },
+  "action:price": {
+   "status": "none",
+   "why": "a price recorded or a trip cost set is the person's own record; the prices loop (todo) judges what's kept"
+  },
+  "action:printcatalog": {
+   "status": "none",
+   "why": "printcatalog.make writes the part he chose at the sizes he gave; whether a print came out well is the print queue's to learn (action:printqueue)"
+  },
+  "action:printer": {
+   "status": "none",
+   "why": "printer.* only carries out what he pressed or said on his own printer (print, pause, resume, stop, the light, the speed); whether a print came out well is the print queue's to learn (PRINT_BUSINESS_PLAN step 2)"
+  },
+  "action:printphoto": {
+   "status": "proposed",
+   "task": "T-0063"
+  },
+  "action:printqueue": {
+   "status": "proposed",
+   "task": "T-0063"
+  },
+  "action:production": {
+   "status": "none",
+   "why": "a store price is his own number, kept as he says it; nothing for MIA to learn from it"
+  },
   "action:profile": {
    "status": "none",
    "why": "their own settings: nothing MIA chose, so nothing of hers to correct"
@@ -148,6 +212,14 @@
   "action:record": {
    "status": "none",
    "why": "health records kept as given (DEC-0129); never interpreted"
+  },
+  "action:requirement": {
+   "status": "none",
+   "why": "adding, changing and ticking off needs is the person's own list; the needs loop (todo) judges the list itself"
+  },
+  "action:savings_goal": {
+   "status": "proposed",
+   "task": "T-0067"
   },
   "action:sensor": {
    "status": "none",
@@ -157,21 +229,49 @@
    "status": "none",
    "why": "their own settings: nothing MIA chose, so nothing of hers to correct"
   },
+  "action:shelf": {
+   "status": "none",
+   "why": "shelf.keep, remove and clear are him putting things on his own shelf and taking them off (UI-4); there is no work of MIA's in them to improve"
+  },
   "action:sleep": {
    "status": "none",
    "why": "the person's own log of a night (DEC-0129); MIA reads it, never grades it"
+  },
+  "action:song": {
+   "status": "none",
+   "why": "song.learned is him saying he can play a song; his own word, nothing of MIA's to improve"
+  },
+  "action:standing_report": {
+   "status": "none",
+   "why": "keeping or stopping a report he asked for, read from his words in code and said back as it's kept; undo takes it back"
   },
   "action:starter": {
    "status": "none",
    "why": "a starter set added by the person from Settings or by voice (DEC-0125); what it adds are routines and upkeep, which have their own loops"
   },
+  "action:steps": {
+   "status": "none",
+   "why": "steps.plan_week, do, change, drop and drop_plan are him working through a plan (UI-7); the change each step makes is its own action kind's, already watched there"
+  },
   "action:style": {
    "status": "none",
    "why": "a pick or a choice of how to be answered is the person's own taste (DEC-0138); the style it teaches is the loop (response_style learns from every pick)"
   },
+  "action:system": {
+   "status": "none",
+   "why": "the system helper's three operations (FW-06) each need his yes on the card and his password in the OS's dialog; whether one was done is the helper's journal and the action's own record, with no judgement of MIA's in it to improve"
+  },
   "action:taught_skill": {
    "status": "none",
    "why": "teaching, changing and forgetting a skill is the person's own instruction; how well a skill runs is counted by the skill itself (clean runs, core/taught_skills._finish)"
+  },
+  "action:team": {
+   "status": "none",
+   "why": "team.propose, start and stop are records of a team he says yes to (Q-54); nothing runs in a team until T3, whose run gets its loop"
+  },
+  "action:teamwork": {
+   "status": "none",
+   "why": "teamwork.note, confirm and withdraw are him writing and judging entries in his own project's workspace (T2); his confirmations and withdrawals are what T7's loop will learn from"
   },
   "action:textbook": {
    "status": "none",
@@ -213,29 +313,29 @@
    "status": "none",
    "why": "worlds, campaigns and quests are the person's own fiction (DEC-0134, DEC-0137); nothing real to improve"
   },
-  "action:library": {
+  "action:world_find": {
    "status": "none",
-   "why": "fetching offline packs is his choice on a card; each download is checked against Kiwix's hash and its outcome told, with no judgement of MIA's in it to improve (what her look-ups miss is for the library to learn from: T-0060)"
+   "why": "saving a find or setting it aside is the person's judgement; it already feeds the gate's learned pace for World Intelligence's messages (DEC-0171)"
   },
-  "action:model": {
+  "action:world_intel": {
    "status": "none",
-   "why": "removing or fetching one of her models (REQ-HW-014) is his choice on a card, done by the model server; the outcome is the server's and is told, with no judgement of MIA's in it to improve"
+   "why": "on or off is the person's switch (DEC-0053: switching it on is the asking)"
   },
-  "action:system": {
+  "action:world_source": {
    "status": "none",
-   "why": "the system helper's three operations (FW-06) each need his yes on the card and his password in the OS's dialog; whether one was done is the helper's journal and the action's own record, with no judgement of MIA's in it to improve"
+   "why": "muting a source is the person's choice; the world.sources loop already judges each source and suggests what to mute"
   },
-  "check:restore_drill": {
+  "action:world_watch": {
    "status": "none",
-   "why": "the monthly restore drill (WP-09) passes or fails on what the backup holds: a failure is told at once and kept as backup.drill on the Backups screen; there is no judgement of MIA's in it to improve"
+   "why": "adding, pausing and removing watches is the person's own choice of what to look for; the finds' loop judges the watches by what they find"
+  },
+  "action:youtube": {
+   "status": "none",
+   "why": "youtube.save keeps a link to a song he chose; which songs he likes is his taste, nothing of MIA's to improve"
   },
   "check:auto_backup": {
    "status": "none",
    "why": "the nightly backup either is made or is not: a failed night is kept as backup.auto_problem, shown on the Backups screen and logged, and tried again the next night; there is no judgement of MIA's in it to improve"
-  },
-  "check:self_changes": {
-   "status": "none",
-   "why": "the daily summary only reports what went in on Claude's pass (core/self_merges.py, DEC-0225); whether her changes were good is measured where they are made: Night School's grades, the dev ledger and his Undo"
   },
   "check:birthday": {
    "status": "none",
@@ -245,9 +345,53 @@
    "status": "none",
    "why": "Zac approves every issue by hand, and its continuity rules are checked in code before he sees it"
   },
+  "check:condition_watch": {
+   "status": "none",
+   "why": "each watch is his own request, checked in code against his records and forecast and said once (or daily when he said every time); the gate's pacing learns from what he opens or dismisses (topic condition_watch)"
+  },
+  "check:customer_care": {
+   "status": "proposed",
+   "task": "T-0069"
+  },
+  "check:evening_wrap": {
+   "status": "none",
+   "why": "his own records said once an evening; the gate's pacing learns from whether he opens or dismisses it (topic evening_wrap), and he can mute it from the message"
+  },
+  "check:filament_reorder": {
+   "status": "none",
+   "why": "it says a spool is low from his own usage log; the gate already paces it by what he opens and dismisses (DEC-0171)"
+  },
   "check:fix_report": {
    "status": "none",
    "why": "it writes the fix report for Claude; the failures it lists are watched by answers.failures"
+  },
+  "check:garden_week": {
+   "status": "none",
+   "why": "his garden plans' own dates, worked out in code from his frost dates and said once a week; the gate's pacing already learns from what he opens or dismisses (topic garden_week)"
+  },
+  "check:habit_offer": {
+   "status": "none",
+   "why": "each habit is offered once ever and never again (his rule, DEC-0294), so there's no repeated judgement to improve; the gate paces the one message"
+  },
+  "check:market_eve": {
+   "status": "none",
+   "why": "his market days and goods, with how much to bring worked out in code from his own closed markets (core/goods.demand, already a figure that learns from each market); said once per market day, paced by the gate"
+  },
+  "check:money_pulse": {
+   "status": "none",
+   "why": "his own budget's numbers worked out in code (core/spending_pace, core/money_ahead) and said once a week; the gate's pacing already learns from what he opens or dismisses (topic money_pulse)"
+  },
+  "check:morning_briefing": {
+   "status": "none",
+   "why": "only when he asked for it, his own records said once a morning; the gate's pacing learns from whether he opens or dismisses it (topic morning_briefing), and he can turn it off by saying so or mute it from the message"
+  },
+  "check:quote_followups": {
+   "status": "proposed",
+   "task": "T-0069"
+  },
+  "check:restore_drill": {
+   "status": "none",
+   "why": "the monthly restore drill (WP-09) passes or fails on what the backup holds: a failure is told at once and kept as backup.drill on the Backups screen; there is no judgement of MIA's in it to improve"
   },
   "check:rewards": {
    "status": "none",
@@ -257,17 +401,37 @@
    "status": "none",
    "why": "it keeps a summary of the history once a month; what it says is answered through the seasons plan, watched by the answers.* loops and calibration like every plan"
   },
+  "check:self_changes": {
+   "status": "none",
+   "why": "the daily summary only reports what went in on Claude's pass (core/self_merges.py, DEC-0225); whether her changes were good is measured where they are made: Night School's grades, the dev ledger and his Undo"
+  },
   "check:self_report": {
    "status": "none",
    "why": "it reports the loops: what it says is only as good as they are, and they are watched"
+  },
+  "check:standing_reports": {
+   "status": "none",
+   "why": "each is his own question, answered in code from his records on its day; the gate's pacing learns from what he opens or dismisses (topic standing_report)"
   },
   "check:system_map": {
    "status": "none",
    "why": "The daily system-map regen is itself the loop that keeps MIA_MAP.md current; it reads state and rewrites the doc, nothing to watch over it."
   },
-  "store:recall": {
+  "check:trip_eve": {
    "status": "none",
-   "why": "derived from his stores and rebuilt from them (core/recall_index.py, DEC-0210): it holds refs and vectors only, never a record, so there is nothing in it to improve apart from the stores it follows"
+   "why": "his own trip's packing list and the forecast, joined in code, once per trip; the gate's pacing learns from what he opens or dismisses (topic trip_eve)"
+  },
+  "check:unusual": {
+   "status": "none",
+   "why": "each finding is worked out in code from his own records against their own normal; what it says is paced by the gate, whose pacing learns from what he opens or dismisses (the topic 'unusual')"
+  },
+  "check:update_waiting": {
+   "status": "none",
+   "why": "says once, through the gate, that an MIA OS update is staged for his restart (Q-114); a fact about the machine, paced by the gate like every message: no judgement of MIA's in it to improve"
+  },
+  "check:weather_watch": {
+   "status": "none",
+   "why": "the forecast against his garden plans and flock, worked out in code from fixed thresholds (frost advisory, hard freeze, heat); each message paced by the gate, whose pacing already learns from what he opens or dismisses"
   },
   "store:activity": {
    "status": "none",
@@ -282,8 +446,12 @@
    "task": "T-0055"
   },
   "store:closet": {
-   "status": "todo",
-   "why": "a loop counting suggestions worn against skipped, to tune the weights in core/smart_closet.suggest (DEC-0162)"
+   "status": "proposed",
+   "task": "T-0068"
+  },
+  "store:condition_watches": {
+   "status": "none",
+   "why": "what he asked her to watch, in his own words, read in code; he adds and stops each, and a wrong reading shows in her reply at once (\"I'll tell you when...\"), fixed by stopping it"
   },
   "store:data_logger": {
    "status": "none",
@@ -321,6 +489,10 @@
    "status": "none",
    "why": "their reasons in their own words; MIA keeps them and never judges them"
   },
+  "store:inventions": {
+   "status": "proposed",
+   "task": "T-0068"
+  },
   "store:life_events": {
    "status": "none",
    "why": "the history beside the stores, never rewritten; what lands in it is judged by the loops of the stores that write it"
@@ -357,17 +529,29 @@
    "status": "proposed",
    "task": "T-0055"
   },
-  "store:project_plans": {
-   "status": "none",
-   "why": "drafts he works out with her and confirms himself; the missions it makes are watched as missions, and a build or crop she can't plan is said to him (a calculator or job not written yet is a trades.depth gap)"
-  },
   "store:plans": {
    "status": "none",
    "why": "a shelf of references the household keeps; a structure she can't work out a material list for is logged as no_tool and watched by gaps.repeated"
   },
+  "store:prices": {
+   "status": "proposed",
+   "task": "T-0068"
+  },
   "store:private_journal": {
    "status": "none",
    "why": "private: never measured"
+  },
+  "store:project_plans": {
+   "status": "none",
+   "why": "drafts he works out with her and confirms himself; the missions it makes are watched as missions, and a build or crop she can't plan is said to him (a calculator or job not written yet is a trades.depth gap)"
+  },
+  "store:recall": {
+   "status": "none",
+   "why": "derived from his stores and rebuilt from them (core/recall_index.py, DEC-0210): it holds refs and vectors only, never a record, so there is nothing in it to improve apart from the stores it follows"
+  },
+  "store:requirements": {
+   "status": "proposed",
+   "task": "T-0068"
   },
   "store:response_style": {
    "status": "none",
@@ -377,217 +561,33 @@
    "status": "none",
    "why": "a record of other engines' runs (UI-1, DEC-0188): how well each engine's runs go is measured by that engine's own loop (browser.routines, the skills' practice, workflows' runs); this store judges nothing"
   },
-  "store:step_plans": {
+  "store:scripts": {
    "status": "none",
-   "why": "a plan is a list of other apps' actions lined up for him (UI-7); how well each of those goes is measured by that action's own loop, and a plan is also a run (store:runs)"
+   "why": "their own notes and scripts, kept as they wrote them: MIA writes none of it"
   },
   "store:shelf": {
    "status": "none",
    "why": "a short-lived holding place for what he sent (UI-4, Q-43); it judges nothing, and what he does with an entry is an action already watched by that action's own loop"
   },
-  "store:scripts": {
+  "store:standing_reports": {
    "status": "none",
-   "why": "their own notes and scripts, kept as they wrote them: MIA writes none of it"
+   "why": "what he asked her to tell him on a schedule, in his words, checked answerable in code when kept; he keeps and stops each"
+  },
+  "store:step_plans": {
+   "status": "none",
+   "why": "a plan is a list of other apps' actions lined up for him (UI-7); how well each of those goes is measured by that action's own loop, and a plan is also a run (store:runs)"
   },
   "store:taught_skills": {
-   "status": "todo",
-   "why": "a loop over each skill's runs: clean against stopped and declined, to notice a skill that keeps failing or a step that's always refused, and offer to fix it (DEC-0123, phase 2)"
-  },
-  "store:textbooks": {
-   "status": "none",
-   "why": "the books and chapters they added; the tutor keeps no quiz answers to grade, so there is nothing to measure until it records them"
-  },
-  "action:world_watch": {
-   "status": "none",
-   "why": "adding, pausing and removing watches is the person's own choice of what to look for; the finds' loop judges the watches by what they find"
-  },
-  "action:world_find": {
-   "status": "none",
-   "why": "saving a find or setting it aside is the person's judgement; it already feeds the gate's learned pace for World Intelligence's messages (DEC-0171)"
-  },
-  "action:world_intel": {
-   "status": "none",
-   "why": "on or off is the person's switch (DEC-0053: switching it on is the asking)"
-  },
-  "action:world_source": {
-   "status": "none",
-   "why": "muting a source is the person's choice; the world.sources loop already judges each source and suggests what to mute"
-  },
-  "store:requirements": {
-   "status": "todo",
-   "why": "a loop over needs: how long lines stay open, how many are found by World Intelligence before bought elsewhere, and needs nobody updates (P3, DEC-0172)"
-  },
-  "action:requirement": {
-   "status": "none",
-   "why": "adding, changing and ticking off needs is the person's own list; the needs loop (todo) judges the list itself"
-  },
-  "store:prices": {
-   "status": "todo",
-   "why": "a loop over price observations: how old the latest price for each open need is, and lows missed (P3, DEC-0172)"
-  },
-  "action:price": {
-   "status": "none",
-   "why": "a price recorded or a trip cost set is the person's own record; the prices loop (todo) judges what's kept"
-  },
-  "action:grant": {
-   "status": "none",
-   "why": "taking a grant back is the person's own decision about what MIA may do alone; nothing to improve by measuring it"
+   "status": "proposed",
+   "task": "T-0068"
   },
   "store:teamwork": {
    "status": "none",
    "why": "a project's workspace and team records (T2): it judges nothing itself; how good the specialists' entries are is measured from confirmations and withdrawals when teams run (T7's loop)"
   },
-  "action:teamwork": {
+  "store:textbooks": {
    "status": "none",
-   "why": "teamwork.note, confirm and withdraw are him writing and judging entries in his own project's workspace (T2); his confirmations and withdrawals are what T7's loop will learn from"
-  },
-  "action:team": {
-   "status": "none",
-   "why": "team.propose, start and stop are records of a team he says yes to (Q-54); nothing runs in a team until T3, whose run gets its loop"
-  },
-  "action:learned": {
-   "status": "none",
-   "why": "forgetting a habit she learned is the person's own decision about what she learned; the habits themselves are loops already (the gate's pace, answer style)"
-  },
-  "check:update_waiting": {
-   "status": "none",
-   "why": "says once, through the gate, that an MIA OS update is staged for his restart (Q-114); a fact about the machine, paced by the gate like every message: no judgement of MIA's in it to improve"
-  },
-  "check:weather_watch": {
-   "status": "none",
-   "why": "the forecast against his garden plans and flock, worked out in code from fixed thresholds (frost advisory, hard freeze, heat); each message paced by the gate, whose pacing already learns from what he opens or dismisses"
-  },
-  "check:unusual": {
-   "status": "none",
-   "why": "each finding is worked out in code from his own records against their own normal; what it says is paced by the gate, whose pacing learns from what he opens or dismisses (the topic 'unusual')"
-  },
-  "check:garden_week": {
-   "status": "none",
-   "why": "his garden plans' own dates, worked out in code from his frost dates and said once a week; the gate's pacing already learns from what he opens or dismisses (topic garden_week)"
-  },
-  "check:money_pulse": {
-   "status": "none",
-   "why": "his own budget's numbers worked out in code (core/spending_pace, core/money_ahead) and said once a week; the gate's pacing already learns from what he opens or dismisses (topic money_pulse)"
-  },
-  "check:condition_watch": {
-   "status": "none",
-   "why": "each watch is his own request, checked in code against his records and forecast and said once (or daily when he said every time); the gate's pacing learns from what he opens or dismisses (topic condition_watch)"
-  },
-  "store:condition_watches": {
-   "status": "none",
-   "why": "what he asked her to watch, in his own words, read in code; he adds and stops each, and a wrong reading shows in her reply at once (\"I'll tell you when...\"), fixed by stopping it"
-  },
-  "action:condition_watch": {
-   "status": "none",
-   "why": "adding or stopping a watch he asked for, read from his words in code and said back as it's kept; undo takes it back"
-  },
-  "check:standing_reports": {
-   "status": "none",
-   "why": "each is his own question, answered in code from his records on its day; the gate's pacing learns from what he opens or dismisses (topic standing_report)"
-  },
-  "store:standing_reports": {
-   "status": "none",
-   "why": "what he asked her to tell him on a schedule, in his words, checked answerable in code when kept; he keeps and stops each"
-  },
-  "action:standing_report": {
-   "status": "none",
-   "why": "keeping or stopping a report he asked for, read from his words in code and said back as it's kept; undo takes it back"
-  },
-  "check:trip_eve": {
-   "status": "none",
-   "why": "his own trip's packing list and the forecast, joined in code, once per trip; the gate's pacing learns from what he opens or dismisses (topic trip_eve)"
-  },
-  "check:market_eve": {
-   "status": "none",
-   "why": "his market days and goods, with how much to bring worked out in code from his own closed markets (core/goods.demand, already a figure that learns from each market); said once per market day, paced by the gate"
-  },
-  "check:evening_wrap": {
-   "status": "none",
-   "why": "his own records said once an evening; the gate's pacing learns from whether he opens or dismisses it (topic evening_wrap), and he can mute it from the message"
-  },
-  "check:morning_briefing": {
-   "status": "none",
-   "why": "only when he asked for it, his own records said once a morning; the gate's pacing learns from whether he opens or dismisses it (topic morning_briefing), and he can turn it off by saying so or mute it from the message"
-  },
-  "check:habit_offer": {
-   "status": "none",
-   "why": "each habit is offered once ever and never again (his rule, DEC-0294), so there's no repeated judgement to improve; the gate paces the one message"
-  },
-  "action:hatch": {
-   "status": "none",
-   "why": "it makes one mission from fixed incubation days (core/hatch_tracker.BIRDS); the mission's steps are his to tick, and the missions' own loops judge how missions go; no judgement of MIA's here to improve"
-  },
-  "action:broilers": {
-   "status": "none",
-   "why": "it makes one mission from fixed meat-breed weeks (core/broiler_batch.BREEDS); the steps are his to tick and the missions' own loops judge how missions go; no judgement of MIA's here to improve"
-  },
-  "action:esplab": {
-   "status": "none",
-   "why": "flashing a lab is his choice on a card; whether the lab worked is the board's own output judged in code (core/esp32_path.judge), with no judgement of MIA's in it to tune"
-  },
-  "action:partspec": {
-   "status": "none",
-   "why": "a part's spec he approved for the free build (core/part_specs.py); each is checked in code when drafted and confirmed by him against its datasheet, and a wrong one shows at once as a wrong check on his bench, fixed by removing it"
-  },
-  "action:benchbuild": {
-   "status": "none",
-   "why": "his own builds saved, opened and marked built from My Bench (core/bench_builds.py): each is his press, undoable, and marking one built changes his Component DB only on his approval with each count shown"
-  },
-  "action:savings_goal": {
-   "status": "todo",
-   "why": "savings goals (core/savings_goals): the loop to build is whether the month and paycheck figures she gives match what he actually puts in, and changing how she suggests them when they don't"
-  },
-  "action:framing": {
-   "status": "todo",
-   "why": "the framing sim (core/frame_sim): the loop to build is which steps his runs miss most, so she teaches those again (the lesson first, a hint sooner) and the mission's steps say more where he missed"
-  },
-  "action:homestead": {
-   "status": "todo",
-   "why": "an area's next tier made a mission (core/self_reliance): the loop to build is which of these missions he finishes or abandons, so the next one sizes its marks and objectives to what he actually gets done"
-  },
-  "action:printer": {
-   "status": "none",
-   "why": "printer.* only carries out what he pressed or said on his own printer (print, pause, resume, stop, the light, the speed); whether a print came out well is the print queue's to learn (PRINT_BUSINESS_PLAN step 2)"
-  },
-  "action:printqueue": {
-   "status": "todo",
-   "why": "the print queue should learn from its own history which files fail and how long prints really take against Bambu's estimate, for the quotes and the next print (PRINT_BUSINESS_PLAN step 2's history is the record it needs)"
-  },
-  "action:printcatalog": {
-   "status": "none",
-   "why": "printcatalog.make writes the part he chose at the sizes he gave; whether a print came out well is the print queue's to learn (action:printqueue)"
-  },
-  "check:filament_reorder": {
-   "status": "none",
-   "why": "it says a spool is low from his own usage log; the gate already paces it by what he opens and dismisses (DEC-0171)"
-  },
-  "check:quote_followups": {
-   "status": "todo",
-   "why": "which follow-ups get an answer (a quote accepted after one) should tune the days to wait and the wording; the drafts and the quotes' outcomes are the record it needs"
-  },
-  "check:customer_care": {
-   "status": "todo",
-   "why": "which review requests get a review and which notes bring a regular back should tune when and to whom she writes; the drafts and the orders that follow are the record it needs"
-  },
-  "action:post": {
-   "status": "todo",
-   "why": "which posts he marks posted and which he skips should tune what she drafts (which builds, which words); the marks in posts.json are the record it needs"
-  },
-  "store:inventions": {
-   "status": "todo",
-   "why": "which inventions reach running, and which blocks he swaps out or adds, should tune what the brainstorm suggests first; the stage and block changes are the record it needs"
-  },
-  "action:invention": {
-   "status": "todo",
-   "why": "his edits to a design (blocks, rules) are corrections of MIA's first design: counted, they show which defaults to change"
-  },
-  "action:printphoto": {
-   "status": "todo",
-   "why": "which edited photos he keeps and uses on listings (against ones he redoes by hand) should tune the edit's numbers; the photos folder and his listings are the record it needs"
-  },
-  "action:production": {
-   "status": "none",
-   "why": "a store price is his own number, kept as he says it; nothing for MIA to learn from it"
+   "why": "the books and chapters they added; the tutor keeps no quiz answers to grade, so there is nothing to measure until it records them"
   },
   "action:iou": {
    "status": "none",
@@ -608,6 +608,114 @@
   "action:pocket": {
    "status": "none",
    "why": "pocket.access is a person switching MIA Pocket's listener on or off (DEC-0299); a security switch, nothing of MIA's to improve"
+  },
+  "action:square": {
+   "status": "none",
+   "why": "bringing a day's sales in is his own approved import from Square's export or his list; what's unmatched or skipped is said on each card, and the sales themselves feed sales_insights' ideas (Zac, 2026-12-09)"
+  },
+  "action:video": {
+   "status": "none",
+   "why": "a recipe drafted from a video is saved only on his yes and marked 'from the video, check it'; his edits to it in Workshop are the correction (Zac, 2026-12-09)"
+  },
+  "check:listing_sync": {
+   "status": "none",
+   "why": "one reminder and one follow-up per listing to take down by hand, then it only stays on the list; nothing to tune beyond what he marks done (Zac, 2026-12-09)"
+  },
+  "action:publish": {
+   "status": "todo",
+   "why": "post results (MAKER_BUSINESS_OS_PLAN) will read each published post's reach, saves and clicks beside the sales that followed, and learn his best times and kinds of post; until then the time is his"
+  },
+  "action:photo": {
+   "status": "none",
+   "why": "every photo edit is bounded and logged so it never exaggerates the piece; he keeps or redoes each one, and the limits are deliberate, not tuned"
+  },
+  "action:meta": {
+   "status": "none",
+   "why": "disconnecting his Facebook and Instagram is his own choice about his accounts"
+  },
+  "check:publish_drafts": {
+   "status": "none",
+   "why": "once a day while the same drafts wait, paced by the gate by what he opens (DEC-0171); nothing more to tune"
+  },
+  "action:content": {
+   "status": "none",
+   "why": "filing his own photos and clips into craft folders is his choice; how the posts made from them do is post results' loop (action:publish)"
+  },
+  "action:festival": {
+   "status": "todo",
+   "why": "which finds he marks interested, applies to or dismisses should tune the finder's scoring for him, and a debrief's money per day should rank next year's events; scoring is from his sales and goods today"
+  },
+  "store:festivals": {
+   "status": "none",
+   "why": "the finds are read from listings, each with its source; how they're ranked is action:festival's loop"
+  },
+  "action:engagement": {
+   "status": "todo",
+   "why": "which messages he marks not needed, and which sources he mutes, should tune what counts as needing a reply for him; the rules are fixed keywords today"
+  },
+  "check:engagement": {
+   "status": "none",
+   "why": "once a day plus a timely note for a waiting complaint or buyer, paced by the gate by what he opens (DEC-0171)"
+  },
+  "action:balance": {
+   "status": "none",
+   "why": "his hours and his weekly target are his own word about his own time"
+  },
+  "action:brand": {
+   "status": "none",
+   "why": "his brand kit and banned words are his own choices; the brand check applies them as he set them"
+  },
+  "action:certificate": {
+   "status": "none",
+   "why": "a certificate states what he logged about the piece and its wood, nothing MIA estimates"
+  },
+  "action:class": {
+   "status": "none",
+   "why": "classes, seats and sign-ups are his records of what he set and who came"
+  },
+  "action:consign": {
+   "status": "none",
+   "why": "what a shop holds, sold and paid is his record of what the shop told him"
+  },
+  "action:cure": {
+   "status": "none",
+   "why": "a cure's days come from his finish's label; when it's done is his word"
+  },
+  "action:dry": {
+   "status": "todo",
+   "why": "each species' real drying time from his weighings could replace the typical window and threshold for the next piece of that wood"
+  },
+  "action:debrief": {
+   "status": "none",
+   "why": "his debriefs and the lessons he keeps are his own words; they're handed back before the next market there"
+  },
+  "action:lore": {
+   "status": "none",
+   "why": "his lore is his own words, reused only with his approval"
+  },
+  "action:newsletter": {
+   "status": "none",
+   "why": "a newsletter is a draft he edits and sends; nothing of MIA's to tune until sends are measured"
+  },
+  "action:profit": {
+   "status": "none",
+   "why": "fees and costs are his settings, the typical ones said as typical until he sets them"
+  },
+  "action:restock": {
+   "status": "none",
+   "why": "restock notes are drafts he chooses to send"
+  },
+  "action:signup": {
+   "status": "none",
+   "why": "the booth list is people who asked to be on it, kept with their consent; nothing to tune"
+  },
+  "action:wood": {
+   "status": "none",
+   "why": "trees and the pieces made from them are his log of his own wood"
+  },
+  "check:maker_extras": {
+   "status": "none",
+   "why": "each note is paced by the gate by what he opens (DEC-0171); the notes' rules are fixed and said"
   }
  }
 }

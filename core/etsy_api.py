@@ -26,6 +26,11 @@ tags and price), in Etsy's category whose name best fits the product's (`categor
 tree) and with his shop's first shipping profile; he adds photos and publishes it in Etsy. The draft's link is kept on
 the product as an inactive Etsy listing.
 
+**Keeping a listing to his stock** (`set_listing_quantity`, `set_listing_state`, called by core/listing_sync.py when a
+sale elsewhere takes stock down): a listing's quantity set to what's left (Etsy's getListingInventory, then
+updateListingInventory with only that number changed; a listing with variations is left to him), or the listing made
+inactive when none is left (updateListing's `state`). Its `listings_w` scope is the one drafting already asks.
+
 Never tested against Etsy itself from this repo: the requests follow Etsy's published v3 API (OAuth 2 with PKCE,
 `/v3/public/oauth/token`, `/v3/application/users/{id}/shops`, `/v3/application/shops/{id}/receipts`), and a test
 stands in for Etsy (`fetch`).
@@ -559,6 +564,95 @@ def draft_listing(context, recipe_id: str) -> str:
             f"{plan['category'][1]}. It's a draft: add its photos and publish it in Etsy's Shop Manager.")
 
 
+# ------------------------------------------------------------------ his listings kept to his stock (core/listing_sync)
+
+
+def _send_json(context, got: dict, method: str, path: str, data: dict) -> dict:
+    """A write to Etsy's API with his tokens, as JSON (updateListingInventory takes its products that way)."""
+    return _fetcher(context)(method, f"{API}{path}", {"x-api-key": _api_key(got),
+                                                      "Authorization": f"Bearer {got['access_token']}",
+                                                      "Content-Type": "application/json"},
+                             json.dumps(data).encode("utf-8"))
+
+
+def _signed_in(context) -> dict:
+    """His kept keys and tokens, refreshed when they've run out; ValueError when he hasn't connected Etsy."""
+    got = load(_path(context))
+    if not (got.get("refresh_token") and got.get("shop_id")):
+        raise ValueError("Etsy isn't connected (the Printer page's Etsy section).")
+    return _token(context, got)
+
+
+def _listing_id(listing_id) -> str:
+    """Pure logic. An Etsy listing id as digits; ValueError for one that isn't."""
+    text = str(listing_id or "").strip()
+    if not text.isdigit():
+        raise ValueError("An Etsy listing id is the number in its link (etsy.com/listing/1234567890).")
+    return text
+
+
+def inventory_for_quantity(inventory: dict, quantity: int) -> dict:
+    """Pure logic. The body for Etsy's updateListingInventory (PUT /v3/application/listings/{id}/inventory) that sets
+    a listing's one offering to `quantity`, everything else as Etsy gave it (getListingInventory's answer, its prices
+    turned from {amount, divisor} into numbers as the write takes them). ValueError for a listing with variations
+    (more than one offering on sale): which variation went is his to say, so it's never guessed."""
+    products = [p for p in (inventory or {}).get("products") or [] if isinstance(p, dict)]
+    enabled = [(p, o) for p in products for o in p.get("offerings") or []
+               if isinstance(o, dict) and o.get("is_enabled", True) and not o.get("is_deleted")]
+    if not products or not enabled:
+        raise ValueError("Etsy shows no offering on that listing.")
+    if len(enabled) > 1:
+        raise ValueError("That Etsy listing has variations, so which one sold is yours to set in Shop Manager.")
+    out = []
+    for product in products:
+        offerings = []
+        for offering in product.get("offerings") or []:
+            if not isinstance(offering, dict) or offering.get("is_deleted"):
+                continue
+            price = offering.get("price")
+            row = {"price": _money(price) if isinstance(price, dict) else float(price or 0),
+                   "quantity": int(quantity) if offering is enabled[0][1] else int(offering.get("quantity") or 0),
+                   "is_enabled": bool(offering.get("is_enabled", True))}
+            if offering.get("readiness_state_id"):
+                row["readiness_state_id"] = offering["readiness_state_id"]
+            offerings.append(row)
+        values = [{k: v[k] for k in ("property_id", "value_ids", "scale_id", "property_name", "values") if k in v}
+                  for v in product.get("property_values") or [] if isinstance(v, dict)]
+        out.append({"sku": str(product.get("sku") or ""), "property_values": values, "offerings": offerings})
+    return {"products": out, "price_on_property": list(inventory.get("price_on_property") or []),
+            "quantity_on_property": list(inventory.get("quantity_on_property") or []),
+            "sku_on_property": list(inventory.get("sku_on_property") or [])}
+
+
+def set_listing_quantity(context, listing_id, quantity: int) -> str:
+    """Sets how many of an Etsy listing are for sale (getListingInventory, then updateListingInventory with that one
+    number changed: `inventory_for_quantity`), so his shop shows what he has. A quantity under one is refused here: a
+    listing with none left is made inactive instead (`set_listing_state`). Says what was set; ValueError with Etsy's
+    own reason when it can't be done."""
+    listing = _listing_id(listing_id)
+    quantity = int(quantity)
+    if quantity < 1:
+        raise ValueError("Etsy keeps an active listing at one or more: make it inactive instead.")
+    got = _signed_in(context)
+    inventory = _get(context, got, f"/application/listings/{listing}/inventory")
+    _send_json(context, got, "PUT", f"/application/listings/{listing}/inventory",
+               inventory_for_quantity(inventory, quantity))
+    return f"Etsy listing {listing} now shows {quantity} for sale."
+
+
+def set_listing_state(context, listing_id, state: str) -> str:
+    """Makes an Etsy listing inactive (off sale, kept in his shop to bring back) or active again (Etsy's updateListing,
+    PATCH /v3/application/shops/{shop}/listings/{id}). Says what was done; ValueError for another state or Etsy's own
+    refusal."""
+    listing = _listing_id(listing_id)
+    if state not in ("active", "inactive"):
+        raise ValueError("A listing is made active or inactive.")
+    got = _signed_in(context)
+    _send(context, got, "PATCH", f"/application/shops/{urllib.parse.quote(got['shop_id'])}/listings/{listing}",
+          {"state": state})
+    return f"Etsy listing {listing} is {state} now."
+
+
 def _describe_draft(context, params) -> str:
     """The approval sentence for printshop.etsy_draft: what goes to Etsy, where, and at what price."""
     plan = draft_plan(context, str((params or {}).get("recipe_id") or ""))
@@ -586,3 +680,29 @@ def _register() -> None:
 
 _register()
 
+
+
+# ------------------------------------------------------------------ reviews (core/engagement.py)
+
+
+def reviews(context, since: int = 0, most: int = 300) -> list[dict]:
+    """His shop's reviews since `since` (a Unix time), newest first, every page up to `most` (Etsy's getReviewsByShop,
+    GET /v3/application/shops/{shop}/reviews): [{id, listing_id, transaction_id, rating, text, when (a Unix time)}].
+    Etsy gives no buyer's name with a review. Read only. ValueError when Etsy isn't connected or says no."""
+    got = _signed_in(context)
+    out, offset = [], 0
+    while True:
+        query = {"limit": PAGE, "offset": offset}
+        if since:
+            query["min_created"] = int(since)
+        answer = _get(context, got, f"/application/shops/{urllib.parse.quote(got['shop_id'])}/reviews", query)
+        page = [r for r in answer.get("results") or [] if isinstance(r, dict)]
+        for r in page:
+            when = int(r.get("create_timestamp") or r.get("created_timestamp") or 0)
+            key = str(r.get("transaction_id") or r.get("listing_id") or "") + f"-{when}"
+            out.append({"id": key, "listing_id": str(r.get("listing_id") or ""),
+                        "transaction_id": str(r.get("transaction_id") or ""), "rating": int(r.get("rating") or 0),
+                        "text": str(r.get("review") or ""), "when": when})
+        offset += len(page)
+        if len(page) < PAGE or offset >= int(answer.get("count") or 0) or offset >= most:
+            return out

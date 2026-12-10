@@ -5,7 +5,23 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth)*
+*Last updated: 2026-12-09 (the maker business OS)*
+
+**2026-12-09: the maker business OS** (Zac's homestead craft business; plan: docs/future/MAKER_BUSINESS_OS_PLAN.md).
+Built and committed (Zac, 2026-12-09: "build and commit"; he connects the social media and apps next): one inventory across channels with Marketplace reminders and a second
+reminder (core/listing_sync.py); the Square end-of-day import and day report (core/square_sales.py); the honest photo
+studio and the video studio (core/photo_studio.py, core/content_studio.py); the approval queue publishing to his
+Facebook Page, Instagram and Pinterest after his yes, TikTok/Etsy/Marketplace as packages he posts
+(core/publish_queue.py, core/meta_api.py, core/pinterest_api.py); post results (core/post_results.py); what customers
+are saying and where (core/engagement.py); a video into a recipe (core/video_recipe.py); events shared to her
+(core/event_intake.py); the festival finder (core/festival_finder.py, off until he switches it on); sales insights
+(core/sales_insights.py); the content library, a folder per craft (core/content_library.py); and the Maker Desk
+(web/maker.html, core/maker_desk.py), opened from a business's dashboard. Zac's steps: register his own Meta and
+Pinterest apps (callbacks /api/business/meta/callback and /api/business/pinterest/callback on port 8765) and press
+Connect on the Marketing tab; optional packages rembg (background removal) and faster-whisper (captions), asked
+before installing. Unchecked against the live APIs: Meta's comments, insights and Instagram photo upload, Pinterest's
+Trial sandbox and video upload, Etsy reviews. Facebook event pages show a sign-in wall, so a shared Facebook event
+keeps only what he types; MIA's gated browser could read them later.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:

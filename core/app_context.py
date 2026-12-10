@@ -110,6 +110,7 @@ if TYPE_CHECKING:
     from core.reward_shop import RewardShop
     from core.craft_recipes import CraftRecipeBook
     from core.business_book import BusinessBook
+    from core.festival_finder import FestivalBook
     from core.grow_lab import GrowLab
     from core.security_cams import SecurityBook
     from core.insurance import InsuranceBook
@@ -158,7 +159,8 @@ class AppContext:
     steps (core/runs.py), what he's working on (core/activity_watch.py), his recall index (core/recall_index.py) and
     the plans made together (core/project_plans.py), his homestead tech ideas from sketch to design
     (core/inventions.py), what he asked her to watch in his own world
-    (core/condition_watch.py), what he asked her to tell him on a schedule (core/standing_reports.py), and, when MIA
+    (core/condition_watch.py), what he asked her to tell him on a schedule (core/standing_reports.py), the selling
+    events found for his shop (core/festival_finder.py), and, when MIA
     runs with no window, the
     runtime she belongs to and its schedule (core/runtime.py)."""
 
@@ -323,6 +325,7 @@ class AppContext:
     places: Optional["Places"] = field(default=None, repr=False)  # DEC-0028 location quests
     craft_recipes: Optional["CraftRecipeBook"] = field(default=None, repr=False)  # DEC-0030 crafting recipes
     business: Optional["BusinessBook"] = field(default=None, repr=False)  # DEC-0030 quotes, customers, orders
+    festivals: Optional["FestivalBook"] = field(default=None, repr=False)  # selling events found (core/festival_finder)
     grow_lab: Optional["GrowLab"] = field(default=None, repr=False)  # DEC-0030 the grow lab
     security: Optional["SecurityBook"] = field(default=None, repr=False)  # DEC-0033 cameras
     insurance: Optional["InsuranceBook"] = field(default=None, repr=False)  # DEC-0034 the insurance check-up

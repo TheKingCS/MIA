@@ -105,6 +105,12 @@ only here, never an action) and /forget, GET /api/printer/snapshot, POST /api/pr
 GET /api/printer/shop.csv, /api/printer/shop/etsy/{recipe_id} and /api/printer/shop/post/{recipe_id}; his Etsy shop
 connected (core/etsy_api.py): POST /api/printer/etsy/keys (EtsyKeysRequest) and /forget, GET /api/printer/etsy/connect
 and /api/printer/etsy/callback (Etsy's redirect, checked by its state).
+The Maker Desk (core/maker_desk.py, web/maker.html): GET /api/maker and /api/maker/{entity_id}; its content library
+(core/content_library.py): POST /api/maker/content/upload (a photo or clip, tagged to a craft by X-Product), GET
+/api/maker/content/folder and /api/maker/content/file/{item_id} (only files recorded on that item). Facebook and
+Instagram (core/meta_api.py) and Pinterest (core/pinterest_api.py) connected with his own apps' keys:
+POST /api/business/{meta,pinterest}/keys, GET .../connect, .../callback (checked by its state) and .../state, POST
+/api/business/meta/page and /api/business/pinterest/forget; the device's first account only.
 YouTube in Music: GET /api/music/youtube/search and POST /api/music/youtube/key (YouTubeKeyRequest); the
 Content-Security-Policy allows YouTube's privacy-enhanced player and its thumbnails, nothing else from outside.
 """
@@ -505,6 +511,25 @@ class EtsyKeysRequest(BaseModel):
     shared_secret: str = Field("", max_length=64)
 
 
+class MetaKeysRequest(BaseModel):
+    """His Meta app's id and secret (core/meta_api.set_keys)."""
+    app_id: str = Field(..., max_length=25)
+    app_secret: str = Field(..., max_length=64)
+
+
+class PinterestKeysRequest(BaseModel):
+    """His Pinterest app's id and secret, and a sandbox token while the app has Trial access
+    (core/pinterest_api.set_keys)."""
+    app_id: str = Field(..., max_length=32)
+    app_secret: str = Field(..., max_length=128)
+    sandbox_token: str = Field("", max_length=512)
+
+
+class MetaPageRequest(BaseModel):
+    """The Facebook Page MIA posts to (core/meta_api.choose_page)."""
+    page_id: str = Field(..., max_length=40)
+
+
 class YouTubeKeyRequest(BaseModel):
     """His YouTube Data API key for search (core/youtube_music.set_key); empty removes it."""
     key: str = Field("", max_length=100)
@@ -682,7 +707,8 @@ def create_app(context: AppContext) -> FastAPI:
     and still holds the newest link the asking device kept (WP-05, `_chain_of`), and lists the phones linked to this
     computer and unlinks one (/api/security/devices/unlink, core/linked_devices.py); sign out everywhere and a
     password change unlink them all. Requests that read or change stores hold app.state.turn_lock (the context's
-    store_lock, a core/store_lock.StoreLock, made here when the context has none); a turn lets it go while the model thinks and keeps its conversation's turns in order
+    store_lock, a core/store_lock.StoreLock, made here when the context has none); the Maker Desk, its content library
+    and the Facebook, Instagram and Pinterest connections are served as the module's opening says; a turn lets it go while the model thinks and keeps its conversation's turns in order
     with that conversation's own lock. The shelf is read at /api/shelf and used at /api/shelf/use, under the lock
     like any selection (core/shelf.py). The Step By Step page reads /api/steps (core/step_plans.py), the Specialists page /api/specialists/roster. A card is approved once, or from now on (`?from_now_on=true`, core/kind_grants.py). The frame's Stop control posts /api/stop (core/stop.py): her speech is cut
     before the lock is taken, the rest is done under it, at once and never as an approval card. Good News Radio's page says when it played an episode
@@ -2735,6 +2761,76 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "No business like that.")
         return found
 
+    @app.get("/api/maker/content/folder")
+    def web_maker_folder(product_id: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """One craft's folder in the content library (core/content_library.folder): its photos and clips, what the
+        studio made from them, and its posts; product_id "" is Not tagged yet."""
+        from core import content_library
+
+        try:
+            return _screen(profile_id, "business", lambda view: content_library.folder(view, product_id[:40]))
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, str(problem)) from None
+
+    @app.get("/api/maker/content/file/{item_id}")
+    def web_maker_file(item_id: str, path: str = "", profile_id: str = Depends(require_profile_id)):
+        """A photo or clip of the content library, or a file the studio made from it: only one recorded on that item
+        (core/content_library.resolve), never another path."""
+        from fastapi.responses import FileResponse
+
+        from core import content_library
+
+        try:
+            found = _screen(profile_id, "business", lambda view: content_library.resolve(view, item_id[:20], path[:300]))
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, str(problem)) from None
+        return FileResponse(found)
+
+    @app.post("/api/maker/content/upload")
+    async def web_maker_upload(request: Request, profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Marketing tab's Add Photo/Video: one file (raw body, X-Filename), put in the craft's folder named by
+        X-Product (blank: Not tagged yet) with his X-Note. Read in pieces and refused at the library's limit as it
+        comes in (never held whole first). Not an action: it's his own file arriving, like the Inbox's upload."""
+        from core import content_library
+
+        limit = content_library.MAX_BYTES
+        try:
+            declared = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            declared = 0
+        too_big = f"That file is over {limit // (1024 * 1024)} MB."
+        if declared > limit:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, too_big)
+        chunks, size = [], 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > limit:
+                raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, too_big)
+            chunks.append(chunk)
+        name = unquote(request.headers.get("x-filename", "upload"))
+        product_id = unquote(request.headers.get("x-product", ""))[:40]
+        note = unquote(request.headers.get("x-note", ""))[:300]
+
+        def add(view):
+            """The file kept and tagged, after checking the craft is his."""
+            if product_id and (view.products is None or view.products.get_product(product_id) is None):
+                raise ValueError("That craft isn't one of your products.")
+            item = content_library.library_for(view).add_bytes(name, b"".join(chunks), product_id, note)
+            return {"item_id": item.item_id, "message": f"Added {item.name}."}
+
+        try:
+            return _screen(profile_id, "business", add)
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from None
+
+    @app.get("/api/maker")
+    @app.get("/api/maker/{entity_id}")
+    def web_maker_desk(entity_id: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Maker Desk (core/maker_desk.desk): one maker business's tabs, Today to Office."""
+        from core import maker_desk
+
+        return _screen(profile_id, "business", lambda view: maker_desk.desk(view, entity_id[:40]))
+
     @app.get("/api/people")
     def web_people(profile_id: str = Depends(require_profile_id)) -> dict:
         from core.web_more import people_page
@@ -3753,6 +3849,129 @@ def create_app(context: AppContext) -> FastAPI:
         if not _is_first_account(context, profile_id):
             raise HTTPException(status.HTTP_403_FORBIDDEN, "Only this computer's owner connects its Etsy shop.")
         return {"said": etsy_api.forget(_printer_view(profile_id))}
+
+    def _channel_view(profile_id: str, what: str):
+        """The person's view for connecting a sales or social channel: this computer's first account only (the keys
+        are the device's), and never an account without the business app."""
+        from core.child_accounts import ASK_A_PARENT, app_allowed
+        from core.person_settings import _is_first_account
+
+        view = view_for(context, profile_id)
+        if not app_allowed(view, "business"):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, ASK_A_PARENT)
+        if not _is_first_account(context, profile_id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, f"Only this computer's owner connects {what}.")
+        return view
+
+    def _back_page(name: str, said: str):
+        """The plain page a channel's sign-in comes back to, saying how it went (escaped)."""
+        from fastapi.responses import HTMLResponse
+
+        safe = said.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return HTMLResponse(f"<!doctype html><meta charset=utf-8><title>MIA and {name}</title><p>{safe}</p>"
+                            "<p>You can close this tab.</p>")
+
+    @app.post("/api/business/meta/keys")
+    def web_meta_keys(body: MetaKeysRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Keeps his Meta app's keys (sealed), never as an action; the device's first account only."""
+        from core import meta_api
+
+        try:
+            return {"said": meta_api.set_keys(_channel_view(profile_id, "Facebook and Instagram"), body.app_id,
+                                              body.app_secret)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/business/meta/connect")
+    def web_meta_connect(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Facebook's own sign-in page for his Page and Instagram (core/meta_api.authorize_url)."""
+        from core import meta_api
+
+        try:
+            return {"url": meta_api.authorize_url(_channel_view(profile_id, "Facebook and Instagram"))}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/business/meta/callback")
+    def web_meta_callback(code: str = "", state: str = "", error: str = ""):
+        """Where Facebook sends him back: no MIA sign-in of its own; the state, a secret only MIA's Connect made,
+        must match, so nothing else can sign MIA in."""
+        from core import meta_api
+
+        if error:
+            return _back_page("Facebook", "Facebook didn't connect: close this tab and press Connect again.")
+        try:
+            with app.state.turn_lock:
+                said = meta_api.finish(context, code, state)
+        except ValueError as problem:
+            said = str(problem)
+        return _back_page("Facebook", said)
+
+    @app.post("/api/business/meta/page")
+    def web_meta_page(body: MetaPageRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Facebook Page (and its Instagram) MIA posts to (core/meta_api.choose_page)."""
+        from core import meta_api
+
+        try:
+            return {"said": meta_api.choose_page(_channel_view(profile_id, "Facebook and Instagram"), body.page_id)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/business/meta/state")
+    def web_meta_state(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Whether Facebook and Instagram are connected, and to which Page (core/meta_api.state; never a key)."""
+        from core import meta_api
+
+        return meta_api.state(_channel_view(profile_id, "Facebook and Instagram"))
+
+    @app.post("/api/business/pinterest/keys")
+    def web_pinterest_keys(body: PinterestKeysRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Keeps his Pinterest app's keys (sealed), never as an action; the device's first account only."""
+        from core import pinterest_api
+
+        try:
+            return {"said": pinterest_api.set_keys(_channel_view(profile_id, "Pinterest"), body.app_id,
+                                                   body.app_secret, body.sandbox_token)}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/business/pinterest/connect")
+    def web_pinterest_connect(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Pinterest's own sign-in page (core/pinterest_api.authorize_url)."""
+        from core import pinterest_api
+
+        try:
+            return {"url": pinterest_api.authorize_url(_channel_view(profile_id, "Pinterest"))}
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+
+    @app.get("/api/business/pinterest/callback")
+    def web_pinterest_callback(code: str = "", state: str = "", error: str = ""):
+        """Where Pinterest sends him back, checked by its state like Facebook's."""
+        from core import pinterest_api
+
+        if error:
+            return _back_page("Pinterest", "Pinterest didn't connect: close this tab and press Connect again.")
+        try:
+            with app.state.turn_lock:
+                said = pinterest_api.finish(context, code, state)
+        except ValueError as problem:
+            said = str(problem)
+        return _back_page("Pinterest", said)
+
+    @app.post("/api/business/pinterest/forget")
+    def web_pinterest_forget(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Signs MIA out of Pinterest and forgets the app's keys."""
+        from core import pinterest_api
+
+        return {"said": pinterest_api.forget(_channel_view(profile_id, "Pinterest"))}
+
+    @app.get("/api/business/pinterest/state")
+    def web_pinterest_state(profile_id: str = Depends(require_profile_id)) -> dict:
+        """Whether Pinterest is connected, and its access level (core/pinterest_api.state; never a key)."""
+        from core import pinterest_api
+
+        return pinterest_api.state(_channel_view(profile_id, "Pinterest"))
 
     @app.get("/api/printer/snapshot")
     def web_printer_snapshot(fresh: bool = False, profile_id: str = Depends(require_profile_id)):

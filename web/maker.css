@@ -1,0 +1,49 @@
+/*
+ * maker.css — the Maker Desk's own pieces (claude, 2026-12-09): the tab bar's place, the content library's folder
+ * and file grids, and the month chart. Colours only from tokens (web/tokens.css), never hard-coded.
+ */
+.maker-tabs { margin: 0 0 var(--space-3, 12px); }
+
+.maker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3, 12px);
+}
+
+.maker-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(var(--rgb-accent), 0.06);
+  border: 1px solid rgba(var(--rgb-accent), 0.18);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.maker-tile:hover, .maker-tile:focus-visible { border-color: rgba(var(--rgb-accent), 0.5); }
+.maker-tile.picked { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--rgb-accent), 0.35); }
+
+.maker-thumb {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: var(--radius-sm, 8px);
+  object-fit: cover;
+  background: rgba(var(--rgb-accent), 0.08);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.maker-tile-name { font-weight: 600; }
+.maker-tile-sub { font-size: var(--text-sm); opacity: 0.75; }
+
+.maker-made { display: flex; flex-wrap: wrap; gap: 4px; }
+.maker-made img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+
+.maker-chart { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 4px; height: 120px; }
+.maker-bar { background: rgba(var(--rgb-accent), 0.55); border-radius: 4px 4px 0 0; min-height: 2px; }
+.maker-bar-label { font-size: var(--text-xs, 11px); text-align: center; opacity: 0.7; }
+
+.maker-post { padding: 8px 10px; margin-top: 8px; border-radius: var(--radius-md, 12px); }
+.maker-tile details summary { cursor: pointer; font-size: var(--text-sm); }

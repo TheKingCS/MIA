@@ -4941,6 +4941,11 @@ _OWN_TOOLS = (
     ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the) (?:cost|hourly(?: rate)?) (?:to make|on|for) "
                                   r"(?:a |an |one |each |my |the )?[a-z][a-z' -]{2,40}?|how long (?:does|do) (?:a |an |one |"
                                   r"each |my )?[a-z][a-z' -]{2,40}? take (?:me|us)(?: to make)?)\s*[?.!]*\s*$", re.I), True),
+    ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:(?:which|what) (?:product|of my products|thing (?:do )?(?:i|we) "
+                                  r"(?:make|sell)) (?:has|have|makes?|earns?|pays?|is) (?:the )?(?:best|most|highest|"
+                                  r"worst|least|lowest)(?: (?:margin|profit|money|per hour|an hour|for my time))?|"
+                                  r"what(?:'s| is) (?:my|the) most profitable (?:product|thing (?:i|we) (?:make|sell))|what "
+                                  r"pays (?:me )?(?:best|most) for my time|rank my products)\s*[?.!]*\s*$", re.I), True),
     ("list_orders", re.compile(r"^\s*(?:hey mia,? )?(?:what orders (?:are|do (?:i|we) have) (?:open|outstanding|waiting|left)|"
                                r"what(?:'s| is) (?:due|left) to (?:ship|deliver|make)(?: this week| soon)?|(?:show|list) "
                                r"(?:me )?(?:my )?open orders)\s*[?.!]*\s*$", re.I), False),
@@ -6415,7 +6420,7 @@ def _own_tool_for(context, said: str):
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
-    product's margin only for a product of his, one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
+    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
@@ -6449,9 +6454,9 @@ def _own_tool_for(context, said: str):
             if _pp.load_named(_pp.loads(context)[0], said) is None and _pp.common_named(said) is None:
                 continue  # the car, the business, an ad: the model's, never one of his loads or a common one
         if name == "product_margin":
-            from core.product_pricing import product_named
+            from core.product_pricing import RANK_ASK, product_named
 
-            if product_named(context, said) is None:
+            if product_named(context, said) is None and not RANK_ASK.search(said):
                 continue  # "am I making money on rentals?", a product he doesn't have: never a product's margin
         if name in ("battery_run", "charge_controller"):
             from core import power_sums as _ps

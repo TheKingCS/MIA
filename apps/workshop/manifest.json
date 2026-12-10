@@ -66,7 +66,8 @@
       "produce_product",
       "sell_goods",
       "unlist_product",
-      "update_material"
+      "update_material",
+      "video_recipe"
     ],
     "actions": [
       "component.add",
@@ -107,7 +108,18 @@
       "product.edit",
       "product.sell",
       "sale.add",
-      "sale.delete"
+      "sale.delete",
+      "video.recipe_save",
+      "cure.start",
+      "dry.start",
+      "wood.log",
+      "certificate.make",
+      "cure.done",
+      "request.add",
+      "request.made",
+      "request.dismiss",
+      "dry.weigh",
+      "wood.link"
     ],
     "tiers": {
       "design_print_part": "act_within_grant",
@@ -168,7 +180,19 @@
       "product.edit": "act_within_grant",
       "product.sell": "act_within_grant",
       "sale.add": "act_within_grant",
-      "sale.delete": "act_with_approval"
+      "sale.delete": "act_with_approval",
+      "video_recipe": "suggest",
+      "video.recipe_save": "act_with_approval",
+      "cure.start": "act_within_grant",
+      "dry.start": "act_within_grant",
+      "wood.log": "act_within_grant",
+      "certificate.make": "act_within_grant",
+      "cure.done": "act_within_grant",
+      "request.add": "act_within_grant",
+      "request.made": "act_within_grant",
+      "request.dismiss": "act_within_grant",
+      "dry.weigh": "act_within_grant",
+      "wood.link": "act_within_grant"
     },
     "outside": []
   },

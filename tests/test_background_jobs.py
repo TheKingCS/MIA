@@ -12,14 +12,14 @@ from core.scheduler import Scheduler
 THE_TIMERS = {"alarms": 20, "power": 30, "daily_occasions": 300, "finance_snapshots": 60, "homestead_snapshots": 60,
               "lite_captures": 60, "inbox": 30, "inbox_mail": 600, "online": 60, "mission_auto_assignment": 300,
               "world_intel": 600, "self_repair": 300, "activity_watch": 30, "recall_index": 600, "printer": 60,
-              "etsy_orders": 600}
+              "etsy_orders": 600, "publish_due": 300, "festivals": 600, "post_results": 600, "engagement_read": 600}
 THE_DAILY_CHECKS = (
     "birthday calendar_digest checkin budget_nudge smart_suggestion maintenance_insight mission_insight "
     "pattern_insight skill_pattern_insight skill_decline_insight skill_momentum_insight recurring_mission rewards "
     "walkthrough_suggestion journal_reflection warranty chronicle memory_callback grow_alert season "
     "insurance_renewal findings obligation_reminders loop fix_report workflows loops night_school self_report "
     "self_changes capability_gaps seasons_of_memory operating_journal good_news chronicle_issue promises vault_captions "
-    "dependency_audit system_map direction_nudge capability_reminder momentum greenhouse auto_backup restore_drill update_waiting weather_watch unusual garden_week money_pulse condition_watch trip_eve standing_reports market_eve evening_wrap morning_briefing habit_offer filament_reorder quote_followups customer_care").split()
+    "dependency_audit system_map direction_nudge capability_reminder momentum greenhouse auto_backup restore_drill update_waiting weather_watch unusual garden_week money_pulse condition_watch trip_eve standing_reports market_eve listing_sync publish_drafts engagement maker_extras evening_wrap morning_briefing habit_offer filament_reorder quote_followups customer_care").split()
 
 
 def test_every_timer_the_desktop_had_is_a_job_with_the_same_interval():
@@ -30,12 +30,12 @@ def test_every_timer_the_desktop_had_is_a_job_with_the_same_interval():
 def test_every_daily_check_is_still_there_in_the_same_order():
     """The daily checks, in order: the 43 the desktop had, the summary of her own changes (DEC-0225) and the monthly
     restore drill (WP-09), the update waiting for his restart (Q-114), the weather against his plans, what's
-    unusual, this week in the garden, his money this week (the Sunday pulse), what he asked her to watch, the day before a trip, his questions answered on a schedule, the day before a market, the evening wrap, the morning briefing he asks for and
+    unusual, this week in the garden, his money this week (the Sunday pulse), what he asked her to watch, the day before a trip, his questions answered on a schedule, the day before a market, listings to take down by hand, posts waiting, what customers are saying and the maker extras' notes (MAKER_BUSINESS_OS_PLAN), the evening wrap, the morning briefing he asks for and
     routines offered from his habits, filament running low (Jarvis round 20) and quotes waiting on an answer
     (BUSINESS_DESK step 3), and review requests and notes to quiet regulars (step 4)."""
-    assert [name for name, _ in DAILY_CHECKS] == THE_DAILY_CHECKS and len(DAILY_CHECKS) == 60
+    assert [name for name, _ in DAILY_CHECKS] == THE_DAILY_CHECKS and len(DAILY_CHECKS) == 64
     assert all(callable(getattr(BackgroundJobs, method)) for _, method in DAILY_CHECKS)
-    assert len({method for _, method in DAILY_CHECKS}) == 60  # no check listed twice under two names
+    assert len({method for _, method in DAILY_CHECKS}) == 64  # no check listed twice under two names
 
 
 def test_the_jobs_need_no_qt_and_nothing_from_the_gui_or_the_modules():

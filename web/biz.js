@@ -3,7 +3,7 @@
  * Renders MIA.oneBusiness(id) (core/web_businesses.business_dashboard): this month's and this year's money, where it
  * went, the latest income and expenses, its properties, its own Orders & Quotes (Zac: "a section under each business
  * with info specific to that business"; Add Quote and Add Order start in this business), its debts, and the apps it
- * uses. Formatting only; every change is an action (core/business_actions.py).
+ * uses, and the way into its Maker Desk (maker.html: making, stock, sales, marketing, events, office). Formatting only; every change is an action (core/business_actions.py).
  */
 (function () {
   "use strict";
@@ -37,6 +37,8 @@
       el("div", { class: "cell " + (page.year.net_value < 0 ? "bad" : "ok") }, el("span", { class: "n" }, page.year.net), el("span", { class: "t" }, "Net This Year")));
     const open = page.orders.filter((o) => o.open), quotes = page.quotes.filter((q) => q.open);
     $("panel").replaceChildren(...[
+      el("nav", { class: "hub-areas", "aria-label": "Maker Desk" },
+        el("a", { class: "btn btn-small", href: "maker.html?id=" + encodeURIComponent(id) }, "Open The Maker Desk ›")),
       section("Orders & Quotes", el("div", { class: "row-buttons" },
         el("button", { type: "button", class: "btn btn-small", onclick: () => add("quote") }, "Add Quote"),
         el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => add("order") }, "Add Order"),
