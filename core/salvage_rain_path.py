@@ -107,8 +107,9 @@ PROGRAM = register(Program(
     "salvage_rain", "Build a rainwater system to drink from", SKILL, "🌧️", "From a roof safe to drink from, measured "
     "and sized, through screened gutters and a first-flush diverter, a sealed food-grade tank on a solid pad, to "
     "water filtered, disinfected and lab-tested before anyone drinks it.",
-    # "rainwater" as well, so a drinking question outscores the Off-grid course, which also has it; plain
-    # "rainwater" alone still finds Off-grid, registered first
-    ("rainwater", "rainwater safe", "rain water safe", "rainwater to drink", "drinking rainwater", "drink rainwater", "drinkable rainwater", "rain water to drink",
-     "first flush", "first-flush", "first flush diverter", "rainwater system", "rain water system",
-     "rainwater catchment system", "potable rainwater"), STAGES, plan=(14, 2)))
+    # each program's words are its own (tests/test_hobby_programs.py), so plain "rainwater" stays the Off-grid
+    # course's; a drinking question here matches a phrase and the longer one inside it, outscoring Off-grid's one
+    ("drink rain", "drink rainwater", "drinking rain", "drinking rainwater", "rainwater safe",
+     "rainwater safe to drink", "rain water safe", "rain water safe to drink", "rainwater to drink",
+     "rain water to drink", "drinkable rainwater", "potable rainwater", "first flush", "first-flush",
+     "first flush diverter", "rainwater catchment system"), STAGES, plan=(14, 2)))

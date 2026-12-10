@@ -24,7 +24,7 @@ def test_the_rainwater_build_is_whole_found_by_drinking_words_and_in_water_and_p
 
     assert paths.problems(salvage_rain_path.PROGRAM) == []
     for words in ("teach me how to make rainwater safe to drink", "I want to build a first flush diverter",
-                  "is rain water safe to drink", "I want a rainwater system"):
+                  "is rain water safe to drink", "how do I drink rainwater"):
         assert paths.find_program(None, words).id == "salvage_rain", words
     assert paths.find_program(None, "teach me about rainwater").id == "offgrid"
     area = next(a for a in self_reliance.AREAS if a.id == "power")
