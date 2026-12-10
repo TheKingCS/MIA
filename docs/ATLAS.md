@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2386 files, 491,654 lines; 2386 files describe themselves; 25,899 of 26,045 classes and functions are documented.
+2387 files, 491,791 lines; 2387 files describe themselves; 25,904 of 26,050 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,566 lines; 12,558 of 12,636 classes and functions documented
+904 files, 270,635 lines; 12,558 of 12,636 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1063 files, 135,601 lines; 10,901 of 10,969 classes and functions documented
+1064 files, 135,669 lines; 10,906 of 10,974 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2192,6 +2192,7 @@
 - `tests/test_waypoint_manager.py`: Unit tests for core.waypoint_manager. haversine_distance_km() initial_bearing_degrees() are checked against real, well-known distances/bearings (New York <-> Los Angeles, London <-> Paris) rather than only synthetic values, so a sign error or unit mistake can't accidentally cancel out and still pass
 - `tests/test_waypoint_map_canvas.py`: Unit tests for gui.widgets.waypoint_map_canvas's project_waypoints() — pure math, no Qt/QWidget instantiation needed. See that module's own docstring for why this is a schematic layout, not a real map projection.
 - `tests/test_weather_days.py`: "What's the weather Saturday?" (core/weather.py `days_meant`, `say_days`): a weekday, the weekend, the day after tomorrow and this week read from his words (a follow-up's own words first), each day said from the week's forecast, and a day past it said as that. A weekday this week, and the weekend on
+- `tests/test_weather_sweep.py`: A sweep of everyday weather and season questions (2026-12-10): the wind chill, how hot is too hot to work outside, when it gets dark, rain this week, what a power outage needs, frost cover, the garden and the homestead ready for winter, animals in a heat wave, a warm barn, winterizing the house and 
 - `tests/test_weather_watch.py`: The forecast read against his confirmed garden plans and his flock (core/weather_watch.py, brainstorm 2.2): frost against tender crops in the ground, a hard freeze against half-hardy ones, a cold night against seedlings hardening off, heat and freezing water against the hens, rain likely tomorrow (b *(2 undocumented)*
 - `tests/test_web_about.py`: About MIA (DEC-0142, DEC-0057): the page reads every line from the facts, a missing source is a quiet gap, and how her apps are doing is counted by status on the asking device.
 - `tests/test_web_areas.py`: MIA's eight destinations and their subdashboards (DEC-0153, core/web_areas.py; the area hues from DEC-0130): the eight in Zac's order, every app and page with exactly one owner, every web page owned or listed as part of the frame, old area ids still opening, a hub listing its subdashboards, what the

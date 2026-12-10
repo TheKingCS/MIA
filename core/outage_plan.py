@@ -9,7 +9,8 @@ target, days of food from the staples, the generator's days on the fuel he has),
 happens (core/outage.py: "the power went out" starts it) and the drill that practises it.
 
 How: `reply(context, words)` answers the question asked ahead ("what do I do if the power goes out for a week?",
-"if we lose power for a few days...", "how do I prepare for a power outage?"), never the power going out now (the
+"if we lose power for a few days...", "how do I prepare for a power outage?", "what do I need for a power outage?": a weather sweep,
+2026-12-10), never the power going out now (the
 outage clock's, core/outage.py) or his power bill, a solar panel or a power tool. "How long will food last in the
 freezer without power?" is `food_without_power`: the freezer's and fridge's safe hours (core/outage's figures), or
 the clock's own when the power is out now (a sweep, 2026-12-01). Read-only.
@@ -30,7 +31,8 @@ STEPS = ("Keep the fridge and freezer shut: a closed fridge keeps food cold abou
          "than candles, unplug electronics so the surge when it comes back doesn't take them, and report it to the "
          "power company.")
 # asked ahead, never happening now ("the power went out" is the outage clock's, core/outage.py)
-_ASKED = re.compile(r"\b(?:what (?:do|should|would|can) (?:i|we) do|how (?:do|should|can) (?:i|we) (?:prepare|get ready|be "
+_ASKED = re.compile(r"\bwhat (?:do|should) (?:i|we) (?:need|have|keep) (?:for|in case of) (?:a |the )?(?:long )?(?:power "
+                    r"outage|blackout|outage)\b|\b(?:what (?:do|should|would|can) (?:i|we) do|how (?:do|should|can) (?:i|we) (?:prepare|get ready|be "
                     r"ready)|what (?:do|should) (?:i|we) (?:need|have))\b.{0,30}\b(?:if|when)\b.{0,10}\b(?:the )?(?:power|"
                     r"electricity|grid) (?:goes|go|went|were to go) (?:out|down)\b|\bif (?:the )?(?:power|electricity|grid) (?:goes|go|were to go|went) (?:out|"
                     r"down)\b|\bif (?:we|i) (?:lose|lost) (?:the )?(?:power|electricity)\b|\b(?:prepare|get ready|be "

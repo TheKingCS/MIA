@@ -12,7 +12,8 @@ the cheapest way to build, and a shed's permit; and (a water sweep, 2026-12-10) 
 drink, cleaning a barrel or tank, mosquitoes and algae in one, keeping one from freezing, creek water, and
 shock-chlorinating a well, never a fish tank (bleach kills them). A first-flush diverter's size and the barrels a roof
 fills are worked out from the roof he names (`_roof_sums`).
-And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
+And (a weather sweep, 2026-12-10) the seasons: frost cover, the garden and the homestead ready for winter, animals
+in a heat wave, a warm barn (never a heat lamp), winterizing the house and snow on a greenhouse. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
 wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
 batteries a 12 V bank needs for it are worked out from its watts (`_inverter_bank`).
 
@@ -58,6 +59,53 @@ RULES = (
      "glazed roofs are best; asphalt shingles shed grit and are a poorer choice to drink from; never treated or tarred wood "
      "shakes, asbestos or lead flashing. Test it for bacteria a few times a year, and check your state's "
      "rules on collecting it."),
+    # the seasons (a weather sweep, 2026-12-10: each went to the model)
+    (r"\b(?:protect|cover)\w*\b[^?]*\b(?:plants?|garden|crops?|beds?|tomatoes|seedlings?)\b[^?]*\bfrost\b|\bfrost\b[^?]*"
+     r"\b(?:protect|cover)\w*\b|\bwhen should (?:i|we) cover (?:my|the|our) (?:garden|plants|beds|crops)\b",
+     "Protecting plants from frost: cover them in the evening before a night forecast near 32 F (frost can come at 34 "
+     "to 36 F on a clear, still night), with frost cloth, old sheets or blankets reaching the ground to hold the soil's "
+     "heat, held off the leaves with stakes or hoops; never plastic touching leaves. Water the soil that afternoon "
+     "(moist soil holds heat). Take covers off in the morning once it's above freezing. Tender crops (tomatoes, "
+     "peppers, squash, beans, basil) need it; kale, cabbage, carrots and spinach shrug off a light frost. Ask MIA "
+     "\"will it freeze tonight?\" for your town's forecast."),
+    (r"\b(?:prepare|prep|ready|put)\w*\b[^?]*\bgarden\b[^?]*\b(?:winter|to bed|for the fall)\b|\bgarden\b[^?]*\bwinteriz\w*",
+     "Putting the garden to bed for winter: pull spent and diseased plants (diseased ones in the trash, not the "
+     "compost), spread compost or manure, then mulch the beds with leaves or straw, or sow a cover crop (winter rye, "
+     "oats, crimson clover) by about a month before hard frost. Plant garlic now. Drain and coil hoses, shut off and "
+     "drain outdoor taps, clean and oil tools, and note what grew where for next year's rotation."),
+    (r"\b(?:get|getting|be) ready for winter\b|\b(?:prepare|prep)\w* (?:\w+ )?for winter\b(?![^?]*\b(?:garden|bees?|house|"
+     r"home|pipes?|car|truck|chickens?|goats?)\b)",
+     "Getting the homestead ready for winter: firewood or fuel in (ask MIA \"how much firewood do I need?\"), the "
+     "chimney swept, the furnace filter changed, hoses drained and outdoor taps shut off, pipes in cold spots wrapped, "
+     "and the generator run and its fuel fresh. Heated waterers and deicers tested for the animals, the coop's "
+     "drafts closed but its vents open, hay and feed laid in for the season. The vehicles' antifreeze, tires and "
+     "battery checked; a winter kit in the truck. Ask MIA \"what should I do before an ice storm?\" for storms."),
+    (r"\b(?:keep|keeping)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|horses?)\b[^?]*"
+     r"\b(?:cool|heat wave|hot weather)\b|\b(?:heat wave|hot weather)\b[^?]*\b(?:animals?|livestock|chickens?|goats?|"
+     r"pigs?|rabbits?)\b",
+     "Animals in a heat wave: shade, moving air and cool water above all. Extra waterers in the shade, refilled cool "
+     "through the day (frozen jugs in them help); a fan in the coop or barn; work and move them only in the cool "
+     "morning. Pigs need a wallow or a mister: they can't sweat. Rabbits suffer most: a frozen water bottle in the "
+     "cage to lie against. Panting, wings held out and lethargy in hens, or staggering in any animal, is heat stress: "
+     "cool it with water on the legs and feet (never ice water on the body) and call a vet if it doesn't improve."),
+    (r"\b(?:keep|keeping|heat|heating|warm)\w*\b[^?]*\b(?:barn|coop|stable|shed)\b[^?]*\b(?:warm|heat\w*)\b|\b(?:barn|coop)"
+     r"\b[^?]*\b(?:warm|heat\w*)\b",
+     "Keeping the barn or coop warm: most livestock and hens don't need heat, only dry, draft-free shelter with "
+     "fresh air. Close drafts at animal level but keep the vents up high open, or damp air brings frostbite and "
+     "pneumonia. Deep, dry bedding (deep litter) makes its own warmth; extra hay keeps ruminants warm from the inside. "
+     "Heat lamps start barn and coop fires every winter: if you must add heat (newborns, chicks), use a radiant "
+     "panel made for it, secured, away from bedding, on a GFCI."),
+    (r"\bwinteriz\w*\b[^?]*\b(?:house|home|cabin|place)\b|\b(?:house|home|cabin)\b[^?]*\bwinteriz\w*",
+     "Winterizing the house: change the furnace filter and have it serviced, sweep the chimney, shut off and drain "
+     "outdoor taps and hoses, insulate pipes in crawl spaces and outside walls, seal drafts at doors and windows "
+     "(weatherstripping, caulk, plastic film), clean the gutters, test smoke and carbon monoxide alarms, and know "
+     "where the main water shutoff is. A cabin left empty: shut off and drain the water, or keep the heat at least "
+     "55 F."),
+    (r"\bsnow\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\bsnow\b",
+     "Snow on a greenhouse: brush it off from inside by pushing the roof gently with a broom, or from outside with a "
+     "soft broom, after every few inches; wet snow is heavy and collapses hoop houses. Keep it a little warm inside "
+     "during a storm so snow slides off, tighten the plastic (loose film holds snow), and add temporary posts under "
+     "the hoops' middles before a big storm. Clear the sides too, or drifts push them in."),
     # power (a power sweep, 2026-12-10: each went to the model)
     # its burn only, never storing gas for it (the gasoline rule below)
     (r"\bhow much (?:gas|fuel|gasoline)\b[^?]*\bgenerators?\b[^?]*\b(?:use|burn)s?\b|\bgenerators?\b[^?]*\b(?:use|burn)s?\b"

@@ -2725,13 +2725,17 @@ _OWN_TOOLS = (
     ("work_outside_wind_chill_heat_index", re.compile(
         r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:is (?:it|today|tomorrow) (?:a )?good (?:day|time|weather) (?:to|for) "
         r"(?:work(?:ing)? outside|outside work)|(?:can|should) i work outside|is it (?:too hot|too cold|safe) to work "
-        r"outside|will (?:it|tomorrow) be (?:a )?good (?:day )?(?:to|for) work(?:ing)? outside)(?: today| tomorrow)?"
+        r"outside|"
+        # a weather sweep, 2026-12-10: the wind chill, the heat index, how hot or cold is too much to work in
+        r"how (?:hot|cold) is too (?:hot|cold) to work outside|what(?:'s| is) the (?:wind ?chill|heat index|feels like "
+        r"temperature)|will (?:it|tomorrow) be (?:a )?good (?:day )?(?:to|for) work(?:ing)? outside)(?: today| tomorrow)?"
         r"\s*[?.!]*\s*$", re.I), True),
     # "what time is sunset?": her sun and moon for his town, never a waypoint search (the weather conversation check)
     ("get_sun_moon_info", re.compile(r"^\s*(?:hey mia,? )?(?:what time is|when is|when's|what time's) (?:the )?(?:sunset|sunrise|sun ?up|"
                                      r"sun ?down)(?: today| tonight)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:when|what "
                                      r"time) (?:does|will) the sun (?:set|rise|go down|come up)(?: today| tonight)?\s*[?.!]*\s*$|"
-                                     r"^\s*(?:hey mia,? )?how much (?:day)?light (?:is |do i have )?left(?: today)?\s*[?.!]*\s*$",
+                                     r"^\s*(?:hey mia,? )?how much (?:day)?light (?:is |do i have )?left(?: today)?\s*[?.!]*\s*$|"
+                                     r"^\s*(?:hey mia,? )?when (?:does|will) it get (?:dark|light)(?: today| tonight| out)?\s*[?.!]*\s*$",
                                      re.I), True),
     ("list_grants", re.compile(r"^\s*what (?:can|may|do|will) you do (?:on your own|by yourself|without (?:asking(?: me)?|"
                                r"me asking))\s*\??\s*$|^\s*what are you allowed to do (?:on your own|by yourself)\s*\??\s*$",
@@ -4600,6 +4604,21 @@ _OWN_TOOLS = (
                                 r"river|pond|lake)|"
                                 r"how (?:do|should|often should) (?:i|we|you) (?:shock|chlorinate|disinfect|sanitize) "
                                 r"(?:chlorinate )?(?:my|the|a|our) well)\s*[?.!]*\s*$", re.I), True),
+    # the seasons' own shapes (a weather sweep, 2026-12-10)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|can|should) (?:i|we) (?:protect|cover) (?:my |the |our )?(?:plants|garden|crops|"
+                                r"beds|tomatoes|seedlings) (?:from|against) (?:a |the )?frost|when should (?:i|we) cover (?:my|"
+                                r"the|our) (?:garden|plants|beds|crops)|"
+                                r"how (?:do|should|can) (?:i|we) (?:prepare|prep|get|put) (?:my |the |our )?garden (?:ready )?"
+                                r"(?:for winter|to bed)|"
+                                r"what (?:should|do) (?:i|we) do to (?:get|be) ready for winter|how (?:do|should|can) (?:i|we) "
+                                r"(?:get|be) ready for winter|"
+                                r"how (?:do|can|should) (?:i|we) keep (?:my |the |our )?(?:animals|livestock|chickens|hens|goats|"
+                                r"pigs|rabbits|cows|cattle|horses) cool(?: in (?:a|the) (?:heat wave|heat|hot weather))?|"
+                                r"how (?:do|can|should) (?:i|we) keep (?:my |the |our )?(?:barn|coop|stable) warm|"
+                                r"how (?:do|should|can) (?:i|we) winterize (?:my |the |our |a )?(?:house|home|cabin)|"
+                                r"how (?:do|can|should) (?:i|we) keep (?:the )?snow off (?:my |the |our )?greenhouse)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # power's own shapes (a power sweep, 2026-12-10)
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                 r"how much (?:gas|fuel|gasoline) (?:does|will|would) (?:a|my|the) (?:portable |inverter )?"
@@ -5067,8 +5086,8 @@ _OWN_TOOLS = (
     # the weather asked plainly, and his notes (a whole-turn sweep, 2026-12-03: each went to the model)
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the temperature(?: (?:outside|out there|right now|now))?|how "
                                r"(?:cold|hot|warm) is it(?: (?:outside|out there|out))?|is it (?:going to|gonna) (?:rain|"
-                               r"snow|storm)(?: (?:today|tonight|tomorrow|this afternoon))?|will it (?:rain|snow)(?: (?:today|"
-                               r"tonight|tomorrow|this afternoon))?|do (?:i|we) need (?:a coat|an umbrella|a jacket)(?: "
+                               r"snow|storm)(?: (?:today|tonight|tomorrow|this afternoon|this week|this weekend))?|will it (?:rain|snow)(?: (?:today|"
+                               r"tonight|tomorrow|this afternoon|this week|this weekend))?|do (?:i|we) need (?:a coat|an umbrella|a jacket)(?: "
                                r"today)?)\s*[?.!]*\s*$", re.I), True),
     ("list_notes", re.compile(r"^\s*(?:hey mia,? )?(?:what notes do (?:i|we) have|(?:show|read)(?: me)? my notes|what(?:'s| is| are) "
                               r"in my notes)\s*[?.!]*\s*$", re.I), False),
