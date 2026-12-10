@@ -155,7 +155,7 @@ def _builtins() -> None:
     core/preserving_path.py: the self-reliance skills, 2026-11-29), Homestead crafts (core/crafts_path.py), and
     Off-grid water and power (core/offgrid_path.py, 2026-12-01), and Rig water from salvage (core/salvage_water_path.py,
     DEC-0310's staged build, 2026-12-10) and Build a windmill from salvage (core/salvage_wind_path.py, its second) and Build a sand water filter
-    (core/salvage_filter_path.py, its third)."""
+    (core/salvage_filter_path.py, its third) and Build a rocket cookstove (core/salvage_rocket_path.py)."""
     import core.guitar  # noqa: F401
     import core.carpentry  # noqa: F401  (Trade Master's first apprentice program, DEC-0149)
     import core.woodworking  # noqa: F401  (his hobbies' programs, DEC-0289)
@@ -176,6 +176,7 @@ def _builtins() -> None:
     import core.salvage_water_path  # noqa: F401  (Rig water from salvage, DEC-0310, 2026-12-10)
     import core.salvage_wind_path  # noqa: F401  (Build a windmill from salvage, DEC-0310, 2026-12-10)
     import core.salvage_filter_path  # noqa: F401  (Build a sand water filter, DEC-0310, 2026-12-10)
+    import core.salvage_rocket_path  # noqa: F401  (Build a rocket cookstove, DEC-0310, 2026-12-10)
 
 
 def program_of(context, path_id: str) -> Optional[Program]:

@@ -32,7 +32,8 @@ Power screen's Salvage tab too (web/power.js), so it works without voice. The pa
 microwave's transformer, a fridge compressor, a satellite dish, solar panels, lithium cells, golf-cart batteries and a
 starter motor; the ones that can kill say their dangers first. Each build's answer ends with where to read more
 offline, naming only the packs installed on his shelf. A staged walkthrough "Build a sand water filter"
-(core/salvage_filter_path.py, in Water and power): five stages, its flow and ripening days counted. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
+(core/salvage_filter_path.py, in Water and power): five stages, its flow and ripening days counted; and "Build a rocket cookstove"
+(core/salvage_rocket_path.py): four stages, the minutes to boil a gallon counted. Ideas for after: staged walkthroughs for the smaller builds, a water wheel, and
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
