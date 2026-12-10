@@ -368,13 +368,18 @@ _PREPARED = {  # argument: (setting, lowest, highest, whole number, how it's sai
     "firewood_cords": ("prepared.firewood_cords", 0.25, 30, False, "cords of firewood a winter"),
     "roof_sqft": ("water.roof_sqft", 10, 50000, False, "catchment roof square feet"),
     "battery_kwh": ("power.battery_kwh", 0.1, 500, False, "battery kWh"),
+    "well_depth_ft": ("land.well_depth_ft", 1, 2000, False, "feet down to the water in the well"),
+    "creek_fall_ft": ("land.creek_fall_ft", 0.5, 1000, False, "feet the creek falls across the land"),
+    "average_wind_mph": ("land.average_wind_mph", 1, 40, False, "mph average wind"),
 }
 
 
 def _action_set_preparedness(context, arguments: dict) -> str:
     """Sets what "how prepared am I?" counts with: how many people, the target days, and his generator's burn rate,
     hours a day and fuel (core/preparedness.py, core/power_ready.py), and the cords of firewood a winter takes him
-    (core/firewood.py), and the roof he catches rain from (core/water_budget.py). A propane rate in pounds an hour
+    (core/firewood.py), and the roof he catches rain from (core/water_budget.py), and his land for salvage builds
+    (core/improvise.land_records: the water's depth in his well, his creek's fall, his average wind, and his battery
+    bank's volts, 12, 24 or 48). A propane rate in pounds an hour
     (`generator_lb_per_hour`, as manuals give it) is turned to gallons; "gas" or "petrol" is gasoline, "LP" propane.
     Each is checked against a sensible range; one out of range is said and not kept. His battery bank's chemistry
     (`battery_type`: lithium or lead-acid, "deep cycle lithium" lithium) is kept for when to start the generator. Returns what was set."""
@@ -410,6 +415,16 @@ def _action_set_preparedness(context, arguments: dict) -> str:
             said.append(f"generator fuel {SAID_AS[fuel]}")
         else:
             problems.append("the generator's fuel is gasoline, diesel, kerosene or propane")
+    if arguments.get("battery_volts") not in (None, ""):  # his bank's volts, for a windmill's cut-in and wire (S4)
+        try:
+            bank = int(float(arguments["battery_volts"]))
+        except (TypeError, ValueError):
+            bank = 0
+        if bank in (12, 24, 48):
+            person_settings.put(context, "power.battery_volts", bank)
+            said.append(f"battery bank {bank} V")
+        else:
+            problems.append("the battery bank is 12, 24 or 48 V")
     battery = str(arguments.get("battery_type", "") or "").strip().lower()
     if battery:  # his bank's chemistry, for when to start the generator (core/power_picture.run_generator: the review)
         kind = ("lithium" if re.search(r"\b(?:lithium|lifepo4?|lfp|li-?ion)\b", battery) else  # "deep cycle lithium"
@@ -526,7 +541,7 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
     """Registers food_for_a_year (core/preparedness.year_supply), debt_free (core/debt_math.say_debt_free), offgrid_next (core/self_reliance.offgrid_next), what_to_preserve (core/food_plan.say_preserve), homestead_spent
     (core/homestead_costs.say_spent), build_next and homestead_start
     (core/self_reliance), biggest_loads (core/power_picture),
-    market_offer (what he has to sell, core/market_offer.py), set_preparedness (his battery bank's chemistry too), homestead_paying (whether it paid for
+    market_offer (what he has to sell, core/market_offer.py), set_preparedness (his battery bank's chemistry and volts too, and his land for salvage builds: his well's water depth, creek's fall and average wind), homestead_paying (whether it paid for
     itself, core/production.paying), money_moves (how to make
     more money, core/money_moves.py), crop_rotation (next year's beds, core/crop_rotation.py), food_plan (what to plant for a year's
     vegetables, and on his ask its draft garden plan, core/food_plan.py), homestead_production (what
@@ -766,7 +781,8 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
     registry.register(AssistantAction(
         name="set_preparedness", domain="today",
         description="Set what preparedness counts with: how many people to plan for, the days to plan for, and the "
-                    "generator's burn rate (gallons an hour), hours a day and fuel.",
+                    "generator's burn rate (gallons an hour), hours a day and fuel; his land for salvage builds (how far "
+                    "down the water is in his well, his creek's fall, his average wind, his battery bank's volts).",
         parameters={"type": "object", "properties": {
             "people": {"type": "number", "description": "How many people to plan for."},
             "target_days": {"type": "number", "description": "Days of water and food to aim for."},
@@ -777,14 +793,19 @@ def register_today_actions(registry: AssistantActionRegistry) -> None:
             "battery_type": {"type": "string", "description": "his battery bank's chemistry: lithium or lead-acid."},
             "firewood_cords": {"type": "number", "description": "Cords of firewood a winter takes him."},
             "roof_sqft": {"type": "number", "description": "The roof he catches rain from, in square feet."},
-            "battery_kwh": {"type": "number", "description": "His battery bank's usable kilowatt-hours."}},
+            "battery_kwh": {"type": "number", "description": "His battery bank's usable kilowatt-hours."},
+            "battery_volts": {"type": "number", "description": "His battery bank's volts: 12, 24 or 48."},
+            "well_depth_ft": {"type": "number", "description": "Feet down to the water in his well, at rest."},
+            "creek_fall_ft": {"type": "number", "description": "Feet his creek falls across his land."},
+            "average_wind_mph": {"type": "number", "description": "His site's average wind, mph."}},
             "required": []},
         handler=_action_set_preparedness,
         trigger_phrases=("cords a winter", "cords of wood a winter", "plan for people", "people to plan for", "plan for 2", "plan for 3", "plan for 4",
                          "plan for 5", "plan for 6", "plan for two", "plan for three", "plan for four",
                          "generator burns", "generator uses", "gallons an hour", "burn rate", "pounds an hour",
                          "plan for days", "prepare for days", "catchment roof is", "catch rain off",
-                         "battery bank is", "kwh battery", "battery holds"),
+                         "battery bank is", "kwh battery", "battery holds", "water in my well is",
+                         "my creek drops", "my creek falls", "average wind is", "average wind here is"),
     ))
     registry.register(AssistantAction(
         name="bleach_for_water", domain="today",

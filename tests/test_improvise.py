@@ -10,7 +10,8 @@ circulator, it can't lift from a deep well, it needs a housing, a drive and a pr
 until cleaned), with what works instead; the safety stops said first whenever they apply; and the routes that bring
 his words here, never a question that isn't one of these. The windmill (S3, core/wind_sums.py): the wind's power,
 the rotor's speed, where a generator starts charging, the step-up it needs, the wire to the battery, and each
-junkyard generator judged honestly.
+junkyard generator judged honestly. His land (S4): his records fill only what his words left out, said as his
+records, and setting them keeps each number in range.
 """
 
 from types import SimpleNamespace
@@ -177,3 +178,42 @@ def test_building_a_windmill_reaches_rig_wind(words):
                                    "how much power does my wind turbine make", "what is a windmill"])
 def test_questions_about_a_bought_turbine_or_windmills_in_general_never_reach_rig_wind(words):
     assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "rig_wind"
+
+
+def test_his_land_records_fill_only_what_his_words_left_out_and_are_said_as_his_records():
+    records = {"well_depth_ft": 30, "average_wind_mph": 11, "battery_volts": 24, "elevation_ft": 1200}
+    said = im.rig_water("I could take the water pump out of an old truck to use for my well", records)
+    assert "From your records: the water 30 ft down your well and about 1,200 ft above sea level." in said
+    assert "won't lift water from 30 ft down" in said
+    said = im.rig_water("I could take the water pump out of an old truck to use for my well, the water is 12 ft down",
+                        records)
+    assert "30 ft down your well" not in said
+    said = im.rig_wind("could I build a windmill out of a treadmill motor", records)
+    assert "an average wind of 11 mph, a 24 V battery bank" in said and "24 V battery" in said
+    assert "From your records" not in im.rig_wind("could I build a windmill out of a treadmill motor")
+
+
+def test_land_records_come_from_his_own_settings_and_nothing_without_a_context(monkeypatch):
+    from core import person_settings
+
+    kept = {"land.well_depth_ft": 40, "power.battery_volts": 48}
+    monkeypatch.setattr(person_settings, "get", lambda context, key, default=None: kept.get(key, default))
+    got = im.land_records(SimpleNamespace())
+    assert got["well_depth_ft"] == 40 and got["battery_volts"] == 48 and "average_wind_mph" not in got
+    assert im.land_records(None) == {}
+
+
+def test_setting_his_land_keeps_each_number_in_range_and_a_bank_only_at_12_24_or_48_volts(monkeypatch):
+    from core import assistant_today_actions as ta
+    from core import person_settings
+
+    kept = {}
+    monkeypatch.setattr(person_settings, "put", lambda context, key, value: kept.__setitem__(key, value))
+    said = ta._action_set_preparedness(SimpleNamespace(), {"well_depth_ft": 30, "creek_fall_ft": 6,
+                                                           "average_wind_mph": 11, "battery_volts": 24})
+    assert kept == {"land.well_depth_ft": 30, "land.creek_fall_ft": 6, "land.average_wind_mph": 11,
+                    "power.battery_volts": 24}
+    assert "battery bank 24 V" in said
+    kept.clear()
+    said = ta._action_set_preparedness(SimpleNamespace(), {"battery_volts": 36, "average_wind_mph": 90})
+    assert kept == {} and "12, 24 or 48" in said

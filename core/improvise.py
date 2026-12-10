@@ -11,8 +11,10 @@ it still needs, and what works instead at that depth; the safety stops that appl
   feet down to the water, the climb, the distance, a creek's fall, the gallons a minute, the elevation, and whether
   it's for drinking. None of these are guessed: what isn't said is asked for or given as a range.
 - `safety(parts, job)`: the stops that apply (`STOPS`), in code, said before the how.
-- `rig_water(words)`: the whole answer, or None when the words aren't a water job with parts or a source.
-- `wind_job(words)` and `rig_wind(words)`: a homemade wind turbine from the parts named (S3): the safety stops first
+- `rig_water(words, records)`: the whole answer, or None when the words aren't a water job with parts or a source.
+- `land_records(context)`: his land as MIA keeps it (S4): the well's depth, the creek's fall, the average wind, the
+  battery's volts and his town's elevation, filling only what his words left out, and said as such.
+- `wind_job(words)` and `rig_wind(words, records)`: a homemade wind turbine from the parts named (S3): the safety stops first
   (`WIND_STOPS`), what the rotor catches at his wind (core/wind_sums.py), the tower's height, each generator's
   cut-in and the step-up it needs, and the wire to the battery.
 - `part_said(words)`: one salvaged part's card (core/salvage_parts.card) for "what can I do with ...?".
@@ -276,11 +278,64 @@ def _pump_verdict(part: sp.Part, job: Job, drives: list[sp.Part]) -> str:
     return " ".join(out)
 
 
-def rig_water(words: str) -> Optional[str]:
+LAND = {  # what MIA keeps of his land (core/person_settings, set by set_preparedness): name -> setting
+    "well_depth_ft": "land.well_depth_ft",
+    "creek_fall_ft": "land.creek_fall_ft",
+    "average_wind_mph": "land.average_wind_mph",
+    "battery_volts": "power.battery_volts",
+}
+
+
+def land_records(context) -> dict:
+    """His land as MIA keeps it (S4): the well's water depth, the creek's fall, the average wind and the battery
+    bank's volts (`LAND`, his own settings), and his town's elevation in feet from the forecast kept with the weather
+    (core/weather.card, never fetched for this). Only what's known; {} without a context."""
+    if context is None:
+        return {}
+    got = {}
+    try:
+        from core import person_settings
+
+        for name, key in LAND.items():
+            value = person_settings.get(context, key, None)
+            if value not in (None, ""):
+                got[name] = float(value)
+    except (TypeError, ValueError, AttributeError):
+        pass
+    try:
+        from core import weather
+
+        card = weather.card(context)
+        if card.get("elevation") is not None:
+            got["elevation_ft"] = float(card["elevation"]) * 3.28084
+    except Exception:  # noqa: BLE001 - no town or no forecast yet: the elevation stays unknown
+        pass
+    return got
+
+
+def _and(items: list) -> str:
+    """Pure logic. "a", "a and b", "a, b and c"."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _from_records(job, records: Optional[dict], fields: dict) -> list:
+    """Fills what his words left out from his records (`fields`: the job's field -> (record name, how it's said)),
+    words always winning; returns what was filled, said, for "From your records: ...". """
+    used = []
+    for field, (name, saying) in fields.items():
+        value = (records or {}).get(name)
+        if getattr(job, field) is None and value is not None:
+            setattr(job, field, int(value) if field == "battery_volts" else value)
+            used.append(saying.format(value))
+    return used
+
+
+def rig_water(words: str, records: Optional[dict] = None) -> Optional[str]:
     """Pure logic. The whole answer to a water job with the parts he named, or None when his words name neither a
     pump nor a water job, or aren't about using or rigging one (`RIGGING`, never what his pump uses or why it
-    stopped: `NOT_RIGGING`): the safety stops first, then each pump's verdict, what works at that depth when nothing
-    named does, a ram pump when a fall is given, and what's still unknown."""
+    stopped: `NOT_RIGGING`): the safety stops first, then what came from his records (`records`, `land_records`: a
+    well's depth, a creek's fall, the elevation, only where his words gave none), each pump's verdict, what works at
+    that depth when nothing named does, a ram pump when a fall is given, and what's still unknown."""
     if not re.search(RIGGING, str(words or ""), re.I) or re.search(NOT_RIGGING, str(words or ""), re.I):
         return None
     parts = sp.find(words)
@@ -289,10 +344,16 @@ def rig_water(words: str) -> Optional[str]:
     drives = [p for p in parts if p.kind == "drive"]
     if not pumps and not job.said():
         return None
+    used = _from_records(job, records, {
+        **({"depth_ft": ("well_depth_ft", "the water {:g} ft down your well")} if job.source == "well" else {}),
+        **({"fall_ft": ("creek_fall_ft", "your creek's {:g} ft fall")} if job.source == "creek" else {}),
+        "elevation_ft": ("elevation_ft", "about {:,.0f} ft above sea level")})
     out = []
     stops = safety(parts, job)
     if stops:
         out.append("Safety first: " + " ".join(stops))
+    if used:
+        out.append("From your records: " + _and(used) + ".")
     if job.source == "well" and job.depth_ft is None:
         out.append("How far down is the water (its level when it's resting, not the well's bottom)? That decides "
                    "almost everything.")
@@ -424,9 +485,10 @@ def _generator_verdict(part: sp.Part, job: WindJob, diameter: float, volts: int)
     return "".join(out)
 
 
-def rig_wind(words: str) -> Optional[str]:
+def rig_wind(words: str, records: Optional[dict] = None) -> Optional[str]:
     """Pure logic. A homemade wind turbine from the parts he named, or None when his words aren't about rigging
-    one: the safety stops first (`WIND_STOPS`, the battery's fuse), what the rotor catches at the wind he has (or at
+    one: the safety stops first (`WIND_STOPS`, the battery's fuse), what came from his records (`records`,
+    `land_records`: his average wind, battery volts and elevation, only where his words gave none), what the rotor catches at the wind he has (or at
     10, 15 and 20 mph), the tower's height, each generator's verdict, the wire to the battery, and what's still
     unknown."""
     said = str(words or "")
@@ -434,9 +496,14 @@ def rig_wind(words: str) -> Optional[str]:
         return None
     parts = sp.find(said)
     job = wind_job(said)
+    used = _from_records(job, records, {"average_mph": ("average_wind_mph", "an average wind of {:g} mph"),
+                                        "battery_volts": ("battery_volts", "a {:g} V battery bank"),
+                                        "elevation_ft": ("elevation_ft", "about {:,.0f} ft above sea level")})
     diameter = job.diameter_ft or 6.0
     volts = job.battery_volts or 12
     out = ["Safety first: " + " ".join(WIND_STOPS) + " " + dict(STOPS)["battery"]]
+    if used:
+        out.append("From your records: " + _and(used) + ".")
     if job.average_mph:
         watts = wd.wind_watts(diameter, job.average_mph, elevation_ft=job.elevation_ft or 0)
         cap = min((p.watts or 0) for p in parts if p.kind == "generator" or p.extras.get("volts_per_rpm")) \
@@ -488,7 +555,8 @@ def part_said(words: str) -> Optional[str]:
 
 
 def register_improvise_actions(registry) -> None:
-    """Registers rig_water, rig_wind and salvage_part (the Power app's, power domain): read only."""
+    """Registers rig_water, rig_wind and salvage_part (the Power app's, power domain): read only; the two rigging
+    tools fill what his words leave out from his land records (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -499,7 +567,7 @@ def register_improvise_actions(registry) -> None:
                     "sump pump...) can lift water from his well, pond or creek and push it where he needs it, why, "
                     "what it still needs and what works instead; a ram pump from a creek's fall; rain from a roof.",
         parameters=words,
-        handler=lambda c, a: rig_water(str(a.get("question") or "")) or (
+        handler=lambda c, a: rig_water(str(a.get("question") or ""), land_records(c)) or (
             "Tell me what you have (a pump, a motor, a bike, a battery) and where the water is: a well and how far "
             "down the water stands, a pond, a creek, rain."),
         prompt_arg="question",
@@ -510,7 +578,7 @@ def register_improvise_actions(registry) -> None:
                     "whether a generator he has (a direct-drive washer motor, a treadmill motor, an alternator) "
                     "charges his battery and the step-up it needs, the wire, and the safety stops first.",
         parameters=words,
-        handler=lambda c, a: rig_wind(str(a.get("question") or "")) or (
+        handler=lambda c, a: rig_wind(str(a.get("question") or ""), land_records(c)) or (
             "Tell me what you have for a generator and blades, your average wind if you know it, and how far the "
             "tower would be from the battery."),
         prompt_arg="question",

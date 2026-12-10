@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S3)*
+*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S4)*
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
@@ -18,8 +18,10 @@ from salvage" (core/salvage_water_path.py), a five-stage program in Water and po
 (depth and flow counted). **S3 (the windmill) built:** core/wind_sums.py (the wind's power, rotor speed, cut-in,
 step-up, a month's kWh, wire for the run) and the tool `rig_wind` (Power app, observe): tower, brake and dump load,
 blades and furling said first; a treadmill motor gets its step-up and diode, a direct-drive washer motor its
-rectifier, a car alternator is told it's a poor wind generator. **Next: S4**, reading his land (well depth, creek,
-roof, wind) from his records; maybe a staged windmill program like the water one. Try on the PC: "I could take the
+rectifier, a car alternator is told it's a poor wind generator. **S4 built:** his land from his records
+(core/improvise.land_records): "the water in my well is 30 ft down", "my creek drops 6 ft", "average wind here is 11
+mph", "my battery bank is 24 volts" are kept (set_preparedness) and used when he leaves them out. **Next:** a staged
+windmill program like the water one, then S5 (solar water heating, filters, rocket stove, pedal power). Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".
 
