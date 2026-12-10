@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2383 files, 491,357 lines; 2383 files describe themselves; 25,890 of 26,036 classes and functions are documented.
+2384 files, 491,444 lines; 2384 files describe themselves; 25,893 of 26,039 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,416 lines; 12,558 of 12,636 classes and functions documented
+904 files, 270,457 lines; 12,558 of 12,636 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1060 files, 135,454 lines; 10,892 of 10,960 classes and functions documented
+1061 files, 135,500 lines; 10,895 of 10,963 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1862,6 +1862,7 @@
 - `tests/test_power_web.py`: Power by voice (DEC-0125): a reading said out loud ("log the propane at 60 percent") is logged through the Power screen's own action, `energy.reading` (core/power_actions.py), so it's undoable. The screen itself is tested in tests/test_web_power.py.
 - `tests/test_preparedness.py`: How ready he is (core/preparedness.py, brainstorm 4.3): days of drinking water from his pantry at a gallon a person a day against his target (the ways water is really stored: sized bottles, gallon jugs, ounces; never coconut water or a filter), days of food from the staples by weight and their calor *(1 undocumented)*
 - `tests/test_presence.py`: What matters now across every app, with why (core/presence.py): it feeds every turn so MIA answers knowing the person's world. The five-places frame it came with (DEC-0044) was undone by Zac, 2026-10-24; the apps are the layout again.
+- `tests/test_preserving_sweep.py`: A sweep of everyday food-preservation questions (2026-12-10): telling a jar gone bad had got the pressure canner's venting lesson, canning without a pressure canner the same lesson, and headspace and honey's shelf life went to the model. Each now reaches core/kitchen_making.py's own answer; the cann
 - `tests/test_print_catalog.py`: The print catalog (core/print_catalog.py): every item builds at its default sizes and fits the printer's bed, a size out of its range is said and never stretched, a part too big for the bed is refused, making one writes its STL files in his prints folder without overwriting an earlier one (the slice
 - `tests/test_print_failure.py`: A failure explained (core/print_failure.py; Jarvis brainstorm round 20): a printer code is said with the part of the printer it's from, how serious the printer calls it and what to check first; a code it can't place is said plainly; in the printer's status sentence and its notification.
 - `tests/test_print_parts.py`: Parts to 3D print made in code (core/print_parts.py): a binary STL every slicer reads, an enclosure whose inside is the size asked and whose lid's lip clears the walls, a spacer, sizes read in millimetres or inches, the files kept in his prints folder, and the request reaching the tool. Mounting pos

@@ -260,15 +260,23 @@ def _low_acid_bath():
     return LOW_ACID_BATH
 
 
+# a jar gone bad and canning with no pressure canner are core/kitchen_making's own answers (a preservation sweep,
+# 2026-12-10: the canner's lesson had answered "how do I know if canned food is bad" with venting the canner)
+_CANNING_OWN = re.compile(r"\b(?:know|tell)\b[^?]*\b(?:canned|jars?)\b[^?]*\b(?:bad|spoiled|safe|off)\b|\bwithout\b[^?]*"
+                          r"\bpressure canner\b|\bdon'?t have a pressure canner\b", re.I)
+
+
 class _NotTheCanner:
-    """The pressure canner's lesson stands aside for a low-acid food's water bath (core/canning_times' no) and for a
-    tested acid recipe (chili sauce, pepper jelly: a water bath's, never the pressure canner's)."""
+    """The pressure canner's lesson stands aside for a low-acid food's water bath (core/canning_times' no), for a
+    tested acid recipe (chili sauce, pepper jelly: a water bath's, never the pressure canner's), and for a jar gone bad
+    or canning without a pressure canner (`_CANNING_OWN`, core/kitchen_making's)."""
 
     def search(self, text: str) -> bool:
         """Whether the canner's lesson stands aside for these words."""
         from core.canning_times import _ACID_RECIPES
 
-        return bool(_LOW_ACID_BATH.search(text) or _ACID_RECIPES.search(str(text or "")))
+        return bool(_LOW_ACID_BATH.search(text) or _ACID_RECIPES.search(str(text or ""))
+                    or _CANNING_OWN.search(str(text or "")))
 
 
 _LOW_ACID_BATH = _low_acid_bath()

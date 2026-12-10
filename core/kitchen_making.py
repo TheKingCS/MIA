@@ -7,7 +7,9 @@ model). `making_food` answers by what his words ask (`RULES`, each needing its s
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
 yogurt, butter, cheese, vinegar, and dehydrating by food; and (a sweep, 2026-12-03) a basic loaf, rice on the stove,
-bone broth, cooked rice kept and chicken pieces baked.
+bone broth, cooked rice kept and chicken pieces baked; and (a preservation sweep, 2026-12-10, the first rows) a
+jar gone bad (never tasted; botulism's signs in a person are an emergency), headspace, canning without a pressure
+canner (high-acid only) and honey's shelf life.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -24,6 +26,30 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # canning's own questions (a preservation sweep, 2026-12-10: the first went to the pressure canner's lesson, the
+    # rest to the model)
+    (r"\b(?:know|tell)\b[^?]*\b(?:canned|jars?|home[- ]canned)\b[^?]*\b(?:bad|spoiled|safe|gone off)\b|\b(?:canned|"
+     r"home[- ]canned) (?:food|goods|jars?)\b[^?]*\b(?:gone bad|spoiled|bad)\b",
+     "Signs a jar has gone bad: a lid that bulges or pops up and down when pressed (the seal broke), leaking or "
+     "liquid spurting when opened, mold, foam or bubbles rising, cloudy or slimy liquid, or an off smell. Never taste "
+     "one to check: botulism can be in a jar that looks and smells fine, so a low-acid jar (vegetables, beans, meat) "
+     "not pressure canned by a tested recipe goes out unopened. Put a bad jar in a sealed bag in the trash, and clean "
+     "anything it touched with 1 part bleach to 5 parts water (the USDA's). Anyone who ate from one and has blurred "
+     "or double vision, drooping eyelids or trouble swallowing needs emergency care now."),
+    (r"\bhead ?space\b",
+     "Headspace (the gap between the food and the jar's rim), by the usual tested recipes: jams and jellies 1/4 inch; "
+     "fruit, tomatoes, pickles and salsa 1/2 inch; low-acid vegetables, beans and meat in the pressure canner 1 inch. "
+     "Your recipe's own figure comes first. Too little and food boils out and the lid won't seal; too much and air "
+     "left in can darken the food or stop the seal."),
+    (r"\b(?:can|canning|preserve)\b[^?]*\bwithout\b[^?]*\bpressure canner\b|\bdon'?t have a pressure canner\b",
+     "Yes, for high-acid foods: fruit, jams and jellies, pickles, sauerkraut, and tomatoes with lemon juice or citric "
+     "acid added go in a boiling-water bath, by a tested recipe. Never low-acid foods (vegetables, beans, meat, "
+     "soups, stock): a water bath never reaches the 240 F that kills botulism spores, and those need a pressure "
+     "canner. Without one, freeze or dry them. An electric pressure cooker (an Instant Pot) isn't a canner."),
+    (r"\bhoney\b[^?]*\b(?:last|keep|go bad|expire|shelf life|spoil)\b",
+     "Honey keeps for years, close to forever, sealed and dry: it only spoils if water gets in (it can ferment). "
+     "Crystallizing is normal: set the jar in warm water (not over about 110 F) to loosen it. Never give honey to a "
+     "baby under a year old: it can carry botulism spores their gut can't handle."),
     # a sweep, 2026-12-03: each went to the model
     (r"\b(?:cooked|leftover)\s+rice\b[^?]*\b(?:last|keep|good|fridge|refrigerat\w*|sit out|left out|out)\b|\brice\b[^?]*"
      r"\b(?:last|keep|good)\b[^?]*\b(?:fridge|refrigerat\w*)\b",

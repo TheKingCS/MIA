@@ -4608,6 +4608,13 @@ _OWN_TOOLS = (
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               # canning's own questions (a preservation sweep, 2026-12-10)
+                               r"how (?:do|can) (?:i|you|we) (?:know|tell) if (?:my |the |a |home[- ])?(?:canned (?:food|goods)|"
+                               r"jars?|canning) (?:is|are|has|have|went|gone) (?:bad|spoiled|safe|off)|"
+                               r"(?:is|are) (?:my |the |this |these )?(?:canned (?:food|goods)|jars?) (?:bad|spoiled|safe to "
+                               r"eat)|what(?:'s| is) the head ?space (?:for|on|in) [^?]{2,30}|how much head ?space "
+                               r"[^?]{0,40}|can (?:i|you|we) (?:can|do canning|preserve food) without a pressure canner|"
+                               r"how long (?:does|will|can) honey (?:last|keep)|does honey (?:go bad|expire|spoil)|"
                                # the kitchen's basics (a sweep, 2026-12-03: these went to the model)
                                r"how (?:do|can|should) (?:i|we|you) (?:make|bake) (?:a |homemade |basic |simple )?(?:loaf of )?"
                                r"bread|how (?:do|can|should) (?:i|we|you) (?:cook|make) (?:white |brown )?rice|how long "
