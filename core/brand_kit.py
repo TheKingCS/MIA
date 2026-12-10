@@ -35,7 +35,7 @@ log = get_logger(__name__)
 
 # Caption caps per platform (characters), as the platforms publish them (late 2026; check if one is refused).
 LIMITS = {"instagram": 2200, "facebook": 63206, "tiktok": 2200, "pinterest": 500, "etsy_title": 140,
-          "etsy": 140, "x": 280, "threads": 500}
+          "etsy": 140, "x": 280, "threads": 500, "reddit_title": 300, "reddit": 40000}
 KIT_KEYS = ("name", "logo", "colours", "fonts", "voice", "banned", "mark")
 LIST_KEYS = ("colours", "fonts", "voice", "banned")
 

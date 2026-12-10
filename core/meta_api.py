@@ -4,8 +4,8 @@ core.meta_api
 
 His Facebook Page and Instagram professional account, published to through Meta's Graph API with HIS OWN Meta
 developer app (docs/future/MAKER_BUSINESS_OS_PLAN.md; the same own-app model as core/etsy_api.py): only posts he
-approved in the queue (core/publish_queue.py) are ever sent, and TikTok and Facebook Marketplace never are (they have no
-API for this; the queue hands him a ready-to-post package instead).
+approved in the queue (core/publish_queue.py) are ever sent, and TikTok, Facebook Marketplace, Etsy and Reddit never
+are through it (MIA has no way to post there; the queue hands him a ready-to-post package instead).
 
 **Connecting** (his steps, once): he makes an app at developers.facebook.com (type Business, with the Facebook Login
 for Business, Instagram Graph API and Pages products), adds `CALLBACK` (MIA's own server on this PC) as a valid OAuth
@@ -476,8 +476,8 @@ def ig_reel(context, path, text: str) -> dict:
 
 def publish(context, platform: str, paths: list, text: str) -> dict:
     """A post sent to "facebook" (his Page) or "instagram": one mp4 as a Reel, else the photos (one, or several as a
-    multi-photo post or carousel). {id, url}; ValueError for any other platform (TikTok and Marketplace are never
-    published by MIA), no media, or Meta's refusal."""
+    multi-photo post or carousel). {id, url}; ValueError for any other platform (TikTok, Marketplace, Etsy and Reddit
+    are never published by MIA), no media, or Meta's refusal."""
     files = [str(p) for p in paths or [] if Path(str(p)).is_file()]
     if platform not in ("facebook", "instagram"):
         raise ValueError(f"MIA doesn't publish to {platform}: that one is posted by you.")

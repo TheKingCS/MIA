@@ -19,7 +19,7 @@ sorted into what they're about, with the ones that need his answer flagged and h
   notifications, newsletters) are left out.
 - **Not read**, and said so (`NOT_READ`): Messenger and Instagram direct messages (Meta's pages_messaging and
   instagram_manage_messages permissions, which MIA doesn't ask for), Etsy messages (Etsy's API has none), Pinterest
-  comments (its API doesn't offer them), TikTok and Marketplace (no API for MIA).
+  comments (its API doesn't offer them), TikTok, Marketplace and Reddit (no API for MIA).
 
 **Kept once** (`EngagementStore`, the household's `engagement.json`, written through atomic_write_text: undoable):
 each item by its source and the platform's own id: {source, author (a display name), text, link, when, on (the post or
@@ -78,6 +78,7 @@ NOT_READ = {
     "etsy_messages": "Etsy messages aren't read: Etsy's API doesn't offer them.",
     "pinterest": "Pinterest comments aren't read: Pinterest's API doesn't offer them.",
     "tiktok": "TikTok and Marketplace comments aren't read: they have no API for MIA.",
+    "reddit": "Reddit comments aren't read: MIA has no connection to Reddit.",
 }
 
 QUESTION, BUYING, PRICE, CUSTOM, PRAISE, COMPLAINT, SHIPPING = (
@@ -638,11 +639,12 @@ def _counts(items: list[dict]) -> str:
 
 
 def _not_read(store: EngagementStore) -> str:
-    """What couldn't be read last time, and what's never read, in a sentence."""
+    """What couldn't be read last time, and what's never read (Messenger, Etsy messages, Pinterest comments, TikTok,
+    Marketplace and Reddit), in a sentence."""
     said = store.said()
     parts = [f"{SOURCE_NAMES.get(s, s)}: {why}" for s, why in sorted(said.items())]
     out = ("Not read last time: " + "; ".join(parts) + ". ") if parts else ""
-    return out + "Never read: Messenger, Etsy messages, Pinterest comments, TikTok and Marketplace."
+    return out + "Never read: Messenger, Etsy messages, Pinterest comments, TikTok, Marketplace and Reddit."
 
 
 def say(context, words: str = "", now: Optional[datetime] = None) -> str:

@@ -7,10 +7,11 @@ His raw clips and photos made into postable content (docs/future/MAKER_BUSINESS_
 
 **Video** (`make_video`, ffmpeg as a subprocess; `ffmpeg_path()` finds it on PATH): the leading and trailing silence
 and any dead gap longer than `DEAD_GAP` seconds cut out (ffmpeg's silencedetect, `silences`, then `keep_spans`, pure
-logic), then two versions: a vertical 9:16 centre crop at 1080x1920 (Reels, TikTok) and a wide 16:9 at 1920x1080, each
-H.264/AAC with fast start; captions burned in from his speech when faster_whisper is installed (else none, and said);
-his logo in a corner when he's chosen one; a cover frame as a JPEG; each version held to the platform's length cap
-(`MAX_SECONDS`). Nothing in a clip is changed but its timing and framing: no filters, no speed-ups, no added footage.
+logic), then two versions: a vertical 9:16 centre crop at 1080x1920 (Reels, TikTok) and a wide 16:9 at 1920x1080
+(Etsy, Reddit), each H.264/AAC with fast start; captions burned in from his speech when faster_whisper is installed
+(else none, and said); his logo in a corner when he's chosen one; a cover frame as a JPEG; each version held to the
+platform's length cap (`MAX_SECONDS`). Nothing in a clip is changed but its timing and framing: no filters, no
+speed-ups, no added footage.
 
 **Length caps** (`MAX_SECONDS`) are what each platform took when this was written, to be checked against the platform's
 own help before relying on them: Instagram Reels by the API 3 s to 15 min, though Reels over 90 s are shown less;
@@ -20,8 +21,10 @@ Facebook Page Reels 3-90 s; TikTok uploads up to 10 min; an Etsy listing video 5
 
 **Words** (`post_texts`) come ONLY from the record he passes in (core/post_queue.py's rule: nothing is claimed his
 records don't say): the product's name, wood or material, size, finish, story, price and link, each used only when it's
-there. One version a platform (Facebook, Instagram, TikTok, Etsy, Marketplace), each the length and shape that platform
-takes, with hashtags from the product's category and wood (`hashtags`), never a trending tag that isn't about it.
+there. One version a platform (Facebook, Instagram, TikTok, Etsy, Marketplace, Pinterest, Reddit), each the length and
+shape that platform takes, with hashtags from the product's category and wood (`hashtags`), never a trending tag that
+isn't about it. Reddit's is a title line (Reddit takes up to `REDDIT_TITLE` characters) and then a plain body: the
+story and facts, no hashtags, no selling line, the link only at the end.
 
 `prepare(paths, data_dir, record, platforms, options)` does it all for a draft: {media: {platform: [files]}, texts,
 log, said}.
@@ -41,7 +44,8 @@ from core.logger import get_logger
 
 log = get_logger(__name__)
 
-PLATFORMS = ("facebook", "instagram", "tiktok", "etsy", "marketplace", "pinterest")
+PLATFORMS = ("facebook", "instagram", "tiktok", "etsy", "marketplace", "pinterest", "reddit")
+ON_ASK = ("reddit",)  # only when he names it: a community post is his choice each time, not every draft's
 VERTICAL_PLATFORMS = ("facebook", "instagram", "tiktok", "pinterest")
 # Seconds each platform takes, to be checked against its own help (see the module's opening).
 MAX_SECONDS = {"instagram": 90, "facebook": 90, "tiktok": 600, "etsy": 15, "pinterest": 300}
@@ -55,8 +59,10 @@ VERTICAL = (1080, 1920)
 WIDE = (1920, 1080)
 LOGO_FRACTION = 0.12
 VIDEO_TYPES = (".mp4", ".mov", ".m4v", ".avi", ".mkv", ".webm")
-TEXT_MAX = {"facebook": 2000, "instagram": 2200, "tiktok": 2200, "etsy": 4000, "marketplace": 1000, "pinterest": 500}
-TAG_COUNT = {"facebook": 3, "instagram": 10, "tiktok": 5, "marketplace": 0, "pinterest": 5}
+TEXT_MAX = {"facebook": 2000, "instagram": 2200, "tiktok": 2200, "etsy": 4000, "marketplace": 1000, "pinterest": 500,
+            "reddit": 40000}
+TAG_COUNT = {"facebook": 3, "instagram": 10, "tiktok": 5, "marketplace": 0, "pinterest": 5, "reddit": 0}
+REDDIT_TITLE = 300  # Reddit's limit for a post's title
 ETSY_TAGS, ETSY_TAG_LEN, ETSY_TITLE = 13, 20, 140
 WHISPER_MISSING = "Captions need faster-whisper (pip install faster-whisper): the videos were made without them."
 FFMPEG_MISSING = "Making videos needs ffmpeg on this PC (winget install ffmpeg): photos still work."
@@ -421,7 +427,8 @@ def _cap(text: str, most: int) -> str:
 
 def post_text(record: dict, platform: str) -> str:
     """Pure logic. One platform's words for a post from his record only (see the module's opening): ValueError without
-    the product's name (a post has to be about something he named)."""
+    the product's name (a post has to be about something he named). Reddit's starts with its title line (the name,
+    held to `REDDIT_TITLE`), then the body."""
     name = _field(record, "name")
     if not name:
         raise ValueError("A post needs the product's name from your records.")
@@ -435,6 +442,10 @@ def post_text(record: dict, platform: str) -> str:
         etsy_tags = [t for t in (_tag_words(x) for x in hashtags(record, 30)) if t][:ETSY_TAGS]
         body = "\n\n".join(x for x in (story, " ".join(facts), "Made by hand in my shop.") if x)
         return _cap(f"{title}\n\n{body}\n\nTags: {', '.join(etsy_tags)}", TEXT_MAX["etsy"])
+    if platform == "reddit":  # a title line, then a plain body: no hashtags, no selling line, the link last
+        body = [story, " ".join(facts), "Made by hand in my shop.", link]
+        text = _cap(name, REDDIT_TITLE) + "\n\n" + "\n\n".join(x for x in body if x)
+        return _cap(text, TEXT_MAX["reddit"])
     if platform == "marketplace":
         lines = [name + (f" - {price}" if price else ""), story, " ".join(facts), "Made by hand in my shop."]
     elif platform == "tiktok":
@@ -463,16 +474,17 @@ def post_texts(record: dict, platforms=PLATFORMS) -> dict:
 
 
 def media_for(results: list, platforms) -> dict:
-    """Pure logic. Which made files go to which platform: photos as the square (Facebook, Etsy, Marketplace) or the 4:5
-    (Instagram); a video as the vertical (Facebook and Instagram Reels, TikTok) or the wide (Etsy); Marketplace
-    takes photos only, and a platform with nothing it takes gets []."""
+    """Pure logic. Which made files go to which platform: photos as the square (Facebook, Etsy, Marketplace, Reddit) or
+    the 4:5 (Instagram, Pinterest); a video as the vertical (Facebook and Instagram Reels, TikTok) or the wide (Etsy,
+    Reddit); Marketplace takes photos only, and a platform with nothing it takes gets []."""
     out: dict = {p: [] for p in platforms}
     for made in results:
         files = made.get("files") or {}
         is_video = bool(files.get("vertical"))
         for p in platforms:
             if is_video:
-                pick = files.get("wide") if p == "etsy" else (None if p == "marketplace" else files.get("vertical"))
+                wide = p in ("etsy", "reddit")
+                pick = files.get("wide") if wide else (None if p == "marketplace" else files.get("vertical"))
             else:
                 pick = files.get("portrait") if p in ("instagram", "pinterest") else files.get("square")
             if pick:

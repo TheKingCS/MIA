@@ -1,7 +1,7 @@
 """The approval queue (core/publish_queue.py) and its actions (core/studio_actions.py): drafts wait for his yes;
-approved Page and Instagram posts go out through Meta when their time comes (Meta stood in for); TikTok, Marketplace
-and Etsy are never published, only packaged for him; failures are kept and retried on a new yes; the gate is told
-what's waiting."""
+approved Page and Instagram posts go out through Meta when their time comes (Meta stood in for); TikTok, Marketplace,
+Etsy and Reddit are never published, only packaged for him (Reddit's with a note on community rules); failures are
+kept and retried on a new yes; the gate is told what's waiting."""
 
 import sys
 from datetime import datetime
@@ -81,6 +81,25 @@ def test_tiktok_is_never_published_but_packaged_for_him(tmp_path, sent):
         pq.queue_for(ctx).mark_posted(post.post_id, "facebook")
     done = pq.queue_for(ctx).mark_posted(post.post_id, "tiktok", "https://tiktok.test/v/1")
     assert done.status == "published" and done.platforms["tiktok"]["status"] == "posted"
+
+
+def test_reddit_is_never_published_but_packaged_with_a_rules_note(tmp_path, sent):
+    ctx = make_context(tmp_path)
+    photo = tmp_path / "square.jpg"
+    Image.new("RGB", (40, 40), (120, 90, 60)).save(photo)
+    post = pq.queue_for(ctx).add({"reddit": [str(photo)]}, {"reddit": "Walnut Board\n\nThe story."},
+                                 product_name="Walnut Board", when="2026-12-09T09:00", now=NOW)
+    approved, packages = pq.queue_for(ctx).approve(post.post_id, now=NOW)
+    assert approved.platforms["reddit"]["status"] == "sent_to_you" and len(packages) == 1
+    folder = Path(packages[0])
+    assert folder.name == "reddit" and (folder / "post.txt").read_text(encoding="utf-8").startswith("Walnut Board")
+    assert "rules" in (folder / "note.txt").read_text(encoding="utf-8")
+    assert any(f.name.endswith("square.jpg") for f in folder.iterdir())
+    pq.due(ctx, NOW)
+    assert sent == []
+    done = pq.queue_for(ctx).mark_posted(post.post_id, "reddit", "https://reddit.test/r/x/1")
+    assert done.status == "published" and done.platforms["reddit"]["status"] == "posted"
+    assert done.platforms["reddit"]["url"] == "https://reddit.test/r/x/1"
 
 
 def test_a_failure_is_kept_and_retried_after_a_new_yes(tmp_path, monkeypatch):
@@ -201,3 +220,10 @@ def test_the_photo_and_draft_actions_run_from_files(tmp_path, monkeypatch, actio
     assert "waits for your yes" in actions["publish.draft"].execute(ctx, params)
     assert pq.queue_for(ctx).waiting()[0].product_name == "Maple Bowl"
     assert {"meta.disconnect", "publish.posted", "publish.time", "publish.change_text"} <= set(actions)
+
+
+def test_reddit_is_made_only_when_he_names_it():
+    from core import studio_actions
+
+    assert "reddit" not in studio_actions._platforms("")
+    assert studio_actions._platforms("reddit, facebook") == ["reddit", "facebook"]

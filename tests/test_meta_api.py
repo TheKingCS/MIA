@@ -1,6 +1,6 @@
 """Meta publishing (core/meta_api.py) with Meta stood in for: his own app's keys kept sealed, Facebook Login's state
 checked once, the Page and its Instagram account found, photos, carousels and Reels published by Meta's published
-flows, insights read, and TikTok or Marketplace never published."""
+flows, insights read, and TikTok, Marketplace, Etsy or Reddit never published."""
 
 import json
 import urllib.parse
@@ -181,11 +181,11 @@ def test_a_page_photo_and_a_page_reel_are_published(tmp_path):
     assert finish["upload_phase"] == ["finish"] and finish["video_state"] == ["PUBLISHED"]
 
 
-def test_tiktok_and_marketplace_are_never_published(tmp_path):
+def test_tiktok_marketplace_etsy_and_reddit_are_never_published(tmp_path):
     photo = tmp_path / "a.jpg"
     photo.write_bytes(b"jpg")
     fake = FakeMeta([])
-    for platform in ("tiktok", "marketplace", "etsy"):
+    for platform in ("tiktok", "marketplace", "etsy", "reddit"):
         with pytest.raises(ValueError, match="posted by you"):
             meta_api.publish(connected(tmp_path, fake), platform, [str(photo)], "x")
     assert fake.calls == []

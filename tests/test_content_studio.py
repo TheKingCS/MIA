@@ -1,6 +1,6 @@
 """The content studio (core/content_studio.py): silence found and cut, vertical and wide versions made with ffmpeg (a
 tiny generated clip; skipped without ffmpeg), captions degrading clearly without faster-whisper, and each platform's
-words drawn only from his record."""
+words drawn only from his record (Reddit's a title line and a plain body, no hashtags, no selling line)."""
 
 import subprocess
 import sys
@@ -51,6 +51,25 @@ def test_each_platform_gets_its_own_shape_and_tag_count():
     assert title == "End-Grain Cutting Board | black walnut | 12 x 18 in" and len(title) <= cs.ETSY_TITLE
     tags = texts["etsy"].rsplit("Tags: ", 1)[1].split(", ")
     assert 0 < len(tags) <= cs.ETSY_TAGS and all(len(t) <= cs.ETSY_TAG_LEN for t in tags)
+
+
+def test_reddit_words_are_a_title_line_and_a_plain_body():
+    text = cs.post_text({**RECORD, "link": "https://shop.test/board"}, "reddit")
+    title, body = text.split("\n\n", 1)
+    assert title == "End-Grain Cutting Board" and len(title) <= cs.REDDIT_TITLE
+    assert "#" not in text and cs.TAG_COUNT["reddit"] == 0
+    assert "Glued up from offcuts" in body and "Made from black walnut." in body and "Made by hand in my shop." in body
+    assert "Message me" not in text and "85" not in text  # no selling line, no price
+    assert text.endswith("https://shop.test/board")  # the link only at the end
+    long_title = cs.post_text({"name": "Board " * 100}, "reddit").split("\n\n", 1)[0]
+    assert len(long_title) <= cs.REDDIT_TITLE
+
+
+def test_reddit_takes_the_square_photo_and_the_wide_video():
+    photo = {"files": {"square": "a/square.jpg", "portrait": "a/portrait_4x5.jpg"}}
+    video = {"files": {"vertical": "b/vertical.mp4", "wide": "b/wide.mp4"}}
+    assert cs.media_for([photo], ["reddit"])["reddit"] == ["a/square.jpg"]
+    assert cs.media_for([video], ["reddit"])["reddit"] == ["b/wide.mp4"]
 
 
 def test_made_files_are_sent_to_the_platforms_that_take_them():

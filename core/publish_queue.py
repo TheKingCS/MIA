@@ -12,10 +12,11 @@ or skipped. Each platform has its own state inside a post: pending, published (w
 why), sent_to_you, posted (he said he put it up) or skipped.
 
 **Who posts where** (in code: `AUTO`, `NEVER_AUTO`): his Facebook Page and Instagram professional account are published
-by MIA after his approval, through core/meta_api.py, when their time comes (`due`). TikTok, Facebook Marketplace and
-Etsy are NEVER published by MIA: approving a post with them makes a "ready for you to post" package (`package`: the
-files copied into `publish_ready/<post>/<platform>/` with the words in `post.txt`) and marks each sent to him; he
-marks one posted when he's put it up. A post is published once every platform on it is published, posted or skipped.
+by MIA after his approval, through core/meta_api.py, when their time comes (`due`). TikTok, Facebook Marketplace, Etsy
+and Reddit are NEVER published by MIA (Reddit has no connection at all): approving a post with them makes a "ready for
+you to post" package (`package`: the files copied into `publish_ready/<post>/<platform>/` with the words in `post.txt`,
+and for Reddit a short `note.txt` about the community's rules, `REDDIT_NOTE`) and marks each sent to him; he marks one
+posted when he's put it up. A post is published once every platform on it is published, posted or skipped.
 
 **When** (`due(context, now)`, for a background job): approved posts whose time has come are sent, one platform at a
 time; a failure is kept with Meta's reason and said, and he can approve it again to retry. Meta's daily limits
@@ -51,12 +52,16 @@ log = get_logger(__name__)
 STORE = "publish_queue.json"
 READY = "publish_ready"
 AUTO = ("facebook", "instagram", "pinterest")  # published by MIA after his yes (core/meta_api.py, core/pinterest_api.py)
-NEVER_AUTO = ("tiktok", "marketplace", "etsy")  # never published by MIA: a package for him to post
+NEVER_AUTO = ("tiktok", "marketplace", "etsy", "reddit")  # never published by MIA: a package for him to post
 STATUSES = ("draft", "approved", "scheduled", "published", "failed", "skipped")
 PLATFORM_STATES = ("pending", "published", "failed", "sent_to_you", "posted", "skipped")
 SUGGESTED_HOUR = 18  # a starting point for the suggested time, not a measured best time: he changes it
 PLATFORM_NAMES = {"facebook": "Facebook Page", "instagram": "Instagram", "tiktok": "TikTok",
-                  "marketplace": "Facebook Marketplace", "etsy": "Etsy", "pinterest": "Pinterest"}
+                  "marketplace": "Facebook Marketplace", "etsy": "Etsy", "pinterest": "Pinterest", "reddit": "Reddit"}
+# The note in a Reddit package: what to check before he posts it himself.
+REDDIT_NOTE = ("The first line of post.txt is the title; the rest is the body. Post it to a community whose rules "
+               "allow it: many craft subreddits welcome showing your work but keep selling or self-promotion to "
+               "certain days or threads, so check that community's rules first.")
 PIN_BOARD = "Handmade work"  # the Pinterest board pins go on unless modules.pinterest.board names another
 
 
@@ -208,7 +213,7 @@ class PublishQueue:
 
     def approve(self, post_id: str, now: Optional[datetime] = None, when: str = "") -> tuple[Post, list[str]]:
         """His yes to a draft (or a failed post, to try again): approved, or scheduled when its time is still to
-        come; each TikTok, Marketplace or Etsy part made into a package for him to post and marked sent to him.
+        come; each TikTok, Marketplace, Etsy or Reddit part made into a package for him to post and marked sent to him.
         Returns (the post, the packages' folders). ValueError for a post already out or skipped."""
         now = now or datetime.now()
         at = _when(when)
@@ -247,8 +252,8 @@ class PublishQueue:
         return self._change(post_id, change)
 
     def mark_posted(self, post_id: str, platform: str, url: str = "", now: Optional[datetime] = None) -> Post:
-        """He put a package up himself (TikTok, Marketplace, Etsy): that platform marked posted, with its link if he
-        gives one. ValueError for a platform MIA publishes, or one not sent to him."""
+        """He put a package up himself (TikTok, Marketplace, Etsy, Reddit): that platform marked posted, with its link
+        if he gives one. ValueError for a platform MIA publishes, or one not sent to him."""
         now = now or datetime.now()
 
         def change(post: Post) -> None:
@@ -316,7 +321,8 @@ def _when(text: str) -> str:
 
 def package(data_dir, post: Post, platform: str) -> str:
     """A "ready for you to post" folder for one platform of a post: its files copied in, in order (01-..., 02-...),
-    and its words in `post.txt` (with the product's link). Returns the folder."""
+    and its words in `post.txt` (with the product's link); a Reddit one also gets `note.txt` (`REDDIT_NOTE`: check the
+    community's rules). Returns the folder."""
     here = Path(data_dir) / READY / post.post_id / platform
     here.mkdir(parents=True, exist_ok=True)
     for i, source in enumerate(post.media.get(platform) or [], 1):
@@ -327,6 +333,8 @@ def package(data_dir, post: Post, platform: str) -> str:
     if post.link and post.link not in words:
         words += f"\n\n{post.link}"
     atomic_write_text(here / "post.txt", words.strip() + "\n")
+    if platform == "reddit":
+        atomic_write_text(here / "note.txt", REDDIT_NOTE + "\n")
     return str(here)
 
 
@@ -360,12 +368,13 @@ def record_for(context, product_id: str = "", extra: Optional[dict] = None) -> d
 def draft(context, paths: list, record: dict, platforms=None, when: str = "", product_id: str = "",
           options: Optional[dict] = None, now: Optional[datetime] = None) -> tuple[Post, dict]:
     """A draft post from his photos and clips and his product's record (core/content_studio.prepare), put in the
-    queue for his yes. Returns (the post, what was made). ValueError when nothing could be made."""
+    queue for his yes; with no platforms named, every one but Reddit (`content_studio.ON_ASK`). Returns (the post, what was made). ValueError when nothing could be made."""
     from core import content_studio
 
     q = queue_for(context)
-    if not platforms:  # every platform, but Pinterest only once he's connected it
-        platforms = [p for p in content_studio.PLATFORMS if p != "pinterest" or _pinterest_on(context)]
+    if not platforms:  # every platform but those only when asked (Reddit), and Pinterest once he's connected it
+        platforms = [p for p in content_studio.PLATFORMS if p not in content_studio.ON_ASK
+                     and (p != "pinterest" or _pinterest_on(context))]
     made = content_studio.prepare(paths, q.data_dir, record, platforms, options)
     edits = "; ".join(sorted({m.get("summary", "") for m in made["made"] if m.get("summary")}))
     post = q.add(made["media"], made["texts"], product_id=product_id, product_name=record.get("name", ""),

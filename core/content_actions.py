@@ -220,7 +220,7 @@ def _do_post(context, params) -> str:
 
 
 def register() -> None:
-    """Puts the content library's kinds on the action contract."""
+    """Puts the content library's kinds on the action contract (a post's platforms include Reddit, packaged for him)."""
     from core.actions import ACTION_TYPES, ActionType
 
     item = {"item_id": "the photo or clip"}
@@ -236,7 +236,8 @@ def register() -> None:
                                                 "watermark": "his logo's file (optional)"}, _describe_studio,
          _do_studio),
         ("content.post", "Make A Post", {"item_ids": "the photos and clips", "product_id": "the craft",
-                                         "platforms": "facebook, instagram, tiktok, etsy, marketplace (optional)"},
+                                         "platforms": "facebook, instagram, tiktok, etsy, marketplace, "
+                                                      "reddit (optional)"},
          _describe_post, _do_post),
     )
     for kind, label, params, describe, execute in table:

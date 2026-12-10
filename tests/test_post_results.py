@@ -1,7 +1,7 @@
 """Post results (core/post_results.py): each published post's numbers read from its platform at most once a day and
-kept over time (Meta and Pinterest stood in for, no network), TikTok, Marketplace and Etsy said to have none, the
-product's sales in the week after against the week before, and the patterns from his own numbers only once there are
-enough posts, each saying how many it's from."""
+kept over time (Meta and Pinterest stood in for, no network), TikTok, Marketplace, Etsy and Reddit said to have none
+(and Reddit's comments never read), the product's sales in the week after against the week before, and the patterns
+from his own numbers only once there are enough posts, each saying how many it's from."""
 
 from datetime import date, datetime, timedelta
 from types import SimpleNamespace
@@ -124,6 +124,15 @@ def test_pinterest_is_skipped_when_its_module_is_absent(tmp_path, monkeypatch):
         pr.read_numbers(context, "pinterest", "pin1", NOW.date())
     with pytest.raises(ValueError, match="no numbers"):
         pr.read_numbers(context, "tiktok", "x", NOW.date())
+
+
+def test_reddit_gives_mia_no_numbers_and_never_has_its_comments_read(tmp_path):
+    from core import engagement
+
+    with pytest.raises(ValueError, match="no numbers"):
+        pr.read_numbers(make_context(tmp_path), "reddit", "x", NOW.date())
+    assert "reddit" in pr.NO_NUMBERS and pr.NAMES["reddit"] == "Reddit"
+    assert "Reddit" in engagement.NOT_READ["reddit"]
 
 
 def test_pinterest_numbers_come_from_its_pin_analytics_when_there(tmp_path, monkeypatch):

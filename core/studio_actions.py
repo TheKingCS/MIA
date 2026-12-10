@@ -10,11 +10,12 @@ core/actions.py: proposed in plain words made here in code, approved, run.
 - `publish.draft`: a draft post from his photos and clips and a product's record (core/publish_queue.draft), in the
   queue for his yes; nothing is sent.
 - `publish.approve`: his yes to a post: his Facebook Page and Instagram get it at its time (core/meta_api.py, through
-  the queue's `due`); TikTok, Marketplace and Etsy get a package for him to post himself. Always his yes each time.
+  the queue's `due`); TikTok, Marketplace, Etsy and Reddit get a package for him to post himself. Always his yes each
+  time.
 - `publish.change_text`: his own words for one platform of a post.
 - `publish.time`: a post's time moved.
 - `publish.skip`: a post he doesn't want.
-- `publish.posted`: he put a package up himself (TikTok, Marketplace, Etsy).
+- `publish.posted`: he put a package up himself (TikTok, Marketplace, Etsy, Reddit).
 - `meta.disconnect`: MIA signed out of Facebook and Instagram, his Meta app's keys forgotten.
 
 Connecting Meta (the keys and the sign-in) is never an action: keys go in on the Business page, and the sign-in is
@@ -61,12 +62,13 @@ def _files(raw) -> list[str]:
 
 
 def _platforms(raw) -> list[str]:
-    """The platforms asked for (all of them when none is named), each one MIA knows."""
-    from core.content_studio import PLATFORMS
+    """The platforms asked for (when none is named, all of them but those only made when asked: Reddit), each one
+    MIA knows."""
+    from core.content_studio import ON_ASK, PLATFORMS
 
     asked = [p.strip().lower() for p in (raw if isinstance(raw, (list, tuple)) else str(raw or "").split(","))
              if str(p).strip()]
-    return [p for p in asked if p in PLATFORMS] or list(PLATFORMS)
+    return [p for p in asked if p in PLATFORMS] or [p for p in PLATFORMS if p not in ON_ASK]
 
 
 def _studio_folder(context) -> Path:
@@ -268,7 +270,8 @@ def _do_disconnect(context, params) -> str:
 
 
 def register() -> None:
-    """Puts the studio's and the queue's kinds on the action contract."""
+    """Puts the studio's and the queue's kinds on the action contract (a draft's platforms include Reddit, which is
+    only ever packaged for him)."""
     from core.actions import ACTION_TYPES, ActionType
 
     post = {"post_id": "the post in the queue"}
@@ -278,7 +281,7 @@ def register() -> None:
         ("publish.draft", "Draft Post", {"paths": "the photos and clips, one a line", "product_id": "his product",
                                          "name": "the product's name", "wood": "its wood", "size": "its size",
                                          "story": "its story", "category": "its category",
-                                         "platforms": "facebook, instagram, tiktok, etsy, marketplace",
+                                         "platforms": "facebook, instagram, tiktok, etsy, marketplace, reddit",
                                          "when": "the suggested time"}, _describe_draft, _do_draft),
         ("publish.approve", "Approve Post", {**post, "when": "when to publish (optional)"}, _describe_approve,
          _do_approve),

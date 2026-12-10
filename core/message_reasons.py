@@ -96,8 +96,8 @@ REASONS: dict[str, tuple[str, str]] = {
     "maker_class_eve": ("a class tomorrow", "you're teaching a class tomorrow: who's coming and the materials"),
     "consignment_settle": ("a shop's month end", "a shop holding your pieces owes you for what sold this month"),
     "maker_balance": ("two big weeks", "your business hours went over your weekly target two weeks running"),
-    "publish_drafts": ("posts waiting for you", "you have post drafts to approve, or TikTok, Etsy or Marketplace "
-                       "packages ready for you to post: once a day while the same ones wait"),
+    "publish_drafts": ("posts waiting for you", "you have post drafts to approve, or TikTok, Etsy, Marketplace or "
+                       "Reddit packages ready for you to post: once a day while the same ones wait"),
     "publish_done": ("a post went out", "you approved a post for Facebook or Instagram: I say when it's up, or why "
                      "it couldn't go"),
     "evening_wrap": ("the evening wrap", "you said yes to it (DEC-0292): once an evening, what got done today and "

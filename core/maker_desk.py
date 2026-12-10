@@ -151,7 +151,8 @@ def _connections(context) -> list:
     """Each sales or social channel and whether MIA is connected to it, with how it's used, and how the page
     connects it: `key` for a channel connected here with his own app's keys, `page` for one connected elsewhere, the
     Pages to choose from after a Facebook sign-in, a line about it (its Page, access level or last word) and the
-    callback address to register with the platform."""
+    callback address to register with the platform. TikTok and Reddit are never connected: MIA makes the post and
+    he posts it."""
     out = []
     for name, module, how, key in (("Etsy", "core.etsy_api", "orders in, stock kept in step, draft listings", ""),
                                    ("Facebook & Instagram", "core.meta_api", "approved posts published, results read",
@@ -174,6 +175,7 @@ def _connections(context) -> list:
                     "detail": str(info.get("page") or info.get("access_said") or info.get("said") or ""),
                     "callback": str(info.get("callback") or "")})
     out.append({"name": "TikTok", "connected": False, "how": "MIA makes the post; you post it (packages under Posts)"})
+    out.append({"name": "Reddit", "connected": False, "how": "MIA makes the post; you post it (packages under Posts)"})
     out.append({"name": "Marketplace", "connected": False, "how": "MIA reminds you to take sold pieces down"})
     out.append({"name": "Square", "connected": False, "how": "send the day's export or list at the end of a day"})
     return out

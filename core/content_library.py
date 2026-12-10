@@ -329,8 +329,8 @@ def post_views(context, today=None) -> dict:
     """Each post in the publish queue as Content shows it, by post id: {post_id, status, created, product, sales (the
     week after against the week before), platforms: [{platform, name, status (in words), url, at, numbers (the newest
     read: reach, likes, comments, shares, saves, clicks, views), no_numbers, error}]}. The numbers come from
-    core/post_results.py; a platform with no API for them (TikTok, Marketplace, Etsy) has none, and that's said, not
-    guessed."""
+    core/post_results.py; a platform with no API for them (TikTok, Marketplace, Etsy, Reddit) has none, and that's
+    said, not guessed."""
     names, no_numbers, read = {}, (), []
     try:
         from core import post_results

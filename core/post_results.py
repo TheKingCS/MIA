@@ -9,7 +9,8 @@ its product that came after. And what his own numbers say about when and what to
 
 **The numbers** (`refresh`): Facebook's and Instagram's from core/meta_api.insights, a Pin's from
 core/pinterest_api.pin_analytics when that module is there (imported lazily; skipped when absent). TikTok, Facebook
-Marketplace and Etsy give MIA no post numbers (no API for it), so those are named as having none, never guessed.
+Marketplace, Etsy and Reddit give MIA no post numbers (no API for it), so those are named as having none, never
+guessed.
 Each read is a snapshot ({at, numbers}) kept in the household's `post_results.json` (`PostResults`, a `data_dir`,
 written through atomic_write_text, so undoable), beside the queue's file. A post is read at most once a day, and only
 while it's younger than `FRESH_DAYS`; a read that fails is kept with Meta's or Pinterest's reason and tried the next
@@ -59,9 +60,9 @@ HOUR_BLOCK = 3  # hours are compared in blocks this wide (18 means 18:00 to 21:0
 KEEP_SNAPSHOTS = 40  # snapshots kept per post and platform
 REFRESH_EVERY = 3600  # seconds between runs of the periodic job; each post is still read once a day at most
 READ = ("facebook", "instagram", "pinterest")  # platforms that give MIA a post's numbers
-NO_NUMBERS = ("tiktok", "marketplace", "etsy")  # no API for a post's numbers
+NO_NUMBERS = ("tiktok", "marketplace", "etsy", "reddit")  # no API for a post's numbers
 NAMES = {"facebook": "Facebook Page", "instagram": "Instagram", "pinterest": "Pinterest", "tiktok": "TikTok",
-         "marketplace": "Facebook Marketplace", "etsy": "Etsy"}
+         "marketplace": "Facebook Marketplace", "etsy": "Etsy", "reddit": "Reddit"}
 METRICS = ("reach", "likes", "comments", "shares", "saves", "clicks", "views", "impressions")
 
 
@@ -473,7 +474,8 @@ def _numbers_text(numbers: dict) -> str:
 
 
 def _when_words(found: list[dict]) -> str:
-    """When to post, per platform, from his own numbers, or what's still needed."""
+    """When to post, per platform with numbers, from his own numbers, or what's still needed (TikTok, Marketplace,
+    Etsy and Reddit give none)."""
     parts = []
     for platform in READ:
         best = best_time_from(found, platform)
@@ -493,8 +495,8 @@ def _when_words(found: list[dict]) -> str:
         parts.append(f"{NAMES[platform]}, from {best['posts']} posts: " + " and ".join(bits) + ".")
     if not parts:
         return (f"I can't say when to post yet: that comes from your own posts' numbers, and I need {MIN_POSTS} "
-                "posts with numbers on a platform first (Facebook, Instagram or Pinterest; TikTok, Marketplace and "
-                "Etsy give MIA none).")
+                "posts with numbers on a platform first (Facebook, Instagram or Pinterest; TikTok, Marketplace, "
+                "Etsy and Reddit give MIA none).")
     return "When your posts reached the most people: " + " ".join(parts)
 
 
@@ -558,7 +560,8 @@ def _recent_words(found: list[dict], today: date) -> str:
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """For "how are my posts doing?", "which posts sell?", "when should I post?": from his own posts' numbers and
-    sales, each pattern saying how many posts it's from."""
+    sales, each pattern saying how many posts it's from; TikTok, Marketplace, Etsy and Reddit said to give no
+    numbers."""
     today = today or date.today()
     try:
         found = rows(context, today)
@@ -582,5 +585,5 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if kinds:
         parts.append(kinds)
     if any(r["platform"] in NO_NUMBERS for r in found):
-        parts.append("TikTok, Marketplace and Etsy give MIA no post numbers; their sales after still count.")
+        parts.append("TikTok, Marketplace, Etsy and Reddit give MIA no post numbers; their sales after still count.")
     return " ".join(parts)

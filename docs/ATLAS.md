@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2355 files, 492,168 lines; 2355 files describe themselves; 26,119 of 26,265 classes and functions are documented.
+2355 files, 492,270 lines; 2355 files describe themselves; 26,124 of 26,270 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 273,936 lines; 13,016 of 13,094 classes and functions documented
+895 files, 273,978 lines; 13,016 of 13,094 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -488,7 +488,7 @@
 - `core/memory_vault.py`: The memory vault (DEC-0030 phase E, Zac 2026-10-18): the phone's photos and videos, kept safe on the home computer, so the phone can let them go.
 - `core/message_kind.py`: Intent before action, first step (T-0009; `docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md` A7 P3): sorting what someone said into the kind of message it is, in code, before any path is chosen: a command, a question, chat, humor, frustration, a feeling, a plan, a follow-up, a request for advice, a hypotheti
 - `core/message_reasons.py`: "Why are you telling me this?" (2026-10-01, accounts stage 5): a plain answer for each kind of message MIA sends on her own (core/communication_gate.py topics), plus finding the kind someone means by their own words ("stop telling me about the budget").
-- `core/meta_api.py`: His Facebook Page and Instagram professional account, published to through Meta's Graph API with HIS OWN Meta developer app (docs/future/MAKER_BUSINESS_OS_PLAN.md; the same own-app model as core/etsy_api.py): only posts he approved in the queue (core/publish_queue.py) are ever sent, and TikTok and F
+- `core/meta_api.py`: His Facebook Page and Instagram professional account, published to through Meta's Graph API with HIS OWN Meta developer app (docs/future/MAKER_BUSINESS_OS_PLAN.md; the same own-app model as core/etsy_api.py): only posts he approved in the queue (core/publish_queue.py) are ever sent, and TikTok, Face
 - `core/mia_coder.py`: MIA's own coder, and her shadow attempts (DEC-0074, T-0027; `docs/DEVELOPMENTAL_INDEPENDENCE_REVIEW.md` sections 3.3 and 4.3).
 - `core/migration.py`: The move to MIA OS, checked (FW-07a: REQ-CMP-002, REQ-CMP-003, REQ-IMP-002, REQ-IMP-005, REQ-IMP-009; docs/mia_os/MIA_OS_FINAL_MIGRATION_AND_DATA_CONTINUITY_PLAN.md). Before the move, on Windows, `manifest()` records what he has; after the restore on MIA OS, the same is recorded there and `compare()
 - `core/mission_actions.py`: Every change the Missions, Skills and Character screens make (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py: missions (add, edit, delete, complete, give up on with a reason, reopen), their objectives (add, remove, count one more), the skill a mission teaches, startin
@@ -1196,7 +1196,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 133,899 lines; 10,714 of 10,782 classes and functions documented
+1043 files, 133,959 lines; 10,719 of 10,787 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1325,7 +1325,7 @@
 - `tests/test_connectors.py`: Bringing data in from other apps (core/connectors.py): a rental calendar keeps only the booked dates (never the guest's details), blocked days aren't stays, links reach only the public internet over https, a preview counts what's new and what's already here, and an approved import lands as one chang
 - `tests/test_consignment.py`: Consignment (core/consignment.py): pieces left at a shop come out of stock on hand, a sale there goes in the ledger at the full price, and at month end the shop owes the sales less its cut, which goes in as a fee when settled.
 - `tests/test_content_library.py`: The content library (core/content_library.py, core/content_actions.py): photos and clips he adds, tagged to a craft, shown as one folder per craft, made into stock photos and posts through the action contract.
-- `tests/test_content_studio.py`: The content studio (core/content_studio.py): silence found and cut, vertical and wide versions made with ffmpeg (a tiny generated clip; skipped without ffmpeg), captions degrading clearly without faster-whisper, and each platform's words drawn only from his record.
+- `tests/test_content_studio.py`: The content studio (core/content_studio.py): silence found and cut, vertical and wide versions made with ffmpeg (a tiny generated clip; skipped without ffmpeg), captions degrading clearly without faster-whisper, and each platform's words drawn only from his record (Reddit's a title line and a plain 
 - `tests/test_context_assembler.py`: Unit/integration tests for core.context_assembler — the "Life State" synthesis layer. Isolates every underlying manager's own data files into a tmp_path scratch area, same monkeypatch pattern as test_skill_patterns.py's own isolated_paths, extended to cover the extra managers assemble_life_state() r
 - `tests/test_conversation_card.py`: Unit test for gui.widgets.conversation_card's pure formatting helper — no Qt event loop needed. The card widget itself (click-to-select, delete button, selected-state property toggling) needs a real Qt event loop to exercise meaningfully, so that was verified with a manual headless smoke test instea
 - `tests/test_conversation_export.py`: A conversation taken out of the chat (core/conversation_export.py): the export in Markdown and JSON, the summary of the whole of it with and without a model, how it's asked for in words, and the action that saves it to Files.
@@ -1693,7 +1693,7 @@
 - `tests/test_make_next.py`: "What should I make next?" (core/make_next.py): products that sold in the last 90 days, the ones under a month of stock first, best per hour first among them; nothing that hasn't sold is suggested.
 - `tests/test_maker_balance.py`: The burnout guard (core/maker_balance.py): his business hours a week from builds finished, market days (booth hours from the debrief or his setting, else said as unknown) and what he logs, against his own weekly target; two weeks over is said gently, at most once a week.
 - `tests/test_maker_classes.py`: Teaching classes (core/maker_classes.py): a class with seats and a price, sign-ups until it's full, the materials for every student from its recipe, the money, cancelling a seat or the class, and the day-before reminder.
-- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on Today, and the content library's folders on Marketing; a missing part of the business never breaks it.
+- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on Today, and the content library's folders and each channel (TikTok and Reddit among them) on Marketing; a missing part of the business never breaks it.
 - `tests/test_maker_experiments.py`: Small-batch experiments (core/maker_experiments.py): a new product made in a small batch, its sell-through read from the ledger in its window, and a verdict (keep, change, drop) with the numbers at the end.
 - `tests/test_maker_extras_actions.py`: The maker extras' action kinds (core/maker_extras_actions.py): every kind is on the action contract with a label, its params and both halves, and a refused one changes nothing.
 - `tests/test_maker_marketing.py`: Marketing from his records (core/maker_marketing.py): the "where we'll be" post from market days and accepted festivals, restock notes drafted to past buyers (never sent), the booth sign-up list, and the newsletter draft.
@@ -1721,7 +1721,7 @@
 - `tests/test_memory_provenance.py`: LS-02 (DEC-0281, Prompt 21): his memories say how they're known (where they came from, how, when he confirmed them, when they hold), older ones read as unknown rather than guessed, and the history and links declare the same contract; and Q-112's one-time removal on the phone of the PC's own files th
 - `tests/test_memory_vault.py`: The memory vault (core/memory_vault.py): the phone's camera roll read by fingerprint, sent to the home computer in pieces that resume, checked there, and only ever offered for removal once the computer confirms it holds each file.
 - `tests/test_message_kind.py`: Intent before action, watched first: what kind of message it is, sorted in code (core/message_kind.py, T-0009).
-- `tests/test_meta_api.py`: Meta publishing (core/meta_api.py) with Meta stood in for: his own app's keys kept sealed, Facebook Login's state checked once, the Page and its Instagram account found, photos, carousels and Reels published by Meta's published flows, insights read, and TikTok or Marketplace never published.
+- `tests/test_meta_api.py`: Meta publishing (core/meta_api.py) with Meta stood in for: his own app's keys kept sealed, Facebook Login's state checked once, the Page and its Instagram account found, photos, carousels and Reels published by Meta's published flows, insights read, and TikTok, Marketplace, Etsy or Reddit never publ
 - `tests/test_mia_coder.py`: MIA's own coder and her shadow attempts (DEC-0074, core/mia_coder.py): no tools, only the files the task lists, never a protected one, graded by the lab's own check, never merged.
 - `tests/test_mia_voice.py`: MIA's voice (DEC-0029, docs/design/MIA_VOICE.md): what she writes on her own never guilts the person (DEC-0014).
 - `tests/test_migration.py`: FW-07a (REQ-CMP-002/003, REQ-IMP-009): the move's manifest records every store's count and a hash of what it holds (so a store re-sealed under a new key still matches), a sample of his files and his programs with their answers on MIA OS; comparing before and after names whatever didn't come across, 
@@ -1841,7 +1841,7 @@
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c
 - `tests/test_portal_pictures.py`: Portal Pictures (core/portal_pictures.py, DEC-0140; the Nexus's portals are the person's stories since DEC-0153): the person puts one of their own paintings in a story's portal in the Nexus, or has MIA paint one for it, and can put it back to the original; each person's Nexus is their own. Uses the 
 - `tests/test_post_queue.py`: Posts drafted (core/post_queue.py; BUSINESS_DESK plan step 7): a build he finished in the last month is a post waiting for him, a recipe counted once however many times it's built, in words from his records only; he marks one posted or skips it, and nothing is posted by MIA; by voice too.
-- `tests/test_post_results.py`: Post results (core/post_results.py): each published post's numbers read from its platform at most once a day and kept over time (Meta and Pinterest stood in for, no network), TikTok, Marketplace and Etsy said to have none, the product's sales in the week after against the week before, and the patter
+- `tests/test_post_results.py`: Post results (core/post_results.py): each published post's numbers read from its platform at most once a day and kept over time (Meta and Pinterest stood in for, no network), TikTok, Marketplace, Etsy and Reddit said to have none (and Reddit's comments never read), the product's sales in the week af
 - `tests/test_power_manager.py`: Unit tests for core.power_manager. should_warn_low_battery() is tested directly with constructed PowerStatus objects (pure, deterministic — no psutil or real battery involved). PsutilBatteryBackend/PowerManager are tested against monkeypatched psutil.sensors_battery(), same approach as test_system_h
 - `tests/test_power_module.py`: Unit tests for modules.power.module's pure formatting functions — no Qt event loop needed. Same shape as tests/test_system_health.py's format_system_health test.
 - `tests/test_power_picture.py`: The homestead's power (core/power_picture.py): the essentials a day (his own, else typical and said so), the battery's hours on them, his solar's last 30 days in kWh against them, the generator's line, a load he says kept or taken off, and the questions reaching the tools; and the project picture re
@@ -1875,7 +1875,7 @@
 - `tests/test_property_photo.py`: A property's photo (Q-0014, 2026-11-07): kept in the household's own folder, linked with a name that changes with the file, and never served from outside that folder.
 - `tests/test_property_summary.py`: A property's summary over the last 12 months, with the months of rent logged and the year's pace said as an estimate (core/assistant_tools get_property_summary, the rentals conversation check 2026-11-26: one month's rent had been read as a 0.64% cap rate "doing well").
 - `tests/test_protected_list.py`: What MIA can never change about herself, in words, kept true to the lab's own list (core/protected_list.py, DEC-0225, R-56).
-- `tests/test_publish_queue.py`: The approval queue (core/publish_queue.py) and its actions (core/studio_actions.py): drafts wait for his yes; approved Page and Instagram posts go out through Meta when their time comes (Meta stood in for); TikTok, Marketplace and Etsy are never published, only packaged for him; failures are kept an
+- `tests/test_publish_queue.py`: The approval queue (core/publish_queue.py) and its actions (core/studio_actions.py): drafts wait for his yes; approved Page and Instagram posts go out through Meta when their time comes (Meta stood in for); TikTok, Marketplace, Etsy and Reddit are never published, only packaged for him (Reddit's wit
 - `tests/test_push_subscription_manager.py`: Unit tests for core.push_subscription_manager — same isolation pattern as tests/test_notification_manager.py (monkeypatch _DATA_DIR/_*_FILE into tmp_path, a minimal fake config since these tests never touch it).
 - `tests/test_question_plans.py`: Question plans (DEC-0052 step 2a, core/question_plans.py): the right plan for a question, lookups gathered by code onto a marked sheet, and an answer that never states a number MIA didn't look up; and the weekend's plan with each day's forecast, reached only by a weekend ahead; and the winter plan w
 - `tests/test_questlines.py`: Questlines and seasons (DEC-0028): linked chapters, each one a mission; finishing a chapter opens the next with MIA's line for it; seasons follow the date and the hemisphere; and the same by voice (core/assistant_game_actions.py).

@@ -284,7 +284,7 @@ def register_maker_actions(registry: AssistantActionRegistry) -> None:
     import_square_day, day_sales_report, video_recipe, event_going, make_stock_photos, draft_post, posts_to_approve,
     content_folders, add_to_library, find_festivals, vendor_deadlines, festival_finder_on, post_results,
     customer_messages, draft_customer_reply and mark_customer_message_handled
-    (domain business)."""
+    (domain business). posts_to_approve covers the packages he posts himself (TikTok, Etsy, Marketplace, Reddit)."""
     s = {"type": "string"}
 
     def tool(name, description, properties, required, handler, phrases, prompt_arg=""):
@@ -305,10 +305,10 @@ def register_maker_actions(registry: AssistantActionRegistry) -> None:
          {"product": {**s, "description": "the product's name, if he names one"}}, [], _draft_post,
          ("make a post", "draft a post", "post this", "make a reel", "content from this clip", "turn this into a post",
           "edit this video for"))
-    tool("posts_to_approve", "Post drafts waiting for his yes, and TikTok, Etsy and Marketplace packages ready for "
-         "him to post himself.", {}, [], _posts_to_approve,
+    tool("posts_to_approve", "Post drafts waiting for his yes, and TikTok, Etsy, Marketplace and Reddit packages "
+         "ready for him to post himself.", {}, [], _posts_to_approve,
          ("posts to approve", "posts waiting", "anything to approve", "ready to post", "drafts waiting",
-          "what's ready for tiktok"))
+          "what's ready for tiktok", "what's ready for reddit"))
     tool("content_folders", "His content library by craft: how many photos, clips and posts each craft's folder "
          "has, or one craft's, and what isn't tagged yet.", {"question": {**s, "description": "the person's words"}},
          [], _content_folders, ("what content do i have", "content for the", "my content library", "photos of the",
