@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2377 files, 490,559 lines; 2377 files describe themselves; 25,866 of 26,012 classes and functions are documented.
+2379 files, 490,749 lines; 2379 files describe themselves; 25,871 of 26,017 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-903 files, 269,934 lines; 12,554 of 12,632 classes and functions documented
+904 files, 270,050 lines; 12,555 of 12,633 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -676,6 +676,7 @@
 - `core/salvage_hydro_path.py`: Build a creek generator from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, and the creek's power, S6). Four stages, each finished by evidence before the next: measure the creek's fall and flow and check the water
 - `core/salvage_parts.py`: What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in numbers, what it's good for, what it must never be used for, its dangers 
 - `core/salvage_pedal_path.py`: Build a pedal generator from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds). Four stages, each finished by evidence before the next: choose the generator and test it, mount the bike and the roller, wire the diode,
+- `core/salvage_rain_path.py`: Build a rainwater system you can drink from, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, the water side first). The Off-grid water and power course (core/offgrid_path.py) catches roof water for the garden and the animal
 - `core/salvage_ram_path.py`: Build a ram pump, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds): a pump made from plumbing-store fittings that lifts some of a creek's water far higher than it falls, with no power at all, day and night. Four stages, each
 - `core/salvage_rocket_path.py`: Build a rocket cookstove from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, after the sand filter). Four stages, each finished by evidence before the next: choose a safe spot and safe materials, size and cut the 
 - `core/salvage_solar_heat_path.py`: Build a solar water heater from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds). Four stages, each finished by evidence before the next: plan the spot and the load, strip and blacken an old water heater's tank, box
@@ -1207,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1055 files, 135,138 lines; 10,872 of 10,940 classes and functions documented
+1056 files, 135,212 lines; 10,876 of 10,944 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1977,6 +1978,7 @@
 - `tests/test_salvage_filter_path.py`: Build a sand water filter (core/salvage_filter_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the gallons an hour it gives and the days it has ripened are counted, the rest said) before the next; i
 - `tests/test_salvage_hydro_path.py`: Build a creek generator (core/salvage_hydro_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the creek's fall and flow and the first amps counted, the rest said) before the next; its safety lines (th
 - `tests/test_salvage_pedal_path.py`: Build a pedal generator (core/salvage_pedal_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the generator's volts for each 1,000 rpm and the charging amps counted, the rest said) before the next; it
+- `tests/test_salvage_rain_path.py`: Build a rainwater system to drink from (core/salvage_rain_path.py, DEC-0310's staged walkthroughs): the staged build is whole and his words find it (a drinking question here, plain "rainwater" still the Off-grid course); each stage is finished by evidence (the roof's square feet and the first rain's
 - `tests/test_salvage_ram_path.py`: Build a ram pump (core/salvage_ram_path.py, DEC-0310's staged walkthroughs): the staged build is whole and his words find it and start it; each stage is finished by evidence (the fall to the ram and the gallons a minute delivered counted, the rest said) before the next; its safety lines (the water's
 - `tests/test_salvage_rocket_path.py`: Build a rocket cookstove (core/salvage_rocket_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the minutes a gallon takes to boil counted, the rest said) before the next; its safety lines (outdoors o
 - `tests/test_salvage_solar_heat_path.py`: Build a solar water heater (core/salvage_solar_heat_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the day's rise in °F counted, the rest said) before the next; its safety lines (a relief valve and

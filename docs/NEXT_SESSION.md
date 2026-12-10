@@ -38,7 +38,7 @@ offline, naming only the packs installed on his shelf. A staged walkthrough "Bui
 (core/salvage_pedal_path.py): four stages, the volts a 1,000 rpm and the charging amps counted; and "Build a creek generator"
 (core/salvage_hydro_path.py): four stages, the fall, the flow and the first amps counted; and "Build a ram pump" (core/salvage_ram_path.py): water lifted
 with no power, the fall and the delivery counted; and "Build a spring box" (core/salvage_spring_path.py): a spring's flow in
-the dry season, a sealed box at its eye and a lab test before drinking ("teach me how to build a spring box"). **What can I build with what I've got** (core/junk_pile.py,
+the dry season, a sealed box at its eye and a lab test before drinking ("teach me how to build a spring box"). "Build a rainwater system to drink from" (core/salvage_rain_path.py): a safe roof, a first-flush diverter sized to it, a sealed food-grade tank and a lab test ("teach me how to make rainwater safe to drink"). **What can I build with what I've got** (core/junk_pile.py,
 `salvage_from_parts`, and first on the Salvage tab): try "I have an old bike, a treadmill motor and a car battery,
 what can I build?" or "what can I build with my junk?" (it reads salvage parts in your inventory too). **Salvage sweep
 (2026-12-10, tests/test_salvage_sweep.py)**: 16 more everyday ways of asking now reach code, such as "how do I get water from my
