@@ -609,19 +609,30 @@
   }
 
   // ---------------------------------------------------------------- the phone's business app
-  // The business icon on the phone (BusinessActivity.kt) shows only the business: its pages in the sidebar and the
-  // bottom bar, no Dashboard, Apps or Search into the rest of MIA. Ask stays (the Maker Desk's questions use it), and
-  // Stop, which is always in the frame. The same pages BusinessActivity.kt lets open (with each business's biz.html
-  // and labels): [page, name, icon (web/icons.js)].
-  const BUSINESS_PAGES = [["maker.html", "Maker Desk", "dashboard"], ["business.html", "Orders & Quotes", "business"],
-    ["workshop.html", "Workshop", "workshop"], ["businesses.html", "Businesses", "income"],
-    ["printer.html", "Etsy & Printer", "toolbox"], ["compliance.html", "Checklist", "compliance"]];
+  // The business icon on the phone (BusinessActivity.kt) shows only the business, laid out after Zac's concept
+  // pictures (2026-12-10): the Maker Desk's tabs and the other business pages in the sidebar, a bottom bar of Today,
+  // Make, Sell, Market and More, and a slim top bar with Ask MIA and Stop, so both are always in reach (Stop is always
+  // in the frame, REQ-AUT-010). No Dashboard, Apps or Search into the rest of MIA. The Maker Desk's tabs:
+  // [tab, name, icon (web/icons.js)]; the pages BusinessActivity.kt lets open: [page, name, icon].
+  const DESK_TABS = [["today", "Today", "home"], ["make", "Make", "workshop"], ["products", "Products", "business"],
+    ["sell", "Sell", "income"], ["marketing", "Marketing", "good_news"], ["events", "Events", "calendar"],
+    ["business", "Business", "budget"]];
+  const BUSINESS_PAGES = [["business.html", "Orders & Quotes", "business"], ["workshop.html", "Workshop", "workshop"],
+    ["compliance.html", "Checklist", "compliance"], ["printer.html", "Etsy & Printer", "toolbox"],
+    ["businesses.html", "Businesses", "income"]];
+  let businessMenuWired = false;
+  let businessMark = null;  // marks the current tab or page in the frame (the latest frame's)
 
-  /** Draws the business app's frame: every business page in the sidebar (on a page with one); on the bottom bar the
-   *  Desk, Orders, Ask, More (a menu of the other pages) and Stop. */
+  /** Draws the business app's frame: the desk's tabs and every business page in the sidebar (on a page with one);
+   *  the top bar's Ask MIA and Stop; on the bottom bar Today, Make, Sell, Market and More (the other tabs and pages).
+   *  On the Maker Desk a tab is only its address's hash (#sell), so switching never reloads the page (maker.js
+   *  follows hashchange), and the bar's marks follow the hash. */
   function businessFrame(layout) {
     const here = location.pathname.split("/").pop();
-    const current = (href) => (here === href ? "page" : null);
+    const onDesk = here === "maker.html";
+    const deskHref = (t) => (onDesk ? "#" + t : "maker.html#" + t);
+    const deskTab = () => (onDesk ? ((location.hash || "#today").slice(1).split("/")[0] || "today") : "");
+    const glyph = (name) => el("span", { class: "ico", "aria-hidden": "true" }, icon(name, "•"));
     if (layout) {
       let side = $("nav.side");
       if (!side) {
@@ -630,26 +641,51 @@
       }
       side.replaceChildren(el("a", { class: "brand", href: "maker.html" },
         el("span", { class: "brand-mark brand-reactor", "aria-hidden": "true" }), el("span", {}, "Business")),
-        ...BUSINESS_PAGES.map(([href, label]) => el("a", { class: "nav", href, "aria-current": current(href) }, label)));
+        ...DESK_TABS.map(([t, label, name]) => el("a", { class: "nav", href: deskHref(t), "data-desk": t }, glyph(name), label)),
+        el("div", { class: "side-group" }, "More"),
+        ...BUSINESS_PAGES.map(([href, label, name]) => el("a", { class: "nav", href, "aria-current": here === href ? "page" : null }, glyph(name), label)));
     }
+    // The slim top bar: Ask MIA (opens Talk) and Stop.
+    let top = $("#business-top");
+    if (!top) {
+      top = el("div", { id: "business-top", class: "business-top" });
+      const main = $(".layout-main");
+      if (main) main.prepend(top); else document.body.prepend(top);
+    }
+    top.replaceChildren(
+      el("button", { type: "button", class: "business-ask", "aria-label": "Ask MIA", onclick: () => toggleTalk(true) },
+        el("span", { class: "ico", "aria-hidden": "true" }, icon("mic", "◎")), "Ask MIA…"),
+      stopButton("btn btn-small business-stop"));
     let bar = $("#mia-bottom-bar");
     if (!bar) {
       bar = el("nav", { id: "mia-bottom-bar", class: "bottom-bar", "aria-label": "Business" });
       document.body.append(bar);
     }
-    const glyph = (name) => el("span", { class: "ico", "aria-hidden": "true" }, icon(name, "•"));
-    const tab = (href, label, name) => el("a", { href, "aria-current": current(href) }, glyph(name), label);
-    const others = BUSINESS_PAGES.slice(2);
+    const tab = (t, label, name) => el("a", { href: deskHref(t), "data-desk": t }, glyph(name), label);
+    const inMore = DESK_TABS.filter(([t]) => !["today", "make", "sell", "marketing"].includes(t));
     const menu = el("div", { class: "account-dropdown business-more", hidden: true },
-      ...others.map(([href, label, name]) => el("a", { class: "nav", href, "aria-current": current(href) }, glyph(name), label)));
-    const more = el("div", { class: "business-more-wrap" },
-      el("button", { type: "button", class: "bottom-search", "aria-haspopup": "true", "aria-current": others.some(([h]) => h === here) ? "page" : null,
-        onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } }, glyph("apps"), "More"), menu);
-    document.addEventListener("click", () => { menu.hidden = true; });
-    bar.replaceChildren(tab("maker.html", "Desk", "dashboard"), tab("business.html", "Orders", "business"),
-      el("button", { type: "button", class: "bottom-search bottom-mia", "aria-label": "Ask MIA", onclick: () => toggleTalk(true) },
-        glyph("mia"), "Ask"),
-      more, stopButton("bottom-search bottom-stop"));
+      ...inMore.map(([t, label, name]) => el("a", { class: "nav", href: deskHref(t), "data-desk": t, onclick: () => { menu.hidden = true; } }, glyph(name), label)),
+      ...BUSINESS_PAGES.map(([href, label, name]) => el("a", { class: "nav", href, "aria-current": here === href ? "page" : null }, glyph(name), label)));
+    const moreButton = el("button", { type: "button", class: "bottom-search", "aria-haspopup": "true",
+      onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } }, glyph("apps"), "More");
+    const more = el("div", { class: "business-more-wrap" }, moreButton, menu);
+    if (!businessMenuWired) {
+      businessMenuWired = true;
+      document.addEventListener("click", () => { const m = $(".business-more"); if (m) m.hidden = true; });
+      window.addEventListener("hashchange", () => { if (businessMark) businessMark(); });
+    }
+    bar.replaceChildren(tab("today", "Today", "home"), tab("make", "Make", "workshop"), tab("sell", "Sell", "income"),
+      tab("marketing", "Market", "good_news"), more);
+    // Which tab or page is current, kept in step with the desk's hash.
+    businessMark = () => {
+      const t = deskTab();
+      document.querySelectorAll("[data-desk]").forEach((a) => {
+        if (a.dataset.desk === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      const elsewhere = inMore.some(([x]) => x === t) || BUSINESS_PAGES.some(([h]) => h === here);
+      if (elsewhere) moreButton.setAttribute("aria-current", "page"); else moreButton.removeAttribute("aria-current");
+    };
+    businessMark();
   }
 
   // ---------------------------------------------------------------- stop (core/stop.py, REQ-AUT-010)

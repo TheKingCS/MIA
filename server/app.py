@@ -105,7 +105,7 @@ only here, never an action) and /forget, GET /api/printer/snapshot, POST /api/pr
 GET /api/printer/shop.csv, /api/printer/shop/etsy/{recipe_id} and /api/printer/shop/post/{recipe_id}; his Etsy shop
 connected (core/etsy_api.py): POST /api/printer/etsy/keys (EtsyKeysRequest) and /forget, GET /api/printer/etsy/connect
 and /api/printer/etsy/callback (Etsy's redirect, checked by its state).
-The Maker Desk (core/maker_desk.py, web/maker.html): GET /api/maker and /api/maker/{entity_id}; its content library
+The Maker Desk (core/maker_desk.py, web/maker.html): GET /api/maker and /api/maker/{entity_id} (?days= its analytics range); its content library
 (core/content_library.py): POST /api/maker/content/upload (a photo or clip, tagged to a craft by X-Product), GET
 /api/maker/content/folder and /api/maker/content/file/{item_id} (only files recorded on that item). Facebook and
 Instagram (core/meta_api.py) and Pinterest (core/pinterest_api.py) connected with his own apps' keys:
@@ -2825,11 +2825,12 @@ def create_app(context: AppContext) -> FastAPI:
 
     @app.get("/api/maker")
     @app.get("/api/maker/{entity_id}")
-    def web_maker_desk(entity_id: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
-        """The Maker Desk (core/maker_desk.desk): one maker business's tabs, Today to Office."""
+    def web_maker_desk(entity_id: str = "", days: int = 30, profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Maker Desk (core/maker_desk.desk): one maker business's tabs, Today to Business; `days` is the range
+        Business Analytics covers (7, 30, 90 or 365)."""
         from core import maker_desk
 
-        return _screen(profile_id, "business", lambda view: maker_desk.desk(view, entity_id[:40]))
+        return _screen(profile_id, "business", lambda view: maker_desk.desk(view, entity_id[:40], days=days))
 
     @app.get("/api/people")
     def web_people(profile_id: str = Depends(require_profile_id)) -> dict:

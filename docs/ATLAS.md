@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2356 files, 492,619 lines; 2356 files describe themselves; 26,130 of 26,276 classes and functions are documented.
+2356 files, 493,414 lines; 2356 files describe themselves; 26,155 of 26,301 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 274,202 lines; 13,021 of 13,099 classes and functions documented
+895 files, 274,603 lines; 13,040 of 13,118 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -461,7 +461,7 @@
 - `core/make_next.py`: "What should I make next?" (Jarvis brainstorm, round 11: his businesses, from his own records): the workshop's products that sell, against what's on the shelf and what each one earns an hour, so the next build is the one that both runs out soonest and pays best.
 - `core/maker_balance.py`: The burnout guard (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Him": "his hours against what he wants, so it stays a joy"): his business hours a week against a weekly target he sets, and a gentle word when he's over it two weeks running.
 - `core/maker_classes.py`: Teaching classes (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Classes: teaching carving as paid workshops"): a class on a day, its seats and price, who signed up, what each student's materials take, and the money.
-- `core/maker_desk.py`: The Maker Desk (docs/future/MAKER_BUSINESS_OS_PLAN.md section 7; Zac, 2026-12-09: "these different tools and processes should have a sophisticated organization in the [his business] dashboard"): one maker business's whole working screen, in tabs that follow the order the work happens in: Today, Make
+- `core/maker_desk.py`: The Maker Desk (docs/future/MAKER_BUSINESS_OS_PLAN.md section 7; Zac, 2026-12-09: "these different tools and processes should have a sophisticated organization in the [his business] dashboard"): one maker business's whole working screen, laid out after his approved concept pictures (2026-12-10) in s
 - `core/maker_experiments.py`: Small-batch experiments (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Product development"): make five of something new, track the sell-through, and get a verdict with the numbers at the end.
 - `core/maker_extras_actions.py`: The maker extras' action kinds (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6), on the action contract in core/actions.py: proposed in plain words, approved, run, undoable (every store here writes through core/maker_store.py's atomic write; a ledger or product change goes through those stores' own
 - `core/maker_marketing.py`: Marketing from his own records (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Selling"): the "where we'll be this month" post, restock notes to regulars, the booth sign-up list, and a monthly newsletter draft. Every word to another person is a draft: posts go through his approval, emails through
@@ -906,7 +906,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,625 lines; 71 of 71 classes and functions documented
+2 files, 5,626 lines; 71 of 71 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1196,7 +1196,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 133,981 lines; 10,720 of 10,788 classes and functions documented
+1043 files, 134,070 lines; 10,726 of 10,794 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1693,7 +1693,7 @@
 - `tests/test_make_next.py`: "What should I make next?" (core/make_next.py): products that sold in the last 90 days, the ones under a month of stock first, best per hour first among them; nothing that hasn't sold is suggested.
 - `tests/test_maker_balance.py`: The burnout guard (core/maker_balance.py): his business hours a week from builds finished, market days (booth hours from the debrief or his setting, else said as unknown) and what he logs, against his own weekly target; two weeks over is said gently, at most once a week.
 - `tests/test_maker_classes.py`: Teaching classes (core/maker_classes.py): a class with seats and a price, sign-ups until it's full, the materials for every student from its recipe, the money, cancelling a seat or the class, and the day-before reminder.
-- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the work's order and the same shape, the one Needs You list on Today, and the content library's folders and each channel (TikTok and Reddit among them) on Marketing; his only business used when none is named (the phone's business app), several offere
+- `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the concept pictures' order and the same shape; Today's greeting, the one Needs You list, Your Workshop and MIA's Suggestion; Make's build cards with their recipe's steps; Products' filters; Business Analytics' numbers against the period before (a pe
 - `tests/test_maker_experiments.py`: Small-batch experiments (core/maker_experiments.py): a new product made in a small batch, its sell-through read from the ledger in its window, and a verdict (keep, change, drop) with the numbers at the end.
 - `tests/test_maker_extras_actions.py`: The maker extras' action kinds (core/maker_extras_actions.py): every kind is on the action contract with a label, its params and both halves, and a refused one changes nothing.
 - `tests/test_maker_marketing.py`: Marketing from his records (core/maker_marketing.py): the "where we'll be" post from market days and accepted festivals, restock notes drafted to past buyers (never sent), the booth sign-up list, and the newsletter draft.
@@ -2244,7 +2244,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 24,685 lines
+128 files, 24,989 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -2310,7 +2310,7 @@
 - `web/look.js`: look.js — Look: show MIA something (claude, 2026-11-07, build plan step 15). A photo (the camera, or one you have) and a question ("what is this?", "read this label", "inspect this part"), answered on MIA's PC by her local vision model (core/sight.py, POST /api/sight). The photo isn't kept. She neve
 - `web/lookup.js`: lookup.js — Look It Up Online (claude, 2026-11-08, DEC-0053 / T-0017). Renders MIA.lookup() (core/web_lookup.screen): whether a lookup is allowed now and the rules; Search runs MIA.lookupSearch(words) (core/web_lookup.look): what was actually sent (the scrubbed words), then each result with its site
 - `web/made.js`: made.js: every screen MIA makes (claude, 2026-11-04, DEC-0088 to DEC-0091). Draws a creation's blocks as core assembled them (core/creation_spec.py): stats, chart, table, list, cards, meter, timeline, form, note. Only MIA's own classes and tokens, no styling of its own, so whatever she makes looks l
-- `web/maker.js`: maker.js — the Maker Desk (claude, 2026-12-09; docs/future/MAKER_BUSINESS_OS_PLAN.md section 7). Draws MIA.makerDesk(id) (core/maker_desk.desk): tabs in the order the work happens (Today, Make, Stock & Listings, Sales, Marketing, Events, Statistics, Office), each the same shape: three numbers, what 
+- `web/maker.js`: maker.js — the Maker Desk (claude, 2026-12-09; laid out after Zac's concept pictures 2026-12-10; docs/future/MAKER_BUSINESS_OS_PLAN.md section 7). Draws MIA.makerDesk(id, days) (core/maker_desk.desk): seven tabs, Today, Make, Products, Sell, Marketing, Events and Business, each with its three number
 - `web/maps.js`: maps.js — Maps (claude, 2026-11-06). Two kinds of map. Vector areas (core/offline_maps.py, cut from OpenStreetMap into data/maps/, anywhere in the world, sharp at every zoom) are drawn by MapLibre from web/vendor/, read in byte ranges with this tab's sign-in; the topo map below needs no library. Ren
 - `web/memories.js`: memories.js — Memories (claude, 2026-11-06). Renders MIA.memories() (core/memories_web.py): "On this day", then a recap per expedition, newest first: how long, distance and pace by activity, the places visited, the journal's highlights, the photo count (the photos are on the Expeditions page), and w
 - `web/mia.js`: mia.js — the engine client every MIA surface shares (Phase 2, DEC-0012).

@@ -1,13 +1,174 @@
 /*
- * maker.css — the Maker Desk's own pieces (claude, 2026-12-09): the tab bar's place, the content library's folder
- * and file grids, and the month chart. Colours only from tokens (web/tokens.css), never hard-coded.
+ * maker.css — the Maker Desk's own pieces (claude, 2026-12-09; relaid after Zac's concept pictures 2026-12-10): the
+ * tab bar's place, the board of cards (Today's greeting, Needs Your Attention, Your Workshop, MIA's Suggestion), the
+ * build cards with their steps, the product grid and its filters, the event cards, Business Analytics (numbers, the
+ * sales line, the channel ring, the activity feed), the content library's folder and file grids, and the month chart.
+ * Colours only from tokens (web/tokens.css), never hard-coded, so the desk reads in every theme.
  */
-.maker-tabs { margin: 0 0 var(--space-3, 12px); }
+.maker-tabs { margin: 0 0 12px; }
+.maker-sub, .maker-range, .maker-filters { margin: 0 0 12px; }
 
+/* The board: cards two across on a wide screen, one on a phone; a wide card spans the row. */
+.maker-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; margin-bottom: 14px; }
+.maker-board > .money-section { margin: 0; }
+.maker-board .maker-wide { grid-column: 1 / -1; }
+.maker-board-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.maker-board-3 .maker-span2 { grid-column: span 2; }
+@media (max-width: 1100px) {
+  .maker-board-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .maker-board, .maker-board-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .maker-board-3 .maker-span2 { grid-column: auto; }
+}
+
+.maker-card { display: flex; flex-direction: column; }
+.maker-card > .sect { margin-top: 0; }
+.maker-card .sect h2::before { display: none; }
+.maker-ico { display: inline-grid; place-items: center; width: 22px; height: 22px; color: var(--accent); flex: none; }
+.maker-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.maker-card-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 10px; }
+.maker-chev { color: var(--text-faint); font-size: var(--text-lg); }
+.row.row-link:has(.chip):has(.maker-chev) { grid-template-columns: 1fr auto auto; }
+
+/* Today's greeting, with the day's three numbers inside it. */
+.maker-hello { gap: 2px; }
+.maker-date { margin: 0; color: var(--accent); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+.maker-hi { margin: 2px 0 0; font-size: var(--text-3xl); line-height: 1.1; }
+.maker-line { margin: 4px 0 12px; color: var(--text-dim); }
+.maker-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 14px; }
+.maker-stats-in { margin: auto 0 0; }
+.maker-stats .cell { flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.maker-stats .cell .t { white-space: normal; }
+.maker-change { font-weight: 650; font-size: var(--text-xs); white-space: nowrap; }
+.maker-change.up { color: var(--ok); }
+.maker-change.down { color: var(--bad); }
+.maker-change.flat { color: var(--text-dim); }
+
+/* Photos: a product's cover, or a quiet placeholder with the craft's icon. */
+.maker-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+.maker-photo-none {
+  display: grid; place-items: center; color: rgba(var(--rgb-accent), 0.55);
+  background: linear-gradient(160deg, rgba(var(--rgb-accent), 0.10), rgba(var(--rgb-accent-2), 0.08));
+  border: 1px solid rgba(var(--rgb-line), 0.18);
+}
+.maker-photo-none .maker-ico, .maker-photo-none .maker-ico svg { width: 34px; height: 34px; }
+
+/* Your Workshop: the build touched last. */
+.maker-build { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: start; }
+.maker-build-photo { aspect-ratio: 1 / 1; }
+.maker-build-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.maker-build-body .maker-card-foot { padding-top: 6px; }
+.maker-suggest-text { margin: 0; line-height: 1.55; }
+
+.maker-progress { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; }
+.maker-progress-bar { flex: 1; height: 8px; border-radius: var(--radius-pill); background: rgba(var(--rgb-line), 0.18); overflow: hidden; }
+.maker-progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.maker-progress-n { font-size: var(--text-sm); color: var(--text-dim); min-width: 3ch; text-align: right; }
+
+/* Make: a card per build, its steps ticked. */
+.maker-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.maker-project { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.maker-project-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
+.maker-project-photo { aspect-ratio: 1 / 1; }
+.maker-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.maker-steps li { display: flex; align-items: center; gap: 10px; }
+.maker-tick {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid rgba(var(--rgb-accent), 0.6); background: transparent; color: var(--on-accent); font-size: var(--text-xs);
+}
+.maker-tick.done { background: var(--accent); border-color: var(--accent); }
+.maker-step-done { color: var(--text-dim); text-decoration: line-through; }
+.maker-next { margin: 0; font-size: var(--text-sm); }
+
+/* Products: filters, search and the card grid. */
+.maker-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.maker-toolbar .maker-filters { margin: 0; }
+.maker-search {
+  flex: 1 1 200px; max-width: 320px; min-height: var(--touch); padding: 6px 12px; border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-line); background: var(--glass); color: var(--text); font: inherit;
+}
+.maker-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.maker-product { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.maker-product-body { display: flex; flex-direction: column; gap: 3px; padding: 0 4px 4px; }
+.maker-price { font-weight: 700; font-size: var(--text-lg); }
+.maker-stock { align-self: flex-start; font-size: var(--text-xs); font-weight: 650; padding: 2px 8px; border-radius: var(--radius-pill); }
+.maker-stock.in { color: var(--ok); background: rgba(var(--rgb-ok), 0.12); }
+.maker-stock.low { color: var(--soon); background: rgba(var(--rgb-amber), 0.14); }
+.maker-stock.out { color: var(--bad); background: rgba(var(--rgb-bad), 0.12); }
+@media (max-width: 760px) {
+  .maker-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .maker-search { max-width: none; }
+}
+
+/* Events: a card per event coming. */
+.maker-event { padding: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.maker-event-date { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 650; font-size: var(--text-sm); }
+.maker-event-date .maker-ico, .maker-event-date .maker-ico svg { width: 18px; height: 18px; }
+.maker-event-list { font-size: var(--text-sm); }
+.maker-event-list ul { margin: 4px 0 0; padding-left: 18px; color: var(--text-dim); }
+
+/* Business Analytics. */
+.maker-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.maker-kpi { padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.maker-kpi-n { font-size: var(--text-2xl); font-weight: 700; line-height: 1.15; }
+.maker-kpi-t { font-weight: 600; }
+.maker-kpi-note { font-size: var(--text-xs); color: var(--text-faint); }
+@media (max-width: 760px) {
+  .maker-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.maker-line-chart { width: 100%; height: auto; display: block; }
+.maker-grid-line { stroke: rgba(var(--rgb-line), 0.22); stroke-width: 1; }
+.maker-axis { fill: var(--text-faint); font-size: 11px; }
+.maker-area { fill: rgba(var(--rgb-accent), 0.12); stroke: none; }
+.maker-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.maker-line.now { stroke: var(--accent); }
+.maker-line.before { stroke: rgba(var(--rgb-accent-2), 0.75); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.maker-dot { fill: var(--accent); }
+.maker-legend { display: flex; gap: 16px; justify-content: center; font-size: var(--text-xs); color: var(--text-dim); margin-top: 6px; }
+.maker-legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+.maker-legend .now::before { background: var(--accent); }
+.maker-legend .before::before { background: rgba(var(--rgb-accent-2), 0.75); }
+
+.maker-channels { display: grid; grid-template-columns: minmax(90px, 112px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.maker-donut { width: 100%; }
+.maker-ring, .maker-ring-bg { fill: none; stroke-width: 20; transform: rotate(-90deg); transform-origin: 70px 70px; }
+.maker-ring-bg { stroke: rgba(var(--rgb-line), 0.15); }
+.maker-donut-n { fill: var(--text); font-size: 15px; font-weight: 700; }
+.maker-ring.c1 { stroke: var(--chart-1); } .maker-key.c1 { background: var(--chart-1); }
+.maker-ring.c2 { stroke: var(--chart-2); } .maker-key.c2 { background: var(--chart-2); }
+.maker-ring.c3 { stroke: var(--chart-3); } .maker-key.c3 { background: var(--chart-3); }
+.maker-ring.c4 { stroke: var(--chart-4); } .maker-key.c4 { background: var(--chart-4); }
+.maker-ring.c5 { stroke: var(--chart-5); } .maker-key.c5 { background: var(--chart-5); }
+.maker-ring.c6 { stroke: var(--chart-6); } .maker-key.c6 { background: var(--chart-6); }
+.maker-channel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--text-sm); }
+.maker-channel-list li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.maker-channel-list small { color: var(--text-faint); min-width: 4.5ch; text-align: right; }
+.maker-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+@media (max-width: 420px) {
+  .maker-channels { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .maker-donut { max-width: 150px; justify-self: center; }
+}
+.maker-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+
+.maker-feed { list-style: none; margin: 0; padding: 0 0 0 14px; display: grid; gap: 10px; border-left: 2px solid rgba(var(--rgb-accent), 0.3); }
+.maker-feed li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; position: relative; }
+.maker-feed li::before {
+  content: ""; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px rgba(var(--rgb-accent), 0.18);
+}
+.maker-feed .maker-feed-comment::before { background: var(--accent-2); }
+.maker-feed .maker-feed-post::before { background: var(--accent-3); }
+.maker-feed .maker-feed-order::before { background: var(--soon); }
+.maker-insights { display: grid; gap: 10px; }
+.maker-insight { padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(var(--rgb-accent), 0.07); border: 1px solid rgba(var(--rgb-accent), 0.18); }
+.maker-insight p { margin: 4px 0 0; }
+
+/* The content library (Marketing). */
 .maker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--space-3, 12px);
+  gap: 12px;
 }
 
 .maker-tile {
@@ -15,7 +176,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px;
-  border-radius: var(--radius-md, 12px);
+  border-radius: var(--radius-sm);
   background: rgba(var(--rgb-accent), 0.06);
   border: 1px solid rgba(var(--rgb-accent), 0.18);
   color: inherit;
@@ -28,7 +189,7 @@
 .maker-thumb {
   aspect-ratio: 1 / 1;
   width: 100%;
-  border-radius: var(--radius-sm, 8px);
+  border-radius: var(--radius-sm);
   object-fit: cover;
   background: rgba(var(--rgb-accent), 0.08);
   display: grid;
@@ -43,7 +204,23 @@
 
 .maker-chart { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 4px; height: 120px; }
 .maker-bar { background: rgba(var(--rgb-accent), 0.55); border-radius: 4px 4px 0 0; min-height: 2px; }
-.maker-bar-label { font-size: var(--text-xs, 11px); text-align: center; opacity: 0.7; }
+.maker-bar-label { font-size: var(--text-xs); text-align: center; opacity: 0.7; }
 
-.maker-post { padding: 8px 10px; margin-top: 8px; border-radius: var(--radius-md, 12px); }
+.maker-post { padding: 8px 10px; margin-top: 8px; border-radius: var(--radius-sm); }
 .maker-tile details summary { cursor: pointer; font-size: var(--text-sm); }
+
+/* A row that opens its tab is a button, but what it shows is his data (a customer's words): left-aligned, in the
+   page's own type, never title-cased like a button's label. */
+#panel button.row { width: 100%; text-align: left; font: inherit; color: inherit; text-transform: none; cursor: pointer; }
+.row.row-link:not(:has(.chip)) { grid-template-columns: 1fr auto; }
+@media (max-width: 760px) {
+  .maker-hi { font-size: var(--text-2xl); }
+  .maker-build { grid-template-columns: 96px minmax(0, 1fr); }
+}
+
+/* Titles and lines inside the desk's own cards read like a row's. */
+#panel .maker-card .row-title, #panel .maker-project .row-title, #panel .maker-product .row-title,
+#panel .maker-event .row-title, #panel .maker-insight .row-title, #panel .maker-feed .row-title { font-weight: 650; }
+#panel .maker-card .row-sub, #panel .maker-project .row-sub, #panel .maker-product .row-sub,
+#panel .maker-event .row-sub, #panel .maker-feed .row-sub { color: var(--text-dim); font-size: var(--text-sm); }
+#panel .row.maker-top-row { grid-template-columns: minmax(0, 1fr) auto; }

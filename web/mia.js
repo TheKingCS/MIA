@@ -724,8 +724,10 @@
     businesses: () => read("/api/businesses", "businesses"),
     oneBusiness: (id) => demo ? read("", "biz").then((d) => d.by_id[id] || Object.values(d.by_id)[0])
       : call("GET", "/api/businesses/" + encodeURIComponent(id)),
-    // The Maker Desk (core/maker_desk.desk): one maker business's tabs; a craft's folder in its content library.
-    makerDesk: (id) => demo ? demoOnly() : call("GET", "/api/maker" + (id ? "/" + encodeURIComponent(id) : "")),
+    // The Maker Desk (core/maker_desk.desk): one maker business's tabs, Business Analytics over `days` (7, 30, 90 or
+    // 365); a craft's folder in its content library.
+    makerDesk: (id, days) => demo ? demoOnly()
+      : call("GET", "/api/maker" + (id ? "/" + encodeURIComponent(id) : "") + (days ? "?days=" + encodeURIComponent(days) : "")),
     // A sales or social channel connected with his own app's keys ("meta" or "pinterest"): keep the keys, get its
     // sign-in page, or sign out (server/app.py /api/business/<channel>/...).
     channelKeys: (name, body) => demo ? demoOnly() : call("POST", "/api/business/" + name + "/keys", body),
