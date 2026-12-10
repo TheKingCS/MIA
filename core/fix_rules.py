@@ -10,7 +10,7 @@ water keeps, where a generator may run and how it may power the house, keeping p
 phone and cooking with the power out, well water that smells of rotten eggs or turns cloudy after rain, a hot battery, solar not charging, an
 electric fence not working, a septic backing up, and what goes in a first aid kit. Minor first aid too (a sweep,
 2026-12-10): a splinter, a bee sting, cleaning a cut, stitches, poison ivy, a tick, a sprain, a nosebleed, a
-blister, sunburn, an infected cut, a fish hook, a smashed finger, a pulled back, chapped hands, icing and tetanus,
+blister, sunburn, an infected cut, a fish hook, a broken or smashed finger, a pulled back, chapped hands, icing and tetanus,
 each ending with when it isn't minor. Anything that is an emergency never gets here: `first_aid_floor` runs first.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
@@ -248,6 +248,12 @@ RULES = (
      "only the point is in (the barb isn't), back it out. If the barb is in, push the point on through the skin, cut "
      "the barb off with side cutters, and back the hook out the way it came. Wash it well, cover it, and check your "
      "tetanus shot is up to date. Watch it for infection."),
+    (r"\b(?:broke|broken|fractured?)\b[^?]*\b(?:finger|thumb|toe)\b|\b(?:finger|thumb|toe)\b[^?]*\b(?:broken|"
+     r"fractured)\b",
+     "A finger or toe that may be broken: ice it in a cloth, keep it raised, take off any rings now before it swells, "
+     "and tape it to the one beside it with a little padding between. Get it X-rayed in a day or two: a crooked or "
+     "unstable break heals wrong without a splint. Get it seen today if it's bent out of line, the skin is broken over "
+     "it, or the tip is cold, pale, numb or turning dark purple (its blood may be cut off)."),
     (r"\b(?:smash\w*|crush\w*|slamm\w*|jamm\w*|hit)\b[^?]*\b(?:finger|thumb|toe)\b",
      "A smashed finger: ice it (in a cloth) and keep it raised. Blood pooling under the nail that throbs can be let "
      "out by a doctor, which eases the pain fast. Get it seen if it's bent or won't straighten, you can't bend it, "

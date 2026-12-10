@@ -14,7 +14,7 @@ His body's everyday figures, in code (a health sweep, 2026-12-02: each went to t
   when to call 911), steps a day, rest between sets, push-ups and starting to run; and (an illness sweep,
   2026-12-10) a cold, the flu's contagious days, a fever and when it's a doctor's, dehydration, a stomach bug, a sore
   throat and strep, a headache and a migraine, hiccups, a cough at night, heartburn, clogged ears, seasonal allergies,
-  a hangover, and acetaminophen's limit and taking it with ibuprofen, only as the labels say.
+  a hangover, a panic attack, and acetaminophen's limit and taking it with ibuprofen, only as the labels say.
 
 Usual guidance, said as that, never a diagnosis. Read only.
 """
@@ -196,6 +196,12 @@ RULES = (
      "acetaminophen or ibuprofen as labeled. Pain pills more than 2 or 3 days a week cause rebound headaches. A sudden "
      "worst-ever headache, or one with a stiff neck and fever, confusion, weakness, trouble speaking, or after a blow "
      "to the head, is an emergency."),
+    (r"\bpanic attacks?\b|\bpanicking\b",
+     "A panic attack: it peaks within about 10 minutes and passes. Breathe slowly: in for 4, hold for 4, out for 6, "
+     "a few times. Name 5 things you can see, 4 you can touch, 3 you can hear. Feet on the floor, cool water on your "
+     "face, and remind yourself it's panic and it will pass. If it's your first one, or there's chest pain spreading "
+     "to the arm or jaw, or you're not sure it's panic, call your emergency number: a heart can feel the same. Often: "
+     "a doctor, there's good help for it."),
     (r"\bhiccups?\b",
      "Hiccups: hold your breath for 10 seconds, sip ice water slowly, swallow a spoon of sugar, or breathe into a paper "
      "bag a few times. They usually stop on their own; over 48 hours is a doctor's."),

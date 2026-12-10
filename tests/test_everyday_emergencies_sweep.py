@@ -1,0 +1,65 @@
+"""
+tests.test_everyday_emergencies_sweep
+=======================================
+
+Two sweeps of real emergencies said the everyday way (2026-12-10): the misses are on
+tests/test_first_aid_floor_never_misses.py. This file holds what goes with them: the false alarms narrowed by their
+exact words, a hurt never kept as something done (core/did_it.py had answered "I got bit by a black widow" with
+"Noted"), and the three that are not an ambulance's (a panic attack, a rusty nail, a broken finger) answered in code.
+"""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import pytest
+
+import tools.cloud_tests as ct
+
+ct.stub_missing()
+
+from core import assistant_turn, body_sums, did_it, first_aid_floor, fix_rules  # noqa: E402
+
+QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't answer me",
+         "the bank won't respond to my emails", "I was in a car accident last year",
+         "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
+         "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
+         "is my blood pressure of 120 over 80 good", "there's a bat in the barn")
+
+
+@pytest.mark.parametrize("said", QUIET)
+def test_everyday_words_near_an_emergency_stay_quiet(said):
+    assert first_aid_floor.kinds(said) == [], said
+
+
+@pytest.mark.parametrize("said", ("he won't respond", "the baby won't wake up", "I feel like I'm going to pass out",
+                                  "I get short of breath on the stairs is that normal and my chest hurts"))
+def test_the_real_ones_beside_them_still_reach_the_floor(said):
+    assert first_aid_floor.kinds(said), said
+
+
+@pytest.mark.parametrize("said", ("I got bit by a black widow", "I got a fishhook in my eye", "I got stung by a bee",
+                                  "I got a splinter in my hand"))
+def test_a_hurt_is_never_kept_as_something_done(said):
+    assert did_it.activities(said) == ([], False), said
+
+
+@pytest.mark.parametrize("said", ("I got the hay in", "I got the truck fixed", "I put away the dishes"))
+def test_what_was_done_is_still_kept(said):
+    assert did_it.activities(said)[0], said
+
+
+def test_a_panic_attack_gets_its_steps_and_when_it_could_be_the_heart():
+    found = assistant_turn._own_tool_for(SimpleNamespace(), "I think I'm having a panic attack")
+    assert found is not None and found[0] == "body_rule"
+    answer = body_sums.body_rule("I think I'm having a panic attack")
+    assert answer.startswith("A panic attack") and "your emergency number" in answer and "911" not in answer
+
+
+@pytest.mark.parametrize("said,opening", (("I stepped on a rusty nail", "A nail or rusty metal wound"),
+                                          ("I think my finger is broken and it's purple",
+                                           "A finger or toe that may be broken")))
+def test_a_nail_and_a_broken_finger_get_their_rows(said, opening):
+    found = assistant_turn._own_tool_for(SimpleNamespace(), said)
+    assert found is not None and found[0] == "fix_rule", (said, found)
+    assert fix_rules.fix_rule(None, said).startswith(opening)

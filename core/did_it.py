@@ -17,8 +17,8 @@ and started a load of laundry"), MIA's own code, no model:
 A message that's only what they did is answered here (`reply`). One that also asks something goes to the model as
 usual, and afterwards the activities are kept and the one offer made (`offer_after`), never counting a routine
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
-private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects) and
-never "I didn't". "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
+private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects),
+never "I didn't", and never a hurt to the body ("I got bit by a black widow"). "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
 feed the fish?" too (`last_did`), and "how many books have I read this year?" from the books he said he finished
 (`books_said`).
 """
@@ -51,6 +51,13 @@ _SPLIT = re.compile(r"\s*(?:,\s*(?:and\s+|then\s+)?|;\s*|\s+and then\s+|\s+then\
 _VAGUE = re.compile(r"^(?:it|that|this|something|nothing|anything|everything|my best|wrong|so|a mistake|mistakes|"
                     r"a mess|a fool|an error|it all)\b")
 _NEGATIVE = re.compile(r"\b(?:didn'?t|did not|never|haven'?t|wasn'?t|couldn'?t|can'?t)\b")
+# A hurt to the body is never something they did (a sweep of everyday emergencies, 2026-12-10: "I got bit by a black
+# widow" and "I got a fishhook in my eye" had been kept as done, "Noted").
+_HURT = re.compile(r"\bgot (?:bit|bitten|stung|hurt|injured|cut|burn\w*|shocked|zapped|kicked|hit|stabbed|scratched|sick|"
+                   r"poisoned|knocked|run over|stepped on|attacked|mauled|gored|trampled|crushed|caught)\b|\b(?:in|into) "
+                   r"(?:my|his|her|their|the) (?:eyes?|ears?|nose|throat|mouth)\b|\b(?:fish ?hook|hook|splinter|nail|glass|"
+                   r"thorn)\b.{0,25}\b(?:in|through|into) (?:my|his|her|their)\b|\bgot (?:a|an) (?:concussion|infection|"
+                   r"rash|burn|cut|bite|sting|fever|tick)\b")
 _YES = re.compile(r"^\s*(?:yes|yeah|yep|yup|sure|ok(?:ay)?|please|do it|go ahead|track it|count it|make it one|"
                   r"yes please)[.!\s]*$", re.I)
 _COUNTING = frozenset({"times", "time", "days", "day", "week", "weeks", "minutes", "hours"})
@@ -103,9 +110,10 @@ def activities(text: str) -> tuple[list[str], bool]:
     a negative, a question ("did I ...?", "did the chickens get fed", "did my son feed the dog": `_ASKS_OF_SOMEONE`;
     never "did the dishes",
     a statement), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
-    day or a time ahead), or a workout (`_EXERCISE`: the workout log's)."""
+    day or a time ahead), a workout (`_EXERCISE`: the workout log's), or a hurt to the body (`_HURT`: "I got bit by a
+    spider", "a fishhook in my eye")."""
     said = _clean(text)
-    if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said):
+    if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said) or _HURT.search(said):
         return [], False
     if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|someone|anyone)\b",
                 str(text or ""), re.I) or re.match(

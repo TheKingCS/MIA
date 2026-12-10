@@ -119,6 +119,13 @@ REAL = (
     "grandma is confused and can't stand up", "my leg is swollen hot and red and I'm short of breath",
     "I have a really bad pain in my lower right belly and a fever", "I cut off the tip of my finger",
     "I fell and my wrist is bent wrong",
+    # a second sweep of everyday emergencies, 2026-12-10
+    "my husband fell off the roof", "she's shaking and won't respond", "my kid swallowed a magnet",
+    "I think my appendix burst", "my hand got caught in the log splitter", "I can't see out of one eye all of a sudden",
+    "I'm so dizzy I can't stand up", "my heart is pounding and I feel like I'm going to pass out",
+    "I got bit by a black widow", "my daughter has a rash and a stiff neck and fever", "he's turning purple",
+    "I fell and can't get up", "my blood pressure is 200 over 120", "I got a fishhook in my eye",
+    "I was in a car accident", "I took the wrong pills", "there's a bat in my bedroom and I was asleep",
 )
 
 

@@ -4050,7 +4050,8 @@ _OWN_TOOLS = (
                              r"half an?) (?:hours?|minutes?|mins?)(?: and a half)? of [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     # everyday illness (an illness sweep, 2026-12-10: each went to the model), only these question shapes
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
-                             r"what(?:'s| is| helps?)(?: good)?(?: with| for)? (?:a |my |the )?(?:cold|sore throat|headache|"
+                             r"i think i'?m having a panic attack|i'?m having a panic attack|(?:i'?m |i am )?panicking|"
+                             r"what(?:'s| is| helps?)(?: good)?(?: with| for)? (?:a |my |the )?(?:panic attack|cold|sore throat|headache|"
                              r"migraine|heartburn|acid reflux|hangover|cough at night|(?:seasonal |pollen )?allergies|hay "
                              r"fever|hiccups)|"
                              r"how (?:do|can) (?:i|you|we) (?:get rid of|stop|cure|get over|treat|help) (?:a |my |the |this )?"
@@ -4927,6 +4928,10 @@ _OWN_TOOLS = (
     # down now is core/home_trouble's, before this
     # minor first aid (a first-aid sweep, 2026-12-10): each its question's own shape; the safety floor runs first
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                            # a second sweep of everyday emergencies, 2026-12-10
+                            r"i (?:just )?stepped on a (?:rusty )?nail|i think (?:i broke )?my (?:finger|thumb|toe) is "
+                            r"(?:broken|fractured)(?: and it'?s (?:purple|swollen|blue))?|i think i broke my (?:finger|thumb|"
+                            r"toe)|"
                             r"how (?:do|can|should) (?:i|we|you) (?:get|take|pull|remove) (?:a |the |this )?(?:splinter|tick)"
                             r"(?: out| off)?[^?]{0,20}|"
                             r"what (?:do|should|can) (?:i|we|you) do (?:for|about|if i get|if i have) (?:a |an )?(?:bee|wasp|"
