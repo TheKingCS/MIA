@@ -47,14 +47,15 @@ for the Holiday Bazaar, the second weekend of the new year. Doors at nine. Ignor
 
 @pytest.fixture(autouse=True)
 def intake_kinds():
-    """The intake action kinds, registered for a test and taken out after; no link waiting from another test."""
+    """The intake action kinds, registered for a test and taken out after when the test added them; no link waiting from another test."""
     import core.intake_actions as intake
 
+    before = set(ACTION_TYPES)
     intake._register()
     ei._WAITING.clear()
     yield
     ei._WAITING.clear()
-    for kind in intake.KINDS:
+    for kind in set(intake.KINDS) - before:  # only what this test added: core.actions keeps them for the app
         ACTION_TYPES.pop(kind, None)
 
 

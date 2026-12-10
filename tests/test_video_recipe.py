@@ -23,12 +23,13 @@ from tests.engine_world import build_world
 
 @pytest.fixture(autouse=True)
 def intake_kinds():
-    """The intake action kinds, registered for a test and taken out after (so other tests see the usual list)."""
+    """The intake action kinds, registered for a test and taken out after when the test added them (so other tests see the usual list)."""
     import core.intake_actions as intake
 
+    before = set(ACTION_TYPES)
     intake._register()
     yield
-    for kind in intake.KINDS:
+    for kind in set(intake.KINDS) - before:  # only what this test added: core.actions keeps them for the app
         ACTION_TYPES.pop(kind, None)
 
 

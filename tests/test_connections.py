@@ -148,7 +148,10 @@ def _shelf(*titles):
     return SimpleNamespace(find=lambda name, limit=3: [{"title": t, "summary": "Any size."} for t in titles])
 
 
-def test_a_plan_is_found_only_when_it_really_is_a_plan_for_it():
+def test_a_plan_is_found_only_when_it_really_is_a_plan_for_it(monkeypatch):
+    from core import specialists
+
+    monkeypatch.setattr(specialists, "search", lambda q, limit=1: [])  # the plans shelf alone, not the real notes
     strong = cx.research(SimpleNamespace(plans=_shelf("Chicken coop and run")), {"name": "Chicken coop"})
     assert strong == [{"line": "there's a plan for it on the plans shelf, Chicken coop and run (Any size)",
                        "source": "the plans shelf"}]
