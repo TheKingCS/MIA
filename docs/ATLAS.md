@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2381 files, 491,080 lines; 2381 files describe themselves; 25,881 of 26,027 classes and functions are documented.
+2382 files, 491,188 lines; 2382 files describe themselves; 25,885 of 26,031 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 270,250 lines; 12,557 of 12,635 classes and functions documented
+904 files, 270,302 lines; 12,557 of 12,635 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1058 files, 135,343 lines; 10,884 of 10,952 classes and functions documented
+1059 files, 135,399 lines; 10,888 of 10,956 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1507,6 +1507,7 @@
 - `tests/test_gamification.py`: Unit tests for core.gamification.grant_xp() — the shared "credit XP credits + raise a real notification" helper every routine-completion hook (Workout/Kitchen/Maintenance/Budget) calls through. No Qt needed; fakes stand in for context.profiles/context.notifications/context.skills, same shape as test
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
 - `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how often upkeep, and a wood stove's size; and the garden's year and this
+- `tests/test_garden_sweep.py`: A sweep of everyday garden questions (2026-12-10): watering the garden, faster compost, what's eating the cabbage, a squash wilting, what to plant next to tomatoes, the last frost "here", store-bought potatoes, starting a raised bed and what grows in shade had gone to the model. Each now reaches her
 - `tests/test_garden_thread.py`: The garden conversation check's fixes (2026-11-26): "my last frost is April 20" kept (her own suggested words had kept nothing), a bare date after her frost ask kept too, undoable, never a frost that happened or a date out of its season; and "and peppers?" after "when should I start tomatoes?", neve
 - `tests/test_garden_week.py`: This week in the garden (core/garden_week.py): his confirmed garden plans' steps in the next seven days, said once a week through the gate, with their days; nothing said when nothing's due; and asked, whether no plan is confirmed or the confirmed ones have nothing this week. *(1 undocumented)*
 - `tests/test_gardening_path.py`: The gardening course's evidence (core/gardening_path.py; INTERACTIVE_LABS_PLAN step 4, gardening by his own logged readings): its shape is whole; a seed packet's germination test passes at 8 of 10 sprouted; the first harvest is passed from the weights in his harvest log, never from his say-so; his p

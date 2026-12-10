@@ -6,7 +6,9 @@ How to grow the homestead's crops, one by one, and the common troubles, in code 
 went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
 tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
-together and what to keep from tomatoes; and (a sweep, 2026-12-02) a tomato's water and feeding.
+together and what to keep from tomatoes; and (a sweep, 2026-12-02) a tomato's water and feeding; and (a garden
+sweep, 2026-12-10, the first rows, with no crop named) watering the garden, faster compost, store-bought seed
+potatoes, starting a raised bed and what grows in shade.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -25,6 +27,32 @@ _GROW = r"\b(?:how (?:do|can|should|would) (?:i|we|you) (?:grow|plant|raise|star
 
 # (what his words ask, the answer), checked in order, the most exact first; each needs its crop
 RULES = (
+    # the garden's everyday questions with no crop named (a garden sweep, 2026-12-10: each went to the model)
+    (r"\bhow (?:often|much)\b[^?]*\bwater\b[^?]*\b(?:vegetable )?garden\b",
+     "A vegetable garden wants about an inch of water a week, rain included (a rain gauge or a tuna can in the bed "
+     "measures it), more in hot, windy weather or sandy soil. Water deeply 2 or 3 times a week rather than a little "
+     "every day, so the roots go down, at the base and in the morning so the leaves dry. Push a finger in: dry 2 in "
+     "down means water. Mulch holds it; seedlings and new transplants need a little every day until they're rooted."),
+    (r"\bcompost\b[^?]*\b(?:faster|quicker)\b",
+     "Faster compost: about 3 parts brown (dry leaves, straw, cardboard) to 1 part green (grass, kitchen scraps, "
+     "manure) by volume, chopped small, a pile at least 3 ft each way so it heats, damp like a wrung-out sponge, and "
+     "turned every week or two to get air in. A hot pile (130 to 160 F in the middle) finishes in 1 to 3 months; a "
+     "pile left alone takes a year. Too wet and smelly: add browns and turn it. Dry and cold: add greens and water."),
+    (r"\b(?:potatoes|sweet potatoes|garlic)\b[^?]*\b(?:grocery|store|supermarket)\b",
+     "You can, but it's a gamble: store potatoes are often treated to keep them from sprouting, and they can carry "
+     "disease into your soil for years. Certified seed potatoes (from a garden store or seed company) are disease-"
+     "checked and sprout reliably. If you try store ones, use organic ones that are already sprouting. Store garlic "
+     "is often a variety grown far south of you, so it may not bulb well: buy seed garlic in the fall."),
+    (r"\braised (?:garden )?beds?\b",
+     "Starting a raised bed: 4 ft wide at most (so you reach the middle from each side), any length, 10 to 12 in "
+     "deep, in at least 6 to 8 hours of sun. Untreated wood (cedar lasts longest), metal or block; skip old railroad "
+     "ties and old pressure-treated wood (creosote and arsenic). Lay cardboard on the grass, then fill with about 60% "
+     "topsoil and 40% compost; ask MIA how much soil a bed needs and she works the cubic yards."),
+    (r"\bshade\b",
+     "What grows in part shade (3 to 6 hours of sun): leafy crops do best, lettuce, spinach, kale, chard, arugula and "
+     "Asian greens, then peas, radishes, beets, green onions and herbs like parsley, mint and cilantro. In summer they "
+     "bolt later in shade. Fruiting crops (tomatoes, peppers, squash, corn, melons) need full sun, 6 to 8 hours or more. "
+     "Nothing much grows in deep shade."),
     (r"\bsweet potato", None),  # not these: sweet potatoes are their own crop (slips, heat), the model's for now
     # a tomato's water and feeding (a sweep, 2026-12-02: each went to the model)
     # a grown plant's, never a seedling's or a start's (the review)
@@ -133,7 +161,9 @@ RULES = (
      "rotate the family on a 3 to 4 year cycle), corn (the same worm, the earworm), fennel, brassicas like cabbage and "
      "broccoli, and black walnut trees (their roots poison tomatoes). Good with them: basil, marigolds, carrots, onions, "
      "lettuce and borage."),
-    (r"\b(?:plant|grow)\w*\b[^?]*\btogether\b|\bcompanion plant\w*\b|\bgood companions? (?:for|of) "
+    (r"\b(?:plant|grow)\w*\b[^?]*\btogether\b|\bcompanion plant\w*\b|\bplant (?:next to|near|beside|with) "
+     r"(?:my |the |a )?(?:tomato\w*|potato\w*|peppers?|carrots?|onions?|beans?|peas|corn|squash|cucumbers?|cabbage|"
+     r"lettuce)\b|\bgood companions? (?:for|of) "
      r"(?:my |the |a )?(?:tomato\w*|potato\w*|peppers?|carrots?|onions?|beans?|peas|corn|squash|cucumbers?|cabbage|"
      r"lettuce|vegetables?|garden|herbs?)\b",
      "Good neighbors in the garden: tomatoes with basil, marigolds, carrots and onions; the three sisters, corn, pole "

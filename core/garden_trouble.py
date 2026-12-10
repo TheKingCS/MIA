@@ -9,7 +9,8 @@ that eat it, and only then the least-toxic treatment that names it, used as its 
 went to the model.
 
 `trouble(words)` finds the one his words name (`TROUBLES`, checked in order, the most exact first, each needing its
-own subject in the garden), or None so the model or the course answers anything else. Usual extension guidance, said as such. Read only.
+own subject in the garden; a squash family vine wilting and what's eating the cabbage family were added by a garden
+sweep, 2026-12-10), or None so the model or the course answers anything else. Usual extension guidance, said as such. Read only.
 """
 
 from __future__ import annotations
@@ -71,10 +72,18 @@ TROUBLES = (
      "Japanese beetles: knock them into a bucket of soapy water in the cool morning when they're slow, every day while "
      "they're out. Skip the bag traps near the garden: they draw in more than they catch. Their grubs live in lawns, "
      "so milky spore or beneficial nematodes in the grass cut next year's."),
-    (r"\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b",
+    (r"\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b|\bwhat(?:'s| is) eating (?:my |the |our )?(?:cabbages?|"
+     r"broccoli|kale|collards?|cauliflower|brussels sprouts)\b",
      "Cabbage worms (green caterpillars from the little white butterflies): row cover from planting keeps the "
      "butterflies off; otherwise pick them off and look for their tiny yellow eggs under the leaves. Bt kills only "
      "caterpillars (so keep it off plants that feed butterflies you want) and is harmless to people, pets and bees."),
+    # a squash family vine wilting (a garden sweep, 2026-12-10)
+    (r"\b(?:squash|zucchini|pumpkins?|cucumbers?|melons?)\b[^?]*\bwilt\w*\b",
+     "A squash or cucumber wilting, by what you find: a sawdust-like mush at the base of the stem and a hole is the "
+     "squash vine borer: slit the stem lengthwise, take the grub out, and bury the cut stem in soil so it roots again; "
+     "next year, row cover until bloom. Cucumbers and melons wilting from the tips with no hole is bacterial wilt, "
+     "spread by cucumber beetles: pull the plant, and control the beetles early. Plants that wilt in afternoon heat "
+     "and perk up by evening are only hot: water deeply in the morning and mulch."),
     (r"\bflea beetles?\b|\btiny holes\b[^?]*\bleaves\b",
      "Flea beetles (tiny holes, like shot, in eggplant, radish and brassica leaves): row cover right at planting, "
      "sealed at the edges, until the plants are big enough to shrug it off. A sticky trap or two shows how many."),
@@ -101,7 +110,9 @@ TROUBLES = (
      "in some places, not others: check your state's rules."),
 )
 _ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
-                  r"what causes|why (?:are|is|do|does)|how (?:do|can|should) (?:i|we))\b", re.I)
+                  r"what causes|why (?:are|is|do|does)|how (?:do|can|should) (?:i|we)|"
+                  # a trouble said as it is ("my squash plants are wilting": a garden sweep, 2026-12-10)
+                  r"(?:are|is|keep) wilting)\b", re.I)
 
 
 def _whole(pattern: str) -> str:
@@ -127,7 +138,7 @@ def _whole(pattern: str) -> str:
 def trouble(words: str) -> Optional[str]:
     """Pure logic. The garden trouble his words name (`TROUBLES`, each row's exclusion over the whole question:
     `_whole`) when they ask what to do about it or why; None for anything else (another pest, a pet rabbit, an
-    aquarium's snails, or a question that isn't about dealing with one)."""
+    aquarium's snails, or a question that isn't about dealing with one; a wilting plant said as it is counts)."""
     said = str(words or "")
     if not _ASK.search(said):
         return None

@@ -3545,7 +3545,7 @@ _OWN_TOOLS = (
                                   r"viable|ok|okay)|"
                                   r"how deep (?:should|does|do|must) (?:a|my|the|our) raised "
                                   r"(?:garden )?beds? (?:be|need to be)|when(?:'s| is) (?:my|our|the) (?:last|first) "
-                                  r"(?:spring |fall )?frost(?: date)?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
+                                  r"(?:spring |fall )?frost(?: date)?(?: (?:here|around here|for us))?|what(?:'s| is) (?:my|our) (?:last|first) (?:spring |"
                                   r"fall )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
     # a crop's plants said without "plants" (a sweep, 2026-12-02: these went to the model)
     ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many (?:potatoes|tomatoes|onions|carrots|peppers|cabbages?|"
@@ -3949,7 +3949,10 @@ _OWN_TOOLS = (
     # the garden's troubles (core/garden_trouble, a sweep 2026-12-02), only for one its table names
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
                                   r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|what causes "
-                                  r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?)\s*[?.!]*\s*$", re.I), True),
+                                  r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?|"
+                                  # a wilting vine said as it is (a garden sweep, 2026-12-10)
+                                  r"(?:my|the|our) (?:squash|zucchini|pumpkin|cucumber|melon)s?(?: plants?| vines?)? (?:are|is|keep) "
+                                  r"wilting[^?]{0,30}?)\s*[?.!]*\s*$", re.I), True),
     # a whole-turn sweep, 2026-12-03, each went to the model: the salt to cure meat (core/meat_cure, its weight read
     # or 5 lb said), the eggs over a span (get_eggs reads "this week", "last week", "this month"), and a bank's days
     # a cure word said, any meat; plain salt only for a cured meat that ends his question ("how much salt for
@@ -4642,7 +4645,15 @@ _OWN_TOOLS = (
                              r"should not|not to|can'?t) "
                              r"(?:i |we )?(?:plant|grow) (?:next to|near|with|beside) [^?]{3,30}?|(?:what|which) (?:are )?"
                              r"(?:plants (?:are )?)?(?:good|bad) "
-                             r"companions? (?:for|of) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
+                             r"companions? (?:for|of) [^?]{3,30}?|what (?:can|should) (?:i|we) plant (?:next to|near|beside|"
+                             r"with) [^?]{3,30}?)\s*[?.!]*\s*$", re.I), True),
+    # the garden's everyday questions with no crop named (a garden sweep, 2026-12-10: each went to the model)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:often|much) (?:should|do) (?:i|we) water (?:my|the|our) (?:vegetable )?"
+                             r"garden|how (?:do|can) (?:i|we) (?:make|get) (?:my )?compost (?:faster|quicker|to (?:break down|"
+                             r"finish) faster)|can (?:i|we) (?:plant|grow) (?:potatoes|sweet potatoes|garlic) (?:from|bought "
+                             r"(?:at|from)) (?:the )?(?:grocery store|store|supermarket)|how (?:do|should) (?:i|we) (?:start|"
+                             r"build|make|set up) (?:a |my )?raised (?:garden )?beds?|what (?:vegetables |veggies |plants )?"
+                             r"(?:grows?|can (?:i|we) grow|will grow) (?:well )?in (?:the )?shade)\s*[?.!]*\s*$", re.I), True),
     # the house's everyday fixes (core/house_fixes, a sweep 2026-12-02: each went to the model); the table decides
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
     ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|bath ?tubs?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
