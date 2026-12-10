@@ -6,7 +6,9 @@ A solar food dryer from salvage (core/solar_dryer.py, DEC-0310 S5): the water to
 days worked out in code; the food-safety stops said first (food-safe trays only, meat never dried raw, screened
 vents, damp nights, insects' eggs) and the glass's, a pallet's and old paint's when he names them; each part's place
 or why it never touches food; the new parts found by their names; the routes that bring his words here, never buying
-one or what one is; and the dryer on the Salvage tab and in what he could build with what he's got.
+one or what one is; and the dryer on the Salvage tab and in what he could build with what he's got. A sweep of
+drying questions (sizing, temperature, drying without electricity, a homemade dehydrator) reaches it, clothes dryers
+never do, and herbs are told to dry out of direct sun.
 """
 
 from types import SimpleNamespace
@@ -71,3 +73,25 @@ def test_the_dryer_is_on_the_salvage_tab_and_in_the_junk_pile():
     assert "dryer" in [b[0] for b in web_power.SALVAGE_BUILDS]
     assert "Safety first" in web_power.salvage(None, "dryer", "an old window and roofing tin")["answer"]
     assert "dryer" in [b.key for b in junk_pile.BUILDS]
+
+
+@pytest.mark.parametrize("words", [
+    "how many days will 20 lb of tomatoes take in a solar dryer",
+    "I want to dry my garden tomatoes with the sun, how do I build something for that",
+    "how big should my solar dryer be for 15 pounds of peaches", "how do i dry food without electricity",
+    "can I use pallets to build a food dryer", "what should I use for trays in a homemade dehydrator",
+    "can i dry herbs in the sun", "what temperature should a solar dryer reach"])
+def test_a_sweep_of_drying_questions_reaches_rig_dryer(words):
+    assert assistant_turn._own_tool_for(SimpleNamespace(), words)[0] == "rig_dryer"
+
+
+@pytest.mark.parametrize("words", ["drying my clothes in the sun", "how do I build a clothes dryer vent",
+                                   "my dryer is broken", "what is a food dehydrator", "should i buy a food dehydrator"])
+def test_clothes_dryers_and_buying_one_stay_out_of_rig_dryer(words):
+    assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "rig_dryer"
+
+
+def test_herbs_are_told_to_dry_out_of_direct_sun_and_peaches_get_their_sizes():
+    assert "out of direct sun" in sd.rig_dryer("can i dry herbs in the sun")
+    said = sd.rig_dryer("how big should my solar dryer be for 15 pounds of peaches")
+    assert "15 lb of peaches is about 89% water" in said and "10 sq ft of trays" in said

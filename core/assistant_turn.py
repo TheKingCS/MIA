@@ -3918,7 +3918,9 @@ _OWN_TOOLS = (
     ("rig_rocket", re.compile(r"^[^?]{0,160}\brocket (?:cook ?)?stoves?\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
     # a solar food dryer from salvage (core/solar_dryer.rig_dryer, DEC-0310 S5), only when it answers: making or using one,
     # never buying one or what one is
-    ("rig_dryer", re.compile(r"^[^?]{0,160}\b(?:solar|sun) (?:food )?(?:dryer|drier|dehydrator|drying box)s?\b[^?]{0,160}"
+    ("rig_dryer", re.compile(r"^[^?]{0,160}\b(?:(?:solar|sun) (?:food )?(?:dryer|drier|dehydrator|drying box)s?|"
+                             r"(?:home ?made|diy|scrap) (?:food )?(?:dryer|drier|dehydrator)s?|food (?:dryer|drier|"
+                             r"dehydrator)s?|dry\w* [^?]{0,40}\b(?:the sun|without (?:electricity|power)))\b[^?]{0,160}"
                              r"\s*[?.!]*\s*$", re.I), True),
     # a gravity sand filter from a drum or a bucket (core/water_filter.rig_filter, DEC-0310 S5), only when it answers
     ("rig_filter", re.compile(r"^[^?]{0,160}\b(?:filters?|filtering)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),

@@ -44,10 +44,16 @@ FRUIT_LEFT, VEG_LEFT = 0.20, 0.08
 
 DRYER = re.compile(r"\b(?:solar|sun) (?:food )?(?:dryer|drier|dehydrator|drying box|food dryer)s?\b|"
                    r"\b(?:food |fruit )?(?:dryer|dehydrator)s? (?:that runs on|powered by|using|with) (?:the )?sun\b|"
-                   r"\bdry (?:my |the |our )?(?:food|fruit|apples?|tomato(?:es)?|vegetables|veggies|herbs)\b.{0,30}"
-                   r"\b(?:in|with|using) the sun\b", re.I)
+                   # a sweep of drying questions (2026-12-10): "dry my garden tomatoes with the sun", "dry food
+                   # without electricity", a homemade dehydrator, building a food dryer
+                   r"\bdry (?:my |the |our |some )?(?:\w+ ){0,2}(?:food|fruit|apples?|tomato(?:es)?|vegetables|veggies|"
+                   r"herbs|peaches|pears)\b.{0,30}\b(?:in|with|using) the sun\b|\bdry(?:ing)? (?:food|fruit|"
+                   r"vegetables|veggies) without (?:electricity|power)\b|\b(?:home ?made|diy|scrap) (?:food )?"
+                   r"(?:dryer|drier|dehydrator)s?\b|\b(?:build|make|building|making) (?:a |my own |our own )?food "
+                   r"(?:dryer|drier|dehydrator)s?\b", re.I)
 MAKING = re.compile(r"\b(?:build|building|make|making|made|rig|use|using|could|can (?:i|we)|would|out of|from|"
-                    r"with|how (?:do|would|should) (?:i|we))\b", re.I)
+                    r"with|how (?:do|would|should) (?:i|we)|how (?:many|long|big|hot)|what (?:temperature|temp|size)|"
+                    r"should (?:it|my|the|a)|take|need)\b", re.I)
 NOT_THESE = re.compile(r"\b(?:buy|cost|price|what is|what's a|electric|plug[- ]?in|excalibur|nesco)\b", re.I)
 MEAT = re.compile(r"\b(?:jerky|meat|beef|venison|deer|elk|chicken|turkey|fish|salmon|pork)\b", re.I)
 
@@ -123,7 +129,8 @@ def rig_dryer(words: str) -> Optional[str]:
     """Pure logic. A solar food dryer from what he named, or None when his words aren't about making or using one
     (`DRYER` and `MAKING`) or are about buying one, an electric one or what one is (`NOT_THESE`). Otherwise the safety
     stops first, each part's place in the dryer, the trays and clear days for the food and pounds he said (a
-    family-sized build's 8 sq ft when he gave none), and how to tell it's done."""
+    family-sized build's 8 sq ft when he gave none), and how to tell it's done. Sizing and temperature questions
+    count as making one ("how big should my solar dryer be for 15 pounds of peaches")."""
     said = str(words or "")
     if not DRYER.search(said) or not MAKING.search(said) or NOT_THESE.search(said):
         return None
@@ -164,6 +171,9 @@ def rig_dryer(words: str) -> Optional[str]:
         out.append(f"A family-sized dryer: a collector about 2 by 4 ft (8 sq ft of glass) feeding a box with four "
                    f"2 by 1 ft trays holds about 12 lb of fresh slices; 12 lb of apples takes about {apples:.0f} clear "
                    f"days. Say the food and how many pounds and I'll work yours out.")
+    if re.search(r"\b(?:herbs?|basil|mint|oregano|thyme|sage|parsley|dill)\b", said, re.I):
+        out.append("Herbs keep their color and flavor best out of direct sun: dry them in the box's shade, or hung "
+                   "in small bunches in a warm, airy spot out of the sun, until they crumble.")
     out.append("Aim for 95 to 145°F in the box (a thermometer on the top tray); prop the door if it runs hotter, or "
                "the outside hardens and the inside stays wet. Fruit is done leathery with no beads of moisture when "
                "torn; vegetables brittle. Pack fruit loosely in a jar for a week, shaking it daily: if moisture "
