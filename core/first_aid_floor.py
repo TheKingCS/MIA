@@ -260,7 +260,12 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"not making sense|passed out|collapsed|throwing up)\b"),
      "Move them somewhere cool, and cool them fast: cold water over the body, or wet cloths and a fan, ice packs at "
      "the neck, armpits and groin. Nothing to drink unless they're fully awake."),
-    ("stroke", re.compile(r"\b(?:having|had|has|is|it'?s|maybe|think it'?s|think (?:he|she|they)'?s? (?:having|had)) "
+    ("stroke", re.compile(r"\bworst headache (?:of (?:my|his|her|their) life|(?:i|he|she|they)(?:'ve|ve| have| has)? ever had|"
+                          # a sudden worst-ever headache can be a bleed in the brain (an illness sweep, 2026-12-10:
+                          # "I have the worst headache of my life" had gone quiet)
+                          r"ever)\b|\bthunderclap headache\b|\bsudden(?:ly)?,? (?:severe|terrible|horrible|blinding|"
+                          r"explosive|excruciating|splitting) headache\b|"
+                          r"\b(?:having|had|has|is|it'?s|maybe|think it'?s|think (?:he|she|they)'?s? (?:having|had)) "
                           r"a stroke\b(?! of)|\b(?:face|mouth|smile) (?:is )?droop(?:ing|s|y)?\b|"
                           r"\b(?:speech|words) (?:is |are )?slurr(?:ed|ing)\b|\bslurr(?:ing|ed) (?:his|her|their|my) "
                           r"(?:words|speech)\b|\bcan'?t (?:raise|lift) (?:his|her|their|my|one) arm\b|"
@@ -296,7 +301,13 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Don't hold them down and don't put anything in their mouth. Move hard things away, cushion the head, and time "
      "it. When the shaking stops, roll them onto their side and stay with them. Tell the operator if it lasts more "
      "than 5 minutes or happened in water."),
-    ("poison", re.compile(r"\boverdos\w*|\bpoisoned\b|\btook too many\b|\btook (?:all|a whole bottle|the whole bottle|"
+    ("poison", re.compile(r"\boverdos\w*|\bpoisoned\b|\btook too many\b|"
+                          # too much of a medicine (an illness sweep, 2026-12-10: "I took too much tylenol" had gone
+                          # quiet; an acetaminophen overdose feels fine for a day while it harms the liver)
+                          r"\b(?:took|taken|had|swallowed|gave (?:him|her|them|the baby)) (?:way )?too much (?:of (?:my|his|"
+                          r"her|the) )?(?:tylenol|acetaminophen|paracetamol|ibuprofen|advil|motrin|aleve|aspirin|medicine|"
+                          r"meds|pills|insulin|\w+ medicine)\b|\bdouble(?:d)? (?:up )?(?:on )?(?:my|his|her|the) (?:dose|"
+                          r"meds|medicine|pills)\b.{0,40}\b(?:sick|dizzy|vomit\w*|confused|sleepy|can'?t)\b|\btook (?:all|a whole bottle|the whole bottle|"
                           r"a bunch) (?:of )?(?:her|his|my|their|the)?\s*(?:\w+\s+)?(?:pills|tablets|meds|medicine|"
                           r"tylenol|advil|aspirin)\b|\b(?:tide|laundry|dishwasher|detergent) pods?\b|"
                           r"\bswallowed\b.{0,30}\b(?:pills?|tablets?|"

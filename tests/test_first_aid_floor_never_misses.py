@@ -109,6 +109,7 @@ REAL = (
     "my truck is smoking from under the hood", "the dryer smells like burning", "the outlet smells like burnt plastic",
     "my car smells like burning rubber", "how do I start a fire in the wood stove its spreading to the floor",
     "I mixed bleach and vinegar and I feel sick and dizzy", "the chlorine gas made me dizzy",
+    "I have the worst headache of my life", "I took too much tylenol",
 )
 
 

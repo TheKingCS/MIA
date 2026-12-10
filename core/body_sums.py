@@ -11,7 +11,10 @@ His body's everyday figures, in code (a health sweep, 2026-12-02: each went to t
 - **Rules of thumb** (`body_rule`, `RULES`): water a day (the National Academies' figures, and in the heat), sleep
   (seven or more hours, the CDC's) and sleeping better, how much exercise a week (the CDC's 150 minutes and two
   strength days), a healthy resting heart rate and blood pressure (the American Heart Association's, adults', with
-  when to call 911), steps a day, rest between sets, push-ups and starting to run.
+  when to call 911), steps a day, rest between sets, push-ups and starting to run; and (an illness sweep,
+  2026-12-10) a cold, the flu's contagious days, a fever and when it's a doctor's, dehydration, a stomach bug, a sore
+  throat and strep, a headache and a migraine, hiccups, a cough at night, heartburn, clogged ears, seasonal allergies,
+  a hangover, and acetaminophen's limit and taking it with ibuprofen, only as the labels say.
 
 Usual guidance, said as that, never a diagnosis. Read only.
 """
@@ -133,6 +136,91 @@ def work_burn(context, words: str = "") -> Optional[str]:
 
 # (what his words ask, the answer), checked in order
 RULES = (
+    # everyday illness (an illness sweep, 2026-12-10: each went to the model), the usual care and when it's a doctor's;
+    # medicines only as their labels say. Sudden or severe is the emergency floor's, which runs before this.
+    (r"\bhow much (?:tylenol|acetaminophen|paracetamol)\b|\b(?:tylenol|acetaminophen|paracetamol)\b[^?]*\b(?:max\w*|how "
+     r"many|a day|too much|limit)\b",
+     "Acetaminophen (Tylenol), adults: follow the package. Usually 325 to 650 mg every 4 to 6 hours, or 1,000 mg every 6 "
+     "hours, and never more than 3,000 to 4,000 mg in 24 hours (the label says which); less with 3 or more drinks a day "
+     "or liver trouble. Check cold and flu medicines: many have it too, and doubling up is how people overdose. Took "
+     "too much: poison control now, even if you feel fine."),
+    (r"\b(?:ibuprofen|advil|motrin)\b[^?]*\b(?:tylenol|acetaminophen)\b|\b(?:tylenol|acetaminophen)\b[^?]*\b(?:ibuprofen|"
+     r"advil|motrin)\b",
+     "Ibuprofen and acetaminophen together: for most healthy adults, yes, they work differently and can be taken "
+     "together or alternated, each at its own label dose and limit. Ask a pharmacist or doctor first with kidney or "
+     "stomach trouble, ulcers, a blood thinner, high blood pressure, or pregnancy. Ibuprofen with food."),
+    (r"\bwhen\b[^?]*\b(?:doctor|er|urgent care|hospital)\b[^?]*\bfever\b|\bfever\b[^?]*\b(?:doctor|er|urgent care|"
+     r"hospital)\b",
+     "A fever and the doctor, for an adult: see a doctor for 103 F (39.4 C) or higher, a fever over 3 days, or one with "
+     "a rash, a stiff neck, bad headache, confusion, trouble breathing, chest pain, or pain peeing. A baby under 3 "
+     "months with 100.4 F (38 C) or more: call the doctor now."),
+    (r"\bwhat (?:temp\w*|number)\b[^?]*\bfever\b|\bfever\b[^?]*\bwhat (?:temp\w*|number)\b|\bis\b[^?]*\b\d{2,3}(?:\.\d)? "
+     r"(?:a fever|degrees? a fever)\b",
+     "A fever is 100.4 F (38 C) or higher, by a mouth or ear thermometer; normal runs about 97 to 99 F. Rest, fluids, "
+     "and acetaminophen or ibuprofen for comfort. See a doctor for 103 F or higher, or a fever lasting over 3 days."),
+    (r"\b(?:am i|i'?m|i am|signs? of|know if)\b[^?]*\bdehydrat\w*\b|\bdehydrat\w*\b[^?]*\b(?:signs?|symptoms?)\b",
+     "Signs of dehydration: thirst, dark yellow pee or not much of it, a dry mouth, tiredness, dizziness when you stand, "
+     "a headache. Sip water or an oral rehydration drink steadily. Get care now for confusion, fainting, no pee for 8 "
+     "hours, a racing heart, or vomiting that won't let you keep anything down."),
+    (r"\bstomach (?:bug|flu|virus)\b|\b(?:eat|food)\b[^?]*\b(?:throwing up|vomiting|diarrh\w*|upset stomach)\b",
+     "A stomach bug: small sips often (water, broth, an oral rehydration drink) rather than big drinks; once it stays "
+     "down, bland food (rice, toast, bananas, crackers, soup) and back to normal over a day or two. Wash hands with "
+     "soap: sanitizer doesn't kill norovirus. See a doctor for signs of dehydration, blood, a high fever, or over 2 to "
+     "3 days."),
+    (r"\bhow long\b[^?]*\b(?:flu|cold|covid)\b[^?]*\bcontagious\b|\bcontagious\b[^?]*\b(?:flu|cold|covid)\b",
+     "Contagious: the flu from a day before symptoms to about 5 to 7 days after; a cold the first 2 to 3 days most, up "
+     "to 2 weeks. Stay home until you've had no fever for 24 hours without medicine and you're feeling better; cover "
+     "coughs and wash hands."),
+    (r"\bhow long\b[^?]*\b(?:a |the )?cold\b[^?]*\blast\b",
+     "A cold lasts about 7 to 10 days, worst on days 2 to 3; a cough can hang on 2 or 3 weeks. See a doctor if it's past "
+     "10 days and not improving, gets better then worse, or comes with a high fever, ear or sinus pain, or trouble "
+     "breathing."),
+    (r"\b(?:good|helps?|best|do)\b[^?]*\b(?:for )?(?:a |the |my |this )?cold\b(?! (?:weather|outside|snap|frame|brew|plunge|"
+     r"water|storage|room|hands?|feet|foot|toes?|fingers?|sores?|days?|nights?|air|house|start|smoke|drinks?|pack|"
+     r"compress|frames?|climate|tolerance|chisel))|\bget rid of (?:a |my |this )?cold\b",
+     "For a cold: rest, plenty of fluids, warm drinks and soup, honey for a cough (never to a baby under 1), saline "
+     "spray or a steamy shower for a stuffed nose, and acetaminophen or ibuprofen for aches. Antibiotics don't help a "
+     "virus. A doctor if it's past 10 days, a fever is high, or breathing is hard."),
+    (r"\bsore throat\b|\bstrep\b",
+     "A sore throat: warm salt-water gargles (half a teaspoon in a cup), warm tea with honey, lozenges, fluids, and "
+     "acetaminophen or ibuprofen. Strep is more likely with a fever, white spots on swollen tonsils, tender neck glands "
+     "and no cough; only a test tells, and it needs antibiotics. A doctor for those, or a sore throat over a week; "
+     "trouble breathing, drooling or not being able to swallow is an emergency."),
+    (r"\bmigraines?\b",
+     "A migraine: at the first sign, the medicine that works for you (ibuprofen, naproxen or an acetaminophen, aspirin "
+     "and caffeine combination, as labeled), then a dark, quiet room, a cold pack on the forehead, and water. Keep a "
+     "note of triggers (sleep, skipped meals, alcohol, stress). More than a few a month: a doctor has preventives. A "
+     "sudden worst-ever headache, or one with weakness, confusion or a stiff neck, is an emergency."),
+    (r"\bheadaches?\b",
+     "A headache: water, food if you skipped a meal, rest in a dark room, a cold or warm pack on the head or neck, and "
+     "acetaminophen or ibuprofen as labeled. Pain pills more than 2 or 3 days a week cause rebound headaches. A sudden "
+     "worst-ever headache, or one with a stiff neck and fever, confusion, weakness, trouble speaking, or after a blow "
+     "to the head, is an emergency."),
+    (r"\bhiccups?\b",
+     "Hiccups: hold your breath for 10 seconds, sip ice water slowly, swallow a spoon of sugar, or breathe into a paper "
+     "bag a few times. They usually stop on their own; over 48 hours is a doctor's."),
+    (r"\bcough\w*\b[^?]*\b(?:night|sleep|bed)\b",
+     "A cough at night: a spoon of honey before bed (never to a baby under 1), your head raised on an extra pillow, a "
+     "humidifier or a steamy shower, and warm drinks. A doctor for a cough past 3 weeks, coughing blood, wheezing, "
+     "fever, or shortness of breath."),
+    (r"\bheartburn\b|\bacid reflux\b",
+     "Heartburn: smaller meals, nothing for 2 to 3 hours before bed, the head of the bed raised, and less of what sets "
+     "it off (fatty food, coffee, alcohol, chocolate, spicy food); an antacid for now. Chest pain that spreads to the "
+     "arm, jaw or back, with sweating or short breath, is not heartburn until a doctor says so: call your emergency "
+     "number. Heartburn twice a week or more: a doctor."),
+    (r"\b(?:unclog|pop|clogged|plugged|blocked)\w*\b[^?]*\bears?\b|\bears?\b[^?]*\b(?:clogged|plugged|blocked|won'?t pop)\b",
+     "Clogged ears: swallow, yawn or chew gum; or pinch your nose, close your mouth and blow gently. A steamy shower or "
+     "a decongestant helps with a cold. Wax: a few drops of mineral oil or ear drops for a few days, never cotton swabs "
+     "down the canal. A doctor for pain, fluid draining, or hearing loss that doesn't clear."),
+    (r"\b(?:seasonal )?allerg(?:y|ies)\b[^?]*\b(?:help|good|stop|relief|do)\b|\bhay fever\b|\b(?:help|good|relief|"
+     r"best)\w*\b[^?]*\b(?:seasonal |pollen |spring |fall )allerg(?:y|ies)\b",
+     "Seasonal allergies: a non-drowsy antihistamine (loratadine, cetirizine, fexofenadine) daily through the season, "
+     "or a steroid nasal spray started a couple of weeks before; rinse your nose with saline, shower and change after "
+     "being outside, keep windows shut on high-pollen days. Wheezing or trouble breathing: a doctor."),
+    (r"\bhangover\b|\bhung ?over\b",
+     "A hangover: water and an electrolyte drink, something bland to eat, sleep, and ibuprofen if your stomach is fine "
+     "(never acetaminophen with alcohol still in you: it's hard on the liver). Only time cures it. Confusion, vomiting "
+     "that won't stop, slow or irregular breathing or someone who can't be woken is alcohol poisoning: an emergency."),
     (r"\bnaps?\b|\bnapping\b",
      "A nap of 10 to 20 minutes, before about 3 in the afternoon, gives the lift without the grogginess; past 30 "
      "minutes you wake from deep sleep groggy, and a long late nap costs the night's sleep. If you need one every day "

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2392 files, 492,708 lines; 2392 files describe themselves; 25,927 of 26,073 classes and functions are documented.
+2393 files, 492,913 lines; 2393 files describe themselves; 25,933 of 26,079 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-904 files, 271,211 lines; 12,559 of 12,637 classes and functions documented
+904 files, 271,335 lines; 12,559 of 12,637 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1208,7 +1208,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1069 files, 136,010 lines; 10,928 of 10,996 classes and functions documented
+1070 files, 136,091 lines; 10,934 of 11,002 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1634,6 +1634,7 @@
 - `tests/test_hundredth_sweep.py`: A homestead-and-earning sweep (2026-12-02): a generator's running cost and its propane an hour, a meat bird's feed and weeks to butcher, what to make and sell from home, pricing handmade work, a winter's cords, maple sap to syrup, a roof's gallons from an inch, and a pig's feed to butcher weight eac
 - `tests/test_hydro_power.py`: Power from a creek built from salvage (core/hydro_power.py, DEC-0310): the water's power, the pipe and the wheel's speed worked out in code; half the creek left in it; the safety stops said first (never unloaded, the water's rights, working in a creek, the pipe's pressure only where there's a pipe, 
 - `tests/test_id_wallet.py`: The ID wallet (core/id_wallet.py): cards kept with their numbers and photos sealed at rest, numbers masked in lists and never in what MIA says or in an action, expiry reminders on Today, "show my license" opening the card, and the history noting a card added or removed without its name or number.
+- `tests/test_illness_sweep.py`: A sweep of everyday illness questions (2026-12-10): a cold, a headache, a fever, the flu's contagious days, a stomach bug, dehydration, a sore throat and strep, hiccups, acetaminophen's limit and taking it with ibuprofen, a cough at night, heartburn, a migraine, clogged ears, allergies and a hangove
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
 - `tests/test_import_properties.py`: Importing properties into Real Estate (tools/import_properties.py): each is upserted by a generic name key (so an existing "Oak Rd" is matched by "Oak Dr", never duplicated), role maps to type/status, rent and provenance are carried, and a shared or unknown loan balance is never fabricated into a pe
 - `tests/test_imports.py`: Imports from other apps (core/imports.py), 2026-10-01: calendars (.ics), contacts (.vcf) and bank statements (.csv), a statement line he already said kept once.
