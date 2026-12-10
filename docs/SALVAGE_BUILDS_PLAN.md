@@ -46,7 +46,7 @@ core/build_calcs.py rather than by the model.
 
 | Stage | What | State |
 |---|---|---|
-| S1 | Water: parts catalogue (pumps, tanks, drives), water sums, matching, the water safety stops; tools `salvage_part` and `rig_water` | built 2026-12-10 |
+| S1 | Water: parts catalogue (pumps, tanks, drives), water sums, matching, the water safety stops; tools `salvage_part` and `rig_water` (tests/test_improvise.py) | built 2026-12-10 |
 | S2 | Staged walkthroughs (a well pump rig first), checked by evidence | to build |
 | S3 | Power and wind: alternators, motors as generators, blades, tower, furling, brake and dump load, wire and fuses | to build |
 | S4 | His land read in: water depth, creek fall, roof area, wind, sun from MIA's own records | to build |
