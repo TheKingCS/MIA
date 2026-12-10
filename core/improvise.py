@@ -558,7 +558,7 @@ def part_said(words: str) -> Optional[str]:
 def register_improvise_actions(registry) -> None:
     """Registers rig_water, rig_wind, rig_hot_water (core/solar_heat.py), rig_pedal (core/pedal_power.py),
     rig_rocket (core/rocket_stove.py), rig_filter (core/water_filter.py), rig_hydro
-    (core/hydro_power.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
+    (core/hydro_power.py), land_options (core/land_options.py) and salvage_part (the Power app's, power domain): read only; the water and wind rigging tools fill what his words leave out from his land records
     (`land_records`)."""
     from core.assistant_actions import AssistantAction
 
@@ -600,7 +600,17 @@ def register_improvise_actions(registry) -> None:
         trigger_phrases=("solar water heater", "batch heater", "solar shower", "heat water with the sun")))
     from core.pedal_power import rig_pedal
     from core.rocket_stove import rig_rocket
+    from core import land_options
     from core.hydro_power import rig_hydro
+
+    registry.register(AssistantAction(
+        name="land_options", domain="power",
+        description="What his land could give him, from what MIA keeps of it: his well (a surface pump or one down "
+                    "in it), his creek (power, a ram pump), his wind (a homemade windmill's month), his roof (rain), "
+                    "the sun; and what to measure for the rest.",
+        parameters={"type": "object", "properties": {}, "required": []},
+        handler=lambda c, a: land_options.say(c),
+        trigger_phrases=("what could my land give", "what can I do with my land", "use my creek and wind")))
     from core.water_filter import rig_filter
 
     registry.register(AssistantAction(

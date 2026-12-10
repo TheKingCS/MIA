@@ -4184,6 +4184,14 @@ _OWN_TOOLS = (
                                  r")?inverter (?:do (?:i|we) need|should (?:i|we) get|for|to run)[^?]{0,60}?\s*[?.!]*\s*$",
                                  re.I), True),
     # other power sources and a battery's years (a sweep, 2026-12-02: these went to the model); never a price or a permit
+    # what his land could give him from his records (core/land_options, DEC-0310): his well, creek, wind, roof and sun
+    ("land_options", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:could|can|would|might) (?:my|our|the) (?:land|property|"
+                                r"place|homestead|acreage) (?:give|do for|offer|provide)(?: (?:me|us))?|what (?:can|could) "
+                                r"(?:i|we) (?:do|make|get|build|power|run) (?:with|from|off) (?:my|our|what my|what our) "
+                                r"(?:land|property|place|homestead|acreage|land has|property has|creek and (?:the )?wind|"
+                                r"natural resources)|what (?:natural )?resources (?:does|do) (?:my|our) (?:land|property|"
+                                r"place|homestead) have|how (?:can|could) (?:i|we) use (?:my|our) (?:land|creek and "
+                                r"(?:the |my )?wind|natural resources))\s*[?.!]*\s*$", re.I), False),
     # power from a creek built from salvage (core/hydro_power.rig_hydro, DEC-0310), only when it answers: building one
     # or a salvaged generator named; how much a creek could give stays micro_hydro's
     ("rig_hydro", re.compile(r"^[^?]{0,160}\b(?:micro ?hydro|hydro|water ?wheel|creek|stream|brook|pelton)\b[^?]{0,160}"
@@ -6515,7 +6523,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter, power from a creek or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a sand filter, power from a creek, what his land could give, or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a

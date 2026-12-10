@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2356 files, 487,703 lines; 2356 files describe themselves; 25,775 of 25,921 classes and functions are documented.
+2358 files, 487,885 lines; 2358 files describe themselves; 25,782 of 25,928 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-894 files, 268,122 lines; 12,536 of 12,614 classes and functions documented
+895 files, 268,250 lines; 12,538 of 12,616 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -426,6 +426,7 @@
 - `core/lab_push.py`: Her merged changes pushed with the daily summary (WP-12, Q-100, DEC-0264: "her merged changes are pushed with the daily summary, so CI tests them"). The changes MIA makes to herself go into the running copy on Claude's pass (core/self_merges.py) and were kept on the PC; now, once a day after the sum
 - `core/lab_reading_actions.py`: The Lab's changes on the web (DEC-0113 canvas Lab, DEC-0125: the Lab had no phone screen). `lab_reading.add` logs a reading to a series in the Data Logger (core/data_logger_manager.py), joining an existing series whatever its case and starting a new one with its first reading; `lab_reading.delete` t
 - `core/land_need.py`: "How many acres do I need to be self-sufficient?" worked out in code for his household (a live sweep, 2026-12-01: the model said "around 2 acres... a more realistic estimate might be closer to 2 acres"; Zac's goal: self-sufficiency and off-grid living). The land each part takes, added up, each from 
+- `core/land_options.py`: What his land could give him, from what MIA keeps of it (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"). One question ("what could my land give me?", "what can I do with my creek and wind?") goes through each resource she knows and says what it
 - `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). `land_rule` answers by what his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter cover crops and when they go in, grafting (a tree's spacing and y
 - `core/land_sums.py`: The land's everyday sums and rules of thumb, in code (a land and field sweep, 2026-12-02: each went to the model):
 - `core/learned.py`: What MIA has learned about him on her own, each habit with its evidence and its own reset (DEC-0282, LS-10, REQ-LS-004). Three kinds today:
@@ -1198,7 +1199,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 134,130 lines; 10,799 of 10,867 classes and functions documented
+1044 files, 134,184 lines; 10,804 of 10,872 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1663,6 +1664,7 @@
 - `tests/test_lab_page.py`: A course's labs (core/lab_page.py, web/course.html): the course page before and after he starts it (stages, the lab chosen with its sketch and wiring, checks passed), an unknown course, and the action that starts a course (`path.start`, core/path_actions.py), refused for one already started.
 - `tests/test_lab_push.py`: WP-12 (Q-100, DEC-0264): her merged changes are pushed to GitHub with the daily summary, only hers, never forced or rebased, held when anything else is waiting or GitHub has newer commits, and never from the test suite itself.
 - `tests/test_land_need.py`: "How many acres do I need to be self-sufficient?" worked out for his household (core/land_need.py, a live sweep 2026-12-01): the food plan's vegetables and the hens in square feet, a whole diet at a quarter acre a person (or Ecology Action's biointensive figure), a woodlot for the cords he burns, go
+- `tests/test_land_options.py`: What his land could give him (core/land_options.py, DEC-0310): each resource MIA keeps (his well, his creek's fall and flow, his wind, his roof) said in numbers from the salvage builds' own sums; the ones she doesn't know asked for; the sun always; read from his own records; and the routes that brin
 - `tests/test_last_done.py`: "When did I last change the oil?" from his maintenance record, and "remind me in 2 hours to check the oven" with the clock worked out in code (core/reminders_view, the full sweep 2026-11-26). *(1 undocumented)*
 - `tests/test_learned.py`: Tests for what MIA learned on her own (DEC-0282, LS-10, core/learned.py): each habit with its evidence and its own reset, which never touches what he set himself or a break he asked for; and the daily budget for her own work.
 - `tests/test_learned_week.py`: What she learned this week (core/learned_week.py, 2026-11-25): the memories she kept, the skills he taught her and how many of her changes he corrected, in words on "what did you learn this week?" and as numbers only in the self-report. *(1 undocumented)*

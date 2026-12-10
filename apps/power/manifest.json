@@ -78,7 +78,8 @@
       "rig_pedal",
       "rig_rocket",
       "rig_filter",
-      "rig_hydro"
+      "rig_hydro",
+      "land_options"
     ],
     "actions": [
       "energy.reading",
@@ -138,7 +139,8 @@
       "rig_pedal": "observe",
       "rig_rocket": "observe",
       "rig_filter": "observe",
-      "rig_hydro": "observe"
+      "rig_hydro": "observe",
+      "land_options": "observe"
     },
     "outside": []
   },
