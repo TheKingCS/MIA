@@ -13,7 +13,10 @@ drink, cleaning a barrel or tank, mosquitoes and algae in one, keeping one from 
 shock-chlorinating a well, never a fish tank (bleach kills them). A first-flush diverter's size and the barrels a roof
 fills are worked out from the roof he names (`_roof_sums`).
 And (a weather sweep, 2026-12-10) the seasons: frost cover, the garden and the homestead ready for winter, animals
-in a heat wave, a warm barn (never a heat lamp), winterizing the house and snow on a greenhouse. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
+in a heat wave, a warm barn (never a heat lamp), winterizing the house and snow on a greenhouse. And (a sweep of firewood and wood heat, 2026-12-10) firewood
+dry enough, a cord, burning pine, splitting and stacking, creosote, lighting a wood stove, a stove kept going all night,
+black stove glass,
+and the extension cord a power tool needs. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
 wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
 batteries a 12 V bank needs for it are worked out from its watts (`_inverter_bank`).
 
@@ -106,6 +109,61 @@ RULES = (
      "soft broom, after every few inches; wet snow is heavy and collapses hoop houses. Keep it a little warm inside "
      "during a storm so snow slides off, tighten the plastic (loose film holds snow), and add temporary posts under "
      "the hoops' middles before a big storm. Clear the sides too, or drifts push them in."),
+    # firewood and wood heat (a sweep, 2026-12-10: each went to the model)
+    (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:dry enough|seasoned enough|ready to burn)\b|\bhow (?:do|can) (?:i|you) tell "
+     r"(?:if|when) (?:my |the )?(?:fire ?wood|wood) is (?:dry|seasoned)\b",
+     "Firewood dry enough to burn: a moisture meter on a freshly split face reads under 20 percent. Without one: the "
+     "ends are grey and cracked, two pieces knocked together ring sharply instead of thudding, it feels light for its "
+     "size, and the bark comes off easily. In the stove, wet wood hisses, steams and smokes, and builds creosote."),
+    (r"\bwhat(?:'s| is) (?:a |one )?(?:full )?cord(?: of (?:fire ?)?wood)?\b|\bhow big is a cord\b",
+     "A cord of firewood: a stack 4 feet high, 4 feet deep and 8 feet long, 128 cubic feet, tightly stacked. A face "
+     "cord or rick is one row 4 feet high by 8 feet long, as deep as the pieces are long: with 16-inch pieces, about "
+     "a third of a cord. Ask a seller which they mean before you pay."),
+    (r"\b(?:burn|use)\b[^?]*\b(?:pine|softwood|fir|spruce|cedar)\b[^?]*\b(?:wood ?stove|stove|fireplace)\b|"
+     r"\b(?:pine|softwood)\b[^?]*\b(?:safe|ok|okay|alright) to burn\b",
+     "Pine and other softwoods are fine in a wood stove when they're seasoned: they burn hotter and faster than oak "
+     "and leave less heat a load, so they're good for starting fires and for spring and fall. Creosote comes from wet "
+     "wood and smouldering, not from pine itself. Burn it dry, burn it hot, and keep the chimney inspected yearly."),
+    (r"\bsplit(?:ting)? (?:fire ?)?wood\b[^?]*\b(?:easier|faster|better|by hand)\b|\b(?:easier|best) way to split\b",
+     "Splitting wood easier: split it in cold weather or green (freshly cut), when it pops apart; read the end for "
+     "cracks and split along them, working from the edge of a big round inward rather than the middle. A splitting "
+     "maul (6 to 8 lb) for rounds, an axe for kindling, a chopping block at knee height, and a tire on the block holds "
+     "pieces upright. Feet apart, nobody near, eyes and shins protected. Knotty pieces: a wedge and sledge."),
+    (r"\bstack(?:ing)? (?:fire ?)?wood\b|\b(?:fire ?)?wood ?pile\b[^?]*\b(?:dry|stack|cover)\b",
+     "Stacking firewood so it dries: split first, then stack off the ground (pallets or rails), in a sunny, windy "
+     "spot, in single rows with the bark side up, a few inches between rows. Cover only the top, never the sides: "
+     "air has to move through. Cross-stacked ends hold the rows up. Keep it at least 20 to 30 feet from the house so "
+     "it doesn't bring termites and fire close."),
+    (r"\bwhat(?:'s| is) creosote\b|\bcreosote\b[^?]*\b(?:prevent|stop|avoid|less|build ?up|dangerous)\b",
+     "Creosote: tar from wood smoke that condenses in a cool chimney, the cause of most chimney fires. It builds fast "
+     "from wet wood, smouldering low fires and an oversized or cold flue. Less of it: dry wood under 20 percent, a hot "
+     "fire for 15 to 20 minutes after each load, and no all-night smoulder with the air shut down. Have the chimney "
+     "inspected yearly and swept at about 1/8 inch of buildup."),
+    (r"\b(?:start|light|build|get)\w*\s+(?:a |the )?fire\b[^?]*\bin (?:the |my |our |a )?(?:wood ?stove|stove|"
+     r"firebox)\b",
+     "Lighting a wood stove: open the air control and the damper all the way. Crumpled newspaper or fire starters on "
+     "the grate, a crisscross of dry kindling over them, then two or three small splits on top (a top-down fire: "
+     "small splits under, kindling and paper on top, burns cleaner and needs no tending). Light it, leave the door "
+     "cracked a minute or two until it catches, then close it. Add bigger splits once it's burning well, and turn the "
+     "air down only after the stove is hot. A cold chimney that pushes smoke back: hold a lit roll of newspaper up "
+     "the flue for a minute first to warm it."),
+    (r"\b(?:wood ?stove|fire)\b[^?]*\b(?:all night|overnight|through the night)\b",
+     "Keeping a wood stove going all night: an hour before bed, rake the coals toward the front, then load big, dense, "
+     "dry splits (oak, hickory) tight together behind them; let it burn hot 15 to 20 minutes, then turn the air down "
+     "most of the way, never fully shut: a starved fire smoulders and builds creosote. In the morning open the air, "
+     "rake the coals and add small wood. A carbon monoxide alarm near where you sleep, always."),
+    (r"\b(?:wood ?stove|stove|fireplace)\b[^?]*\bglass\b[^?]*\b(?:black|dirty|sooty|soot)\b|\bglass\b[^?]*\b(?:black|"
+     r"soot)\b[^?]*\b(?:wood ?stove|stove)\b",
+     "Wood stove glass going black: the fire is burning too cool, usually wet wood or the air turned down too far, or "
+     "the wood is too close to the glass. Burn drier wood and hotter, and keep the air wash open. To clean it, cold "
+     "only: a damp paper towel dipped in the fine white ash and rubbed in circles, then wiped clean, or a stove glass "
+     "cleaner. Never an abrasive pad, and never water on hot glass."),
+    (r"\bextension cords?\b[^?]*\b(?:table saw|miter saw|saw|compressor|power tools?|tools?|heater|welder)\b|"
+     r"\b(?:gauge|size)\b[^?]*\bextension cords?\b",
+     "An extension cord for a tool: check the tool's amps on its plate. Up to 50 feet: 14 gauge for up to 13 amps, 12 "
+     "gauge for 13 to 15 amps (most table saws, compressors and miter saws). 50 to 100 feet: 12 gauge, or 10 gauge "
+     "for a big saw or compressor. A smaller number is a thicker wire. Too thin a cord drops voltage, burns motors and "
+     "heats up. Uncoiled, outdoor-rated outside, and a space heater never on a cord at all, straight into the wall."),
     # power (a power sweep, 2026-12-10: each went to the model)
     # its burn only, never storing gas for it (the gasoline rule below)
     (r"\bhow much (?:gas|fuel|gasoline)\b[^?]*\bgenerators?\b[^?]*\b(?:use|burn)s?\b|\bgenerators?\b[^?]*\b(?:use|burn)s?\b"

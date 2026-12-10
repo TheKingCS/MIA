@@ -4636,6 +4636,25 @@ _OWN_TOOLS = (
                                 r"|the )?solar(?: panels?)?|"
                                 r"what (?:gauge|size) (?:of )?wire (?:do (?:i|we) need )?(?:from|for) (?:my |the )?solar "
                                 r"panels?(?: to (?:my |the )?(?:charge )?controller)?)\s*[?.!]*\s*$", re.I), True),
+    # firewood and wood heat (a sweep, 2026-12-10: each went to the model), only these question shapes
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|can) (?:i|you) (?:know|tell) (?:if|when) (?:my |the )?(?:fire ?wood|wood) is "
+                                r"(?:dry|seasoned)(?: enough)?(?: to burn)?|"
+                                r"(?:what(?:'s| is)|how big is) (?:a |one )?(?:full )?cord(?: of (?:fire ?)?wood)?|"
+                                r"(?:can|should) (?:i|we|you) burn (?:pine|softwood|fir|spruce|cedar)(?: wood)? in (?:a |my |"
+                                r"the |our )?(?:wood ?stove|stove|fireplace)|"
+                                r"how (?:do|can) (?:i|we) split (?:fire ?)?wood (?:easier|faster|better|by hand)|"
+                                r"how (?:do|should) (?:i|we) stack (?:my |the )?(?:fire ?)?wood(?: so it dries)?|"
+                                r"what(?:'s| is) creosote|"
+                                r"how (?:do|should|can) (?:i|we|you) (?:start|light|build|get) (?:a |the )?fire (?:going )?in (?:a |"
+                                r"my |the |our )?(?:wood ?stove|stove|firebox)|"
+                                r"how (?:do|can) (?:i|we) keep (?:my |the |our )?(?:wood ?stove|fire) (?:going|burning|lit) "
+                                r"(?:all night|overnight|through the night)|"
+                                r"(?:why does |why is )?(?:my|the|our) (?:wood ?stove|stove|fireplace) glass (?:keeps? "
+                                r"getting|keeps? going|is|turns?|getting) (?:black|dirty|sooty)|"
+                                r"what (?:size|gauge) extension cord (?:do|should) (?:i|we) (?:need|use|get) for (?:my |a |the )?"
+                                r"(?:table saw|miter saw|saw|compressor|air compressor|power tools?|tools?|welder))"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
     # goats" had asked which person)
     ("know_about", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|else do) you know about|what can you tell me about|what "

@@ -99,7 +99,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"burning\b|\bflames? (?:coming|shooting) (?:out|from)\b|\bsparks? (?:and|with) smoke\b|"
                         # a fire that's got away, said any way (the review, 2026-12-02: these had gone quiet)
                         r"\bfire (?:(?:we|i|they|he|she|you) (?:built|made|started|lit) )?(?:is |'s )?(?:spreading|getting "
-                        r"away|out of control|jumped)\b|\bkeep (?:the |a )?fire from (?:spreading|reaching|getting)\b|"
+                        r"away|out of control|jumped)\b|"
+                        # a fire said to be spreading, after any words (2026-12-10: "how do I start a fire in the wood
+                        # stove its spreading to the floor" had gone quiet)
+                        r"\bfire\b.{0,60}\b(?:it'?s|its|it is|it'?s now) (?:spreading|out of control|getting (?:bigger|away)|"
+                        r"on the (?:floor|wall|ceiling|rug|carpet))\b|\bkeep (?:the |a )?fire from (?:spreading|reaching|getting)\b|"
                         r"\bcan'?t (?:keep|get) (?:the |a )?fire under control\b|\b(?:playing with (?:matches|a lighter)|"
                         r"trying to start a fire at (?:my|our|the) (?:house|home))\b|\bchimney caught\b|"
                         # a sweep of homestead emergencies, 2026-12-10: these had no words
@@ -355,6 +359,13 @@ _FIGURE = re.compile(r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|tips
                      r"cold|wet)| when it'?s (?:wet|raining|snowing|windy)| with wet wood| without (?:matches|a lighter))\b|"
                      r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to) (?:build|start|mak(?:e|ing)|light)(?:ing)? (?:a |"
                      r"the )?campfire\b|"
+                     # lighting the wood stove on purpose is heating, never a house fire (a sweep of firewood and
+                     # wood heat, 2026-12-10: "how do I start a fire in the wood stove" got "get out now"); only as a
+                     # how-to and only into a firebox, so smoke or flames said beside it still count
+                     r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|best way to) (?:build|start|light|get)(?:ing)? "
+                     r"(?:a |the )?fire (?:going )?in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|fire ?pit|"
+                     r"furnace|boiler|smoker|firebox)\b(?!.*\b(?:spread|out of control|smoke|flames?|floor|wall|ceiling|rug|"
+                     r"carpet|caught|burning (?:up|down)|won'?t go out|can'?t (?:put|get)|help|alarm|everywhere|house|room))|"
                      # the water itself smelling of rotten eggs is sulfur in a well, never a gas leak (a sweep of
                      # homestead trouble, 2026-12-10: "my well water smells like rotten eggs" got "leave now"); only the
                      # water's own words: "the water heater smells like rotten eggs" and "the kitchen smells of rotten
