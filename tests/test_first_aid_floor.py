@@ -117,11 +117,15 @@ def test_the_number_follows_his_country_and_never_guesses():
 
 
 def test_every_kind_has_steps_and_no_medicine_dose():
+    """Each kind's reply holds its own steps (someone else's crisis with the country's crisis line filled in), and no
+    medicine dose."""
     import re
 
+    from core.region import DEFAULT, REGIONS
+
     for kind, _words, steps in faf.KINDS:
-        said = faf.reply(kind)
-        assert "Tell me what's happening" in said and steps in said
+        said = faf.reply(kind)  # someone else's crisis says the country's own crisis line in its place
+        assert "Tell me what's happening" in said and steps.replace("{crisis}", REGIONS[DEFAULT].crisis) in said
         assert not re.search(r"\b\d+\s*(?:mg|milligrams?|ml)\b", said, re.I), kind
 
 

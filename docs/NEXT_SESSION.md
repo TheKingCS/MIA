@@ -53,7 +53,11 @@ the water; a room's smell is still gas), and gas heard hissing had no words at a
 is coming, what should I do to get ready?", "a snake is in my coop". A second round (29 of 40): a smoking battery or
 inverter now gets the fire floor; a hot battery, solar not charging, an electric fence, the septic, an egg still good and a
 swarm have fixed answers. Still the model's: vet emergencies (colic, a porcupine), a tick bite, a venomous snake, fences
-and roofs, deer in the garden. Ideas for after:
+and roofs, deer in the garden. **The emergency floor, farm emergencies (2026-12-10)**: 59 homestead emergencies were
+tried against core/first_aid_floor and 31 reached nothing (a tractor rollover, a PTO, a grain bin, a manure pit,
+lightning, a flood, a trampling, insulin, someone else threatening suicide...). All 59 reach it now, with new kinds and
+their first steps; none of 27 everyday farm sentences sets it off except one accepted ("he's out of insulin pens at the
+pharmacy"). Worth reading the new kinds' words once on the PC: core/first_aid_floor.py, "The farm's own". Ideas for after:
 Zac's own reactions once he tries them on the PC. Try on the PC: "could I make a solar water heater out of an old water heater tank and a sliding glass door". Try on the PC: "I could take the
 water pump out of an old truck for my well, the water is 30 ft down", and "could I build a windmill out of a
 treadmill motor and some PVC pipe".

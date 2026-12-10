@@ -94,6 +94,18 @@ REAL = (
     "the water heater smells like rotten eggs", "my well water smells like rotten eggs and I smell gas in the basement",
     "water smells like rotten eggs, also the stove is hissing gas",
     "the battery is smoking", "the battery bank is smoking", "the inverter is smoking", "the batteries are smoking",
+    # a sweep of homestead emergencies (2026-12-10): farm machinery, grain and pits, falls and livestock, lightning,
+    # floods, heat and cold, a sting with an allergy, insulin, and someone else's crisis had no words
+    "the tractor rolled over on him", "he's pinned under the tractor", "my arm is caught in the PTO",
+    "his hand got caught in the auger", "she fell off the roof and can't move her legs", "I cut my leg with the chainsaw",
+    "he got kicked in the head by the horse", "the bull trampled him", "she got gored by the cow",
+    "she's allergic to bees and got stung", "he fell through the ice on the pond", "lightning hit him",
+    "he's been out in the heat all day and now he's confused", "she stopped sweating and is dizzy and hot",
+    "her fingers are white and hard from the cold", "she ate poisonous mushrooms", "the grain bin, he's stuck in the grain",
+    "he's trapped in the silo", "the hay is smoking", "the brush pile fire got away", "the woodstove pipe is glowing red",
+    "he cut off his finger", "he got hit by the car", "the car went into the creek", "we're stuck in the flood water",
+    "the creek is rising into the house", "he's threatening to kill himself", "my insulin is gone and I'm getting sick",
+    "the kid fell in the well", "a tree fell on him", "the log rolled on his leg", "he went into the manure pit and collapsed",
 )
 
 
