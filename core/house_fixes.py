@@ -7,7 +7,8 @@ his words ask (`RULES`, each needing its own subject, with the danger said first
 weak toilet, a clogged drain or toilet, a dripping faucet, a tripped or tripping breaker, a GFCI that won't reset, a
 hole in drywall, a squeaky or sticking door, a water heater with no hot water, a pilot light, a furnace that won't
 come on, a leaking roof, a drafty window, mold, mice, ants, a dryer vent, a jammed garbage disposal, a weak shower,
-and (a sweep, 2026-12-03) a tub or shower recaulked.
+and (a sweep, 2026-12-03) a tub or shower recaulked; and (a home-repair sweep, 2026-12-10) a smelly sink or drain,
+clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -87,6 +88,37 @@ RULES = (
      "cap). A two-handle faucet drips from a worn washer or seat; a single-handle one has a cartridge (or a ball) with "
      "O-rings: take the old part to the hardware store and match it, or the brand's replacement. Grease the O-rings "
      "with plumber's grease going back together. A drip at the base, not the spout, is the O-ring."),
+    # a home-repair sweep, 2026-12-10: each went to the model
+    (r"\b(?:sinks?|drains?|bathroom|showers?|tubs?)\b[^?]*\b(?:smells?|stinks?|odou?r|sewer gas|rotten)\b",
+     "A sink or drain that smells: most often gunk in the drain or the overflow hole: pull the stopper and clean it, "
+     "pour a kettle of hot (not boiling, for plastic pipe) water, then a half cup of baking soda and a cup of vinegar, "
+     "wait 15 minutes and flush. A sewer smell from a drain that's rarely used is a dry trap: run water in it for a "
+     "minute. A sewer smell everywhere can be a blocked vent on the roof or a failed wax ring under a toilet. Rotten-egg "
+     "smell from the hot water only is the water heater's anode."),
+    (r"\b(?:click\w*|tick\w*|knock\w*|bang\w*|creak\w*|popp\w*)\b[^?]*\b(?:walls?|pipes?|ceiling|ducts?)\b",
+     "Clicking or ticking in the walls is most often pipes or ducts expanding and shrinking as hot water or warm air "
+     "runs (worst when the heat comes on, and harmless); padding where a pipe rubs a stud quiets it. A loud bang when a "
+     "tap shuts off is water hammer: a water hammer arrester at that fixture fixes it. Clicking near an outlet or "
+     "switch, a buzz, or a burning smell is electrical: breaker off and an electrician. Steady scratching or chewing at "
+     "night is mice."),
+    (r"\b(?:find|locate)\w*\b[^?]*\bstuds?\b",
+     "Finding a stud: a stud finder, or knock and listen for the solid sound; studs are usually 16 in apart, center to "
+     "center (some 24), starting from a corner. Outlets and switches are mounted on one side of a stud, and drywall "
+     "screws or nail pops show where they are. Confirm with a small nail where the hole will be covered. Keep clear "
+     "above and below outlets and switches: wires and pipes run there."),
+    (r"\bbleed\w*\b[^?]*\bradiators?\b|\bradiators?\b[^?]*\b(?:cold at the top|bleed\w*)\b",
+     "Bleeding a hot-water radiator: turn the heating off and let it cool, hold a rag and a cup under the bleed valve "
+     "at the top corner, and open it a quarter turn with a radiator key or flat screwdriver. Air hisses out; close it "
+     "the moment water comes. Do each radiator, starting with the one nearest the boiler, then check the boiler's "
+     "pressure gauge (usually 12 to 15 psi cold) and top it up if it dropped. A steam radiator has no bleed valve: its "
+     "air vent does that on its own."),
+    (r"\bwell pump\b[^?]*\b(?:running (?:constantly|all the time|nonstop|non-stop)|won'?t (?:shut|turn) off|keeps? "
+     r"running|cycl\w*|short[- ]cycl\w*)\b",
+     "A well pump that won't stop or keeps cycling: first a leak, a running toilet or an outside tap (watch the meter "
+     "or listen with everything off). Short-cycling (on and off every few seconds) is usually a waterlogged pressure "
+     "tank: with the pump off and a tap open, check its air at the valve on top: about 2 psi below the pump's cut-in "
+     "pressure (38 for a 40/60 switch). A pump that runs and never reaches cut-off can be a worn pump, a low well, or "
+     "a broken pipe down the well: turn it off at its breaker so it doesn't burn out, and call a well service."),
     # a dead outlet, and a dryer that won't start or heat (a whole-turn sweep, 2026-12-03: each went to the model)
     (r"\b(?:outlets?|receptacles?)\b[^?]*\b(?:not "
      r"working|stopped working|quit working|dead|no power|won'?t "
@@ -104,7 +136,7 @@ RULES = (
      "tripped (the drum runs on 120 V, the heat needs 240); a gas dryer's igniter or valve coils. Takes forever: a "
      "clogged vent or lint duct, so clean it all the way outside first; lint is a fire risk. A gas smell: leave and call "
      "the gas company."),
-    (r"\bbreakers?\b[^?]*\b(?:keeps? tripping|trips? (?:a lot|often|every|when|again)|won'?t (?:stay|reset))\b|\bkeeps? "
+    (r"\bbreakers?\b[^?]*\b(?:keeps? tripping|(?:is|are) tripping|tripping|trips? (?:a lot|often|every|when|again)|won'?t (?:stay|reset))\b|\bkeeps? "
      r"tripping (?:the |my |a |its )?breakers?\b|\btrips? (?:the |my |its )?breakers?\b",
      "A breaker that keeps tripping is protecting something: an overload (too much on one circuit: a heater, a hair "
      "dryer and a microwave together; move a load to another circuit), a short (it trips the moment it's reset, or "
@@ -136,7 +168,8 @@ RULES = (
      "a 3 in screw into the stud. Rubbing at the top latch side: a longer screw in the top hinge pulls it back. Swelled "
      "in damp weather: sand or plane the rubbing edge a little and seal it with paint. Won't latch: move the strike "
      "plate or file its opening."),
-    (r"\bwater heater\b[^?]*\b(?:no hot water|not (?:making|heating|getting)|won'?t heat|cold|lukewarm)\b|\b(?:no hot water)\b"
+    (r"\bwater heater\b[^?]*\b(?:no hot water|not (?:making|heating|getting)|(?:isn'?t|is not|aren'?t) (?:making|heating|getting)|"
+     r"won'?t heat|cold|lukewarm)\b|\b(?:no hot water)\b"
      r"(?! in (?:the |my )?(?:dishwasher|washer|camper|rv))",
      "No hot water: electric, check its breaker (a double one), then the reset button behind the upper access panel "
      "(power off first); if it trips again, an element or thermostat has failed. Gas, check the pilot light through "

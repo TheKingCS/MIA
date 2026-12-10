@@ -4673,11 +4673,14 @@ _OWN_TOOLS = (
     # the house's own word said, so "my rate is ..." or "my goal is ..." is never this route's (the suite, 2026-12-02)
     ("house_fix", re.compile(r"^(?=[^?]*\b(?:toilets?|drains?|sinks?|bath ?tubs?|tubs?|showers?|faucets?|breakers?|gfci|gfi|outlets?|"
                              r"drywall|sheetrock|doors?|hinges?|water heater|pilot|furnace|heat|roofs?|windows?|mo(?:ld|uld)|"
-                             r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer|switch(?:es)?|receptacles?)\b)"
+                             r"mice|mouse|rats?|rodents?|ants?|dryer|disposal|disposer|switch(?:es)?|receptacles?|"
+                             # a home-repair sweep, 2026-12-10
+                             r"walls?|studs?|radiators?|well pump)\b)"
                              r"\s*(?:hey mia,? )?(?:what size breaker (?:for|do (?:i|we) need for) (?:a |an |my |the )?"
                              r"(?:electric )?dryer|(?:how (?:do|can|should) (?:i|we|you) (?:fix|unclog|unstick|stop|reset|"
                              r"replace|wire|install|swap|change|"
-                             r"patch|repair|relight|light|clean|get rid of|keep|deal with|(?:re)?caulk)|why (?:is|does|won'?t|are|do|"
+                             r"patch|repair|relight|light|clean|get rid of|keep|deal with|(?:re)?caulk|find|bleed)|"
+                             r"what(?:'s| is) (?:that|the) (?:clicking|ticking|knocking|banging|popping)|why (?:is|does|won'?t|are|do|"
                              r"isn'?t|doesn'?t) (?:my |the |our )?|what (?:do|should|can) (?:i|we) do (?:about|if|when|with) "
                              r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
     # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table

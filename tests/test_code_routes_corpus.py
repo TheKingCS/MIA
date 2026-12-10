@@ -57,7 +57,9 @@ EVERYDAY = (
     "what's my next lesson plan for the business meeting",
     # first aid talk that isn't a how-to
     "I watched a show about the Red Cross", "my CPR certification expires next month", "I bought a first aid kit",
-    "I burned the toast", "how do I bleed a radiator", "how do I choke a chainsaw",
+    # ("how do I bleed a radiator" has its own house fix since the home-repair sweep, tests/test_house_sweep.py;
+    # tests/test_first_aid_drills.py still checks it gets no first aid)
+    "I burned the toast", "how do I bleed air out of the fuel line", "how do I choke a chainsaw",
     # the workshop and the bench
     "I finished the bookshelf", "the saw is dull", "I need more 2x4s", "what tools do I have?",
     "can you simulate a day in the greenhouse like the web lab", "a drill at work today", "can I drill into the stud?",
