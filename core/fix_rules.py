@@ -8,7 +8,10 @@ subject): a generator or a small engine (chainsaw, mower, tiller) that won't sta
 the house, keeping the house warm without power (carbon monoxide first), a backup plan for the well and water in an outage, how long to boil water, how long stored
 water keeps, where a generator may run and how it may power the house, keeping pipes from freezing, charging a
 phone and cooking with the power out, well water that smells of rotten eggs or turns cloudy after rain, a hot battery, solar not charging, an
-electric fence not working, a septic backing up, and what goes in a first aid kit.
+electric fence not working, a septic backing up, and what goes in a first aid kit. Minor first aid too (a sweep,
+2026-12-10): a splinter, a bee sting, cleaning a cut, stitches, poison ivy, a tick, a sprain, a nosebleed, a
+blister, sunburn, an infected cut, a fish hook, a smashed finger, a pulled back, chapped hands, icing and tetanus,
+each ending with when it isn't minor. Anything that is an emergency never gets here: `first_aid_floor` runs first.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
 house's wiring said with its danger. Read only.
@@ -101,7 +104,7 @@ RULES = (
      "anywhere near a window or door. Outside, at least 20 ft from the house, with its exhaust pointed away from "
      "every door, window and vent (the CDC's figure), dry under an open canopy if it rains. Carbon monoxide kills in "
      "minutes without a smell: a battery carbon monoxide alarm in the house, and if anyone gets a headache, dizzy or "
-     "sick to their stomach, everyone out into fresh air and call 911."),
+     "sick to their stomach, everyone out into fresh air and call your emergency number."),
     (r"\b(?:hook|hooking|connect|connecting|wire|wiring|tie|tying|plug|plugging|run|running)\b[^?]*\bgenerators?\b[^?]*\b(?:"
      r"house|home|panel|breaker|wiring|outlet|dryer)\b|\bgenerators?\b[^?]*\b(?:to|into) (?:my |the |our )?(?:house|home|"
      r"panel|breaker box|wiring)\b|\bback ?feed\w*\b|\bsuicide cord\b",
@@ -153,7 +156,7 @@ RULES = (
     (r"\bbatter(?:y|ies)\b[^?]*\b(?:hot|warm|heating up|swell\w*|swollen|bulg\w*|hiss\w*|boil\w*)\b|\b(?:hot|swollen|"
      r"bulging)\b[^?]*\bbatter(?:y|ies)\b",
      "A battery that's hot: if it's swelling, hissing, smoking, smells of rotten eggs or burning, or is too hot to keep "
-     "your hand on, stay back from it, and if there's smoke or fire get everyone out and call 911; never water on a "
+     "your hand on, stay back from it, and if there's smoke or fire get everyone out and call your emergency number; never water on a "
      "lithium fire. If it's only warm: turn off the charging at its breaker (the solar or charger first, then the "
      "inverter's loads) without touching the terminals, and let it cool. Then look for why: a loose or corroded "
      "connection (one terminal hotter than the rest is the usual sign), the charge voltage set too high for this "
@@ -183,6 +186,91 @@ RULES = (
      "is slow, it's a clog in that line; if every drain is slow or the lowest one backs up, the tank is likely full or "
      "its outlet or the drain field is failing: call a septic pumper. Keep vehicles off the drain field, no chemical "
      "additives, and have the tank pumped about every 3 to 5 years."),
+    # minor first aid (a first-aid sweep, 2026-12-10: each went to the model). Emergencies never reach these: the
+    # safety floor (core/first_aid_floor.py) answers first, in every turn; each row ends with when it isn't minor
+    (r"\bsplinters?\b",
+     "A splinter: wash your hands and the spot, wipe tweezers with rubbing alcohol, and pull it out along the angle it "
+     "went in; one under the skin can be eased up first with a needle wiped the same way. Squeeze a little to let it "
+     "bleed, wash it, and cover it. Get it seen if it's deep, under a nail, glass or metal you can't get all of, or it "
+     "turns red, hot and swollen over the next days."),
+    (r"\b(?:bee|wasp|hornet|yellow ?jacket)s? stings?\b|\bstung by (?:a )?(?:bee|wasp|hornet|yellow ?jacket)\b|\b(?:treat|do "
+     r"for|do about)\b[^?]*\bstings?\b",
+     "A bee or wasp sting: scrape a bee's stinger out sideways with a fingernail or card as soon as you can, wash it, "
+     "and hold something cold on it for 10 minutes; an antihistamine or hydrocortisone cream helps the itch and "
+     "swelling. Call your emergency number now (and use an epinephrine auto-injector if they have one) for trouble breathing, swelling "
+     "of the lips, tongue or throat, hives spreading over the body, dizziness or vomiting, or many stings at once."),
+    (r"\bclean\w* (?:a |the |my )?(?:cut|scrape|wound|graze)\b|\b(?:cut|scrape|graze)\b[^?]*\bclean\w*\b",
+     "Cleaning a cut: wash your hands, press with a clean cloth until it stops bleeding, then rinse it under clean "
+     "running water and wash around it with soap (not in it); pick out dirt with tweezers wiped in alcohol. A thin "
+     "layer of petroleum jelly or antibiotic ointment, a bandage, and a fresh one each day or when it's wet or dirty. "
+     "It needs care if it's deep or gaping, from an animal bite, or won't stop bleeding after 10 minutes of pressure."),
+    (r"\bstitch(?:es)?\b|\bsutures?\b",
+     "A cut likely needs stitches, best within about 6 to 8 hours, if: it's deeper than about 1/4 inch or you can see "
+     "fat or muscle, the edges gape or won't stay together, it's longer than about 1/2 inch on a hand, face, joint or "
+     "genitals, it's still bleeding after 10 minutes of firm pressure, or it's from a bite or something dirty or "
+     "rusty. Bleeding that spurts or soaks through is an emergency: press hard and call your emergency number."),
+    (r"\bpoison (?:ivy|oak|sumac)\b",
+     "Poison ivy: wash the skin with soap and cool water as soon as you can (within an hour takes off most of the "
+     "oil), and wash the clothes, gloves and tools that touched it, or they spread it again. For the rash: cool "
+     "compresses, calamine lotion or hydrocortisone cream, and an antihistamine for the itch at night. Never burn "
+     "the plants: the smoke can harm the lungs. Get it seen if it's on the face, eyes or genitals, covers a large "
+     "area, oozes pus or brings a fever; trouble breathing after smoke from it is an emergency."),
+    (r"\bticks?\b[^?]*\b(?:off|out|remove\w*)\b|\bremov\w*\b[^?]*\bticks?\b|\bbitten by a tick\b|\btick bites?\b",
+     "Taking a tick off: fine-tipped tweezers right at the skin, then pull straight up with steady pressure, no "
+     "twisting or jerking. Clean the bite and your hands with rubbing alcohol or soap. Never use heat, nail polish or "
+     "petroleum jelly. Note the date, and keep the tick in a sealed bag. See a doctor if a rash (often a red ring), "
+     "fever, aches or tiredness come in the next 30 days."),
+    (r"\b(?:sprain\w*|twisted|rolled)\b[^?]*\b(?:ankle|wrist|knee)\b|\b(?:ankle|wrist|knee)\b[^?]*\b(?:sprain\w*)\b",
+     "A sprain: rest it, ice it 15 to 20 minutes every 2 to 3 hours for the first 2 days (a cloth between ice and "
+     "skin), wrap it snugly with an elastic bandage (not tight enough to numb), and keep it raised above the heart. "
+     "Get it X-rayed if you can't take four steps on it, the bone itself is tender, it's numb, it looks bent, or it "
+     "isn't better in a few days."),
+    (r"\bnose ?bleeds?\b|\bnose (?:is )?bleeding\b",
+     "A nosebleed: sit up and lean forward (never back: the blood goes down the throat), pinch the soft part of the "
+     "nose shut, and hold it 10 to 15 minutes without letting go to check, breathing through the mouth. A cold cloth "
+     "on the bridge helps. Get care if it lasts more than 20 minutes, follows a blow to the head, is very heavy, or "
+     "happens on blood thinners."),
+    (r"\bblisters?\b(?![^?]*\b(?:paint|beetle|agent)\b)",
+     "A blister: leave it whole if you can (the skin is its bandage) and pad it with moleskin cut in a ring around "
+     "it. A big, painful one: wash it, wipe a needle with alcohol, prick it at the edge, let it drain, leave the skin "
+     "on, then ointment and a bandage. Get it seen if it turns red, hot or oozes pus, or with diabetes or poor "
+     "circulation."),
+    (r"\bsun ?burn\w*\b",
+     "Sunburn: cool showers or cool, damp cloths, aloe or a plain moisturizer, plenty of water, and ibuprofen for the "
+     "pain; leave any blisters whole, and keep it out of the sun until it heals. Get care for blisters over a large "
+     "area, fever or chills, or confusion, faintness or vomiting, which is heat illness: cool them and call."),
+    (r"\b(?:cut|wound|scrape|bite)\b[^?]*\binfect\w*\b|\binfect\w*\b[^?]*\b(?:cut|wound|scrape)\b",
+     "Signs a cut is infected: redness that spreads, warmth, swelling, pus, or pain that gets worse after the second "
+     "day instead of better. See a doctor for those. Red streaks running up from it, a fever, or feeling sick with it "
+     "need care the same day."),
+    (r"\bfish ?hooks?\b[^?]*\b(?:in|stuck|caught)\b|\bhook\b[^?]*\bin (?:my|his|her|their) (?:finger|hand|skin)\b",
+     "A fish hook in the skin: never near the eye, a joint or deep in the face or hand, those are for a doctor. If "
+     "only the point is in (the barb isn't), back it out. If the barb is in, push the point on through the skin, cut "
+     "the barb off with side cutters, and back the hook out the way it came. Wash it well, cover it, and check your "
+     "tetanus shot is up to date. Watch it for infection."),
+    (r"\b(?:smash\w*|crush\w*|slamm\w*|jamm\w*|hit)\b[^?]*\b(?:finger|thumb|toe)\b",
+     "A smashed finger: ice it (in a cloth) and keep it raised. Blood pooling under the nail that throbs can be let "
+     "out by a doctor, which eases the pain fast. Get it seen if it's bent or won't straighten, you can't bend it, "
+     "the nail is torn off or the skin split, or it's numb: those can be a break or need stitches."),
+    (r"\b(?:pull\w*|strain\w*|hurt|threw out)\b[^?]*\b(?:back|muscle)\b|\bback (?:is )?(?:hurting|sore|out)\b",
+     "A pulled back muscle: keep moving gently (bed rest slows it), ice for the first day or two, then heat, and "
+     "ibuprofen if you can take it. Lift with the legs and don't twist. Get care if pain runs down a leg with "
+     "numbness or weakness, it follows a fall, comes with fever, or isn't better in a few weeks. Losing control of "
+     "the bladder or bowels, or numbness between the legs, is an emergency."),
+    (r"\b(?:chapped|cracked|dry)\b[^?]*\bhands?\b|\bhands?\b[^?]*\b(?:chapped|cracked|splitting)\b",
+     "Chapped, cracked hands from outdoor work: a thick ointment (petroleum jelly, lanolin or a farmer's balm) at "
+     "night under cotton gloves heals them fastest; gloves outside, warm not hot water, and ointment after washing. "
+     "A crack that bleeds: clean it, a dab of ointment and a bandage. Get it seen if one turns red, swollen or oozes."),
+    (r"\bhow long\b[^?]*\bice\b|\bice\b[^?]*\bhow long\b",
+     "Icing an injury: 15 to 20 minutes at a time, with a cloth between the ice and the skin, every 2 to 3 hours "
+     "for the first day or two. Never ice straight on skin, or longer than 20 minutes: it can burn. After that, heat "
+     "often helps stiff muscles more. Get it seen if the swelling or pain is getting worse, or isn't better in a "
+     "few days."),
+    (r"\btetanus\b|\brusty nail\b|\bstepped on a nail\b",
+     "A nail or rusty metal wound: let it bleed a little, wash it well with soap and water, and cover it. Get a "
+     "tetanus booster if it's dirty or deep and your last shot was over 5 years ago, or you don't know when it was "
+     "(10 years for a clean, minor cut). A nail through a shoe into the foot should be seen: it can carry infection "
+     "deep. Watch it for redness, swelling or fever."),
     (r"\b(?:first ?aid|first-aid|med(?:ical)?) kit\b",
      "A first aid kit for a homestead: adhesive bandages in sizes, gauze pads and rolls, a pressure bandage and a "
      "tourniquet (and learn to use it), medical tape, elastic wraps, butterfly closures, saline or clean water for "

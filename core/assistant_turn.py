@@ -4830,6 +4830,33 @@ _OWN_TOOLS = (
     # troubleshooting and hard times (core/fix_rules, a sweep 2026-12-02: each went to the model)
     # a backup plan for the well and water in an outage (core/fix_rules; a whole-turn sweep, 2026-12-03); the well
     # down now is core/home_trouble's, before this
+    # minor first aid (a first-aid sweep, 2026-12-10): each its question's own shape; the safety floor runs first
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                            r"how (?:do|can|should) (?:i|we|you) (?:get|take|pull|remove) (?:a |the |this )?(?:splinter|tick)"
+                            r"(?: out| off)?[^?]{0,20}|"
+                            r"what (?:do|should|can) (?:i|we|you) do (?:for|about|if i get|if i have) (?:a |an )?(?:bee|wasp|"
+                            r"hornet|yellow ?jacket) sting|how (?:do|should|can) (?:i|we|you) treat (?:a |an )?(?:bee|wasp|"
+                            r"hornet|yellow ?jacket) sting|"
+                            r"how (?:do|should|can) (?:i|we|you) clean (?:a |the |my )?(?:cut|scrape|wound|graze)|"
+                            r"(?:when|how do i know if) (?:does |do )?(?:a |my |the )?cut (?:need|needs) stitches|"
+                            r"how (?:do|should|can) (?:i|we|you) (?:treat|get rid of) (?:a |the )?poison (?:ivy|oak|sumac)(?: rash)?|"
+                            r"how (?:do|should|can) (?:i|we|you) treat (?:a |my )?(?:sprained|twisted|rolled) (?:ankle|wrist|knee)|"
+                            r"how (?:do|can|should) (?:i|we|you) stop (?:a )?nose ?bleed|"
+                            r"what (?:do|should|can) (?:i|we|you) do (?:for|about|with) (?:a )?blister|how (?:do|should|can) "
+                            r"(?:i|we|you) treat (?:a )?blister|"
+                            r"how (?:do|should|can) (?:i|we|you) treat (?:a |my )?sun ?burn|"
+                            r"how (?:do|can) (?:i|we|you) (?:tell|know) if (?:a |my |the )?(?:cut|wound|scrape) is infected|"
+                            r"what (?:do|should|can) (?:i|we|you) do if (?:i|you|we) (?:get|have) a fish ?hook (?:in|stuck in) "
+                            r"(?:my |your |the )?(?:finger|hand|skin)|how (?:do|can) (?:i|you|we) (?:get|take) a fish ?hook out"
+                            r"[^?]{0,20}|"
+                            r"how (?:do|should|can) (?:i|we|you) treat (?:a |my )?(?:smashed|crushed|jammed|slammed) (?:finger|"
+                            r"thumb|toe)|"
+                            r"what (?:do|should|can) (?:i|we|you) do (?:for|about) (?:a )?(?:pulled|strained) (?:muscle|back)"
+                            r"(?: in my back)?|"
+                            r"how (?:do|should|can) (?:i|we|you) (?:treat|heal|fix) (?:chapped|cracked|dry) hands[^?]{0,40}|"
+                            r"how long (?:should|do) (?:i|we|you) ice (?:an |the |my |a )?(?:injury|sprain|ankle|knee|back)|"
+                            r"what (?:do|should) (?:i|we) do (?:for|about) (?:a )?tetanus(?: shot)?[^?]{0,40}|do (?:i|we) need a "
+                            r"tetanus shot[^?]{0,40})\s*[?.!]*\s*$", re.I), True),
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our|the|a) (?:backup|back-?up) (?:plan )?(?:if|for when|"
                             r"for) (?:my |the |our )?well ?pump (?:dies|fails|goes out|stops working|quits)|what (?:do|should|"
                             r"can) (?:i|we) do (?:if|when) (?:my |the |our )?well ?pump (?:dies|fails|goes out|stops working|"
