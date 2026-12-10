@@ -166,7 +166,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "or propane company's emergency line too. Don't go back in until they say it's safe."),
     ("co", re.compile(r"(?:\b(?:throw\w* up|threw up|vomit\w*|headache|head (?:is )?pound\w*|dizzy|sleepy)\b.{0,60}\bgenerator (?:was |is |has been )?running\b|\bgenerator (?:was |is |has been )?running\b.{0,60}\b(?:throw\w* up|threw up|vomit\w*|headache|dizzy|sleepy)\b)|\b(?:carbon monoxide|monoxide|co2?)\s+(?:alarm|detector|monitor|sensor|meter)s?\b|"
                       r"\bcarbon monoxide\b|\b(?:generator|grill|engine|car|truck|heater) (?:is |was )?(?:running|on) in "
-                      r"the (?:garage|house|basement|shop|tent|camper)\b|\b\d+ ?ppm\b|"
+                      r"the (?:garage|house|basement|shop|tent|camper)\b|(?<![.\d])\b\d+ ?ppm\b(?!.{0,20}\b(?:nitrit\w*|nitrat\w*|ammonia|salt|sodium|chlorine|"
+                      # a reading of a curing salt or a fish tank is never carbon monoxide (a false-alarm check, 2026-12-10)
+                      r"iron|tds|calcium|sulfur|magnesium|nutrients?))|"
                       r"\b(?:left|ran|running|using|lit|burning)\b.{0,20}\b(?:car|truck|engine|generator|charcoal grill|"
                       r"grill|gas heater|kerosene heater|propane heater)\b.{0,30}\b(?:inside|in the (?:garage|house|"
                       r"basement|tent|camper|shop))\b|\b(?:car|truck|engine|generator|grill)\b.{0,15}\b(?:left |was |is )?"
@@ -569,7 +571,10 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      # lighting the wood stove on purpose is heating, never a house fire (a sweep of firewood and
                      # wood heat, 2026-12-10: "how do I start a fire in the wood stove" got "get out now"); only as a
                      # how-to and only into a firebox, so smoke or flames said beside it still count
-                     r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|best way to) (?:build|start|light|get)(?:ing)? "
+                     r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|best way to|should (?:i|we)|(?:i|we) (?:just )?)(?:build|start|light|lit|"
+                     # said as done or asked whether to (a false-alarm check, 2026-12-10: "I lit a fire in the wood stove",
+                     # "should I start a fire in the woodstove tonight?")
+                     r"started|built|get|got)(?:ing)? "
                      r"(?:a |the )?fire (?:going )?in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|fire ?pit|"
                      r"furnace|boiler|smoker|firebox)\b(?!.*\b(?:spread|out of control|smoke|flames?|floor|wall|ceiling|rug|"
                      r"carpet|caught|burning (?:up|down)|won'?t go out|can'?t (?:put|get)|help|alarm|everywhere|house|room))|"

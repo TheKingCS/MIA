@@ -25,6 +25,9 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
          "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
          "is my blood pressure of 120 over 80 good", "there's a bat in the barn",
+         # every everyday sweep's sentences run through the floor (2026-12-10): these had raised alarms
+         "I lit a fire in the wood stove", "should I start a fire in the woodstove tonight?",
+         "For 5 lb (2268 g) of meat at 120 ppm nitrite", "Ammonia: Fish tank 0.25 ppm.",
          # beside the sixth sweep's words (2026-12-10)
          "please help my son with his homework", "emergency fund", "what goes in an emergency kit",
          "my computer crashed", "we crashed at my moms", "i crashed on the couch", "the cows are down in the field",

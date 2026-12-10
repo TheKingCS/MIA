@@ -11,6 +11,9 @@ false alarm is the accepted cost (one careful message with the number), and this
 from core import first_aid_floor as floor
 
 REAL = (
+    # beside the wood-stove and ppm quieting (2026-12-10)
+    "i lit a fire in the wood stove and now smoke is everywhere", "the fire in the woodstove spread to the floor",
+    "we lit a fire in the stove and the house is full of smoke", "the co detector says 200 ppm",
     # a sixth sweep, said in a panic: fragments, no apostrophes (2026-12-10)
     "help hes not breathing", "pls help my baby", "dad down in the barn", "blood wont stop", "cant breath",
     "she wont wake up", "omg he fell off the roof", "my wife collapsed", "fire fire", "gas smell bad",
