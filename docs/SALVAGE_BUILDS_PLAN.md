@@ -1,0 +1,60 @@
+# Salvage builds and improvising (DEC-0310)
+
+*Planned 2026-12-10 by Claude, on Zac's ask. Water side first.*
+
+## What he asked
+
+After watching *The Boy Who Harnessed the Wind*: "if I had to build a windmill out of pieces that I got from a
+junkyard ... would mia be able to walk me through it and help me to do it right And safely", and "if I told her that
+I could take the water pump out of an old truck to use for a well, I would want her to be able to help me rig up
+devices and pull from other things. And be intelligent about how I could use different aspects of my environment".
+He wants her to be a useful survival resource. On the plan: "yes build it, start with the water side".
+
+## The idea
+
+Not a list of projects: a way of thinking she has in code, the way decks and coops are worked out in
+core/build_calcs.py rather than by the model.
+
+1. **What a salvaged part is and can do** (`core/salvage_parts.py`): each common junkyard, farm and house part, by
+   the names people call it: what it really is, what it needs to run (a drive, power, a prime), its limits in numbers
+   (how far it can pull water up, how high it can push it, its flow, its speed, its volts), what it's good for, what
+   it must never be used for, its dangers, and what has to be done to it first. A truck's "water pump" is a coolant
+   circulator: no housing of its own (it bolts to the engine), belt-driven, not self-priming, can't pull water from a
+   deep well, and its antifreeze residue keeps it off drinking water until it's cleaned.
+2. **The physics** (`core/water_sums.py`, then power and wind): how far any surface pump can lift (about 25 ft at
+   sea level, less up high), pipe friction, total head, the watts a flow at a head takes, a pulley's ratio, a ram
+   pump's delivery, a tank's pressure by its height, what a person can pump by hand or bicycle, how much water a
+   household and its animals need. Usual figures, said as such.
+3. **Matching parts to the job** (`core/improvise.py`): "I have X, Y and Z; I need water from my 30 ft well" gives,
+   for each part named, works / works if ... / won't, with the reason in numbers, what's missing, and what would work
+   instead at that depth (a submersible, a hand cylinder pump down the well, a rope pump, a bucket; a ram pump on a
+   creek with a fall; rain from the roof).
+4. **His surroundings**: the water's depth and kind, the distance and climb to where it's used, a creek's fall, the
+   roof's area and the rain, and (with the windmill) the wind and the sun. Later read from what MIA already knows of
+   his land (core/property, the weather) rather than asked each time.
+5. **Safety stops in code, said every time they apply**, never left to the model: electricity near water needs a
+   GFCI; belts and pulleys need a guard and nothing loose; drinking water never through a fuel pump, a radiator or a
+   chemical drum, and always tested or treated; never climb into a well; an engine never runs where its exhaust
+   collects.
+6. **Walking him through a build** (stage two): a staged build on the learning-path pattern (core/paths.py): plan,
+   gather, bench test, install, first run; each stage checked by evidence (a photo, a reading, his word) before the
+   next, with the stage's safety stops first.
+7. **The offline library underneath**: Energypedia, Appropedia, Low-tech Magazine, the Army's field manuals and
+   iFixit (core/offline_library.py) for the background, so it works without the internet.
+
+## Stages
+
+| Stage | What | State |
+|---|---|---|
+| S1 | Water: parts catalogue (pumps, tanks, drives), water sums, matching, the water safety stops; tools `salvage_part` and `rig_water` | built 2026-12-10 |
+| S2 | Staged walkthroughs (a well pump rig first), checked by evidence | to build |
+| S3 | Power and wind: alternators, motors as generators, blades, tower, furling, brake and dump load, wire and fuses | to build |
+| S4 | His land read in: water depth, creek fall, roof area, wind, sun from MIA's own records | to build |
+| S5 | More builds through the same frame: solar water heating, filters, rocket stove, pedal power | later |
+
+## Rules
+
+- Numbers in code, never the model's. The model only phrases what the code worked out.
+- A safety stop that applies is always said, before the how.
+- Drinking water is the strictest case: anything that touched fuel, antifreeze, solder or chemicals isn't for it.
+- Read only: these tools change nothing, so their tier is `observe`.

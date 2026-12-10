@@ -1,0 +1,336 @@
+"""
+core.salvage_parts
+====================
+
+What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm
+and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in
+numbers, what it's good for, what it must never be used for, its dangers and what to do to it first. The water side
+first: pumps, tanks and containers, pipe, and the drives that turn a pump (a bicycle, a car battery, motors, a small
+engine). core/improvise.py matches them to a job; the numbers here are usual figures for the common sizes, said as
+such.
+
+`find(words)` gives the parts his words name (longest names first, so "truck water pump" is the coolant pump, never
+a "water pump" in general); `card(part)` says one as sentences.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Optional
+
+
+@dataclass(frozen=True)
+class Part:
+    """One kind of salvaged part. `kind` is pump, drive, store or pipe. Numbers are None when they don't apply:
+    `suction_ft` how far it pulls water up from below it (0 for one that must sit in the water), `head_ft` the
+    highest it pushes water (its shut-off head), `gpm` its usual flow at low head, `rpm` the shaft speed it wants
+    (low, high), `volts` and `watts` what it runs on (or, for a drive, what it gives). `potable` is whether it can
+    carry drinking water as it comes (False: never, or not until the `prep` says). `extras` holds the rest: a
+    store's "gallons", a hose's "inside_in", "say_what" when what it really is surprises (a truck's "water pump" is a
+    coolant circulator), "not_water" when it must never pump water."""
+
+    key: str
+    name: str
+    names: tuple[str, ...]
+    kind: str
+    what: str
+    needs: tuple[str, ...] = ()
+    good_for: tuple[str, ...] = ()
+    never_for: tuple[str, ...] = ()
+    dangers: tuple[str, ...] = ()
+    prep: tuple[str, ...] = ()
+    suction_ft: Optional[float] = None
+    head_ft: Optional[float] = None
+    gpm: Optional[float] = None
+    rpm: Optional[tuple[int, int]] = None
+    volts: Optional[str] = None
+    watts: Optional[float] = None
+    submersible: bool = False
+    self_priming: bool = False
+    potable: bool = False
+    extras: dict = field(default_factory=dict)
+
+
+PARTS: tuple[Part, ...] = (
+    Part("coolant_pump", "a truck's or car's water pump (the engine's coolant pump)",
+         ("truck water pump", "car water pump", "engine water pump", "coolant pump", "water pump (?:off|out of|from) "
+          r"(?:a|an|my|the|an old) (?:old )?(?:truck|car|engine|pickup|van|tractor)", "truck'?s water pump",
+          "tractor'?s water pump", "tractor water pump",
+          "car'?s water pump", "automotive water pump"),
+         "pump",
+         "a centrifugal circulator made to push coolant round an engine's closed loop. Its impeller is open at the "
+         "back: the engine block is its housing, so on its own it has none",
+         needs=("a housing or backplate with an inlet in the middle, made and sealed (a plate of steel or thick "
+                "plywood with a gasket, the inlet at the impeller's eye)",
+                "a belt drive at about 1,500 to 3,000 rpm, roughly 1/2 to 1 hp (an engine, an electric motor, a "
+                "bicycle only for a trickle)",
+                "a prime (filled with water before it starts) and a foot valve at the bottom of the suction pipe",
+                "a guard over the belt and pulleys"),
+         good_for=("moving lots of water a short way at low lift: a pond, a cistern or a shallow well to a garden, "
+                   "a stock tank or a higher barrel", "circulating water (a solar heater, a fish tank's pond)"),
+         never_for=("a well deeper than about 10 to 15 ft below it", "high pressure or a long climb"),
+         dangers=("a spinning belt and pulley take fingers, hair and loose clothes",
+                  "antifreeze (ethylene glycol) left in it is poison"),
+         prep=("flush it many times with hot soapy water and then clean water before any water you or animals "
+               "drink goes through it; for drinking water a new pump or a food-safe one is better",
+               "check the bearing and seal: a weeping hole under the pulley flange means the seal is gone"),
+         suction_ft=10, head_ft=35, gpm=30, rpm=(1500, 3000), watts=500, extras={"say_what": True}),
+    Part("washer_drain_pump", "a washing machine's drain pump",
+         ("washing machine (?:drain )?pump", "washer (?:drain )?pump", "drain pump (?:from|off|out of) (?:a|the|an "
+          "old) (?:washer|washing machine|dishwasher)", "dishwasher (?:drain )?pump"),
+         "pump", "a small mains-powered centrifugal pump that empties a washer's tub",
+         needs=("mains power (120 V, or 230 V outside North America) through a GFCI",
+                "to sit below the water or be primed (not self-priming)"),
+         good_for=("draining or emptying a barrel, a tub or a pit", "moving water a few feet up and a short way"),
+         never_for=("lifting from a well", "running dry: it burns out"),
+         dangers=("mains electricity next to water: always a GFCI",),
+         prep=("rinse out the lint and soap",),
+         suction_ft=0, head_ft=6, gpm=6, volts="120 V AC", watts=40),
+    Part("rv_pump", "an RV's, boat's or sprayer's 12 V diaphragm pump",
+         ("rv (?:water )?pump", "camper (?:water )?pump", "boat (?:water )?pump", "12 ?v(?:olt)? (?:water |diaphragm )?"
+          "pump", "diaphragm pump", "sprayer pump", "shurflo", "seaflo"),
+         "pump", "a self-priming 12 V diaphragm pump made to give a camper its tap pressure",
+         needs=("12 V from a battery (5 to 8 A while it runs) with a fuse near the battery",
+                "a strainer on its inlet (grit ruins its valves)"),
+         good_for=("pressure from a barrel, tote or cistern to a tap, a hose or a drip line",
+                   "pulling from a shallow cistern or a barrel", "running off a car battery and a small solar panel"),
+         never_for=("lifting more than about 6 to 10 ft", "big flows"),
+         dangers=("a car battery shorted through a wire starts fires: fuse it",),
+         prep=("most are made for drinking water (look for NSF on its label)",),
+         suction_ft=8, head_ft=120, gpm=3, volts="12 V DC", watts=80, self_priming=True, potable=True),
+    Part("washer_pump_12v", "a car's windshield washer pump",
+         ("windshield washer pump", "washer fluid pump", "windscreen washer pump"),
+         "pump", "a tiny 12 V pump that squirts washer fluid for a few seconds at a time",
+         needs=("12 V with a fuse", "to sit at or below the water's level"),
+         good_for=("a little fountain, a drip for a few plants, topping up a small tank on a timer",),
+         never_for=("running for long (it overheats)", "drinking water (washer fluid's methanol)"),
+         dangers=("washer fluid left in it is poison",),
+         suction_ft=0, head_ft=10, gpm=0.5, volts="12 V DC", watts=30),
+    Part("sump_pump", "a sump pump",
+         ("sump pump", "submersible (?:utility |sump )?pump", "basement pump", "utility pump"),
+         "pump", "a mains-powered pump made to sit in water and push it up and out",
+         needs=("to sit in the water (it's cooled by it)", "mains power through a GFCI", "a check valve above it"),
+         good_for=("lifting from a pond, a cistern or a big dug well when it's lowered in on a rope",
+                   "moving lots of water up 10 to 15 ft"),
+         never_for=("pulling from below it (it can't suck)", "drinking water unless it's food-safe"),
+         dangers=("mains electricity in water: GFCI, and unplug it before touching it or the water",),
+         suction_ft=0, head_ft=22, gpm=35, volts="120 V AC", watts=400, submersible=True),
+    Part("pool_pump", "a pool or hot tub pump",
+         ("pool pump", "hot tub pump", "spa pump", "pool filter pump"),
+         "pump", "a self-priming centrifugal pump with a strainer basket, made for big flows at low head",
+         needs=("mains power (often 240 V) through a GFCI", "a prime in its basket the first time"),
+         good_for=("big flows from a pond or a shallow cistern for irrigation", "filling a tank from a pond"),
+         never_for=("a well deeper than about 10 ft", "a long climb"),
+         dangers=("mains electricity near water: GFCI", "pool chemicals left in it"),
+         suction_ft=10, head_ft=50, gpm=50, volts="120 or 240 V AC", watts=1100, self_priming=True),
+    Part("jet_pump", "a shallow-well jet pump",
+         ("jet pump", "shallow well pump", "shallow-well pump"),
+         "pump", "a house's surface well pump for wells where the water stands within about 25 ft",
+         needs=("mains power", "a prime, a foot valve and a sealed suction pipe (one air leak and it won't lift)",
+                "a pressure tank and switch to run a house"),
+         good_for=("a shallow well or a lake to a house's pressure",),
+         never_for=("water more than about 25 ft down (a deep-well jet with two pipes reaches about 90 ft)",),
+         dangers=("mains electricity: turn the breaker off before working on it",),
+         suction_ft=25, head_ft=100, gpm=8, volts="120 or 240 V AC", watts=750, potable=True),
+    Part("well_submersible", "a deep-well submersible pump",
+         ("submersible well pump", "deep well pump", "deep-well pump", "well pump", "submersible pump"),
+         "pump", "a long thin pump that hangs down a drilled well in the water and pushes it all the way up",
+         needs=("to hang below the water on its pipe with a safety rope", "its wire run (most are 240 V, a 3-wire "
+                "one needs its control box)", "a check valve, and a pressure tank and switch for a house"),
+         good_for=("a drilled well of any usual depth up to its rating",),
+         never_for=("running dry", "being lowered by its wire"),
+         dangers=("240 V: a fault in the well can shock anyone touching water", "dropping it down the well"),
+         prep=("test it in a barrel first: it must be under water to run, and only for a few seconds",
+               "its label gives its depth (its gpm at so many feet of head)"),
+         suction_ft=0, head_ft=200, gpm=10, volts="240 V AC (some 120 V)", watts=750, submersible=True,
+         potable=True),
+    Part("pitcher_pump", "a hand pitcher pump",
+         ("pitcher pump", "hand pump", "farm hand pump", "cast iron pump", "old hand pump"),
+         "pump", "a cast-iron hand pump that lifts water by suction with a leather cup",
+         needs=("a prime (a cup of water poured in) and a foot valve", "a sealed pipe down to the water",
+                "a new leather cup if it's dried out"),
+         good_for=("a shallow well, cistern or spring within about 20 ft", "water with no power at all"),
+         never_for=("water deeper than about 20 to 25 ft (then a deep-well hand pump with its cylinder down in the "
+                    "water)",),
+         prep=("soak or replace the leather; old ones may have lead in them, so test the water",),
+         suction_ft=22, head_ft=5, gpm=5, potable=True),
+    Part("fuel_pump", "a car's electric fuel pump",
+         ("fuel pump", "gas pump (?:from|off|out of) (?:a|the|my) (?:car|truck)", "electric fuel pump"),
+         "pump", "a 12 V pump made to push gasoline, cooled and lubricated by the fuel running through it",
+         needs=("fuel, not water: water rusts it and it runs hot without fuel",),
+         never_for=("water: it rusts and runs hot without fuel cooling it", "drinking water, ever: fuel residue"),
+         dangers=("gasoline residue", "a spark near fuel vapour"),
+         suction_ft=1, head_ft=90, gpm=0.7, volts="12 V DC", watts=60, extras={"say_what": True, "not_water": True}),
+    Part("water_heater_tank", "an old water heater tank",
+         ("water heater", "hot water heater", "hot water tank", "water heater tank"),
+         "store", "a steel tank rated for about 150 psi, 30 to 50 gallons, usually with a sacrificial anode",
+         needs=("a pressure relief valve on anything it heats or pressurises",),
+         good_for=("a solar batch heater (stripped of its jacket, painted black, in a glazed box)",
+                   "a small storage tank"),
+         never_for=("being sealed and heated with no relief valve: it can explode",),
+         dangers=("a sealed, heated tank is a bomb without its relief valve", "old sediment and rust inside"),
+         prep=("flush the sediment out", "keep or add a T&P relief valve"),
+         extras={"gallons": 40}),
+    Part("barrel", "a 55-gallon drum",
+         ("55 ?gal(?:lon)? (?:drum|barrel)", "rain barrel", "plastic (?:drum|barrel)", "blue (?:drum|barrel)",
+          "drums?", "barrels?"),
+         "store", "a 55-gallon plastic (HDPE) or steel drum",
+         needs=("to know what it held: food-grade only for drinking water (HDPE, recycling number 2, and it held "
+                "food or soft drinks)",),
+         good_for=("rain catchment off a roof", "a header tank up high for pressure", "a ram pump's air chamber "
+                   "or a settling tank"),
+         never_for=("drinking water if it held chemicals, oil or anything unknown",),
+         dangers=("a full drum weighs about 460 lb: a stand up high must be built for it",),
+         prep=("wash it with soap, then a little bleach, and rinse", "screen the inlet against mosquitoes",
+               "keep it out of the sun or painted, so nothing grows in it"),
+         extras={"gallons": 55}),
+    Part("ibc_tote", "an IBC tote",
+         ("ibc tote", "ibc", "tote tank", "275 ?gal(?:lon)? tote", "330 ?gal(?:lon)? tote", "totes?"),
+         "store", "a 275 or 330 gallon plastic tank in a steel cage, with a valve at the bottom",
+         needs=("to know what it held (food-grade only for drinking water)", "a level, solid base: 2,300+ lb full"),
+         good_for=("rain catchment", "a stock-water tank", "a header tank on a stand or a hill"),
+         never_for=("drinking water if it held chemicals",),
+         dangers=("a full tote on a weak stand", "sunlight grows algae through its white plastic"),
+         prep=("wash it out", "cover it or paint it dark against sun"),
+         extras={"gallons": 275}),
+    Part("radiator", "a car or truck radiator",
+         ("radiator",),
+         "store", "a heat exchanger of thin tubes and fins",
+         good_for=("a heat exchanger for a solar or wood-stove water heater", "cooling water in a loop"),
+         never_for=("drinking water (old ones have lead solder; antifreeze residue)",),
+         dangers=("antifreeze left in it", "lead solder in old copper and brass ones"),
+         prep=("flush it many times", "pressure-test it for leaks")),
+    Part("garden_hose", "a garden hose",
+         ("garden hose", "hose(?:pipe)?s?"),
+         "pipe", "a 5/8 or 3/4 inch rubber or vinyl hose",
+         good_for=("moving water at low pressure", "a siphon from a higher tank"),
+         never_for=("a pump's suction (it collapses) unless it's a stiff suction hose",
+                    "drinking water unless it says drinking-water safe (lead in the brass, plastics)"),
+         extras={"inside_in": 0.625}),
+    Part("bicycle", "a bicycle",
+         ("bicycle", "bike", "push ?bike"),
+         "drive", "a way to put a person's legs to work",
+         needs=("a stand that holds the back wheel off the ground", "a belt or chain from the wheel to the pump"),
+         good_for=("turning a pump or a small generator for a while", "about 75 to 100 W, the back wheel at about "
+                   "200 to 300 rpm"),
+         never_for=("a pump that needs half a horsepower or more for long",),
+         dangers=("a spinning wheel and belt: a guard, and nothing loose near it",),
+         rpm=(200, 300), watts=100),
+    Part("car_battery", "a car battery",
+         ("car battery", "truck battery", "12 ?v(?:olt)? battery", "battery"),
+         "drive", "a 12 V lead-acid starting battery, about 50 amp-hours, made for short bursts",
+         needs=("a fuse within a foot of its positive post", "charging (a solar panel and controller, or the "
+                "vehicle)"),
+         good_for=("running a 12 V pump for an hour or two", "storing a small solar panel's charge"),
+         never_for=("being run flat every day (a starting battery dies in months; a deep-cycle one lasts)",),
+         dangers=("a short circuit melts wire and starts fires", "hydrogen gas while charging: no sparks, air it",
+                  "acid"),
+         volts="12 V DC", watts=600, extras={"usable_wh": 300}),
+    Part("washer_motor", "a washing machine's motor",
+         ("washing machine motor", "washer motor"),
+         "drive", "an AC induction motor (about 1/3 to 1/2 hp, 1,725 rpm) in older machines; a direct-drive one in "
+         "newer machines is a multi-pole motor that makes a good slow generator",
+         needs=("mains power, wired with its start capacitor and a switch", "a pulley and a guard"),
+         good_for=("turning a centrifugal pump through a pulley",),
+         dangers=("mains electricity", "a spinning pulley"),
+         rpm=(1725, 1725), volts="120 V AC", watts=400),
+    Part("treadmill_motor", "a treadmill motor",
+         ("treadmill motor", "treadmill"),
+         "drive", "a permanent-magnet DC motor, about 90 to 130 V, 1 to 3 hp, 4,000 to 6,000 rpm",
+         needs=("its controller board or a DC speed controller", "a pulley down to the speed the pump wants"),
+         good_for=("turning a pump at a speed set by its controller", "a generator (stage S3)"),
+         dangers=("mains-level DC voltage", "a heavy flywheel spinning fast"),
+         rpm=(4000, 6000), volts="90 to 130 V DC", watts=1500),
+    Part("small_engine", "a small engine (a mower's or tiller's)",
+         ("lawn ?mower engine", "mower engine", "small engine", "tiller engine", "go ?kart engine",
+          "(?:3|5|6|6\\.5) ?hp engine", "lawn ?mower"),
+         "drive", "a 3 to 6 hp gasoline engine that runs at about 3,000 to 3,600 rpm",
+         needs=("a pulley and belt to the pump at the pump's speed", "a guard", "fuel, oil and a muffler"),
+         good_for=("a centrifugal pump that moves a lot of water", "a pump where there's no power"),
+         dangers=("carbon monoxide: never indoors, in a pit or near a window", "hot muffler and fuel",
+                  "a spinning belt and pulley"),
+         rpm=(3000, 3600), watts=2500),
+)
+
+BY_KEY = {part.key: part for part in PARTS}
+# longest names first, so the most particular name wins ("truck water pump" before "water pump" or "pump")
+_NAMES = sorted(((name, part) for part in PARTS for name in part.names), key=lambda item: -len(item[0]))
+
+
+def find(words: str) -> list[Part]:
+    """Pure logic. The parts his words name, in the order he names them, each once; a name inside a longer one
+    that's already matched ("battery" in "car battery") isn't counted again."""
+    said = str(words or "").lower()
+    taken: list[tuple[int, int]] = []
+    hits: list[tuple[int, Part]] = []
+    for name, part in _NAMES:
+        for match in re.finditer(rf"\b(?:{name})\b", said):
+            start, end = match.span()
+            if any(start < t_end and end > t_start for t_start, t_end in taken):
+                continue
+            taken.append((start, end))
+            if all(part is not seen for _, seen in hits):
+                hits.append((start, part))
+    return [part for _, part in sorted(hits, key=lambda item: item[0])]
+
+
+def _list(items: tuple[str, ...]) -> str:
+    """Pure logic. Items joined in a sentence: "a", "a and b", "a, b and c"; with semicolons ("a; b; and c") when an
+    item has a comma of its own, so the list still reads."""
+    items = tuple(i for i in items if i)
+    if len(items) <= 1:
+        return "".join(items)
+    if any("," in item for item in items):
+        return "; ".join(items[:-1]) + "; and " + items[-1]
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def limits(part: Part) -> str:
+    """Pure logic. A part's numbers in one sentence, or "" when it has none."""
+    said = []
+    if part.kind == "pump":
+        if part.submersible:
+            said.append("it must sit in the water")
+        elif part.suction_ft is not None:
+            said.append("it can't pull water up from below it" if part.suction_ft == 0 else
+                        f"it pulls water up about {part.suction_ft:g} ft at most"
+                        + ("" if part.self_priming else " once primed"))
+        if part.head_ft:
+            said.append(f"pushes it up to about {part.head_ft:g} ft (where its flow stops)")
+        if part.gpm:
+            said.append(f"moves about {part.gpm:g} gallons a minute at low lift")
+    if part.rpm:
+        low, high = part.rpm
+        said.append(f"{'wants' if part.kind == 'pump' else 'turns at'} about {low:,}"
+                    + (f" to {high:,}" if high != low else "") + " rpm")
+    if part.volts:
+        said.append(f"runs on {part.volts}" if part.kind != "drive" or "V" in part.volts else part.volts)
+    if part.watts and part.kind == "drive":
+        said.append(f"gives about {part.watts:,.0f} W")
+    elif part.watts:
+        said.append(f"takes about {part.watts:,.0f} W")
+    gallons = part.extras.get("gallons")
+    if gallons:
+        said.append(f"holds about {gallons} gallons")
+    return ("Usual figures: " + "; ".join(said) + ".") if said else ""
+
+
+def card(part: Part) -> str:
+    """Pure logic. One part said whole: what it is, its numbers, what it needs, what it's good and never for, its
+    dangers and what to do to it first."""
+    out = [f"{part.name[0].upper()}{part.name[1:]} is {part.what}."]
+    numbers = limits(part)
+    if numbers:
+        out.append(numbers)
+    if part.needs:
+        out.append("It needs " + _list(part.needs) + ".")
+    if part.good_for:
+        out.append("Good for " + _list(part.good_for) + ".")
+    if part.never_for:
+        out.append("Not for " + _list(part.never_for) + ".")
+    if part.dangers:
+        out.append("Careful: " + _list(part.dangers) + ".")
+    if part.prep:
+        out.append("First: " + _list(part.prep) + ".")
+    return " ".join(out)

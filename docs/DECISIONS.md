@@ -4377,3 +4377,17 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   the drive (DEC-0308).
 - Plan: docs/mia_os/MIA_WINDOWS_APP_PLAN.md
 - Related: DEC-0124, DEC-0125, DEC-0156, DEC-0304, DEC-0305, DEC-0308
+
+
+### DEC-0310: Salvage builds and improvising, worked out in code, water first
+- Status: APPROVED (Zac, 2026-12-10, after "The Boy Who Harnessed the Wind": he wants MIA able to walk him through
+  building a junkyard windmill "right And safely", and, with a truck's water pump for a well, "help me rig up devices
+  and pull from other things. And be intelligent about how I could use different aspects of my environment"; on the
+  proposal: "yes build it, start with the water side")
+- Proposed by: zac, 2026-12-10; planned by claude
+- Decision: MIA improvises from salvaged parts with the thinking in code: a catalogue of what each part is, needs,
+  can and can't do and its dangers; the physics (lift, head, flow, power, pulleys, ram pumps, rain); matching the
+  parts he has to the job and his surroundings, with what would work instead; safety stops said whenever they apply;
+  then staged walkthroughs checked by evidence. The model only phrases it. Water first, then power and wind.
+- Plan: docs/SALVAGE_BUILDS_PLAN.md
+- Related: DEC-0104, DEC-0112, DEC-0118

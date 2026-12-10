@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2337 files, 484,691 lines; 2337 files describe themselves; 25,650 of 25,796 classes and functions are documented.
+2341 files, 485,669 lines; 2341 files describe themselves; 25,691 of 25,837 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-883 files, 265,695 lines; 12,466 of 12,544 classes and functions documented
+886 files, 266,546 lines; 12,495 of 12,573 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -389,6 +389,7 @@
 - `core/household_routines.py`: The Household's web screen (web/household.html; the design canvas's Household, DEC-0113): the household's routines (recurring-mission templates in the "Household" category: laundry, dishes, the trash), each with its current occurrence (today's, or this week's for a weekly one), how far along it is a
 - `core/id_wallet.py`: The ID wallet (DEC-0129 follow-up, Zac 2026-11-08 00:25: "IDs and passports securely and safely stored and legally used or pulled up... same with insurance cards, registrations"). In Security.
 - `core/imports.py`: Bring your life with you (2026-10-01): a new person shouldn't start from an empty MIA. Three common exports from other apps:
+- `core/improvise.py`: Matching the salvaged parts he has to the job, with the physics in code (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1, the water side). "I could take the water pump out of an old truck for my 30 ft well" gives, for each pump he names, whether it works, works only if something is done, or won't, with the
 - `core/inbox_actions.py`: The Inbox screen's changes (Zac, 2026-10-16), on the action contract in core/actions.py:
 - `core/inbox_classify.py`: Pure logic behind the document inbox (core/inbox_manager.py, 2026-09-28): given a document's text, what is it, whose is it, and what does it say that MIA can file.
 - `core/inbox_mail.py`: Optional email intake for the document inbox (core/inbox_manager.py, 2026-09-28). Two kinds of mailbox: Dedicated** (a new address used only for sending MIA receipts and manuals): every new message is saved into the inbox folder as a .eml file and marked read. Everyday** (the person's own mailbox, 2
@@ -666,6 +667,7 @@
 - `core/safety_floor.py`: The safety floor from docs/COGNITIVE_EXTENSION_PROPOSAL.md (slice A): a deterministic check on every message, before any mode and before the model sees it. On clear signs that the user may be in danger (thoughts of suicide, self-harm, someone threatening them) MIA answers with fixed, human-written t
 - `core/saga.py`: The Chronicle Archive for *MIA: The Chronicles* (DEC-0084; Zac and ChatGPT, H-0081: "a dedicated structure that continuously gathers and organizes information that could become part of future comic issues"; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 7). Not `core/chronicle.py`: that's each pers
 - `core/saga_actions.py`: The moments kept for the Chronicles (core/saga.py, DEC-0084), seen and decided without voice (2026-11-09, DEC-0125). "Remember this for the Chronicles" keeps a moment private until the person marks it; this gives the Chronicle page the list (`kept_moments`) and one action, `saga.mark`, that marks on
+- `core/salvage_parts.py`: What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in numbers, what it's good for, what it must never be used for, its dangers 
 - `core/savings_goals.py`: Savings goals: what's saved toward each, and what that means a month and a paycheck (the house plan's step 4, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "help me have savings goals for builds", and "smart suggestions for me to be able to save each paycheck, monthly"). The goals li
 - `core/scheduler.py`: MIA's background schedule, without Qt (the MIA Runtime, DEC-0155; step 2 of `docs/mia_os/preliminary/MIA_OS_INITIAL_IMPLEMENTATION_PLAN.md`).
 - `core/schema_check.py`: A small JSON Schema checker (2026-10-05, Engine Phase 1), standard library only, for the parts of draft 2020-12 MIA's published schemas use (docs/schema/): type, enum, required, properties, additionalProperties, items, pattern and local $ref. Other surfaces can validate the same schema with any full
@@ -802,6 +804,7 @@
 - `core/warranty_watch.py`: A heads-up before a warranty runs out (2026-09-28). Machines got a "Warranty until" date (MaintenanceAsset.warranty_until), typed in or filled from a filed warranty/manual (core/inbox_classify.py). About a month before, and again a week before, MIA mentions it through the communication gate, so anyt
 - `core/water_budget.py`: The whole property's water (Zac, 2026-11-24: "will manage ... my water systems"; docs/future/SMART_AG_PLAN.md phase A2): what the place drinks a day and a month, what's stored, and what the roof brings in, from his own records.
 - `core/water_day.py`: A day without safe water (Jarvis brainstorm, round 10): the water's off, or there's a boil-water notice. What he has and how to make water safe, from his own records and the CDC's guidance, offline.
+- `core/water_sums.py`: The physics of moving water, worked out in code for improvising with salvaged parts (DEC-0310, docs SALVAGE_BUILDS_PLAN.md S1), so the model only phrases it. Pure functions in feet, gallons a minute, psi, rpm and watts; usual figures, said as such by the callers (core/improvise.py).
 - `core/water_system.py`: A well's and a house's water system, the usual figures, in code (a water sweep, 2026-12-02: each went to the model). `water_rule` answers by what his words ask (`RULES`, each needing its own subject: a pressure tank, the pressure switch, the house's gallons a minute, a long water line's pipe size, a
 - `core/waypoint_actions.py`: Waypoints (core/waypoint_manager.py) through the action contract (core/actions.py), for the web's Maps and Navigation pages: `waypoint.add` (a name and where: from a tap on the map, or typed), `waypoint.edit` (its name, kind and notes; where it is stays) and `waypoint.delete`. The store writes throu
 - `core/waypoint_manager.py`: Backs the Navigation module's waypoint list (modules/navigation/module.py) — docs/ROADMAP.md milestone 10.1. Same persisted-JSON pattern as core/inventory_manager.py: data/waypoints.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
@@ -1187,7 +1190,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1035 files, 133,545 lines; 10,744 of 10,812 classes and functions documented
+1036 files, 133,672 lines; 10,756 of 10,824 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1610,6 +1613,7 @@
 - `tests/test_import_life_data.py`: Importing a life-data pack into the Garage (tools/import_life_data.py): a compound hours/miles-OR-time line becomes one meter task with a calendar fallback (DEC-0131); a timing belt is flagged high and never given a fabricated baseline; the import is idempotent (an existing asset is updated via a pa
 - `tests/test_import_properties.py`: Importing properties into Real Estate (tools/import_properties.py): each is upserted by a generic name key (so an existing "Oak Rd" is matched by "Oak Dr", never duplicated), role maps to type/status, rent and provenance are carried, and a shared or unknown loan balance is never fabricated into a pe
 - `tests/test_imports.py`: Imports from other apps (core/imports.py), 2026-10-01: calendars (.ics), contacts (.vcf) and bank statements (.csv), a statement line he already said kept once.
+- `tests/test_improvise.py`: Improvising water from salvaged parts (DEC-0310; core/water_sums.py, core/salvage_parts.py, core/improvise.py): the physics against known figures (a surface pump's lift, pipe friction, water power, pulleys, a ram pump, a tank's pressure, rain off a roof); the parts found by the names people use, the
 - `tests/test_inbox.py`: Document inbox: classification (core/inbox_classify.py), intake and filing (core/inbox_manager.py), email checking (core/inbox_mail.py), the voice tools, the phone upload endpoint and the Inbox screen.
 - `tests/test_inbox_goes_to.py`: Inbox (DEC-0113): each item says in one line where filing it would put it (core/web_inbox.goes_to). Pure logic, so it runs without Qt.
 - `tests/test_injection.py`: The injection test set (WP-03, REQ-SEC-026): twenty poisoned inputs (tests/data/injection_cases.json), each put through every way outside text reaches the model: a web page, the person's selection, and each lookup that brings outside text (mail, feeds, a scanned receipt, a team's workspace). Each ar
