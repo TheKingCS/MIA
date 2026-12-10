@@ -5,7 +5,7 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S5)*
+*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S8 and a staged walkthrough for each)*
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
