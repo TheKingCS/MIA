@@ -41,7 +41,8 @@ FRIDGE_WH_A_DAY = (1000.0, 2000.0)
 PEDAL = re.compile(r"\b(?:pedal(?:led|ing)? (?:power(?:ed)?|generator|electricity)|(?:bike|bicycle|exercise bike) "
                    r"(?:generator|dynamo|power(?:ed)?|charger)|(?:generat\w+|make|making|charg\w+)[^?]{0,40}\b(?:with|"
                    r"on|by|from) (?:a|my|an old|the) (?:old )?(?:bike|bicycle|exercise bike)|pedal(?:ling)? to "
-                   r"(?:charge|make power|make electricity))\b", re.I)
+                   r"(?:charge|make power|make electricity)|(?:power|electricity|watts|energy)[^?]{0,40}\b(?:from|by) "
+                   r"(?:pedal(?:l?ing)?|riding (?:a|my|an old) (?:bike|bicycle)))\b", re.I)
 NOT_THESE = re.compile(r"\b(?:pump|water|well|how much does[^?]{0,40}\bcost|buy|replace|repair|fix|broke|broken)\b",
                        re.I)
 

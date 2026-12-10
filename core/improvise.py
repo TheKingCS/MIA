@@ -46,6 +46,11 @@ DRINKING = r"\b(?:drink\w*|potable|cook\w*|for (?:the|my|our) house|household|ki
 RIGGING = (r"\b(?:can|could|would|will|should) (?:i|we|it|that|this)\b|\b(?:i|we) (?:have|got|'ve got)\b|\b(?:i'?ve|"
            r"we'?ve) got\b|\b(?:use|using|rig|set up|hook up|take|took|build|building|make|making|"
            r"pull|lift|get water|pump water|run (?:it|a|the)|work for|enough)\b|\bram pumps?\b")
+NO_POWER = r"\b(?:with no|without(?: any)?|no) (?:power|electricity)\b"
+NO_POWER_WAYS = ("With no power: a ram pump lifts creek water uphill when the creek falls a few feet into it, day and "
+                 "night (tell me the fall, the flow and how high); a hand pitcher pump draws water within about 20 ft "
+                 "of it; a deep-well hand pump (a cylinder down in the water, worked by a handle at the top) or a "
+                 "well bucket on a rope works at any depth; and a bicycle can drive a pump.")
 NOT_RIGGING = (r"\bhow much (?:power|electricity|energy|does it cost|does (?:a|an|my|the|one)\b[^?]{0,40}\b(?:make|"
                r"produce|generate|give))\b|\b(?:stopped|broke|broken|leak\w*|won'?t "
                r"(?:start|turn on|run)|isn'?t working|not working|keeps (?:running|cycling)|cost to run|watts does|"
@@ -380,14 +385,16 @@ def rig_water(words: str, records: Optional[dict] = None) -> Optional[str]:
     pump nor a water job, or aren't about using or rigging one (`RIGGING`, never what his pump uses or why it
     stopped: `NOT_RIGGING`): the safety stops first, then what came from his records (`records`, `land_records`: a
     well's depth, a creek's fall, the elevation, only where his words gave none), each pump's verdict, what works at
-    that depth when nothing named does, a ram pump when a fall is given, and what's still unknown."""
+    that depth when nothing named does, a ram pump when a fall is given, the ways with no power when he asks for
+    them (`NO_POWER_WAYS`), and what's still unknown."""
     if not re.search(RIGGING, str(words or ""), re.I) or re.search(NOT_RIGGING, str(words or ""), re.I):
         return None
     parts = sp.find(words)
     job = water_job(words)
     pumps = [p for p in parts if p.kind == "pump"]
     drives = [p for p in parts if p.kind == "drive"]
-    if not pumps and not job.said():
+    no_power = re.search(NO_POWER, str(words or ""), re.I)
+    if not pumps and not job.said() and not no_power:
         return None
     used = _from_records(job, records, {
         **({"depth_ft": ("well_depth_ft", "the water {:g} ft down your well")} if job.source == "well" else {}),
@@ -402,6 +409,8 @@ def rig_water(words: str, records: Optional[dict] = None) -> Optional[str]:
     if job.source == "well" and job.depth_ft is None:
         out.append("How far down is the water (its level when it's resting, not the well's bottom)? That decides "
                    "almost everything.")
+    if no_power and not pumps:
+        out.append(NO_POWER_WAYS)
     working = False
     for pump in pumps:
         verdict = _pump_verdict(pump, job, drives)

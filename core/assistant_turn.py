@@ -3864,6 +3864,13 @@ _OWN_TOOLS = (
                              r"from) (?:an? |my |the |that |old )*(?:truck|car|engine|pickup|van|tractor)\b[^?]{0,140}"
                              r"\b(?:wells?|ponds?|creek|stream|spring|cistern|lake|river|rain|water)\b)[^?]{0,160}"
                              r"\s*[?.!]*\s*$", re.I), True),
+    # the same job said in two sentences ("can I use its water pump for my well? the water is 25 ft down"), and water
+    # with no power ("how do I pump water uphill without electricity?"), only when core/improvise answers
+    ("rig_water", re.compile(r"^(?=[^?]{0,200}\?\s*\S)(?=.{0,320}$)(?=.*\b(?:ram pumps?|pumps?)\b)(?=.*\b(?:wells?|creek|"
+                             r"ponds?|stream|spring|cistern)\b).*$", re.I), True),
+    ("rig_water", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|could|would|should) (?:i|we) (?:get|pump|lift|move|bring) "
+                             r"water\b[^?]{0,60}\b(?:with no|without(?: any)?) (?:power|electricity)\s*[?.!]*\s*$", re.I),
+     True),
     # a homemade wind turbine from salvaged parts (core/improvise.rig_wind, DEC-0310 S3), only when it answers: building
     # or rigging one, never what a bought turbine makes (wind_power's)
     ("rig_wind", re.compile(r"^(?![^?]*\bhow much\b)(?=[^?]*\b(?:build|building|make|making|rig|use|using|could|can|would|have|got)\b)[^?]{0,120}"
@@ -3874,7 +3881,7 @@ _OWN_TOOLS = (
                                  r"heater|solar shower|(?:hot|warm) water from the sun|heat(?:ing)? (?:my |the |some )?"
                                  r"water with (?:the )?sun)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
     # electricity from a bicycle and a salvaged generator (core/pedal_power.rig_pedal, DEC-0310 S5), only when it answers
-    ("rig_pedal", re.compile(r"^(?![^?]*\bhow much\b)[^?]{0,160}\b(?:pedal|pedall?ing|bike|bicycle)\b[^?]{0,160}\s*[?.!]*\s*$",
+    ("rig_pedal", re.compile(r"^(?![^?]*\bhow much\b(?![^?]*\b(?:from|by) pedal))[^?]{0,160}\b(?:pedal|pedall?ing|bike|bicycle)\b[^?]{0,160}\s*[?.!]*\s*$",
                              re.I), True),
     # a rocket cookstove from salvage (core/rocket_stove.rig_rocket, DEC-0310 S5), only when it answers: making one, never
     # what one is or one indoors (offgrid_rule's)
@@ -3895,6 +3902,15 @@ _OWN_TOOLS = (
                                 r"compressors?|satellite dish(?:es)?|solar panels?|18650s?|lithium cells?|transformers?)"
                                 r"\s+(?:for|good for anything|any good|worth keeping|useful for anything)\s*[?.!]*\s*$",
                                 re.I), True),
+    # a part asked about another way: cutting one open, using one for something, or one he has and asks what it's for
+    # (a sweep, 2026-12-10; "I have" only with "what can I use…", so "I paid the bill… new battery" stays a job)
+    ("salvage_part", re.compile(r"^\s*(?:hey mia,? )?(?:is it safe to (?:cut|open|drill|weld|take apart)(?: open| up| apart| "
+                                r"into)?|(?:what )?can (?:i|we) (?:use|do with|make (?:out of|from))|(?:i|we)(?:'ve| have)(?: got)?"
+                                r"(?=[^?]{0,120}\bwhat (?:can|could|should) (?:i|we) (?:use|do|make|build)))\b[^?]{0,80}\b(?:pumps?|motors?|"
+                                r"batter(?:y|ies)|barrels?|drums?|totes?|ibcs?|radiators?|water heaters?|treadmills?|"
+                                r"washing machines?|microwaves?|compressors?|satellite dish(?:es)?|solar panels?|18650s?|"
+                                r"lithium cells?|propane (?:tanks?|bottles?|cylinders?)|transformers?|alternators?)\b"
+                                r"[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
     # a well's and a house's water system (core/water_system, a sweep 2026-12-02), only for a figure its table has
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size (?:pressure tank|pipe|water line|pump)[^?]{0,50}?|how big (?:a |of a )?"
                               r"(?:pressure tank|pump|pipe)[^?]{0,50}?|what should (?:my|the) (?:well )?pressure switch be set (?:at|"

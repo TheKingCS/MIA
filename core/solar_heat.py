@@ -86,7 +86,7 @@ def stops(parts: list[sp.Part], pressurised: bool, gallons: float = 40.0) -> lis
 
 def rig_hot_water(words: str) -> Optional[str]:
     """Pure logic. Hot water from the sun out of the parts he named, or None when his words aren't about heating
-    water with the sun (`HEAT`) and making or using one (core/improvise.RIGGING), or are about a bought heater's
+    water with the sun (`HEAT`) and making or using one (core/improvise.RIGGING, or "how do I…"), or are about a bought heater's
     cost or a repair (`NOT_THESE`): the safety stops
     first, each part's use and limits, then the rise on a clear summer's and winter's day for the tank and glass
     he said (a 40-gallon tank under about 16 sq ft of glass unless said; a drum as a solar shower), and the night's
@@ -94,7 +94,8 @@ def rig_hot_water(words: str) -> Optional[str]:
     said = str(words or "")
     from core.improvise import RIGGING
 
-    if not HEAT.search(said) or NOT_THESE.search(said) or not re.search(RIGGING, said, re.I):
+    if not HEAT.search(said) or NOT_THESE.search(said) or not (
+            re.search(RIGGING, said, re.I) or re.search(r"\bhow (?:do|would|can|could|should) (?:i|we)\b", said, re.I)):
         return None
     low = said.lower().replace(",", "")
     parts = sp.find(HEAT.sub(" ", said))  # "solar water heater" isn't an old water heater's tank

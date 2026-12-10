@@ -69,3 +69,5 @@ core/build_calcs.py rather than by the model.
 - A safety stop that applies is always said, before the how.
 - Drinking water is the strictest case: anything that touched fuel, antifreeze, solder or chemicals isn't for it.
 - Read only: these tools change nothing, so their tier is `observe`.
+
+**Salvage sweep (2026-12-10).** Forty everyday salvage questions went through whole turns with a stubbed model. Ten that the code could answer went to the model and now reach it: two-sentence water questions, water with no power (which now names the ways that need none: a ram pump, a pitcher pump within about 20 ft, a deep-well hand pump or a bucket), power from pedalling, heating water with the sun, and asking about a part another way (cutting a propane tank open, old laptop batteries, an IBC tote, a whole washing machine). Car batteries in the plural are found too. `tests/test_salvage_sweep.py`. Still going to the model: blade size, "is my place windy enough", progress on a build, an alternator's charging speed, roof rain and a car-battery bank.

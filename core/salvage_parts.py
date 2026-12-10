@@ -224,7 +224,7 @@ PARTS: tuple[Part, ...] = (
          dangers=("a spinning wheel and belt: a guard, and nothing loose near it",),
          rpm=(200, 300), watts=100),
     Part("car_battery", "a car battery",
-         ("car battery", "truck battery", "12 ?v(?:olt)? battery", "battery"),
+         ("car batter(?:y|ies)", "truck batter(?:y|ies)", "12 ?v(?:olt)? battery", "battery"),
          "drive", "a 12 V lead-acid starting battery, about 50 amp-hours, made for short bursts",
          needs=("a fuse within a foot of its positive post", "charging (a solar panel and controller, or the "
                 "vehicle)"),
@@ -234,7 +234,7 @@ PARTS: tuple[Part, ...] = (
                   "acid"),
          volts="12 V DC", watts=600, extras={"usable_wh": 300}),
     Part("washer_motor", "a washing machine's motor",
-         ("washing machine motor", "washer motor"),
+         ("washing machine motor", "washer motor", "washing machines?"),
          "drive", "an AC induction motor (about 1/3 to 1/2 hp, 1,725 rpm) in older machines; a direct-drive one in "
          "newer machines is a multi-pole motor that makes a good slow generator",
          needs=("mains power, wired with its start capacitor and a switch", "a pulley and a guard"),

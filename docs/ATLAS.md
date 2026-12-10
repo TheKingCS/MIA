@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2372 files, 489,588 lines; 2372 files describe themselves; 25,834 of 25,980 classes and functions are documented.
+2373 files, 489,672 lines; 2373 files describe themselves; 25,839 of 25,985 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-902 files, 269,356 lines; 12,552 of 12,630 classes and functions documented
+902 files, 269,383 lines; 12,552 of 12,630 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1206,7 +1206,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1051 files, 134,745 lines; 10,842 of 10,910 classes and functions documented
+1052 files, 134,802 lines; 10,847 of 10,915 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1979,6 +1979,7 @@
 - `tests/test_salvage_ram_path.py`: Build a ram pump (core/salvage_ram_path.py, DEC-0310's staged walkthroughs): the staged build is whole and his words find it and start it; each stage is finished by evidence (the fall to the ram and the gallons a minute delivered counted, the rest said) before the next; its safety lines (the water's
 - `tests/test_salvage_rocket_path.py`: Build a rocket cookstove (core/salvage_rocket_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the minutes a gallon takes to boil counted, the rest said) before the next; its safety lines (outdoors o
 - `tests/test_salvage_solar_heat_path.py`: Build a solar water heater (core/salvage_solar_heat_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the day's rise in °F counted, the rest said) before the next; its safety lines (a relief valve and
+- `tests/test_salvage_sweep.py`: A sweep of everyday salvage questions (2026-12-10): each one reaches the code that answers it.
 - `tests/test_salvage_water_path.py`: Rig water from salvage (core/salvage_water_path.py, DEC-0310 S2): the staged build is whole and his words find it; each stage is finished by evidence (the depth he measured and the flow he timed are counted, the rest said) before the next; its safety lines are in its lessons, not left to the model; 
 - `tests/test_salvage_wind_path.py`: Build a windmill from salvage (core/salvage_wind_path.py, DEC-0310 S3): the staged build is whole and his words find it; each stage is finished by evidence (his average wind, the generator's volts spun at a known speed and the first charge's amps are counted, the rest said) before the next; its safe
 - `tests/test_savings_goals.py`: Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them. MIA only counts: nothing here moves money. And the second Fable 
