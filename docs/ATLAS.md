@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2366 files, 488,849 lines; 2366 files describe themselves; 25,807 of 25,953 classes and functions are documented.
+2368 files, 489,024 lines; 2368 files describe themselves; 25,811 of 25,957 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-899 files, 268,880 lines; 12,542 of 12,620 classes and functions documented
+900 files, 268,993 lines; 12,542 of 12,620 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -672,6 +672,7 @@
 - `core/saga.py`: The Chronicle Archive for *MIA: The Chronicles* (DEC-0084; Zac and ChatGPT, H-0081: "a dedicated structure that continuously gathers and organizes information that could become part of future comic issues"; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 7). Not `core/chronicle.py`: that's each pers
 - `core/saga_actions.py`: The moments kept for the Chronicles (core/saga.py, DEC-0084), seen and decided without voice (2026-11-09, DEC-0125). "Remember this for the Chronicles" keeps a moment private until the person marks it; this gives the Chronicle page the list (`kept_moments`) and one action, `saga.mark`, that marks on
 - `core/salvage_filter_path.py`: Build a sand water filter from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, the filter first because safe water matters most). Five stages, each finished by evidence before the next: choose the water and the con
+- `core/salvage_hydro_path.py`: Build a creek generator from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, and the creek's power, S6). Four stages, each finished by evidence before the next: measure the creek's fall and flow and check the water
 - `core/salvage_parts.py`: What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in numbers, what it's good for, what it must never be used for, its dangers 
 - `core/salvage_pedal_path.py`: Build a pedal generator from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds). Four stages, each finished by evidence before the next: choose the generator and test it, mount the bike and the roller, wire the diode,
 - `core/salvage_rocket_path.py`: Build a rocket cookstove from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, after the sand filter). Four stages, each finished by evidence before the next: choose a safe spot and safe materials, size and cut the 
@@ -1203,7 +1204,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1048 files, 134,482 lines; 10,825 of 10,893 classes and functions documented
+1049 files, 134,544 lines; 10,829 of 10,897 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1970,6 +1971,7 @@
 - `tests/test_saga.py`: The Chronicle Archive (DEC-0084, core/saga.py): story material found in the real records by rule, joined only by Zac, personal moments never in the repo.
 - `tests/test_saga_actions.py`: The moments kept for the Chronicles on the Chronicle page (core/saga_actions.py, 2026-11-09): listed newest first with the marks they don't have yet, marked through saga.mark (only "series" approves one for the comic), refused for an unknown moment or privacy, and shown on the Chronicle page's data.
 - `tests/test_salvage_filter_path.py`: Build a sand water filter (core/salvage_filter_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the gallons an hour it gives and the days it has ripened are counted, the rest said) before the next; i
+- `tests/test_salvage_hydro_path.py`: Build a creek generator (core/salvage_hydro_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the creek's fall and flow and the first amps counted, the rest said) before the next; its safety lines (th
 - `tests/test_salvage_pedal_path.py`: Build a pedal generator (core/salvage_pedal_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the generator's volts for each 1,000 rpm and the charging amps counted, the rest said) before the next; it
 - `tests/test_salvage_rocket_path.py`: Build a rocket cookstove (core/salvage_rocket_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the minutes a gallon takes to boil counted, the rest said) before the next; its safety lines (outdoors o
 - `tests/test_salvage_solar_heat_path.py`: Build a solar water heater (core/salvage_solar_heat_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the day's rise in °F counted, the rest said) before the next; its safety lines (a relief valve and
