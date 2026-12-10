@@ -186,8 +186,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "and yourself to shelter if you can. If they aren't breathing normally, start CPR right away; lightning stops "
      "the heart, and CPR often brings it back. Then look for burns where it went in and out."),
     ("flood", re.compile(r"\b(?:stuck|trapped|caught|stranded) (?:in|by) (?:the )?(?:flood\w*|rising water|high water)\b|"
-                         r"\b(?:creek|river|water|flood ?water)\b.{0,20}\b(?:rising|coming) (?:into|in) (?:the |our |my )?"
-                         r"(?:house|home|basement|trailer)\b|\bwater is (?:coming|rising) (?:into|in) the (?:house|car)\b"),
+                         r"\b(?:creek|river|flood ?water|the flood)\b.{0,20}\b(?:rising|coming) (?:into|in) (?:the |our |my )?"
+                         # never a basement taking water (core/home_urgent's, the shutoff and the pump)
+                         r"(?:house|home|trailer)\b|\bwater is (?:rising|coming) (?:into|in) the car\b"),
      "Get to the highest floor; never into an attic you can't get out of (take something to break through the roof "
      "if you must go up). Don't walk or drive through moving water: 6 inches knocks a person down and a foot "
      "floats a car. Turn off the power at the main only if you're dry and not standing in water. In a car with water "
