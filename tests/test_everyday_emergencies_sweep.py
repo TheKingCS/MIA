@@ -25,6 +25,12 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
          "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
          "is my blood pressure of 120 over 80 good", "there's a bat in the barn",
+         # beside the sixth sweep's words (2026-12-10)
+         "please help my son with his homework", "emergency fund", "what goes in an emergency kit",
+         "my computer crashed", "we crashed at my moms", "i crashed on the couch", "the cows are down in the field",
+         "my dad is grey haired", "my dads hair is grey", "she cant talk right now", "she cant talk on the phone",
+         "he hit his head on the shelf", "my hand is cut", "its my heart that wants this",
+         "someone help my son learn to ride", "he crashed his bike yesterday but hes fine",
          # beside the fifth sweep's words (2026-12-10)
          "i cant wake him up for school", "the generator is running fine", "my eye glasses are dirty",
          "i ate some berries off the bush, are they safe", "im pregnant and craving pickles", "my hand is cold",

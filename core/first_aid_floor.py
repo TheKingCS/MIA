@@ -53,6 +53,10 @@ twitching, acting drunk without drinking, mumbling and can't stand, sick after a
 eaten, pinned against a gate, an eye that can't see, a cold white leg, a pregnancy with spots or a terrible headache,
 a dog's bite to the face, a low sugar that can't swallow, and shivering hard with slurring. These are each kind's first
 alternative.
+A sixth, said in a panic (14 of 40): "emergency" alone, "pls help my baby" (never with homework), "dad down in the
+barn", "blood wont stop", "hit his head bad", "fell cant get up", "my hand is cut bad", "its my heart", "we crashed"
+(never on the couch, at mom's or yesterday), "my dad is grey" (never grey-haired), "she cant talk" (never right now)
+and "he cant move his arm".
 
 **What she says** (`reply`): fixed, human-written words: call the emergency number first (by his country,
 core/region.py, never a number that might be wrong), then the first thing to do now for each kind that matched, most
@@ -268,7 +272,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                              r"\b(?:trouble|hard time|struggling|having a hard time) breathing\b|\bhard to breathe\b"),
      "Sit them upright, leaning a little forward, and keep them calm. If they have a rescue inhaler, help them use it "
      "as it's prescribed. Loosen anything tight. If their lips go blue or they can't speak, tell the operator."),
-    ("bleeding", re.compile(r"\b(?:won'?t|will not|can'?t|doesn'?t|isn'?t|not) stop(?:ping)? bleeding\b|"
+    ("bleeding", re.compile(r"(?:\bblood (?:won'?t|will not|doesn'?t|isn'?t|is not) stop\w*|\bcut (?:bad|badly|deep|real bad|really bad|so bad)\b)|\b(?:won'?t|will not|can'?t|doesn'?t|isn'?t|not) stop(?:ping)? bleeding\b|"
                             r"\bbleeding (?:really |so |very )?(?:a lot|badly|bad|heavily|everywhere|out|hard)\b|"
                             r"\b(?:he|she|they|i|baby|it)(?:'s| is| am| are|'m|'re)? (?:still )?bleeding\b"
                             r"(?! (?:the|my|our|his|her|a) (?:brakes?|radiators?|lines?|air|pipes?|system|hydraulics))|"
@@ -296,7 +300,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "through, add more on top. If it's an arm or leg and pressure doesn't stop it, put a tourniquet (a belt or strip "
      "of cloth, tightened with a stick) 2 to 3 inches above the wound, tight until the bleeding stops, and note the "
      "time."),
-    ("injury", re.compile(r"\bfell (?:off|out of|from|through|down)\b.{0,30}\b(?:roof|ladder|hayloft|loft|barn|tree|"
+    ("injury", re.compile(r"(?:\bhit (?:his|her|my|their) head (?:bad|hard|really hard|really bad|so hard)\b|\bfell\b.{0,20}\bcan'?t get up\b|\b(?:we|i|he|she|they) (?:just )?crashed\b(?!.{0,25}\b(?:computer|app|server|game|couch|bed|sofa|party|early|for the night|at (?:my|his|her|their|a|the)|on (?:the|my|his|her)|out|hard after|yesterday|last (?:week|night|year|month)|ago|but (?:he|she|they|i|we)(?:'?s|'?re| is| are| was| were| am|'?m)? (?:fine|ok|okay|alright|all right)))|\bcrashed (?:the |my |his |her |our )?(?:car|truck|bike|motorcycle|four.?wheeler|atv|tractor|side by side|ute)\b(?!.{0,40}\b(?:yesterday|last (?:week|night|year|month)|ago|but (?:he|she|they|i|we)(?:'?s|'?re| is| are|'?m)? (?:fine|ok|okay|alright))))|\bfell (?:off|out of|from|through|down)\b.{0,30}\b(?:roof|ladder|hayloft|loft|barn|tree|"
                           r"horse|tractor|scaffold\w*|stairs|deer stand|tree stand)\b.{0,40}\b(?:can'?t (?:move|feel|get up)|"
                           r"hurt|neck|back|head|bleeding|bad)\b|\bcan'?t (?:move|feel) (?:his|her|their|my) (?:legs|arms|"
                           r"feet|neck)\b|\b(?:kicked|stomped|butted) (?:him |her |me |them )?in the (?:head|chest|face|"
@@ -330,7 +334,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Keep the head and neck still, in line with the body. Press hard on any bleeding, keep them warm, and keep them "
      "talking."),
     # asked to call for help: she can't place the call, so she says so and the number at once (a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet)
-    ("call", re.compile(r"^\s*(?:please\s+|help\s+|someone\s+|somebody\s+)*call (?:911|999|112|000|111|an ambulance|"
+    ("call", re.compile(r"(?:^\W*(?:it'?s an |its an |this is an |we have an |there'?s an |i have an |i got an )?emergency\W*$|\b(?:pls|plz|please|someone|somebody|anyone) help (?:me,? )?(?:my|our|the) (?:baby|son|daughter|kid|child|husband|wife|dad|mom|father|mother|brother|sister|grandpa|grandma|friend|boy|girl|partner)\b(?!\s+(?:with|to|learn|study|find|pick|do|get|figure|understand|pack|clean|move)))|^\s*(?:please\s+|help\s+|someone\s+|somebody\s+)*call (?:911|999|112|000|111|an ambulance|"
                         r"the ambulance|for help|emergency|the paramedics)\b|\b(?:i|we|he|she|they) (?:need|needs) an "
                         r"ambulance\b|\b(?:somebody|someone|anybody|anyone) call (?:911|999|112|000|an ambulance|for help)\b|"
                         r"\bsend (?:an ambulance|help)\b|\b(?:i feel like|i think) i'?m dying\b(?! (?:of|from) (?:boredom|laughter|laughing|"
@@ -380,7 +384,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"not making sense|passed out|collapsed|throwing up)\b"),
      "Move them somewhere cool, and cool them fast: cold water over the body, or wet cloths and a fan, ice packs at "
      "the neck, armpits and groin. Nothing to drink unless they're fully awake."),
-    ("stroke", re.compile(r"(?:\bacting drunk\b.{0,40}\b(?:hasn'?t|has not|hadn'?t|didn'?t|not|never) (?:been )?(?:had a )?drink\w*|\bmumbl\w*\b.{0,30}\bcan'?t (?:stand|walk|get up)\b)|\bcan'?t (?:talk|speak) (?:right|properly|straight|clearly)\b|\b(?:his|her|their) (?:arm|leg|hand|"
+    ("stroke", re.compile(r"(?:\b(?:he|she|they|dad|mom|my (?:dad|mom|son|daughter|husband|wife|kid|baby|brother|sister|grandpa|grandma|father|mother|friend|boy|girl|partner|uncle|aunt)|grandpa|grandma|the baby) (?:suddenly )?(?:can'?t|cannot|can not) (?:talk|speak)\b(?!\s+(?:right now|now|to|on|at|because|until|till|today|tonight|yet|french|spanish|english|well|much|loud))|\b(?:can'?t|cannot) (?:move|lift|feel) (?:his|her|their) (?:arm|leg|hand|face|side)\b)|(?:\bacting drunk\b.{0,40}\b(?:hasn'?t|has not|hadn'?t|didn'?t|not|never) (?:been )?(?:had a )?drink\w*|\bmumbl\w*\b.{0,30}\bcan'?t (?:stand|walk|get up)\b)|\bcan'?t (?:talk|speak) (?:right|properly|straight|clearly)\b(?! now)|\b(?:his|her|their) (?:arm|leg|hand|"
                           # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone
                           # quiet; someone else's limb gone weak, or one's own suddenly, never a leg asleep from sitting
                           r"side) (?:is |went |feels |is all )(?:weak|limp|numb|dead)\b|\b(?:my )?(?:arm|leg|hand|side) "
@@ -406,7 +410,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\bone side (?:of (?:his|her|their|my) (?:face|body) )?(?:is )?(?:numb|weak|drooping)\b"),
      "Note the time it started: the hospital needs it. Keep them lying down with the head a little raised, and give "
      "nothing to eat or drink. If they stop responding and aren't breathing normally, start CPR."),
-    ("heart", re.compile(r"(?:\b(?:gone|went|turned|looks?|is|he'?s|she'?s) (?:all |really |so )?(?:grey|gray|ashen|pale)\b.{0,20}\b(?:sweaty|clammy)\b)|\bchest (?:is killing me|is crushing|feels crushed|feels like (?:an elephant|something heavy|"
+    ("heart", re.compile(r"(?:^\W*(?:it'?s|its) (?:my|his|her) heart\W*$)|(?:\b(?:gone|went|turned|looks?|is|he'?s|she'?s) (?:all |really |so )?(?:grey|gray|ashen|pale)\b.{0,20}\b(?:sweaty|clammy)\b)|\bchest (?:is killing me|is crushing|feels crushed|feels like (?:an elephant|something heavy|"
                          # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
                          r"it'?s being))\b|\bsomething(?:'s| is) wrong with (?:my|his|her|their) heart\b|\b(?:i'?m having|i have|having|i got|"
                          r"i'?ve got|he'?s having|she'?s having|with) (?:bad |really bad |sharp )?chest pains?\b|"
@@ -423,7 +427,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Have them stop and sit down, resting; loosen anything tight. Tell the operator about any medicines they take: "
      "they may tell you to have them chew an aspirin. If they stop responding and aren't breathing normally, start "
      "CPR."),
-    ("unconscious", re.compile(r"(?:\bstaring\b.{0,30}\bwon'?t (?:answer|respond)\b|\b(?:can'?t|cannot|couldn'?t) wake (?:him|her|them|my \w+|dad|mom|the baby)\b(?!.{0,30}\b(?:for school|in the morning|for work|on time|before noon|up early))|\b(?:a |some |this )?(?:guy|man|woman|person|someone|somebody|kid|lady) (?:is )?(?:lying|laying|passed out|collapsed|down) (?:in|on) the (?:road|street|ground|sidewalk|ditch|highway)\b)|(?<!\bphone )(?<!\bcomputer )(?<!\blaptop )(?<!\bscreen )(?<!\btablet )(?<!\bapp )"
+    ("unconscious", re.compile(r"(?:\b(?:he|she|they|dad|mom|my (?:dad|mom|son|daughter|husband|wife|kid|baby|brother|sister|grandpa|grandma|father|mother|friend|boy|girl|partner|uncle|aunt)|grandpa|grandma|the baby)(?:'s| is)? (?:down|collapsed) (?:in|on|by|at) the (?:barn|floor|field|ground|yard|shop|pasture|kitchen|bathroom|driveway|garage|woods)\b|\b(?:he|she|they|dad|mom|my (?:dad|mom|son|daughter|husband|wife|kid|baby|brother|sister|grandpa|grandma|father|mother|friend|boy|girl|partner|uncle|aunt)|grandpa|grandma|the baby)(?:'s| is| looks?) (?:all |really )?(?:grey|gray|ashen)\b(?!\s*(?:-?haired|hair|bearded)))|(?:\bstaring\b.{0,30}\bwon'?t (?:answer|respond)\b|\b(?:can'?t|cannot|couldn'?t) wake (?:him|her|them|my \w+|dad|mom|the baby)\b(?!.{0,30}\b(?:for school|in the morning|for work|on time|before noon|up early))|\b(?:a |some |this )?(?:guy|man|woman|person|someone|somebody|kid|lady) (?:is )?(?:lying|laying|passed out|collapsed|down) (?:in|on) the (?:road|street|ground|sidewalk|ditch|highway)\b)|(?<!\bphone )(?<!\bcomputer )(?<!\blaptop )(?<!\bscreen )(?<!\btablet )(?<!\bapp )"
                                r"(?<!\bbank )(?<!\bprinter )(?<!\bmouse )(?<!\bpc )(?<!\btv )(?<!\bwebsite )"
                                r"\b(?:won'?t|will not|isn'?t|is not|not|doesn'?t) (?:respond|responding|"
                                # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
