@@ -22,6 +22,10 @@ Connect on the Marketing tab; optional packages rembg (background removal) and f
 before installing. Unchecked against the live APIs: Meta's comments, insights and Instagram photo upload, Pinterest's
 Trial sandbox and video upload, Etsy reviews. Facebook event pages show a sign-in wall, so a shared Facebook event
 keeps only what he types; MIA's gated browser could read them later.
+Zac's channels (2026-12-09): the Facebook Page is made; Instagram next, then Pinterest, Reddit and Etsy, maybe
+eBay later. Facebook, Instagram and Pinterest are built (docs/setup/CONNECT_FACEBOOK_AND_PINTEREST.md); Etsy reads
+orders and drafts listings once he makes an Etsy app (core/etsy_api.py). Reddit and eBay aren't built: plan them
+when he asks (check each one's API terms first; Reddit's communities mostly limit self-promotion).
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
