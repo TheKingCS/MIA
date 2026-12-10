@@ -6,7 +6,8 @@ Living off grid, the systems and their rules of thumb, in code (an off-grid swee
 model). `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
 where they matter): a composting toilet and humanure, greywater, rainwater for drinking, a wood stove's reach and its
 clearances and installing one, lithium against lead-acid batteries, panels in series or parallel, net metering,
-heating and keeping food cold without the grid, a spring house, building a root cellar, a solar oven, a rocket stove,
+heating and keeping food cold without the grid, the cords a winter takes, water made safe by sunlight, an
+outhouse's siting, keeping meat without a fridge, finding water on his land and how deep a well goes, storing gasoline, a spring house, building a root cellar, a solar oven, a rocket stove,
 the cheapest way to build, and a shed's permit.
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
@@ -100,6 +101,59 @@ RULES = (
      "cooler sunk in a creek; a zeer pot (a clay pot in a wet, sand-filled pot) that cools by evaporation in dry heat; "
      "ice harvested in winter and kept in sawdust in an ice house; a cold room or porch box in winter; and a propane "
      "fridge where you want the real thing. Meat and milk need under 40 F, so check with a thermometer."),
+    # a survival sweep, 2026-12-10: each went to the model
+    (r"\b(?:how many|how much)\b[^?]*\bcords?\b[^?]*\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?|winter|year|season)\b|"
+     r"\b(?:wood[- ]?(?:burning )?stoves?|woodstoves?)\b[^?]*\b(?:how many|how much)\b[^?]*\bcords?\b",
+     "Cords a winter, the usual range: heating a whole house with a wood stove in a cold winter takes about 4 to 8 "
+     "cords; a mild winter, a small tight house or a stove beside a furnace, about 2 to 4. Dry wood (under 20% "
+     "moisture, split and stacked a year) gives far more heat a cord than green, and oak or hickory more than pine. "
+     "Tell me \"I burn about 4 cords a winter\" and I'll set it against the firewood you've logged."),
+    (r"\b(?:sunlight|sun ?light|the sun|sodis|solar disinfection)\b[^?]*\b(?:purif\w*|disinfect\w*|clean|safe|treat)\b"
+     r"[^?]*\bwater\b|\b(?:purif\w*|disinfect\w*|clean|treat)\b[^?]*\bwater\b[^?]*\b(?:sunlight|sun ?light|the sun|"
+     r"sodis)\b",
+     "Water made safe by sunlight (SODIS, the WHO's and the CDC's method): clear water only (let it settle or filter "
+     "it through cloth first), in clear plastic PET bottles of 2 liters or less with the labels off, laid on their "
+     "side in full sun for 6 hours, or 2 days in a row when it's more than half cloudy. It kills most germs but not "
+     "chemicals, and it doesn't work in rain or with cloudy water: then boil it a full minute, or 8 drops of plain 6% "
+     "bleach a gallon and 30 minutes."),
+    (r"\b(?:outhouse|privy|pit toilet|pit latrine|latrine)s?\b",
+     "An outhouse (a pit privy): ask your county health department first, since many counties don't allow one or "
+     "need a permit. Site it at least 100 ft from any well, spring or creek and downhill of them, and never where the "
+     "water table comes within a few feet of the pit's bottom; a pit about 3 to 5 ft deep, the hole's top ringed and "
+     "sealed so rain runs away from it, a tight seat lid and a screened vent pipe to keep flies out. A scoop of "
+     "sawdust, ash or lime after each use keeps the smell down; when it fills to about 2 ft from the top, fill it "
+     "with soil and move the house. A composting toilet is the other way (\"how do I make a compost toilet\")."),
+    (r"\b(?:store|storing|keep|keeping|stockpil\w*|long[- ]term)\b[^?]*\b(?:gasoline|gas|diesel|fuel)\b(?![^?]*\b(?:bill|"
+     r"prices?|mileage|furnace|line|grill)\b)|\b(?:gasoline|diesel)\b[^?]*\b(?:last|keep|go bad|shelf life|store)\b",
+     "Storing gasoline: in approved red fuel cans (yellow for diesel, blue for kerosene), filled about 95% to leave "
+     "room to expand, with a fuel stabilizer added when it's fresh. Untreated gas starts to go stale in about 3 to 6 "
+     "months; stabilized, about a year or two (the stabilizer's label says). Keep it in a detached shed or garage, "
+     "never in the house or a basement, out of the sun and away from pilot lights, sparks and the water heater; most "
+     "fire codes limit how much you keep at a home (often about 25 gallons). Use the oldest first and refill, so it "
+     "rotates."),
+    (r"\b(?:preserv|keep|stor|save)\w*\b[^?]*\b(?:meat|beef|pork|venison|deer|chicken|fish)\b[^?]*\bwithout (?:a fridge|"
+     r"refrigeration|a freezer|power|electricity)\b",
+     "Keeping meat without a fridge, the safe ways: pressure canning (a pressure canner only, never a water bath, by "
+     "a tested USDA or Ball recipe: \"how long do I pressure can beef?\"); jerky, the meat heated to 160 F (165 F "
+     "for poultry) before or after drying, as the USDA says, then dried hard; a salt cure or a cure and smoke only by "
+     "a tested recipe with the curing salt it names, since a guessed cure can grow botulism; and outdoors in winter, "
+     "frozen only while it stays below freezing day and night. Meat left warm more than 2 hours (1 above 90 F) goes "
+     "to the dogs or the compost, not the table."),
+    (r"\bfind\w*\b[^?]*\bwater\b[^?]*\b(?:land|property|place|acres?|ground|farm)\b|\bwhere\b[^?]*\b(?:dig|drill)\b[^?]*"
+     r"\bwell\b",
+     "Finding water on your land: the ground tells you first (a spring, wet spots that stay green in a dry spell, "
+     "cattails, willows and low ground); your neighbours' wells and how deep they went; and your state's well-log "
+     "records, where drillers file each well's depth and yield, by location. A licensed well driller or the county "
+     "extension office can read those for your spot. Dowsing has never held up in a test, so spend the money on the "
+     "records. A spring you find can be boxed: \"teach me how to build a spring box\"."),
+    # never his own well's depth ("how deep is my well?"): that's his records'
+    (r"\bhow deep\b(?![^?]*\b(?:is|was) (?:my|our|the) well\b)[^?]*\bwells?\b",
+     "How deep a well goes is set by your water table, not a rule: your state's well-log records and your "
+     "neighbours' wells show how deep the water is near you, and a drilled well goes through it into rock or gravel "
+     "that yields year round (often 100 to 400 ft, sometimes far less). A hand-dug or driven well only works where "
+     "water is shallow (under about 25 ft) and is the easiest to foul, so it needs a sealed cap and a yearly test. "
+     "Never go down into a dug well or a hole deeper than your waist without shoring and someone watching up top: "
+     "walls cave in and the air at the bottom can lack oxygen."),
     (r"\bspring ?house\b",
      "A spring house is a small stone or wood building over a spring or its outflow, where the cold water (about 50 "
      "F, year round) runs through a trough or a shallow pool; crocks of milk, butter and meat set in the water keep "

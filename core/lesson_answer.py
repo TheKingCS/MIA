@@ -308,7 +308,9 @@ NOT_ASKS = {
                                           r"\bchoos\w*\b|\breplac\w*\b|\bwhich chain ?saw\b|\bbest chain ?saw\b"),
     ("bushcraft", "fire"): re.compile(r"\bfire\s*(?:pit|place|insurance|extinguisher|alarm|department|ant)s?\b|"
                                       r"\bfireplace\b|\bfire\s+(?:the|an?)\s+\w+"),
-    ("bushcraft", "water"): re.compile(r"\b(?:tank|cistern|aquaponics|pool|hot tub|aquarium|fish|pond|well|softener|"
+    # water made safe by sunlight is core/offgrid_rules' SODIS, never boiling (a survival sweep, 2026-12-10)
+    ("bushcraft", "water"): re.compile(r"\b(?:sunlight|sun ?light|the sun|sodis|solar disinfection|tank|cistern|aquaponics|"
+                                       r"pool|hot tub|aquarium|fish|pond|well|softener|"
                                        r"heater|bath|dishwasher|radiator)s?\b|"
                                        # the kitchen and the house (the Fable review, 2026-11-25)
                                        r"\b(?:pasta|noodles|rice|eggs?|coffee|tea|basement|flood\w*|leak\w*|carpet|"

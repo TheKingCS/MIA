@@ -6,7 +6,8 @@ When something on the place won't work or the power's out, the usual checks in o
 times, 2026-12-02: each went to the model). `fix_rule` answers by what his words ask (`RULES`, each needing its own
 subject): a generator or a small engine (chainsaw, mower, tiller) that won't start, a wood stove that smokes into
 the house, keeping the house warm without power (carbon monoxide first), a backup plan for the well and water in an outage, how long to boil water, how long stored
-water keeps, and what goes in a first aid kit.
+water keeps, where a generator may run and how it may power the house, keeping pipes from freezing, charging a
+phone and cooking with the power out, and what goes in a first aid kit.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
 house's wiring said with its danger. Read only.
@@ -90,6 +91,46 @@ RULES = (
      "Store-bought bottled water: keep it until its date, cool and out of the sun (Ready.gov), and rotate it into "
      "use before then. Water you fill yourself, in clean food-grade containers away from sun and fumes: replace it "
      "every 6 months (Ready.gov); 8 drops of unscented 6% bleach a gallon keeps it from growing anything meanwhile."),
+    # the power out: a generator's place and its hookup, pipes, a phone, cooking (a survival sweep, 2026-12-10:
+    # each went to the model)
+    (r"\b(?:run|use|put|operate|keep|start|running|using)\b[^?]*\bgenerators?\b[^?]*\b(?:garage|inside|indoors|"
+     r"basement|porch|shed|barn|in the house|carport|crawl ?space)\b|\bgenerators?\b[^?]*\b(?:in|inside) (?:the |my |a |our )?"
+     r"(?:garage|basement|house|shed|barn)\b",
+     "No: never run a generator in a garage (even with the door open), a basement, a shed, a carport, a porch or "
+     "anywhere near a window or door. Outside, at least 20 ft from the house, with its exhaust pointed away from "
+     "every door, window and vent (the CDC's figure), dry under an open canopy if it rains. Carbon monoxide kills in "
+     "minutes without a smell: a battery carbon monoxide alarm in the house, and if anyone gets a headache, dizzy or "
+     "sick to their stomach, everyone out into fresh air and call 911."),
+    (r"\b(?:hook|hooking|connect|connecting|wire|wiring|tie|tying|plug|plugging|run|running)\b[^?]*\bgenerators?\b[^?]*\b(?:"
+     r"house|home|panel|breaker|wiring|outlet|dryer)\b|\bgenerators?\b[^?]*\b(?:to|into) (?:my |the |our )?(?:house|home|"
+     r"panel|breaker box|wiring)\b|\bback ?feed\w*\b|\bsuicide cord\b",
+     "Two safe ways to power the house from a generator: heavy outdoor extension cords run from the generator to the "
+     "things you need (sized for the load: 12 gauge for most), or a transfer switch or an interlock kit with an inlet "
+     "on the outside wall, put in by a licensed electrician (it usually needs a permit). Never plug a generator into a "
+     "wall or dryer outlet (a \"suicide cord\"): it sends power back out the lines and can kill a line worker or a "
+     "neighbour, and can burn the generator and the house when the power comes back. The generator stays outside, "
+     "at least 20 ft from the house. " + _CO),
+    (r"\bpipes?\b[^?]*\bfreez\w*\b[^?]*\b(?:without (?:power|electricity|heat)|no (?:power|electricity|heat)|(?:power|"
+     r"electricity|heat) (?:is |goes |'s |went )?(?:out|off)|outage)\b|\b(?:power|electricity) (?:is |goes |'s |went )?out\b"
+     r"[^?]*\bpipes?\b[^?]*\bfreez",
+     "Keeping pipes from freezing with the power out: keep one room warm, open the cabinet doors under sinks on outside "
+     "walls, and let the faucets drip, hot and cold. If the house will sit below freezing for long: shut off the main "
+     "(know where it is now), open every faucet, drain the water heater with its power or gas off first, flush the "
+     "toilets, and put RV antifreeze in the drains and traps. Never thaw a pipe with an open flame: warm towels or a "
+     "hair dryer once the power is back. A pipe that has already burst: say \"a pipe burst\"."),
+    (r"\bcharg\w*\b[^?]*\b(?:phones?|cell|tablet|radio|laptop)\b[^?]*\b(?:without|no) (?:power|electricity)\b|"
+     r"\bcharg\w*\b[^?]*\b(?:phones?|cell|tablet|radio|laptop)\b[^?]*\b(?:power (?:is |goes |'s )?out|outage|off grid)\b",
+     "Charging a phone without power, in order: stretch it first (low power mode, screen dim, airplane mode when you "
+     "don't need it); a power bank charged ahead of time; a car's USB port or a 12 V adapter with the engine running "
+     "and the car outdoors, never in a closed garage; a folding solar panel with a USB port (about 20 W in sun "
+     "charges a phone in a few hours); a hand-crank radio or a pedal generator; or a battery power station. A radio "
+     "with spare batteries keeps the news coming when the phone is saved for calls."),
+    (r"\bcook\w*\b[^?]*\b(?:without (?:power|electricity)|no (?:power|electricity)|power (?:is |goes |'s )?out|outage)\b",
+     "Cooking without power: inside, only on top of a wood stove or in a fireplace with its flue open. Everything "
+     "else burns outdoors, away from windows: a camp stove, a grill, a propane burner or a rocket stove (\"teach me "
+     "to build a rocket stove\"), and a solar oven on a sunny day. Bring a pot to a boil, then wrap it in blankets "
+     "or a cooler (retained-heat cooking) to finish beans and rice with little fuel; canned food is already cooked. "
+     + _CO),
     (r"\b(?:first ?aid|first-aid|med(?:ical)?) kit\b",
      "A first aid kit for a homestead: adhesive bandages in sizes, gauze pads and rolls, a pressure bandage and a "
      "tourniquet (and learn to use it), medical tape, elastic wraps, butterfly closures, saline or clean water for "
@@ -110,16 +151,20 @@ def fix_rule(context, words: str = "") -> Optional[str]:
 
 
 def register_fix_rule_actions(registry) -> None:
-    """Registers fix_rule (the Garage's, in its maintenance domain): read only, his own words."""
+    """Registers fix_rule (the Garage's, in its maintenance domain): read only, his own words; asked with none of its
+    topics, it names them."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="fix_rule", domain="maintenance",
         description="What to check when a generator or small engine won't start or a wood stove smokes, keeping warm "
-                    "without power, boiling and storing water, a first aid kit.",
+                    "without power, boiling and storing water, where a generator may run and how to hook it to the "
+                    "house, keeping pipes from freezing, charging a phone and cooking with the power out, a first aid "
+                    "kit.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: fix_rule(c, str(a.get("question") or "")) or (
             "Which one? I know a generator or small engine that won't start, a smoking wood stove, keeping warm "
-            "without power, boiling or storing water, and a first aid kit."),
+            "without power, boiling or storing water, where a generator may run and how to hook it to the house, "
+            "pipes, charging a phone and cooking with the power out, and a first aid kit."),
         prompt_arg="question", trigger_phrases=("won't start", "stove smoking", "first aid kit")))

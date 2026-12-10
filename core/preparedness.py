@@ -229,22 +229,42 @@ _STAPLE = {r"rice|wheat|oats|flour|pasta|cornmeal|grains?": 0, r"beans|lentils|l
            r"powdered milk|dry milk|milk": 3, r"(?:cooking )?oil": 4, r"salt": 5}
 
 
+_SPAN_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "nine": 9}
+
+
+def _span(words: str) -> tuple[float, str]:
+    """Pure logic. (share of a year, how it's said) for the weeks or months his words name ("for a month", "two
+    weeks", "6 months"); a year when they name none (a survival sweep, 2026-12-10: "for a month" was a year)."""
+    found = re.search(r"\b(\d{1,2}|a|an|one|two|three|four|six|nine)\s+(months?|weeks?)\b", str(words or ""), re.I)
+    if not found:
+        return 1.0, "a year"
+    n = _SPAN_WORDS.get(found.group(1).lower()) or int(found.group(1))
+    if found.group(2).lower().startswith("week"):
+        return n * 7 / 365, ("a week" if n == 1 else f"{n} weeks")
+    return n / 12, ("a month" if n == 1 else f"{n} months")
+
+
 def _one_staple(words: str, people: int) -> Optional[str]:
-    """Pure logic. One staple's year for so many people (or the months said), from `YEAR_PER_ADULT`; None when his
-    words name none or several."""
+    """Pure logic. One staple's share for so many people over the span said (`_span`, a year unless said), from
+    `YEAR_PER_ADULT`, or two or three named together ("rice and beans") each with its own; None when his words name
+    none or more than three."""
     said = str(words or "")
     named = [(m.group(0).lower(), row) for pattern, row in _STAPLE.items()
              for m in [re.search(rf"\b(?:{pattern})\b", said, re.I)] if m]
     rows = {row for _w, row in named}
-    if len(rows) != 1:
+    if not rows or len(rows) > 3:
         return None
+    share, span = _span(said)
+    who = "you" if people == 1 else f"{people} people"
+    if len(rows) > 1:
+        lines = ", ".join(f"about {YEAR_PER_ADULT[r][1] * people * share:,.0f} {YEAR_PER_ADULT[r][2]} of "
+                          f"{YEAR_PER_ADULT[r][0]}" for r in sorted(rows))
+        cut = "" if span == "a year" else f", cut to {span}"
+        return (f"For {who} for {span}: {lines} (the basic food storage guide's amounts a person a year{cut}). Store it "
+                "cool, dry and dark, sealed, and eat from it so it rotates.")
     word, row = named[0]
     name, amount, unit = YEAR_PER_ADULT[row]
-    months = re.search(r"\b(\d{1,2}|six|three|nine)\s+months?\b", said, re.I)
-    share = ({"six": 6, "three": 3, "nine": 9}.get(months.group(1).lower()) or int(months.group(1))) / 12 if months else 1
-    span = f"{share * 12:g} months" if months else "a year"
     total = amount * people * share
-    who = "you" if people == 1 else f"{people} people"
     if row == 0 and word not in ("grains", "grain"):
         return (f"{word.capitalize()} is one of the grains: the basic guide stores about {amount:g} lb of grain a person "
                 f"a year, so about {total:,.0f} lb of grain for {who} for {span}. If {word} is your only grain, that's "
@@ -257,7 +277,8 @@ def _one_staple(words: str, people: int) -> Optional[str]:
 def year_supply(context, words: str = "") -> str:
     """For "how much food do I need to store for a year?": the basic year's storage (`YEAR_PER_ADULT`) for the people
     his words say (else `prepared.people`, 1 unless he's said), and how far his staples by weight go toward a year; one
-    staple asked on its own ("how much rice for a family of 4?") is its row (`_one_staple`)."""
+    staple asked on its own ("how much rice for a family of 4?"), or two or three together, is its row
+    (`_one_staple`); a span of weeks or months said ("for a month", `_span`) is its share of the year."""
     found = _PEOPLE.search(str(words or ""))
     if found:
         n = found.group("n").lower()
@@ -268,6 +289,13 @@ def year_supply(context, words: str = "") -> str:
     if one:  # one staple asked: its share of the year
         return one
     who = "you" if people == 1 else f"{people} people"
+    share, span = _span(words)
+    if span != "a year":  # a shorter span asked ("how much food should we store for a month?"): its share of the year
+        lines = ", ".join(f"{amount * people * share:,.0f} {unit} of {name}" for name, amount, unit in YEAR_PER_ADULT)
+        return (f"Basic storage for {who} for {span}: about {lines} (the long-standing 'basic four' guide's share, "
+                "about 2,500 calories a day; children need less). For a short span, food you already eat counts "
+                "most: canned and boxed food from your pantry, rotated, and water at a gallon a person a day. Store "
+                "it cool, dry and dark.")
     lines = ", ".join(f"{amount * people:,.0f} {unit} of {name}" for name, amount, unit in YEAR_PER_ADULT)
     kitchen = getattr(context, "kitchen", None)
     days, counted, _uncounted = food_days(kitchen.all_pantry_items() if kitchen is not None else [], people)

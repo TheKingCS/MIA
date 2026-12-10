@@ -4524,7 +4524,7 @@ _OWN_TOOLS = (
                               r"dress (?:a|my|the) (?:deer|elk|buck|doe)|what (?:caliber|calibre|cartridge|rifle)(?: is best)? "
                               r"(?:for|should i use for|do i need for) (?:a )?(?:deer|elk|hogs?|bear)|when (?:is|does) (?:deer|"
                               r"turkey|duck|elk|bear|hunting) season(?: open| start| begin)?|how (?:do|can|should) (?:i|we|you) "
-                              r"sharpen (?:a|my|the) (?:knife|knives|axe|hatchet|machete|blade)|how (?:do|can|should) (?:i|we|you) "
+                              r"sharpen (?:an?|my|the) (?:knife|knives|axe|hatchet|machete|blade)|how (?:do|can|should) (?:i|we|you) "
                               r"store (?:my )?(?:ammo|ammunition)|how (?:do|can|should) (?:i|we|you) (?:trap|snare|catch) (?:a |an )?"
                               r"(?:wild )?(?:rabbits?|squirrels?|raccoons?|coons?)|how (?:do|can) (?:i|we|you) set (?:a|up a) "
                               r"snare|how long can (?:you|a person|someone|people) (?:survive|live|go|last) without (?:water|"
@@ -4534,9 +4534,9 @@ _OWN_TOOLS = (
     ("offgrid_rule", re.compile(r"^(?=[^?]*\b(?:compost(?:ing)? toilets?|bucket toilets?|humanure|gr[ae]y ?water|rain ?water|"
                                 r"wood[- ]?(?:burning )?stoves?|woodstoves?|lithium|lifepo4|lead[- ]?acid|series|parallel|"
                                 r"net[- ]?meter\w*|off[- ]?grid|without (?:a fridge|electricity|power|refrigeration)|spring ?house|"
-                                r"root cellar|"
+                                r"root cellar|cords?|sunlight|sodis|find\w* water|how deep[^?]*\bwells?|dig a well|drill a well|outhouses?|privy|pit toilets?|latrines?|gasoline|diesel|"
                                 r"solar (?:oven|cooker)|rocket (?:stove|mass heater)|cheapest|permits?)\b)\s*(?:hey mia,? )?"
-                                r"(?:how (?:do|does|can|should|would|far|big|many|much) |what(?:'s| is| are) |can (?:i|we|you) |"
+                                r"(?:how (?:do|does|can|should|would|far|big|many|much|deep) |what(?:'s| is| are) |can (?:i|we|you) |"
                                 r"is |should (?:i|we) |do (?:i|we) need )[^?]{3,70}?\s*[?.!]*\s*$", re.I), True),
     # what she knows about a topic, from her own tools (core/capabilities.know_about, a sweep 2026-12-02: "about
     # goats" had asked which person)
@@ -4728,6 +4728,11 @@ _OWN_TOOLS = (
                             r"warm (?:without|with no) (?:power|electricity)|how (?:do|can) (?:i|we) (?:stay|keep) warm "
                             r"(?:if|when|in) (?:the|a) (?:power (?:goes |is )?out|power outage|blackout))\s*[?.!]*\s*$",
                             re.I), True),
+    # the power out: a generator's place and hookup, pipes, a phone, cooking (a survival sweep, 2026-12-10), only
+    # when core/fix_rules has the answer
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |our )?power(?:'s| is| went) out,? )?(?:how (?:do|can|should|would) "
+                            r"(?:i|we)|can (?:i|we)|is it (?:ok|okay|safe|alright) to|should (?:i|we))\b[^?]{0,120}\b(?:"
+                            r"generators?|pipes?|phones?|cook\w*|charg\w*)\b[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:(?:what (?:do|should|can) (?:i|we) do |what(?:'s| is) wrong )?(?:if |when |"
                             r"with )?(?:why )?(?:(?:won'?t|doesn'?t|isn'?t|is|does|will) )?)?(?:my |the |our )?(?:[a-z ]{0,15}?)"
                             r"(?:generator|chain ?saw|mower|lawn ?mower|weed ?eater|string trimmer|tiller|leaf blower|small "
@@ -4920,6 +4925,18 @@ _OWN_TOOLS = (
                                    r"(?:\d{1,2}|two|three|four|five|six) (?:people|of us)|us|me|my family|our family))?(?: "
                                    r"(?:for|to last) (?:a|one|1) year| (?:for|to last) (?:\d{1,2}|six|three|nine) months?)?"
                                    r"\s*[?.!]*\s*$", re.I), True),
+    # food or staples for weeks or months, and staples named together (a survival sweep, 2026-12-10: "how much food
+    # should we store for a month?" and "how much rice and beans for a family of 4 for a month?" went to the model)
+    ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?how much (?:food|(?:(?:white |brown )?(?:rice|wheat|oats|flour|pasta|"
+                                   r"beans|lentils|sugar|honey|salt|powdered milk|cooking oil))(?:(?:,| and| or|, and) "
+                                   r"(?:rice|wheat|oats|flour|pasta|beans|lentils|sugar|honey|salt|powdered milk|cooking "
+                                   r"oil)){0,2})(?: (?:do|should|would|will) (?:i|we) (?:need to )?(?:store|stock ?pile|"
+                                   r"put (?:away|by)|keep|need)(?: on hand)?)?(?: (?:for|to feed) (?:a family of (?:\d{1,2}|"
+                                   r"two|three|four|five|six)|(?:\d{1,2}|two|three|four|five|six) (?:people|of us)|us|me|"
+                                   r"my family|our family|the family))?(?: (?:for|to last) (?:\d{1,2}|a|an|one|two|three|"
+                                   r"four|six|nine) (?:weeks?|months?))(?: (?:for|to feed) (?:a family of (?:\d{1,2}|two|"
+                                   r"three|four|five|six)|(?:\d{1,2}|two|three|four|five|six) (?:people|of us)|us|me|my "
+                                   r"family|our family))?\s*[?.!]*\s*$", re.I), True),
     ("food_for_a_year", re.compile(r"^\s*(?:hey mia,? )?(?:how much food (?:do|should|would|will) (?:i|we) (?:need to )?"
                                    r"(?:store|stock ?pile|put (?:away|by)|keep)(?: (?:for|to last))? (?:a|one|1) year|how "
                                    r"much food storage (?:do|should|would) (?:i|we) need(?: for (?:a|one) year)?|"
