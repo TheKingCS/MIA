@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2362 files, 488,525 lines; 2362 files describe themselves; 25,799 of 25,945 classes and functions are documented.
+2364 files, 488,697 lines; 2364 files describe themselves; 25,803 of 25,949 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-897 files, 268,677 lines; 12,542 of 12,620 classes and functions documented
+898 files, 268,787 lines; 12,542 of 12,620 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -674,6 +674,7 @@
 - `core/salvage_filter_path.py`: Build a sand water filter from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, the filter first because safe water matters most). Five stages, each finished by evidence before the next: choose the water and the con
 - `core/salvage_parts.py`: What a salvaged part really is and can do (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S1): the parts a junkyard, a farm and a house are full of, each by the names people call it, with what it is, what it needs to run, its limits in numbers, what it's good for, what it must never be used for, its dangers 
 - `core/salvage_rocket_path.py`: Build a rocket cookstove from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds, after the sand filter). Four stages, each finished by evidence before the next: choose a safe spot and safe materials, size and cut the 
+- `core/salvage_solar_heat_path.py`: Build a solar water heater from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md: staged walkthroughs for the smaller builds). Four stages, each finished by evidence before the next: plan the spot and the load, strip and blacken an old water heater's tank, box
 - `core/salvage_water_path.py`: Rig water from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S2; Zac, 2026-12-10, on a truck's water pump for his well: "I would want her to be able to help me rig up devices and pull from other things"). Five stages, each finished by evidence before the ne
 - `core/salvage_wind_path.py`: Build a windmill from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S3; Zac, 2026-12-10, after "The Boy Who Harnessed the Wind": a windmill from junkyard parts, built "right And safely"). Five stages, each finished by evidence before the next: know the wind
 - `core/savings_goals.py`: Savings goals: what's saved toward each, and what that means a month and a paycheck (the house plan's step 4, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "help me have savings goals for builds", and "smart suggestions for me to be able to save each paycheck, monthly"). The goals li
@@ -1201,7 +1202,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1046 files, 134,361 lines; 10,817 of 10,885 classes and functions documented
+1047 files, 134,423 lines; 10,821 of 10,889 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1969,6 +1970,7 @@
 - `tests/test_saga_actions.py`: The moments kept for the Chronicles on the Chronicle page (core/saga_actions.py, 2026-11-09): listed newest first with the marks they don't have yet, marked through saga.mark (only "series" approves one for the comic), refused for an unknown moment or privacy, and shown on the Chronicle page's data.
 - `tests/test_salvage_filter_path.py`: Build a sand water filter (core/salvage_filter_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the gallons an hour it gives and the days it has ripened are counted, the rest said) before the next; i
 - `tests/test_salvage_rocket_path.py`: Build a rocket cookstove (core/salvage_rocket_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the minutes a gallon takes to boil counted, the rest said) before the next; its safety lines (outdoors o
+- `tests/test_salvage_solar_heat_path.py`: Build a solar water heater (core/salvage_solar_heat_path.py, DEC-0310's staged walkthroughs for the smaller builds): the staged build is whole and his words find it; each stage is finished by evidence (the day's rise in °F counted, the rest said) before the next; its safety lines (a relief valve and
 - `tests/test_salvage_water_path.py`: Rig water from salvage (core/salvage_water_path.py, DEC-0310 S2): the staged build is whole and his words find it; each stage is finished by evidence (the depth he measured and the flow he timed are counted, the rest said) before the next; its safety lines are in its lessons, not left to the model; 
 - `tests/test_salvage_wind_path.py`: Build a windmill from salvage (core/salvage_wind_path.py, DEC-0310 S3): the staged build is whole and his words find it; each stage is finished by evidence (his average wind, the generator's volts spun at a known speed and the first charge's amps are counted, the rest said) before the next; its safe
 - `tests/test_savings_goals.py`: Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them. MIA only counts: nothing here moves money. And the second Fable 

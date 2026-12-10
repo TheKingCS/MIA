@@ -56,6 +56,7 @@ core/build_calcs.py rather than by the model.
 | S8 | On the screen too (DEC-0125): Power's Salvage tab (web/power.js, core/web_power.salvage, /api/power/salvage): each build answered from what he types in its voice tool's own words, and what his land could give | built 2026-12-10 |
 | — | "Build a sand water filter" walkthrough (core/salvage_filter_path.py): water and container, wash and layer, outlet and flow (counted), ripening (days counted), disinfect and upkeep | built 2026-12-10 |
 | — | "Build a rocket cookstove" walkthrough (core/salvage_rocket_path.py): safe spot and materials, size and cut, insulate and set the pot's gap, light it and boil a gallon (minutes counted) | built 2026-12-10 |
+| — | "Build a solar water heater" walkthrough (core/salvage_solar_heat_path.py): spot and weight, strip and blacken the tank, box and tempered glass, relief and mixing valves and the day's rise (°F counted) | built 2026-12-10 |
 | — | Read more offline: each answer names the installed offline packs that cover the build (improvise.read_more) | built 2026-12-10 |
 
 ## Rules
