@@ -164,3 +164,24 @@
   --rgb-atmo-land: 85, 104, 42;  /* #55682a */
   --rgb-atmo-skills: 125, 69, 176;  /* #7d45b0 */
 }
+
+/* A light theme's headings and bars: no dark glow under the words, and a soft shadow, not a black smudge. */
+:root[data-light="1"] .hero h1, :root[data-light="1"] .hero .tagline { text-shadow: none; }
+:root[data-light="1"] .bottom-bar { box-shadow: 0 6px 18px rgba(var(--rgb-line), 0.18), 0 0 0 1px rgba(var(--rgb-line), 0.08); }
+
+/* Homestead (core/themes.py; the phone's business app always wears it, Zac 2026-12-10, from his concept pictures):
+   a page's header is a warm field at dusk, not an engineering plate: no corner brackets, scale or schematic, and a
+   meadow of the theme's own green, walnut and gold along its foot. A painting can take its place later. */
+:root[data-theme="homestead"] body[data-app] .hero::before,
+:root[data-theme="homestead"] body[data-app] .hero::after,
+:root[data-theme="homestead"] .plate-motif { display: none; }
+:root[data-theme="homestead"]:not([data-contrast="high"]) .hero {
+  background:
+    radial-gradient(120% 70% at 15% 125%, rgba(var(--rgb-accent), 0.42), transparent 62%),
+    radial-gradient(110% 60% at 90% 130%, rgba(var(--rgb-accent), 0.30), transparent 60%),
+    radial-gradient(80% 40% at 55% 118%, rgba(var(--rgb-accent-2), 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(var(--rgb-accent-3), 0.22), rgba(var(--rgb-panel), 0.96) 62%);
+  border: 1px solid rgba(var(--rgb-line), 0.24);
+}
+:root[data-theme="homestead"] .hero h1 { font-weight: 700; letter-spacing: 0; }
+:root[data-theme="homestead"] .hero .tagline { color: var(--accent); }

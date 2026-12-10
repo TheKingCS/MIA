@@ -59,7 +59,8 @@
   // A theme is data: tokens set on the page (every stylesheet follows), a material (themes.css) and the room's light
   // (web/nexus3d.js). It comes with the shell on every page; the last one is kept on this device so the next page
   // opens already themed, before the shell arrives. Meaning colours aren't tokens a theme can set (core checks).
-  const THEME_CACHE = "mia.theme";
+  // The business app (BusinessActivity.kt) keeps its own skin under its own key, so MIA's window never opens in it.
+  const THEME_CACHE = window.MIABusinessApp ? "mia.business.theme" : "mia.theme";
   let themeApplied = [];
   let themeNow = null;
   function applyTheme(theme, previewOnly) {
@@ -562,7 +563,9 @@
   function renderNav(shell) {
     shellData = shell;
     if (shell.orb) { orbLook = shell.orb; showPresence(); }  // WP-07: the orb's words and glyphs
-    if (shell.display && shell.display.theme) applyTheme(shell.display.theme);
+    const display = shell.display || {};
+    const theme = window.MIABusinessApp && display.business_theme ? display.business_theme : display.theme;
+    if (theme) applyTheme(theme);  // the business app always wears its own skin (core/themes.BUSINESS_THEME)
     document.body.classList.toggle("look-spatial", look() === "spatial");
     document.body.classList.toggle("look-cards", look() === "cards");
     if (window.MIASound) MIASound.configure(shell.sound);
