@@ -277,6 +277,16 @@ STARTERS: tuple[dict, ...] = (
      "source_url": "https://revenue.ky.gov", "source_title": "Kentucky Department of Revenue",
      "next_action": "Check whether what you sell (baked goods, honey, eggs, produce, wood goods) is taxable, whether "
                     "you must register, and how often you'd file (the state assigns it)."},
+    {"id": "ky_assumed_name", "title": "Kentucky assumed name (a sole proprietor's business name)",
+     "kind": "registration", "jurisdiction": "county", "authority": "Your county clerk", "state": "KY",
+     "source_url": "https://www.sos.ky.gov", "source_title": "Kentucky Secretary of State",
+     "next_action": "Selling under a name that isn't your own legal name: ask your county clerk about filing an "
+                    "assumed name certificate (the fee, and whether it renews), after checking the name is free."},
+    {"id": "fed_ein", "title": "An employer identification number (EIN) for the business", "kind": "registration",
+     "jurisdiction": "federal", "authority": "IRS", "source_url": "https://www.irs.gov/ein",
+     "source_title": "IRS: Employer identification number",
+     "next_action": "Optional for a sole proprietor with no employees, and free from the IRS: it keeps your Social "
+                    "Security number off vendor forms (W-9s) and a business bank account's paperwork."},
     {"id": "ky_home_processor", "title": "Kentucky home-based processor registration", "kind": "registration",
      "jurisdiction": "state", "authority": "Kentucky Department for Public Health, Food Safety Branch", "state": "KY",
      "source_url": "https://www.chfs.ky.gov", "source_title": "Kentucky Cabinet for Health and Family Services",
