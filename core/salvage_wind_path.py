@@ -136,4 +136,6 @@ PROGRAM = register(Program(
     "generator by the numbers, through balanced blades, a brake and a dump load, to a guyed tower charging your "
     "battery: a junkyard windmill, built safely.",
     ("build a windmill", "junkyard windmill", "homemade windmill", "homemade wind turbine", "build a wind turbine",
-     "windmill from salvage", "salvage windmill", "diy wind turbine", "make a windmill"), STAGES, plan=(30, 2)))
+     "windmill from salvage", "salvage windmill", "diy wind turbine", "make a windmill",
+     # plain words too, so "how far along am I with my windmill?" finds it (a sweep, 2026-12-10; no other course has them)
+     "windmill", "wind turbine"), STAGES, plan=(30, 2)))

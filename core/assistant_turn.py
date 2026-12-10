@@ -3059,7 +3059,10 @@ _OWN_TOOLS = (
                                   r"each|1) inch(?: of rain(?:fall)?)?)?|how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:i|we) "
                                   r"(?:collect|catch|harvest|save)(?: (?:off|from) (?:a|an|my|our|the) (?:\d[\d,]* ?(?:sq\.? ?"
                                   r"ft\.?|square[- ]f(?:oo|ee)t|sqft) )?(?:roof|barn roof|shed roof|metal roof))?(?: (?:a|each|per) "
-                                  r"(?:year|month))?|(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
+                                  r"(?:year|month))?|how much (?:rain ?water|rain|water) (?:can|could|would|will) (?:my|our|the|a|an) (?:\d[\d,]* ?(?:sq\.? ?"
+                                  r"ft\.?|square[- ]f(?:oo|ee)t|sqft) )?(?:roof|barn roof|shed roof|metal roof|house) (?:catch|"
+                                  r"collect|give|shed)(?: (?:a|each|per|in a) (?:year|month))?|"
+                                  r"(?:we|i) get (?:about |around )?\d+(?:\.\d+)? (?:inches|in) of rain"
                                   r"(?:fall)? (?:a|per|each) year(?: here)?|"
                                   # a roof's size said (a sweep, 2026-12-01: "how many gallons does a 1000 sq ft roof
                                   # collect?" went to the model)
@@ -3627,7 +3630,8 @@ _OWN_TOOLS = (
     ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?(?:how far (?:along )?am i (?:in|on|with) (?:my )?[a-z0-9' -]{3,30}?"
                                      r"|how am i (?:doing|coming along|getting on) (?:on|with|at) (?:my )?[a-z0-9' -]{3,30}?"
                                      r"|how(?:'s| is) (?:my )?[a-z0-9' -]{3,30}? (?:going|coming along|practice going)"
-                                     r"|where am i (?:at )?(?:in|on|with) (?:my )?[a-z0-9' -]{3,30}?)"
+                                     r"|where am i (?:at )?(?:in|on|with) (?:my )?[a-z0-9' -]{3,30}?"
+                                     r"|what(?:'s| is) (?:the )?next (?:step|stage) (?:on|in|for|with) (?:my )?[a-z0-9' -]{3,30}?)"
                                      r"(?: (?:practice|practicing|lessons?|course|learning|path))?(?: so far)?\s*[?.!]*\s*$",
                                      re.I), True),
     # what going fully off grid would cost, added up in code (a sweep, 2026-12-01: it went to the model); never "what's
@@ -3873,7 +3877,8 @@ _OWN_TOOLS = (
      True),
     # a homemade wind turbine from salvaged parts (core/improvise.rig_wind, DEC-0310 S3), only when it answers: building
     # or rigging one, never what a bought turbine makes (wind_power's)
-    ("rig_wind", re.compile(r"^(?![^?]*\bhow much\b)(?=[^?]*\b(?:build|building|make|making|rig|use|using|could|can|would|have|got)\b)[^?]{0,120}"
+    ("rig_wind", re.compile(r"^(?![^?]*\bhow much\b)(?=[^?]*\b(?:build|building|make|making|rig|use|using|could|can|would|have|got|"
+                            r"how (?:big|long|wide|large|tall|high)|windy enough)\b)[^?]{0,120}"
                             r"\b(?:wind ?(?:mill|turbine|generator|charger)s?|windmills?)\b[^?]{0,160}\s*[?.!]*\s*$",
                             re.I), True),
     # hot water from the sun out of salvaged parts (core/solar_heat.rig_hot_water, DEC-0310 S5), only when it answers
@@ -3905,7 +3910,9 @@ _OWN_TOOLS = (
     # a part asked about another way: cutting one open, using one for something, or one he has and asks what it's for
     # (a sweep, 2026-12-10; "I have" only with "what can I use…", so "I paid the bill… new battery" stays a job)
     ("salvage_part", re.compile(r"^\s*(?:hey mia,? )?(?:is it safe to (?:cut|open|drill|weld|take apart)(?: open| up| apart| "
-                                r"into)?|(?:what )?can (?:i|we) (?:use|do with|make (?:out of|from))|(?:i|we)(?:'ve| have)(?: got)?"
+                                r"into)?|(?:what )?can (?:i|we) (?:use|do with|make (?:out of|from))|how (?:many volts|many rpm|fast|much "
+                                r"(?:speed|rpm)) (?:does|do|should|must|would) (?:an? |my |the |old )?|how (?:do|can|could|would|should) "
+                                r"(?:i|we) (?:make|build|wire|set up)[^?]{0,40}\b(?:out of|from|with)|(?:i|we)(?:'ve| have)(?: got)?"
                                 r"(?=[^?]{0,120}\bwhat (?:can|could|should) (?:i|we) (?:use|do|make|build)))\b[^?]{0,80}\b(?:pumps?|motors?|"
                                 r"batter(?:y|ies)|barrels?|drums?|totes?|ibcs?|radiators?|water heaters?|treadmills?|"
                                 r"washing machines?|microwaves?|compressors?|satellite dish(?:es)?|solar panels?|18650s?|"
@@ -6563,7 +6570,8 @@ def _own_tool_for(context, said: str):
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
-    name, a learning path's progress only for one he's started, a
+    name, a learning path's progress only for one he's started (a salvage build
+    by its own name, "my windmill"), a
     soap's lye only for soap, a batch, his oils or an amount of oil (never "my drain oil clog"), meat, smoking and hanging only for an animal or cut
     core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
     eggs (never boiled eggs or egg salad), a good with no recipe of his at the market's price, buying or renting only for a tool it knows, a spacing only for a crop, pruning only for a fruit tree,
@@ -6854,8 +6862,10 @@ def _own_tool_for(context, said: str):
             if book is None or program is None or program.id not in book.started():
                 continue  # "how's my day going?", "how's the truck coming along?": never a learning path's
             if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
-                    or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)):
-                continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about
+                    or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)
+                    or program.id.startswith("salvage_")):
+                continue  # "my emergency fund", "my battery bank": a path's words, but no lesson asked about; a salvage
+                # build he started is the build itself ("how far along am I with my windmill?", a sweep 2026-12-10)
         if name == "garden_numbers":  # only for a crop the food plan has ("how many apples from one tree": the model's)
             from core import garden_facts as _gf
 

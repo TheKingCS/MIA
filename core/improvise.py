@@ -445,6 +445,9 @@ def rig_water(words: str, records: Optional[dict] = None) -> Optional[str]:
 
 
 WIND = r"\b(?:wind ?(?:mill|turbine|generator|charger|power)s?|windmills?|turbines?)\b"
+# a windmill asked about by its size or the site, with no rigging word ("how big should windmill blades be?",
+# "is my place windy enough for a windmill?"; a sweep, 2026-12-10)
+WIND_SIZING = r"\bhow (?:big|long|wide|large|tall|high)\b[^?]{0,40}\b(?:blades?|rotor|tower)\b|\bwindy enough\b"
 WIND_STOPS = (
     "The tower: raise it from the ground (a tilt-up tower on a hinge, held by guy wires) and never climb one while "
     "the rotor can turn; nobody stands within one and a half times its height while it goes up or comes down.",
@@ -541,12 +544,14 @@ def _generator_verdict(part: sp.Part, job: WindJob, diameter: float, volts: int)
 
 def rig_wind(words: str, records: Optional[dict] = None) -> Optional[str]:
     """Pure logic. A homemade wind turbine from the parts he named, or None when his words aren't about rigging
-    one: the safety stops first (`WIND_STOPS`, the battery's fuse), what came from his records (`records`,
+    one (or asking its blades', rotor's or tower's size, or whether his place is windy enough: `WIND_SIZING`): the safety stops first (`WIND_STOPS`, the battery's fuse), what came from his records (`records`,
     `land_records`: his average wind, battery volts and elevation, only where his words gave none), what the rotor catches at the wind he has (or at
-    10, 15 and 20 mph), the tower's height, each generator's verdict, the wire to the battery, and what's still
+    10, 15 and 20 mph), whether that's windy enough when he asks (below junk_pile.LOW_WIND_MPH weak, 10 mph or more
+    good), the tower's height, each generator's verdict, the wire to the battery, and what's still
     unknown."""
     said = str(words or "")
-    if not re.search(WIND, said, re.I) or not re.search(RIGGING, said, re.I) or re.search(NOT_RIGGING, said, re.I):
+    if not re.search(WIND, said, re.I) or not (re.search(RIGGING, said, re.I) or re.search(WIND_SIZING, said, re.I)) or \
+            re.search(NOT_RIGGING, said, re.I):
         return None
     parts = sp.find(said)
     job = wind_job(said)
@@ -565,12 +570,26 @@ def rig_wind(words: str, records: Optional[dict] = None) -> Optional[str]:
         month = wd.month_kwh(diameter, job.average_mph, cap, job.elevation_ft or 0)
         out.append(f"A {diameter:g} ft rotor at your {job.average_mph:g} mph average catches about {watts:,.0f} W in a "
                    f"steady wind and about {month:,.0f} kWh a month into the battery (homemade-rotor figures: about a "
-                   "quarter of the wind's power caught, about half of that reaching the battery).")
+                   "quarter of the wind's power caught; real wind's gusts carry about twice a steady wind's power, and "
+                   "about half of it reaches the battery).")
     else:
         rows = ", ".join(f"{wd.wind_watts(diameter, mph):,.0f} W at {mph} mph" for mph in (10, 15, 20))
         out.append(f"A {diameter:g} ft rotor catches about {rows} (double the wind is eight times the power, so the "
                    "site decides almost everything). What's your average wind? A year of an anemometer on site, or "
                    "your area's wind map, says.")
+    if re.search(r"\bwindy enough\b", said, re.I):  # asked whether his place is (a sweep, 2026-12-10)
+        from core.junk_pile import LOW_WIND_MPH
+
+        if not job.average_mph:
+            out.append(f"Windy enough means an average of about {LOW_WIND_MPH:g} mph or more where the rotor sits; below "
+                       "that a homemade turbine makes little, and 10 mph or more is good.")
+        elif job.average_mph < LOW_WIND_MPH:
+            out.append(f"At {job.average_mph:g} mph it's weak: below about {LOW_WIND_MPH:g} mph a homemade turbine makes "
+                       "little, so sun or a creek would likely give you more for the work.")
+        elif job.average_mph < 10:
+            out.append(f"At {job.average_mph:g} mph it's workable for a small battery charger; 10 mph or more is good.")
+        else:
+            out.append(f"At {job.average_mph:g} mph it's good wind for a homemade turbine.")
     if not job.diameter_ft:
         out.append(f"I've used a {diameter:g} ft rotor (three PVC or carved blades about {diameter / 2:g} ft long); "
                    "tell me yours.")
