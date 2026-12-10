@@ -334,8 +334,8 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The off-grid rule of thumb his words ask about (`RULES`), or the roof's first-flush or barrel sums
-    (`_roof_sums`), or None."""
+    """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
+    his words ask one, else the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
