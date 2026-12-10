@@ -27,10 +27,13 @@ credential file is never replaced, even one that won't open: the data key is wra
 would lock every sealed file until the recovery key was entered.
 
 **On MIA OS's portable drive** (DEC-0308: she boots from a USB SSD on any PC) the TPM is never used: a secret bound
-to one PC's chip would lock her files on every other PC. There `make` asks systemd for the drive's own key
-(`--with-key=host`: a key file under /var on the drive, which the drive's passphrase already encrypts), so the secret
-opens wherever the drive is opened. `portable()` says which: the image marks itself (`PORTABLE_MARK`, written by
-os/Containerfile), or `MIA_PORTABLE=1` for a test. A secret made before the mark still opens; it isn't remade.
+to one PC's chip would lock her files on every other PC. There `make` keeps the secret in a plain file only this user
+can read (`secret_file()`, ~/.config/mia/data-key.secret, mode 600) inside the drive's encrypted part, so the drive's
+passphrase is what protects it and it opens wherever the drive is opened. Not systemd's credentials: for a user's
+credential (`--user`) systemd ignores `--with-key=host` and binds it to the TPM when the PC has one (the two-PC test,
+run 48432583962: sealed on PC A, "wouldn't open" on PC B). `portable()` says which: the image marks itself
+(`PORTABLE_MARK`, written by os/Containerfile), or `MIA_PORTABLE=1` for a test. `find` reads the plain file first and
+then the credential file, so a secret made before the mark still opens; it isn't remade.
 
 What it can't do: a machine with no TPM and no disk encryption (the Pi as it ships) keeps the machine's key on the
 same drive as the data, so a drive read elsewhere can open both. There the protection is against a copy of MIA's
@@ -90,6 +93,21 @@ def credential_file() -> Path:
     return (Path(base).expanduser() if base else Path.home() / ".config") / "mia" / "data-key.cred"
 
 
+def secret_file() -> Path:
+    """Where the portable drive keeps the secret in plain form, beside `credential_file()`: data-key.secret, readable
+    by this user only, protected by the drive's encryption (see the module's opening)."""
+    return credential_file().with_name("data-key.secret")
+
+
+def kept_file() -> Path:
+    """The file this system's secret is (or would be) kept in: `secret_file()` on the portable drive, else
+    `credential_file()`; whichever of the two already exists wins, so an existing secret is never shadowed."""
+    for path in (secret_file(), credential_file()):
+        if path.exists():
+            return path
+    return secret_file() if portable() else credential_file()
+
+
 def _usable(secret: bytes) -> Optional[bytes]:
     """A secret as read, without the line end a tool may add; None when it's too short to be one."""
     secret = secret.strip()
@@ -103,7 +121,8 @@ def _run(args: list[str], given: Optional[bytes] = None) -> subprocess.Completed
 
 
 def find() -> tuple[Optional[bytes], str]:
-    """The unlock secret and "", or None and why there isn't one here (see the module's opening for the order)."""
+    """The unlock secret and "", or None and why there isn't one here: the service's copy, then the portable drive's
+    plain file (`secret_file()`), then systemd's credential file (see the module's opening)."""
     folder = (os.environ.get("CREDENTIALS_DIRECTORY") or "").strip()
     if folder:
         try:
@@ -113,9 +132,18 @@ def find() -> tuple[Optional[bytes], str]:
         if secret is not None:
             return secret, ""
     try:
-        path = credential_file()
+        path, plain = credential_file(), secret_file()
     except RuntimeError:  # no home folder to look in
         return None, "this system has nowhere to keep an unlock secret"
+    if plain.is_file():
+        try:
+            secret = _usable(plain.read_bytes())
+        except OSError:
+            secret = None
+        if secret is not None:
+            return secret, ""
+        log.error("The unlock secret in %s is empty, cut off or unreadable", plain)
+        return None, f"this drive's unlock secret ({plain.name}) is empty, cut off or unreadable"
     if shutil.which(TOOL) is None:
         return None, ("this system has nothing to keep an unlock secret with" if not path.is_file()
                       else f"{TOOL} isn't on this system to open {path.name}")
@@ -142,11 +170,16 @@ def has_tpm() -> bool:
 
 def make() -> Path:
     """Makes this machine's unlock secret and keeps it encrypted in `credential_file()`, then opens it again to be
-    sure it reads back. On the portable drive (`portable()`) it's sealed with the drive's own key, never a TPM. Returns the file. UnlockError when the system can't keep one, when a file is already there
-    (never replaced: see the module's opening), or when it didn't read back (the new file is then removed)."""
+    sure it reads back; on the portable drive (`portable()`) it's kept in `secret_file()` instead (`_make_plain`),
+    never through systemd or a TPM. Returns the file. UnlockError when the system can't keep one, when either file is
+    already there (never replaced: see the module's opening), or when it didn't read back (the new file is then
+    removed)."""
     path = credential_file()
-    if path.exists():
-        raise UnlockError(f"{path} is already there; it's never replaced, because the data key opens with it.")
+    for there in (path, secret_file()):
+        if there.exists():
+            raise UnlockError(f"{there} is already there; it's never replaced, because the data key opens with it.")
+    if portable():
+        return _make_plain(secret_file())
     if not supported():
         raise UnlockError(f"this system has no {TOOL} (it needs Linux with systemd 256 or later)")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -156,8 +189,7 @@ def make() -> Path:
         pass
     secret = secrets.token_hex(32).encode("ascii")
     try:
-        how = ["--with-key=host"] if portable() else []
-        done = _run(["--user", "encrypt", f"--name={NAME}", *how, "-", str(path)], given=secret)
+        done = _run(["--user", "encrypt", f"--name={NAME}", "-", str(path)], given=secret)
     except (OSError, subprocess.SubprocessError) as problem:
         raise UnlockError(f"{TOOL} couldn't be run ({type(problem).__name__})") from None
     if done.returncode != 0 or not path.is_file():
@@ -175,8 +207,36 @@ def make() -> Path:
     return path
 
 
+def _make_plain(path: Path) -> Path:
+    """The portable drive's secret: 32 random bytes as hex in `path`, made new (never over a file), readable by this
+    user only and flushed to the drive, then read back through `find_in_file`. UnlockError when it can't be."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.chmod(path.parent, 0o700)
+    except OSError:
+        pass
+    secret = secrets.token_hex(32).encode("ascii")
+    try:
+        handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        raise UnlockError(f"{path} is already there; it's never replaced, because the data key opens with it.") from None
+    except OSError as problem:
+        raise UnlockError(f"the drive couldn't keep the secret ({type(problem).__name__})") from None
+    try:
+        os.write(handle, secret)
+        os.fsync(handle)
+    finally:
+        os.close(handle)
+    back, why = find_in_file()
+    if back != secret:
+        path.unlink(missing_ok=True)
+        raise UnlockError(f"the new secret didn't read back ({why or 'it came back different'}); nothing was kept")
+    return path
+
+
 def find_in_file() -> tuple[Optional[bytes], str]:
-    """`find`, but only from the credential file (what a terminal uses), ignoring a service's own copy."""
+    """`find`, but only from the kept files (the portable drive's plain file, then the credential file: what a
+    terminal uses), ignoring a service's own copy."""
     kept = os.environ.pop("CREDENTIALS_DIRECTORY", None)
     try:
         return find()

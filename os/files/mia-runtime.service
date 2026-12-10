@@ -9,8 +9,8 @@
 # on (Zac's answer to Q-51: yes).
 #
 # Her unlock secret (core/key_unlock.py) is made at her first start, before she runs (ExecStartPre: once; never
-# replaced after). On the portable drive (DEC-0308) it's sealed with the drive's own key, so her sealed files open on
-# any PC the drive starts. She finds it herself through systemd-creds, so no credential is named in this unit. If it
+# replaced after). On the portable drive (DEC-0308) it's a file only she can read inside the drive's encryption, so her
+# sealed files open on any PC the drive starts. She finds it herself, so no credential is named in this unit. If it
 # can't be made her files stay plain, as deploy/install_runtime.sh does where it can't make one ("-": she still starts).
 
 [Unit]

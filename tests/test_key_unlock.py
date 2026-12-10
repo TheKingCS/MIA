@@ -10,8 +10,9 @@ is while the recovery key adds this system's own entry beside it, and Windows st
 Linux has added to; a MIA with no window doesn't start over sealed files she can't open; the secret is read from
 the service's credential folder or opened by systemd-creds, a cut-off one refused; making the secret never
 replaces one that's there and removes one that doesn't read back; on MIA OS's portable drive (DEC-0308) the
-secret is sealed with the drive's own key, never a TPM, and `protect` says it opens on any PC; and the command-line tool's `protect` and
-`restore`.
+secret is a file only this user can read inside the drive's encryption, never systemd or a TPM (systemd binds a
+user's credential to the TPM whatever it's asked), a secret made before the drive was marked still opens and is never
+remade, and `protect` says it opens on any PC; and the command-line tool's `protect` and `restore`.
 """
 
 import json
@@ -214,17 +215,32 @@ def test_a_terminal_has_systemd_open_the_secret_and_never_passes_it_as_an_argume
     assert all("--user" in args and f"--name={key_unlock.NAME}" in args for args in ran)
 
 
-def test_on_the_portable_drive_the_secret_is_sealed_with_the_drive_key_never_a_tpm(tmp_path, monkeypatch):
+def test_on_the_portable_drive_the_secret_is_a_private_file_never_systemd_or_a_tpm(tmp_path, monkeypatch):
+    import stat
+
     ran = _systemd(monkeypatch, tmp_path)
-    key_unlock.make()
-    assert not any("--with-key=host" in args for args in ran)  # a PC of its own: systemd's choice, the TPM if any
-    key_unlock.credential_file().unlink()
     monkeypatch.setenv(key_unlock.ENV_PORTABLE, "1")
-    ran.clear()
-    key_unlock.make()
-    encrypt = next(args for args in ran if "encrypt" in args)
-    assert "--with-key=host" in encrypt and not any("tpm" in arg for arg in encrypt)
-    assert key_unlock.find()[1] == ""
+    path = key_unlock.make()
+    assert path == key_unlock.secret_file() == key_unlock.kept_file() and not ran  # systemd never asked
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600 and not key_unlock.credential_file().exists()
+    secret, why = key_unlock.find()
+    assert len(secret) == 64 and why == "" and not ran
+    with pytest.raises(key_unlock.UnlockError, match="never replaced"):
+        key_unlock.make()
+    path.write_bytes(b"cut")
+    secret, why = key_unlock.find()
+    assert secret is None and "cut off" in why
+
+
+def test_a_secret_made_before_the_drive_was_marked_portable_still_opens_and_is_never_remade(tmp_path, monkeypatch):
+    ran = _systemd(monkeypatch, tmp_path)
+    old = key_unlock.make()
+    assert old == key_unlock.credential_file() and not any("--with-key=host" in args for args in ran)
+    monkeypatch.setenv(key_unlock.ENV_PORTABLE, "1")
+    assert key_unlock.kept_file() == old and key_unlock.find()[1] == ""
+    with pytest.raises(key_unlock.UnlockError, match="never replaced"):
+        key_unlock.make()
+    assert not key_unlock.secret_file().exists()
 
 
 def test_the_drive_marks_itself_portable_and_the_setting_overrides_the_mark(tmp_path, monkeypatch):

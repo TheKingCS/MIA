@@ -40,13 +40,14 @@ def folders(data: Path = DATA) -> list[Path]:
 
 def protect() -> int:
     """`protect`: makes this machine's unlock secret on Linux (once), and says how the data key is protected (on
-    MIA OS's portable drive: by the drive's own key, so it opens on any PC). Run at her first start on MIA OS."""
+    MIA OS's portable drive: a file only he can read inside the drive's encryption, so it opens on any PC). Run at her
+    first start on MIA OS."""
     from core import key_unlock
 
     if at_rest.dpapi_available():
         print("On Windows your sign-in protects the data key. There's nothing to set up.")
         return 0
-    path = key_unlock.credential_file()
+    path = key_unlock.kept_file()
     if path.exists():
         secret, why = key_unlock.find_in_file()
         if secret is None:
@@ -61,7 +62,7 @@ def protect() -> int:
         print(f"No unlock secret was made: {problem}")
         return 1
     if key_unlock.portable():
-        print(f"Made the drive's unlock secret ({path}), kept encrypted by systemd with the drive's own key, so it "
+        print(f"Made the drive's unlock secret ({path}), readable by you only inside the drive's encryption, so it "
               "opens on any PC this drive starts (never a PC's TPM chip: the drive's passphrase protects it).")
     else:
         print(f"Made this machine's unlock secret ({path}), kept encrypted by systemd for you on this machine, "

@@ -128,7 +128,8 @@ jobs:
           vm 'useradd -m mia && loginctl enable-linger mia && sleep 5'
           as_mia 'systemctl --user daemon-reload; systemctl --user enable --now mia-runtime'
           for i in $(seq 1 60); do as_mia 'grep -q "The MIA Runtime is up" ~/.local/share/mia/logs/mia.log' 2>/dev/null && break; sleep 5; done
-          as_mia 'ls -l ~/.config/mia/data-key.cred; journalctl --user -b --no-pager -u mia-runtime | grep -i -m 2 "unlock secret" || true'
+          check "her secret is a file only she can read, not a TPM-bound credential" "as_mia 'test \"\$(stat -c %a ~/.config/mia/data-key.secret)\" = 600 && test ! -e ~/.config/mia/data-key.cred'"
+          as_mia 'ls -l ~/.config/mia/; journalctl --user -b --no-pager -u mia-runtime | grep -i -m 2 "unlock secret" || true'
           as_mia 'systemctl --user stop mia-runtime'
           as_mia 'cd /usr/lib/mia && MIA_HOME=$HOME/.local/share/mia /usr/lib/mia/venv/bin/python -c "from core import at_rest; print(at_rest.seal(\"sealed on PC A\"))" > ~/sealed.txt; head -c 60 ~/sealed.txt; echo'
           check "a file sealed on PC A" "as_mia 'grep -q . ~/sealed.txt && ! grep -q \"sealed on PC A\" ~/sealed.txt'"
