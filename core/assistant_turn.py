@@ -3851,8 +3851,9 @@ _OWN_TOOLS = (
     # the salvage builds; only for two parts or more, or his junk, scrap or what he's got (one part is salvage_part's)
     ("salvage_from_parts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we)(?:'ve| have)?(?: got)? [^?]{3,200}?[,.;:]?\s+)?(?:so )?"
                                       r"what (?:can|could) (?:i|we) (?:build|make|rig(?: up)?|do)(?: (?:with|from|out "
-                                      r"of) (?:all )?(?:this|that|these|those|them|it|all that|[^?]{0,60}\b(?:junk|scrap|"
-                                      r"salvage|spare parts|parts pile)\b[^?]{0,40}|[^?]{2,80}(?:,| and )[^?]{2,80}))?"
+                                      r"of) (?:all )?(?:this|that|these|those|them|it|all that|[^?]{0,60}\b(?:junk|salvage|"
+                                      r"spare parts|parts pile|scrap(?!\s+(?:wood|lumber|boards?|plywood|pallets?|"
+                                      r"fabric|cloth|yarn|paper|leather|quilt\w*|food|meat)\b))\b[^?]{0,40}|[^?]{2,80}(?:,| and )[^?]{2,80}))?"
                                       r"\s*[?.!]*\s*$", re.I), True),
     ("rig_water", re.compile(r"(?:\b(?:truck|car|engine|coolant|rv|camper|boat|12 ?v(?:olt)?|sump|pool|washing machine|"
                              r"washer|pitcher|hand|fuel|diaphragm|jet|well|submersible) (?:water )?pumps?\b[^?]{0,140}"

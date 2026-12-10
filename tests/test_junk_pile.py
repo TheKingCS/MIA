@@ -97,5 +97,5 @@ def test_the_route_takes_two_parts_or_his_junk_never_one_part_or_dinner():
     assert route("what can I build with a treadmill motor?") == "salvage_part"
     assert route("what can I build with what I have?") != "salvage_from_parts"  # the plans shelf's (core/buildable.py)
     for words in ("what can I make for dinner?", "what can I do with my time?", "what can I make with chicken and rice?",
-                  "what can I make with my 3d printer?"):
+                  "what can I make with my 3d printer?", "what could I build with scrap wood?"):
         assert route(words) != "salvage_from_parts", words

@@ -86,7 +86,8 @@ BUILDS: tuple[Build, ...] = (
           "a charge controller and a fuse", "", "what can I use a solar panel for"),
 )
 
-ASKS_PILE = re.compile(r"\b(?:junk|scrap|salvage|spare parts|parts pile)\b", re.I)
+ASKS_PILE = re.compile(r"\b(?:junk|salvage|spare parts|parts pile|scrap(?!\s+(?:wood|lumber|boards?|plywood|pallets?|"
+                       r"fabric|cloth|yarn|paper|leather|quilt\w*|food|meat)\b))\b", re.I)  # scrap wood is woodworking's
 
 
 def _texts(context) -> list[tuple[str, str]]:
