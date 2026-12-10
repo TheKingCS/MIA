@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   portable:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned 2026-12-10: ubuntu-latest became 26.04, whose image lists no Ubuntu archive (apt found no qemu)
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
