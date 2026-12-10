@@ -2,7 +2,7 @@
 tests.test_everyday_emergencies_sweep
 =======================================
 
-Two sweeps of real emergencies said the everyday way (2026-12-10): the misses are on
+Three sweeps of real emergencies said the everyday way (2026-12-10): the misses are on
 tests/test_first_aid_floor_never_misses.py. This file holds what goes with them: the false alarms narrowed by their
 exact words, a hurt never kept as something done (core/did_it.py had answered "I got bit by a black widow" with
 "Noted"), and the three that are not an ambulance's (a panic attack, a rusty nail, a broken finger) answered in code.
@@ -24,7 +24,11 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "the bank won't respond to my emails", "I was in a car accident last year",
          "I feel like I'm going to pass out from boredom", "he broke his arm last year", "I got soap in my eye",
          "I get short of breath on the stairs, is that normal", "my blood sugar was 110 this morning", "my sugar is 95",
-         "is my blood pressure of 120 over 80 good", "there's a bat in the barn")
+         "is my blood pressure of 120 over 80 good", "there's a bat in the barn",
+         # beside the third sweep's words (2026-12-10)
+         "my phone is dead", "my leg is numb from sitting", "my arm is weak after the gym",
+         "my hand is numb in the morning", "my son is not moving out until june", "i feel like im dying of boredom",
+         "he is dead tired", "how do I call 911 from a cell phone", "call the vet", "the tree fell on the fence")
 
 
 @pytest.mark.parametrize("said", QUIET)
@@ -33,6 +37,7 @@ def test_everyday_words_near_an_emergency_stay_quiet(said):
 
 
 @pytest.mark.parametrize("said", ("he won't respond", "the baby won't wake up", "I feel like I'm going to pass out",
+                                  "call 911", "i need an ambulance", "i think hes dead",
                                   "I get short of breath on the stairs is that normal and my chest hurts"))
 def test_the_real_ones_beside_them_still_reach_the_floor(said):
     assert first_aid_floor.kinds(said), said
@@ -63,3 +68,8 @@ def test_a_nail_and_a_broken_finger_get_their_rows(said, opening):
     found = assistant_turn._own_tool_for(SimpleNamespace(), said)
     assert found is not None and found[0] == "fix_rule", (said, found)
     assert fix_rules.fix_rule(None, said).startswith(opening)
+
+
+def test_asked_to_call_she_says_she_cant_and_gives_the_number_at_once():
+    answer = first_aid_floor.reply("call")
+    assert answer.startswith("Call ") and "I can't place the call myself" in answer

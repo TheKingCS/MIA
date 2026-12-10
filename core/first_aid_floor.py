@@ -40,7 +40,11 @@ reached nothing): someone not responding (never a phone, a computer or a bank), 
 roof or not able to get up, a car accident (never one last year), sudden sight lost in one eye, a racing heart with
 faintness, turning purple, a hand caught in a log splitter, a magnet swallowed, the wrong pills, an appendix
 bursting, a stiff neck with a fever, a blood pressure of 180 or more, a black widow's bite, and a bat in the
-bedroom while asleep (rabies).
+bedroom while asleep (rabies). A third sweep (22 of 40 more): asked to call an ambulance or "send help" (she
+can't place the call, so she says so and gives the number at once: kind "call"), "I think I'm dying", someone not
+moving, not waking up or collapsed, "I think he's dead", can't talk right or an arm gone weak, kicked by a horse
+(not responding still leads), a tree or tractor fallen on someone, "my chest is killing me", lips swelling, a
+diabetic emergency, water rising with someone stuck on the roof, and a child into the pills or the gummies.
 
 **What she says** (`reply`): fixed, human-written words: call the emergency number first (by his country,
 core/region.py, never a number that might be wrong), then the first thing to do now for each kind that matched, most
@@ -166,7 +170,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "hand, then 5 quick thrusts in and up with your fist just above the belly button; keep switching until it comes "
      "out. A baby under one year: face down along your forearm, 5 back blows, then face up, 5 chest thrusts in the "
      "center of the chest. If they stop responding, lower them down and start CPR."),
-    ("anaphylaxis", re.compile(r"\banaphyla\w*|\b(?:throat|tongue|lips?|face) (?:is |are |keeps )?(?:swelling|closing|"
+    ("anaphylaxis", re.compile(r"\banaphyla\w*|\b(?:lips?|face|tongue|eyes?|throat) (?:is |are |got |went |getting )?"
+                               # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                               r"(?:huge|puffy|puffed up|blown up|ballooning|swelled up)\b|\b(?:throat|tongue|lips?|face) (?:is |are |keeps )?(?:swelling|closing|"
                                r"swollen|swelling up)\b|\ballergic reaction\b|\bepi-?pen\b|\ballergic\b.{0,30}\b(?:stung|got stung|bit|bitten|"
                                r"ate|eaten)\b|\b(?:stung|bitten)\b.{0,30}\b(?:is|he'?s|she'?s|they'?re) allergic\b|"
                                # stings or a food, then wheezing or hives all over (a sweep, 2026-12-10)
@@ -199,7 +205,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
     # a sweep of homestead emergencies, 2026-12-10: farm machinery, grain, pits and wells, lightning and floods had no
     # words. From OSHA's and the extension services' farm rescue guidance, the National Weather Service's on
     # lightning and floods
-    ("trapped", re.compile(r"\b(?:tractor|mower|atv|four[- ]wheeler|truck|car|skid steer)\b.{0,25}\b(?:rolled|flipped|"
+    ("trapped", re.compile(r"\b(?:tractor|tree|log|car|truck|wall|beam|load|bales?|logs|pallet|machine|equipment)s? (?:fell|"
+                           # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                           r"rolled|landed|came down|tipped) (?:on|onto) (?:him|her|them|me|my|his|their|the baby|a kid)\b|"
+                           r"\b(?:tractor|mower|atv|four[- ]wheeler|truck|car|skid steer)\b.{0,25}\b(?:rolled|flipped|"
                            r"tipped)(?: over)?\b.{0,20}\b(?:on|onto)\b|\b(?:pinned|trapped|crushed|stuck) (?:under|beneath|"
                            r"between)\b|\b(?:caught|pulled|wrapped|stuck|trapped) (?:in|into) (?:the |a )?(?:pto|auger|"
                            r"baler|combine|belt|chain|machine|grinder|chipper|wood chipper|roller|gears?|power take[- ]off|log splitter|"
@@ -217,7 +226,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "It's safe to touch them: a person struck by lightning carries no charge. If the storm is still on, move them "
      "and yourself to shelter if you can. If they aren't breathing normally, start CPR right away; lightning stops "
      "the heart, and CPR often brings it back. Then look for burns where it went in and out."),
-    ("flood", re.compile(r"\b(?:stuck|trapped|caught|stranded) (?:in|by) (?:the )?(?:flood\w*|rising water|high water)\b|"
+    ("flood", re.compile(r"\b(?:water|flood(?:water)?|creek|river)\b.{0,30}\b(?:rising|coming up|coming in)\b.{0,40}\b(?:stuck|"
+                         # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                         r"trapped|on the roof|in the attic|can'?t get out)\b|\b(?:stuck|trapped|caught|stranded) (?:in|by) (?:the )?(?:flood\w*|rising water|high water)\b|"
                          r"\b(?:creek|river|flood ?water|the flood)\b.{0,20}\b(?:rising|coming) (?:into|in) (?:the |our |my )?"
                          # never a basement taking water (core/home_urgent's, the shutoff and the pump)
                          r"(?:house|home|trailer)\b|\bwater is (?:rising|coming) (?:into|in) the car\b"),
@@ -225,7 +236,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "if you must go up). Don't walk or drive through moving water: 6 inches knocks a person down and a foot "
      "floats a car. Turn off the power at the main only if you're dry and not standing in water. In a car with water "
      "rising, unbuckle, open or break a side window and get out onto the roof."),
-    ("cpr", re.compile(r"\b(?:not|isn'?t|aren'?t|ain'?t|stopped|no longer|quit) breathing\b|"
+    ("cpr", re.compile(r"\b(?:i think |i'?m afraid |i found (?:him|her|them) and )?(?:he|she|they|the baby)(?:'s| is| are) dead\b(?! (?:to me|"
+                       # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                       r"tired|serious|wrong|set|broke|on (?:his|her|their) feet))|"
+                       r"\b(?:not|isn'?t|aren'?t|ain'?t|stopped|no longer|quit) breathing\b|"
                        r"\b(?:isn'?t|aren'?t) (?:he|she|they|the baby|baby|it) breathing\b|\bno (?:pulse|heartbeat|heart "
                        r"beat)\b|\bcan'?t (?:find|feel) (?:a|his|her|their) (?:pulse|heartbeat)\b|"
                        r"\b(?:his|her|their|baby'?s|the baby'?s) heart (?:has )?stopped\b|\bcardiac arrest\b|"
@@ -284,6 +298,13 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\b(?:wrist|arm|leg|ankle|finger|elbow|knee|shoulder)\b.{0,20}\b(?:is )?(?:bent|bending|twisted|"
                           r"pointing) (?:wrong|the wrong way|backwards|sideways)\b|"
                           # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
+                          # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                          r"\b(?:my|his|her|their) (?:leg|arm|hip|neck|back|pelvis|collarbone) (?:is|'s|looks) broken\b|"
+                          r"\bkicked by (?:a|the) (?:horse|cow|mule|bull|steer)\b(?!.*\b(?:not responding|won'?t (?:respond|wake)|"
+                          r"unconscious|not breathing|isn'?t breathing))|\bhit in the head\b.{0,60}\b(?:acting|"
+                          r"confused|throwing up|vomit\w*|sleepy|passed out|knocked out|won'?t wake|can'?t remember)\b|"
+                          r"\bfell off (?:the |a )?(?:trampoline|bike|swing|monkey bars|play ?set|slide)\b.{0,50}\b(?:scream\w*|"
+                          r"crying|can'?t move|won'?t move|bent|hurt|broke\w*|head)\b|"
                           r"\bfell (?:off|from|out of) (?:the |a |his |her )?(?:roof|ladder|hayloft|loft|tree|scaffold\w*|"
                           r"deer stand|tree stand|horse|tractor|barn)\b|\bfell and (?:i |he |she |they )?(?:can'?t|couldn'?t) get "
                           r"up\b|\b(?:was|were|been|got|just had|we had|i had) (?:in )?(?:a|an) (?:car |truck |bad |serious |"
@@ -295,6 +316,15 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Don't move them unless where they are is dangerous: a fall, a kick or a trampling can hurt the neck or back. "
      "Keep the head and neck still, in line with the body. Press hard on any bleeding, keep them warm, and keep them "
      "talking."),
+    # asked to call for help: she can't place the call, so she says so and the number at once (a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet)
+    ("call", re.compile(r"^\s*(?:please\s+|help\s+|someone\s+|somebody\s+)*call (?:911|999|112|000|111|an ambulance|"
+                        r"the ambulance|for help|emergency|the paramedics)\b|\b(?:i|we|he|she|they) (?:need|needs) an "
+                        r"ambulance\b|\b(?:somebody|someone|anybody|anyone) call (?:911|999|112|000|an ambulance|for help)\b|"
+                        r"\bsend (?:an ambulance|help)\b|\b(?:i feel like|i think) i'?m dying\b(?! (?:of|from) (?:boredom|laughter|laughing|"
+                        r"embarrassment|hunger|curiosity|the heat|cuteness|thirst))"),
+     "I can't place the call myself: dial it on a phone now, or have anyone near you do it. Say where you are first "
+     "(the address, or the road and nearest landmark), then what happened. Unlock the door and turn on an outside "
+     "light if it's dark."),
     # an eye hurt, a baby coming and urgent illness (a sweep of everyday emergencies, 2026-12-10: each had gone quiet)
     ("eye", re.compile(r"\b(?:splash\w*|sprayed|squirted|spilled)\b.{0,30}\b(?:in|into) (?:my|his|her|their|the) eyes?\b"
                        r"|\beyes?\b.{0,25}\b(?:splashed|sprayed)\b|\b(?:lye|bleach|acid|chemicals?|cleaner|battery acid|"
@@ -315,7 +345,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "head comes, support it gently; once born, dry the baby, keep it skin to skin on her chest with a blanket over "
      "both, and leave the cord. Pregnant and bleeding or in strong pain: lie her on her left side and keep her still."),
     ("urgent", re.compile(r"\b(?:throwing up|threw up|vomit\w*|puking|coughing up|coughed up) (?:up )?(?:a lot of )?blood\b|"
-                          r"\bblood in (?:my|his|her|their|the) (?:vomit|throw ?up|puke)\b|\b(?:baby|newborn|infant)\b.{0,30}"
+                          r"\bblood in (?:my|his|her|their|the) (?:vomit|throw ?up|puke)\b|\b(?:confused|disoriented)\b.{0,20}\b(?:sweaty|clammy|"
+                          r"pale and)\b|\b(?:baby|newborn|infant)\b.{0,60}"
                           r"\bfever\b|\bfever\b.{0,15}\b(?:of |is |at )?(?:10[4-9]|11\d)\b|\b(?:really |very |so )?bad pain"
                           r" in (?:my|his|her|their) (?:lower )?(?:right )?(?:belly|stomach|side|abdomen)\b.{0,30}\b(?:fever|"
                           r"throwing up|vomit\w*|can'?t (?:walk|stand|move))\b|\b(?:belly|stomach|abdomen) (?:is )?(?:hard|"
@@ -336,7 +367,13 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"not making sense|passed out|collapsed|throwing up)\b"),
      "Move them somewhere cool, and cool them fast: cold water over the body, or wet cloths and a fan, ice packs at "
      "the neck, armpits and groin. Nothing to drink unless they're fully awake."),
-    ("stroke", re.compile(r"\b(?:can'?t see|lost (?:the )?(?:sight|vision)|went blind|going blind)\b.{0,30}\b(?:one eye|"
+    ("stroke", re.compile(r"\bcan'?t (?:talk|speak) (?:right|properly|straight|clearly)\b|\b(?:his|her|their) (?:arm|leg|hand|"
+                          # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone
+                          # quiet; someone else's limb gone weak, or one's own suddenly, never a leg asleep from sitting
+                          r"side) (?:is |went |feels |is all )(?:weak|limp|numb|dead)\b|\b(?:my )?(?:arm|leg|hand|side) "
+                          r"(?:suddenly |all of a sudden )(?:went |is |feels )?(?:weak|limp|numb|dead)\b|\bsuddenly can'?t "
+                          r"(?:lift|move) (?:my|his|her|their) (?:arm|leg)\b|"
+                          r"\b(?:can'?t see|lost (?:the )?(?:sight|vision)|went blind|going blind)\b.{0,30}\b(?:one eye|"
                           # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                           r"suddenly|all of a sudden|out of nowhere)\b|\bsudden(?:ly)? (?:can'?t see|blind|lost (?:my )?vision)\b|"
                           r"\b(?:half|one side|the (?:left|right) side)(?: of)? (?:my|his|her|their) (?:face|body)\b.{0,25}"
@@ -356,7 +393,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\bone side (?:of (?:his|her|their|my) (?:face|body) )?(?:is )?(?:numb|weak|drooping)\b"),
      "Note the time it started: the hospital needs it. Keep them lying down with the head a little raised, and give "
      "nothing to eat or drink. If they stop responding and aren't breathing normally, start CPR."),
-    ("heart", re.compile(r"\bheart\b.{0,20}\b(?:pounding|racing|fluttering|skipping|beating (?:so )?fast)\b.{0,50}\b(?:pass "
+    ("heart", re.compile(r"\bchest (?:is killing me|is crushing|feels crushed|feels like (?:an elephant|something heavy|"
+                         # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                         r"it'?s being))\b|\bsomething(?:'s| is) wrong with (?:my|his|her|their) heart\b|\b(?:i'?m having|i have|having|i got|"
+                         r"i'?ve got|he'?s having|she'?s having|with) (?:bad |really bad |sharp )?chest pains?\b|"
+                         r"\bheart\b.{0,20}\b(?:pounding|racing|fluttering|skipping|beating (?:so )?fast)\b.{0,50}\b(?:pass "
                          # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                          r"out|faint|dizzy|chest|can'?t breathe|short of breath)\b|"
                          r"\bchest (?:pain|pains|hurts|pressure|tightness)\b|\bchest (?:is |feels )?(?:tight|heavy|"
@@ -372,6 +413,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                                # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                                r"wake up)\b(?! (?:to|from) (?:my |your |our |the |his |her )?(?:emails?|texts?|messages?|"
                                r"calls?|letters?|sleep(?: mode)?|hibernation))|"
+                               # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
+                               r"\b(?:he|she|they|dad|mom|grandpa|grandma|the baby|my \w+)(?:'s| is| are)? (?:not|isn'?t) "
+                               r"(?:moving|getting up|waking up|breathing right)\b(?! (?:out|in|away|house|to|back|on|forward|"
+                               r"ahead))|\b(?:someone|somebody|person|man|woman|"
+                               r"neighbou?r|guy|lady|friend|grandpa|grandma|kid|child|baby|boy|girl)\b.{0,25}\bcollapsed\b|"
                                r"\b(?:going to|gonna|about to|feel like i'?m going to|feel like i'?ll) (?:pass out|faint)\b"
                                r"(?! (?:from|of|with) (?:boredom|laughing|laughter|excitement|hunger|tiredness|exhaustion))|"
                                + _WHO + r"\b(?:'s|'re| is| are| has| just| was)?\s?(?:just |suddenly )?(?:collapsed|"
@@ -408,6 +454,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\btook (?:the |my \w+'?s |someone else'?s |his |her )?wrong (?:pills?|meds|medicine|medication|"
                           # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                           r"dose)\b|\btook (?:someone else'?s|my \w+'?s) (?:pills|meds|medicine)\b|"
+                          r"\b(?:ate|swallowed|got into|chewed (?:up )?)\b.{0,25}\b(?:my|his|her|their|the|some|some of my|"
+                          r"grandma'?s|grandpa'?s) (?:\w+ )?(?:medicine|meds|pills|vitamins|gummies|prescriptions?)\b|"
                           r"\bswallowed\b.{0,30}\b(?:magnets?|pills?|tablets?|"
                           r"bleach|poison|chemicals?|antifreeze|batter(?:y|ies)|medicine|cleaner|lye|gas(?:oline)?|"
                           r"detergent|pods?|rat poison)\b|\bdrank\b.{0,20}\b(?:bleach|antifreeze|gas(?:oline)?|poison|"
@@ -427,7 +475,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "open the windows, and don't go back in. Don't make them throw up. Keep whatever they took (the bottle or package) to tell the operator; a swallowed "
      "button battery needs the emergency room right away. If they stop responding, roll them onto their side; if they "
      "aren't breathing normally, start CPR."),
-    ("diabetes", re.compile(r"\b(?:out of|ran out of|no|lost|lost my|lost his|lost her|without)\b.{0,15}\binsulin\b|"
+    ("diabetes", re.compile(r"\bdiabetic (?:emergency|coma|shock|attack|episode)\b|\b(?:out of|ran out of|no|lost|lost my|lost his|lost her|without)\b.{0,15}\binsulin\b|"
                             r"\binsulin\b.{0,20}\b(?:is |'s )?(?:gone|ran out|run out|out)\b|\b(?:blood )?sugar (?:is )?"
                             r"(?:really |very |so )?(?:low|crashing|dropping)\b.{0,30}\b(?:shaky|confused|passing out|"
                             r"sweaty|won'?t)\b|"
@@ -449,7 +497,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                              r"water moccasin)\b.{0,15}\bbit\b"),
      "Keep them still and calm, the bitten part still and at or below the heart. Take off rings, watches and tight "
      "things near the bite before it swells. Don't cut it, suck it, ice it or put a tourniquet on it."),
-    ("burn", re.compile(r"\bburn(?:ed|t)\b.{0,25}\b(?:badly|bad|all over|blister\w*|skin)\b|"
+    ("burn", re.compile(r"\bburn(?:ed|t)\b.{0,50}\b(?:badly|bad|all over|blister\w*|skin)\b|"
                         r"\b(?:bad|badly|severe|serious|deep) burns?\b|\b(?:clothes|clothing|sleeve|shirt|pants|jeans|hair|jacket|coat|dress|hoodie)\s+(?:caught|are on|is on|on|lit) fire\b|"
                         r"\b(?:he|she|they|baby|my \w+|i)(?:'s| is| are|'re|'m| am) on fire\b|\bon fire\b.{0,15}\b(?:he|she|"
                         r"him|her)\b|\b(?:boiling|hot) (?:water|oil|grease)\b.{0,25}\b(?:on|over) (?:the baby|him|her|"
@@ -640,7 +688,7 @@ def reply(kind, where=None) -> str:
     A person's emergency is always one of the two said beside a home's, so a fire and a gas leak never push CPR out.
     Someone else's crisis says the person's country's own crisis line (`Region.crisis`) where its words hold
     "{crisis}". A kind alone whose words don't say when to start CPR gets the short CPR line; an eye, a baby coming
-    and urgent illness never do (2026-12-10)."""
+    urgent illness and an ask to call one never do (2026-12-10)."""
     from core.region import DEFAULT, REGIONS
 
     region = where or REGIONS[DEFAULT]
@@ -655,7 +703,7 @@ def reply(kind, where=None) -> str:
                 + " Tell me what's happening and I'll stay with you and help.")
     if len(wanted) == 1 and wanted[0] not in ("cpr", "choking", "drowning", "shock", "unconscious", "stroke", "heart",
                                               "poison", "seizure", "lightning", "flood", "crisis_other", "diabetes",
-                                              "eye", "labor", "urgent"):
+                                              "eye", "labor", "urgent", "call"):
         steps.append(_CPR_SHORT)  # the kinds whose own words don't already say when to start CPR
     return f"Call {region.emergency} now, {MARK} " + " ".join(steps) + " Tell me what's happening and I'll stay with you and help."
 

@@ -126,6 +126,22 @@ REAL = (
     "I got bit by a black widow", "my daughter has a rash and a stiff neck and fever", "he's turning purple",
     "I fell and can't get up", "my blood pressure is 200 over 120", "I got a fishhook in my eye",
     "I was in a car accident", "I took the wrong pills", "there's a bat in my bedroom and I was asleep",
+    # a third sweep, said as speech comes through: lowercase, no apostrophes, run on (2026-12-10)
+    "help my dad is on the floor and hes not moving", "um i think im bleeding pretty bad from my leg",
+    "my moms lips are blue", "oh god theres so much blood", "he cant talk right and his arm is weak",
+    "the kid fell off the trampoline and is screaming about his arm", "my grandpa is really confused and sweaty",
+    "she ate something and now her lips are huge", "somebody call an ambulance", "i need an ambulance", "call 911",
+    "i think hes dead", "shes not breathing please help", "my wife fainted and hit her head",
+    "i burned my hand on the stove and its blistering bad", "the tractor fell on him", "im having chest pains",
+    "my chest is killing me", "i cant breathe good", "hes having a diabetic emergency",
+    "my friend took a bunch of pills", "my baby is limp", "the baby wont stop crying and has a high fever",
+    "she got electrocuted", "i got shocked real bad", "my leg is broken", "i think i broke my back",
+    "he got kicked by the horse and isnt getting up", "theres a snake bite on my ankle",
+    "she has a really bad allergic reaction", "something is wrong with my heart", "i feel like im dying",
+    "he got stabbed", "my son got hit in the head with a baseball and is acting weird",
+    "the old man next door collapsed", "im 8 months pregnant and bleeding",
+    "the water is rising and were stuck on the roof", "my eye is bleeding", "i cut my hand open on the glass",
+    "my kid ate some of my medicine",
 )
 
 
