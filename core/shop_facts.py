@@ -9,7 +9,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
 - **A joist's span** (`span_for`): the floor joist spans core/build_calcs uses (`JOIST_SPANS`, kept below the weakest
   common species in the IRC's table), with the code-and-span-table note.
 - **Rules of thumb** (`shop_rule`, `RULES`): stud spacing, framing nails, deck screws (and treated lumber's
-  fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits.
+  fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits; and metal and mending (2026-12-11): welding,
+  MIG against stick, cutting and drilling metal, tapping threads, a stripped screw, a rusted bolt, a tarp, a rope
+  splice, a leaking hose.
 
 Usual trade figures, said as such; local code has the last word. Read only.
 """
@@ -99,7 +101,6 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
-    # a whole-turn sweep, 2026-12-03: these went to the model
     (r"^(?![^?]*\b(?:windshield|windows?|glass|concrete|plastic|poly\w*|pvc|cast iron|engine|block|aluminum|"
      r"aluminium|skillet|pan|tank|workbench)\b)(?:[^?]*\bweld\w*\b[^?]*\bcrack\w*\b|[^?]*\bcrack\w*\b[^?]*\bweld\w*\b)",
      "Welding a crack: drill a 1/8 in hole just past each end so it stops running, grind a V along it to bright metal, "
@@ -236,6 +237,64 @@ RULES = (
      "typical one holds about 50 amp-hours; a deep-cycle one more, so longer). Charge it in the open with the caps "
      "off a flooded battery (it gives off hydrogen), clamps on before the charger's plugged in, never a frozen battery "
      "(let it thaw first: it can burst), and a battery that won't hold a charge after that is done."),
+    # metal and mending (a shop sweep, 2026-12-11: each went to the model)
+    (r"\bweld\w*\b[^?]*\b(?:two|2|pieces?|steel|metal|together)\b",
+     "Welding two pieces of steel, the basics: safety first: an auto-darkening helmet (shade 10 to 13), leather gloves "
+     "and jacket, no synthetics, an extinguisher, nothing that burns within 35 ft, and fresh air (never galvanized "
+     "steel without a respirator: zinc fumes poison). Grind the joint to bright metal, clamp it (bevel pieces over "
+     "1/4 inch), the ground clamp on clean metal near the joint. Tack each end, then run the bead at a steady speed, "
+     "watching the puddle wet into both pieces; the amps from the welder's chart for the thickness. Practice on scrap; "
+     "a community college welding class is the fastest way to learn."),
+    (r"\b(?:mig|stick|tig|flux ?core)\b[^?]*\b(?:vs|versus|or|difference|better)\b[^?]*\b(?:mig|stick|tig|flux ?core)\b|"
+     r"\bdifference\b[^?]*\b(?:mig|stick|tig)\b",
+     "MIG, stick and TIG: MIG feeds wire through a gun with shielding gas: the easiest to learn, clean and fast, best "
+     "on thin to medium steel indoors (wind blows the gas away); flux-core wire needs no gas and works outside. Stick "
+     "uses a flux-coated rod: cheap machines, works outdoors, on rusty or dirty and thick steel, the farm-repair "
+     "standard, but harder to learn and there's slag to chip. TIG is precise and clean for thin metal and aluminum, "
+     "and the hardest and slowest. For farm repairs: stick or flux-core."),
+    (r"\bcut\w*\b[^?]*\b(?:metal|steel|iron|angle iron|rebar|pipe|sheet metal)\b",
+     "Cutting metal without a torch: an angle grinder with a thin cut-off wheel is the everyday choice (guard on, face "
+     "shield, both hands, a wheel rated for the grinder's speed, sparks away from anything that burns); a metal chop "
+     "saw for straight cuts in bar and pipe; a reciprocating saw or jigsaw with a fine metal blade (18 to 24 teeth an "
+     "inch for thin stock); tin snips or a nibbler for sheet; a hacksaw for small jobs; and a plasma cutter for a lot "
+     "of it. Clamp the work, and file the edges: they're sharp."),
+    (r"\b(?:drill(?:ing)?|bits?)\b[^?]*\b(?:metal|steel|iron|stainless)\b",
+     "Drilling metal: high-speed steel (HSS) bits for mild steel, cobalt for hard or stainless steel. Center-punch the "
+     "spot, clamp the work (never hold it by hand: a bit that grabs spins it), drill slowly (the bigger the bit, the "
+     "slower), with cutting oil, and step up through sizes for a big hole or use a step bit in sheet. Long curls mean "
+     "it's cutting; smoke and squealing mean too fast or dull."),
+    (r"\btap\w*\b[^?]*\bthreads?\b|\bthread\w*\b[^?]*\b(?:a )?hole\b[^?]*\b(?:steel|metal)\b",
+     "Tapping threads in steel: drill the tap drill size from a tap chart (1/4-20 takes a #7 drill, 3/8-16 a 5/16 "
+     "inch, M6 x 1.0 a 5 mm, M8 x 1.25 a 6.8 mm), square and straight. Start the tap in a tap handle square to the "
+     "hole, with cutting oil, half a turn in and a quarter turn back to break the chip; finish a blind hole with a "
+     "bottoming tap. Never force it: a snapped tap is very hard to get out."),
+    (r"\bstripped\b[^?]*\bscrews?\b|\bscrews?\b[^?]*\bstripped\b",
+     "A stripped screw: a wide rubber band pressed between the bit and the head gives grip; or a bigger or different "
+     "bit (a Torx or square bit can bite a stripped Phillips), tapped in with a hammer. Then a screw extractor: drill a "
+     "small pilot hole in the head and drive the extractor in counterclockwise; it backs the screw out. Locking pliers "
+     "on a head that stands proud. Last, drill the head off, take the piece apart, and turn the stub out with pliers."),
+    (r"\b(?:rust\w*|seized|stuck|frozen)\b[^?]*\b(?:bolts?|nuts?)\b|\b(?:bolts?|nuts?)\b[^?]*\b(?:rust\w*|seized|stuck|frozen)\b",
+     "A rusted bolt: soak it in penetrating oil (or half acetone, half automatic transmission fluid) and give it time, "
+     "overnight if you can, tapping the bolt to help it wick in. A six-point socket (a twelve-point rounds it) and a "
+     "breaker bar; a sharp hammer tap on the wrench or an impact wrench beats steady force. Try a hair tighter first, "
+     "then loosen. Heat on the nut, not the bolt, expands it: never near fuel, brake lines or anything that burns. A "
+     "rounded head takes an extractor socket; last, a nut splitter or cutting it off."),
+    (r"\b(?:patch\w*|fix\w*|repair\w*|mend\w*)\b[^?]*\btarps?\b",
+     "Patching a tarp: clean and dry the spot. A poly tarp: tarp repair tape on both sides, corners rounded, an inch "
+     "past the hole. Vinyl: a vinyl patch and vinyl cement. Canvas: a canvas patch sewn or glued on, then "
+     "re-waterproofed. A torn grommet: a grommet kit a few inches in from the old one, through a patch for strength."),
+    (r"\bsplic\w*\b[^?]*\b(?:rope|line)\b|\beye splice\b",
+     "Splicing three-strand rope (an eye splice): unlay about ten to twelve times the rope's width and tape each "
+     "strand's end, form the eye, and tuck the middle strand under one strand of the standing part against the lay, "
+     "the next strand under the next, then turn it over and tuck the last; then each strand over one and under one, "
+     "at least five full rounds for synthetic rope, four for natural. A short splice joins two ropes the same way. "
+     "Braided rope needs a fid and the maker's method. A splice keeps most of a rope's strength; a knot loses far more."),
+    (r"\b(?:garden |water )?hoses?\b[^?]*\b(?:leak\w*|drip\w*|hole|split|crack\w*)\b|\b(?:leak\w*|fix\w*|repair\w*)\b[^?]*\b(?:garden )?hoses?\b",
+     "A leaking garden hose: at the faucet end, usually a worn or missing rubber washer in the coupling: replace it. "
+     "A leak in the hose itself: cut out the bad bit and join the ends with a hose mender (a barbed coupler with "
+     "clamps, sized to the hose; 5/8 inch is common), or wrap a pinhole in self-fusing silicone tape. A bad end: cut "
+     "it off and clamp on a new one."),
+    # a whole-turn sweep, 2026-12-03: these went to the model
 )
 
 

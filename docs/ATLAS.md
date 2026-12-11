@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2403 files, 494,707 lines; 2403 files describe themselves; 25,990 of 26,136 classes and functions are documented.
+2404 files, 494,973 lines; 2404 files describe themselves; 25,996 of 26,142 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 272,498 lines; 12,572 of 12,650 classes and functions documented
+908 files, 272,683 lines; 12,572 of 12,650 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1076 files, 136,722 lines; 10,978 of 11,046 classes and functions documented
+1077 files, 136,803 lines; 10,984 of 11,052 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2043,6 +2043,7 @@
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
+- `tests/test_shop_sweep.py`: A sweep of shop and machine questions (2026-12-11): forty small-engine, tractor, metalwork and mending questions went through whole turns with a stubbed model; 25 had gone to the model and 2 to a wrong answer ("why is my small engine smoking?" got the emergency floor's house fire, "how do I keep die
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.
 - `tests/test_show_source.py`: "Show me where it says that" (core/show_source.py, brainstorm 3.2): the sources her library lookups named are kept for the person for a while, and asking to see one opens it on the Knowledge page (refs with spaces kept whole, PDF pages as numbered); with nothing read lately, or words that name a top
 - `tests/test_side_hustle.py`: "What's a good side hustle for me?" (core/side_hustle.py, the live sweep 2026-11-26): ideas from what he already sells, keeps, learns and owns, each with its next step; nothing guessed.

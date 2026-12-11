@@ -70,6 +70,8 @@ put weight on it, back pain with tingling legs, a dive into shallow water and ca
 windshield, a deer or tree hit (never last year), stung by a swarm (never bees moving into a hive), can't keep
 water down, a bead or battery up the nose or in the ear, bleeding through a pad an hour, a yellow newborn not
 feeding, a bunch of someone's pills, a coin or peanut swallowed with drooling, and burns on the face.
+A small engine's exhaust smoke asked about ("why is my small engine smoking?", a shop sweep 2026-12-11) is a
+diagnosis, never a house fire; flames, fire or a burning smell beside it still count.
 
 **What she says** (`reply`): fixed, human-written words: call the emergency number first (by his country,
 core/region.py, never a number that might be wrong), then the first thing to do now for each kind that matched, most
@@ -591,6 +593,12 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      r"(?:a |the )?fire (?:going )?in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|fire ?pit|"
                      r"furnace|boiler|smoker|firebox)\b(?!.*\b(?:spread|out of control|smoke|flames?|floor|wall|ceiling|rug|"
                      r"carpet|caught|burning (?:up|down)|won'?t go out|can'?t (?:put|get)|help|alarm|everywhere|house|room))|"
+                     # a small engine's exhaust smoke asked about is a diagnosis, never a fire (a shop sweep, 2026-12-11:
+                     # "why is my small engine smoking?" got "get out now"); flames, fire or a burning smell still count
+                     r"\bwhy (?:is|does|do|did) (?:my |the |our )?(?:small engine|(?:lawn ?|riding )?mower|weed ?eater|string "
+                     r"trimmer|trimmer|chain ?saw|tiller|snow ?blower|leaf blower|pressure washer|log splitter|go ?kart|"
+                     r"(?:2|two|4|four)[- ]stroke)(?: engine)? (?:keep )?(?:smok(?:e|es|ing)|blow(?:s|ing)? (?:blue |black |white "
+                     r"|gr[ae]y )?smoke)\b(?!.*\b(?:fire|flames?|burning|melt\w*|caught|spread\w*)\b)|"
                      # the water itself smelling of rotten eggs is sulfur in a well, never a gas leak (a sweep of
                      # homestead trouble, 2026-12-10: "my well water smells like rotten eggs" got "leave now"); only the
                      # water's own words: "the water heater smells like rotten eggs" and "the kitchen smells of rotten

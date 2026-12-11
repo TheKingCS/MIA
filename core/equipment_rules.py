@@ -7,7 +7,9 @@ what his words ask (`RULES`, each needing its subject, safety first where a mach
 acres and its attachments, a brush hog's horsepower, PTO horsepower, a 3-point hitch's lift, greasing, a diesel's
 white smoke and cold starts, gas against diesel, bleeding a diesel's fuel, storing a mower for winter, sharpening a
 mower blade, bar oil, checking transmission fluid, a check engine light, changing oil, changing a serpentine belt, a
-tractor tire, and a hydraulic leak.
+tractor tire, and a hydraulic leak. A shop sweep (2026-12-11) added diesel gelling, the two-stroke mix, hydraulic
+fluid, a PTO shear pin, fuel stabilizer, chain tension, a pull cord, a small engine's smoke, spark plugs, a dead
+tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle.
 
 The usual practice, said as such; the machine's own manual and a dealer come first. Intervals are
 core/maintenance_said's. Read only.
@@ -76,7 +78,7 @@ RULES = (
      "loader, and a grapple for brush and logs. A tiller and a snowblower by your land and winters. Buy for the jobs "
      "you'll do every month, rent the rest, and check each one's PTO horsepower and the hitch's category against the "
      "tractor."),
-    (r"\bgreas\w*\b[^?]*\b(?:tractor|loader|equipment|implement)\b",
+    (r"^(?![^?]*\b(?:what|which) (?:kind of |type of )?grease\b)[^?]*?\bgreas\w*\b[^?]*\b(?:tractor|loader|equipment|implement)\b",
      "Greasing a tractor: clean each zerk (grease fitting) first, push the grease gun on straight and pump until fresh "
      "grease pushes the old out of the joint, then wipe the extra (it collects grit). The loader pins, the front axle "
      "pivot, steering ends, the 3-point arms and the PTO shaft's U-joints: most every 8 to 10 hours of work, by the "
@@ -87,7 +89,88 @@ RULES = (
      "lasts, it's a weak glow plug or grid heater, water in the fuel (drain the water separator), or low compression. "
      "White smoke that smells sweet and coolant going down is a head gasket or cracked head: stop and have it checked. "
      "Blue smoke is oil burning; black smoke is too much fuel or a clogged air filter."),
-    (r"\bdiesel\b[^?]*\b(?:hard to start|won'?t start|cold start\w*|in the cold|in winter)\b",
+    # a shop sweep (2026-12-11): each went to the model, or to the wrong answer (diesel gelling to storing gasoline)
+    (r"\bgel\w*\b[^?]*\bdiesel\b|\bdiesel\b[^?]*\bgel\w*\b",
+     "Keeping diesel from gelling: its paraffin waxes out in the cold (number 2 diesel often clouds around 10 to 20 F). "
+     "Buy winter-blend fuel in season, add an anti-gel additive at the bottle's dose before the cold comes (it can't "
+     "undo gel), keep the tank full so less water condenses, and drain the water separator. A block heater helps the "
+     "start. Already gelled: get the machine somewhere warm, use a product made to re-liquefy gelled fuel, and change "
+     "the fuel filter, usually what's plugged. Never an open flame near a tank or a fuel line."),
+    (r"\b(?:2|two)[- ]?(?:stroke|cycle)\b[^?]*\b(?:ratio|mix\w*|oil)\b|\b(?:gas|fuel) to oil ratio\b|\b(?:oil|fuel) mix(?:ture)? ratio\b",
+     "Two-stroke fuel mix: whatever the engine's manual or its label says, most often 50:1 for modern saws, trimmers "
+     "and blowers (2.6 oz of two-stroke oil to a gallon of gas) or 40:1 (3.2 oz a gallon); older equipment can want "
+     "32:1 (4 oz a gallon). Air-cooled two-stroke oil for saws and trimmers (outboard oil is for water-cooled "
+     "engines), fresh gas, ideally ethanol-free or stabilized, mixed in a clean can and shaken. Too little oil scores "
+     "the piston; too much smokes and fouls the plug. Never mix in a four-stroke, or straight gas in a two-stroke."),
+    (r"\b(?:chang\w*|replac\w*|drain\w*|flush\w*)\b[^?]*\bhydraulic (?:fluid|oil)\b",
+     "Changing a tractor's hydraulic fluid: the manual's interval and fluid (most use a universal tractor fluid, often "
+     "one sump shared with the transmission; use one that meets the maker's spec). Warm it up, park level, lower the "
+     "loader and every implement to the ground and shut it off, then drain the plugs into a big pan, change the "
+     "filters and clean the suction screen, refill to the dipstick or sight glass, run it, work every cylinder a few "
+     "times to push the air out, lower everything and top it up. Take the old fluid to a recycling center."),
+    (r"\bshear (?:pin|bolt)s?\b",
+     "A PTO shear pin is the driveline's fuse: a soft bolt that snaps when the implement hits a rock or a stump, so the "
+     "gearbox and the tractor aren't wrecked. Replace it with the same grade pin or bolt (usually grade 2, or the "
+     "maker's own), never a harder grade 5 or 8, which makes the gearbox the weak link. PTO off, engine off and the "
+     "key out before touching a driveline: a turning shaft wraps clothing in an instant. Keep spares on the implement."),
+    (r"\bfuel stabili[sz]er\b|\bstabil\b",
+     "Fuel stabilizer: add it to fresh gas at the bottle's dose (commonly about an ounce to 2.5 gallons: check the "
+     "label), ideally as you fill the can so it mixes. Run the engine 5 to 10 minutes so treated fuel reaches the "
+     "carburetor, and store the tank nearly full. It keeps gas good about a year or two, but can't rescue gas already "
+     "stale (a varnish smell, a dark color): drain that and take it to a hazardous waste drop-off."),
+    (r"\b(?:tight|tension\w*|loose|snug)\b[^?]*\bchain ?saw chain\b|\bchain ?saw chain\b[^?]*\b(?:tight|tension\w*|loose)\b|"
+     r"\bchain tension\b",
+     "A chainsaw chain's tension: engine off, gloves on. Loosen the bar nuts, hold the bar's nose up, and turn the "
+     "tensioning screw until the chain sits snug against the bottom of the bar but still pulls round by hand easily; a "
+     "link pulled out at the middle should come about 1/8 inch and snap back. Tighten the bar nuts with the nose still "
+     "up. A new chain stretches, so check it often, and re-check once it cools: a chain tensioned hot is too tight cold."),
+    (r"\bpull (?:cord|rope|start\w*)\b|\brecoil (?:starter|spring)\b|\bstarter (?:cord|rope)\b",
+     "Replacing a small engine's pull cord: plug wire off, safety glasses on (the spring is under tension). Take the "
+     "recoil housing off and note how the spring sits. Cut new cord of the same diameter about the old one's length "
+     "and melt the ends. Wind the pulley against the spring until it's tight, back it off a turn or two so its hole "
+     "lines up with the housing's eyelet, hold it there with a clamp or a screwdriver, thread the cord through and "
+     "knot it, fit the handle, and let it wind in slowly."),
+    (r"\bwhy\b[^?]*\b(?:small engine|mower|weed ?eater|trimmer|chain ?saw|tiller|snow ?blower|leaf blower|pressure washer|"
+     r"log splitter|(?:2|two|4|four)[- ]stroke)\b[^?]*\b(?:smok\w*|smoke)\b",
+     "A small engine smoking: blue or blue-white smoke is oil burning: often a mower tipped the wrong way or oil "
+     "overfilled (it clears in a few minutes once the extra burns off or is drained), otherwise worn rings or valve "
+     "seals. Black smoke is running rich: a dirty air filter, the choke stuck on, or the carburetor. On a two-stroke, "
+     "lots of smoke is often too much oil in the mix. Flames, or a smell of burning plastic or wiring: shut it off, "
+     "step back, and use an extinguisher; a fire that spreads is a call to your emergency number."),
+    (r"\bspark ?plugs?\b",
+     "Checking a spark plug: engine cool, plug wire off, out with a plug socket. A good one is light tan or gray at "
+     "the tip. Black and sooty means running rich (air filter, choke); wet and oily means oil reaching the cylinder; "
+     "white and blistered means running hot or lean. Clean light deposits with a brass brush, or replace it. Gap it "
+     "to the manual's figure with a gap gauge, bending only the side electrode (small engines are often 0.020 to "
+     "0.030 inch). Thread it in by hand first, then snug it, about a quarter turn past finger-tight for a new one."),
+    (r"\b(?:dead|flat|charg\w*|jump\w*)\b[^?]*\btractor (?:battery|batteries)\b|\btractor\b[^?]*\b(?:dead battery|jump ?start\w*)\b",
+     "A dead tractor battery: clean and tighten the terminals first (baking soda and water takes corrosion off). "
+     "Charge it with a battery charger (several hours at about 10 amps, or a smart charger overnight), or jump it: "
+     "both machines off, red to the dead battery's +, red to the donor's +, black to the donor's -, and the last "
+     "black to bare metal on the tractor's engine or frame, away from the battery (it can vent hydrogen). Start the "
+     "donor, then the tractor, and take the cables off in reverse. Some old tractors are 6 volt or positive ground: "
+     "check before jumping. One that won't hold a charge: a free load test at a parts store."),
+    (r"\b(?:what|which|kind of|type of)\b[^?]*\bgrease\b[^?]*\b(?:tractor|loader|equipment|implement)\b",
+     "Grease for a tractor: a multipurpose lithium complex EP grease, NLGI #2 (sold for farm and wheel bearings), "
+     "suits most fittings; use what the manual names where it differs (some loader pins and heavy-load points want a "
+     "moly grease). Don't mix grease types in one fitting where you can help it. Pump each zerk until a little fresh "
+     "grease shows, by the manual's hours (loader pins often every 8 to 10 hours of hard work)."),
+    (r"\bwheel ?barrow\b[^?]*\b(?:tire|tyre|flat|tube)\b|\b(?:tire|tyre|flat)\b[^?]*\bwheel ?barrow\b",
+     "A wheelbarrow's flat: find the leak (soapy water, watch for bubbles). With a tube: wheel off, break the bead, "
+     "patch or replace the tube. Tubeless: a plug kit for a puncture in the tread, or sealant through the valve. A "
+     "bead that won't seat: a ratchet strap round the tread pushes it out to the rim as you inflate (never over the "
+     "pressure on the sidewall). For good: a flat-free solid tire for the same axle size."),
+    (r"\bsharpen\w*\b[^?]*\b(?:shovel|spade|hoe)\b",
+     "Sharpening a shovel or a hoe: clamp it, and file the working edge with a mill bastard file (or a grinder used "
+     "gently, so it doesn't overheat) on the top face, at about a 45 degree bevel, back to bright metal; then a light "
+     "pass on the back takes off the burr. Gloves and eye protection. Wipe it with oil after so it won't rust."),
+    (r"\b(?:replac\w*|new|fix\w*|hang\w*|install\w*)\b[^?]*\b(?:axe|hatchet|maul|hammer|sledge ?hammer) handles?\b",
+     "Replacing an axe handle: saw the old one off under the head and drive the rest out of the eye from the top (a "
+     "drill helps). Fit a new straight-grained hickory handle, the grain in line with the head, shaving the top until "
+     "the eye fits snug; drive the head on by striking the handle's butt down on a stump, saw off all but about 1/8 "
+     "inch above the head, then drive a glued wooden wedge into the slot and a steel wedge across it. Oil it with "
+     "linseed oil. Never use a cracked handle or a loose head: a head that flies off kills."),
+    (r"\b(?:diesel|tractor)\b[^?]*\b(?:hard to start|won'?t start|cold start\w*|in the cold|in winter)\b",
      "A diesel hard to start in the cold: use the glow plugs or grid heater fully (wait for the light, sometimes twice), "
      "plug in a block heater 2 to 3 hours before (a timer helps), keep the battery strong (cold cuts it nearly in half), "
      "and use winter-blend diesel or an anti-gel additive before it gets cold (diesel gels around 10 to 15 F). Never "
