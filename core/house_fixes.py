@@ -11,7 +11,10 @@ and (a sweep, 2026-12-03) a tub or shower recaulked; and (a home-repair sweep, 2
 clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop. And (a cleaning
 sweep, 2026-12-10, `CLEANING`) never mixing bleach, rust off tools, cast iron, fruit flies, a carpet stain, the
 washing machine, sharpening knives, descaling a coffee maker, skunk smell on a dog, hard water stains, grease off
-hands, sap off a vehicle, spiders and a musty basement.
+hands, sap off a vehicle, spiders and a musty basement. A home-systems sweep (2026-12-11) added what never goes in a
+septic system, finding the tank and its failing signs, flushing a water heater, its noises and elements, a furnace
+short cycling, cleaning a chimney, a sump pump, a well's pressure switch and tank, finding a water leak, a door knob,
+a light fixture, a ceiling fan and a humid house.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -86,7 +89,7 @@ RULES = (
      "above all on a septic system; if one's already in the pipe, don't plunge or snake it (it splashes back and "
      "burns): goggles and gloves, never mix cleaners, and tell a plumber what's in there. "
      "Every drain in the house slow at once is the main line or the septic: a plumber."),
-    (r"\b(?:leak\w*|drip\w*)\b[^?]*\bfaucets?\b|\bfaucets?\b[^?]*\b(?:leak\w*|drip\w*)\b",
+    (r"\b(?:leak\w*|drip\w*)\b[^?]*\bfaucets?\b|\bfaucets?\b[^?]*\b(?:leak\w*|drip\w*)\b|\brunning faucets?\b|\bfaucets? (?:is |keeps )?running\b",
      "A dripping faucet: shut the valves under the sink, plug the drain, and take the handle off (a screw under the "
      "cap). A two-handle faucet drips from a worn washer or seat; a single-handle one has a cartridge (or a ball) with "
      "O-rings: take the old part to the hardware store and match it, or the brand's replacement. Grease the O-rings "
@@ -198,7 +201,7 @@ RULES = (
      "are around a chimney, vent pipes (cracked rubber boots), skylights and valleys, and missing or lifted shingles. "
      "A tarp over it until a dry day; roofing cement and a new shingle or boot for a small spot. Work on a roof only "
      "dry, with a harness on a steep one, or call a roofer."),
-    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
+    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?)\b|\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
      r"(?! (?:the|a|my) (?:letter|essay|email|paper))",
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
      "the trim and the siding and inside around the trim; weatherstripping (foam or V-strip) where the sash closes; "
@@ -213,7 +216,7 @@ RULES = (
      "never mix it with ammonia). Moldy drywall, insulation or carpet gets cut out and bagged. More than about 10 "
      "square feet, mold in the HVAC, or anyone with asthma or a weak immune system in the house: a mold pro (EPA "
      "guidance). An N95 and gloves while cleaning."),
-    (r"\b(?:get rid of|keep out|kill|trap\w*)\b[^?]*\b(?:mice|rats|rodents?)\b|\b(?:get rid of|trap\w*) (?:a |the )?(?:mouse|rat)\b|\b(?:mice|mouse|rats?)\b[^?]*\bin "
+    (r"\b(?:get rid of|keep out|kill|trap\w*)\b[^?]*\b(?:mice|rats|rodents?)\b|\bkeep\b[^?]*\b(?:mice|rats|rodents)\b[^?]*\bout\b|\b(?:get rid of|trap\w*) (?:a |the )?(?:mouse|rat)\b|\b(?:mice|mouse|rats?)\b[^?]*\bin "
      r"(?:the|my|our) (?:house|home|kitchen|walls?|attic|basement|garage|pantry)\b",
      "Mice: seal the way in first (a mouse fits through a dime-sized gap): steel wool and caulk or foam around pipes, "
      "vents and the foundation, door sweeps. Snap traps baited with peanut butter, set along walls where you see "
@@ -244,6 +247,39 @@ RULES = (
      "and clean its screen; many have a flow restrictor behind the screen, which you can check. Both hot and cold weak "
      "is that, or the valve's cartridge; only hot weak, the water heater's sediment or its valve. The whole house "
      "weak: ask \"how do I make my water pressure better?\"."),
+    # a home-systems sweep (2026-12-11): septic, water heaters, the well's tank and switch, chimneys, fans and fixtures
+    (r"\b(?:what|which|things?)\b[^?]*\b(?:can'?t|cannot|shouldn'?t|not|never)\b[^?]*\b(?:go|put|flush\w*)\b[^?]*\bseptic\b|\bseptic\b[^?]*\b(?:safe|bad for|kill\w*)\b",
+     "What never goes in a septic system: wipes (even \"flushable\" ones), paper towels, diapers, feminine products, dental floss, cat litter, grease and cooking oil, coffee grounds, paint, solvents, motor oil, pesticides and medicines; go easy on bleach, drain cleaners and antibacterial soaps, which kill the bacteria that do the work, and on the garbage disposal. Spread the laundry over the week so the drain field isn't flooded, fix running toilets, and keep roof water, sump pumps, vehicles and trees' roots off the drain field."),
+    (r"\b(?:find|locate|where(?:'s| is))\b[^?]*\bseptic (?:tank|lid|system)\b",
+     "Finding the septic tank: the county or health department often has the permit drawing with its location; otherwise find where the main sewer pipe leaves the basement or crawl space and probe the ground in that line with a thin steel rod, usually 10 to 25 ft out, about 1 to 3 ft down, or look for a spot where snow melts first or the grass grows differently. A septic pumper can find it too. Never go into a tank or lean into an open one: its gases kill in minutes, and an open hole is a fall risk; cover it."),
+    (r"\bseptic\b[^?]*\b(?:fail\w*|bad|backing up|backed up|signs?|problems?|smell\w*|soggy|wet)\b|\bsigns?\b[^?]*\bseptic\b",
+     "Signs a septic system is failing: slow drains and gurgling all over the house, sewage backing up into the lowest drains, a sewage smell outside, wet, soggy or spongy ground or standing water over the drain field, unusually green grass there in a dry spell, or bacteria or nitrates in a nearby well test. Use as little water as you can and call a septic pro: it may only need pumping, or the drain field may be failing. Keep people, pets and vegetables away from wet sewage ground."),
+    (r"\b(?:flush\w*|drain\w*)\b[^?]*\bwater heater\b",
+     "Flushing a tank water heater, once a year: power off at the breaker (electric) or the gas valve to pilot or vacation (gas). Close the cold supply valve on top, open a hot faucet in the house, hook a hose to the drain valve at the bottom and run it outside or to a floor drain (the water is scalding), and open the drain. When it's empty, open the cold supply in bursts to stir up and flush the sediment until it runs clear. Close the drain, fill the tank fully until the hot faucet runs steady (an electric one powered empty burns out its elements), then power back on."),
+    (r"\bwater heater\b[^?]*\b(?:noise|nois\w*|popping|rumbl\w*|bang\w*|crackl\w*|knock\w*)\b",
+     "A water heater that pops or rumbles has sediment on the bottom: water trapped under it boils as it heats. Flush it (ask \"how do I flush a water heater?\"). A screaming or hissing one, water near the relief valve, or a rotten-egg smell from it needs a closer look: a relief valve that discharges means too much pressure or heat (call a plumber); a gas smell near a gas heater means get out and call the gas company from outside."),
+    (r"\bwater heater elements?\b|\b(?:replac\w*|chang\w*|test\w*)\b[^?]*\belements?\b[^?]*\bwater heater\b",
+     "Replacing a water heater element: power off at the breaker and tested dead at the element's wires with a meter (both thermostats can be live). Shut the cold supply, open a hot faucet and drain the tank below the element. Take off the cover and insulation, test the element with a multimeter (about 10 to 30 ohms is good; open or zero is bad), unscrew it with an element wrench, and put in the same wattage and voltage with a new gasket. Fill the tank fully, faucet running steady, before the power goes back on."),
+    (r"\bfurnace\b[^?]*\b(?:short[- ]?cycl\w*|turns? (?:on and off|off and on)|keeps? (?:turning|shutting) off|cycles?)\b",
+     "A furnace short cycling (starting and stopping every few minutes): first the filter (a clogged one makes it overheat and shut off), then the thermostat (near a heat source or a draft, or its heat anticipator set wrong), blocked vents or returns, and a dirty flame sensor (gas furnaces: it lights and goes out after a few seconds; the rod can be cleaned gently with fine steel wool, power off). Beyond that, an oversized furnace or a failing limit switch: an HVAC tech. A carbon monoxide alarm in the house, and any CO alarm going off means get out."),
+    (r"\bclean\w*\b[^?]*\b(?:chimney|stove ?pipe|flue)\b|\bsweep\w*\b[^?]*\b(?:chimney|flue)\b",
+     "Cleaning a chimney yourself: the stove cold, a drop cloth and the stove's door taped or the damper closed, a brush sized and shaped to the flue (round or square) on flexible rods, worked up and down in sections from the roof or from below, then the soot vacuumed with a shop vac with a fine filter (never warm ash). Look for glazed, shiny creosote (it needs a pro and a chemical treatment), cracks in the liner, or loose bricks: a certified sweep's inspection once a year. On a roof: dry, with a harness on a steep one, or leave it to a sweep."),
+    (r"\bsump pumps?\b",
+     "Checking a sump pump, every few months and before the wet season: look that it's plugged in and the GFCI isn't tripped, then pour a bucket of water into the pit until the float lifts: it should start, empty the pit and shut off on its own. Clear the pit of debris, check the discharge pipe outside isn't frozen, buried or blocked and drains well away from the house, and listen for grinding. A battery backup pump or a water alarm saves a basement when the power is out in a storm."),
+    (r"\b(?:adjust\w*|set\w*|chang\w*)\b[^?]*\bpressure switch\b",
+     "Adjusting a well's pressure switch: power off at the breaker and tested dead (the terminals inside are live at full voltage), then the cover off. The big nut on the taller spring raises both the cut-in and cut-out together (turn it clockwise for higher, a turn is about 2 to 3 psi); the small nut changes the gap between them. Most are 30/50 or 40/60. Keep the tank's air pressure 2 psi below the cut-in (tank empty, measured at its valve), and never set it above what the tank and pipes are rated for. Watch it cycle on the gauge after."),
+    (r"\b(?:replac\w*|install\w*|chang\w*)\b[^?]*\bpressure tanks?\b",
+     "Replacing a well pressure tank: power off to the pump at the breaker, open a faucet to drain the pressure to zero, then close the valve to the house if there is one. Disconnect the old tank (it's heavy if waterlogged: drain it first). Set the new tank's air pressure 2 psi below the pressure switch's cut-in, with a tire gauge at its air valve, before installing it, then connect it with thread sealant or tape, turn the power on and check for leaks and that the pump starts and stops at the switch's settings. Sizing: ask \"what size pressure tank do I need?\"."),
+    (r"\b(?:find|locate|track down|detect)\b[^?]*\b(?:water )?leaks?\b(?![^?]*\b(?:roof|tire|gas|air|radiator|coolant)\b)",
+     "Finding a water leak: turn off every tap and water-using appliance and read the water meter (or, on a well, watch if the pump runs with nothing on); if it moves over an hour, there's a leak. Food coloring in a toilet tank shows a leaking flapper within 15 minutes. Then look and feel: under sinks, behind the toilet and the washer, around the water heater, and for stains, bubbled paint, warped floors or a musty smell. Shut the main valve if water is coming through a ceiling, and keep clear of wet electrics."),
+    (r"\b(?:replac\w*|install\w*|chang\w*)\b[^?]*\b(?:door ?knobs?|door ?handles?|door locks?|deadbolts?)\b",
+     "Replacing a door knob: unscrew the two screws on the inside rose (or press the release with a small pin on a hidden-screw knob) and pull both halves off, then the two screws on the latch plate in the door's edge and slide the latch out. Fit the new latch first (its angled side toward the strike, where the door closes), then the two knob halves through it, screws snug. Check the latch catches the strike plate; adjust the strike if it doesn't."),
+    (r"\b(?:replac\w*|install\w*|chang\w*|hang\w*)\b[^?]*\b(?:light fixtures?|ceiling lights?|chandeliers?)\b",
+     "Replacing a light fixture: the breaker off and the wires tested dead with a non-contact tester (a switch off isn't enough). Take the old one down, note which wire went where, and mount the new fixture's bracket to the box, which must be rated for the weight. Connect like to like with wire nuts: black (hot) to black, white (neutral) to white, bare or green (ground) to ground, then fold them in and fit the fixture. If the wiring is aluminum, old cloth, or doesn't look like that, an electrician."),
+    (r"\bceiling fans?\b",
+     "Installing a ceiling fan: breaker off and tested dead. The box must be rated for a fan (marked for it, braced to a joist): an ordinary light box can't hold a fan's weight and wobble, so swap it for a fan-rated box or brace if it isn't. Mount the fan's bracket, hang the motor on its hook, and wire like to like (black to black, white to white, ground to ground; the blue to the second switched wire if there is one), then the canopy, the blades with all screws snug, and the light kit. Blades at least 7 ft off the floor. A wobble: balance kit from the box."),
+    (r"\b(?:lower\w*|reduc\w*|bring down|too much|high|control\w*)\b[^?]*\bhumidity\b|\bhumid(?:ity)?\b[^?]*\b(?:house|home|basement)\b",
+     "Lowering humidity in a house (30 to 50% is healthy; over about 60% grows mold): a dehumidifier sized to the space (set to 45 to 50%, drained to a floor drain), bathroom and kitchen fans run during and 20 minutes after showers and cooking (vented outside), the dryer vented outside, air conditioning in summer, gutters and the ground sloped away from the foundation, and leaks fixed. A cheap hygrometer tells you where you stand."),
 )
 
 
