@@ -21,6 +21,17 @@ everyday questions to her own answers. Three gaps in the emergency floor were cl
 or an appliance smelling of burning; a fire said to be spreading after a stove question; fumes breathed in after
 mixing bleach), and one false alarm was fixed (lighting the wood stove on purpose).
 
+Overnight into 2026-12-11: the pet, illness and everyday-emergency sweeps, then six rounds of 40 real emergencies
+probed against the emergency floor (core/first_aid_floor.py): said the everyday way (18, 20 and 22 missed), the
+textbook way (4), roundabout or half-said (20) and as panicked fragments (14). All 240 reach the floor now, and
+rounds five and six reach the emergency answer through whole turns. A new kind, "call", answers "call 911 for me"
+by saying she can't place the call and giving the number at once. Run the other way, the 6,420 sentences of every
+everyday sweep raised two false alarms (a lit wood stove, a curing-salt ppm reading), both quiet now. Two more
+salvage builds (DEC-0310), each with a tool, a four-stage walkthrough, a Salvage tab entry and a junk-pile match: a
+solar food dryer (core/solar_dryer.py, core/salvage_dryer_path.py) and a root cellar from a buried drum, trash can
+or old chest freezer (core/root_cellar.py, core/salvage_cellar_path.py). Still open: Zac's answer on whether Claude
+fixes the business day test's findings (docs/HANDOFFS/H-0104) or hands them to the Artisan Homestead session.
+
 **Planned (2026-12-09): MIA OS on a drive he carries (DEC-0308).** Everything of his and hers on the USB drive she starts from, nothing on the PC it's plugged into but his own project devices; the disk's lock and her data key move off the PC's TPM onto a passphrase and the drive's own key. Waiting on his answers: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §6.
 
 **Latest (2026-12-09): chats like ChatGPT, kept in projects (DEC-0306).** Her chat page has a sidebar of chats and
