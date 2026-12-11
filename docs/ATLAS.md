@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2443 files, 502,654 lines; 2443 files describe themselves; 26,145 of 26,291 classes and functions are documented.
+2444 files, 502,754 lines; 2444 files describe themselves; 26,148 of 26,294 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,767 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,813 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1116 files, 139,400 lines; 11,130 of 11,198 classes and functions documented
+1117 files, 139,454 lines; 11,133 of 11,201 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1509,6 +1509,7 @@
 - `tests/test_follow_thread.py`: A conversation's thread (core/follow_through.thread, brainstorm round 18): a chain of follow-ups folded in turn, so the third leans on what the first two made of the question, and "same for X" is one of them.
 - `tests/test_follow_through.py`: A short follow-up to a code answer, made whole (core/follow_through.py, the live sweep 2026-11-26): a period for a period, a thing for a thing, answered by the same code; "my card" is his one credit card. A count, people or how often for its own (the fifteenth sweep).
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
+- `tests/test_food_preservation_sweep.py`: A food preservation sweep (2026-12-11): forty questions about canning, drying, freezing and storing food through whole turns; ten had gone to the model.
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_forty_eighth_sweep.py`: A house and yard sweep (2026-12-02): a room's drywall (never a stud wall), a driveway's gravel, a block wall's blocks and mortar, a roof's shingles, and the rules of thumb (a fence post's depth, tire pressure, outlets on a circuit, attic insulation), each in code (core/house_sums) where the model ha

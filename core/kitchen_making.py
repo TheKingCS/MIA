@@ -14,7 +14,8 @@ ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer
 yogurt, butter, cheese, vinegar, and dehydrating by food; and (a sweep, 2026-12-03) a basic loaf, rice on the stove,
 bone broth, cooked rice kept and chicken pieces baked; and (a preservation sweep, 2026-12-10, the first rows) a
 jar gone bad (never tasted; botulism's signs in a person are an emergency), headspace, canning without a pressure
-canner (high-acid only) and honey's shelf life; and (a cooking sweep, 2026-12-10) food left out, refreezing
+canner (high-acid only) and honey's shelf life (and a second round, 2026-12-11, first: which foods need a
+pressure canner, botulism, runny jam, oxygen absorbers, blanching times, freezer burn; freezing tomatoes widened on its older row); and (a cooking sweep, 2026-12-10) food left out, refreezing
 meat, thawing a turkey, hard-boiled eggs, freezing milk, bread rising faster, corn on the cob, raw meat in the
 fridge, brown sugar, gravy, venison tender, rice per person and a sourdough starter's smell; and (a kitchen sweep,
 2026-12-11, the last rows) sauerkraut and soft pickles gone wrong, dense bread, blanching before freezing, flour and
@@ -42,6 +43,44 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # canning, freezing and storing, a second round (a food preservation sweep, 2026-12-11: each went to the model),
+    # first
+    (r"\bwhat (?:foods?|vegetables?|things?)\b[^?]*\b(?:need|needs|require|requires|have to be)\b[^?]*\bpressure[- ]?cann\w*\b|"
+     r"\bwhich (?:foods?|vegetables?)\b[^?]*\bpressure[- ]?cann\w*\b",
+     "Pressure canning is for low-acid foods, everything a boiling-water bath can't make safe: all vegetables (green "
+     "beans, corn, peas, carrots, potatoes, beets, squash, peppers), meat, poultry, fish, stock and broth, soups, "
+     "and dried beans. Only a pressure canner reaches 240 F, the heat that kills botulism spores. Fruit, jams, "
+     "pickles and tomatoes with added acid can go in a water bath. Follow a tested recipe (the USDA or the National "
+     "Center for Home Food Preservation) and your altitude's pressure."),
+    (r"\bwhat(?:'s| is) botulism\b|\bbotulism\b[^?]*\b(?:symptoms?|signs?|what|cause\w*|how)\b",
+     "Botulism is a rare, deadly poisoning from a toxin made by Clostridium botulinum spores growing without air in "
+     "low-acid food, most often home-canned vegetables, meat or fish canned without a pressure canner, or garlic or "
+     "herbs kept in oil at room temperature. You can't see, smell or taste it. Signs, 12 to 36 hours after eating: "
+     "double or blurred vision, drooping eyelids, slurred speech, trouble swallowing or breathing, weakness spreading "
+     "down. That's an emergency: call your emergency number now; there's an antitoxin. Never taste a suspect jar: "
+     "bag it and throw it out."),
+    (r"\b(?:jam|jelly|preserves)\b[^?]*\b(?:runny|didn'?t set|did not set|won'?t set|not setting|too thin|syrupy)\b|"
+     r"\b(?:runny|unset)\b[^?]*\b(?:jam|jelly)\b",
+     "Runny jam: give it time first: some take up to two weeks to set. Causes: too little or old pectin, too little "
+     "sugar or acid for the pectin used, a doubled batch (make one at a time), or not boiled hard enough (a full "
+     "rolling boil that can't be stirred down, for the time the recipe says). To fix: reboil it with more pectin, or "
+     "lemon juice and sugar, by the pectin maker's remake directions, in clean jars with new lids; or call it syrup."),
+    (r"\boxygen absorbers?\b",
+     "Oxygen absorbers are little packets of iron powder that soak up the oxygen in a sealed container, so stored "
+     "dry food (rice, beans, flour, oats, pasta, dried fruit) keeps longer without bugs or stale fats. Use them in "
+     "Mylar bags or jars that seal airtight, about 300 to 500 cc a gallon, and seal within a minute or two of "
+     "opening the pack. Never with moist food (over 10% moisture) or sugar and salt: low oxygen with moisture can "
+     "let botulism grow."),
+    (r"\bhow long\b[^?]*\bblanch\w*\b|\bblanch\w*\b[^?]*\bhow long\b|\bblanch(?:ing)? times?\b",
+     "Blanching times in boiling water before freezing (NCHFP): green or wax beans 3 minutes; broccoli florets 3; "
+     "corn on the cob 7 to 11 by size, cut corn 4 (blanch on the cob, then cut); peas 1.5; carrots, small whole 5, "
+     "sliced 2; cauliflower 3; spinach and greens 2; peppers needn't be blanched. Start timing when the water returns "
+     "to a boil, then plunge them into ice water for the same time, drain and freeze."),
+    (r"\bfreezer burn\w*\b",
+     "Preventing freezer burn: it's the food drying out from air reaching it. Wrap it tight with no air: vacuum "
+     "sealing is best, or freezer bags with the air pressed or sucked out, or plastic wrap then freezer paper. Freeze "
+     "it fast in a cold freezer (0 F or below), keep the door shut, and use it within its time. Burned spots are "
+     "safe, just dry and tasteless: cut them off."),
     # a fermenting and brewing sweep (2026-12-11: each went to the model): method and safety; a plain recipe stays the model's
     (r"\bhow (?:do|can|should) (?:i|we|you) make mead\b",
      "Mead: 3 lb of honey per gallon of water for a medium-sweet mead (2 1/2 lb drier, 4 lb sweet). Sanitize everyth"
@@ -314,7 +353,8 @@ RULES = (
      "flex or pop back. Tap it with a spoon: a sealed lid rings clear, a dull thud may not be sealed. Then take the "
      "band off and lift the jar an inch by the lid's edge: a sealed lid holds. Store them without bands, wiped clean, "
      "labeled and dated."),
-    (r"\bfreez\w*\b[^?]*\btomato\w*\b[^?]*\bwhole\b|\bwhole tomato\w*\b[^?]*\bfreez\w*\b",
+    (r"\bfreez\w*\b[^?]*\btomato\w*\b[^?]*\bwhole\b|\bwhole tomato\w*\b[^?]*\bfreez\w*\b|\b(?:how (?:do|can|should) (?:i|we|you) "
+     r"freeze|freezing) (?:fresh |raw |my |the |garden )?tomato(?:es)?\b",
      "Yes, tomatoes freeze whole: wash, core, and freeze them on a tray, then bag them. Run a frozen one under warm water "
      "and the skin slips right off. They're soft once thawed, so for sauce, soups and stews, not slicing. About 8 to "
      "12 months."),
