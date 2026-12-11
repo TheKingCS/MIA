@@ -13,7 +13,11 @@ their trellis, pruning blueberries, elderberries, figs and their cuttings, curra
 cherries, a lemon indoors, planting a fruit tree, early drop, rootstocks, rabbits and voles, dormant oil, apple scab,
 birds on berries, watering and feeding trees, and starting an orchard. A fencing and pasture sweep (same day, the
 first rows): rotational grazing, reseeding and mowing a pasture, thistles and weeds, frost seeding, a pasture's lime
-and fertilizer, clearing brush and removing a stump.
+and fertilizer, clearing brush and removing a stump. A lawn and yard sweep (same day, `LAWN`, checked first):
+feeding, mowing and watering a lawn, crabgrass, dandelions, bare spots, grass for shade, aerating, thatch, a yellow
+lawn, moss, grubs, weeds in gravel, edging, pruning shrubs and hedges, cutting a branch, planting trees and their depth,
+mulch (never a volcano), grass seed, clippings, clover, leveling, a muddy yard, deer, a wildflower meadow, a rain
+garden, raking and composting leaves.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -29,6 +33,162 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
+# the lawn, the yard and its trees (a lawn and yard sweep, 2026-12-11: each went to the model), checked before RULES;
+# never a pasture, a hayfield or a garden bed's (theirs are RULES' and core/crop_growing's)
+_NOT_PASTURE = r"^(?![^?]*\b(?:pastures?|hay ?fields?|paddocks?|fields?|garden beds?|vegetable garden|crops?)\b)"
+LAWN = (
+    (_NOT_PASTURE + r"[^?]*\b(?:when|how often|what)\b[^?]*\bfertili[sz]\w*\b[^?]*\b(?:lawn|grass|yard)\b|"
+     r"\b(?:lawn|grass|yard)\b[^?]*\bfertili[sz]\w*\b",
+     "Fertilizing a lawn: cool-season grass (fescue, bluegrass, rye, in the north) mostly in fall, early September and "
+     "again in late October or November, with a light feeding in late spring; warm-season grass (Bermuda, zoysia, St. "
+     "Augustine, in the south) in late spring and summer while it grows, never in fall. About 1 lb of nitrogen a "
+     "1,000 sq ft each time, slow-release, never on frozen or drought-brown grass, and swept off pavement. A soil test "
+     "first; leaving the clippings gives about a quarter of what it needs."),
+    (_NOT_PASTURE + r"[^?]*\b(?:how (?:high|short|tall|low)|what height)\b[^?]*\b(?:mow|cut)\b|\bmow\w*\b[^?]*\bheight\b",
+     "Mowing height: about 3 to 4 in for cool-season grass (fescue, bluegrass) and 1 to 2 in for Bermuda and zoysia, "
+     "2.5 to 4 for St. Augustine, higher in heat and shade. Never take more than a third of the blade at once, keep "
+     "the blade sharp (a torn tip browns), and mow when it's dry. Taller grass shades out weeds and needs less water."),
+    (_NOT_PASTURE + r"[^?]*\b(?:how (?:often|much|long)|when)\b[^?]*\bwater\w*\b[^?]*\b(?:lawn|grass|yard)\b",
+     "Watering a lawn: about 1 inch a week, rain included, given in one or two deep soakings early in the morning, "
+     "never a little every day (that keeps roots shallow). A tuna can on the lawn shows when an inch has fallen. A "
+     "cool-season lawn can go dormant and brown in a summer drought and come back with the rain; water it about half "
+     "an inch every 2 to 3 weeks to keep the crowns alive."),
+    (r"\bcrab ?grass\b",
+     "Crabgrass: it's an annual from seed, so stop the seed: a pre-emergent (or corn gluten meal, weaker) in spring "
+     "when the soil reaches 55 F, about when forsythia finishes blooming, and a thick lawn mowed tall, which shades "
+     "it out. Pull young plants before they seed; a post-emergent for crabgrass works on young plants only. Overseed "
+     "bare spots in fall so it has nowhere to start."),
+    (r"\bdandelions?\b[^?]*\b(?:lawn|yard|grass)\b|\b(?:lawn|yard|grass)\b[^?]*\bdandelions?\b",
+     "Dandelions in a lawn: dig them with a forked weeder or a stand-up weed puller, getting most of the taproot, "
+     "best when the soil is moist; a broadleaf weed killer works best in fall, when they pull it down to the roots. "
+     "A thick lawn mowed tall and fed in fall crowds them out. Or let them be: they're edible and early food for bees."),
+    (r"\b(?:bare|dead|thin|brown) (?:spots?|patch\w*)\b[^?]*\b(?:lawn|grass|yard)\b|\b(?:fix|repair|patch)\b[^?]*"
+     r"\b(?:lawn|grass)\b[^?]*\b(?:spots?|patch\w*)\b",
+     "Fixing bare spots: find the cause first (shade, foot traffic, dog urine, grubs, compacted soil). Rake out the "
+     "dead grass, loosen the top inch or two, add a little compost, sow seed matching the lawn at the bag's rate, rake "
+     "it in lightly, press it down, cover thinly with straw or peat moss, and keep it damp with light daily watering "
+     "until it's up. Early fall is best for cool-season grass, late spring for warm-season."),
+    (r"\b(?:grass|lawn)\b[^?]*\b(?:shade|shady)\b|\b(?:shade|shady)\b[^?]*\b(?:grass|lawn)\b",
+     "Grass for shade: fine fescues (creeping red, chewings, hard fescue) and tall fescue for cool regions, St. "
+     "Augustine or some zoysias in the south. Any grass needs about 4 hours of sun; with less, grow a ground cover "
+     "(pachysandra, vinca, ajuga, moss) or mulch instead. Thin the lower tree branches to let light in, mow taller, "
+     "and seed in fall when the leaves are down."),
+    (r"\baerat\w*\b",
+     "Aerating a lawn: with a core aerator (rent one) that pulls plugs, not spikes, which press the soil tighter. "
+     "Do it when the grass is growing: early fall for cool-season grass, late spring for warm-season, with the soil "
+     "moist. Mark sprinkler heads, go over it twice in a crisscross, leave the plugs to break down, then overseed and "
+     "feed. Once a year for heavy clay or busy lawns, every few years otherwise."),
+    (r"\bthatch\b|\bdethatch\w*\b",
+     "Thatch is the layer of dead stems and roots between the grass and the soil; up to half an inch is healthy, "
+     "more keeps water out and breeds disease. Check by cutting out a wedge. Dethatch with a thatch rake or a rented "
+     "power rake in early fall (cool-season) or late spring (warm-season), then overseed. Clippings don't cause it; "
+     "too much nitrogen and too much water do."),
+    (r"\b(?:grass|lawn)\b[^?]*\b(?:yellow\w*|brown\w*|dying|dead)\b|\b(?:yellow|brown|dead) (?:grass|lawn)\b",
+     "A lawn turning yellow or brown: most often drought or heat dormancy (it springs back), a dull mower blade, or "
+     "dog urine (round spots with a green ring). Others: too much fertilizer (burn), poor drainage, grubs (the turf "
+     "peels back like a carpet), or fungus (rings or spreading patches in humid weather). Water deeply, sharpen the "
+     "blade, pull back the turf to look for grubs, and a soil test tells if it's iron or nitrogen."),
+    (r"\bmoss\b[^?]*\b(?:lawn|grass|yard)\b|\b(?:lawn|grass|yard)\b[^?]*\bmoss\b",
+     "Moss in a lawn means the grass is struggling: shade, acid soil, poor drainage, compacted ground or low "
+     "fertility. Rake it out, fix the cause (lime by a soil test, aerate, thin the trees, feed), and overseed. Iron "
+     "sulfate kills it for a while, but it returns until the cause changes. In deep shade, a moss lawn is a fine "
+     "choice in itself."),
+    (r"\bgrubs?\b",
+     "Grubs (beetle larvae eating the grass roots): the lawn browns in patches that lift like a carpet, and skunks, "
+     "raccoons and birds dig. Cut a square foot of turf: more than about 6 to 10 grubs is worth treating. Beneficial "
+     "nematodes or milky spore (for Japanese beetles) are the gentle ways; a grub preventer is applied in early "
+     "summer, before the eggs hatch. Water and overseed damaged spots in fall."),
+    (r"\b(?:weeds?|grass)\b[^?]*\b(?:gravel|driveway|patio|pavers?|sidewalk|cracks?)\b",
+     "Weeds in gravel or paving, the natural ways: pull them when the ground is wet, pour boiling water on them, or "
+     "use a weed torch (never near dry grass, mulch or in a burn ban). Horticultural vinegar (20%, with gloves and "
+     "goggles) burns the tops but most come back from the roots. For the long run, a thick layer of gravel over "
+     "landscape fabric, and polymeric sand in paver joints."),
+    (r"\bedg(?:e|ing)\b[^?]*\b(?:lawn|grass|flower beds?|beds?|sidewalk|driveway)\b",
+     "Edging a lawn: along paving, a string trimmer turned on its side or a powered edger, every few mows. Along a "
+     "bed, cut a crisp edge with a half-moon edger or flat spade, straight down about 3 to 4 in, and slope it back "
+     "toward the bed; re-cut it a few times a season, or put in steel, aluminum or brick edging set flush with the "
+     "soil so the mower runs over it."),
+    (r"\bprun\w*\b[^?]*\b(?:hedges?|shrubs?|bush(?:es)?)\b|\b(?:trim|cut)\w*\b[^?]*\bhedges?\b",
+     "Pruning shrubs and hedges: those that bloom in spring (lilac, forsythia, azalea) right after they flower; summer "
+     "bloomers and evergreens in late winter before new growth. Trim a hedge wider at the bottom than the top so the "
+     "light reaches the base, with sharp shears, taking no more than a third a year; never cut evergreens back into "
+     "bare wood, it won't regrow. Check for nesting birds first."),
+    (r"\b(?:trim|cut|prun|remov)\w*\b[^?]*\b(?:tree )?(?:branch|limb)e?s?\b(?![^?]*\b(?:power line|line|roof)\b)",
+     "Cutting a tree branch properly: three cuts. Undercut about a foot out from the trunk, a third of the way "
+     "through; cut down from the top just beyond that, so the branch falls without tearing the bark; then cut the "
+     "stub just outside the branch collar (the swollen ring where it meets the trunk), never flush. No paint or "
+     "sealer needed. Late winter is best. A branch near a power line or over a roof, or above shoulder height with a "
+     "chainsaw, is a job for an arborist."),
+    (r"^(?![^?]*\bfruit\b)[^?]*\b(?:when|what time of year|best time)\b[^?]*\bplant\w*\b[^?]*\btrees?\b",
+     "Planting trees: fall is best in most places (warm soil grows roots while the top rests), from leaf drop until "
+     "about six weeks before the ground freezes; early spring is next best. Bare-root trees go in while dormant, "
+     "early spring. In the hot south, plant in late fall and winter. Avoid summer heat unless you can water it well."),
+    (r"\bhow (?:deep|big|wide)\b[^?]*\b(?:plant|dig|hole)\b[^?]*\btrees?\b|\btrees?\b[^?]*\bhow (?:deep|big|wide)\b",
+     "Planting depth for a tree: dig the hole only as deep as the root ball and 2 to 3 times as wide. Find the root "
+     "flare (where the trunk widens into roots) and set it at or a little above the soil line, never buried; pull "
+     "away burlap and wire, tease out circling roots, backfill with the soil you dug (no amendments), water deeply, "
+     "and stake only if it can't stand."),
+    (r"\bmulch\w*\b[^?]*\b(?:around |under )?(?:a |the |my )?trees?\b|\bmulch volcano\w*\b",
+     "Mulching around a tree: 2 to 3 in of wood chips or shredded bark in a wide ring (out to the drip line if you "
+     "can), pulled back 3 to 6 in from the trunk like a donut. Never a mulch volcano, mulch piled up against the "
+     "trunk: it rots the bark, invites rodents and girdling roots, and slowly kills the tree. Top it up yearly, and "
+     "rake out any piled-up old mulch."),
+    (r"\b(?:plant\w*|sow\w*|spread\w*|put down)\b[^?]*\bgrass seed\b|\bseed\w*\b[^?]*\b(?:new )?lawn\b|\bgrass seed\b[^?]*\b"
+     r"(?:how long|take|grow|germinat)\w*\b|\bhow long\b[^?]*\bgrass\b[^?]*\b(?:grow|germinat|come up)\w*\b",
+     "Planting grass seed: early fall for cool-season grass (late spring for warm-season). Loosen the top inch or two, "
+     "rake it smooth, spread the seed at the bag's rate in two passes crosswise, rake it in about 1/4 in, roll or "
+     "press it, and cover thinly with straw. Keep the top damp with light watering once or twice a day until it's "
+     "up, then water less often and deeper. Ryegrass sprouts in 5 to 10 days, fescue 7 to 14, bluegrass 14 to 30; "
+     "first mow at about 3 to 4 in."),
+    (r"\bclippings?\b|\bbag\b[^?]*\bmulch\b[^?]*\bgrass\b|\bbag (?:or|vs\.?) mulch\b",
+     "Grass clippings: mulch them back into the lawn (grasscycling): they break down fast, add about a quarter of "
+     "the lawn's nitrogen and don't cause thatch. Bag only when the grass is very long or wet (clumps smother it) or "
+     "diseased. Bagged clippings make good garden mulch or compost greens, but not from a lawn treated with weed "
+     "killer for a few mowings."),
+    (r"\bclover\b[^?]*\b(?:lawn|yard|grass|rid|kill|good|bad)\b|\b(?:rid of|kill\w*)\b[^?]*\bclover\b|\b(?:lawn|yard)\b[^?]*\bclover\b",
+     "Clover in a lawn: many keep it on purpose. It fixes its own nitrogen and feeds the grass, stays green in "
+     "drought, needs little mowing and feeds bees (mind bare feet). It moves in where the soil is low in nitrogen, so "
+     "a fall feeding and mowing tall thin it out; a broadleaf weed killer kills it but also the bees' flowers. "
+     "Microclover can even be sown into a lawn."),
+    (r"\b(?:level|even out|smooth)\w*\b[^?]*\b(?:yard|lawn)\b|\b(?:bumpy|uneven|lumpy)\b[^?]*\b(?:yard|lawn)\b",
+     "Leveling a yard: for small dips, top-dress with a sandy soil and compost mix no more than 1/2 in at a time, "
+     "rake it into the grass so the blades poke through, water, and repeat after it grows through. For deep holes, "
+     "cut and lift the sod, fill underneath, and lay it back. For grading the whole yard, slope it away from the "
+     "house, about 6 in over the first 10 ft, before seeding; call 811 before digging deep."),
+    (r"\bmuddy (?:yard|lawn|backyard|spots?)\b|\b(?:yard|lawn)\b[^?]*\b(?:muddy|soggy|wet|standing water)\b",
+     "A muddy, soggy yard: find where the water comes from (downspouts, a low spot, clay soil). Run downspouts out "
+     "10 ft or more, regrade low spots, core-aerate and top-dress clay with compost, and plant water-loving grass or "
+     "a rain garden where it pools. For a path used daily, wood chips, gravel or stepping stones. A French drain "
+     "carries away water that won't go."),
+    (r"^(?![^?]*\b(?:orchard|fruit trees?|apple)\b)[^?]*\b(?:keep|stop|deter|get rid of)\b[^?]*\bdeer\b[^?]*\b(?:yard|"
+     r"garden|flowers?|shrubs?|hostas?|plants?)\b",
+     "Keeping deer out: a fence 8 ft tall is the only sure way (or two shorter fences 3 to 5 ft apart, which they "
+     "won't jump); an electric fence baited with peanut butter teaches them too. Otherwise, rotate deterrents "
+     "(egg-based repellent sprays reapplied after rain, motion sprinklers) before they settle into a habit, cover "
+     "favorite plants with netting, and choose plants they avoid (boxwood, lavender, daffodils, salvia)."),
+    (r"\b(?:wildflower|pollinator) (?:meadows?|gardens?|patch)\b|\b(?:start|plant|grow)\w*\b[^?]*\bwildflowers?\b",
+     "Starting a wildflower meadow: pick a sunny spot and clear the grass and weeds completely first (smother it "
+     "under cardboard or plastic for a season, or strip the sod): wildflowers lose to grass. Sow a native seed mix for "
+     "your region in fall or early spring, mixed with sand for even spreading, pressed in, not buried. The first year "
+     "is mostly weeds and annuals; mow it high (6 in) a few times; perennials show by year two or three. Mow once a "
+     "year in late winter."),
+    (r"\brain gardens?\b",
+     "A rain garden is a shallow bowl, 4 to 8 in deep, planted with deep-rooted native plants that like both wet "
+     "feet and dry spells, placed to catch runoff from a roof or driveway and let it soak in within a day or two. "
+     "Put it at least 10 ft from the house, never over a septic field or where water already stands, about a fifth "
+     "to a third the size of the roof area draining to it, and call 811 before digging."),
+    (r"\b(?:should|do) (?:i|we) (?:rake|leave|pick up)\b[^?]*\bleaves\b|\brak\w*\b[^?]*\bleaves\b|\bleaves\b[^?]*\b(?:on "
+     r"the )?(?:lawn|grass)\b[^?]*\b(?:leave|rake)\b",
+     "Raking leaves: a light layer can be mowed into the lawn with a mulching mower, which feeds it. A thick, matted "
+     "layer smothers the grass over winter, so rake or blow it off. Use them well: pile them in beds as mulch, around "
+     "shrubs, or to make leaf mold. Leave some under shrubs and in corners for overwintering insects and toads."),
+    (r"\b(?:compost\w*|leaf mold|leaf mould)\b[^?]*\bleaves\b|\bleaves\b[^?]*\b(?:compost|leaf mold)\b",
+     "Composting leaves: shred them first (run the mower over them), which makes them break down several times faster. "
+     "Mix about 3 parts leaves to 1 part greens (grass clippings, kitchen scraps, manure), keep the pile as damp as a "
+     "wrung-out sponge, and turn it every few weeks. Or make leaf mold: pile shredded leaves alone in a wire ring, wet "
+     "them, and leave them a year or two for a fine, crumbly mulch. Skip walnut leaves for the garden."),
+)
+
 RULES = (
     # pasture and clearing land (a fencing and pasture sweep, 2026-12-11: each went to the model), first
     (r"\b(?:rotational|rotate\w*|management[- ]intensive|mob) graz\w*\b|\brotat\w*\b[^?]*\b(?:pastures?|paddocks?)\b",
@@ -352,7 +512,7 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`), or None; a fruit tree's spacing from its own
+    """Pure logic. The rule of thumb his words ask about (`LAWN`, the lawn and yard's, then `RULES`), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -364,7 +524,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in RULES:
+    for pattern, answer in LAWN + RULES:  # the lawn and yard's first (a lawn and yard sweep, 2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
