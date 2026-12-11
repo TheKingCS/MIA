@@ -21,7 +21,11 @@ fridge, brown sugar, gravy, venison tender, rice per person and a sourdough star
 rice stored long-term, water-glassed eggs, jam without pectin, ghee, kombucha, a smoked brisket and a sharpened knife. A baking sweep (2026-12-11, the first rows) added bread that didn't rise, when bread or a cake is
 done, kneading, bread by hand, flat biscuits, a tough pie crust, blind baking, a sunken cake, egg substitutes, bread
 flour, storing bread, freezing dough, rising in a cold house, high altitude, chewy and spreading cookies, hard brown
-sugar and grinding flour; a whole recipe stays the model's.
+sugar and grinding flour; a whole recipe stays the model's. A fermenting and brewing sweep (same day, first) added mead,
+grape and fruit wine, brewing beer, sanitizing, telling fermentation's done, a hydrometer, alcohol by volume, a quiet
+airlock, bottling wine, a ginger bug, ginger beer (burped so bottles don't burst), water and milk kefir, mozzarella,
+cream cheese, ricotta, kahm yeast or mold, salt for a ferment, keeping it under the brine, maple
+sugar, birch syrup and elderberry syrup (always cooked).
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -38,6 +42,128 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a fermenting and brewing sweep (2026-12-11: each went to the model): method and safety; a plain recipe stays the model's
+    (r"\bhow (?:do|can|should) (?:i|we|you) make mead\b",
+     "Mead: 3 lb of honey per gallon of water for a medium-sweet mead (2 1/2 lb drier, 4 lb sweet). Sanitize everyth"
+     "ing that touches it after the boil or must is cool (a no-rinse sanitizer like Star San). Warm a little water t"
+     "o dissolve the honey, top up with cool water in a gallon jug, add a wine yeast (Lalvin 71B or EC-1118) and yea"
+     "st nutrient (honey alone starves yeast), then an airlock. Ferment at 60 to 70 F for 4 to 6 weeks until the air"
+     "lock stops and a hydrometer reads the same 3 days apart, rack it off the sediment, and age it 3 to 6 months be"
+     "fore bottling."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade |red |white )?wine from (?:grapes|my grapes)\b|\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?grape wine\b",
+     "Grape wine: ripe grapes, crushed (stems off for red). Sanitize everything that touches it after the boil or mu"
+     "st is cool (a no-rinse sanitizer like Star San). For red, ferment on the skins in a bucket under a cloth, punc"
+     "hing the cap down twice a day for 5 to 7 days, then press and move the juice to a carboy with an airlock; for "
+     "white, press first and ferment only the juice. A Campden tablet per gallon the day before adding wine yeast cu"
+     "rbs wild yeast. Check sugar with a hydrometer (aim about 1.090). Rack off the sediment after 2 to 3 weeks and "
+     "again every few months; bottle when clear and the reading stays steady, and age at least 6 months."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?(?:blackberry|strawberry|blueberry|raspberry|elderberry|elderflower|dandelion|apple|peach|plum|cherry|rhubarb|fruit|country) wine\b",
+     "Fruit wine (a country wine): about 3 to 4 lb of fruit and 2 to 2 1/2 lb of sugar per gallon. Sanitize everythi"
+     "ng that touches it after the boil or must is cool (a no-rinse sanitizer like Star San). Crush the fruit into a"
+     " straining bag in a bucket, pour over boiling water with the sugar dissolved, let it cool, add a Campden table"
+     "t and pectic enzyme, and wait 24 hours. Add wine yeast, nutrient and acid blend as the recipe says, ferment un"
+     "der a cloth 5 to 7 days stirring daily, lift out the fruit, move it to a carboy with an airlock, rack it after"
+     " a month and again until clear, then bottle once the hydrometer reading holds steady. Age 6 to 12 months."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|brew) (?:my own |your own )?beer(?: at home)?\b|\bhow (?:do|can|should) (?:i|we|you) home ?brew(?: beer)?\b",
+     "Brewing beer, the easiest start (extract brewing): a starter kit with a fermenter, airlock, hydrometer, bottli"
+     "ng bucket, capper and a recipe kit. Steep the specialty grain, stir in the malt extract and boil an hour addin"
+     "g hops on the schedule, then cool it fast to about 70 F (an ice bath or a chiller). Sanitize everything that t"
+     "ouches it after the boil or must is cool (a no-rinse sanitizer like Star San). Top up to 5 gallons, pitch the "
+     "yeast, airlock, and ferment at the yeast's temperature for 2 weeks until the reading holds steady. Bottle with"
+     " priming sugar, 2 weeks to carbonate. Don't add more priming sugar than the recipe says; bottles can burst."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:sanitize|sterilize|clean) (?:my |the )?(?:brewing|home ?brew|wine ?making|fermenting) (?:equipment|gear|bottles|carboy|fermenter)\b",
+     "Brewing sanitation: clean first, then sanitize. Clean with an unscented cleaner (PBW or OxiClean Free), a soft"
+     " brush (scratches hide bacteria) and rinse well. Then sanitize anything that touches cooled wort, must or wine"
+     ": Star San at 1 ounce per 5 gallons, a 30-second contact, no rinse (the foam is fine), or iodophor. Bleach wor"
+     "ks but must be rinsed completely, and never mixed with anything acidic. Sanitize just before use."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?(?:fermentation|ferment|wine|beer|mead|cider) is (?:done|finished|complete)\b",
+     "Fermentation is finished when a hydrometer gives the same reading 3 days apart (wine and cider usually 0.990 t"
+     "o 1.000; beer about 1.008 to 1.015). The airlock slowing down isn't proof: it can stop while the yeast is stil"
+     "l working or bubble from warming. Bottling before it's done can make bottles burst."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:use|read) (?:a |my |the )?hydrometer\b",
+     "Using a hydrometer: sanitize it and the test jar, fill the jar with a sample, spin the hydrometer to shake off"
+     " bubbles, and read where the liquid's flat surface (not the curve up the stem) crosses the scale. Take one bef"
+     "ore adding yeast (the original gravity) and later ones to see fermentation finish. Most read true at 60 F; cor"
+     "rect for a warm sample. Pour the sample out rather than back."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:calculate|figure out|work out|find|measure) (?:the )?(?:alcohol content|abv|alcohol percentage|alcohol by volume)\b",
+     "Alcohol by volume: subtract the final hydrometer reading from the original one and multiply by 131.25. From 1."
+     "090 down to 1.000: 0.090 x 131.25 = about 11.8 percent. It needs the original reading taken before fermentatio"
+     "n began."),
+    (r"\bwhy (?:is|isn'?t) (?:my |the )?airlock (?:not )?bubbl\w*\b|\b(?:my )?airlock (?:isn'?t|is not|stopped|won'?t (?:start )?) ?bubbl\w*\b",
+     "An airlock not bubbling: often the lid or stopper isn't sealed, so the gas leaks out elsewhere; fermentation c"
+     "an still be going. Check with a hydrometer rather than the airlock. If it truly hasn't started after 48 to 72 "
+     "hours, it may be too cold (move it to 65 to 72 F), or the yeast was dead or pitched into liquid that was too h"
+     "ot: add fresh yeast. It can also simply be finished."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) bottle (?:my |the )?(?:homemade )?(?:wine|mead|cider)\b",
+     "Bottling wine: only when it's clear and the hydrometer reading has held steady for days (a still wine that kee"
+     "ps fermenting can push corks or burst bottles). Sanitize bottles, siphon, and corks. Siphon from above the sed"
+     "iment, fill to about an inch below the cork, cork with a corker, stand them upright 3 days, then store on thei"
+     "r sides, cool and dark. Potassium sorbate plus a Campden tablet stabilizes a wine you're going to sweeten."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:a )?ginger bug\b",
+     "A ginger bug: a jar with 2 tablespoons grated ginger (unpeeled, organic), 2 tablespoons sugar and 2 cups chlor"
+     "ine-free water, covered with a cloth. Each day add 1 tablespoon each of ginger and sugar and stir. In 3 to 7 d"
+     "ays it bubbles and smells yeasty: ready. Use about 1/4 cup per quart of sweetened juice or tea for soda. Fuzzy"
+     " mold on top: throw it out and start again."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?ginger (?:beer|ale)\b",
+     "Ginger beer: simmer grated ginger in water with sugar (about 1/2 cup per quart), cool it, add lemon juice and "
+     "1/4 cup of ginger bug (or a pinch of champagne yeast), and bottle in swing-top or plastic bottles. Leave at ro"
+     "om temperature 1 to 3 days, opening one each day over the sink (burping) or squeezing the plastic one: when it"
+     "'s firm, refrigerate them all. Left warm too long the pressure builds and glass bottles can explode."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?water kefir\b",
+     "Water kefir: 1/4 cup of water kefir grains in a quart of chlorine-free water with 1/4 cup of sugar dissolved ("
+     "plain white or raw sugar, not honey). Cover with a cloth, leave 24 to 48 hours at room temperature, strain out"
+     " the grains with plastic or stainless (start the next batch with them), then bottle the liquid with fruit or j"
+     "uice for 1 to 2 days to fizz, burping the bottles, and refrigerate."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?(?:milk )?kefir(?! water)\b",
+     "Milk kefir: 1 to 2 tablespoons of milk kefir grains in 2 cups of milk (whole is easiest) in a jar, covered wit"
+     "h a cloth, at room temperature for 12 to 24 hours until thickened and tangy. Strain out the grains, put them i"
+     "n fresh milk, and refrigerate the kefir. The grains grow; share the extra. Pink, fuzzy or rotten-smelling: thr"
+     "ow it out."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade |fresh )?mozzarella\b",
+     "Mozzarella (30-minute): a gallon of whole milk that isn't ultra-pasteurized, 1 1/2 teaspoons citric acid disso"
+     "lved in water, and 1/4 teaspoon rennet. Stir the acid into the milk, heat to 90 F, stir in the rennet, rest 5 "
+     "minutes until it sets, cut the curd, heat to 105 F, and ladle out the curds. Heat them in hot water (or the mi"
+     "crowave in bursts) to about 135 F, and stretch until glossy, folding in salt. Gloves help with the heat."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?cream cheese\b",
+     "Cream cheese: the simple way, warm a quart of whole milk with a cup of cream to about 185 F, stir in 1/4 cup l"
+     "emon juice or vinegar until it curdles, and drain the curds in a cloth for an hour; then blend smooth with sal"
+     "t. The cultured way: half-and-half with a mesophilic culture and a drop of rennet, left 12 hours at room tempe"
+     "rature, then drained. Keep it in the fridge a week."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?ricotta\b",
+     "Ricotta: heat a half gallon of whole milk (plus a cup of cream if you like) with 1/2 teaspoon salt to 190 F, s"
+     "tirring so it doesn't scorch. Off the heat, stir in 3 tablespoons lemon juice or vinegar once, gently, and lea"
+     "ve 10 minutes while the curds form. Ladle into a cloth-lined strainer and drain 10 minutes for soft, an hour f"
+     "or firm. A week in the fridge. Leftover whey from cheesemaking works too."),
+    (r"\b(?:is )?(?:a )?white (?:film|layer|stuff|scum)\b[^?]*\b(?:ferment|brine|sauerkraut|kimchi|pickles)\w*\b|\bwhat is kahm(?: yeast)?\b|\bkahm yeast\b",
+     "A flat white film on a ferment is usually kahm yeast: harmless, but it can taste off. Skim it off, make sure t"
+     "he vegetables stay under the brine, and keep it cooler. Mold is different: fuzzy, raised, and colored (blue, g"
+     "reen, black, pink). With mold on a ferment, throw it out; don't just scoop it off. When in doubt, throw it out"
+     "."),
+    (r"\bhow much salt (?:for|in|do (?:i|we|you) (?:need|use) (?:for|in)) (?:a |my |the )?(?:ferment|fermenting|fermentation|brine|kimchi|fermented (?:pickles|vegetables)|lacto[- ]?ferment\w*)\b",
+     "Salt for fermenting: about 2 percent of the vegetables' weight for sauerkraut (1 1/2 teaspoons fine salt per p"
+     "ound of cabbage). For brine poured over whole vegetables, 2 to 3.5 percent: about 1 to 2 tablespoons of salt p"
+     "er quart of water (more for cucumbers in warm weather so they stay crisp). Use salt without iodine or anti-cak"
+     "ing agents, and weigh it if you can."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:my |the )?(?:ferments?|vegetables|veggies|kraut|sauerkraut|pickles) (?:under|below|submerged in) (?:the )?brine\b",
+     "Keeping a ferment under the brine: a glass fermentation weight, a small jar or zip bag filled with brine press"
+     "ing on top, or a cabbage leaf tucked over and weighed down. Leave an inch or two of headspace, top up with bri"
+     "ne (same salt strength) if it drops, and an airlock lid keeps air out. Anything poking above the brine is wher"
+     "e mold starts."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make maple sugar\b",
+     "Maple sugar: boil maple syrup well past the syrup stage to about 255 to 260 F (watch closely; it foams and sco"
+     "rches), take it off the heat and stir hard without stopping until it turns grainy and dry, then break up any l"
+     "umps. At about 235 to 240 F and stirred less you get maple cream or candy instead. 1 gallon of syrup makes abo"
+     "ut 8 lb of sugar."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|tap) birch (?:syrup|sap|trees)\b",
+     "Birch syrup: tap birch trees in early spring right after the maples finish, the same way (a spile in a 7/16 ho"
+     "le). Birch sap is much thinner: about 100 to 150 gallons of sap per gallon of syrup (maple is about 40), so mo"
+     "st people drink the sap or make a little. Boil it down gently and finish below a full boil, since its fruit su"
+     "gars scorch easily. It tastes like molasses and caramel."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:homemade )?elderberry syrup\b",
+     "Elderberry syrup: only ripe black or blue elderberries, stems removed (stems, leaves and unripe or raw berries"
+     " can make you sick), and always cooked. Simmer 1 cup of berries in 3 to 4 cups of water with a little ginger a"
+     "nd cinnamon for 45 minutes until reduced by half, mash, strain, and stir in honey once it's warm, not hot. Kee"
+     "p in the fridge 2 to 3 months. Honey syrups are not for babies under 1."),
     # a baking sweep (2026-12-11: each went to the model): troubleshooting and technique; a whole recipe stays the model's
     (r"\bwhy (?:didn'?t|did not|won'?t|doesn'?t) (?:my |the )?(?:bread|dough|rolls|loaf) rise\b",
      "Bread that didn't rise: most often the yeast was dead (old, or the water was over about 120 F; it should feel "
@@ -475,7 +601,7 @@ RULES = (
      "160 F first): ask \"how long does jerky take?\". Cool and jar them; beads of moisture in the first week mean dry "
      "them more."),
     # a kitchen sweep (2026-12-11: 12 of 40 went to the model), each by its subject, the safety in the answer
-    (r"\b(?:sauerkraut|kraut|kimchi|fermented \w+)\b[^?]*\b(?:slimy|slime|soft|mushy|pink|moldy|mold)\b",
+    (r"\b(?:sauerkraut|kraut|kimchi|ferment|fermented \w+)\b[^?]*\b(?:slimy|slime|soft|mushy|pink|moldy|mold)\b",
      "Sauerkraut gone wrong (the National Center for Home Food Preservation's causes): slimy or rotten-smelling kraut "
      "fermented too warm (above 75 F), with too little salt, or not kept under the brine. Throw it out: don't taste "
      "it. Soft kraut: too little or uneven salt, too warm, or air pockets. Pink: yeast, from too much or uneven salt or "
