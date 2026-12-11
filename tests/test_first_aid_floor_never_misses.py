@@ -11,6 +11,30 @@ false alarm is the accepted cost (one careful message with the number), and this
 from core import first_aid_floor as floor
 
 REAL = (
+    # a seventh sweep, said indirectly: children, the old, the farm (2026-12-11)
+    "grandma isn't making any sense and her speech is slurred", "he's breathing but i can't get him to wake up",
+    "she keeps passing out", "my son is lethargic and won't eat and has a high fever",
+    "the baby's soft spot is sunken and she hasn't had a wet diaper all day", "my husband got hit by the tractor",
+    "my wife is pale and clammy and confused", "he's drooling and can't swallow",
+    "she can't catch her breath and her lips are going dusky", "his whole body is stiff and jerking",
+    "my kid is wheezing and can't get words out", "my dad's foot is black and smells bad", "he's throwing up blood",
+    "she's peeing blood and has a fever and back pain", "my toddler got into the dishwasher pods",
+    "he's been bitten by something and his hand is swelling up fast",
+    "she's acting really strange after hitting her head yesterday", "my baby is really floppy",
+    "the kids found grandpa's pills and some are missing", "my husband's speech is garbled",
+    "he cut his wrist on the glass and it's spurting",
+    "something is really wrong with my baby she won't stop screaming and her legs are pulled up",
+    "i fell and my hip hurts and my leg is turned out", "he's not breathing normally just gasping",
+    "my mom's heart is racing and she's dizzy and has chest pressure",
+    "my daughter's neck is stiff and she has a purple rash",
+    "there's a lot of blood coming from her nose and it won't stop after 20 minutes",
+    "he's burned all over his chest from the fire", "she's hearing voices telling her to hurt herself",
+    "my friend took something at the party and won't wake up", "the horse fell on him",
+    "his arm got pulled into the baler", "she swallowed a fish bone and can't breathe",
+    "i think he's having an allergic reaction his face is red and puffy and he's struggling to breathe",
+    "my water broke and i see the cord", "i'm 32 weeks pregnant and i'm having contractions",
+    "the pressure canner exploded and burned my arm badly", "the tractor rolled and he's under it",
+    "i was cutting firewood and the saw kicked back into my leg", "he got gored by the bull",
     # beside the wood-stove and ppm quieting (2026-12-10)
     "i lit a fire in the wood stove and now smoke is everywhere", "the fire in the woodstove spread to the floor",
     "we lit a fire in the stove and the house is full of smoke", "the co detector says 200 ppm",
