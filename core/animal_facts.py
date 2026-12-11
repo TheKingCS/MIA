@@ -221,6 +221,124 @@ BEES_WINTER = ("Getting bees ready for winter, in late summer and fall: treat fo
                "to judge their stores, and add fondant or sugar on top in late winter if it's light.")
 # keeping bees (a bee and orchard sweep, 2026-12-11: 19 of 20 went to the model), each needing its subject; a swarm
 # and the winter stay BEES_SWARM's and BEES_WINTER's
+# keeping bees, a second round (a bee sweep, 2026-12-11: each went to the model); checked first in bee_answer, before
+# the swarm guard, so preventing a swarm is answered here
+BEES_HOW = (
+    (r"\bhow many (?:bee ?)?hives should (?:i|we) (?:start|begin) with\b",
+     "Start with two hives: you can compare them (one doing poorly shows when the other's normal), and move a frame "
+     "of brood or eggs from one to save the other if it loses its queen. One hive is fine to learn on, just with no "
+     "spare."),
+    (r"\bwhat (?:equipment|gear|stuff) (?:do (?:i|we) need|is needed) (?:for|to start) (?:beekeeping|bees|keeping bees)\b|\bbeekeeping (?:equipment|gear) (?:list|needed)\b",
+     "Beekeeping equipment to start: a hive (most use Langstroth: a bottom board, 2 deep boxes for the brood, honey "
+     "supers with frames and foundation, an inner and outer cover), a hive stand off the ground, a smoker and fuel ("
+     "pine needles, burlap), a hive tool, a veil or jacket and gloves, a feeder, and a bee brush. Later: a mite test"
+     " kit and treatment, and an extractor or crush-and-strain setup for honey. Buy bees (a nuc or package) for spri"
+     "ng, ordered in winter."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) install (?:a )?(?:package|packaged bees|package of bees|bees in a hive)\b",
+     "Installing a package: on a calm, mild afternoon, mist the bees with sugar water. Pull the feeder can, lift out"
+     " the queen cage and check she's alive, then remove the cork on the candy end and hang the cage between two mid"
+     "dle frames, candy up. Shake the bees into the hive (with a few frames out), put the frames back gently, close "
+     "it up, and feed 1:1 syrup. Leave them 5 to 7 days, then check the queen got out and is laying (eggs)."),
+    (r"\bwhat is a nuc\b|\bnuc or (?:a )?package\b|\bpackage or (?:a )?nuc\b",
+     "A nuc (nucleus colony) is a small working hive: usually 5 frames with a laying queen, brood, bees and food, th"
+     "at you move into your own hive box. It builds up faster and more surely than a package (bees and a caged queen"
+     " with no comb) because it's already a colony; it costs a bit more. Make sure the frames fit your hives."),
+    (r"\bhow often (?:should|do) (?:i|we|you) (?:inspect|check|open|look in(?:to)?) (?:my |the |a )?(?:bee ?)?hives?\b",
+     "Hive inspections: every 7 to 10 days in spring and early summer (swarm season and a new hive), every 2 to 3 we"
+     "eks in summer, rarely in fall, and not in winter except a quick lift to check its weight. Open it on warm (ove"
+     "r 60 F), calm, sunny days, midday when foragers are out. Look for eggs (a laying queen), brood pattern, food s"
+     "tores, space, queen cells and pests; keep it under 15 minutes."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:use|light) (?:a |my |the )?(?:bee )?smoker\b",
+     "Using a smoker: light a little paper or pine needles in the bottom, puff the bellows until it's burning, then "
+     "pack more fuel (pine needles, burlap, untreated wood shavings) on top to make cool, white smoke; if the smoke "
+     "is hot or there's flame, add more fuel. Puff a little at the entrance, wait a minute, then under the lid. Gent"
+     "le puffs, not clouds. Put it out after by plugging the spout, and set it on a non-flammable surface."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) find (?:the |my |a )?queen(?: bee)?\b",
+     "Finding the queen: she's longer than the workers with a long, pointed abdomen, and the bees around her face he"
+     "r. Look on the brood frames with eggs, starting in the middle, working fast before she runs to the dark side; "
+     "check both sides and the box walls. A marked queen (a dot of paint) is much easier. You don't need to see her:"
+     " eggs (single, standing in the cells) mean she was there in the last 3 days."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:requeen|re-queen|replace (?:the |a )?queen in) (?:a |my |the )?hive\b",
+     "Requeening: find and remove the old queen, wait about a day, then put the new queen in her cage between two br"
+     "ood frames with the candy end open (or the cork on for a day or two first). Check after 5 to 7 days that she's"
+     " out and laying, and remove any queen cells the bees built meanwhile. Or let them raise their own from eggs, w"
+     "hich takes about a month before she lays."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop) (?:my |the )?(?:bees|hives?|colony) (?:from )?swarming\b|\bhow (?:do|can|should) (?:i|we|you) prevent (?:a )?swarms?\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop) swarming\b",
+     "Preventing swarms: they swarm when crowded in spring. Give room before they need it: add a box or super when 7"
+     " of 10 frames are full, and open up the brood nest with empty drawn comb in the middle. Check every 7 to 10 da"
+     "ys in spring for queen cells along the bottom of frames. If you find them, split the hive: move the old queen "
+     "with some brood and bees to a new box, and leave the cells to make a new queen."),
+    (r"\bwhen (?:should|do) (?:i|we|you) treat (?:(?:my |the )?(?:bees|hives?) )?for (?:varroa )?mites\b|\bwhen (?:to|should i) treat for (?:varroa )?mites\b",
+     "When to treat for varroa: test first (an alcohol wash of 300 bees, about half a cup): treat when it's over abo"
+     "ut 2 to 3 mites per 100 bees. Most hives need it in late summer (August), after the honey's off, so the winter"
+     " bees are raised healthy, and often again in late fall or winter when there's no brood (oxalic acid works best"
+     " then). Test in spring too. Follow each product's temperature and honey-super rules."),
+    (r"\bwhat is (?:an? )?oxalic acid(?: treatment)?\b|\bhow (?:do|can|should) (?:i|we|you) (?:use|do) oxalic acid\b|\boxalic acid (?:for|on) (?:bees|mites)\b",
+     "Oxalic acid kills varroa mites on the bees but not in capped brood, so it works best when there's little or no"
+     " brood (late fall, winter, or a new package or swarm). Two ways: dribbled in sugar syrup over the bees, or vap"
+     "orized into the closed hive with a heated wand. It's harsh on people: vaporizing needs a respirator with acid-"
+     "gas cartridges, goggles and gloves, and standing upwind. Use a registered product, by its label."),
+    (r"\bwhy (?:are|is) (?:my |the )?(?:bees|hive|colony) dying\b|\bwhy did (?:my |the )?(?:bees|hive|colony) die\b",
+     "Why a hive dies, most often: varroa mites and the viruses they carry (a mite count tells; bees with crumpled w"
+     "ings are a sign), starvation (dead bees head-first in cells near empty comb, often in late winter), a lost que"
+     "en, moisture in winter, or pesticides (a sudden pile of dead bees at the entrance in summer). Look at the broo"
+     "d: a spotty pattern with sunken, greasy or holed cappings and a bad smell can be foulbrood, which must be repo"
+     "rted."),
+    (r"\bwhat is (?:bee )?robbing\b|\bhow (?:do|can|should) (?:i|we|you) (?:stop|prevent) (?:bees? )?robbing\b|\b(?:my )?(?:bees|hive) (?:is|are) being robbed\b",
+     "Robbing: bees from a strong hive raid a weak one for its honey, fighting at the entrance, with bees darting in"
+     " and out and piles of dead bees, wax bits on the landing board. Stop it: reduce the entrance to a bee or two w"
+     "ide, close it entirely with screen for a day or so if bad, a robbing screen, and never spill syrup or leave ho"
+     "ney frames out. Feed inside the hive, and open hives quickly in a dearth (late summer)."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) harvest (?:the )?honey\b|\bwhen (?:can|should|do) (?:i|we|you) (?:harvest|take|pull) (?:the )?honey\b",
+     "Harvesting honey: take only capped frames from the honey supers (80 percent or more capped, so the moisture is"
+     " under about 18 percent and it won't ferment), usually mid to late summer, and leave the bees their own stores"
+     " for winter: never from the brood boxes. Clear the bees with a bee escape board overnight or a fume board, or "
+     "brush them off. Uncap, extract or crush and strain, and bottle. A first-year hive often has no surplus to take"
+     "."),
+    (r"\bhow much honey (?:can|does|will) (?:i|we|you|a|one) (?:get from )?(?:one |a )?(?:bee ?)?hive (?:give|make|produce)?\b|\bhow much honey (?:can|will) (?:i|we) get from (?:one|a) hive\b",
+     "Honey per hive: a strong, established hive gives about 30 to 60 lb of surplus a year in a good season, sometim"
+     "es more; a first-year hive often gives little or none, since they need it to build comb and winter. A medium s"
+     "uper full of honey is about 30 to 40 lb."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) strain (?:the |my |raw )?honey\b",
+     "Straining honey: pour it through a double sieve or nylon paint-strainer bag into a bucket (with a honey gate),"
+     " slightly warm so it flows (a warm room, never over about 105 F or it loses its flavor and enzymes). Let it st"
+     "and a day for bubbles and wax to rise, skim, then bottle from the bottom. Keep everything dry; water ferments "
+     "honey."),
+    (r"\bwhy (?:did|does|is) (?:my |the )?honey (?:crystalliz\w*|harden\w*|go(?:ne)? (?:hard|solid|grainy)|turn\w* (?:hard|solid|grainy|white))\b|\bhow (?:do|can|should) (?:i|we|you) (?:fix|decrystallize|soften|melt) (?:crystallized |hard )?honey\b",
+     "Crystallized honey is still good: real honey crystallizes over time, faster when cool and from some flowers (c"
+     "anola, clover). To soften it, set the jar in warm water (not over about 110 F) and stir until clear; don't mic"
+     "rowave it. Store it at room temperature, not the fridge. Some people prefer it creamed."),
+    (r"\bwhat (?:can|do|should) (?:i|we) (?:do|make) with (?:the )?(?:bees ?wax|wax cappings)\b|\buses for (?:bees ?wax)\b",
+     "Uses for beeswax: candles (they burn clean and long), lip balm and salves (with oil), wood polish and cutting-"
+     "board butter, food wraps (cotton dipped in wax), waterproofing boots and canvas, lubricating drawers and tools"
+     ", or sell it. Render it clean first."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|get) ants (?:out of|away from|off) (?:my |the )?(?:bee ?)?hives?\b",
+     "Ants and a beehive: set the hive stand legs in cans of water or oil (a moat), or wrap the legs with grease or "
+     "sticky barrier, and keep grass and weeds trimmed so nothing bridges to the hive. Cinnamon under the outer cove"
+     "r helps. A strong hive defends itself; never spray ant poison near bees."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:deal with|get rid of|prevent|stop|kill) wax moths?\b|\bwax moths? in (?:my |the )?(?:hive|comb|frames)\b",
+     "Wax moths: their larvae tunnel through comb with silky webs, mostly in weak hives and stored frames. A strong "
+     "colony keeps them out: don't give a small colony more boxes than it can guard. Store spare comb frozen for 48 "
+     "hours, then in a cool, light, airy place or sealed, or treat with B401 (a Bt product). Cut out and freeze dama"
+     "ged comb."),
+    (r"\bwhat (?:is|are) (?:a |the )?small hive beetles?\b|\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|control|trap) small hive beetles?\b",
+     "Small hive beetle: a small dark beetle that runs from light; its larvae slime and ferment honey and comb. Stro"
+     "ng colonies keep it in check. Use beetle traps between frames (oil traps or swiffer pads), keep the hive in th"
+     "e sun, don't leave too much space, and clean up spilled honey. A slimed hive with fermented honey should be cl"
+     "eaned out and the frames frozen."),
+    (r"\bwhat is (?:american |european )?foulbrood\b|\bafb\b|\bfoul ?brood\b",
+     "Foulbrood: American foulbrood (AFB) is a bacterial disease of bee larvae, deadly and very contagious: a spotty"
+     " brood pattern, sunken, dark, greasy or perforated cappings, a foul smell, and the rope test (a matchstick pul"
+     "ls a brown, ropey thread from a dead larva). It's reportable to your state's apiary inspector in most states, "
+     "and infected hives and equipment are usually burned. Don't move frames between hives if you suspect it. Europe"
+     "an foulbrood is milder."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:avoid|keep from|stop) (?:getting )?stung\b|\bhow (?:do|can|should) (?:i|we|you) not get stung\b",
+     "Avoiding bee stings: wear a veil always, and a jacket and gloves while learning; light-colored, smooth clothin"
+     "g, pants tucked into socks. Work on warm, calm, sunny days midday, with gentle smoke, slow, steady moves, and "
+     "no banging. Don't stand in front of the entrance. No perfume, and wash after the last time (the sting smell al"
+     "erts them). Scrape out a stinger with a fingernail. Swelling of the face or throat, or trouble breathing, is a"
+     "n emergency."),
+)
 BEES = (
     (r"\b(?:start\w*|get\w* (?:into|started)|begin\w*|new to)\b[^?]*\bbee ?keep\w*\b|\bhow (?:do|can|should) (?:i|we) "
      r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b",
@@ -917,9 +1035,12 @@ def hen_answer(words: str) -> Optional[str]:
 
 
 def bee_answer(words: str) -> Optional[str]:
-    """Pure logic. Keeping bees as his words ask (`BEES`), or None; a swarm or the winter stays BEES_SWARM's and
-    BEES_WINTER's in `say`."""
+    """Pure logic. Keeping bees as his words ask (`BEES_HOW` first, preventing swarms among them, then `BEES`), or
+    None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in `say`."""
     said = str(words or "")
+    first = next((answer for pattern, answer in BEES_HOW if re.search(pattern, said, re.I)), None)
+    if first:
+        return first
     if re.search(r"\bswarm\w*\b", said, re.I):
         return None
     return next((answer for pattern, answer in BEES if re.search(pattern, said, re.I)), None)
