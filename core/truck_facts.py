@@ -252,6 +252,68 @@ RULES = (
 # Upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model), checked before `RULES` (whose
 # tire change took "how do I put on tire chains?"), so each is as narrow as its route
 TRUCK_HOW = (
+    # a second vehicle sweep (2026-12-11): sixteen of forty went to the model
+    (r"\bhow (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:engine )?oil\b(?:\s*level)?\s*[?.!]*\s*$",
+     "Checking the oil: on level ground, engine off for 5 minutes (or cold). Pull the dipstick (usually a yellow or "
+     "orange loop), wipe it, push it all the way back in, pull it again and read it: the oil should sit between the "
+     "two marks or in the cross-hatched band. Below the low mark, add a little of the oil grade on the cap or in the"
+     " manual and check again; don't overfill. Honey-brown is fine, black means due for a change, milky or frothy me"
+     "ans coolant in the oil (a head gasket): have it looked at before you drive it far."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:replace|change|swap|put in) (?:a |my |the )?(?:new )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?battery\b",
+     "Replacing a car battery: buy one matching the group size, terminal sides and cold-cranking amps (on the old on"
+     "e's label or in the manual). Engine off, keys out, glasses and gloves on. Negative (-, black) cable off first,"
+     " then positive (+, red), then the hold-down; lift it straight out (it's heavy and has acid in it). Clean the c"
+     "able ends, set the new one the same way round, hold-down tight so it can't move, then positive on first, negat"
+     "ive last. Some cars lose radio presets or need the windows re-taught. The old battery goes back to the store f"
+     "or its core charge."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:fix|repair|fill) (?:a |the |my )?(?:rock |stone )?chip (?:in|on) (?:my |the |a )?windshield\b|\bwindshield (?:chip|crack) repair\b",
+     "A windshield chip: fix it soon, before cold or a bump spreads it, and keep it dry and clean (a piece of clear "
+     "tape over it until then). A chip smaller than a quarter, not in the driver's line of sight, can be filled with"
+     " a resin kit: clean out loose glass with a pin, fit the applicator, let the resin soak in, cover with the curi"
+     "ng film and let the sun (or a UV light) cure it, then scrape it flush. A crack longer than a few inches or in "
+     "front of the driver needs the glass replaced; many insurers pay for chip repairs."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield\b|\b(?:my |the )?(?:car |truck )?windows? (?:keeps? )?fog(?:ging)? up\b|\bwhy do (?:my |the )?(?:car |truck )?windows fog up\b",
+     "Clearing a fogged or frosted windshield: heat to the windshield setting, fan high, the air conditioning on (it"
+     " dries the air, even with the heat), and fresh air rather than recirculate. Crack a window for a minute to let"
+     " damp air out. Scrape frost; never pour hot water on cold glass, it can crack. To keep it from fogging: clean "
+     "the inside of the glass, knock snow off your boots, don't leave wet things inside, and check the floor for a w"
+     "et carpet from a leak."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:check|add|top off|top up) (?:my |the )?power steering fluid\b",
+     "Power steering fluid: many newer cars have electric steering with no fluid at all; the manual says. Otherwise "
+     "find the reservoir (often marked with a steering wheel), engine off, wipe the cap and read the level on the si"
+     "de or the cap's dipstick against the hot or cold mark. Top up with the exact fluid the manual names (some take"
+     " ATF, some their own). A whine when you turn, or a level that keeps dropping, means a leak worth finding."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) rotate (?:my |the |our )?tires\b|\bhow often (?:should|do) (?:i|we|you) rotate (?:my |the )?tires\b",
+     "Rotating tires: about every 5,000 to 7,500 miles, or every other oil change. On level ground, parking brake on"
+     ", loosen the lug nuts a little while the wheels are down, then lift with the jack at the jack points and set j"
+     "ack stands; never get under a car held only by a jack. The usual pattern: front tires straight back, rear tire"
+     "s cross to the opposite front (directional tires only go straight front to back). Snug the nuts in a star, low"
+     "er it, torque them to the manual's figure, recheck after 50 miles, and reset the tire pressures."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:my |the )?tires (?:need|are due|should be)\b|\bhow (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:tire )?tread\b",
+     "When tires need replacing: put a penny in the shallowest groove with Lincoln's head down; if you can see the t"
+     "op of his head, they're at 2/32\" and done (a quarter and Washington's head shows 4/32\", worth replacing before"
+     " winter or wet roads). The tread-wear bars across the grooves are another sign. Also replace for cracks in the"
+     " sidewall, a bulge or bubble, cords showing, or tires over 6 to 10 years old whatever the tread (the date is t"
+     "he last four digits of the DOT code: week and year). Wear on one edge means alignment or pressure."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?(?:car |truck )?door (?:that )?(?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b|\b(?:my |the )?(?:car|truck) door (?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b",
+     "A car door that won't latch: usually the latch is stuck in the closed position. Pull the outside handle and, w"
+     "ith a screwdriver, push the latch's jaw (on the door's edge) back open until it clicks; then try shutting it. "
+     "Spray the latch with penetrating lube or white lithium and work it, and in winter it may simply be frozen (de-"
+     "icer or a warm hair dryer). If it springs back open, the striker on the body may need a small adjustment. Unti"
+     "l it's fixed, tie it shut before you drive; never drive with a door that can open."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) store (?:a |my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup)(?: for (?:the )?winter| long[- ]term| for (?:a few |several )?months)?\b",
+     "Storing a car for months: fill the tank and add fuel stabilizer, then drive 10 minutes so it's through the lin"
+     "es. Change the oil first, wash it, and park it somewhere dry. Put a battery maintainer on it (or take the nega"
+     "tive cable off). Pump the tires to the top of the sticker's range, or set it on stands. Leave the parking brak"
+     "e off (chock the wheels) so it can't stick. Mothball or peppermint sachets and steel wool in the tailpipe keep"
+     " mice out: leave yourself a note on the steering wheel to take it out. Tell your insurer; some will lower the "
+     "rate."),
+    (r"\b(?:def|diesel exhaust fluid)\b",
+     "DEF (diesel exhaust fluid) goes in its own tank, the one with the blue cap, never in the fuel tank; a mistake "
+     "there needs a tow before you start it. Buy sealed jugs or the DEF pump at a truck stop and keep it out of hot "
+     "sun, since it goes bad in heat. Don't let it run out: the truck will cut its power and then refuse to restart "
+     "until it's filled. It can freeze below about 12°F (-11°C); the truck thaws its own tank, so don't add anything to i"
+     "t."),
     (r"\bwhy (?:won'?t|doesn'?t|will not|does not) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)\b(?![^?]*\bclick)",
      "A car that won't start, by what it does: nothing at all, or just a click: the battery or its cables (clean and "
      "tighten the terminals, then jump it or test it). Cranks slowly: a weak battery, or cold. Cranks normally but "
@@ -345,20 +407,20 @@ TRUCK_HOW = (
      "cleaner and a small brush). Some lights only: the white ground wire is the usual culprit, so clean it where it "
      "bolts to the frame to bare metal. One light out: its bulb, or corrosion in its socket. A plug tester, a few "
      "dollars, tells you whether the truck side is good."),
-    (r"\b(?:grease|greasing|repack|repacking|pack|packing)\b (?:my |the )?(?:trailer(?:'s)? )?(?:wheel )?bearings\b",
+    (r"\b(?:grease|greasing|repack|repacking|pack|packing)\b (?:a |my |the )?(?:trailer(?:'s)? )?(?:wheel )?bearings?\b",
      "Greasing trailer bearings: hubs with zerks (Bearing Buddy or EZ-Lube) take a few pumps of marine wheel-bearing "
      "grease each season, not so much it blows the seal. Repack them every year or 12,000 miles: jack and support the "
      "trailer on stands, take off the dust cap, cotter pin, nut and hub, clean the old grease off the bearings and "
      "races, look for pitting or blue heat marks (replace both), push fresh grease into the bearings until it comes "
      "out the top, a new seal, then reassemble: snug the nut while spinning the hub, back it off to finger tight, and "
      "a new cotter pin. A hub too hot to touch after driving means trouble."),
-    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))",
+    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))",
      "A shaking truck or car, by when: at highway speed, a tire out of balance or a bent wheel (balance them). When "
      "braking, warped rotors (ask \"why does my car shake when I brake?\"). At idle or stopped, a misfire or a worn "
      "motor mount (a check engine light points to the misfire). When accelerating, a CV axle or U-joint, or a "
      "driveshaft. A tire with a bulge, or shaking that comes suddenly with a clunk: stop and check, as it could be a "
      "loose wheel or a failing tire. A death wobble in a solid-axle truck is the steering and suspension parts."),
-    (r"\b(?:change|replace)\w*\b (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? |engine )air filter\b",
+    (r"\b(?:change|replace)\w*\b (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? |engine )air filter\b",
      "Changing an engine air filter: open the hood, find the black box on the intake (big tube to the engine), undo "
      "its clips or screws, lift out the old filter noting which way it sat, wipe out the box, set in the new one the "
      "same way so it seals all round, and close it up. About every 15,000 to 30,000 miles, sooner on dirt roads; hold "

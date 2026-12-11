@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2429 files, 499,839 lines; 2429 files describe themselves; 26,104 of 26,250 classes and functions are documented.
+2429 files, 499,882 lines; 2429 files describe themselves; 26,103 of 26,249 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 275,818 lines; 12,575 of 12,653 classes and functions documented
+908 files, 275,897 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1102 files, 138,534 lines; 11,089 of 11,157 classes and functions documented
+1102 files, 138,498 lines; 11,088 of 11,156 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2210,7 +2210,7 @@
 - `tests/test_vault_captions.py`: Finding a photo again (core/vault_captions.py): the photos this PC keeps for the phone, each described in one sentence by the local vision model (never who anyone is), kept beside the photo, and searched by what's in them.
 - `tests/test_vehicle_kit.py`: "What should be in my truck's emergency kit?" (core/ready_kit.say_vehicle, the full sweep 2026-11-26): Ready.gov's car kit against his inventory, never the house's 72-hour bag.
 - `tests/test_vehicle_sweep.py`: A sweep of everyday vehicle and small-engine questions (2026-12-10): a truck that only clicks, tire pressure, a battery that keeps dying, overheating, squeaking brakes, cleaning a carburetor, an oil leak, driving on a spare and a failing alternator had gone to the model. Each now reaches core/truck_
-- `tests/test_vehicle_sweep_two.py`: A vehicle sweep (2026-12-11): forty upkeep, trouble and towing questions about a car or truck went through whole turns with a stubbed model; 25 had gone to the model. Each now reaches core/truck_facts' TRUCK_HOW rows (a car that won't start, brake fluid and pads, a headlight, wipers, coolant, an alt
+- `tests/test_vehicle_sweep_two.py`: A second vehicle sweep (2026-12-11): forty car and truck questions through whole turns; sixteen had gone to the model.
 - `tests/test_voice_corrections.py`: Fixing and planning by voice (DEC-0125, core/assistant_correction_actions.py): each tool finds the record from the words said and runs the screen's own action kind (undoable); unclear names are asked about and change nothing.
 - `tests/test_voice_effects.py`: Unit tests for core.voice_effects' pure-numpy DSP functions. These test shape/dtype/range invariants (no clipping, no silent volume change, correct dtype) — not perceived audio quality, which no automated test can judge; see that module's docstring.
 - `tests/test_voice_manager.py`: Unit tests for core.voice_manager's VoiceManager delegation and graceful-degradation logic. Uses fake STT/TTS backends (same shape as test_llm_manager.py's mocked urlopen) rather than loading the real Vosk/Piper models, so this suite stays fast and independent of voice_models/ being present. The rea

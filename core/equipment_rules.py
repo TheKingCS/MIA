@@ -268,7 +268,7 @@ RULES = (
      "Bar and chain oil is its own tacky oil that clings to the chain at speed: winter weight (thinner) below about "
      "40 F, summer weight above. Never motor oil or used oil in its place (motor oil flings off, used oil wears the "
      "bar and pump). The two-stroke mix for the engine is separate: ask \"what's the mix for a chainsaw?\"."),
-    (r"\b(?:check\w*|read\w*)\b[^?]*\btransmission fluid\b|\btransmission fluid\b[^?]*\b(?:check\w*|level)\b",
+    (r"\b(?:check\w*|read\w*|add|top off|top up)\b[^?]*\btransmission fluid\b|\btransmission fluid\b[^?]*\b(?:check\w*|level)\b",
      "Checking transmission fluid: on vehicles with a dipstick, by the manual's way (most warm and running in park on "
      "level ground, some in neutral, some engine off; a manual gearbox at its fill plug), pull it, wipe, push it in, "
      "and read it between the marks; red and sweet-smelling is good, brown or burnt-smelling "

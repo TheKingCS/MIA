@@ -4268,7 +4268,9 @@ _OWN_TOOLS = (
                                   r"financially)?(?: (?:this|last) (?:year|month)| so far(?: this (?:year|month))?)|(?:am|are) "
                                   r"(?:i|we) (?:ahead|behind) (?:on money|financially)|did (?:i|we) "
                                   r"(?:come out ahead|make money) (?:this|last) (?:year|month))\s*[?.!]*\s*$", re.I), True),
-    # upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model); truck_facts.TRUCK_how (?:do|can|should) (?:i|we|you) 
+    # upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model); truck_facts.TRUCK_HOW; a second vehicle sweep the same day
+    # added sixteen more (the oil, the check engine light and transmission fluid stay
+    # equipment_rules')
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                               r"why (?:won'?t|doesn'?t) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)"
                               r"|how (?:do|can|should) (?:i|we|you) (?:check|add|top off) (?:my |the )?brake fluid"
@@ -4293,6 +4295,21 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we|you) (?:winterize (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup)|get (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) ready for winter)"
                               r"|what tire pressure should (?:i|we) (?:run|use|have|keep)"
                               r"|how (?:do|can|should) (?:i|we|you) clean (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery (?:terminals|posts|corrosion)"
+                              r"|how (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:engine )?oil(?: level)?"
+                              r"|(?:my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup) clicks? but (?:won'?t|doesn'?t|will not) start"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:replace|change|swap|put in) (?:a |my |the )?(?:new )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?battery"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:grease|repack|pack) (?:a |my |the )?(?:trailer(?:'s)? )?(?:wheel )?bearings?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? |engine )air filter"
+                              r"|why (?:does|is) (?:my |the )?steering wheel (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:fix|repair|fill) (?:a |the |my )?(?:rock |stone )?chip (?:in|on) (?:my |the |a )?windshield"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield(?: faster| quickly| quicker)?"
+                              r"|(?:my |the )?(?:car|truck)(?:'s)? windows? (?:keeps? )?fog(?:ging)? up|why do (?:my |the )?(?:car|truck)(?:'s)? windows fog up"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:check|add|top off|top up) (?:my |the )?power steering fluid"
+                              r"|how (?:do|can|should) (?:i|we|you) rotate (?:my |the |our )?tires|how often (?:should|do) (?:i|we|you) rotate (?:my |the )?tires"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:my |the )?tires (?:need replacing|need to be replaced|are worn out)|how (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:tire )?tread"
+                              r"|how (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?(?:car |truck )?door (?:that )?(?:won'?t|doesn'?t|will not) (?:close|shut|latch)|(?:my |the )?(?:car|truck) door (?:won'?t|doesn'?t|will not) (?:close|shut|latch)"
+                              r"|how (?:do|can|should) (?:i|we|you) store (?:a |my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup)(?: for (?:the )?winter| long[- ]term| for (?:a few |several )?months)?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:fill up|fill|add|put in) (?:a |my |the )?(?:(?:diesel )?(?:truck|pickup)(?: with)? )?(?:def|diesel exhaust fluid)|what is (?:def|diesel exhaust fluid)"
                               r")\s*[?.!]*\s*$", re.I), True),
     # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
     ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
@@ -4366,7 +4383,7 @@ _OWN_TOOLS = (
                             r"how much (?:weight|load) (?:can|will|does) (?:a |an )?2 ?x ?(?:6|8|10|12)(?: joists?)? span|"
                             r"what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
-    # planting's own questions, no crop needed (a planting sweep, 2026-12-11); crop_growing.GARDEN_how (?:do|can|should) (?:i|we|you)  decides
+    # planting's own questions, no crop needed (a planting sweep, 2026-12-11); crop_growing.GARDEN_HOW decides
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how deep (?:do|should) (?:i|you) (?:plant|sow) (?:the |my )?seeds"
                              r"|how (?:do|can|should) (?:i|we|you) save (?:my own )?(?:garden |vegetable |tomato |bean )?seeds"
@@ -4376,7 +4393,7 @@ _OWN_TOOLS = (
                              r"|how often should (?:i|we) fertilize (?:my |the )?(?:garden|vegetables)"
                              r"|what (?:does|do) n-?p-?k (?:mean|stand for)|what do the numbers on fertilizer mean"
                              r")\s*[?.!]*\s*$", re.I), True),
-    # the garden, a second round (a garden sweep, 2026-12-11: 21 of 40 went to the model); core/crop_growing.GARDEN_how (?:do|can|should|would) (?:i|we|you)  decides
+    # the garden, a second round (a garden sweep, 2026-12-11: 21 of 40 went to the model); core/crop_growing.GARDEN_HOW decides
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how (?:do|can|should|would) (?:i|we|you) (?:prevent|stop|avoid|treat|get rid of) (?:tomato |early |late )?blight(?: on (?:my )?tomato(?:es)?)?"
                              r"|why (?:are|is) my cucumbers? (?:so )?bitter"
@@ -4938,14 +4955,14 @@ _OWN_TOOLS = (
                                   r"(?:lawn ?)?mower blades?|what(?:'s| is) (?:the )?(?:best )?bar (?:and chain )?oil(?: for (?:a |"
                                   r"my )?chain ?saw)?|how much (?:weight )?can (?:a |my |the )?(?:3|three)[- ]point (?:hitch )?lift|"
                                   r"what(?:'s| is) (?:the )?pto (?:horsepower|hp)|how (?:do|can) (?:i|we|you) check (?:my |the )?"
-                                  r"transmission fluid|(?:why is|what does) (?:my |the |a )?check engine light (?:on|mean)|how "
+                                  r"transmission fluid|how (?:do|can|should) (?:i|we|you) (?:add|top off|top up) (?:my |the |some )?transmission fluid|(?:why is|what does) (?:my |the |a )?check engine light (?:on|mean)|how "
                                   r"(?:do|can) (?:i|we|you) (?:replace|change) (?:a |my |the )?serpentine belt|how (?:do|can) (?:i|"
                                   r"we|you) (?:change|do) (?:my |the |our )?(?:own )?oil|how (?:do|can) (?:i|we|you) (?:change|fix) "
                                   r"(?:a |my |the )?(?:flat )?tire on (?:a |my |the )?tractor|how (?:do|can) (?:i|we|you) (?:fix|"
                                   r"find|stop) (?:a |my |the )?hydraulic leak)\s*[?.!]*\s*$", re.I), True),
     # crafts and trades (core/craft_rules, a sweep 2026-12-02: each went to the model): specific shapes only
-    # the wood shop (a woodworking sweep, 2026-12-11: 29 of 40 went to the model); core/craft_rules.WOOD_how (?:do|can|should) (?:i|we|you)  decides
-    # mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model); craft_rules.MEND_how (?:do|can|should) (?:i|we|you)  decides
+    # the wood shop (a woodworking sweep, 2026-12-11: 29 of 40 went to the model); core/craft_rules.WOOD_HOW decides
+    # mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model); craft_rules.MEND_HOW decides
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                               r"how (?:do|can|should) (?:i|we|you) (?:fix|patch|repair|mend) (?:a )?(?:hole|tear|rip) in (?:my |a |the )?(?:jeans|pants|jacket|coat|shirt|sweater|socks?|tent|work gloves|gloves)"
                               r"|how (?:do|can|should) (?:i|we|you) patch (?:my )?(?:jeans|work gloves|gloves|a jacket)"
