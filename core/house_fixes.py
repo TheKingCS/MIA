@@ -26,7 +26,12 @@ a door that won't latch, a nail pop, old caulk, painting a room and its finish, 
 sagging gutter, a cracked concrete step, sealing a driveway and peeling paint. A laundry and cleaning sweep (same day) added, first in
 `CLEANING`: grass, red wine, coffee, ink and mud stains, a down jacket, shrinking, wash temperature, whitening without
 bleach, drying in winter, ironing, wrinkles without an iron, a smell in a car, a stained toilet, a glass stove top,
-disinfecting without bleach and a cast iron sink (never the pan's answer).
+disinfecting without bleach and a cast iron sink (never the pan's answer). A heating and cooling sweep (same day,
+`HEATING`, first after the exclusion) added furnace filters' MERV, a furnace blowing cold or smelling of burning,
+thermostat settings, an AC not cooling or freezing up, cleaning a condenser and a window unit, sizing a room AC, a
+heat pump, SEER, a lower heating bill, R-values (window and door drafts widened on their older rows), smart thermostats, indoor humidity,
+condensation, cooling without AC, a ceiling fan in winter, a mini-split, heating a garage or a room cheaply and
+radiant floors.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -157,7 +162,7 @@ RULES = (
      "over the frame a little bigger than it. Press the spline back in the groove over it with a spline roller, one "
      "side then the opposite, keeping it taut without bowing the frame, and trim the excess with a utility knife. A "
      "small hole: a stick-on screen patch or a square of screen glued on."),
-    (r"\bweather ?strip\w*\b|\b(?:draft|drafty)\b[^?]*\bdoors?\b|\bdoors?\b[^?]*\bdraft\w*\b",
+    (r"\bweather ?strip\w*\b|\b(?:draft|drafty)\b[^?]*\bdoors?\b|\bseal\w*\b[^?]*\baround (?:a |the |my )?(?:front |back )?doors?\b|\bdoors?\b[^?]*\bdraft\w*\b",
      "Weatherstripping a door: with it shut, look for daylight and feel for drafts. Pull off the old strip, clean the "
      "jamb, and press in or nail new foam, V-strip or a compression strip along the top and sides so the door squeezes "
      "it lightly when closed. At the bottom, a new door sweep or the threshold's rubber insert, raised until it "
@@ -347,7 +352,8 @@ RULES = (
      "are around a chimney, vent pipes (cracked rubber boots), skylights and valleys, and missing or lifted shingles. "
      "A tarp over it until a dry day; roofing cement and a new shingle or boot for a small spot. Work on a roof only "
      "dry, with a harness on a steep one, or call a roofer."),
-    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?)\b|\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
+    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
+     r"\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
      r"(?! (?:the|a|my) (?:letter|essay|email|paper))",
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
      "the trim and the siding and inside around the trim; weatherstripping (foam or V-strip) where the sash closes; "
@@ -465,6 +471,136 @@ SEPTIC = (
      "grease or cooking oil, coffee grounds, paint, solvents, medicines or chemicals. Go easy on the garbage "
      "disposal, spread laundry loads over the week, and fix running toilets: too much water flushes solids into the field."),
 )
+# heating, cooling and keeping the house's air (a heating and cooling sweep, 2026-12-11: each went to the model),
+# checked after `_NOT_HOUSE` (a car's AC is the truck's) and before RULES
+HEATING = (
+    (r"\bmerv\b|\b(?:what|which)\b[^?]*\b(?:furnace|air|hvac) filters?\b[^?]*\b(?:use|buy|best|get)\b",
+     "Furnace filters: MERV 8 to 11 suits most homes, catching dust, pollen and pet dander without choking the air "
+     "flow; MERV 13 helps with allergies or smoke if your system can push air through it (check the furnace's "
+     "manual, or ask the HVAC tech). Higher isn't always better: too fine a filter strains the blower. Change a 1 in "
+     "filter every 1 to 3 months, a 4 to 5 in one every 6 to 12, with the arrow pointing toward the furnace."),
+    (r"\bfurnace\b[^?]*\b(?:blow\w*|blasting) (?:cold|cool) air\b|\b(?:cold|cool) air\b[^?]*\bfurnace\b",
+     "A furnace blowing cold air: check the thermostat is on HEAT and the fan on AUTO, not ON (ON blows air between "
+     "cycles). Then a dirty filter (it overheats and shuts the burners off), the furnace's own switch and breaker, "
+     "the gas valve open, and a pilot or igniter that won't light (the error light on the board blinks a code; the "
+     "chart is inside the panel door). A clogged condensate line stops many high-efficiency furnaces. If you smell "
+     "gas, leave the house and call the gas company from outside."),
+    (r"\b(?:what|which)\b[^?]*\b(?:temp\w*|degrees?)\b[^?]*\bthermostat\b|\bthermostat\b[^?]*\b(?:what|which)\b[^?]*\b(?:temp\w*|"
+     r"degrees?|set)\b|\bthermostat\b[^?]*\b(?:winter|summer|night|sleep|away)\b",
+     "Thermostat settings that save money: in winter about 68 F while you're home and awake, 7 to 10 degrees lower "
+     "at night and while away (about 10% off the heating bill); in summer about 78 F at home, higher when away. Never "
+     "below about 55 F in a cold snap (pipes freeze), and keep an older or sick person, or a baby, warmer. A heat "
+     "pump wants smaller setbacks, or its backup strips kick on."),
+    (r"\b(?:ac|a/c|air conditioner|air conditioning|central air)\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t) (?:cool\w*|blowing "
+     r"cold)\b|\b(?:ac|air conditioner)\b[^?]*\bwarm air\b",
+     "An AC not cooling: check the thermostat is on COOL and set below the room, the breakers (indoor and the outdoor "
+     "disconnect), and a clogged filter. Outside, the condenser must be running and clear: clean leaves and grass "
+     "off its fins and keep 2 ft open around it. Ice on the lines or coil means low airflow or low refrigerant: turn "
+     "it off to thaw. A humming outdoor unit with a still fan is often a failed capacitor. Refrigerant leaks and "
+     "electrical parts are for a licensed HVAC tech."),
+    (r"\b(?:ac|a/c|air conditioner|central air|evaporator|coil|lines?)\b[^?]*\b(?:freez\w*|frozen|ic(?:e|ing) up|iced)\b",
+     "An AC freezing up: turn the cooling off and run only the fan for a few hours to thaw it (put towels down). The "
+     "usual causes are low airflow (a dirty filter, closed or blocked vents, a dirty coil or a weak blower) or low "
+     "refrigerant from a leak, and running it when it's below about 60 F outside. Change the filter and open the "
+     "vents; if it freezes again, call an HVAC tech for the refrigerant."),
+    (r"\bclean\w*\b[^?]*\b(?:ac|a/c|air conditioner|central air)\b[^?]*\b(?:condenser|outside unit|outdoor unit|coils?)\b|"
+     r"\bclean\w*\b[^?]*\b(?:condenser|condensing unit)\b",
+     "Cleaning an AC condenser: turn off the power at the outdoor disconnect and the breaker. Clear leaves and "
+     "debris, brush the fins gently with a soft brush, straighten bent fins with a fin comb, then spray a coil "
+     "cleaner and rinse with a garden hose from the inside out (never a pressure washer). Keep 2 ft clear around it, "
+     "and do it each spring."),
+    (r"\bclean\w*\b[^?]*\bwindow (?:ac|a/c|air conditioner|unit)\b",
+     "Cleaning a window air conditioner: unplug it. Wash the front filter in warm soapy water monthly in summer and "
+     "let it dry. Each season, take off the front grille, vacuum the coil fins with a soft brush, spray them with a "
+     "no-rinse coil cleaner, and clear the drain hole or channel at the back. Mold smell means a deeper clean or a "
+     "new unit; never run it with the filter out."),
+    (r"\b(?:what size|how big|how many btus?|btus?)\b[^?]*\b(?:ac|a/c|air conditioner|window unit|mini[- ]?split)\b|"
+     r"\b(?:ac|air conditioner)\b[^?]*\b(?:size|btus?)\b",
+     "Sizing a room air conditioner, about 20 BTU a square foot: 150 to 250 sq ft about 6,000 BTU, 250 to 350 about "
+     "8,000, 350 to 450 about 10,000, 450 to 550 about 12,000. Add 10% for a sunny room, 600 BTU a person past two, "
+     "and 4,000 for a kitchen; take 10% off for a shady one. Too big cools fast but leaves it clammy. A whole house "
+     "wants a load calculation (Manual J) from an HVAC contractor."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\bheat pumps?\b|\bheat pumps?\b[^?]*\b(?:how|work)\b",
+     "A heat pump is an air conditioner that also runs in reverse: in winter it pulls heat from the outside air (or "
+     "the ground) into the house, using about a third of the electricity of resistance heat. Modern cold-climate "
+     "models keep heating to about -5 to -15 F, with backup heat strips or a furnace for the coldest days. Ducted or "
+     "ductless (mini-split). Federal and utility rebates often cover part of one."),
+    (r"\bseer2?\b|\bhspf2?\b",
+     "SEER (now SEER2) is an air conditioner's or heat pump's cooling efficiency over a season: higher uses less "
+     "power. New ones are at least 13.4 to 14.3 SEER2 by region; 16 to 20 pays back in hot climates. HSPF2 is a heat "
+     "pump's heating efficiency (7.5 or more is good). The gain from a higher number shrinks if you don't run it "
+     "much."),
+    (r"\b(?:lower|cut|reduce|save on)\b[^?]*\b(?:heating|electric|gas|energy|utility) (?:bill|costs?)\b",
+     "Lowering a heating bill, in order of what pays: seal air leaks (attic, around chimneys and pipes, doors and "
+     "windows), turn the thermostat down at night and while away, insulate the attic, change the furnace filter, "
+     "close the fireplace damper, use the sun (curtains open on sunny south windows by day, closed at night), and "
+     "have the furnace tuned. Many utilities do a free or cheap energy audit."),
+    (r"\bwhat\b[^?]*\br[- ]?values?\b|\br[- ]?values?\b[^?]*\b(?:need|walls?|attic|floors?|crawl)\b|\bhow much\b[^?]*\b"
+     r"(?:attic )?insulation\b",
+     "Insulation R-values (the US Energy Star guide): attics R-30 to R-49 in the south, R-49 to R-60 in the north "
+     "(about 10 to 20 in of blown insulation); 2x4 walls R-13 to R-15, 2x6 walls R-19 to R-21; floors over a "
+     "crawlspace or garage R-13 to R-30; basement walls R-10 to R-15. Seal air leaks before adding any: they matter "
+     "as much. Your local code sets the minimum."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\b(?:programmable|smart) thermostats?\b|\binstall\w*\b[^?]*\b(?:smart|programmable|new) "
+     r"thermostat\b",
+     "A programmable or smart thermostat turns the heat down and up on a schedule (a smart one learns it and works "
+     "from a phone), saving about 8 to 10% a year. Installing one: turn the furnace's power off at its switch or "
+     "breaker, photograph the old wires and their letters, label them, move them to the same letters on the new base, "
+     "and check whether it needs a C (common) wire for power; most kits include an adapter. Never on a line-voltage "
+     "(120 or 240 V) baseboard heater without one rated for it. A heat pump has its own wiring: follow its guide."),
+    (r"\b(?:house|home|room|basement)\b[^?]*\b(?:humid|muggy|damp|sticky)\b|\b(?:need|get|buy)\b[^?]*\bdehumidifier\b|"
+     r"\bdehumidifier\b[^?]*\b(?:need|worth|size)\b|\bwhat\b[^?]*\bhumidity\b[^?]*\b(?:house|home|winter|summer|inside)\b",
+     "Indoor humidity: about 30 to 50%, lower (30 to 40%) in a cold winter so windows don't sweat, under 50% in "
+     "summer against mold and dust mites. A cheap hygrometer tells you. A house that feels humid: run bath and kitchen "
+     "fans, check that the dryer vents outside, fix leaks and grade water away, and run the AC (it dehumidifies). A "
+     "dehumidifier helps a basement over about 60%, sized by pints a day (35 to 50 for a damp basement) with its hose "
+     "to a drain."),
+    (r"\bcondensation\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:condensation|sweat\w*|foggy|wet inside)\b",
+     "Condensation on windows means the air inside is too humid for the cold glass. Lower the humidity (bath and "
+     "kitchen fans, fewer houseplants and open pots, no drying laundry inside, a dehumidifier), keep air moving over "
+     "the glass (blinds open a little, a ceiling fan), and add a storm window or film so the inner pane is warmer. "
+     "Fog between double panes means the seal failed: that pane needs replacing."),
+    (r"\bfurnace\b[^?]*\b(?:smell\w*|burning|smok\w*)\b|\b(?:smell\w*|burning)\b[^?]*\bfurnace\b",
+     "A furnace smelling of burning: the first run each fall often burns off dust for 30 minutes to an hour, which "
+     "is normal. If it lasts, smells of electrical burning or plastic, or there's smoke, turn the furnace off at its "
+     "switch, change the filter, and call a technician. If you smell gas (rotten eggs), leave the house now, don't "
+     "flip switches, and call the gas company or your emergency number from outside. Keep a carbon monoxide alarm "
+     "near the bedrooms."),
+    (r"\b(?:keep|stay|make)\w*\b[^?]*\b(?:cool|cooler)\b[^?]*\bwithout (?:ac|a/c|air conditioning|air)\b|\bcool\b[^?]*\b"
+     r"(?:room|house)\b[^?]*\bwithout (?:ac|a/c|air)\b",
+     "Cooling a room without AC: close blinds and curtains on sunny windows by day (outside shades work best), open "
+     "windows at night and early morning with a box fan blowing out of one window and cool air drawn in another, run "
+     "a ceiling fan counterclockwise, skip the oven and dryer by day, and use a damp cloth or cool shower for you. In "
+     "a heat wave, check on anyone old or sick; above about 95 F, a fan alone won't prevent heat illness."),
+    (r"\bceiling fans?\b[^?]*\b(?:winter|direction|clockwise|counter[- ]?clockwise|summer|which way)\b",
+     "A ceiling fan's direction: in summer, counterclockwise (looking up), on high, blowing down for a cooling breeze. "
+     "In winter, clockwise on low, pulling air up and pushing the warm air at the ceiling down the walls, without a "
+     "draft. The switch is on the fan's body; turn it off and let it stop before you change it. A fan cools people, "
+     "not rooms: turn it off when you leave."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\bmini[- ]?splits?\b|\bductless\b|\bmini[- ]?splits?\b[^?]*\b(?:work|worth|cost)\b",
+     "A mini-split is a ductless heat pump: an outdoor unit joined by a small line through the wall to one or more "
+     "indoor heads, each with its own control. It heats and cools efficiently, suits additions, garages and old houses "
+     "without ducts, and cold-climate models heat well below zero. One head serves about 300 to 1,000 sq ft. DIY kits "
+     "exist, but the refrigerant lines and the electric circuit are often best left to a licensed installer."),
+    (r"\bheat\w*\b[^?]*\b(?:garage|shop|workshop|shed)\b",
+     "Heating a garage or shop: insulate and seal it first, the door above all (an insulated door or a kit). Then a "
+     "ceiling-hung electric heater on its own 240 V circuit, a vented gas or propane heater, a mini-split, or a wood "
+     "stove installed to code with its clearances. Never an unvented propane or kerosene heater with fumes or "
+     "finishes, never one near gasoline or sawdust, and a carbon monoxide alarm whatever burns fuel."),
+    (r"\bheat\w*\b[^?]*\b(?:room|bedroom|house|home)\b[^?]*\b(?:cheap\w*|cheapest|less|cost|save|budget)\b|\b(?:cheap\w*|cheapest)\b"
+     r"[^?]*\bheat\w*\b[^?]*\b(?:room|house)\b",
+     "Heating a room cheaply: keep the heat where you are. An electric space heater (any kind costs the same per watt; "
+     "1,500 W runs about the price of 1.5 kWh an hour) in the room you're in, with the rest of the house turned down; "
+     "seal that room's drafts, close its door, hang heavy curtains, and warm yourself (layers, an electric blanket for "
+     "pennies a night). Plug it straight into the wall, 3 ft clear of anything that burns, and off when you sleep or "
+     "leave."),
+    (r"\bradiant (?:floor )?heat\w*\b|\bheated floors?\b|\bin[- ]floor heat\w*\b",
+     "Radiant floor heating warms the floor itself, by hot water in PEX tubing (in a slab or under the subfloor, from a "
+     "boiler or water heater) or electric mats under tile. It's quiet, even and comfortable at a lower thermostat "
+     "setting, with no ducts or dust. Hydronic is cheaper to run for a whole house; electric mats suit a bathroom. "
+     "It's slow to warm up, so it wants steady settings rather than big setbacks."),
+)
+
 _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
                         r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
                         r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
@@ -772,7 +908,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
-    cleaning, and a septic field is the house's."""
+    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`) come first after the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
@@ -781,7 +917,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in RULES:
+    for pattern, answer in HEATING + RULES:  # heating and cooling first (a heating and cooling sweep, 2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
