@@ -29,6 +29,19 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
 RULES = (
+    # chainsaw safety (a firewood sweep, 2026-12-11: each went to the model)
+    (r"\bchain ?saw\b[^?]*\bkickback\b|\bkickback\b[^?]*\bchain ?saw\b",
+     "Chainsaw kickback: when the upper quarter of the bar's tip (the kickback zone) touches wood or the chain pinches "
+     "in a cut, the saw throws the bar up and back toward you in a split second. Avoiding it: never cut with the "
+     "tip, keep the chain sharp and the chain brake working, both hands on the saw with thumbs wrapped round, stand "
+     "to the side of the bar's line, cut below shoulder height and at full throttle, and watch for the cut closing. "
+     "A low-kickback chain and a tip guard help. A chainsaw cut is an emergency: pressure on it and call your emergency number."),
+    (r"\bchain ?saw\b[^?]*\b(?:safety gear|ppe|protective (?:gear|clothing)|gear|chaps|what (?:should|do) i wear)\b|"
+     r"\b(?:safety gear|ppe|protective gear)\b[^?]*\bchain ?saw\b",
+     "Chainsaw safety gear: chaps or chainsaw trousers (their fibers jam the chain), a helmet with a face screen and "
+     "ear muffs (a forestry helmet has all three), safety glasses under the screen, sturdy gloves, and boots with "
+     "steel toes, ideally cut-resistant. No loose clothes or scarves. Work with someone in earshot, a phone on you "
+     "and a first aid kit with a tourniquet at hand."),
     # a shop sweep two (2026-12-11: each went to the model), first so older broad rows don't take them
     (r"\bgenerators?\b[^?]*\b(?:safe\w*|indoors|inside|garage|carbon monoxide|co)\b|\b(?:safe\w*)\b[^?]*\bgenerators?\b",
      "Running a generator safely: outdoors only, at least 20 ft from the house, exhaust pointed away from doors, windows "

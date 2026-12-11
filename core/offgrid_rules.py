@@ -15,7 +15,8 @@ fills are worked out from the roof he names (`_roof_sums`).
 And (a weather sweep, 2026-12-10) the seasons: frost cover, the garden and the homestead ready for winter, animals
 in a heat wave, a warm barn (never a heat lamp), winterizing the house and snow on a greenhouse. And (a sweep of firewood and wood heat, 2026-12-10) firewood
 dry enough, a cord, burning pine, splitting and stacking, creosote, lighting a wood stove, a stove kept going all night,
-black stove glass,
+black stove glass (and a second round, 2026-12-11: a maul, the damper, stove pipe heat, ashes, a hearth pad, the door
+gasket, a catalytic stove, pallets, cooking on it, firewood indoors without bugs),
 and the extension cord a power tool needs. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
 wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
 batteries a 12 V bank needs for it are worked out from its watts (`_inverter_bank`).
@@ -115,7 +116,8 @@ RULES = (
      "the hoops' middles before a big storm. Clear the sides too, or drifts push them in."),
     # firewood and wood heat (a sweep, 2026-12-10: each went to the model)
     (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:dry enough|seasoned enough|ready to burn)\b|\bhow (?:do|can) (?:i|you) tell "
-     r"(?:if|when) (?:my |the )?(?:fire ?wood|wood) is (?:dry|seasoned)\b",
+     r"(?:if|when) (?:my |the )?(?:fire ?wood|wood) is (?:dry|seasoned)\b|\bhow (?:do|can) (?:i|you) know (?:if|when) (?:my |the )?"
+     r"(?:fire ?wood|wood) is (?:dry|seasoned)\b",
      "Firewood dry enough to burn: a moisture meter on a freshly split face reads under 20 percent. Without one: the "
      "ends are grey and cracked, two pieces knocked together ring sharply instead of thudding, it feels light for its "
      "size, and the bark comes off easily. In the stove, wet wood hisses, steams and smokes, and builds creosote."),
@@ -133,7 +135,8 @@ RULES = (
      "cracks and split along them, working from the edge of a big round inward rather than the middle. A splitting "
      "maul (6 to 8 lb) for rounds, an axe for kindling, a chopping block at knee height, and a tire on the block holds "
      "pieces upright. Feet apart, nobody near, eyes and shins protected. Knotty pieces: a wedge and sledge."),
-    (r"\bstack(?:ing)? (?:fire ?)?wood\b|\b(?:fire ?)?wood ?pile\b[^?]*\b(?:dry|stack|cover)\b",
+    (r"\bstack(?:ing)? (?:fire ?)?wood\b|\b(?:fire ?)?wood ?pile\b[^?]*\b(?:dry|stack|cover)\b|\bcover\w*\b (?:my |the |a |our )?"
+     r"(?:fire ?wood|wood ?pile|(?:fire ?)?wood ?pile|wood ?stack)\b",
      "Stacking firewood so it dries: split first, then stack off the ground (pallets or rails), in a sunny, windy "
      "spot, in single rows with the bark side up, a few inches between rows. Cover only the top, never the sides: "
      "air has to move through. Cross-stacked ends hold the rows up. Keep it at least 20 to 30 feet from the house so "
@@ -144,7 +147,7 @@ RULES = (
      "fire for 15 to 20 minutes after each load, and no all-night smoulder with the air shut down. Have the chimney "
      "inspected yearly and swept at about 1/8 inch of buildup."),
     (r"\b(?:start|light|build|get)\w*\s+(?:a |the )?fire\b[^?]*\bin (?:the |my |our |a )?(?:wood ?stove|stove|"
-     r"firebox)\b",
+     r"firebox)\b|\btop[- ]down (?:fire|burn|start)\b",
      "Lighting a wood stove: open the air control and the damper all the way. Crumpled newspaper or fire starters on "
      "the grate, a crisscross of dry kindling over them, then two or three small splits on top (a top-down fire: "
      "small splits under, kindling and paper on top, burns cleaner and needs no tending). Light it, leave the door "
@@ -156,13 +159,79 @@ RULES = (
      "dry splits (oak, hickory) tight together behind them; let it burn hot 15 to 20 minutes, then turn the air down "
      "most of the way, never fully shut: a starved fire smoulders and builds creosote. In the morning open the air, "
      "rake the coals and add small wood. A carbon monoxide alarm near where you sleep, always."),
-    (r"\bclean\w*\b (?:a |my |the )?(?:wood ?stove|stove|fireplace)(?: door)?(?:'s)? glass\b|"
+    (r"\bclean\w*\b (?:a |my |the )?(?:wood ?stove|stove|fireplace)(?: door)?(?:'s)? glass\b|\bclean\w*\b the glass (?:on|of) "
+     r"(?:a |my |the )?(?:wood ?stove|stove|fireplace)\b|"
      r"\b(?:wood ?stove|stove|fireplace)\b[^?]*\bglass\b[^?]*\b(?:black|dirty|sooty|soot)\b|\bglass\b[^?]*\b(?:black|"
      r"soot)\b[^?]*\b(?:wood ?stove|stove)\b",
      "Wood stove glass going black: the fire is burning too cool, usually wet wood or the air turned down too far, or "
      "the wood is too close to the glass. Burn drier wood and hotter, and keep the air wash open. To clean it, cold "
      "only: a damp paper towel dipped in the fine white ash and rubbed in circles, then wiped clean, or a stove glass "
      "cleaner. Never an abrasive pad, and never water on hot glass."),
+    # wood heat, a second round (a firewood sweep, 2026-12-11: each went to the model)
+    (r"\b(?:best|good|which|what)\b[^?]*\b(?:splitting )?mauls?\b|\bmaul\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\baxe\b|"
+     r"\baxe\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\bmaul\b",
+     "A splitting maul: 6 to 8 lb with a wide wedge head for splitting rounds; a lighter splitting axe (3 to 5 lb, "
+     "thinner and faster) for smaller, straight-grained wood; a felling axe is for cutting across the grain, not "
+     "splitting. A fiberglass or composite handle survives over-strikes better than wood; about 32 to 36 in long for "
+     "most people. Heavier isn't always better: a maul you can swing accurately all afternoon splits more. Keep a "
+     "wedge and a sledge for knotty pieces, never a maul struck with a hammer."),
+    (r"\b(?:damper|air control|air intake|primary air)\b[^?]*\b(?:wood ?stove|stove|chimney|flue)\b|"
+     r"\b(?:wood ?stove|stove)\b[^?]*\b(?:damper|air control)\b",
+     "Using a wood stove's damper and air: open both all the way to light it and after each new load. Once the wood "
+     "is burning well and the stove is hot (15 to 20 minutes, or the pipe thermometer in its good range), turn the air "
+     "down in steps: flames should stay lively and lazy, not die to smoke. A pipe damper, if you have one, partly "
+     "closed slows heat going up the chimney. Never shut both fully: a starved fire smoulders, builds creosote and "
+     "can push carbon monoxide into the room. Open the damper before opening the door to reload."),
+    (r"\b(?:stove ?pipe|flue|chimney)\b[^?]*\b(?:thermometer|temp(?:erature)?s?|how hot)\b|\bhow hot\b[^?]*\b(?:stove ?pipe|flue)\b|"
+     r"\b(?:magnetic|stove ?top|stove) thermometer\b",
+     "Stove pipe temperature: a magnetic thermometer on single-wall pipe about 18 in above the stove (or a probe "
+     "thermometer through double-wall pipe) shows the range. On a surface thermometer, about 250 to 475 F is the "
+     "good burn; below about 250 F the smoke condenses into creosote; above about 500 to 600 F is overfiring: turn "
+     "the air down, and never add wood. A probe reads flue gas, which runs hotter (good about 400 to 900 F); follow "
+     "the scale on the thermometer you have. A stove top thermometer reads the stove itself, often good at 400 to 700 F."),
+    (r"\b(?:(?:wood ?stove|stove|fireplace) )?ash(?:es)?\b[^?]*\b(?:dispose|empty|store|get rid|clean out)\b|"
+     r"\bwhat (?:do|should|can) (?:i|we|you) do with (?:the |my |our )?(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
+     r"\b(?:empty|dispose|clean out|get rid of|store)\w*\b[^?]*\b(?:wood ?stove |stove |fireplace )?ash(?:es)?\b",
+     "Wood stove ashes: let the stove burn down, shovel them into a metal can with a tight metal lid (never plastic, a "
+     "box or a bag), set on bare ground or concrete outside, at least 10 ft from the house, the deck and the woodpile. "
+     "Coals stay live for days, so wait at least four days before dumping or spreading them. Leave an inch of ash on "
+     "the firebox floor: it insulates the coals. Cold ash can go on the garden lightly (it raises pH)."),
+    (r"\bhearth (?:pad|board|protector)s?\b|\b(?:what|which)\b[^?]*\b(?:goes |go |put )?(?:under|beneath)\b[^?]*\b(?:wood ?stove|stove)\b",
+     "A hearth pad is the non-combustible floor under and in front of a wood stove, there to stop embers and heat "
+     "reaching a burnable floor. The stove's label says what it needs: ember protection only, or a thermal rating "
+     "(an R-value) as well. Most ask for it to reach about 16 to 18 in in front of the door (in the US; 18 in in "
+     "Canada) and about 8 in to the sides and back. Tile over cement board or a listed hearth pad; tile laid on "
+     "plywood alone isn't enough. Your local code and inspector come first."),
+    (r"\b(?:gasket|rope seal|door seal)\b[^?]*\b(?:wood ?stove|stove|door)\b|\b(?:wood ?stove|stove)\b[^?]*\b(?:gasket|rope seal|door seal)\b",
+     "Replacing a wood stove's door gasket: the stove cold. Test first: close the door on a dollar bill all the way "
+     "round; if it pulls out easily anywhere, the gasket's done. Pull the old rope out, scrape the channel clean down "
+     "to metal (a wire brush or screwdriver), and buy the diameter and type the manual names (often 5/8 or 3/4 in, "
+     "rope or tape). Run a bead of high-temperature gasket cement in the channel, press the new rope in without "
+     "stretching it, cut it to butt the ends, close the door to seat it, and let it cure a day before a small fire."),
+    (r"\bcatalytic\b[^?]*\b(?:wood ?stove|stove|combustor)\b|\bcatalytic combustor\b|\b(?:wood ?stove|stove)\b[^?]*\bcatalytic\b",
+     "A catalytic wood stove burns the smoke a second time on a coated honeycomb (the combustor), which lights off at "
+     "about 500 F: long, steady, low burns and very clean. Burn it hot with the bypass open until the stove is up to "
+     "temperature, then close the bypass to send smoke through the combustor; open it again to reload. It needs dry "
+     "wood and nothing but wood (no trash, painted wood or treated lumber, which poison the coating), and a new "
+     "combustor every few years. A non-catalytic stove burns the smoke with preheated air instead: simpler, hotter "
+     "flames, shorter burns."),
+    (r"\b(?:burn\w*|use)\b[^?]*\b(?:pallets?|pallet wood)\b|\bpallets?\b[^?]*\b(?:burn|firewood|wood ?stove|stove)\b",
+     "Pallets in a wood stove: plain heat-treated ones (stamped HT) are dry softwood and burn fine as kindling or a "
+     "quick hot fire, in small amounts, nails removed from the ash later with a magnet. Never burn pallets stamped "
+     "MB (methyl bromide), painted or colored pallets, or ones that carried chemicals, and never plywood, particle "
+     "board, painted or pressure-treated wood: they give off toxic fumes. They burn fast and hot: don't overfire the stove."),
+    (r"\b(?:cook\w*|boil\w*|bake\w*|heat\w* (?:food|water))\b[^?]*\b(?:on|in|with) (?:a |my |the |our )?(?:wood ?stove|wood[- ]burning stove)\b",
+     "Cooking on a wood stove: the flat top works like a burner, hottest in the middle and over the firebox, cooler "
+     "toward the edges, so move the pot to change the heat. Cast iron or heavy steel pots; a stove top thermometer "
+     "helps (400 to 600 F for frying, less for simmering). A kettle on top adds moisture and keeps hot water ready. "
+     "Bake inside the firebox only in a covered Dutch oven on a bed of coals, or with a stove top oven. Keep pot "
+     "handles turned in and children away."),
+    (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:inside|indoors|in the house|in the basement|in the garage)\b[^?]*\b(?:bugs?|insects?|termites?|ants?|spiders?)\b|"
+     r"\b(?:bugs?|insects?|termites?)\b[^?]*\b(?:fire ?wood|wood ?pile)\b",
+     "Keeping bugs out of the house with firewood: keep the main pile outside, at least 20 to 30 ft from the house and "
+     "off the ground, and bring in only a day or two's worth at a time, in a rack or a tote. Knock each piece before "
+     "bringing it in, and burn it in that time rather than storing it indoors, where the warmth wakes the insects up. "
+     "Never spray firewood with insecticide; it burns into fumes. Moving firewood far spreads pests: buy or cut it locally."),
     (r"\bextension cords?\b[^?]*\b(?:table saw|miter saw|saw|compressor|power tools?|tools?|heater|welder)\b|"
      r"\b(?:gauge|size)\b[^?]*\bextension cords?\b",
      "An extension cord for a tool: check the tool's amps on its plate. Up to 50 feet: 14 gauge for up to 13 amps, 12 "

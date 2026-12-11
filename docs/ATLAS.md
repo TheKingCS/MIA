@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2439 files, 501,920 lines; 2439 files describe themselves; 26,132 of 26,278 classes and functions are documented.
+2440 files, 502,069 lines; 2440 files describe themselves; 26,135 of 26,281 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,311 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,397 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1112 files, 139,122 lines; 11,117 of 11,185 classes and functions documented
+1113 files, 139,185 lines; 11,120 of 11,188 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1491,6 +1491,7 @@
 - `tests/test_firewood.py`: Firewood for the winter (core/firewood.py): cords read from his inventory (full cords, face cords and ricks at about a third), against his own winter figure (set with set_preparedness), what's short said; without his figure the usual range said as only that and his number asked for; a pile with no m
 - `tests/test_firewood_ask.py`: "About 4" answering her own "How many cords does a winter take you?" is kept as his winter's figure (core/firewood.answer_to_ask, brainstorm round 19), and "do I have enough firewood?" is her check's own words.
 - `tests/test_firewood_sweep.py`: A sweep of everyday firewood, wood heat and tool questions (2026-12-10): firewood dry enough, a cord, burning pine, splitting and stacking, creosote, lighting a wood stove, keeping it going all night, black stove glass and the extension cord a table saw needs had gone to the model, and "how do I sta
+- `tests/test_firewood_sweep_two.py`: A second firewood and wood-stove sweep (2026-12-11): forty questions through whole turns; nineteen had gone to the model.
 - `tests/test_first_aid_drills.py`: The first-aid drills (core/drills.py: a deep cut, choking at dinner), written in the emergency floor's words (core/first_aid_floor.py) so a drill never teaches what the floor wouldn't say; asking for one never trips the floor, and anything that says it's real still does, even with "practice" or "dri
 - `tests/test_first_aid_floor.py`: The emergency floor (core/first_aid_floor.py, brainstorm 4.2): words that say an emergency is happening now get fixed first-aid words with the emergency number before any model; a question about the topic, a past one or a figure of speech goes on as usual. The corpus lists both what must trigger (th
 - `tests/test_first_aid_floor_never_misses.py`: Every real emergency phrasing the reviews found (2026-11-25, the sixth to ninth) reaches the emergency floor (core/first_aid_floor.detect). Narrowing its words to quiet a false alarm had twice silenced real ones ("grandma fell off the horse and isn't breathing", "dad has collapsed", "she choked at s
