@@ -4,12 +4,14 @@ core.crop_growing
 
 How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each
 went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
-tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
+tomatoes, peppers, lettuce, beans, corn, zucchini, melons, pumpkins and squash, cucumbers, basil and herbs, kale,
+broccoli, spinach, peas, beets, radishes and sunflowers (a planting sweep, 2026-12-11), carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
 together and what to keep from tomatoes; and (a sweep, 2026-12-02) a tomato's water and feeding; and (a garden
 sweep, 2026-12-10, the first rows, with no crop named) watering the garden, faster compost, store-bought seed
 potatoes, starting a raised bed and what grows in shade; and (a second garden sweep, 2026-12-11, `GARDEN_HOW`, checked first)
-companion planting, good neighbors, tomato blight, bitter cucumbers, hardening off, filling a raised bed, clay soil,
+seed depth, saving and testing seed, pruning tomatoes and suckers, trellising, fertilizing and N-P-K (a planting
+sweep, 2026-12-11, the first rows), companion planting, good neighbors, tomato blight, bitter cucumbers, hardening off, filling a raised bed, clay soil,
 acid soil, how much compost, leaf mold, chicken manure, potatoes in a bucket, garlic, sweet potatoes, a longer season,
 a cold frame, winter crops, mulch, drip irrigation and weeds.
 
@@ -89,6 +91,87 @@ RULES = (
      "out 2 weeks after the frost when nights stay above 55 F, 18 in apart in full sun. Warm soil matters more than "
      "anything (black plastic or wait); even water, a stake for heavy plants, and go easy on nitrogen or you'll get "
      "leaves, not peppers. Hot peppers are hotter with a little drought stress near harvest."),
+    # more crops, one by one (a planting sweep, 2026-12-11: each went to the model); most exact first
+    (_GROW + r"[^?]*\blettuces?\b|" + _GROW + r"[^?]*\bsalad greens\b",
+     "Lettuce: a cool-season crop. Sow seed 1/8 in deep (it needs light to sprout) from 4 weeks before your last frost, "
+     "and again every 2 weeks for a steady supply, or set out transplants. Part shade is fine and helps in heat. Keep "
+     "it evenly moist; pick outer leaves of leaf lettuce from about 30 days, or cut heads whole. Hot weather makes it "
+     "bolt (send up a stalk) and turn bitter: sow again in late summer for fall."),
+    (_GROW + r"[^?]*\b(?:green |pole |bush |snap |dry |string )?beans?\b",
+     "Beans: sow straight in the garden 1 in deep once the soil is warm (60 F, after your last frost), 2 to 4 in apart; "
+     "they don't like transplanting. Bush beans need no support and come all at once; pole beans need a trellis 6 to 8 "
+     "ft tall and bear all summer. Full sun, little fertilizer (they make their own nitrogen), water at the soil. Pick "
+     "snap beans every few days while they're slender, so the plant keeps making them."),
+    (_GROW + r"[^?]*\b(?:sweet )?corn\b",
+     "Corn: sow seed 1 to 1 1/2 in deep after your last frost, when the soil is 60 F, in a block of at least 4 short "
+     "rows rather than one long row (it's wind-pollinated, and a block fills the ears). Seeds 8 to 12 in apart, full "
+     "sun, plenty of nitrogen (compost, then a side-dressing when it's knee-high), and steady water at tasseling. Pick "
+     "sweet corn when the silks are brown and a kernel pressed with a nail squirts milky juice, about 3 weeks after the "
+     "silks show."),
+    (_GROW + r"[^?]*\bzucchinis?\b|" + _GROW + r"[^?]*\bsummer squash\b",
+     "Zucchini and summer squash: sow 1 in deep after your last frost in warm soil (or transplant carefully), 2 to 3 ft "
+     "apart, full sun, rich soil with compost. Water at the base. One or two plants feed a family. Pick at 6 to 8 in "
+     "every day or two; big ones slow the plant. Watch for squash bugs and vine borers (a wilting plant with sawdust at "
+     "the base): check under leaves and cover young plants with row cover until they flower."),
+    (_GROW + r"[^?]*\bwatermelons?\b|" + _GROW + r"[^?]*\b(?:cantaloupes?|musk ?melons?|melons?)\b",
+     "Melons: they want heat. Sow 1 in deep, or set out transplants, 2 weeks after your last frost when the soil is 70 "
+     "F; black plastic or mulch warms it. Full sun, rich soil, 3 to 4 ft apart (or trellised with slings for small "
+     "ones). Water deeply until the fruit is full size, then ease off for sweetness. A watermelon is ripe when the curly "
+     "tendril by the fruit dries brown and the belly turns creamy yellow; a cantaloupe slips off the vine with a light "
+     "push."),
+    (_GROW + r"[^?]*\bpumpkins?\b|" + _GROW + r"[^?]*\bwinter squash\b|" + _GROW + r"[^?]*\bsquash\b",
+     "Pumpkins and winter squash: sow 1 in deep after your last frost in warm soil, in hills 4 to 6 ft apart (they "
+     "sprawl), full sun, lots of compost. Water deeply at the base, and mulch. For Halloween pumpkins, plant in late "
+     "spring to early summer (90 to 120 days). Harvest when the rind won't dent under a fingernail and the stem is "
+     "corky, before a hard frost; cure them in the sun or a warm room 10 days to keep for months."),
+    (_GROW + r"[^?]*\bcucumbers?\b",
+     "Cucumbers: sow 1 in deep after your last frost in warm soil, or transplant gently. Full sun, rich soil, a trellis "
+     "4 to 6 ft tall (straighter fruit, fewer diseases, less room). Water deeply and evenly (dry spells make them "
+     "bitter). Pick at the size the variety says, every day or two in summer: yellow, overgrown ones stop the plant. "
+     "Cucumber beetles spread wilt: row cover until they flower."),
+    (_GROW + r"[^?]*\bbasil\b",
+     "Basil: start seed indoors 6 weeks before your last frost or sow outside once nights stay above 50 F (cold blackens "
+     "it). Full sun, rich, well-drained soil, 12 in apart, water at the base. Pinch the tips above a pair of leaves "
+     "from 6 in tall, and pinch off flower buds, so it bushes out; harvest from the top often. It's the first thing a "
+     "frost kills."),
+    (_GROW + r"[^?]*\bherbs?\b",
+     "Herbs: most want full sun and well-drained, not rich soil. Perennials (thyme, oregano, sage, rosemary, chives, "
+     "mint) come back each year: mint and oregano spread, so give mint a pot. Annuals (basil, dill, cilantro, parsley "
+     "as a biennial) are sown each spring; sow cilantro and dill every few weeks as they bolt fast. Harvest often from "
+     "the top, before they flower, for the best flavor. Rosemary dies in hard cold: a pot brought in."),
+    (_GROW + r"[^?]*\b(?:kale|collards?|collard greens)\b",
+     "Kale and collards: sow 1/2 in deep 4 to 6 weeks before your last frost, or set out transplants, 12 to 18 in "
+     "apart, in full sun to part shade, rich soil with compost and steady water. Pick the lower leaves and leave the top "
+     "growing, and it'll give for months; frost sweetens it, and it often lasts into winter. Cabbage worms: pick them "
+     "off or cover with row cover."),
+    (_GROW + r"[^?]*\b(?:broccoli|cauliflower|cabbages?|brussels sprouts)\b",
+     "Broccoli and its kin (cabbage, cauliflower): start indoors 6 to 8 weeks before your last frost and set out 2 to 4 "
+     "weeks before it, 18 in apart; or plant in midsummer for a fall crop, which is often better. Full sun, rich soil, "
+     "steady water and nitrogen. Cut broccoli's main head while the buds are tight and green, with a few inches of "
+     "stem, and side shoots keep coming. Row cover against cabbage worms."),
+    (_GROW + r"[^?]*\bspinach\b",
+     "Spinach: cool weather only. Sow 1/2 in deep as soon as the soil can be worked, 4 to 6 weeks before your last "
+     "frost, and again in late summer for fall; it bolts in long, hot days. 3 to 4 in apart, rich soil, steady water. "
+     "Pick outer leaves from about 40 days, or cut the whole plant. Swiss chard or New Zealand spinach takes the "
+     "summer's heat in its place."),
+    (_GROW + r"[^?]*\b(?:snap |snow |shelling |sugar snap |garden )?peas\b",
+     "Peas: one of the first crops. Sow 1 in deep, 2 in apart, 4 to 6 weeks before your last frost, as soon as the "
+     "soil can be worked; they sprout in cool soil. Give them a trellis or netting 4 to 6 ft tall (a short fence for "
+     "bush types). Little fertilizer. Pick every couple of days once pods fill; heat over about 80 F ends them, so a "
+     "fall sowing 8 to 10 weeks before frost works too."),
+    (_GROW + r"[^?]*\bbeets?\b",
+     "Beets: sow 1/2 in deep 2 to 4 weeks before your last frost and every few weeks after, until midsummer. Each "
+     "\"seed\" is a cluster, so thin to 3 to 4 in apart (eat the thinnings as greens). Loose soil with no fresh manure, "
+     "steady water (dry spells make them woody). Pull at 1 1/2 to 3 in across, about 50 to 60 days."),
+    (_GROW + r"[^?]*\bradish(?:es)?\b",
+     "Radishes: the quickest crop. Sow 1/2 in deep from 4 weeks before your last frost, 1 in apart, and again every 1 "
+     "to 2 weeks; ready in 3 to 4 weeks. Steady moisture keeps them mild and crisp; heat and dry soil make them hot "
+     "and pithy, so skip midsummer and sow again in fall. Pull them as soon as they're sized."),
+    (_GROW + r"[^?]*\bsunflowers?\b",
+     "Sunflowers: sow 1 in deep straight in the garden after your last frost, 6 in apart and thinned to 1 1/2 to 2 ft "
+     "for the big ones. Full sun, any decent soil, water to get them going; tall ones may need a stake. For seeds, cut "
+     "the head when its back turns yellow-brown and the seeds are plump, and hang it to dry with a paper bag over it "
+     "against birds."),
     (_GROW + r"[^?]*\bcarrots?\b",
      "Carrots: sow seed 1/4 in deep straight in the garden (they don't transplant) from 2 to 3 weeks before your last "
      "frost, in loose, stone-free soil with no fresh manure. Keep the top moist until they're up (1 to 3 weeks: a board "
@@ -180,6 +263,44 @@ RULES = (
 # a second garden sweep (2026-12-11: 21 of 40 went to the model), checked before `_NOT_GROWING` and the crop rows so a
 # bucket of potatoes or a raised bed's fill is answered; each needs its own subject
 GARDEN_HOW = (
+    # a planting sweep (2026-12-11), no crop needed
+    (r"\bhow deep (?:do|should|to) (?:i |you )?(?:plant|sow|put) (?:the )?seeds?\b|\bseed (?:planting )?depth\b",
+     "How deep to plant seeds: about 2 to 3 times the seed's width. Tiny seeds (lettuce, carrots, many flowers) just "
+     "pressed onto the surface or barely covered; medium (beets, spinach, tomatoes) 1/4 to 1/2 in; big ones (beans, "
+     "peas, corn, squash) about 1 in. The packet says it. Firm the soil over them and keep it moist until they're up."),
+    (r"\b(?:save|saving|collect\w*|keep\w*)\b (?:my )?(?:own )?(?:garden |vegetable |tomato |bean |flower )?seeds?\b",
+     "Saving seed: from open-pollinated or heirloom plants (hybrids, F1 on the packet, don't come true). The easy ones: "
+     "beans, peas, lettuce and tomatoes (they mostly self-pollinate). Let the best plants' pods dry on the vine; scoop "
+     "tomato seeds with their gel into a jar of water for 3 days to ferment, then rinse and dry. Squash, corn and "
+     "cucumbers cross with others nearby. Dry the seed fully, label it, and store it cool, dark and dry, a sealed jar "
+     "in the fridge best."),
+    (r"\b(?:test|check)\w*\b (?:old )?seeds? (?:for )?germinat\w*\b|\bgermination test\b|\b(?:are|is) my (?:old )?seeds? "
+     r"(?:still )?(?:good|viable)\b",
+     "Testing seed: roll 10 seeds in a damp paper towel, put it in a plastic bag in a warm spot (70 to 80 F), and check "
+     "after the days to sprout on the packet (often 5 to 10). 8 sprouted is 80%: sow as usual. 5 is 50%: sow twice as "
+     "thick. Few or none: buy fresh."),
+    (r"\bprun\w*\b[^?]*\btomato\w*\b|\btomato\w*\b[^?]*\bprun\w*\b|\b(?:pinch|remove|take off|cut off)\w*\b[^?]*\bsuckers?\b|"
+     r"\btomato suckers?\b",
+     "Pruning tomatoes: suckers are the shoots in the joint between the main stem and a leaf branch. On staked or "
+     "trellised indeterminate tomatoes, pinch them off when small (under 4 in) for bigger fruit and better air; leave a "
+     "couple for a two-stem plant. In cages, prune lightly. Don't prune determinate (bush) types beyond the bottom: it "
+     "cuts the crop. Strip the leaves touching the soil, and prune on a dry day so diseases don't spread."),
+    (r"\btrellis\w*\b[^?]*\b(?:cucumbers?|cukes|melons?|squash|beans|peas)\b|\b(?:cucumbers?|melons?|beans|peas)\b[^?]*\btrellis\w*\b",
+     "Trellising cucumbers (and peas, pole beans, small melons): a panel of cattle or hog wire, or netting, 4 to 6 ft "
+     "tall on T-posts, set when you plant so you don't disturb roots. Guide the vines up the first week or two and "
+     "their tendrils take over. A sling of netting or old cloth holds a melon. Straighter fruit, fewer diseases, easier "
+     "picking, and a fraction of the ground."),
+    (r"\b(?:how often|when) (?:should|do) (?:i|we) fertiliz\w* (?:my |the )?(?:garden|vegetables|veggies)\b",
+     "Fertilizing the garden: test the soil first (your county extension office does it cheaply) so you add only what's "
+     "missing. Then compost worked in each spring, plus a balanced fertilizer at planting by the label. Heavy feeders "
+     "(corn, tomatoes, squash, cabbage family) get a side-dressing once or twice a season, about when they flower or "
+     "set fruit; beans and peas need little. Too much nitrogen gives leaves, not fruit. Follow the label's rate: more "
+     "burns roots and washes into water."),
+    (r"\bwhat (?:does|do) n-?p-?k\b|\bnpk\b|\bn-p-k\b|\bwhat do the (?:three )?numbers on (?:a |the )?fertilizer\b",
+     "N-P-K, the three numbers on fertilizer, are percent by weight of nitrogen (N, leaves and green growth), "
+     "phosphorus (P, roots, flowers and fruit) and potassium (K, overall health and hardiness). A 10-10-10 bag is 10% of "
+     "each; 50 lb of it holds 5 lb of nitrogen. Compost is low in numbers but feeds the soil life; a soil test says "
+     "which you need."),
     (r"\bwhat(?:'s| is| does)\b[^?]*\bcompanion planting\b(?![^?]*\bwith\b)",
      "Companion planting is growing plants side by side that help each other: some confuse or repel pests (onions and herbs among cabbages), some draw the insects that eat pests or pollinate (dill, flowers), some feed others (beans add nitrogen), and some shade or hold others up (the three sisters: corn, beans and squash). Much of the old lore is unproven; rotation, good soil and a mix of plants matter more. Ask \"what grows well with tomatoes?\" for pairings."),
     (r"\b(?:grows?|plants?) well (?:with|next to|beside)|(?:goes|does) well (?:with|next to|beside) (?:my )?[a-z]+ (?:plants|in the garden)\b|\bwhat (?:to|should i|can i) plant with\b",

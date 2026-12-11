@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2417 files, 497,837 lines; 2417 files describe themselves; 26,062 of 26,208 classes and functions are documented.
+2418 files, 498,037 lines; 2418 files describe themselves; 26,066 of 26,212 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 274,530 lines; 12,575 of 12,653 classes and functions documented
+908 files, 274,664 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -222,7 +222,7 @@
 - `core/creation_sources.py`: What MIA's screens may show besides their own record sets (ACAF step 2, DEC-0088; `docs/ACAF_REVIEW.md` section 3.3). A catalogue, not free queries: each source is a kind of history MIA already keeps (core/life_events.py), read through `events_for()`, so it follows the same rules every screen does: 
 - `core/creation_spec.py`: What a screen MIA makes may say, and what it shows (DEC-0088/0091; ACAF, `docs/ACAF_REVIEW.md` sections 3.2 to 4). A screen is a specification: a title, the record set it shows (core/record_sets.py) and a list of blocks** from a fixed catalogue. It holds no HTML, script or free formula: values are a
 - `core/creations.py`: What MIA has made for a person, and every version of it (DEC-0091; ACAF, `docs/ACAF_REVIEW.md` section 5). A personal store (PERSONAL_STORES): a person's creations are theirs, even when the records they show are the household's.
-- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes, tomatoes, peppers, carrots, onions from seed, strawberries, blueber
+- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes, tomatoes, peppers, lettuce, beans, corn, zucchini, melons, pumpkins
 - `core/crop_rotation.py`: Next year's beds, rotated (the gardening course's "plan next year's beds so no family grows where it grew this year", core/gardening_path.py; Zac's goal of growing his own food): from his garden plans' beds and what grew in each (core/project_plans' garden plans, laid out by core/garden_plans.layout
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
 - `core/customer_care.py`: Reviews and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 4): an order he delivered gets a review request drafted, and a regular who's gone quiet a short note, each a draft he sends (core/email_drafts.py); nothing is sent by MIA.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1090 files, 137,820 lines; 11,047 of 11,115 classes and functions documented
+1091 files, 137,886 lines; 11,051 of 11,119 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1872,6 +1872,7 @@
 - `tests/test_plan_library.py`: The Library's plans shelf (core/plan_library.py) and the material lists behind it (core/build_calcs.py): boards packed into stock lengths, each calculator's counts checked by hand, plans found by name, kept and read from files, a shopping list against the workshop's stock, the tools, the homestead, 
 - `tests/test_plan_price.py`: What a Planner build costs and what to charge (core/plan_price.py, brainstorm 5.1): its materials priced from his workshop (whole quantities: what's on hand gets used too), those with no price named, his hours at his rate, his margin, through his quotes' own arithmetic; without his labor in it, a fl *(1 undocumented)*
 - `tests/test_planting_now.py`: What to plant now and when to plant one crop (core/planting_now.py), from his last spring frost: each crop's next step (start indoors, transplant or sow) and its date, a step just past still fine, a window long past said so, the coming spring used once this one is well behind (a date saved with its 
+- `tests/test_planting_sweep.py`: A planting sweep (2026-12-11): forty everyday garden questions put through whole turns.
 - `tests/test_pocket_api.py`: MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): pairing by a code a person approves (core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope reaching only /api/pocket/v1 (core/linked_devices.allows), the listener
 - `tests/test_pocket_client_sim.py`: MIA Pocket's own C link code (devices/pocket/firmware/src: net.c, json.c, store.c, link.c, unchanged) built for this computer (firmware/host: a stand-in for libctru's header, and link_sim.c driving it like the app's buttons) and run against MIA's real server over a real socket (DEC-0299): it pairs b
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c

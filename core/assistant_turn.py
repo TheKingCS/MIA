@@ -4332,6 +4332,16 @@ _OWN_TOOLS = (
                             r"how much (?:weight|load) (?:can|will|does) (?:a |an )?2 ?x ?(?:6|8|10|12)(?: joists?)? span|"
                             r"what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
+    # planting's own questions, no crop needed (a planting sweep, 2026-12-11); crop_growing.GARDEN_how (?:do|can|should) (?:i|we|you)  decides
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how deep (?:do|should) (?:i|you) (?:plant|sow) (?:the |my )?seeds"
+                             r"|how (?:do|can|should) (?:i|we|you) save (?:my own )?(?:garden |vegetable |tomato |bean )?seeds"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:test|check) (?:old )?seeds? (?:for )?germination|are my old seeds (?:still )?good"
+                             r"|how (?:do|can|should) (?:i|we|you) prune (?:my )?tomato(?:es| plants)?|should (?:i|you) (?:pinch|take) off (?:the )?tomato suckers|what are tomato suckers"
+                             r"|how (?:do|can|should) (?:i|we|you) trellis (?:my )?(?:cucumbers|melons|pole beans|peas)"
+                             r"|how often should (?:i|we) fertilize (?:my |the )?(?:garden|vegetables)"
+                             r"|what (?:does|do) n-?p-?k (?:mean|stand for)|what do the numbers on fertilizer mean"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # the garden, a second round (a garden sweep, 2026-12-11: 21 of 40 went to the model); core/crop_growing.GARDEN_how (?:do|can|should|would) (?:i|we|you)  decides
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how (?:do|can|should|would) (?:i|we|you) (?:prevent|stop|avoid|treat|get rid of) (?:tomato |early |late )?blight(?: on (?:my )?tomato(?:es)?)?"
@@ -5134,6 +5144,9 @@ _OWN_TOOLS = (
                              r"(?:for )?(?:my |the )?tomato(?:es| plants))\s*[?.!]*\s*$", re.I), True),
     ("grow_rule", re.compile(r"^(?=[^?]*\b(?:potato(?:es)?|tomato(?:es)?|peppers?|chiles?|carrots?|onions?|strawberr\w*|"
                              r"blueberr\w*|raspberr\w*|blackberr\w*|asparagus|squash|zucchini|cucumbers?|pumpkins?|melons?|"
+                             # more crops (a planting sweep, 2026-12-11)
+                             r"watermelons?|cantaloupes?|lettuce|beans|corn|basil|herbs|kale|collards|broccoli|"
+                             r"cauliflower|cabbages?|spinach|peas|beets|radish(?:es)?|sunflowers?|"
                              r"seedlings?|starts|together)\b)\s*(?:hey mia,? )?(?:how (?:do|can|should|would) "
                              r"(?:i|we|you) (?:grow|plant|raise|start) [^?]{3,40}?|what (?:ph|soil) (?:do|does|should) "
                              r"[^?]{3,30}?(?: need| want| like| grow in)?|how far apart (?:should|do) (?:i|we) plant "
