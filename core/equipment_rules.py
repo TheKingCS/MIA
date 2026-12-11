@@ -12,7 +12,10 @@ fluid, a PTO shear pin, fuel stabilizer, chain tension, a pull cord, a small eng
 tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle. A shop sweep two (same
 day) added, first: a generator's safety, a tractor's hydraulic fluid and safety, what a PTO is, hooking up and
 sharpening a brush hog, a riding mower's tire, a tractor tire's patch, a surging engine, smoke by its color and a block
-heater; the gas-oil mix by its everyday words.
+heater; the gas-oil mix by its everyday words. An equipment sweep two (same day, ahead of all) added a three-point
+hitch, a bush hog's height, a loader, a box blade, a rear blade, tilling, a disc harrow, plowing, cleaning a
+carburetor, restringing a trimmer, a log splitter that won't split and its size, a snowblower starting and not
+throwing, and ethanol-free gas.
 
 The usual practice, said as such; the machine's own manual and a dealer come first. Intervals are
 core/maintenance_said's. Read only.
@@ -29,6 +32,91 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
 RULES = (
+    # tractors, implements and small engines, a second round (an equipment sweep, 2026-12-11: each went to the
+    # model), first
+    (r"^(?![^?]*\b(?:weight|lift capacity|how much\b[^?]*\blift|category|cat [0-3])\b)(?:[^?]*\b(?:three|3)[- ]point (?:hitch|linkage)\b)|\bwhat(?:'s| is) (?:a )?(?:3|three) ?pt\b",
+     "A three-point hitch is the tractor's rear lifting linkage: two lower arms and a top link that mount an "
+     "implement and raise or lower it hydraulically. Category 0 to 1 on small and compact tractors, 2 on mid-size, "
+     "3 and up on big ones: the pins and spacing must match the implement. The top link's length sets the "
+     "implement's tilt; the check chains or sway blocks stop side sway. Many implements also run off the PTO behind it."),
+    (r"\b(?:adjust\w*|set\w*|raise|lower)\b[^?]*\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\b(?:height|higher|lower)\b|"
+     r"\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\b(?:height|how high|how low)\b",
+     "Setting a bush hog's height: the tail wheel sets it (holes in its arm or a stack of spacers), with the "
+     "three-point hitch lowered until the cutter's deck is level front to back, or a touch lower in front, and the "
+     "top link adjusted to suit. Usually 4 to 6 in for pasture (never below 4: it scalps grass and hits rocks), "
+     "higher for rough ground. The hitch's position control or a stop holds it there. PTO off and the engine off "
+     "before you reach under it."),
+    (r"\bwhat(?:'s| is) (?:a )?(?:front[- ]end )?loader(?: bucket)?\b|\bloader buckets?\b[^?]*\b(?:what|use|for)\b",
+     "A front loader is the hydraulic arms and bucket on the front of a tractor: it moves dirt, gravel, mulch, "
+     "manure, snow, bales (with a spear or forks) and logs, and is the attachment most homesteads use most. Carry "
+     "loads low, add rear ballast (a box blade or ballast box on the three-point) so the rear wheels stay down, and "
+     "never lift people or walk under a raised bucket."),
+    (r"\b(?:use|using|run|running)\b[^?]*\bbox (?:blade|scraper)\b|\bbox (?:blade|scraper)\b[^?]*\b(?:level\w*|grad\w*|driveway|how)\b|"
+     r"\blevel\w*\b[^?]*\bdrive ?way\b[^?]*\bbox blade\b",
+     "Using a box blade: set the blade level with the top link (adjust it so the front and rear cutting edges sit "
+     "evenly), drop the scarifier teeth only to break up hard ground or potholes, then raise them. Drive slowly "
+     "with the box just touching, so it carries a load of material and drops it in the low spots; float it (the "
+     "hitch down, no pressure) for the final passes. Leveling a gravel drive: rip the high spots, then make passes "
+     "the whole length, crowning the middle so water runs off both sides."),
+    (r"\b(?:rear|grader|landscape) blade\b",
+     "A rear blade (grader blade) is a single angled blade on the three-point: it pushes snow, grades and crowns a "
+     "gravel drive, cleans ditches, spreads gravel and backfills. It angles, tilts and offsets, and turns around to "
+     "push backward. A box blade carries and spreads material better; a rear blade cuts ditches and moves snow better."),
+    (r"\btill\w*\b[^?]*\b(?:with|behind) (?:a |my |the )?tractor\b|\btractor\b[^?]*\b(?:tiller|rototill\w*)\b",
+     "Tilling with a tractor: a PTO-driven rotary tiller about as wide as the rear tires' track, on dry enough soil "
+     "(a handful crumbles, not smears). PTO on at idle, lower it to work, then throttle up to the PTO speed (540 "
+     "rpm) and drive slowly in a low gear, overlapping passes. Lift it before you turn, back up or cross "
+     "anything. Stones and roots: go slowly, and check the shear bolt or slip clutch. Never step near it turning."),
+    (r"\bdis[ck] (?:harrow|plow|plough)s?\b|\bdis[ck](?:ing|ed)?\b[^?]*\b(?:field|ground|soil)\b",
+     "A disc harrow is gangs of concave steel discs dragged behind a tractor that cut and break up soil and crop "
+     "residue, after plowing or instead of it. Set the gang angle steeper to cut deeper, shallower to smooth. "
+     "Two passes at angles give a good seedbed. Discing wet ground or too often makes a hard pan and destroys soil "
+     "structure, so work it only when it crumbles."),
+    (r"\bplow\w*\b[^?]*\b(?:field|ground|garden|sod|pasture)\b|\bmoldboard\b",
+     "Plowing a field: a moldboard or chisel plow on the three-point, the soil dry enough to crumble. Set the depth "
+     "with the hitch (6 to 8 in), level the plow side to side and front to back with the lift arm and top link, then "
+     "open a straight first furrow along a marked line. Work back and forth throwing furrows the same way, then "
+     "disc or harrow it to a seedbed. Many homesteads skip plowing now: discing, a tiller or no-till keep soil healthier."),
+    (r"\bclean\w*\b[^?]*\bcarb(?:urett?or)?s?\b|\bcarb(?:urett?or)?s?\b[^?]*\bclean\w*\b",
+     "Cleaning a small engine's carburetor: fuel off and drained, spark plug wire off, a photo before you take "
+     "anything apart. Remove the air filter, then the carburetor (note the throttle and governor links). Take off "
+     "the bowl, then the float and needle, then the main jet; spray carb cleaner through every passage and push a "
+     "thin wire (not a drill) through the jet's hole till you can see light. Reassemble, new gaskets if they tear "
+     "(a rebuild kit), fresh gas. A cheap replacement carburetor is often easier than a stubborn clean."),
+    (r"\b(?:re-?string\w*|re-?spool\w*|re-?load\w*|replac\w*|put\w* (?:new )?line)\b[^?]*\b(?:weed ?eater|weed ?wacker|"
+     r"string trimmer|trimmer|weed whip)\b|\btrimmer line\b",
+     "Restringing a string trimmer: engine off, spark plug wire off. Pop the head apart (squeeze the tabs) or use "
+     "the head's threading holes. Cut the line the manual says (often 10 to 20 ft) of the right diameter (0.065 or "
+     "0.080 in usually), fold it in half, hook the middle in the spool's slot and wind both halves the way the arrow "
+     "shows, tight and even, without crossing. Clip the ends in the notches, thread them through the eyelets and "
+     "snap it together. Soaking line in water overnight makes it less brittle."),
+    (r"\blog splitter\b[^?]*\b(?:won'?t|doesn'?t|not|weak|slow|stall\w*|stops?|stuck)\b[^?]*\b(?:split\w*|push\w*|move)\b|"
+     r"\blog splitter\b[^?]*\b(?:weak|slow|no power)\b",
+     "A log splitter that won't split: first the hydraulic fluid level (low fluid gives weak, jerky pushing), then "
+     "the engine's speed (running slow gives little pressure), the pump's coupler (a sheared spider or key), the "
+     "relief valve's setting, and a sticking valve. Check for leaks at the hoses and the cylinder. Some wood just "
+     "won't go: a knotty or twisted round needs turning to split along a crack. Never put your hand near the wedge "
+     "while it moves, and one person runs it."),
+    (r"\b(?:what size|how many tons?|how big)\b[^?]*\blog splitter\b|\blog splitter\b[^?]*\b(?:tons?|size)\b",
+     "Log splitter size: about 20 to 22 tons for most firewood up to about 24 in across in softwoods and straight "
+     "hardwoods; 25 to 27 tons for knotty or bigger oak, hickory and elm; 30 tons or more for big, gnarly rounds "
+     "and daily use. A faster cycle time (under about 15 seconds) saves hours. Rent one first to see what you need."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) start (?:a |my |the )?snow ?blower\b",
+     "Starting a snowblower: fuel in (fresh), the fuel valve on, the choke on (full for a cold engine), the throttle "
+     "up, and the key in if it has one. Electric start: plug it into an outlet and press the button for a few "
+     "seconds; recoil: pull steadily. Prime 2 or 3 times if it has a primer bulb. As it runs, ease the choke off. "
+     "Won't start: old gas is the usual cause. Never run it in a closed garage: carbon monoxide."),
+    (r"\bsnow ?blower\b[^?]*\b(?:won'?t|doesn'?t|not|stopped)\b[^?]*\b(?:throw\w*|blow\w*|discharg\w*|clear\w*)\b|"
+     r"\b(?:won'?t|doesn'?t|isn'?t)\b[^?]*\bsnow ?blower\b[^?]*\b(?:throw\w*|blow\w*|discharg\w*)\b",
+     "A snowblower not throwing snow: shut it off and wait for everything to stop, then clear the chute and auger "
+     "with a clearing tool or stick, never your hand: most snowblower injuries are hands in a jammed chute. Then "
+     "check the auger's shear pins (snapped ones let the engine run but the auger stop), the drive belt (worn or "
+     "loose), and ice in the chute. Wet heavy snow clogs: go slower, take narrower passes."),
+    (r"\bethanol[- ]free\b|\bnon[- ]?ethanol\b|\bpure gas\b|\brec(?:reational)? (?:fuel|gas)\b|\be10\b",
+     "Ethanol-free gas (pure gas, rec fuel) is gasoline with no ethanol in it. Ethanol draws water and breaks down "
+     "in weeks to months, gumming small engines' carburetors and eating old fuel lines. Ethanol-free keeps longer "
+     "and is best for small engines, boats, generators and anything stored, usually at marina or farm stations. E10 "
+     "is up to 10% ethanol: fine in most small engines if fresh and stabilized; never use E15 or E85 in them."),
     # chainsaw safety (a firewood sweep, 2026-12-11: each went to the model)
     (r"\bchain ?saw\b[^?]*\bkickback\b|\bkickback\b[^?]*\bchain ?saw\b",
      "Chainsaw kickback: when the upper quarter of the bar's tip (the kickback zone) touches wood or the chain pinches "
@@ -133,7 +221,8 @@ RULES = (
      "rollovers are the leading cause of farm deaths."),
     (r"\b(?:horsepower|hp)\b[^?]*\b(?:brush ?hog|bush ?hog|rotary cutter|finish mower|tiller|post hole digger|backhoe|"
      r"baler)\b|"
-     r"\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\b(?:horsepower|hp)\b",
+     r"\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\b(?:horsepower|hp)\b|"
+     r"\bwhat size (?:brush ?hog|bush ?hog|rotary cutter|tiller)\b[^?]*\btractor\b",
      "PTO horsepower for an implement, roughly: a rotary cutter (brush hog) about 5 to 6 PTO hp per foot of width (a 5 "
      "ft one wants about 25 to 30 PTO hp), a tiller about 5 to 7 per foot, a post hole digger about 20 or more, a small "
      "square baler about 35 to 45. The implement's own spec sheet gives the range; and the tractor's weight has to "
