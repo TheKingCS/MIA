@@ -4085,6 +4085,15 @@ _OWN_TOOLS = (
                               r"how (?:do|can) (?:i|we) (?:improve|increase|fix) (?:my|the|our) (?:low )?water "
                               r"pressure|why is (?:my|the|our) water pressure (?:so )?(?:low|weak|bad))\s*[?.!]*\s*$", re.I), True),
     # the garden's troubles (core/garden_trouble, a sweep 2026-12-02), only for one its table names
+    # remedies and the garden's helpers (a pest sweep, 2026-12-11: they went to the model); garden_trouble decides
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  r"how (?:do|can|should) (?:i|we|you) (?:make|mix) (?:a )?neem(?: oil)? spray|how (?:do|can|should) (?:i|we|you) use neem(?: oil)?"
+                                  r"|is (?:food grade )?diatomaceous earth safe(?: for [^?]{3,30})?"
+                                  r"|how (?:do|can|should) (?:i|we|you) use (?:bt|bacillus thuringiensis)"
+                                  r"|what is (?:damping[- ]off|companion planting for (?:pests|bugs))"
+                                  r"|how (?:do|can|should) (?:i|we|you) attract (?:beneficial|good) (?:insects|bugs)"
+                                  r"|why won'?t (?:my |the )?(?:squash|zucchini|pumpkins?|cucumbers?|melons?)(?: plants?)? (?:set|make|grow) (?:any )?fruit"
+                                  r")\s*[?.!]*\s*$", re.I), True),
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
                                   r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|what causes "
                                   r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?|"

@@ -8,6 +8,11 @@ that eat it, and only then the least-toxic treatment that names it, used as its 
 "how do I get rid of aphids?", "why are my tomato leaves turning yellow?", "what causes blossom end rot?" and the like
 went to the model.
 
+A pest sweep (2026-12-11) added the first rows: squash vine borers, cucumber and potato beetles, spider mites,
+whiteflies, cutworms, grasshoppers, moles, voles, raccoons in the corn, tomato leaf curl, squash not setting fruit,
+bitter lettuce, damping off, neem, diatomaceous earth, BT, companion planting, beneficial insects, bindweed and weeds
+without chemicals.
+
 `trouble(words)` finds the one his words name (`TROUBLES`, checked in order, the most exact first, each needing its
 own subject in the garden; a squash family vine wilting and what's eating the cabbage family were added by a garden
 sweep, 2026-12-10), or None so the model or the course answers anything else. Usual extension guidance, said as such. Read only.
@@ -27,6 +32,106 @@ log = get_logger(__name__)
 # 2026-12-02)
 _PLANTS = r"(?:garden|beds?|plants?|crops?|seedlings?|lettuce|beans|peas|carrots|kale|cabbage|vegetables|veggies|hostas?|apple trees?|fruit trees?|orchard|strawberr\w*|corn|squash|tomato\w*)"
 TROUBLES = (
+    # a pest sweep (2026-12-11: each went to the model), first; least harmful first, as the course teaches
+    (r"\bsquash vine borers?\b|\bvine borers?\b",
+     "Squash vine borers: a moth lays eggs at the base of squash and pumpkin stems in early summer, and the grub "
+     "tunnels in (sawdust-like frass, then the vine wilts). Cover young plants with row cover until they flower; wrap "
+     "the lower stem in foil or nylon; plant a second crop in midsummer after the moths are done; and grow butternut, "
+     "which resists them. Caught early: slit the stem lengthwise, pull out the grub, and mound soil over the cut so it "
+     "roots."),
+    (r"\bcucumber beetles?\b",
+     "Cucumber beetles (yellow with black stripes or spots) chew leaves and spread bacterial wilt. Row cover from "
+     "planting until the flowers open (then off for the bees), yellow sticky traps, handpicking into soapy water early "
+     "in the morning, and a thick straw mulch. Pull and remove any plant with bacterial wilt (a cut stem strings out "
+     "sticky threads)."),
+    (r"\b(?:colorado )?potato beetles?\b|\bpotato bugs?\b",
+     "Colorado potato beetles: handpick the striped adults and the red-orange larvae into soapy water, and crush the "
+     "yellow egg clusters under the leaves, every few days. Straw mulch and row cover help; rotate where potatoes go "
+     "each year. A spinosad spray or the BT strain for beetles (BT tenebrionis) works on young larvae, by the label."),
+    (r"\bspider mites?\b",
+     "Spider mites (stippled, dusty-looking leaves, fine webbing, worst in hot, dry weather): blast the undersides of "
+     "the leaves with water every few days, and keep plants watered (stress invites them). Insecticidal soap or "
+     "horticultural oil, under the leaves, in the cool of the day, by the label. Broad insecticides kill the predators "
+     "that keep them down."),
+    (r"\bwhite ?fl(?:y|ies)\b",
+     "Whiteflies (tiny white moths that fly up when you brush a plant): yellow sticky traps, a hard spray of water under "
+     "the leaves, and insecticidal soap or neem, under the leaves, every few days for a couple of weeks. Check new "
+     "transplants before they go in; they ride in on them."),
+    (r"\bcut ?worms?\b",
+     "Cutworms (seedlings cut off at the soil line overnight): a collar around each transplant, a toilet paper tube or "
+     "a cup with the bottom cut out, pushed an inch into the soil and standing 2 in above. Dig around a cut plant at "
+     "dawn to find the curled gray grub. Till in fall to expose them to birds."),
+    (r"\bgrasshoppers?\b",
+     "Grasshoppers: hard to stop in a dry year. Row cover over the crops they love, chickens or guinea fowl ranging the "
+     "garden edges, and tall grass left uncut at a distance as a decoy. Nosema locustae bait (a natural disease) works "
+     "on the young ones in spring across a wide area."),
+    (r"\bmoles?\b(?![^?]*\b(?:on (?:my )?(?:skin|face|back|arm|body)|skin)\b)",
+     "Moles eat grubs and worms, not plants; their tunnels are the trouble. A harpoon or scissor trap set in an active "
+     "main run (step down a tunnel: the one raised again in a day is active) is the one sure way, where your state "
+     "allows it. Castor oil repellents work for a while. Poison baits and gas rarely do. If plants are being eaten, "
+     "it's voles using the mole runs."),
+    (r"\bvoles?\b",
+     "Voles (small mice with short tails, eating roots, bulbs and bark, with runways in the grass): keep the grass mown "
+     "and mulch pulled back from trees, hardware cloth around trunks and under bulb beds, and snap traps baited with "
+     "peanut butter and apple set across the runways under a cover. Cats and owls help."),
+    (r"\braccoons?\b[^?]*\b(?:corn|garden|melons?|sweet corn)\b|\b(?:corn|garden)\b[^?]*\braccoons?\b",
+     "Raccoons in the corn: they come the night before you'd pick. An electric fence is what works: two strands at 6 "
+     "and 12 in off the ground, on as the silks brown. Otherwise, tape each ear to its stalk or slip a paper bag over "
+     "it, or a dog in the garden at night. Live-trapping and moving them is illegal in some states."),
+    (r"\b(?:tomato\w*)\b[^?]*\bleaf curl\w*\b|\bleaf curl\w*\b[^?]*\btomato\w*\b|\btomato leaves\b[^?]*\bcurl\w*\b",
+     "Tomato leaves curling: upward and leathery is usually stress (heat, wind, uneven water, heavy pruning) and does no "
+     "harm: keep watering steady and mulch. Downward and twisted, with new growth deformed, can be herbicide drift "
+     "(from a lawn spray or manure from treated hay). Curled, yellow and stunted with mottling is a virus: pull the "
+     "plant and control whiteflies or aphids."),
+    (r"\b(?:squash|zucchini|pumpkins?|cucumbers?|melons?)\b[^?]*\b(?:won'?t|not|no|isn'?t) (?:set\w*|making|growing|producing) (?:any )?fruit\b|"
+     r"\b(?:squash|zucchini|pumpkins?|cucumbers?)\b[^?]*\bfruit\b[^?]*\b(?:shrivel\w*|rot\w*|fall\w* off|drop\w*)\b|"
+     r"\bwhy are my cucumbers not growing\b|\b(?:won'?t|not)\b[^?]*\b(?:squash|zucchini|pumpkins?|cucumbers?|melons?)\b[^?]*\b"
+     r"(?:set|make|grow)\w* (?:any )?fruit\b",
+     "Squash or cucumbers not setting fruit: usually pollination. The first flowers are all male, so wait a week or two; "
+     "the females have a tiny fruit behind the bloom. If those shrivel, bees aren't visiting: hand-pollinate in the "
+     "morning, dabbing pollen from a male flower into a female with a small brush. Heat over about 90 F, too much "
+     "nitrogen or dry soil slow them too."),
+    (r"\blettuce\b[^?]*\bbitter\b|\bbitter\b[^?]*\blettuce\b",
+     "Bitter lettuce: heat and long days make it bolt (send up a stalk), and it turns bitter as it does. Grow it in "
+     "spring and fall, in part shade in summer, with steady water, and pick it young. Soaking leaves in cold water an "
+     "hour takes some bitterness out."),
+    (r"\bseedlings?\b[^?]*\b(?:dying|dy(?:e|ing)|falling over|keel\w* over|collaps\w*|wilt\w*)\b|\bdamping[- ]off\b",
+     "Seedlings falling over at the soil line (pinched, dark stems) is damping off, a fungus. Prevent it: clean pots and "
+     "fresh seed-starting mix (never garden soil), water from below and let the top dry between, a fan for air, and "
+     "thin crowded ones. A dusting of cinnamon or a layer of sand or vermiculite on top helps. Once a seedling's down, "
+     "it won't recover: start fresh."),
+    (r"\bneem\b",
+     "A neem oil spray: about 1 to 2 teaspoons of cold-pressed neem oil and 1/2 teaspoon of mild liquid soap per quart "
+     "of warm water, shaken well and used the same day. Spray all leaf surfaces, especially underneath, in the evening "
+     "(sun burns oiled leaves and bees are out by day), every 7 to 14 days. Test one leaf first. A store product follows "
+     "its own label."),
+    (r"\bdiatomaceous earth\b|\b(?:food grade )?\bde\b[^?]*\b(?:safe|bugs|garden)\b",
+     "Diatomaceous earth: food-grade DE is safe for people and pets to touch, but don't breathe the dust (wear a mask "
+     "applying it). It works on crawling insects only while dry, so dust it after rain, and keep it off flowers: it "
+     "kills bees too. Never use pool-grade DE in the garden."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:bt|bacillus thuringiensis)\b|\bbt\b[^?]*\b(?:spray|caterpillar|worms?|use)\b|\bbacillus thuringiensis\b",
+     "BT (Bacillus thuringiensis kurstaki) is a natural bacterium that kills only caterpillars that eat it: cabbage "
+     "worms, hornworms, loopers. Spray leaves top and bottom in the evening, when the caterpillars are small, and again "
+     "after rain or every 7 to 10 days. Harmless to people, pets, birds and bees. It doesn't keep; mix only what you'll "
+     "use."),
+    (r"\bcompanion plant\w*\b[^?]*\b(?:pests?|bugs?|insects?)\b|\b(?:pests?|bugs?)\b[^?]*\bcompanion plant\w*\b",
+     "Companion planting against pests, the ones with some evidence behind them: flowers (alyssum, dill, cilantro, "
+     "yarrow, buckwheat) that feed the insects eating pests; nasturtiums as a trap crop for aphids; mixing crops so "
+     "pests don't find a whole row; and onions or garlic among carrots against carrot fly. Marigolds help with some "
+     "soil nematodes only when grown densely. It cuts pests; it doesn't stop them."),
+    (r"\b(?:attract\w*|bring|encourag\w*)\b[^?]*\b(?:beneficial|good) (?:insects|bugs)\b|\b(?:ladybugs|lacewings|pollinators)\b[^?]*\b(?:attract|bring|garden)\w*\b",
+     "Attracting beneficial insects: small flowers blooming spring to fall (alyssum, dill, fennel, yarrow, cilantro "
+     "gone to flower, buckwheat, asters), a shallow water dish with stones, some bare ground and leaf litter left for "
+     "them to overwinter, and no broad insecticides. Buying ladybugs mostly fly away; growing their food keeps them."),
+    (r"\bbindweed\b|\bmorning glory\b[^?]*\b(?:kill|get rid|weed)\w*\b",
+     "Bindweed: its roots go down 10 ft or more, so it's beaten by starving it. Cut or pull it every week or two, all "
+     "season, for a couple of years, never letting it leaf out long or set seed; each pull drains the roots. Smother a "
+     "bad patch with cardboard and thick mulch, or a tarp, for a season. Don't till it: every root bit grows."),
+    (r"\b(?:weeds?)\b[^?]*\bwithout (?:chemicals|herbicides?|spray\w*|roundup|poison)\b|\b(?:natural|organic)\w*\b[^?]*\bweed (?:control|killer)\b",
+     "Weeds without chemicals: mulch thick (3 to 4 in of straw, wood chips or leaves) over cardboard on bad ground; hoe "
+     "while they're tiny, on a dry, sunny day, slicing just under the soil; pull after rain when roots come out whole; "
+     "never let them seed (\"one year's seeding, seven years' weeding\"). Boiling water or vinegar kills top growth in "
+     "cracks and paths only."),
     (r"\bblossom[- ]end rot\b|\b(?:black|rot\w*|brown|sunken)\b[^?]*\b(?:bottoms?|ends?)\b[^?]*\b(?:tomato\w*|peppers?|"
      r"squash|zucchini)\b|\b(?:tomato\w*|peppers?|squash|zucchini)\b[^?]*\b(?:black|rot\w*|brown|sunken)\b[^?]*\b(?:bottoms?|"
      r"ends?)\b|\b(?:bottoms?|ends?)\b[^?]*\b(?:tomato\w*|peppers?|squash|zucchini)\b[^?]*\b(?:black|rot\w*|brown|sunken)\b",
@@ -110,6 +215,9 @@ TROUBLES = (
      "in some places, not others: check your state's rules."),
 )
 _ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
+                  # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
+                  r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
+                  r"earth safe|how (?:do|can|should) (?:i|we|you) (?:make|use|attract|mix)|why won'?t|"
                   r"what causes|why (?:are|is|do|does)|how (?:do|can|should) (?:i|we)|"
                   # a trouble said as it is ("my squash plants are wilting": a garden sweep, 2026-12-10)
                   r"(?:are|is|keep) wilting)\b", re.I)

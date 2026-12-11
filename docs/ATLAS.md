@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2427 files, 499,456 lines; 2427 files describe themselves; 26,098 of 26,244 classes and functions are documented.
+2428 files, 499,625 lines; 2428 files describe themselves; 26,101 of 26,247 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 275,552 lines; 12,575 of 12,653 classes and functions documented
+908 files, 275,669 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1100 files, 138,417 lines; 11,083 of 11,151 classes and functions documented
+1101 files, 138,469 lines; 11,086 of 11,154 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1863,6 +1863,7 @@
 - `tests/test_pedal_power.py`: Electricity from a bicycle and a salvaged generator (core/pedal_power.py, DEC-0310 S5): the legs' watts and the wheel's speed worked out in code; the safety stops said first (a guard, a diode, a fuse, never past the battery's full voltage for its volts, a treadmill motor's high voltage when it's nam
 - `tests/test_personal_data.py`: Each person's own MIA (core/personal_data.py): conversations, memories, journal, notes, reasons and MIA's message log belong to the person, not the device; the formerly shared files move to the owner once.
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
+- `tests/test_pest_sweep.py`: A pest sweep (2026-12-11): forty garden pest, disease and weed questions put through whole turns.
 - `tests/test_pet_sweep.py`: A sweep of everyday dog and cat questions (2026-12-10): 19 of 20 had gone to the model, and "my dog ate rat poison" had got a person's poisoning steps, because the floor's person words matched "son" inside "poison". Each now reaches core/animal_facts.PETS: an animal's poisoning or quills sent to the
 - `tests/test_phone_history.py`: Phone conversations in the desktop's History, open screens refreshing after changes made elsewhere (core/main_thread.py, ModuleBase.refresh, MainWindow), and per-turn timings for the phone. A file put in a project from the page: read, listed, and given to her in that project's chats.
 - `tests/test_phone_ready.py`: DEC-0019 (2026-10-07): MIA's engine runs on the phone. The phone has no Qt, no desktop voice, no Plaid, no psutil, no offline library and no Web Push sender, so the engine and server must start, serve every screen and take an action without any of them. This builds both in a fresh process with those
