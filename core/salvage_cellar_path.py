@@ -107,5 +107,5 @@ PROGRAM = register(Program(
     "salvage_cellar", "Build a root cellar", SKILL, "🥔", "From a dry spot and a container made safe, through a hole "
     "dug safely below the frost and a drained, vented cover, to a cellar at 40°F or under, filled with sound crops: a "
     "salvage root cellar, built safely.",
-    ("root cellar", "build a root cellar", "make a root cellar", "buried freezer root cellar",
+    ("build a root cellar", "make a root cellar", "buried freezer root cellar",
      "drum root cellar", "trash can root cellar", "underground food storage"), STAGES, plan=(7, 2)))

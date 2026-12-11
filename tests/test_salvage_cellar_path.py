@@ -19,7 +19,7 @@ def test_the_root_cellar_build_is_whole_found_by_his_words_and_in_water_and_powe
     from core import salvage_cellar_path, self_reliance
 
     assert paths.problems(salvage_cellar_path.PROGRAM) == []
-    for words in ("I want to build a root cellar", "teach me a drum root cellar", "underground food storage"):
+    for words in ("I want to build a root cellar", "teach me how to build a root cellar", "underground food storage"):
         assert paths.find_program(None, words).id == "salvage_cellar", words
     area = next(a for a in self_reliance.AREAS if a.id == "power")
     assert "salvage_cellar" in area.programs
