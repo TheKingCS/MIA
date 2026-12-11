@@ -4,7 +4,10 @@ core.kitchen_making
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
 model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
-first (a putting-by sweep, 2026-12-11): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
+first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
+slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
+thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
+sweep, 2026-12-11): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
 winter squash, freezer jam, salsa and relish to can (a tested recipe only), freezing milk and smoking meat; then
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
@@ -32,6 +35,63 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a kitchen sweep three (2026-12-11: each went to the model), food safety in the answer; plain recipes stay the model's
+    (r"\b(?:cook\w*|soak\w*|prepar\w*|make)\b[^?]*\b(?:dry|dried) beans\b|\b(?:dry|dried) beans\b[^?]*\b(?:cook\w*|soak\w*)\b",
+     "Cooking dry beans: sort out stones, rinse, and soak overnight in plenty of water (or boil 2 minutes and soak an "
+     "hour). Drain, cover with fresh water by 2 in, and boil hard for at least 10 minutes first (raw or undercooked "
+     "kidney beans carry a toxin that a slow cooker alone doesn't destroy), then simmer until soft, 1 to 2 hours by the "
+     "bean. Salt near the end. A pound of dry makes about 6 cups cooked; they freeze well in their liquid."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) cook (?:a |the )?steaks?\b|\bsteaks?\b[^?]*\b(?:done|temperature|temp|rare|medium)\b",
+     "Cooking a steak: out of the fridge 30 minutes, patted dry, salted well. A cast iron pan or grill very hot with a "
+     "little oil; 3 to 5 minutes a side for a 1 in steak, turning once, then rest it 5 minutes. By a thermometer: rare "
+     "125 F, medium rare 135, medium 145 (the USDA's safe minimum, with a 3 minute rest), well 160. Ground beef is "
+     "always 160."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:cook|make) (?:a )?(?:pot |chuck |beef |pork |venison )?roast\b",
+     "A pot roast (chuck, venison or other tough cuts): salt it, sear all sides in a hot pot, then add onions, carrots, "
+     "a cup or two of broth, and cover. Oven at 300 to 325 F or low on the stove for about 3 to 4 hours, until a fork "
+     "slides in and it pulls apart (about 195 to 205 F inside). Tender cuts (rib, sirloin) roast uncovered at 350 F to "
+     "135 F for medium rare, then rest 15 minutes."),
+    (r"\b(?:use|using|cook\w*)\b[^?]*\b(?:slow cooker|crock ?pot)\b|\b(?:slow cooker|crock ?pot)\b[^?]*\b(?:how|safe|use)\b",
+     "Using a slow cooker: fill it half to two-thirds, vegetables on the bottom, meat on top, liquid to about halfway. "
+     "Thaw meat first (frozen meat sits too long in the danger zone), keep the lid on, and cook on low 7 to 9 hours or "
+     "high 4 to 5, to safe temperatures (chicken 165 F). Boil dry kidney beans hard 10 minutes before they go in. Never "
+     "keep or reheat leftovers in it: cool them in the fridge and reheat on the stove or microwave."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) sear\b|\bsear\w*\b[^?]*\b(?:meat|steak|roast|chicken)\b",
+     "Searing meat: pat it dry (wet meat steams), salt it, and get a heavy pan (cast iron) very hot with a little "
+     "high-heat oil until it shimmers. Lay the meat in away from you, don't crowd the pan, and don't move it until it "
+     "lets go on its own, 2 to 4 minutes a side, for a deep brown crust. Searing adds flavor; it doesn't seal in juices, "
+     "and it isn't cooking it through."),
+    (r"\b(?:stock|broth)\b[^?]*\b(?:scraps|peels|leftover vegetables|veggie scraps)\b|\b(?:scraps|peels)\b[^?]*\b(?:stock|broth)\b",
+     "Stock from scraps: keep a freezer bag for onion ends and skins, carrot and celery trimmings, herb stems, mushroom "
+     "stems, and bones or a carcass. When it's full, cover with cold water, add a bay leaf and peppercorns, and simmer "
+     "(don't boil) 1 hour for vegetables, 4 to 12 for bones. Skip cabbage and broccoli (bitter) and anything moldy. "
+     "Strain, cool fast, and keep it 4 days in the fridge or months frozen, or pressure can it."),
+    (r"\b(?:substitut\w*|replace\w*|instead of|out of)\b[^?]*\bbuttermilk\b|\bbuttermilk (?:sub\w*|replacement)\b|"
+     r"\bmake (?:my own |homemade |your own )?buttermilk\s*[?.!]*\s*$",  # "buttermilk biscuits" is a recipe, the model's
+     "Buttermilk substitute: 1 tablespoon of lemon juice or white vinegar in a cup, filled to 1 cup with milk; let it "
+     "stand 5 to 10 minutes until it curdles slightly. Or thin plain yogurt or sour cream with milk to buttermilk's "
+     "thickness. Works in biscuits, pancakes and cornbread."),
+    (r"\bfeed\w*\b[^?]*\bsourdough\b|\bsourdough starter\b[^?]*\b(?:feed\w*|care|keep\w*|maintain\w*)\b",
+     "Feeding a sourdough starter: discard all but about 1/4 cup, then add equal weights of flour and water (about 1/2 "
+     "cup flour and 1/4 cup water). On the counter, feed once or twice a day; it's ready to bake with when it doubles in "
+     "4 to 8 hours and smells pleasantly sour. In the fridge, feed it once a week. Liquid on top (hooch) is hunger: pour "
+     "it off and feed. Pink or orange streaks: throw it out."),
+    (r"\bthicken\w*\b[^?]*\b(?:soup|stew|sauce|gravy|chili)\b",
+     "Thickening soup or stew: a slurry (1 tablespoon of cornstarch stirred into 2 of cold water, whisked in and simmered "
+     "a minute), a roux (equal butter and flour cooked together), mashing some of the potatoes or beans in the pot, or "
+     "simmering it uncovered to reduce. Add a little at a time; it thickens more as it cools."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:a )?roux\b|\bwhat is (?:a )?roux\b",
+     "A roux: equal parts fat and flour by weight (about 2 tablespoons of each for a cup of liquid) cooked together over "
+     "medium heat, stirring. A white roux, 2 to 3 minutes, for white sauce; blond or brown, longer, for gravy; dark "
+     "brown, 30 minutes or more, for gumbo. Whisk in warm liquid slowly so it doesn't lump, and simmer a few minutes."),
+    (r"\bcarameli[sz]\w*\b[^?]*\bonions?\b",
+     "Caramelizing onions: slice them evenly, then cook slowly in butter or oil over medium-low heat with a pinch of salt, "
+     "stirring now and then, for 30 to 45 minutes until deep golden brown and sweet. If they stick, a splash of water "
+     "lifts the browned bits. High heat just burns them; there's no shortcut."),
+    (r"\broast\w*\b[^?]*\bvegetables\b|\broast(?:ed)? (?:veggies|carrots|potatoes|squash)\b",
+     "Roasting vegetables: cut them in even pieces, toss with oil and salt, and spread in one layer on a sheet pan, not "
+     "crowded (crowding steams them). 400 to 425 F: about 20 to 30 minutes for soft ones, 35 to 45 for roots and squash, "
+     "turned halfway, until browned at the edges."),
     # a putting-by sweep (2026-12-11: each went to the model), first; the tested way, said as such
     (r"\b(?:know|tell|check|test)\w*\b[^?]*\b(?:jars?|lids?)\b[^?]*\bseal\w*\b|\bhow (?:do|can) (?:i|you) tell if (?:a |my )?(?:jar|lid) (?:is )?seal\w*\b",
      "Checking jar seals, 12 to 24 hours after canning, jars cooled undisturbed: press the lid's center; it shouldn't "

@@ -5168,6 +5168,21 @@ _OWN_TOOLS = (
                               r"have (?:on|about|for)) (?![^?]*\b(?:why|how|what|when|where|and|or)\b)[a-z' -]{3,30}?"
                               r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
     # a kitchen sweep (2026-12-11: 12 of 40 went to the model); core/kitchen_making's last rows decide
+    # the everyday kitchen (a kitchen sweep three, 2026-12-11: 28 of 40 went to the model; plain recipes stay its own)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how (?:do|can|should) (?:i|we|you) cook (?:a |the )?steaks?"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:cook|soak) (?:dry|dried) beans"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:cook|make) (?:a )?(?:pot |chuck |beef |pork |venison )?roast"
+                               r"|how (?:do|can|should) (?:i|we|you) use a (?:slow cooker|crock ?pot)"
+                               r"|how (?:do|can|should) (?:i|we|you) sear (?:meat|a steak|a roast|chicken)"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:stock|broth) from (?:scraps|vegetable scraps|veggie scraps)"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:substitute|replace|make) buttermilk|what can (?:i|we) (?:use|substitute) (?:for|instead of) buttermilk"
+                               r"|how (?:do|can|should) (?:i|we|you) feed (?:a |my )?sourdough starter"
+                               r"|how (?:do|can|should) (?:i|we|you) thicken (?:a |my |the )?(?:soup|stew|chili|sauce)"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:a )?roux"
+                               r"|how (?:do|can|should) (?:i|we|you) carameli[sz]e onions"
+                               r"|how (?:do|can|should) (?:i|we|you) roast (?:vegetables|veggies)"
+                               r")\s*[?.!]*\s*$", re.I), True),
     # putting food by (a putting-by sweep, 2026-12-11: 13 of 40 went to the model); kitchen_making decides
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                r"how (?:do|can|should) (?:i|we|you) (?:know|tell) if (?:my |the )?(?:jars?|lids?) (?:sealed|are sealed|is sealed)|how (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:jar|canning) seals|what (?:do|should) (?:i|we) do (?:if|when|with) (?:a |my |the )?jars? (?:didn'?t|did not|don'?t|that didn'?t) seal"
