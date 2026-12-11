@@ -21,7 +21,9 @@ musty towels, an oven, grout, a mattress, pet hair, mud in carpet, a microwave, 
 windows, stink bugs, wool, a dishwasher, smoke smell, laundry detergent, bed bugs, a smelly drain and candle wax. A repair sweep
 (2026-12-11, the first `RULES` rows) added a faucet cartridge, low water pressure, a toilet's wax ring, a dripping
 shower head, regrouting, a squeaky floor, cleaning gutters, a window that won't stay up, rescreening, weatherstripping,
-insulating an attic, a furnace filter and a leaking pipe. A laundry and cleaning sweep (same day) added, first in
+insulating an attic, a furnace filter and a leaking pipe. A home-repair sweep two (same day, ahead of those) added
+a door that won't latch, a nail pop, old caulk, painting a room and its finish, a loose stair railing, a shingle, a
+sagging gutter, a cracked concrete step, sealing a driveway and peeling paint. A laundry and cleaning sweep (same day) added, first in
 `CLEANING`: grass, red wine, coffee, ink and mud stains, a down jacket, shrinking, wash temperature, whitening without
 bleach, drying in winter, ironing, wrinkles without an iron, a smell in a car, a stained toilet, a glass stove top,
 disinfecting without bleach and a cast iron sink (never the pan's answer).
@@ -43,6 +45,66 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a home-repair sweep two (2026-12-11: each went to the model, and a house door's latch got a car's), first
+    (r"\bdoors?\b[^?]*\b(?:won'?t|doesn'?t|will not|not) (?:latch|catch|stay (?:shut|closed))\b|\b(?:latch|strike plate)\b[^?]*\b(?:miss\w*|line up|doesn'?t (?:catch|line))\b",
+     "A door that won't latch: watch where the latch bolt hits the strike plate as you close it slowly. A few "
+     "millimeters off: file the strike plate's opening wider with a metal file, or move the plate. Further: tighten "
+     "the hinge screws (a 3 in screw through the top hinge into the stud pulls a sagging door back up). A door that "
+     "springs back open needs a thinner weatherstrip or the strike moved in. A latch that doesn't spring out: a "
+     "spray of dry graphite or replace the latch."),
+    (r"\bnail pops?\b|\b(?:popped|popping) (?:drywall )?(?:nails?|screws?)\b",
+     "Fixing a nail pop: drive a drywall screw into the stud about 1.5 in above and below the popped nail to pull "
+     "the board tight, then either set the old nail below the surface or pull it and screw that spot too. Dimple each "
+     "screw just below the paper without tearing it, cover with two or three thin coats of joint compound, sand, "
+     "prime and paint."),
+    (r"\b(?:remov\w*|get\w* (?:rid of|off)|strip\w*|scrap\w*)\b[^?]*\b(?:old )?(?:caulk|silicone)\b",
+     "Removing old caulk: soften it with a caulk remover gel (or a hair dryer for silicone), then cut along both edges "
+     "with a utility knife or a plastic caulk tool and peel it out. Scrape the rest with a plastic scraper, wipe the "
+     "residue with mineral spirits (silicone) or rubbing alcohol, and clean any mold with a bleach solution. Let it dry "
+     "fully, a day for a shower, before new caulk: new over old won't stick."),
+    (r"\bhow (?:do|should|can) (?:i|we|you) paint (?:a |my |the |our )?(?:room|bedroom|wall|walls|ceiling|kitchen|bathroom|living room)\b",
+     "Painting a room: move or cover the furniture, drop cloths down, outlet covers off, holes filled and sanded, "
+     "walls washed if greasy, and painter's tape on trim. Prime patches and stains. Then the order: ceiling first, "
+     "then cut in the walls' edges with a 2 to 2.5 in angled brush, then roll the walls in a W pattern while the cut "
+     "edge is wet, top to bottom, two coats with the dry time between. Trim last. Pull the tape while the paint's "
+     "still soft."),
+    (r"\b(?:paint )?(?:finish|sheen)\b[^?]*\b(?:bathroom|kitchen|trim|ceiling|bedroom|living room|walls?|doors?)\b|"
+     r"\b(?:flat|matte|eggshell|satin|semi-?gloss|gloss)\b[^?]*\b(?:or|vs\.?|versus)\b",
+     "Paint finishes: flat or matte for ceilings and low-traffic walls (hides flaws, hard to wash); eggshell for "
+     "living rooms and bedrooms; satin for kitchens, hallways and kids' rooms (washable); semi-gloss for bathrooms, "
+     "trim and doors (resists moisture and scrubbing). A bathroom wants satin or semi-gloss, ideally a paint labeled "
+     "for bathrooms with a mildewcide, and the fan run during and after showers."),
+    (r"\b(?:loose|wobbl\w*|shaky)\b[^?]*\b(?:stair |hand ?)?rail(?:ing)?s?\b|\b(?:stair |hand ?)?rail(?:ing)?s?\b[^?]*\b(?:loose|wobbl\w*|shaky)\b",
+     "Fixing a loose stair railing: find what moves. Brackets on the wall: their screws must reach a stud; move a "
+     "bracket to a stud (a stud finder) or use a toggle bolt, with longer screws. A wobbly newel post at the bottom: "
+     "a newel post fastener kit or a lag bolt through it into the framing, glued. Loose balusters: glue and a "
+     "finishing nail, or a screw at an angle. A rail must hold a fall: if it won't stay solid, a carpenter."),
+    (r"\b(?:replac\w*|fix\w*|repair\w*)\b[^?]*\b(?:shingles?|asphalt shingles?)\b|\bshingles?\b[^?]*\b(?:blew off|missing|torn|cracked|lifted)\b",
+     "Replacing a shingle: on a dry, mild day (warm enough for shingles to bend, not so hot they tear), a harness "
+     "or someone footing the ladder. Lift the shingle above with a flat bar to break its seal, pull the four nails of "
+     "the damaged one (and the row above's nails through it), slide it out, slide the new one in, nail it under the "
+     "flap above with roofing nails, and dab roofing cement under the tabs to seal them. Steep, high or wet: a roofer."),
+    (r"\bgutters?\b[^?]*\b(?:sag\w*|pull\w* away|loose|falling|droop\w*)\b|\b(?:sag\w*|loose)\b[^?]*\bgutters?\b",
+     "Fixing a sagging gutter: clean it out first (the weight of wet leaves is often the cause), then replace the old "
+     "spikes and ferrules with hidden hangers screwed into the fascia every 2 ft (every 18 in where snow is heavy), "
+     "into solid wood. Check its slope with a level: about 1/4 in down every 10 ft toward the downspout. Rotted "
+     "fascia behind it gets replaced first. Ladder safety: level footing, three points of contact."),
+    (r"\b(?:crack\w*|chipped|broken|crumbling)\b[^?]*\bconcrete (?:steps?|stairs?|stoop)\b|\bconcrete (?:steps?|stairs?|stoop)\b[^?]*\b(?:crack\w*|chip\w*|crumbl\w*)\b",
+     "Fixing a cracked concrete step: chisel the crack or broken edge back to sound concrete, brush and vacuum it, "
+     "and wet it. Small cracks: a concrete crack filler or polyurethane sealant. A broken corner or edge: a vinyl "
+     "concrete patch or a repair mortar, built up in layers against a board clamped as a form, and troweled smooth. "
+     "Keep it damp and off it for a day or two. Wide, moving or sunken steps: the base has failed; a mason."),
+    (r"\bseal\w*\b[^?]*\b(?:drive ?way|asphalt|blacktop)\b|\b(?:drive ?way|asphalt|blacktop) seal\w*\b",
+     "Sealing an asphalt driveway: every 2 to 3 years, on a dry day over about 50 F with no rain for a day after. "
+     "Clean it (sweep, pull weeds, wash oil stains with a degreaser), fill cracks with a crack filler first, then "
+     "pour sealer and spread it thin with a squeegee, edges with a brush; two thin coats beat one thick. Keep cars off "
+     "24 to 48 hours. A new driveway waits 6 to 12 months; concrete takes a concrete sealer instead."),
+    (r"\b(?:peel\w*|flak\w*|chipping|blister\w*)\b[^?]*\bpaint\b|\bpaint\b[^?]*\b(?:peel\w*|flak\w*|chipping|blister\w*)\b",
+     "Fixing peeling paint: moisture is usually the cause, so find and fix it (a leak, gutters, wood touching soil). "
+     "Then scrape off everything loose, sand the edges smooth, wash and let it dry fully, prime bare wood with an "
+     "exterior primer, and give it two coats of exterior paint (porch floor paint for a floor). Paint on a dry, mild "
+     "day, out of direct sun. In a house built before 1978, assume lead paint: wet scraping, no dry sanding, and test "
+     "it first."),
     # a repair sweep (2026-12-11: each went to the model), first so older broad rows don't take them
     (r"\b(?:replac\w*|chang\w*|remov\w*|pull\w*)\b[^?]*\b(?:faucet|tap|shower|valve) cartridge\b|\bcartridge\b[^?]*\b(?:faucet|tap|shower)\b",
      "Replacing a faucet cartridge: shut the valves under the sink (or the main), open the faucet to drain it, and plug "

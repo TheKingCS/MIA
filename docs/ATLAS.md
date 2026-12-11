@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2444 files, 502,754 lines; 2444 files describe themselves; 26,148 of 26,294 classes and functions are documented.
+2445 files, 502,867 lines; 2445 files describe themselves; 26,151 of 26,297 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,813 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,878 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1117 files, 139,454 lines; 11,133 of 11,201 classes and functions documented
+1118 files, 139,502 lines; 11,136 of 11,204 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1573,6 +1573,7 @@
 - `tests/test_hobby_progress.py`: His hobbies' progress (core/hobby_progress.py, 2026-11-25): this month's practice on each course, the fish caught and the best, the workouts and the project hours, in one answer; "how are my hobbies going?" reaches it.
 - `tests/test_home_dashboard.py`: Unit tests for gui.home_dashboard's pure formatting helpers. The reactive widget/QTimer behavior itself is verified with a headless offscreen-QPA smoke test (this project's convention for Qt widget behavior), not pytest — see gui/character_panel.py's own test file for the same split.
 - `tests/test_home_link.py`: Supercharged online (DEC-0022 level 2, core/home_link.py): a phone links to MIA on the home computer with the person's own sign-in, Talk uses the computer's model, and the phone's own model answers whenever the computer can't (and MIA says which one did).
+- `tests/test_home_repair_sweep_two.py`: A home-repair sweep two (2026-12-11): forty everyday house repairs through whole turns; ten had gone to the model, and a house door that won't latch went to a car's latch.
 - `tests/test_home_systems_sweep.py`: A sweep of the house's systems (2026-12-11): forty septic, water heater, well, furnace, chimney, plumbing and electrical questions went through whole turns with a stubbed model; 20 had gone to the model. Each now reaches core/house_fixes (what never goes in a septic system, finding the tank and its 
 - `tests/test_home_trouble.py`: The house's trouble in fixed words (core/home_trouble.py, 2026-11-25): a burst pipe starts with the main shutoff, a frozen one with the faucet open and never a flame, a flooded basement with the power; a question about the topic, or a pipe that isn't his house's, is never one; no water from the well
 - `tests/test_home_urgent.py`: The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring first; none opens with an emergency call the way a fire does; other words w

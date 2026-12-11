@@ -295,7 +295,7 @@ TRUCK_HOW = (
      " winter or wet roads). The tread-wear bars across the grooves are another sign. Also replace for cracks in the"
      " sidewall, a bulge or bubble, cords showing, or tires over 6 to 10 years old whatever the tread (the date is t"
      "he last four digits of the DOT code: week and year). Wear on one edge means alignment or pressure."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?(?:car |truck )?door (?:that )?(?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b|\b(?:my |the )?(?:car|truck) door (?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?(?:car|truck) door (?:that )?(?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b|\b(?:my |the )?(?:car|truck) door (?:won'?t|doesn'?t|will not) (?:close|shut|latch)\b",
      "A car door that won't latch: usually the latch is stuck in the closed position. Pull the outside handle and, w"
      "ith a screwdriver, push the latch's jaw (on the door's edge) back open until it clicks; then try shutting it. "
      "Spray the latch with penetrating lube or white lithium and work it, and in winter it may simply be frozen (de-"
