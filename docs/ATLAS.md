@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2415 files, 497,361 lines; 2415 files describe themselves; 26,052 of 26,198 classes and functions are documented.
+2416 files, 497,633 lines; 2416 files describe themselves; 26,057 of 26,203 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 274,222 lines; 12,575 of 12,653 classes and functions documented
+908 files, 274,405 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1088 files, 137,652 lines; 11,037 of 11,105 classes and functions documented
+1089 files, 137,741 lines; 11,042 of 11,110 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1780,6 +1780,7 @@
 - `tests/test_money_moves.py`: The homestead's money in his words (core/money_moves.py, core/production.paying): "how do I make more money?" is the levers his records show, most money first (owed, quotes waiting, customers due, prices too low, his best work an hour), and what to log when there are none; "is the homestead paying f
 - `tests/test_money_periods.py`: Money over a period in code (core/money_periods.py, the live sweep 2026-11-26): spending in a period with its top categories, the biggest category, the shop's month; and plan answers never say "the fact sheet". *(1 undocumented)*
 - `tests/test_money_pulse.py`: The money pulse (core/money_pulse.py, 2026-11-25): the category drifting furthest over its usual pace, what's due in the next seven days and the tightest week ahead, from his own budget; said on Sundays once a week through the gate, and on "how's my money this week?". *(5 undocumented)*
+- `tests/test_money_sweep_two.py`: A second money sweep (2026-12-11): forty debt, credit, saving, investing, tax, insurance, scam and estate questions went through whole turns with a stubbed model; 26 had gone to the model, and "do I need to file taxes for my side business?" got side-business ideas (the phrase "side business" picked 
 - `tests/test_month_vs.py`: This month against last (core/money_periods.compare, brainstorm round 19): to the same day, last month's whole beside it, the categories that moved most, or one category's own.
 - `tests/test_more_sums.py`: A fifth live sweep's homestead sums, in code (core/more_sums.py, 2026-12-01): fruit trees for his household (never fewer than four, so two kinds can each have a partner), beehives for the honey he wants (two at the least), compost an inch or two a year for the beds he names, and a fish pond's surfac
 - `tests/test_morning_briefing.py`: The morning briefing he asks for (core/morning_briefing.py; brainstorm round 14): off until he asks, his words set its hour (7 unless he says a morning hour), turn it off, or are asked again for an evening hour; the words are today's weather and his day from his records; the daily check offers it fr

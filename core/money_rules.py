@@ -9,6 +9,11 @@ only where his country is the US, else his country's tax office), and selling eg
 food rules, by state); starting a side business and keeping its books; and (a sweep, 2026-12-03) retirement savings,
 a 401(k) and an IRA, debt or savings first, building credit and a good score, the house and the rent he can afford,
 making a budget, groceries, tipping and an LLC's cost (US figures only in the US).
+And (a second money sweep, 2026-12-11, the last rows) tax on side income asked any way, paying off debt faster and the
+snowball, a credit report and a freeze, compound interest, a Roth IRA and Roth or traditional, index funds and
+starting to invest, business deductions, a sinking fund, groceries, a homestead's costs, buying or leasing, escrow,
+refinancing, homeowners insurance, an umbrella policy, a deductible, spotting a scam, identity theft, a will, a
+living trust and a farm tax exemption (US rules only in the US).
 
 Usual rules, said as such; his own figures and his state's rules come first. Read only.
 """
@@ -291,6 +296,155 @@ RULES = (
               "agriculture department has its rules.",
               "Selling firewood: sell it by a stated measure (a cord or cubic metres stacked), and keep it local, since "
               "moving firewood spreads tree pests; your country's forestry or agriculture department has its rules.")),
+    # a second money sweep (2026-12-11: 26 of 40 went to the model), each by its subject; US rules only in the US
+    (r"\b(?:file|pay|owe|report)\b[^?]*\btax\w*\b[^?]*\bside (?:business|hustle|income|job|gig)s?\b|"
+     r"\btax\w*\b[^?]*\b(?:on|for) (?:my )?side (?:business|hustle|income|job|gig)s?\b", side_tax),
+    (r"\b(?:pay|paying)\b (?:off )?(?:my |the )?debts? (?:off )?(?:faster|quicker|sooner)\b|\bget out of debt\b",
+     "Paying off debt faster: list every debt with its balance, rate and minimum. Pay every minimum on time, then put "
+     "every extra dollar on one debt at a time: the highest rate first (the avalanche, cheapest overall) or the smallest "
+     "balance first (the snowball, quickest wins). When one is paid, roll its payment onto the next. Stop adding new "
+     "debt, find money in the budget (and sell what you don't use), and ask for a lower rate or a 0% balance transfer "
+     "if your credit is good (watch the fee and the date it ends). Keep a small emergency cushion so a surprise doesn't "
+     "go on a card."),
+    (r"\b(?:debt )?snowball\b|\bdebt avalanche\b|\bavalanche method\b",
+     "The debt snowball: pay the minimum on everything, and put every extra dollar on the smallest balance until it's "
+     "gone; then roll that payment onto the next smallest, and so on, so the payment snowballs. It costs a little more "
+     "interest than the avalanche (highest rate first), but each early win keeps people going. Either works if you "
+     "stick with it and stop adding new debt."),
+    (r"\b(?:check|see|get|pull)\b (?:a copy of )?(?:my |a |your )?(?:free )?credit reports?\b", _us_rule(
+     "Your credit reports in the US: free from each of the three bureaus (Equifax, Experian and TransUnion) at "
+     "AnnualCreditReport.com, the only official site, weekly. Check them for accounts you don't know, wrong late "
+     "payments or addresses, and dispute errors with that bureau online. Your score isn't on them: many banks and card "
+     "companies show it free.",
+     "Your country's credit bureaus give your report, usually free once a year or more: your consumer protection "
+     "agency lists them. Check it for accounts you don't know and dispute errors with the bureau.")),
+    (r"\b(?:freeze|lock)\b (?:my |your )?credit\b|\bcredit freeze\b", _us_rule(
+     "Freezing your credit in the US: free, and it stops anyone opening new credit in your name. Do it with all three "
+     "bureaus, online or by phone: Equifax, Experian and TransUnion. Each gives you a PIN or account to lift it; lift "
+     "it for a day when you apply for a loan or card. Your score and current accounts are unchanged. It's the best "
+     "single step against identity theft.",
+     "Most countries let you place a freeze, lock or fraud alert on your credit file with the credit bureaus: your "
+     "consumer protection agency says how where you live.")),
+    (r"\bwhat(?:'s| is)\b[^?]*\bcompound(?:ing)? interest\b|\bhow does compound(?:ing)? interest work\b",
+     "Compound interest is interest earning interest: each year's growth is added to what you have, and next year "
+     "grows on the bigger amount. 1,000 at 7% a year is 1,070 after a year, about 1,967 after 10, 3,870 after 20 and "
+     "7,612 after 30. The rule of 72: divide 72 by the rate for the years to double (7% doubles in about 10). It works "
+     "against you on debt the same way, which is why a card at 25% grows so fast."),
+    (r"\bdifference\b[^?]*\broth\b[^?]*\btraditional\b|\broth\b[^?]*\bor\b[^?]*\btraditional\b|\btraditional\b[^?]*\bor\b"
+     r"[^?]*\broth\b|\broth vs\.? traditional\b", _us_rule(
+     "Roth or traditional (US): a traditional IRA or 401(k) takes the money before tax now (a deduction), and you pay "
+     "tax when you take it out in retirement. A Roth takes money already taxed, and it grows and comes out tax-free in "
+     "retirement. Roth tends to win if you expect your tax rate to be the same or higher later (young, or in a low "
+     "bracket now); traditional if it'll be lower. Many split between the two. The year's limits and income rules are "
+     "on IRS.gov.",
+     _NOT_HIS_COUNTRY)),
+    (r"\b(?:how does|what(?:'s| is)) (?:a )?roth(?: ira)?\b(?! (?:vs|or))|\broth ira\b(?![^?]*\btraditional\b)", _us_rule(
+     "A Roth IRA (US): you put in money you've already paid tax on, it grows, and in retirement (after 59 1/2 and 5 "
+     "years from your first Roth deposit) it all comes out tax-free. You can take out what you put in (not the growth) "
+     "any time without tax or penalty. There's a yearly limit and an income limit (on IRS.gov), and you need earned "
+     "income. Open one at a brokerage and invest it inside, often in a low-cost index fund: an IRA is the account, not "
+     "the investment.",
+     _NOT_HIS_COUNTRY)),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\bindex funds?\b|\bhow do index funds work\b",
+     "An index fund holds every company in a market index (like the S&P 500 or the whole stock market), so you own a "
+     "small slice of all of them instead of picking. Fees are very low (look for an expense ratio around 0.1% or less), "
+     "and over long periods they beat most funds run by pickers. They go down with the market too: money for the next "
+     "few years belongs in savings, and an index fund is for 5 years or more."),
+    (r"\b(?:start|begin|get started)\w*\b (?:investing|to invest|in (?:the )?stock market)\b",
+     "Starting to invest, in the usual order (general guidance, not advice for your situation): an emergency fund and "
+     "high-rate debt paid first. Then any employer retirement match (free money), then a retirement account (an IRA in "
+     "the US), holding a low-cost broad index fund or a target-date fund. Invest a set amount every month whatever the "
+     "market does, leave it for years, and don't put in money you'll need within about 5. Be wary of tips, crypto "
+     "promises and anyone promising sure returns."),
+    (r"\b(?:what|which)\b[^?]*\b(?:can|could) (?:i|we) (?:deduct|write off|claim)\b|\b(?:business|tax) (?:deductions|"
+     r"write[- ]offs)\b", _us_rule(
+     "Business deductions (US, Schedule C for a sole proprietor): what's ordinary and necessary for the business: "
+     "materials and supplies, tools and equipment (often all in the first year), its share of phone and internet, "
+     "selling fees (Etsy, card processing), shipping and packaging, advertising, a booth's fees, business miles (the "
+     "IRS's rate a mile, logged), a home workshop used only for the business, insurance, and classes for the trade. "
+     "Keep every receipt. Personal use doesn't count; a tax preparer is worth it the first year.",
+     "What a business can deduct is set by your country's tax office: generally materials, tools, selling fees, "
+     "shipping and the business's share of costs, with receipts kept. Its website lists them.")),
+    (r"\bsinking funds?\b",
+     "A sinking fund is money set aside a little each month for a cost you know is coming: car repairs, tires, "
+     "property tax, Christmas, a new roof, feed for winter. Divide the cost by the months until it's due (1,200 for "
+     "tires in a year is 100 a month) and move that into its own savings bucket. Then it's paid when it comes, not "
+     "charged."),
+    (r"\b(?:save|saving|spend less|cut)\b[^?]*\b(?:money )?(?:on|at) (?:the )?groceries\b|\bgrocery bill\b[^?]*\b(?:lower|cut|"
+     r"reduce)\b",
+     "Saving on groceries: plan the week's meals from what's on sale and in the pantry, shop with a list and stick to "
+     "it, never hungry. Buy staples in bulk (rice, beans, flour, oats), store brands, and whole foods rather than "
+     "prepared; cook big and eat the leftovers. Compare the price per pound or unit, not the package. Grow, can and "
+     "freeze what you can, and track what you throw out: wasted food is the biggest leak."),
+    (r"\b(?:save|saving)\b (?:money )?(?:on|at|running) (?:a |the |my )?homestead\b|\bhomestead\b[^?]*\bsave money\b",
+     "Saving money on a homestead: start small and grow what pays (each animal or crop keeps records of feed and "
+     "yield). Buy used tools and equipment, and fix rather than replace. Make your own compost, save seed, and grow "
+     "feed or pasture to cut feed bills. Heat with your own wood if you have it, and catch rainwater for the garden. "
+     "Trade work and surplus with neighbors. Watch the hidden costs: fuel, vet bills and gadgets."),
+    (r"\b(?:buy|buying)\b[^?]*\bor\b[^?]*\blease\b|\blease\b[^?]*\bor\b[^?]*\bbuy\b",
+     "Buying or leasing a truck: leasing gives lower payments and a new truck every few years, but you never own it, "
+     "mileage limits (often 10,000 to 15,000 a year) cost extra if you go over, and towing, hauling and farm wear show "
+     "at turn-in. For hard use and long keeping, buying (a reliable used one, or new kept 10 years) usually costs much "
+     "less over time. Compare the total cost over the years you'd drive it, not the monthly payment."),
+    (r"\bwhat(?:'s| is| does)\b[^?]*\bescrow\b|\bescrow account\b",
+     "Escrow, on a mortgage, is an account the lender keeps for your property taxes and homeowners insurance: part of "
+     "every payment goes into it, and the lender pays those bills when due. Each year they check it; if taxes or "
+     "insurance went up, your payment rises (or you pay a shortage). In buying a house, escrow is a neutral party "
+     "holding the money and papers until closing."),
+    (r"\b(?:should|is it worth)\b[^?]*\brefinanc\w*\b|\bwhen (?:to|should i) refinance\b",
+     "Refinancing is usually worth it when the new rate is about 0.75 to 1 point lower, and you'll stay long enough for "
+     "the savings to pass the closing costs (often 2 to 5% of the loan). Divide the closing costs by the monthly savings: "
+     "that's the months to break even. Watch that a new 30-year loan doesn't stretch payments you'd nearly finished, "
+     "and that cash taken out isn't just new debt."),
+    (r"\bhow (?:does|do) (?:a |my )?home ?owners? insurance work\b|\bwhat does home ?owners? insurance cover\b",
+     "Homeowners insurance pays to repair or rebuild the house and replace your things after covered damage (fire, wind, "
+     "hail, theft, a burst pipe), plus liability if someone's hurt on your place, minus your deductible. Floods and "
+     "earthquakes need their own policies. Insure the house for what it'd cost to rebuild, choose replacement cost "
+     "over actual cash value for your things, and tell them about barns, a workshop and a home business (often "
+     "excluded unless added). Photograph your things for claims."),
+    (r"\bumbrella (?:policy|insurance|coverage)\b",
+     "An umbrella policy adds liability coverage, often 1 million or more, on top of your home and auto policies, for a "
+     "lawsuit bigger than they cover: someone hurt on your land, by your animals or in a crash you cause. It's usually "
+     "cheap for what it covers. Worth it with land, animals, a pond, visitors, a trailer or savings to protect. It "
+     "doesn't cover business liability: that needs its own policy."),
+    (r"\bwhat(?:'s| is| does)\b[^?]*\bdeductible\b(?! (?:expenses?|business))",
+     "A deductible is what you pay yourself on a claim before insurance pays the rest: with a 1,000 deductible, a "
+     "5,000 repair costs you 1,000 and the insurer 4,000. A higher deductible lowers your premium; pick one you could "
+     "pay from savings tomorrow. On health insurance it's what you pay each year before the plan starts sharing costs."),
+    (r"\b(?:spot|tell|recognize|avoid)\b[^?]*\bscams?\b|\bis (?:this|it) a scam\b",
+     "Signs of a scam: they contact you first, it's urgent or secret, and they want payment by gift card, wire, crypto, "
+     "a payment app or a check you're to cash and send back. A government agency, bank or tech company never asks for "
+     "that or for your passwords and codes. Overpayment from a buyer, a prize you didn't enter, a relative in trouble "
+     "on a new number: all scams. Hang up and call back on a number you look up yourself. Never give a verification "
+     "code to anyone."),
+    (r"\bidentity (?:was |is |got |has been )?(?:stolen|theft)\b|\bsomeone (?:stole|is using) my identity\b", _us_rule(
+     "If your identity is stolen (US): report it at IdentityTheft.gov, which makes a recovery plan and the letters you "
+     "need. Freeze your credit with Equifax, Experian and TransUnion, call the fraud department of each account that "
+     "was used and close them, change passwords (and turn on two-step sign-in) starting with your email, check your "
+     "credit reports, and file a police report if asked. A stolen Social Security number used for taxes: the IRS's "
+     "identity theft affidavit.",
+     "If your identity is stolen: report it to the police and your country's consumer protection or fraud agency, "
+     "freeze or flag your credit with the bureaus, call each bank or company where it was used, and change your "
+     "passwords, your email's first.")),
+    (r"\b(?:make|write|do|get)\b (?:a |my )?(?:last )?will\b(?! (?:be|you|i|it|they|we|he|she))",
+     "Making a will: list what you own and who gets it, name an executor to carry it out, and a guardian for any minor "
+     "children. It must follow your state's (or country's) law to be valid: usually written, signed, and witnessed by "
+     "two people who inherit nothing; a notary on a self-proving page helps. Simple ones can be done with your state's "
+     "statutory form or a reputable online service; land, a business or a blended family is worth a lawyer. Keep it "
+     "safe and tell the executor where. Update it after a marriage, a birth or a move."),
+    (r"\bwhat(?:'s| is)\b[^?]*\b(?:living|revocable) trust\b|\bliving trust\b[^?]*\b(?:or|vs|need)\b",
+     "A living (revocable) trust holds your property while you're alive, run by you as trustee; at your death the "
+     "successor trustee hands it out without probate, privately and often faster. You can change it any time. It only "
+     "covers what's retitled into it (the deed, accounts). It costs more to set up than a will, and you still need a "
+     "simple will alongside. Worth it with land in more than one state or a costly probate; a lawyer sets it up right."),
+    (r"\b(?:farm|agricultural|ag) (?:tax )?(?:exemption|exempt|valuation|use)\b|\bag exemption\b", _us_rule(
+     "A farm tax break (US) is set by your state and county: most have agricultural-use valuation, which taxes farmland "
+     "at what it earns farming rather than its market value, often with a minimum acreage (like 5 or 10 acres) and "
+     "farm income (often 1,000 or more a year) for several years. Many states also exempt farm inputs from sales tax "
+     "with a certificate. Ask your county assessor's office or your state's revenue department, and keep records of "
+     "sales and expenses.",
+     "Farmland tax rules are your country's and region's own: your tax office or agriculture department says what "
+     "counts as farming and what relief it gives.")),
 )
 
 
