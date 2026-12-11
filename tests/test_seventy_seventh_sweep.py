@@ -22,7 +22,7 @@ def _route(words):
 
 
 def test_each_crop_and_trouble_by_its_words():
-    """Each by its crop, routed."""
+    """Each by its crop, routed; sweet potatoes their own since a second garden sweep (2026-12-11)."""
     for words, start in (("how do I grow potatoes?", "Potatoes: plant certified seed"),
                          ("how do I grow tomatoes?", "Tomatoes: start seed indoors"),
                          ("how do I grow peppers?", "Peppers: start seed indoors"),
@@ -43,7 +43,9 @@ def test_each_crop_and_trouble_by_its_words():
                          ("what shouldn't I plant next to tomatoes?", "Keep from tomatoes")):
         assert crop_growing.grow_rule(None, words).startswith(start), words
         assert _route(words) == ("grow_rule", True), words
-    for words in ("how do I grow sweet potatoes?", "why are my kids together?", "how do I start a business together?"):
+    # sweet potatoes kept away here until a second garden sweep gave them their own answer (2026-12-11)
+    assert crop_growing.grow_rule(None, "how do I grow sweet potatoes?").startswith("Growing sweet potatoes")
+    for words in ("why are my kids together?", "how do I start a business together?"):
         assert _route(words) is None, words
 
 
@@ -56,17 +58,18 @@ def test_raspberries_are_pruned_as_canes_never_as_plums():
 
 
 def test_the_review_of_the_growing_round():
-    """A tomato business, money, pigs, companions for kids or a dog, two crops at once, onion sets, scallions and a
-    bucket never a crop's guide; "together" the companions'; "can't plant next to", "which plants are bad", "aren't
+    """A tomato business, money, pigs, companions for kids or a dog, two crops at once, onion sets and scallions
+    never a crop's guide (a bucket its own answer since a second garden sweep, 2026-12-11); "together" the companions'; "can't plant next to", "which plants are bad", "aren't
     producing" and pepper blossoms answered; split carrots from water; potatoes at pH 5 to 6; brambles each their own
     pruning, never rose canes (the review, 2026-12-02)."""
     for words in ("how do I start a tomato business", "how do I grow tomatoes for profit",
                   "how do I raise money for tomato seeds", "how do we raise pigs on potatoes",
                   "what are good companions for my kids", "what are good companions for a dog",
-                  "how do i plant onions and potatoes", "how do I grow onions from sets", "how do I grow green onions",
-                  "how do i grow potatoes in a bucket"):
+                  "how do i plant onions and potatoes", "how do I grow onions from sets", "how do I grow green onions"):
         assert crop_growing.grow_rule(None, words) is None, words
         assert _route(words) is None, words
+    # a bucket kept away until a second garden sweep gave it its own answer (2026-12-11)
+    assert crop_growing.grow_rule(None, "how do i grow potatoes in a bucket").startswith("Potatoes in a bucket")
     assert crop_growing.grow_rule(None, "how do I grow potatoes and tomatoes together").startswith("Good neighbors")
     for words, start in (("what can't I plant next to tomatoes", "Keep from tomatoes"),
                          ("which plants are bad companions for tomatoes", "Keep from tomatoes"),

@@ -8,7 +8,10 @@ tomatoes, peppers, carrots, onions from seed, strawberries, blueberries (and the
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
 together and what to keep from tomatoes; and (a sweep, 2026-12-02) a tomato's water and feeding; and (a garden
 sweep, 2026-12-10, the first rows, with no crop named) watering the garden, faster compost, store-bought seed
-potatoes, starting a raised bed and what grows in shade.
+potatoes, starting a raised bed and what grows in shade; and (a second garden sweep, 2026-12-11, `GARDEN_HOW`, checked first)
+companion planting, good neighbors, tomato blight, bitter cucumbers, hardening off, filling a raised bed, clay soil,
+acid soil, how much compost, leaf mold, chicken manure, potatoes in a bucket, garlic, sweet potatoes, a longer season,
+a cold frame, winter crops, mulch, drip irrigation and weeds.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -174,6 +177,52 @@ RULES = (
 )
 
 
+# a second garden sweep (2026-12-11: 21 of 40 went to the model), checked before `_NOT_GROWING` and the crop rows so a
+# bucket of potatoes or a raised bed's fill is answered; each needs its own subject
+GARDEN_HOW = (
+    (r"\bwhat(?:'s| is| does)\b[^?]*\bcompanion planting\b(?![^?]*\bwith\b)",
+     "Companion planting is growing plants side by side that help each other: some confuse or repel pests (onions and herbs among cabbages), some draw the insects that eat pests or pollinate (dill, flowers), some feed others (beans add nitrogen), and some shade or hold others up (the three sisters: corn, beans and squash). Much of the old lore is unproven; rotation, good soil and a mix of plants matter more. Ask \"what grows well with tomatoes?\" for pairings."),
+    (r"\b(?:grows?|plants?) well (?:with|next to|beside)|(?:goes|does) well (?:with|next to|beside) (?:my )?[a-z]+ (?:plants|in the garden)\b|\bwhat (?:to|should i|can i) plant with\b",
+     RULES[-1][1]),
+    (r"\b(?:tomato|early|late)\s+blight\b|\bblight\b[^?]*\btomato\w*\b|\btomato\w*\b[^?]*\bblight\b",
+     "Preventing tomato blight (early blight and septoria: brown spots, ringed or specked, starting on the lowest leaves): rotate (no tomatoes, potatoes or peppers in that bed for 3 years), mulch so soil can't splash up, stake or cage and strip the lowest leaves a foot up for air, water the soil in the morning, never the leaves, space plants well, and pull spotted leaves as they show, bagging them. Resistant varieties help; a copper or chlorothalonil spray labeled for it slows it, used as the label says. Late blight (big greasy gray-brown patches with white fuzz under them, fast in cool wet weather) is different: pull and bag the plants at once, as it spreads to tomatoes and potatoes nearby."),
+    (r"\bcucumbers?\b[^?]*\bbitter\b|\bbitter\b[^?]*\bcucumbers?\b",
+     "Bitter cucumbers come from stress: uneven watering (dry spells, then soaking), heat over about 90 F, or poor soil; the bitterness sits mostly near the stem end and in the skin, so peel them and cut the stem end off. Keep the soil evenly moist under mulch, water deeply once or twice a week, shade them in a heat wave, and pick them young. \"Burpless\" varieties are bred not to turn bitter."),
+    (r"\bharden\w* off\b",
+     "Hardening off seedlings, over 7 to 10 days before planting out: start with an hour or two outside in a sheltered, shady spot out of the wind, then a little longer and a little more sun each day, until they stay out day and night. Bring them in below about 50 F (45 for cool-weather crops). Water them well, and plant out on a cloudy day or in the evening. Skipping it scorches and stunts them."),
+    (r"\b(?:fill\w*|what (?:soil|dirt|to put))\b[^?]*\braised (?:garden )?beds?\b|\braised (?:garden )?beds?\b[^?]*\b(?:soil mix|fill\w*|what soil)\b",
+     "Filling a raised bed: about 60% screened topsoil and 40% compost is the classic (or equal parts topsoil, compost and something to loosen it, like aged bark fines or coir). A deep bed's bottom third can be logs, branches and leaves, which rot down over the years. Not bagged potting soil alone (too light and dear) or treated wood scraps. Top it up with an inch or two of compost each year."),
+    (r"\bclay\b[^?]*\bsoil\b|\bsoil\b[^?]*\bclay\b|\bheavy soil\b",
+     "Improving clay soil: organic matter, and keep adding it: 2 to 3 inches of compost worked into the top 6 to 8 inches the first year, then an inch or two on top each year, with mulch and cover crops (their roots open it). Never work it wet (it sets like brick), and keep off the beds. Sand doesn't help unless it's a huge amount (it can make a kind of concrete). Raised beds are the quick fix while it improves."),
+    (r"\b(?:more acid\w*|acidify|lower\w*\b[^?]*\bph|ph\b[^?]*\blower\w*)\b",
+     "Making soil more acidic (a lower pH, for blueberries and the like): test it first. Elemental sulfur is the standard: roughly a pound per 100 square feet lowers a sandy soil about one pH point (clay takes 2 to 3 times as much), worked in months before planting since soil bacteria convert it slowly; test again after a season. Pine needle or bark mulch and peat help a little and keep it there. Never aluminum sulfate in quantity: it's toxic to plants."),
+    (r"\bhow much compost\b",
+     "Compost for the garden: 1 to 2 inches spread over the beds each year and worked into the top few inches (or left on top as mulch); 2 to 3 inches for a new bed. An inch over 100 square feet is about 8 cubic feet; over 1,000 square feet about 3 cubic yards."),
+    (r"\bleaf mo(?:ld|uld)\b",
+     "Leaf mold: gather fallen leaves (shredded with a mower they're twice as fast), pile them in a wire bin or in black bags with a few holes, wet them like a wrung-out sponge, and leave them a year or two, wetting now and then. It becomes a dark, crumbly conditioner that holds water: great for seed-starting mixes, mulch and loosening soil. Leave walnut leaves out for vegetables."),
+    (r"\bchicken (?:manure|poop|droppings)\b|\b(?:manure|poop|droppings)\b[^?]*\bchickens?\b",
+     "Chicken manure is hot: fresh, it burns plants and can carry salmonella and E. coli. Compost it first, with the coop's bedding, in a hot pile for several months, or let it age 6 months or more; then spread it like compost. Raw manure on vegetables: at least 120 days before harvesting anything that touches the soil, 90 days for crops that don't (the USDA organic rule). Gloves on, and wash your hands after."),
+    (r"\bpotato\w*\b[^?]*\b(?:buckets?|containers?|grow bags?|bags?|tires?|barrels?|towers?)\b",
+     "Potatoes in a bucket: a 5-gallon bucket (or a grow bag) with drainage holes in the bottom grows 1 or 2 seed potato pieces. Put 4 to 6 inches of potting mix and compost in the bottom, set the pieces on it and cover them with 3 inches, then keep covering the stems as they grow, all but the top few inches of leaves, until it's full (the new potatoes form along the buried stem). Keep it evenly moist (containers dry fast) in full sun, and tip it out when the tops die back, about 90 to 120 days on: usually a few pounds."),
+    (r"\b(?:grow\w*|plant\w*|rais\w*)\b[^?]*\bgarlic\b(?![^?]*\b(?:deep|depth)\b)",
+     "Growing garlic: plant in fall a few weeks before the ground freezes, cloves pointed end up, 2 inches deep and 6 inches apart, in rich, well-drained soil in full sun, then mulch with 4 to 6 inches of straw for winter. In spring pull the mulch back as it grows, keep it weeded and watered and feed it nitrogen; cut hardneck scapes in early summer. Harvest when the lower third to half of the leaves are brown, cure 2 to 3 weeks somewhere dry, shady and airy, then store it cool and dry. Plant the biggest heads' cloves next fall."),
+    (r"\b(?:grow\w*|plant\w*|rais\w*)\b[^?]*\bsweet ?potato\w*\b|\bsweet ?potato slips?\b",
+     "Growing sweet potatoes: from slips (sprouted shoots), not seed, planted once the soil is warm (about 65 F, 2 to 3 weeks after the last frost), 12 to 18 inches apart in loose, raised rows in full sun. They need 90 to 120 warm days and little fertilizer (too much nitrogen gives vines, not roots), and water until they're established. Dig them gently before the first frost, cure them 7 to 10 days warm and humid (80 to 85 F), then store at 55 to 60 F, never in the fridge. Grow your own slips from a sweet potato half set in water."),
+    (r"\b(?:extend\w*|longer|lengthen\w*)\b[^?]*\b(?:growing )?season\b|\bseason extension\b",
+     "Extending the growing season: start seeds indoors early; row cover (frost cloth gives a few degrees, more layers more); cold frames and low tunnels of plastic over hoops for greens into winter; a hoop house or greenhouse for the biggest jump; black plastic to warm the soil in spring; and quick, cold-hardy crops planted in late summer for fall, counted back from your first frost."),
+    (r"\bcold ?frames?\b",
+     "A cold frame: a bottomless box of wood, straw bales or blocks, about 3 by 6 ft, the back 12 to 18 inches high and the front 8 to 12 so the lid slopes to the south, with an old window or a polycarbonate sheet hinged on top, on well-drained ground. Prop the lid open on sunny days (it can pass 80 F inside even in winter and cook the plants) and close it at night. Good for hardening off, early starts and greens all winter."),
+    (r"\b(?:what|which)\b[^?]*\b(?:grow|plant)\b[^?]*\b(?:in|over|through) (?:the )?winter\b|\bwinter (?:garden\w*|crops|vegetables)\b",
+     "What grows in winter with protection (a cold frame, low tunnel or row cover) in most places: spinach, kale, lettuce and mache, arugula, chard, Asian greens, scallions, and carrots and leeks left in the ground under mulch; garlic overwinters for summer. Plant them in late summer to early fall so they're nearly grown before days get short (under about 10 hours of light they barely grow); then they hold and are picked all winter."),
+    (r"\bmulch\w*\b[^?]*\b(?:garden|beds?|vegetables?|plants)\b|\bhow (?:do|should) (?:i|we) mulch\b",
+     "Mulching the garden: once the soil warms in spring (early mulch keeps it cold), weed and water, then spread 2 to 4 inches of straw (not hay, which carries seed), shredded leaves, or thin layers of grass clippings from untreated lawns, kept an inch or two off the stems; wood chips for paths and perennials. It holds water, smothers weeds, keeps the soil cool and feeds it as it rots. Cardboard underneath smothers stubborn weeds."),
+    (r"\bdrip (?:irrigation|lines?|system|tape|hose)\b",
+     "Setting up drip irrigation: at the spigot a backflow preventer, a filter and a pressure regulator (drip runs at about 25 psi), then a timer if you like, to a 1/2 inch mainline along the beds, with drip tape or emitter line down each row (emitters every 12 inches is typical) or an emitter at each plant. End caps on each line, flushed before closing. Run it long and seldom so it soaks deep, a couple of times a week in summer, checked with a finger in the soil."),
+    (r"\b(?:keep|stop|control|prevent|get rid of|kill)\w*\b[^?]*\bweeds?\b|\bweeds?\b[^?]*\b(?:down|under control|out)\b",
+     "Keeping weeds down: mulch thickly (straw or leaves on beds, wood chips on paths), never let a weed go to seed, hoe weekly while they're tiny (a sharp stirrup hoe on a dry day takes minutes), plant closely so crops shade the soil, and water at the roots (drip) rather than the whole bed. Before a new bed, smother it under cardboard or a tarp for a few weeks."),
+)
+
+
 # a business, money, livestock, pots, cuttings, onion sets or scallions are never a field crop's guide (the review,
 # 2026-12-02: "how do I start a tomato business" had got the tomato guide)
 _NOT_GROWING = re.compile(r"\b(?:business|sell\w*|profit|money|sauce|farm|market|pigs?|chickens?|hens|cattle|cows?|"
@@ -183,11 +232,14 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`RULES`, the first that matches; a row with
+    """Pure logic. The growing guidance or trouble his words ask about (`GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
+    for pattern, answer in GARDEN_HOW:  # a second garden sweep's rows first (2026-12-11)
+        if re.search(pattern, said, re.I):
+            return answer
     if _NOT_GROWING.search(said):
         return None
     if re.search(r"\btogether\b", said, re.I):  # "potatoes and tomatoes together": the companions' answer first

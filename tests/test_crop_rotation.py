@@ -5,7 +5,8 @@ tests.test_crop_rotation
 Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and
 herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round;
 a bed whose newest plan repeats last plan's family is named; beds going the same way said together; by voice,
-with a crop's own rule when he names one and what to do when there's no plan yet.
+with a crop's own rule when he names one and with no plan yet, the rotation rule and how to make one (the rule since a
+second garden sweep, 2026-12-11).
 """
 
 from __future__ import annotations
@@ -42,8 +43,9 @@ def test_next_years_beds_come_from_the_newest_plan_and_a_repeat_is_named():
     assert "Bed 1 grows fruiting two years running" in said
 
 
-def test_with_no_garden_plan_it_says_how_to_make_one_and_a_crop_named_gets_its_rule():
-    assert crop_rotation.say(E(project_plans=E(plans={}))).startswith("No garden plan with beds yet")
+def test_with_no_garden_plan_it_gives_the_rule_says_how_to_make_one_and_a_crop_named_gets_its_rule():
+    said = crop_rotation.say(E(project_plans=E(plans={})))  # the rule first since a second garden sweep (2026-12-11)
+    assert said.startswith("Crop rotation") and "Plan this year's garden on the Planner" in said
     said = crop_rotation.say(E(project_plans=E(plans={})), "can I plant tomatoes where they were last year?")
     assert said.startswith("Better not: tomatoes are in the fruiting family") and "early blight" in said
 

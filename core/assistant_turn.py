@@ -4261,6 +4261,28 @@ _OWN_TOOLS = (
                             r"how much (?:weight|load) (?:can|will|does) (?:a |an )?2 ?x ?(?:6|8|10|12)(?: joists?)? span|"
                             r"what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
+    # the garden, a second round (a garden sweep, 2026-12-11: 21 of 40 went to the model); core/crop_growing.GARDEN_how (?:do|can|should|would) (?:i|we|you)  decides
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should|would) (?:i|we|you) (?:prevent|stop|avoid|treat|get rid of) (?:tomato |early |late )?blight(?: on (?:my )?tomato(?:es)?)?"
+                             r"|why (?:are|is) my cucumbers? (?:so )?bitter"
+                             r"|how (?:do|can|should|would) (?:i|we|you) harden off (?:my )?(?:seedlings|starts|transplants|plants)"
+                             r"|what (?:should|do) (?:i|we) (?:fill|put in) (?:a |my |the )?raised (?:garden )?beds?(?: with)?|what soil (?:for|goes in) (?:a |my )?raised (?:garden )?beds?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:improve|fix|amend|break up) (?:my )?clay(?: soil)?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) make (?:my |the )?soil more acid(?:ic)?|how (?:do|can|should|would) (?:i|we|you) (?:lower|reduce) (?:my |the )?soil(?:'s)? ph"
+                             r"|how much compost (?:should|do) (?:i|we) (?:add|use|put)(?: (?:on|in|to) (?:my |the )?(?:garden|beds?))?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) make leaf mo(?:ld|uld)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) use chicken (?:manure|poop|droppings)(?: (?:in|on) (?:my |the )?garden)?"
+                             r"|what(?:'s| is) companion planting|what grows well (?:with|next to|beside) (?:my )?[a-z]+(?: plants)?|what (?:goes|does) well (?:with|next to|beside) (?:my )?[a-z]+ (?:plants|in the garden)|what (?:should|can) (?:i|we) plant with (?:my )?[a-z]+"
+                             r"|what (?:shouldn'?t|should not|can'?t) be planted together"
+                             r"|how (?:do|can|should|would) (?:i|we|you) grow potato(?:es)? in (?:a |5[- ]gallon )?(?:buckets?|containers?|grow bags?|bags?|barrels?)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:grow|plant) garlic|how (?:do|can|should|would) (?:i|we|you) (?:grow|plant) sweet ?potato(?:es)?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:extend|lengthen) (?:my |the )?(?:growing )?season"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:build|make) (?:a )?cold ?frame"
+                             r"|what (?:can|should) (?:i|we) (?:grow|plant) (?:in|over|through) (?:the )?winter"
+                             r"|how (?:do|can|should|would) (?:i|we|you) mulch (?:my |the )?(?:garden|beds|vegetables)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:set up|install|put in) (?:a )?drip (?:irrigation|system|lines?)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|stop) (?:the )?weeds (?:down|out|under control)|how (?:do|can|should|would) (?:i|we|you) (?:control|get rid of) weeds(?: in (?:my |the )?garden)?"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # the house's systems (a home-systems sweep, 2026-12-11: 20 of 40 went to the model); core/house_fixes decides
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"what (?:can'?t|cannot|shouldn'?t|should(?:n'?t| not)|never) (?:go|be put|i put|i flush|be flushed) (?:in|into|down) (?:a |my |the )?septic(?: system| tank)?"

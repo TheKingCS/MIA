@@ -208,16 +208,26 @@ def _beds_said(names: list) -> str:
     return "Beds " + ", ".join(runs)
 
 
+# the rule itself when there's no plan to rotate (a second garden sweep, 2026-12-11: "how do I rotate crops?" got only
+# "No garden plan with beds yet")
+ROTATION_RULE = ("Crop rotation: move each family to a different bed each year and bring it back to the same bed only every "
+                 "3 to 4 years, so the pests and diseases that wait in the soil for it die out. The families: the tomato "
+                 "family (tomatoes, peppers, potatoes, eggplant), the cabbage family, legumes (beans and peas, which leave "
+                 "nitrogen, so hungry crops follow them), the squash family, onions and garlic, and roots (carrots, beets). "
+                 "A simple four-bed order: legumes, then leafy and cabbage crops, then fruiting crops, then roots.")
+
+
 def say(context, question: str = "") -> str:
     """For "how should I rotate my beds next year?": each bed's next family with why (beds with the same crops and
     the same next family said together, "Beds 1-9, 13"), and any repeat to fix; for a crop named ("can I plant
-    tomatoes where they were last year?"), its family rule first (`crop_rule`)."""
+    tomatoes where they were last year?"), its family rule first (`crop_rule`); with no plan and no crop, the rule itself
+    (`ROTATION_RULE`)."""
     rule = crop_rule(question)
     beds = rotation(context)
     if not beds:
         plan_it = ("Plan this year's garden on the Planner (\"plan my garden: two 4 by 8 beds, tomatoes and beans\") and "
                    "I'll rotate it for next year.")
-        return f"{rule} {plan_it}" if rule else "No garden plan with beds yet. " + plan_it
+        return f"{rule} {plan_it}" if rule else ROTATION_RULE + " " + plan_it
     groups: dict = {}  # beds with the same next family said together ("Beds 1-10, 13")
     for b in beds:
         g = groups.setdefault((b["what"], b["why"]), {"beds": [], "had": []})
