@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2416 files, 497,633 lines; 2416 files describe themselves; 26,057 of 26,203 classes and functions are documented.
+2417 files, 497,837 lines; 2417 files describe themselves; 26,062 of 26,208 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 274,405 lines; 12,575 of 12,653 classes and functions documented
+908 files, 274,530 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1089 files, 137,741 lines; 11,042 of 11,110 classes and functions documented
+1090 files, 137,820 lines; 11,047 of 11,115 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1454,6 +1454,7 @@
 - `tests/test_event_cancel.py`: "Cancel the dentist appointment" is that calendar event of his, cancelled through the action contract (core/reminders_view.cancel_event, the calendar conversation check 2026-11-26: the model had said "That isn't available on this MIA"); careful because it deletes: a word shared with another kind of 
 - `tests/test_event_catalog.py`: The event catalogue (build plan step 7, core/event_catalog.py): docs/EVENTS.md is the code's own record of what each file publishes and hears on the event bus, and no listener waits on an event nothing sends.
 - `tests/test_everyday_emergencies_sweep.py`: Three sweeps of real emergencies said the everyday way (2026-12-10): the misses are on tests/test_first_aid_floor_never_misses.py. This file holds what goes with them: the false alarms narrowed by their exact words, a hurt never kept as something done (core/did_it.py had answered "I got bit by a bla
+- `tests/test_everyday_health_sweep.py`: An everyday-health sweep (2026-12-11): forty sleep, cold, heart, weight, aches, skin, tick and habit questions went through whole turns with a stubbed model; 22 had gone to the model. Each now reaches core/body_sums' last rows, usual guidance and never a diagnosis, with when it's a doctor's and when
 - `tests/test_everyday_phrasing_routing.py`: The everyday ways he'd ask for the tools built 2026-11-23 and 24 reach them by their trigger phrases, without the embedding model (the phone): who owes him, his emergency kit, the jars he puts up and his canning shelf, his generator and preparedness settings, everyday money questions (bills due, the
 - `tests/test_expedition_manager.py`: Unit tests for core.expedition_manager. Isolates _DATA_DIR _EXPEDITIONS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_journal_manager.py's isolated_paths).
 - `tests/test_expedition_sync.py`: Unit tests for core.expedition_sync. Isolates _DATA_DIR/_TRIP_PHOTOS_DIR into a tmp_path scratch area (same monkeypatch pattern as test_backup_manager.py's isolated_paths) so these tests never touch the real data/ or trip_photos/ directories.

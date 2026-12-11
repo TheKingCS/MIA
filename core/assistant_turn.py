@@ -4150,6 +4150,29 @@ _OWN_TOOLS = (
                              r"[^?]{3,60}?|how many calories (?:in|for|from) (?:an?|one|two|three|four|five|six|\d+(?:\.\d+)?|"
                              r"half an?) (?:hours?|minutes?|mins?)(?: and a half)? of [^?]{3,40}?)\s*[?.!]*\s*$", re.I), True),
     # everyday illness (an illness sweep, 2026-12-10: each went to the model), only these question shapes
+    # everyday health, a second round (an everyday-health sweep, 2026-12-11: 22 of 40 went to the model); body_sums decides;
+    # stress and overthinking stay hers to talk through, never a table
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) (?:fall asleep|get to sleep) (?:faster|quicker|easier)"
+                             r"|why do (?:i|you) (?:keep )?wak(?:e|ing) up (?:at|around) (?:3|three|2|two|4|four)(?: ?am| in the morning)?"
+                             r"|how (?:do|can|should) (?:i|we|you) get over a cold (?:faster|quicker)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:lower|reduce) (?:my )?(?:ldl |bad |high )?cholesterol(?: naturally)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:lower|reduce) (?:my )?(?:high )?blood pressure(?: naturally| without (?:medicine|medication))?"
+                             r"|how (?:do|can|should) (?:i|we|you) lose (?:weight|belly fat|some weight)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:stop|quit) snoring"
+                             r"|what (?:helps|is good for) (?:lower |upper )?back pain"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:fix|improve|correct) (?:my )?posture"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get rid of|get out|remove|take out) (?:a )?splinter"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:quit|stop drinking|cut back on|give up) (?:caffeine|coffee)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:quit|stop) (?:drinking )?(?:soda|pop|soft drinks)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get rid of|remove|take off|get off) (?:a )?tick"
+                             r"|when should (?:i|you) worry about a tick bite|should (?:i|you) see a doctor (?:for|after) a tick bite"
+                             r"|what helps (?:muscle |leg |calf |night )?cramps|how (?:do|can|should) (?:i|we|you) (?:stop|prevent) (?:muscle |leg |calf )?cramps"
+                             r"|what should (?:i|you) eat before (?:a |my )?(?:workout|run|lift|gym)"
+                             r"|how (?:do|can|should) (?:i|we|you) stretch (?:my )?(?:tight )?hamstrings"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of dandruff"
+                             r"|what should (?:i|we) keep in (?:my |our |the |a )?medicine cabinet"
+                             r")\s*[?.!]*\s*$", re.I), True),
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"i think i'?m having a panic attack|i'?m having a panic attack|(?:i'?m |i am )?panicking|"
                              r"what(?:'s| is| helps?)(?: good)?(?: with| for)? (?:a |my |the )?(?:panic attack|cold|sore throat|headache|"
