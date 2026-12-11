@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2433 files, 500,764 lines; 2433 files describe themselves; 26,116 of 26,262 classes and functions are documented.
+2434 files, 500,928 lines; 2434 files describe themselves; 26,118 of 26,264 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 276,515 lines; 12,575 of 12,653 classes and functions documented
+908 files, 276,627 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1106 files, 138,762 lines; 11,101 of 11,169 classes and functions documented
+1107 files, 138,814 lines; 11,103 of 11,171 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1268,6 +1268,7 @@
 - `tests/test_avatar_manager.py`: Unit tests for core.avatar_manager. list_devices()/is_available() are tested against a monkeypatched QMediaDevices.videoInputs() (same "mock the OS-level query, test our own mapping/decision logic" reasoning as test_power_manager.py mocking psutil and test_volume_manager.py mocking subprocess.run) —
 - `tests/test_background_jobs.py`: MIA's scheduled jobs without the window (core/background_jobs.py, DEC-0155): the ten jobs and 43 daily checks are pinned so none is lost on the way to MIA OS; they run with no Qt; and the desktop app runs the very same ones.
 - `tests/test_backup_manager.py`: Unit tests for core.backup_manager. Isolates _CONFIG_FILE/_DATA_DIR into a tmp_path scratch area (same monkeypatch pattern as test_config_manager.py) so these tests never touch the real config/config.json or data/ directory. Also a restore that waits for the next start (schedule_restore, then apply_
+- `tests/test_baking_sweep.py`: A baking sweep (2026-12-11): forty baking questions through whole turns; thirty-three had gone to the model.
 - `tests/test_bee_orchard_sweep.py`: A sweep of bee and orchard questions (2026-12-11): forty went through whole turns with a stubbed model; 30 had gone to the model (19 of the 20 about bees). Each now reaches code: keeping bees in core/animal_facts (`bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without
 - `tests/test_bench_builds.py`: His builds on My Bench (core/bench_builds.py): saved by name (the same name on the same board a new version), kept sealed through atomic writes, listed newest first and by voice; Mark It Built says each Component DB count it changes and the parts he has no record of, then takes them; deleting one.
 - `tests/test_bench_designs.py`: "Build me a ..." on My Bench (core/bench_designs.py): every design passes the bench's own check on the ESP32, the Mega and the Nano; a design lists only the parts its wiring for that board uses (the Arduino's tank gauge has no divider), with what his Component DB has; its sketch is filled in for the

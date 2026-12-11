@@ -4383,6 +4383,28 @@ _OWN_TOOLS = (
                             r"how much (?:weight|load) (?:can|will|does) (?:a |an )?2 ?x ?(?:6|8|10|12)(?: joists?)? span|"
                             r"what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
+    # baking trouble and technique (a baking sweep, 2026-12-11: whole recipes stay the model's); kitchen_making decides
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"(?:why (?:didn'?t|did not|won'?t|doesn'?t) (?:my |the )?(?:bread|dough|rolls|loaf) rise)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?(?:bread|loaf) is (?:done|baked|ready))"
+                               r"|(?:how long (?:should|do) (?:i|we|you) knead (?:the )?(?:bread|dough)|how (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?dough is kneaded enough)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:make|knead) bread (?:without a (?:stand )?mixer|by hand))"
+                               r"|(?:why (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense))"
+                               r"|(?:why (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)|why did (?:my |the )?pie crust shrink)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) blind bake (?:a |the |my )?(?:pie )?crust|blind bak\w* (?:a )?(?:pie )?crust)"
+                               r"|(?:why (?:did|does) (?:my |the )?cake (?:sink|fall|collapse)\w*(?: in the (?:middle|center))?)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:a |my |the )?cake is (?:done|baked|ready))"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:substitute|replace) eggs? (?:in |when )?(?:baking|a recipe|a cake|cookies|bread)|what can (?:i|we) use instead of eggs?)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) make bread flour(?: (?:from|out of|with) all[- ]purpose(?: flour)?)?)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:store|keep) (?:homemade )?bread (?:so (?:it )?(?:doesn'?t|won'?t) mold|from molding|fresh(?:er)?(?: longer)?))"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) freeze (?:bread |pizza |roll |cookie )?dough)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:proof|rise|raise) (?:bread|dough)(?: in a cold (?:house|kitchen))?|how (?:do|can|should) (?:i|we|you) get (?:my )?(?:bread|dough) to rise in a cold (?:house|kitchen))"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) (?:bake|adjust (?:recipes|baking)) (?:at|for) high altitude|high altitude baking)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) make (?:my |the )?cookies (?:more )?(?:chewy|chewier|soft|softer))"
+                               r"|(?:why (?:are|do|did) (?:my |the )?cookies (?:keep )?(?:spread\w*|go flat|flatten\w*|come out flat))"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) soften (?:hard |my )?brown sugar)"
+                               r"|(?:how (?:do|can|should) (?:i|we|you) grind (?:my own |your own |our own )?(?:flour|wheat|grain|wheat berries))"
+                               r")\s*[?.!]*\s*$", re.I), True),
     # laundry and cleaning (a laundry and cleaning sweep, 2026-12-11: 19 of 40 went to the model); house_fixes.CLEANING
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a |the )?grass stains?(?: out(?: of (?:my |the )?(?:clothes|jeans|pants|shirt|shorts))?)?)"

@@ -18,7 +18,10 @@ canner (high-acid only) and honey's shelf life; and (a cooking sweep, 2026-12-10
 meat, thawing a turkey, hard-boiled eggs, freezing milk, bread rising faster, corn on the cob, raw meat in the
 fridge, brown sugar, gravy, venison tender, rice per person and a sourdough starter's smell; and (a kitchen sweep,
 2026-12-11, the last rows) sauerkraut and soft pickles gone wrong, dense bread, blanching before freezing, flour and
-rice stored long-term, water-glassed eggs, jam without pectin, ghee, kombucha, a smoked brisket and a sharpened knife.
+rice stored long-term, water-glassed eggs, jam without pectin, ghee, kombucha, a smoked brisket and a sharpened knife. A baking sweep (2026-12-11, the first rows) added bread that didn't rise, when bread or a cake is
+done, kneading, bread by hand, flat biscuits, a tough pie crust, blind baking, a sunken cake, egg substitutes, bread
+flour, storing bread, freezing dough, rising in a cold house, high altitude, chewy and spreading cookies, hard brown
+sugar and grinding flour; a whole recipe stays the model's.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -35,6 +38,93 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a baking sweep (2026-12-11: each went to the model): troubleshooting and technique; a whole recipe stays the model's
+    (r"\bwhy (?:didn'?t|did not|won'?t|doesn'?t) (?:my |the )?(?:bread|dough|rolls|loaf) rise\b",
+     "Bread that didn't rise: most often the yeast was dead (old, or the water was over about 120 F; it should feel "
+     "just warm on your wrist), the kitchen was cold, or it needed more time. Test yeast by stirring it into warm wa"
+     "ter with a pinch of sugar: it should foam within 10 minutes. Salt straight on the yeast, too much flour, or to"
+     "o little kneading also weigh it down. Let it rise until doubled, not by the clock."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?(?:bread|loaf) is (?:done|baked|ready)\b",
+     "Bread is done when the inside reaches about 190 to 200 F on an instant-read thermometer (enriched breads with "
+     "butter and eggs, 180 to 190 F), the crust is deep golden, and the loaf sounds hollow when you tap the bottom. "
+     "Let it cool at least an hour before cutting, since it finishes setting as it cools."),
+    (r"\bhow long (?:should|do) (?:i|we|you) knead (?:the )?(?:bread|dough)\b|\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?dough is kneaded enough\b",
+     "Kneading: about 10 minutes by hand, 5 to 7 in a mixer, until the dough is smooth and springs back when poked. "
+     "The windowpane test: stretch a small piece thin; if it lets light through without tearing, it's ready. Whole w"
+     "heat and rye take less stretch and stay a bit sticky."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|knead) bread (?:without a (?:stand )?mixer|by hand)\b",
+     "Bread by hand: mix in a big bowl with a wooden spoon until shaggy, rest it 20 minutes (the flour soaks and it "
+     "gets easier), then knead on a lightly floured counter: push away with the heel of your hand, fold back, turn a"
+     " quarter, for about 10 minutes. Add as little extra flour as you can; slightly sticky dough makes better bread"
+     ". Or skip kneading: a wetter dough left 12 to 18 hours does the work itself."),
+    (r"\bwhy (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense)\b",
+     "Flat biscuits: the butter got warm (keep it and the buttermilk cold, and work fast), the dough was handled too"
+     " much, the baking powder was old (it should fizz in hot water), or you twisted the cutter (press straight down"
+     "). Bake them touching each other in a hot oven, 425 to 450 F, so they push each other up."),
+    (r"\bwhy (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)\b|\bwhy did (?:my |the )?pie crust shrink\b",
+     "A tough pie crust comes from too much water or too much handling, which builds gluten. Keep everything cold, c"
+     "ut the fat in until pea-sized pieces remain, add ice water a tablespoon at a time just until it holds when squ"
+     "eezed, and rest it in the fridge at least an hour before rolling. Shrinking is the same gluten pulling back: r"
+     "est it again in the pan before baking. A soggy bottom: bake on the lowest rack, or blind bake first."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) blind bake (?:a |the |my )?(?:pie )?crust\b|\bblind bak\w* (?:a )?(?:pie )?crust\b",
+     "Blind baking: roll the crust into the pan, crimp, prick the bottom with a fork, and chill 30 minutes. Line it "
+     "with foil or parchment and fill to the top with pie weights, dry beans or rice. Bake at 400 F for 15 to 20 min"
+     "utes, lift out the weights, then 5 to 10 more for a partly baked crust (filling to be baked) or 15 more until "
+     "golden for a fully baked one."),
+    (r"\bwhy (?:did|does) (?:my |the )?cake (?:sink|fall|collapse)\w*(?: in the (?:middle|center))?\b",
+     "A cake that sinks: usually underbaked, or the oven door opened early, so the center fell before it set. Other "
+     "causes: too much baking powder or soda (it rises fast then collapses), batter overbeaten, an oven running cool"
+     " (an oven thermometer tells), or high altitude. Bake until a toothpick comes out clean and the top springs bac"
+     "k."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:a |my |the )?cake is (?:done|baked|ready)\b",
+     "A cake is done when a toothpick in the center comes out clean or with a few dry crumbs, the top springs back w"
+     "hen pressed lightly, and the edges pull away from the pan. Most cakes read about 200 to 210 F inside. Cool 10 "
+     "minutes in the pan before turning out."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:substitute|replace) eggs? (?:in |when )?(?:baking|a recipe|a cake|cookies|bread)\b|\bwhat can (?:i|we) use instead of eggs?\b",
+     "Egg substitutes, each replacing 1 egg: 1 tablespoon ground flax mixed with 3 tablespoons water and left 5 minu"
+     "tes (good in muffins, cookies, pancakes); 1/4 cup applesauce or mashed banana (moist cakes and quick breads, a"
+     "dds flavor); 3 tablespoons aquafaba (chickpea liquid). They work where eggs bind or add moisture, less well wh"
+     "ere eggs are the structure, like sponge cake or custard."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make bread flour(?: (?:from|out of|with) all[- ]purpose(?: flour)?)?\b",
+     "Bread flour from all-purpose: for each cup of all-purpose flour, take out 1 tablespoon and add 1 tablespoon of"
+     " vital wheat gluten, then whisk. Or just use all-purpose as is: bread comes out a little softer with less rise"
+     ", and may need slightly less water."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:store|keep) (?:homemade )?bread (?:so (?:it )?(?:doesn'?t|won'?t) mold|from molding|fresh(?:er)?(?: longer)?)\b",
+     "Storing bread: at room temperature in a bread box, paper bag or cloth, cut side down, for 2 to 3 days. In a pl"
+     "astic bag it stays soft but molds sooner in a warm, humid house. The fridge keeps mold off but makes it stale "
+     "faster. For longer, slice it and freeze it in a bag, toasting slices straight from the freezer. Moldy bread go"
+     "es out whole."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) freeze (?:bread |pizza |roll |cookie )?dough\b",
+     "Freezing bread dough: after the first rise, shape it, wrap it tightly in oiled plastic and a freezer bag, and "
+     "freeze up to 1 month (a little extra yeast in the recipe helps it survive). Thaw it overnight in the fridge, s"
+     "hape it in the pan, and let it rise at room temperature until doubled (2 to 4 hours) before baking."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:proof|rise|raise) (?:bread|dough)(?: in a cold (?:house|kitchen))?\b|\bhow (?:do|can|should) (?:i|we|you) get (?:my )?(?:bread|dough) to rise in a cold (?:house|kitchen)\b",
+     "Rising dough in a cold house: the oven with only the light on (about 75 to 85 F), or the oven off with a pan o"
+     "f boiling water on the rack below. Near (not on) a wood stove, on top of the fridge, or in a cooler with a jar"
+     " of hot water. Or just let it rise slowly, which gives better flavor: overnight in a cool room or the fridge i"
+     "s fine."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:bake|adjust (?:recipes|baking)) (?:at|for) high altitude\b|\bhigh altitude baking\b",
+     "Baking above about 3,000 feet: things rise faster and dry out. For each teaspoon of baking powder use about 1/"
+     "8 to 1/4 teaspoon less, cut sugar by a tablespoon or two per cup, add 1 to 4 tablespoons more liquid, and rais"
+     "e the oven 15 to 25 F while baking a few minutes less. Yeast dough rises faster: watch it, not the clock, and "
+     "punch it down once for better flavor."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:my |the )?cookies (?:more )?(?:chewy|chewier|soft|softer)\b",
+     "Chewy cookies: more brown sugar than white, melted butter, an extra egg yolk, a little cornstarch, and bread f"
+     "lour or less flour overall. Bake until the edges are set but the middle still looks a bit underdone, and let t"
+     "hem finish on the hot pan. Store them with a slice of bread in the container."),
+    (r"\bwhy (?:are|do|did) (?:my |the )?cookies (?:keep )?(?:spread\w*|go flat|flatten\w*|come out flat)\b",
+     "Cookies that spread: butter too soft or melted, a warm pan (let it cool between batches), too little flour (sp"
+     "oon it into the cup and level it), or greased pans. Chill the dough 30 minutes to an hour before baking, and c"
+     "heck your oven isn't running cool."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) soften (?:hard |my )?brown sugar\b",
+     "Softening brown sugar: put it in a bowl with a damp paper towel over it and microwave 20 to 30 seconds. Or sea"
+     "l it overnight with a slice of bread or apple. To keep it soft, store it airtight with a terra cotta sugar sav"
+     "er soaked in water."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) grind (?:my own |your own |our own )?(?:flour|wheat|grain|wheat berries)\b",
+     "Grinding flour: a grain mill (a hand-crank one works with no power; electric impact or stone mills are faster)"
+     " or, in small batches, a high-speed blender. Hard red or white wheat berries for bread, soft white for pastry "
+     "and cakes; about 1 cup of berries gives 1 1/2 cups of flour. Fresh whole grain flour goes rancid: use it withi"
+     "n days or keep it in the freezer. Whole berries keep for years in sealed buckets."),
     # a kitchen sweep three (2026-12-11: each went to the model), food safety in the answer; plain recipes stay the model's
     (r"\b(?:cook\w*|soak\w*|prepar\w*|make)\b[^?]*\b(?:dry|dried) beans\b|\b(?:dry|dried) beans\b[^?]*\b(?:cook\w*|soak\w*)\b",
      "Cooking dry beans: sort out stones, rinse, and soak overnight in plenty of water (or boil 2 minutes and soak an "
