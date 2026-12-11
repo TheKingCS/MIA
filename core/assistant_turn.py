@@ -2768,7 +2768,9 @@ _OWN_TOOLS = (
                                 r"when) (?:home )?canning|how (?:does|do) (?:altitude|elevation) (?:change|affect) "
                                 r"(?:home )?canning|how (?:do|should) (?:i|we|you) adjust (?:canning|processing) (?:times? )?"
                                 r"for (?:altitude|elevation)|do (?:i|we) (?:need to )?adjust (?:canning|processing) (?:times? )?"
-                                r"for (?:altitude|elevation))\s*[?.!]*\s*$", re.I), True),
+                                r"for (?:altitude|elevation)|what (?:altitude|elevation) adjustments? (?:do|should) (?:i|we) "
+                                r"(?:need|make|use) for (?:home )?canning|how (?:do|can) (?:i|we) make applesauce (?:for|to) can(?:ning)?)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     ("canning_time", re.compile(r"^(?!.*\b(?:cheesecake|sous vide|custard|creme brulee|flan)\b)(?=.*\b(?:jars?|pints?|quarts?|pressure|water[- ]?bath|canner|canning|beans|corn|tomatoes|peaches|"
                                 r"pickles|salsa|jam|jelly|sauce|carrots|beets|peppers|meat|chicken|venison|soup|stock|broth|"
                                 r"applesauce|pears|apples)\b)(?:\s*how (?:do|should|would) (?:i|you|we) (?:pressure |water[- ]bath"
@@ -5113,6 +5115,18 @@ _OWN_TOOLS = (
                               r"have (?:on|about|for)) (?![^?]*\b(?:why|how|what|when|where|and|or)\b)[a-z' -]{3,30}?"
                               r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
     # a kitchen sweep (2026-12-11: 12 of 40 went to the model); core/kitchen_making's last rows decide
+    # putting food by (a putting-by sweep, 2026-12-11: 13 of 40 went to the model); kitchen_making decides
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how (?:do|can|should) (?:i|we|you) (?:know|tell) if (?:my |the )?(?:jars?|lids?) (?:sealed|are sealed|is sealed)|how (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:jar|canning) seals|what (?:do|should) (?:i|we) do (?:if|when|with) (?:a |my |the )?jars? (?:didn'?t|did not|don'?t|that didn'?t) seal"
+                               r"|can (?:i|you|we) freeze tomatoes whole"
+                               r"|how (?:do|can|should) (?:i|we|you) store carrots in (?:sand|sawdust)"
+                               r"|how (?:do|can|should) (?:i|we|you) cure (?:my )?(?:garlic|winter squash|squash|pumpkins|butternut squash)"
+                               r"|how (?:do|can|should) (?:i|we|you) make freezer jam"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|can) salsa (?:for|to) can(?:ning)?|how (?:do|can|should) (?:i|we|you) can (?:my own |homemade )?salsa"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|can) (?:sweet |pickle |corn |zucchini )?relish"
+                               r"|how (?:do|can|should) (?:i|we|you) freeze milk|can (?:i|you|we) freeze milk"
+                               r"|how (?:do|can|should) (?:i|we|you) smoke (?:meat|a pork shoulder|pork|a brisket|ribs|chicken|a turkey)"
+                               r")\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                r"why (?:is|are|did) (?:my |the )?(?:sauerkraut|kraut|kimchi) (?:so |turn |go |get |turning |going )?(?:slimy|soft|mushy|pink)"
                                r"|why (?:are|did) (?:my |the )?pickles (?:so |turn |go |get )?(?:soft|mushy|limp|hollow)|how (?:do|can|should) (?:i|we|you) keep (?:my )?pickles (?:crunchy|crisp)"

@@ -3,7 +3,9 @@ core.kitchen_making
 =====================
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
-model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer):
+model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
+first (a putting-by sweep, 2026-12-11): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
+winter squash, freezer jam, salsa and relish to can (a tested recipe only), freezing milk and smoking meat; then
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
 yogurt, butter, cheese, vinegar, and dehydrating by food; and (a sweep, 2026-12-03) a basic loaf, rice on the stove,
@@ -30,6 +32,58 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a putting-by sweep (2026-12-11: each went to the model), first; the tested way, said as such
+    (r"\b(?:know|tell|check|test)\w*\b[^?]*\b(?:jars?|lids?)\b[^?]*\bseal\w*\b|\bhow (?:do|can) (?:i|you) tell if (?:a |my )?(?:jar|lid) (?:is )?seal\w*\b",
+     "Checking jar seals, 12 to 24 hours after canning, jars cooled undisturbed: press the lid's center; it shouldn't "
+     "flex or pop back. Tap it with a spoon: a sealed lid rings clear, a dull thud may not be sealed. Then take the "
+     "band off and lift the jar an inch by the lid's edge: a sealed lid holds. Store them without bands, wiped clean, "
+     "labeled and dated."),
+    (r"\bfreez\w*\b[^?]*\btomato\w*\b[^?]*\bwhole\b|\bwhole tomato\w*\b[^?]*\bfreez\w*\b",
+     "Yes, tomatoes freeze whole: wash, core, and freeze them on a tray, then bag them. Run a frozen one under warm water "
+     "and the skin slips right off. They're soft once thawed, so for sauce, soups and stews, not slicing. About 8 to "
+     "12 months."),
+    (r"\b(?:store|keep|pack)\w*\b[^?]*\bcarrots?\b[^?]*\b(?:sand|sawdust|peat)\b|\b(?:sand|sawdust)\b[^?]*\bcarrots?\b",
+     "Carrots in sand: dig them on a dry day, cut the tops to about 1/2 in, and don't wash them, just brush the dirt off "
+     "(any nicked ones go to the kitchen first). Layer them in a bucket or box in slightly damp sand (or sawdust or "
+     "peat), not touching, and keep it cold, about 32 to 40 F, like a root cellar or an unheated garage that won't "
+     "freeze. They keep 4 to 6 months. Beets, parsnips and turnips store the same way."),
+    (r"\bcur\w*\b[^?]*\bgarlic\b|\bgarlic\b[^?]*\bcur\w*\b",
+     "Curing garlic: dig (don't pull) when the bottom third of the leaves are brown, brush off the soil, and don't wash "
+     "it. Hang it in bunches or lay it in one layer, leaves on, somewhere airy, dry and out of the sun, 3 to 4 weeks, "
+     "until the necks are tight and the skins papery. Then trim the roots and stems to an inch and keep it cool and dry "
+     "with airflow, about 50 to 60 F, never the fridge. Save the biggest heads to plant this fall."),
+    (r"\bcur\w*\b[^?]*\b(?:winter squash|squash|pumpkins?|butternut|acorn squash)\b|\b(?:winter squash|pumpkins?|butternut)\b[^?]*\bcur\w*\b",
+     "Curing winter squash and pumpkins: cut them with 2 to 4 in of stem (never carry them by it), wipe off dirt, and "
+     "keep them warm, about 80 to 85 F, for 10 days to 2 weeks (a sunny porch or by the stove) so the skins harden. "
+     "Then store at 50 to 55 F, dry, not touching. Butternut keeps 3 to 6 months or more; acorn squash doesn't need "
+     "curing and keeps only 1 to 2."),
+    (r"\bfreezer jam\b|\b(?:no[- ]cook|uncooked) jam\b",
+     "Freezer jam: use a freezer jam pectin and its own recipe (the sugar matters for the set). Crush the fruit, stir "
+     "in the sugar and pectin as the box says, let it stand, then ladle into clean jars or containers, leaving 1/2 in "
+     "headspace. Let them sit 24 hours on the counter to set, then freeze, up to a year, or keep in the fridge about "
+     "3 weeks. No canner, and the fruit tastes fresh."),
+    (r"\bsalsa\b[^?]*\b(?:can|canning|canned|jars?)\b|\b(?:can|canning)\b[^?]*\bsalsa\b",
+     "Canning salsa: only from a tested recipe (the National Center for Home Food Preservation, the USDA guide or the "
+     "Ball book), followed exactly. Salsa mixes low-acid onions and peppers with tomatoes, so the added vinegar, lemon or "
+     "lime juice is what makes it safe: never cut it, and never add more onions, peppers or garlic than the recipe says "
+     "(swapping one pepper for another is fine). No thickening with flour or cornstarch before canning. Your own recipe "
+     "is for the fridge or the freezer."),
+    (r"\b(?:make|making|can|canning)\b[^?]*\brelish\b|\brelish\b[^?]*\b(?:recipe|can\w*)\b",
+     "Making relish to can: a tested recipe (sweet pickle relish, corn relish or the like, from the National Center "
+     "for Home Food Preservation or the Ball book). The usual way: chop the cucumbers or vegetables fine, salt them and "
+     "let them stand a few hours, rinse and drain well, then simmer in the recipe's vinegar, sugar and spices, pack hot "
+     "into hot jars with 1/2 in headspace, and process in a water bath for its time (often 10 minutes, more at your "
+     "altitude). Keep the vinegar amount as written."),
+    (r"\bfreez\w*\b[^?]*\bmilk\b|\bmilk\b[^?]*\bfreez\w*\b",
+     "Freezing milk: yes. Pour a little out for room (it expands, or the jug splits), freeze it up to about 3 months, "
+     "thaw in the fridge, and shake it well: it can separate a little and suits cooking and baking best. Raw or whole "
+     "milk's cream rises; fresh goat milk freezes well too."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) smoke (?:meat|a pork shoulder|pork|a brisket|ribs|chicken|a turkey|sausage)\b|\bsmok\w* meat\b",
+     "Smoking meat to eat (hot smoking): a smoker held at about 225 to 275 F with a fruit or nut wood (apple, cherry, "
+     "hickory, oak), the meat cooked to a safe inside temperature by a thermometer, not time: poultry 165 F, ground "
+     "meat 160, whole cuts of pork, beef or lamb 145 with a rest, and pork shoulder or brisket taken to about 195 to "
+     "205 to fall apart. Cold smoking (under about 90 F, for flavor over days) doesn't cook: it needs the meat cured "
+     "with curing salt first, by a tested recipe."),
     # everyday cooking and keeping (a cooking sweep, 2026-12-10: each went to the model), food safety first
     (r"\b(?:left|leave|sit|sat)\b[^?]*\b(?:chili|soup|stew|leftovers|cooked \w+|rice|pizza|casserole|meat|chicken|"
      r"pasta|turkey|ham|takeout|food)\b[^?]*\b(?:out|counter|overnight|room temp\w*)\b|\b(?:chili|soup|stew|leftovers|"

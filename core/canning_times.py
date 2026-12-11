@@ -276,7 +276,8 @@ ALTITUDE_ASK = re.compile(r"(?:hey mia,? )?(?:(?:what(?:'s| is| are) )?(?:the )?
                           r"when) (?:home )?canning|(?:and |what about |how about )(?:the |my )?(?:altitude|elevation)|how (?:does|do) (?:altitude|elevation) (?:change|affect) (?:home )?canning|"
                           r"how (?:do|should) (?:i|we|you) adjust (?:canning|processing) (?:times? )?for (?:altitude|"
                           r"elevation)|do (?:i|we) (?:need to )?adjust (?:canning|processing) (?:times? )?for (?:altitude|"
-                          r"elevation))\s*[?.!]*", re.I)
+                          r"elevation)|what (?:altitude|elevation) adjustments? (?:do|should) (?:i|we) (?:need|make|use) for "
+                          r"(?:home )?canning)\s*[?.!]*", re.I)  # the last, a putting-by sweep (2026-12-11)
 
 
 def pressure_for(feet: float) -> tuple:
