@@ -14,7 +14,7 @@ land-grant extension guides, said as typical:
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
-  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -215,6 +215,104 @@ BEES_WINTER = ("Getting bees ready for winter, in late summer and fall: treat fo
                "they're light), narrow the entrance and put on a mouse guard, give the top a vent or a moisture board "
                "so they stay dry, and set a windbreak. After that, don't open the hive below about 50 F: heft the back "
                "to judge their stores, and add fondant or sugar on top in late winter if it's light.")
+# keeping bees (a bee and orchard sweep, 2026-12-11: 19 of 20 went to the model), each needing its subject; a swarm
+# and the winter stay BEES_SWARM's and BEES_WINTER's
+BEES = (
+    (r"\b(?:start\w*|get\w* (?:into|started)|begin\w*|new to)\b[^?]*\bbee ?keep\w*\b|\bhow (?:do|can|should) (?:i|we) "
+     r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b",
+     "Starting with bees: join a local beekeepers' club first (a mentor and your area's timing are worth more than "
+     "any book) and take its beginner class in winter. Order bees early (packages and nucs sell out by late winter) to "
+     "arrive in spring as the first flowers bloom; two hives let you compare them and share frames. Gear: hives (a "
+     "10- or 8-frame Langstroth is the easiest to find help with), a veil or suit, gloves, a smoker and a hive tool. "
+     "Site them in morning sun, out of the wind, near water and away from paths. Expect no honey the first year. "
+     "Check your town's and state's rules (some require registering hives). Anyone allergic to stings sees a doctor "
+     "about an epinephrine plan first. Ask \"how much does it cost to start a beehive?\" for the costs."),
+    (r"\b(?:mite count|count\w* (?:the )?mites|alcohol wash|sugar roll)\b",
+     "A mite count (an alcohol wash, the most accurate): take about half a cup of bees (about 300) off a brood frame, "
+     "never the queen (find her, or check the frame first), into a jar with rubbing alcohol or windshield washer "
+     "fluid; shake it hard for a minute and pour it through a mesh into a white tray, and count the mites. Divide by "
+     "3 for mites per 100 bees. A sugar roll does the same without killing them: powdered sugar instead, roll it two "
+     "minutes, and shake the mites out through a mesh lid. About 2 to 3 per 100 in summer and fall means treat. Count "
+     "monthly from spring to fall."),
+    (r"\b(?:varroa|mites?)\b[^?]*\b(?:bees?|hives?|treat\w*|get rid|control\w*|kill\w*)\b|\b(?:treat\w*|get rid of)\b[^?]*\bvarroa\b",
+     "Varroa mites kill more colonies than anything else, so plan to manage them: count first (ask \"how do I do a "
+     "mite count?\") and treat when they pass about 2 to 3 mites per 100 bees in summer and fall. Treatments, each by "
+     "its label's temperatures and timing: oxalic acid (best when there's little or no brood), formic acid (works "
+     "through capped brood, within its temperature range), thymol (in warm weather), and amitraz strips for heavy "
+     "loads. Rotate them so mites don't grow resistant, keep honey supers off unless the label allows them, and wear "
+     "the gloves and respirator the acids call for. Count again a few weeks after to see it worked. The Honey Bee "
+     "Health Coalition's varroa guide is the standard reference."),
+    (r"\bqueen ?less\b|\b(?:lost|no|without (?:a|her)|missing (?:a|the|her)) queen\b|\blaying workers?\b",
+     "Signs a hive is queenless: no eggs (single eggs standing in the bottoms of cells; look with the sun over your "
+     "shoulder) and no young larvae after about a week, a loud roaring hum when you open it, restless or testier "
+     "bees, and emergency queen cells on the face of a frame. Look again in a week before deciding: a new queen may "
+     "be out mating. Several eggs to a cell, or on the cell walls, means laying workers. The fix: a frame of eggs and "
+     "young larvae from another hive (if they build queen cells on it, they were queenless), or a mated queen; a hive "
+     "with laying workers is usually best combined with a strong one."),
+    (r"\b(?:sugar (?:water|syrup)|syrup)\b[^?]*\bbees?\b|\bfeed\w*\b[^?]*\bbees?\b|\bbees?\b[^?]*\b(?:sugar (?:water|syrup)|syrup)\b",
+     "Feeding bees sugar syrup: plain white cane or beet sugar only (never brown or raw sugar, or honey from another "
+     "hive, which can carry disease). 1:1 (equal weights of sugar and water) in spring to build them up; 2:1 (twice "
+     "the sugar) in fall for winter stores. Warm the water just enough to dissolve the sugar (don't boil it), cool "
+     "it, and feed inside or on top of the hive (an entrance feeder outside invites robbing). Never with honey supers "
+     "on, or the syrup ends up in your honey."),
+    (r"\bhoney\b[^?]*\bwithout (?:an? )?extractor\b|\bcrush (?:and|&) strain\b",
+     "Honey without an extractor (crush and strain): cut the capped comb off the frame into a food-grade bucket, crush "
+     "it well with a potato masher or clean hands, and let it drain through a strainer or a nylon paint-strainer bag "
+     "into another bucket in a warm room overnight; jar the honey and render the wax that's left. The bees must "
+     "rebuild that comb, which costs them honey, so it suits top-bar hives best. Only fully capped comb, so it won't "
+     "ferment. Comb honey eaten as it is needs no straining."),
+    (r"\b(?:render\w*|melt\w*|clean\w*|process\w*)\b[^?]*\b(?:bees ?wax|wax cappings|cappings)\b",
+     "Rendering beeswax: melt the comb or cappings in water in a pot kept only for wax, gently (a double boiler or a "
+     "slow cooker; wax catches fire if it overheats, so never leave it, and never on high direct heat), then pour it "
+     "through cheesecloth or a paint-strainer bag into a container; it cools into a cake on the water with the dirt "
+     "underneath. Scrape the bottom and do it again for cleaner wax. A solar wax melter (a glass-topped box in the "
+     "sun) does it with no fire risk."),
+    (r"\b(?:plants?|flowers?|trees?|plant)\b[^?]*\b(?:for|attract\w*|feed\w*)\b[^?]*\b(?:bees|pollinators)\b|\bbee[- ]friendly\b",
+     "Plants for bees through the season (natives first; your extension office has lists for your area): spring: "
+     "willows, maples, fruit trees, dandelions, clovers. Summer: basswood (linden), sumac, sunflowers, buckwheat, "
+     "borage, lavender, mints, bee balm, coneflowers, anise hyssop. Fall: goldenrod, asters, sedum. Something in bloom "
+     "from spring to frost matters more than any one plant, and no insecticide on anything blooming."),
+    (r"\bhow far\b[^?]*\bbees?\b[^?]*\b(?:fly|travel|go|forage)\b",
+     "Honey bees usually forage within about 2 miles of the hive and up to about 5 when food is short, so they work "
+     "thousands of acres; what blooms within a mile matters most."),
+    (r"\bhow many (?:bee ?)?hives\b[^?]*\b(?:acres?|property|yard|land|lot)\b",
+     "Bees don't need acres of their own (they forage about 2 miles out), so the limit is forage and neighbors: a "
+     "hobby yard of 2 to 10 hives is common, and good country carries a few dozen to a site. Check your town's rules "
+     "(many set setbacks and limits on small lots); a 6 ft fence or hedge in front sends their flight up over "
+     "people's heads, and a water source of their own keeps them out of a neighbor's pool."),
+    (r"\bbears?\b[^?]*\b(?:hives?|bees|beehives?|apiary)\b|\b(?:hives?|bees|apiary)\b[^?]*\bbears?\b",
+     "Keeping bears out of hives: an electric fence is the one thing that works, built before a bear finds them (once "
+     "it has had honey it keeps coming): a strong charger, about 5 strands from near the ground to 4 or 5 ft, a few "
+     "feet out from the hives, well-grounded, the grass kept off the wires. Bait the wire with a dab of peanut butter "
+     "or bacon on foil so a curious bear learns on its nose. Strapping the hives together helps against raccoons and "
+     "skunks too. Never feed or approach a bear; your state's wildlife agency can help with a problem one."),
+    (r"\blangstroth\b[^?]*\btop ?bar\b|\btop ?bar\b[^?]*\blangstroth\b|\b(?:what|which) (?:kind of |type of )?(?:bee ?)?hive\b",
+     "Langstroth and top-bar hives: a Langstroth is stacked boxes of removable framed comb: the standard, so gear, "
+     "parts and help are everywhere, it gives the most honey, and an extractor spins the frames out and gives them "
+     "back. A top-bar is one long box at waist height where the bees build comb down from bars: cheap and easy to "
+     "build, no heavy lifting, but less honey, the comb is crushed to harvest, it's harder in long cold winters, and "
+     "the comb breaks easily if handled wrong in heat. For a beginner with a local club: a Langstroth."),
+    (r"\b(?:make|making|do|doing)\b[^?]*\bsplits?\b|\bsplit\w*\b[^?]*\b(?:hive|colony|bees)\b",
+     "Making a split (a walk-away split, in spring once the hive is strong and drones are flying): into a new box move "
+     "3 to 5 frames: at least one with eggs and young larvae, brood of all ages, honey and pollen, and their bees, "
+     "but not the queen (find her and keep her in the old hive). Shake in a frame or two more of young bees, give it "
+     "a feeder, and set it apart, or block it in a couple of days, so the foragers don't all fly home. The queenless "
+     "half raises a queen from the eggs: about 16 days to emerge and a few weeks to mate and lay, so look for eggs "
+     "about 4 weeks on; a mated queen bought in saves a month."),
+    (r"\bhoney\b[^?]*\b(?:leave|winter)\b",
+     BEES_WINTER),
+)
+
+
+def bee_answer(words: str) -> Optional[str]:
+    """Pure logic. Keeping bees as his words ask (`BEES`), or None; a swarm or the winter stays BEES_SWARM's and
+    BEES_WINTER's in `say`."""
+    said = str(words or "")
+    if re.search(r"\bswarm\w*\b", said, re.I):
+        return None
+    return next((answer for pattern, answer in BEES if re.search(pattern, said, re.I)), None)
+
+
 RABBIT_LITTERS_A_YEAR = (4, 5)  # bred back about 2 to 4 weeks after kindling
 RABBIT_RAISED_A_LITTER = (6, 7)  # of 6 to 8 born, the kits raised to fryers
 RABBIT_DRESSED_LB = (2, 2.5)  # a meat breed's fryer at 10 to 12 weeks
@@ -640,7 +738,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
-    have, left to the model), a dog's or cat's care or emergency (`pet_answer`) and a broody hen (`BROODY`)."""
+    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), keeping bees (`bee_answer`: starting,
+    mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`)."""
     today = today or date.today()
     said = str(words or "")
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
@@ -649,6 +748,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
     if pet:
         return pet
+    bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)
+    if bees:
+        return bees
     if _FOOD_ASKED.search(said):  # a food the table doesn't have is the model's, never a gestation or a feed figure
         return "Which animal? I don't have that food in my table of what animals can eat."
     if re.search(r"\bbroody\b|\bbrooding\b[^?]*\bhens?\b", said, re.I):
@@ -708,7 +810,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:eggs?)\b[^?]*\b(?:still good|gone bad|go bad|bad|fresh|rotten|float\w*|old)\b|\bfloat test\b", said,
                  re.I) and not re.search(r"\b(?:sell|price|cost|charge|lay\w*|hatch\w*|incubat\w*)\b", said, re.I):
         return EGGS_GOOD
-    if re.search(r"\b(?:bees?|hives?)\b[^?]*\bswarm\w*\b|\bswarm\w*\b[^?]*\b(?:bees?|hives?|tree|branch)\b", said, re.I):
+    if re.search(r"\b(?:bees?|hives?)\b[^?]*\bswarm\w*\b|\bswarm\w*\b[^?]*\b(?:bees?|hives?|tree|branch)\b|"
+                 r"\bcatch\w* (?:a |the )?swarm\b", said, re.I):
         return BEES_SWARM
     if re.search(r"\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|last|survive|be left|live|manage)\b[^?]*\bwithout (?:any )?"
                  r"(?:food|feed|water)\b", said, re.I):  # a survival sweep, 2026-12-10: it went to the model

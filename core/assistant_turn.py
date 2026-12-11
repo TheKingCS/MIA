@@ -3010,6 +3010,40 @@ _OWN_TOOLS = (
                                    r"\s*[?.!]*\s*$", re.I), True),
     # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
     # lime by the acre is core/land_rules' (a sweep, 2026-12-02: it went to the model)
+    # keeping bees and the orchard's care (a bee and orchard sweep, 2026-12-11: 30 of 40 went to the model); the tables
+    # decide (core/animal_facts.bee_answer, core/land_rules), the routes need the subject's own words
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|can|should|would) (?:i|we|you) (?:start|get started (?:with|in)|get into) (?:bee ?keeping|keeping bees|bees)|how (?:do|can) (?:i|we) become a beekeeper"
+                                r"|how much honey (?:should|do) (?:i|we) leave(?: (?:for|in) (?:the )?(?:bees|hive))?(?: for (?:the )?winter)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:treat|treat (?:my )?(?:bees|hives?) for|get rid of|control|check for) (?:varroa )?mites(?: (?:in|on) (?:my |the )?(?:bees|hives?))?|how (?:do|can|should|would) (?:i|we|you) treat for varroa(?: mites)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) do (?:a |an )?(?:mite count|alcohol wash|sugar roll)|how (?:do|can|should|would) (?:i|we|you) count (?:varroa )?mites"
+                                r"|how (?:do|can|should|would) (?:i|we|you) catch (?:a |the )?swarm(?: of (?:honey ?)?bees)?|why (?:are|do|did|is) (?:my |the )?(?:honey ?)?(?:bees|hive) (?:keep )?swarm(?:ing|ed)?"
+                                r"|how (?:do|can) (?:i|we|you) (?:know|tell) if (?:my |a |the )?(?:hive|colony|bees) (?:is|are) queen ?less|is my hive queen ?less"
+                                r"|how (?:do|can|should|would) (?:i|we|you) feed (?:my |the )?(?:honey ?)?bees(?: sugar (?:water|syrup))?|what (?:ratio|mix) (?:of )?sugar (?:water|syrup) (?:for|do) (?:i give )?(?:my )?bees"
+                                r"|how (?:do|can|should|would) (?:i|we|you) winteri[sz]e (?:a |my |the )?(?:bee ?)?hives?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:extract|get|harvest) honey without (?:an? )?extractor"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:render|melt|clean) (?:bees ?wax|wax cappings|cappings)"
+                                r"|what (?:plants|flowers|trees) (?:are good for|attract|feed|should i plant for) (?:honey ?)?bees"
+                                r"|how far (?:do|will|can) (?:honey ?)?bees (?:fly|travel|go|forage)(?: for food| to forage)?"
+                                r"|how many (?:bee ?)?hives can (?:i|we) (?:have|keep|put) (?:on|per) (?:an|one|my|a) (?:acre|property|lot)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|protect) (?:my )?(?:bee ?hives|hives|bees) (?:from|safe from) bears|how (?:do|can|should|would) (?:i|we|you) keep bears (?:away from|out of) (?:my )?(?:bee ?hives|hives|bees)"
+                                r"|what(?:'s| is) the difference between (?:a )?langstroth and (?:a )?top ?bar(?: hive)?|(?:langstroth|top ?bar) (?:or|vs\.?) (?:langstroth|top ?bar)(?: hive)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:make|do) (?:a )?split(?: (?:a|my) (?:bee ?)?hive)?|how (?:do|can|should|would) (?:i|we|you) split (?:a |my )?(?:bee ?)?hive"
+                                r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"why (?:is|isn'?t|won'?t|doesn'?t) (?:my |the |our )?(?:apple|pear|peach|plum|cherry|apricot|fruit) trees? (?:not )?(?:producing|bearing|fruiting|blooming|flowering)(?: (?:any )?(?:fruit|apples|pears|peaches))?"
+                             r"|my (?:apple|pear|peach|plum|cherry|apricot|fruit) trees? (?:isn'?t|won'?t|doesn'?t|never) (?:producing|bearing|fruiting|produce|bear|fruit)(?: (?:any )?fruit)?"
+                             r"|when (?:do|should) (?:i|we|you) spray (?:my |the )?(?:apple|pear|peach|plum|cherry|apricot|fruit) trees?|what(?:'s| is) the spray (?:schedule|calendar) for (?:apple|pear|peach|plum|cherry|apricot|fruit) trees?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:protect|keep) (?:my |the |young )?(?:apple|pear|peach|plum|cherry|apricot|fruit) trees? (?:from|safe from) deer|how (?:do|can|should|would) (?:i|we|you) keep deer (?:off|away from|out of) (?:my )?(?:apple|pear|peach|plum|cherry|apricot|fruit) trees?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) thin (?:my )?(?:apples|pears|peaches|plums|fruit)(?: on (?:the|my) trees?)?"
+                             r"|what (?:fruit trees|fruit) (?:grow|will grow|do well|can i grow) in zone \d+"
+                             r"|do (?:apple|pear|cherry|plum) trees need (?:a )?(?:pollinator|another tree|two trees|cross[- ]pollination)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) plant (?:a )?bare[- ]?root (?:fruit )?trees?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) (?:fix|treat|stop|get rid of|deal with) fire ?blight|what (?:do i do about|is) fire ?blight"
+                             r"|why (?:are|is) (?:my )?(?:peaches|plums|cherries|nectarines|apricots) rotting(?: on the tree)?"
+                             r"|how (?:do|can|should|would) (?:i|we|you) make (?:apple )?cider|how (?:do|can|should|would) (?:i|we|you) press (?:apples|cider)"
+                             r"|how (?:do|can|should|would) (?:i|we|you) propagate grape(?:s|vines?)?|how (?:do|can|should|would) (?:i|we|you) (?:root|start|grow) grape(?:s|vines?)? from cuttings"
+                             r")\s*[?.!]*\s*$", re.I), True),
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how deep (?:should|does|do|must) (?:a|my|the|our) root ?cellar "
                              r"(?:be|go)|what depth (?:should|for) (?:a|my|the) root ?cellar(?: be)?)\s*[?.!]*\s*$", re.I),
      True),

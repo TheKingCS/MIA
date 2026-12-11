@@ -6,7 +6,9 @@ The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the m
 his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter
 cover crops and when they go in, grafting (a tree's spacing and years to fruit are core/orchard's), a swale, a pond's depth and
 its fish, a greenhouse's size, and keeping the harvest (potatoes, sweet potatoes, squash, roots, apples: each its own
-cure and keeping, ahead of the Gardening course's general lesson, core/lesson_answer).
+cure and keeping, ahead of the Gardening course's general lesson, core/lesson_answer). The orchard's care (2026-12-11): a fruit tree
+that won't fruit, spraying, deer, thinning, fruit for a cold zone, pollinators, a bare-root tree, fire blight, brown
+rot, sweet cider and grape cuttings.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -107,6 +109,79 @@ RULES = (
      "A first greenhouse: about 10 by 12 to 12 by 20 ft for a family's starts and a few winter beds; buy the size up "
      "from what you think (everyone fills it), since a bigger one holds its heat better. Long side facing south, a door "
      "and vents at both ends, and a path down the middle with beds about 3 ft wide on the sides."),
+    # the orchard's care (a bee and orchard sweep, 2026-12-11: each went to the model)
+    (r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\b(?:not|no|never|won'?t|doesn'?t|isn'?t)\b[^?]*"
+     r"\b(?:fruit\w*|produc\w*|bear\w*|bloom\w*|flower\w*|apples|pears|peaches)\b",
+     "A fruit tree that won't fruit, the usual reasons in order: too young (apples on standard roots take 6 to 10 "
+     "years, dwarfs 2 to 4: ask \"how long until apple trees bear?\"), no pollinator (most apples need another "
+     "variety blooming at the same time within about 100 ft; a crabapple counts), too much nitrogen (lush green "
+     "growth and no blossoms: stop feeding it, and the lawn fertilizer near it), too much shade (it needs 6 to 8 hours "
+     "of sun), hard pruning that cut off the fruiting spurs, a late frost that killed the blossoms, or bearing every "
+     "other year (thin the fruit in the heavy year)."),
+    (r"\b(?:spray\w*)\b[^?]*\b(?:fruit|apple|pear|peach|plum|cherry)\s+trees?\b|\b(?:fruit|apple|peach)\s+trees?\b[^?]*\bspray\w*\b|"
+     r"\bspray (?:schedule|calendar)\b",
+     "Spraying fruit trees, the usual calendar (your extension office's spray guide has your area's, and the label "
+     "rules every product): dormant oil in late winter before the buds break, for scale and mite eggs; copper or lime "
+     "sulfur at bud swell where diseases need it; nothing while it's in bloom (it kills the bees); then after the "
+     "petals fall, the insect and disease sprays every 7 to 14 days as the label says, stopping its listed days "
+     "before harvest. Many backyard growers spray far less: resistant varieties, fallen fruit and leaves cleaned up, "
+     "and apples bagged, which stops most pests without any spray."),
+    (r"\bdeer\b[^?]*\b(?:fruit|apple|pear|peach|plum|cherry|young)\s+trees?\b|\b(?:fruit|apple|young)\s+trees?\b[^?]*\bdeer\b",
+     "Protecting fruit trees from deer: a fence is the only sure way: 8 ft round the orchard (they jump lower), or a "
+     "cage of welded wire 5 ft tall round each young tree, a few feet out from the trunk. Tree guards or spiral wraps "
+     "stop bucks rubbing in the fall and rabbits and voles gnawing at the base. Repellents (egg-based sprays, soap) "
+     "help a little and need renewing after rain. Once the lowest branches are above about 6 ft, deer mostly browse "
+     "the low growth."),
+    (r"\bthin\w*\b[^?]*\b(?:apples|pears|peaches|plums|fruit(?:lets)?)\b",
+     "Thinning apples: about 4 to 6 weeks after bloom, when the fruitlets are marble to dime size, twist off all but "
+     "one in each cluster (keep the biggest, best-shaped one), leaving about 6 to 8 inches between apples along a "
+     "branch. It looks drastic, but it gives bigger, better apples, branches that don't break, and a crop every year "
+     "instead of every other year. Pears the same; peaches about 6 to 8 inches apart."),
+    (r"\b(?:fruit|apple|pear|peach|cherry|plum)\s+trees?\b[^?]*\bzone \d+\b|\bzone \d+\b[^?]*\bfruit\b",
+     "Fruit for a cold-winter zone, around zone 5 or 6 (winters to about -10 F to -20 F): apples (almost any), pears "
+     "(European and Asian), sour cherries and most sweet cherries, plums (European, Japanese and American), peaches "
+     "and nectarines in the cold-hardy varieties (late frosts are their risk), apricots (their bloom often gets "
+     "frosted), American persimmons, pawpaws, hardy kiwi, and figs only with winter protection. Choose varieties by "
+     "chill hours and disease resistance; your extension office's fruit list for your area is the best guide."),
+    (r"\b(?:apple|pear|cherry|plum|fruit)\s+trees?\b[^?]*\b(?:pollinat\w*|cross[- ]pollinat\w*|another tree|two trees|self[- ]"
+     r"(?:fertile|pollinat\w*))\b|\bpollinat\w*\b[^?]*\b(?:apple|pear|cherry|plum)\s+trees?\b",
+     "Most apple trees need a pollinator: another apple variety (or a crabapple) blooming at the same time, within "
+     "about 50 to 100 ft, with bees around. A few are partly self-fertile, but even they crop better with a partner. "
+     "Triploid varieties (Jonagold, Mutsu, Gravenstein) make poor pollen, so they need two others. Most pears and "
+     "sweet cherries need a partner too; sour cherries, most peaches and some plums don't. A nursery's pollination "
+     "chart shows which bloom together."),
+    (r"\bbare[- ]?root\b",
+     "Planting a bare-root tree, in early spring while it's dormant: soak the roots in water a few hours and never "
+     "let them dry out. Dig a hole wider than the roots and only as deep as they are, make a cone of soil in the "
+     "middle and spread the roots over it, so the graft union (the bump near the base) sits 2 to 3 inches above the "
+     "ground. Backfill with the soil you dug, no fertilizer in the hole, firm it and water it in well. Mulch a wide "
+     "ring kept a few inches off the trunk, water weekly the first year, and stake a dwarf."),
+    (r"\bfire ?blight\b",
+     "Fire blight, a bacterial disease of apples and pears (shoots wilt into a shepherd's crook and blacken as if "
+     "burned): cut the infected branches out 8 to 12 inches below the dead part, into healthy wood, in dry weather "
+     "(best in winter); wipe the pruners with 70% alcohol or 10% bleach between every cut, and burn or bin the "
+     "cuttings. To prevent it: no heavy nitrogen or hard pruning (soft new growth catches it), copper at bud break, "
+     "and a bloom-time spray where your extension office advises it in warm, wet weather; resistant varieties for "
+     "new trees."),
+    (r"\b(?:peaches|plums|cherries|nectarines|apricots)\b[^?]*\b(?:rot\w*|mold\w*|brown spots?|mumm\w*)\b|\bbrown rot\b",
+     "Stone fruit rotting on the tree is most often brown rot, a fungus: brown spots that spread with tan powdery "
+     "tufts, then the fruit shrivels into a mummy. Pick off and destroy every rotten and mummified fruit, on the tree "
+     "and the ground (it overwinters on them); prune to an open center so the tree dries fast; thin the fruit so none "
+     "touch; and spray a fungicide labeled for brown rot at bloom and before harvest as your extension office's guide "
+     "says. Insect damage lets it in, so keep fruit moths and curculio down too."),
+    (r"\b(?:make|making|press\w*)\b[^?]*\b(?:apple )?cider\b(?![^?]*\bvinegar\b)",
+     "Sweet apple cider: wash a mix of apples (sweet ones with some tart ones for flavor; no rotten ones, and "
+     "windfalls only if clean and fresh), grind them to a pulp (a fruit grinder or a food processor), and press the "
+     "pulp in a cider press or wrapped in cloth under weight; a bushel makes about 3 gallons. Keep it in the fridge "
+     "and drink it within about a week, freeze it, or heat it to 160 F to pasteurize it: raw cider can carry E. "
+     "coli, so children, older people and anyone pregnant should only have it pasteurized."),
+    (r"\b(?:propagat\w*|root\w*|start\w*|grow\w*)\b[^?]*\bgrape(?:s|vines?)?\b[^?]*\b(?:cuttings?|from)\b|\bpropagat\w*\b[^?]*\bgrape",
+     "Propagating grapes from hardwood cuttings: in late winter while dormant, cut pencil-thick canes from last "
+     "year's growth into pieces with 3 or 4 buds, the bottom cut just below a bud and the top an inch above one (so "
+     "you know which end is up). Keep them cold and damp until spring, then plant them in loose soil or pots with "
+     "only the top bud above the surface and keep them moist; most root by summer. Plant out the next spring. "
+     "Layering works too: bury a low cane still on the vine, and cut it free once it roots. Where phylloxera is a "
+     "problem, grapes go on resistant rootstock: ask your extension office."),
 )
 
 
