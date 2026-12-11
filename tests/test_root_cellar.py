@@ -8,7 +8,8 @@ drainage, a vent, and an old freezer's refrigerant and latch so no child is shut
 gives it; each crop's keeping (apples kept apart, onions and squash never in one); the routes that bring his words
 here, never what one is, a kit, a basement or a bare "how do I build one?" (the general answer's); a sweep of
 keeping questions (what goes in one, two crops together, all winter or underground, sprouting potatoes, a cellar
-too warm) answered from its storage table, and winter words about anything else left alone; and the cellar on the Salvage tab and in the junk pile.
+too warm) answered from its storage table, and winter words about anything else left alone; a dead freezer, pallets or a
+glass door asked about reaching the parts card, never a repair; and the cellar on the Salvage tab and in the junk pile.
 """
 
 from types import SimpleNamespace
@@ -91,3 +92,15 @@ def test_a_sweep_of_keeping_questions_reaches_rig_cellar_from_its_storage_table(
                                    "i went without a fridge for a week", "the underground railroad"])
 def test_winter_and_underground_words_about_anything_else_stay_out_of_rig_cellar(words):
     assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "rig_cellar"
+
+
+@pytest.mark.parametrize("words", ["i have an old freezer that doesnt work, what can i do with it",
+                                   "we have a stack of pallets, what can we build with them",
+                                   "i have an old sliding glass door, what can i make with it"])
+def test_a_dead_freezer_pallets_or_a_glass_door_asked_about_reach_the_parts_card(words):
+    assert assistant_turn._own_tool_for(SimpleNamespace(), words)[0] == "salvage_part"
+
+
+def test_a_broken_freezer_asked_about_as_a_repair_never_reaches_the_parts_card():
+    assert (assistant_turn._own_tool_for(SimpleNamespace(), "my freezer is broken what do i do") or ("",))[0] \
+        != "salvage_part"

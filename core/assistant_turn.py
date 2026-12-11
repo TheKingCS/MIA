@@ -3957,7 +3957,11 @@ _OWN_TOOLS = (
                                 r"(?=[^?]{0,120}\bwhat (?:can|could|should) (?:i|we) (?:use|do|make|build)))\b[^?]{0,80}\b(?:pumps?|motors?|"
                                 r"batter(?:y|ies)|barrels?|drums?|totes?|ibcs?|radiators?|water heaters?|treadmills?|"
                                 r"washing machines?|microwaves?|compressors?|satellite dish(?:es)?|solar panels?|18650s?|"
-                                r"lithium cells?|propane (?:tanks?|bottles?|cylinders?)|transformers?|alternators?)\b"
+                                r"lithium cells?|propane (?:tanks?|bottles?|cylinders?)|transformers?|alternators?|"
+                                # the root cellar's and the dryer's parts (2026-12-11: "I have an old freezer that
+                                # doesn't work, what can I do with it" had gone to the model)
+                                r"freezers?|fridges?|refrigerators?|sliding glass doors?|old windows?|pallets?|"
+                                r"window screens?|roofing tin|corrugated (?:metal|tin|roofing))\b"
                                 r"[^?]{0,80}\s*[?.!]*\s*$", re.I), True),
     # a well's and a house's water system (core/water_system, a sweep 2026-12-02), only for a figure its table has
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size (?:pressure tank|pipe|water line|pump)[^?]{0,50}?|how big (?:a |of a )?"
