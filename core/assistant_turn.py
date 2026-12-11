@@ -4700,6 +4700,40 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # solar, batteries and generators, a second round (an off-grid power sweep two, 2026-12-11: 25 of 40 went to the
+    # model); core/offgrid_rules decides
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) the difference between (?:a )?(?:pure|true) sine and (?:a )?modified sine(?: inverters?)?"
+        r"|(?:pure|true) sine or modified sine(?: inverter)?"
+        r"|can (?:i|we|you) run (?:a |my |the )?(?:chest |upright )?(?:freezer|fridge|refrigerator) (?:on|off) "
+        r"(?:solar|(?:a |my )?batter(?:y|ies)|(?:a |my )?power station)"
+        r"|how (?:do|should) (?:i|we|you) size (?:a |my |the )?battery bank|how big (?:a |should my )?battery bank"
+        r"(?: do i need| be)?"
+        r"|(?:lithium|lifepo4) or lead[- ]acid(?: batter(?:y|ies))?(?: for solar)?"
+        r"|what(?:'s| is| are) (?:a )?(?:lifepo4|lfp|lithium iron phosphate)(?: batter(?:y|ies))?"
+        r"|how (?:deep|far|low) (?:can|should) (?:i|we|you) (?:discharge|drain|run down) (?:a |my )?(?:lead[- ]acid |"
+        r"lithium |lifepo4 )?batter(?:y|ies)"
+        r"|how (?:do|should) (?:i|we|you) (?:add water to|water|top (?:off|up)) (?:my |the )?(?:flooded |lead[- ]acid |"
+        r"golf cart )?batter(?:y|ies)"
+        r"|how (?:do|should) (?:i|we|you) equali[sz]e (?:my |the )?batter(?:y|ies)"
+        r"|why (?:are|is) (?:my |the )?batter(?:y|ies)(?: bank)? not (?:holding|keeping) (?:a )?charge"
+        r"|(?:which|what) (?:way|direction) should (?:my |the )?solar panels? (?:face|point)"
+        r"|what angle should (?:my |the )?solar panels? be(?: at| tilted)?"
+        r"|how (?:do|should) (?:i|we|you) clean (?:my |the )?solar panels?"
+        r"|do solar panels? work (?:in (?:the )?(?:winter|cold|snow)|on cloudy days|when it'?s cloudy|in clouds)"
+        r"|what(?:'s| is) (?:a )?(?:watt[- ]hours?|kilowatt[- ]hours?|kwh)"
+        r"|how (?:do|can) (?:i|we|you) (?:convert|change) watts (?:to|into) amps"
+        r"|what(?:'s| is) (?:a )?(?:transfer switch|generator interlock|breaker interlock)"
+        r"|can (?:i|we|you) back ?feed (?:my |the )?house[^?]*"
+        r"|how (?:do|should) (?:i|we|you) store (?:gas|gasoline|fuel) for (?:a |my |the )?generator"
+        r"|(?:an? )?inverter generators? or (?:a )?(?:regular|conventional|normal|open[- ]frame) generators?"
+        r"|how (?:do|should) (?:i|we|you) ground (?:a |my |the )?(?:portable )?generator"
+        r"|what can (?:i|we|you) run on (?:a |my )?\d[\d,]* ?(?:watt|w) generator"
+        r"|how (?:do|should) (?:i|we|you) keep (?:my |the )?batter(?:y|ies)(?: bank)? warm(?: in (?:the )?winter)?"
+        r"|where should (?:i|we) (?:put|keep|install) (?:my |the |a )?battery bank"
+        r"|how (?:do|can) (?:i|we|you) (?:reduce|cut|lower) (?:my |our )?(?:power|electricity|energy) use"
+        r"(?: off[- ]grid)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # tractors, implements and small engines, a second round (an equipment sweep two, 2026-12-11: 21 of 40 went to
     # the model); core/equipment_rules decides
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:a )?(?:three|3)[- ]point (?:hitch|linkage)|how (?:do|can|should) (?:i|we|you) (?:adjust|set|raise|lower) (?:a |my |the |our )?(?:bush ?hog|brush ?hog|rotary cutter)(?:'s)? (?:cutting )?height|how (?:do|can|should) (?:i|we|you) (?:adjust|set|raise|lower) (?:the )?(?:cutting )?height (?:on|of) (?:a |my |the |our )?(?:bush ?hog|brush ?hog|rotary cutter)|what size (?:bush ?hog|brush ?hog|rotary cutter) (?:for|do (?:i|we) need for|should (?:i|we) get for) (?:a |my |the |our )?tractor|why won'?t (?:a |my |the |our )?(?:diesel|tractor|diesel tractor|diesel truck) start (?:in|when it'?s) (?:the )?cold|what(?:'s| is) gell?ed diesel|how (?:do|can|should) (?:i|we|you) check (?:a |my |the |our )?tractor(?:'s)? hydraulic (?:fluid|oil)|how (?:do|can|should) (?:i|we|you) (?:change|replace|fix) (?:a |my |the |our )?tractor tire|what(?:'s| is) (?:a )?(?:front[- ]end )?loader(?: bucket)?|how (?:do|can|should) (?:i|we|you) use (?:a |my |the |our )?box (?:blade|scraper)|how (?:do|can|should) (?:i|we|you) (?:level|grade|fix) (?:a |my |the |our )?(?:gravel )?drive ?way with (?:a |my |the |our )?box blade|what(?:'s| is) (?:a )?(?:rear|grader|landscape) blade(?: used for| for)?|how (?:do|can|should) (?:i|we|you) till with (?:a |my |the |our )?tractor|what(?:'s| is) (?:a )?dis[ck] (?:harrow|plow)|how (?:do|can|should) (?:i|we|you) plow (?:a |my |the |our )?(?:field|garden|pasture|ground)|how (?:do|can|should) (?:i|we|you) clean (?:a |my |the |our )?carb(?:urett?or)?(?: on (?:a |my |the |our )?(?:small engine|lawn ?mower|mower|weed ?eater|chain ?saw|generator|snow ?blower|tiller))?|how (?:do|can|should) (?:i|we|you) (?:re-?string|re-?spool|put (?:new )?line (?:on|in)) (?:a |my |the |our )?(?:weed ?eater|weed ?wacker|string trimmer|trimmer)|how (?:do|can|should) (?:i|we|you) fix (?:a |my |the |our )?log splitter (?:that )?(?:won'?t|doesn'?t) (?:split|push)|what size log splitter (?:do (?:i|we) need|should (?:i|we) (?:get|buy))|how (?:do|can|should) (?:i|we|you) start (?:a |my |the |our )?snow ?blower|why (?:won'?t|doesn'?t|isn'?t) (?:a |my |the |our )?snow ?blower (?:throw(?:ing)?|blow(?:ing)?) (?:snow|anything)?|what(?:'s| is) ethanol[- ]free (?:gas|fuel|gasoline))\s*[?.!]*\s*$", re.I), True),

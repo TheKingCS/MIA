@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2448 files, 503,161 lines; 2448 files describe themselves; 26,158 of 26,304 classes and functions are documented.
+2449 files, 503,408 lines; 2449 files describe themselves; 26,162 of 26,308 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 278,030 lines; 12,575 of 12,653 classes and functions documented
+908 files, 278,207 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1121 files, 139,644 lines; 11,143 of 11,211 classes and functions documented
+1122 files, 139,714 lines; 11,147 of 11,215 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1842,6 +1842,7 @@
 - `tests/test_offered_phrase.py`: A plain go-ahead to her own offer runs the words she said to say (core/conversation_state.offered_phrase, the live sweep 2026-11-26): only an offer she'd carry out, only one, never an undo, stop or delete. *(1 undocumented)*
 - `tests/test_offgrid_cost.py`: "What would it cost to go fully off grid?" in code (core/offgrid_cost.py; a sweep, 2026-12-01: it went to the model): the route takes the cost questions and leaves the next step and a load's running cost to theirs; the power is sized from his words' kWh, else his essentials said as only those; a par
 - `tests/test_offgrid_path.py`: Off-grid water and power (core/offgrid_path.py): the course is whole and his words find it; its tank check passes from the tank levels he's logged (the data logger's water: series), never his say-so; its safety lines are in its lessons; and it's the Water and power area's course on My Homestead.
+- `tests/test_offgrid_power_sweep_two.py`: An off-grid power sweep two (2026-12-11): forty solar, battery and generator questions through whole turns; twenty-five had gone to the model.
 - `tests/test_offline_library.py`: Her offline library (core/offline_library.py, core/pack_index.py; Zac, 2026-11-22): the chosen packs and their sets, Kiwix's catalog read, a download resumed and checked against Kiwix's own hash (a wrong one never installed), one runner at a time, the older version replaced, her own index for packs 
 - `tests/test_offline_library_fallback.py`: With no packs or nothing matching (the live sweep, 2026-11-25), the offline library's look-up tells the model to answer from what it knows, never a sentence about "her library" said to him as the answer. And "what should I plant in the spring?", which the model had answered from nothing, is what's d
 - `tests/test_offline_maps.py`: Vector offline maps (core/offline_maps.py): names, the box around waypoints, a map file's header, the cut.

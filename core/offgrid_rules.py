@@ -23,7 +23,11 @@ batteries a 12 V bank needs for it are worked out from its watts (`_inverter_ban
 And (a preparedness sweep, 2026-12-11, `PREPARE`, checked first) a go-bag, a power outage, a generator's safety and
 place, a tornado, a flood, an earthquake, water in the wild, storing propane, how much food to store, what lasts
 longest, rotating it, a winter car kit, a family emergency plan, documents to keep, storing batteries and getting
-ready for wildfire.
+ready for wildfire. And (an off-grid power sweep two, 2026-12-11, `POWER`, checked before winter's) pure against
+modified sine, a freezer on solar, sizing a battery bank, LiFePO4, how deep to discharge, watering and equalizing
+flooded batteries, a bank that won't hold a charge, which way and at what angle panels go, cleaning them, solar in
+winter and clouds, a watt-hour, watts to amps, a transfer switch, never backfeeding, inverter against conventional
+generators, grounding one, what a generator runs, a bank in the cold and where to put it, and using less.
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
 battery's runtime and a panel's size are core/power_sums'. Read only.
@@ -709,6 +713,142 @@ PREPARE = (
 )
 
 
+# solar, batteries and generators, a second round (an off-grid power sweep two, 2026-12-11), checked before
+# WINTER and PREPARE so a battery bank's winter isn't answered as a drawer of AAs
+POWER = (
+    (r"\b(?:pure|true) sine\b|\bmodified sine\b",
+     "Pure sine against modified sine inverters: a pure sine inverter makes power as clean as the grid's, so "
+     "anything runs on it. A modified sine one is cheaper but its stepped wave makes motors, fridges and fans run "
+     "hot and hum, can upset CPAP machines, chargers, clocks, dimmers and some medical gear, and wastes power. For a "
+     "fridge, freezer, pump or anything with electronics, buy pure sine; modified sine is fine for lights, heaters "
+     "and simple tools."),
+    (r"\b(?:fridge|refrigerator|freezer)s?\b[^?]*\b(?:on|off|from|with) (?:solar|(?:a |my )?(?:battery|batteries|"
+     r"inverter|power station))\b|\b(?:solar|power station)\b[^?]*\b(?:run|power)\b[^?]*\b(?:fridge|refrigerator|"
+     r"freezer)",
+     "A fridge or freezer on solar: yes, it's one of the best uses. A modern chest freezer uses about 0.5 to 1 kWh a "
+     "day and an upright fridge about 1 to 2, so look at its yellow EnergyGuide label (kWh a year, divided by 365). "
+     "Plan on about 400 to 600 W of panels and 2 to 3 kWh of battery for a small efficient freezer, a pure sine "
+     "inverter sized for its start-up surge (about 3 to 5 times its running watts), and a shaded, cool spot for it. "
+     "A chest freezer can be turned into a very thrifty fridge with an outside thermostat."),
+    (r"\b(?:size|how big|how many batter(?:y|ies))\b[^?]*\bbattery bank\b|\bbattery bank\b[^?]*\b(?:size|how big)\b",
+     "Sizing a battery bank: add up the watt-hours you use in a day (each thing's watts times its hours), multiply "
+     "by the days you want to ride out without sun (2 to 3 is usual), then divide by how deep the battery may go: "
+     "about 0.8 for lithium (LiFePO4), 0.5 for lead-acid. Divide that by the bank's voltage for amp-hours. For "
+     "example, 2,000 Wh a day for 2 days on lithium is 5,000 Wh, about 400 Ah at 12 V or 100 Ah at 48 V. Above about "
+     "2,000 W of load, a 24 V or 48 V bank keeps the wires and fuses sane."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\b(?:lifepo4|lfp|lithium iron phosphate)\b",
+     "LiFePO4 (lithium iron phosphate, LFP) is the lithium battery used for solar and RVs: about 3,000 to 6,000 "
+     "cycles, usable to about 80 to 90% of its rating, half the weight of lead-acid, no watering or gassing, and far "
+     "less prone to fire than the lithium in phones. It costs more up front and must not be charged below freezing "
+     "(32 F) unless it has a heater; its built-in BMS protects it. It needs a charger and controller set for "
+     "lithium."),
+    (r"\b(?:how (?:deep|far|low)|depth of discharge|dod)\b[^?]*\b(?:discharge|drain|run down|batter(?:y|ies))\b",
+     "How deep to discharge: a lead-acid battery lasts longest kept above about 50% (around 12.2 V at rest on a 12 V "
+     "battery), and taking it to empty often cuts its life to a few hundred cycles; recharge it fully soon after. "
+     "LiFePO4 can go to about 10 to 20% every day without harm. Never leave lead-acid sitting discharged: it "
+     "sulfates and loses capacity."),
+    (r"\b(?:water|refill|top (?:off|up))\b[^?]*\b(?:flooded|lead[- ]acid|wet[- ]cell|golf cart|forklift) batter(?:y|ies)\b|"
+     r"\bbatter(?:y|ies)\b[^?]*\b(?:add|need) (?:distilled )?water\b",
+     "Watering flooded batteries: check monthly, after a full charge (the level rises as it charges), and top each "
+     "cell with distilled water only to about 1/8 inch below the fill well's bottom, with the plates always covered. "
+     "Never tap water or acid. Wear goggles and gloves, keep flames and sparks away (they give off hydrogen), and "
+     "have baking soda and water at hand for spills."),
+    (r"\bequali[sz](?:e|ing|ation)\b[^?]*\bbatter",
+     "Equalizing batteries: only for flooded lead-acid (never sealed AGM, gel or lithium). It's a controlled "
+     "overcharge, about 15 to 15.5 V on a 12 V bank for 1 to 3 hours, that stirs the acid and knocks off sulfate. "
+     "Start from full, check the water first, vent the room, keep sparks away, and stop when the specific gravity "
+     "stops rising. Monthly or when cells read uneven; follow the battery maker's numbers first."),
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:not|won'?t|doesn'?t|don'?t) (?:hold(?:ing)?|keep(?:ing)?) (?:a |their )?charge\b",
+     "Batteries not holding a charge: first charge fully and let them rest a few hours, then check each one's "
+     "voltage (a 12 V lead-acid should rest at 12.6 to 12.8; under 12.4 after rest is weak). Look for loose or "
+     "corroded terminals, low water in flooded ones, a charger or controller set for the wrong type, and one bad "
+     "battery dragging a bank down (test each alone). Sulfated lead-acid batteries that sat flat often can't be "
+     "saved. Replace a bank all together, never one new battery among old ones."),
+    (r"\b(?:which (?:way|direction)|face|facing|point)\b[^?]*\bsolar panels?\b|\bsolar panels?\b[^?]*\b(?:which (?:way|"
+     r"direction)|face|facing)\b",
+     "Solar panels face true south in the northern hemisphere (true north in the southern), not magnetic south: "
+     "check your compass's declination. Up to about 20 degrees east or west loses little; facing west shifts power "
+     "to the afternoon. Shade matters more than direction: even a branch over one panel can drag the whole string "
+     "down, so watch the spot through the day, and in winter when the sun is low."),
+    (r"\b(?:angle|tilt|pitch)\b[^?]*\bsolar panels?\b|\bsolar panels?\b[^?]*\b(?:angle|tilt)\b",
+     "Solar panel angle: about your latitude for the best all year. Tilt steeper, latitude plus about 15 degrees, "
+     "for the most in winter (and to shed snow), or flatter, latitude minus 15, for summer. Adjustable mounts "
+     "changed twice a year gain about 5%; a roof's own pitch is usually close enough."),
+    (r"\bclean(?:ing)?\b[^?]*\bsolar panels?\b",
+     "Cleaning solar panels: rain does most of it, so clean when dust, pollen or bird droppings build up, in the "
+     "early morning or evening when they're cool. Plain water and a soft brush or sponge, mild soap if needed; never "
+     "a pressure washer, abrasive pads or harsh cleaners. Do it from the ground with a long-handled brush where you "
+     "can, never on a wet roof."),
+    (r"\bsolar (?:panels? )?(?:work|make (?:power|electricity))\b[^?]*\b(?:winter|cold|snow|cloud\w*|overcast|rain\w*)\b|"
+     r"\b(?:winter|cloudy|overcast)\b[^?]*\bsolar\b[^?]*\bwork",
+     "Solar panels do work in winter and in clouds, but less. Cold itself helps (panels are more efficient cold), "
+     "but the days are short and the sun low, so expect about a third to half of summer's output. Overcast cuts "
+     "output to about 10 to 25%, thin clouds less. Snow blocks them until it slides off (a steep tilt helps). Size "
+     "the battery bank and panels for winter, or keep a generator for long gray spells."),
+    (r"\bwhat(?:'s| is| are) (?:a )?(?:watt[- ]hours?|kilowatt[- ]hours?|kwh|wh)\b",
+     "A watt-hour (Wh) is energy: one watt used for one hour. A 100 W bulb on for 10 hours uses 1,000 Wh, which is "
+     "one kilowatt-hour (kWh), the unit on a power bill. Watts are how fast power is used; watt-hours are how much "
+     "over time, which is what batteries are rated in (a 12 V, 100 Ah battery holds about 1,200 Wh)."),
+    (r"\b(?:convert|change|turn|figure)\b[^?]*\bwatts?\b[^?]*\bamps?\b|\bamps?\b[^?]*\bto watts?\b|\bwatts? to amps?\b",
+     "Watts to amps: amps = watts divided by volts. A 1,200 W heater draws 10 A at 120 V, but 100 A from a 12 V "
+     "battery through an inverter (plus about 10% for the inverter's losses). Watts = volts times amps, so the same "
+     "power at a higher voltage needs fewer amps and thinner wire."),
+    (r"\bwhat(?:'s| is| are) (?:a |an )?(?:manual |automatic )?(?:transfer switch|interlock)",
+     "A transfer switch connects a generator to chosen house circuits while cutting them off from the grid, so "
+     "the generator can never feed power back down the line (which can kill a lineworker and burn out the "
+     "generator when power returns). A manual one is a small panel of switches; an automatic one starts a standby "
+     "generator itself. A breaker interlock kit does the same job on the main panel more cheaply. A licensed "
+     "electrician installs either, usually with a permit."),
+    (r"\bback ?feed|\bsuicide cord\b|\b(?:male[- ]to[- ]male|double[- ]male)\b|\bgenerator\b[^?]*\b(?:dryer|wall) "
+     r"(?:outlet|plug|receptacle)",
+     "Never backfeed a house through a dryer or wall outlet with a double-male cord. It sends power out to the "
+     "lines, where it can kill a lineworker, it leaves live bare prongs on the cord, and when grid power returns it "
+     "can wreck the generator or start a fire. It's illegal almost everywhere. The safe ways: an inlet box with a "
+     "transfer switch or breaker interlock put in by an electrician, or extension cords from the generator straight "
+     "to the things you need."),
+    (r"\binverter generators?\b[^?]*\b(?:or|vs\.?|versus|against)\b|\b(?:or|vs\.?|versus)\b[^?]*\binverter generators?\b|"
+     r"\bwhat(?:'s| is)\b[^?]*\binverter generator\b",
+     "Inverter generator against a regular one: an inverter generator makes clean power safe for electronics, "
+     "throttles down with the load so it's quieter and uses far less fuel, and is lighter, but costs more per watt "
+     "and tops out around 2,000 to 4,000 W (two can be paralleled). A conventional open-frame generator gives more "
+     "watts for the money for running a well pump, freezer and house circuits, but is loud and thirsty. For "
+     "computers, a fridge's electronics and quiet, inverter; for big loads cheaply, conventional."),
+    (r"\bground(?:ing)?\b[^?]*\b(?:portable )?generator\b|\bgenerator\b[^?]*\bground(?:ing| rod)\b",
+     "Grounding a portable generator: most need no ground rod when used on their own with cords plugged into the "
+     "generator, because the frame is bonded inside (the manual says so). It does need one when it feeds a building "
+     "through a transfer switch that switches the neutral, or when the manual calls for it: an 8 ft copper rod "
+     "driven by the generator, with 10 or 12 gauge copper wire to its grounding lug. Follow the manual and your "
+     "electrician; never ground it to a gas line."),
+    (r"\bwhat (?:can|will|could) (?:i |a |my )?(?:run|power)\b[^?]*\b\d[\d,]* ?(?:watt|w)\b[^?]*\bgenerator\b|"
+     r"\b\d[\d,]* ?(?:watt|w) generator\b[^?]*\b(?:run|power)\b",
+     "What a generator runs: add the running watts of everything on at once and keep it under about 80% of the "
+     "generator's running rating, then make sure the biggest motor's start-up surge (2 to 3 times its running "
+     "watts) fits under the peak rating, starting the biggest load first. About 2,000 W runs a fridge (about 700 "
+     "running, 2,000 to start), lights, phones, a TV and a fan, or a small space heater alone; not a well pump, "
+     "electric water heater, central AC or electric stove. Tell me the generator's watts and what you'd run, and I "
+     "can add it up."),
+    (r"^(?![^?]*\b(?:car|truck|phone|aa|aaa)\b)[^?]*\b(?:keep|warm|protect|heat)\b[^?]*\bbatter(?:y|ies)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
+     r"\bbattery bank\b[^?]*\b(?:winter|cold|freez\w*)\b",
+     "A battery bank in winter: lead-acid loses capacity in the cold (about half near 0 F) and a discharged one can "
+     "freeze and crack, so keep it charged and insulated, in a box off the cold floor, and vented. LiFePO4 must not "
+     "be charged below 32 F unless it has a built-in heater, so keep it in the heated space or a heated, insulated "
+     "box. Aim for about 50 to 80 F. Never a space heater in a battery box."),
+    (r"\bwhere\b[^?]*\b(?:put|keep|place|install|mount)\b[^?]*\bbattery bank\b|\bbattery bank\b[^?]*\bwhere\b",
+     "Where to put a battery bank: as close to the inverter as you can (short, thick cables), somewhere dry, "
+     "50 to 80 F, off a concrete floor, out of reach of children and pets, and never in a living or sleeping space "
+     "if it's flooded lead-acid (they give off hydrogen: vent the box up and out). Lithium is cleaner but still "
+     "wants a fused main disconnect, a fire-resistant spot and clearance around it. A garage, utility room or "
+     "insulated shed is usual; your local code may set more."),
+    (r"\b(?:reduce|cut|lower|save)\b[^?]*\b(?:power|electricity|energy) (?:use|usage|bill)?\b[^?]*\b(?:off[- ]grid|"
+     r"solar|batter(?:y|ies))\b|\boff[- ]grid\b[^?]*\b(?:reduce|cut|lower|save)\b[^?]*\b(?:power|electricity|energy)\b",
+     "Cutting power use off grid: heat, cooling and hot water are the big ones, so do those with wood, propane or "
+     "the sun instead of electricity. Then: LED lights, an efficient chest freezer or fridge, a well pump on a "
+     "pressure tank, power strips to kill phantom loads, and big jobs (laundry, pumping, charging tools) in the "
+     "sunny middle of the day. A cheap plug-in watt meter shows what each thing really uses; measure before you "
+     "buy more panels."),
+)
+
+
 def _roof_sums(said: str) -> Optional[str]:
     """Pure logic. The two roof questions worked out from the roof he names (core/rain_catchment.py's `roof_sqft` and
     `gallons`): a first-flush diverter's gallons (core/salvage_rain_path.py's `first_flush_gallons`) and how many
@@ -756,13 +896,16 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
-    his words ask one, else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
+    his words ask one, else solar, batteries and generators (`POWER`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
+    for pattern, answer in POWER:  # solar, batteries and generators first (an off-grid power sweep two, 2026-12-11)
+        if re.search(pattern, said, re.I):
+            return answer
     for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
