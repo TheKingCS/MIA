@@ -13,7 +13,11 @@ potatoes, starting a raised bed and what grows in shade; and (a second garden sw
 seed depth, saving and testing seed, pruning tomatoes and suckers, trellising, fertilizing and N-P-K (a planting
 sweep, 2026-12-11, the first rows), companion planting, good neighbors, tomato blight, bitter cucumbers, hardening off, filling a raised bed, clay soil,
 acid soil, how much compost, leaf mold, chicken manure, potatoes in a bucket, garlic, sweet potatoes, a longer season,
-a cold frame, winter crops, mulch, drip irrigation and weeds.
+a cold frame, winter crops, mulch, drip irrigation and weeds. An indoor growing sweep (same day) added
+`INDOOR_HOW`, checked first: houseplant watering, yellow and brown leaves, drooping, repotting, fungus gnats, light,
+pothos cuttings, snake plants, succulents, a fiddle leaf fig, grow lights, transplanting seedlings, microgreens, sprouts,
+mushrooms, a Kratky jar, a self-watering pot, overwintering peppers, a Christmas cactus, orchids, aloe, too much sun,
+root rot and potting mix.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -262,6 +266,156 @@ RULES = (
 
 # a second garden sweep (2026-12-11: 21 of 40 went to the model), checked before `_NOT_GROWING` and the crop rows so a
 # bucket of potatoes or a raised bed's fill is answered; each needs its own subject
+# indoors: houseplants, seedlings under lights and growing inside (an indoor growing sweep, 2026-12-11: 30 of 40
+# went to the model); checked before everything else in grow_rule
+INDOOR_HOW = (
+    (r"\bwhy (?:are|is) (?:my |the )?(?:house ?plant|indoor plant|plant)(?:'?s)? leaves (?:turning |going )?yellow\b",
+     "Yellow leaves on a houseplant: most often too much water. Feel the soil 2 inches down: wet and the pot heavy m"
+     "eans let it dry out and check the pot drains (a pot with no hole, or one sitting in water, rots roots). Old bo"
+     "ttom leaves yellowing one at a time is normal. Pale yellow all over on a plant that dries fast: it needs feedi"
+     "ng (half-strength fertilizer in spring and summer) or more light. Yellow with fine webbing or speckles: look u"
+     "nder the leaves for mites."),
+    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) water (?:my |the )?(?:house ?plants?|indoor plants?|plants? (?:indoors|inside))\b",
+     "Watering houseplants: by the soil, not the calendar. Push a finger in: water when the top inch or two is dry ("
+     "most leafy plants), or when it's dry all through (succulents, cactus, snake plants). Water until it runs out t"
+     "he bottom, empty the saucer after 15 minutes, and wait until it's dry to that depth again. That's often weekly"
+     " in summer and every 2 to 3 weeks in winter, when they grow slowly. A pot without a drainage hole is the most "
+     "common killer."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) repot (?:a |my |the )?(?:house ?plant|plant|pothos|snake plant|succulent|orchid|fiddle leaf fig)\b",
+     "Repotting: in spring or summer, when roots circle the pot or poke out the bottom. Go up only 1 to 2 inches in "
+     "pot size, with a drainage hole. Water the day before, tip it out, loosen circling roots with your fingers, set"
+     " it at the same depth on fresh potting mix, fill around it and firm gently. Water well, keep it out of hot sun"
+     " for a week, and don't feed it for a month. Orchids go in bark, cactus and succulents in gritty mix."),
+    (r"\bwhy (?:is|are) (?:my |the )?(?:house ?plants?|indoor plants?|plants?) (?:drooping|wilting|limp|droopy)\b",
+     "A drooping plant: feel the soil. Bone dry: water it well and it should perk up within hours. Wet and still dro"
+     "oping: the roots are too wet and may be rotting: let it dry out, and if the roots are brown and mushy, see roo"
+     "t rot. Also check for a cold draft, a hot window, or a recent move (it may just be settling in)."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|kill|stop|control) (?:fungus|soil) gnats\b",
+     "Fungus gnats: they breed in wet potting soil. Let the top 2 inches dry out between waterings (the larvae die),"
+     " water from the bottom for a while, and hang yellow sticky traps to catch the adults. Mosquito bits (BTi) soak"
+     "ed in your watering water kill the larvae and are safe for people and pets. A layer of sand on top of the soil"
+     " helps keep them from laying eggs. It takes 2 to 3 weeks to break the cycle."),
+    (r"\b(?:what (?:are|causes) (?:the )?brown tips|why (?:are|do) (?:my |the )?(?:plant'?s? |house ?plant'?s? )?leaves? (?:have|getting|get|turning) brown tips|brown (?:leaf )?tips on (?:my |the )?(?:plant|house ?plant))",
+     "Brown leaf tips: usually dry air, uneven watering (dry, then soaked) or salt and fluoride from tap water and f"
+     "ertilizer. Water thoroughly when the top dries, don't let it go bone dry, flush the pot with plenty of water e"
+     "very few months, and use rain or filtered water for fussy plants. Grouping plants or a humidifier helps in win"
+     "ter. Trim the brown tips with clean scissors following the leaf's shape; they won't turn green again."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:propagate|root|take cuttings? (?:of|from)) (?:a |my |the )?(?:pothos|philodendron|spider plant|snake plant|tradescantia|houseplant)\b",
+     "Propagating a pothos (or philodendron): cut a piece with 2 to 4 leaves just below a node (the bump where a lea"
+     "f and root nub grow). Strip the bottom leaf, stand it in a jar of water in bright, indirect light and change t"
+     "he water weekly. When roots are 2 inches long (2 to 4 weeks), pot it in moist potting mix and keep it a little"
+     " damp for a couple of weeks. Several cuttings in one pot make a fuller plant."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|look after|grow) (?:a |my |the )?snake plants?\b",
+     "A snake plant: very easy. Any light from low to bright (it grows faster in bright, indirect light). Water only"
+     " when the soil is dry all the way through: every 2 to 4 weeks in summer, once a month or less in winter. Overw"
+     "atering is about the only way to kill it. Gritty, fast-draining mix, a pot with a hole; feed once or twice in "
+     "summer. Toxic to cats and dogs if chewed."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|look after|grow) (?:a |my |the )?succulents?\b",
+     "Succulents: as much light as you can give (a sunny south or west window, or a grow light; they stretch in dim "
+     "light). Gritty cactus mix in a pot with a hole. Soak them when the soil is completely dry, then leave them unt"
+     "il it's dry again, about every 1 to 2 weeks in summer and every 3 to 4 in winter. Wrinkled leaves mean thirsty"
+     "; soft, see-through leaves mean too much water."),
+    (r"\bwhy (?:is|are) (?:my |the )?succulents? (?:getting |growing |so )?(?:leggy|stretch\w*|tall and thin)\b",
+     "A leggy succulent is reaching for light (etiolation). Move it to the sunniest window or under a grow light, tu"
+     "rning it each week; ease it into strong sun over a week so it doesn't scorch. The stretched part won't shrink "
+     "back: cut the top off with an inch of stem, let it dry for a few days, set it on dry mix and it roots; the old"
+     " stem often sprouts again."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|take care of|care for) (?:a |my |the )?fiddle ?leaf figs?(?: alive)?\b",
+     "A fiddle leaf fig: bright light, right by a bright window (some morning sun is good), and then don't move it; "
+     "they drop leaves when moved or chilled. Water when the top 2 inches are dry, thoroughly, and empty the saucer."
+     " Keep it away from drafts and heater vents, wipe the leaves now and then, turn it a quarter each month, and fe"
+     "ed it in spring and summer. Brown spots in the middle of leaves usually mean too much water."),
+    (r"\bhow much (?:light|sun) (?:does|do) (?:a |my |the )?(?:house ?plants?|indoor plants?|plants? (?:indoors|inside))\b",
+     "Light for houseplants: most leafy ones want bright, indirect light, near a window but out of hours of hot dire"
+     "ct sun. South and west windows are brightest, east is gentle morning sun, north is low light (snake plants, ZZ"
+     ", pothos manage there). Light drops fast with distance: a few feet from the glass is much dimmer. Stretching, "
+     "small new leaves or leaning means too little; bleached or crispy patches mean too much."),
+    (r"\bhow (?:far|close|high) (?:should|do) (?:a |my |the )?grow lights? (?:be )?(?:from|above|over) (?:my |the )?(?:seedlings|plants|seeds)\b",
+     "Grow light height: LED shop lights and strips, 2 to 4 inches above seedlings; stronger LED panels, 12 to 24 in"
+     "ches (by the maker's chart). Raise it as they grow. Leggy, leaning seedlings mean it's too far; pale or bleach"
+     "ed tops mean too close."),
+    (r"\bhow (?:long|many hours) (?:should|do) (?:i|we|you) (?:leave|keep|run|have) (?:my |the )?grow lights? on\b|\bhow many hours of (?:light|grow light) do (?:seedlings|plants) need\b",
+     "Grow light hours: 14 to 16 hours a day for seedlings and leafy greens, then 8 hours of dark (they need the dar"
+     "k too). A cheap plug-in timer keeps it steady."),
+    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:transplant|plant out|move|pot up) (?:my |the )?seedlings\b",
+     "Transplanting seedlings: pot them up into a bigger cell or pot once they have their first true leaves (the sec"
+     "ond pair). They go out to the garden after hardening off for a week, once your last frost has passed (warm cro"
+     "ps like tomatoes and peppers when nights stay above 50 F), on a cloudy day or in the evening, watered in well."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) grow microgreens\b",
+     "Microgreens: a shallow tray with drainage, an inch of moist potting mix, seeds sown thickly (radish, broccoli,"
+     " pea, sunflower are easy), pressed in and misted. Cover with another tray for 2 to 4 days to germinate, then u"
+     "ncover under a bright window or grow light and bottom-water. Cut them with scissors just above the soil at 7 t"
+     "o 14 days, when the first leaves open."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:grow|make) (?:bean |alfalfa |broccoli )?sprouts(?: in a (?:jar|mason jar))?\b",
+     "Sprouts in a jar: 1 to 2 tablespoons of sprouting seed (sold for sprouting) in a jar with a mesh lid, soaked o"
+     "vernight, then drained. Rinse and drain twice a day, the jar tipped upside down at an angle out of sun. They'r"
+     "e ready in 3 to 6 days. Keep everything clean, since sprouts can carry E. coli and salmonella; anyone pregnant"
+     ", very young, old or with weak immunity should eat them cooked."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) grow mushrooms (?:at home|indoors|inside)\b|\bhow (?:do|can) (?:i|we) grow (?:oyster |shiitake )?mushrooms\b",
+     "Growing mushrooms at home: the easy start is an oyster mushroom kit or grain spawn. Oysters grow on pasteurize"
+     "d straw or coffee grounds in a bag with holes: keep it dark and warm until it's white with mycelium (2 to 3 we"
+     "eks), then move it to indirect light, mist 2 to 3 times a day and they fruit in about a week. Shiitake grow on"
+     " fresh hardwood logs inoculated with plugs and take 6 to 12 months. Only eat what you grew from known spawn; n"
+     "ever wild mushrooms without an expert."),
+    (r"\bkratky\b",
+     "A Kratky jar: a wide-mouth quart jar wrapped to keep out light, a net cup in the lid with a seedling in rockwo"
+     "ol or clay pebbles, and water mixed with hydroponic nutrient (by the label) filled until it touches the bottom"
+     " of the cup. Don't top it up: as the plant drinks, the water drops and the roots grow into the air gap they br"
+     "eathe from. Lettuce and herbs are ideal, ready in 4 to 6 weeks. If it runs low early, top up only to below the"
+     " roots' top."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:a |my own )?self[- ]watering (?:pot|planter|container)s?\b",
+     "A self-watering pot: two containers, one inside the other, with a water space below. Cut a 2-liter bottle in h"
+     "alf, turn the top upside down into the bottom, thread a cotton or felt wick through the cap into the water, an"
+     "d fill the top with potting mix (not garden soil). Or set a pot on a stand inside a bucket with a fill tube an"
+     "d a drain hole at the reservoir's top so it can't drown the roots."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:overwinter|keep|save) (?:my |the )?(?:pepper|chili|chile) plants?(?: (?:indoors|inside|over (?:the )?winter))?\b|\bhow (?:do|can|should) (?:i|we|you) overwinter peppers\b",
+     "Overwintering peppers: before frost, cut the plant back to a Y of main stems 6 to 8 inches tall, dig it up, ri"
+     "nse the roots, and pot it in fresh mix. Check for pests (rinse it, maybe insecticidal soap). Keep it in a cool"
+     ", bright spot and water lightly; it rests. In late winter give it more light and warmth and it leafs out for a"
+     "n early start and bigger harvest next year."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|look after) (?:a |my |the )?(?:christmas|thanksgiving|holiday) cactus\b",
+     "A Christmas cactus: bright, indirect light, and water when the top inch is dry (it's a jungle cactus, so not a"
+     "s dry as a desert one). Feed monthly in spring and summer. It likes to be a little pot-bound. It's safe for ca"
+     "ts and dogs."),
+    (r"\bwhy (?:won'?t|doesn'?t|isn'?t) (?:my |the )?(?:christmas|thanksgiving|holiday) cactus (?:bloom|flower)\w*\b|\bhow (?:do|can|should) (?:i|we|you) get (?:my |a |the )?(?:christmas|holiday) cactus to (?:bloom|flower)\b",
+     "Getting a Christmas cactus to bloom: from about late September it needs 6 weeks of long nights: 12 to 14 hours"
+     " of full dark each night (a spare room with the light off, or covered) and cool nights of 50 to 60 F, with les"
+     "s water. When buds form, give normal light and don't move it, or it drops them."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|look after) (?:an |my |the )?orchids?\b",
+     "An orchid (the moth orchid sold in stores): bright, indirect light (an east window is ideal). Water about once"
+     " a week by soaking the bark for 10 minutes then draining fully; silver roots mean water, green mean wait. Neve"
+     "r let it sit in water, and no ice cubes. Orchid bark, not soil, in a pot with holes. Weak orchid fertilizer ev"
+     "ery other watering."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) get (?:an |my |the )?orchids? to (?:re-?bloom|bloom again|flower again)\b|\bwhy (?:won'?t|doesn'?t) (?:my |the )?orchid (?:re-?)?bloom\b",
+     "Getting an orchid to rebloom: after the flowers drop, cut the spike above the second node below the old flower"
+     "s (or at the base if it browns). Keep it growing with good light and feeding. Then about a month of nights 10 "
+     "to 15 F cooler than days (55 to 65 F, by a cool window in fall) usually starts a new spike. It can take 6 to 1"
+     "2 months."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|look after|grow) (?:an |my |the )?aloe(?: vera)?(?: plant)?\b",
+     "An aloe: a bright, sunny window, gritty cactus mix in a pot with a hole, and water only when the soil is dry a"
+     "ll the way through (every 2 to 3 weeks, less in winter). Soft or mushy leaves mean too much water; thin, curli"
+     "ng ones mean thirsty. Pups at the base can be split off and potted. Toxic to cats and dogs if eaten."),
+    (r"\bis (?:my |the )?(?:house ?plant|plant) getting too much (?:sun|light)\b|\btoo much (?:sun|light) (?:for|on) (?:my |a |the )?(?:house ?plant|plant)\b",
+     "Too much sun shows as bleached, pale or yellow-white patches, brown crispy spots on the sunny side, or leaves "
+     "curling away from the window. Move it back a few feet or behind a sheer curtain. Too little shows as stretchin"
+     "g, leaning and small new leaves. Damaged leaves won't recover, but new growth will be healthy."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:fix|treat|save (?:a plant|my plant) from|stop) root rot\b",
+     "Root rot: tip the plant out and look. Healthy roots are firm and white or tan; rotten ones are brown, mushy an"
+     "d smell. Cut off every rotten root with clean scissors, rinse what's left, and repot in fresh, dry mix in a cl"
+     "ean pot with drainage (smaller if most roots are gone). Water lightly only when it dries, and keep it out of h"
+     "ot sun while it recovers. If no healthy roots are left, take cuttings from healthy stems."),
+    (r"\bwhat (?:potting )?(?:mix|soil) (?:should|do) (?:i|we) use (?:for )?(?:my |the )?(?:house ?plants?|plants|pots|containers|succulents|seedlings)?\b|\bwhat potting mix\b",
+     "Potting mix: for most houseplants and containers, a bagged peat or coir potting mix, never garden soil (it pac"
+     "ks down and drowns roots). Add a third perlite for plants that like to dry out; cactus and succulents get grit"
+     "ty cactus mix; orchids get bark; seeds start in fine seed-starting mix. Containers outside dry fast, so a mix "
+     "with some compost holds water better."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) make (?:my own |your own |homemade )?(?:potting (?:soil|mix)|seed starting mix)\b",
+     "Homemade potting mix: equal parts sifted compost, peat moss or coir, and perlite or vermiculite. For seed star"
+     "ting, skip the compost (or sieve it fine) and use more vermiculite. For cactus, half the mix is coarse sand or"
+     " perlite. Wet peat before mixing, since dry peat repels water. Bake compost at 180 F for 30 minutes if you wan"
+     "t to kill weed seeds."),
+)
+
 GARDEN_HOW = (
     # a planting sweep (2026-12-11), no crop needed
     (r"\bhow deep (?:do|should|to) (?:i |you )?(?:plant|sow|put) (?:the )?seeds?\b|\bseed (?:planting )?depth\b",
@@ -353,12 +507,12 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`GARDEN_HOW` first, then `RULES`, the first that matches; a row with
+    """Pure logic. The growing guidance or trouble his words ask about (`INDOOR_HOW`, then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in GARDEN_HOW:  # a second garden sweep's rows first (2026-12-11)
+    for pattern, answer in INDOOR_HOW + GARDEN_HOW:  # indoors, then a second garden sweep's rows, first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

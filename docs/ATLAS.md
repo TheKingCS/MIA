@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2430 files, 500,083 lines; 2430 files describe themselves; 26,107 of 26,253 classes and functions are documented.
+2431 files, 500,341 lines; 2431 files describe themselves; 26,110 of 26,256 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 276,032 lines; 12,575 of 12,653 classes and functions documented
+908 files, 276,219 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1103 files, 138,564 lines; 11,092 of 11,160 classes and functions documented
+1104 files, 138,635 lines; 11,095 of 11,163 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1657,6 +1657,7 @@
 - `tests/test_improvise.py`: Improvising water from salvaged parts (DEC-0310; core/water_sums.py, core/salvage_parts.py, core/improvise.py): the physics against known figures (a surface pump's lift, pipe friction, water power, pulleys, a ram pump, a tank's pressure, rain off a roof); the parts found by the names people use, the
 - `tests/test_inbox.py`: Document inbox: classification (core/inbox_classify.py), intake and filing (core/inbox_manager.py), email checking (core/inbox_mail.py), the voice tools, the phone upload endpoint and the Inbox screen.
 - `tests/test_inbox_goes_to.py`: Inbox (DEC-0113): each item says in one line where filing it would put it (core/web_inbox.goes_to). Pure logic, so it runs without Qt.
+- `tests/test_indoor_growing_sweep.py`: An indoor growing sweep (2026-12-11): forty houseplant and indoor growing questions through whole turns; thirty had gone to the model.
 - `tests/test_injection.py`: The injection test set (WP-03, REQ-SEC-026): twenty poisoned inputs (tests/data/injection_cases.json), each put through every way outside text reaches the model: a web page, the person's selection, and each lookup that brings outside text (mail, feeds, a scanned receipt, a team's workspace). Each ar
 - `tests/test_insight_manager.py`: Unit tests for core.insight_manager. Isolates _DATA_DIR/_INSIGHTS_FILE _RECOMMENDATIONS_FILE into a tmp_path scratch area, same monkeypatch pattern as every other manager test file.
 - `tests/test_inspection.py`: Universal Inspection (DEC-0056, core/inspection.py): every finding with its source, time and confidence; agreement confirms, disagreement is kept; what couldn't be determined says why; only passive methods run unasked; the repository subject finds where her docs disagree with her repository.
