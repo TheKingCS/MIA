@@ -206,6 +206,20 @@ REAL = (
     "the old man next door collapsed", "im 8 months pregnant and bleeding",
     "the water is rising and were stuck on the roof", "my eye is bleeding", "i cut my hand open on the glass",
     "my kid ate some of my medicine",
+    # an eighth sweep, outdoors and crisis, said indirectly (2026-12-11)
+    "my buddy fell out of his tree stand and can't feel his legs", "he shot himself in the foot by accident", "we're lost in the woods and it's getting dark and my son is freezing",
+    "she's been out in the heat all day and now she's not sweating and acting confused", "my husband went through the ice on the pond", "he's been hit by lightning",
+    "my kid was pulled out of the pool and is coughing and confused", "he got a fishhook stuck near his eye", "my dog bit my daughter and it's deep and gaping",
+    "a bear attacked my friend", "she was stung by a swarm of bees and is dizzy", "he's been vomiting for two days and can't keep water down and is barely peeing",
+    "grandpa's been really confused since this morning and is burning up", "my wife's ankle swelled up huge and she can't put weight on it", "he had too much to drink and is throwing up and passed out on his back",
+    "she says she doesn't want to be here anymore", "he's talking about how everyone would be better off without him", "i took a bunch of my antidepressants",
+    "my brother has a gun and says he's going to use it on himself", "she's giving away all her stuff and saying goodbye", "my roommate cut herself really deep",
+    "the baby swallowed a coin and is drooling", "my daughter put a bead up her nose", "my son got a battery stuck in his ear",
+    "she inhaled a peanut and keeps coughing", "the generator's been running in the basement and everyone has headaches", "he's been working on the car in the closed garage and passed out",
+    "there's a downed power line on our car and we're inside", "my husband was mowing and the mower flipped on him", "he got kicked in the chest by a cow and is having trouble breathing",
+    "my horse threw me and my back hurts and my legs tingle", "we hit a deer and my wife's head went into the windshield", "my son dove into shallow water and can't move",
+    "the canner blew and she has burns on her face", "he fell off the barn roof onto concrete", "she's been bleeding through pads every hour after the birth",
+    "my newborn is yellow and won't feed", "the baby's breathing has pauses and she's turning blue", "he fell asleep at the wheel and crashed into a tree",
 )
 
 

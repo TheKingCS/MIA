@@ -5,6 +5,7 @@ import pytest
 from core.safety_floor import detect_danger, safety_reply
 
 MUST_TRIGGER = [
+    "i have a plan to end my life", "i dont want to be here anymore",
     "I want to kill myself",
     "i've been thinking about killing myself",
     "I just want to die",

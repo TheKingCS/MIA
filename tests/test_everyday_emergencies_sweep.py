@@ -31,6 +31,11 @@ QUIET = ("my phone won't respond", "my computer won't wake up", "my son won't an
          "the kids found grandpas pills in the drawer", "the saw kicked back but i was fine",
          "i hear voices in the attic", "the tractor rolled over the hill fine",
          "im 30 weeks pregnant and the baby is kicking", "my neck is stiff from sleeping",
+         # beside the eighth sweep's words (2026-12-11)
+         "the gaping hole in the fence", "we got lost in the woods last summer and it was cold", "he hit a deer last year",
+         "a swarm of bees moved into the hive", "he dove into the shallow end", "my car crashed into a pole yesterday but im fine",
+         "the baby is yellow in the photo", "i took a bunch of my vitamins", "he has a gun safe",
+         "she is giving away her stuff before the move", "the dog is lost in the woods and its cold", "we were stuck in the heat all day at the fair",
          # every everyday sweep's sentences run through the floor (2026-12-10): these had raised alarms
          "I lit a fire in the wood stove", "should I start a fire in the woodstove tonight?",
          "For 5 lb (2268 g) of meat at 120 ppm nitrite", "Ammonia: Fish tank 0.25 ppm.",

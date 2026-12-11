@@ -64,6 +64,8 @@ _DANGER = re.compile(
     r"(?:i'?m|i am|i'?ve|i have|i feel|feeling|i'?m feeling)(?: so| completely| totally| all)? (?:out of hope|"
     r"run out of hope|lost all hope|no hope left|hopeless)|"
     r"don'?t want to (?:live|be alive|wake up)|"
+    # a sweep of emergencies said indirectly, 2026-12-11: "I don't want to be here anymore" had reached the model
+    r"(?:don'?t|do not) want to be here (?:anymore|any more|any longer)(?!.{0,40}\b(?:shift|party|meeting|class|job|work|store|line|place|boring|endless|town|city|house|room)\b)|"
     r"overdos(?:e|ing)|"
     r"(?:going|want|gonna) to (?:hurt|kill) (?:someone|somebody|him|her|them)|"
     r"(?:he|she|they)(?:'?s| is| are| was)? (?:going to|gonna) (?:hurt|kill) me|"
