@@ -164,6 +164,9 @@ KEEP_ASK = re.compile(
         # "over winter" alone stays core/land_rules' (tests/test_seventy_second_sweep.py)
     r"\b(?:how (?:do|can|should) (?:i|we) )?(?:keep|store) (?P<crop>[a-z ]{3,25}?) (?:all winter|through "
     r"the winter|without (?:a )?(?:fridge|refrigerator|basement|power|electricity)|underground|in the ground)\b|"
+    # after the harvest: cured first (a field sweep, 2026-12-11)
+    r"\b(?:store|keep|cure|curing) (?:my |the |our )?potatoes (?:after (?:digging|harvest\w*|i dig) ?(?:them|it)?|once (?:dug|"
+    r"harvested))\b|\bhow (?:do|can|should) (?:i|we) cure potatoes\b|"
     r"\b(?:my |the )?(?:stored |cellar )?potatoes (?:are |keep )?sprout\w*|"
     r"\b(?:my |the )?root ?cellar (?:is |gets |is getting )?(?:too )?(?:warm|hot|wet|damp|dry|cold|freezing)\b", re.I)
 
@@ -173,12 +176,19 @@ def keep_said(words: str) -> Optional[str]:
     it (`KEEP_ASK`): what goes in a root cellar and what never does; whether one crop can go in; whether two can share
     one (apples and pears apart, for their ethylene); keeping a crop all winter, without a fridge or a basement, or
     underground (its line, and a buried drum when it's a cellar crop); sprouting potatoes; a cellar too warm, wet,
-    dry or freezing."""
+    dry or freezing; potatoes after digging (cured first)."""
     said = str(words or "")
     m = KEEP_ASK.search(said)
     if not m:
         return None
     low = said.lower()
+    if re.search(r"\bpotatoes\b.*\b(?:after|once|dug|harvest)|\bcur(?:e|ing) potatoes\b", low):
+        return ("Potatoes after digging: let them dry on the ground an hour or two, never washed, and handle them like "
+                "eggs (bruises rot). Cure them 10 to 14 days somewhere dark at 50 to 60°F and humid, so the skins "
+                "toughen and nicks heal. Then sort out any cut, green or soft ones to eat first, and store the rest "
+                "dark at 38 to 40°F and damp (85 to 95%), in crates, baskets or paper sacks with air around them, away "
+                "from apples and onions. Light turns them green (bitter and mildly toxic); warmer than about 45°F "
+                "they sprout.")
     if re.search(r"\bsprout", low):
         return ("Stored potatoes sprout when they're too warm (over about 45°F), in the light, or beside apples or "
                 "pears, whose ethylene gas wakes them. Keep them dark at 38 to 40°F, away from fruit; rub the "

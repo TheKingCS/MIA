@@ -3924,7 +3924,9 @@ _OWN_TOOLS = (
                               # keeping crops without power (a root cellar sweep, 2026-12-11): what goes in one, two
                               # crops together, all winter or underground, sprouting potatoes; gated by keep_said
                               r"(?:stored|kept) together|all winter|through the winter|without (?:a )?"
-                              r"(?:fridge|refrigerator|basement)|underground|potatoes (?:are |keep )?sprout\w*)\b[^?]{0,160}"
+                              r"(?:fridge|refrigerator|basement)|underground|potatoes (?:are |keep )?sprout\w*|"
+                              # potatoes after digging, cured first (a field sweep, 2026-12-11)
+                              r"(?:store|keep|cure) (?:my |the |our )?potatoes (?:after|once)|cure potatoes)\b[^?]{0,160}"
                               r"\s*[?.!]*\s*$", re.I), True),
     # a solar food dryer from salvage (core/solar_dryer.rig_dryer, DEC-0310 S5), only when it answers: making or using one,
     # never buying one or what one is
@@ -4596,6 +4598,35 @@ _OWN_TOOLS = (
     # the woods, the wild and the hunt (core/woods_rules, a sweep 2026-12-02: each went to the model); the table decides,
     # the route needs the subject's own word
     # specific shapes only: "how many rabbits do I have" or "my apple trees" are their own (the suite)
+    # the field: hunting, fishing, foraging and getting found (a field sweep, 2026-12-11: 20 of 40 went to the model,
+    # two to the wrong answer); the table (core/woods_rules) decides, the route needs the subject's own words
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how long (?:should|do|can) (?:i|we|you) (?:hang|age) (?:a|the|my|our) (?:deer|venison|buck|doe|elk)(?: before (?:butchering|processing|cutting)(?: it)?)?"
+                              r"|how (?:do|can|would) (?:i|we|you) (?:tell|know) (?:if|whether) (?:a |wild )?mushrooms? (?:is|are) "
+                              r"(?:poisonous|safe|edible|toxic)|are (?:wild )?mushrooms? (?:safe|edible|poisonous)"
+                              r"|(?:are|is) dandelions? (?:edible|safe to eat)|can (?:i|you|we) eat (?:dandelions?|acorns?|cattails?)"
+                              r"|are (?:acorns?|cattails?) (?:edible|safe to eat)"
+                              r"|what (?:wild )?(?:plants?|greens|foods?) can (?:i|we|you) (?:eat|forage)(?: in (?:the )?(?:spring|summer|fall|autumn|winter))?"
+                              r"|what(?:'s| is| can (?:i|we)) (?:in season to )?forage(?: in (?:the )?(?:spring|summer|fall|autumn|winter))?"
+                              r"|what(?:'s| is) in season to forage(?: in (?:the )?(?:spring|summer|fall|autumn|winter))?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:make|harvest) cattail(?: flour)?|how (?:do|can|should) (?:i|we|you) "
+                              r"leach acorns|how (?:do|can|should) (?:i|we|you) (?:make|use) acorn (?:flour|meal)"
+                              r"|how (?:do|can) (?:i|we|you) (?:find|tell) (?:north|which way is north|direction) without (?:a )?(?:compass|gps|phone)"
+                              r"|how (?:do|can) (?:i|we|you) navigate without (?:a )?(?:compass|gps)"
+                              r"|how (?:do|can|should) (?:i|we|you) set (?:a |up a )?snares?(?: for (?:a )?(?:rabbits?|squirrels?))?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:sight in|zero) (?:a|my|the) (?:rifle|scope|gun)"
+                              r"|how (?:do|can|should) (?:i|we|you) render (?:deer|venison|elk) (?:fat|tallow|suet)"
+                              r"|how (?:do|can|should) (?:i|we|you) pluck (?:a|the|my) (?:wild )?turkey"
+                              r"|how (?:do|can) (?:i|we|you) (?:find|get|harvest) wild honey"
+                              r"|what knots (?:do (?:i|we) need|should (?:i|we) know)(?: for (?:camping|the outdoors|survival))?"
+                              r"|how (?:do|can|should) (?:i|we|you) signal for (?:help|rescue)(?: if (?:i'?m|i am|we'?re|we are) lost)?"
+                              r"|how (?:do|can) (?:i|we|you) (?:keep|stay) warm (?:sleeping|camping) (?:outside|outdoors|out) in (?:the )?winter"
+                              r"|how (?:do|can|should) (?:i|we|you) make char ?cloth"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:hot )?smoke (?:fish|trout|salmon|catfish)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:make|build) a fish trap"
+                              r"|what(?:'s| is) (?:the )?best bait for (?:channel |blue |flathead )?cat ?fish"
+                              r"|how (?:do|can|should) (?:i|we|you) make (?:a )?fish(?:ing)? hooks?(?: from scratch| in the wild| by hand)?"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:safely )?(?:fell|cut down|drop) "
                               r"(?:a|the|this|that|my) (?:big |dead |leaning )?tree(?: safely)?|which way (?:will|does|is) (?:a|"
                               r"the|this|that|my) tree (?:going to )?fall|how (?:do|can|should) (?:i|we) (?:manage|improve|thin|"

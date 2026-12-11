@@ -339,7 +339,10 @@ NOT_ASKS = {
                                      r"pictures?|hanging|ceiling|shed|keys|hats?|bags?|trailer|chains?)\b|\bhook up\b|"
                                      r"\b(?:crochet|mirror|curtain|shower|towing|tow|latch|gate|eye|picture|wall)\b|"
                                      r"\b(?:take|get|remove)\b.{0,10}\bhook out\b|\bunhook\w*\b|\bremov\w* (?:a |the )?"
-                                     r"hook\b"),  # taking one out is the release lesson
+                                     r"hook\b|"
+                                     # a hook made by hand is core/woods_rules' gorge (a field sweep, 2026-12-11)
+                                     r"\b(?:make|making|carve|carving|improvis\w*|homemade)\b.{0,30}\bhooks?\b|\bhooks?\b.{0,30}"
+                                     r"\b(?:from scratch|by hand|in the wild)\b"),  # taking one out is the release lesson
     ("fishing", "cleaning"): re.compile(r"\bfish ?tank\b|\baquarium\b|\baquaponics\b|\bpond\b|\bfryer\b"),
     # a car's, a truck's or a deck's finish isn't the bench's; nor an oil change
     ("woodworking", "finishes"): re.compile(r"\b(?:car|truck|deck|floor|concrete|metal|oil change|engine)\b"),
