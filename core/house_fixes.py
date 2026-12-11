@@ -17,7 +17,10 @@ short cycling, cleaning a chimney, a sump pump, a well's pressure switch and tan
 a light fixture, a ceiling fan and a humid house. A second cleaning sweep (2026-12-11, the last `CLEANING` rows)
 added mice cleaned up safely (the CDC's way, ahead of keeping them out), blood, grease, sweat and other stains,
 musty towels, an oven, grout, a mattress, pet hair, mud in carpet, a microwave, homemade cleaner, streak-free
-windows, stink bugs, wool, a dishwasher, smoke smell, laundry detergent, bed bugs, a smelly drain and candle wax.
+windows, stink bugs, wool, a dishwasher, smoke smell, laundry detergent, bed bugs, a smelly drain and candle wax. A repair sweep
+(2026-12-11, the first `RULES` rows) added a faucet cartridge, low water pressure, a toilet's wax ring, a dripping
+shower head, regrouting, a squeaky floor, cleaning gutters, a window that won't stay up, rescreening, weatherstripping,
+insulating an attic, a furnace filter and a leaking pipe.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -36,6 +39,79 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # a repair sweep (2026-12-11: each went to the model), first so older broad rows don't take them
+    (r"\b(?:replac\w*|chang\w*|remov\w*|pull\w*)\b[^?]*\b(?:faucet|tap|shower|valve) cartridge\b|\bcartridge\b[^?]*\b(?:faucet|tap|shower)\b",
+     "Replacing a faucet cartridge: shut the valves under the sink (or the main), open the faucet to drain it, and plug "
+     "the drain so nothing falls in. Pry off the handle's cap, unscrew the handle, then the retaining nut or clip, and "
+     "pull the cartridge straight out (a stuck one wants the maker's puller). Take it to the store to match it exactly, "
+     "grease the new one's O-rings with plumber's silicone grease, line it up the way the old one sat (hot and cold), and "
+     "put it all back."),
+    (r"^(?![^?]*\b(?:shower|faucet|sink|tap|hose|toilet)\b)[^?]*?(?:\blow water pressure\b|\bwater pressure\b[^?]*\b(?:low|weak|bad|"
+     r"dropped)\b)",  # one fixture's is its own row
+     "Low water pressure: one fixture only, unscrew its aerator or shower head and soak it in vinegar to clear the "
+     "scale; the whole house, check the main valve is all the way open, then the pressure regulator by the meter (city "
+     "water) or the well's pressure switch and tank (a well, about 40 to 60 psi). A sudden drop everywhere can be a "
+     "leak: watch the meter with everything off. Old galvanized pipes clog inside and need replacing."),
+    (r"\b(?:replac\w*|chang\w*|new|install\w*)\b[^?]*\bwax ring\b|\btoilet\b[^?]*\bleak\w*\b[^?]*\b(?:base|floor|bottom)\b",
+     "Replacing a toilet's wax ring: shut the water at the valve, flush and sponge the tank and bowl dry, and disconnect "
+     "the supply line. Pop the bolt caps, take the nuts off, rock the toilet loose and lift it straight up onto "
+     "cardboard. Scrape off the old wax, stuff a rag in the drain against sewer gas, check the flange isn't broken, set "
+     "new bolts and a new ring, pull the rag, and lower the toilet straight down. Press it down evenly, snug the nuts a "
+     "little at a time (overtightening cracks it), reconnect, and check for leaks."),
+    (r"\bshower ?head\b[^?]*\b(?:drip\w*|leak\w*)\b|\b(?:drip\w*|leak\w*)\b[^?]*\bshower ?head\b",
+     "A dripping shower head: a drip at the head with the water off is a worn cartridge or washer in the shower valve "
+     "(the handle), not the head: shut the water, pull the handle and replace the cartridge to match. A leak where the "
+     "head screws on: unscrew it, wrap the arm's threads with plumber's tape (clockwise), and replace the head's rubber "
+     "washer."),
+    (r"\bre-?grout\w*\b|\b(?:replac\w*|redo\w*|fix\w*)\b[^?]*\bgrout\b",
+     "Regrouting tile: rake the old grout out to at least 1/8 in deep with a grout saw or oscillating tool, careful of "
+     "the tile edges, and vacuum it clean. Mix the new grout (sanded for joints over 1/8 in), press it in with a rubber "
+     "float held at 45 degrees across the joints, and wipe the haze with a damp sponge after about 15 to 30 minutes. "
+     "Let it cure (the bag says, often 2 to 3 days), then seal it. In a shower, caulk the corners and the tub joint, "
+     "not grout."),
+    (r"\b(?:squeak\w*|creak\w*)\b[^?]*\bfloor\w*\b|\bfloor\w*\b[^?]*\b(?:squeak\w*|creak\w*)\b",
+     "A squeaky floor: from below, if you can reach it, drive a shim with wood glue into the gap between the joist and "
+     "the subfloor, or screw a block alongside. From above: find the joist, then drive a trim-head screw (or a squeak-fix "
+     "kit's breakaway screw) through the carpet or the board into it, and fill the hole on hardwood. Talc or powdered "
+     "graphite worked into the joints quiets a board rubbing its neighbor."),
+    (r"\bclean\w*\b[^?]*\bgutters?\b|\bgutters?\b[^?]*\bclean\w*\b",
+     "Cleaning gutters, in spring and late fall: a sturdy ladder on level ground at a 4 to 1 angle, someone holding it, "
+     "never leaning out past the rails, and never near power lines. Scoop the debris into a bucket, then flush with a "
+     "hose from the far end toward the downspout; a clogged downspout clears with the hose from the bottom or a plumber's "
+     "snake. Guards cut the job. Too high or steep: a gutter service is cheap next to a fall."),
+    (r"\bwindows?\b[^?]*\b(?:won'?t stay up|falls? (?:down|shut)|keeps falling|slides? down)\b",
+     "A window that won't stay up: older wood windows hang on sash cords and weights; a broken cord is replaced by "
+     "pulling the stop molding and the sash, tying on new cord, and setting it back. Newer windows use a spring or "
+     "spiral balance in the side track: match it by the number stamped on it and swap it. Meanwhile, a block or stick "
+     "props it, never a hand under a heavy sash."),
+    (r"\b(?:replac\w*|rescreen\w*|fix\w*|repair\w*|patch\w*)\b[^?]*\b(?:window|screen door|door) screens?\b|"
+     r"^(?![^?]*\b(?:phone|tv|television|laptop|computer|monitor|tablet|ipad|cracked)\b)[^?]*?\b(?:hole|tear|rip)\b[^?]*\bscreen\b|"
+     r"\brescreen\w*\b",
+     "Rescreening a window or screen door: pry out the rubber spline, lift off the old screen, and lay new screening "
+     "over the frame a little bigger than it. Press the spline back in the groove over it with a spline roller, one "
+     "side then the opposite, keeping it taut without bowing the frame, and trim the excess with a utility knife. A "
+     "small hole: a stick-on screen patch or a square of screen glued on."),
+    (r"\bweather ?strip\w*\b|\b(?:draft|drafty)\b[^?]*\bdoors?\b|\bdoors?\b[^?]*\bdraft\w*\b",
+     "Weatherstripping a door: with it shut, look for daylight and feel for drafts. Pull off the old strip, clean the "
+     "jamb, and press in or nail new foam, V-strip or a compression strip along the top and sides so the door squeezes "
+     "it lightly when closed. At the bottom, a new door sweep or the threshold's rubber insert, raised until it "
+     "touches. The door should still close and latch without a shove."),
+    (r"\binsulat\w*\b[^?]*\battic\b|\battic\b[^?]*\binsulat\w*\b",
+     "Insulating an attic: seal the air leaks first (around the chimney with metal and fire caulk, light fixtures, pipes "
+     "and the hatch), keep insulation 3 in from recessed lights not rated for contact and from the chimney, and baffles "
+     "at the eaves so the soffit vents still breathe. Then blown-in cellulose or fiberglass (rent the blower) or batts "
+     "across the joists to the depth your climate wants, often R-49 to R-60 (about 16 to 20 in) in the north. Wear a "
+     "mask, goggles and long sleeves, and step only on joists."),
+    (r"\b(?:replac\w*|chang\w*|new)\b[^?]*\b(?:furnace|hvac|air) filters?\b|\bfurnace filters?\b",
+     "Replacing a furnace filter: the furnace off at the thermostat. It sits in a slot by the blower or behind a return "
+     "grille; note the size printed on its edge (like 16x25x1) and the arrow. Slide the new one in with the arrow "
+     "pointing toward the furnace (the way the air flows). Every 1 to 3 months for a 1-inch filter, more often with "
+     "pets, dust or the wood stove going."),
+    (r"\b(?:fix\w*|repair\w*|stop\w*|patch\w*)\b[^?]*\bleak\w*\b[^?]*\bpipes?\b|\bpipes?\b[^?]*\bleak\w*\b",
+     "A leaking pipe: shut the water off at the nearest valve or the main, and catch the drip. A pinhole or crack on "
+     "copper or PVC: a repair clamp (a rubber pad and a clamp) or a push-fit coupling over a cut-out section holds "
+     "for good; epoxy putty for a stopgap. A leak at a fitting: tighten it a quarter turn, or redo its threads with tape. "
+     "Water near wiring: the breaker off first. Leaking inside a wall or ceiling: a plumber, and dry it out to stop mold."),
     # a whole-turn sweep, 2026-12-03: these went to the model; household wiring's own rules, safety first
     (r"^(?![^?]*\b(?:covers?|plates?|drain|tub|sink|stopper)\b)[^?]*\b(?:replace|replacing|change|changing|swap|install\w*|"
      r"wire|wiring)\b[^?]*\b(?:outlets?|receptacles?)\b",
@@ -191,6 +267,7 @@ RULES = (
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
      "won't stay lit, the thermocouple is the usual part; a gas line or valve is a pro's."),
     (r"\bfurnace\b[^?]*\b(?:not (?:turning on|working|coming on|heating)|won'?t (?:turn on|start|come on|heat)|no heat)\b|"
+     r"\bwon'?t (?:my |the |our )?furnace (?:turn on|start|come on|heat|kick on)\b|"
      r"\b(?:house|home|my place)\b[^?]*\bno heat\b|\bno heat\b[^?]*\b(?:in|at) (?:the |my |our )?(?:house|home)\b",
      "A furnace that won't come on, in order: the thermostat (set to HEAT, a few degrees above the room, fresh "
      "batteries), the furnace's switch (a light switch on or near it) and its breaker, the filter (a clogged one shuts "

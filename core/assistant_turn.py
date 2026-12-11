@@ -4365,6 +4365,23 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|stop) (?:the )?weeds (?:down|out|under control)|how (?:do|can|should|would) (?:i|we|you) (?:control|get rid of) weeds(?: in (?:my |the )?garden)?"
                              r")\s*[?.!]*\s*$", re.I), True),
     # cleaning, a second round (a cleaning sweep, 2026-12-11: 22 of 40 went to the model); house_fixes.CLEANING decides
+    # the house, a repair round (a repair sweep, 2026-12-11: 15 of 40 went to the model); house_fixes decides
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) (?:replace|change) (?:a |the |my )?(?:faucet|shower) cartridge"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:fix|improve|increase) (?:my )?low water pressure|why is my water pressure (?:so )?low"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:replace|change) (?:a |the |my )?toilet(?:'s)? wax ring"
+                             r"|how (?:do|can|should) (?:i|we|you) fix a (?:dripping|leaking|leaky) shower ?head"
+                             r"|how (?:do|can|should) (?:i|we|you) re-?grout (?:the |my )?(?:tile|shower|bathroom|floor)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:fix|stop) (?:a |my |the )?(?:squeaky|creaky) floor"
+                             r"|how (?:do|can|should) (?:i|we|you) clean (?:my |the )?gutters"
+                             r"|how (?:do|can|should) (?:i|we|you) fix a window that won'?t stay (?:up|open)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:replace|fix) (?:a |the )?(?:window|door) screen|how (?:do|can|should) (?:i|we|you) (?:fix|patch) a hole in (?:a |my |the )?(?:window |door )?screen(?: door)?"
+                             r"|how (?:do|can|should) (?:i|we|you) weather ?strip (?:a |my |the )?(?:door|window)"
+                             r"|how (?:do|can|should) (?:i|we|you) insulate (?:an |my |the )?attic"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:replace|change) (?:a |my |the )?furnace filter"
+                             r"|why won'?t my furnace (?:turn on|start|come on|kick on)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:fix|stop|patch) a (?:leaky|leaking) pipe"
+                             r")\s*[?.!]*\s*$", re.I), True),
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:a |the )?(?:stains?|spots?) (?:out of|off|from) (?:a |my |the )?(?:shirt|clothes|pants|jeans|dress|t-?shirt)"
                              r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:a )?(?:blood|grease|oil|motor oil|sweat|deodorant)(?: stains?)? (?:out of|off|from) (?:my |the )?(?:clothes|shirt|pants|jeans|fabric|sheets)"
