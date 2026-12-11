@@ -9,7 +9,10 @@ white smoke and cold starts, gas against diesel, bleeding a diesel's fuel, stori
 mower blade, bar oil, checking transmission fluid, a check engine light, changing oil, changing a serpentine belt, a
 tractor tire, and a hydraulic leak. A shop sweep (2026-12-11) added diesel gelling, the two-stroke mix, hydraulic
 fluid, a PTO shear pin, fuel stabilizer, chain tension, a pull cord, a small engine's smoke, spark plugs, a dead
-tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle.
+tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle. A shop sweep two (same
+day) added, first: a generator's safety, a tractor's hydraulic fluid and safety, what a PTO is, hooking up and
+sharpening a brush hog, a riding mower's tire, a tractor tire's patch, a surging engine, smoke by its color and a block
+heater; the gas-oil mix by its everyday words.
 
 The usual practice, said as such; the machine's own manual and a dealer come first. Intervals are
 core/maintenance_said's. Read only.
@@ -26,6 +29,65 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
 RULES = (
+    # a shop sweep two (2026-12-11: each went to the model), first so older broad rows don't take them
+    (r"\bgenerators?\b[^?]*\b(?:safe\w*|indoors|inside|garage|carbon monoxide|co)\b|\b(?:safe\w*)\b[^?]*\bgenerators?\b",
+     "Running a generator safely: outdoors only, at least 20 ft from the house, exhaust pointed away from doors, windows "
+     "and vents; never in a garage, shed or basement, even with the door open. Its carbon monoxide kills without a "
+     "smell; have working CO alarms inside. Never plug it into a house outlet (backfeeding can kill a line worker): use "
+     "heavy cords to the things you need, or a transfer switch or interlock an electrician installs. Keep it dry, shut "
+     "it off and let it cool before refueling, and store the gas away from it."),
+    (r"\b(?:check\w*|top\w* off|add\w*|fill\w*)\b[^?]*\bhydraulic (?:fluid|oil)\b|\bhydraulic (?:fluid|oil) (?:level|check)\b",
+     "Checking a tractor's hydraulic fluid: on level ground, engine off, the loader and 3-point all the way down (raised "
+     "arms hold fluid out of the tank). Most compact tractors share it with the transmission: a dipstick or sight glass "
+     "at the rear housing, the manual says where. Read it, and add only the fluid the manual names (universal tractor "
+     "fluid, the maker's own), never engine oil. Milky fluid has water in it."),
+    (r"\b(?:use|run|drive|operat\w*)\b[^?]*\btractors?\b[^?]*\bsafe\w*\b|\btractor safety\b|\bsafe\w*\b[^?]*\btractors?\b",
+     "Tractor safety: rollovers kill the most, so keep the rollover bar (ROPS) up and the seatbelt on; take slopes "
+     "straight up and down, never across, with loads carried low and the bucket down. Hitch only to the drawbar, never "
+     "higher (a high hitch flips it backward). Never step over or near a turning PTO, keep its shields on and wear "
+     "nothing loose. No riders. Before you get off: implements down, brake set, engine off, key out."),
+    (r"^(?:hey mia,? )?what(?:'s| is) (?:a |the )?p\.?t\.?o\.?\b(?! (?:hp|horsepower))|\bwhat does (?:a |the )?pto do\b",
+     "A PTO (power take-off) is the splined shaft at a tractor's rear (some mid-mount too) that spins at 540 rpm (or "
+     "1,000 on big tractors) to drive implements: a brush hog, tiller, post hole digger, wood chipper. A driveshaft "
+     "joins it to the implement; a shear bolt or slip clutch saves it from a hit. It's the most dangerous part of a "
+     "tractor: never step over a turning shaft, keep its shields on, and wear nothing loose near it."),
+    (r"\b(?:hook\w*|attach\w*|connect\w*|mount\w*|put on)\b[^?]*\b(?:brush ?hog|rotary cutter|bush ?hog|finish mower|tiller)\b",
+     "Hooking up a brush hog (or other 3-point implement): engine off, back up square. Lower arms first, the left, then "
+     "the right (the right has the leveling crank), pins and linch pins in; then the top link, adjusted so the deck "
+     "sits level or a little nose-down. Slide the PTO driveshaft on until the collar clicks, check it's long enough to "
+     "overlap at least a third yet doesn't bottom out when raised (a new cutter's shaft often needs cutting to fit), "
+     "and hook the shield chains. Lift it slowly the first time, and check the check chains or sway bars."),
+    (r"\bsharpen\w*\b[^?]*\b(?:brush ?hog|bush ?hog|rotary cutter)\b[^?]*\bblades?\b|\b(?:brush ?hog|bush ?hog|rotary cutter) blades?\b[^?]*\bsharpen\w*\b",
+     "Sharpening a brush hog blade: PTO off, key out, the cutter blocked up solid. Take the blades off (the nut is "
+     "tight: a big breaker bar or an impact), grind on the top of the cutting edge keeping its angle, about 30 degrees, "
+     "and stop at butter-knife sharp: a razor edge chips on rocks. Take the same off each so they stay balanced, and "
+     "put them back with the swing direction right and new bolts if they're worn."),
+    (r"\b(?:change|replace|fix|patch|remove)\w*\b[^?]*\b(?:riding mower|lawn tractor|garden tractor|mower) (?:tires?|wheels?)\b|"
+     r"\b(?:riding mower|lawn tractor|mower)\b[^?]*\b(?:flat|tire)\b|\b(?:tires?|flat)\b[^?]*\b(?:riding mower|lawn tractor)\b",
+     "A riding mower's tire: park on level ground, brake set, key out, and block the other wheels. Jack it under the "
+     "frame and set a jack stand. Front: pry off the cap and clip and slide the wheel off; rear: a lug bolt or a clip and "
+     "key on the axle (don't lose the key). Most are tubeless: a plug kit or sealant fixes a small hole; a leaking bead "
+     "or a cracked tire wants a tube or a new tire, which a small engine shop mounts cheap."),
+    (r"\b(?:patch\w*|plug\w*|fix\w*|repair\w*)\b[^?]*\btractor (?:tires?)\b",
+     "Patching a tractor tire: a small hole in a tubeless front or compact tire takes a plug kit. A big rear tire is "
+     "often filled with liquid ballast (calcium chloride or beet juice, it'll spray out) and weighs hundreds of pounds: "
+     "a farm tire service fixes it on site, and is the safe call. A tire with a tube: patch the tube or replace it."),
+    (r"^(?![^?]*\bgenerators?\b)[^?]*?(?:\b(?:small|mower|lawn ?mower|chain ?saw)\b[^?]*\b(?:surg\w*|hunt\w*|revs? up and down|"
+     r"rpm goes up and down)\b|\b(?:surg\w*|hunt\w*)\b[^?]*\b(?:engine|mower)\b)",  # a generator's is offgrid_rules' own
+     "A small engine surging (revving up and down) is running lean, usually a dirty carburetor: a tiny jet partly "
+     "plugged by old gas. Start with fresh gas and a clean air filter; then carburetor cleaner, or take the bowl off and "
+     "clear the main jet with a wire. An air leak at the carburetor's gasket or a sticking governor does it too. On a "
+     "mower it's often fixed for good by fresh, stabilized fuel."),
+    (r"^(?![^?]*\b(?:chimney|wood ?stove|stove|fireplace|fire ?pit|smoker|grill)\b)[^?]*?\b(?:black|blue|gr[ae]y)\b[^?]*\bsmoke\b|\bwhy (?:does|is) (?:my |the )?(?:diesel|engine|tractor|truck) smok\w*\b(?![^?]*\bwhite\b)",
+     "Engine smoke by its color: black means too much fuel or too little air (a clogged air filter, a bad injector, "
+     "lugging under load); blue means it's burning oil (worn rings or valve seals, or overfilled oil in a small "
+     "engine); white that clears when warm is normal on a cold diesel, but white that stays, with a sweet smell, can be "
+     "coolant from a head gasket. Check the air filter and the oil level first."),
+    (r"\bblock heaters?\b",
+     "A block heater is a small electric heater in the engine block (or the lower hose) that warms the coolant, so a "
+     "diesel or gas engine starts easier in the cold and wears less. Plug it in 2 to 4 hours before starting when it's "
+     "below about 20 F; a cheap outlet timer saves power. Use a heavy, outdoor extension cord, and check the cord for "
+     "cracks before winter."),
     # a whole-turn sweep, 2026-12-03: it went to the model
     (r"\bchain ?saw'?s?\b[^?]*\bchain\b[^?]*\b(?:coming off|comes off|came off|jump\w*|throw\w*|thrown|fall\w* off|"
      r"derail\w*)\b|\b(?:throw\w*|thrown|jump\w*)\b[^?]*\bchain\b[^?]*\bchain ?saw\b",
@@ -96,7 +158,8 @@ RULES = (
      "undo gel), keep the tank full so less water condenses, and drain the water separator. A block heater helps the "
      "start. Already gelled: get the machine somewhere warm, use a product made to re-liquefy gelled fuel, and change "
      "the fuel filter, usually what's plugged. Never an open flame near a tank or a fuel line."),
-    (r"\b(?:2|two)[- ]?(?:stroke|cycle)\b[^?]*\b(?:ratio|mix\w*|oil)\b|\b(?:gas|fuel) to oil ratio\b|\b(?:oil|fuel) mix(?:ture)? ratio\b",
+    (r"\b(?:2|two)[- ]?(?:stroke|cycle)\b[^?]*\b(?:ratio|mix\w*|oil)\b|\b(?:gas|fuel) to oil ratio\b|\b(?:oil|fuel) mix(?:ture)? ratio\b"
+     r"|\b(?:gas|fuel)[- ](?:and |to )?oil mix\w*\b|\bmix\w*\b[^?]*\b(?:gas|fuel)\b[^?]*\boil\b[^?]*\b(?:chain ?saw|trimmer|weed ?eater|blower)\b",
      "Two-stroke fuel mix: whatever the engine's manual or its label says, most often 50:1 for modern saws, trimmers "
      "and blowers (2.6 oz of two-stroke oil to a gallon of gas) or 40:1 (3.2 oz a gallon); older equipment can want "
      "32:1 (4 oz a gallon). Air-cooled two-stroke oil for saws and trimmers (outboard oil is for water-cooled "

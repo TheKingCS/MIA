@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2420 files, 498,304 lines; 2420 files describe themselves; 26,074 of 26,220 classes and functions are documented.
+2421 files, 498,439 lines; 2421 files describe themselves; 26,078 of 26,224 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 274,820 lines; 12,575 of 12,653 classes and functions documented
+908 files, 274,901 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1093 files, 137,997 lines; 11,059 of 11,127 classes and functions documented
+1094 files, 138,051 lines; 11,063 of 11,131 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2058,6 +2058,7 @@
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
 - `tests/test_shop_sweep.py`: A sweep of shop and machine questions (2026-12-11): forty small-engine, tractor, metalwork and mending questions went through whole turns with a stubbed model; 25 had gone to the model and 2 to a wrong answer ("why is my small engine smoking?" got the emergency floor's house fire, "how do I keep die
+- `tests/test_shop_sweep_two.py`: A shop sweep two (2026-12-11): forty small engine, generator and tractor questions put through whole turns.
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.
 - `tests/test_show_source.py`: "Show me where it says that" (core/show_source.py, brainstorm 3.2): the sources her library lookups named are kept for the person for a while, and asking to see one opens it on the Knowledge page (refs with spaces kept whole, PDF pages as numbered); with nothing read lately, or words that name a top
 - `tests/test_side_hustle.py`: "What's a good side hustle for me?" (core/side_hustle.py, the live sweep 2026-11-26): ideas from what he already sells, keeps, learns and owns, each with its next step; nothing guessed.

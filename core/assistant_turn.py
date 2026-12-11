@@ -4800,6 +4800,24 @@ _OWN_TOOLS = (
                                   r"(?:fire ?wood(?: bundles)?|bundles(?: of (?:fire ?)?wood)?|cords?(?: of (?:fire ?)?"
                                   r"wood)?))\s*[?.!]*\s*$", re.I), True),
     # the homestead's machines (core/equipment_rules, a sweep 2026-12-02: each went to the model): specific shapes only
+    # the shop, a second round (a shop sweep two, 2026-12-11: 17 of 40 went to the model); equipment_rules decides
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                  r"what(?:'s| is) the (?:gas|fuel)[- ](?:to[- ])?oil (?:mix|ratio) for (?:a |my )?(?:chain ?saw|trimmer|weed ?eater|leaf blower|blower)"
+                                  r"|how (?:do|can|should) (?:i|we|you) change the oil (?:in|on) (?:my |a |the )?(?:lawn ?mower|riding mower|mower|tractor|generator|chain ?saw)"
+                                  r"|why (?:does|is) (?:my |the )?(?:small engine|lawn ?mower|mower|generator) surg(?:e|ing)"
+                                  r"|what does a fouled spark plug look like|what is (?:a )?fuel stabili[sz]er"
+                                  r"|how (?:do|can|should) (?:i|we|you) (?:run|use|operate) (?:a |my |the )?generator safely"
+                                  r"|how (?:do|can|should) (?:i|we|you) check (?:the )?hydraulic (?:fluid|oil)(?: (?:on|in) (?:a |my |the )?tractor)?"
+                                  r"|how (?:do|can|should) (?:i|we|you) (?:use|run|drive|operate) (?:a |my |the )?tractor safely"
+                                  r"|what(?:'s| is) (?:a |the )?pto|what does (?:a |the )?pto do"
+                                  r"|how (?:do|can|should) (?:i|we|you) (?:hook up|attach|connect) (?:a |my |the )?(?:brush ?hog|bush ?hog|rotary cutter)"
+                                  r"|how (?:do|can|should) (?:i|we|you) sharpen (?:a |my |the )?(?:brush ?hog|bush ?hog|rotary cutter) blades?"
+                                  r"|how (?:do|can|should) (?:i|we|you) (?:change|fix|replace) (?:a |the )?tire on (?:a |my |the )?(?:riding mower|lawn tractor)"
+                                  r"|how (?:do|can|should) (?:i|we|you) (?:patch|plug|fix) (?:a |my |the )?tractor tire"
+                                  r"|why (?:does|is) (?:my |the )?(?:diesel|tractor|engine) smok(?:e|ing)"
+                                  r"|how (?:do|can|should) (?:i|we|you) start (?:a |my |the )?diesel in the cold"
+                                  r"|what(?:'s| is) (?:a |an engine )?block heater"
+                                  r")\s*[?.!]*\s*$", re.I), True),
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what size tractor (?:do|should) (?:i|we) (?:need|get|buy)(?: for "
                                   r"[^?]{3,30}?)?|how (?:big|much horsepower|many horsepower) (?:of )?(?:a )?(?:tractor )?(?:do|"
                                   r"should) (?:i|we) (?:need|get) (?:for (?:a |my )?(?:\d+ acres?|(?:brush|bush) ?hog|rotary cutter|tiller|post hole "
