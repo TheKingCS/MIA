@@ -28,6 +28,10 @@ land-grant extension guides, said as typical:
   pills, antifreeze, rat poison) and porcupine quills sent to the vet now, never a person's emergency number; cooked
   bones, limping, a cat throwing up, ears, fleas, ticks, feeding, worming, baths, grass, nails, milk for cats, the
   litter box, the cold, a dog chasing chickens, a puppy's shots and house training.
+  Then everyday care (`PETS_HOW`, a second pet sweep 2026-12-11, after the emergencies): feeding a puppy and a cat,
+  crate training, the leash, jumping, come, night barking, ears, teeth, toxic foods, signs of sickness, exercise,
+  introductions, warm and cool, digging, socializing, spaying, shots, a kitten's litter, scratching, barn cats,
+  poisonous plants, pills, dog years, a livestock guardian dog and a cat's nails (the dog's row hears only dogs).
 
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
@@ -992,7 +996,7 @@ PETS = (
      "Dogs eating grass is common and mostly normal: they like it, or it's boredom or a mild upset stomach. It's a "
      "worry only if it vomits often, won't eat food, or has diarrhea or seems sick; and only on grass without weed "
      "killer or fertilizer."),
-    (r"\b(?:trim|cut|clip)\w*\b[^?]*\b" + _PET + r"'?s?\b[^?]*\bnails?\b|\b" + _PET + r"'?s? nails?\b",
+    (r"\b(?:trim|cut|clip)\w*\b[^?]*\b(?:dog|dogs|puppy|pup)'?s?\b[^?]*\bnails?\b|\b(?:dog|dogs|puppy|pup)'?s? nails?\b",
      "Trimming a dog's nails: sharp clippers or a grinder, a little at a time, cutting below the pink quick (on dark "
      "nails, in small slices until you see a grey-pink dot in the center). Treats throughout, a few nails a day if it "
      "hates it. A bleeding quick: styptic powder or cornstarch pressed on. About every 3 to 4 weeks."),
@@ -1027,10 +1031,164 @@ PETS = (
 )
 
 
+# everyday dog and cat care (a second pet sweep, 2026-12-11: 32 of 40 went to the model); after PETS, so an
+# emergency is always the vet's first; a cat's nails are checked here before PETS' dog nails could take them
+PETS_HOW = (
+    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:puppy|pup)\b",
+     "Feeding a puppy: a puppy food (large-breed puppy food for big breeds), 3 to 4 meals a day until about 4 months"
+     ", then 3 a day to 6 months, then 2 a day. Start with the amount on the bag for its expected adult weight and a"
+     "djust so you can feel its ribs but not see them. Pick up what's left after 15 minutes, and fresh water always."),
+    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:cat|kitten)\b",
+     "Feeding a cat: adults do well on 2 measured meals a day (the bag's amount for its ideal weight, adjusted so yo"
+     "u can feel the ribs); kittens 3 to 4 small meals until 6 months, on kitten food. Some wet food helps them drin"
+     "k enough. Fresh water always, away from the food bowl; many cats drink more from a fountain."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) crate train (?:my |the |a |our )?(?:dog|puppy|pup)\b",
+     "Crate training: a crate just big enough to stand, turn and lie down in. Make it the good place: treats and mea"
+     "ls in it, door open at first, a chew toy only for the crate. Close the door for a minute while it eats, then l"
+     "onger, and stay nearby, then step away. Let it out only when it's quiet. Never use the crate as punishment, an"
+     "d not for longer than a puppy can hold it (about its age in months plus one, in hours)."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:from )?pull\w* (?:on )?(?:the |its |his |her )?leash\b|\bhow (?:do|can|should) (?:i|we|you) (?:teach|train|get) (?:my |the |a |our )?(?:dog|puppy|pup) to walk (?:nicely )?on (?:a |the )?leash\b",
+     "Leash pulling: never let pulling work. The moment the leash goes tight, stop and stand still (or turn and walk"
+     " the other way); go on only when it's loose. Reward with a treat at your side when it walks there. Short sessi"
+     "ons, before meals, after some play to burn energy. A front-clip harness helps a strong puller while it learns."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:from )?jump\w* (?:up )?on (?:people|me|guests|visitors)\b",
+     "Jumping up: give it nothing for jumping: turn your back, arms folded, no talking. The moment all four feet are"
+     " down, calm praise and a treat at its level. Teach sit as the way to say hello, and have visitors do the same."
+     " Everyone in the house has to do it the same way."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:teach|train|get) (?:my |the |a |our )?(?:dog|puppy|pup) to come(?: when (?:called|i call))?\b|\bhow (?:do|can|should) (?:i|we|you) teach (?:a )?recall\b",
+     "Teaching come: start inside with no distractions. Say its name and come in a happy voice once, back away, and "
+     "give a great treat and praise when it arrives. Then in the yard on a long line (20 to 30 feet) so you can make"
+     " sure it comes. Never call it to scold it or end the fun every time, and never chase it. Practice a few times "
+     "a day before trusting it off-leash."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:from )?bark\w* (?:at night|all night|at nothing)\b|\bwhy does (?:my |the |a |our )?(?:dog|puppy|pup) bark at night\b",
+     "Barking at night: first find why: a wild animal or livestock trouble it hears, needing to go out, boredom, or "
+     "being lonely. A long walk or play in the evening, a last trip out, sleeping inside or near you, and a fan or r"
+     "adio for noise help. Don't yell (it sounds like joining in) or go to it every time it barks; reward quiet. A g"
+     "uardian dog barking at predators is doing its job."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) clean (?:my |the |a |our )?(?:dog|puppy|pup)(?:'?s)? ears\b",
+     "Cleaning a dog's ears: about once a month, more for floppy-eared or swimming dogs. Fill the ear with a vet ear"
+     " cleaner, massage the base for 30 seconds, let it shake, and wipe what comes up with cotton or gauze; never a "
+     "cotton swab down the canal. Redness, a bad smell, dark discharge, head shaking or pain mean an infection: the "
+     "vet."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:brush|clean) (?:my |the |a |our )?(?:dog|puppy|pup)(?:'?s)? teeth\b",
+     "Brushing a dog's teeth: a dog toothpaste (never human; it can have xylitol, which poisons dogs) and a soft bru"
+     "sh or finger brush. Start by letting it lick the paste, then brush the outsides of the back teeth in small cir"
+     "cles for a few seconds, working up to 30 seconds a side. Daily is best, a few times a week still helps. Bad br"
+     "eath, red gums or brown tartar: a vet cleaning."),
+    (r"\bwhat (?:human )?foods? (?:are|is) (?:toxic|poisonous|bad|dangerous) (?:to|for) (?:dogs|my dog|cats|my cat|pets)\b|\bwhat (?:can'?t|shouldn'?t) (?:dogs|cats|my dog|my cat) eat\b",
+     "Foods that poison dogs and cats: chocolate and cocoa, grapes and raisins (kidney failure in dogs), xylitol (su"
+     "gar-free gum, candy, some peanut butter and toothpaste), onions, garlic and chives in any form, macadamia nuts"
+     ", alcohol, caffeine and raw bread dough. Also risky: cooked bones (they splinter), fatty scraps (pancreatitis)"
+     ", corn cobs (blockages). If one eats any of these, call your vet or an animal poison control line right away."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:my |the |a |our )?(?:dog|puppy|cat|kitten) is (?:sick|ill|in pain|not well)\b",
+     "Signs a dog or cat is sick: not eating for a day (a cat that stops eating needs the vet within a day or two), "
+     "vomiting or diarrhea more than once or with blood, low energy or hiding, drinking or peeing much more, limping"
+     ", coughing, breathing hard at rest, pale gums, a swollen belly. The vet now, not tomorrow: trouble breathing, "
+     "a bloated hard belly with retching that brings nothing up, a male cat straining to pee, a seizure, collapse, o"
+     "r any poison eaten."),
+    (r"\bhow much exercise (?:does|do) (?:my |the |a |our )?(?:dog|puppy|pup)s? need\b",
+     "Exercise for a dog: most need 30 minutes to 2 hours a day, by breed and age. Working and herding breeds (borde"
+     "r collies, heelers, shepherds) need the most and a job to think about; small and flat-faced breeds less, and g"
+     "entle in heat. Puppies: short play sessions, no long runs until they've finished growing. A bored dog digs, ch"
+     "ews and barks."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) introduce (?:a )?new (?:dog|puppy) to (?:my |the |a |our )?(?:other |older )?(?:dog|dogs|puppy|pup)|\bhow (?:do|can|should) (?:i|we|you) introduce (?:two )?dogs\b",
+     "Introducing dogs: meet on neutral ground, both on loose leashes, walking side by side at a distance and gettin"
+     "g closer. Let them sniff briefly, then move on, with praise for calm. At home pick up toys, bones and food bow"
+     "ls at first, feed them apart, and supervise for the first couple of weeks. Stiff bodies, staring or growling: "
+     "separate calmly and go slower."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:my |the |a |our )?(?:dog|puppy|pup) warm (?:in (?:the )?winter|in the cold|outside)\b",
+     "Keeping a dog warm: an insulated dog house just big enough for it, raised off the ground, door facing away fro"
+     "m the wind with a flap, deep dry straw (not blankets, which get wet and freeze). Water that doesn't freeze (a "
+     "heated bowl), more food in the cold, and a coat for short-haired, small or old dogs. Bring it in below about 2"
+     "0 F, or sooner for small or thin-coated dogs. Wipe salt and ice off its paws."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:my |the |a |our )?(?:dog|puppy|pup) cool (?:in (?:the )?summer|in the heat|when it'?s hot)\b",
+     "Keeping a dog cool: shade and plenty of water always, walks early and late (if the pavement is too hot for you"
+     "r hand for 7 seconds it's too hot for paws), a kiddie pool or wet towel. Never leave it in a parked car, even "
+     "for minutes. Heavy panting, drooling, stumbling or vomiting is heatstroke: cool it with cool (not ice) water, "
+     "especially belly and paws, and get it to a vet."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:to stop |from )?dig\w*\b",
+     "Stopping digging: most dogs dig from boredom, heat or to chase something underground. More exercise and toys, "
+     "a shaded cool spot, and a sandbox of its own with toys buried in it that it's praised for using. Fill holes an"
+     "d bury some of its own droppings or chicken wire just under the surface where it digs. Along a fence, it may b"
+     "e trying to get out: bury wire along the bottom."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) socialize (?:a |my |the )?(?:puppy|pup|dog|kitten)\b",
+     "Socializing a puppy: the key window is about 3 to 14 weeks, and it goes on to a year. Gently meet many people,"
+     " calm dogs that are vaccinated, livestock, cars, noises, floors, handling of paws and ears, always with treats"
+     " and never forced. Until its shots are done, avoid places strange dogs go (parks, pet store floors) but carry "
+     "it out to see the world. A puppy class after its first shots helps."),
+    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:spay|neuter|fix) (?:my |the |a |our )?(?:dog|puppy|cat|kitten)\b|\bwhat age (?:should|do) (?:i|we) (?:spay|neuter)\b",
+     "When to spay or neuter: ask your vet for your animal. Cats usually at about 4 to 6 months. Small dogs often ar"
+     "ound 6 months; for large and giant breeds many vets now advise waiting until growth is done, about 12 to 18 mo"
+     "nths, for their joints. A female spayed before her first or second heat has much less chance of mammary cancer"
+     ". Low-cost clinics are common."),
+    (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b",
+     "Shots: puppies and kittens get a series every 3 to 4 weeks from about 6 to 8 weeks old until about 16 weeks, t"
+     "hen a booster at a year. After that the core shots (distemper-parvo for dogs, the FVRCP combo for cats) every "
+     "1 to 3 years, and rabies every 1 or 3 years by the vaccine and your state's law (rabies is required by law nea"
+     "rly everywhere). Your vet adds others (leptospirosis, Lyme, kennel cough) by how your animal lives; farm dogs "
+     "usually need lepto."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:litter (?:box )?train|train) (?:my |the |a |our )?(?:cat|kitten)(?: to use (?:a |the )?litter (?:box|pan))?\b",
+     "Litter training a kitten: most already know; they just need to find it. A low-sided box with unscented clumpin"
+     "g litter, in a quiet spot away from food. Set the kitten in it after meals, naps and play, and praise. One box"
+     " per cat plus one. Scoop daily. Accidents: clean with an enzyme cleaner (so the smell doesn't call it back), n"
+     "ever scold."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:cat|kitten) (?:from )?scratch\w* (?:the |my )?(?:furniture|couch|sofa|chair|carpet)\b",
+     "Stopping a cat scratching furniture: give it something better. A tall, sturdy scratching post (sisal, tall eno"
+     "ugh to stretch full length) right next to the furniture it uses, with catnip, plus a flat cardboard scratcher."
+     " Cover the furniture spot with double-sided tape or foil for a few weeks. Trim its nails, and praise it on the"
+     " post. Never declaw; it's amputating the toe ends."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) introduce (?:a )?new (?:cat|kitten)\b|\bhow (?:do|can|should) (?:i|we|you) introduce (?:two )?cats\b",
+     "Introducing a new cat: slowly, over 1 to 3 weeks. The new cat starts in its own room with food, water and a bo"
+     "x. Swap bedding so they learn each other's smell, feed them on either side of the closed door, then let them s"
+     "ee each other through a cracked door or gate. Short supervised visits next, with treats. Hissing is normal; go"
+     " back a step if there's fighting."),
+    (r"\b(?:is it (?:ok|okay|good|a good idea) to (?:keep|get|have) (?:a )?barn cats?|should (?:i|we) (?:get|keep|have) (?:a )?barn cats?)\b|\bhow (?:do|can|should) (?:i|we|you) (?:take care of|care for|keep|look after|start) (?:a |my |our )?barn cats?\b",
+     "Barn cats: yes, they're good mousers, especially in pairs. Spay or neuter and vaccinate them (rabies especiall"
+     "y), since a barn colony grows fast. Feed them every day; a fed cat still hunts and stays put. Fresh water (hea"
+     "ted in winter), a dry, draft-free shelter up off the ground with straw, and keep cat food up where raccoons ca"
+     "n't reach. New cats stay shut in the barn 2 to 3 weeks so they learn it's home. Check them over when you feed."),
+    (r"\bwhat (?:house ?)?plants are (?:poisonous|toxic|dangerous|bad) (?:to|for) (?:cats|my cat|dogs|my dog|pets)\b",
+     "Plants poisonous to pets: lilies are the worst for cats; any part, even pollen or the vase water, can cause ki"
+     "dney failure, so keep them out of the house entirely. Also sago palm (deadly to dogs and cats), oleander, azal"
+     "eas, foxglove, lily of the valley, tulip and daffodil bulbs, dieffenbachia, pothos and philodendron, aloe, sna"
+     "ke plant, and Christmas cherry. Safe ones include spider plants, Boston fern, Christmas cactus and African vio"
+     "lets. If one chews a toxic plant, call your vet or an animal poison control line."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) give (?:my |the |a |our )?(?:dog|puppy|pup) (?:a )?(?:pill|tablet|medicine|meds)\b",
+     "Giving a dog a pill: hide it in a bit of cheese, peanut butter (no xylitol) or a pill pocket, giving a plain t"
+     "reat first and after so it doesn't get suspicious. If it won't: tilt its head up, open the jaw, put the pill f"
+     "ar back over the tongue, close the mouth and stroke its throat until it swallows, then a treat. Check with the"
+     " vet before hiding pills that shouldn't be crushed or given with food."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) give (?:my |the |a |our )?(?:cat|kitten) (?:a )?(?:pill|tablet|medicine|meds)\b",
+     "Giving a cat a pill: try a pill pocket or a dab of tuna or wet food first. If not, wrap it in a towel (a burri"
+     "to), tilt its head back until the jaw opens, drop the pill far back on the tongue, close the mouth and stroke "
+     "the throat, then a few drops of water or a lick of wet food so it doesn't stick in the throat. A pill popper h"
+     "elps. Ask the vet about liquid or a treat-flavored version if it fights."),
+    (r"\bhow old is (?:my |the |a |our )?(?:dog|puppy|pup) in (?:human|people) years\b|\bdog years to human years\b",
+     "A dog's age in human years: the first year is about 15, the second about 9 more (24 at two), then about 4 to 5"
+     " a year for small and medium dogs and 6 to 7 for large and giant breeds, which age faster. So a 10-year-old sm"
+     "all dog is roughly 56, a 10-year-old big dog nearer 66 to 75."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:pick|choose|get|find) (?:a |the right )?(?:livestock )?guardian dog\b|\bwhat (?:is|'s) the best livestock guardian (?:dog|breed)\b",
+     "Picking a livestock guardian dog: a true guardian breed (Great Pyrenees, Anatolian Shepherd, Maremma, Akbash, "
+     "Kangal), not a herding dog, which chases stock. Buy from working parents raised with stock like yours, at 8 to"
+     " 12 weeks, or an adult already trained. Two dogs cover more ground and keep each other company once the first "
+     "is trained. Expect barking at night, roaming without a good fence, and 1 to 2 years before it's trustworthy."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:train|raise) (?:a |my |our )?(?:livestock )?guardian dog\b|\bhow (?:do|can|should) (?:i|we|you) train (?:a |my )?(?:great pyrenees|anatolian|maremma)\b",
+     "Training a livestock guardian dog: raise the pup with the animals it will guard (in a pen inside their pen at "
+     "first, so it bonds without being trampled), with little house life or play with people. Teach a few basics: it"
+     "s name, come, leave it, and being handled for the vet. Correct any chasing, rough play or chewing on stock rig"
+     "ht away, and supervise until it's 1 to 2 years old; young ones play too rough, especially with poultry. A good"
+     " fence keeps it home."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) trim (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b",
+     "Trimming a cat's nails: when it's relaxed or sleepy. Hold a paw, press the pad gently so the claw comes out, a"
+     "nd clip only the clear, sharp tip, well before the pink quick. One or two paws at a time is fine, with a treat"
+     " after. Every 2 to 3 weeks. If you cut the quick, press styptic powder or cornstarch on it."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
-    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`), or None."""
+    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_HOW`), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in PETS + PETS_HOW if re.search(pattern, said, re.I)), None)
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
