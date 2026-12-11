@@ -13,7 +13,8 @@ a deer, mushrooms in general (no rule tells), dandelions, foraging by season, ca
 sighting in a rifle, deer tallow, plucking a turkey, wild honey, camp knots, signaling for help, warm in a winter
 camp, char cloth, smoking fish, a fish trap, catfish bait and a hook from scratch. An outdoors sweep (same day) added, first: lost in the
 woods, not getting lost, a topo map, stranded in the cold, banking a stove, poison ivy, ticks, a bear bag, meeting a
-bear or a mountain lion, a solar still, a cat hole and collecting rainwater. A hunting and fishing sweep (same day) added,
+bear or a mountain lion, a solar still, a cat hole and collecting rainwater. A survival sweep two (same day, ahead
+of all) added a ferro rod, the rule of threes, a survival knife, a quinzhee, water in the desert and a Faraday cage. A hunting and fishing sweep (same day) added,
 first: skinning a deer, curing venison, setting up a fishing rod, bass and trout, ice thickness and ice fishing,
 keeping fish fresh, cleaning a duck, a trail camera, tracking a hit deer, where to aim, tree stand safety, cleaning and
 storing guns, a deer hide, chronic wasting disease, ticks from a deer and aging a deer by its teeth.
@@ -32,6 +33,39 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # survival and bushcraft, a second round (a survival sweep, 2026-12-11: each went to the model), first
+    (r"\bferro(?:cerium)? ?rods?\b|\bfire ?steel\b|\bmagnesium (?:rod|bar|block)\b",
+     "A ferro rod (ferrocerium) throws sparks near 3,000 F when scraped hard with the spine of a knife or a striker: "
+     "it works wet, cold and after years in a pack, thousands of strikes. Hold the striker still at a steep angle "
+     "on the tinder and pull the rod back (so the tinder isn't knocked away). It needs fine, dry tinder: cotton balls "
+     "with petroleum jelly, char cloth, birch bark, dry grass, fatwood shavings. Practice at home before you need it."),
+    (r"\brule of (?:threes?|3s?)\b|\bsurvival (?:priorities|rule of)\b",
+     "The survival rule of threes: you can live about 3 minutes without air (or in icy water), 3 hours without "
+     "shelter in harsh weather, 3 days without water and 3 weeks without food. So the order is: first aid and "
+     "safety, then shelter and warmth, then water, then signaling for help, and food last. They're rough guides, "
+     "not limits: cold and heat kill much faster."),
+    (r"\b(?:best|good|which)\b[^?]*\b(?:survival|bushcraft|camp\w*|outdoor) knife\b|\b(?:survival|bushcraft) knife\b[^?]*\b(?:best|good|which|buy)\b",
+     "A good survival or bushcraft knife: a fixed blade 4 to 5 in long, full tang (the steel runs through the "
+     "handle), a 90-degree spine to strike a ferro rod, a plain edge (no serrations: easier to sharpen), and carbon or "
+     "a tough stainless steel. Mora knives are cheap and excellent; ESEE, Benchmade and Fallkniven make heavier ones. "
+     "A sheath that holds it securely, and a small sharpener. Skip hollow handles and big 'Rambo' blades."),
+    (r"\bquinzh?ee\b|\bsnow (?:cave|shelter|trench)\b",
+     "A quinzhee is a snow shelter: pile snow about 6 ft high and 8 to 10 ft across (mixing layers so it sinters), "
+     "let it set 2 hours, push 12 in sticks in all over as depth guides, then dig a low entrance and hollow it out "
+     "until you hit the sticks, so the walls are about a foot thick. Make the sleeping bench higher than the door "
+     "(cold air sinks), poke a fist-sized vent in the roof, and keep a shovel inside. Never seal it or use a stove "
+     "without venting: carbon monoxide. Someone outside while you dig: they can collapse."),
+    (r"\b(?:find\w*|get\w*|locat\w*)\b[^?]*\bwater\b[^?]*\b(?:desert|dry country|arid)\b|\bwater\b[^?]*\bin the desert\b",
+     "Finding water in the desert: carry it (a gallon a person a day, more in heat): it's the one thing you can't "
+     "count on finding. Otherwise look low: the outside bend of a dry wash, at the base of cliffs, under green "
+     "plants such as cottonwoods, willows and reeds, and where birds and insects gather at dawn and dusk; dig a "
+     "foot or two at those spots. Rock basins hold rain. A solar still gives very little. Rest in shade in the heat "
+     "of the day and travel at dawn and dusk. Purify any water you find."),
+    (r"\bfaraday (?:cage|bag|box)\b",
+     "A Faraday cage is a closed metal enclosure that blocks electromagnetic fields, so electronics inside are shielded "
+     "(from an EMP or a solar storm, or to block signals). A metal trash can with a tight lid, or a sealed ammo can, "
+     "with the items wrapped in cardboard or foam so they don't touch the metal, and no gaps. Test it: a phone "
+     "inside shouldn't ring. Store spare radios, a small solar charger, flashlights and copies of records there."),
     # a hunting and fishing sweep (2026-12-11: each went to the model); first, like the outdoors rows
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:skin|hide off) (?:a |my |the )?deer\b|\bhow (?:do|can|should) (?:i|we|you) take the hide off (?:a |my |the )?deer\b",
      "Skinning a deer: soon, while it's warm, is easiest. Hang it head up or by the hind legs, gloves on. Cut around"
@@ -162,7 +196,8 @@ RULES = (
      "bolder index lines are labeled. Where lines cross a stream they make a V pointing uphill (upstream). Check the "
      "scale, keep north at the top, and set the declination on your compass from the map's margin."),
     (r"\b(?:stranded|stuck|trapped|broke down|broken down)\b[^?]*\b(?:cold|snow\w*|winter|blizzard|freez\w*)\b|"
-     r"\b(?:stay|keep) warm\b[^?]*\b(?:stranded|stuck)\b",
+     r"\b(?:stay|keep) warm\b[^?]*\b(?:stranded|stuck)\b|\b(?:stay|keep) warm\b[^?]*\b(?:snow ?storm|blizzard)\b[^?]*\b(?:car|truck|vehicle)\b|"
+     r"\b(?:snow ?storm|blizzard)\b[^?]*\b(?:stuck|stranded|in (?:my|the|a) (?:car|truck|vehicle))\b",
      "Stranded in the cold: call your emergency number if you can. With a vehicle, stay with it: it's shelter and easy "
      "to spot. Run the engine about 10 minutes an hour for heat, with the exhaust pipe dug clear of snow and a window "
      "cracked (carbon monoxide kills), and tie something bright to the antenna. Outdoors: get out of the wind, put "

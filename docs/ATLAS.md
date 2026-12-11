@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2446 files, 502,932 lines; 2446 files describe themselves; 26,153 of 26,299 classes and functions are documented.
+2447 files, 503,011 lines; 2447 files describe themselves; 26,155 of 26,301 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,900 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,938 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1119 files, 139,545 lines; 11,138 of 11,206 classes and functions documented
+1120 files, 139,586 lines; 11,140 of 11,208 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2139,6 +2139,7 @@
 - `tests/test_sunset.py`: "What time is sunset?" is her sun and moon for his town (get_sun_moon_info, the weather conversation check 2026-11-26: the model had passed his town as a waypoint and got "I don't have a waypoint called ..."); a saved waypoint's name is always the waypoint.
 - `tests/test_support_choice.py`: MIA asks which kind of support when it isn't clear (core/support_choice.py, wired through core/talk_it_out.pre_turn).
 - `tests/test_survival_sweep.py`: A sweep of survival questions (2026-12-10): forty "the power's out / living off what you have" questions went through whole turns with a stubbed model; the ones the code could answer, or should, now reach it.
+- `tests/test_survival_sweep_two.py`: A survival sweep two (2026-12-11): forty survival and bushcraft questions through whole turns; ten had gone to the model.
 - `tests/test_sweep_11.py`: The fifth live sweep's fixes (2026-11-25, hobbies and the truck): "I caught 3 bass" logs three catches; "when is my truck due for an oil change?" is that task's line from his own maintenance, and "the truck needs new brakes" adds the task, only for an asset of his (never "the garden needs water"); "
 - `tests/test_sweep_12.py`: The sixth live sweep's fixes (2026-11-25): "remind me tomorrow at 9 to call the vet" goes on his calendar like "remind me to call the vet tomorrow at 9"; a tool call written out with a doubled quote before its key is caught; what he spent on a category and "am I over budget?" are from his own record
 - `tests/test_sweep_13.py`: The seventh live sweep's fixes (2026-11-25): an answer never says the same paragraph or sentence twice ("The project you're planning: goats" had come five times over), and the project picture speaks to him, never of him.
