@@ -3916,11 +3916,16 @@ _OWN_TOOLS = (
     # a rocket cookstove from salvage (core/rocket_stove.rig_rocket, DEC-0310 S5), only when it answers: making one, never
     # what one is or one indoors (offgrid_rule's)
     ("rig_rocket", re.compile(r"^[^?]{0,160}\brocket (?:cook ?)?stoves?\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
-    # a root cellar from salvage (core/root_cellar.rig_cellar, DEC-0310 S5), only when it answers: making or using one, never
-    # buying a kit or what one is
+    # a root cellar from salvage (core/root_cellar.rig_cellar, DEC-0310 S5), only when it answers: making or using one, or
+    # keeping crops through the winter without power (keep_said); never buying a kit or what one is
     ("rig_cellar", re.compile(r"^[^?]{0,160}\b(?:root ?cellars?|bur(?:y|ied|ying)\b[^?]{0,40}\b(?:drum|barrel|trash ?can|"
                               r"garbage can|freezer|fridge|refrigerator)|(?:in-?ground|underground) (?:food |vegetable )?"
-                              r"storage)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
+                              r"storage|"
+                              # keeping crops without power (a root cellar sweep, 2026-12-11): what goes in one, two
+                              # crops together, all winter or underground, sprouting potatoes; gated by keep_said
+                              r"(?:stored|kept) together|all winter|through the winter|without (?:a )?"
+                              r"(?:fridge|refrigerator|basement)|underground|potatoes (?:are |keep )?sprout\w*)\b[^?]{0,160}"
+                              r"\s*[?.!]*\s*$", re.I), True),
     # a solar food dryer from salvage (core/solar_dryer.rig_dryer, DEC-0310 S5), only when it answers: making or using one,
     # never buying one or what one is
     ("rig_dryer", re.compile(r"^[^?]{0,160}\b(?:(?:solar|sun) (?:food )?(?:dryer|drier|dehydrator|drying box)s?|"

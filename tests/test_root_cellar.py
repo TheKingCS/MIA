@@ -6,7 +6,9 @@ A root cellar from salvage (core/root_cellar.py, DEC-0310 S5): what a drum, a tr
 holds in bushels, worked out in code; the safety stops said first (811, a trench never deeper than his waist alone,
 drainage, a vent, and an old freezer's refrigerant and latch so no child is shut in); his frost line used when he
 gives it; each crop's keeping (apples kept apart, onions and squash never in one); the routes that bring his words
-here, never what one is, a kit, a basement or a bare "how do I build one?" (the general answer's); and the cellar on the Salvage tab and in the junk pile.
+here, never what one is, a kit, a basement or a bare "how do I build one?" (the general answer's); a sweep of
+keeping questions (what goes in one, two crops together, all winter or underground, sprouting potatoes, a cellar
+too warm) answered from its storage table, and winter words about anything else left alone; and the cellar on the Salvage tab and in the junk pile.
 """
 
 from types import SimpleNamespace
@@ -67,3 +69,25 @@ def test_the_cellar_is_on_the_salvage_tab_and_in_the_junk_pile():
     assert "cellar" in [b[0] for b in web_power.SALVAGE_BUILDS]
     assert "Safety first" in web_power.salvage(None, "cellar", "a 55 gallon drum, for potatoes")["answer"]
     assert "cellar" in [b.key for b in junk_pile.BUILDS]
+
+
+@pytest.mark.parametrize("words, start", [
+    ("what can i store in a root cellar", "A root cellar (32 to 40°F, damp) keeps potatoes"),
+    ("can i put onions in my root cellar", "Onions never go in a root cellar"),
+    ("can apples and potatoes be stored together", "Not together: apples and pears give off ethylene"),
+    ("how do i keep carrots all winter without a fridge", "Carrots: 32 to 35°F"),
+    ("how do i store potatoes without a basement", "Potatoes: 38 to 40°F"),
+    ("how do i store vegetables underground", "A root cellar (32 to 40°F, damp)"),
+    ("why are my stored potatoes sprouting", "Stored potatoes sprout when"),
+    ("my root cellar is too warm, what do i do", "A root cellar that's too warm"),
+    ("how many potatoes will a buried freezer hold", "Safety first: Call 811")])
+def test_a_sweep_of_keeping_questions_reaches_rig_cellar_from_its_storage_table(words, start):
+    assert assistant_turn._own_tool_for(SimpleNamespace(), words)[0] == "rig_cellar"
+    assert rc.rig_cellar(words).startswith(start)
+
+
+@pytest.mark.parametrize("words", ["how do I keep my chickens warm all winter", "my seeds are sprouting",
+                                   "how do i keep my pipes from freezing all winter", "we stored the boxes together",
+                                   "i went without a fridge for a week", "the underground railroad"])
+def test_winter_and_underground_words_about_anything_else_stay_out_of_rig_cellar(words):
+    assert (assistant_turn._own_tool_for(SimpleNamespace(), words) or ("",))[0] != "rig_cellar"
