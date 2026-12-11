@@ -20,7 +20,10 @@ musty towels, an oven, grout, a mattress, pet hair, mud in carpet, a microwave, 
 windows, stink bugs, wool, a dishwasher, smoke smell, laundry detergent, bed bugs, a smelly drain and candle wax. A repair sweep
 (2026-12-11, the first `RULES` rows) added a faucet cartridge, low water pressure, a toilet's wax ring, a dripping
 shower head, regrouting, a squeaky floor, cleaning gutters, a window that won't stay up, rescreening, weatherstripping,
-insulating an attic, a furnace filter and a leaking pipe.
+insulating an attic, a furnace filter and a leaking pipe. A laundry and cleaning sweep (same day) added, first in
+`CLEANING`: grass, red wine, coffee, ink and mud stains, a down jacket, shrinking, wash temperature, whitening without
+bleach, drying in winter, ironing, wrinkles without an iron, a smell in a car, a stained toilet, a glass stove top,
+disinfecting without bleach and a cast iron sink (never the pan's answer).
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -385,6 +388,83 @@ HOT_ELECTRIC = ("Heat, burning smells, sparks or a melted outlet are a fire star
 # Cleaning and household chemicals (a cleaning sweep, 2026-12-10: each went to the model). Checked before
 # `_NOT_HOUSE`, since a dog's skunk smell or sap on a truck is cleaning, not a vehicle's or an animal's trouble.
 CLEANING = (
+    # a laundry and cleaning sweep (2026-12-11: each went to the model); first, so the pan's cast iron row never takes a sink
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a |the )?grass stains?\b",
+     "Grass stains: don't use hot water first, it sets them. Work liquid laundry detergent (one with enzymes) into t"
+     "he stain, let it sit 15 minutes, then wash in the warmest water the label allows. Stubborn: dab with rubbing a"
+     "lcohol or white vinegar first, rinse, then detergent. Check it's gone before drying."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:red )?wine (?:stains? )?(?:out of|from|off) (?:a |the |my )?(?:carpet|rug|couch)\b",
+     "Red wine on carpet: blot (never rub) with a white cloth to soak up all you can. Pour a little cold water on it"
+     " and blot again. Then a mix of 1 tablespoon dish soap, 1 tablespoon white vinegar and 2 cups warm water: dab o"
+     "n, blot, repeat. For what's left, a paste of 3 parts hydrogen peroxide to 1 part dish soap on light carpet onl"
+     "y (test a hidden spot; it can bleach). Rinse with cold water and blot dry."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a )?coffee (?:or tea )?stains?(?: out(?: of (?:a |my |the )?(?:shirt|clothes|carpet|mug|cup|cups|mugs))?)?\b",
+     "Coffee stains: on clothes, rinse from the back with cold water right away, rub in liquid detergent, let it sit"
+     " 5 minutes, and wash in warm water; a soak in an oxygen bleach solution for older stains. On carpet, blot, the"
+     "n a mix of dish soap, white vinegar and warm water, blot and rinse. In mugs, scrub with a paste of baking soda"
+     " and water."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) ink (?:out of|from|off) (?:a |my |the )?(?:shirt|clothes|pants|jeans|fabric|couch)\b|\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a )?(?:pen|ink) stains?\b",
+     "Ink on fabric: lay the stain face down on a paper towel and dab the back with rubbing alcohol (or hand sanitiz"
+     "er) on a cloth, moving the towel to a clean spot as the ink lifts. Then rub in liquid detergent and wash in th"
+     "e warmest water the label allows. Test the alcohol on a hidden seam first. Don't dry it until it's gone."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) mud (?:out of|from|off) (?:my |the )?(?:clothes|jeans|pants|carpet)\b|\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) mud stains?\b",
+     "Mud: let it dry completely, then brush or scrape off all you can and shake it out (wet mud only smears). Rub i"
+     "n liquid detergent, soak 30 minutes in cool water, then wash in warm. Red clay may need a stain remover or an "
+     "oxygen bleach soak. On carpet, let it dry, vacuum, then dab with a little dish soap and water."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) wash (?:a |my |the )?down (?:jacket|coat|vest|comforter|sleeping bag)\b",
+     "Washing a down jacket: zip it up, front-loader or a top-loader without the center agitator, cold or warm gentl"
+     "e cycle, with a down wash (or a little mild detergent, no softener). Extra rinse. Dry on low with 2 or 3 clean"
+     " tennis balls to break up clumps, for 2 to 3 hours until no clumps are left; damp down mildews."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my )?clothes (?:from )?shrink\w*\b|\bhow (?:do|can|should) (?:i|we|you) not shrink (?:my )?clothes\b",
+     "Keeping clothes from shrinking: heat does it. Wash in cold water, use the gentle cycle for knits and wool, and"
+     " hang dry or tumble on low, taking them out while still a little damp. Cotton is most likely to shrink the fir"
+     "st time; read the label for wool and anything marked hand wash."),
+    (r"\bwhat (?:water )?temperature (?:should|do) (?:i|we|you) wash (?:my |the )?(?:clothes|laundry|whites|darks|towels|sheets|colors)\b",
+     "Wash temperature: cold for most everyday clothes, darks and colors (it saves energy and fading). Warm for whit"
+     "es, towels and fairly dirty clothes. Hot for sheets, towels and cloth when someone's been sick, and for very g"
+     "reasy work clothes. Blood, wine and protein stains: cold first, since hot sets them. The label rules."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:whiten|brighten) (?:my )?(?:white|whites)(?: clothes| shirts| socks| sheets)?(?: without bleach| naturally)?\b",
+     "Whitening without chlorine bleach: soak in hot water (if the label allows) with oxygen bleach (sodium percarbo"
+     "nate) for a few hours or overnight, then wash. Or add half a cup of baking soda to the wash and a cup of white"
+     " vinegar to the rinse. Drying in the sun bleaches naturally. Wash whites separately, and don't overload the ma"
+     "chine."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:hang |air )?dry (?:my )?(?:clothes|laundry) (?:inside |indoors )?(?:in (?:the )?winter|when it'?s cold|inside|indoors)\b",
+     "Drying clothes in winter: outside on a cold, dry, windy day they freeze-dry, slowly but well (bring them in st"
+     "iff and they finish fast inside). Indoors, a rack near (not on) a wood stove or heater, spaced so air moves, w"
+     "ith a fan or the bathroom fan on. Spin them an extra time first. Indoor drying adds a lot of moisture, which h"
+     "elps a dry winter house; watch for condensation on windows."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) iron (?:a |my |the )?(?:dress )?shirt\b",
+     "Ironing a shirt: set the iron by the fabric (cotton hot, with steam; synthetics low). Iron it a little damp. O"
+     "rder: collar (back then front), cuffs, sleeves (laid flat, seam to seam), then the body: one front panel, arou"
+     "nd the back over the board's narrow end, the other front. Hang it right away on a hanger and button the top bu"
+     "tton."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|take) (?:the )?wrinkles out(?: of (?:a |my )?(?:shirt|clothes))? without an iron\b|\bhow (?:do|can|should) (?:i|we|you) de-?wrinkle (?:a |my )?(?:shirt|clothes)\b",
+     "Wrinkles without an iron: hang it in the bathroom while you run a hot shower for 15 minutes. Or toss it in the"
+     " dryer for 10 minutes with a few ice cubes or a damp towel, and hang it right away. A spray of water mixed wit"
+     "h a little fabric softener, smoothed by hand and hung up, also works. A flat iron does collars."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:remove|get rid of|get) (?:a |the )?(?:bad )?(?:smell|odor|odour)s? (?:out of|from|in) (?:a |my |the )?(?:car|truck)\b",
+     "A smell in a car: find and remove the cause first (old food, spilled milk, a wet carpet, the cabin air filter)"
+     ". Vacuum everything, then sprinkle baking soda on the carpets and seats, leave it overnight and vacuum again. "
+     "Wipe hard surfaces with diluted white vinegar. Leave an open box of baking soda or a bowl of activated charcoa"
+     "l inside. Change the cabin air filter. Smoke smell may need the headliner cleaned too."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:clean|get rid of) (?:a |the )?(?:stained toilet|toilet (?:bowl )?(?:stains|ring)|ring in (?:the |my )?toilet)\b",
+     "A stained toilet: for the hard-water ring, pour in 2 cups of white vinegar, sprinkle baking soda over it, let "
+     "it sit a few hours or overnight, then scrub. A pumice stone (wet) takes off what's left without scratching por"
+     "celain. Never mix toilet cleaner or bleach with vinegar or other cleaners; it can make toxic gas."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:glass|ceramic|smooth ?top|glass ?top) (?:stove ?top|cooktop|stove)\b",
+     "A glass stove top: cool first. Spray with white vinegar, sprinkle baking soda on it, lay a hot damp towel over"
+     " it for 15 minutes, then wipe. For burnt-on spots, a razor scraper held flat at a low angle. Polish with vineg"
+     "ar and a dry cloth. Never use steel wool or scouring powder; they scratch it."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:disinfect|sanitize|kill germs)(?: \w+)? without bleach\b",
+     "Disinfecting without bleach: 3 percent hydrogen peroxide, sprayed on and left wet for a few minutes before wip"
+     "ing, kills most germs. Rubbing alcohol (70 percent) on hard surfaces, left 30 seconds. Clean the dirt off firs"
+     "t, since germs hide under it. Vinegar and baking soda clean well but don't reliably disinfect. Never mix perox"
+     "ide and vinegar in one bottle."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:enamel(?:ed)? |porcelain )?cast[- ]iron (?:sink|tub|bathtub)\b",
+     "A cast iron sink or tub is enamel over iron: clean it gently so you don't wear the glaze. Dish soap and warm w"
+     "ater, or a paste of baking soda and water on a soft sponge for stains; a little hydrogen peroxide on stubborn "
+     "ones. No steel wool, scouring powder or acid cleaners left to sit. Dry it after use, and fix chips with an ena"
+     "mel repair kit so the iron doesn't rust."),
     # never mixing bleach: first, since it's the dangerous one
     (r"\bbleach\b[^?]*\b(?:mix|mixed|mixing|combine|together|with)\b[^?]*\b(?:vinegar|ammonia|alcohol|windex|"
      r"cleaners?|toilet bowl cleaner|lysol|acid)\b|\b(?:mix|mixed|mixing|combine)\b[^?]*\b(?:vinegar|ammonia|alcohol)\b"

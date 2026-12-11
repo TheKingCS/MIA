@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2432 files, 500,603 lines; 2432 files describe themselves; 26,113 of 26,259 classes and functions are documented.
+2433 files, 500,764 lines; 2433 files describe themselves; 26,116 of 26,262 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 276,412 lines; 12,575 of 12,653 classes and functions documented
+908 files, 276,515 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1105 files, 138,704 lines; 11,098 of 11,166 classes and functions documented
+1106 files, 138,762 lines; 11,101 of 11,169 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1701,6 +1701,7 @@
 - `tests/test_land_need.py`: "How many acres do I need to be self-sufficient?" worked out for his household (core/land_need.py, a live sweep 2026-12-01): the food plan's vegetables and the hens in square feet, a whole diet at a quarter acre a person (or Ecology Action's biointensive figure), a woodlot for the cords he burns, go
 - `tests/test_land_options.py`: What his land could give him (core/land_options.py, DEC-0310): each resource MIA keeps (his well, his creek's fall and flow, his wind, his roof) said in numbers from the salvage builds' own sums; the ones she doesn't know asked for; the sun always; read from his own records; and the routes that brin
 - `tests/test_last_done.py`: "When did I last change the oil?" from his maintenance record, and "remind me in 2 hours to check the oven" with the clock worked out in code (core/reminders_view, the full sweep 2026-11-26). *(1 undocumented)*
+- `tests/test_laundry_sweep.py`: A laundry and cleaning sweep (2026-12-11): forty stain, laundry and cleaning questions through whole turns; nineteen had gone to the model.
 - `tests/test_learned.py`: Tests for what MIA learned on her own (DEC-0282, LS-10, core/learned.py): each habit with its evidence and its own reset, which never touches what he set himself or a break he asked for; and the daily budget for her own work.
 - `tests/test_learned_week.py`: What she learned this week (core/learned_week.py, 2026-11-25): the memories she kept, the skills he taught her and how many of her changes he corrected, in words on "what did you learn this week?" and as numbers only in the self-report. *(1 undocumented)*
 - `tests/test_learning_from_dismissals.py`: Learning from being ignored (core/communication_gate.py): closing MIA's messages of one kind with their X pauses that kind for a while; urgent ones never pause; the owner can bring a kind back.
