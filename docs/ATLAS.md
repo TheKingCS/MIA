@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2450 files, 503,641 lines; 2450 files describe themselves; 26,166 of 26,312 classes and functions are documented.
+2451 files, 503,895 lines; 2451 files describe themselves; 26,170 of 26,316 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 278,362 lines; 12,575 of 12,653 classes and functions documented
+908 files, 278,524 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -894,7 +894,7 @@
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
 - `core/wood_sell.py`: "What can I make and sell from wood?" from what MIA knows, in code (a stubbed sweep, 2026-12-01: it went to the model). One answer across the parts that each know some of it, nothing guessed:
-- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter): felling a tree and reading its lean, managing a woodlot and its cords an
+- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter): (a foraging sweep, 2026-12-11, first: a spore print, morels and false mo
 - `core/woodworking.py`: Woodworking, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Woodworking / building"), beside the carpentry apprentice (core/carpentry.py, framing and site work): this one is the bench: sharp tools, reading the wood, joinery and finishing. Stages of lessons with why and wha
 - `core/work_activity.py`: Who did what to the development work, and when (DEC-0068, step 2 of `docs/DEV_ECOSYSTEM_AUDIT.md`): `work/activity.jsonl`, one line per event, only ever added to. Every change `tools/work.py` makes to a task is recorded here, so the history is searchable and a task interrupted halfway can be picked 
 - `core/work_agents.py`: Who can do the development work, and what each may do (DEC-0068/0069, step 3 of `docs/DEV_ECOSYSTEM_AUDIT.md`). Roles live in `work/agents.json`: each is a provider (Claude Code, Ollama, Codex...), a model, a permission tier and the documents it reads first. Roles are configuration; providers are ad
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1123 files, 139,792 lines; 11,151 of 11,219 classes and functions documented
+1124 files, 139,884 lines; 11,155 of 11,223 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1512,6 +1512,7 @@
 - `tests/test_food_plan.py`: Grow a year's food (core/food_plan.py): plants a person scaled to the household, the space each takes at its own spacing (core/garden_plans.CROPS), the beds, the yield, and quarts put up at the USDA's pounds a quart; said as a starting point from planting guides, never as his own; by voice for the p
 - `tests/test_food_preservation_sweep.py`: A food preservation sweep (2026-12-11): forty questions about canning, drying, freezing and storing food through whole turns; ten had gone to the model.
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
+- `tests/test_foraging_sweep.py`: A foraging sweep (2026-12-11): forty wild food, wild mushroom and mushroom-growing questions through whole turns; thirty-two had gone to the model.
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_forty_eighth_sweep.py`: A house and yard sweep (2026-12-02): a room's drywall (never a stud wall), a driveway's gravel, a block wall's blocks and mortar, a roof's shingles, and the rules of thumb (a fence post's depth, tire pressure, outlets on a circuit, attic insulation), each in code (core/house_sums) where the model ha
 - `tests/test_forty_fifth_sweep.py`: A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my next appointment?" as the soonest event alone (core/calendar_move.lis

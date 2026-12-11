@@ -4,6 +4,10 @@ core.woods_rules
 
 The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers
 by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter):
+(a foraging sweep, 2026-12-11, first: a spore print, morels and false morels, the deadliest Amanitas, chanterelles,
+chicken and hen of the woods, cleaning mushrooms, each ending with an expert in hand (`ID`); the edibility test, nettle,
+purslane, ramps taken sustainably, poisonous berries, raw elderberries, poison hemlock against wild carrot, tapping a
+birch, black walnuts known and cracked, pine needle tea, plantain and foraging books)
 felling a tree and reading its lean, managing a woodlot and its cords an acre (the acres his firewood takes too), the
 trees in a cord, when to cut firewood, tapping a maple,
 wild plants to eat (the rules for foraging; never identifying a mushroom, which is an expert's in hand), ramps,
@@ -32,7 +36,117 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
+ID = (" Eat a wild one only when an experienced local forager or a mushroom club has identified it in hand; I'll never "
+      "identify one from words or a picture.")  # every wild mushroom answer ends with this
+
 RULES = (
+    # foraging and wild mushrooms (a foraging sweep, 2026-12-11: each went to the model), first; never a mushroom
+    # identified from words: each mushroom answer ends with the expert in hand
+    (r"\bspore prints?\b",
+     "A spore print: cut the stem off, set the cap gills-down on paper half white and half black (or on glass), cover "
+     "it with a bowl and leave it 6 to 24 hours; the spores drop in the gills' pattern. Its color (white, cream, pink, "
+     "brown, purple-brown, black) is one clue among many for an identifier, never proof that a mushroom is safe: the "
+     "deadly death cap prints white, like many edibles." + ID),
+    (r"^(?![^?]*\b(?:this|these|that|identif\w*|tell|false)\b)[^?]*\bmorels?\b[^?]*\b(?:safe|edible|eat)\b|"
+     r"^(?![^?]*\b(?:this|these|that|identif\w*|false)\b)[^?]*\b(?:find|hunt\w*|where|when)\b[^?]*\bmorels?\b",
+     "True morels are a prized spring mushroom, found from about when the lilacs bloom and the soil reaches 50 F, "
+     "around dead and dying elms, old apple orchards, ash and tulip poplar, and the year after a forest fire. They must "
+     "be cooked well (raw or undercooked ones make people sick), and some people react even to cooked ones, so try a "
+     "little first and never with alcohol. False morels look much like them and can kill." + ID),
+    (r"\bfalse morels?\b|\bgyromitra\b",
+     "False morels (Gyromitra) look like morels but hold gyromitrin, which the body turns into a poison like rocket "
+     "fuel: it damages the liver and nerves and has killed people, and even the cooking fumes can make someone sick. "
+     "Boiling doesn't make them safe. Any morel-like mushroom is a reason to have an expert look at it in person." + ID),
+    (r"\b(?:death caps?|destroying angels?|amanita\w*)\b|\b(?:most|deadliest|really) (?:poisonous|deadly|toxic) "
+     r"mushrooms?\b|\bmushrooms? (?:that )?(?:can |could )?kill\b",
+     "The deadliest mushrooms are the Amanitas: the death cap and the destroying angels cause most mushroom deaths. "
+     "They often look plain and pleasant and taste fine; the poison (amatoxin) gives no sign for 6 to 24 hours, then "
+     "vomiting and diarrhea, then seeming better, while it destroys the liver over days. Cooking, drying and freezing "
+     "don't help. If anyone ate a wild mushroom nobody identified, call Poison Control or your emergency number now, "
+     "even if they feel fine." + ID),
+    (r"\bchanterelles?\b|\bjack[- ]?o[- ]?lanterns?\b[^?]*\bmushrooms?\b|\bjack[- ]?o[- ]?lantern\b[^?]*\bchanterelle",
+     "Chanterelles are a prized summer and fall mushroom, but they have poisonous lookalikes, the jack-o'-lantern "
+     "above all (it makes people very sick for a day or two), and the differences are learned with the mushroom in "
+     "hand, beside someone who knows it, not from a list." + ID),
+    (r"\b(?:chicken|hen) of the woods\b|\bmaitake\b|\blaetiporus\b",
+     "Chicken of the woods (bright orange and yellow shelves on wood) and hen of the woods (maitake, a gray-brown "
+     "rosette at the base of oaks) are among the better-known edible wild mushrooms, but not without care: chicken of "
+     "the woods on yew, eucalyptus or conifers can make people sick, some people react to it even when cooked, both "
+     "must be cooked well, and both have lookalikes. Try a small amount first." + ID),
+    (r"\bclean\w*\b[^?]*\b(?:wild |foraged )?mushrooms?\b",
+     "Cleaning mushrooms: brush off dirt with a soft brush or damp cloth and trim the stem's dirty end; a quick rinse "
+     "just before cooking is fine, never a soak (they go soggy). Cut morels in half lengthwise to check for bugs and "
+     "dirt, and soak them briefly in salt water if needed. Cook wild mushrooms well." + ID),
+    (r"\buniversal edibility test\b|\bedibility test\b",
+     "The universal edibility test (touching, then holding a plant on the lip and tongue, then eating a little and "
+     "waiting hours) is a last resort from old military manuals, and a poor one: poison hemlock, water hemlock and "
+     "others can kill from a small taste, some poisons take a day to show, and it never works for mushrooms. Far "
+     "safer to learn ten common edible plants for certain before you need them."),
+    (r"\bstinging nettles?\b|\bnettles?\b[^?]*\b(?:eat|cook|tea|harvest|pick)\b|\b(?:eat|cook|harvest|pick)\w*\b[^?]*\bnettles?\b",
+     "Stinging nettle: pick the top 4 to 6 leaves of young plants in spring, before they flower, with gloves on. "
+     "Cooking, steaming, blanching or drying takes away the sting in a minute; then use them like spinach (soup, "
+     "pesto, pasta) or dry them for tea. They're rich in iron and calcium. Older plants, after flowering, get gritty."),
+    (r"\bpurslane\b",
+     "Purslane is a low, sprawling succulent weed with thick reddish stems and fat, paddle-shaped leaves, common in "
+     "gardens and sidewalk cracks in summer. It's edible raw or cooked, lemony and crunchy, and high in omega-3s. Its "
+     "lookalike, spurge, has thin stems that bleed white milky sap when broken: purslane's sap is clear. Pick it "
+     "away from roads and sprayed ground."),
+    (r"\b(?:harvest\w*|pick\w*|dig\w*)\b[^?]*\b(?:wild garlic|ramps?|wild leeks?|wild onions?)\b[^?]*\bsustainabl\w*\b|"
+     r"\bsustainabl\w*\b[^?]*\b(?:wild garlic|ramps?|wild leeks?)\b",
+     "Harvesting ramps or wild garlic sustainably: take one leaf per plant and leave the bulb (the leaf has the "
+     "flavor), or dig no more than about 1 in 10 bulbs from a patch, and not the same patch every year; they spread "
+     "slowly, taking years from seed. Some parks and states limit or ban it. Make sure of what you have: lily of the "
+     "valley, a deadly lookalike, has no onion smell when crushed."),
+    (r"\b(?:what|which)\b[^?]*\b(?:wild )?berr(?:y|ies)\b[^?]*\b(?:poison\w*|toxic|bad|deadly)\b|\bpoison\w* berr(?:y|ies)\b",
+     "Poisonous berries are common, and no color rule is safe (most white and yellow berries are toxic, about half of "
+     "red ones, but there are deadly blue and black ones too). Ones to know: pokeweed, nightshades, yew, holly, "
+     "mistletoe, Virginia creeper, Canada moonseed (looks like wild grapes), baneberry and buckthorn. Eat only "
+     "berries you've identified for certain, like blackberries and raspberries. If a child ate an unknown berry, "
+     "call Poison Control now."),
+    (r"\belderberr(?:y|ies)\b[^?]*\b(?:raw|uncooked|safe|poison\w*|toxic)\b|\b(?:raw|uncooked)\b[^?]*\belderberr",
+     "Raw elderberries: no. Ripe black or blue elderberries are fine cooked, but raw (and any green ones, the stems, "
+     "leaves and seeds) hold compounds that cause nausea, vomiting and diarrhea. Strip the berries off the stems, "
+     "cook them (syrup, jam, pie), and never eat red elderberries. Make sure it's elder: water hemlock, which is "
+     "deadly, can grow nearby with similar flower clusters."),
+    (r"\b(?:what|how)\b[^?]*\b(?:poison|water) hemlock\b[^?]*\b(?:look|identify|tell|spot)\b|\b(?:wild carrot|queen "
+     r"anne'?s lace)\b[^?]*\bhemlock\b|\bhemlock\b[^?]*\b(?:wild carrot|queen anne'?s lace)\b|\bwhat(?:'s| is) (?:poison|"
+     r"water) hemlock\b",
+     "Poison hemlock and water hemlock are among the deadliest plants in North America: a small bite can kill, and "
+     "touching them can harm. Warning signs, to keep away from: poison hemlock grows tall (4 to 10 ft), with smooth, "
+     "hollow, hairless stems blotched purple and a musty smell; water hemlock grows in wet ground with roots full of "
+     "yellow oily liquid. Wild carrot (Queen Anne's lace) has hairy stems and smells of carrot, but every "
+     "carrot-family plant with white umbrella flowers is one to leave alone unless an expert identified it in hand. "
+     "If anyone ate one, call Poison Control or your emergency number now."),
+    (r"\btap\w*\b[^?]*\bbirch\b|\bbirch (?:sap|syrup|water)\b",
+     "Tapping a birch: yes, a few weeks after maple season, when the buds swell. Same spile and bucket, a tree 8 in or "
+     "more across. Birch sap is thinner and less sweet: it takes about 100 to 150 gallons for one of syrup, which "
+     "scorches easily, so most people drink the sap fresh (refrigerate it, it spoils in a few days) or make birch "
+     "beer. Pull the tap and let the hole heal when the sap turns cloudy."),
+    (r"\b(?:identif\w*|tell|know|spot)\b[^?]*\bblack walnuts?\b|\bblack walnut (?:trees? )?(?:look|leaves)\b",
+     "A black walnut tree: compound leaves 1 to 2 ft long with 15 to 23 narrow, toothed leaflets (often the end one "
+     "missing), dark, deeply furrowed bark in diamond ridges, and round green nuts 2 in across that fall in "
+     "September and October, smelling of citrus when crushed. Cut a twig and the pith inside is chambered, tan. "
+     "Its roots put out juglone, which stunts tomatoes and many garden plants nearby."),
+    (r"\b(?:crack\w*|hull\w*|husk\w*|process\w*|shell\w*)\b[^?]*\bblack walnuts?\b|\bblack walnuts?\b[^?]*\b(?:crack|hull|husk)",
+     "Black walnuts: gather them when the husks turn from green to yellowish, wear gloves (the husk stains black for "
+     "weeks), and remove husks right away by rolling them under a boot or driving over them on gravel. Rinse the nuts, "
+     "dry them in a single layer out of the sun for 2 to 3 weeks, then crack them with a hammer on their ends, a vise "
+     "or a heavy nutcracker. Pick out the meats with a nut pick; discard any moldy or dark ones."),
+    (r"\bpine needles?\b[^?]*\b(?:eat|tea|edible|safe)\b|\b(?:eat|tea)\b[^?]*\bpine needles?\b",
+     "Pine needle tea: snip a handful of fresh green needles from a true pine (needles in bundles of 2 to 5), chop "
+     "them and steep in hot, not boiling, water for 10 to 20 minutes; it's mild and has some vitamin C. Never yew "
+     "(flat needles, red berries: deadly), and skip ponderosa, Norfolk Island pine and lodgepole, which can cause "
+     "miscarriage; anyone pregnant should avoid pine tea entirely. The needles themselves are too tough to eat."),
+    (r"\b(?:broadleaf )?plantain\b[^?]*\b(?:good for|use|used|edible|eat|for)\b|\bwhat(?:'s| is) (?:broadleaf )?plantain\b",
+     "Plantain (the lawn weed, not the banana) has broad, ribbed leaves in a ground-level rosette. Young leaves are "
+     "edible raw or cooked, and its old use is as a field poultice: crush or chew a clean leaf and lay it on a bee "
+     "sting, bug bite or small scrape. Pick it from unsprayed ground. For a deep or dirty wound, or signs of "
+     "infection, see a doctor."),
+    (r"\b(?:good|best|recommend\w*)\b[^?]*\bforag\w* (?:books?|guides?|field guides?)\b|\bforag\w*\b[^?]*\b(?:books?|field guides?)\b",
+     "Foraging books: Samuel Thayer's The Forager's Harvest, Nature's Garden and Incredible Wild Edibles (careful "
+     "and thorough), a Peterson field guide to edible wild plants for your region, and for mushrooms a regional "
+     "guide plus a local mushroom club, since no book alone is enough there. Best of all, a local foraging walk or "
+     "class with someone who knows your area's plants."),
     # survival and bushcraft, a second round (a survival sweep, 2026-12-11: each went to the model), first
     (r"\bferro(?:cerium)? ?rods?\b|\bfire ?steel\b|\bmagnesium (?:rod|bar|block)\b",
      "A ferro rod (ferrocerium) throws sparks near 3,000 F when scraped hard with the spine of a knife or a striker: "

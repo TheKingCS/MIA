@@ -4,7 +4,7 @@ core.making_facts
 
 Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the
 model). `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
-gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days, mushrooms on logs, how many plants to save
+gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days, mushrooms on logs (and spawn), how many plants to save
 seed from, a hive's beeswax, a hog's lard. Each row asks for its own subject with a quantity or how-to word, so "are
 the mushrooms on my firewood poisonous?" (a safety question), "lard vs butter", "beeswax wraps" or "is there sugar in
 wine?" are never these answers (the review, 2026-12-02). Maple syrup's sap and taps are core/maple_syrup's, a sheep's
@@ -90,12 +90,14 @@ RULES = (
      "aged in a cool, damp place (50 to 55 F): at least 60 days if made from raw milk (the US rule), and 3 to 12 months "
      "or more for flavor. Parmesan-style cheeses age a year or longer."),
     (r"(?![^?]*\b(?:poison\w*|safe|edible|eat|identify|toxic|wild)\b)(?:\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b[^?]*"
-     r"\bmushrooms?\b|\bmushrooms?\b[^?]*\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b|\bgrow\w* (?:shiitake|oyster mushrooms?)\b)",
+     r"\bmushrooms?\b|\bmushrooms?\b[^?]*\b(?:grow\w*|plug\w*|inoculat\w*|spawn)\b|\bgrow\w* (?:shiitake|oyster mushrooms?)\b|"
+     r"\bshiitake\b[^?]*\blogs?\b|\blogs?\b[^?]*\bshiitake\b|\binoculat\w*\b[^?]*\b(?:shiitake|oysters?)\b)",
      "Mushrooms on logs (shiitake the easiest): fresh-cut hardwood, oak best, 3 to 6 in across and 3 to 4 ft long, cut "
      "in late winter and inoculated within a few weeks. Drill holes 5/16 in (or the plug's size) about 6 in apart in "
      "rows 2 to 3 in apart, staggered; tap in plug spawn and seal each with wax. Stack them in shade, keep them moist "
      "(soak a dry log a day); they fruit in 6 to 18 months, then for 3 to 5 years. Oyster mushrooms prefer poplar or "
-     "willow and come sooner. Eat only what you grew from known spawn."),
+     "willow and come sooner. Spawn is the mushroom's living mycelium on a carrier (wooden plug dowels, sawdust or "
+     "grain), bought from a supplier and kept cool until used. Eat only what you grew from known spawn."),
     (r"\b(?:how long|how many days)\b[^?]*\bsourdough\b[^?]*\bstarter\b|\bsourdough starter\b[^?]*\b(?:how long|days|"
      r"ready)\b|\bhow (?:do|can|should|would) (?:i|we|you) (?:start|make|begin)\b[^?]*\bsourdough starter\b",
      "A sourdough starter takes about 5 to 7 days to be ready, sometimes up to two weeks: equal weights of flour and "

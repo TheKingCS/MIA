@@ -26,7 +26,8 @@ sugar and grinding flour; a whole recipe stays the model's. A fermenting and bre
 grape and fruit wine, brewing beer, sanitizing, telling fermentation's done, a hydrometer, alcohol by volume, a quiet
 airlock, bottling wine, a ginger bug, ginger beer (burped so bottles don't burst), water and milk kefir, mozzarella,
 cream cheese, ricotta, kahm yeast or mold, salt for a ferment, keeping it under the brine, maple
-sugar, birch syrup and elderberry syrup (always cooked).
+sugar, birch syrup and elderberry syrup (always cooked). A foraging sweep (same day, the very first row) added drying
+mushrooms.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -43,6 +44,13 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # drying mushrooms (a foraging sweep, 2026-12-11: it went to the model and the dehydrating table has none), first
+    (r"\b(?:dry|dried|drying|dehydrat\w*)\b[^?]*\bmushrooms?\b",
+     "Drying mushrooms: brush them clean (no washing), slice 1/4 in thick, and dry them in a single layer at about "
+     "110 to 130 F in a dehydrator or a barely warm oven with the door cracked, 4 to 10 hours, until they snap "
+     "crisp, not leathery; or string them on thread somewhere warm and airy. Store them airtight in the dark, and "
+     "soak in warm water 20 to 30 minutes before use (the water makes good stock). Morels and wild mushrooms only "
+     "once an expert has identified them in hand."),
     # canning, freezing and storing, a second round (a food preservation sweep, 2026-12-11: each went to the model),
     # first
     (r"\bwhat (?:foods?|vegetables?|things?)\b[^?]*\b(?:need|needs|require|requires|have to be)\b[^?]*\bpressure[- ]?cann\w*\b|"

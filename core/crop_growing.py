@@ -358,7 +358,8 @@ INDOOR_HOW = (
      "vernight, then drained. Rinse and drain twice a day, the jar tipped upside down at an angle out of sun. They'r"
      "e ready in 3 to 6 days. Keep everything clean, since sprouts can carry E. coli and salmonella; anyone pregnant"
      ", very young, old or with weak immunity should eat them cooked."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) grow mushrooms (?:at home|indoors|inside)\b|\bhow (?:do|can) (?:i|we) grow (?:oyster |shiitake )?mushrooms\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) grow mushrooms (?:at home|indoors|inside)\b|\bhow (?:do|can) (?:i|we) grow (?:oyster |shiitake )?mushrooms\b|\bgrow\w* (?:oyster )?mushrooms on "
+     r"(?:straw|coffee grounds|sawdust|cardboard)\b",
      "Growing mushrooms at home: the easy start is an oyster mushroom kit or grain spawn. Oysters grow on pasteurize"
      "d straw or coffee grounds in a bag with holes: keep it dark and warm until it's white with mycelium (2 to 3 we"
      "eks), then move it to indirect light, mist 2 to 3 times a day and they fruit in about a week. Shiitake grow on"

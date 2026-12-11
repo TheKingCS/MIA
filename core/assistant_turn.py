@@ -4700,6 +4700,43 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # foraging and mushrooms (a foraging sweep, 2026-12-11: 32 of 40 went to the model); core/woods_rules decides the
+    # wild ones (never a mushroom identified from words), core/making_facts mushrooms on logs, core/crop_growing on straw
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:make|take|do) (?:a )?spore prints?"
+        r"|are (?:wild )?morels? (?:mushrooms )?(?:safe|ok|okay) to eat|how (?:do|can) (?:i|we|you) find morels?"
+        r"|where (?:do|can) (?:i|we) find morels?|when (?:do|should) (?:i|we) (?:look|hunt) for morels?"
+        r"|what(?:'s| is| are) (?:a )?false morels?"
+        r"|how (?:do|can) (?:i|we|you) tell (?:a )?chanterelles? from (?:a )?jack[- ]?o[- ]?lanterns?"
+        r"|what (?:is|are) (?:a )?(?:chicken|hen) of the woods|is (?:a )?(?:chicken|hen) of the woods (?:edible|safe(?: to eat)?)"
+        r"|what(?:'s| is) the (?:most|deadliest) (?:poisonous|deadly|toxic) mushroom|what does (?:a )?death cap(?: mushroom)? "
+        r"look like|what(?:'s| is) (?:a )?(?:death cap|destroying angel)"
+        r"|how (?:do|should) (?:i|we|you) clean (?:wild |foraged )?mushrooms"
+        r"|what(?:'s| is) the universal edibility test"
+        r"|how (?:do|can|should) (?:i|we|you) (?:eat|cook|harvest|pick) (?:stinging )?nettles?"
+        r"|what(?:'s| is) purslane|is purslane (?:edible|safe)"
+        r"|how (?:do|can) (?:i|we|you) find (?:wild )?ramps"
+        r"|how (?:do|can|should) (?:i|we|you) harvest (?:wild garlic|ramps|wild leeks) sustainably"
+        r"|what (?:wild )?berries are (?:poisonous|toxic)"
+        r"|are (?:raw )?elderberries (?:safe|poisonous|toxic)(?: (?:raw|to eat raw))?"
+        r"|what does (?:poison|water) hemlock look like|what(?:'s| is) the difference between (?:wild carrot|queen anne'?s lace) "
+        r"and (?:poison )?hemlock"
+        r"|can (?:i|we|you) tap (?:a )?birch(?: trees?)?"
+        r"|how (?:do|can) (?:i|we|you) (?:identify|tell|spot) (?:a )?black walnuts?(?: trees?)?"
+        r"|how (?:do|should|can) (?:i|we|you) (?:crack|hull|husk|process) black walnuts"
+        r"|how (?:do|should|can) (?:i|we|you) (?:process|leach|prepare|eat) acorns"
+        r"|how (?:do|can) (?:i|we|you) (?:eat|use) pine needles|can (?:i|we|you) eat pine needles"
+        r"|what(?:'s| is) (?:broadleaf )?plantain(?: good for| used for)?"
+        r"|what(?:'s| is| are) (?:a )?(?:good|the best) foraging (?:books?|guides?)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we|you) inoculate logs with (?:shiitake|oysters?)"
+                               r"|what (?:logs|wood) (?:are|is) best for shiitake|how long until (?:my )?shiitake logs fruit"
+                               r"|what(?:'s| is) mushroom spawn"
+                               r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) grow (?:oyster )?mushrooms on "
+                             r"(?:straw|coffee grounds|sawdust|cardboard)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should|can) (?:i|we|you) (?:dry|dehydrate) mushrooms"
+                               r"\s*[?.!]*\s*$", re.I), True),
     # welding and metalwork, a second round (a metalwork sweep, 2026-12-11: 31 of 40 went to the model);
     # core/shop_facts decides, and core/craft_rules for annealing and a forge's makeup
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
