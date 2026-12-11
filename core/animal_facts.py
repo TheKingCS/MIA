@@ -428,6 +428,22 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # fencing for each kind (a fencing and pasture sweep, 2026-12-11: they went to a gestation), first
+    (r"\b(?:fenc\w*|strands?|hot wire)\b[^?]*\b(?:cattle|cows?|beef|steers?|heifers?|bulls?)\b|\b(?:cattle|cows?|steers?)\b[^?]*\bfenc\w*\b",
+     "Fencing for cattle: 4 to 5 strands of barbed wire, or woven wire, about 4.5 ft tall; for electric, 2 strands "
+     "work for trained cows (about 20 and 32 in up), 3 for calves and cows with calves, high-tensile at about 4,000 "
+     "volts or more. Cattle respect a well-built electric fence once trained to it in a small pen first. Bulls "
+     "need stronger: 5 to 6 ft and more strands."),
+    (r"\b(?:fenc\w*|strands?|hot wire)\b[^?]*\bsheep\b|\bsheep\b[^?]*\bfenc\w*\b",
+     "Fencing for sheep: woven wire about 4 ft tall with small openings low down, or 5 to 7 strands of electric "
+     "(the lowest about 6 in up, closer spacing near the ground) or electric netting; their wool insulates, so they "
+     "need a strong charger and a strand at nose height. Barbed wire tangles in fleece: skip it. Good fence keeps "
+     "dogs and coyotes out too."),
+    (r"\b(?:fenc\w*|strands?|hot wire)\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\bfenc\w*\b",
+     "Fencing for horses: about 5 ft tall, highly visible and without anything to catch a leg: wood board, vinyl, "
+     "no-climb woven wire (2 by 4 in openings) or electric tape or braid, never barbed wire or bare high-tensile "
+     "they can't see. A strand of electric along the top stops leaning and chewing. Corners rounded or wide, and gates "
+     "where horses won't be trapped."),
     # goats and sheep (a goat and sheep sweep, 2026-12-11: each went to the model), first: never a gestation for care
     (r"\bhow often (?:should|do) (?:i|we|you) trim (?:my |the |a )?(?:goat|sheep)(?:'?s)? hooves\b",
      "Hoof trimming: about every 4 to 8 weeks for goats (every 6 to 10 for sheep), more often on soft ground or past"
@@ -545,7 +561,7 @@ STOCK = (
      "eed. Never meat, or anything that touched meat: it can spread African swine fever and foot-and-mouth disease, "
      "and feeding it (garbage feeding) is illegal or needs a license in most US states. No moldy food, no avocado, n"
      "o raw potatoes in quantity, and not too much salt. Scraps alone grow pigs slowly and fat."),
-    (r"\bwhat (?:kind of )?fenc\w* (?:keeps?|works? for|is best for|holds?) (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b|\bhow (?:do|can|should) (?:i|we|you) fence (?:in )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
+    (r"\bwhat (?:kind of )?fenc\w* (?:keeps?|works? for|is best for|holds?|for|do (?:i|we) need for) (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b|\bhow many strands\b[^?]*\b(?:pigs?|hogs?)\b|\bhow (?:do|can|should) (?:i|we|you) fence (?:in )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
      "Fencing pigs: electric is the easiest: two strands of hot wire or tape at about 6 and 12 inches (nose height) "
      "on a strong charger, pigs trained to it in a small pen first, and the bottom wire kept clear of grass. Or wove"
      "n hog panels (cattle panels with tighter spacing at the bottom) on solid posts, with a hot wire inside at nose"

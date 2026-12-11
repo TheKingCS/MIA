@@ -17,6 +17,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   a gravel drive, a pothole, a culvert, a chicken run. A building sweep two (2026-12-11, the first rows): testing,
   sizing and grounding an electric fence, building a gate, squaring a foundation, a brick path, a hoop house, a compost
   bin, a rain barrel stand, a muddy drive, grading for drainage, a French drain, a pond, a woodshed, a goat shelter.
+  A fencing and pasture sweep (2026-12-11, the first rows): corner posts, barbed wire's tension, high-tensile,
+  T-posts at corners, driving and pulling them, cattle panels, hanging a gate, deer fences, a dog digging under, a
+  washed-out drive (a muddy paddock joins the muddy-drive row, a dragging gate the sagging-gate row).
 
 Usual trade figures, said as such; local code has the last word. Read only.
 """
@@ -106,6 +109,62 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
+    # fencing and the lane, a third round (a fencing and pasture sweep, 2026-12-11: each went to the model), first
+    (r"\b(?:set\w*|install\w*|put\w* in|dig\w*)\b[^?]*\b(?:corner|end|brace|gate) posts?\b|\bcorner posts?\b[^?]*\b(?:set|deep|how)\b",
+     "Setting a corner or end post for a wire fence: the strongest post in the line, 6 to 8 in across and 8 ft long, "
+     "set 3.5 to 4 ft deep. Tamp the soil back in a few inches at a time with a tamping bar, hard, so it's tighter than "
+     "concrete in most soils (concrete in wet ground can rot a wood post and heave). Lean it slightly away from the "
+     "pull, then brace it with an H brace to the next post, since a lone post will lean as the wire tightens."),
+    (r"\b(?:how )?tight\b[^?]*\bbarb(?:ed)? ?wire\b|\bbarb(?:ed)? ?wire\b[^?]*\b(?:tight|tension|stretch\w*|sag\w*)\b",
+     "Barbed wire tension: stretch it with a fence stretcher or come-along from a braced end until the sag between "
+     "posts is gone and it hums when plucked, about 250 lb of pull; overstretched wire snaps in cold weather. Run it "
+     "on the livestock side of the posts, the bottom strand first, and tie off around the end post. Gloves, eye "
+     "protection, and never stand in line with a wire under tension: a snapped one whips back."),
+    (r"\bhigh[- ]tensile\b",
+     "High-tensile fence is 12.5 gauge smooth steel wire stretched tight (about 250 lb a strand) with in-line "
+     "strainers, on posts spaced far apart (often 15 to 30 ft, with fiberglass line posts between). It's cheaper a "
+     "mile than woven or barbed, lasts 30 years or more, and is usually electrified. It needs strong, well-braced "
+     "corners, since the total pull is huge, and a crimping tool for joins. Bad for horses unless it's well "
+     "electrified and visible."),
+    (r"\bt[- ]?posts?\b[^?]*\b(?:corners?|ends?|braces?)\b|\b(?:corners?|ends?)\b[^?]*\bt[- ]?posts?\b",
+     "T-posts aren't strong enough for corners or ends on a tight wire fence: the pull bends them. Use wood posts "
+     "with an H brace there (or a steel pipe brace welded or kitted together). For a light run, such as electric "
+     "polywire or a garden fence, a T-post corner can work with a brace kit and two angled T-posts as struts."),
+    (r"\b(?:drive|driving|pound\w*|install\w*|set\w*|put\w* in)\b[^?]*\bt[- ]?posts?\b",
+     "Driving T-posts: a post driver (a heavy capped pipe with handles), the studs and anchor plate facing the way "
+     "the wire will go (the livestock side usually), and the anchor plate fully in the ground, about 2 ft deep for a "
+     "6 ft post. Run a string line between braced ends to keep them straight, check plumb every few hits, and wear "
+     "ear and eye protection and gloves. In rocky ground, start the hole with a steel bar."),
+    (r"\b(?:pull\w*|remov\w*|get\w* out)\b[^?]*\bt[- ]?posts?\b",
+     "Pulling T-posts: a T-post puller (a jack-style lever that grips the studs) lifts them straight up with a few "
+     "pumps; a farm jack with a chain wrapped round the post works too, or a loop of chain on a tractor's bucket, "
+     "lifting slowly and straight. Wiggling side to side loosens a stubborn one. Gloves on; the tops are sharp."),
+    (r"\bwhat(?:'s| is| are) (?:a )?(?:cattle|hog|livestock|combo|goat) panels?\b|\b(?:cattle|hog) panels?\b[^?]*\b(?:use|good|for)\b",
+     "A cattle panel is a rigid welded-wire panel, usually 16 ft long by about 50 in tall, of 4 gauge galvanized "
+     "rod; hog panels are shorter (about 34 in) with tighter spacing at the bottom. Fastened to T-posts or wood posts "
+     "they make a strong, quick fence for pens and corrals, and bent into an arch they make a hoop house, a trellis "
+     "or a shelter frame. They need a truck or trailer to carry."),
+    (r"^(?![^?]*\b(?:sag\w*|droop\w*|drag\w*)\b)[^?]*?\b(?:hang\w*|install\w*|mount\w*|put\w* up)\b[^?]*\b(?:farm |tube |steel |metal |pasture )?gates?\b",
+     "Hanging a farm gate: the hinge post the strongest you have, 6 to 8 in, set 3.5 to 4 ft deep (a gate's weight "
+     "pulls it over), braced if the fence pulls on it too. Set the gate on blocks at its height, a few inches off the "
+     "ground, mark and drill for the screw hinges (top one pointing down, bottom one pointing up so it can't be "
+     "lifted off), hang it, then check it swings level and set the latch post. Leave an inch or two of clearance."),
+    (r"\bdeer\b[^?]*\bfenc\w*\b|\bfenc\w*\b[^?]*\bdeer\b",
+     "Fencing out deer: 8 ft tall is what stops them for sure (they jump 7 or more). Woven deer netting or wire on tall "
+     "posts, or two fences: a 4 to 5 ft fence and another about 3 to 4 ft outside it, since deer won't jump into a "
+     "narrow space. An electric fence baited with peanut butter on foil teaches them to stay away, and a slanted "
+     "fence works too. Shorter fences only slow them down."),
+    (r"\bdogs?\b[^?]*\b(?:dig\w*|tunnel\w*)\b[^?]*\b(?:under|out)\b|\b(?:dig\w*) under\b[^?]*\bfenc\w*\b",
+     "Stopping a dog digging under a fence: bury an L-shaped apron of welded wire or hardware cloth along the bottom, "
+     "a foot or two flat on the ground outward (grass grows through it), or bury the fence bottom 12 in deep. Rocks or "
+     "pavers along the line, or a hot wire about 6 in off the ground inside, also work. Then why it digs: boredom, "
+     "heat (a cool shaded spot), or chasing something; more exercise and company help."),
+    (r"\bwash(?:ed)?[- ]?out\b[^?]*\b(?:drive\w*|lane|road)\b|\b(?:drive\w*|lane|road)\b[^?]*\bwash(?:ed)?[- ]?(?:out|away)\b|"
+     r"\b(?:ruts?|rutted|gull(?:y|ies))\b[^?]*\b(?:drive\w*|lane|road)\b",
+     "Fixing a washed-out driveway: the cause is water running down it, so stop that first: crown the drive so it "
+     "sheds water to both sides, cut ditches along it, and add water bars or a culvert where water crosses. Then fill "
+     "the ruts with crushed stone (not round gravel or dirt), larger stone at the bottom, compacted in layers, and "
+     "top with 3/4 in crushed stone with fines that packs hard. Grade it after big storms before ruts deepen."),
     # a building sweep two (2026-12-11: each went to the model), first so older broad rows don't take them
     (r"\b(?:test\w*|check\w*)\b[^?]*\belectric fenc\w*\b|\belectric fenc\w*\b[^?]*\b(?:test\w*|not working|weak|no shock|isn'?t shocking)\b",
      "Testing an electric fence: a digital fence tester (a few dollars more than a bulb tester, and it gives the "
@@ -156,7 +215,7 @@ RULES = (
      "tamped gravel, or a 4x4 and 2x6 frame with treated lumber. Raise it 1 1/2 to 2 ft so a bucket fits under the "
      "spigot and gravity gives pressure (each foot of height is under half a psi). Level, on firm ground, close to the "
      "downspout."),
-    (r"\bmuddy\b[^?]*\b(?:driveway|drive|lane|road|yard|gateway|barnyard)\b|\b(?:driveway|lane)\b[^?]*\bmud\w*\b",
+    (r"\bmuddy\b[^?]*\b(?:driveway|drive|lane|road|yard|gateway|barnyard|paddock|sacrifice area|dry lot)\b|\b(?:driveway|lane)\b[^?]*\bmud\w*\b",
      "Fixing a muddy driveway or gateway: water is the cause, so first ditch it so water runs off and away (the drive "
      "crowned or sloped, a culvert where it crosses). Then scrape off the mud, lay geotextile fabric (it keeps the stone "
      "from sinking), and 4 to 6 in of large crushed stone (#3 or #2), then 2 to 3 in of crusher run or 3/4 in minus on "
@@ -424,7 +483,7 @@ RULES = (
      "Stairs: measure the total rise, floor to floor, divide by about 7 and round up for the number of risers, then divide the total rise by that for each riser's height: most codes allow up to 7 3/4 inches in a house (7 is comfortable), all within 3/8 inch of each other, with treads at least 10 inches deep; two risers plus a tread of about 25 inches feels right. Lay it out on 2x12 stringers with a framing square, cut one, check it in place, then copy it. Stringers about 16 inches apart, at least 36 inches wide, and a handrail on any stair of 4 or more risers."),
     (r"\bretaining walls?\b",
      "A retaining wall: up to about 3 to 4 ft a homeowner can build with interlocking concrete blocks: a trench with 6 inches of compacted gravel, the first course buried about an inch for every 8 inches of wall height, each course set back as the blocks are made, 12 inches of gravel backfill behind with a perforated drain pipe at the bottom draining to daylight, and fabric between the gravel and the soil. Taller, or holding up a driveway, a slope or a building, needs an engineer's design and usually a permit; call your utility locate service (811 in the US) before digging."),
-    (r"\bgates?\b[^?]*\b(?:sag\w*|droop\w*|doesn'?t sag|won'?t sag)\b",
+    (r"\bgates?\b[^?]*\b(?:sag\w*|droop\w*|drag\w*|doesn'?t sag|won'?t sag)\b|\b(?:sag\w*|dragg\w*) gates?\b",
      "A gate that won't sag: a stout post set deeper than the fence posts, in concrete (braced to the next post for a wide gate), and a frame with a diagonal brace from the bottom of the hinge side up to the top of the latch side, or a cable and turnbuckle from the top hinge corner to the bottom latch corner that you can tighten later. Heavy strap hinges with through-bolts, and a wheel under the latch end of a long one."),
     (r"\bpole (?:barn|building|shed)\b",
      "A pole barn, in outline: a permit and an engineered plan or kit for your snow and wind loads. Treated 6x6 posts or laminated columns in holes below the frost line on concrete footing pads, usually 8 to 12 ft apart, plumbed and braced; girts across the walls; a carrier beam, trusses on the posts (often 4 ft apart) and purlins across them; then metal siding and roofing. Call your utility locate service (811 in the US) before digging."),

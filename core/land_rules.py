@@ -11,7 +11,9 @@ that won't fruit, spraying, deer, thinning, fruit for a cold zone, pollinators, 
 rot, sweet cider and grape cuttings. An orchard sweep two (same day, the first rows): pruning and growing grapes and
 their trellis, pruning blueberries, elderberries, figs and their cuttings, currant cuttings, pears and picking them,
 cherries, a lemon indoors, planting a fruit tree, early drop, rootstocks, rabbits and voles, dormant oil, apple scab,
-birds on berries, watering and feeding trees, and starting an orchard.
+birds on berries, watering and feeding trees, and starting an orchard. A fencing and pasture sweep (same day, the
+first rows): rotational grazing, reseeding and mowing a pasture, thistles and weeds, frost seeding, a pasture's lime
+and fertilizer, clearing brush and removing a stump.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -28,6 +30,50 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # pasture and clearing land (a fencing and pasture sweep, 2026-12-11: each went to the model), first
+    (r"\b(?:rotational|rotate\w*|management[- ]intensive|mob) graz\w*\b|\brotat\w*\b[^?]*\b(?:pastures?|paddocks?)\b",
+     "Rotational grazing: split the pasture into paddocks (temporary electric polywire works) and move the animals "
+     "to a fresh one every few days, so each rests and regrows for about 30 days in spring and 45 or more in summer. "
+     "Move them in at about 8 in of growth and out at about 3 to 4 in, never grazed to the dirt. Grass grows back "
+     "faster, the manure spreads, weeds and worms drop, and the same land carries more animals. Water in each paddock "
+     "or a lane to it."),
+    (r"\b(?:re-?seed\w*|overseed\w*|seed\w*|renovat\w*|improv\w*)\b[^?]*\bpastures?\b",
+     "Reseeding a pasture: a soil test first, and lime and fertilizer by it. Graze or mow it short, then drill the "
+     "seed or broadcast it and drag or roll it so seed meets soil, in early spring or late summer (early fall in the "
+     "South). A mix suited to your region from the county extension office: commonly orchardgrass, fescue or "
+     "timothy with clover. Keep animals off until the new plants hold when tugged, usually 6 to 8 weeks."),
+    (r"\b(?:mow\w*|bush ?hog\w*|clip\w*|brush ?hog\w*)\b[^?]*\bpastures?\b",
+     "Mowing a pasture: clip after the animals graze a paddock, to even it up and cut the weeds before they set "
+     "seed, usually late spring and midsummer. Mow no lower than 4 in: grass regrows from its leaves, and scalping it "
+     "lets weeds in. Mow before the weeds flower (thistles at the bud stage). Leave grass to grow tall going into fall "
+     "so the roots can store food for winter."),
+    (r"\bthistles?\b|\b(?:weeds?|brush)\b[^?]*\bpastures?\b|\bpastures?\b[^?]*\bweeds?\b",
+     "Weeds in a pasture are a sign of bare or tired ground: a thick sward is what keeps them out. Without "
+     "chemicals: mow before they flower (thistles at the bud stage, two or three years running), don't overgraze, "
+     "lime and feed by a soil test, reseed bare spots, rotate the animals, and dig out thistles below the crown with "
+     "a spade. Goats eat many weeds sheep and cattle won't. A herbicide, if you choose one, by the label and the "
+     "extension office: some kill clover and some stay in manure and hay for years."),
+    (r"\bfrost[- ]seed\w*\b",
+     "Frost seeding: broadcasting clover seed (red clover is easiest, white too) on a pasture in late winter, on "
+     "frozen ground, so the freezing and thawing works it into the soil. About 6 to 8 lb an acre of red clover, "
+     "spread on a pasture grazed short the fall before, with some bare soil showing. It's the cheapest way to add "
+     "legumes: they fix nitrogen and improve the feed."),
+    (r"\b(?:lim\w*|fertili[sz]\w*|feed\w*|nitrogen)\b[^?]*\b(?:pastures?|hay ?fields?)\b|\b(?:pastures?|hay ?fields?)\b[^?]*\b(?:fertili[sz]\w*|lime)\b",
+     "Lime and fertilizer for a pasture: by a soil test every 3 years, never a guess. Lime raises the pH to about 6 to "
+     "6.5, where grass and clover grow best, and takes months to work, so spread it in fall. Grass pastures want "
+     "nitrogen (about 40 to 60 lb an acre in early spring, again in late summer if growing); with a third or more "
+     "clover, little or none. Phosphorus and potassium only as the test says. Manure from rotated animals does much "
+     "of the feeding."),
+    (r"\bclear\w*\b[^?]*\b(?:brush|underbrush|overgrown|scrub|land|lot|acre\w*|briars?|brambles?)\b",
+     "Clearing brush: cut it first (a brush cutter or chainsaw for stems, a bush hog for smaller growth), stack or "
+     "chip it, then keep it down: mow it two or three times a year, or graze goats, which eat brush and briars "
+     "people won't. Dig or pull roots of small shrubs with a weed wrench, and treat or grind stumps that resprout. "
+     "Leave some edge for wildlife. Burn piles only with a permit and the fire rules; never in wind or drought."),
+    (r"\b(?:remov\w*|get rid of|pull\w*|dig\w* out|kill\w*|rot\w*|burn\w* out)\b[^?]*\bstumps?\b|\bstumps?\b[^?]*\b(?:remov\w*|rot\w*|out)\b",
+     "Removing a stump: grind it (a rented stump grinder, or hire it; call 811 before you dig or grind), dig round it "
+     "and cut the roots with an axe or a saw then lever it out, or pull it with a tractor and chain (never a truck "
+     "with a strap: they snap back). Slow and free: drill deep holes in the top, keep it wet, and cover it so it "
+     "rots in a year or two. Burning it out takes days and is risky near buildings or in dry weather."),
     # the orchard and the berries, a second round (an orchard sweep two, 2026-12-11: each went to the model), first
     (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b",
      "Pruning grapes, in late winter while dormant: grapes fruit on this year's shoots from last year's wood, so cut "
