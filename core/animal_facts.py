@@ -306,6 +306,18 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
+    (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
+     r"\b(?:winter|cold)\b[^?]*\b(?:goats?|sheep)\b)",  # how cold is too cold stays COLD's
+     "Goats and sheep in winter: a dry, draft-free shelter open away from the wind (they handle cold well, but not wet "
+     "and wind), deep dry bedding, and plenty of good hay: digesting it keeps them warm, so feed more in cold snaps. "
+     "Water kept from freezing (they drink less when it's icy, which risks urinary stones in wethers), loose minerals, "
+     "and trimmed hooves before mud. Thin or old ones may need grain or a coat."),
+    (r"\bhorses?\b[^?]*\bblankets?\b|\bblanket\w*\b[^?]*\bhorses?\b",
+     "Horse blankets: most healthy horses with a full winter coat, shelter from wind and rain and free hay don't need "
+     "one: the coat insulates, and hay is their furnace. Blanket a horse that's clipped, old, thin, sick, new to the "
+     "cold, or out in cold rain with no shelter. A blanket goes on dry and fits well, is checked daily for rubs, and "
+     "comes off on warm days so it doesn't sweat under it."),
     # a livestock sweep two (2026-12-11: each went to the model, and the table's default would have said a gestation)
     (r"\bhow often\b[^?]*\b(?:goats?|does)\b[^?]*\bmilk\w*\b|\bmilk\w*\b[^?]*\bgoats?\b[^?]*\b(?:how often|once|twice|a day)\b",
      "Milking goats: twice a day, about 12 hours apart, at the same times each day, for the most milk. Once a day works "
@@ -479,6 +491,12 @@ STOCK = (
 # The flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model), each by its subject; the
 # flock's own numbers (feed, laying, life) stay the constants above
 HENS = (
+    # winter (a winter sweep two, 2026-12-11), first
+    (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b",
+     "Chickens don't need heat in winter: cold-hardy breeds stay warm by fluffing their feathers and roosting together, "
+     "and heat lamps cause many coop fires. What they need: a dry, draft-free coop with ventilation up high (moisture, "
+     "not cold, gives frostbite), roosts wide enough to cover their toes, deep litter, water kept from freezing (a heated "
+     "base rated for it), and a little scratch grain in the evening."),
     (r"\bwhat (?:do|should|can) (?:i )?(?:feed )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:eat|be fed)\b|\bwhat (?:should|do) (?:i|we) feed (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b",
      "What chickens eat: a complete layer feed (16% protein) as most of it, free choice, from about 18 weeks or the "
      "first egg; chick starter before that. Oyster shell in its own dish for calcium, and grit if they don't range. "
@@ -575,7 +593,8 @@ HENS = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`STOCK`: first, how often to milk goats, a pregnant doe, goat
+    """Pure logic. The herd's care his words ask (`STOCK`: first, goats and sheep in winter and horse blankets; then
+    how often to milk goats, a pregnant doe, goat
     fencing, a lone goat, meat rabbits and weaning kits, a bottle calf, a horse's feed and hooves, quail; then a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
@@ -584,7 +603,7 @@ def stock_answer(words: str) -> Optional[str]:
 
 
 def hen_answer(words: str) -> Optional[str]:
-    """Pure logic. The flock's everyday care his words ask (`HENS`: what they eat and scraps, bumblefoot, egg eating,
+    """Pure logic. The flock's everyday care his words ask (`HENS`: no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
     light, pasty butt, grit, oyster shell, clipping a wing), or None."""
     said = str(words or "")

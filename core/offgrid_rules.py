@@ -402,6 +402,121 @@ RULES = (
 # Getting ready and getting through (a preparedness sweep, 2026-12-11: 16 of 40 went to the model), checked before
 # `RULES`, so each is as narrow as its route. Ready.gov's, FEMA's, the CDC's and the USGS's practice, said as such; a
 # danger now is core/first_aid_floor's and core/storm_ready's, never these.
+# winter's own questions (a winter sweep two, 2026-12-11: 28 of 40 went to the model), checked first; the danger first
+WINTER = (
+    (r"\b(?:propane|kerosene|gas|buddy|camp|patio|space)\b[^?]*\bheaters?\b[^?]*\b(?:indoors?|inside|in the house|in a tent|"
+     r"in the garage|safe)\b|\b(?:safe|indoors?|inside)\b[^?]*\b(?:propane|kerosene) heaters?\b",
+     "Propane or kerosene heaters indoors: only ones made and labeled for indoor use (like the Mr. Heater Buddy), with "
+     "an oxygen-depletion shutoff and tip-over switch, a window cracked for fresh air, a working carbon monoxide alarm "
+     "in the room, 3 ft clear of anything that burns, and never while you sleep. Never a patio heater, a camp stove, a "
+     "grill or a generator inside: carbon monoxide kills without a smell. Headache, dizziness or nausea: get everyone "
+     "out to fresh air and call your emergency number."),
+    (r"\bheat\w*\b[^?]*\bone room\b|\b(?:stay|keep) warm\b[^?]*\b(?:outage|power (?:is )?out|no power)\b[^?]*\broom\b",
+     "Heating one room through an outage: pick a small inside room, with the fewest windows (south-facing is a bonus), "
+     "close it off, hang blankets over the doorway and windows, and put everyone there. A wood stove or an indoor-rated "
+     "heater with a window cracked and a CO alarm; never a grill, camp stove or generator inside. Layers, hats, and "
+     "sleeping bags; a tent pitched in the room holds body heat. Drip the taps elsewhere in the house."),
+    (r"\b(?:winteri[sz]\w*|protect\w*|shut\w* off|drain\w*)\b[^?]*\b(?:outdoor|outside|hose|exterior) (?:faucets?|spigots?|bibs?|taps?)\b|"
+     r"\bhose ?bibs?\b[^?]*\b(?:freez\w*|winter\w*)\b",
+     "Winterizing an outdoor faucet: unhook the hose (a hose left on traps water and splits the pipe). Shut the inside "
+     "valve that feeds it, open the outdoor faucet to drain, and leave it open; open the small bleed cap on the inside "
+     "valve to let the last water out. A foam faucet cover on top. A frost-free spigot just needs the hose off."),
+    (r"\b(?:stock|water) (?:tank|trough)\b[^?]*\bfreez\w*\b|\bfreez\w*\b[^?]*\b(?:stock|water) (?:tank|trough)\b",
+     "Keeping a stock tank from freezing: a floating or sinking tank heater made for it (with a guard so animals can't "
+     "chew the cord, on a GFCI outlet), or a heated waterer. Without power: a bigger tank freezes slower, a black tank in "
+     "the sun, a lid over part of it, and break the ice twice a day. Floating a ball keeps a hole open in a light "
+     "freeze. Animals drink more in winter: a cow up to 10 gallons a day, so keep it open."),
+    (r"\bdriv\w*\b[^?]*\b(?:on|in) (?:ice|snow|black ice|icy roads)\b|\bicy roads?\b",
+     "Driving on ice: slow way down and leave 3 times the gap. Accelerate, brake and steer gently, one at a time; brake "
+     "before curves, not in them. Bridges and shade freeze first. With anti-lock brakes, press firmly and steer; without, "
+     "pump gently. Watch for black ice where the road looks wet. Good tires matter most; four-wheel drive helps you go, "
+     "not stop."),
+    (r"\b(?:car|truck|vehicle)\b[^?]*\b(?:slid\w*|skid\w*|spin\w*)\b|\b(?:slid\w*|skid\w*)\b[^?]*\b(?:on ice|ice)\b",
+     "If the car slides on ice: ease off the gas and don't slam the brakes. Look and steer where you want to go (the "
+     "rear sliding right: steer right). With anti-lock brakes, press firmly and steady once it's straight. Let it "
+     "slow before you correct again; small movements."),
+    (r"\b(?:start\w*)\b[^?]*\b(?:car|truck|engine|vehicle)\b[^?]*\b(?:extreme|very|bitter|really) cold\b|\bcold start\b[^?]*\b(?:car|truck)\b",
+     "Starting a car in extreme cold: everything off (lights, heater, radio), key to on for a few seconds to prime the "
+     "fuel pump, then crank no more than 10 seconds and wait a minute between tries so the battery recovers. A block "
+     "heater plugged in 2 to 4 hours ahead and a full-strength battery do the most. Keep the tank at least half full. "
+     "Once it starts, drive gently; long idling doesn't warm it much."),
+    (r"\b(?:keep|stop)\b[^?]*\b(?:car|truck)\b[^?]*\bfreez\w*\b|\b(?:car|truck)\b[^?]*\bready for winter\b|\bwinteri[sz]\w*\b[^?]*\b(?:car|truck)\b",
+     "Getting a car ready for winter: antifreeze checked to about -34 F (a 50/50 mix), a battery load-tested, winter "
+     "washer fluid, good tires (or winter tires), and the gas tank kept half full so the fuel line doesn't freeze. Park "
+     "out of the wind or in a garage, lift the wipers or cover the windshield, and keep a winter kit in it."),
+    (r"\bmelt\w*\b[^?]*\bice\b[^?]*\bwithout (?:rock )?salt\b|\b(?:alternative|instead of)\b[^?]*\b(?:rock )?salt\b[^?]*\bice\b|\bpet[- ]safe ice\b",
+     "Melting ice without rock salt: calcium magnesium acetate or a pet-safe melter (gentler on concrete, plants and "
+     "paws), or for grip, sand, wood ash, kitty litter or fine gravel. Best of all, shovel before it packs down and "
+     "freezes. Sugar beet brine works for pre-treating. Never antifreeze."),
+    (r"\b(?:rock )?salt\b[^?]*\b(?:bad|hurt|damage|ruin)\w*\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\b(?:rock )?salt\b",
+     "Rock salt and concrete: it does damage concrete over time, mostly by making more freeze-thaw cycles, and worst on "
+     "new concrete (no salt the first winter) or concrete that's not air-entrained. Use it sparingly, shovel off the "
+     "slush, and seal the concrete every few years. Calcium magnesium acetate is gentler; never ammonium nitrate or "
+     "sulfate melters."),
+    (r"\bice dams?\b",
+     "Ice dams come from heat leaking into the attic melting snow that refreezes at the cold eaves. The fix is a cold "
+     "roof: seal the attic's air leaks (lights, pipes, the hatch), add insulation, and keep soffit and ridge vents open. "
+     "Meanwhile, rake the bottom few feet of snow off from the ground with a roof rake, and heat cables along the eaves "
+     "help. Don't chip the ice with a hammer: it ruins shingles."),
+    (r"\b(?:remov\w*|get|clear\w*|rak\w*|shovel\w*)\b[^?]*\bsnow\b[^?]*\broof\b|\broof\b[^?]*\bsnow\b[^?]*\b(?:remov\w*|rake|clear\w*)\b",
+     "Getting snow off a roof: from the ground with a roof rake (a long pole, pulled downward from the edge), never "
+     "climbing onto a snowy roof. Take off the bottom 3 to 4 ft and leave a couple inches so you don't tear shingles. "
+     "Watch for power lines above and the slide coming down. A flat or high roof with heavy snow: hire a roofer."),
+    (r"\bhow much snow\b[^?]*\broof\b|\broof\b[^?]*\b(?:collapse|cave)\w*\b[^?]*\bsnow\b|\bsnow load\b",
+     "How much snow a roof holds: most homes are built for about 20 to 40 lb per sq ft, more in snowy country (your "
+     "local code sets it). Fresh, light snow weighs about 1 lb per sq ft per inch of depth (so about 2 to 3 ft); "
+     "packed snow about 3 to 5 lb an inch (2 to 4 ft); ice about 5 lb an inch. Wet snow on top of ice is the danger. "
+     "Doors sticking, cracks or creaking: get out, and call a roofer."),
+    (r"\b(?:signs?|symptoms?)\b[^?]*\bhypotherm\w*\b|\bwhat (?:is|does)\b[^?]*\bhypotherm\w*\b",
+     "Hypothermia's signs: shivering, numb hands, fumbling and slurred speech, then confusion, sleepiness and, worse, "
+     "the shivering stopping (\"the umbles\": stumbles, mumbles, fumbles, grumbles). Call your emergency number. Get "
+     "them somewhere warm and out of wet clothes, warm the middle of the body first (blankets, skin to skin, warm "
+     "drinks if they're awake), and handle them gently. Don't rub the arms and legs or put them in hot water."),
+    (r"\b(?:dress\w*|layer\w*|what to wear|wear)\b[^?]*\b(?:cold|winter|freezing)\b",
+     "Dressing for the cold, in layers: a base layer of wool or synthetic against the skin (never cotton: wet, it "
+     "steals heat), a warm middle layer (fleece, wool, a puffy), and a windproof, waterproof shell. Hat, neck gaiter, "
+     "mittens (warmer than gloves), wool socks and boots with room for your toes. Shed a layer before you sweat, and "
+     "keep a dry spare."),
+    (r"\bwarm\w*\b[^?]*\b(?:cold )?(?:hands|fingers)\b|\b(?:cold|numb)\b[^?]*\b(?:hands|fingers)\b",
+     "Warming cold hands: tuck them in your armpits or against your belly, swing your arms in big circles to push "
+     "blood out to them, or hold them in warm (not hot) water. Mittens over glove liners, hand warmers, and a warm core: "
+     "a hat and a layer help hands too. White, hard or numb patches that don't come back: frostbite, so warm them gently "
+     "and get them seen."),
+    (r"\b(?:keep|warm)\w*\b[^?]*\b(?:feet|toes)\b[^?]*\b(?:warm|cold|winter)\b|\b(?:cold|freezing) (?:feet|toes)\b",
+     "Keeping feet warm: wool or synthetic socks (never cotton), one good pair rather than two tight ones, boots big "
+     "enough that toes can wiggle, and a dry spare pair of socks. Keep the boots dry inside (a liner, dried each night), "
+     "a thick insole against cold ground, toe warmers, and a hat: a warm core sends warmth to the feet."),
+    (r"\bphones?\b[^?]*\b(?:cold|freez\w*|winter)\b|\bcold\b[^?]*\bphones?\b",  # a battery bank's is its own
+     "Keeping a phone's battery alive in the cold: keep the phone in an inside pocket against your body, not an outside "
+     "one or the car. Low power mode, the screen dim, and Bluetooth and Wi-Fi off. A warm battery pack in the same "
+     "pocket. A phone that shut off in the cold usually comes back once it warms up; don't charge it while it's freezing."),
+    (r"\b(?:mobile|manufactured|trailer) home\b[^?]*\b(?:pipes?|freez\w*)\b|\b(?:pipes?|freez\w*)\b[^?]*\b(?:mobile|manufactured|trailer) home\b",
+     "A mobile home's pipes: they run under the floor, so close the skirting tight all around (no gaps or open vents in "
+     "a freeze), heat tape rated for it on the supply line from the ground up into the home (on a GFCI outlet), and the "
+     "underbelly kept whole and insulated. Drip the taps and open the cabinet doors on the coldest nights. A small "
+     "heater under the home only if rated for it and well clear of anything that burns."),
+    (r"\boverwinter\w*\b[^?]*\bfig\b|\bfig\b[^?]*\b(?:winter|cold|freez\w*)\b",
+     "Overwintering a fig: in a pot, after the leaves drop, move it to an unheated garage or basement (above about 20 "
+     "F) and water it once a month. In the ground where winters dip below about 10 F, wrap it once dormant: tie the "
+     "branches together, mulch the base deeply, and wrap in burlap with straw or leaves, then a waterproof top. Unwrap "
+     "after the hard freezes end. Hardy kinds like Chicago Hardy come back from the roots even if they freeze."),
+    (r"\boverwinter\w*\b[^?]*\bgeraniums?\b|\bgeraniums?\b[^?]*\b(?:winter|inside|indoors)\b",
+     "Overwintering geraniums: before frost, pot them up and keep them in a sunny window, a bit dry, and cut back by "
+     "half; or take 4 in cuttings to root; or the old way, hang the dug plants upside down in a cool, dark basement, "
+     "soaking the roots once a month. Back outside after your last frost."),
+    (r"\b(?:store|storing|dig\w*|overwinter\w*|keep\w*)\b[^?]*\b(?:dahlias?|dahlia tubers|canna|glads?|gladiolus)\b",
+     "Storing dahlia tubers: after the first frost blackens the tops, cut the stems to 4 to 6 in and dig the clump "
+     "gently. Rinse or brush off the soil, let them dry a day or two upside down, label them, and pack them in "
+     "barely damp peat, vermiculite or wood shavings in a box, somewhere 40 to 50 F. Check monthly: mist if they shrivel, "
+     "cut out any rot. Replant after your last frost."),
+    (r"\bmulch\w*\b[^?]*\b(?:for|in|before|over) (?:the )?winter\b|\bwinter mulch\w*\b",
+     "Mulching for winter: wait until the ground has frozen an inch or two (mulching early invites mice and keeps the "
+     "soil from settling into dormancy), then 3 to 6 in of straw, shredded leaves or pine needles over perennials, "
+     "strawberries, garlic and roses' bases. The point is to keep the soil frozen evenly so it doesn't heave plants out. "
+     "Pull it back in spring as growth starts."),
+)
+
+
 PREPARE = (
     (r"\b(?:bug[- ]?out|go|get[- ]?home|grab[- ]and[- ]go|evacuation) bags?\b",
      "A bug-out (go) bag, for 72 hours away from home, one per person, light enough to carry: water (a liter or two) "
@@ -571,12 +686,16 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
-    his words ask one, else getting ready and getting through (`PREPARE`, the tornado's from core/storm_ready), else
+    his words ask one, else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
+    from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
+    for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)
+        if re.search(pattern, said, re.I):
+            return answer
     for pattern, answer in PREPARE:  # a preparedness sweep's rows first (2026-12-11)
         if re.search(pattern, said, re.I):
             if answer == "In a tornado warning: ":
