@@ -14,7 +14,7 @@ land-grant extension guides, said as typical:
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
-  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -428,6 +428,121 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # rabbits, ducks, turkeys, quail, guineas and geese (a small stock sweep, 2026-12-11: they went to a gestation or
+    # "which animal?"), first
+    (r"\bwhat (?:do|should|can) (?:i )?(?:rabbits?|bunn(?:y|ies)) eat\b|\b(?:feed\w*)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b(?![^?]*\bto\b)",
+     "Feeding rabbits: unlimited grass hay (timothy or orchard grass; alfalfa for growing kits and nursing does) is "
+     "the base, plus a measured pellet ration (about 1/4 to 1/2 cup a day for a medium adult, free-choice for "
+     "nursing does and growing fryers), clean water always, and a handful of greens. New foods slowly: a sudden "
+     "change upsets their gut. No iceberg lettuce, no bread or sweets, no moldy hay."),
+    (r"\b(?:sex\w*|tell (?:the )?(?:sex|gender)|tell (?:if|whether) (?:a |my )?(?:rabbit|bunny) is (?:a )?(?:boy|girl|buck|doe))\b[^?]*\b(?:rabbits?|bunn(?:y|ies)|kits?)\b|\bis (?:my |the )?(?:rabbit|bunny) (?:a )?(?:boy|girl|buck|doe)\b",
+     "Sexing a rabbit: hold it on its back in your lap, its head toward you, and gently press either side of the "
+     "genital opening. A buck shows a round tube (a circle with a hole), a doe a slit (a V or a line) that points "
+     "toward the tail. Easiest at about 8 weeks; on older bucks the testicles are plain. Kits are hard to tell before "
+     "about 4 to 6 weeks: check again before you sell or separate them."),
+    (r"\b(?:gi|gut|gastrointestinal) stasis\b|\b(?:rabbit|bunny)\b[^?]*\b(?:no poop|not pooping|stopped pooping|bloat\w*)\b",
+     "GI stasis is a rabbit's gut slowing or stopping: it stops eating and pooping (or the droppings shrink), sits "
+     "hunched and may grind its teeth in pain. It's an emergency: a rabbit can die within a day or two. Call a vet "
+     "who sees rabbits now. While you reach one: keep it warm, offer hay, fresh greens and water, and encourage it to "
+     "move. Prevent it with plenty of hay, water and slow diet changes."),
+    (r"\b(?:rabbits?|bunn(?:y|ies)|hutch(?:es)?)\b[^?]*\b(?:cool|heat|hot|summer)\b|\b(?:cool|heat)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b",
+     "Keeping rabbits cool: over about 85 F is dangerous for them. Full shade, air moving (a fan near, not on them), "
+     "a frozen water bottle or a ceramic or stone tile to lie on, cool water always (two bottles, in case one runs "
+     "dry), and hutches off hot metal roofs. Wet their ears with cool water in a heat wave. A rabbit lying flat, "
+     "panting with a wet nose or drooling is overheating: cool it slowly and call a vet."),
+    (r"\b(?:rabbit )?colon(?:y|ies)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bcolon(?:y|ies)\b",
+     "A rabbit colony is rabbits raised together on the ground in a pen (often with a wire or buried-mesh floor so "
+     "they can't dig out) rather than each in its own cage. Less work and happier rabbits, but harder to track "
+     "litters, sickness and who bred whom, more fighting among bucks, and the does can't be bred on a schedule. "
+     "Usually one buck with several does, or the buck kept apart and brought in. Predator-proof the whole pen."),
+    (r"\b(?:best|good|which)\b[^?]*\bmeat rabbits?\b|\bmeat rabbit breeds?\b|\brabbit breeds?\b[^?]*\bmeat\b",
+     "Meat rabbit breeds: New Zealand (white or red) and Californian are the classics: fast growth, big litters and "
+     "about 5 lb live at 10 to 12 weeks. Champagne d'Argent, American Chinchilla and Silver Fox are good heritage "
+     "choices. Crossing a New Zealand and a Californian gives vigorous fryers. Start from a breeder with records of "
+     "litter size and growth, not a pet store."),
+    (r"\bwhat (?:do|should|can) (?:i )?(?:ducks?|ducklings?) eat\b|\bfeed\w*\b[^?]*\bducks?\b(?![^?]*\bto\b)",
+     "Feeding ducks: a waterfowl feed, or a chicken layer feed for laying ducks with brewer's yeast added for niacin "
+     "(about 1 tablespoon a cup) since ducks need more than chickens; unmedicated starter for ducklings. Always with "
+     "water deep enough to dip the bill: they choke on dry feed without it. Grit, oyster shell for layers, and greens, "
+     "slugs and bugs they forage. No bread: it fills them with nothing."),
+    (r"\bducks?\b[^?]*\b(?:warm|winter|cold|freez\w*)\b|\b(?:winter|cold)\b[^?]*\bducks?\b",
+     "Ducks in winter: they're hardy (their down keeps them warm well below freezing), so they need a dry, "
+     "draft-free, ventilated house with deep straw bedding, not heat. Keep their water open with a heated base and "
+     "let them dunk their heads, but not bathe in very cold snaps, since wet feathers can freeze. Straw on snow "
+     "protects their feet; a bit more feed and some scratch at dusk."),
+    (r"\b(?:best|good|which)\b[^?]*\b(?:laying |egg )?ducks?\b[^?]*\b(?:lay\w*|eggs?)\b|\bbest laying duck\b",
+     "The best laying ducks: Khaki Campbell (about 300 eggs a year), Indian Runner (250 to 300, upright and great "
+     "foragers), Welsh Harlequin and Magpie (about 250 and calm); Ancona and Silver Appleyard lay well and dress out "
+     "for meat too. Pekins lay some but are mostly for meat. They lay early in the morning, so keep them in until "
+     "about 9 am or you'll be hunting for eggs."),
+    (r"\b(?:sex\w*|tell (?:the )?(?:sex|gender)|male or female|drakes? (?:or|from) hens?)\b[^?]*\bducks?(?:lings?)?\b|\bducks?\b[^?]*\b(?:male or female|drake or (?:a )?hen)\b",
+     "Sexing ducks: by voice from about 5 to 8 weeks: hens quack loudly, drakes give a soft raspy rasp. By "
+     "feathers from about 4 months: drakes grow a curled tail feather (the drake feather) and, in many breeds, "
+     "brighter colors. Vent sexing ducklings is possible but takes a practiced hand."),
+    (r"\bducks?\b[^?]*\b(?:limp\w*|lame|can'?t walk|won'?t walk|bumble ?foot)\b",
+     "A limping duck: look at the foot first: a swollen pad with a scab is bumblefoot (an infection from rough "
+     "ground or a cut), a splinter or cut, or a sprain from a fall. Ducklings with weak legs often need more niacin "
+     "(brewer's yeast in the feed). Keep it in a clean, soft-bedded pen with water to swim, which takes weight off. "
+     "Swelling, heat, not eating or a leg at an odd angle: a vet."),
+    (r"\bangel wing\b|\bslipped wing\b|\bairplane wing\b",
+     "Angel wing: a duck's or goose's wing feathers twist out away from the body as they grow, usually from too much "
+     "protein or energy in the feed of fast-growing young birds. Caught early (while the feathers grow, around 3 to "
+     "6 weeks), wrap the wing in its normal folded position with vet wrap for a few days and switch to a lower-"
+     "protein feed with more greens. Once grown it's permanent, though the bird lives fine."),
+    (r"\b(?:ducks?|ducklings?|geese|goslings?|turkeys?|poults?)\b[^?]*\bheat lamps?\b|\bheat lamps?\b[^?]*\b(?:ducks?|ducklings?|geese|turkeys?)\b",
+     "Grown ducks, geese and turkeys don't need heat: a dry, draft-free house is enough. Babies do: about 90 F "
+     "(ducklings, goslings) or 95 F (poults) the first week, 5 F less each week until feathered. A heat plate or "
+     "brooder plate is safer than a heat lamp, which starts barn fires; if you use a lamp, clamp it and wire it "
+     "twice, never near bedding."),
+    (r"\bturkeys?\b[^?]*\b(?:start (?:to )?lay\w*|lay eggs|how many eggs)\b|\bwhen (?:do|will) turkeys? (?:start )?lay\b",
+     "Turkeys start laying at about 7 months (heritage hens), in spring as the days lengthen, often 2 to 3 eggs a "
+     "week through the season, about 80 to 100 a year. Broad-breasted turkeys can lay but can't mate naturally. "
+     "Their eggs are bigger than chickens' and taste about the same; they hatch in about 28 days."),
+    (r"\bwhat (?:do|should|can) (?:i )?(?:turkeys?|poults?) eat\b|\bfeed\w*\b[^?]*\bturkeys?\b(?![^?]*\bto\b)",
+     "Feeding turkeys: poults a turkey or game bird starter at about 28% protein (chick starter is too low), then a "
+     "grower around 20%, and a finisher or layer feed for adults; with pasture, bugs and greens they forage. Grit, "
+     "fresh water always. Broad-breasted birds grow fast: hold back on rich feed as they near butcher weight so "
+     "their legs hold up."),
+    (r"\bturkeys?\b[^?]*\b(?:with|and|together)\b[^?]*\bchickens?\b|\bchickens?\b[^?]*\b(?:with|and|together)\b[^?]*\bturkeys?\b",
+     "Turkeys with chickens: many people keep them together without trouble, but chickens can carry blackhead "
+     "(histomoniasis) through their cecal worms with no sign, and it often kills turkeys. Safest is separate houses "
+     "and ground, turkeys never on ground chickens used in the last few years; if together, worm the chickens and "
+     "watch the turkeys. Feed them their own higher-protein feed."),
+    (r"\bblackhead\b|\bhistomon\w*\b",
+     "Blackhead (histomoniasis) is a parasite disease of turkeys, spread through the cecal worm's eggs in soil, often "
+     "from chickens that carry it without getting sick. Signs: droopy, sleepy birds with sulfur-yellow droppings, "
+     "dying within days. There's no approved treatment for meat birds in the US now, so prevention is it: turkeys kept "
+     "off chicken ground, clean dry litter, and the chickens wormed. Call a vet or the state poultry lab on a loss."),
+    (r"\bquail\b[^?]*\b(?:space|room|how big|square f(?:ee|oo)t|cage size)\b|\b(?:space|room)\b[^?]*\bquail\b",
+     "Quail (Coturnix) need about 1 square foot each in a cage or hutch, more if they're kept on the "
+     "ground, with a low roof (about 12 in, or a soft netting top) since they flush straight up and hurt their heads. "
+     "Wire floors with a smaller mesh, a dust bath, and some cover to hide in keep them calm."),
+    (r"\bwhat (?:do|should|can) (?:i )?quail eat\b|\bfeed\w*\b[^?]*\bquail\b(?![^?]*\bto\b)",
+     "Feeding quail: a game bird or turkey starter (about 24 to 28% protein) for chicks, ground fine, then a game "
+     "bird feed at about 20 to 24% for adults, with oyster shell for layers and grit. Fresh water in a shallow "
+     "waterer (marbles in it for chicks so they can't drown). Greens and mealworms as treats."),
+    (r"\bguinea(?: fowl|s| hens?)?\b",
+     "Guinea fowl: get a group of at least 6 to 10 (they're flock birds and do best together), started as keets in a "
+     "brooder like chicks. They eat ticks and bugs over a wide range and sound off at anything new, but they're loud, "
+     "roam far and roost in trees unless kept in their house for a few weeks first so they learn where home is. They "
+     "lay seasonally in hidden nests."),
+    (r"\bgeese\b[^?]*\b(?:guard|protect\w*|watch\w*)\b|\bgoose\b[^?]*\b(?:guard|protect\w*)\b|\bguard (?:geese|goose)\b",
+     "Geese as guards: they're loud alarms, honking at strangers, and a gander will chase people, dogs and small "
+     "predators off. They won't stop a coyote, fox or dog pack at night, so they still need shutting in. A pair or a "
+     "small flock works best; Chinese and African geese are the noisiest. Teach children to be careful around a "
+     "gander in spring."),
+    (r"\bwhat (?:do|should|can) (?:i )?(?:geese|goose|goslings?) eat\b|\bfeed\w*\b[^?]*\b(?:geese|goslings?)\b(?![^?]*\bto\b)",
+     "Feeding geese: mostly grass: they're grazers, and a few geese on good pasture need little else in the growing "
+     "season. Goslings an unmedicated waterfowl or chick starter with brewer's yeast for niacin, then grower; adults "
+     "a waterfowl or layer feed in winter and laying season, grit, and water deep enough to dip their heads."),
+    (r"\b(?:keep|protect)\w*\b[^?]*\bpredators?\b[^?]*\b(?:birds?|chickens?|ducks?|flock|poultry|coop|geese|turkeys?)\b|"
+     r"\bpredators?\b[^?]*\b(?:away from|out of)\b[^?]*\b(?:birds?|chickens?|ducks?|flock|poultry|coop)\b|"
+     r"\b(?:keep|protect)\w*\b[^?]*\b(?:birds?|chickens?|ducks?|flock|poultry|coop|geese|turkeys?)\b[^?]*\bpredators?\b",
+     "Keeping predators off your birds: shut them in at night, every night, in a house with 1/2 in hardware cloth "
+     "(never chicken wire, which raccoons tear) over every opening, and latches a raccoon can't work (a carabiner). "
+     "Bury an apron of wire a foot out round the run, or bury it 12 in deep, and cover the run against hawks and owls. "
+     "An electric wire outside, a guardian dog, and no feed left out help. Know what struck by the signs (missing "
+     "heads: raccoon; whole birds gone: fox or coyote) and fix that gap."),
     # fencing for each kind (a fencing and pasture sweep, 2026-12-11: they went to a gestation), first
     (r"\b(?:fenc\w*|strands?|hot wire)\b[^?]*\b(?:cattle|cows?|beef|steers?|heifers?|bulls?)\b|\b(?:cattle|cows?|steers?)\b[^?]*\bfenc\w*\b",
      "Fencing for cattle: 4 to 5 strands of barbed wire, or woven wire, about 4.5 ft tall; for electric, 2 strands "
@@ -1632,7 +1747,7 @@ def pet_answer(words: str) -> Optional[str]:
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
-    feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" is a cage) by the animal or its
+    feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
@@ -1743,6 +1858,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     # the space first: "how big a cage does a rabbit need?" is a cage's size, never a weight (the review)
     for asked, table, verb in ((r"\bwean\w*\b", WEANING, "is weaned"),
                                (r"\bhow much (?:space|room)\b|\bhow big (?:a|of a) (?:cage|hutch|pen|coop)\b|"
+                                r"\bhow big (?:should|does|do) (?:a |my |the |our )?[a-z]+ (?:cage|hutch)s? (?:be|need to be)\b|"
                                 r"\bsquare feet\b|\bsq\.? ?ft\b|\bsqft\b", SPACE, "needs"),  # "sq ft" too (the review)
                                (r"\bweigh\b|\bhow heavy\b|\bhow big (?:do|does|will|can) [^?]*\b(?:get|grow)\b", WEIGHT,
                                 "weighs")):
