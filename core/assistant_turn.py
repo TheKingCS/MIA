@@ -4700,6 +4700,41 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # welding and metalwork, a second round (a metalwork sweep, 2026-12-11: 31 of 40 went to the model);
+    # core/shop_facts decides, and core/craft_rules for annealing and a forge's makeup
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:a )?(?:mig|stick|tig|flux[- ]?core)(?: welder)? or (?:a )?(?:mig|stick|tig|flux[- ]?core)(?: welder)?"
+        r"|what(?:'s| is) (?:a )?flux[- ]?core(?: welding| wire)?"
+        r"|can (?:i|we|you) weld with (?:a )?(?:110|115|120)(?: ?v(?:olt)?)?(?: welder)?"
+        r"|what(?:'s| is| are) (?:an? )?(?:60\d\d|70\d\d)(?: rods?| welding rods?)?(?: used for)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:strike|start) an arc"
+        r"|why (?:does|do|is) (?:my |the )?welds? (?:have|has|full of|getting|got) (?:holes|bubbles|pinholes|porosity)"
+        r"(?: in (?:it|them))?"
+        r"|what(?:'s| is) porosity(?: in (?:a )?welds?(?:ing)?)?"
+        r"|what shade (?:of )?(?:welding )?(?:helmet|lens|hood)(?: do (?:i|we) need)?"
+        r"|can (?:i|we|you) weld galvani[sz]ed(?: steel| metal| pipe)?"
+        r"|how (?:do|can|should) (?:i|we|you) weld (?:thin |)(?:sheet metal|thin (?:steel|metal)|cast iron)"
+        r"|what (?:gas|shielding gas) (?:do|should) (?:i|we|you) use for mig(?: welding)?"
+        r"|how (?:do|should) (?:i|we|you) (?:set|set up|adjust) (?:my |a |the )?mig(?: welder)?"
+        r"|what(?:'s| is) undercut(?: in welding)?"
+        r"|how (?:do|should) (?:i|we|you) clean (?:metal|steel) before welding"
+        r"|what(?:'s| is) (?:a )?welding blanket(?: for| used for)?"
+        r"|how (?:do|can) (?:i|we|you) cut (?:steel|metal|iron) with (?:an? )?angle grinder"
+        r"|what (?:grinding|grinder|cut[- ]?off|flap) (?:disc|wheel)s? (?:do|should) (?:i|we) (?:need|use)"
+        r"|how (?:do|should) (?:i|we|you) use (?:a |an )?(?:cutting|oxy[- ]?acetylene) torch"
+        r"|what(?:'s| is) (?:a )?plasma cutter"
+        r"|what speed (?:should|do) (?:i|we|you) drill (?:metal|steel)(?: at)?"
+        r"|how (?:do|should) (?:i|we|you) tap (?:a )?(?:threaded )?hole"
+        r"|what size (?:drill|bit)(?: bit)? (?:for|do i need for) (?:a |an )?[\d/#-]+(?:-\d+)? tap"
+        r"|how (?:do|can) (?:i|we|you) (?:remove|get out|take out) (?:a )?(?:broken|snapped|sheared) (?:bolt|screw|stud)"
+        r"|how (?:do|should) (?:i|we|you) sharpen (?:a |my )?drill bits?"
+        r"|how (?:do|can) (?:i|we|you) (?:keep|stop) (?:my )?tools (?:from )?rusting"
+        r"|how (?:do|can) (?:i|we|you) bend (?:steel|metal|flat bar|rebar)(?: without (?:a )?bender)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) annealing|how (?:do|should) (?:i|we|you) anneal "
+                              r"(?:steel|metal|copper|brass)|what(?:'s| is) (?:a )?forge made (?:of|from)"
+                              r"|what (?:coal|fuel|charcoal) (?:do|should) (?:i|we) (?:need|use) (?:for|in) (?:a |my )?forge"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # solar, batteries and generators, a second round (an off-grid power sweep two, 2026-12-11: 25 of 40 went to the
     # model); core/offgrid_rules decides
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

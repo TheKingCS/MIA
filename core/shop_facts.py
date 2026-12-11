@@ -10,7 +10,10 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   common species in the IRC's table), with the code-and-span-table note.
 - **Rules of thumb** (`shop_rule`, `RULES`): stud spacing, framing nails, deck screws (and treated lumber's
   fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits; and metal and mending (2026-12-11): welding,
-  MIG against stick, cutting and drilling metal, tapping threads, a stripped screw, a rusted bolt, a tarp, a rope
+  MIG against stick, cutting and drilling metal, (a metalwork sweep, 2026-12-11) flux-core, a 120 V welder,
+  striking an arc, holes in a weld, a helmet's shade, galvanized (zinc fumes), thin sheet, cast iron, MIG gas and
+  settings, undercut, cleaning before welding (never brake cleaner), a welding blanket, grinder discs, a cutting torch,
+  a plasma cutter, a broken bolt, sharpening a drill bit, tools kept from rust, bending steel, tapping threads, a stripped screw, a rusted bolt, a tarp, a rope
   splice, a leaking hose; and building, fencing and the lane (2026-12-11): a post in concrete, woven wire, an H
   brace, an electric fence, concrete by hand, a slab, a shed's foundation, framing, rafters, a metal roof, insulating a
   shed, drywall, a flapper, PEX, power to a shed, a deck, a level floor, stairs, a retaining wall, a gate, a pole barn,
@@ -109,6 +112,116 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
+    # welding and metalwork, a second round (a metalwork sweep, 2026-12-11: each went to the model), first
+    (r"\bwhat(?:'s| is)\b[^?]*\bflux[- ]?core(?: welding| wire)?\b|\bflux[- ]?core\b[^?]*\b(?:work|how|good|need gas)\b",
+     "Flux-core welding is MIG without a gas bottle: the wire is hollow and full of flux that makes its own "
+     "shielding as it burns, so it works outdoors in a breeze and on slightly dirty steel. It spatters more and "
+     "leaves slag to chip off each pass, and gives off a lot of fumes. Set the gun's polarity to DCEN (most "
+     "welders say which inside the door), push or drag at about 10 to 15 degrees, and keep the wire's stick-out "
+     "about 1/2 inch."),
+    (r"\b(?:110|115|120) ?v?(?:olt)?\b[^?]*\bwelders?\b|\bwelders?\b[^?]*\b(?:110|115|120) ?v(?:olt)?\b|"
+     r"\b(?:weld|welding) (?:on|from|with) (?:a )?(?:regular|household|house) (?:outlet|plug|current)\b",
+     "A 120 V welder: yes, for steel up to about 3/16 in in one pass (1/4 in with a bevel and two passes): "
+     "gates, brackets, trailers' light repairs. Run it on a 20 A circuit by itself (most want 20 A; a 15 A one "
+     "trips), with no extension cord or a short 12 gauge one, and keep to its duty cycle (at full power often "
+     "20%: 2 minutes welding in 10). Thicker steel wants 240 V."),
+    (r"\b(?:strike|start|light)\b[^?]*\b(?:an? )?arc\b|\brods? (?:keeps? )?stick(?:ing|s)?\b",
+     "Striking an arc with stick: like striking a match, drag the rod's tip across the steel and lift it to about "
+     "the rod's own thickness (1/8 in) the moment it lights, or tap it straight down and lift. If it sticks, "
+     "twist it free with the stinger (never your hand on a hot rod) and turn the amps up a little. Hold the arc "
+     "short, tilt the rod 10 to 15 degrees toward travel, and move steady enough that the bead is about twice the "
+     "rod's width."),
+    (r"\b(?:holes?|bubbles?|pin ?holes?|porosity|porous)\b[^?]*\bwelds?\b|\bwelds?\b[^?]*\b(?:holes?|bubbles?|"
+     r"pin ?holes?|porosity|porous)\b|\bwhat(?:'s| is) porosity\b",
+     "Holes in a weld (porosity) are gas trapped as it froze. With MIG: shielding gas off, empty, too low (about 20 "
+     "to 30 cubic feet an hour), or blown away by a breeze or fan, or a dirty nozzle. With any welder: rust, paint, "
+     "oil, galvanizing or damp on the steel, or a damp rod (7018 must stay dry). Grind back to bright metal and "
+     "fix the cause; grind out porous welds on anything that bears load."),
+    (r"\b(?:shade|lens|dark)\b[^?]*\b(?:welding )?(?:helmet|hood|mask|glasses|goggles)\b|\b(?:welding )?(?:helmet|"
+     r"hood)\b[^?]*\bshade\b|\bauto[- ]?dark\w*\b",
+     "Welding helmet shade: 10 to 13 for arc welding (about 10 for light MIG and stick under 100 A, 11 to 12 for "
+     "most farm welding, 13 for high amps), 5 for gas cutting, 3 to 5 for brazing, never sunglasses. An "
+     "auto-darkening helmet set to 9 to 13 is the usual buy; check its battery and lenses. Cover all your skin too: "
+     "an arc burns like a sunburn in minutes, and anyone watching needs a shade as well."),
+    (r"\b(?:weld\w*|cut\w*|grind\w*|heat\w*)\b[^?]*\bgalvani[sz]ed\b|\bgalvani[sz]ed\b[^?]*\b(?:weld\w*|cut\w*|grind\w*)\b",
+     "Welding galvanized steel: grind the zinc coating off about an inch back from the weld first, outside or with "
+     "strong ventilation and a fume respirator. Burning zinc gives off fumes that cause metal fume fever (a day of "
+     "flu-like sickness), and repeated or heavy doses do real harm. Never weld it in a closed shop. Paint the bare "
+     "area afterward with cold-galvanizing paint."),
+    (r"\bweld\w*\b[^?]*\b(?:thin|sheet metal|body panels?|auto body|exhaust|18 gauge|20 gauge)\b",
+     "Welding thin sheet metal: MIG with thin wire (0.023 to 0.025 in) and gas, low settings, and a series of "
+     "short tack welds or stitches spaced out around the piece rather than one long bead, letting it cool between "
+     "so it doesn't warp or blow through. A copper or aluminum backing bar behind the seam helps. Stick welding "
+     "thin sheet is very hard; flux-core works with care."),
+    (r"^(?![^?]*\b(?:skillets?|pans?|pots?|dutch ovens?|griddles?|cookware)\b)(?:[^?]*\bweld\w*\b[^?]*\bcast iron\b|"
+     r"[^?]*\bcast iron\b[^?]*\bweld\w*\b)",
+     "Welding cast iron is hard because it cracks as it cools. Drill a small hole at each end of a crack to stop "
+     "it spreading, grind a V along it, preheat the whole piece slowly to about 500 to 1,200 F, weld short 1 inch "
+     "runs with nickel rod (Ni-55 or Ni-99), peen each while hot, then cool it very slowly (buried in sand or "
+     "wrapped). For many parts, brazing is easier and strong enough. A cast iron part under pressure or carrying "
+     "a load is a job for a welding shop."),
+    (r"\b(?:what|which)\b[^?]*\bgas\b[^?]*\bmig\b|\bmig\b[^?]*\b(?:what|which|need)\b[^?]*\bgas\b|\bshielding gas\b",
+     "MIG gas: C25 (75% argon, 25% carbon dioxide) for mild steel, the usual choice with the smoothest welds; "
+     "pure carbon dioxide is cheaper and deeper but spatters more. Pure argon for aluminum, and a tri-mix or 98/2 "
+     "argon for stainless. Flow about 20 to 30 cubic feet an hour; chain the bottle upright."),
+    (r"\b(?:set|setting|settings|adjust|tune)\b[^?]*\b(?:mig|welder)\b|\bmig\b[^?]*\b(?:settings?|wire speed|voltage)\b",
+     "Setting a MIG welder: start with the chart inside its door for your metal thickness and wire size, then "
+     "tune by sound and look. A steady crackle like bacon frying is right. Popping and spatter with a tall, narrow "
+     "bead means too much wire speed for the voltage; a hissing, flat, wide bead that burns through means too much "
+     "voltage. Keep the wire sticking out about 3/8 in and practice on scrap of the same thickness."),
+    (r"\bundercut\w*\b|\bwhat(?:'s| is)\b[^?]*\b(?:cold lap|lack of fusion)\b",
+     "Undercut is a groove melted into the steel along the edge of a weld and left unfilled; it weakens the joint. "
+     "It comes from too much heat, too long an arc, too fast travel or the wrong angle. Turn the amps down a "
+     "little, hold a shorter arc, slow down and pause slightly at each edge of the weave to fill it. Fill an "
+     "undercut with another small pass."),
+    (r"\b(?:clean|prep\w*|ready)\b[^?]*\b(?:metal|steel)\b[^?]*\bweld\w*\b|\bbefore welding\b",
+     "Cleaning metal before welding: grind or wire-wheel to bright, shiny metal about an inch either side of the "
+     "joint, front and back, taking off rust, mill scale, paint and galvanizing; then wipe off oil with acetone. "
+     "Never use brake cleaner (chlorinated kinds turn into phosgene gas under an arc). Clean where the ground "
+     "clamp goes too."),
+    (r"\bwelding blankets?\b|\bwelding curtains?\b",
+     "A welding blanket is a fire-resistant sheet (fiberglass or carbon felt) that catches sparks and slag and "
+     "shields what's nearby: lay it over the floor, a tire, wiring or anything that burns near the work, or hang "
+     "it as a screen. Sparks can fly 35 ft and smoulder for hours, so clear the area, keep an extinguisher by, and "
+     "check around for an hour after."),
+    (r"\b(?:what|which)\b[^?]*\b(?:grinding|grinder|cut[- ]off|flap) (?:discs?|wheels?)\b|\b(?:discs?|wheels?)\b[^?]*"
+     r"\bangle grinder\b",
+     "Angle grinder discs: a thin cut-off wheel (1/16 in or less) for cutting, never for grinding on its side; a "
+     "thick grinding wheel for heavy stock removal; a flap disc (40 to 80 grit) for smoothing welds and edges; a "
+     "wire wheel or cup for rust and paint. Match its speed rating to the grinder, keep the guard on, wear a face "
+     "shield, and throw away any disc that's chipped or was dropped."),
+    (r"\b(?:use|using|light|run)\b[^?]*\b(?:cutting|oxy[- ]?acetylene|acetylene|oxy) torch\b|\bcutting torch\b",
+     "An oxy-acetylene cutting torch: bottles chained upright, regulators about 5 psi acetylene (never above 15) "
+     "and 25 to 40 psi oxygen for the tip, and flashback arrestors. Open the acetylene a little and light it with "
+     "a striker, add oxygen to a neutral flame, heat the edge cherry red, then press the cutting lever and move "
+     "steadily. Shut off oxygen first, then acetylene. Shade 5 goggles, no oil or grease near oxygen, nothing "
+     "flammable within 35 ft. Take a class before using one."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bplasma cutters?\b|\bplasma cutters?\b[^?]*\b(?:work|worth|need)\b",
+     "A plasma cutter blows compressed air through a narrow electric arc hot enough to melt steel, so it cuts any "
+     "metal that conducts (steel, stainless, aluminum) fast and clean, with little heat warping. A 120/240 V unit "
+     "cuts about 1/4 to 1/2 in. It needs a compressor with dry air, a shade 5 to 8 lens, gloves and a ground clamp "
+     "on clean metal; it costs more than a torch but needs no gas bottles."),
+    (r"\b(?:broken|snapped|sheared)\b[^?]*\b(?:bolts?|screws?|studs?)\b|\b(?:bolts?|studs?)\b[^?]*\b(?:broke|snapped|"
+     r"sheared)\b|\b(?:screw|bolt) extractors?\b|\beasy[- ]?outs?\b",
+     "A broken bolt: soak it in penetrating oil, then if a stub sticks out grip it with locking pliers or file "
+     "flats on it, or weld a nut onto it (the heat helps free it). If it's flush, center-punch it dead center, "
+     "drill a small pilot hole, then use a left-hand drill bit (it often spins it out) and an extractor, gently. "
+     "Never force an extractor: a snapped one is hardened and very hard to drill. Last resort, drill it out to the "
+     "tap drill size and re-tap the threads."),
+    (r"\bsharpen\w*\b[^?]*\bdrill bits?\b",
+     "Sharpening a drill bit: on a bench grinder, hold the cutting edge level against the wheel at about 59 "
+     "degrees to the bit's axis (half of the usual 118 degree point), and swing the back of the bit down as you "
+     "rotate it a little, so the edge has relief behind it. Do each lip the same length and angle, dipping it in "
+     "water to keep it cool and blue-free. A cheap sharpening jig makes it far easier."),
+    (r"\b(?:keep|stop|prevent)\b[^?]*\btools?\b[^?]*\b(?:rust\w*)\b",
+     "Keeping tools from rusting: store them dry, never in a damp shed or on a concrete floor, and wipe them clean "
+     "and dry after use. A light coat of oil, paste wax or a rust inhibitor on bare steel, a few silica gel or "
+     "VCI (vapor corrosion inhibitor) packets in the toolbox, and a dehumidifier in a damp shop all help."),
+    (r"\bbend\w*\b[^?]*\b(?:steel|metal|rebar|flat bar|iron|pipe)\b",
+     "Bending steel without a bender: clamp it in a sturdy vise right at the bend line and bend it with a long "
+     "pipe slipped over it as a lever, or around a pipe or round form clamped to the bench for a curve. Heat with a "
+     "torch to red at the bend for thick stock (then let it cool in air, not water). Bend rebar cold with a pipe "
+     "over it; rebar bent hot and quenched gets brittle."),
     # fencing and the lane, a third round (a fencing and pasture sweep, 2026-12-11: each went to the model), first
     (r"\b(?:set\w*|install\w*|put\w* in|dig\w*)\b[^?]*\b(?:corner|end|brace|gate) posts?\b|\bcorner posts?\b[^?]*\b(?:set|deep|how)\b",
      "Setting a corner or end post for a wire fence: the strongest post in the line, 6 to 8 in across and 8 ft long, "
@@ -408,7 +521,7 @@ RULES = (
      "spot, clamp the work (never hold it by hand: a bit that grabs spins it), drill slowly (the bigger the bit, the "
      "slower), with cutting oil, and step up through sizes for a big hole or use a step bit in sheet. Long curls mean "
      "it's cutting; smoke and squealing mean too fast or dull."),
-    (r"\btap\w*\b[^?]*\bthreads?\b|\bthread\w*\b[^?]*\b(?:a )?hole\b[^?]*\b(?:steel|metal)\b",
+    (r"\btap\w*\b[^?]*\bthreads?\b|\btap(?:ping)? (?:a )?holes?\b|\b(?:drill|bit)\b[^?]*\bfor (?:a |an )?[\d/#-]+(?:-\d+)? tap\b|\bthread\w*\b[^?]*\b(?:a )?hole\b[^?]*\b(?:steel|metal)\b",
      "Tapping threads in steel: drill the tap drill size from a tap chart (1/4-20 takes a #7 drill, 3/8-16 a 5/16 "
      "inch, M6 x 1.0 a 5 mm, M8 x 1.25 a 6.8 mm), square and straight. Start the tap in a tap handle square to the "
      "hole, with cutting oil, half a turn in and a quarter turn back to break the chip; finish a blind hole with a "

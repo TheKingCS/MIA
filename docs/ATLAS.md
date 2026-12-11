@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2449 files, 503,408 lines; 2449 files describe themselves; 26,162 of 26,308 classes and functions are documented.
+2450 files, 503,641 lines; 2450 files describe themselves; 26,166 of 26,312 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 278,207 lines; 12,575 of 12,653 classes and functions documented
+908 files, 278,362 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1122 files, 139,714 lines; 11,147 of 11,215 classes and functions documented
+1123 files, 139,792 lines; 11,151 of 11,219 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1773,6 +1773,7 @@
 - `tests/test_memory_vault.py`: The memory vault (core/memory_vault.py): the phone's camera roll read by fingerprint, sent to the home computer in pieces that resume, checked there, and only ever offered for removal once the computer confirms it holds each file.
 - `tests/test_mending_sweep.py`: A mending sweep (2026-12-11): forty mending, sewing, leather and homemade-goods questions through whole turns.
 - `tests/test_message_kind.py`: Intent before action, watched first: what kind of message it is, sorted in code (core/message_kind.py, T-0009).
+- `tests/test_metalwork_sweep.py`: A metalwork sweep (2026-12-11): forty welding, cutting, drilling and forge questions through whole turns; thirty-one had gone to the model.
 - `tests/test_mia_coder.py`: MIA's own coder and her shadow attempts (DEC-0074, core/mia_coder.py): no tools, only the files the task lists, never a protected one, graded by the lab's own check, never merged.
 - `tests/test_mia_voice.py`: MIA's voice (DEC-0029, docs/design/MIA_VOICE.md): what she writes on her own never guilts the person (DEC-0014).
 - `tests/test_migration.py`: FW-07a (REQ-CMP-002/003, REQ-IMP-009): the move's manifest records every store's count and a hash of what it holds (so a store re-sealed under a new key still matches), a sample of his files and his programs with their answers on MIA OS; comparing before and after names whatever didn't come across, 

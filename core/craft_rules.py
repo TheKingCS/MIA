@@ -8,7 +8,8 @@ a forge, hardening and tempering steel, bark-tanning a hide, sewing leather and 
 workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a candle's wick, what a quilt sells for,
 selling online (what sells on Etsy, its fees and what a shop makes, in US dollars written as such abroad; Facebook
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
-starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe.
+starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
+and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
 And (a woodworking sweep, 2026-12-11, `WOOD_HOW`, checked first) spoon butter, woods for spoons, finishing a spoon,
 mineral oil's safety, sharpening a carving knife and a gouge, turning a bowl, a bowl cracking and drying a green
 one, keeping wood from cracking, sealing end grain, moisture content and a meter, making a cutting board, a panel
@@ -34,6 +35,12 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # annealing (a metalwork sweep, 2026-12-11: it went to the model), first
+    (r"\banneal\w*\b",
+     "Annealing makes steel (or copper, brass) as soft as it can be, to file, drill, bend or work it easily, and "
+     "takes away the stress of forging. For carbon steel: heat it evenly to non-magnetic (a magnet stops sticking, "
+     "a bright red) and let it cool as slowly as you can, buried in wood ash, vermiculite or dry sand, or in a "
+     "forge left to die overnight. Copper and brass are the opposite: heat and quench, and they're soft."),
     # a sweep, 2026-12-03: selling online, each went to the model
     # what sells in general, never a quilt's own prices (the review)
     (r"^(?![^?]*\bquilts?\b)[^?]*?\b(?:what|which|things?|items?|products?)\b[^?]*\bsells?\b[^?]*\b(?:well |best |most )?"
@@ -92,7 +99,7 @@ RULES = (
      "(zinc-coated) steel: its fumes cause metal fume fever. Start with mild steel: hooks, "
      "S-hooks, a fire poker, then tongs. Work outdoors or with real ventilation (propane and coal both give off carbon "
      "monoxide), keep water and an extinguisher near, and find a local blacksmith guild (ABANA lists them) for a class."),
-    (r"\bneed\w*\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:need|build|make|parts|for)\b|\b(?:build|make)\w*\b[^?]*\bforge\b",
+    (r"\bneed\w*\b[^?]*\bforge\b|\bforge\b[^?]*\b(?:need|build|make|made|parts|for)\b|\b(?:build|make)\w*\b[^?]*\bforge\b",
      "A forge needs a fire held hot in a small space and air blown into it: a propane forge (a steel shell lined with 2 "
      "in of ceramic wool coated with a refractory, and one or two venturi burners) heats fast and clean; a coal forge "
      "(a firepot with a tuyere underneath and a blower or bellows) is hotter and takes bigger stock. Either way it goes "
