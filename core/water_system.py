@@ -5,7 +5,10 @@ core.water_system
 A well's and a house's water system, the usual figures, in code (a water sweep, 2026-12-02: each went to the
 model). `water_rule` answers by what his words ask (`RULES`, each needing its own subject: a pressure tank, the
 pressure switch, the house's gallons a minute, a long water line's pipe size, a pump for a well's depth, shocking a
-well, testing well water, a hose's flow, weak pressure; a shock from the water said first as a ground fault). A
+well, testing well water, a hose's flow, weak pressure; a shock from the water said first as a ground fault; and,
+from a well and septic sweep (2026-12-11), first: resetting the switch, how a pressure tank works, a pump's life,
+orange water, softeners, sediment filters, frost-free hydrants, check valves, priming a jet pump, what a cistern is, PEX, an
+outdoor faucet, a buried line's leak and winterizing a cabin). A
 buried line's depth is core/homestead_estimates'.
 
 Usual figures, said as such; a well's own pump curve and the state's extension guide come first. Read only.
@@ -30,14 +33,97 @@ RULES = (
      "A shock from the water, a faucet or the well means a ground fault somewhere: it can kill. Stay off it, turn off the "
      "well pump's breaker, and have an electrician find it before anyone touches the pump, the pressure switch or wet "
      "fixtures again."),
+    # a well and plumbing sweep (2026-12-11: each went to the model), first: each needs its own subject
+    (r"\breset\w*\b[^?]*\bpressure switch\b|\bpressure switch\b[^?]*\breset\w*\b|\b(?:low[- ]pressure )?cut[- ]?off lever\b",
+     "Resetting a well pump's pressure switch: many have a low-pressure cutoff lever on the side, which trips when "
+     "pressure falls below about 10 psi (a dry well, a big leak, a failing pump). Hold the lever up (to \"start\") "
+     "until the gauge climbs past the cut-in, about 30 to 40 psi, then let go. If it won't build pressure, or trips "
+     "again, stop: the pump is running dry or losing water, and holding it longer can burn it out. The switch's "
+     "contacts are live with the cover off: touch only the lever, never the inside."),
+    (r"\bhow (?:does|do) (?:a |the |my )?(?:well )?pressure tanks? work\b|\bwhat(?:'s| is) (?:a )?(?:well )?pressure tank\b|"
+     r"\bpressure tank\b[^?]*\b(?:set|pre-?charge|air pressure|psi)\b|\b(?:pre-?charge|air pressure)\b[^?]*\bpressure tank\b",
+     "A pressure tank holds water against a cushion of air behind a bladder or diaphragm: the pump fills it until the "
+     "switch's cut-out (say 50 psi), then the tank pushes water to the taps until pressure falls to the cut-in (say 30) "
+     "and the pump starts again, so the pump runs less often. Its air pre-charge is set 2 psi below the cut-in "
+     "(28 psi for a 30/50 switch, 38 for 40/60), checked with the pump's breaker off and the tank drained, with a "
+     "tire gauge on the valve at the top. Water from that valve means the bladder has failed."),
+    (r"\bhow long (?:should|does|do|will|can) (?:a |my |the )?(?:well |submersible |jet )?pumps? last\b|"
+     r"\b(?:life ?span|life expectancy)\b[^?]*\b(?:well |submersible )?pump\b",
+     "A well pump usually lasts about 8 to 15 years; a submersible often 10 to 15 or more, a jet pump about 8 to 12. "
+     "What shortens it: short cycling (a waterlogged pressure tank or a too-small one), sand or sediment, running "
+     "dry, and bad voltage or lightning. A pump that runs longer than it used to, or cycles often, is saying something."),
+    (r"\b(?:well water|water)\b[^?]*\b(?:orange|rust\w*|red|brown)\b|\b(?:orange|rust\w*|red|brown) (?:water|stains?)\b",
+     "Orange or rust-colored water from a well is usually iron, sometimes manganese (black or brown). It's a nuisance "
+     "more than a danger: it stains, tastes metallic and clogs fixtures. Sudden color after a storm or work on the "
+     "well, or slime in the toilet tank (iron bacteria), means test and shock the well. Have the water tested for iron "
+     "and manganese, then the fix by the amount: a softener handles a little, an iron filter (oxidizing or air-"
+     "injection) more. Rust from old galvanized pipes shows first thing in the morning and clears as it runs."),
+    (r"\b(?:what|how)\b[^?]*\b(?:water )?softeners? (?:do|does|work)\b|\bdo (?:i|we) need (?:a )?(?:water )?softener\b|"
+     r"\bwhat(?:'s| is) (?:a )?(?:water )?softener\b",
+     "A water softener swaps hard water's calcium and magnesium for sodium (or potassium) on a resin bed, which it "
+     "rinses with salt brine every few days. It stops scale in pipes, the water heater and kettles, spotty dishes, "
+     "and soap that won't lather, and it handles a little iron. You need one if a test shows hard water, about 7 grains "
+     "a gallon (120 mg/L) or more, and you see scale. It adds some sodium: keep one unsoftened tap for drinking if "
+     "that matters, and it isn't a filter: it doesn't make water safe."),
+    (r"\bsediment filters?\b|\bwhat(?:'s| is) (?:a )?(?:whole[- ]house )?(?:water )?(?:pre-?)?filter\b",
+     "A sediment filter is a cartridge in a housing where the water comes in (often right after the pressure tank) "
+     "that catches sand, grit and rust flakes before they reach the pipes, faucets and appliances. A 20 to 50 micron "
+     "one for sandy wells, 5 micron for finer. Change it when the water pressure drops or the cartridge is brown, "
+     "often every 3 to 6 months, with the water off and the pressure bled. It doesn't remove bacteria or chemicals."),
+    (r"\bfrost[- ]?(?:free|proof) (?:hydrants?|yard hydrants?|spigots?|faucets?)\b|\byard hydrants?\b",
+     "A frost-free hydrant keeps its valve below the frost line: lifting the handle opens it deep underground, and "
+     "closing it lets the water in the riser drain out a weep hole into gravel, so nothing is left to freeze. Leave "
+     "no hose attached in winter or it can't drain. Leaking or running: water from the top under the handle is the "
+     "packing nut (tighten it a little); water that won't stop, or drips from the spout, is the plunger at the bottom "
+     "(a repair kit, after shutting off the line); water pooling at the base can be a weep hole that's plugged or a "
+     "broken pipe below. Adjust the handle's linkage if it doesn't close fully."),
+    (r"\bcheck valves?\b[^?]*\b(?:well|pump)\b|\b(?:well|pump)\b[^?]*\bcheck valves?\b|\bfoot valves?\b",
+     "A check valve lets water go only one way: on a well it keeps the water in the pipe from falling back down when "
+     "the pump stops, so the pressure tank doesn't drain back and the pump doesn't start against an empty pipe. A "
+     "submersible has one at the pump and often another in the line; a jet pump has a foot valve at the bottom of the "
+     "suction pipe. A failing one: pressure that slowly drops with no tap open, the pump cycling briefly by itself, "
+     "or a jet pump that loses its prime."),
+    (r"\bprim\w*\b[^?]*\b(?:jet |shallow[- ]well |well |water )?pump\b",
+     "Priming a jet pump: the breaker off. Open the priming plug on top of the pump and fill the pump and suction "
+     "pipe with water (a hose or bucket) until it overflows and no more air bubbles come up. Put the plug back, "
+     "open a tap a little, and turn the power on: it should build pressure within a minute or two. If not, power "
+     "off, refill and try again. Losing its prime again means a leaking foot valve or suction line. Never let it "
+     "run dry for more than a few minutes: it burns the seal."),
+    (r"\bwhat(?:'s| is) (?:a |an )?(?:water )?cisterns?\b",
+     "A cistern is a big sealed tank, buried or above ground, that stores water from a roof, a spring or a hauled "
+     "load, for the house, the animals or the garden. Keep the lid sealed and locked, the inlet screened and a first "
+     "flush on a roof's water; treat or filter it before drinking. Never climb into one: it's a confined space "
+     "where the air can kill. Ask \"how do I clean my cistern?\" or \"how big should my cistern be?\"."),
+    (r"\bwhat(?:'s| is) pex\b|\bpex\b[^?]*\b(?:good|vs\.?|versus|or copper|better|last)\b",
+     "PEX is flexible plastic (cross-linked polyethylene) water pipe: red for hot, blue for cold, white for either. "
+     "It bends round corners with fewer fittings, tolerates some freezing better than copper, and is cheap and fast "
+     "with crimp, clamp or expansion fittings. Keep it out of sunlight (UV ruins it), off a water heater's first 18 "
+     "in (use metal there), and away from heat sources. It isn't for outdoor exposed runs or chewed by rodents."),
+    (r"\b(?:leak\w*|drip\w*)\b[^?]*\b(?:outdoor|outside|hose) (?:faucet|spigot|bib|tap)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\bleak\w*\b|\bhose bib\b[^?]*\bleak\w*\b",
+     "A leaking outdoor faucet: from the spout with the handle closed, a worn washer: shut off its supply inside, "
+     "unscrew the stem and replace the washer (and seat if it's pitted). From the handle, the packing nut: tighten "
+     "it a quarter turn or rewrap the packing. A frost-free sillcock that leaks inside the wall after a freeze has a "
+     "split pipe: shut it off and replace it. Disconnect hoses every fall so it can drain."),
+    (r"\b(?:leak\w*)\b[^?]*\b(?:buried|underground|main|service|yard) (?:water )?(?:line|pipe)\b|\b(?:buried|underground) (?:water )?(?:line|pipe)\b[^?]*\bleak\w*\b",
+     "Finding a leak in a buried water line: first prove it: every tap off, then watch the meter's leak dial, or on a "
+     "well, the pressure gauge falling and the pump cycling with nothing running. Close the valve where the line "
+     "enters the house: if it still loses, the leak is in the yard. Then look for a strip of greener grass, soft or "
+     "wet ground or a sinkhole along its path, and listen at the line with a screwdriver to your ear. Call before "
+     "you dig (811 in the US) and dig by hand near the line."),
+    (r"\bwinteriz\w*\b[^?]*\b(?:cabin|camp|plumbing|pipes|water lines?)\b|\bdrain\w*\b[^?]*\b(?:cabin|camp)\b[^?]*\b(?:pipes|plumbing|water)\b",
+     "Winterizing a cabin's plumbing: water off at the main or the pump's breaker off, then open every tap, hot and "
+     "cold, and the lowest drain valve; drain the pressure tank and the water heater (power or gas off first); blow "
+     "the lines out with an air compressor at about 30 to 40 psi, tap by tap. Pour RV antifreeze (the pink, non-toxic "
+     "kind) into each drain trap and the toilet bowl and tank after flushing it dry. Leave the taps open and a note "
+     "on the main valve."),
     (r"\bpressure tank\b[^?]*\b(?:size|big|gallons?)\b|\b(?:size|big|gallons?)\b[^?]*\bpressure tank\b",
      "Size a pressure tank so the pump runs at least a minute each time it starts (a short-cycling pump burns out): its "
      "drawdown should be about 1 to 2 times the pump's gallons a minute. A 10 gpm pump wants about 10 to 20 gallons of "
      "drawdown, which at a 40/60 switch is roughly a 40 to 80 gallon tank (drawdown is about a quarter to a third of the "
      "tank's size). Bigger is gentler on the pump."),
-    (r"\bpressure switch\b|\b(?:pressure switch|pump|well)\b[^?]*\bcut[- ]?(?:in|out)\b|\bcut[- ]?(?:in|out)\b[^?]*\b(?:pressure "
+    (r"^(?![^?]*\b(?:low|weak|bad|poor) (?:water )?pressure\b)[^?]*?(?:\bpressure switch\b|\b(?:pressure switch|pump|well)\b[^?]*\bcut[- ]?(?:in|out)\b|\bcut[- ]?(?:in|out)\b[^?]*\b(?:pressure "
      r"switch|pump|well)\b|\b(?:30/50|40/60|50/70)\b|\bpre-?charge\b|\bair (?:pressure )?in (?:the |my )?(?:pressure )?tank\b|"
-     r"\b(?:psi|pressure)\b[^?]*\b(?:" + _WELL + r"|(?:my|the|our) pressure tank\b)",
+     r"\b(?:psi|pressure)\b[^?]*\b(?:" + _WELL + r"|(?:my|the|our) pressure tank\b))",
      "Most well pressure switches are set 30/50 or 40/60 (on at the first, off at the second). The tank's air "
      "pre-charge is 2 psi below the cut-in (28 for 30/50, 38 for 40/60), checked at the tank's valve with the power off "
      "and the water drained out. The switch's terminals carry live 240 volts: breaker off before the cover comes off. "
@@ -49,7 +135,7 @@ RULES = (
      "comfortable target. A well that makes less can still serve one with a storage tank and a booster pump; watering "
      "a garden or animals on top adds to it."),
     # a water line's, named as one, never a stove's, a drain's or a toilet's (the review: a stove's flue is a fire risk)
-    (r"^(?![^?]*\b(?:drain\w*|sewer|septic|gas|propane|vent\w*|stove\w*|chimney|flue|conduit|exhaust|air|culvert|"
+    (r"^(?![^?]*\b(?:leak\w*|drain\w*|sewer|septic|gas|propane|vent\w*|stove\w*|chimney|flue|conduit|exhaust|air|culvert|"
      r"downspout|toilet|dryer|heater|furnace|boiler|hydraulic|fence|gate|rail\w*|hoop|greenhouse|rope|fishing)\b)[^?]*?"
      r"(?:\bwater (?:line|pipe|supply)\b|\bsupply line\b|\b(?:line|pipe) (?:to|from|out to) (?:the |my |our )?(?:house|barn|"
      r"shop|garden|well|cabin|trough|hydrant)\b|\b\d+ ?(?:ft|feet|foot) (?:of )?(?:water )?(?:line|pipe)\b)",

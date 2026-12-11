@@ -43,7 +43,7 @@ TROUBLE = (
      "move what you can out of the water, take photos for insurance, and call a plumber."),
     ("frozen", re.compile(r"\b(?:pipes?|(?:water|kitchen|well|bathroom|supply) lines?|faucets?)\b.{0,15}\b(?:are |is )?"
                           r"froze(?:n)?\b(?!\s+(?:yogurt|food|"
-                          r"pizza|treat|dinner))|\bno water\b.{0,30}\b(?:froze|frozen|freezing)\b|\bfrozen (?:pipes?|"
+                          r"pizza|treat|dinner))|\bno water\b.{0,30}\b(?:froze|frozen|freezing)\b|\bwhat (?:do|should) (?:i|we) do (?:if|when) (?:my |the |our )?(?:pipes?|water lines?) freeze\b|\bfrozen (?:pipes?|"
                           r"water lines?)\b"),
      "Open the faucet the frozen pipe feeds, so water can move as it thaws. Warm the pipe slowly, from the faucet end "
      "back: a hair dryer, a heating pad, towels soaked in hot water, or a space heater kept well away from anything that "

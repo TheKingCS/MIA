@@ -12,7 +12,8 @@ clicking in the walls, finding a stud, bleeding a radiator and a well pump that 
 sweep, 2026-12-10, `CLEANING`) never mixing bleach, rust off tools, cast iron, fruit flies, a carpet stain, the
 washing machine, sharpening knives, descaling a coffee maker, skunk smell on a dog, hard water stains, grease off
 hands, sap off a vehicle, spiders and a musty basement. A home-systems sweep (2026-12-11) added what never goes in a
-septic system, finding the tank and its failing signs, flushing a water heater, its noises and elements, a furnace
+septic system, finding the tank and its failing signs (and `SEPTIC`, a second round checked first: its
+leach field, trees over it, additives, bleach, a sewage smell outside), flushing a water heater, its noises and elements, a furnace
 short cycling, cleaning a chimney, a sump pump, a well's pressure switch and tank, finding a water leak, a door knob,
 a light fixture, a ceiling fan and a humid house. A second cleaning sweep (2026-12-11, the last `CLEANING` rows)
 added mice cleaned up safely (the CDC's way, ahead of keeping them out), blood, grease, sweat and other stains,
@@ -369,6 +370,39 @@ RULES = (
 # never the house's: a vehicle, an appliance's own door, an animal or its gear, feed, a craft's mold, a camper, a
 # generator's breaker, a body (the review, 2026-12-02: a car door, moldy hay, a soap mold, the brooder's heat, the
 # disposal of a dead goat had each got a house answer)
+# septic, a second round (a well and septic sweep, 2026-12-11: each went to the model): checked before `_NOT_HOUSE`,
+# which keeps "septic field" out of the house's own fixes
+SEPTIC = (
+    (r"\b(?:what(?:'s| is) (?:a |the )?(?:leach|drain|septic) field|how (?:does|do) (?:a |the )?(?:leach|drain) field work)\b",
+     "A leach field (drain field) is the second half of a septic system: perforated pipes in gravel trenches under the "
+     "lawn that spread the liquid from the tank so the soil can filter and clean it. Keep it working: no driving or "
+     "parking on it, no building, pool or patio over it, roof and sump water directed away from it, grass only on "
+     "top, and the tank pumped on time so solids never reach it. A failed field is the expensive part to replace."),
+    (r"\b(?:trees?|shrubs?|bushes|garden|vegetables?|plant\w*)\b[^?]*\b(?:over|on|near) (?:a |my |the )?(?:septic|leach|drain) (?:field|system|tank)\b",
+     "Over a septic field, grass only: tree and shrub roots go looking for the water and clog or break the pipes. Keep "
+     "trees at least as far from the field as they'll grow tall (willows, maples and poplars 50 ft or more), shrubs "
+     "about 10 ft. Shallow-rooted flowers are fine, but not a vegetable garden: the soil can carry pathogens, and "
+     "digging and watering harm the field."),
+    (r"\bseptic\b[^?]*\b(?:additives?|treatments?|enzymes?|bacteria|yeast|rid-?x)\b|\b(?:additives?|enzymes?|rid-?x|yeast)\b[^?]*\bseptic\b",
+     "Septic additives: the EPA and most extension services say a healthy system doesn't need them; the bacteria "
+     "come from what you flush. Some do harm: chemical ones can push solids into the leach field. None replaces "
+     "pumping the tank every 3 to 5 years. Save your money for the pumping and an inspection."),
+    (r"\b(?:bleach|cleaners?|antibacterial|drain cleaner)\b[^?]*\bseptic\b",
+     "Bleach and household cleaners on a septic system: normal amounts are fine (a load of laundry with bleach, "
+     "cleaning a bathroom); the tank is big enough to dilute them. What harms it is a lot at once: gallons of bleach, "
+     "daily antibacterial toilet tablets, chemical drain cleaners, or long-term antibiotics in the house. Spread "
+     "laundry over the week, and never pour paint, solvents or chemicals down a drain."),
+    (r"\b(?:yard|lawn|outside|ground)\b[^?]*\b(?:smells?|smelling|stinks?) (?:like |of )?(?:sewage|sewer|septic)\b|\bsewage smell\b[^?]*\b(?:yard|outside|lawn)\b",
+     "A sewage smell in the yard: usually the septic system: a lid not sealed, a full tank, or a failing leach field "
+     "(look for wet, spongy or greener ground over it), sometimes the roof's plumbing vent on a still day. Keep "
+     "children and animals off any wet patch: it's raw sewage. Check the tank lid, then call a septic pumper to "
+     "pump and inspect it. Never go into a septic tank: the gas in it can kill in seconds."),
+    (r"\bwhat (?:can|should) (?:i|we|you) (?:put|flush|pour) (?:down|in|into) (?:a |my |the )?septic(?: tank| system)?\b",
+     "On a septic system, only three things go down: water, human waste and toilet paper (septic-safe or not, most "
+     "breaks down). Never wipes (even \"flushable\"), paper towels, diapers, feminine products, floss, cat litter, "
+     "grease or cooking oil, coffee grounds, paint, solvents, medicines or chemicals. Go easy on the garbage "
+     "disposal, spread laundry loads over the week, and fix running toilets: too much water flushes solids into the field."),
+)
 _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
                         r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
                         r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
@@ -674,12 +708,13 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) is checked before that exclusion: a dog's skunk smell or sap on
-    a truck is cleaning."""
+    said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
+    additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
+    cleaning, and a septic field is the house's."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
-    for pattern, answer in CLEANING:
+    for pattern, answer in CLEANING + SEPTIC:
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2440 files, 502,069 lines; 2440 files describe themselves; 26,135 of 26,281 classes and functions are documented.
+2441 files, 502,271 lines; 2441 files describe themselves; 26,139 of 26,285 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,397 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,522 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1113 files, 139,185 lines; 11,120 of 11,188 classes and functions documented
+1114 files, 139,262 lines; 11,124 of 11,192 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2292,6 +2292,7 @@
 - `tests/test_week_without_alarms.py`: The week said by voice (get_week, and the weekend plan through it) never lists an alarm as something due (the live sweep, 2026-11-25: the weekend plan said "you've got to pay your electric bill and wake up on time"); the evening wrap and the morning briefing leave alarms out the same way.
 - `tests/test_weight_said.py`: The seventeenth live sweep (2026-12-01): "I want to lose 20 pounds", "how many calories should I eat?", "set my calories to 2,400" and "how's my weight going?" are answered from his own plan and weigh-ins in code (core/weight_said.py), "why?" after them is the rule behind the numbers, and a goal wei
 - `tests/test_welcome.py`: What comes after User Sync (core/welcome.py, core/app_intro.py).
+- `tests/test_well_septic_sweep.py`: A well and septic sweep (2026-12-11): forty questions about wells, septic and plumbing through whole turns; thirty had gone to the model.
 - `tests/test_what_i_used.py`: What I Used (DEC-0029, ALICE pick 1): a turn gets the memories that match what was asked, returns them with the reply, and each can be fixed or forgotten (and the forgetting undone).
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
