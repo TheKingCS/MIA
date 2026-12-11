@@ -141,9 +141,10 @@ def low_acid_named(words: str) -> list:
 
 
 # canning ways that are never safe (open kettle, the oven, a dishwasher, the sun), and the steam canner, tested for
-# acid foods only (the third review)
+# acid foods only (the third review); a dishwasher only with a canning word (a cleaning sweep, 2026-12-11: "how do I
+# clean a dishwasher?" got canning's never)
 _NEVER_METHOD = re.compile(r"\b(?:open[- ]kettle|oven[- ]?(?:can\w*)|can\w* (?:\w+ ){0,3}in (?:the |an |my )?oven|"
-                           r"dishwasher|microwave can\w*|can\w* (?:\w+ ){0,3}in (?:the |a |my )?(?:dishwasher|"
+                           r"dishwasher[- ]?can\w*|microwave can\w*|can\w* (?:\w+ ){0,3}in (?:the |a |my )?(?:dishwasher|"
                            r"microwave)|solar can\w*)\b", re.I)
 _STEAM = re.compile(r"\b(?:atmospheric )?steam(?:[- ]can\w*| canner)\b|\bsteam can\b", re.I)
 

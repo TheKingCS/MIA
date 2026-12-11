@@ -156,7 +156,8 @@ RULES = (
      "dry splits (oak, hickory) tight together behind them; let it burn hot 15 to 20 minutes, then turn the air down "
      "most of the way, never fully shut: a starved fire smoulders and builds creosote. In the morning open the air, "
      "rake the coals and add small wood. A carbon monoxide alarm near where you sleep, always."),
-    (r"\b(?:wood ?stove|stove|fireplace)\b[^?]*\bglass\b[^?]*\b(?:black|dirty|sooty|soot)\b|\bglass\b[^?]*\b(?:black|"
+    (r"\bclean\w*\b (?:a |my |the )?(?:wood ?stove|stove|fireplace)(?: door)?(?:'s)? glass\b|"
+     r"\b(?:wood ?stove|stove|fireplace)\b[^?]*\bglass\b[^?]*\b(?:black|dirty|sooty|soot)\b|\bglass\b[^?]*\b(?:black|"
      r"soot)\b[^?]*\b(?:wood ?stove|stove)\b",
      "Wood stove glass going black: the fire is burning too cool, usually wet wood or the air turned down too far, or "
      "the wood is too close to the glass. Burn drier wood and hotter, and keep the air wash open. To clean it, cold "

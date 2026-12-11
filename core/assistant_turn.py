@@ -4309,6 +4309,28 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should|would) (?:i|we|you) (?:set up|install|put in) (?:a )?drip (?:irrigation|system|lines?)"
                              r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|stop) (?:the )?weeds (?:down|out|under control)|how (?:do|can|should|would) (?:i|we|you) (?:control|get rid of) weeds(?: in (?:my |the )?garden)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # cleaning, a second round (a cleaning sweep, 2026-12-11: 22 of 40 went to the model); house_fixes.CLEANING decides
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:a |the )?(?:stains?|spots?) (?:out of|off|from) (?:a |my |the )?(?:shirt|clothes|pants|jeans|dress|t-?shirt)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:a )?(?:blood|grease|oil|motor oil|sweat|deodorant)(?: stains?)? (?:out of|off|from) (?:my |the )?(?:clothes|shirt|pants|jeans|fabric|sheets)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:the )?(?:sweat|deodorant|armpit|pit) stains(?: out)?"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?(?:mildew|musty|sour) smell (?:in|on|from|out of) (?:my |the )?(?:towels|clothes|laundry)"
+                             r"|why do (?:my |the )?(?:clothes|towels|laundry) (?:still )?(?:smell|stink)(?: (?:bad|musty|sour))?(?: after (?:washing|the wash|being washed))?"
+                             r"|how (?:do|can|should) (?:i|we|you) clean (?:my |the |an |a )?(?:oven|microwave|mattress|dishwasher|grout)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:pet|dog|cat) hair (?:off|from|out of) (?:my |the )?(?:furniture|couch|sofa|clothes|carpet|car seats?)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) mud (?:out of|off|from) (?:my |the )?(?:carpet|rug|couch)"
+                             r"|how (?:do|can|should) (?:i|we|you) make (?:a |my own |some )?(?:homemade |natural |all[- ]purpose )?(?:cleaner|cleaning spray)"
+                             r"|how (?:do|can|should) (?:i|we|you) clean (?:my |the )?(?:windows|mirrors|glass) (?:without|with no) streaks"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of (?:stink ?bugs|bed ?bugs)"
+                             r"|how (?:do|can|should) (?:i|we|you) wash (?:a |my |the )?(?:wool|woolen|merino|cashmere)(?: (?:sweater|socks|blanket))?"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?(?:smoke|cigarette|tobacco) (?:smell|odor)(?: (?:in|out of|from) (?:a |my |the )?(?:house|home|car|room))?"
+                             r"|how (?:do|can|should) (?:i|we|you) make (?:my own |some )?(?:homemade )?laundry (?:detergent|soap)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:clean|fix) (?:a |my |the )?(?:stinky|smelly) (?:sink |kitchen |bathroom |shower )?drain"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:get|remove) (?:candle )?wax (?:out of|off|from) (?:my |the )?(?:fabric|carpet|clothes|tablecloth|rug|couch)"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
+                             r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:wood ?stove|stove|fireplace)(?: door)?(?:'s)? glass\s*[?.!]*\s*$", re.I), True),
     # the house's systems (a home-systems sweep, 2026-12-11: 20 of 40 went to the model); core/house_fixes decides
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"what (?:can'?t|cannot|shouldn'?t|should(?:n'?t| not)|never) (?:go|be put|i put|i flush|be flushed) (?:in|into|down) (?:a |my |the )?septic(?: system| tank)?"

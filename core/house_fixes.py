@@ -14,7 +14,10 @@ washing machine, sharpening knives, descaling a coffee maker, skunk smell on a d
 hands, sap off a vehicle, spiders and a musty basement. A home-systems sweep (2026-12-11) added what never goes in a
 septic system, finding the tank and its failing signs, flushing a water heater, its noises and elements, a furnace
 short cycling, cleaning a chimney, a sump pump, a well's pressure switch and tank, finding a water leak, a door knob,
-a light fixture, a ceiling fan and a humid house.
+a light fixture, a ceiling fan and a humid house. A second cleaning sweep (2026-12-11, the last `CLEANING` rows)
+added mice cleaned up safely (the CDC's way, ahead of keeping them out), blood, grease, sweat and other stains,
+musty towels, an oven, grout, a mattress, pet hair, mud in carpet, a microwave, homemade cleaner, streak-free
+windows, stink bugs, wool, a dishwasher, smoke smell, laundry detergent, bed bugs, a smelly drain and candle wax.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -380,6 +383,134 @@ CLEANING = (
      "ground sloping away from the house, cracks sealed). Then a dehumidifier set to 50 percent, drained to a floor "
      "drain or pump, and air moving. Clean any mold you find, take out wet cardboard and carpet, and baking soda or "
      "charcoal for what's left of the smell. Water coming through the walls: a waterproofing contractor."),
+    # a second cleaning sweep (2026-12-11: 22 of 40 went to the model), each by its subject
+    (r"\b(?:mouse|mice|rat|rodent)\b[^?]*\b(?:smell|odor|odour|stink|droppings|poop|urine|pee|nest)\b|"
+     r"\b(?:smell|odor|droppings|poop|urine)\b[^?]*\b(?:mouse|mice|rats?|rodents?)\b",
+     "Cleaning up after mice safely (the CDC's way, for hantavirus): air the room out 30 minutes first. Never sweep or "
+     "vacuum droppings or nests dry: it puts the virus in the air. Wear rubber gloves (and an N95 for a big mess), spray "
+     "everything with 1 part bleach to 10 parts water (or a disinfectant), let it soak 5 minutes, then wipe up with paper "
+     "towels, bag it and put it in the outside trash. Mop and disinfect the area, wash bedding or cloth hot, then wash "
+     "your gloved hands, take the gloves off, and wash again. The smell lingers in what they soaked: wash or throw it "
+     "out, and an enzyme cleaner helps. Then seal the way in (ask \"how do I keep mice out of my house?\")."),
+    (r"\b(?:blood|bloodstains?)\b[^?]*\b(?:out of|off|from|stain)\b|\bget (?:a )?blood(?: stain)? out\b",
+     "Blood out of fabric: cold water only, never hot (heat sets it). Rinse it from the back of the stain under cold "
+     "running water, then rub in a little dish soap or salt paste, or dab 3% hydrogen peroxide on it (test a hidden "
+     "spot first on colors: it can bleach), and rinse. Dried, soak it in cold water with an enzyme detergent for an hour "
+     "or overnight. Check it's gone before the dryer: drying sets what's left."),
+    (r"\b(?:grease|oil|motor oil|cooking oil|butter)\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:clothes|shirt|pants|jeans|"
+     r"fabric|carpet|couch|clothing)\b|\b(?:grease|oil) stains?\b",
+     "Grease or oil out of clothes: blot off what you can, cover it with baking soda or cornstarch for 15 to 30 minutes "
+     "to soak it up, and brush it off. Then work in a drop of blue dish soap (it's made for grease) with a soft brush, "
+     "leave it 10 minutes, and wash in the hottest water the label allows. Motor oil: the same, or a little degreaser "
+     "or WD-40 to loosen it first, then soap. Air-dry until it's gone; the dryer sets it."),
+    (r"\b(?:sweat|deodorant|armpit|pit|yellow underarm)\b[^?]*\bstains?\b",
+     "Sweat stains: make a paste of baking soda and a little water, or equal parts 3% hydrogen peroxide and dish soap "
+     "(whites only for the peroxide), scrub it into the yellowed spot with an old toothbrush, leave it an hour, and wash "
+     "warm. A soak in white vinegar and water for 30 minutes first helps old ones. Skip chlorine bleach on them: it "
+     "reacts with the sweat proteins and makes them yellower. Air-dry until they're gone."),
+    (r"\b(?:get|getting|remove|removing)\b (?:a |the )?(?:stains?|spots?) (?:out of|off|from) (?:a |my |the )?(?:shirt|"
+     r"clothes|clothing|pants|jeans|dress|fabric|t-?shirt)\b|\bstain remov\w*\b",
+     "Stains out of clothes, the rules: act fast, blot, never rub, and work from the back. Cold water for blood, sweat, "
+     "egg and dairy (protein); dish soap for grease and oil; an enzyme detergent soak for food and grass; white vinegar "
+     "for coffee, tea and wine, or salt on fresh wine. Rub a bit of liquid detergent in, leave it 15 minutes, wash in the "
+     "warmest water the label allows, and check before drying: the dryer sets a stain for good. Never mix bleach with "
+     "vinegar or ammonia."),
+    (r"\b(?:towels?|washcloths?|laundry|clothes)\b[^?]*\b(?:mildew|musty|sour|smell\w*|stink\w*)\b|"
+     r"\b(?:mildew|musty|sour) (?:smell(?:ing)?|smelling) (?:towels?|clothes|laundry)\b|"
+     r"\b(?:mildew|musty|sour) (?:smell|odor) (?:in|on|from|out of) (?:my |the )?(?:towels?|clothes|laundry)\b",
+     "Musty, sour towels and clothes: it's mildew bacteria living in built-up detergent and fabric softener. Wash them "
+     "hot with 1 cup of white vinegar and no detergent, then again hot with 1/2 cup of baking soda (never the two "
+     "together in one wash, and never vinegar with bleach). Skip fabric softener on towels, use less detergent, move "
+     "laundry to the dryer right away, and dry it fully. Clean the washer too (ask \"how do I clean my washing "
+     "machine?\") and leave its door open between loads."),
+    (r"\bclean\w*\b (?:my |the |an |a )?oven\b(?! mitts?)",
+     "Cleaning an oven, without the harsh spray: take the racks out, spread a paste of 1/2 cup baking soda and a few "
+     "tablespoons of water over the inside (not the heating element or the gas holes), leave it overnight, wipe it out "
+     "with a damp cloth and a plastic scraper, then spray white vinegar where white residue is left and wipe again. "
+     "Soak the racks in the tub with hot water and dish soap. A self-clean cycle gets very hot and smoky: open windows, "
+     "keep birds out of the house (the fumes kill pet birds), and never leave it running while you're away."),
+    (r"\bclean\w*\b (?:my |the |bathroom |shower |tile |kitchen )*grout\b|\bgrout\b[^?]*\b(?:dirty|black|clean)\b",
+     "Cleaning grout: a paste of baking soda and water, scrubbed in with a stiff toothbrush or grout brush, then sprayed "
+     "with white vinegar (it fizzes), scrubbed again and rinsed. For stains, 3% hydrogen peroxide with baking soda, or "
+     "an oxygen bleach (OxiClean) paste for 10 minutes. Never mix chlorine bleach with vinegar or other cleaners. Once "
+     "it's dry and clean, a grout sealer keeps it that way a year or two; black that won't scrub off may be mold under "
+     "the surface."),
+    (r"\bclean\w*\b (?:a |my |the )?mattress\b",
+     "Cleaning a mattress: strip it and vacuum it all over with the upholstery tool. Spots: blot (never soak) with a "
+     "little dish soap in cold water, or an enzyme cleaner for urine or sweat, and blot dry. Then sift baking soda over "
+     "the whole top, leave it several hours (in sun if you can), and vacuum it up. Let it dry completely before making "
+     "the bed, as damp grows mold. A waterproof cover keeps it clean from then on."),
+    (r"\b(?:pet|dog|cat) hair\b[^?]*\b(?:off|from|out of)\b|\b(?:get|remove|removing)\b[^?]*\b(?:pet|dog|cat) hair\b",
+     "Pet hair off furniture: a rubber glove, slightly damp, wiped over it rolls the hair into clumps; a rubber broom or "
+     "squeegee does carpet the same way. A lint roller or packing tape for small spots, then vacuum with the "
+     "upholstery tool. In the laundry, a dryer cycle on no heat for 10 minutes with dryer balls first shakes it loose. "
+     "Brushing the pet outside a few times a week cuts it most."),
+    (r"\bmud\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:carpet|rug|couch|upholstery)\b",
+     "Mud out of carpet: let it dry completely first (wet mud smears in deeper), then break it up and vacuum it well. "
+     "Then work a little dish soap in warm water into what's left with a cloth, blotting from the outside in, rinse by "
+     "blotting with plain water, and blot dry. A red clay stain: an enzyme or oxygen cleaner, blotted. Don't scrub hard "
+     "or soak it, which pushes it into the backing."),
+    (r"\bclean\w*\b (?:a |my |the )?microwave\b",
+     "Cleaning a microwave: a bowl with a cup of water and a couple of tablespoons of white vinegar or a cut lemon, "
+     "microwaved 3 to 5 minutes until it steams the inside, then left shut 5 more minutes. Take the bowl out with a mitt "
+     "(it's very hot, and water heated alone can boil over suddenly), and wipe it all out; the turntable goes in the "
+     "sink. Never run it empty."),
+    (r"\b(?:make|making|homemade|diy)\b (?:a |my own |some )?(?:homemade |natural |all[- ]purpose |diy )?(?:cleaners?|"
+     r"cleaning (?:spray|solution|products?))\b",
+     "Homemade all-purpose cleaner: equal parts white vinegar and water in a spray bottle (a few drops of dish soap "
+     "helps with grease). Not on granite, marble or stone (acid etches it), and not on waxed wood. Baking soda and a "
+     "little water make a scrub for sinks and tubs. 3% hydrogen peroxide disinfects, kept in its brown bottle. Label "
+     "every bottle, and never mix: bleach with vinegar or ammonia makes toxic gas, and peroxide with vinegar in one "
+     "bottle makes a corrosive acid."),
+    (r"\bclean\w*\b (?:my |the )?(?:windows?|glass|mirrors?)\b[^?]*\b(?:without|no) streaks?\b|\bstreak[- ]?free\b",
+     "Streak-free windows: on a cloudy day or in shade (sun dries the cleaner into streaks). Equal parts white vinegar "
+     "and water, or a few drops of dish soap in a bucket of warm water; wet the glass with a sponge or sprayer, then "
+     "pull it dry top to bottom with a squeegee, wiping the blade after each pass, and finish the edges with a "
+     "microfiber cloth or newspaper. Ladders: on firm ground, someone holding it, never the top two rungs."),
+    (r"\bstink ?bugs?\b",
+     "Stink bugs: seal them out in late summer, before they come in to winter (caulk around windows, doors, pipes and "
+     "siding gaps, screens fixed). Inside, don't squash them (they stink): vacuum them with a bag you throw out, or "
+     "knock them into a jar of soapy water. A pan of soapy water under a desk lamp at night traps them. Sprays indoors "
+     "don't help much; they don't breed or bite in the house."),
+    (r"\b(?:wash|washing|clean)\b (?:a |my |the )?(?:wool|woolen|woollen|merino|cashmere)\b",
+     "Washing wool: by hand in cool water with a wool wash (or a little gentle shampoo), never hot, never agitated or "
+     "wrung, or it felts and shrinks. Soak 10 to 15 minutes, swish gently, rinse in water the same temperature, press "
+     "the water out, roll it in a towel, and dry it flat in shape, out of sun and heat. A machine only on its wool or "
+     "hand-wash cycle, in a mesh bag. Wool needs washing rarely: air it out between wears."),
+    (r"\bclean\w*\b (?:a |my |the )?dishwasher\b",
+     "Cleaning a dishwasher, monthly: pull out and rinse the filter in the bottom (twist it out; most need it), scrub it "
+     "with dish soap and a brush, and clear the spray arms' holes with a toothpick. Then an empty hot cycle with a cup "
+     "of white vinegar upright on the top rack, then sprinkle a cup of baking soda on the bottom and run a short hot "
+     "cycle. Wipe the door gasket. Never mix vinegar with a bleach cleaner in it."),
+    (r"\b(?:smoke|cigarette|tobacco|fire) (?:smell|odor|odour)\b|\bsmell(?:s)? (?:like|of) (?:cigarette )?smoke\b[^?]*\b"
+     r"(?:get rid|out of|remove)\b",
+     "Smoke smell out of a house: air it out, then wash every surface (walls and ceilings too) with warm water and dish "
+     "soap or a TSP substitute, top down. Wash or dry-clean the curtains, bedding and clothes, shampoo the carpets and "
+     "upholstery, and change the furnace filter and clean the ducts. Bowls of white vinegar, baking soda or activated "
+     "charcoal soak up what's left. Walls that still smell need a stain-blocking primer before paint. After a house "
+     "fire, have the electrics and the furnace checked before you use them."),
+    (r"\b(?:make|making|homemade|diy)\b (?:my own |some )?(?:homemade )?(?:laundry )?(?:detergent|laundry soap)\b",
+     "Homemade laundry detergent, the common recipe: 1 bar of grated laundry soap (Fels-Naptha or Zote), 1 cup of "
+     "washing soda and 1 cup of borax, mixed; 1 to 2 tablespoons a load. It's soap, not detergent: in hard water it can "
+     "leave a film and dull colors over time, and some washer makers say it voids the warranty on HE machines. Borax and "
+     "washing soda are harmful swallowed and irritate eyes and skin: label it and keep it up high, away from children "
+     "and pets."),
+    (r"\bbed ?bugs?\b",
+     "Bed bugs: be sure first (small brown flat bugs, rusty spots and tiny eggs on mattress seams, bites in rows). Wash "
+     "and dry everything you can on the hottest settings (30 minutes in a hot dryer kills them), bag the rest, vacuum "
+     "the mattress, seams and floors and throw the bag out, and put the mattress and box spring in bed bug covers for a "
+     "year. They're hard to clear alone: a pest professional who uses heat treatment is the surest. Never use outdoor "
+     "pesticides or foggers indoors; foggers spread them and can catch fire."),
+    (r"\b(?:stinky|smelly|stinking)\b (?:sink |kitchen |bathroom |shower )?drains?\b|\bdrains?\b[^?]*\b(?:stink\w*|smell\w*)\b",
+     "A smelly drain: pour 1/2 cup of baking soda down it, then 1 cup of white vinegar, cover it 15 minutes, and flush "
+     "with a kettle of hot (not boiling, for PVC) water. Pull the stopper and clean the hair and gunk off it. A sink that "
+     "smells of sewer: a drain that's rarely used has a dry trap (run water in it), or a vent problem. A garbage disposal: "
+     "ice and coarse salt, then citrus peel. Rotten-egg smell that isn't the drain: treat it as gas and get out."),
+    (r"\b(?:candle )?wax\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:fabric|carpet|clothes|shirt|tablecloth|rug|couch)\b",
+     "Candle wax off fabric: let it harden (an ice cube in a bag speeds it), then scrape off what you can with a dull "
+     "knife. Lay a paper bag or plain paper towel over the rest and run a warm (not hot) iron over it, moving the paper "
+     "to a clean spot as it soaks up the wax. A colored candle's dye left behind: rubbing alcohol dabbed on, then wash. "
+     "Keep the iron moving, and test a hidden spot on synthetics, which can melt."),
 )
 
 
