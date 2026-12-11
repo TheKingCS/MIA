@@ -4383,6 +4383,27 @@ _OWN_TOOLS = (
                             r"how much (?:weight|load) (?:can|will|does) (?:a |an )?2 ?x ?(?:6|8|10|12)(?: joists?)? span|"
                             r"what(?:'s| is) the (?:max(?:imum)? )?span (?:of|for) (?:a |an )?2 ?x ?"
                             r"(?:6|8|10|12)(?: joists?)?)\s*[?.!]*\s*$", re.I), True),
+    # the flock, a second round (a chicken sweep, 2026-12-11: 18 of 40 went to the model); animal_facts.HENS decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"(?:how (?:do|can|should) (?:i|we|you) (?:get|keep|make) (?:my |the |our )?(?:chickens|hens|flock) (?:to )?lay\w*(?: (?:more )?eggs)? (?:in|through|during|over) (?:the )?winter|why (?:don'?t|do) (?:my )?(?:chickens|hens) (?:not )?lay in (?:the )?winter)"
+                                r"|(?:why (?:are|is) (?:my |the |our )?(?:eggs?|egg ?shells?) (?:so )?(?:thin|soft|weak|brittle)(?:[- ]shell(?:ed|s)?)?|thin[- ]shelled eggs|soft[- ]shelled eggs)"
+                                r"|(?:why (?:is|are) there (?:blood|a blood spot|blood spots|meat spots?) (?:in|on) (?:my |the )?eggs?|blood (?:spots? )?in (?:my |the )?eggs?)"
+                                r"|(?:why (?:are|is|do) (?:my |the |our )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:keep )?eat\w* (?:their |the |her )?(?:own )?eggs)"
+                                r"|(?:what is (?:a )?molt(?:ing)?|why (?:are|is) (?:my )?(?:chickens?|hens?) molting|how (?:do|can|should) (?:i|we|you) help (?:my )?(?:chickens|hens) (?:through|with|during) (?:a |the )?molt)"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:chicken|hen|rooster|bird) is (?:sick|ill|dying|unwell))"
+                                r"|(?:what (?:do|should) (?:i|we) do (?:with|for|about) (?:a |my )?sick (?:chicken|hen|rooster|bird)|how (?:do|can|should) (?:i|we|you) (?:care for|treat|help) (?:a |my )?sick (?:chicken|hen))"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) (?:treat|get rid of|cure) scaly leg(?: mites)?|scaly leg mites?)"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) (?:deworm|worm) (?:my |the |our )?(?:chickens|hens|flock|birds)|do (?:chickens|hens) need (?:to be )?(?:wormed|dewormed))"
+                                r"|(?:what is coccidiosis|how (?:do|can|should) (?:i|we|you) (?:treat|prevent|stop) cocci(?:diosis)?|cocci(?:diosis)? in (?:chicks|chickens))"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:from )?(?:pecking|picking on|bullying|attacking) (?:each other|one another|another hen|the new ones|a hen)|why (?:are|do) (?:my )?(?:chickens|hens) peck(?:ing)? each other)"
+                                r"|(?:how many (?:hens|chickens) (?:per|for (?:one|a|each)|to a) rooster|how many roosters (?:per|for|do (?:i|we) need for) \w+ (?:hens|chickens))"
+                                r"|(?:how (?:high|tall|far apart|wide) (?:should|do) (?:the |my )?(?:roost(?:ing)? ?(?:bars?|poles?)|roosts|perches)(?: be)?(?: for (?:chickens|hens))?)"
+                                r"|(?:(?:can|should) (?:(?:i|we|my|the) )?(?:let (?:my |the )?)?(?:chickens|hens) free ?range|is it (?:ok|okay|safe) to (?:let (?:my )?(?:chickens|hens) )?free ?range|should (?:my )?(?:chickens|hens) free ?range)"
+                                r"|(?:what (?:should|shouldn'?t|can'?t|not to) (?:(?:i|we) )?(?:not )?(?:feed|give) (?:my |the )?(?:chickens|hens|flock)|what (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens))"
+                                r"|(?:(?:at )?what age do (?:chickens|hens|pullets) start laying(?: eggs)?|when (?:do|will) (?:my )?(?:chickens|hens|pullets) start laying(?: eggs)?)"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) (?:keep|clean) (?:a |my |the )?(?:chicken )?coop clean|how (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:chicken )?coop)"
+                                r"|(?:how (?:do|can|should) (?:i|we|you) stop (?:my )?(?:chickens|hens) (?:from )?eating (?:their |the )?eggs|how (?:do|can|should) (?:i|we|you) stop egg[- ]eating)"
+                                r")\s*[?.!]*\s*$", re.I), True),
     # fermenting and brewing, method and safety (a fermenting sweep, 2026-12-11: plain recipes stay the model's)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                r"(?:how (?:do|can|should) (?:i|we|you) make mead)"

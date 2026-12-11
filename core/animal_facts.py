@@ -495,6 +495,79 @@ STOCK = (
 # The flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model), each by its subject; the
 # flock's own numbers (feed, laying, life) stay the constants above
 HENS = (
+    # a second chicken sweep (2026-12-11: each went to the model), before the rows below
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|keep|make) (?:my |the |our )?(?:chickens|hens|flock) (?:to )?lay\w*(?: (?:more )?eggs)? (?:in|through|during|over) (?:the )?winter\b|\bwhy (?:don'?t|do) (?:my )?(?:chickens|hens) (?:not )?lay in (?:the )?winter\b",
+     "Hens and winter laying: they slow or stop because days drop below about 14 hours of light, and many molt in fa"
+     "ll. To keep them laying, add light in the morning (a timer so they get 14 to 16 hours in all, coming on before"
+     " dawn so they go to roost at natural dusk), keep their feed at 16 percent layer feed, and fresh unfrozen water"
+     ". Many keepers let them rest instead; it may help them lay longer over their lives. Young pullets often lay th"
+     "rough their first winter."),
+    (r"\bwhy (?:are|is) (?:my |the |our )?(?:eggs?|egg ?shells?) (?:so )?(?:thin|soft|weak|brittle)(?:[- ]shell(?:ed|s)?)?\b|\bthin[- ]shelled eggs\b|\bsoft[- ]shelled eggs\b",
+     "Thin or soft shells: usually not enough calcium. Layer feed (about 4 percent calcium) as most of the diet, wit"
+     "h oyster shell or crushed baked eggshells in a separate dish for them to take as they need. Too many treats or"
+     " scratch dilutes the feed. Other causes: heat, stress, old hens, an early pullet egg, or an illness if a whole"
+     " flock suddenly lays soft or wrinkled eggs (worth asking a vet)."),
+    (r"\bwhy (?:is|are) there (?:blood|a blood spot|blood spots|meat spots?) (?:in|on) (?:my |the )?eggs?\b|\bblood (?:spots? )?in (?:my |the )?eggs?\b",
+     "Blood spots inside an egg: a tiny blood vessel broke as the yolk formed. Common, harmless, and safe to eat (li"
+     "ft it out if you like). Brown meat spots are bits of tissue, also safe. Streaks of blood on the outside of the"
+     " shell are often a young pullet's first eggs or a big egg; a lot of blood, often, or a hen that's straining, l"
+     "ook at her vent for injury or pecking."),
+    (r"\bwhy (?:are|is|do) (?:my |the |our )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:keep )?eat\w* (?:their |the |her )?(?:own )?eggs\b",
+     "Hens eating eggs usually starts with a broken egg: thin shells (they need calcium: layer feed and oyster shell"
+     "), too few or too bright nest boxes, crowding, boredom, or eggs left too long. Collect eggs twice a day or mor"
+     "e, one nest box per 4 to 5 hens kept dim, plenty of calcium and protein, and put ceramic or golf-ball eggs in "
+     "the nests. Find the culprit by the yolk on her beak."),
+    (r"\bwhat is (?:a )?molt(?:ing)?\b|\bwhy (?:are|is) (?:my )?(?:chickens?|hens?) molting\b|\bhow (?:do|can|should) (?:i|we|you) help (?:my )?(?:chickens|hens) (?:through|with|during) (?:a |the )?molt\b",
+     "Molting: once a year, usually in fall, a hen drops her old feathers and grows new ones over 8 to 16 weeks, and"
+     " stops laying while she does. It's normal. Help her with more protein (an 18 to 20 percent feed, or some mealw"
+     "orms), less handling (new pin feathers hurt), and no stress. Feather loss on the back or head at other times m"
+     "ay be a rooster, pecking or mites instead."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:chicken|hen|rooster|bird) is (?:sick|ill|dying|unwell)\b",
+     "Signs a chicken is sick: hunched with fluffed feathers, tail down, standing apart, not eating or drinking, eye"
+     "s closed in the day, a pale comb, runny or bloody droppings, sneezing, bubbles in the eye, rattly breathing, l"
+     "imping, or a swollen crop in the morning. Chickens hide illness, so by the time it shows, act fast: separate h"
+     "er and look her over."),
+    (r"\bwhat (?:do|should) (?:i|we) do (?:with|for|about) (?:a |my )?sick (?:chicken|hen|rooster|bird)\b|\bhow (?:do|can|should) (?:i|we|you) (?:care for|treat|help) (?:a |my )?sick (?:chicken|hen)\b",
+     "A sick chicken: move her to a quiet, warm, separate crate (a dog crate in the garage) so she can rest and can'"
+     "t spread it. Water with electrolytes, easy food (layer mash wet, scrambled egg). Check her all over: vent, cro"
+     "p (full and squishy in the morning is trouble), feet, mites under the wings, droppings. Breathing trouble, sev"
+     "eral sick birds, or sudden deaths: call a poultry vet or your state's poultry lab; some diseases (bird flu) mu"
+     "st be reported. Wash your hands and boots between her and the flock."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|get rid of|cure) scaly leg(?: mites)?\b|\bscaly leg mites?\b",
+     "Scaly leg mites lift the scales on a chicken's legs and make them crusty. Soak the legs in warm soapy water an"
+     "d scrub gently with a soft brush, dry them, then coat the legs thickly in petroleum jelly or vegetable oil eve"
+     "ry few days for 2 to 3 weeks, which smothers the mites. Treat every bird, clean the roosts, and paint them wit"
+     "h oil. The scales take a molt to look normal again."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:deworm|worm) (?:my |the |our )?(?:chickens|hens|flock|birds)\b|\bdo (?:chickens|hens) need (?:to be )?(?:wormed|dewormed)\b",
+     "Deworming chickens: only treat when they have worms, found by a fecal test (a vet or a kit) or worms seen in d"
+     "roppings, since routine dosing breeds resistance. Signs: weight loss, pale comb, diarrhea, fewer eggs. Use a w"
+     "ormer labeled for poultry and follow the label's egg withdrawal time (some, like fenbendazole, are approved fo"
+     "r layers in the US; others mean throwing eggs out for a set time). Rotate their ground and keep litter dry."),
+    (r"\bwhat is coccidiosis\b|\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent|stop) cocci(?:diosis)?\b|\bcocci(?:diosis)? in (?:chicks|chickens)\b",
+     "Coccidiosis: a gut parasite that hits chicks and young birds in damp, dirty litter. Signs: hunched, fluffed, s"
+     "leepy, not eating, and bloody or watery droppings; it kills fast. Treat the whole group with amprolium (Corid)"
+     " in the water by the label, right away. Prevent with dry, clean litter, clean water, medicated chick starter ("
+     "or vaccinated chicks, not both) and letting them meet soil in small doses as they grow."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:from )?(?:pecking|picking on|bullying|attacking) (?:each other|one another|another hen|the new ones|a hen)\b|\bwhy (?:are|do) (?:my )?(?:chickens|hens) peck(?:ing)? each other\b",
+     "Chickens pecking each other: some pecking order is normal, but blood starts real trouble; they're drawn to red"
+     ". Separate a bleeding bird until healed, and treat the wound with a spray that's blue or tinted (blu-kote) so "
+     "it's hidden. Then fix the cause: crowding (4 sq ft each inside, 10 outside), boredom (scratch, a cabbage to pe"
+     "ck, a dust bath), heat, too little protein (16 percent layer feed), or one bully (a few days out of the flock "
+     "knocks her down the order)."),
+    (r"\bhow (?:high|tall|far apart|wide) (?:should|do) (?:the |my )?(?:roost(?:ing)? ?(?:bars?|poles?)|roosts|perches)\b",
+     "Roosting bars: 2 to 4 feet off the floor (lower for heavy breeds), higher than the nest boxes so they don't sl"
+     "eep in the nests, and about 12 inches apart and from the wall if stepped. A 2x4 with the wide side up lets the"
+     "m cover their toes in winter. About 8 to 10 inches of bar per bird."),
+    (r"\b(?:can|should) (?:(?:i|we|my|the) )?(?:let (?:my |the )?)?(?:chickens|hens) free ?range\b|\bis it (?:ok|okay|safe) to (?:let (?:my )?(?:chickens|hens) )?free ?range\b|\bshould (?:my )?(?:chickens|hens) free ?range\b",
+     "Free ranging: yes, it cuts feed costs, and they eat bugs and greens and are happier. The cost is predators (ha"
+     "wks by day, foxes and dogs), eggs laid in hidden spots, and a scratched-up garden. Let them out after they've "
+     "laid in the morning, have them home in the coop by dusk (they go in on their own once they know it), and give "
+     "them cover to hide under. Fence the garden, or use a movable run if losses get high."),
+    (r"\bwhat (?:should|shouldn'?t|can'?t|not to) (?:(?:i|we) )?(?:not )?(?:feed|give) (?:my |the )?(?:chickens|hens|flock)\b|\bwhat (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens)\b",
+     "What not to feed chickens: raw or dried beans (toxic until cooked), avocado skin and pit, green potato skins a"
+     "nd potato leaves, chocolate, moldy or rotten food, very salty or greasy food, and apple seeds or fruit pits in"
+     " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
+     "g (it starts egg eating)."),
     # winter (a winter sweep two, 2026-12-11), first
     (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b",
      "Chickens don't need heat in winter: cold-hardy breeds stay warm by fluffing their feathers and roosting together, "
@@ -607,7 +680,8 @@ def stock_answer(words: str) -> Optional[str]:
 
 
 def hen_answer(words: str) -> Optional[str]:
-    """Pure logic. The flock's everyday care his words ask (`HENS`: no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
+    """Pure logic. The flock's everyday care his words ask (`HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
+    hen, scaly leg, worming, coccidiosis, pecking, roosts, free ranging, what not to feed) and no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
     light, pasty butt, grit, oyster shell, clipping a wing), or None."""
     said = str(words or "")
@@ -1203,7 +1277,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
-    mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`)."""
+    mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
+    (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
@@ -1319,7 +1394,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
                 young = {"goat": "kid", "sheep": "lamb", "pig": "piglet", "rabbit": "kit", "cow": "calf"}[animal]
                 return f"A {young} is weaned {table[animal]}."
             return f"A {animal} {verb} {table[animal]}."
-    if re.search(r"\bhens? (?:per|to|for) (?:a|one|each) rooster|\brooster (?:per|for|to) (?:how many )?hens?\b|"
+    if re.search(r"\b(?:hens?|chickens) (?:per|to|for) (?:a |one |each )?rooster|\brooster (?:per|for|to) (?:how many )?hens?\b|"
                  r"\bhow many hens (?:per|for|to|does|can) (?:a|one)? ?rooster", said, re.I):
         return HENS_PER_ROOSTER
     if re.search(r"\b(?:pullets?|hens?|chickens?|chicks?)\b", said, re.I) and re.search(
