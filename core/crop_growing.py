@@ -37,11 +37,18 @@ _GROW = r"\b(?:how (?:do|can|should|would) (?:i|we|you) (?:grow|plant|raise|star
 # (what his words ask, the answer), checked in order, the most exact first; each needs its crop
 RULES = (
     # the garden's everyday questions with no crop named (a garden sweep, 2026-12-10: each went to the model)
-    (r"\bhow (?:often|much)\b[^?]*\bwater\b[^?]*\b(?:vegetable )?garden\b",
+    (r"\bhow (?:often|much)\b[^?]*\bwater\b[^?]*\b(?:vegetable )?garden\b|\bwater\w*\b[^?]*\b(?:morning|evening|night)\b[^?]*\b(?:or|vs\.?|versus)\b|"
+     r"\bwhen (?:should|do) (?:i|we|you) water (?:the |my |our )?(?:vegetable )?garden\b",
      "A vegetable garden wants about an inch of water a week, rain included (a rain gauge or a tuna can in the bed "
      "measures it), more in hot, windy weather or sandy soil. Water deeply 2 or 3 times a week rather than a little "
      "every day, so the roots go down, at the base and in the morning so the leaves dry. Push a finger in: dry 2 in "
      "down means water. Mulch holds it; seedlings and new transplants need a little every day until they're rooted."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|start|build) (?:a |my |the )?compost(?: pile| heap)?\b|\bhow (?:do|can|should) (?:i|we|you) compost\b",
+     "Making compost: a pile or bin about 3 ft each way, in a shady spot on bare soil. Layer about 3 parts brown "
+     "(dry leaves, straw, shredded cardboard, wood chips) to 1 part green (grass clippings, kitchen scraps, coffee "
+     "grounds, manure from plant-eaters), chopped small, kept damp like a wrung-out sponge. Turn it every week or two "
+     "for a hot pile that's done in 1 to 3 months, or leave it for 6 to 12. No meat, dairy, grease, pet or human "
+     "waste, or diseased plants. It's ready when it's dark and crumbly and smells like earth."),
     (r"\bcompost\b[^?]*\b(?:faster|quicker)\b",
      "Faster compost: about 3 parts brown (dry leaves, straw, cardboard) to 1 part green (grass, kitchen scraps, "
      "manure) by volume, chopped small, a pile at least 3 ft each way so it heats, damp like a wrung-out sponge, and "

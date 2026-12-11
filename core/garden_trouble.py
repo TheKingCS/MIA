@@ -11,7 +11,8 @@ went to the model.
 A pest sweep (2026-12-11) added the first rows: squash vine borers, cucumber and potato beetles, spider mites,
 whiteflies, cutworms, grasshoppers, moles, voles, raccoons in the corn, tomato leaf curl, squash not setting fruit,
 bitter lettuce, damping off, neem, diatomaceous earth, BT, companion planting, beneficial insects, bindweed and weeds
-without chemicals.
+without chemicals. A garden sweep two (same day): a trouble asked by its name ("what is blossom end rot?"), lettuce
+bolting and peppers that won't turn red.
 
 `trouble(words)` finds the one his words name (`TROUBLES`, checked in order, the most exact first, each needing its
 own subject in the garden; a squash family vine wilting and what's eating the cabbage family were added by a garden
@@ -91,7 +92,7 @@ TROUBLES = (
      "the females have a tiny fruit behind the bloom. If those shrivel, bees aren't visiting: hand-pollinate in the "
      "morning, dabbing pollen from a male flower into a female with a small brush. Heat over about 90 F, too much "
      "nitrogen or dry soil slow them too."),
-    (r"\blettuce\b[^?]*\bbitter\b|\bbitter\b[^?]*\blettuce\b",
+    (r"\blettuce\b[^?]*\b(?:bitter|bolt\w*|going to seed)\b|\bbitter\b[^?]*\blettuce\b",
      "Bitter lettuce: heat and long days make it bolt (send up a stalk), and it turns bitter as it does. Grow it in "
      "spring and fall, in part shade in summer, with steady water, and pick it young. Soaking leaves in cold water an "
      "hour takes some bitterness out."),
@@ -169,6 +170,14 @@ TROUBLES = (
      "(and flowers that draw them) do the rest; ants farm aphids, so ants on the plant mean more of them. For a bad "
      "patch, insecticidal soap on the undersides of the leaves, in the cool of the day, repeated in a week. Lots of "
      "nitrogen makes the soft growth they love."),
+    # a garden sweep two (2026-12-11: it went to the model)
+    (r"\bpeppers?\b[^?]*\b(?:not|won'?t|aren'?t|isn'?t|never)\b[^?]*\b(?:turn\w*|ripen\w*|chang\w*)\b|\bpeppers?\b[^?]*\bstay\w* green\b|"
+     r"\b(?:not|aren'?t|won'?t|don'?t)\b[^?]*\bpeppers?\b[^?]*\b(?:turn\w*|ripen\w*|chang\w*)\b",
+     "Peppers that won't turn red: patience first: a green pepper is just unripe, and a red one takes another 2 to 4 "
+     "weeks or more on the plant after it reaches full size. They ripen slowly in cool weather (under about 60 F at "
+     "night) and stall in heat over 90 F. Some varieties ripen yellow, orange or stay green: check the seed packet. "
+     "Pick the first few green to push the plant to ripen the rest, and at season's end, a pepper that's started to "
+     "color finishes indoors on a counter."),
     (r"\bsquash bugs?\b",
      "Squash bugs: every few days check the undersides of the leaves for clusters of bronze eggs and scrape them off; "
      "lay a board by the plants and squash the bugs hiding under it each morning; cover young plants with row cover "
@@ -218,7 +227,9 @@ _ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|tre
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
                   r"earth safe|how (?:do|can|should) (?:i|we|you) (?:make|use|attract|mix)|why won'?t|"
-                  r"what causes|why (?:are|is|do|does)|how (?:do|can|should) (?:i|we)|"
+                  r"what causes|why (?:are|is|do|does|aren'?t|isn'?t)|how (?:do|can|should) (?:i|we)|"
+                  # a garden sweep two (2026-12-11): what a trouble is, by its name ("what is blossom end rot?")
+                  r"what(?:'s| is| are) (?:a |an )?(?=[a-z -]*(?:rot|bugs?|borers?|beetles?|worms?|blight|mildew|bolting)\b)|"
                   # a trouble said as it is ("my squash plants are wilting": a garden sweep, 2026-12-10)
                   r"(?:are|is|keep) wilting)\b", re.I)
 

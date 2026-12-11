@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2445 files, 502,867 lines; 2445 files describe themselves; 26,151 of 26,297 classes and functions are documented.
+2446 files, 502,932 lines; 2446 files describe themselves; 26,153 of 26,299 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 277,878 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,900 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1118 files, 139,502 lines; 11,136 of 11,204 classes and functions documented
+1119 files, 139,545 lines; 11,138 of 11,206 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1530,6 +1530,7 @@
 - `tests/test_garage_module.py`: Unit tests for modules.garage.module's pure functions, same style as tests/test_dashboard_module.py (no Qt event loop, no fixtures).
 - `tests/test_garden_facts.py`: Planting depth, honey ready and canned food's life in code (core/garden_facts.py; a stubbed sweep, 2026-12-01: each went to the model), and a fence post is never a seed's depth; then when to harvest, how many plants of a crop, how often upkeep, and a wood stove's size; and the garden's year and this
 - `tests/test_garden_sweep.py`: A sweep of everyday garden questions (2026-12-10): watering the garden, faster compost, what's eating the cabbage, a squash wilting, what to plant next to tomatoes, the last frost "here", store-bought potatoes, starting a raised bed and what grows in shade had gone to the model. Each now reaches her
+- `tests/test_garden_sweep_two.py`: A garden sweep two (2026-12-11): forty vegetable garden questions through whole turns; eight had gone to the model.
 - `tests/test_garden_thread.py`: The garden conversation check's fixes (2026-11-26): "my last frost is April 20" kept (her own suggested words had kept nothing), a bare date after her frost ask kept too, undoable, never a frost that happened or a date out of its season; and "and peppers?" after "when should I start tomatoes?", neve
 - `tests/test_garden_two_sweep.py`: A second garden sweep (2026-12-11): forty pest, disease, seed, soil, planting and watering questions went through whole turns with a stubbed model; 21 had gone to the model and "how do I rotate crops?" got only "no garden plan yet". Each now reaches core/crop_growing's GARDEN_HOW table (tomato bligh
 - `tests/test_garden_week.py`: This week in the garden (core/garden_week.py): his confirmed garden plans' steps in the next seven days, said once a week through the gate, with their days; nothing said when nothing's due; and asked, whether no plan is confirmed or the confirmed ones have nothing this week. *(1 undocumented)*
