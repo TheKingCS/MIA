@@ -4899,6 +4899,23 @@ _OWN_TOOLS = (
     # the woods, the wild and the hunt (core/woods_rules, a sweep 2026-12-02: each went to the model); the table decides,
     # the route needs the subject's own word
     # specific shapes only: "how many rabbits do I have" or "my apple trees" are their own (the suite)
+    # the outdoors (an outdoors sweep, 2026-12-11: 14 of 40 went to the model); core/woods_rules decides
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we|you) (?:read|use) a (?:topo(?:graphic(?:al)?)? )?(?:topo|contour) ?map|how (?:do|can|should) (?:i|we|you) read a topographic map|how (?:do|can|should) (?:i|we|you) read contour lines"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:stay|keep) warm if (?:i'?m|i am|we'?re|we are|i get|we get) (?:stranded|stuck) in (?:the )?(?:cold|snow|winter)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:keep|avoid) (?:from )?getting lost in the (?:woods|forest|wilderness)"
+                              r"|what (?:should|do) (?:i|we) do if (?:i|we) (?:get|am|are|got) lost(?: in the (?:woods|forest|wilderness))?"
+                              r"|how (?:do|can|should) (?:i|we|you) bank (?:a|the|my) (?:fire|wood ?stove|stove)(?: (?:overnight|for the night))?"
+                              r"|what plants are (?:edible|safe to eat) in the (?:woods|forest|wild)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:identify|recogni[sz]e|spot) poison (?:ivy|oak|sumac)|what does poison (?:ivy|oak|sumac) look like"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:avoid|prevent|keep off) ticks|how (?:do|can|should) (?:i|we|you) keep ticks off(?: me)?"
+                              r"|how (?:do|can|should) (?:i|we|you) hang a bear (?:bag|hang)"
+                              r"|what (?:do|should) (?:i|we|you) do if (?:i|we|you) (?:see|meet|encounter|run into) a (?:black |brown |grizzly )?bear"
+                              r"|what (?:do|should) (?:i|we|you) do if (?:i|we|you) (?:see|meet|encounter|run into) a (?:mountain lion|cougar|puma)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:make|build) a solar still"
+                              r"|how (?:do|can|should) (?:i|we|you) dig a cat ?hole"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:collect|catch|harvest) rain ?water"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # the field: hunting, fishing, foraging and getting found (a field sweep, 2026-12-11: 20 of 40 went to the model,
     # two to the wrong answer); the table (core/woods_rules) decides, the route needs the subject's own words
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

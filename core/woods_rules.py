@@ -11,7 +11,9 @@ dandelion tea, cleaning a rabbit, field dressing a deer, a deer cartridge, the s
 ammunition, trapping and snares, and how long a person lasts without water. A field sweep (2026-12-11) added: hanging
 a deer, mushrooms in general (no rule tells), dandelions, foraging by season, cattails, acorns, north without a compass,
 sighting in a rifle, deer tallow, plucking a turkey, wild honey, camp knots, signaling for help, warm in a winter
-camp, char cloth, smoking fish, a fish trap, catfish bait and a hook from scratch.
+camp, char cloth, smoking fish, a fish trap, catfish bait and a hook from scratch. An outdoors sweep (same day) added, first: lost in the
+woods, not getting lost, a topo map, stranded in the cold, banking a stove, poison ivy, ticks, a bear bag, meeting a
+bear or a mountain lion, a solar still, a cat hole and collecting rainwater.
 
 Usual practice, said as such; his state's wildlife agency sets seasons, legal cartridges and traps. Read only.
 """
@@ -27,6 +29,77 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # an outdoors sweep (2026-12-11: each went to the model); first, so older broad rows don't take them
+    (r"^(?![^?]*\b(?:keep|avoid|not|prevent|stop)\b[^?]*\blost\b)[^?]*?\b(?:i'?m|i am|we'?re|we are|get|got|gets|getting) lost\b[^?]*\b(?:woods|forest|wild\w*|hik\w*|trail)\b|"
+     r"\bwhat (?:should|do) (?:i|we|you) do if (?:i|we|you) (?:get|are|got) lost\b",
+     "Lost in the woods: STOP. Stop moving (walking on is how people get more lost), Think about how you came, Observe "
+     "(trail, sun, sounds of roads or water), Plan. If anyone knows where you went, stay put: you're far easier to find "
+     "standing still. Call or text your emergency number if you have any signal (a text gets through when a call won't) "
+     "and save the battery. Blow a whistle in threes. Before dark, make shelter: out of the wind, something between you "
+     "and the ground, dry layers on. Stay with water but don't drink it untreated unless it's that or nothing."),
+    (r"\b(?:keep|stop) (?:from )?(?:getting|being) lost\b|\b(?:avoid|not) (?:getting )?lost\b[^?]*\b(?:woods|forest|hik\w*|trail)\b",
+     "Not getting lost: tell someone where you're going and when you'll be back, and stick to it. Carry a map and "
+     "compass you know how to use, plus a phone with offline maps and a spare battery. At each trail junction look back, "
+     "so you know it coming the other way. Note landmarks, check the time, set a turn-around time, and stay on the "
+     "trail. A whistle and a headlamp in the pack, always."),
+    (r"\b(?:read|use|understand)\w*\b[^?]*\b(?:topo(?:graphic(?:al)?)?|contour)\b[^?]*\bmaps?\b|\bcontour lines?\b",
+     "Reading a topo map: contour lines join points at the same height. Lines close together mean steep, far apart mean "
+     "gentle, small closed circles are hilltops. The contour interval (in the legend) is the height between lines; the "
+     "bolder index lines are labeled. Where lines cross a stream they make a V pointing uphill (upstream). Check the "
+     "scale, keep north at the top, and set the declination on your compass from the map's margin."),
+    (r"\b(?:stranded|stuck|trapped|broke down|broken down)\b[^?]*\b(?:cold|snow\w*|winter|blizzard|freez\w*)\b|"
+     r"\b(?:stay|keep) warm\b[^?]*\b(?:stranded|stuck)\b",
+     "Stranded in the cold: call your emergency number if you can. With a vehicle, stay with it: it's shelter and easy "
+     "to spot. Run the engine about 10 minutes an hour for heat, with the exhaust pipe dug clear of snow and a window "
+     "cracked (carbon monoxide kills), and tie something bright to the antenna. Outdoors: get out of the wind, put "
+     "something between you and the ground (it steals heat fastest), stay dry, add layers before you're cold, cover "
+     "your head, and eat and drink to keep making heat. Shivering that stops, or confusion, is hypothermia: get help."),
+    (r"\bbank\w*\b[^?]*\b(?:fire|stove|wood ?stove|coals)\b|\b(?:fire|stove)\b[^?]*\b(?:overnight|all night)\b",
+     "Banking a wood stove for the night: rake the coals forward toward the door, load big hardwood splits tight to the "
+     "back, and leave the air open 15 to 20 minutes until they char, then turn it down. Not all the way: a choked, "
+     "smoldering fire makes creosote, which causes chimney fires. A campfire isn't banked: drown it, stir it and drown "
+     "it again until it's cold to the touch before you sleep or leave."),
+    (r"\b(?:identif\w*|recogni[sz]e|spot|tell|look like|know)\b[^?]*\bpoison (?:ivy|oak|sumac)\b|\bwhat does poison (?:ivy|oak|sumac) look like\b",
+     "Poison ivy: \"leaves of three, let it be\": three leaflets, the middle one on a longer stalk, edges smooth or "
+     "notched, shiny or dull, red in spring and fall. It grows as ground cover, a shrub or a vine; an old vine on a tree "
+     "is fuzzy with hair-like roots (\"hairy vine, no friend of mine\"), and it has white berries. Touched it? Wash with "
+     "soap and cool water within 30 minutes, and wash clothes, tools and the dog. Never burn it: the smoke harms lungs."),
+    (r"^(?![^?]*\b(?:dogs?|cats?|pets?|horses?|cows?|cattle|chickens?|goats?|yard|lawn)\b)[^?]*?\b(?:avoid|prevent|keep|repel|protect\w*)\w*\b[^?]*\bticks?\b|\bticks?\b[^?]*\b(?:repel\w*|prevent\w*|avoid\w*)\b",
+     "Keeping ticks off: permethrin on clothes and boots (not skin), DEET or picaridin on skin; long pants tucked into "
+     "socks, light colors to spot them, the middle of the trail away from brush. After, check all over (behind knees, "
+     "waist, armpits, scalp), shower within 2 hours, and tumble clothes on high heat 10 minutes. Remove a tick with fine "
+     "tweezers close to the skin, pulling straight up. A rash or fever in the weeks after: see a doctor."),
+    (r"\b(?:hang|store|protect)\w*\b[^?]*\b(?:bear (?:bag|canister)|food from bears)\b|\bbear (?:bag|hang)\b",
+     "Hanging a bear bag: everything with a smell (food, trash, toothpaste) goes in, cooked and stored at least 200 ft "
+     "from your tent. Throw a line over a branch 15 to 20 ft up and hang the bag about 12 ft off the ground, 6 ft out "
+     "from the trunk and a few feet below the branch. Where it's required, or there are no good trees, a bear canister "
+     "is better: many grizzly areas require one."),
+    (r"\b(?:see|meet|encounter|run into|come across)\w*\b[^?]*\bbears?\b|\bbear (?:encounter|attack)\b|\bbears? (?:charg|attack)\w*\b",
+     "Meeting a bear: don't run, and don't climb. Stay calm, speak in a low voice, look big, group up, and back away "
+     "slowly, giving it a way out; have bear spray ready and use it if it comes close (a 2 to 3 second burst at its "
+     "face). If a brown or grizzly bear makes contact defending itself, lie flat on your stomach, hands behind your neck, "
+     "pack on, and stay still until it leaves. If a black bear attacks, or any bear stalks you or comes into your tent, "
+     "fight back hard, at the face. Then call your emergency number."),
+    (r"\b(?:see|meet|encounter|run into|come across)\w*\b[^?]*\b(?:mountain lions?|cougars?|pumas?|panthers?)\b|"
+     r"\b(?:mountain lion|cougar|puma) (?:encounter|attack)\b",
+     "Meeting a mountain lion: never run (it triggers a chase) and don't crouch. Pick up small children, face it, make "
+     "eye contact, look big (arms up, jacket open), speak loud and firm, and back away slowly. Throw rocks or sticks if "
+     "it comes closer. If it attacks, fight back with everything, stay on your feet, and protect your neck. Then call "
+     "your emergency number."),
+    (r"\b(?:make|build|dig)\w*\b[^?]*\bsolar still\b|\bsolar still\b",
+     "A solar still: dig a pit about 3 ft across and 2 ft deep in damp ground, set a cup in the middle, pack green "
+     "plants around it, stretch clear plastic over the top sealed with soil, and put a small stone in the middle so it "
+     "dips over the cup. Sun-heated water condenses and drips in. It's a last resort: often under a cup a day, so don't "
+     "sweat out more digging in the heat than you'll get. Dig in the cool hours."),
+    (r"\b(?:dig|make|use)\w*\b[^?]*\bcat ?holes?\b|\bcat ?holes?\b|\bpoop\w*\b[^?]*\b(?:woods|outdoors|camping|trail)\b",
+     "A cat hole: at least 200 ft (about 70 steps) from water, trails and camp, dig 6 to 8 in deep and 4 to 6 in "
+     "across in dark, rich soil. Fill it in and cover it over so it looks untouched. Pack out the toilet paper in a bag "
+     "where you can; some places (deserts, some rivers) want everything packed out."),
+    (r"\b(?:collect|catch|harvest|gather|save)\w*\b[^?]*\brain ?water\b|\brain ?water\b[^?]*\b(?:collect\w*|catch\w*|harvest\w*)\b",
+     "Collecting rainwater: off a roof, gutters to a covered barrel or tank with a screen against mosquitoes and "
+     "leaves, and a first-flush diverter to dump the dirtiest first water; each inch of rain on 1,000 sq ft of roof "
+     "is about 600 gallons. In camp, a tarp angled to a corner into a pot. For drinking, filter and boil or disinfect "
+     "it first: roofs carry bird droppings. Some states limit rain catching, so check yours."),
     # a whole-turn sweep, 2026-12-03: it went to the model
     (r"(?![^?]*\b(?:log splitter|splitter)\b[^?]*\b(?:buy|rent|size|ton)\b)(?:\bhow (?:do|should|can|to) (?:i |we |you )?"
      r"(?:best )?|\b(?:best|easiest|fastest|safest|right) way to )(?:split|splitting) (?:fire ?wood|wood|logs?|rounds?)\b",
@@ -97,7 +170,8 @@ RULES = (
      "rose hips, pawpaws. Winter: rose hips, wintergreen, white pine needle tea (never yew, which is deadly), cattail "
      "roots, and nuts kept from fall. Identify each for certain with a regional field guide before eating any, and "
      "never a wild mushroom from words or pictures."),
-    (r"\bwild\b[^?]*\b(?:plants?|greens|foods?|edibles?|berries)\b[^?]*\b(?:eat|edible|forage|safe)\b|\b(?:forag\w*)\b",
+    (r"\bwild\b[^?]*\b(?:plants?|greens|foods?|edibles?|berries)\b[^?]*\b(?:eat|edible|forage|safe)\b|\b(?:forag\w*)\b|"
+     r"\bwhat plants? (?:are|is) (?:edible|safe to eat)\b[^?]*\b(?:woods|forest|wild)\b",  # an outdoors sweep, 2026-12-11
      "Foraging safely: eat only what you've identified for certain, with a regional field guide and ideally someone "
      "who knows it in person; many edibles have deadly lookalikes (wild carrot and poison hemlock, for one). Easy, "
      "low-risk ones to start: dandelion, plantain, lamb's quarters, purslane, chickweed, wood sorrel, blackberries and "
