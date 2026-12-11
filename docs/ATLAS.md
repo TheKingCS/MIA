@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2436 files, 501,298 lines; 2436 files describe themselves; 26,124 of 26,270 classes and functions are documented.
+2437 files, 501,509 lines; 2437 files describe themselves; 26,126 of 26,272 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 276,877 lines; 12,575 of 12,653 classes and functions documented
+908 files, 277,026 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1109 files, 138,934 lines; 11,109 of 11,177 classes and functions documented
+1110 files, 138,996 lines; 11,111 of 11,179 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1878,6 +1878,7 @@
 - `tests/test_phone_server.py`: Phone access from Settings (core/phone_server.py): starting and stopping the real server live, the Tailscale checks, the status checklist, and MIA Pocket's switch (saved, never on loopback, DEC-0299).
 - `tests/test_phone_voice_js.py`: Runs server/static/voice.js (the phone's microphone/end-of-speech/WAV code) under Node via tests/js/voice_harness.js, and checks the WAV it produces against the server's own validator — so the phone and the computer at home are proven to agree on the audio format. Skipped when Node isn't installed.
 - `tests/test_picture_of_you.py`: The picture of him (core/picture_of_you.py, DEC-0290): his memories grouped with how each is known and where from, his skills by level, what he's learning, how he likes answers; said in a few sentences for "what do you know about me?", and the page wired in; his learning read from his own path book, *(1 undocumented)*
+- `tests/test_pig_cattle_sweep.py`: A pig and cattle sweep (2026-12-11): forty pig and cattle questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_places.py`: Location quests (DEC-0028 #13): places with what arriving does; the phone only gets them when the person switched noticing on; arriving records it and clears the map's fog there; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_plaid_manager.py`: Unit tests for core.plaid_manager — the vault encrypt/decrypt round trip (real core.secrets_manager calls, no network) and poll_for_public_token()'s/extract_completed_public_token()'s stopping logic against fake, duck-typed response objects (SimpleNamespace, not real plaid.model classes — those requ
 - `tests/test_plain_plan_answers.py`: A plan's answer with no model (core/question_plans.Sheet.plain), as it reads while the GPU model is down (2026-12-03, before Ollama's reinstall): "what should I work on today?" said "Compliance isn't kept on this MIA." and a bare "Factory work -> Pay off debt -> Control over my time." Now an app thi

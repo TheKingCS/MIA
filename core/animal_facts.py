@@ -310,6 +310,124 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # pigs and cattle (a pig and cattle sweep, 2026-12-11: each went to the model), first: a gestation is never the
+    # answer to a care question
+    (r"\bwhat (?:do|should) (?:i|we|you) feed (?:my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b|\bwhat do (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) eat\b",
+     "Feeding pigs: a complete hog feed by stage, about 16 to 18 percent protein for weaners and growers to about 10"
+     "0 lb, then 14 to 16 percent finisher. A feeder pig eats about 2 to 3 percent of its weight a day, rising to 6 "
+     "to 7 lb a day near butcher weight; about 700 to 900 lb of feed raises one to 250 to 280 lb. Pasture, garden ex"
+     "tras and whey can cut feed but don't replace it. Fresh water always: a pig drinks 2 to 5 gallons a day."),
+    (r"\b(?:can|should) (?:i |we )?(?:feed )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) (?:eat )?(?:food |kitchen |table )?scraps\b|\bcan (?:i|we) feed (?:my )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) (?:food |kitchen |table )?scraps\b",
+     "Pigs and scraps: vegetable and fruit scraps, garden waste, stale bread and dairy are fine as a side to their f"
+     "eed. Never meat, or anything that touched meat: it can spread African swine fever and foot-and-mouth disease, "
+     "and feeding it (garbage feeding) is illegal or needs a license in most US states. No moldy food, no avocado, n"
+     "o raw potatoes in quantity, and not too much salt. Scraps alone grow pigs slowly and fat."),
+    (r"\bwhat (?:kind of )?fenc\w* (?:keeps?|works? for|is best for|holds?) (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b|\bhow (?:do|can|should) (?:i|we|you) fence (?:in )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
+     "Fencing pigs: electric is the easiest: two strands of hot wire or tape at about 6 and 12 inches (nose height) "
+     "on a strong charger, pigs trained to it in a small pen first, and the bottom wire kept clear of grass. Or wove"
+     "n hog panels (cattle panels with tighter spacing at the bottom) on solid posts, with a hot wire inside at nose"
+     " height to stop rooting under. Pigs test fences; a pig that escapes once will try again."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) cool(?: in (?:the )?(?:summer|heat))?\b",
+     "Keeping pigs cool: pigs can't sweat and get heat stress above about 80 F. Shade always, a wallow (a muddy hole"
+     " kept wet), a sprinkler or misting them (never icy water on a hot pig), plenty of cool water, and feeding in t"
+     "he cool of the day. Panting, open-mouth breathing and lying still mean too hot: wet the pig down slowly and ca"
+     "ll a vet if it doesn't ease."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:pig|hog|sow|piglet) is (?:sick|ill|not well)\b",
+     "Signs a pig is sick: off its feed (pigs love food, so not eating is a warning), lying apart, not getting up, s"
+     "hivering or piled together, a fever (normal is about 101.5 to 103.5 F by rectal thermometer), diarrhea, coughi"
+     "ng, limping, or red or purple skin patches. Red or purple blotches, high fever and sudden deaths in a group: c"
+     "all a vet right away; some swine diseases must be reported."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:worm|deworm) (?:my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
+     "Worming pigs: give a swine-labeled wormer (fenbendazole in feed, or ivermectin by injection or feed, which als"
+     "o kills mange and lice) a week or two after they arrive, again a month or so later if they're on dirt, and bef"
+     "ore breeding and farrowing for sows. Follow the label's slaughter withdrawal time. A fecal test tells if you n"
+     "eed to. Rotating their ground helps."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:sow|gilt|pig) is in heat\b",
+     "A sow in heat (every 21 days, lasting 2 to 3 days): a swollen, red vulva, restless, off feed, mounting others,"
+     " and the standing test: press firmly on her back and she stands rigid, ears up. Breed her (or bring the boar) "
+     "on the first day she stands and again 12 to 24 hours later. She comes back into heat 3 to 7 days after her pig"
+     "lets are weaned."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when )?(?:a |my |the )?(?:sow|gilt) is (?:about to|going to|ready to|close to) farrow\b",
+     "Signs a sow is about to farrow (114 days after breeding): her udder fills and the teats swell and spread 1 to "
+     "3 days before; 12 to 24 hours before she builds a nest, restless, tearing at bedding; milk can be squeezed fro"
+     "m the teats within about 12 hours. Set up a farrowing pen with rails or a crate and a warm creep area for the "
+     "piglets. A sow straining over 30 to 45 minutes with no piglet, or over an hour between piglets, call a vet."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:baby |newborn |the |my )?piglets warm\b",
+     "Keeping piglets warm: newborns need about 90 to 95 F, dropping to 75 F by weaning; the sow is comfortable much"
+     " cooler. A creep area she can't get into, with a heat lamp (firmly secured with a chain, never just a clamp, s"
+     "ince heat lamps start barn fires) or a heat mat, and draft-free bedding. Piglets piled and shivering are cold;"
+     " spread out and panting, too hot."),
+    (r"\bwhy (?:is|does) (?:my |the |a )?(?:sow|gilt) (?:keep )?(?:laying|lying|rolling|sitting) on (?:her |the )?piglets\b|\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a )?sow (?:from )?(?:laying|lying|rolling) on (?:her |the )?piglets\b",
+     "A sow lying on her piglets: it's the biggest killer of piglets, mostly in the first few days, when they're slo"
+     "w and cold and crowd against her. Farrowing rails (a pipe 8 to 10 inches off the floor and from the wall) or a"
+     " farrowing crate give them room to get out from under her; a warm creep area keeps them away from her when the"
+     "y're not nursing. Don't use too much loose bedding, and be there for the first days if you can."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when )?(?:a |my |the )?(?:cow|heifer) is (?:about to|going to|ready to|close to) (?:calve|have (?:her|a) calf|give birth)\b",
+     "Signs a cow is about to calve: a full, tight udder (bagging up), a swollen, loose vulva, the ligaments either "
+     "side of the tail head going soft and sunken (12 to 24 hours), restless, going off alone, tail raised. The wate"
+     "r bag, then feet: front feet, soles down, with a nose. Check every few hours. Calving hard over an hour with n"
+     "o progress, or feet showing soles up or only a tail, call the vet."),
+    (r"\bwhat is bloat in (?:cattle|cows|a cow|goats|sheep)\b|\bwhat is bloat\b|\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent) bloat in (?:cattle|cows|a cow)\b|\b(?:my )?(?:cow|steer|calf) is bloated\b",
+     "Bloat: gas trapped in the rumen swells the left side (high up, behind the ribs) until it presses on the lungs:"
+     " it can kill within hours. Causes: lush legume pasture (clover, alfalfa) or a lot of grain at once. Signs: a t"
+     "ight, drum-like left side, discomfort, kicking at the belly, hard breathing. It's an emergency: call the vet n"
+     "ow, walk her and keep her standing, and give a bloat treatment (poloxalene or vegetable oil) by drench if you "
+     "have it. Prevent it with hay before lush pasture and slow feed changes."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent|get rid of) pink ?eye in (?:cattle|cows|a cow|calves)\b|\bpink ?eye in (?:cattle|cows|calves)\b",
+     "Pinkeye in cattle: a weepy, squinting eye, then a cloudy white spot on the eye; spread by face flies in summer"
+     ". Treat early: the vet's long-acting antibiotic injection (oxytetracycline) and a patch glued over the eye to "
+     "shut out light and flies; keep her out of the sun. Untreated it can burst the eye. Prevent with fly control (f"
+     "ly tags, back rubbers), clipping tall pasture, and a vaccine in problem herds."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent|stop) scours in (?:calves|a calf|goats|kids|lambs)\b|\b(?:my )?calf (?:has|with) (?:scours|diarrhea)\b",
+     "Scours (calf diarrhea): it kills by dehydration, so keep the calf drinking: electrolytes by bottle or tube bet"
+     "ween milk feedings (keep feeding milk), 2 to 4 quarts of electrolytes a day on top. Keep it warm and dry. Sunk"
+     "en eyes, cold mouth, can't stand, or blood in it: the vet now. Prevent with colostrum in the first hours of li"
+     "fe, a clean, dry calving area and clean bottles."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:cow|steer|heifer|calf|bull) is (?:sick|ill|not well)\b",
+     "Signs a cow is sick: off feed, not chewing her cud, standing apart, head low, ears drooping, a dull coat, a sw"
+     "ollen left side (bloat), diarrhea, coughing or fast breathing, limping, a drop in milk, or a fever (normal is "
+     "about 101.5 F). A downer cow, bloat, hard breathing or calving trouble: call the vet now."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep|pig) (?:a )?(?:shot|injection|vaccine)\b",
+     "Giving a cow a shot: read the label for the route (under the skin, SC, or into the muscle, IM) and dose. Restr"
+     "ain her in a chute or headgate. Give it in the neck, in the triangle in front of the shoulder (never the hind "
+     "leg or rump; it damages the meat). SC: tent the skin and slide the needle in under it. IM: a sharp jab straigh"
+     "t in, about 1 to 1.5 inches. A clean needle each animal, under 10 ml per spot. Keep the label's slaughter with"
+     "drawal time."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:the )?(?:water|water tank|trough|stock tank) from freezing(?: for (?:my |the )?(?:cows|cattle|horses|livestock|goats|animals))?\b",
+     "Keeping livestock water open in winter: a stock tank heater (a floating or sinking de-icer, with its cord out "
+     "of reach of chewing and a GFCI outlet), a heated waterer, or an insulated tank with a lid. Off-grid: a big bla"
+     "ck tank in the sun, a floating ball the wind moves, or breaking the ice twice a day. Cattle need about 1 gallo"
+     "n per 100 lb a day even in cold; they won't eat snow enough to replace it."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:load|get) (?:my |the |our )?(?:cattle|cows|steers|calves) (?:into|in|on) (?:a |the )?trailer\b",
+     "Loading cattle: calm and slow, and work their flight zone: stand behind the point of the shoulder to move them"
+     " forward. A solid-sided alley or chute that narrows to the trailer, the trailer backed tight with no gaps, and"
+     " well lit inside (they won't walk into the dark). Use a flag or paddle, never shouting or hitting. Feed them i"
+     "n the trailer for a week before and they'll walk right on. Never stand where a nervous animal can pin you."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) raise (?:a |my )?(?:steer|beef steer|calf|cow) for (?:beef|meat)\b|\bhow long (?:does it take )?to raise (?:a )?(?:beef )?steer\b|\bhow long (?:does it take )?to raise (?:a )?(?:steer|cow) for (?:beef|meat)\b",
+     "Raising a steer for beef: buy a weaned steer calf (about 400 to 600 lb) in spring, ideally two so they're not "
+     "alone. Grass-fed takes about 18 to 30 months to finish at 1,000 to 1,200 lb; grain-finished, about 14 to 18. P"
+     "asture about 1.5 to 2 acres per steer in summer (more on poor land), and about a ton and a half to two tons of"
+     " hay each for winter, salt and minerals, and water always. Book the butcher months ahead; a 1,100 lb steer giv"
+     "es about 450 to 500 lb of meat."),
+    (r"\bwhat (?:breed of )?(?:cow|cattle)(?: breed)? (?:is|are) best for (?:a )?(?:small )?homestead\b|\bwhat(?:'s| is) the best (?:cow|cattle) breed for (?:a )?(?:small )?homestead\b",
+     "Cows for a small homestead: Dexter (small, dual purpose milk and beef, easy on land), Jersey (rich milk, small"
+     ", gentle), Lowline Angus (small beef), Highland (hardy, forages, good in cold), or a Jersey cross for both. Sm"
+     "aller breeds eat less, need less land and are easier to handle. A dairy cow means milking twice a day, every d"
+     "ay."),
+    (r"\bwhat (?:breed of )?(?:pig|hog)(?: breed)? (?:is|are) best for (?:a )?(?:small )?homestead\b|\bwhat(?:'s| is) the best (?:pig|hog) breed for (?:a )?(?:small )?homestead\b",
+     "Pigs for a homestead: for buying feeders to raise for meat, any healthy crossbred feeder pig grows well. Herit"
+     "age breeds do better on pasture and forage: Large Black, Gloucestershire Old Spot, Berkshire (great meat), Tam"
+     "worth (hardy, active, bacon), Hereford, and the smaller, grazing American Guinea Hog and KuneKune. Heritage br"
+     "eeds grow slower but are gentler on land and good mothers."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:move|herd|drive|catch) (?:my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
+     "Moving pigs: they're hard to push and easy to lead. A bucket of feed they follow, a hog board or sorting panel"
+     " held low beside you to steer (they go where they can't see a wall), and patience. Train them to come to a rat"
+     "tle of the bucket. Never grab a pig's tail; lift small ones by a back leg. For loading, feed them in the trail"
+     "er for a few days first."),
+    (r"\bdo (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) need (?:a )?(?:shelter|housing|a barn|bedding|heat)(?: in (?:the )?winter)?\b|\bhow (?:do|can|should) (?:i|we|you) keep (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) warm(?: in (?:the )?winter)?\b",
+     "Pigs in winter: yes, a dry, draft-free shelter out of the wind with deep straw bedding to burrow into; they ha"
+     "ndle cold well that way, and huddle together (keep at least two). Feed more in the cold, and keep water from f"
+     "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick."),
     # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
     (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
      r"\b(?:winter|cold)\b[^?]*\b(?:goats?|sheep)\b)",  # how cold is too cold stays COLD's
@@ -670,7 +788,9 @@ HENS = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`STOCK`: first, goats and sheep in winter and horse blankets; then
+    """Pure logic. The herd's care his words ask (`STOCK`: first, pigs and cattle (feed, scraps, fences, heat, sickness,
+    worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
+    beef steer, breeds, moving pigs, pigs in winter); then goats and sheep in winter and horse blankets; then
     how often to milk goats, a pregnant doe, goat
     fencing, a lone goat, meat rabbits and weaning kits, a bottle calf, a horse's feed and hooves, quail; then a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
