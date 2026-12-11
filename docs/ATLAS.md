@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2413 files, 496,860 lines; 2413 files describe themselves; 26,041 of 26,187 classes and functions are documented.
+2414 files, 497,157 lines; 2414 files describe themselves; 26,047 of 26,193 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 273,890 lines; 12,574 of 12,652 classes and functions documented
+908 files, 274,091 lines; 12,574 of 12,652 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1086 files, 137,483 lines; 11,027 of 11,095 classes and functions documented
+1087 files, 137,579 lines; 11,033 of 11,101 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2276,6 +2276,7 @@
 - `tests/test_windows_desktop.py`: MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a stand-in registry), the pure parts of the tray (which notifications pop, 
 - `tests/test_wood_and_weekend.py`: "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model), the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had made a firewood rack $766 (concrete blocks as a yard of concrete
 - `tests/test_wood_plans.py`: Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Zac 2026-11-29, from the Woodsense app): every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the letters run in order and the steps name them, sizes outside a plan's
+- `tests/test_woodworking_sweep.py`: A woodworking sweep (2026-12-11): forty spoon, bowl, board, finish, tool and shop-safety questions went through whole turns with a stubbed model; 29 had gone to the model, "how do I make spoon butter?" got carving a spoon, and "how do I burn a design into wood?" got the first aid for burns. Each now
 - `tests/test_work_activity.py`: Who did what to the development work (DEC-0068, core/work_activity.py): an append-only log, searchable, that says where an interrupted task got to, and closing a task gathers its evidence.
 - `tests/test_work_dashboard.py`: The development dashboard (DEC-0068/0070, core/work_dashboard.py): the device's owner sees the work, the queue and the history; nobody else does.
 - `tests/test_work_dungeon.py`: The Dungeon (DEC-0046): work as a dungeon you loot every day. Runs and their loot, overtime bosses, projected and banked loot, the hard-mode record, the Game Master's quests, and shift differentials and tips in the loot.

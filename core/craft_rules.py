@@ -9,6 +9,11 @@ workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a
 selling online (what sells on Etsy, its fees and what a shop makes, in US dollars written as such abroad; Facebook
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe.
+And (a woodworking sweep, 2026-12-11, `WOOD_HOW`, checked first) spoon butter, woods for spoons, finishing a spoon,
+mineral oil's safety, sharpening a carving knife and a gouge, turning a bowl, a bowl cracking and drying a green
+one, keeping wood from cracking, sealing end grain, moisture content and a meter, making a cutting board, a panel
+glue-up, food-safe glue, sanding and grits, polyurethane, tearout, a hand plane, jointing and flattening, table saw
+kickback and a riving knife, a bowl without a lathe, woodburning, milling a log and stabilizing spalted wood.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
 """
@@ -196,6 +201,166 @@ RULES = (
 )
 
 
+# The wood shop (a woodworking sweep, 2026-12-11: 29 of 40 went to the model), checked before `RULES` (whose spoon
+# carving took "spoon butter"), so each is as narrow as its route
+WOOD_HOW = (
+    (r"\b(?:spoon butter|board butter|wood butter|beeswax (?:finish|polish|and (?:mineral )?oil))\b",
+     "Spoon butter (board butter): 1 part beeswax to 4 parts food-grade mineral oil by weight (1 to 3 for a firmer "
+     "one), melted together in a double boiler or a jar in a pan of water, never straight over a flame (wax catches "
+     "fire), stirred, and poured into tins to set. Rub it on, leave it 20 minutes, buff off the extra. Walnut oil in "
+     "place of mineral oil cures harder, but say so on the label for anyone with a nut allergy."),
+    (r"\b(?:what|which|best)\b[^?]*\bwoods?\b[^?]*\b(?:for|to (?:carve|make)) (?:a |wooden )?(?:spoons?|utensils?|"
+     r"spatulas?|ladles?)\b",
+     "Woods for spoons: fine, closed-grained, non-toxic hardwoods, carved green: birch, cherry, maple, apple and other "
+     "fruitwoods, sycamore, walnut, beech. Skip oak (open pores hold food and its tannin tastes) and softwoods (resin). "
+     "Never yew, laburnum, oleander, or anything in the poison ivy and sumac family; some tropical woods (cocobolo, "
+     "rosewoods) cause allergies. Straight grain from a branch or split log, the pith split out."),
+    (r"\b(?:finish|oil|seal)\w*\b (?:a |my |the )?(?:wooden |wood )?(?:spoons?|utensils?|spatulas?|kuksa|bowls? for food)\b",
+     "Finishing a wooden spoon: leave it raw, or use a food-safe oil: food-grade mineral oil, spoon butter, or a "
+     "drying oil that cures hard (pure raw linseed, walnut, or pure tung oil, each given weeks to cure before use; "
+     "walnut named for nut allergies). Several thin coats, each wiped off after 20 minutes. Not boiled linseed or "
+     "\"tung oil finish\" from a hardware store, which have metal driers or varnish in them. Oily rags from drying oils "
+     "can catch fire on their own: lay them flat outside to dry or keep them in water in a closed metal can."),
+    (r"\b(?:is|are)\b[^?]*\bmineral oil\b[^?]*\b(?:food[- ]safe|safe for (?:food|cutting boards?|spoons?)|toxic)\b",
+     "Mineral oil is food-safe when it's food-grade (USP, sold at drugstores and as \"cutting board oil\"): it's the "
+     "same oil taken as a laxative. Not the hardware store's lubricating oil, which can have additives. It never "
+     "cures, so it wears off: oil a board or spoon again when it looks dry, and wipe off what doesn't soak in."),
+    (r"\bsharpen\w*\b (?:a |my |the )?(?:carving|whittling|sloyd|mora|hook|spoon) knife\b",
+     "Sharpening a carving knife (a Scandi grind): lay the whole bevel flat on the stone so it rides on it, and push or "
+     "pull along until you feel a burr on the other side, the same strokes each side, then a finer stone. Finish on a "
+     "leather strop loaded with polishing compound, edge trailing (pulled away from the edge, never into it). A hook "
+     "knife: a rod or sandpaper on a dowel inside the curve, then strop the outside. Keep your hand behind the edge."),
+    (r"\bsharpen\w*\b (?:a |my |the )?(?:carving |turning |bowl |spindle )?gouges?\b",
+     "Sharpening a gouge: a carving gouge, roll the outside bevel across the stone so the whole curve meets it, then "
+     "take the burr off inside with a slip stone or rolled sandpaper, and strop inside and out. A turning gouge, on a "
+     "grinder with a jig (like a Wolverine) to keep the angle, light touches, the tool kept cool; wear eye protection "
+     "and keep the tool rest close to the wheel. Hone it between grinds."),
+    (r"\b(?:turn|turning)\b (?:a |my |the )?(?:wooden )?bowl\b|\bbowl\b[^?]*\bon (?:a |the |my )?lathe\b",
+     "Turning a bowl: a round blank, no cracks, cut to a circle on the bandsaw, mounted on a faceplate or screw chuck "
+     "(a tenon for the chuck turned on the bottom). Start slow, 500 to 800 rpm for a 10 inch blank, faster only once it "
+     "runs true. Tool rest close, stand out of the line the blank would fly, a face shield, no gloves or loose sleeves, "
+     "hair tied. Shape the outside with a bowl gouge cutting downhill (small to large diameter), then reverse it and "
+     "hollow the inside. Green wood: rough turn to walls about 10% of the diameter and dry it before the final turn."),
+    (r"\bwhy (?:is|are|did|does|do)\b[^?]*\b(?:bowls?|blanks?|turnings?)\b[^?]*\b(?:crack\w*|split\w*|check\w*)\b|"
+     r"\b(?:bowls?|blanks?)\b[^?]*\b(?:keeps?|kept) (?:cracking|splitting)\b",
+     "A bowl cracking is wood drying too fast or unevenly: the pith left in, walls thick in places and thin in others, "
+     "or end grain drying faster than the rest. Cut the pith out, rough turn to an even wall about 10% of the diameter, "
+     "seal the end grain, and dry it slowly in a paper bag with its own shavings, away from heat and sun, weighing it "
+     "until it stops losing weight. A crack already there: thin CA glue in it, or a butterfly key."),
+    (r"\b(?:dry|drying)\b (?:a |my |the )?(?:green(?: wood)?|wet|rough[- ]turned) (?:wood )?bowls?\b",
+     "Drying a green bowl: rough turn it with walls an even 10% of its diameter, seal the end grain (Anchorseal or "
+     "wax), and put it in a paper bag with its shavings in a cool spot out of sun and drafts. Weigh it and write it on "
+     "it each week; when the weight stops dropping it's dry, often 3 to 6 months. Then turn it to final shape. Faster: "
+     "a 24-hour soak in denatured alcohol, then wrapped and dried (keep the alcohol away from flames)."),
+    (r"\b(?:stop|keep|prevent)\w*\b (?:my |the )?(?:wood|logs?|lumber|boards?|slabs?|rounds?|cookies)\b[^?]*\b(?:crack\w*|"
+     r"split\w*|check\w*)\b",
+     "Keeping wood from cracking: seal the ends within hours of cutting (end grain loses water ten times faster) with "
+     "a wax end sealer like Anchorseal, melted paraffin, or two coats of latex paint. Split or saw out the pith. Stack "
+     "boards on level stickers 3/4 inch thick every 16 to 24 inches, in shade with air moving and a weight on top, and "
+     "let it dry slowly: about a year per inch of thickness. A log round (a cookie) nearly always cracks unless it's "
+     "dried very slowly or soaked in a stabilizer."),
+    (r"\bseal\w*\b (?:the |my )?end ?grain\b|\bend ?grain seal\w*\b",
+     "Sealing end grain on fresh-cut wood: a wax emulsion end sealer (Anchorseal) brushed on, melted paraffin, or 2 to 3 "
+     "coats of latex paint, as soon as it's cut, before checks start. On a finished piece, end grain soaks up stain and "
+     "finish: sand it one grit finer, or put on a thin coat of finish or sanding sealer first."),
+    (r"\b(?:what|how)\b[^?]*\bmoisture (?:content|percent\w*|level)\b[^?]*\b(?:dry|dried|kiln|seasoned)\b|"
+     r"\bhow dry (?:should|does|is) (?:the )?(?:wood|lumber)\b",
+     "Moisture content: air-dried wood settles at about 12 to 15% outdoors; kiln-dried for indoor furniture is 6 to "
+     "8%. Wood moves until it matches the house, about 6 to 9% indoors in most of the US, so let it sit in the shop a "
+     "couple of weeks before building. Firewood is seasoned under 20%."),
+    (r"\b(?:use|read|using)\b (?:a |my |the )?(?:wood )?moisture meter\b",
+     "Using a moisture meter: on a fresh-cut face or mid-board, away from the ends (they dry first). A pin meter: push "
+     "the pins in along the grain and set the species correction; a pinless one: flat on the face, with the wood's "
+     "density set. Read several spots and both faces; for thick stock, cut a board and read the core."),
+    (r"\b(?:make|making|build)\w*\b (?:a |my )?(?:end[- ]grain |edge[- ]grain )?(?:cutting|butcher|chopping|charcuterie) "
+     r"(?:board|block)\b",
+     "Making a cutting board: a closed-grain hardwood (maple, cherry, walnut), milled flat and square, ripped into "
+     "strips (push sticks on the table saw for anything thin), glued edge to edge with Titebond III, clamped with even "
+     "pressure. Flatten it (a hand plane or a router sled), square the ends, round the edges, and sand to 180 or 220. "
+     "Wipe it with a damp cloth, let it dry and sand again so the grain doesn't rise later, then oil it with food-grade "
+     "mineral oil. End-grain boards are cut across and glued a second time. Skip red oak (its pores hold food)."),
+    (r"\bglu\w*\b (?:up )?(?:a |the )?(?:panel|table ?top|top|boards? together)\b|\bpanel glue[- ]?up\b",
+     "Gluing up a panel: joint the edges dead straight, dry-fit them with clamps first, and mark the order. Spread a "
+     "thin, even coat on both edges, then clamp every 8 to 12 inches, alternating above and below the panel so it stays "
+     "flat, with cauls across the ends if it bows. Snug, not crushing: a thin bead of squeeze-out along the joint is "
+     "right. Scrape the squeeze-out when it turns rubbery, clamp an hour, and let it cure a day before working it."),
+    (r"\b(?:what|which)\b[^?]*\bglue\b[^?]*\bfood[- ]?safe\b|\bfood[- ]?safe glue\b",
+     "Food-safe glue: Titebond III (and Titebond II) are approved for indirect food contact, like a cutting board, once "
+     "fully cured, and III stands up to washing. Let it cure at least a day before use. Most cured yellow wood glues "
+     "are inert; skip ones not labeled for food contact, and keep glue lines off the cutting surface where you can."),
+    (r"\b(?:sand|sanding)\b (?:wood|it|the wood)? ?(?:smooth|properly|by hand)\b|\bhow (?:do|should) (?:i|you) sand\b",
+     "Sanding wood smooth: start at the coarsest grit that removes the marks (80 or 100), then go up without skipping "
+     "more than one step: 120, 150, 180, 220. Sand with the grain at the last grits, and vacuum or wipe the dust off "
+     "between grits so it doesn't scratch. Pencil squiggles on the surface show when each grit has done its work. Wear "
+     "a dust mask or N95: fine wood dust harms the lungs, and some woods (walnut, cedar, exotics) cause allergies."),
+    (r"\bwhat grit\b|\bwhich grit\b|\bgrit (?:sandpaper|should i|to use)\b",
+     "Which grit: 60 to 80 to shape or remove deep marks; 100 to 120 for general smoothing; 150 to 180 before stain "
+     "(finer and stain can't soak in evenly); 220 before a clear finish; 320 to 400 lightly between finish coats. Never "
+     "skip more than one step."),
+    (r"\b(?:apply|applying|put on|brush on|wipe on)\b (?:a |the )?(?:oil[- ]based |water[- ]based )?(?:polyurethane|poly|varnish)\b",
+     "Applying polyurethane: a clean, dust-free room. Stir it, never shake it (bubbles). Thin the first coat about 10% "
+     "or wipe it on; then brush with the grain in long, light strokes and don't go back over drying finish. Let each coat "
+     "dry, sand lightly with 320, wipe the dust, and repeat for 3 coats. It's hard to the touch in a day but fully "
+     "cured in about 30 days. Oil-based: good airflow and a respirator with organic vapor cartridges, no flames, and "
+     "oily rags laid flat to dry outside or kept in water in a closed metal can (they can catch fire)."),
+    (r"\b(?:fix|stop|prevent|avoid)\w*\b (?:the )?tear[- ]?out\b|\btear[- ]?out\b",
+     "Tearout, the fixes: a sharp blade first. Cut with the grain (read which way the fibers run up out of the board), "
+     "take lighter cuts, skew the plane, and set the chipbreaker close and the mouth tight. Where the grain reverses, "
+     "a card scraper takes it smooth. On a saw, a zero-clearance insert or blue tape on the cut line; on a router or "
+     "jointer, lighter passes. Torn already: scrape or sand it out, or a damp cloth and an iron to lift a dent."),
+    (r"\b(?:use|using|set up|adjust)\w*\b (?:a |my |the )?(?:hand |bench |block |jack |smoothing |no\.? ?\d )?plane\b"
+     r"(?! ticket| flight| trip)",
+     "Using a hand plane: the iron sharp and set to take a paper-thin shaving, square to the sole (the lateral lever). "
+     "Read the grain and plane downhill with it. Press on the front knob as you start, both hands through the middle, "
+     "and the back at the end of the stroke so you don't round the ends. Skew it for tough grain. Check flatness with a "
+     "straightedge and winding sticks. Lay it on its side when you set it down."),
+    (r"\bjoint\w*\b (?:a |the |my )?(?:board|edge|face)\b|\buse (?:a |the )?jointer\b",
+     "Jointing a board: on a jointer, the face first (cupped side down), then the edge against the fence, with the guard "
+     "in place, push blocks once your hands near the cutter, at most 1/16 inch a pass. Never joint a piece shorter than "
+     "12 inches or end grain. By hand, a long jointer plane, checked with a straightedge."),
+    (r"\bflatten\w*\b (?:a |the |my )?(?:board|slab|panel|top)\b[^?]*\b(?:without|no) (?:a )?jointer\b|"
+     r"\bflatten\w*\b (?:a |the |my )?(?:slab|board) (?:with a router|by hand)\b",
+     "Flattening without a jointer: a router sled (the board shimmed so it can't rock, a straight bit taking light "
+     "passes across), or a planer sled (the board shimmed and hot-glued on a flat carrier through the planer, then "
+     "flipped). By hand, winding sticks to find the high corners, a scrub or jack plane across and diagonally, then a "
+     "smoother along the grain."),
+    (r"\b(?:prevent|avoid|stop)\w*\b (?:table saw )?kickback\b|\bkickback\b[^?]*\btable saw\b",
+     "Preventing table saw kickback: the riving knife or splitter on and the guard in place for every through cut; the "
+     "fence parallel to the blade; never the fence and the miter gauge together, and never freehand. Stand to the side "
+     "of the blade, use a push stick for anything under 6 inches wide, set the blade about 1/4 inch above the wood, and "
+     "never reach over it. Let the blade stop before you clear offcuts. Wear eye and ear protection, no gloves."),
+    (r"\bwhat(?:'s| is| does)\b[^?]*\briving knife\b",
+     "A riving knife is the curved metal fin behind a table saw blade that rises and falls with it. It keeps the cut "
+     "from closing up and pinching the board against the back of the blade, which is what throws it back at you "
+     "(kickback). Keep it on for every through cut; take it off only for dadoes and other cuts that don't go through, "
+     "and put it back after."),
+    (r"\b(?:make|carve|making)\b (?:a )?(?:wooden )?bowl\b[^?]*\b(?:without|no) (?:a )?lathe\b|\bcarve (?:a )?(?:wooden )?bowl\b",
+     "A bowl without a lathe: carve it green. Split a log through the pith and hew the outside with a hatchet, hollow "
+     "it with an adze or a bent gouge across the grain, and refine with a hook knife; dry it slowly in a paper bag. "
+     "Or the old burn-and-scrape bowl: hot coals set in a hollow and blown on through a metal tube, the char scraped "
+     "out, again and again, outside on bare ground with water at hand. Carve away from your body, glove the hand "
+     "holding the wood."),
+    (r"\bburn\w*\b (?:a |the )?(?:designs?|patterns?|pictures?|letters?|names?|logos?|art)\b (?:in|into|on|onto)\b|"
+     r"\bwood ?burn\w*\b|\bpyrograph\w*\b",
+     "Burning a design into wood (pyrography): pencil the design on light, plain wood (basswood, birch, poplar, maple), "
+     "and trace it with a woodburning pen, letting the heat do the work rather than pressing. Lower heat for light "
+     "shading. Never burn painted, stained, treated or pressure-treated wood, MDF or plywood (the glues and chemicals "
+     "give off toxic smoke), and work with a fan pulling smoke away. The tip burns skin: rest the pen in its stand, and "
+     "unplug it when you step away."),
+    (r"\bmill\w*\b (?:a |my |the )?(?:logs?|trees?)\b (?:in)?to (?:lumber|boards|slabs)\b|\bchainsaw mill\b|\balaskan mill\b",
+     "Milling a log into lumber: a chainsaw mill (an Alaskan) or a bandsaw mill. Raise the log on cradles, screw a "
+     "straight rail or ladder on top for the first cut, then run the mill off each flat face. A ripping chain cuts "
+     "faster. Chaps, a helmet with a face shield, ear protection, and a second person nearby: logs roll and saws kick. "
+     "Seal the board ends, sticker and stack them level in shade with a weight on top, and air-dry about a year per "
+     "inch."),
+    (r"\bstabiliz\w*\b[^?]*\b(?:spalted|punky|soft|rotten|burl)\b|\bspalted\b[^?]*\b(?:stabiliz\w*|harden)\b",
+     "Stabilizing spalted wood: spalting is fungus, so soft, punky spots need hardening: soak them with thin CA glue or "
+     "a penetrating epoxy, or for small blanks a vacuum chamber with a stabilizing resin (Cactus Juice) then oven "
+     "curing. Spalted wood's dust carries fungal spores: wear a real respirator (an N95 at least) and use dust "
+     "collection when you sand or turn it."),
+)
+
+
 def _etsy_money(context) -> str:
     """What an Etsy shop makes and its fees, as US figures written as such outside the US (core/buying_prices)."""
     from core.buying_prices import _m, _where
@@ -224,10 +389,10 @@ def _quilt_prices(context) -> str:
 
 
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for his country. The craft or trade's first steps his words ask about (`RULES`: an answer, or a
-    function of his context for one with money in it), or None."""
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`WOOD_HOW` first, then
+    `RULES`: an answer, or a function of his context for one with money in it), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in WOOD_HOW + RULES:  # the wood shop's narrow rows first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

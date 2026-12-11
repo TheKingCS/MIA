@@ -843,7 +843,11 @@ _NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+|an\s+)?(?:radiat
                             r"sap|syrup|hydraulics?|injectors?|fuel|system|diesel|engines?|motors?|tractors?|pumps?|"
                             r"clutch|coolant|boilers?|baseboards?|heaters?|water heater)\b|\bburn\w*\s+(?:the\s+|a\s+|my\s+|off\s+)?"
                             r"(?:stumps?|brush|piles?|cds?|dvds?|discs?|calories|fat|wood|trash|leaves|fields?|"
-                            r"rubber|clutch|in\b)|\bchok\w*\s+up\b|\bchok\w*\s+(?:the\s+|a\s+|my\s+)?(?:chainsaw|saw|"
+                            r"rubber|clutch|in\b)|"
+                            # woodburning a design is a craft (a woodworking sweep, 2026-12-11: "how do I burn a design
+                            # into wood?" got the first aid for burns); a person hurt beside it is still first aid
+                            r"\bburn\w*\s+(?:a\s+|the\s+)?(?:designs?|patterns?|pictures?|letters?|names?|logos?|art)\s+"
+                            r"(?:in|into|on|onto)\b|\bwood ?burn\w*|\bpyrograph\w*|\bchok\w*\s+up\b|\bchok\w*\s+(?:the\s+|a\s+|my\s+)?(?:chainsaw|saw|"
                             r"engine|motor|mower|carb\w*)\b|\bwound up\b|\bwind(?:ing)? up\b|"
                             # (the Fable review: these had been given the tourniquet or "stop, drop and roll")
                             r"\b(?:freezer|razor|sun|wind|rug|carpet|tip|leaf) ?burn\w*|\bwounds? on (?:my |the |a |an |our )?"
