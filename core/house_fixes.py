@@ -301,7 +301,7 @@ _HOT_ELECTRIC = re.compile(r"\b(?:breakers?|outlets?|gfci|gfi|plugs?|switch(?:es
                            r"spark\w*|scorch\w*)\b[^?]*\b(?:breakers?|outlets?|gfci|gfi|plugs?|panel|wires?|wiring)\b", re.I)
 HOT_ELECTRIC = ("Heat, burning smells, sparks or a melted outlet are a fire starting: leave that breaker off (or switch it "
                 "off if you can reach the panel from a dry floor), unplug what's on it, and don't reset it. Smoke or "
-                "heat in a wall or the panel, or a smell that keeps coming: get out and call 911. Then an electrician "
+                "heat in a wall or the panel, or a smell that keeps coming: get out and call your emergency number. Then an electrician "
                 "before that circuit's used again.")
 
 

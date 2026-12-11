@@ -6,7 +6,7 @@ A sweep of the body and the road (2026-12-02): a healthy heart rate, normal bloo
 steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat
 tire (core/truck_facts) and checking tire pressure (core/house_sums), and a generator of so many watts on a gallon
 (core/homestead_sums), each where the model had answered; "1 gallon", never "1 gallons"; a bike's flat and a reading
-of his own blood pressure never these; and a fresh review's cases (911 for chest pain, a child's numbers, a generator's
+of his own blood pressure never these; and a fresh review's cases (the emergency number for chest pain, a child's numbers, a generator's
 gallon from its size).
 """
 
@@ -23,7 +23,7 @@ def _route(words):
 
 
 def test_the_body_s_new_rules():
-    """Each by its words, routed; blood pressure's crisis and 911 said."""
+    """Each by its words, routed; blood pressure's crisis and the emergency number said."""
     for words, start in (("what's a healthy heart rate?", "A resting heart rate of 60 to 100"),
                          ("what's a normal blood pressure?", "Blood pressure (the American Heart"),
                          ("how many steps a day should I walk?", "About 7,000 to 10,000 steps"),
@@ -33,7 +33,7 @@ def test_the_body_s_new_rules():
                          ("how do I get better sleep?", "Sleeping better")):
         assert body_sums.body_rule(words).startswith(start), words
         assert _route(words) == ("body_rule", True), words
-    assert "call 911" in body_sums.body_rule("what's a normal blood pressure?")
+    assert "call your emergency number" in body_sums.body_rule("what's a normal blood pressure?")
     assert _route("my blood pressure is 150 over 95") is None
 
 
@@ -48,11 +48,11 @@ def test_the_road_and_the_generator():
 
 
 def test_the_review_of_the_body_and_road_round():
-    """Chest pain with a racing heart is 911; a blood pressure crisis on either number, and its no-symptom retake;
+    """Chest pain with a racing heart is the emergency number; a blood pressure crisis on either number, and its no-symptom retake;
     a child never the adult chart; "what should my blood pressure / heart rate be" and "what do I do if I get a flat"
     answered; a generator's gallon estimated from its watts (the review, 2026-12-02)."""
     heart = body_sums.body_rule("what's a healthy heart rate?")
-    assert "call 911" in heart and "a doctor's, today" not in heart
+    assert "call your emergency number" in heart and "a doctor's, today" not in heart
     pressure = body_sums.body_rule("what's a normal blood pressure?")
     assert "above 120 on the bottom" in pressure and "take it again" in pressure
     assert _route("what's a normal heart rate for a 5 year old?") is None

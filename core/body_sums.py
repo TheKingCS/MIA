@@ -11,7 +11,7 @@ His body's everyday figures, in code (a health sweep, 2026-12-02: each went to t
 - **Rules of thumb** (`body_rule`, `RULES`): water a day (the National Academies' figures, and in the heat), sleep
   (seven or more hours, the CDC's) and sleeping better, how much exercise a week (the CDC's 150 minutes and two
   strength days), a healthy resting heart rate and blood pressure (the American Heart Association's, adults', with
-  when to call 911), steps a day, rest between sets, push-ups and starting to run; and (an illness sweep,
+  when to call your emergency number), steps a day, rest between sets, push-ups and starting to run; and (an illness sweep,
   2026-12-10) a cold, the flu's contagious days, a fever and when it's a doctor's, dehydration, a stomach bug, a sore
   throat and strep, a headache and a migraine, hiccups, a cough at night, heartburn, clogged ears, seasonal allergies,
   a hangover, a panic attack, and acetaminophen's limit and taking it with ibuprofen, only as the labels say.
@@ -249,14 +249,14 @@ RULES = (
      r"healthy|should|too (?:high|low)|range|zone)\b",
      "A resting heart rate of 60 to 100 beats a minute is normal for adults (the American Heart Association), and a "
      "fit person's can sit at 40 to 60 (children's run higher). Take it sitting still in the morning, 30 seconds times two. Exercise's target "
-     "zone is about 50 to 85% of 220 minus your age. With chest pain, fainting or bad shortness of breath, call 911. "
+     "zone is about 50 to 85% of 220 minus your age. With chest pain, fainting or bad shortness of breath, call your emergency number. "
      "A resting rate over 100, or under 50 when you're not fit, with dizziness or tiredness: a doctor today."),
     (r"\b(?:normal|healthy|good|high|low|ideal|should|supposed)\b[^?]*\bblood pressure\b|\bblood pressure\b[^?]*\b(?:normal|"
      r"healthy|should be|range|numbers?|mean)\b",
      "Blood pressure (the American Heart Association's numbers): under 120 over under 80 is normal; 120 to 129 over "
      "under 80 elevated; 130 to 139 or 80 to 89 high, stage 1; 140 or more, or 90 or more, stage 2. Above 180 on "
      "top, or above 120 on the bottom, is a crisis: with chest pain, shortness of breath, weakness, vision or speech "
-     "trouble, call 911; without them, rest 5 minutes and take it again, and if it's still that high, call your doctor "
+     "trouble, call your emergency number; without them, rest 5 minutes and take it again, and if it's still that high, call your doctor "
      "now. These are adults' numbers (a child's go by age). Take it "
      "seated, rested 5 minutes, arm at heart height, a few mornings running; one reading isn't the answer."),
     (r"\bhow many steps\b|\bsteps (?:a|per|each) day\b",

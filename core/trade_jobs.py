@@ -3233,7 +3233,7 @@ register(Diagnosis(
      "furnace blowing cold air", "heater not working"),
     ("gas", "live_power", "injury"),
     "If you smell gas, stop: don't touch switches, leave, and call the gas utility from outside. If a carbon monoxide "
-    "alarm sounds, get everyone out and call 911. Turn the furnace's power switch off before opening any panel "
+    "alarm sounds, get everyone out and call your emergency number. Turn the furnace's power switch off before opening any panel "
     "beyond the filter.",
     "thermostat",
     (
@@ -3465,7 +3465,7 @@ register(Diagnosis(
     ("smoke alarm chirping", "smoke detector beeping", "alarm chirps", "smoke detector chirp", "co alarm beeping",
      "detector keeps beeping"),
     ("fall", "injury"),
-    "A full alarm (loud and continuous) is not a chirp: get everyone out and call 911 from outside. For a chirp, use "
+    "A full alarm (loud and continuous) is not a chirp: get everyone out and call your emergency number from outside. For a chirp, use "
     "a steady stepladder and never remove an alarm without replacing it the same day.",
     "which",
     (

@@ -76,7 +76,7 @@ STOP_RULES: dict[str, StopRule] = {r.id: r for r in (
     StopRule("licensed", "work the law where you live reserves for a licensed trade, with no homeowner permit",
              "Stop. Check with your building department; if a homeowner can't pull the permit, hire the licensed "
              "trade for that part.", ()),
-    StopRule("injury", "someone is hurt", "Stop everything. First aid, and call 911 for anything serious.",
+    StopRule("injury", "someone is hurt", "Stop everything. First aid, and call your emergency number for anything serious.",
              ("i'm hurt", "i cut myself", "bleeding", "someone's hurt", "broke my")),
     StopRule("weather", "lightning, high wind, or ice while working outside or up high",
              "Stop and come down. Pick it back up when the weather clears.", ("lightning", "high wind", "icy")),

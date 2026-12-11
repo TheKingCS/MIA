@@ -95,7 +95,7 @@ RULES = (
      "about 6 ft and don't pick it up unless you're sure what it is; with a long-handled tool or a broom, steer it "
      "into a bin and carry it well away, or call your state's wildlife agency or a local snake removal service, "
      "especially if it could be a venomous kind where you live. Then: collect eggs every day, and close gaps "
-     "bigger than 1/4 in with hardware cloth. If someone is bitten, call 911 and keep them still."),
+     "bigger than 1/4 in with hardware cloth. If someone is bitten, call your emergency number and keep them still."),
     (r"\bdogs?\b[^?]*\b(?:chas\w*|attack\w*|kill\w*|bit\w*|after|running)\b[^?]*\b(?:goats?|sheep|chickens?|hens?|"
      r"cows?|cattle|calves|livestock|animals|ducks?|pigs?)\b",
      "A dog after your animals: get them in or behind a fence now, and if one is hurt, a vet. If it's a neighbour's "

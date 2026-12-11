@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2413 files, 496,858 lines; 2413 files describe themselves; 26,041 of 26,187 classes and functions are documented.
+2413 files, 496,860 lines; 2413 files describe themselves; 26,041 of 26,187 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -374,7 +374,7 @@
 - `core/holidays.py`: When a holiday falls (the live sweep, 2026-11-25: "What day is Thanksgiving this year?" got "I don't have that information"), worked out in code: the ones on a fixed date (Christmas, the Fourth of July, Halloween...), the ones on a weekday of a month (Thanksgiving, the fourth Thursday of November in
 - `core/home_link.py`: Supercharged online (DEC-0022, level 2): when the phone can reach MIA on the home computer (same Wi-Fi, or anywhere through Tailscale), Talk uses the computer's bigger model; when it can't, mid-conversation or not, the phone's own model answers. MIA always says which one did (`level`).
 - `core/home_trouble.py`: The house's trouble that can't wait but isn't a call to the emergency number (brainstorm round 15, 2026-11-25): a burst or frozen pipe and a flooded basement, answered in fixed words, the first thing first, the same idea as the emergency floor (core/first_aid_floor.py, which has a fire, a gas leak a
-- `core/home_urgent.py`: The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They aren't a 911 call the way a fire or a gas leak is (core/first_aid_flo
+- `core/home_urgent.py`: The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They aren't an emergency call the way a fire or a gas leak is (core/first_
 - `core/homeostasis.py`: MIA easing off her own background work (the Living System doctrine's homeostasis, DEC-0173, G2; Zac 2026-11-15: "Mia should slow herself down but make a notice about it").
 - `core/homestead_costs.py`: Finance #2 (2026-09-28): what the owner's homestead builds and tools actually cost. The owner asked for MIA to "help me manage my homestead I am building and the costs associated with my tools, and builds."
 - `core/homestead_estimates.py`: A sixth live sweep's questions, worked out in code (2026-12-01). Each had been answered from the model's memory or by the wrong tool: "how many tomato plants for canning?" asked which asset he meant, "what size generator?" asked how much fuel, "how much battery storage?" had no answer, raising a pig
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1086 files, 137,481 lines; 11,027 of 11,095 classes and functions documented
+1086 files, 137,483 lines; 11,027 of 11,095 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1564,7 +1564,7 @@
 - `tests/test_home_link.py`: Supercharged online (DEC-0022 level 2, core/home_link.py): a phone links to MIA on the home computer with the person's own sign-in, Talk uses the computer's model, and the phone's own model answers whenever the computer can't (and MIA says which one did).
 - `tests/test_home_systems_sweep.py`: A sweep of the house's systems (2026-12-11): forty septic, water heater, well, furnace, chimney, plumbing and electrical questions went through whole turns with a stubbed model; 20 had gone to the model. Each now reaches core/house_fixes (what never goes in a septic system, finding the tank and its 
 - `tests/test_home_trouble.py`: The house's trouble in fixed words (core/home_trouble.py, 2026-11-25): a burst pipe starts with the main shutoff, a frozen one with the faucet open and never a flame, a flooded basement with the power; a question about the topic, or a pipe that isn't his house's, is never one; no water from the well
-- `tests/test_home_urgent.py`: The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring first; none opens with a 911 call the way a fire does; other words with "li
+- `tests/test_home_urgent.py`: The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring first; none opens with an emergency call the way a fire does; other words w
 - `tests/test_homeostasis.py`: MIA easing off her own work (the Living System doctrine's homeostasis, DEC-0173; core/homeostasis.py, core/scheduler.py): deferrable jobs wait while the computer is busy, on a low battery, offline (the online ones) or nearly out of disk (the heavy ones), essential jobs never do; a waiting job is tri
 - `tests/test_homestead_asks.py`: A second live sweep's questions, answered in code (2026-12-01): what to build next is structures, never courses (core/self_reliance.build_next); getting started off-grid with no money is the cheapest-first order with his own next steps (getting_started); what's using the most power is his loads by k
 - `tests/test_homestead_costs.py`: Finance #2, homestead builds and tools: expense tags, build budgets, tool cost of ownership (core/homestead_costs.py), the Assistant tools (core/assistant_homestead_actions.py), the maintenance-cost hook, and the Budget tab's formatting.

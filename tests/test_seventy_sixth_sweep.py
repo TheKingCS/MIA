@@ -60,13 +60,13 @@ def test_what_is_never_these():
 
 
 def test_the_review_of_the_house_round():
-    """Heat, burning or sparks at the electrics said first; lye in a drain and water near a light said; never boiling
+    """Heat, burning or sparks at the electrics said first, with your emergency number (not one country's, 2026-12-11); lye in a drain and water near a light said; never boiling
     water down a drain; a car or fridge door, a drafting letter, a brooder's heat, moldy hay, a soap mold, disposal of
     a dead animal, a hair dryer, a computer mouse, ants in the garden, blood pressure, the roof of the mouth, a
     generator's breaker, a stock tank and a camper never the house's (the review, 2026-12-02)."""
     for words in ("my breaker keeps tripping and smells like burning", "the outlet won't reset and it sparked"):
         assert house_fixes.house_fix(None, words) == house_fixes.HOT_ELECTRIC, words
-    assert "911" in house_fixes.HOT_ELECTRIC
+    assert "your emergency number" in house_fixes.HOT_ELECTRIC
     drain = house_fixes.house_fix(None, "how do I unclog a drain with lye")
     assert "don't plunge or snake it" in drain and "never boiling" in drain
     assert "shut that circuit's breaker first" in house_fixes.house_fix(None, "my roof is leaking onto the light fixture")

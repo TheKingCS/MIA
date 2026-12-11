@@ -4,8 +4,8 @@ core.home_urgent
 
 The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a
 frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They
-aren't a 911 call the way a fire or a gas leak is (core/first_aid_floor.py), so they don't open with one; the one
-danger that is, water reaching the wiring, is said first, and 911 only when something is sparking.
+aren't an emergency call the way a fire or a gas leak is (core/first_aid_floor.py), so they don't open with one; the one
+danger that is, water reaching the wiring, is said first, and the emergency number only when something is sparking.
 
 Never over a worse emergency: a gas leak (even "the gas pipe burst"), a shock or a fire is the emergency floor's
 (core/first_aid_floor.py), and gas or propane is never answered here. Never an ordinary question either: one about
@@ -18,7 +18,7 @@ last year, insurance, a flood zone, preventing frozen pipes, or a small leak he 
 - **A frozen pipe** (`frozen`): the faucet open, warmth from the faucet end back (a hair dryer, a heating pad, warm
   towels), never a flame; the main off and a plumber when it's cracked or out of reach.
 - **The basement flooding** (`basement`): never into the water while it could reach outlets, cords or the panel; the
-  power off at the panel only from a dry spot, else the power company (911 if sparking); out on a gas smell; then the
+  power off at the panel only from a dry spot, else the power company (the emergency number if sparking); out on a gas smell; then the
   source, pumping out, photos for insurance, and drying within a day or two against mold.
 
 Written from the American Red Cross's and FEMA's home flooding guidance, and plumbing trade guidance on frozen and
@@ -53,7 +53,7 @@ NOT_THIS = re.compile(r"\bfishing line\b|\bpipe dream\b|\b(?:tobacco|smoking) pi
 
 _WIRING = ("If water is anywhere near outlets, cords, appliances or the electrical panel, don't touch them or stand "
            "in the water. Turn the power off at the panel only if you can reach it from a dry spot; if you can't, "
-           "stay out and call the power company, or 911 if anything is sparking.")
+           "stay out and call the power company, or your emergency number if anything is sparking.")
 
 WORDS = {
     "burst": ("Shut the water off now. Under a sink or at a toilet, its own valve right there does it (clockwise); "

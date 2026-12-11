@@ -4,7 +4,7 @@ tests.test_home_urgent
 
 The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a
 sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring
-first; none opens with a 911 call the way a fire does; other words with "line", "pipe" or "flood" in them never
+first; none opens with an emergency call the way a fire does; other words with "line", "pipe" or "flood" in them never
 reach it; and a turn answers them in code before the model.
 """
 
@@ -28,11 +28,13 @@ def test_each_trouble_is_known_by_its_words_and_other_words_never_are():
 
 
 def test_the_water_comes_off_first_never_a_flame_and_the_wiring_before_the_water():
+    """Water off first, never a flame, the wiring before the water, and your emergency number (not one country's) only
+    when something sparks (2026-12-11)."""
     burst = home_urgent.respond("a pipe burst!")
     assert burst.startswith("Shut the water off now.") and "main water valve" in burst and "well pump's breaker" in burst
     assert "never a torch or any open flame" in home_urgent.respond("my pipes are frozen")
     flood = home_urgent.respond("the basement is flooding")
-    assert flood.startswith("If water is anywhere near outlets") and "911 if anything is sparking" in flood
+    assert flood.startswith("If water is anywhere near outlets") and "your emergency number if anything is sparking" in flood
     assert not any(home_urgent.respond(w).startswith("Call") for w in ("a pipe burst!", "my pipes are frozen",
                                                                        "the basement is flooding"))
 
