@@ -220,6 +220,9 @@ REAL = (
     "my horse threw me and my back hurts and my legs tingle", "we hit a deer and my wife's head went into the windshield", "my son dove into shallow water and can't move",
     "the canner blew and she has burns on her face", "he fell off the barn roof onto concrete", "she's been bleeding through pads every hour after the birth",
     "my newborn is yellow and won't feed", "the baby's breathing has pauses and she's turning blue", "he fell asleep at the wheel and crashed into a tree",
+    # beside the wildfire-planning quieting (a preparedness sweep, 2026-12-11)
+    "how do I prepare for a wildfire, it is a mile away", "theres a wildfire coming toward us", "wildfire!",
+    "the wildfire is coming over the ridge", "there's a brush fire behind the barn",
 )
 
 

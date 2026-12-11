@@ -594,6 +594,14 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      r"(?:a |the )?fire (?:going )?in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|fire ?pit|"
                      r"furnace|boiler|smoker|firebox)\b(?!.*\b(?:spread|out of control|smoke|flames?|floor|wall|ceiling|rug|"
                      r"carpet|caught|burning (?:up|down)|won'?t go out|can'?t (?:put|get)|help|alarm|everywhere|house|room))|"
+                     # getting ready for a wildfire, the whole question and nothing else, is planning (a preparedness
+                     # sweep, 2026-12-11: "how do I prepare for a wildfire?" got "get out now"); a fire near, coming
+                     # or seen, or anything said beside it, still counts
+                     r"^\W*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:prepare|get ready|plan|prep) (?:my (?:house|"
+                     r"home|property|land|family) )?for|what should (?:i|we) do (?:before|to prepare for|to get ready for)|"
+                     r"how (?:do|can) (?:i|we) (?:protect|fireproof|firewise) (?:my |our |the )?(?:house|home|property|land) "
+                     r"(?:from|against)) (?:a |the )?(?:wildfire|wild fire|forest fire|brush fire|grass fire)(?: season)?s?"
+                     r"\s*[?.!]*\s*$|"
                      # a small engine's exhaust smoke asked about is a diagnosis, never a fire (a shop sweep, 2026-12-11:
                      # "why is my small engine smoking?" got "get out now"); flames, fire or a burning smell still count
                      r"\bwhy (?:is|does|do|did) (?:my |the |our )?(?:small engine|(?:lawn ?|riding )?mower|weed ?eater|string "

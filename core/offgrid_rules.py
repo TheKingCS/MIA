@@ -19,6 +19,10 @@ black stove glass,
 and the extension cord a power tool needs. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
 wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
 batteries a 12 V bank needs for it are worked out from its watts (`_inverter_bank`).
+And (a preparedness sweep, 2026-12-11, `PREPARE`, checked first) a go-bag, a power outage, a generator's safety and
+place, a tornado, a flood, an earthquake, water in the wild, storing propane, how much food to store, what lasts
+longest, rotating it, a winter car kit, a family emergency plan, documents to keep, storing batteries and getting
+ready for wildfire.
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
 battery's runtime and a panel's size are core/power_sums'. Read only.
@@ -394,6 +398,131 @@ RULES = (
 )
 
 
+# Getting ready and getting through (a preparedness sweep, 2026-12-11: 16 of 40 went to the model), checked before
+# `RULES`, so each is as narrow as its route. Ready.gov's, FEMA's, the CDC's and the USGS's practice, said as such; a
+# danger now is core/first_aid_floor's and core/storm_ready's, never these.
+PREPARE = (
+    (r"\b(?:bug[- ]?out|go|get[- ]?home|grab[- ]and[- ]go|evacuation) bags?\b",
+     "A bug-out (go) bag, for 72 hours away from home, one per person, light enough to carry: water (a liter or two) "
+     "and a filter or tablets; 3 days of food that needs no cooking; a change of clothes, rain gear, a warm layer and "
+     "sturdy shoes; a flashlight or headlamp, a radio and spare batteries; a first aid kit and a week of any "
+     "medicines and glasses; a knife or multitool, lighter and matches, duct tape, a tarp and cordage; cash in small "
+     "bills; copies of your IDs and papers and a phone charger with a power bank; a paper map with two ways out of "
+     "town marked, and your family's meeting place. Check it twice a year: food, water and medicine dates, and "
+     "clothes for the season."),
+    (r"\bwhat (?:should|do) (?:i|we|you) do (?:in|during|when there'?s|when the power goes out in|if there'?s|for) "
+     r"(?:a |the )?power (?:outage|out|failure|cut)\b|\bwhat to do (?:in|during) a power (?:outage|failure|cut)\b",
+     "In a power outage: check whether it's just you (the breakers) or the street, and report it to the utility. Keep "
+     "the fridge and freezer shut. Unplug electronics and big appliances, and leave one light on to know when it's "
+     "back. Flashlights, never candles if you can help it. A generator only outside, 20 feet from the house, never in "
+     "a garage. Never heat with a gas oven or a grill indoors: carbon monoxide kills, so keep a battery CO alarm. Keep "
+     "warm or cool in one room, and check on anyone who needs power for medical gear. Downed lines: stay 30 feet away "
+     "and call the utility. Ask \"how long is food in the freezer good without power?\" for the food."),
+    (r"\b(?:safe(?:ly)?|safety)\b[^?]*\b(?:use|run|using|running)\b[^?]*\bgenerator\b|"
+     r"\bgenerator safety\b|\bwhere (?:should|do|can) (?:i|we|you) (?:put|place|set up|run|keep) (?:my |the |a )?"
+     r"(?:portable )?generator\b|\bhow far (?:from the house|away) (?:should|does) (?:my |the |a )?generator\b",
+     "A portable generator, safely: outside only, at least 20 feet from the house, its exhaust pointed away from "
+     "doors, windows and vents, never in a garage, a shed, a porch or a basement, even with the door open: its carbon "
+     "monoxide kills in minutes, and you can't smell it. Keep battery CO alarms inside. Keep it dry under an open "
+     "canopy, not in the rain. Shut it off and let it cool before refueling. Plug things in with heavy outdoor cords "
+     "rated for the load, or power the house only through a transfer switch or an interlock an electrician installs: "
+     "never a cord into a wall outlet (it backfeeds the lines and can kill a lineworker). Headache, dizziness or "
+     "nausea near it: get into fresh air and call your emergency number."),
+    (r"^\W*(?:hey mia,? )?what (?:should|do) (?:i|we|you) do (?:in|during) (?:a |an )?tornado\b",
+     "In a tornado warning: "),  # filled with core/storm_ready.TORNADO_NOW below
+    (r"^\W*(?:hey mia,? )?what (?:should|do) (?:i|we|you) do (?:in|during) (?:a |an )?flood\b",
+     "In a flood: get to higher ground and go when you're told to evacuate. Never walk or drive into moving or "
+     "flooded water: 6 inches of moving water can knock you down, a foot can float a car, and it can hide a washed-out "
+     "road or a live wire (turn around, don't drown). If water is rising in the house, go up, but not into a closed "
+     "attic you can't get out of; go onto the roof only if you have to, and call your emergency number. Before it "
+     "comes: move animals, feed and fuel to high ground, and shut off the power at the main if you can do it dry. "
+     "After: stay out until it's safe, keep off the power until an electrician checks it, and treat well water as "
+     "unsafe until it's shocked and tested."),
+    (r"^\W*(?:hey mia,? )?what (?:should|do) (?:i|we|you) do (?:in|during) (?:a |an )?earthquake\b",
+     "In an earthquake: drop, cover and hold on. Get down on your hands and knees, cover your head and neck under a "
+     "sturdy table or desk (or against an inside wall), and hold on until the shaking stops. Stay inside: don't run "
+     "out, as falling glass and walls hurt most people. In bed, stay there and cover your head with a pillow. "
+     "Outside, move away from buildings, trees and power lines. Driving, pull over away from bridges and overpasses "
+     "and stay in the car. After: expect aftershocks, check for gas (smell it or hear it: shut the gas off and get "
+     "out), stay off damaged structures, and call your emergency number for anyone hurt."),
+    (r"\bhow (?:do|can|would) (?:i|we|you) find water (?:in the wild|in the woods|outdoors|in the wilderness|"
+     r"in a survival situation)\b",
+     "Finding water in the wild: go downhill. Valleys, game trails and birds at dawn and dusk lead to it. Green, "
+     "lusher plants, cattails and willows grow near it; dig in the outside bend of a dry creek bed. Catch rain on a "
+     "tarp, wring morning dew from grass with a cloth, and tie a clear bag over a leafy branch in the sun. Then make "
+     "it safe, always: boil it at a rolling boil for 1 minute (3 above 6,500 feet), or filter and treat it. Never "
+     "drink seawater or urine, and eat snow only melted (it chills you)."),
+    (r"\b(?:store|storing|keep|keeping)\b[^?]*\bpropane\b|\bpropane (?:tanks?|cylinders?)\b[^?]*\b(?:store|stored|"
+     r"storage|keep|kept)\b",
+     "Storing propane: outside, upright, on a flat non-flammable surface, in the shade and out of the weather, at "
+     "least 10 feet from the house and anything that sparks, never indoors, in a garage, a shed or a basement (a leak "
+     "pools low and explodes), and never in a hot car. Close the valve when not in use and cap it. Check the "
+     "cylinder's date: a 20 lb one needs requalifying 12 years after it was made. Smell rotten eggs: no flames or "
+     "switches, shut the valve if you can, get away and call the gas company or your emergency number from outside."),
+    (r"\bhow much food (?:should|do) (?:i|we|you) (?:store|keep|stock|have)\b|\bhow much food (?:storage|to store)\b",
+     "How much food to store: Ready.gov says at least 3 days a person; FEMA and most preparedness guides aim for 2 "
+     "weeks; a deeper pantry is 3 months of what you already eat, then a year of staples (wheat, rice, beans, oats, "
+     "sugar, salt, oil, powdered milk). A year's staples for one adult run roughly 300 lb of grains, 60 lb of beans and "
+     "legumes, 60 lb of sugar or honey, 8 lb of salt and 10 quarts of oil. Count about 2,000 calories a person a day, "
+     "plus pets and anyone with special diets, and a gallon of water each a day. Store what you eat, and eat what you "
+     "store."),
+    (r"\bwhat (?:foods?|food items) (?:lasts?|keeps?|stores?) (?:the )?(?:longest|forever|longer|a long time)\b|"
+     r"\b(?:longest|long) lasting foods?\b",
+     "Foods that last longest, stored sealed, cool, dry and dark: honey, salt, sugar and white vinegar last "
+     "indefinitely; white rice, wheat berries, dry beans, rolled oats and pasta sealed with oxygen absorbers keep 20 "
+     "to 30 years; freeze-dried food 25; powdered milk 20; store-canned goods about 2 to 5 years (high-acid ones "
+     "sooner); home-canned a year or so for best quality. Brown rice, whole wheat flour, nuts and oil go rancid "
+     "within a year. Throw out any can that's bulging, leaking or badly dented on the seam."),
+    (r"\brotat\w*\b[^?]*\b(?:food storage|food stores|pantry|stockpile|stored food|preps|canned (?:food|goods))\b",
+     "Rotating food storage: first in, first out. Load new food at the back or the top, and eat from the front. Write "
+     "the date bought on every can and bag in marker. Keep a list (Inventory) and check it each season, using "
+     "whatever comes due in the next 6 months. Store only what you already eat, so it moves on its own, and plan a "
+     "pantry meal a week from the oldest. Give the near-dated to a food bank before it expires, and replace what you "
+     "use on the next shopping trip."),
+    (r"\b(?:car|truck|vehicle)\b[^?]*\bwinter\b[^?]*\b(?:kit|have|keep|carry|pack)\b|"
+     r"\bwinter\b[^?]*\b(?:car|truck|vehicle) (?:kit|emergency kit|survival kit)\b|\bwhat should (?:i|we) (?:have|keep|carry) "
+     r"in (?:my |the |our )?(?:car|truck|vehicle) for (?:the )?winter\b",
+     "A winter car kit: blankets or a sleeping bag, warm hats, gloves and boots; water and high-calorie food; a "
+     "flashlight with spare batteries and a phone charger; a snow brush and scraper, a small shovel, sand or kitty "
+     "litter for traction; jumper cables; a first aid kit; a bright cloth for the antenna; hand warmers. Keep the tank "
+     "at least half full. Stuck: stay with the car, run it about 10 minutes an hour for heat with the tailpipe "
+     "cleared of snow and a window cracked (carbon monoxide), and call your emergency number."),
+    (r"\b(?:make|create|write|have|put together)\b (?:a |our |my )?(?:family |household )?emergency plan\b|"
+     r"\bfamily (?:emergency|disaster) plan\b",
+     "A family emergency plan (Ready.gov's): who you'd call. Pick one out-of-town contact everyone texts, as local lines "
+     "jam. Where you'd meet: one place near home and one out of the neighborhood. How you'd get out: two ways out of "
+     "each room and the house, and two routes out of town, with the car's tank kept half full. Who needs what: "
+     "medicines, glasses, a baby's or an elder's needs, and the animals (carriers, feed, where they'd go). Where the "
+     "water, gas and power shut-offs are and how to work them. Write it on a card for every wallet, keep a copy with "
+     "your kit, and practice it twice a year."),
+    (r"\b(?:documents|papers|records)\b[^?]*\b(?:emergency|disaster|evacuat\w*|grab and go|bug ?out)\b|"
+     r"\b(?:emergency|disaster) (?:documents|papers|binder)\b",
+     "Documents to keep for an emergency: copies of IDs and passports, birth and marriage certificates, Social "
+     "Security cards, the deed or lease, insurance policies (house, car, health, life), car titles, wills and powers "
+     "of attorney, medical records and a list of medicines and doctors, bank and credit card numbers with their phone "
+     "numbers, the animals' records, and photos or video of your house and things for insurance. Keep the originals "
+     "in a fireproof, waterproof box, copies in your go-bag, and an encrypted copy on a USB drive. Add some cash in "
+     "small bills."),
+    (r"\b(?:store|storing|keep|keeping)\b (?:my |the |spare |extra )?(?:\w+ )?batter(?:y|ies)\b(?! bank)",
+     "Storing household batteries: cool and dry, at room temperature (heat drains them; the fridge doesn't help and "
+     "damp hurts), in their package or a case so the ends can't touch metal, keys or each other. Tape the ends of 9 "
+     "volts and loose lithium ones. Don't mix old and new in a device, and take them out of anything stored for months "
+     "(leaks ruin it). Alkalines keep 5 to 10 years, lithium AAs about 20; store rechargeable lithium-ion packs about "
+     "half charged."),
+    (r"^\W*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:prepare|get ready|plan|prep) (?:my (?:house|home|"
+     r"property|land|family) )?for|what should (?:i|we) do (?:before|to prepare for|to get ready for)) (?:a |the )?"
+     r"(?:wildfire|wild fire|forest fire|brush fire|grass fire)(?: season)?s?\s*[?.!]*\s*$|^\W*(?:hey mia,? )?how (?:do|can) "
+     r"(?:i|we) (?:protect|fireproof|firewise) (?:my |our |the )?(?:house|home|property|land) (?:from|against) "
+     r"(?:a |the )?(?:wildfire|wild fire|forest fire|brush fire|grass fire)s?\s*[?.!]*\s*$",
+     "Getting ready for wildfire (Ready.gov's and Firewise USA's): clear the 5 feet around the house of anything that "
+     "burns (mulch, firewood, dead plants), keep gutters and the roof clean, screen vents with 1/8-inch metal mesh, and "
+     "keep 30 feet out mowed, trees limbed up 6 to 10 feet and spaced. Firewood and propane 30 feet from the house. "
+     "Have a go-bag, two ways out, the animals' plan (trailers hitched early) and a place to go; sign up for your "
+     "county's alerts. When told to go, go early, before the roads jam. A fire near you now: get out and call your "
+     "emergency number."),
+)
+
+
 def _roof_sums(said: str) -> Optional[str]:
     """Pure logic. The two roof questions worked out from the roof he names (core/rain_catchment.py's `roof_sqft` and
     `gallons`): a first-flush diverter's gallons (core/salvage_rain_path.py's `first_flush_gallons`) and how many
@@ -441,11 +570,18 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
-    his words ask one, else the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
+    his words ask one, else getting ready and getting through (`PREPARE`, the tornado's from core/storm_ready), else
+    the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
+    for pattern, answer in PREPARE:  # a preparedness sweep's rows first (2026-12-11)
+        if re.search(pattern, said, re.I):
+            if answer == "In a tornado warning: ":
+                from core import storm_ready
+                return answer + storm_ready.TORNADO_NOW
+            return answer
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer

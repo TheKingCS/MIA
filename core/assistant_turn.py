@@ -4818,6 +4818,27 @@ _OWN_TOOLS = (
                               r"(?:wild )?(?:rabbits?|squirrels?|raccoons?|coons?)|how (?:do|can) (?:i|we|you) set (?:a|up a) "
                               r"snare|how long can (?:you|a person|someone|people) (?:survive|live|go|last) without (?:water|"
                               r"food))\s*[?.!]*\s*$", re.I), True),
+    # getting ready and getting through (a preparedness sweep, 2026-12-11: 16 of 40 went to the model);
+    # core/offgrid_rules.PREPARE decides; a danger now is the floors' and core/storm_ready's first
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|can|should) (?:i|we|you) (?:make|pack|build|put together) (?:a |my |an )?(?:bug[- ]?out|go|get[- ]?home|grab[- ]and[- ]go|evacuation) bag"
+                                r"|what (?:should|goes) (?:be )?in (?:a |my )?(?:bug[- ]?out|go|get[- ]?home|evacuation) bag"
+                                r"|what (?:should|do) (?:i|we|you) do (?:in|during) (?:a )?power (?:outage|failure|cut)"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:safely )?(?:use|run) (?:a |my |the )?(?:portable )?generator(?: safely)?"
+                                r"|where (?:should|do|can) (?:i|we|you) (?:put|place|set up|run) (?:my |the |a )?(?:portable )?generator"
+                                r"|what (?:should|do) (?:i|we|you) do (?:in|during) (?:a |an )?(?:tornado|flood|earthquake)"
+                                r"|how (?:do|can|should) (?:i|we|you) find water (?:in the wild|in the woods|outdoors|in the wilderness)"
+                                r"|how (?:do|can|should) (?:i|we|you) store propane(?: (?:safely|tanks?|cylinders?))?"
+                                r"|how much food (?:should|do) (?:i|we) (?:store|keep|stock|have)(?: on hand)?"
+                                r"|what foods? (?:lasts?|keeps?|stores?) (?:the )?longest"
+                                r"|how (?:do|can|should) (?:i|we|you) rotate (?:my |our )?(?:food storage|food stores|pantry|stockpile|canned goods)"
+                                r"|what should (?:i|we) (?:have|keep|carry) in (?:my |the |our )?(?:car|truck|vehicle) for (?:the )?winter"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:make|create|write) (?:a |our |my )?(?:family |household )?emergency plan"
+                                r"|what (?:documents|papers) should (?:i|we) (?:keep|have|save)(?: (?:in|for) (?:an |a )?(?:emergency|disaster))?"
+                                r"|how (?:do|can|should) (?:i|we|you) store (?:my |spare |extra )?batteries"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:prepare|get ready) for (?:a )?(?:wildfire|forest fire)(?: season)?"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:protect|fireproof) (?:my )?(?:house|home|property) (?:from|against) (?:a )?wildfires?"
+                                r")\s*[?.!]*\s*$", re.I), True),
     # off-grid systems (core/offgrid_rules, a sweep 2026-12-02: each went to the model); the table decides, the route
     # needs the system's own word
     ("offgrid_rule", re.compile(r"^(?=[^?]*\b(?:compost(?:ing)? toilets?|bucket toilets?|humanure|gr[ae]y ?water|rain ?water|"
