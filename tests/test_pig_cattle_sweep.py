@@ -34,7 +34,7 @@ ROUTED = {
     "how do I treat pinkeye in cattle?": "Pinkeye in cattle:",
     "how do I treat scours in calves?": "Scours (calf diarrhea):",
     "how do I tell if a cow is sick?": "Signs a cow",
-    "how do I give a cow a shot?": "Giving a cow",
+    "how do I give a cow a shot?": "Giving a shot",
     "how do I keep water from freezing for cows?": "Keeping livestock water",
     "how do I load cattle into a trailer?": "Loading cattle: calm",
     "how do I raise a steer for beef?": "Raising a steer",

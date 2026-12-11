@@ -310,6 +310,111 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # goats and sheep (a goat and sheep sweep, 2026-12-11: each went to the model), first: never a gestation for care
+    (r"\bhow often (?:should|do) (?:i|we|you) trim (?:my |the |a )?(?:goat|sheep)(?:'?s)? hooves\b",
+     "Hoof trimming: about every 4 to 8 weeks for goats (every 6 to 10 for sheep), more often on soft ground or past"
+     "ure, less on rocky ground. Trim when the hoof wall curls over the sole or the toes grow long. Watch for limpin"
+     "g or a foul smell between the toes (foot rot or scald)."),
+    (r"\bwhat (?:do|should) (?:goats|my goats|i feed (?:my )?goats|we feed (?:our )?goats) (?:eat|need)?\b",
+     "What goats eat: mostly browse and forage: brush, weeds, leaves, and good grass or mixed hay (about 3 to 4 perc"
+     "ent of their weight a day, 4 to 5 lb for a full-size goat). Loose goat minerals (with copper, never sheep mine"
+     "rals) and baking soda free-choice, clean water always. Grain only for milkers, late-pregnant does and growing "
+     "kids; bucks and wethers need little or none (too much causes urinary stones in males). Change feed slowly."),
+    (r"\bwhy (?:is|does) (?:my |the |a )?(?:goat|sheep|lamb|kid) (?:keep )?cough\w*\b",
+     "A coughing goat or sheep: dusty hay or bedding is the common harmless cause (a few coughs at feeding). With fe"
+     "ver (over about 103.5 F), runny nose, fast breathing or off feed, it's likely pneumonia: a vet and antibiotics"
+     " soon, especially in kids. A long dry cough with weight loss may be lungworm (a fecal test). Good ventilation "
+     "without drafts helps prevent it."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|help) (?:a |my )?(?:goat|sheep|lamb|kid) (?:with |that has |for )?bloat\b|\bhow (?:do|can|should) (?:i|we|you) treat bloat in (?:a |my )?(?:goat|sheep)\b|\b(?:my )?(?:goat|sheep) is bloated\b",
+     "Bloat in a goat or sheep: a tight, swollen left side, distress, grinding teeth: it can kill within hours. Call"
+     " the vet now. Meanwhile keep her standing and walking, massage the left side, and if you have it, drench with "
+     "a bloat treatment (poloxalene) or about 100 ml of vegetable oil. Free gas bloat may need a stomach tube. Cause"
+     "s: grain overload or wet, lush legumes; prevent with hay first and slow changes."),
+    (r"\bwhat is (?:enterotoxemia|overeating disease|entero)\b|\bcd ?(?:&|and) ?t\b",
+     "Enterotoxemia (overeating disease): bacteria (Clostridium perfringens type C and D) in the gut multiply after "
+     "a sudden rich meal (grain, lush pasture, a feed change) and release toxins; it often kills the best-fed kid or"
+     " lamb suddenly. Prevention is the CD&T vaccine: kids and lambs at about 4 to 6 weeks with a booster 3 to 4 wee"
+     "ks later, and adults once a year (does and ewes a month before birth to protect the young). Treatment is antit"
+     "oxin from the vet, fast."),
+    (r"\bwhy (?:is|are) (?:my |the |a )?(?:goats?|sheep) (?:losing|lose) (?:hair|its hair|their hair|fur|wool)\b",
+     "A goat losing hair: often lice or mites (itching, rubbing, a rough coat in winter), or a copper or zinc defici"
+     "ency (a fishtail bald tip on the tail, a faded coat, bald around the eyes: loose goat minerals with copper). A"
+     "lso ringworm (round, crusty patches; catching to people) or normal shedding in spring. Look closely in the hai"
+     "r along the back and neck for lice."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|get rid of|kill) lice (?:on|in) (?:my |the )?(?:goats?|sheep|cattle|cows)\b",
+     "Lice on goats or sheep: common in winter. Treat every animal in the group with a pour-on or dust labeled for t"
+     "hem (permethrin; ivermectin pour-on for sucking lice), then again in 2 weeks to catch the ones that hatched. F"
+     "ollow the label's milk and meat withdrawal times. Good feed and minerals help; lousy animals are often run dow"
+     "n."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b",
+     "A doe in heat (every 18 to 21 days, usually in fall and winter; lasting 12 to 36 hours): tail flagging (waggin"
+     "g), a slightly swollen, pink vulva with clear discharge, loud bleating, restless, off feed, and very intereste"
+     "d in a buck (a buck rag, a cloth rubbed on a buck and kept in a jar, makes her react). Breed her within the da"
+     "y."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) castrate (?:a |my |the )?(?:goat|buck(?:ling)?|kid|ram|lamb|ram lamb)\b|\bhow (?:do|can|should) (?:i|we|you) band (?:a |my )?(?:goat|buckling|ram lamb|lamb)\b",
+     "Castrating a goat kid or lamb: by banding (an elastrator ring over the scrotum above both testicles) between a"
+     "bout 1 and 4 weeks old for lambs; for goat kids many wait to 8 to 12 weeks so the urethra grows and urinary st"
+     "ones are less likely. Check both testicles are below the band. Give a tetanus shot (CD&T or tetanus antitoxin)"
+     " at the time. Older animals: a vet with a burdizzo or surgery."),
+    (r"\bwhat is (?:cae|caev|caprine arthritis)\b|\bcae in goats\b",
+     "CAE (caprine arthritis encephalitis): a goat virus with no cure, spread mainly from the doe to kids through co"
+     "lostrum and milk. Signs: swollen knees and arthritis in adults, a hard udder with little milk, and paralysis i"
+     "n young kids. Many infected goats show nothing. Prevent it by buying from tested-negative herds, testing yearl"
+     "y, and on positive farms pulling kids at birth and giving heat-treated colostrum and pasteurized milk."),
+    (r"\bwhy (?:is|does) (?:my |the )?(?:goat'?s?|cow'?s?) milk (?:taste )?(?:salty|off|bad)\b",
+     "Salty milk usually means mastitis (an udder infection), even a mild one with no lumps: test each half with a C"
+     "MT (California Mastitis Test) kit. Also late lactation, when milk naturally gets saltier. Off or goaty taste: "
+     "a buck nearby, slow cooling (chill it fast in ice water), dirty equipment, or certain weeds."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|cure|get rid of) mastitis in (?:a |my )?(?:goat|doe|cow|ewe|sheep)\b|\b(?:my )?(?:goat|doe|cow) has mastitis\b",
+     "Mastitis in a goat: a hot, hard, swollen half, clots or blood in the milk, or salty milk; she may run a fever."
+     " Strip the infected half out completely several times a day, keep her clean and dry, and call the vet for an a"
+     "ntibiotic (often an intramammary tube) and to culture the milk. Throw out milk for the full withdrawal time. A"
+     " cold, blue or black udder is gangrenous mastitis: an emergency."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my |the |our )?goats (?:from )?(?:escaping|getting out|jumping (?:the |over the )?fence)\b",
+     "Keeping goats in: they test everything. Woven wire or cattle/goat panels at least 4 feet tall (higher for jump"
+     "ers and Nigerians climb), posts tight with no gaps to squeeze through, and a hot wire on the inside at nose he"
+     "ight (about 12 inches) and one along the top. Nothing near the fence to climb on. Gates latched with a clip a "
+     "goat can't nose open. A lonely or hungry goat escapes most: keep two or more and enough browse."),
+    (r"\bcan (?:goats|sheep) (?:live|be kept|graze|be housed|be pastured) (?:together )?with (?:sheep|goats)\b|\bcan (?:i|we) keep (?:goats and sheep|sheep and goats) together\b",
+     "Goats and sheep together: yes, often, since one browses and the other grazes. But feed minerals for sheep wher"
+     "e the sheep can reach them: goat minerals have copper that poisons sheep, so put the goats' minerals up high o"
+     "r separate them at feeding. Rams and bucks may fight, and goats can bully. They share worms, so a combined wor"
+     "ming plan."),
+    (r"\bwhat (?:do|can|should) (?:i|we) do with (?:raw|fresh|my) (?:wool|fleece)\b|\bhow (?:do|can|should) (?:i|we|you) (?:clean|wash|scour) (?:raw wool|(?:a |my |the |raw )?fleece)\b",
+     "Raw wool: first skirt it: spread the fleece and pull off dirty, matted edges, belly wool and bits with hay in "
+     "them. Wash it in small batches in very hot water (140 F or more) with plenty of dish soap, letting it soak 20 "
+     "to 30 minutes without stirring or agitating (that felts it), then lift it, drain, and rinse in water of the sa"
+     "me temperature. Dry it flat in the shade. Then card it for spinning or felting, or sell it."),
+    (r"\bwhat is fly ?strike\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop|treat) fly ?strike\b|\bfly ?strike in (?:sheep|lambs|rabbits)\b",
+     "Fly strike: blowflies lay eggs in wet, dirty wool (often around the tail) and the maggots eat into the living "
+     "animal; it can kill within days. Signs: a sheep rubbing, twitching its tail, off alone, a damp, smelly patch. "
+     "Shear the area, remove every maggot, clean it, and treat with a fly strike product; call the vet if deep. Prev"
+     "ent with crutching (shearing around the tail) before summer, docked tails, worm control so droppings stay firm"
+     ", and daily checks in warm weather."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) dock (?:a |my |the )?(?:lamb'?s?'?|lambs'?) tails?\b|\bhow (?:do|can|should) (?:i|we|you) band (?:a |my )?lamb'?s? tail\b",
+     "Docking lambs' tails: with an elastrator band at 1 to 7 days old (and a tetanus shot or CD&T if the ewe wasn't"
+     " vaccinated). Leave the tail long enough to cover the vulva on a ewe lamb and the anus on a ram lamb: band at "
+     "the third joint, about where the bare skin under the tail ends. Too short causes prolapse. Hair sheep breeds d"
+     "on't need docking."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) raise (?:a )?(?:bottle|orphan) (?:lamb|kid|calf)\b|\bhow (?:do|can|should) (?:i|we|you) bottle (?:feed|raise) (?:a )?lamb\b",
+     "A bottle lamb: colostrum first, within its first hours (from the ewe, frozen, or a colostrum replacer), about "
+     "10 percent of its weight in the first day. Then lamb milk replacer (not calf or goat replacer), warm, from a l"
+     "amb nipple: about 4 feedings a day of 6 to 10 oz to start, rising to 3 feedings of up to 16 oz, about 15 to 20"
+     " percent of its body weight a day in all. Offer creep feed, hay and water from the first week, and wean at abo"
+     "ut 6 to 8 weeks when it's eating well. Keep it warm and dry."),
+    (r"\bwhat is pregnancy toxemia\b|\b(?:pregnancy toxemia|ketosis) in (?:sheep|ewes|goats|does)\b",
+     "Pregnancy toxemia (ketosis): in the last 4 to 6 weeks before lambing or kidding, a ewe or doe carrying twins o"
+     "r triplets can't eat enough energy and breaks down fat too fast. Signs: off feed, standing apart, wobbly, grin"
+     "ding teeth, blind-seeming, then down. Call the vet. Give propylene glycol (about 60 ml twice a day) by drench "
+     "while you wait. Prevent with good hay and some grain in late pregnancy, more for fat or thin ones."),
+    (r"\bwhat (?:breed of )?sheep(?: breed)? (?:is|are) best for (?:a )?(?:small )?(?:farm|homestead)\b|\bwhat(?:'s| is) the best sheep breed for (?:a )?(?:small )?(?:farm|homestead)\b",
+     "Sheep for a small farm: hair sheep need no shearing and resist parasites well: Katahdin, Dorper, St. Croix (me"
+     "at). For wool: Romney, Corriedale, Shetland (small, hardy, fine fleece), Icelandic (dual purpose). Dual purpos"
+     "e: Dorset, Romney. Pick by what you want (meat, wool or both) and your climate; start with ewes and rent or bo"
+     "rrow a ram."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) wean (?:my |the |our )?(?:goat )?kids\b|\bwhen (?:should|do|can) (?:i|we|you) wean (?:goat )?kids\b",
+     "A kid is weaned at 8 to 12 weeks, once a kid eats hay and grain well, at 2 to 3 times its birth weight; buck k"
+     "ids are separated from does by about 8 weeks, since they can breed that young."),
     # pigs and cattle (a pig and cattle sweep, 2026-12-11: each went to the model), first: a gestation is never the
     # answer to a care question
     (r"\bwhat (?:do|should) (?:i|we|you) feed (?:my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b|\bwhat do (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) eat\b",
@@ -388,11 +493,12 @@ STOCK = (
      "ollen left side (bloat), diarrhea, coughing or fast breathing, limping, a drop in milk, or a fever (normal is "
      "about 101.5 F). A downer cow, bloat, hard breathing or calving trouble: call the vet now."),
     (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep|pig) (?:a )?(?:shot|injection|vaccine)\b",
-     "Giving a cow a shot: read the label for the route (under the skin, SC, or into the muscle, IM) and dose. Restr"
-     "ain her in a chute or headgate. Give it in the neck, in the triangle in front of the shoulder (never the hind "
-     "leg or rump; it damages the meat). SC: tent the skin and slide the needle in under it. IM: a sharp jab straigh"
-     "t in, about 1 to 1.5 inches. A clean needle each animal, under 10 ml per spot. Keep the label's slaughter with"
-     "drawal time."),
+     "Giving a shot to a cow, goat or sheep: read the label for the route (under the skin, SC, or into the muscle, I"
+     "M) and dose by weight. Restrain it (a chute or headgate for cattle; a stanchion or someone holding a goat). Gi"
+     "ve it in the neck, in the triangle in front of the shoulder (never the hind leg or rump; it damages the meat)."
+     " SC: tent the skin and slide the needle in under it. IM: a sharp jab straight in. Needles: about 16 to 18 gaug"
+     "e, 1 to 1.5 inch for cattle; 20 to 22 gauge, 3/4 to 1 inch for goats and sheep. A clean needle each animal, un"
+     "der 10 ml per spot for cattle (less for goats). Keep the label's milk and slaughter withdrawal times."),
     (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:the )?(?:water|water tank|trough|stock tank) from freezing(?: for (?:my |the )?(?:cows|cattle|horses|livestock|goats|animals))?\b",
      "Keeping livestock water open in winter: a stock tank heater (a floating or sinking de-icer, with its cord out "
      "of reach of chewing and a GFCI outlet), a heated waterer, or an insulated tank with a lid. Off-grid: a big bla"
@@ -788,7 +894,9 @@ HENS = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`STOCK`: first, pigs and cattle (feed, scraps, fences, heat, sickness,
+    """Pure logic. The herd's care his words ask (`STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
+    wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
     beef steer, breeds, moving pigs, pigs in winter); then goats and sheep in winter and horse blankets; then
     how often to milk goats, a pregnant doe, goat
