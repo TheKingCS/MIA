@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2409 files, 495,917 lines; 2409 files describe themselves; 26,021 of 26,167 classes and functions are documented.
+2410 files, 496,081 lines; 2410 files describe themselves; 26,025 of 26,171 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 273,296 lines; 12,574 of 12,652 classes and functions documented
+908 files, 273,391 lines; 12,574 of 12,652 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1082 files, 137,134 lines; 11,007 of 11,075 classes and functions documented
+1083 files, 137,203 lines; 11,011 of 11,079 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1683,6 +1683,7 @@
 - `tests/test_kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9): the pantry is the materials; "I Made This" takes what the batches used out of it, and what runs out goes on the grocery list.
 - `tests/test_kitchen_manager.py`: Unit tests for core.kitchen_manager. Isolates _DATA_DIR/the four per-record-type file constants into a tmp_path scratch area, same monkeypatch pattern as test_real_estate_manager.py's isolated_paths.
 - `tests/test_kitchen_module.py`: Unit tests for modules.kitchen.module's pure row formatters — no Qt event loop needed, same shape as tests/test_budget_module.py.
+- `tests/test_kitchen_sweep_two.py`: A kitchen sweep (2026-12-11): forty canning, fermenting, baking, storing and cooking questions went through whole turns with a stubbed model; 12 had gone to the model. Each now reaches core/kitchen_making's last rows (sauerkraut gone slimy, soft pickles, dense bread, blanching before freezing, flour
 - `tests/test_knowledge_ids.py`: Every knowledge entry in work/knowledge/ has its own id: two sessions working at once can each write the next number, and a merge then brings both in (found 2026-11-07: seven pairs). Renumber the newer one when this fails.
 - `tests/test_knowledge_pack_delete.py`: Deleting a Knowledge pack from the web (core/reference_library_manager.delete_confirmed): only once its name is typed, as the desktop asks, because the file is gone for good.
 - `tests/test_knowledge_pictures.py`: Pictures in Knowledge articles (core/reference_library_manager.article_images): which <img> tags become pictures fetched from the pack, resolved against the article's own path.

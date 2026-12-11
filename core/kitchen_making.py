@@ -11,7 +11,9 @@ bone broth, cooked rice kept and chicken pieces baked; and (a preservation sweep
 jar gone bad (never tasted; botulism's signs in a person are an emergency), headspace, canning without a pressure
 canner (high-acid only) and honey's shelf life; and (a cooking sweep, 2026-12-10) food left out, refreezing
 meat, thawing a turkey, hard-boiled eggs, freezing milk, bread rising faster, corn on the cob, raw meat in the
-fridge, brown sugar, gravy, venison tender, rice per person and a sourdough starter's smell.
+fridge, brown sugar, gravy, venison tender, rice per person and a sourdough starter's smell; and (a kitchen sweep,
+2026-12-11, the last rows) sauerkraut and soft pickles gone wrong, dense bread, blanching before freezing, flour and
+rice stored long-term, water-glassed eggs, jam without pectin, ghee, kombucha, a smoked brisket and a sharpened knife.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
@@ -268,6 +270,85 @@ RULES = (
      "brittle; herbs low, 95 to 115 F for 1 to 4 hours, until they crumble. Meat and jerky are their own (heated to "
      "160 F first): ask \"how long does jerky take?\". Cool and jar them; beads of moisture in the first week mean dry "
      "them more."),
+    # a kitchen sweep (2026-12-11: 12 of 40 went to the model), each by its subject, the safety in the answer
+    (r"\b(?:sauerkraut|kraut|kimchi|fermented \w+)\b[^?]*\b(?:slimy|slime|soft|mushy|pink|moldy|mold)\b",
+     "Sauerkraut gone wrong (the National Center for Home Food Preservation's causes): slimy or rotten-smelling kraut "
+     "fermented too warm (above 75 F), with too little salt, or not kept under the brine. Throw it out: don't taste "
+     "it. Soft kraut: too little or uneven salt, too warm, or air pockets. Pink: yeast, from too much or uneven salt or "
+     "a poor cover; pink and slimy, throw it out. Next batch: weigh the salt (about 3 tablespoons per 5 lb of cabbage), "
+     "pack it down so the brine covers it, and ferment at 70 to 75 F (60 to 65 F is slower and crisper)."),
+    (r"\bpickles?\b[^?]*\b(?:soft|mushy|limp|hollow|not crunchy|not crisp|aren'?t crunchy|aren'?t crisp)\b|"
+     r"\b(?:keep|make) (?:my )?pickles? (?:crunchy|crisp)\b",
+     "Soft pickles, by the usual causes: the blossom end left on (it holds an enzyme that softens them: cut 1/16 inch "
+     "off it), cucumbers that weren't fresh (pickle within 24 hours of picking, pickling varieties, not slicers), "
+     "vinegar too weak, or processed too long. For crisper ones: ice-water soak the cucumbers 4 to 5 hours, add "
+     "calcium chloride (Pickle Crisp) by its label, or use the tested low-temperature pasteurization (180 to 185 F for "
+     "30 minutes, watched with a thermometer). Never cut the vinegar or skip processing to keep them crisp. Fermented "
+     "pickles that go soft and slimy have spoiled: throw them out."),
+    (r"\b(?:bread|loaf|loaves|sourdough|rolls)\b[^?]*\b(?:dense|heavy|gummy|brick|didn'?t rise|not rising|won'?t rise|"
+     r"flat)\b",
+     "Dense bread, by the usual causes: too much flour (scoop it and a cup can weigh 30% extra: spoon and level, or "
+     "weigh about 120 to 125 g a cup), not kneaded enough (stretch a piece thin: it should go see-through without "
+     "tearing), under-proofed (a poke should spring back slowly, not at once) or over-proofed (it sinks), a cold room "
+     "(rising wants 75 to 80 F), or dead yeast. Test yeast in 110 F water with a pinch of sugar: foamy in 10 minutes "
+     "is alive. Water over 130 F kills it. Whole wheat is heavier by nature: swap in half white flour, or add vital "
+     "wheat gluten."),
+    (r"\bblanch\w*\b[^?]*\b(?:before|to|for) freez\w*\b|\bdo (?:i|you|we) (?:need|have) to blanch\b",
+     "Blanching before freezing: yes for most vegetables. It stops the enzymes that turn them dull, tough and "
+     "off-tasting in the freezer. Boil, then plunge into ice water for the same time, drain and freeze: green beans 3 "
+     "minutes, broccoli 3, peas 1 1/2, carrots (sliced) 2, corn cut off the cob 4, corn on the cob 7 to 11 by size, "
+     "greens 2. Under-blanching is worse than none. Peppers, onions and herbs freeze raw; tomatoes for cooking can "
+     "too."),
+    (r"\b(?:store|storing|keep|keeping)\b[^?]*\bflour\b[^?]*\b(?:long[- ]term|for years|a long time|prepper|emergency)\b",
+     "Storing flour long-term: white flour keeps about a year in a cool pantry; whole wheat only 1 to 3 months (its "
+     "oil goes rancid), 6 months or more frozen. For longer: freeze it 3 days first (kills weevil eggs), then seal it "
+     "in mylar bags with oxygen absorbers inside food-grade buckets, kept cool, dry and dark, off a concrete floor: "
+     "several years for white flour. Better still for the long haul: whole wheat berries keep 25 years or more the same "
+     "way, and you grind them as you need flour."),
+    (r"\b(?:store|storing|keep|keeping)\b[^?]*\brice\b[^?]*\b(?:long[- ]term|for years|a long time|prepper|emergency)\b",
+     "Storing rice long-term: white rice sealed in mylar bags with oxygen absorbers, inside food-grade buckets, kept "
+     "under 70 F, dry and dark, off a concrete floor, keeps 25 to 30 years (Brigham Young University's tests). Brown "
+     "rice keeps only 6 months to a year (its oil goes rancid): keep it frozen or eat it first. Never seal anything "
+     "moist with oxygen absorbers: they're for dry foods only."),
+    (r"\bwater ?glass\w*\b[^?]*\beggs?\b|\beggs?\b[^?]*\b(?:pickling lime|in lime|water ?glass)\b",
+     "Water glassing eggs (an old method, not tested by the USDA): 1 oz of pickling lime (calcium hydroxide) by weight "
+     "per quart of water. Only fresh, clean, uncracked eggs that were never washed (the bloom seals them), set pointy "
+     "end down in a food-grade glass, crock or bucket, covered completely by the lime water, lidded, kept cool and dark. "
+     "Folks report 12 to 18 months. Rinse before using, crack each into its own bowl first, and throw out any that "
+     "smells off. Pierce the shell before boiling or it may crack. Lime is caustic: wear gloves and keep it out of your "
+     "eyes."),
+    (r"\b(?:jam|jelly|preserves|marmalade)\b[^?]*\b(?:without|no|w/?o) pectin\b",
+     "Jam without pectin, the long-boil way: crush the fruit, add sugar (about 3/4 cup per cup of fruit; less and it "
+     "may not set or keep) and lemon juice for low-pectin fruit (strawberries, peaches, cherries), and boil hard, "
+     "stirring, until it gels: 220 F, or 8 F above water's boiling point at your altitude, or a spoonful on a frozen "
+     "plate wrinkles when pushed. Apples, cranberries, currants, gooseberries and citrus have the most pectin of their "
+     "own. Jar it hot with 1/4 inch headspace and process in a boiling water bath by a tested recipe's time, adjusted "
+     "for altitude."),
+    (r"\b(?:make|making)\b (?:my own |homemade |some )?(?:ghee|clarified butter)\b",
+     "Ghee: melt unsalted butter over low heat and let it simmer gently, 15 to 25 minutes for a pound. It foams, then "
+     "goes quiet as the water cooks off; the milk solids sink and turn golden brown, and it smells nutty. Strain it "
+     "through cheesecloth into a clean, dry jar. Keep water out of the pan (it spatters hot fat). It keeps a few weeks "
+     "covered at room temperature, months in the fridge. Never home-can butter or ghee: there's no tested safe process."),
+    (r"\b(?:make|making|brew|brewing)\b (?:my own |homemade |some )?kombucha\b",
+     "Kombucha: brew a gallon of sweet tea (8 tea bags, black or green, and 1 cup of sugar), cool it to room "
+     "temperature, then add a SCOBY and 2 cups of kombucha from the last batch (its acid protects the new one from "
+     "mold). Cover it with tight cloth and keep it at 68 to 78 F for 7 to 14 days, until it's tart. Use a glass jar, "
+     "never metal or glazed pottery (the acid can pull lead from a glaze). Dry, fuzzy spots on top (green, blue, black "
+     "or white fuzz) are mold: throw it all out, SCOBY too. Bottled for fizz, it builds pressure: use pressure-rated "
+     "bottles, open one daily, and refrigerate once fizzy, as they can burst."),
+    (r"\bhow (?:do|can|should|would) (?:i|we|you) smoke (?:a |the |my )?brisket\b(?![^?]*\b(?:temp\w*|done|internal|to)\b)",
+     "Smoking a brisket: a whole packer (12 to 14 lb), fat trimmed to about 1/4 inch, rubbed with salt and coarse "
+     "pepper. Smoker at 225 to 250 F, about 1 to 1 1/2 hours a pound. It stalls around 150 to 170 F inside for hours; "
+     "wrap it in butcher paper or foil to push through. It's safe well before then, but it's tender at 195 to 205 F, "
+     "when a probe slides in like butter. Rest it wrapped 1 to 2 hours (a dry cooler), then slice across the grain. "
+     "Keep the smoker at 225 F or more so the meat clears the danger zone (40 to 140 F)."),
+    (r"\bsharpen\w*\b[^?]*\b(?:knife|knives)\b(?![^?]*\b(?:pocket|hunting|axe|mower|chisel|scissors)\b)",
+     "Sharpening a kitchen knife on a whetstone: soak it if it's a water stone, start on the coarse side (about 1000 "
+     "grit), and hold the blade at 15 to 20 degrees (about two stacked coins under the spine). Sweep the edge across "
+     "the stone, heel to tip, until you can feel a small burr along the whole length on the other side; do the other "
+     "side the same, then finish on the fine side (3000 to 6000) with lighter strokes. Hone it on a steel between "
+     "sharpenings. Keep your fingers flat on the blade's face, test on paper, never your thumb. Serrated knives need a "
+     "tapered rod."),
 )
 
 

@@ -4904,6 +4904,20 @@ _OWN_TOOLS = (
                               r"(?:can|could) you help (?:me )?with (?:on|for|about|in)(?: the| my| our)?|what (?:all )?do you "
                               r"have (?:on|about|for)) (?![^?]*\b(?:why|how|what|when|where|and|or)\b)[a-z' -]{3,30}?"
                               r"\s*[?.!]*\s*$", re.I), True),  # "teach me about" is her courses' (never this)
+    # a kitchen sweep (2026-12-11: 12 of 40 went to the model); core/kitchen_making's last rows decide
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"why (?:is|are|did) (?:my |the )?(?:sauerkraut|kraut|kimchi) (?:so |turn |go |get |turning |going )?(?:slimy|soft|mushy|pink)"
+                               r"|why (?:are|did) (?:my |the )?pickles (?:so |turn |go |get )?(?:soft|mushy|limp|hollow)|how (?:do|can|should) (?:i|we|you) keep (?:my )?pickles (?:crunchy|crisp)"
+                               r"|why (?:is|was) my (?:bread|loaf|sourdough) (?:so )?(?:dense|heavy|gummy)"
+                               r"|(?:do|should) (?:i|we|you) (?:need to |have to )?blanch (?:vegetables|veggies|[a-z]+(?: beans)?) before freezing(?: (?:them|it))?"
+                               r"|how (?:do|can|should) (?:i|we|you) store (?:flour|rice|white rice) (?:long[- ]term|for years|for a long time)"
+                               r"|how (?:do|can|should) (?:i|we|you) water ?glass (?:eggs|my eggs)"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:jam|jelly|preserves) without pectin"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:ghee|clarified butter)"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|brew) kombucha"
+                               r"|how (?:do|can|should) (?:i|we|you) smoke (?:a |the )?brisket"
+                               r"|how (?:do|can|should) (?:i|we|you) sharpen (?:a |my |the )?(?:kitchen |chef'?s? )?knife"
+                               r")\s*[?.!]*\s*$", re.I), True),
     # putting food by and making it (core/kitchen_making, a sweep 2026-12-02: each went to the model); the table decides
     # specific shapes only: "quit smoking", water for the chickens and a jar of honey are never these (the suite)
     # everyday cooking and keeping (a cooking sweep, 2026-12-10: each went to the model), only these shapes
