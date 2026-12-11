@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2428 files, 499,625 lines; 2428 files describe themselves; 26,101 of 26,247 classes and functions are documented.
+2429 files, 499,839 lines; 2429 files describe themselves; 26,104 of 26,250 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 275,669 lines; 12,575 of 12,653 classes and functions documented
+908 files, 275,818 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1101 files, 138,469 lines; 11,086 of 11,154 classes and functions documented
+1102 files, 138,534 lines; 11,089 of 11,157 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1757,6 +1757,7 @@
 - `tests/test_memory_manager.py`: Unit tests for core.memory_manager.MemoryManager — docs/ROADMAP.md milestone v0.17, Memories. Isolates every underlying manager's data dir into a tmp_path scratch area, same monkeypatch pattern as test_trip_manager.py's isolated_paths, since MemoryManager aggregates across Expedition/Trip/Waypoint/J
 - `tests/test_memory_provenance.py`: LS-02 (DEC-0281, Prompt 21): his memories say how they're known (where they came from, how, when he confirmed them, when they hold), older ones read as unknown rather than guessed, and the history and links declare the same contract; and Q-112's one-time removal on the phone of the PC's own files th
 - `tests/test_memory_vault.py`: The memory vault (core/memory_vault.py): the phone's camera roll read by fingerprint, sent to the home computer in pieces that resume, checked there, and only ever offered for removal once the computer confirms it holds each file.
+- `tests/test_mending_sweep.py`: A mending sweep (2026-12-11): forty mending, sewing, leather and homemade-goods questions through whole turns.
 - `tests/test_message_kind.py`: Intent before action, watched first: what kind of message it is, sorted in code (core/message_kind.py, T-0009).
 - `tests/test_mia_coder.py`: MIA's own coder and her shadow attempts (DEC-0074, core/mia_coder.py): no tools, only the files the task lists, never a protected one, graded by the lab's own check, never merged.
 - `tests/test_mia_voice.py`: MIA's voice (DEC-0029, docs/design/MIA_VOICE.md): what she writes on her own never guilts the person (DEC-0014).

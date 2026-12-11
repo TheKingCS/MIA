@@ -14,6 +14,11 @@ mineral oil's safety, sharpening a carving knife and a gouge, turning a bowl, a 
 one, keeping wood from cracking, sealing end grain, moisture content and a meter, making a cutting board, a panel
 glue-up, food-safe glue, sanding and grits, polyurethane, tearout, a hand plane, jointing and flattening, table saw
 kickback and a riving knife, a bowl without a lathe, woodburning, milling a log and stabilizing spalted wood.
+And (a mending sweep, 2026-12-11, `MEND_HOW`, checked before them) patching clothes and gloves, darning, hemming, a
+zipper, threading and unjamming a sewing machine, a straight seam, a ripped seam, waterproofing boots and a jacket, a
+tent's hole, repairing and resoling boots, leather's care, sharpening scissors, a granny square, a rag rug, a snag, an
+unshrunk sweater, a backpack strap, a canvas tarp, a feed sack tote, soap with lye (the safety first), lip balm, a salve
+and cordage from plants.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
 """
@@ -198,6 +203,127 @@ RULES = (
      "torch until lead-free solder touched to the joint is drawn in all around (flux and solder rated for drinking "
      "water). Wipe it, let it cool undisturbed. A heat shield behind it near wood, a fire extinguisher at hand, and "
      "check the joint and the wall behind it for smoldering for 30 minutes or more afterwards."),
+)
+
+
+# Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
+# route; safety in the answer (lye's)
+MEND_HOW = (
+    (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\b(?:jeans|pants|trousers|overalls|jacket|coat|"
+     r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b",
+     "Patching clothes: trim loose threads, then cut a patch of sturdy matching fabric (denim for jeans, canvas for work "
+     "clothes) an inch bigger than the hole all round. Inside the garment for a neat look, outside for a tough one. Pin "
+     "it, then stitch around the edge, and on a machine run rows of straight stitches back and forth across the worn "
+     "area to reinforce it. An iron-on patch, stitched round its edge too, is the quick way. Gloves: leather patches "
+     "sewn with waxed thread and a glover's needle."),
+    (r"\bdarn\w*\b|\b(?:fix|mend|patch|repair)\w*\b[^?]*\bhole\w*\b[^?]*\b(?:socks?|sweaters?|wool)\b",
+     "Darning a sock or sweater: wool yarn like the garment's and a blunt darning needle, with a darning egg (or a "
+     "lightbulb or orange) inside. Run lines of stitches across the hole, catching good fabric beyond it, then weave "
+     "lines the other way over and under them, like a little loom, until it's filled. Keep it loose so it doesn't "
+     "pucker."),
+    (r"\bhem\w*\b[^?]*\b(?:pants|jeans|trousers|skirt|dress|curtains?)\b|\b(?:shorten\w*)\b[^?]*\b(?:pants|jeans|trousers)\b",
+     "Hemming pants: put them on with the shoes you'll wear, and pin the length you want. Off, measure that all round, "
+     "cut leaving 1 1/2 in, fold up 1/2 in and press, then fold up 1 in more and press. Stitch near the inner fold by "
+     "machine, or by hand with a blind hem stitch so it doesn't show. For jeans, keep the original hem by folding it up, "
+     "stitching right below it, and folding the extra inside."),
+    (r"\bzippers?\b[^?]*\b(?:fix\w*|broken|stuck|split\w*|off track|replace\w*|separat\w*)\b|\b(?:fix\w*|replace\w*)\b[^?]*\bzippers?\b",
+     "A zipper: stuck, rub graphite pencil, soap or wax on the teeth and work it gently. Splitting open behind the "
+     "slider: the slider is worn, so squeeze its back end slightly with pliers, or fit a new slider (kits are cheap). "
+     "Missing teeth or a torn tape: replace it. Unpick the old one with a seam ripper, pin the new one where it was, "
+     "and stitch it in with a zipper foot, close to the teeth. Jackets and boots: a tailor or shoe shop does it cheap."),
+    (r"\bthread\w*\b[^?]*\bsewing machine\b|\bsewing machine\b[^?]*\bthread\w*\b",
+     "Threading a sewing machine: presser foot up (it opens the tension discs), needle at its highest. Spool on the pin, "
+     "then follow the numbered path on the machine: the top guide, down and up through the tension channel, through "
+     "the take-up lever's eye, down to the needle, threading it front to back. Wind and drop in the bobbin by the "
+     "manual, then hold the top thread and turn the wheel toward you to bring the bobbin thread up."),
+    (r"\bsewing machine\b[^?]*\b(?:jam\w*|bunch\w*|nest\w*|skip\w*|break\w*|tangl\w*|loops?)\b",
+     "A sewing machine jamming or bunching underneath: nearly always the top thread, not the bobbin. Rethread the top "
+     "with the presser foot up so the thread seats in the tension discs. Then: a new needle of the right size for the "
+     "fabric (a dull or bent one skips and jams), the bobbin in the right way, lint cleaned from under the plate, and "
+     "hold both threads back for the first few stitches."),
+    (r"\b(?:sew\w*)\b[^?]*\bstraight (?:seam|line)\b|\bstraight seam\b",
+     "Sewing a straight seam: line the fabric's edge up with the seam guide on the throat plate (5/8 in is usual), not "
+     "the needle. Let the machine feed the fabric, with your hands guiding, not pulling. Go slow, backstitch a few "
+     "stitches at each end to lock it, and press the seam open after."),
+    (r"\b(?:fix|repair|mend|sew)\w*\b[^?]*\b(?:ripped|split|torn|open|burst) seam\b|\bseam\b[^?]*\b(?:ripped|split|came apart|open)\b",
+     "A ripped seam: turn it inside out, pin the two sides back together along the old stitch line, and sew over it by "
+     "machine, starting and ending half an inch into good stitching. By hand, a backstitch or ladder stitch with "
+     "doubled thread. A seam that keeps splitting is too tight: let it out or add a gusset."),
+    (r"\bwaterproof\w*\b[^?]*\b(?:boots?|shoes?)\b",
+     "Waterproofing boots: clean and dry them first. Smooth leather, a wax (Sno-Seal, beeswax blends) warmed in with a "
+     "hairdryer and worked into the seams and welt; oiled leather, the maker's oil; suede and fabric boots, a spray "
+     "made for them. Let it soak in overnight. Redo it when water stops beading. Wax darkens light leather."),
+    (r"\bwaterproof\w*\b[^?]*\b(?:jacket|coat|rain ?gear|gore[- ]?tex)\b|\b(?:re-?proof\w*)\b",
+     "Re-waterproofing a jacket: wash it first with a tech wash (regular detergent strips the coating), then a "
+     "wash-in or spray-on DWR treatment, and a low tumble dry or warm iron to set it: heat brings an old finish back "
+     "too. Waxed cotton gets rewaxed by rubbing in bar wax and warming it with a hairdryer."),
+    (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\btent\b|\btent\b[^?]*\b(?:hole|tear|rip)\w*\b",
+     "Fixing a hole in a tent: clean and dry the spot, then a repair tape for the fabric (Tenacious Tape and the like), "
+     "rounded at the corners, on both sides if you can. A bigger tear: seam grip or a tent repair kit's patch glued on. "
+     "Mesh gets a mesh patch. Seal the seams with seam sealer while you're at it."),
+    (r"\b(?:repair\w*|fix\w*|resol\w*|re-?sol\w*)\b[^?]*\b(?:boots?|shoes?)\b|\b(?:boots?)\b[^?]*\b(?:sole|resol\w*)\b",
+     "Repairing boots: a sole coming loose, a contact cement or shoe adhesive (Shoe Goo, Barge) on both clean surfaces, "
+     "clamped overnight. Stitching undone: waxed thread and two needles through the old holes. Worn-through soles on "
+     "welted boots (stitched round the edge, like work boots) can be resoled by a cobbler, often for a third of new "
+     "boots' price; glued boots usually can't."),
+    (r"\b(?:clean\w*|condition\w*)\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:clean\w*|condition\w*)\b",
+     "Cleaning and conditioning leather: brush off dirt, then wipe with a damp cloth and a little saddle soap, worked "
+     "into a lather and wiped off. Let it dry slowly away from heat. Then a thin coat of conditioner (neatsfoot oil, "
+     "mink oil, or a leather balm), rubbed in and buffed after an hour. Test on a hidden spot first; oil darkens it. Not "
+     "too often: dried-out leather cracks, but over-oiled goes limp."),
+    (r"\bsharpen\w*\b[^?]*\bscissors\b|\bscissors\b[^?]*\bsharpen\w*\b",
+     "Sharpening scissors: open them and run each blade's bevel (the angled edge only, never the flat inside) along a "
+     "whetstone or a fine file, a few strokes from the pivot toward the tip at the same angle. Then close them a few "
+     "times to knock off the burr. In a pinch, cutting folded aluminum foil a few times touches them up."),
+    (r"\bcrochet\w*\b",
+     "Crocheting a granny square: a size H (5 mm) hook and worsted yarn. Chain 4 and join into a ring. Round 1: chain "
+     "3 (counts as a stitch), 2 double crochet into the ring, chain 2; then (3 double crochet, chain 2) three more "
+     "times, and join. Each round: in each corner chain-space work 3 dc, chain 2, 3 dc, and 3 dc in the spaces along "
+     "the sides. A video for the first square helps more than words."),
+    (r"\brag rugs?\b",
+     "A rag rug, the easy way: cut old sheets or clothes into strips 1 to 2 in wide, join them end to end, and braid "
+     "three strips into a long braid. Coil it flat and lace or stitch each round to the one before with heavy thread, "
+     "keeping it flat (ease the curves). Or crochet the strips with a big hook, or weave them on a frame."),
+    (r"\b(?:snag\w*|pull\w*|pulled thread)\b[^?]*\b(?:sweater|knit\w*)\b",
+     "A snag in a sweater: never cut it. Gently stretch the fabric around it to ease the extra yarn back into the "
+     "stitches, then push the loop to the inside with a crochet hook or a needle threader, and knot it there if it's "
+     "long."),
+    (r"\b(?:unshrink\w*|shrunk|shrank)\b[^?]*\b(?:sweater|wool)\b|\b(?:shrink|stretch)\w*\b[^?]*\b(?:sweater|wool)\b[^?]*\bback\b",
+     "Unshrinking a wool sweater: soak it 30 minutes in lukewarm water with a good squirt of hair conditioner or baby "
+     "shampoo (it relaxes the fibers). Don't rinse: press the water out in a towel, then gently stretch it to size and "
+     "lay it flat to dry, pinned or weighted. Felted wool won't fully come back."),
+    (r"\b(?:fix|repair|sew|mend)\w*\b[^?]*\b(?:backpack|bag|pack)\b[^?]*\bstraps?\b|\bstraps?\b[^?]*\b(?:torn|ripped|broke)\b",
+     "Fixing a torn backpack strap: heavy upholstery or nylon thread and a strong needle (or a sewing awl). Stitch the "
+     "strap back on through all layers in a box with an X through it, the way it was made, over a backing patch of "
+     "webbing or canvas if the fabric's torn. Melt cut nylon ends with a lighter so they don't fray."),
+    (r"\b(?:make|sew)\w*\b[^?]*\bcanvas tarp\b|\bcanvas tarp\b",
+     "A canvas tarp: heavy cotton canvas (10 to 12 oz) or duck, hemmed all round with a double fold, and grommets every "
+     "2 ft set with a grommet kit, with corner patches for strength. Waterproof it with a canvas waterproofing or a wax "
+     "and linseed mix rubbed in, warmed and dried well. Bought poly tarps are cheaper; canvas breathes and lasts."),
+    (r"\b(?:sew|make)\w*\b[^?]*\bfeed sack\b|\bfeed sack (?:bags?|totes?)\b",
+     "A tote from a feed sack: wash it, cut off the bottom stitching, turn it inside out, and fold the bottom over 1 in "
+     "twice and sew it closed. Box the bottom corners (flatten each corner into a triangle and stitch across about 2 in "
+     "from the point). Fold the top inside and stitch, and sew on handles cut from the leftover or webbing. A walking "
+     "foot and a longer stitch keep the woven plastic from bunching."),
+    (r"\b(?:make|making)\b[^?]*\b(?:lye |cold process |homemade )?soap\b(?![^?]*\bwithout lye\b)",
+     "Making soap (cold process): lye (sodium hydroxide) is dangerous: goggles, gloves and long sleeves, good air, kids "
+     "and pets away, and always pour lye into water, never water into lye. Use a lye calculator for your oils (olive, "
+     "coconut and lard or tallow are classic), weigh everything by the gram, mix the cooled lye solution into the "
+     "melted oils, stick-blend to trace, pour into a mold, and cure the bars 4 to 6 weeks. Melt-and-pour skips the lye."),
+    (r"\b(?:make|making)\b[^?]*\blip balm\b",
+     "Lip balm: equal parts by weight beeswax, a solid butter (shea or cocoa) and a liquid oil (olive, coconut or "
+     "sweet almond). Melt together gently in a double boiler, add a drop of vitamin E, pour into tubes or tins, and let "
+     "it set. More beeswax makes it firmer. Keep flavors to food-safe ones."),
+    (r"\b(?:make|making)\b[^?]*\b(?:salve|balm|ointment)\b",
+     "A salve: infuse dried herbs (calendula, plantain, comfrey for the skin's outside) in olive oil, gently warm for a "
+     "few hours or sitting 4 to 6 weeks, then strain. Melt in about 1 oz of beeswax per cup of oil, test a spoonful "
+     "cooled in the freezer for firmness, and pour into tins. Dried herbs only (fresh ones can grow mold). It's for "
+     "scrapes and dry skin; deep or infected wounds need a doctor."),
+    (r"\bcordage\b|\b(?:make|making|twist\w*)\b[^?]*\b(?:rope|string|twine)\b[^?]*\b(?:plants?|bark|grass|fibers?|nettle|yucca)\b",
+     "Making cordage from plants: strip long fibers from dried stinging nettle, dogbane, milkweed, yucca leaves or the "
+     "inner bark of basswood or cedar. Take a bundle, twist it until it kinks at the middle, then reverse wrap: hold the "
+     "kink and twist each half away from you, then lay one over the other toward you, over and over, adding fibers as "
+     "they thin. It makes strong two-ply cord."),
 )
 
 
@@ -389,10 +515,10 @@ def _quilt_prices(context) -> str:
 
 
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for his country. The craft or trade's first steps his words ask about (`WOOD_HOW` first, then
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
     `RULES`: an answer, or a function of his context for one with money in it), or None."""
     said = str(words or "")
-    for pattern, answer in WOOD_HOW + RULES:  # the wood shop's narrow rows first (2026-12-11)
+    for pattern, answer in MEND_HOW + WOOD_HOW + RULES:  # mending, then the wood shop's narrow rows first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

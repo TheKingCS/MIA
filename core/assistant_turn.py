@@ -4945,6 +4945,29 @@ _OWN_TOOLS = (
                                   r"find|stop) (?:a |my |the )?hydraulic leak)\s*[?.!]*\s*$", re.I), True),
     # crafts and trades (core/craft_rules, a sweep 2026-12-02: each went to the model): specific shapes only
     # the wood shop (a woodworking sweep, 2026-12-11: 29 of 40 went to the model); core/craft_rules.WOOD_how (?:do|can|should) (?:i|we|you)  decides
+    # mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model); craft_rules.MEND_how (?:do|can|should) (?:i|we|you)  decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we|you) (?:fix|patch|repair|mend) (?:a )?(?:hole|tear|rip) in (?:my |a |the )?(?:jeans|pants|jacket|coat|shirt|sweater|socks?|tent|work gloves|gloves)"
+                              r"|how (?:do|can|should) (?:i|we|you) patch (?:my )?(?:jeans|work gloves|gloves|a jacket)"
+                              r"|how (?:do|can|should) (?:i|we|you) darn (?:a |my )?(?:socks?|sweater)"
+                              r"|how (?:do|can|should) (?:i|we|you) hem (?:my )?(?:pants|jeans|trousers|a skirt|curtains)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:fix|replace) (?:a |my |the )?(?:broken |stuck )?zipper"
+                              r"|how (?:do|can|should) (?:i|we|you) thread (?:a |my |the )?sewing machine|why (?:does|is) my sewing machine (?:keep )?(?:jamming|bunching|skipping)"
+                              r"|how (?:do|can|should) (?:i|we|you) sew a straight (?:seam|line)|how (?:do|can|should) (?:i|we|you) (?:fix|repair|mend) a (?:ripped|split|torn) seam"
+                              r"|how (?:do|can|should) (?:i|we|you) waterproof (?:my )?(?:boots|shoes|a jacket|my jacket|a coat)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:repair|fix|resole) (?:a |my )?(?:leather )?(?:boots?|shoes)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:clean|condition) (?:my )?leather(?: boots| jacket| saddle)?"
+                              r"|how (?:do|can|should) (?:i|we|you) sharpen scissors"
+                              r"|how (?:do|can|should) (?:i|we|you) crochet(?: a granny square)?"
+                              r"|how (?:do|can|should) (?:i|we|you) make a rag rug"
+                              r"|how (?:do|can|should) (?:i|we|you) fix a snag in (?:a |my )?sweater"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:shrink|stretch|unshrink) (?:a |my )?(?:wool )?sweater(?: back)?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:fix|repair) a (?:torn|broken|ripped) (?:backpack|bag) strap"
+                              r"|how (?:do|can|should) (?:i|we|you) make a canvas tarp|how (?:do|can|should) (?:i|we|you) (?:sew|make) a feed sack (?:bag|tote)"
+                              r"|how (?:do|can|should) (?:i|we|you) make (?:my own |homemade )?(?:soap|lip balm|a salve|an herbal salve)"
+                              r"|how (?:do|can|should) (?:i|we|you) start (?:a |my first )?quilt"
+                              r"|how (?:do|can|should) (?:i|we|you) make cordage(?: from plants)?"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                               r"how (?:do|can|should) (?:i|we|you) carve (?:a )?(?:wooden )?spoon"
                               r"|what (?:kind of )?wood is (?:the )?best for (?:a )?(?:spoons?|utensils?|spatulas?)|what woods? (?:should|can) (?:i|you) (?:use for|carve) spoons?"
