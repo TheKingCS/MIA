@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2423 files, 498,734 lines; 2423 files describe themselves; 26,084 of 26,230 classes and functions are documented.
+2424 files, 498,889 lines; 2424 files describe themselves; 26,087 of 26,233 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 275,064 lines; 12,575 of 12,653 classes and functions documented
+908 files, 275,168 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1096 files, 138,183 lines; 11,069 of 11,137 classes and functions documented
+1097 files, 138,234 lines; 11,072 of 11,140 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1289,6 +1289,7 @@
 - `tests/test_build_sequence.py`: A house build in order with the weather each phase needs (core/build_sequence): the phases and what each needs first, the forecast read for concrete (frozen ground, the nights after, the forecast's end), roof work in rain or ice, wind, shingles and paint, each reason a no or a care, missing figures 
 - `tests/test_buildable.py`: What he could build with what he has (core/buildable.py): the Library's builds laid against the workshop's stock, the most covered first, each with what's left to buy and its cost (a floor while anything has no price), and plans with nothing on hand left out. Read-only.
 - `tests/test_building_sweep.py`: A sweep of building, fencing and lane questions (2026-12-11): forty went through whole turns with a stubbed model; 28 had gone to the model. Each now reaches core/shop_facts' building rows (a post in concrete, woven wire, an H brace, an electric fence, concrete by hand, a slab, a shed's foundation, 
+- `tests/test_building_sweep_two.py`: A building sweep two (2026-12-11): forty fencing, building and land-shaping questions put through whole turns.
 - `tests/test_business.py`: Quotes, customers, orders and the portfolio (DEC-0030 phase C): a quote from a recipe, accepted into an order, a deposit, the build, the rest paid, delivered, and the build's real profit counting what the customer paid. Every step is an undoable action. Each order's place on the stage rail and the s
 - `tests/test_business_cash.py`: The business's money watched (core/business_cash.py; BUSINESS_DESK plan step 5): a charge far past its category's usual, money owed two weeks after delivery (never on an Etsy order: Etsy took its payment), and a month heading well short of usual, each judged against his own ledger; an expense with n
 - `tests/test_business_morning.py`: The business part of his morning (core/business_morning, the business desk's step 1): yesterday's sales and payments, new orders and customers; quotes a week past when they were sent with no answer (an expired one said as expired), orders due today or late and not delivered, money owed on delivered 

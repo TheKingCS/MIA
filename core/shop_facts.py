@@ -14,7 +14,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   splice, a leaking hose; and building, fencing and the lane (2026-12-11): a post in concrete, woven wire, an H
   brace, an electric fence, concrete by hand, a slab, a shed's foundation, framing, rafters, a metal roof, insulating a
   shed, drywall, a flapper, PEX, power to a shed, a deck, a level floor, stairs, a retaining wall, a gate, a pole barn,
-  a gravel drive, a pothole, a culvert, a chicken run.
+  a gravel drive, a pothole, a culvert, a chicken run. A building sweep two (2026-12-11, the first rows): testing,
+  sizing and grounding an electric fence, building a gate, squaring a foundation, a brick path, a hoop house, a compost
+  bin, a rain barrel stand, a muddy drive, grading for drainage, a French drain, a pond, a woodshed, a goat shelter.
 
 Usual trade figures, said as such; local code has the last word. Read only.
 """
@@ -104,6 +106,87 @@ def span_for(context, words: str = "") -> str:
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
 RULES = (
+    # a building sweep two (2026-12-11: each went to the model), first so older broad rows don't take them
+    (r"\b(?:test\w*|check\w*)\b[^?]*\belectric fenc\w*\b|\belectric fenc\w*\b[^?]*\b(?:test\w*|not working|weak|no shock|isn'?t shocking)\b",
+     "Testing an electric fence: a digital fence tester (a few dollars more than a bulb tester, and it gives the "
+     "voltage) touched to the wire with its probe in the ground. About 4,000 volts or more holds most stock (goats and "
+     "sheep want 5,000 plus). Test near the charger and at the far end: a big drop means a short in between, usually "
+     "weeds or a broken insulator letting the wire touch a post, or a poor ground. Never test with your hand, and never "
+     "touch it with a wet ground under you."),
+    (r"\bjoules?\b[^?]*\b(?:charger|energi[sz]er|fence)\b|\b(?:charger|energi[sz]er)\b[^?]*\b(?:size|how big|joules?|strong)\b",
+     "Sizing a fence charger: a common rule is about 1 joule of output for every 6 miles of single wire, more with weeds "
+     "touching it, more wires or animals that test it (goats, sheep, pigs). Count every strand: 1 mile of 4-strand fence "
+     "is 4 miles of wire. Low-impedance chargers handle weeds best. Buy more than you need, and match it with enough "
+     "ground rods (often 3 feet of rod for every joule)."),
+    (r"\bground\w*\b[^?]*\belectric fenc\w*\b|\belectric fenc\w*\b[^?]*\bground\w*\b|\bground rods?\b[^?]*\b(?:fence|charger)\b",
+     "Grounding an electric fence: most weak fences are bad grounds. Drive at least three galvanized ground rods, 6 to 8 "
+     "ft long, 10 ft apart, in moist soil (the charger's manual may want more), at least 50 ft from the house's "
+     "electrical ground or any water line. Join them with one continuous insulated galvanized wire and ground clamps "
+     "to the charger's ground terminal. Call 811 in the US before you drive them. In dry ground, a ground return wire "
+     "along the fence helps."),
+    (r"^(?![^?]*\bsag\w*\b)[^?]*?\b(?:build\w*|make|making)\b[^?]*\b(?:wood(?:en)? |farm |garden |fence |walk )?gates?\b",
+     "Building a wooden gate: make it about 1/2 in narrower than the opening for hinge and latch room. A frame of 2x4s "
+     "(top, bottom and sides) with one diagonal brace running from the bottom hinge side up to the top latch side, so "
+     "it pushes up on the latch corner, and boards or wire on it. Exterior screws, not nails. Hang it on heavy strap or "
+     "T-hinges into a post set deep (3 ft, or a third of its length) in concrete; for a wide farm gate, a steel tube "
+     "gate is usually cheaper than building."),
+    (r"\bsquar\w*\b[^?]*\b(?:foundation|footing|slab|layout|building|shed|corners?|batter boards)\b|\b3[- ]4[- ]5\b",
+     "Squaring a foundation: set batter boards past each corner and run string lines. Measure 3 ft along one line and 4 "
+     "ft along the other from the corner: the diagonal between those marks is exactly 5 ft when it's square (6-8-10 or "
+     "9-12-15 for more accuracy). Then measure both diagonals corner to corner: when they match, the whole thing is "
+     "square. Adjust the strings, not the tape."),
+    (r"\b(?:lay\w*|build\w*|make|put\w* in)\b[^?]*\b(?:brick|paver|flagstone|stone) (?:path\w*|walk\w*|patio)\b",
+     "Laying a brick or paver path: mark it, dig out about 6 to 7 in (4 in of gravel base, 1 in of sand, plus the "
+     "brick), sloped a little to drain. Lay landscape fabric, then crushed gravel (3/4 in minus) tamped in layers, then "
+     "screed 1 in of coarse sand flat. Set the bricks tight in your pattern, an edge restraint along both sides, then "
+     "sweep polymeric or plain sand into the joints, tamp, and wet it."),
+    (r"\b(?:build\w*|make|put\w* up)\b[^?]*\b(?:hoop ?house|high tunnel|low tunnel|polytunnel|hoop greenhouse)\b",
+     "Building a hoop house: ground posts (steel pipe driven 2 ft or set in concrete) about 4 ft apart on each side, "
+     "bent galvanized pipe or cattle-panel hoops into them, a ridge pole and purlins tying the hoops, and wood "
+     "end walls with a door and vents. Cover with greenhouse film (6 mil, UV-rated, lasts about 4 years) pulled tight on "
+     "a still day and held with wiggle wire in channel. Roll-up sides vent it; anchor it well against wind, and slope "
+     "it to shed snow (or brace it)."),
+    (r"\b(?:build\w*|make|making)\b[^?]*\bcompost (?:bins?|piles?|heaps?)\b",
+     "Building a compost bin: three bays side by side, each about 3 by 3 by 3 ft (the size a pile heats up), from "
+     "pallets wired together, or posts and boards or hardware cloth, with a removable front of slats. Fill one, turn it "
+     "into the next as it works, and use the third when it's finished. A lid or tarp against rain, on bare ground so "
+     "worms come in."),
+    (r"\b(?:build\w*|make|making)\b[^?]*\brain barrel (?:stand|platform)\b|\brain barrel stand\b",
+     "A rain barrel stand: a full 55-gallon barrel weighs about 460 lb, so build stout: cinder blocks on leveled, "
+     "tamped gravel, or a 4x4 and 2x6 frame with treated lumber. Raise it 1 1/2 to 2 ft so a bucket fits under the "
+     "spigot and gravity gives pressure (each foot of height is under half a psi). Level, on firm ground, close to the "
+     "downspout."),
+    (r"\bmuddy\b[^?]*\b(?:driveway|drive|lane|road|yard|gateway|barnyard)\b|\b(?:driveway|lane)\b[^?]*\bmud\w*\b",
+     "Fixing a muddy driveway or gateway: water is the cause, so first ditch it so water runs off and away (the drive "
+     "crowned or sloped, a culvert where it crosses). Then scrape off the mud, lay geotextile fabric (it keeps the stone "
+     "from sinking), and 4 to 6 in of large crushed stone (#3 or #2), then 2 to 3 in of crusher run or 3/4 in minus on "
+     "top, packed. Grid pavers filled with gravel work at a gate or a feeding area."),
+    (r"\bgrad\w*\b[^?]*\b(?:yard|lot|ground|land|house)\b[^?]*\b(?:drain\w*|water|slope)\b|\bslope\b[^?]*\baway from\b[^?]*\b(?:house|foundation)\b",
+     "Grading for drainage: the ground should fall away from the house about 6 in over the first 10 ft (a 5% slope), "
+     "then on at least 1 to 2% to a ditch, swale or low spot away from buildings. Check it with a string line and line "
+     "level on stakes. Add topsoil against the foundation (keeping siding 6 in clear of soil), rake it, tamp and seed. "
+     "Downspouts out 5 to 10 ft. Call 811 in the US before you dig."),
+    (r"\bfrench drains?\b",
+     "A French drain: dig a trench about 6 in wide and 18 to 24 in deep, sloping at least 1% (about 1 in every 8 to 10 "
+     "ft) to where water can go. Line it with landscape fabric, add 2 in of washed gravel, lay 4 in perforated pipe "
+     "with the holes down, cover with gravel to near the top, fold the fabric over, and top with soil or stone. Call 811 "
+     "in the US before you dig."),
+    (r"\b(?:dig\w*|build\w*|make|put\w* in)\b[^?]*\b(?:farm |small |fish |garden )?ponds?\b",
+     "Digging a pond: it holds water only in clay soil (check with a soil test or a hole that holds water); sandy soil "
+     "needs bentonite clay or a liner. Pick a low spot with a small watershed, away from septic systems. Dig at least 8 "
+     "to 10 ft deep in part for fish and against weeds, with sides about 3 to 1. Build the dam on compacted clay with a "
+     "core, and an overflow spillway so it never washes out. Your county's soil and water office or NRCS helps for free; "
+     "some places need a permit. Call 811 in the US before you dig."),
+    (r"\b(?:build\w*|make|put\w* up)\b[^?]*\b(?:wood ?shed|firewood shed|wood storage|firewood shelter)\b",
+     "Building a woodshed: a roof and open sides, so wood dries. Post on blocks or posts in the ground, a floor of pallets "
+     "or gravel off the dirt, a sloped metal roof with a big overhang, and slatted or open sides facing the wind. Size it "
+     "for a year's wood or two: a cord is 4 by 4 by 8 ft (128 cubic feet), so a 4 ft deep, 6 ft tall shed holds a cord "
+     "every 5 1/3 ft of length."),
+    (r"\b(?:build\w*|make|put\w* up)\b[^?]*\b(?:goat|sheep|livestock|animal) (?:shelter|shed|barn|house)\b",
+     "A goat shelter: three sides and a roof, open away from the wind, dry and draft-free. About 10 to 15 sq ft a goat "
+     "inside (more for big breeds), a floor of packed dirt or gravel with bedding, raised sleeping benches (goats like "
+     "to be up), and good airflow at the roof against ammonia. Keep feeders off the floor. Goats hate rain more than "
+     "cold."),
     (r"^(?![^?]*\b(?:windshield|windows?|glass|concrete|plastic|poly\w*|pvc|cast iron|engine|block|aluminum|"
      r"aluminium|skillet|pan|tank|workbench)\b)(?:[^?]*\bweld\w*\b[^?]*\bcrack\w*\b|[^?]*\bcrack\w*\b[^?]*\bweld\w*\b)",
      "Welding a crack: drill a 1/8 in hole just past each end so it stops running, grind a V along it to bright metal, "

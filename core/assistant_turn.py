@@ -4429,6 +4429,27 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should|would) (?:i|we|you) (?:seal|winterize|insulate) (?:my |the )?windows(?: for (?:the )?winter)?"
                              r")\s*[?.!]*\s*$", re.I), True),
     # building, fencing and the lane (a building sweep, 2026-12-11: 28 of 40 went to the model); core/shop_facts decides
+    # building, a second round (a building sweep two, 2026-12-11: 18 of 40 went to the model); shop_facts decides
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) (?:test|check) (?:an |my |the )?electric fence"
+                             r"|how many joules (?:does|do|should) (?:my |a |the )?(?:fence )?(?:charger|energi[sz]er) (?:need|have|be)"
+                             r"|how (?:do|can|should) (?:i|we|you) ground (?:an |my |the )?electric fence"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a |an )?(?:wooden |wood |farm |garden )?gate"
+                             r"|how (?:do|can|should) (?:i|we|you) hang a gate so it (?:doesn'?t|won'?t) sag"
+                             r"|how (?:do|can|should) (?:i|we|you) square (?:a |the |my )?(?:foundation|footings?|slab|layout|shed)"
+                             r"|how (?:do|can|should) (?:i|we|you) calculate (?:the )?stair rise and run"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:lay|build|make) (?:a )?(?:brick|paver|flagstone|stone) (?:path|walk|walkway|patio)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make|put up) (?:a )?(?:hoop ?house|high tunnel|polytunnel)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?compost bin"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?rain barrel stand"
+                             r"|how (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?muddy (?:driveway|drive|lane|gateway)"
+                             r"|how (?:do|can|should) (?:i|we|you) grade (?:a |my |the )?(?:yard|lot) for drainage"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make|put in|install) (?:a )?french drain"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:dig|build|make) (?:a )?(?:farm |small |fish )?pond"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?(?:wood ?shed|firewood shed)"
+                             r"|how (?:do|can|should) (?:i|we|you) put (?:up |on )?(?:a )?metal roof"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?(?:goat|sheep) (?:shelter|shed|barn|house)"
+                             r")\s*[?.!]*\s*$", re.I), True),
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how (?:do|can|should|would) (?:i|we|you) (?:set|install|put in) (?:a |my |the )?(?:fence |gate |wood |corner )?posts? in concrete"
                              r"|how (?:do|can|should|would) (?:i|we|you) (?:stretch|tighten) (?:a |my |the )?(?:woven |field |page |goat |sheep )?(?:wire|fence|fencing)(?: fence)?"
