@@ -4189,6 +4189,32 @@ _OWN_TOOLS = (
                                   r"financially)?(?: (?:this|last) (?:year|month)| so far(?: this (?:year|month))?)|(?:am|are) "
                                   r"(?:i|we) (?:ahead|behind) (?:on money|financially)|did (?:i|we) "
                                   r"(?:come out ahead|make money) (?:this|last) (?:year|month))\s*[?.!]*\s*$", re.I), True),
+    # upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model); truck_facts.TRUCK_how (?:do|can|should) (?:i|we|you) 
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"why (?:won'?t|doesn'?t) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:check|add|top off) (?:my |the )?brake fluid"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:my |the )?(?:front |rear |back )?brake pads"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:headlight|head light|tail ?light|brake light) bulb"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:change|replace|put on) (?:my |the |new )?(?:windshield )?wiper(?: blade)?s"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:check|add|top off|top up|put in) (?:my |the |some |more )?(?:coolant|antifreeze)(?: in (?:my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup))?"
+                              r"|what (?:does|do) (?:a )?(?:bad|failing|dying) alternator (?:sound|sounds) like"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:test|check) (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery"
+                              r"|how long (?:does|do|will) (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?batter(?:y|ies) last"
+                              r"|why (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?pull\w* (?:to (?:one side|the (?:left|right))|left|right)"
+                              r"|how (?:do|can|should) (?:i|we|you) get (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?(?:un-?stuck|out) (?:from|of|in) (?:the )?(?:mud|snow|sand|a ditch)"
+                              r"|how (?:do|can|should) (?:i|we|you) put on (?:my |the )?(?:tire |snow )?chains"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:hook up|hitch up|hitch) (?:a |my |the )?(?:camper |utility |stock |horse |cattle |boat )?trailer"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:safely )?tow (?:a |my |the )?trailer"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:check|test|fix) (?:my |the )?trailer(?:'s)? (?:lights|wiring)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:grease|repack|pack) (?:my |the )?(?:trailer(?:'s)? )?(?:wheel )?bearings"
+                              r"|why (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)(?: when (?:i )?(?:brake|stop|braking))?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? |engine )air filter"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:fix|plug|patch) (?:a |my |the )?(?:flat )?tire(?: with a plug| plug)?|how (?:do|can|should) (?:i|we|you) use a tire plug(?: kit)?"
+                              r"|what does it mean when (?:my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup) smells (?:like |of )?(?:syrup|maple syrup|something sweet)|why does (?:my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup) smell (?:like |of )?(?:syrup|maple syrup|sweet)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:winterize (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup)|get (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) ready for winter)"
+                              r"|what tire pressure should (?:i|we) (?:run|use|have|keep)"
+                              r"|how (?:do|can|should) (?:i|we|you) clean (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery (?:terminals|posts|corrosion)"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # hauling, towing and the tractor (core/truck_facts, a sweep 2026-12-02)
     ("tongue_weight", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| should be) (?:the |my )?tongue weight(?: (?:for|on|of) "
                                  r"[^?]{3,50}?)?|how much tongue weight [^?]{0,50}?)\s*[?.!]*\s*$", re.I), True),

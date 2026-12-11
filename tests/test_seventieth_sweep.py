@@ -24,7 +24,8 @@ def _route(words):
 
 
 def test_each_check_by_its_subject():
-    """Each answer by what the words ask, routed; a car, a computer and a generator's size never these."""
+    """Each answer by what the words ask, routed; a computer and a generator's size never these, and a car the
+    truck table's (a vehicle sweep, 2026-12-11)."""
     for words, start in (("what do I do if my generator won't start?", "A generator that won't start"),
                          ("why won't my generator start?", "A generator that won't start"),
                          ("why won't my chainsaw start?", "A small engine that won't start"),
@@ -36,8 +37,10 @@ def test_each_check_by_its_subject():
                          ("what should be in a first aid kit?", "A first aid kit for a homestead")):
         assert fix_rules.fix_rule(None, words).startswith(start), words
         assert _route(words) == ("fix_rule", True), words
-    for words in ("why won't my car start?", "why won't my computer start?", "is my generator big enough?"):
+    for words in ("why won't my computer start?", "is my generator big enough?"):
         assert _route(words) is None, words
+    # a car's own answer since a vehicle sweep (2026-12-11), never the generator's
+    assert _route("why won't my car start?") == ("truck_rule", True)
     assert "carbon monoxide" in fix_rules.fix_rule(None, "how do I keep my house warm without power?")
 
 

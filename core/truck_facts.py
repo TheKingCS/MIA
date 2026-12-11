@@ -13,7 +13,11 @@ Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12
   2026-12-02) tires' life, a truck's usual mpg, backing a trailer, a trailer's weight, a tractor's hours and
   sharpening a mower's blade (a brush hog's horsepower is core/equipment_rules'); and (a vehicle sweep, 2026-12-10,
   the first rows) a start that only clicks, tire pressure (never a trailer's or towing), a battery that keeps dying,
-  overheating, squeaking brakes, cleaning a carburetor, an oil leak, a spare's limits and a failing alternator.
+  overheating, squeaking brakes, cleaning a carburetor, an oil leak, a spare's limits and a failing alternator; and
+  (a vehicle sweep, 2026-12-11, `TRUCK_HOW`, checked first) a car that won't start, brake fluid, brake pads, a
+  headlight, wiper blades, coolant, an alternator's sounds, testing a battery and its life, pulling to one side,
+  getting unstuck, tire chains, hooking up and towing a trailer, its lights and bearings, shaking (and when
+  braking), an engine air filter, plugging a tire, a syrup smell, winterizing, and battery terminals.
 - **A trip's fuel** (`trip_cost`): the gallons and cost for the miles said, at his own mpg and fuel price (core/
   price_book's settings) or a typical half-ton's, said as such.
 
@@ -245,10 +249,159 @@ RULES = (
 )
 
 
+# Upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model), checked before `RULES` (whose
+# tire change took "how do I put on tire chains?"), so each is as narrow as its route
+TRUCK_HOW = (
+    (r"\bwhy (?:won'?t|doesn'?t|will not|does not) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)\b(?![^?]*\bclick)",
+     "A car that won't start, by what it does: nothing at all, or just a click: the battery or its cables (clean and "
+     "tighten the terminals, then jump it or test it). Cranks slowly: a weak battery, or cold. Cranks normally but "
+     "won't catch: fuel or spark (an empty tank or a gauge that's wrong, a fuel pump you can't hear hum for 2 seconds "
+     "when you turn the key on, a flooded engine: hold the pedal to the floor while cranking). Starts then dies: fuel, "
+     "an idle or air sensor, or the anti-theft light flashing (try the other key). Dash lights dim or flicker when you "
+     "turn the key: battery. Crank no more than 10 seconds at a time, with a minute between, so you don't burn out "
+     "the starter."),
+    (r"\b(?:check|top off|add|fill)\w*\b (?:my |the )?brake fluid\b",
+     "Checking brake fluid: engine off, on level ground, find the small reservoir on the driver's side by the "
+     "firewall (its cap says brake fluid, and the type: usually DOT 3 or DOT 4). The level should sit between MIN and "
+     "MAX. It drops slowly as the pads wear; a sudden drop, or a soft or sinking pedal, is a leak: don't drive it. Top "
+     "up only with the type on the cap, from a sealed bottle (it soaks up water once opened), and keep it off paint. "
+     "Dark brown fluid is due for a flush, about every 2 to 3 years."),
+    (r"\b(?:change|replace|put on|install)\w*\b (?:my |the |new )?(?:front |rear |back )?brake pads\b",
+     "Changing disc brake pads: on level ground, the wheels blocked, loosen the lug nuts, jack at the frame point and "
+     "set it on jack stands (never only the jack). Wheel off; remove the caliper's two slide bolts and hang the caliper "
+     "with wire (never by its hose). Swap the pads (the clips and shims too), push the piston back with a C-clamp, the "
+     "brake fluid cap off so it doesn't overflow, then caliper and wheel back on and torque the lug nuts. Pump the "
+     "pedal until it's firm before you move the car, then bed the pads in with a few moderate stops. Do both sides of "
+     "an axle. Grinding, or rotors scored or under their minimum thickness, means rotors too."),
+    (r"\b(?:change|replace)\w*\b (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:headlight|head light|tail ?light|brake light) bulbs?\b",
+     "Replacing a headlight bulb: the bulb's size is in the manual or on a parts store's lookup (like H11 or 9006). "
+     "Open the hood and reach behind the headlight: twist the connector or the bulb a quarter turn and pull it out "
+     "(some need the air box or a wheel-well liner moved). Never touch a halogen bulb's glass with bare fingers: the "
+     "oil makes it burn out early. Seat the new one, test it, and change both sides together, as the other is close "
+     "behind. A tail or brake light is usually from inside the trunk or a couple of screws on the lens."),
+    (r"\b(?:change|replace|put on|install)\w*\b (?:my |the |new )?(?:windshield )?wiper(?: blade)?s?\b",
+     "Replacing wiper blades: get the length for each side (the manual or a store's lookup; driver and passenger often "
+     "differ). Lift the arm off the glass, press the little tab where the blade meets the hook, and slide the old one "
+     "down and off. Hook the new one on until it clicks, and lower the arm gently: if it snaps back, it can crack the "
+     "windshield, so lay a towel on the glass while you work. Change them every 6 to 12 months, or when they streak "
+     "or chatter."),
+    (r"\b(?:check|add|top off|top up|fill|put in)\w*\b (?:my |the |some |more )?(?:coolant|antifreeze|radiator fluid)\b",
+     "Coolant: only with the engine cold. Never open a hot radiator or cap, as boiling coolant sprays out. Check the "
+     "plastic overflow tank: the level should be between its MIN and MAX (or COLD and HOT) marks. Top up there with "
+     "the type the manual or the cap says (the color alone isn't enough), 50/50 premixed, or concentrate mixed half "
+     "with distilled water. If you keep adding it, look for a leak, a sweet smell or steam. Antifreeze is sweet and "
+     "deadly to children, dogs and cats: wipe up spills and keep it capped and up high."),
+    (r"\b(?:bad|failing|dying|going out)\b[^?]*\balternator\b[^?]*\b(?:sound|noise|whine|whin\w*|grind\w*)\b|"
+     r"\balternator\b[^?]*\b(?:sound|noise)\b",
+     "A failing alternator's sounds: a whine that rises and falls with the engine's speed (its bearings or diodes), a "
+     "grinding or growl from its bearings, or a squeal from a slipping belt, worse with the lights or heater on. With "
+     "them: dim or flickering lights, the battery light on, a battery that keeps going flat. To check, with the engine "
+     "running the battery should read 13.7 to 14.7 volts; below 13 means it's not charging. A burning-rubber or hot "
+     "electrical smell with it: pull over and shut it off."),
+    (r"\b(?:test|check)\w*\b (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?batter(?:y|ies)\b(?! bank)",
+     "Testing a car battery with a multimeter on DC volts: engine off for a few hours, red to +, black to -. 12.6 V or "
+     "a little more is full, 12.4 is about 75%, 12.2 half, 12.0 or below is flat: charge it and test again. Then "
+     "start the engine: it should read 13.7 to 14.7 V (the alternator charging). A battery that reads full but dies "
+     "when cranking needs a load test, free at most parts stores. Batteries give off hydrogen: no sparks or flames "
+     "near one, and wear glasses."),
+    (r"\bhow long (?:does|do|will|should) (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?batter(?:y|ies) (?:last|be good)\b",
+     "A car battery lasts about 3 to 5 years: less in hot country (heat wears them out more than cold), more in mild. "
+     "Short trips, a car that sits, and things left on shorten it. Its date is on a sticker or stamped on the case "
+     "(like 11/23). Past 3 years, have it load-tested each fall before the cold; slow cranking, dimming lights, or "
+     "a swollen or leaking case mean it's due."),
+    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?pull\w* (?:to (?:one side|the (?:left|right))|left|right)\b|"
+     r"\b(?:car|truck|van|suv|jeep|vehicle|pickup) (?:is )?pulling to (?:one side|the (?:left|right))\b",
+     "A car pulling to one side: first check the tire pressures (a low tire pulls toward itself) and look for uneven "
+     "wear. Then: an alignment out (often after a pothole or curb), a sticking brake caliper (that wheel's hot after a "
+     "drive, or it pulls harder when braking), a worn tie rod or ball joint, or a tire with a shifted belt (swap the "
+     "front tires side to side: if the pull switches, it's the tire). A sudden hard pull or clunking: have it looked "
+     "at before driving far."),
+    (r"\b(?:get|getting) (?:my |the |a |our )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?(?:un-?stuck|out)\b[^?]*\b(?:mud|snow|sand|ice|ditch)\b|"
+     r"\bstuck in (?:the )?(?:mud|snow|sand|ice)\b",
+     "Getting unstuck: stop spinning the wheels, it only digs in. Straighten the front wheels, clear the mud or snow "
+     "from in front of all four tires and under the frame, and put traction under the drive wheels (floor mats, "
+     "boards, sand, kitty litter, branches). Low gear (2 in an automatic), 4-wheel drive and traction control off if it "
+     "spins, and ease on gently; rock it forward and back if it won't go. Let a little air out of the tires in sand. "
+     "Being pulled: only a rated strap to frame tow points or a receiver, never a bumper or a chain to a ball (they "
+     "snap and fly), and everyone well back. In snow, keep the tailpipe clear if the engine's running."),
+    (r"\b(?:put|putting) on (?:my |the )?(?:tire |snow )?chains\b|\b(?:tire|snow) chains\b[^?]*\b(?:put on|install|use)\b",
+     "Putting on tire chains: practice once at home. Pull well off the road on a flat spot, hazards on. Lay each chain "
+     "flat, untangled, hooks facing out; drape it over the drive tire, tuck it behind, and connect the inner fastener "
+     "first, then the outer, then roll the car a few feet and tighten them (with the adjuster or rubber tensioners). "
+     "Drive 25 to 30 mph at most, re-tighten after a quarter mile, and take them off on bare pavement. Check the manual: "
+     "some cars allow only cables or socks, and some need them on the front."),
+    (r"\b(?:hook|hooking|hitch|hitching)\b (?:up )?(?:a |my |the )?(?:camper |utility |stock |horse |cattle |boat )?trailer\b|"
+     r"\bhow (?:do|should|can) (?:i|we|you) (?:safely )?tow (?:a |my |the )?trailer\b",
+     "Hooking up and towing a trailer: the ball the size stamped on the coupler, rated for the trailer. Back up, lower "
+     "the coupler fully onto the ball, latch it and put the pin or lock through. Cross the safety chains under the "
+     "tongue to the truck (an X, so they'd catch the tongue), slack enough to turn but not drag. Plug in the lights and "
+     "the breakaway cable (to the truck, not the chains), raise the jack all the way, then test brake lights and "
+     "signals, and the brake controller. Load 60% of the weight ahead of the axle. Drive slower, leave double the "
+     "stopping room, swing wide on turns, and check the hitch and tires at the first stop."),
+    (r"\b(?:check|test|troubleshoot|fix)\w*\b (?:my |the )?trailer(?:'s)? (?:lights|wiring|plug)\b|"
+     r"\btrailer (?:lights|light) (?:not working|won'?t work|don'?t work)\b",
+     "Checking trailer lights: with someone watching, or the trailer backed toward a window, try the running lights, "
+     "each signal and the brakes. Nothing works: the truck's trailer fuse or a dirty plug (clean both with contact "
+     "cleaner and a small brush). Some lights only: the white ground wire is the usual culprit, so clean it where it "
+     "bolts to the frame to bare metal. One light out: its bulb, or corrosion in its socket. A plug tester, a few "
+     "dollars, tells you whether the truck side is good."),
+    (r"\b(?:grease|greasing|repack|repacking|pack|packing)\b (?:my |the )?(?:trailer(?:'s)? )?(?:wheel )?bearings\b",
+     "Greasing trailer bearings: hubs with zerks (Bearing Buddy or EZ-Lube) take a few pumps of marine wheel-bearing "
+     "grease each season, not so much it blows the seal. Repack them every year or 12,000 miles: jack and support the "
+     "trailer on stands, take off the dust cap, cotter pin, nut and hub, clean the old grease off the bearings and "
+     "races, look for pitting or blue heat marks (replace both), push fresh grease into the bearings until it comes "
+     "out the top, a new seal, then reassemble: snug the nut while spinning the hub, back it off to finger tight, and "
+     "a new cotter pin. A hub too hot to touch after driving means trouble."),
+    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))",
+     "A shaking truck or car, by when: at highway speed, a tire out of balance or a bent wheel (balance them). When "
+     "braking, warped rotors (ask \"why does my car shake when I brake?\"). At idle or stopped, a misfire or a worn "
+     "motor mount (a check engine light points to the misfire). When accelerating, a CV axle or U-joint, or a "
+     "driveshaft. A tire with a bulge, or shaking that comes suddenly with a clunk: stop and check, as it could be a "
+     "loose wheel or a failing tire. A death wobble in a solid-axle truck is the steering and suspension parts."),
+    (r"\b(?:change|replace)\w*\b (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? |engine )air filter\b",
+     "Changing an engine air filter: open the hood, find the black box on the intake (big tube to the engine), undo "
+     "its clips or screws, lift out the old filter noting which way it sat, wipe out the box, set in the new one the "
+     "same way so it seals all round, and close it up. About every 15,000 to 30,000 miles, sooner on dirt roads; hold "
+     "it up to light, and if you can't see through it, it's due. The cabin filter is a different one, usually behind "
+     "the glove box."),
+    (r"\b(?:plug|plugging|patch|patching)\b (?:a |my |the )?(?:flat )?tire\b|\btire plug\b",
+     "Plugging a tire (a nail or screw in the tread only, never the sidewall or the shoulder, never a hole over 1/4 "
+     "inch): pull the object out with pliers, ream the hole with the kit's T-tool, thread a plug halfway through the "
+     "needle and coat it with cement, push it in until about half an inch shows, pull the tool straight out, trim it, "
+     "inflate to the door-sticker pressure and check with soapy water for bubbles. A plug is a fix to get you going; a "
+     "shop's patch-plug from inside is the lasting one."),
+    (r"\b(?:smells?|smelling) (?:like |of )?(?:syrup|maple syrup|pancake syrup|something sweet|sweet)\b",
+     "A sweet, syrup smell from a car is coolant leaking (ethylene glycol). Inside, with fog on the windshield or a "
+     "damp floor, it's often the heater core; outside, check the radiator, hoses and the ground under the engine for "
+     "green, orange or pink drips. Watch the temperature gauge: if it climbs, pull over and shut off (never open a "
+     "hot radiator). Coolant is poison: clean up puddles, as dogs, cats and children drink it for the taste."),
+    (r"\bwinteriz\w*\b (?:my |the |a |our )?(?:car|truck|van|suv|jeep|vehicle|pickup)\b|\b(?:get|ready) (?:my |the )?(?:car|truck|van|suv|jeep|vehicle|pickup) ready for winter\b",
+     "Getting a truck or car ready for winter: battery tested (cold finds weak ones), coolant checked to protect to "
+     "about -34 F (a cheap tester shows it), oil of the winter weight the manual gives, tires with good tread (at "
+     "least 4/32 inch) or winter tires, pressures checked (they drop about 1 psi per 10 F), wiper blades and winter "
+     "washer fluid, lights and heater and defrost working, and a block heater for hard cold, plugged in a few hours "
+     "before starting. Keep the tank at least half full and a winter kit inside (ask \"what should I have in my car "
+     "for winter?\")."),
+    (r"\bclean\w*\b (?:my |the |a )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery (?:terminals?|posts?|cables?|corrosion)\b",
+     "Cleaning battery terminals: engine off, glasses on. Take the negative (-) cable off first, then the positive "
+     "(+). Scrub the white or green crust off the posts and clamps with a baking soda paste (a tablespoon to a cup of "
+     "water) and an old toothbrush or a terminal brush; it fizzes as it neutralizes the acid. Rinse with a little "
+     "water, dry, then put positive back on first and negative last, tight. A thin coat of dielectric grease or "
+     "petroleum jelly keeps it off. Keep the crust off your skin and the car's paint."),
+    (r"\bwhy (?:does|is) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|pulsat\w*|wobbl\w*) when (?:i |you )?"
+     r"(?:brake|stop|braking|slow down)\b|\b(?:steering wheel|brake pedal) (?:shakes|pulsates|vibrates) when (?:i )?brake\b",
+     "Shaking when you brake is usually warped (unevenly worn) front rotors: you feel it in the steering wheel, or a "
+     "pulsing pedal for the rear ones. New or resurfaced rotors with new pads fixes it; lug nuts tightened unevenly "
+     "with an impact gun often cause it, so torque them in a star by hand. A sticking caliper (one wheel hot after a "
+     "drive), worn suspension or a wheel out of balance can do it too. Grinding with it, or a pedal that sinks: have "
+     "the brakes looked at before you drive it far."),
+)
+
+
 def truck_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic. The rule of thumb his words ask about (`TRUCK_HOW` first, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in TRUCK_HOW + RULES:  # a vehicle sweep's narrow rows first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
