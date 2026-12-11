@@ -36,7 +36,8 @@ OFFGRID = {
     "how do I overwinter a fig tree?": "Overwintering a fig",
     "how do I overwinter geraniums?": "Overwintering geraniums",
     "how do I store dahlia tubers?": "Storing dahlia tubers",
-    "how do I mulch for winter?": "Mulching for winter"
+    "how do I mulch for winter?": "Mulching for winter",
+    "how do I prepare for a power outage in winter?": "In a power outage"
 }
 ANIMALS = {
     "how do I care for goats in winter?": "Goats and sheep in winter",

@@ -4600,6 +4600,7 @@ _OWN_TOOLS = (
                                 r"|how (?:do|can|should) (?:i|we|you) overwinter (?:a |my )?(?:fig(?: tree)?|geraniums?)"
                                 r"|how (?:do|can|should) (?:i|we|you) (?:store|overwinter) (?:my )?dahlia(?: tubers|s)?"
                                 r"|how (?:do|can|should) (?:i|we|you) mulch for winter"
+                                r"|how (?:do|can|should) (?:i|we) (?:prepare|get ready) for (?:a )?power outages?(?: in (?:the )?winter)?"
                                 r")\s*[?.!]*\s*$", re.I), True),
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                 r"how (?:do|can|should) (?:i|we|you) (?:care for|take care of) (?:my )?(?:goats|sheep) in (?:the )?winter"

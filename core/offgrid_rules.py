@@ -527,7 +527,8 @@ PREPARE = (
      "town marked, and your family's meeting place. Check it twice a year: food, water and medicine dates, and "
      "clothes for the season."),
     (r"\bwhat (?:should|do) (?:i|we|you) do (?:in|during|when there'?s|when the power goes out in|if there'?s|for) "
-     r"(?:a |the )?power (?:outage|out|failure|cut)\b|\bwhat to do (?:in|during) a power (?:outage|failure|cut)\b",
+     r"(?:a |the )?power (?:outage|out|failure|cut)\b|\bwhat to do (?:in|during) a power (?:outage|failure|cut)\b"
+     r"|\b(?:prepare|prep|get ready|ready)\b[^?]*\bpower (?:outage|outages|failure|cut)s?\b",  # a winter sweep two
      "In a power outage: check whether it's just you (the breakers) or the street, and report it to the utility. Keep "
      "the fridge and freezer shut. Unplug electronics and big appliances, and leave one light on to know when it's "
      "back. Flashlights, never candles if you can help it. A generator only outside, 20 feet from the house, never in "
