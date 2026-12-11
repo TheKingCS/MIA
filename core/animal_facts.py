@@ -306,6 +306,54 @@ BEES = (
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
 STOCK = (
+    # a livestock sweep two (2026-12-11: each went to the model, and the table's default would have said a gestation)
+    (r"\bhow often\b[^?]*\b(?:goats?|does)\b[^?]*\bmilk\w*\b|\bmilk\w*\b[^?]*\bgoats?\b[^?]*\b(?:how often|once|twice|a day)\b",
+     "Milking goats: twice a day, about 12 hours apart, at the same times each day, for the most milk. Once a day works "
+     "too, at about a quarter less: many homesteads do that, leaving the kids on her by day and penning them apart at "
+     "night. Keep the times steady; a full udder left long risks mastitis."),
+    (r"\b(?:know|tell|signs?|check)\w*\b[^?]*\b(?:goats?|does?|ewes?|sheep|cows?|heifers?)\b[^?]*\b(?:pregnant|bred|in kid|settled)\b",
+     "Telling if she's pregnant: she doesn't come back into heat about 3 weeks after breeding (21 days for goats and "
+     "cows, 17 for sheep), her belly and udder fill in the last 2 months, and you may feel kicks low on her right side "
+     "late on. Sure ways: a blood test for pregnancy (BioPRYN and the like, from about 30 days for goats and cows), an "
+     "ultrasound, or a vet's check."),
+    (r"\b(?:fenc\w*)\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\bfenc\w*\b",
+     "Fencing for goats: they test everything, so 4 ft tall at least (5 for big or jumping breeds), with no gap a head "
+     "fits through: woven field wire with small openings, cattle panels, or 4 by 4 in no-climb wire, on posts every 8 "
+     "to 10 ft. A strand of electric inside at nose height stops leaning and climbing. Keep anything they can stand on "
+     "away from the fence; horned goats get stuck in 4 by 6 in wire."),
+    (r"\bcan (?:a |my |one )?goats? (?:live|be kept|stay) (?:alone|by (?:it|him|her)self|on (?:its|their) own)\b|\b(?:one|a single) goat\b[^?]*\b(?:alone|lonely|ok)\b|\bhow many goats\b[^?]*\b(?:least|minimum|start)\b",
+     "Goats can't live alone: they're herd animals, and a lone goat cries, frets and gets into trouble. Keep at least "
+     "two: two does, or a doe and a wether (a castrated male), which is a cheap, calm companion. A sheep or other "
+     "animal is a poor substitute."),
+    (r"\b(?:raise|raising|start\w*|keep\w*)\b[^?]*\bmeat rabbits?\b|\bmeat rabbits?\b[^?]*\b(?:raise|start|how)\b",
+     "Raising meat rabbits: start with 2 or 3 does and a buck of a meat breed (New Zealand, Californian or crosses), "
+     "each in its own wire cage about 30 by 36 in, in shade with airflow; heat over about 85 F is their danger. Pellets "
+     "(16 to 18% protein) and hay, fresh water always. Take the doe to the buck to breed; kits come about 31 days later "
+     "(a nest box at day 28). Wean at 6 to 8 weeks, and fryers reach butcher weight, about 5 lb, at 10 to 12 weeks. "
+     "Clean under the cages: the manure is the garden's best."),
+    (r"\b(?:baby rabbits?|kits|bunnies)\b[^?]*\b(?:leave|away from|wean\w*|separate\w*)\b|\bwean\w*\b[^?]*\b(?:rabbits?|kits|bunnies)\b",
+     "Baby rabbits leave their mother at about 6 to 8 weeks; meat kits are often weaned at 6 to 8, pets at 8. Their eyes "
+     "open at about 10 days and they eat pellets and hay from about 3 weeks. Taking all the kits at once is fine for a "
+     "doe; some take the biggest first, a few days apart. Separate bucks from does by 10 to 12 weeks."),
+    (r"\bbottle(?:[- ]feed\w*|[- ]rais\w*)?\b[^?]*\b(?:calf|calves)\b|\b(?:calf|calves)\b[^?]*\bbottle\b",
+     "Bottle feeding a calf: colostrum first, about 10% of its weight (4 quarts for a 90 lb calf) in the first 12 "
+     "hours, the first half within 2 hours. Then a calf milk replacer by the label, about 10 to 12% of its weight a day "
+     "split in 2 feedings, warmed to about 100 F, at the same times. Clean bottles every time. Calf starter grain and "
+     "water from the first week; wean at about 8 weeks once it eats 2 lb of grain a day. Scours (watery manure) "
+     "dehydrates fast: electrolytes, and a vet if it's weak."),
+    (r"\bhow much\b[^?]*\b(?:does|do) (?:a |my |the )?horses? eat\b|\bhow much (?:hay|feed)\b[^?]*\bhorses?\b",
+     "A horse eats about 2% of its weight a day in feed, mostly hay or pasture: a 1,000 lb horse, about 20 lb of hay a "
+     "day, or about 3 1/2 tons a year with no grazing. Grain only for a working, old or hard-keeping horse. Fresh "
+     "water always (10 gallons a day or more) and a salt block."),
+    (r"\b(?:horse'?s?|pony'?s?)\b[^?]*\b(?:hooves|hoofs|hoof|feet)\b[^?]*\b(?:trim\w*|farrier|shod|shoe\w*)\b|\bhow often\b[^?]*\bfarrier\b",
+     "A horse's hooves are trimmed every 6 to 8 weeks (more often in summer growth, less in winter), barefoot or shod, "
+     "by a farrier. Pick the feet out daily, look for thrush (black, smelly gunk in the grooves) and cracks, and keep "
+     "the ground dry where you can."),
+    (r"\b(?:raise|raising|start\w*|keep\w*)\b[^?]*\bquail\b|\bquail\b[^?]*\b(?:eggs? a|lay\w*|hatch\w*|incubat\w*)\b",
+     "Raising quail (Coturnix): small and quick. Chicks in a brooder at 95 F, down 5 F a week, on paper towels then "
+     "bedding, with marbles in the waterer so they can't drown. Grown, about 1 sq ft a bird in a cage or hutch with a "
+     "low roof (they flush straight up), game bird feed at 20 to 24% protein. They lay from about 6 to 8 weeks, nearly "
+     "an egg a day, and eggs hatch in about 17 to 18 days. Check your state's rules: some want a permit for quail."),
     (r"\b(?:goats?|does?|cows?|cattle|ewes?|sheep|heifers?)\b[^?]*\b(?:in labou?r|kidding|calving|lambing|giving birth)\b|"
      r"\b(?:kidding|calving|lambing)\b[^?]*\b(?:what|how|help|signs?|normal|long)\b",
      "A goat, ewe or cow giving birth: the signs are a full, tight udder, a sunken, soft area either side of the "
@@ -527,7 +575,8 @@ HENS = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`STOCK`: a birth, milking, disbudding, worms and FAMACHA, a calf's
+    """Pure logic. The herd's care his words ask (`STOCK`: first, how often to milk goats, a pregnant doe, goat
+    fencing, a lone goat, meat rabbits and weaning kits, a bottle calf, a horse's feed and hooves, quail; then a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")

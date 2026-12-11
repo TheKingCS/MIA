@@ -5690,6 +5690,22 @@ _OWN_TOOLS = (
                               r"(?:wood|logs?|rounds?)|how (?:do|should|can) (?:i|we|you) (?:best )?split (?:fire ?)?(?:wood|"
                               r"logs?|rounds?)(?: by hand)?)\s*[?.!]*\s*$", re.I), True),
     # dogs and cats (a pet sweep, 2026-12-10: 19 of 20 went to the model): their emergencies to the vet, then care
+    # the herd's everyday questions (a livestock sweep two, 2026-12-11: 14 of 40 went to the model); STOCK decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how often (?:do|should) (?:i|we|you) milk (?:a |my |the )?goats?|how often do goats need (?:to be )?milk(?:ed|ing)"
+                                r"|how (?:do|can) (?:i|we|you) (?:know|tell) if (?:my |a |the |our )?(?:goat|doe|ewe|cow|heifer) is (?:pregnant|bred)"
+                                r"|what (?:kind of )?fenc(?:e|ing) do goats need|what(?:'s| is) the best fenc(?:e|ing) for goats"
+                                r"|can (?:a )?goats? live alone|can (?:i|we) keep (?:just )?one goat"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:raise|start raising) meat rabbits"
+                                r"|when (?:can|do|should) baby rabbits (?:leave their (?:mom|mother)|be weaned)|when (?:do|should) (?:i|we) wean (?:baby )?rabbits"
+                                r"|how long does it take to raise a pig to butcher(?: weight)?"
+                                r"|how (?:do|can|should) (?:i|we|you) keep (?:my )?bees alive (?:in|through|over) (?:the )?winter|what (?:do|should) (?:i|we) feed (?:my )?bees in (?:the )?winter"
+                                r"|how (?:do|can|should) (?:i|we|you) bottle feed a calf"
+                                r"|how much (?:does|do) (?:a )?horses? eat(?: a day)?|how much hay does a horse eat(?: a day)?"
+                                r"|how often should (?:a |my )?horse'?s? (?:hooves|feet) be trimmed|how often should (?:i|we) have (?:a |my )?horse'?s? (?:hooves|feet) trimmed"
+                                r"|how (?:do|can|should) (?:i|we|you) deworm (?:my )?goats"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:raise|start raising|keep) quail"
+                                r")\s*[?.!]*\s*$", re.I), True),
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:help,? )?(?:"
                                 r"(?:my|the|our) (?:dog|dogs|puppy|pup|cat|cats|kitten) (?:just )?(?:ate|got into|chewed|licked|drank|swallowed) [^?]{0,30}?\b"
                                 r"(?:chocolate|cocoa|brownies?|xylitol|sugar[- ]free gum|gum|grapes?|raisins?|onions?|garlic|"
