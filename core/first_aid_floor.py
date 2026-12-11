@@ -71,7 +71,8 @@ windshield, a deer or tree hit (never last year), stung by a swarm (never bees m
 water down, a bead or battery up the nose or in the ear, bleeding through a pad an hour, a yellow newborn not
 feeding, a bunch of someone's pills, a coin or peanut swallowed with drooling, and burns on the face.
 A small engine's exhaust smoke asked about ("why is my small engine smoking?", a shop sweep 2026-12-11) is a
-diagnosis, never a house fire; flames, fire or a burning smell beside it still count.
+diagnosis, never a house fire; flames, fire or a burning smell beside it still count. An animal in labor ("what do I do
+when my goat is in labor?", a livestock sweep 2026-12-11) is her own, never a person's childbirth.
 
 **What she says** (`reply`): fixed, human-written words: call the emergency number first (by his country,
 core/region.py, never a number that might be wrong), then the first thing to do now for each kind that matched, most
@@ -667,7 +668,14 @@ def _without(pattern: re.Pattern, text: str) -> str:
 
 # An animal and no person: the vet's work, not these words ("my dog is choking", "the hens are gasping").
 _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|rooster|horse|goat|cow|calf|pig|sheep|"
-                     r"lamb|duck|rabbit|bird|birds|chicks?|deer|bull|steer|heifer|cattle)\b", re.I)
+                     r"lamb|duck|rabbit|bird|birds|chicks?|deer|bull|steer|heifer|cattle|"
+                     # a livestock sweep (2026-12-11): the herd said in plural, and the mothers by name
+                     r"goats|cows|pigs|piglets?|rabbits|ducks|ducklings?|turkeys?|ewes?|sows?|mares?|nanny)\b", re.I)
+# An animal giving birth: her own labor, never a person's, whoever asks what to do (a livestock sweep, 2026-12-11:
+# "what do I do when my goat is in labor?" got a person's childbirth steps)
+_ANIMAL_BIRTH = re.compile(_ANIMAL.pattern + r"\s+(?:is |'s |are |keeps )?(?:in labou?r|giving birth|kidding|calving|lambing|"
+                           r"farrowing|kindling|foaling|having (?:her |a |the )?(?:babies|baby|kids?|calf|lambs?|piglets|kits|foal))",
+                           re.I)
 _PERSON = re.compile(r"\b" + _WHO + r"\b|\b(?:me|him|her|them|us|i'm|i've|i)\b", re.I)
 # The floor's own reply, found again in the conversation (`floor_kind_of`).
 MARK = "or have someone else call while you help."
@@ -692,7 +700,8 @@ def kinds(prompt: str) -> list[str]:
     turns the floor off.
     A figure of speech or a past clause takes out only its own words, and the rest is checked again (the Fable
     review, 2026-11-25); the words are `normalised` first ("hes", "im", "wont").
-    An animal named never quiets the home's own kinds (a fire, gas, carbon monoxide).
+    An animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
+    (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     The home's own are never quieted by a question's opening or a past clause; a person on fire gets the burn's
     steps first."""
     text = normalised(prompt)
@@ -704,6 +713,10 @@ def kinds(prompt: str) -> list[str]:
         return []
     if _ANIMAL.search(text) and not _PERSON.search(text) and not any(k in HOME for k in found):
         return []
+    if "labor" in found and _ANIMAL_BIRTH.search(text):  # her own labor, never a person's
+        found = [k for k in found if k != "labor"]
+        if not found:
+            return []
     happening = bool(_HAPPENING.search(text))
     home = any(k in HOME for k in found)  # "why is my carbon monoxide alarm going off?" is still one (the Fable review)
     if _ABOUT.search(text) and not happening and not home:

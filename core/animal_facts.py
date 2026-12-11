@@ -14,7 +14,7 @@ land-grant extension guides, said as typical:
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
-  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -302,6 +302,138 @@ BEES = (
     (r"\bhoney\b[^?]*\b(?:leave|winter)\b",
      BEES_WINTER),
 )
+
+# the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
+# childbirth steps), each needing its own animal's words
+STOCK = (
+    (r"\b(?:goats?|does?|cows?|cattle|ewes?|sheep|heifers?)\b[^?]*\b(?:in labou?r|kidding|calving|lambing|giving birth)\b|"
+     r"\b(?:kidding|calving|lambing)\b[^?]*\b(?:what|how|help|signs?|normal|long)\b",
+     "A goat, ewe or cow giving birth: the signs are a full, tight udder, a sunken, soft area either side of the "
+     "tail, restlessness and pawing, and a string of mucus; once she pushes hard, a kid or lamb usually comes within "
+     "about 30 minutes (a calf within about an hour). Normal is two front feet with the nose on them, or two back feet. "
+     "Have clean towels, gloves and iodine for navels ready; let her work, clear each newborn's nose and mouth, and "
+     "let her lick it. Call a vet when she has pushed hard 30 minutes (a cow an hour) with nothing, you see only a "
+     "head, one leg, a tail or anything wrong, or she's weak. Each newborn needs colostrum within the first hours."),
+    (r"\bmilk\w*\b[^?]*\b(?:a |my |the |our )?(?:goats?|does?|cows?|ewes?)\b(?![^?]*\b(?:how much|gallons?|a day|per day)\b)|"
+     r"\bhand ?milk\w*\b",
+     "Milking a goat (or a cow, the same way): on a stand with grain to keep her busy, at the same times each day, 12 "
+     "hours apart. Brush her, wipe the udder and teats clean with a warm cloth, and strip the first squirt from each "
+     "teat into a cup, looking for clots or strings (mastitis). Close your thumb and forefinger round the top of the "
+     "teat to trap the milk, then squeeze down with the other fingers in order (never pull); release and repeat. When "
+     "she's empty, dip the teats in a teat dip. Strain the milk into a clean jar and chill it fast in ice water to "
+     "under 40 F within an hour."),
+    (r"\bdisbud\w*\b|\bdehorn\w*\b",
+     "Disbudding goat kids is done at about 3 to 14 days old (bucklings sooner) with a hot disbudding iron, by someone "
+     "shown in person (a vet or an experienced keeper): too little heat leaves scurs, too much or too long can harm the "
+     "brain. Ask the vet about pain relief and tetanus. Otherwise buy polled or already disbudded kids, or keep horned "
+     "goats with horned goats. Dehorning an older animal is a vet's job."),
+    (r"\bfamacha\b",
+     "FAMACHA scores anemia in goats and sheep by the color of the inner lower eyelid, on a card: 1 red (fine) to 5 "
+     "white (severely anemic). Anemia is the sign of barber pole worm, the worst parasite of small ruminants, so it "
+     "tells you which animals to deworm (a 4 or 5 for sure, a 3 often) instead of the whole herd, which slows "
+     "dewormer resistance. Pull the lower lid down and compare it to the card in daylight. The card comes with a short "
+     "training through your extension office or a university. It doesn't see other worms: a fecal egg count does."),
+    (r"\b(?:check\w*|test\w*|tell|know)\b[^?]*\b(?:goats?|sheep|lambs?|kids?)\b[^?]*\bworms?\b|\bworms?\b[^?]*\b(?:goats?|sheep)\b[^?]*\b(?:check|test|tell|signs?)\b",
+     "Checking goats or sheep for worms: a fecal egg count (a vet or lab counts eggs in fresh droppings, or you learn "
+     "to with a microscope and a McMaster slide), the FAMACHA eyelid score for barber pole worm, and the signs: pale "
+     "eyelids and gums, bottle jaw (a soft swelling under the jaw: a vet now), a rough coat, weight loss, diarrhea or a "
+     "dirty tail. Deworm by results, not on a calendar, with the product and dose your vet gives for goats (they need "
+     "different doses from sheep and cattle)."),
+    (r"\bhalter\w*\b[^?]*\b(?:calf|calves|steer|heifer|cow|goat|lamb|foal)\b|\b(?:break|train)\w*\b[^?]*\b(?:calf|calves|steer|heifer)\b[^?]*\blead\b",
+     "Halter training a calf: start young, in a small pen. Put on a rope halter and tie it short to a sturdy post at "
+     "head height for short, always-watched sessions, so it learns the pressure gives when it steps forward. Then lead "
+     "it: pull to the side to unbalance it rather than straight ahead, release the instant it steps, and reward with a "
+     "scratch. Short daily sessions, calm and patient. Feet clear, and never wrap the rope round your hand."),
+    (r"\bmilk fever\b|\bhypocalc\w*\b",
+     "Milk fever (low blood calcium, usually just after calving in a good milker): wobbly, then down, often lying with "
+     "her head turned to her flank, cold ears, and soon unable to rise. Call a vet now: it's treated with calcium into "
+     "the vein, and she can die within hours. While you wait, keep her propped on her chest (flat on her side she can "
+     "bloat), and an oral calcium gel or bolus only if she can still swallow, never drenched into a cow that can't."),
+    (r"\bpasteuri[sz]\w*\b[^?]*\bmilk\b|\bmilk\b[^?]*\bpasteuri[sz]\w*\b",
+     "Pasteurizing milk at home: heat it slowly, stirring, to 145 F and hold it there 30 minutes (gentlest on the "
+     "flavor), or to 161 F for 15 seconds, checked with an accurate thermometer; a double boiler stops scorching. "
+     "Then cool it fast in a sink of ice water, stirring, to under 40 F, and keep it in the fridge in clean covered "
+     "jars."),
+    (r"\b(?:how much|how many (?:lb|pounds|bags))\b[^?]*\bpigs?\b[^?]*\b(?:eat|feed)\b[^?]*\b(?:butcher\w*|slaughter|market|finish\w*)\b|"
+     r"\bfeed\b[^?]*\bpigs?\b[^?]*\bto (?:butcher|market)\b",
+     "A feeder pig grown from about 40 lb to a butcher weight of about 250 to 280 lb eats roughly 600 to 800 lb of "
+     "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
+     "pasture or scraps."),
+    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b",
+     "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
+     "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "
+     "heritage breeds a few months longer."),
+    (r"\b(?:how big|size|square feet|how much (?:room|space))\b[^?]*\bpig (?:pen|house|shelter|run)\b|\bpig (?:pen|run)\b[^?]*\b(?:how big|size)\b",
+     "A pig pen: about 8 to 10 square feet of dry, bedded shelter per grown pig, and outdoors at least about 50 to 100 "
+     "square feet of pen each (more is better; on pasture they're rotated), with shade and a wallow or sprinkler in "
+     "the heat (pigs can't sweat), and a fence they can't root under: hog panels, or two strands of electric wire "
+     "about 6 and 12 inches up once they're trained to it."),
+    (r"\bpigs?\b[^?]*\broot\w*\b|\broot\w*\b[^?]*\bpigs?\b",
+     "Pigs root: it's what they're built for. To limit it: a ring in the nose (from a farm store; it hurts to root, not "
+     "to eat), moving them often on pasture so they turn the ground without wrecking it, a dry lot or a concrete pad, "
+     "and enough feed. Many keepers put it to work instead: pigs on next year's garden plot till and clear it."),
+    (r"\bcastrat\w*\b[^?]*\b(?:piglets?|pigs?|boars?|lambs?|calf|calves|bull)\b",
+     "Castrating is best done young, piglets at about 3 to 14 days old, when it's quickest and they heal fastest, by "
+     "someone shown in person (a vet or an experienced keeper), with clean instruments and the pain relief your vet "
+     "advises. Boars kept past about 5 to 6 months can give the meat boar taint; raising only a couple for meat, gilts "
+     "avoid it."),
+    (r"\bhow often\b[^?]*\b(?:sheep|lambs?)\b[^?]*\bshear\w*\b|\bsheep\b[^?]*\bneed\w*\b[^?]*\bshear\w*\b",
+     "Sheep with wool are shorn about once a year, usually in spring before lambing or before the summer heat; some "
+     "long-wool breeds twice. Hair sheep (Katahdin, Dorper, St. Croix) shed and need no shearing."),
+    (r"\bshear\w*\b[^?]*\b(?:a |my |the )?sheep\b",
+     "Shearing a sheep: on a clean, dry board or tarp, the sheep dry (wet wool can't be stored) and off feed a few hours. "
+     "Sit it on its rump between your legs and follow a pattern: belly, the hind legs, then up the neck and down the "
+     "side in long strokes, skin taut and the comb flat against it so you don't nick it. Most new shearers take a class "
+     "or hire a shearer and learn by watching. Trim the hooves while it's sitting."),
+    (r"\b(?:tell|know|signs?)\b[^?]*\b(?:sheep|goats?|lambs?)\b[^?]*\b(?:sick|ill|unwell|wrong)\b",
+     "Signs a sheep or goat is sick: off by itself, head down, not eating or chewing cud, dull eyes, hunched, grinding "
+     "teeth, pale eyelids or a swelling under the jaw (worms), a dirty back end, limping, coughing or a runny nose, or a "
+     "temperature outside about 101.5 to 103.5 F (taken rectally). They hide illness until late, so one that looks "
+     "sick is often very sick: call a vet."),
+    (r"\bbreed\w*\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bbreed\w*\b",
+     "Breeding rabbits: does from about 5 to 6 months old (medium breeds), bucks about 6 months. Always take the doe "
+     "to the buck's cage (a doe defends her own). A willing doe lifts her tail; he mounts and falls off to the side, "
+     "done. Many put her back an hour later for a second. Mark the date: kits come in about 31 days, so the nest box "
+     "goes in on day 27 or 28. She can be bred again about 2 to 6 weeks after kindling."),
+    (r"\brabbits?\b[^?]*\b(?:ate|eat\w*|kill\w*)\b[^?]*\b(?:babies|kits|young|litter)\b",
+     "A doe eating her kits is usually a first-time mother or stress: dogs, cats or predators at night, noise, the nest "
+     "handled too much, or kits that died first (she cleans up the dead). Low protein in the feed adds to it. Give her "
+     "a quiet, covered nest box, keep pets and predators away, check the nest calmly once a day to take out any dead "
+     "kits, and feed a good pellet of 16 to 18% protein. Most do better the second time; a doe that does it twice "
+     "usually isn't bred again."),
+    (r"\bduck (?:house|coop|shed|pen)\b|\bclean\w*\b[^?]*\bducks?\b",
+     "Keeping a duck house clean: put their water outside it (or over a wire or gravel spot that drains), use deep "
+     "straw or shavings and add fresh on top every few days, scooping out wet spots, and clean it out fully every few "
+     "weeks. Airflow up high keeps it dry. The old bedding makes great compost."),
+    (r"\b(?:raise|raising|keep|keeping|start\w*)\b[^?]*\bducks?(?:lings)?\b",
+     "Raising ducks: ducklings need a brooder at about 90 F the first week, 5 F less each week after, with water deep "
+     "enough to dip the whole bill (to clear their nostrils) but no swimming unwatched until they're feathered; an "
+     "unmedicated starter, with brewer's yeast for niacin. Grown, they need a dry, predator-proof house at night "
+     "(about 4 square feet each), a run, a tub of water to dunk their heads, and greens and bugs. Hardy, quieter than "
+     "you'd think, and good layers."),
+    (r"\bducks?\b[^?]*\b(?:need|have to have)\b[^?]*\b(?:pond|pool|water to swim)\b",
+     "Ducks don't need a pond: a kiddie pool or tub they can dunk their heads in (to keep eyes and nostrils clean) is "
+     "enough, changed often since they foul it fast. A pond turns muddy, can spread disease, and draws wild ducks and "
+     "predators. They do love a swim, so a pool is a treat."),
+    (r"\bhow many eggs\b[^?]*\bducks?\b|\bducks?\b[^?]*\blay\w*\b",
+     "Ducks lay well: laying breeds (Khaki Campbell, Indian Runner, Welsh Harlequin) about 250 to 300 eggs a year, "
+     "heavier breeds (Pekin, Rouen) about 100 to 200, starting at about 5 to 7 months. They lay early in the morning, "
+     "so keep them in until mid-morning and the eggs are in the house."),
+    (r"\b(?:raise|raising|keep|keeping|start\w*)\b[^?]*\bturkeys?\b|\bturkey poults?\b",
+     "Raising turkeys: poults need a brooder at 95 F the first week, 5 F less each week after, a turkey or game bird "
+     "starter (about 28% protein), and each beak dipped in the water so they find it; they're fragile the first weeks. "
+     "Keep them apart from chickens where you can (blackhead disease passes from chickens). Grown, they need room, "
+     "roosts, a fence they can't fly (clip a wing on heritage birds) and shutting in at night. Broad-breasted whites "
+     "reach butcher weight in about 16 to 20 weeks; heritage breeds take 6 to 7 months."),
+)
+
+
+def stock_answer(words: str) -> Optional[str]:
+    """Pure logic. The herd's care his words ask (`STOCK`: a birth, milking, disbudding, worms and FAMACHA, a calf's
+    halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
+    rabbits' breeding, ducks, turkeys), or None."""
+    said = str(words or "")
+    return next((answer for pattern, answer in STOCK if re.search(pattern, said, re.I)), None)
 
 
 def bee_answer(words: str) -> Optional[str]:
@@ -738,7 +870,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
-    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), keeping bees (`bee_answer`: starting,
+    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the herd's care (`stock_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`)."""
     today = today or date.today()
     said = str(words or "")
@@ -751,6 +883,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)
     if bees:
         return bees
+    stock = stock_answer(said)  # the herd's care (a livestock sweep, 2026-12-11)
+    if stock:
+        return stock
     if _FOOD_ASKED.search(said):  # a food the table doesn't have is the model's, never a gestation or a feed figure
         return "Which animal? I don't have that food in my table of what animals can eat."
     if re.search(r"\bbroody\b|\bbrooding\b[^?]*\bhens?\b", said, re.I):

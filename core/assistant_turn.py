@@ -3010,6 +3010,29 @@ _OWN_TOOLS = (
                                    r"\s*[?.!]*\s*$", re.I), True),
     # the beds or garden only, never per hole, a lawn, potting mix or the neighbor's (the review)
     # lime by the acre is core/land_rules' (a sweep, 2026-12-02: it went to the model)
+    # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model); core/animal_facts.stock_answer decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"what (?:do|should) (?:i|we) do (?:when|if) (?:my|the|our|a) (?:goat|doe|ewe|cow|heifer|sheep) (?:is )?(?:in labou?r|kidding|calving|lambing|giving birth)"
+                                r"|(?:my|the|our) (?:goat|doe|ewe|cow|heifer) is (?:in labou?r|kidding|calving|lambing)(?:,? what (?:do|should) (?:i|we) do)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:hand )?milk (?:a |my |the |our )?(?:goat|cow|doe)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:disbud|dehorn) (?:a |my |the |our )?(?:goat )?(?:kids?|goats?|calf|calves)"
+                                r"|what(?:'s| is) (?:the |a )?famacha(?: score| chart| card)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:check|test) (?:a |my |the |our )?(?:goats?|sheep|lambs?) for worms|how (?:do|can) (?:i|we|you) (?:tell|know) if (?:my |a |the )?(?:goats?|sheep) (?:has|have) worms"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:halter[- ]?(?:train|break)|break) (?:a |my |the )?(?:calf|steer|heifer)(?: to lead)?"
+                                r"|what (?:do|should) (?:i|we) do (?:if|when) (?:a |my |the )?cow (?:has|gets|is down with) milk fever|how (?:do|can|should|would) (?:i|we|you) (?:treat|prevent) milk fever"
+                                r"|how (?:do|can|should|would) (?:i|we|you) pasteuri[sz]e (?:raw |goat |cow )?milk(?: at home)?"
+                                r"|how much (?:feed )?(?:does|will) (?:a |my )?pig eat (?:before|until|to) (?:butcher\w*|slaughter|market)(?: weight)?"
+                                r"|how long (?:does it take|will it take|do i need) to (?:raise|grow) (?:a )?pigs? to (?:butcher|market|slaughter) weight"
+                                r"|how (?:big|large) (?:should|does|do) (?:a |my |the )?pig (?:pen|run|shelter) (?:be|need to be)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|stop) (?:my |the )?pigs (?:from )?rooting(?: up)?(?: everything| the pasture| the yard)?"
+                                r"|when (?:should|do) (?:i|we|you) castrate (?:a |my |the )?(?:piglets?|pigs?|boars?|lambs?|calf|calves|bull calves)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) shear (?:a |my |the )?sheep|how often (?:do|does|should) (?:a )?sheep (?:need|get|be) (?:shearing|shorn|sheared)"
+                                r"|how (?:do|can) (?:i|we|you) (?:tell|know) if (?:a |my |the )?(?:sheep|goat|lamb) is (?:sick|ill|unwell)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) breed rabbits|why (?:did|does|would) (?:my |a |the )?(?:rabbit|doe) (?:eat|kill) (?:her |its )?(?:babies|kits|young|litter)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:raise|keep|start (?:raising|keeping)) ducks?(?:lings)?|do ducks need (?:a )?(?:pond|pool)|how many eggs do ducks lay(?: a year)?"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:keep|get) (?:a |my |the )?duck (?:house|coop|pen) clean|how (?:do|can|should|would) (?:i|we|you) clean (?:a |my |the )?duck (?:house|coop|pen)"
+                                r"|how (?:do|can|should|would) (?:i|we|you) (?:raise|keep|start raising) turkeys"
+                                r")\s*[?.!]*\s*$", re.I), True),
     # keeping bees and the orchard's care (a bee and orchard sweep, 2026-12-11: 30 of 40 went to the model); the tables
     # decide (core/animal_facts.bee_answer, core/land_rules), the routes need the subject's own words
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
