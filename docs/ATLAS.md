@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2414 files, 497,157 lines; 2414 files describe themselves; 26,047 of 26,193 classes and functions are documented.
+2415 files, 497,361 lines; 2415 files describe themselves; 26,052 of 26,198 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 274,091 lines; 12,574 of 12,652 classes and functions documented
+908 files, 274,222 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1087 files, 137,579 lines; 11,033 of 11,101 classes and functions documented
+1088 files, 137,652 lines; 11,037 of 11,105 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1322,6 +1322,7 @@
 - `tests/test_chat_project_tools.py`: Chats and their projects by voice (core/assistant_chat_project_actions.py): "this chat" is the turn's own conversation; it's put in a project by name (made when there's none, refused when several match), taken out with "none", renamed; a project is made, listed with its chats counted, and given inst
 - `tests/test_chat_redo.py`: Talk's Edit and Regenerate (core/chat_redo.py, server/app.py's /api/talk/redo): the latest exchange taken back and asked again, on the same or edited words, only when that turn changed nothing; a change, a card, a fixed reply or a journal session keeps it from being asked twice.
 - `tests/test_chat_titles.py`: A new chat named by her model from its first exchange (core/chat_titles.py): the answer cleaned to one short line, asked only for a chat still under its first name with one message of his and nothing private, put on only if he hasn't renamed it meanwhile; through the server, the name arrives after t
+- `tests/test_chicken_sweep.py`: A chicken sweep (2026-12-11): forty everyday flock questions went through whole turns with a stubbed model; 21 had gone to the model. Each now reaches core/animal_facts (the new HENS rows, checked after the herd's: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, ch
 - `tests/test_child_accounts.py`: Child accounts (core/child_accounts.py), 2026-10-01: a parent looks after a child's MIA; grown-up apps and tools say "ask a parent", the Assistant is told it's talking with a child, and the safety floor also asks the child to tell an adult.
 - `tests/test_chronicle.py`: The Chronicle (DEC-0028): each week (and year) told as a story from what really happened. Never made up, never a failure. And the game layer threads: the homestead (eggs once a day), music and wins.
 - `tests/test_chronicle_issue.py`: The Chronicles' weekly issue (build plan step 17, core/chronicle_issue.py): told from approved series events, oldest first; captions in code with the event named; lines from the model in the characters' voices; the Story Bible's five rules checked in code; Zac's approval marks the events as told and

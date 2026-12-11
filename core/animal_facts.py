@@ -14,7 +14,7 @@ land-grant extension guides, said as typical:
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
-  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -428,12 +428,118 @@ STOCK = (
 )
 
 
+# The flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model), each by its subject; the
+# flock's own numbers (feed, laying, life) stay the constants above
+HENS = (
+    (r"\bwhat (?:do|should|can) (?:i )?(?:feed )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:eat|be fed)\b|\bwhat (?:should|do) (?:i|we) feed (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b",
+     "What chickens eat: a complete layer feed (16% protein) as most of it, free choice, from about 18 weeks or the "
+     "first egg; chick starter before that. Oyster shell in its own dish for calcium, and grit if they don't range. "
+     "Treats and scraps under 10% of what they eat, or eggs and health suffer. Clean water always: a hen drinks about a "
+     "pint a day, more in heat."),
+    (r"\b(?:what|which)\b[^?]*\b(?:scraps|leftovers|treats|kitchen waste)\b[^?]*\b(?:feed|give)\b[^?]*\b(?:chickens?|hens?|flock|birds|layers|pullets)\b|"
+     r"\b(?:scraps|treats)\b[^?]*\b(?:for|to) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b",
+     "Scraps for chickens: most greens, vegetable trimmings, fruit, squash and pumpkin, cooked rice, pasta and beans, "
+     "plain bread in small amounts, mealworms. Never: avocado skin and pit, raw dried beans, green potato peels, moldy "
+     "or rotten food, very salty or sugary food, chocolate, coffee grounds. Under 10% of what they eat, so the feed "
+     "stays the main meal. (Check your local rules: some places bar feeding meat scraps to poultry.)"),
+    (r"\bbumble ?foot\b",
+     "Bumblefoot is a staph infection in a chicken's foot pad, from a cut or a hard landing: a swollen pad, often with a "
+     "round black scab, and limping. Early: soak the foot in warm water with Epsom salt 10 minutes, dry it, put on an "
+     "antiseptic spray and wrap it, and keep her on soft bedding. A hard core under the scab needs it removed: a vet's "
+     "job, or done carefully with gloves and clean tools. Lower roosts (under 2 feet to land from), no sharp edges, and "
+     "dry litter prevent it."),
+    (r"\b(?:stop|keep|prevent)\w*\b[^?]*\b(?:chickens?|hens?|flock|birds|layers|pullets)\b[^?]*\beat\w* (?:their |the |her )?(?:own )?eggs\b|\begg[- ]eating\b",
+     "Hens eating eggs: collect eggs twice a day or more, add nesting boxes (one for every 4 to 5 hens) kept dim and "
+     "well bedded so eggs don't break, and check that the layer feed and oyster shell are there (thin shells break, and "
+     "a taste follows). Put ceramic or golf-ball eggs in the nests, or blow out an egg and fill it with mustard. Find "
+     "the culprit by yolk on her beak; a roll-away nest box stops a hen that won't quit."),
+    (r"\b(?:chickens?|hens?|flock|birds|layers|pullets)\b[^?]*\b(?:need|have) (?:a )?heat lamps?\b|\bheat lamps?\b[^?]*\b(?:coop|(?:chickens?|hens?|flock|birds|layers|pullets))\b",
+     "Grown chickens don't need a heat lamp: their feathers keep them warm well below freezing if the coop is dry, "
+     "draft-free at roost height, and vented up high. Heat lamps start many coop fires (dust and straw, a lamp that "
+     "falls), and birds kept warm can't handle an outage. Chicks do need heat: a brooder plate is safer than a lamp; a "
+     "lamp only clamped and wired twice over, never by straw."),
+    (r"\bkeep\w*\b (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:cool|from overheating)\b|\b(?:chickens?|hens?|flock|birds|layers|pullets)\b[^?]*\b(?:heat ?wave|hot weather|summer heat)\b",
+     "Keeping chickens cool: shade all day, cool water in more than one place (ice in it on the worst days), a coop "
+     "vented high and low so hot air leaves, and a mister or a wet patch of ground in the shade. Frozen watermelon or "
+     "peas as treats, but less scratch grain. Panting with wings held out is normal heat; a hen lying limp, eyes closed, "
+     "is in trouble: into shade, her feet and legs in cool (not ice) water."),
+    (r"\b(?:integrat|introduc|add)\w*\b (?:new |more )?(?:(?:chickens?|hens?|flock|birds|layers|pullets)|chicks|birds)\b[^?]*\b(?:flock|together|to)\b|"
+     r"\bintegrat\w*\b (?:new )?(?:chickens?|hens?|flock|birds|layers|pullets)\b|\b(?:new|more) (?:chickens?|hens?|flock|birds|layers|pullets)\b[^?]*\b(?:flock|introduc\w*|integrat\w*)\b",
+     "Adding new chickens: quarantine them 30 days, out of sight and downwind of the flock, to catch illness or mites "
+     "before they spread. Then see-but-no-touch for a week (a wire pen beside the run), and move them in together at "
+     "night on the roost. Expect pecking order fights for a few days: extra feeders and waterers and places to hide. "
+     "Blood drawn, a bird bullied into a corner, or one ganged up on: separate it. Add at least 2 or 3, never one alone."),
+    (r"\bwhen\b[^?]*\bchicks\b[^?]*\b(?:go|move|put)\b[^?]*\b(?:outside|out|coop)\b",
+     "Chicks can go outside full time at about 6 to 8 weeks, when they're fully feathered and the nights stay above "
+     "about 50 F (heavier breeds handle a bit cooler). Before then, short visits on warm days, supervised. Move them to "
+     "a coop that's predator-tight, with a heat source turned down week by week until they don't need one."),
+    (r"\b(?:tell|know|sex|sexing)\b[^?]*\b(?:chicks?|pullets?|cockerels?)\b[^?]*\b(?:rooster|cockerel|male|hen|female|boy|girl)\b|"
+     r"\b(?:is|tell if) (?:my |a |the )?chick (?:is )?a rooster\b",
+     "Telling a cockerel from a pullet: sex-link breeds tell you at hatch by color. Otherwise you can't be sure until "
+     "about 6 to 8 weeks: cockerels grow combs and wattles bigger and redder sooner, stand taller with thicker legs, and "
+     "act bolder. At 12 to 16 weeks the hackle and saddle feathers settle it: long and pointed on a rooster, round on a "
+     "hen. The first crow is the proof."),
+    (r"\bcandl\w*\b (?:the |my |chicken )?eggs?\b|\bhow (?:do|can) (?:i|you) candle\b",
+     "Candling eggs: in a dark room, hold a bright small flashlight to the big end of the egg. Day 7: a fertile egg "
+     "shows a dark spot with red veins spreading like a spider; a clear one is infertile; a red ring is an early death. "
+     "Day 14 to 18: dark and filled, with a clear air cell at the big end. Remove clear and dead ones (they can rot and "
+     "burst). Work fast, a few seconds each, and handle with clean hands."),
+    (r"\bhumidity\b[^?]*\b(?:incubat\w*|hatch\w*)\b|\bincubat\w*\b[^?]*\bhumidity\b",
+     "Incubating chicken eggs: 99.5 F in a forced-air incubator (101 to 102 F at the top of the eggs in a still-air "
+     "one), humidity 40 to 50% for days 1 to 18, turning at least 3 times a day (an odd number). Lockdown at day 18: "
+     "stop turning and raise the humidity to 65 to 75%, and keep the lid shut until the chicks are out and dry, about "
+     "day 21. A hygrometer and thermometer you've checked matter more than the incubator's own dial."),
+    (r"\b(?:do|does)\b[^?]*\b(?:need|have to have) (?:a )?rooster\b[^?]*\beggs?\b",
+     "No: hens lay eggs without a rooster. A rooster only makes them fertile, for hatching chicks. Without one, the eggs "
+     "are just as good to eat. A rooster protects the flock and keeps order, but he's loud, can be hard on hens (and "
+     "people), and many towns that allow hens forbid roosters."),
+    (r"\b(?:wash|washing|rinse)\b[^?]*\b(?:fresh |farm )?eggs?\b|\beggs?\b[^?]*\b(?:washed|unwashed)\b",
+     "Fresh eggs: unwashed, they keep their bloom, a coating that seals out bacteria, and stay good on the counter about "
+     "2 weeks (longer in the fridge). Wash only right before using, or wash dirty ones with water warmer than the egg "
+     "(at least 20 F warmer, never cold, which pulls bacteria in), dry them, and refrigerate them from then on. Clean "
+     "nests mean fewer dirty eggs. US stores sell washed eggs, which must stay cold."),
+    (r"\b(?:add|adding|use|using|give|giving)\b (?:a |extra |supplemental |artificial )?(?:light|lighting|lights)\b[^?]*\b"
+     r"(?:laying|layers|(?:chickens?|hens?|flock|birds|layers|pullets)|coop|winter)\b|\blight\b[^?]*\bwinter laying\b",
+     "Lights for winter laying: hens need about 14 to 16 hours of light a day to lay well. Add light in the morning, on a "
+     "timer, so they go to roost with the natural dusk (a sudden dark leaves them off the roost). A warm-white LED, "
+     "secured well away from bedding, never a heat lamp. It's your choice: many let hens rest over winter, which may "
+     "help them lay longer over their lives."),
+    (r"\bpast[ye] butt\b|\bpasting (?:up|vent)\b|\bpasted vent\b",
+     "Pasty butt is droppings dried over a chick's vent, blocking it: it can kill in a day or two. Hold her bottom under "
+     "warm running water or soak it on a warm wet cloth to soften it, then gently work it off (don't pull, which tears "
+     "skin), dry her well and back under the heat. A dab of petroleum jelly helps it not stick again. Check chicks "
+     "daily the first 2 weeks; a brooder too hot or too cold causes it."),
+    (r"\b(?:give|giving|feed|feeding|need|needs)\b[^?]*\b(?:chicken|poultry|insoluble)? ?grit\b|\bgrit\b[^?]*\b(?:chickens?|hens?|flock|birds|layers|pullets)\b",
+     "Grit for chickens: chickens have no teeth, so they grind food in the gizzard with small stones. Birds that range "
+     "find their own; birds kept in a run, or fed scraps, grains or treats, need chick grit (for chicks eating anything "
+     "but starter) or poultry grit in a dish of its own, free choice. It's not oyster shell: that's calcium, not for "
+     "grinding."),
+    (r"\boyster shells?\b",
+     "Oyster shell: yes, for laying hens, in its own dish, free choice: they take what they need for strong shells. "
+     "Not mixed into the feed, and not for chicks, pullets not yet laying, or roosters (too much calcium harms their "
+     "kidneys). Thin or soft shells mean it's missing. Dried, crushed eggshells work too."),
+    (r"\bclip\w*\b[^?]*\b(?:chicken'?s?|hen'?s?|bird'?s?)? ?wings?\b",
+     "Clipping a chicken's wing: one wing only, so she can't balance to fly. Spread the wing and cut the first 10 long "
+     "flight feathers (the primaries) about halfway, below the end of the shorter feathers over them. Never cut a "
+     "blood feather (a new one with a dark, blood-filled shaft): it bleeds badly (cornstarch or flour stops it). It "
+     "doesn't hurt, like a haircut, and grows back after the next molt."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`STOCK`: a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")
     return next((answer for pattern, answer in STOCK if re.search(pattern, said, re.I)), None)
+
+
+def hen_answer(words: str) -> Optional[str]:
+    """Pure logic. The flock's everyday care his words ask (`HENS`: what they eat and scraps, bumblefoot, egg eating,
+    heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
+    light, pasty butt, grit, oyster shell, clipping a wing), or None."""
+    said = str(words or "")
+    return next((answer for pattern, answer in HENS if re.search(pattern, said, re.I)), None)
 
 
 def bee_answer(words: str) -> Optional[str]:
@@ -870,7 +976,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
-    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the herd's care (`stock_answer`) and keeping bees (`bee_answer`: starting,
+    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`)."""
     today = today or date.today()
     said = str(words or "")
@@ -886,6 +992,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     stock = stock_answer(said)  # the herd's care (a livestock sweep, 2026-12-11)
     if stock:
         return stock
+    hens = hen_answer(said)  # the flock's everyday care (a chicken sweep, 2026-12-11)
+    if hens:
+        return hens
     if _FOOD_ASKED.search(said):  # a food the table doesn't have is the model's, never a gestation or a feed figure
         return "Which animal? I don't have that food in my table of what animals can eat."
     if re.search(r"\bbroody\b|\bbrooding\b[^?]*\bhens?\b", said, re.I):

@@ -2516,6 +2516,28 @@ _OWN_TOOLS = (
                               r"(?:this|next) (?:winter|spring|summer|fall|autumn|month|year)\s*[?.!]*\s*)$", re.I), False),
     # livestock facts (core/animal_facts; a sweep of animal care, 2026-12-01): before the flock's own routes, since
     # "how old do pullets start laying?" had reached "why aren't my hens laying?"
+    # the flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model); animal_facts.HENS decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"what (?:do|should) (?:chickens|hens|my flock|my birds|layers) eat|what (?:should|do) (?:i|we) feed (?:my )?(?:chickens|hens|my flock|my birds|layers)"
+                                r"|what (?:scraps|treats|leftovers) (?:can|should) (?:i|we) (?:feed|give) (?:my )?(?:chickens|hens|my flock|my birds|layers)"
+                                r"|what(?:'s| is) bumble ?foot(?: in chickens)?|how (?:do|can|should) (?:i|we|you) treat bumble ?foot"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my )?(?:chickens|hens|my flock|my birds|layers) (?:from )?eating (?:their )?eggs"
+                                r"|do (?:chickens|hens|my flock|my birds|layers) need (?:a )?heat lamps?(?: in (?:the )?winter)?"
+                                r"|how (?:do|can|should) (?:i|we|you) keep (?:my )?(?:chickens|hens|my flock|my birds|layers) cool(?: in (?:the )?summer)?"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:integrate|introduce|add) (?:new )?(?:chickens|hens|birds)(?: (?:to|into) (?:my |the )?flock)?"
+                                r"|when can (?:my )?chicks go (?:outside|out|in the coop)"
+                                r"|how (?:do|can|should) (?:i|we|you) tell if (?:a |my )?chick is a (?:rooster|hen|boy|girl)|how (?:do|can|should) (?:i|we|you) tell (?:a )?rooster from (?:a )?hen"
+                                r"|how (?:do|can|should) (?:i|we|you) candle (?:chicken )?eggs"
+                                r"|what humidity (?:for|when) (?:incubating|hatching) (?:chicken )?eggs|what (?:temperature|temp) and humidity (?:for|to) (?:incubate|hatch) (?:chicken )?eggs"
+                                r"|do (?:i|you) need a rooster (?:for|to get) eggs"
+                                r"|how (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:chicken )?coop|what(?:'s| is) the deep litter method"
+                                r"|do (?:i|you) (?:need|have) to wash (?:fresh |farm )?eggs|should (?:i|you) wash (?:fresh |farm )?eggs"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:add|use) (?:a )?(?:light|lights|lighting) for (?:winter )?laying"
+                                r"|what(?:'s| is) pasty butt|how (?:do|can|should) (?:i|we|you) treat pasty butt"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:give|feed) (?:my )?(?:chickens|hens|my flock|my birds|layers) grit|do (?:chickens|hens|my flock|my birds|layers) need grit"
+                                r"|do (?:chickens|hens|my flock|my birds|layers) need oyster shells?"
+                                r"|how (?:do|can|should) (?:i|we|you) clip (?:a |my )?(?:chicken'?s?|hen'?s?) wings?"
+                                r")\s*[?.!]*\s*$", re.I), True),
     ("animal_facts", re.compile(
         r"^\s*(?:hey mia,? )?(?:"
         # what the animals can eat (a livestock sweep, 2026-12-10), answered only for a food and animal its table has
