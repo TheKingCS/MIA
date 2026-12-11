@@ -8,7 +8,10 @@ cover crops and when they go in, grafting (a tree's spacing and years to fruit a
 its fish, a greenhouse's size, and keeping the harvest (potatoes, sweet potatoes, squash, roots, apples: each its own
 cure and keeping, ahead of the Gardening course's general lesson, core/lesson_answer). The orchard's care (2026-12-11): a fruit tree
 that won't fruit, spraying, deer, thinning, fruit for a cold zone, pollinators, a bare-root tree, fire blight, brown
-rot, sweet cider and grape cuttings.
+rot, sweet cider and grape cuttings. An orchard sweep two (same day, the first rows): pruning and growing grapes and
+their trellis, pruning blueberries, elderberries, figs and their cuttings, currant cuttings, pears and picking them,
+cherries, a lemon indoors, planting a fruit tree, early drop, rootstocks, rabbits and voles, dormant oil, apple scab,
+birds on berries, watering and feeding trees, and starting an orchard.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -25,6 +28,118 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
+    # the orchard and the berries, a second round (an orchard sweep two, 2026-12-11: each went to the model), first
+    (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b",
+     "Pruning grapes, in late winter while dormant: grapes fruit on this year's shoots from last year's wood, so cut "
+     "hard, removing about 90% of last year's growth. On a trunk with two arms (cordons), cut each of last year's canes "
+     "back to a spur of 2 or 3 buds, spaced about 6 in apart; or, for cane pruning, keep 2 to 4 good canes of 10 to 15 "
+     "buds and a renewal spur by each, and cut away the rest. Bleeding sap is normal."),
+    (r"\b(?:build\w*|make|making|put\w* up)\b[^?]*\bgrape (?:trellis|arbor)\b|\bgrape trellis\b",
+     "A grape trellis: stout end posts (4 to 6 in treated, set 3 ft deep and braced like a fence corner), line posts "
+     "every 20 to 24 ft, and one high-tensile wire at about 5 to 6 ft for a single trunk with arms along it (a second "
+     "wire at 3 ft helps young vines). Plant vines 6 to 8 ft apart under it, and run each vine's trunk up a stake to the "
+     "wire. An arbor works too, but it's harder to prune and spray."),
+    (r"\b(?:grow\w*|plant\w*|rais\w*)\b[^?]*\bgrapes?\b|\bgrape ?vines?\b[^?]*\b(?:grow|plant|start)\w*\b",
+     "Growing grapes: full sun, good airflow and well-drained soil; a variety for your zone (Concord and the hybrids "
+     "for cold, others for warm). Plant dormant vines in spring, 6 to 8 ft apart on a trellis, cut back to 2 buds at "
+     "planting. Train one trunk the first year or two, then prune hard every winter. Little fertilizer; too much "
+     "nitrogen makes leaves, not fruit. First crop in about the third year. Net against birds as they ripen."),
+    (r"\bprun\w*\b[^?]*\bblueberr\w*\b|\bblueberr\w*\b[^?]*\bprun\w*\b",
+     "Pruning blueberries, in late winter: little for the first 3 years (pinch off flowers the first year or two so "
+     "they grow). Then each year cut out the oldest, grayest canes (over about 6 years old) at the ground, plus dead, "
+     "weak and crossing ones and low twiggy growth, leaving 6 to 8 strong canes of mixed ages. Fruit comes on last "
+     "year's wood, so don't shear the tips."),
+    (r"\b(?:grow\w*|plant\w*)\b[^?]*\belderberr\w*\b|\belderberr\w*\b[^?]*\b(?:grow|plant)\w*\b",
+     "Growing elderberries: easy and hardy. Plant two varieties for better crops, 6 to 10 ft apart, in moist ground, sun "
+     "or part shade; they like a wet spot. They fruit on 1 to 3 year old canes: each winter cut out canes over 3 years "
+     "old. Harvest when the clusters are deep purple, in late summer. Cook the berries before eating: raw berries, "
+     "stems, leaves and unripe fruit can make you sick."),
+    (r"\b(?:grow\w*|plant\w*)\b[^?]*\bfigs?\b(?![^?]*\b(?:winter|cold|freez\w*)\b)|\bfig trees?\b[^?]*\b(?:grow|plant)\w*\b",
+     "Growing figs: full sun and heat, well-drained soil, and shelter from the north (a south wall is ideal). In the "
+     "ground where winters stay above about 10 F (Chicago Hardy and Celeste take colder, often dying back and "
+     "regrowing); in a big pot elsewhere, wintered in a garage. Water deeply, feed lightly, and pick when soft and "
+     "drooping on the stem: figs don't ripen off the tree. Self-fertile."),
+    (r"\b(?:propagat\w*|root\w*|cutting\w*|start\w*)\b[^?]*\bfigs?\b|\bfig cuttings?\b",
+     "Propagating a fig: in late winter, cut a dormant branch 6 to 10 in long and pencil-thick or thicker, with 3 or 4 "
+     "buds. Stick it two-thirds deep in moist potting mix or straight in the ground, top bud just above, and keep it "
+     "moist and warm (70 F roots it fastest). Leaves come first; roots in 4 to 8 weeks. Plant out after your last "
+     "frost. Air layering a low branch works too."),
+    (r"\bcuttings?\b[^?]*\b(?:currants?|gooseberr\w*)\b|\b(?:currants?|gooseberr\w*)\b[^?]*\b(?:cuttings?|propagat\w*)\b",
+     "Currant and gooseberry cuttings: about the easiest to root. In late fall or winter, cut 8 to 10 in of last "
+     "year's wood, pencil-thick, and push it into the ground or a pot with only 2 buds showing. Keep it moist; most "
+     "root by spring. Plant out in fall, 4 to 5 ft apart. (Some places restrict currants because of white pine "
+     "blister rust: check your state.)"),
+    (r"\b(?:grow\w*|plant\w*)\b[^?]*\bpears?\b|\bpear trees?\b[^?]*\b(?:grow|plant)\w*\b",
+     "Growing pears: full sun, well-drained soil, and two varieties that bloom together for pollination (Asian and "
+     "European pears can pollinate each other). Plant on standard or semi-dwarf rootstock, prune lightly to a central "
+     "leader in winter. Hardier and less fussy than apples, but watch for fire blight (blackened shoots like a "
+     "shepherd's crook): cut it out well below, in dry weather. Fruit in 3 to 6 years."),
+    (r"\b(?:pick|harvest)\w*\b[^?]*\bpears?\b|\bpears?\b[^?]*\b(?:ripe|pick|harvest)\w*\b",
+     "Picking pears: European pears ripen off the tree. Pick them mature but hard, when they come away with a lift "
+     "and twist and the skin goes a lighter green, then chill them (a couple of days to weeks by variety) and ripen at "
+     "room temperature; ripe when the neck gives to a thumb. Tree-ripened ones go mealy and brown inside. Asian pears "
+     "ripen on the tree: pick when they taste ripe."),
+    (r"\b(?:grow\w*|plant\w*)\b[^?]*\bcherr(?:y|ies)\b|\bcherry trees?\b[^?]*\b(?:grow|plant)\w*\b",
+     "Growing cherries: sour (pie) cherries are hardy, self-fertile and easy, a good first fruit tree. Sweet cherries "
+     "want milder winters, often a second variety for pollination, and protection from rain cracking. Full sun, "
+     "well-drained soil (they hate wet feet), dwarf rootstock to keep them netable: birds take most of the crop "
+     "otherwise. Fruit in 3 to 5 years."),
+    (r"\b(?:grow\w*|keep\w*|car\w*)\b[^?]*\b(?:lemon|lime|citrus|orange|meyer)\b[^?]*\b(?:indoors?|inside|pot|container)\b",
+     "A lemon tree indoors (Meyer is the easiest): the sunniest window you have, or a grow light, 8 to 12 hours; a "
+     "pot with drain holes and a fast citrus mix; water deeply when the top 2 in are dry, never soggy. Citrus feed "
+     "spring to fall, humidity (a tray of pebbles and water), and outdoors in summer once nights stay over 50 F. "
+     "Hand-pollinate the flowers with a small brush."),
+    (r"\bplant\w*\b[^?]*\b(?:a |my |the )?(?:fruit|apple|peach|plum|cherry|pear) trees?\b(?![^?]*\b(?:apart|spacing|far)\b)",
+     "Planting a fruit tree: dig a hole twice as wide as the roots and no deeper, in full sun and well-drained soil. "
+     "Spread the roots (bare-root soaked a few hours first), set the graft union 2 to 3 in above the soil line, backfill "
+     "with the native soil (no fertilizer in the hole), and water it in well. Mulch a wide ring, kept off the trunk, a "
+     "guard against rabbits and voles, and a stake only in windy spots. Water weekly the first year."),
+    (r"\b(?:apples?|fruit|pears?|peaches|plums)\b[^?]*\b(?:fall\w*|drop\w*)\b[^?]*\b(?:early|off|before)\b|\bjune drop\b",
+     "Fruit falling early: some drop in early summer is the tree thinning itself (\"June drop\") and nothing to worry "
+     "about. More than that is usually poor pollination (no pollinator variety or bees), drought stress, too heavy a "
+     "set, or pests: apples with a hole or tunnel are codling moth or apple maggot, and those need picking up and "
+     "destroying. Water deeply in dry spells and thin heavy sets."),
+    (r"\b(?:which|what)\b[^?]*\brootstocks?\b|\brootstocks?\b[^?]*\b(?:choose|pick|best|which|use)\b",
+     "Choosing a rootstock: it sets the tree's size, hardiness and years to fruit. For apples: standard (seedling, "
+     "Antonovka) is big, long-lived and hardy, for poor soil and no support; semi-dwarf (M111, MM106, M7) is about 15 "
+     "ft, fruits in 4 to 5 years, the homestead's usual pick; dwarf (M26, M9, Bud 9) is 8 to 10 ft, fruits in 2 to 3 "
+     "but needs staking and good soil. Hardy ones for cold zones: Bud 118, Antonovka. Your nursery's tag says which."),
+    (r"\brabbits?\b[^?]*\b(?:chew\w*|eat\w*|girdl\w*|bark)\b[^?]*\btrees?\b|\b(?:protect|guard)\w*\b[^?]*\btrees?\b[^?]*\b(?:rabbits?|voles?|mice)\b",
+     "Keeping rabbits and voles off young trees: a cylinder of 1/4 in hardware cloth around the trunk, 2 ft tall (above "
+     "the snow line), set a couple of inches into the soil and loose enough for the trunk to grow; or white spiral "
+     "plastic guards. Pull mulch back from the trunk in winter (voles nest in it). A tree girdled all the way round "
+     "usually dies; bridge grafting can save a valuable one."),
+    (r"\bwhat (?:is|are)\b[^?]*\bdormant (?:oil|spray)\b|\bdormant (?:oil|spray)\b",
+     "Dormant oil is a refined horticultural oil sprayed on fruit trees while they're leafless in late winter, just "
+     "before buds open, when it's over 40 F and dry for a day. It smothers overwintering scale, mite eggs and aphid "
+     "eggs. Organic-friendly and low risk; follow the label's mix, and don't use it with sulfur or right before a hard "
+     "freeze."),
+    (r"\bapple scab\b|\bscab\b[^?]*\bapples?\b",
+     "Apple scab (olive-brown spots on leaves and fruit, corky fruit): it overwinters on fallen leaves, so rake and "
+     "remove or mow them in fall, prune for airflow, and grow resistant varieties (Liberty, Enterprise, Freedom). In wet "
+     "springs, a sulfur or copper spray from green tip through petal fall, by the label. Scabby apples are still fine "
+     "to eat or juice."),
+    (r"\b(?:keep|stop|protect)\w*\b[^?]*\bbirds?\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|strawberr\w*)\b|\bnet\w*\b[^?]*\b(?:berr\w*|cherr\w*)\b",
+     "Keeping birds off berries: netting is the one sure way: drape it over a frame of hoops or posts so it doesn't "
+     "touch the fruit, and fasten it at the ground so birds can't get under (check daily for trapped birds or "
+     "snakes). Put it on as the fruit starts to color. Scare tape and owl decoys work for a week or two, if moved "
+     "often."),
+    (r"\bwater\w*\b[^?]*\b(?:new|young|newly planted)\b[^?]*\btrees?\b|\bwater\w*\b[^?]*\bfruit trees?\b|\bhow much water\b[^?]*\btrees?\b",
+     "Watering trees: a new one, about 10 gallons a week (or 1 to 2 for every inch of trunk width), slowly at the base "
+     "so it soaks in, for the first 1 to 2 years, more in heat; a hose trickling 30 minutes or a bucket with a small "
+     "hole works. Established fruit trees, a deep soak every 1 to 2 weeks in dry spells, especially as fruit sizes. "
+     "Deep and seldom beats shallow and often. Mulch keeps it in."),
+    (r"\bfertiliz\w*\b[^?]*\bfruit trees?\b|\bfruit trees?\b[^?]*\bfertiliz\w*\b|\bfeed\w*\b[^?]*\bfruit trees?\b",
+     "Fertilizing fruit trees: often not much needed. Judge by growth: a young tree should put on 1 to 2 ft a year, a "
+     "bearing one 8 to 12 in; less, feed in early spring with compost or a balanced fertilizer spread under the drip "
+     "line, never against the trunk. Nothing after midsummer (late growth gets frost-killed). Too much nitrogen gives "
+     "leaves and fire blight, not fruit. A soil test settles it."),
+    (r"\b(?:start\w*|plan\w*|plant\w*|set\w* up)\b[^?]*\b(?:an |my |a |home |small )?orchards?\b",
+     "Starting a home orchard: a sunny, well-drained spot, not a frost pocket (cold air pools in low ground). Test the "
+     "soil first. Pick hardy, disease-resistant varieties for your zone, in pollinating pairs, on rootstocks sized to "
+     "your room (semi-dwarf is the usual pick). Plant bare-root in early spring, guard every trunk, mulch, and water the "
+     "first two years. Start with 4 to 6 trees of easy kinds (sour cherry, pear, a couple of apples, plums), and berries "
+     "for fruit while they grow."),
     # a root cellar's depth (a sweep, 2026-12-02: it went to the model)
     # the cellar's own depth, never a frost line's, a water line's or a well's near it (the review)
     (r"^(?![^?]*\b(?:frost ?line|water ?line|lines?|pipes?|wells?|bury|buried)\b)[^?]*?(?:\b(?:how deep|depth)\b[^?]*\broot "
