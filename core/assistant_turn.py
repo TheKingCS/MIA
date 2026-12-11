@@ -5062,6 +5062,27 @@ _OWN_TOOLS = (
     # the route needs the subject's own word
     # specific shapes only: "how many rabbits do I have" or "my apple trees" are their own (the suite)
     # the outdoors (an outdoors sweep, 2026-12-11: 14 of 40 went to the model); core/woods_rules decides
+    # the hunt and the water (a hunting and fishing sweep, 2026-12-11: 21 of 40 went to the model); woods_rules decides
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we|you) (?:skin|take the hide off) (?:a |my |the )?deer"
+                              r"|how (?:do|can|should) (?:i|we|you) cure (?:venison|deer meat)|how (?:do|can|should) (?:i|we|you) make (?:venison )?(?:summer sausage|corned venison)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:set up|string|rig|spool) (?:a |my |the )?fishing (?:rod|pole|line|reel)"
+                              r"|what (?:bait|baits|lures?) (?:should (?:i|we) use |do (?:i|we) use |is best |works? best )?(?:for|to catch) (?:bass|catfish|cats|trout)|what (?:should|do) (?:i|we) use (?:to catch|for) (?:bass|catfish|trout)"
+                              r"|how (?:do|can|should) (?:i|we|you) catch (?:a )?trout"
+                              r"|how thick (?:does|should|must) (?:the )?ice (?:be|need to be)(?: (?:to walk on|to stand on|for ice fishing|to drive on|for a (?:truck|car|snowmobile|atv)))?|is (?:the )?ice (?:on (?:the |my )?(?:pond|lake) )?(?:thick enough|safe)(?: to (?:walk|stand|fish|drive) on)?|how (?:do|can|should) (?:i|we|you) (?:go )?ice fish(?:ing)?(?: safely)?"
+                              r"|how (?:do|can|should) (?:i|we|you) keep (?:a |my |the )?fish (?:fresh|cold|good)(?: after (?:catching(?: (?:it|them))?|i catch (?:it|them)))?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:clean|pluck|dress|skin|process) (?:a |my |the )?(?:wild )?(?:ducks?|geese|goose|pheasants?|grouse)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:use|set up|place|hang|put up) (?:a |my |the )?trail cam(?:era)?s?"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:track|trail|find|recover) (?:a |my |the )?(?:wounded|hit|shot) deer"
+                              r"|where (?:should|do) (?:i|we|you) (?:aim|shoot) (?:on |at )?(?:a |the )?deer|where(?:'s| is) the (?:best )?(?:shot|kill zone|vitals?) on a deer"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:hang|put up|set up|climb (?:into|up to)|use) (?:a |my |the )?(?:tree ?stand|deer stand|climbing stand|ladder stand)(?: safely)?"
+                              r"|how (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:rifle|gun|shotgun|pistol|handgun|firearm)"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:store|keep|lock up) (?:my |the |our )?(?:guns?|rifles?|shotguns?|firearms?) safely|how (?:do|can|should) (?:i|we|you) safely store (?:my |the |our )?(?:guns?|rifles?|firearms?)"
+                              r"|what (?:do|can|should) (?:i|we|you) do with (?:a |my |the )?(?:deer ?hide|deer ?skin)"
+                              r"|(?:can|should) (?:i|we|you) eat (?:a |my |the )?deer (?:with|that has|that tested positive for) (?:chronic wasting disease|cwd)|what is (?:chronic wasting disease|cwd)"
+                              r"|how (?:do|can|should) (?:i|we|you) check (?:a |my |the )?deer for ticks|(?:do|can) (?:i|we) get ticks from (?:a |my |the )?deer"
+                              r"|how (?:do|can|should) (?:i|we|you) (?:age|tell the age of) (?:a |my |the )?deer(?: by (?:its|the) (?:teeth|jaw))?|how old is (?:a |my |the )?deer"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                               r"how (?:do|can|should) (?:i|we|you) (?:read|use) a (?:topo(?:graphic(?:al)?)? )?(?:topo|contour) ?map|how (?:do|can|should) (?:i|we|you) read a topographic map|how (?:do|can|should) (?:i|we|you) read contour lines"
                               r"|how (?:do|can|should) (?:i|we|you) (?:stay|keep) warm if (?:i'?m|i am|we'?re|we are|i get|we get) (?:stranded|stuck) in (?:the )?(?:cold|snow|winter)"
@@ -5334,7 +5355,7 @@ _OWN_TOOLS = (
                                r"(?: at)?|how hot should (?:a |my |the )?smoker be|how (?:do|can|should) (?:i|we|you) "
                                r"(?:butcher|process|dress|slaughter) (?:a |my |the |our )?(?:chickens?|meat birds?|broilers?|"
                                r"meat chickens?)|how (?:do|can|should) (?:i|we|you) (?:dry[- ])?age (?:a )?beef|how (?:do|can|"
-                               r"should) (?:i|we|you) (?:process|butcher|cut up|break down) (?:a |my |the )?(?:deer|venison)|"
+                               r"should) (?:i|we|you) (?:process|butcher|cut up|break down) (?:a |my |the )?(?:deer|venison)(?: at home)?|"
                                r"how (?:do|can|should) (?:i|we|you) make (?:my own |homemade )?(?:sausage|yog(?:h)?urt|"
                                r"butter|cheese|vinegar)|how much salt (?:do (?:i|you) (?:need|use) )?(?:for|in|per) (?:a pound "
                                r"of |pound of |\d+ (?:lb|pounds?) of )?sausage|how long (?:do|does|should|will) (?:i |we |you )?"

@@ -13,7 +13,10 @@ a deer, mushrooms in general (no rule tells), dandelions, foraging by season, ca
 sighting in a rifle, deer tallow, plucking a turkey, wild honey, camp knots, signaling for help, warm in a winter
 camp, char cloth, smoking fish, a fish trap, catfish bait and a hook from scratch. An outdoors sweep (same day) added, first: lost in the
 woods, not getting lost, a topo map, stranded in the cold, banking a stove, poison ivy, ticks, a bear bag, meeting a
-bear or a mountain lion, a solar still, a cat hole and collecting rainwater.
+bear or a mountain lion, a solar still, a cat hole and collecting rainwater. A hunting and fishing sweep (same day) added,
+first: skinning a deer, curing venison, setting up a fishing rod, bass and trout, ice thickness and ice fishing,
+keeping fish fresh, cleaning a duck, a trail camera, tracking a hit deer, where to aim, tree stand safety, cleaning and
+storing guns, a deer hide, chronic wasting disease, ticks from a deer and aging a deer by its teeth.
 
 Usual practice, said as such; his state's wildlife agency sets seasons, legal cartridges and traps. Read only.
 """
@@ -29,6 +32,117 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # a hunting and fishing sweep (2026-12-11: each went to the model); first, like the outdoors rows
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:skin|hide off) (?:a |my |the )?deer\b|\bhow (?:do|can|should) (?:i|we|you) take the hide off (?:a |my |the )?deer\b",
+     "Skinning a deer: soon, while it's warm, is easiest. Hang it head up or by the hind legs, gloves on. Cut around"
+     " each leg above the knee, then a slit up the inside of each leg to the belly cut; pull the hide down, working "
+     "a knife edge-out against the hide only where it sticks, so hair stays off the meat. Over the shoulders and nec"
+     "k pull hard (a rope tied to a golf ball wrapped in the hide and a truck or come-along helps). Saw or cut off t"
+     "he head and lower legs. Keep the meat clean and dry, trim any bloodshot or hair-covered meat, and get it cooli"
+     "ng at 34 to 40 F."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) cure (?:venison|deer meat|deer)\b|\bhow (?:do|can|should) (?:i|we|you) make (?:venison )?(?:summer sausage|salami|pastrami|corned venison)\b",
+     "Curing venison: venison is lean, so cured sausages usually get about 20 to 30 percent pork fat added. Anything"
+     " smoked or dried low and slow needs curing salt: Cure #1 (pink salt) at 1 level teaspoon per 5 lb of meat, wei"
+     "ghed or measured exactly, never more, and Cure #2 only for long dry-cured pieces. Corned venison: a brine of s"
+     "alt, sugar, Cure #1 and spices, 5 to 7 days in the fridge, then simmered. For summer sausage cook to 160 F ins"
+     "ide. Use a tested recipe for the amounts; curing salt in the wrong amount is poisonous."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:set up|string|rig|spool) (?:a |my |the )?fishing (?:rod|pole|line|reel)\b",
+     "Setting up a fishing rod: fit the reel in the seat and tighten it. Open the bail, run the line up through ever"
+     "y guide from the reel to the tip (missing one is the usual mistake), and close the bail. Tie the hook or swive"
+     "l on with an improved clinch knot, wet it and pull it tight. A bobber goes a foot or two above the hook to sta"
+     "rt, a small split shot a few inches above the hook. Set the drag so a firm pull takes line out before the line"
+     " could snap. Most states need a fishing license for anyone over a set age."),
+    (r"\bwhat (?:bait|lures?|baits)\b[^?]*\b(?:for |catch )?(?:bass|largemouth|smallmouth)\b|\bwhat (?:should|do) (?:i|we) use (?:to catch|for) (?:bass|largemouth|smallmouth)\b",
+     "Bass bait: live nightcrawlers or minnows work anywhere. Of lures, a plastic worm (Texas-rigged so it won't sna"
+     "g weeds), a spinnerbait, a crankbait or a topwater popper early and late in the day. Fish near cover: weeds, l"
+     "ogs, docks and drop-offs. In hot summer midday they go deep; in spring they're shallow near beds. Check your s"
+     "tate's season and limits."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) catch (?:a )?trout\b|\bwhat (?:bait|lures?)\b[^?]*\btrout\b",
+     "Trout: they like cold, clear, moving water: the head and tail of pools, behind rocks, under cut banks. Use lig"
+     "ht line (4 to 6 lb) and a small hook. Baits: worms, salmon eggs or a bit of corn where it's allowed; lures: sm"
+     "all spinners and spoons; flies where you fly fish. Approach quietly from downstream, keep your shadow off the "
+     "water, and fish early or late. Many trout waters have special rules (artificials only, catch and release): che"
+     "ck before you go."),
+    (r"\bhow thick (?:does|should|must) (?:the )?ice (?:be|need to be)\b|\bis (?:the )?ice (?:thick enough|safe)\b|\bhow (?:do|can|should) (?:i|we|you) (?:go )?ice fish\w*(?: safely)?\b|\bice fishing safety\b",
+     "Ice: new, clear, hard ice only. Under 4 inches stay off. 4 inches holds a person on foot, 5 to 7 a snowmobile "
+     "or ATV, 8 to 12 a car, 12 to 15 a pickup. White or cloudy ice is about half as strong, so double those; ice ne"
+     "ar inlets, outlets, springs, docks, logs and moving water is thinner, and no ice is ever certain. Check it wit"
+     "h a spud bar or auger every few steps as you go out. Go with someone, tell people where you'll be, carry ice p"
+     "icks around your neck, a rope and a phone in a dry bag, and wear a life jacket or float suit. If you go throug"
+     "h: don't take off your clothes, turn back the way you came, kick flat and pull out with the picks, then roll a"
+     "way, don't stand."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:a |my |the )?fish (?:fresh|cold|good)\b",
+     "Keeping fish fresh: kill and bleed them right away (cut the gills and let them bleed in the water a minute), t"
+     "hen onto ice in a cooler, not a stringer in warm water. Gut them the same day, keep them on ice with the meltw"
+     "ater drained, and clean them within a few hours. In the fridge eat them within 1 to 2 days, or freeze them in "
+     "water or vacuum sealed for up to 3 to 6 months."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:clean|pluck|dress|skin|process) (?:a |my |the )?(?:wild )?(?:ducks?|geese|goose|pheasants?|grouse)\b",
+     "Cleaning a duck or goose: pluck it while it's still warm (or dip it in hot wax for down), or skin it if you on"
+     "ly want the breast. For the breast alone: pull the feathers off the breast, cut the skin along the breastbone "
+     "and fillet each side off the bone. For the whole bird: plucked, cut off the head, wings at the first joint and"
+     " feet, open below the vent and pull out the insides, and keep the heart, liver and gizzard if you like. Check "
+     "for shot and feathers in the wounds, rinse cold and chill it. Migratory birds need a federal duck stamp and yo"
+     "ur state's license, and one fully feathered wing kept on for transport where the rules ask."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:use|set up|place|hang|put up) (?:a |my |the )?trail cam(?:era)?s?\b",
+     "A trail camera: strap it to a tree about waist high (3 feet), facing north or south so the sun doesn't flash i"
+     "t, aimed across a trail, scrape, field edge or water at about 10 to 20 feet. Clear branches and grass from in "
+     "front (they set off false pictures). Fresh lithium batteries and a formatted card; photo burst or short video."
+     " Check it every week or two, midday, so you leave little scent. On someone else's land or public land, check t"
+     "he rules first."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:track|trail|find|recover) (?:a |my |the )?(?:wounded|hit|shot) deer\b",
+     "Tracking a hit deer: watch where it ran and listen, mark where you shot from and where it was standing, then w"
+     "ait: about 30 minutes for a heart-lung hit, several hours for a liver hit, up to overnight for a gut hit (push"
+     "ing it too soon makes it run far). Look at the blood: bright and frothy is lung, dark red is liver, with stoma"
+     "ch matter is gut. Follow quietly, marking each blood spot with tape so you can see the line, and look low and "
+     "wide when it stops. Get permission before following onto other land; some states allow tracking dogs."),
+    (r"\bwhere (?:should|do) (?:i|we|you) (?:aim|shoot) (?:on |at )?(?:a |the )?deer\b|\bwhere(?:'s| is) the (?:best )?(?:shot|kill zone|vitals?) on a deer\b|\bdeer shot placement\b",
+     "Where to aim on a deer: the heart and lungs. On a broadside deer, aim just behind the front leg, about a third"
+     " of the way up the body (a little lower is the heart). Quartering away, aim so the shot comes out the far fron"
+     "t shoulder. Pass on facing, quartering-toward-at-steep-angles, running or partly hidden deer, and on shots pas"
+     "t the distance you've practiced. Be certain of what's behind it. A hunter education course covers it and most "
+     "states require one."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:hang|put up|set up|climb (?:into|up to)|use) (?:a |my |the )?(?:tree ?stand|deer stand|climbing stand|ladder stand)(?: safely)?\b|\btree ?stand safety\b",
+     "Tree stand safety: falls from stands are the most common way hunters get hurt. Wear a full-body harness tied t"
+     "o the tree from the moment you leave the ground to the moment you're back down, using a lifeline (a rope from "
+     "the base to above the stand) to stay clipped while climbing. Use a live, straight tree, check the stand and st"
+     "raps every season, and never climb with a gun or bow: haul it up unloaded on a rope, muzzle down. Keep three p"
+     "oints of contact, tell someone where you are and carry a phone. A suspension relief strap lets you take weight"
+     " off the harness if you fall; hanging still in a harness can turn dangerous within minutes."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?(?:rifle|gun|shotgun|pistol|handgun|firearm)\b",
+     "Cleaning a gun: unload it and check the chamber and magazine twice, with the ammunition in another room. Follo"
+     "w the maker's manual for taking it apart. Run a patch with solvent down the bore from the chamber end where yo"
+     "u can, then a bore brush, then clean patches until they come out clean; a lightly oiled patch last, then a dry"
+     " one. Wipe the action and outside with a lightly oiled cloth, put it back together, and check it works empty. "
+     "Work in a ventilated place, and wash your hands after (lead)."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:store|keep|lock up) (?:my |the |our )?(?:guns?|rifles?|shotguns?|firearms?)(?: safely)?\b|\bsafe (?:gun|firearm) storage\b",
+     "Storing guns safely: unloaded, locked in a gun safe, lockbox or with a cable or trigger lock, with ammunition "
+     "locked up separately, and the keys or code kept from anyone who shouldn't have them. Store them cool and dry, "
+     "with a light coat of oil and a dehumidifier rod in a safe. Some states have storage laws, especially where chi"
+     "ldren could get to them. Many police departments and gun shops give free cable locks."),
+    (r"\bwhat (?:do|can|should) (?:i|we|you) do with (?:a |the |my )?(?:deer ?hide|deer ?skin|hide)\b|\bwhat to do with (?:a |the )?deer (?:hide|skin)\b",
+     "A deer hide: if you'll use it, salt it the same day. Flesh off meat and fat, spread it hair down, rub in about"
+     " 1 lb of plain non-iodized salt per pound of hide into every bit, fold it flesh to flesh and let it drain on a"
+     " slope for a few days, then let it dry. Salted, it keeps until you tan it (brain or bark tanning at home, or a"
+     " tannery), or sell it to a fur buyer. Or freeze it rolled in a bag. Some groups take donated hides for veteran"
+     "s' gloves."),
+    (r"\b(?:chronic wasting disease|cwd)\b",
+     "Chronic wasting disease (CWD): health agencies advise never eating meat from a deer that tested positive, and "
+     "in areas where CWD is found, testing every deer before you eat it (your state's wildlife agency runs testing, "
+     "often free). Don't shoot or eat a deer that looks sick: thin, drooling, wobbly or unafraid. When processing: g"
+     "loves, bone out the meat, don't cut through the spine or skull, and leave the brain, spinal cord, eyes, spleen"
+     " and lymph nodes. Many states limit moving carcasses out of CWD areas; check before you drive one home."),
+    (r"^(?![^?]*\b(?:dog|cat|horse|goat|cow|chicken)s?\b)[^?]*?(?:\bticks?\b[^?]*\bdeer\b|\bdeer\b[^?]*\bticks?\b)",
+     "Deer and ticks: a deer you've shot often carries ticks, which leave the body as it cools and look for you. Wea"
+     "r long sleeves and gloves while handling it, treat your hunting clothes with permethrin beforehand, and keep t"
+     "he carcass away from where you sit. Afterwards check yourself all over (behind the knees, waist, armpits, scal"
+     "p, behind the ears), shower within 2 hours and put your clothes in a hot dryer for 10 minutes. Pull a tick str"
+     "aight out with tweezers close to the skin; watch the spot for a rash or fever over the next month."),
+    (r"\b(?:how (?:do|can|should) (?:i|we|you) )?(?:age|tell the age of|tell how old) (?:a )?deer\b[^?]*\b(?:teeth|jaw)\b|\bhow old is (?:a |my |this )?deer\b",
+     "Aging a deer by its teeth: look along the lower jaw's cheek teeth. Fewer than 6 teeth: a fawn. 6 teeth with th"
+     "e third tooth having 3 cusps (a baby tooth): a yearling, 1.5 years. After that, by wear: at 2.5 the third toot"
+     "h has 2 cusps and the molars' sharp ridges are still high; by 3.5 to 4.5 a dark line of dentin shows on the mo"
+     "lars as wide as the enamel; by 5.5 and up the teeth wear down toward smooth. It's an estimate; your state's bi"
+     "ologists often age deer at check stations."),
     # an outdoors sweep (2026-12-11: each went to the model); first, so older broad rows don't take them
     (r"^(?![^?]*\b(?:keep|avoid|not|prevent|stop)\b[^?]*\blost\b)[^?]*?\b(?:i'?m|i am|we'?re|we are|get|got|gets|getting) lost\b[^?]*\b(?:woods|forest|wild\w*|hik\w*|trail)\b|"
      r"\bwhat (?:should|do) (?:i|we|you) do if (?:i|we|you) (?:get|are|got) lost\b",
