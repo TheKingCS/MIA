@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2479 files, 510,041 lines; 2479 files describe themselves; 26,255 of 26,401 classes and functions are documented.
+2480 files, 510,348 lines; 2480 files describe themselves; 26,259 of 26,405 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,683 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,897 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1152 files, 141,871 lines; 11,239 of 11,307 classes and functions documented
+1153 files, 141,964 lines; 11,243 of 11,311 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1970,6 +1970,7 @@
 - `tests/test_quit_runway.py`: "How much do I need to save to quit my job?" from his own money (core/quit_runway.py, a live sweep 2026-12-01): a month's spending over the months he logged, what comes in without the job (never salary), the gap, six and twelve months of it, what his savings carry, and "I have $12,000 saved" kept; a
 - `tests/test_quote_followups.py`: Follow-up until they decide (core/quote_followups.py; BUSINESS_DESK plan step 3): a sent quote with no answer gets a follow-up drafted at a week and a last one at two, and at three weeks it's let go and said; each is a draft he sends; the daily check proposes them as MIA's cards, each once, never dr
 - `tests/test_rabbit_sweep.py`: A rabbit sweep (2026-12-12): forty rabbit questions through whole turns; nineteen had gone to the model, and "why did my doe eat her babies?" got a goat's pregnancy.
+- `tests/test_radio_communication_sweep.py`: A radio and communication sweep (2026-12-12): forty ham, GMRS, CB, antenna, Morse, weather radio and staying-in-touch questions through whole turns; thirty-six had gone to the model, and four got the wrong tool ("Compliance isn't kept on this MIA" for a GMRS licence, a town for a NOAA radio).
 - `tests/test_rain_catchment.py`: Water off a roof (core/rain_catchment.py): a roof's square feet read from words, gallons an inch kept after gutters and the first flush, what his logged rain would have caught, his beds' monthly need (4.33 weeks) set against it, and the question reaching the tool.
 - `tests/test_rain_gauge.py`: His rain gauge (core/weather_watch.py `rain_inches`, `rain_this_week`, tool log_rain): rainfall read as he says it (inches, fractions, "a quarter of an inch", millimeters, a bare number), kept in the data logger in inches, the last seven days added up, and the watering answer led by the week's real 
 - `tests/test_rarity.py`: Unit tests for core.rarity's pure functions.

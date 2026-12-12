@@ -4700,6 +4700,31 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # radios, licences, antennas and staying in touch (a radio and communication sweep, 2026-12-12: 36 of 40 went to
+    # the model, and a GMRS licence got "Compliance isn't kept"); core/offgrid_rules decides (`RADIO`), shielding
+    # electronics from an EMP the woods' Faraday row
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) get (?:a |my )?ham(?: radio)? licen[cs]e|what(?:'s| is) the difference between gmrs and frs|what(?:'s| is) the difference between frs and gmrs"
+        r"|do (?:i|we|you) need a licen[cs]e (?:for|to use) (?:a )?gmrs(?: radio)?|what ham radio should (?:i|we) (?:buy|get)(?: first)?"
+        r"|how far (?:can|does|will) (?:a |my )?(?:handheld|hand ?held|walkie[- ]?talkie|two[- ]way|frs|gmrs)(?: radio)? (?:reach|go|transmit|talk)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?(?:dipole|j[- ]?pole)(?: antenna)?|how long should (?:a |my )?dipole(?: antenna)? be"
+        r"|what(?:'s| is) (?:a )?(?:ham )?repeater|how (?:do|can|should) (?:i|we|you) program (?:a |my )?(?:baofeng|uv-?5r|handheld|ham radio)(?: radio)?"
+        r"|what(?:'s| is) the emergency channel (?:on|for) (?:a )?cb(?: radio)?|what(?:'s| is) swr|how (?:do|can|should) (?:i|we|you) (?:check|test|measure) (?:my |the )?swr"
+        r"|how (?:do|can|should) (?:i|we|you) ground (?:a |my |the )?(?:radio |ham |cb )?antenna|what does 73 mean(?: on (?:the )?(?:ham )?radio)?"
+        r"|how (?:do|can|should) (?:i|we|you) use the (?:nato )?phonetic alphabet|what(?:'s| is) the (?:nato )?phonetic alphabet|how (?:do|can|should) (?:i|we|you) talk on (?:a |the )?ham radio"
+        r"|what(?:'s| is) simplex|what(?:'s| is) (?:a )?noaa weather radio|how (?:do|can|should) (?:i|we|you) set up (?:a |my )?(?:noaa )?weather radio"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?(?:crystal|foxhole) radio|how (?:do|can|should) (?:i|we|you) listen to short ?wave(?: radio)?"
+        r"|what frequencies should (?:i|we) (?:monitor|listen to) in an emergency|how (?:do|can|should) (?:i|we|you) (?:set up|make) (?:a )?(?:family )?communications? plan(?: for (?:my|our) family)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:send|learn) morse(?: code)?|what(?:'s| is) winlink|how (?:do|can|should) (?:i|we|you) power (?:a |my )?(?:ham |cb )?radio off[- ]grid"
+        r"|how far (?:does|can|will) (?:a |my )?cb(?: radio)? (?:reach|go|transmit)|what(?:'s| is) the best antenna for (?:a |my )?cb(?: radio)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:improve|increase|extend|boost) (?:my |our )?(?:walkie[- ]?talkie|handheld|radio|frs|gmrs)(?: radio)?(?:'s)? range"
+        r"|what(?:'s| is) the (?:2|two)[- ]?(?:meter|metre|m) band|can (?:i|we|you) (?:talk|transmit) on (?:a )?ham radio without a licen[cs]e"
+        r"|what(?:'s| is) aprs|how (?:do|can|should) (?:i|we|you) use (?:a )?satellite messenger|how (?:do|can|should) (?:i|we|you) get (?:a )?cell (?:signal|service) in (?:a )?(?:remote|rural) area"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:a |my )?(?:cell )?(?:signal )?booster work"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:protect|shield) (?:my )?electronics from (?:an )?(?:emp|solar (?:storm|flare))"
+        r")\s*[?.!]*\s*$", re.I), True),
     # maple sap boiled, finished, filtered and kept, and nuts gathered and cracked; mushrooms in bags, straw and beds,
     # and grain milled and stored (a sugarbush, mushroom and grain sweep, 2026-12-12: 31 of 40 went to the model);
     # core/woods_rules decides the first (`SUGARBUSH`), core/making_facts the second (`GROWN`)

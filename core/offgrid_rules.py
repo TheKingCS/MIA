@@ -5,7 +5,11 @@ core.offgrid_rules
 Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the
 model). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae,
 linking, winter), cisterns (building, chlorinating), gravity's pressure, a Berkey-style filter,
-SODIS, testing, TDS, iron, hard water, sulfur, a UV system, dew and boiled pond water. `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
+SODIS, testing, TDS, iron, hard water, sulfur, a UV system, dew and boiled pond water. A radio and communication
+sweep (2026-12-12) added `RADIO`, after `WATER`: ham and GMRS licences (US rules said as that), FRS and GMRS, a
+first radio, range, dipoles and J-poles, SWR, grounding, repeaters, programming, CB, 73, the phonetic alphabet,
+simplex, weather radios, a crystal radio, shortwave, emergency frequencies, a family plan, Morse, Winlink, off-grid
+power, the 2 m band, APRS, satellite messengers and cell signal, every antenna kept clear of power lines. `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
 where they matter): a composting toilet and humanure, greywater, rainwater for drinking, a wood stove's reach and its
 clearances and installing one, lithium against lead-acid batteries, panels in series or parallel, net metering,
 heating and keeping food cold without the grid, the cords a winter takes, water made safe by sunlight, an
@@ -567,6 +571,191 @@ RULES = (
 # `RULES`, so each is as narrow as its route. Ready.gov's, FEMA's, the CDC's and the USGS's practice, said as such; a
 # danger now is core/first_aid_floor's and core/storm_ready's, never these.
 # winter's own questions (a winter sweep two, 2026-12-11: 28 of 40 went to the model), checked first; the danger first
+# radios, licences, antennas and staying in touch when the phones are down (a radio and communication sweep,
+# 2026-12-12: 36 of 40 went to the model, and "do I need a license for GMRS?" got "Compliance isn't kept"); US rules
+# (the FCC) said as that, with "your country's radio authority" for anywhere else. An antenna is never put up near a
+# power line (`_LINES`).
+_LINES = ("Keep every antenna, mast and wire well clear of power lines, at least twice its own length away: touching "
+          "one while putting it up kills people every year.")
+_ELSEWHERE = "Those are US rules (the FCC); elsewhere your country's radio authority sets its own."
+RADIO = (
+    (r"\b(?:get|getting|need)\b[^?]*\bham (?:radio )?licen[cs]e\b|\bham (?:radio )?licen[cs]e\b[^?]*\b(?:get|how|test|exam)\b|\btechnician (?:licen[cs]e|exam|test)\b",
+     "A ham radio license (US): the first one is the Technician license, a 35-question multiple-choice exam (pass with "
+     "26). The whole question pool is public, so study it with a free practice site or app for a few weeks; no Morse "
+     "code is needed. Take it at a Volunteer Examiner session (a local radio club, or online), get an FCC Registration "
+     "Number first, and your call sign arrives by email in a week or two, good for 10 years. It opens VHF and UHF "
+     "(local and repeaters); the General license adds long-distance HF. " + _ELSEWHERE),
+    (r"\bgmrs\b[^?]*\bfrs\b|\bfrs\b[^?]*\bgmrs\b",
+     "FRS and GMRS share the same 22 channels around 462 and 467 MHz. FRS needs no license, but the radios are low "
+     "power (2 watts on most channels, half a watt on 8 to 14) with fixed antennas: a mile or two. GMRS needs a "
+     "license (no exam) and allows up to 50 watts on the main channels, better removable antennas and repeaters: many "
+     "miles. FRS and GMRS radios can talk to each other. " + _ELSEWHERE),
+    (r"\blicen[cs]e\b[^?]*\bgmrs\b|\bgmrs\b[^?]*\blicen[cs]e\b",
+     "GMRS needs a license in the US, but no exam: apply online with the FCC (their licensing system), and it covers "
+     "you and your immediate family for 10 years, under one call sign you say when you transmit. FRS radios, CB and "
+     "listening need no license. " + _ELSEWHERE),
+    (r"\b(?:what|which|first)\b[^?]*\bham radio\b[^?]*\b(?:buy|get|start)\b|\b(?:buy|get)\b[^?]*\bfirst ham radio\b|\bbest (?:first |beginner )?ham radio\b",
+     "A first ham radio: a dual-band (2 m and 70 cm) handheld reaches local repeaters and friends, and the cheap ones "
+     "are fine to start, with a better antenna than the one in the box (the biggest single improvement) and a "
+     "programming cable. Next, a 50-watt dual-band mobile radio with an outside antenna, at home or in the truck, "
+     "reaches much farther. HF for long distance comes after the General license. Study for the license before you "
+     "buy, and transmit only once you have your call sign."),
+    (r"\bhow far\b[^?]*\b(?:handheld|walkie[- ]?talkies?|hand ?held radios?|two[- ]way radios?|frs|gmrs)\b",
+     "A handheld radio's reach is about line of sight: 1 to 3 miles over flat ground with trees and buildings, 5 or "
+     "more from a hilltop to the valley, and 20 to 50 through a repeater on a high hill. The box's \"35 miles\" "
+     "is mountain to mountain. Height beats power: a radio held higher, or a better antenna, gains more than more "
+     "watts. Hills, buildings and metal (inside a vehicle) cut it sharply."),
+    (r"\b(?:improve|increase|boost|extend|better)\b[^?]*\b(?:walkie[- ]?talkies?|handheld|two[- ]way radios?|frs|gmrs|radio)'?s? range\b",
+     "Improving a walkie-talkie's range: get high (a hill, a second floor, a roof), step out of the vehicle or building, "
+     "hold the antenna straight up and away from your body, use fresh batteries and the high-power setting, and pick a "
+     "spot where you can see toward the other person. On GMRS, a better or longer antenna, an outdoor base antenna, "
+     "or a repeater does the most. " + _LINES),
+    (r"\bdipole\b[^?]*\b(?:long|length|size|cut)\b|\b(?:long|length)\b[^?]*\bdipole\b",
+     "A dipole's length: total length in feet = 468 ÷ the frequency in MHz, half on each side of the center. About "
+     "65 ft for 7.2 MHz (40 m), 33 ft for 14.2 MHz (20 m), 16 ft for 28.4 MHz (10 m). Cut it a little long, raise it, "
+     "check the SWR and trim both ends equally: SWR lowest above the band means it's too short, below means too long."),
+    (r"\b(?:make|build|put up|string)\b[^?]*\bdipole\b|\bdipole antenna\b",
+     "A dipole antenna: two equal lengths of wire, fed in the middle by coax (center conductor to one wire, shield to "
+     "the other, through a center insulator or a 1:1 balun), with insulators and rope at the far ends. Total length "
+     "in feet is about 468 ÷ the frequency in MHz. Hang it as high and straight as you can (a flat line or an "
+     "inverted V from one mast), then tune it with an SWR meter. " + _LINES),
+    (r"\bj[- ]?pole\b",
+     "A J-pole antenna: a half-wave vertical fed by a quarter-wave matching section, made from copper pipe or 300-ohm "
+     "ladder line, for 2 m about 57 in for the long element and 19 in for the short one, with the coax tapped about "
+     "2 in up from the bottom. Slide the tap and trim the top to bring the SWR down at 146 MHz. Mount it as high as "
+     "you can on a non-metal or grounded mast. " + _LINES),
+    (r"\b(?:check|test|measure|read)\w*\b[^?]*\bswr\b",
+     "Checking SWR: put an SWR meter (or an antenna analyzer) in the coax between the radio and the antenna, set the "
+     "radio to low power, and key up briefly in the middle and at both ends of the band, reading each. Lowest at the "
+     "top of the band means the antenna's too short; at the bottom, too long. Adjust and check again. Never transmit "
+     "with no antenna connected."),
+    (r"\bswr\b|\bstanding wave ratio\b",
+     "SWR (standing wave ratio) says how well the antenna matches the radio: 1:1 is perfect, under 1.5:1 good, under 2:1 "
+     "fine. Above about 3:1, much of the power bounces back into the radio and can damage it, so don't transmit "
+     "until it's fixed (the antenna's length, a bad connector or a broken coax)."),
+    (r"\bground\w*\b[^?]*\b(?:antenna|mast|tower)s?\b|\blightning\b[^?]*\b(?:antenna|radio|mast)s?\b",
+     "Grounding a radio antenna: run heavy copper wire (6 AWG or bigger) from the mast to an 8 ft ground rod at its "
+     "base, put a coax lightning arrestor where the cable enters the house (grounded to the same rod), and bond that "
+     "rod to the house's electrical ground (codes require it, so stray current has one path). Disconnect the coax "
+     "when storms come. An electrician if you're unsure about the bond. " + _LINES),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\brepeaters?\b|\bhow (?:do|does) (?:a )?repeaters? work\b|\buse (?:a )?repeater\b",
+     "A repeater is a radio station on a high hill or tower that hears you on one frequency and re-sends you on another "
+     "at more power, so handhelds reach 20 to 50 miles. To use one, set your radio to its output frequency, its offset "
+     "(usually 600 kHz on 2 m, 5 MHz on 70 cm) and its access tone (CTCSS); a local radio club lists theirs. Listen "
+     "first, then give your call sign. Ham repeaters need a license; GMRS repeaters, a GMRS license and the owner's OK."),
+    (r"\bprogram\w*\b[^?]*\b(?:baofeng|uv-?5r|handheld|ham radio|two[- ]way radio)\b|\bchirp software\b",
+     "Programming a handheld (a Baofeng or the like): easiest with free CHIRP software and a programming cable. Read "
+     "the radio first and save that file, add each channel's frequency, offset, direction and tone, then write it back. "
+     "By the keypad: put it in frequency (VFO) mode, type the frequency, then set the menu's offset, shift direction "
+     "and transmit tone, and save it to a channel. Many cheap radios can transmit outside the ham bands: only "
+     "transmit where your license allows (those radios aren't legal for FRS or GMRS)."),
+    (r"\bcb\b[^?]*\b(?:emergency|channel 9)\b|\bemergency channel\b[^?]*\bcb\b",
+     "CB's emergency channel is 9, kept for emergencies and travelers needing help; channel 19 is the highway channel, "
+     "where truckers talk and will often relay help. CB needs no license in the US (4 watts on AM). In an emergency, "
+     "say where you are first."),
+    (r"\bhow far\b[^?]*\bcb\b|\bcb\b[^?]*\b(?:range|reach)\b",
+     "A CB's reach: about 3 to 20 miles from a vehicle or base with a good antenna, 1 to 5 from a handheld, depending "
+     "on terrain and the antenna more than anything. On some days the signal skips off the sky hundreds of miles, "
+     "which is luck, not reliable."),
+    (r"\b(?:best|which|what)\b[^?]*\bcb antenna\b|\bantenna\b[^?]*\bfor (?:a |my )?cb\b",
+     "A CB antenna: the longest you can mount works best. A 102 in steel whip (a full quarter wave) center-mounted on "
+     "the roof or bumper is the classic; a 4 to 5 ft fiberglass antenna is the practical one. Mount it high, with a "
+     "good ground to the vehicle's metal, and tune the SWR with a meter. " + _LINES),
+    (r"\b73\b[^?]*\b(?:radio|mean)\w*\b",
+     "73 on the radio means \"best regards,\" said at the end of a contact. Others: 88 is love and kisses, QSL is "
+     "\"received\" or a confirmation card, QTH your location, QRZ \"who's calling me?\" and CQ a call to anyone."),
+    (r"\bphonetic alphabet\b|\bnato alphabet\b",
+     "The phonetic alphabet: Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, "
+     "Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu. Numbers "
+     "are said plainly (\"niner\" for 9). Spell call signs, names and addresses with it so letters aren't misheard."),
+    (r"^(?![^?]*\blicen[cs]e\b)[^?]*(?:\b(?:talk|speak|transmit)\b[^?]*\bham radio\b|\bham radio\b[^?]*\betiquette\b)",
+     "Talking on a ham radio: listen first to be sure the frequency's free, then say \"[your call sign] listening\" "
+     "or, to someone, \"[their call], this is [yours].\" Key the mic, wait a second, speak across it, not into it, and "
+     "release. Say your call sign at least every 10 minutes and at the end. No music, profanity, coded talk or "
+     "business. Keep it short on repeaters so others can get in, and pause between turns for anyone with an emergency."),
+    (r"\bsimplex\b",
+     "Simplex is radio to radio on one frequency, no repeater in between: shorter range, but it works when repeaters "
+     "are down. The US national simplex calling frequencies are 146.520 MHz on 2 m and 446.000 MHz on 70 cm."),
+    (r"\bset(?:ting)? up\b[^?]*\bweather radio\b|\bweather radio\b[^?]*\bset ?up\b|\bsame code\b",
+     "Setting up a weather radio: put batteries in for backup, find the channel that comes in clearest (it scans the "
+     "seven), and enter your county's SAME code (the National Weather Service lists them by county) so it alarms only "
+     "for you; add neighbouring counties storms come from. Choose alarm, voice or light, and leave it on standby in "
+     "the bedroom. It sounds a test most Wednesdays, which shows it works."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bweather radio\b|\bnoaa weather radio\b",
+     "A NOAA weather radio receives the National Weather Service's broadcast, 24 hours a day, on one of seven "
+     "frequencies from 162.400 to 162.550 MHz, and sounds an alarm for warnings even when it's on standby. Get one "
+     "with SAME coding, so it alarms only for your county, and battery backup. It works when the power, internet and "
+     "phones don't. (US; Canada's is Weatheradio.)"),
+    (r"\bcrystal radio\b|\bfoxhole radio\b",
+     "A crystal radio needs no battery: a long wire antenna (50 to 100 ft, high and insulated), a ground wire to a "
+     "rod or a cold-water pipe, a coil (wire wound around a tube) with a slider or a variable capacitor to tune, a "
+     "germanium diode (1N34A) and a high-impedance crystal earpiece. It plays strong AM stations. Disconnect the "
+     "antenna in a storm. " + _LINES),
+    (r"\b(?:listen\w*|get|hear)\b[^?]*\bshort ?wave\b",
+     "Listening to shortwave: a shortwave receiver (one with SSB hears hams too) and a long wire strung outside do "
+     "much better than the built-in antenna. Lower frequencies (under 10 MHz) come in at night, higher ones by day. "
+     "International broadcasters, hams, aviation weather and time signals (WWV on 5, 10 and 15 MHz) are out there; "
+     "schedules are online. Listening needs no license."),
+    (r"\bfrequenc\w*\b[^?]*\b(?:monitor|listen to)\b[^?]*\bemergenc\w*\b|\bemergency frequenc\w*\b",
+     "Frequencies to monitor in an emergency (US): NOAA weather radio (162.400 to 162.550 MHz); your local AM news "
+     "station; ham 146.520 MHz simplex and your county's emergency (ARES) repeater; CB channels 9 and 19; FRS/GMRS "
+     "channels 1 and 3 (many neighbourhood plans use 3); marine VHF 16 near water; and your county's police and fire "
+     "on a scanner. Write them down on paper, by the radios."),
+    (r"\bcommunicat\w* plan\b|\b(?:family|emergency) (?:contact|comms?) plan\b",
+     "A family communication plan: one out-of-area contact everyone calls or texts (long distance often works when "
+     "local lines jam; texts get through when calls don't), two meeting places (near home, and outside the "
+     "neighbourhood), and radio channels and times agreed (say FRS channel 3 at the top of each hour for 5 minutes). "
+     "Write it on a wallet card for each person with the numbers, since phones die. Practice it twice a year."),
+    (r"\blearn\w*\b[^?]*\bmorse\b",
+     "Learning Morse code: by sound, never from a chart of dots and dashes. The Koch method: start with two letters at "
+     "full speed (about 20 words a minute), add one when you copy 90%, with wide spaces (Farnsworth) between "
+     "letters. Ten or fifteen minutes a day beats an hour on Sunday. Free apps and sites send practice; a local "
+     "radio club's code class helps."),
+    (r"\b(?:send|key|tap)\w*\b[^?]*\bmorse\b",
+     "Sending Morse code: a dah is three dits long, the gap inside a letter one dit, between letters three, between "
+     "words seven. Use a straight key (up-down) or paddles with a keyer. Send a little slower than you can receive, "
+     "evenly; spacing matters more than speed. SOS is ...---... sent as one. On ham bands it needs a license; with a "
+     "flashlight, mirror or whistle, anyone can."),
+    (r"\bwinlink\b",
+     "Winlink is email over ham radio: messages go by radio to a gateway station that passes them to the internet, "
+     "so you can send and receive email with no internet where you are, over HF (hundreds of miles) or VHF (local). "
+     "It's used by emergency services and ARES. It needs a ham license, Winlink Express or similar software, and a "
+     "sound card interface or packet modem between computer and radio."),
+    (r"\bpower\w*\b[^?]*\b(?:ham |cb |two[- ]way )?radios?\b[^?]*\b(?:off[- ]grid|battery|solar)\b",
+     "Powering a radio off-grid: mobile radios run on 12 volts (13.8 nominal), so a deep-cycle or LiFePO4 battery does "
+     "it, with a fuse in both leads at the battery, charged by a solar panel through a charge controller. A 100 amp-hour "
+     "battery runs a 50-watt radio mostly listening for days. Handhelds charge from USB or 12 V; keep a spare battery "
+     "pack, or an AA battery case for each. Lithium batteries are charged only with a charger made for them."),
+    (r"\b2 ?(?:meter|metre|m) band\b|\btwo[- ]meter band\b",
+     "The 2-meter band is 144 to 148 MHz in the US, open to Technician hams: most local FM talk and repeaters live "
+     "there, line of sight, handheld to handheld a few miles, through repeaters much farther. 146.520 MHz is the "
+     "national simplex calling frequency. Its neighbour, 70 cm (420 to 450 MHz), works much the same."),
+    (r"\bham\b[^?]*\bwithout (?:a )?licen[cs]e\b|\bwithout (?:a )?licen[cs]e\b[^?]*\bham\b",
+     "Without a license, anyone may listen to ham radio, but transmitting on ham bands needs one, with one exception: "
+     "in a real life-or-death emergency, when no other way works, anyone may use any radio to call for help. For "
+     "everyday talk without a license: FRS radios and CB. " + _ELSEWHERE),
+    (r"\baprs\b",
+     "APRS (Automatic Packet Reporting System) is ham radio's digital network for positions, short messages and "
+     "weather: a radio sends a short packet (in the US on 144.390 MHz), relayed by digipeaters and gated to the "
+     "internet, where it shows on public maps. Handy for tracking a vehicle or hiker over radio. It needs a license."),
+    (r"\bsatellite (?:messenger|communicator)\b|\bpersonal locator beacon\b",
+     "A satellite messenger sends texts and an SOS by satellite where there's no cell signal; it needs a clear view of "
+     "the sky and (for two-way messages) a subscription, and pairs with your phone for typing. The SOS goes to a rescue "
+     "coordination center with your position. A personal locator beacon (PLB) is SOS-only, no subscription; register "
+     "it. Charge it, test a message before you leave, and keep it on you, not in the pack. Newer phones also text "
+     "emergency services by satellite."),
+    (r"\bcell (?:signal )?booster\b|\bsignal booster\b",
+     "Making a cell booster work: it only boosts a signal that's there. Put the outside antenna as high as you can, "
+     "pointed at the nearest tower (find the strongest spot with your phone's field-test reading), keep the cable "
+     "short, and set the inside antenna far from it, ideally 20 ft or more apart vertically, or it feeds back and "
+     "shuts down. Register a consumer booster with your carrier (US rules ask it)."),
+    (r"\bcell (?:signal|service|reception)\b[^?]*\b(?:remote|rural|weak|woods|country)\b|\b(?:get|improve)\b[^?]*\bcell (?:signal|service)\b",
+     "Getting a cell signal in a remote area: go higher and outdoors, and face toward the nearest tower (map apps show "
+     "them). Text instead of calling: a text gets through on one bar that drops a call. Use Wi-Fi calling where "
+     "there's internet. A booster with an outside antenna helps if there's a weak signal to work with. Many newer "
+     "phones can text emergency services by satellite with no signal at all."),
+)
+
 WINTER = (
     (r"\b(?:propane|kerosene|gas|buddy|camp|patio|space)\b[^?]*\bheaters?\b[^?]*\b(?:indoors?|inside|in the house|in a tent|"
      r"in the garage|safe)\b|\b(?:safe|indoors?|inside)\b[^?]*\b(?:propane|kerosene) heaters?\b",
@@ -988,14 +1177,14 @@ def _inverter_bank(said: str) -> Optional[str]:
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else solar, batteries and generators (`POWER`), else water caught, stored, moved and
-    cleaned (`WATER`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
+    cleaned (`WATER`), else radios and staying in touch (`RADIO`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
-    for pattern, answer in POWER + WATER:  # solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
+    for pattern, answer in POWER + WATER + RADIO:  # radio after (a radio sweep, 2026-12-12); solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
         if re.search(pattern, said, re.I):
             return answer
     for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)

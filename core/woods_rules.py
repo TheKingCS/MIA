@@ -504,7 +504,7 @@ RULES = (
      "plants such as cottonwoods, willows and reeds, and where birds and insects gather at dawn and dusk; dig a "
      "foot or two at those spots. Rock basins hold rain. A solar still gives very little. Rest in shade in the heat "
      "of the day and travel at dawn and dusk. Purify any water you find."),
-    (r"\bfaraday (?:cage|bag|box)\b",
+    (r"\bfaraday (?:cage|bag|box)\b|\b(?:protect|shield|sav)\w*\b[^?]*\b(?:electronics|radios?|gear)\b[^?]*\b(?:emp|solar storms?|solar flares?)\b",
      "A Faraday cage is a closed metal enclosure that blocks electromagnetic fields, so electronics inside are shielded "
      "(from an EMP or a solar storm, or to block signals). A metal trash can with a tight lid, or a sealed ammo can, "
      "with the items wrapped in cardboard or foam so they don't touch the metal, and no gaps. Test it: a phone "
