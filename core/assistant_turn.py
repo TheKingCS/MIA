@@ -4014,8 +4014,29 @@ _OWN_TOOLS = (
     ("rig_hot_water", re.compile(r"^(?![^?]*\bhow much\b)[^?]{0,160}\b(?:solar (?:water )?heat(?:er|ing)|batch (?:water )?"
                                  r"heater|solar shower|(?:hot|warm) water from the sun|heat(?:ing)? (?:my |the |some )?"
                                  r"water with (?:the )?sun)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
+    # bicycles, carts and wheelbarrows (a bicycle and cart sweep, 2026-12-12: 37 of 40 went to the model); here,
+    # ahead of rig_pedal, which takes any sentence with a bike in it; core/equipment_rules decides (`BIKE` first)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:fix|repair) a flat (?:bike|bicycle) tire|how (?:do|can|should) (?:i|we|you) patch a (?:bike |bicycle )?(?:inner )?tube"
+        r"|how much air should (?:be in|i put in) (?:my |the )?(?:bike|bicycle) tires?|what (?:psi|pressure) should (?:my |the )?(?:bike|bicycle) tires? be"
+        r"|how (?:do|can|should) (?:i|we|you) adjust (?:my |the )?(?:bike|bicycle) brakes|why do (?:my |the )?(?:bike|bicycle) brakes squeak|how (?:do|can|should) (?:i|we|you) replace (?:my |the )?(?:bike|bicycle) brake pads"
+        r"|how (?:do|can|should) (?:i|we|you) adjust (?:a |my |the )?(?:bike |bicycle )?(?:rear |front )?derailleur|why does (?:my |the )?(?:bike|bicycle) chain keep (?:falling|coming) off"
+        r"|how (?:do|can|should) (?:i|we|you) (?:clean|replace) (?:a |my |the )?(?:bike|bicycle) chain|how often should (?:i|we|you) (?:oil|lube) (?:my |the |a )?(?:bike|bicycle) chain"
+        r"|how (?:do|can) (?:i|we|you) (?:know|tell) if (?:my |the |a )?(?:bike|bicycle) chain is (?:worn|stretched)|how (?:do|can|should) (?:i|we|you) true (?:a |my |the )?(?:bike |bicycle )?wheel"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|replace) a broken (?:bike |bicycle )?spoke|how (?:do|can|should) (?:i|we|you) (?:fix|straighten) a bent (?:bike|bicycle) (?:rim|wheel)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:raise|lower|adjust) (?:my |the |a )?(?:bike|bicycle) (?:seat|saddle)|what size (?:bike|bicycle) do (?:i|we) need"
+        r"|how (?:do|can|should) (?:i|we|you) fix a (?:squeaky|creaky) (?:bike|bicycle)|how (?:do|can|should) (?:i|we|you) (?:put|get) (?:a |the )?(?:bike |bicycle )?tire back on (?:the )?rim"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) a (?:bike|bicycle) trailer|how much (?:can|will) a (?:bike|bicycle) trailer (?:carry|hold|pull)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|replace) (?:a |the |my )?(?:bike |bicycle )?(?:tire|tube) valve|what tools do (?:i|we) need to (?:fix|repair|work on) (?:a |my )?(?:bike|bicycle)"
+        r"|how (?:do|can|should) (?:i|we|you) store (?:a |my |the )?(?:bike|bicycle) for (?:the )?winter|how (?:do|can|should) (?:i|we|you) ride (?:a |my )?(?:bike|bicycle) in (?:the )?(?:snow|ice)"
+        r"|how (?:do|can|should) (?:i|we|you) carry (?:groceries|shopping) on (?:a |my )?(?:bike|bicycle)|how (?:do|can|should) (?:i|we|you) lock (?:a |my )?(?:bike|bicycle)(?: so it won'?t get stolen)?"
+        r"|how (?:do|can|should) (?:i|we|you) replace (?:a |the |my )?wheelbarrow (?:tire|wheel|handle)|why won'?t (?:my |the )?wheelbarrow tire hold air"
+        r"|should (?:i|we) get a flat[- ]free wheelbarrow tire|how (?:do|can|should) (?:i|we|you) fix a rusty wheelbarrow|how (?:do|can|should) (?:i|we|you) load a wheelbarrow"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) a (?:garden|hand|yard) cart|how (?:do|can|should) (?:i|we|you) grease a (?:wheel )?bearing on (?:a |my |the )?(?:cart|wagon|wheelbarrow)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|repair) a wagon wheel"
+        r")\s*[?.!]*\s*$", re.I), True),
     # electricity from a bicycle and a salvaged generator (core/pedal_power.rig_pedal, DEC-0310 S5), only when it answers
-    ("rig_pedal", re.compile(r"^(?![^?]*\bhow much\b(?![^?]*\b(?:from|by) pedal))[^?]{0,160}\b(?:pedal|pedall?ing|bike|bicycle)\b[^?]{0,160}\s*[?.!]*\s*$",
+    ("rig_pedal", re.compile(r"^(?![^?]*\bhow much\b(?![^?]*\b(?:(?:from|by) )?pedal))[^?]{0,160}\b(?:pedal|pedall?ing|bike|bicycle)\b[^?]{0,160}\s*[?.!]*\s*$",
                              re.I), True),
     # a rocket cookstove from salvage (core/rocket_stove.rig_rocket, DEC-0310 S5), only when it answers: making one, never
     # what one is or one indoors (offgrid_rule's)

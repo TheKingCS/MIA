@@ -2,7 +2,12 @@
 core.equipment_rules
 ======================
 
-The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). `equipment_rule` answers by
+The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A bicycle and cart sweep
+(2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on the rim, a valve, tire pressure, brakes adjusted,
+squeaking and their pads (each ending with a test before riding, `_BRAKE_TEST`), a derailleur, a chain's care, wear and
+replacing, truing, spokes, a bent rim, seat height, a bike's size, squeaks, a tool kit, a trailer, groceries, a lock,
+winter storage and snow; a wheelbarrow's tire, rust, handle and loading, a garden cart, a cart's bearing and a wagon
+wheel. Each bike row needs a bike in the words, so a chainsaw's chain keeps its own. `equipment_rule` answers by
 what his words ask (`RULES`, each needing its subject, safety first where a machine can hurt): a tractor's size for the
 acres and its attachments, a brush hog's horsepower, PTO horsepower, a 3-point hitch's lift, greasing, a diesel's
 white smoke and cold starts, gas against diesel, bleeding a diesel's fuel, storing a mower for winter, sharpening a
@@ -42,6 +47,187 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
 # Small engines, checked first (a small engine sweep, 2026-12-12: 20 of 40 went to the model). Each starts safe: the
 # engine off and the spark plug wire off before hands go near a blade, belt or chain.
+# Bicycles, carts and wheelbarrows (a bicycle and cart sweep, 2026-12-12: 37 of 40 went to the model); checked first.
+# A bike's brakes are its safety: each brake answer ends with a test before riding (`_BRAKE_TEST`).
+_BRAKE_TEST = " Squeeze both levers hard and push the bike forward before you ride: the wheels must lock and the levers stop short of the bars."
+BIKE = (
+    (r"\bpatch\w*\b[^?]*\b(?:bike|bicycle) (?:inner )?tubes?\b|\bpatch\w*\b[^?]*\binner tubes?\b",
+     "Patching a tube: pump it up and find the hole by listening, or by holding it under water and watching for "
+     "bubbles. Rough the rubber around it with sandpaper, spread a thin layer of patch glue a bit wider than the "
+     "patch, wait until it goes dull (a few minutes), press the patch on hard and hold it for a minute. Feel inside "
+     "the tire for the thorn or glass that made the hole before you put it back."),
+    (r"\b(?:fix|repair)\w*\b[^?]*\bflat\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\bflat\b",
+     "A flat bike tire: open the brake if it's a rim brake, take the wheel off (quick release or the axle nuts; "
+     "shift to the smallest gear first on a back wheel), and lever one side of the tire off the rim with two tire "
+     "levers. Pull the tube out, pump it up and find the hole (ask \"how do I patch a bike tube?\"), or fit a new "
+     "tube. Run your fingers carefully round the inside of the tire for the thorn or glass, put a little air in the "
+     "tube so it holds its shape, tuck it in, push the tire back on with your thumbs, and pump it to the pressure "
+     "printed on the tire's side."),
+    (r"\b(?:put|get|fit|mount)\w*\b[^?]*\btire\b[^?]*\b(?:back )?on\b[^?]*\brim\b",
+     "Getting a tire back on the rim: start opposite the valve and push the bead on with your thumbs, working both "
+     "ways toward the valve. Squeeze the beads already on into the rim's deep middle channel all the way round: that "
+     "gives the slack for the last tight part. Push the valve up into the tire so the tube isn't pinched, and roll "
+     "the last bit on with the heels of your hands. Use a lever only if you must, and gently, or it pinches the tube."),
+    (r"\b(?:fix|repair|replace)\w*\b[^?]*\b(?:bike |bicycle )?(?:tire|tube) valve\b",
+     "A leaking valve: on a Schrader valve (like a car's), tighten the core with a valve core tool, or swap the "
+     "core; on a Presta (the thin one), make sure the little nut at the top is screwed closed after pumping. A valve "
+     "torn at its base can't be fixed: the tube needs replacing. Bent valves usually come from riding soft, so keep "
+     "the tires pumped."),
+    (r"\b(?:how much|what) (?:air|pressure|psi)\b[^?]*\b(?:bike|bicycle)\b",
+     "Bike tire pressure: the range is printed on the tire's side. Roughly, road tires 80 to 110 psi, hybrid and "
+     "city tires 50 to 70, mountain bike tires 25 to 35, fat tires 8 to 15. Go toward the low end for comfort, grip "
+     "and soft ground, and the high end for heavy loads and smooth roads. Check them weekly: tubes lose air slowly."),
+    (r"\breplac\w*\b[^?]*\b(?:bike|bicycle) brake pads?\b",
+     "New brake pads: rim brake pads come off with an Allen key; fit the new ones so they meet the rim squarely, "
+     "fully on the braking surface and never touching the tire, with the front of the pad a hair closer to the rim "
+     "than the back (toe-in) so it doesn't squeal. Disc brake pads slide out of the caliper after the wheel and the "
+     "retaining pin come out; keep oil and fingers off them." + _BRAKE_TEST),
+    (r"\b(?:bike|bicycle)\b[^?]*\bbrakes?\b[^?]*\b(?:squeak|squeal)\w*\b|\b(?:squeak|squeal)\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\bbrakes?\b",
+     "Squeaky bike brakes: on rim brakes, clean the rims and pads with rubbing alcohol, sand the glazed shine off the "
+     "pads, and toe them in (the front edge touching first). On disc brakes, oil on the rotor or pads is the usual "
+     "cause: clean the rotor with rubbing alcohol, and replace pads that got oil on them. Never oil a squeaky "
+     "brake." + _BRAKE_TEST),
+    (r"\badjust\w*\b[^?]*\b(?:bike|bicycle) brakes?\b",
+     "Adjusting bike brakes: if the lever pulls nearly to the bar, turn the barrel adjuster at the lever (or the "
+     "caliper) out a turn or two to take up the cable; if that isn't enough, loosen the cable's pinch bolt, pull it "
+     "tighter and retighten. Center the pads so both hit the rim at once and sit about 1 to 2 mm from it. Frayed "
+     "cable or worn pads get replaced, not adjusted." + _BRAKE_TEST),
+    (r"\badjust\w*\b[^?]*\bderailleur\b|\b(?:bike|bicycle) (?:gears?|shifting)\b[^?]*\b(?:skip\w*|slip\w*|won'?t shift)\b",
+     "Adjusting a rear derailleur: shift to the smallest cog. If it's skipping or slow to climb to bigger cogs, turn "
+     "the barrel adjuster (where the cable enters the derailleur, or at the shifter) a quarter turn counterclockwise "
+     "at a time, shifting up and down between turns, until each click moves one cog cleanly. If it's slow coming "
+     "back down, turn it clockwise. The two small limit screws (H and L) stop it throwing the chain off either end; "
+     "set those only if it does. A bent hanger makes it all wrong, and a bike shop can straighten it."),
+    (r"\b(?:bike|bicycle) chain\b[^?]*\b(?:keep\w* )?(?:fall\w*|com\w*) off\b",
+     "A chain that falls off: on the front, the front derailleur's limit screws need setting; on the back, the rear "
+     "derailleur's (ask \"how do I adjust a bike derailleur?\"). Other causes: a worn or stretched chain, a stiff "
+     "link (turn the cranks backward and watch for one that jumps), a bent chainring tooth, or a chain too long. "
+     "Check the chain's wear first."),
+    (r"\b(?:clean|degrease)\w*\b[^?]*\b(?:bike|bicycle) chain\b",
+     "Cleaning a bike chain: wipe it with a rag while turning the cranks backward. For a dirty one, scrub it with "
+     "a brush and degreaser (or hot soapy water), rinse, and dry it completely. Then oil it: one drop on each roller, "
+     "turn the cranks a few times, and wipe off what's left on the outside; oil belongs inside the rollers, and oil on "
+     "the outside only gathers grit."),
+    (r"\b(?:oil|lube|lubricate)\b[^?]*\b(?:bike|bicycle) chain\b",
+     "Oil a bike chain every 100 to 200 miles, after any ride in the rain, or when it squeaks or looks dry. Use bike "
+     "chain lube (wet lube for rain and mud, dry lube for dust), not WD-40, which cleans but doesn't last. One drop "
+     "per roller, turn the cranks, and wipe off the extra."),
+    (r"\b(?:worn|stretch\w*|wear)\b[^?]*\b(?:bike|bicycle) chain\b|\b(?:bike|bicycle) chain\b[^?]*\b(?:worn|stretch\w*)\b",
+     "Checking chain wear: a chain checker tool is easiest; at 0.5% (on 11 and 12 speed) or 0.75% (on fewer gears) "
+     "it's due. With a ruler: 12 links should measure 12 inches pin to pin; at 12 1/16 in, replace it. Replacing a "
+     "chain in time saves the cogs and chainrings; leave it too long and they wear with it and skip on a new chain."),
+    (r"\breplac\w*\b[^?]*\b(?:bike|bicycle) chain\b",
+     "Replacing a bike chain: buy one for your number of gears (8, 9, 10, 11 or 12 speed). Break the old one with a "
+     "chain tool or open its quick link, and count its links, or size the new one by wrapping it round the biggest "
+     "cog and biggest chainring plus one inch. Thread it through the derailleur the same way the old one ran, and "
+     "join it with the quick link or the tool's joining pin. Check no link is stiff."),
+    (r"\btrue\w*\b[^?]*\b(?:bike |bicycle )?wheel\b|\b(?:bike|bicycle) wheel\b[^?]*\b(?:wobbl\w*|out of true)\b",
+     "Truing a wheel: flip the bike over and spin the wheel, watching where the rim wobbles past a brake pad or a "
+     "zip tie on the frame. Where it swings to the left, tighten (a quarter turn) the spokes there going to the right "
+     "side of the hub and loosen the left ones a quarter turn; and the other way round. Small turns, and check again "
+     "after each. A spoke wrench that fits is the one tool; a rim with a kink can't be trued."),
+    (r"\b(?:broken|snapped|replac\w*|fix\w*)\b[^?]*\b(?:bike |bicycle )?spokes?\b",
+     "A broken spoke: get one the same length (measure an old one or count the shop chart), thread it through the "
+     "hub's hole the same way as its neighbors, weave it over and under the crossing spokes like the others, and "
+     "screw it into the nipple. Tighten until it feels like its neighbors, then true the wheel. Back-wheel spokes "
+     "on the gear side need the cassette off, which takes a tool."),
+    (r"\b(?:bent|dented|taco\w*)\b[^?]*\b(?:bike|bicycle) (?:rim|wheel)\b",
+     "A bent rim: a small wobble trues out with the spokes (ask \"how do I true a bike wheel?\"). A rim that's "
+     "dented on the braking edge, cracked, or folded (tacoed) is done: it can fail under you, so replace the rim or "
+     "the wheel. A badly tacoed wheel can sometimes be pushed back by hand, but only to get home slowly."),
+    (r"\b(?:raise|lower|adjust)\w*\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b",
+     "Seat height: loosen the seat post clamp, set it so that with your heel on the pedal at the bottom of the "
+     "stroke your leg is straight; riding on the ball of your foot, that leaves a slight bend. Keep the post's "
+     "minimum insert line hidden in the frame, line the seat up straight, and tighten the clamp."),
+    (r"\bwhat size\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\bsize\b",
+     "Bike size goes by your height and inseam: roughly, 5'0\" to 5'4\" small (frame 13 to 15 in on mountain bikes, "
+     "48 to 51 cm on road bikes), 5'4\" to 5'9\" medium (15 to 17 in, 52 to 55 cm), 5'9\" to 6'1\" large (17 to 19 in, "
+     "56 to 58 cm), over 6'1\" extra large. Stand over it: an inch or two of clearance on a road bike, two or three on "
+     "a mountain bike. The maker's size chart comes first, and a test ride beats any chart."),
+    (r"\b(?:squeak\w*|creak\w*|click\w*)\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\b(?:squeak\w*|creak\w*|click\w*)\b",
+     "A squeaky or creaky bike: oil the chain first (that's the usual squeak). Then a drop of oil at the brake and "
+     "derailleur pivots, and check the pedals are tight and the seat post and its clamp are clean and greased. A "
+     "creak only when you push hard on the pedals is usually the pedals, the crank bolts or the bottom bracket. A "
+     "squeak when braking is the brakes (ask \"why do my bike brakes squeak?\"), and those never get oil."),
+    (r"\bwhat tools\b[^?]*\b(?:fix|repair|work on)\b[^?]*\b(?:bike|bicycle)s?\b|\b(?:bike|bicycle) (?:repair )?tools?\b",
+     "A home bike kit: a floor pump with a gauge, tire levers, a patch kit and a spare tube, a set of Allen keys (4, "
+     "5 and 6 mm do most), a 15 mm wrench for axle nuts and pedals, a chain tool and a quick link, chain lube and "
+     "rags, a spoke wrench, and a Phillips screwdriver for the derailleur screws. A multi-tool and a mini pump go on "
+     "the bike."),
+    (r"\b(?:make|build)\w*\b[^?]*\b(?:bike|bicycle) trailer\b",
+     "A bike trailer: a frame of steel tube or square tube (or wood for a light one) about 2 by 3 ft, two "
+     "bike wheels on a straight axle or stub axles, and a hitch arm that clamps low to the bike's back axle or "
+     "chainstay with a joint that swivels both ways (a universal joint or a rubber hitch). Keep the load low and over "
+     "the axle, the hitch arm long enough that the trailer clears the back wheel on turns, and a flag and lights on "
+     "it. Brakes on the bike matter more with weight behind."),
+    (r"\bhow much\b[^?]*\b(?:bike|bicycle) trailer\b[^?]*\b(?:carry|hold|pull|haul)\b",
+     "A bike trailer: most store-bought cargo trailers are rated 70 to 100 lb, heavy-duty ones 150 to 300 lb. The "
+     "limit is the trailer's rating and your brakes, not your legs: on hills and downgrades, keep it under what you "
+     "can stop. Go slow on the first loaded ride."),
+    (r"\b(?:carry|haul)\w*\b[^?]*\b(?:groceries|shopping|loads?|cargo)\b[^?]*\b(?:bike|bicycle)\b",
+     "Carrying groceries on a bike: a rear rack with panniers (bags that clip on the sides) carries the most and "
+     "rides best, keeping the weight low; a front basket is handy for light things; a backpack works but tires your "
+     "back. Heavy items go at the bottom, the load balanced both sides, nothing hanging near the wheels. A trailer "
+     "takes a big shop."),
+    (r"\block\w*\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\b(?:stolen|theft)\b",
+     "Locking a bike: a solid U-lock through the frame and the back wheel to something fixed that can't be lifted "
+     "over or cut (not a sign post that unbolts), with a cable through the front wheel. Lock it where people pass, "
+     "keep the lock off the ground, and take lights and the seat if they come off quickly. Write down the frame's "
+     "serial number (under the pedals) and keep a photo."),
+    (r"\bstor\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\bwinter\b|\bwinter\w*\b[^?]*\b(?:bike|bicycle)\b",
+     "Storing a bike for winter: clean it, dry it and oil the chain, pump the tires up, and keep it indoors, dry and "
+     "out of the sun, hanging or with the tires off the floor so they don't flat-spot. Shift to the smallest cogs to "
+     "ease the cables. In spring, pump the tires, check the brakes and oil the chain again."),
+    (r"\b(?:ride|riding|cycl\w*)\b[^?]*\b(?:snow|ice|icy)\b",
+     "Riding in snow: wider tires let down to their low pressure, or studded tires for ice; slow down, brake early "
+     "and gently with both brakes, and don't lean into turns. Lights front and back and bright clothing, because the "
+     "days are short and drivers don't expect bikes. Clean the salt off the chain and oil it after each ride. On "
+     "glare ice, walk it."),
+    # wheelbarrows and carts
+    (r"\bwheelbarrow\b[^?]*\b(?:won'?t hold|keeps? (?:going|losing)|los\w* air|leak\w*)\b|\bwon'?t\b[^?]*\bwheelbarrow\b[^?]*\bhold air\b",
+     "A wheelbarrow tire that won't hold air: if it's tubeless, the bead is usually leaking where it meets the rim. "
+     "Clean the rim, wire-brush the rust, and reseat the bead (a strap round the tire squeezes the bead out to the "
+     "rim while you pump). A slow leak takes tire sealant through the valve. If it has a tube, the tube's holed: "
+     "patch or replace it. Cracked, dry rubber means a new tire or a flat-free one."),
+    (r"\breplac\w*\b[^?]*\bwheelbarrow\b[^?]*\b(?:tire|wheel)\b",
+     "A new wheelbarrow tire: measure the old one (the size is on its side, like 4.80/4.00-8) and the axle's "
+     "length and diameter. Unbolt the axle brackets from under the tray, slide the old wheel off the axle, and fit the "
+     "new one with its spacers in the same order. A complete wheel with its own bearings and axle is the easiest "
+     "swap."),
+    (r"\bflat[- ]free\b|\bsolid\b[^?]*\bwheelbarrow\b[^?]*\btire\b",
+     "A flat-free wheelbarrow tire (solid foam) never goes flat, which on a homestead with thorns and nails is worth "
+     "a lot. It rolls a little harder and cushions less under a heavy load than a pumped tire. For one that sits "
+     "between uses and keeps going flat, a flat-free one is usually the better buy."),
+    (r"\brust\w*\b[^?]*\bwheelbarrow\b|\bwheelbarrow\b[^?]*\brust\w*\b",
+     "A rusty wheelbarrow: wire-brush or sand off the loose rust, wipe it clean, and coat it with a rust-converting "
+     "primer, then a good outdoor enamel. Small holes take a patch of sheet metal or fiberglass and epoxy from "
+     "inside. Store it tipped up or under cover so rain doesn't sit in the tray. A tray rusted through is cheaper to "
+     "replace than to patch."),
+    (r"\breplac\w*\b[^?]*\bwheelbarrow\b[^?]*\bhandles?\b|\bwheelbarrow handles?\b",
+     "A new wheelbarrow handle: buy one the same length (wood or steel, usually 54 to 60 in), unbolt the tray, the "
+     "legs and the wheel brackets from the old one, and drill the new one through the old one's holes as a pattern. "
+     "Bolt it all back up, with the carriage bolts' heads up so they don't catch your hands. Seal a wooden one with "
+     "linseed oil."),
+    (r"\bload\w*\b[^?]*\bwheelbarrow\b",
+     "Loading a wheelbarrow: put the heavy part of the load over the wheel, at the front of the tray, so the wheel "
+     "carries the weight and not your arms; fill it level, never heaped at the back. Lift with your legs, back "
+     "straight, and keep it balanced. On a slope, go down backwards so it can't run away, and push up straight."),
+    (r"\b(?:make|build)\w*\b[^?]*\b(?:garden|yard|hand|pull) ?cart\b",
+     "A garden or hand cart: a box or a frame of 2x4s and plywood about 2 by 4 ft, an axle (a length of steel rod "
+     "or pipe through pillow block bearings, or two wheels with stub axles) set a little behind the middle so it "
+     "balances, two bicycle or wheelbarrow wheels, and a handle or a T-bar at the front. Pneumatic wheels ride better "
+     "over rough ground; flat-free ones never go flat. Seal the wood and keep it under cover."),
+    (r"\bgrease\w*\b[^?]*\bbearings?\b[^?]*\b(?:cart|wagon|wheelbarrow)\b",
+     "Greasing a cart's wheel bearing: if there's a grease fitting, pump wheel bearing grease in until fresh grease "
+     "shows. If not, take the wheel off, clean the bearing in solvent, pack it with grease (push grease in from one "
+     "side until it comes through the other), and refit it. A bearing that grinds, rattles or has play after "
+     "greasing is worn: replace it."),
+    (r"\b(?:fix|repair)\w*\b[^?]*\bwagon wheel\b|\bwagon wheel\b",
+     "A wagon wheel: a garden wagon's plastic or steel wheel usually just needs a new wheel with the same axle size "
+     "(measure the axle's diameter and the hub's width), held on by a cotter pin or a push-on cap. A wooden spoked "
+     "wheel with loose spokes or a loose iron tire needs a wheelwright: soaking it only swells it for a while."),
+)
+
 ENGINE = (
     (r"\b(?:adjust|tune|set)\w*\b[^?]*\bchain ?saw\b[^?]*\bcarb\w*\b|\bchain ?saw\b[^?]*\bcarb\w*\b[^?]*\b(?:adjust|tun|set)\w*\b",
      "Adjusting a chainsaw carburetor: clean the air filter first, warm it up 3 minutes. Screws: H (high speed), L "
@@ -684,10 +870,11 @@ RULES = (
 
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The machine's rule of thumb or first steps his words ask about (`ENGINE`, small engines, then
+    """Pure logic. The machine's rule of thumb or first steps his words ask about (`BIKE`, bicycles and carts, then
+    `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in ENGINE + RIGGING + TOOLCARE + RULES:
+    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

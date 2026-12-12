@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2487 files, 511,912 lines; 2487 files describe themselves; 26,287 of 26,433 classes and functions are documented.
+2488 files, 512,214 lines; 2488 files describe themselves; 26,291 of 26,437 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,897 lines; 12,577 of 12,655 classes and functions documented
+908 files, 284,106 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -280,7 +280,7 @@
 - `core/enterprise_sums.py`: What a homestead enterprise usually brings in, less its usual costs, in code (a money sweep, 2026-12-02: "how much can I make raising pigs?", "...from honey?", "...with meat chickens?", "how much does hay sell for?" each went to the model, which can only guess). `enterprise(context, words)` says the
 - `core/environment.py`: The real-vs-fictional boundary (DEC-0137): *shared intelligence, not shared authority.* MIA reuses the same primitives — entities, events, goals, progression — across real domains (missions, the garage, the homestead) and fictional ones (Living Worlds). This module is the one guarantee that keeps th
 - `core/equipment_actions.py`: Every change the Garage, Property, Greenhouse and Maintenance screens can make (2026-10-06, DEC-0017), as action kinds on the contract in core/actions.py, from one table (core/record_actions.py): assets (add, edit, delete), maintenance tasks (add, edit, delete), and logging a reading, on a task's me
-- `core/equipment_rules.py`: The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). `equipment_rule` answers by what his words ask (`RULES`, each needing its subject, safety first where a machine can hurt): a tractor's size for the acres and its attachments, a brush hog's horsepower, PTO hor
+- `core/equipment_rules.py`: The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A bicycle and cart sweep (2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on the rim, a valve, tire pressure, brakes adjusted, squeaking and their pads (each ending with a test before riding, `_B
 - `core/esp32_lab.py`: The lab bench for Build With ESP32 (core/esp32_path.py; the standard is docs/future/INTERACTIVE_LABS_PLAN.md): MIA builds a lab's sketch, flashes it to his board on his yes, and reads what the board says to check the lab.
 - `core/esp32_path.py`: Build With ESP32, MIA's first interactive lab course (Zac, 2026-11-25: "an interactive environment made for learning how to build with esp32's ... this could be used as a standard for other teaching areas"; the standard is docs/future/INTERACTIVE_LABS_PLAN.md). A learning path (core/paths.py: stages
 - `core/esp32_sim.py`: The ESP32 lab simulator (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; Zac, 2026-11-25: build and test the hardware in a simulator, and MIA walking him through building alongside it). Pure logic: no board, no network, nothing kept.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1160 files, 142,528 lines; 11,270 of 11,338 classes and functions documented
+1161 files, 142,621 lines; 11,274 of 11,342 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1278,6 +1278,7 @@
 - `tests/test_benchmarks.py`: The weekly benchmarks (build plan step 5, core/benchmarks.py): graded by code against the run before, kept as grades only (never an answer), read by the answers.* loops.
 - `tests/test_best_customers.py`: Who his best customers are (core/best_customers.py): ranked by what's been paid on their orders (cancelled ones left out), each one's share, the regulars with no order in six months named as gone quiet, a customer with no orders not ranked, nobody with an order still open called quiet, a payment two
 - `tests/test_best_sellers.py`: "What's my best-selling product?" by units sold from the ledger's product sales (core/money_periods.best_sellers, the live sweep 2026-11-26: it had been judged by what's in stock).
+- `tests/test_bicycle_cart_sweep.py`: A bicycle and cart sweep (2026-12-12): forty bike repair, riding, trailer, wheelbarrow and garden cart questions through whole turns; thirty-seven had gone to the model.
 - `tests/test_bleach_for_water.py`: How much bleach makes water safe to drink, by voice (bleach_for_water): the EPA's dose worked out in code (core/eng_calcs.py), the water read in gallons, liters or quarts, the strength when he says it, both common strengths when he doesn't, a strength that isn't for drinking water refused, and "how 
 - `tests/test_boot_sound.py`: Unit tests for core.boot_sound — pure synthesis logic, no audio hardware/I/O involved; also the six startup sounds to choose from and the Settings choice that picks one (or Off) (see that module's docstring for why real playback can't be verified in this dev sandbox). write_boot_sound_wav() is exerc
 - `tests/test_boss_battles.py`: Boss battles (DEC-0028): every debt is a boss (max HP is the highest balance seen, payments are hits, interest heals it), and any mission can be made into one (its objectives are its HP); and the same by voice (core/assistant_game_actions.py).

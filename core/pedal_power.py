@@ -18,8 +18,9 @@ numbers are worked out here, never by the model:
 
 `rig_pedal(words)` is the whole answer: the safety stops first (`STOPS`: a guard over the roller and chain, a
 diode, a fuse at the battery, never overcharging, a treadmill motor's high voltage spun unloaded), then each
-generator's verdict with the roller or pulley it needs, what an hour of pedalling gives and runs. A pump turned by a
-bike is core/improvise.rig_water's. Read only.
+generator's verdict with the roller or pulley it needs, what an hour of pedalling gives and runs. `PEDAL` takes
+"how much power can a person make pedaling?" with or without "by" (a bicycle and cart sweep, 2026-12-12: it had
+reached the device's battery). A pump turned by a bike is core/improvise.rig_water's. Read only.
 """
 
 from __future__ import annotations
@@ -41,7 +42,7 @@ FRIDGE_WH_A_DAY = (1000.0, 2000.0)
 PEDAL = re.compile(r"\b(?:pedal(?:led|ing)? (?:power(?:ed)?|generator|electricity)|(?:bike|bicycle|exercise bike) "
                    r"(?:generator|dynamo|power(?:ed)?|charger)|(?:generat\w+|make|making|charg\w+)[^?]{0,40}\b(?:with|"
                    r"on|by|from) (?:a|my|an old|the) (?:old )?(?:bike|bicycle|exercise bike)|pedal(?:ling)? to "
-                   r"(?:charge|make power|make electricity)|(?:power|electricity|watts|energy)[^?]{0,40}\b(?:from|by) "
+                   r"(?:charge|make power|make electricity)|(?:power|electricity|watts|energy)[^?]{0,40}\b(?:(?:from|by) )?"
                    r"(?:pedal(?:l?ing)?|riding (?:a|my|an old) (?:bike|bicycle)))\b", re.I)
 NOT_THESE = re.compile(r"\b(?:pump|water|well|how much does[^?]{0,40}\bcost|buy|replace|repair|fix|broke|broken)\b",
                        re.I)
