@@ -2,8 +2,12 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A hide and leather
-sweep (2026-12-12) put `LEATHER` first: brain tanning and smoking (chronic wasting disease named), fleshing, salting,
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A fiber sweep (2026-12-12) put `FIBER` first: skirting a
+fleece, hand carders, a drop spindle, a spinning wheel, plying, setting the twist, mordants and alum, onion skin,
+walnut hull and indigo dyes (the dye pot kept out of the kitchen, `_DYEPOT`), needle felting, felted soap, a loom
+warped and woven, a frame loom, a rigid heddle, a willow basket, flax to linen, casting on, a braided rug, storing
+and selling fleece. A hide and leather
+sweep (2026-12-12) put `LEATHER` next: brain tanning and smoking (chronic wasting disease named), fleshing, salting,
 rawhide, softening, cowhide, sheepskin, buckskin, the saddle stitch, thread, holes, cutting, dyeing, edges, a sheath,
 moccasins, tears, stretching, vegetable tanning, sinew, hide glue, a pouch, a saddle's care,
 storing a hide and carding wool. `craft_rule`
@@ -202,6 +206,121 @@ HOMEMADE = (
 # (what his words ask, the answer), checked in order; each needs its subject
 # Hides, leather and fiber, checked first (a hide and leather sweep, 2026-12-12: 29 of 40 went to the model). Brains
 # from deer can carry chronic wasting disease: gloves, and no brains from a CWD area or a sick-looking animal.
+# fleece to yarn to cloth (a fiber sweep, 2026-12-12: 29 of 40 went to the model); checked first. A dye pot is a dye
+# pot from then on, never back to the kitchen (`_DYEPOT`).
+_DYEPOT = "Keep the dye pots, spoons and buckets for dyeing only, never back to cooking, and dye outdoors or with a window open."
+FIBER = (
+    (r"\bskirt\w*\b[^?]*\bfleece\b|\bfleece\b[^?]*\bskirt\w*\b",
+     "Skirting a fleece: spread it cut side down on a slatted table or a clean tarp, and pull off the edges: the dung "
+     "tags, belly wool, leg and neck wool full of hay or burrs, and any short second cuts. Shake it so short bits fall "
+     "through. A good fleece loses a fifth to a third of its weight to skirting. Then wash it (ask \"how do I wash raw "
+     "wool?\") or store it."),
+    (r"\b(?:use|using)\b[^?]*\bhand ?carders\b|\bhand ?carders?\b",
+     "Using hand carders: sit with one carder on your knee, teeth up, and spread a thin layer of washed locks across "
+     "it. Draw the other lightly across it, teeth facing the opposite way, without the teeth meeting, 3 or 4 times, "
+     "until the fibers lie parallel. Transfer the wool to one carder by stroking backwards, then roll it off into a "
+     "rolag (a loose tube) to spin. Thin layers and a light touch; pressing hard tears the fiber."),
+    (r"\bmake\w*\b[^?]*\bdrop spindle\b",
+     "Making a drop spindle: a dowel about 3/8 in by 10 to 12 in, a whorl (a wooden toy wheel, a CD with a rubber "
+     "grommet, or a wooden disk 2 to 3 in) pushed tight about 2 in from one end, and a small cup hook screwed into the "
+     "top. Sand the shaft smooth so it doesn't snag. A heavier whorl spins thicker yarn; a lighter one, fine yarn."),
+    (r"\bspinning wheel\b|\bspin\w*\b[^?]*\bon a wheel\b",
+     "Spinning on a wheel: first treadle with no fiber until the wheel turns steadily one way at a slow, even pace. "
+     "Tie a leader yarn to the bobbin and thread it through the orifice. Overlap your fiber with the leader, treadle, "
+     "and let the twist run up into the fiber as you draft it out with your front hand, feeding it in as it twists. "
+     "Too much pull-in: loosen the tension; not enough: tighten. Practice treadling and drafting separately first."),
+    (r"\bply\w*\b[^?]*\byarn\b|\bplying\b|\bnavajo ply\b",
+     "Plying yarn: spin two bobbins of singles the same way (usually clockwise, Z), then twist them together in the "
+     "opposite direction (counterclockwise, S) on the wheel or spindle. Hold the two strands apart with a finger "
+     "between them so they feed evenly. You've added enough when a length let hang relaxed doesn't twist on itself. "
+     "Plied yarn is stronger and more even."),
+    (r"\bset\w*\b[^?]*\btwist\b|\bfinish\w*\b[^?]*\b(?:handspun|yarn)\b",
+     "Setting the twist: wind the yarn into a skein, tie it loosely in three or four places, soak it in warm water "
+     "with a drop of wool wash for 20 minutes, squeeze out the water (don't wring), then hang it to dry with a light "
+     "weight (a full water bottle) for most yarns. The twist relaxes and evens out; it won't kink once knit."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\bmordants?\b|\bmordants?\b[^?]*\b(?:mean|for|why)\b",
+     "A mordant is a metal salt that binds dye to fiber so it doesn't wash out. Alum (potassium aluminum sulfate) is "
+     "the safe, common one for wool; iron darkens colors (saddens them) and is used in a pinch; copper and chrome are "
+     "toxic and best avoided at home. Some dyes, like walnut hulls and indigo, need none. Mordant before dyeing."),
+    (r"\balum\b[^?]*\bmordant\w*\b|\bmordant\w*\b[^?]*\balum\b",
+     "Alum as a mordant: about 10 to 15% of the dry wool's weight (100 g wool, 10 to 15 g alum), with a little cream "
+     "of tartar (about 6%) to soften the wool. Dissolve it in hot water, add it to a pot of water, put in wet wool, "
+     "and bring slowly to about 180 F; hold an hour without boiling, then let it cool in the pot. Rinse, and dye it "
+     "now or dry it for later. Wear gloves. " + _DYEPOT),
+    (r"\bonion (?:skins?|peels?)\b",
+     "Dyeing with onion skins: yellow onion skins give gold to orange to rust; red onion skins, greens and browns "
+     "with iron. Use about as much skins as wool by weight. Simmer the skins in water an hour, strain, add wet, "
+     "alum-mordanted wool, and hold just below a simmer an hour; let it cool in the bath. Rinse in water of the same "
+     "temperature (a sudden change felts wool). " + _DYEPOT),
+    (r"\bwalnut hulls?\b[^?]*\bdye\w*\b|\bdye\w*\b[^?]*\bwalnut(?: hulls?)?\b",
+     "Dyeing with black walnut hulls: soak the green or black hulls in water a few days (or simmer an hour), strain, "
+     "and simmer wool in it an hour; no mordant needed. It gives tans to deep browns, darker with iron. Wear gloves: "
+     "the juice stains skin for weeks. " + _DYEPOT),
+    (r"\bindigo\b|\bwoad\b",
+     "Dyeing with indigo: indigo won't dissolve in water, so it's made into a vat: dissolved with an alkali and a "
+     "reducing agent (lime and fructose is the gentlest) until the liquid turns yellow-green with a coppery skin. "
+     "Dip wet wool in slowly without splashing, hold a few minutes, lift it out: it turns from green to blue in the "
+     "air. Repeat dips for darker blue. Lime and lye are caustic: gloves, goggles, and keep children away. " + _DYEPOT),
+    (r"\bneedle ?felt\w*\b",
+     "Needle felting: a barbed felting needle tangles wool fibers dry. Over a foam pad, roll a little wool roving into "
+     "a loose shape and stab it straight in and out, turning it, until it firms up; add wool to build shapes, and use "
+     "a finer needle for details. The needles are very sharp and break if bent: stab straight, watch your fingers, "
+     "and use finger guards. Not for small children."),
+    (r"\bfelted soap\b|\bfelt\w*\b[^?]*\bsoap\b",
+     "A felted soap: wrap a bar of soap in thin layers of wool roving, crossing directions each layer, slip it into a "
+     "nylon stocking, wet it in hot water, and rub it in your hands, gently at first, then harder, until the wool "
+     "shrinks tight around the bar (10 to 15 minutes). Rinse and dry. It's soap and washcloth in one, and the felt "
+     "shrinks as the soap's used."),
+    (r"\bwarp\w*\b[^?]*\bloom\b|\bloom\b[^?]*\bwarp\w*\b",
+     "Warping a loom: the warp is the lengthwise threads, put on first and kept under tension. For a frame loom, tie "
+     "the yarn at one end and wrap it back and forth around the top and bottom (or the notches or nails), evenly "
+     "spaced and evenly tight, and tie off. A rigid heddle loom is warped with a warping peg: loops pulled through "
+     "the heddle's slots, then wound onto the back beam with paper between. Strong, smooth yarn for warp."),
+    (r"\b(?:make|build)\w*\b[^?]*\bframe loom\b|\bframe loom\b",
+     "A simple frame loom: four pieces of wood (or an old picture frame) about 12 by 16 in, screwed square, with a row "
+     "of small nails or notches every 1/4 in along the top and bottom. Warp it around the nails, weave the weft over "
+     "and under with your fingers or a tapestry needle, and beat each row down with a fork. Wall hangings, mug rugs "
+     "and small pieces."),
+    (r"\brigid heddle\b",
+     "A rigid heddle loom is a simple loom where one bar (the heddle) of slots and holes lifts and lowers alternate "
+     "warp threads, making the shed for the weft to pass. Quick to warp, portable, good for scarves, towels and "
+     "fabric up to its width. A good first floor-free loom before a multi-shaft one."),
+    (r"\bweav\w*\b[^?]*\bon (?:a )?loom\b|\b(?:use|using) (?:a )?loom\b",
+     "Weaving on a loom: with the warp on, open the shed (lift alternate threads with the heddle or a stick), pass the "
+     "weft through on a shuttle, leaving it at a slight angle (so the edges don't pull in), close the shed and beat "
+     "the row down. Change the shed and pass it back. Keep the edges (selvedges) straight by not pulling the weft "
+     "tight at the turn. Start with plain weave."),
+    (r"\bwillow basket\b|\bbasket\w*\b[^?]*\bwillow\b",
+     "A willow basket: cut one-year willow rods in winter when the leaves are off, dry them for storage, then soak "
+     "them a few days (a day per foot of rod) before weaving. Start a round base with a slath (crossed rods tied with "
+     "weavers), weave out to size, then insert stakes, bend them up and weave the sides with randing or waling. Finish "
+     "with a border of the stakes laid down. A bodkin and sharp knife help."),
+    (r"\b(?:ret|retting)\b[^?]*\bflax\b|\bflax\b[^?]*\b(?:linen|ret\w*|process\w*|scutch\w*|break\w*)\b",
+     "Flax to linen: pull the plants roots and all when the lower stems turn yellow. Ret them: lay them on grass for "
+     "2 to 6 weeks (dew retting) turning them, or soak in water 1 to 2 weeks, until the fibers separate from the woody "
+     "core. Dry them, then break (crush the stalks), scutch (scrape off the woody bits) and heckle (comb) them. The "
+     "long fibers are line flax to spin wet; the short ones, tow. Water retting smells strongly: not in a drinking "
+     "source."),
+    (r"\bcast(?:ing)? on\b",
+     "Casting on (the long-tail cast-on, the most used): leave a tail about three times the width you want, make a "
+     "slip knot on the needle, then hold the tail over your thumb and the yarn over your index finger. Bring the "
+     "needle up through the thumb loop, over and around the finger yarn, back through the thumb loop, and let the "
+     "thumb loop drop; snug it. Repeat for each stitch. Keep them loose enough to slide."),
+    (r"\bbraid\w*\b[^?]*\brugs?\b|\brugs?\b[^?]*\bbraid\w*\b",
+     "A braided rug: cut wool or cotton fabric into strips 1 1/2 to 3 in wide, fold the raw edges in, and braid three "
+     "strips into a long braid. Coil it flat into an oval or circle and lace or sew the coils together with strong "
+     "thread from the back, keeping it flat (don't pull too tight, or it cups). Wool wears longest."),
+    (r"\b(?:store|keep|storing)\b[^?]*\b(?:raw )?fleeces?\b|\b(?:raw )?fleeces?\b[^?]*\b(?:store|keep|moths?)\b",
+     "Storing raw fleece: skirt it, make sure it's fully dry, and keep it in cloth or paper bags or cardboard boxes, "
+     "never sealed plastic (it sweats and molds). Cool, dry, and off the floor. Moths love it: cedar or lavender, and "
+     "check it often. Raw fleece is best washed within a year; the lanolin hardens and gets hard to scour."),
+    (r"\bsell\w*\b[^?]*\b(?:wool|fleeces?|roving|yarn)\b",
+     "Selling wool: raw fleeces sell best skirted, clean (sheep coated to keep hay out), and to hand spinners: fiber "
+     "festivals, spinning guilds and online. Washed roving or yarn sells for more but is your time. Coarse wool sells "
+     "to wool pools for little, or goes into garden mulch and felted goods. Label the breed, weight and staple "
+     "length."),
+)
+
 LEATHER = (
     (r"\bsmok\w*\b[^?]*\b(?:hide|buckskin|brain[- ]?tan\w*)\b",
      "Smoking a brain-tanned hide: sew it into a tube or bag, hang it with its open end over a smoldering fire of "
@@ -810,10 +929,10 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `LEATHER` (hides,
-    leather and fiber) is checked first, then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `FIBER` (fleece to
+    cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

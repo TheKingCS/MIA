@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2481 files, 510,606 lines; 2481 files describe themselves; 26,263 of 26,409 classes and functions are documented.
+2482 files, 510,817 lines; 2482 files describe themselves; 26,266 of 26,412 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,075 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,206 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -215,7 +215,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A hide and leather sweep (2026-12-12) put `LEATHER` first: brain tanning and smoking (chronic wasting disease named), fleshing, salting, rawhide, softening, cowhide, sheepskin, buckskin, the saddle stitc
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A fiber sweep (2026-12-12) put `FIBER` first: skirting a fleece, hand carders, a drop spindle, a spinning wheel, plying, setting the twist, mordants and alum, onion skin, walnut hull and indigo dyes (the
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1154 files, 142,044 lines; 11,246 of 11,314 classes and functions documented
+1155 files, 142,124 lines; 11,249 of 11,317 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1479,6 +1479,7 @@
 - `tests/test_feed_runway.py`: How long the hens' feed will last (core/feed_runway.py): from the last bag, at his flock's own rate once two weeks of purchases show it (the last 90 days, after the flock last changed, never under half the usual), else the usual quarter pound a hen a day; said when it's down to a few days, once a ba *(1 undocumented)*
 - `tests/test_fencing_pasture_sweep.py`: A fencing and pasture sweep (2026-12-11): forty questions about fences, gates, pasture and clearing land through whole turns; twenty-nine had gone to the model.
 - `tests/test_fermenting_sweep.py`: A fermenting and brewing sweep (2026-12-11): forty fermenting, brewing and homemade questions through whole turns; thirty-one had gone to the model.
+- `tests/test_fiber_sweep.py`: A fiber sweep (2026-12-12): forty fleece, spinning, dyeing, felting, weaving, flax and rug questions through whole turns; twenty-nine had gone to the model.
 - `tests/test_field_crop_sweep.py`: A field crop sweep (2026-12-11): forty hay, grain and field crop questions through whole turns; thirty-two had gone to the model.
 - `tests/test_field_kit_module.py`: Unit test for modules.field_kit.module.format_script_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test: the widget-building (QTabWidget, device list, script list) and worker-thread wiring in FieldKitModule needs a real Qt event loo
 - `tests/test_field_sweep.py`: A sweep of field questions (2026-12-11): forty hunting, fishing, foraging and getting-found questions went through whole turns with a stubbed model; 18 had gone to the model and 2 to the wrong answer (catfish bait to an empty catch log, a hand-made hook to the store's hook sizes). Each now reaches c

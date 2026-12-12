@@ -4700,6 +4700,18 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # fleece to yarn to cloth (a fiber sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules decides
+    # (`FIBER`, then the older carding, dye, felting, basket, cordage, knitting and crochet rows)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) skirt (?:a |the |my )?fleece|how (?:do|can|should) (?:i|we|you) use (?:hand )?carders|how (?:do|can|should) (?:i|we|you) spin (?:yarn |wool )?(?:on|with) a drop spindle|how (?:do|can|should) (?:i|we|you) make a drop spindle"
+        r"|how (?:do|can|should) (?:i|we|you) spin (?:yarn |wool )?on a spinning wheel|how (?:do|can|should) (?:i|we|you) ply (?:my )?yarn|how (?:do|can|should) (?:i|we|you) set the twist(?: in (?:my )?yarn)?"
+        r"|what plants (?:make|give) (?:natural )?dyes?|what(?:'s| is) a mordant|how (?:do|can|should) (?:i|we|you) use alum as a mordant|how (?:do|can|should) (?:i|we|you) mordant (?:wool|yarn)(?: with alum)?"
+        r"|how (?:do|can|should) (?:i|we|you) dye (?:wool |yarn )?with (?:onion skins|(?:black )?walnut hulls|indigo|woad)|how (?:do|can|should) (?:i|we|you) (?:wet|needle) felt(?: wool)?|how (?:do|can|should) (?:i|we|you) make (?:a )?felted soaps?"
+        r"|how (?:do|can|should) (?:i|we|you) weave on a loom|how (?:do|can|should) (?:i|we|you) warp a loom|how (?:do|can|should) (?:i|we|you) (?:make|build) a (?:simple )?frame loom|what(?:'s| is) a rigid heddle(?: loom)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|weave) a willow basket|how (?:do|can|should) (?:i|we|you) (?:process|turn) flax into linen|how (?:do|can|should) (?:i|we|you) ret flax|how (?:do|can|should) (?:i|we|you) make rope from (?:plant )?fiber"
+        r"|how (?:do|can|should) (?:i|we|you) knit for beginners|how (?:do|can|should) (?:i|we|you) cast on(?: knitting| in knitting| a knitting project)?|how (?:do|can|should) (?:i|we|you) start crocheting|how (?:do|can|should) (?:i|we|you) (?:make|braid) a (?:braided )?rug"
+        r"|how (?:do|can|should) (?:i|we|you) store (?:raw )?fleeces?|how (?:do|can|should) (?:i|we|you) sell (?:my |our )?(?:wool|fleeces?)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # finding your way and being found (a navigation sweep, 2026-12-12: 33 of 40 went to the model); core/woods_rules
     # decides (`NAV`; topo maps and contour lines, and not getting lost, keep their older rows)
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
