@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2573 files, 535,580 lines; 2573 files describe themselves; 27,611 of 27,757 classes and functions are documented.
+2574 files, 535,876 lines; 2574 files describe themselves; 27,615 of 27,761 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 301,699 lines; 13,569 of 13,647 classes and functions documented
+949 files, 301,907 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -446,7 +446,7 @@
 - `core/lab_reading_actions.py`: The Lab's changes on the web (DEC-0113 canvas Lab, DEC-0125: the Lab had no phone screen). `lab_reading.add` logs a reading to a series in the Data Logger (core/data_logger_manager.py), joining an existing series whatever its case and starting a new one with its first reading; `lab_reading.delete` t
 - `core/land_need.py`: "How many acres do I need to be self-sufficient?" worked out in code for his household (a live sweep, 2026-12-01: the model said "around 2 acres... a more realistic estimate might be closer to 2 acres"; Zac's goal: self-sufficiency and off-grid living). The land each part takes, added up, each from 
 - `core/land_options.py`: What his land could give him, from what MIA keeps of it (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"). One question ("what could my land give me?", "what can I do with my creek and wind?") goes through each resource she knows and says what it
-- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A propagation sweep (2026-12-12) put `PROPAGATE` first: oysters on coffee grounds, white fuzz (mycelium) and what isn't, a still air box, fruiting humidity, sprouting in a jar, the seeds for it (never nightshades)
+- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A perennials sweep (2026-12-12) put `PERENNIAL` after it: a strawberry bed renovated, asparagus planted and picked, rhubarb's leaves (poisonous), its stopping and its flowers, horseradish (its fumes), artichokes, 
 - `core/land_sums.py`: The land's everyday sums and rules of thumb, in code (a land and field sweep, 2026-12-02: each went to the model):
 - `core/learned.py`: What MIA has learned about him on her own, each habit with its evidence and its own reset (DEC-0282, LS-10, REQ-LS-004). Three kinds today:
 - `core/learned_week.py`: What she learned this week (brainstorm round 16, 2026-11-25): so he sees her getting better, the week in plain words from her own records: what she kept about him (core/user_memory_manager), the skills he taught her (core/taught_skills), and how often he had to fix what she did, area by area (core/c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1202 files, 147,372 lines; 11,598 of 11,666 classes and functions documented
+1203 files, 147,460 lines; 11,602 of 11,670 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1977,6 +1977,7 @@
 - `tests/test_paycheck_plan.py`: The next paycheck's plan (core/paycheck_plan, the house plan's step 5): the bills due before the next payday, the budgets' share, each goal's share and what's left; said, never moved.
 - `tests/test_pc_tools.py`: The home-PC kit (DEC-0022): the readiness check says what's missing, and the model comparison recommends the most accurate model, the faster of two that are about as accurate.
 - `tests/test_pedal_power.py`: Electricity from a bicycle and a salvaged generator (core/pedal_power.py, DEC-0310 S5): the legs' watts and the wheel's speed worked out in code; the safety stops said first (a guard, a diode, a fuse, never past the battery's full voltage for its volts, a treadmill motor's high voltage when it's nam
+- `tests/test_perennials_sweep.py`: A perennials sweep (2026-12-12): forty questions on perennial fruits, nuts and vegetables through whole turns; thirty-five had gone to the model and three got wrong answers.
 - `tests/test_personal_data.py`: Each person's own MIA (core/personal_data.py): conversations, memories, journal, notes, reasons and MIA's message log belong to the person, not the device; the formerly shared files move to the owner once.
 - `tests/test_personality_values.py`: MIA's Highest Self (docs/design/MIA_HIGHEST_SELF.md, DEC-0114) in code: her foundational values change only by a decision, never by accident (section 10); the faith-and-meaning line joins the prompt only when a message turns there; and the integrity rules catch what she must never say (dependency, d
 - `tests/test_pest_sweep.py`: A pest sweep (2026-12-11): forty garden pest, disease and weed questions put through whole turns.

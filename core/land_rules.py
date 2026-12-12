@@ -2,7 +2,12 @@
 core.land_rules
 =================
 
-The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A propagation sweep (2026-12-12) put
+The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A perennials sweep (2026-12-12) put `PERENNIAL`
+after it: a strawberry bed renovated, asparagus planted and picked, rhubarb's leaves (poisonous), its stopping and
+its flowers, horseradish (its fumes), artichokes, ginger, cranberries, hardy kiwi and a barren one, pawpaws and
+persimmons grown and ripe, mulberries, hazelnuts, black walnuts gathered and juglone, pecans, chestnuts,
+gooseberries, currants, honeyberries, serviceberries, sea buckthorn, aronia (not chokecherry), the easiest
+perennial vegetables, sunchokes kept in, walking onions and a food forest. A propagation sweep (2026-12-12) put
 `PROPAGATE` first: oysters on coffee grounds, white fuzz (mycelium) and what isn't, a still air box, fruiting humidity,
 sprouting in a jar, the seeds for it (never nightshades), moldy sprouts, raw sprouts' risk, microgreens (their light,
 falling over, harvest and the fastest; growing them is core/crop_growing's), whip and tongue and bud grafting, when to graft, collecting and storing scion
@@ -857,6 +862,187 @@ PROPAGATE = (
 )
 
 
+# the perennial fruits, nuts and vegetables (a perennials sweep, 2026-12-12: 35 of 40 went to the model, harvesting
+# horseradish and hazelnuts got "which crop?" and walking onions got onions from seed), after `PROPAGATE`; the
+# safety in each answer
+PERENNIAL = (
+    (r"\brenovat\w*\b[^?]*\bstrawberr\w*\b|\bstrawberr\w*\b[^?]*\b(?:renovat\w*|renew\w*|after harvest)\b",
+     "Renovating a June-bearing strawberry bed, right after harvest: mow or cut the leaves to about 1 in above the "
+     "crowns, narrow the rows to 6 to 12 in wide by tilling or hoeing out the edges, thin the plants to 4 to 6 in "
+     "apart keeping the young ones, then fertilize lightly, weed, and water well. Replant a bed every 3 to 5 years, "
+     "in new ground."),
+    (r"\b(?:plant\w*|put in)\b[^?]*\basparagus\b|\basparagus crowns?\b",
+     "Planting asparagus crowns: in early spring, as soon as the ground can be worked, in full sun and well-drained "
+     "soil cleared of perennial weeds (it'll be there 20 years). Dig a trench 6 to 8 in deep, spread the crowns' "
+     "roots over a ridge of compost 12 to 18 in apart, cover with 2 in of soil and fill the trench as the spears "
+     "grow. Pick none the first year, a little the second, fully from the third."),
+    (r"\b(?:harvest|pick|cut)\w*\b[^?]*\basparagus\b|\basparagus\b[^?]*\b(?:harvest|pick|cut)\w*\b",
+     "Harvesting asparagus: cut or snap spears 6 to 8 in tall, before the tips loosen, just at or below the soil, "
+     "every day or two in spring. In its third year pick for 2 to 3 weeks, then 6 to 8 weeks once settled; stop "
+     "when most spears come up thinner than a pencil, and let the ferns grow all summer to feed the roots. Cut the "
+     "dead ferns in late winter. The red berries on female plants are poisonous."),
+    (r"\brhubarb\b[^?]*\b(?:leaves?)\b[^?]*\b(?:poison\w*|toxic|safe|eat)\w*\b|\b(?:poison\w*|toxic)\b[^?]*\brhubarb\b",
+     "Rhubarb leaves are poisonous: they hold a lot of oxalic acid, enough to make people and animals sick. Eat "
+     "only the stalks; cut the leaves off and put them on the compost (they're fine there), never feed them to "
+     "livestock, and keep them from children and pets. After a hard freeze, stalks that go limp or mushy are best "
+     "thrown out too."),
+    (r"\b(?:stop|quit|when)\b[^?]*\b(?:pick\w*|harvest\w*|pull\w*)\b[^?]*\brhubarb\b|\brhubarb\b[^?]*\bstop\w*\b",
+     "When to stop picking rhubarb: around early summer (late June or early July in most of the north), when the "
+     "stalks get thin; take no more than a third to half of the stalks at a time, pulling them with a twist at the "
+     "base. Then let it grow so the roots fill up for next year. Don't pick it the first year after planting, only "
+     "a little the second. Only the stalks are food: the leaves are poisonous."),
+    (r"\brhubarb\b[^?]*\b(?:flower\w*|bolt\w*|seed\w*)\b",
+     "Rhubarb flowering is normal, often from heat, dry spells or an old crowded plant. Cut the flower stalk off at "
+     "the base as soon as it shows, so the plant puts its strength into the leaves and roots; the stalks stay "
+     "safe to eat. Water it in dry spells, feed it with compost, and divide a plant over 5 to 8 years old."),
+    (r"\b(?:harvest|dig)\w*\b[^?]*\bhorseradish\b|\bhorseradish\b[^?]*\b(?:harvest|dig|ready)\w*\b",
+     "Harvesting horseradish: dig the roots in late fall after a frost or two (that's when they're hottest) or in "
+     "early spring; loosen the soil deeply and lift them. Keep the side roots pencil-thick for replanting. Store them "
+     "unwashed in a bag in the fridge or in damp sand. Grate it outdoors or by an open window: the fumes sting eyes "
+     "and nose hard."),
+    (r"\bhorseradish\b",
+     "Growing horseradish: plant a piece of root 8 to 10 in long at a slant, the thick end up and 2 to 3 in down, "
+     "in early spring, in sun and deep loose soil. Plant it where it can stay: any bit of root left grows back, so "
+     "a big pot or a corner bed works. It's ready the first fall."),
+    (r"\bartichokes?\b(?![^?]*\bjerusalem\b)",
+     "Growing globe artichokes: perennial in mild winters (zone 7 and warmer), grown as an annual elsewhere. Start "
+     "seed indoors 8 to 10 weeks before the last frost, and set the plants out after 10 days or more below 50 F "
+     "(that chill makes annual ones bud the first year). Full sun, rich soil, 3 to 4 ft apart, steady water. Cut "
+     "the buds while tight, before the scales open. In cold places mulch heavily or grow them as annuals."),
+    (r"\bginger\b[^?]*\b(?:grow\w*|plant\w*|root|rhizomes?)\b|\bgrow\w*\b[^?]*\bginger\b",
+     "Growing ginger: buy plump organic ginger with bumpy buds, soak it overnight, and plant pieces with a bud or two "
+     "an inch deep in a wide pot of rich, loose potting mix in early spring. Keep it warm (70 to 85 F) and just "
+     "moist, in bright light without hot midday sun. It takes 8 to 10 months: dig some young ginger from 4 months, "
+     "or all of it when the leaves die back. Bring it in before nights drop below 50 F."),
+    (r"\bcranberr\w*\b",
+     "Growing cranberries: they need very acid soil (pH 4 to 5.5), mostly peat and sand, steady moisture and full "
+     "sun; a home bed is a lined area of peat and sand, flooded or watered with rainwater, not a bog. Plant rooted "
+     "cuttings in spring, 1 ft apart; they spread by runners and fruit from year 3. Pick in fall when red. "
+     "Lingonberries are an easier relative for an ordinary acid bed."),
+    (r"\bkiwi\b[^?]*\b(?:not |isn'?t |won'?t |no )?(?:fruit\w*|produc\w*|bear\w*|flower\w*)\b",
+     "A kiwi vine that won't fruit, the usual causes: there's no male (kiwis need a male plant within about 50 ft, one "
+     "per 6 to 8 females); it's too young (hardy kiwis take 3 to 7 years, often longer); a late frost killed the "
+     "flower buds; or it's pruned wrong: fruit comes on shoots from last year's wood, so cut back the long, leafy "
+     "growth in summer and thin in winter without taking it all."),
+    (r"\bkiwi\b",
+     "Growing hardy kiwi (kiwiberry): hardy to about -25 F, with grape-sized fruit eaten skin and all. Plant at least "
+     "one male for up to 8 females, 10 to 15 ft apart, in sun or part shade and well-drained soil, on a strong "
+     "T-bar trellis or pergola: the vines grow 20 ft or more. Shelter them from late frosts. Fruit from 3 to 7 years."),
+    (r"\bpawpaws?\b[^?]*\b(?:ripe|ready|pick\w*|harvest\w*)\b",
+     "Ripe pawpaws: late summer to early fall; they give slightly when pressed, like a ripe peach, smell fruity, and "
+     "many drop when you shake the tree gently. The skin may yellow or freckle. They keep 2 to 3 days at room "
+     "temperature or a week in the fridge. Eat the soft yellow flesh and leave the skin and the large seeds, which "
+     "are toxic; a few people get an upset stomach from them."),
+    (r"\bpawpaws?\b",
+     "Growing pawpaws: a native understory tree to about 15 to 25 ft, hardy to zone 5. Plant two different "
+     "varieties for pollination, from potted trees (they hate root disturbance), in rich, moist, well-drained soil. "
+     "Shade the young ones the first year or two, then full sun gives the most fruit, from 4 to 8 years. Flies "
+     "pollinate them: a poor crop can be helped by hand with a small brush."),
+    (r"\bpersimmons?\b[^?]*\b(?:ripe|ready|pick\w*|harvest\w*)\b",
+     "Ripe persimmons: American persimmons and astringent Asian kinds (Hachiya) are eaten only when fully soft, "
+     "like jelly; unripe they pucker your mouth, and a frost isn't needed, just time. Non-astringent kinds (Fuyu) "
+     "are eaten firm, like an apple, when fully orange. Pick with a bit of stem on and let the astringent ones soften "
+     "indoors. Eating a lot of unripe astringent persimmon can form a hard mass in the stomach."),
+    (r"\bpersimmons?\b",
+     "Growing persimmons: American persimmon is hardy to about -25 F, Asian kinds to about 0 to 10 F. Plant a "
+     "grafted tree in sun and well-drained soil, 15 to 20 ft apart; American ones usually need a male and female, "
+     "most Asian ones fruit alone. Little pruning, few pests. Fruit from 3 to 6 years."),
+    (r"\bmulberr\w*\b",
+     "Growing mulberries: easy and fast, hardy to about zone 4 to 5. Full sun, any decent soil, 20 to 30 ft apart for "
+     "full-size trees (a dwarf kind like Dwarf Everbearing fits a pot). Most fruit alone. The berries ripen over "
+     "weeks in early summer: spread a sheet and shake the branches. Plant them away from paths and parking: the "
+     "fruit stains. White mulberry is invasive in some places."),
+    (r"\b(?:harvest|pick|gather)\w*\b[^?]*\bhazelnuts?\b|\bhazelnuts?\b[^?]*\b(?:harvest|ready|pick)\w*\b",
+     "Harvesting hazelnuts: in late summer to early fall when the husks begin to brown at the edges and the nuts "
+     "slip out of them easily; pick them a little early or rake them up quickly, before the squirrels and jays do. "
+     "Dry them in their husks in an airy place 2 to 3 weeks, then husk and store them in the shell somewhere cool "
+     "and dry, or shelled in the freezer."),
+    (r"\bhazelnuts?\b|\bfilberts?\b",
+     "Growing hazelnuts: shrubs 10 to 15 ft tall, hardy to about -30 F for American and hybrid kinds. Plant at least "
+     "two different varieties for pollination, 10 to 15 ft apart, in sun and well-drained soil. They fruit from 3 to "
+     "5 years. Eastern filbert blight kills European kinds in the East: choose resistant varieties there."),
+    (r"\b(?:harvest|gather|pick)\w*\b[^?]*\bblack walnuts?\b|\bblack walnuts?\b[^?]*\bharvest\w*\b",
+     "Harvesting black walnuts: gather them in fall as soon as they drop, when the husks are still green to yellow "
+     "and a thumb dents them, before they turn black and mushy (that darkens and spoils the nutmeat). Wear gloves: "
+     "the husk stains skin black for weeks. Husk them within days, wash, and cure them in the shell 2 to 3 weeks "
+     "in a dry, airy place out of reach of squirrels."),
+    (r"\b(?:under|near|beside|around)\b[^?]*\bwalnut\b|\bwalnut\b[^?]*\b(?:juglone|toxic|kill\w*|won'?t grow|nothing grows)\b",
+     "Nothing grows under a black walnut because of juglone, a natural chemical from its roots, leaves and hulls, "
+     "which stunts and kills many plants out to the edge of its branches and beyond: tomatoes, potatoes, peppers, "
+     "apples, blueberries, rhododendrons. Grow tolerant ones there instead (squash, beans, onions, beets, corn, "
+     "raspberries, black raspberries) or use raised beds lined against the roots, and keep walnut leaves and hulls out "
+     "of the compost for the garden. Walnut shavings are poisonous to horses' feet."),
+    (r"\bpecans?\b[^?]*\b(?:how long|years?|produc\w*|bear\w*|nuts)\b",
+     "A pecan tree takes about 6 to 10 years from planting a grafted tree to its first real crop (10 to 20 from "
+     "seed), and full crops at 15 to 20. They often bear heavily one year and lightly the next. Plant two different "
+     "kinds for pollination."),
+    (r"\bpecans?\b",
+     "Growing pecans: big trees, 70 to 100 ft, for long hot summers (zone 6 to 9). Plant two different grafted "
+     "varieties 35 to 60 ft apart in deep, well-drained soil, with the tap root straight down; water deeply the first "
+     "years. Northern varieties suit the edge of their range. Zinc is often short: yellow, small leaves."),
+    (r"\bchestnuts?\b",
+     "Growing chestnuts: Chinese and hybrid chestnuts resist the blight that wiped out the American chestnut. Plant "
+     "two or more trees (they need a different tree to pollinate) 30 to 40 ft apart in sun and acid, well-drained "
+     "soil; they die in wet ground. Nuts from 3 to 5 years. Gather the nuts daily in fall as the spiny burs open, "
+     "with thick gloves, and cool them soon: they spoil and dry fast."),
+    (r"^(?![^?]*\bcuttings?\b)[^?]*\bgooseberr\w*\b",
+     "Growing gooseberries: a hardy, shade-tolerant bush to 3 to 5 ft. Plant in fall or early spring in part shade or "
+     "morning sun, cool rich soil, 4 to 5 ft apart; mulch well. Prune in winter to an open bush, keeping stems under "
+     "3 years old. Pick in early summer. Wear gloves: they're thorny. In some areas they host white pine blister "
+     "rust and are restricted: check your state's rules."),
+    (r"^(?![^?]*\bcuttings?\b)[^?]*\bcurrants?\b",
+     "Growing currants: easy, hardy bushes for part shade, 4 to 5 ft apart in rich, moist soil with mulch. They fruit "
+     "on 1 to 3 year old wood: each winter cut out the oldest canes at the base, keeping 8 to 12. Pick whole "
+     "clusters in early to mid summer. Black currants are restricted in some states for white pine blister rust; "
+     "choose resistant varieties."),
+    (r"\bhoneyberr\w*\b|\bhaskap\b",
+     "Growing honeyberries (haskap): very hardy (to about -40 F), early fruiting bushes 4 to 6 ft tall. Plant two "
+     "different varieties that bloom together, 4 to 5 ft apart, in sun or part shade and moist soil. The berries "
+     "look ripe (blue) before they are: wait until they're purple inside, about a week later. Net them from birds."),
+    (r"\bserviceberr\w*\b|\bjuneberr\w*\b|\bsaskatoons?\b",
+     "Growing serviceberries (Juneberries, saskatoons): native shrubs or small trees, very hardy, with blueberry-like "
+     "fruit in June. Full sun for most fruit, most soils, 6 to 15 ft apart depending on the kind; most fruit alone. "
+     "Net them from birds. Cedar-apple rust and fire blight can show up: prune out blackened shoots."),
+    (r"\bsea buckthorn\b",
+     "Growing sea buckthorn: a very hardy, drought- and salt-tolerant shrub that fixes its own nitrogen. Plant one "
+     "male for every 6 to 8 females, in full sun and well-drained, even poor soil. Its sour orange berries come from "
+     "year 3 to 4; cut whole fruiting branches and freeze them, then knock the berries off. It's very thorny and "
+     "suckers widely: give it room or a mowed border."),
+    (r"\baronia\b|\bchokeberr\w*\b",
+     "Growing aronia (black chokeberry): a tough native shrub, 4 to 6 ft, for sun or part shade and almost any soil, "
+     "wet or dry; it fruits alone. Plant 3 to 6 ft apart. The berries are ripe in late summer but best picked a few "
+     "weeks later; very astringent fresh, they're used in juice, jam, baking and dried. Thin out the oldest stems "
+     "after a few years. Don't confuse it with chokecherry, whose pits and leaves are poisonous."),
+    (r"\b(?:easiest|best|easy|good)\b[^?]*\bperennial (?:vegetables|veggies|food|crops)\b|\bperennial (?:vegetables|veggies)\b",
+     "The easiest perennial vegetables: asparagus, rhubarb (stalks only), sunchokes, walking onions, chives, "
+     "Good King Henry, sorrel, horseradish, sea kale, perennial kale (in mild winters), and in warm places "
+     "chayote and globe artichokes. Plant them where they can stay, at the garden's edge, with the spreaders "
+     "(sunchokes, horseradish, mint) kept apart."),
+    (r"\bsunchokes?\b[^?]*\b(?:spread\w*|contain\w*|invasive|taking over|get rid)\b|\bjerusalem artichokes?\b[^?]*\b(?:spread\w*|contain\w*|invasive)\b",
+     "Keeping sunchokes from spreading: every tuber left behind grows, so plant them in their own bed away from the "
+     "garden, or in a big container or a bed with a barrier 18 to 24 in deep. Dig thoroughly each fall and winter, "
+     "and mow or pull any that come up where they shouldn't. To get rid of them, cut them down before they flower "
+     "for a season or two so the tubers starve."),
+    (r"\bsunchokes?\b|\bjerusalem artichokes?\b",
+     "Growing sunchokes (Jerusalem artichokes): plant tubers 4 in deep, 12 to 18 in apart, in spring, in sun and any "
+     "soil. They grow 6 to 10 ft tall with sunflowers in fall; dig the tubers after frost and through the winter, "
+     "as needed (they keep best in the ground). They cause gas for many people at first: eat a little, cooked. They "
+     "spread hard: plant them apart."),
+    (r"\bwalking onions?\b|\begyptian (?:walking )?onions?\b|\btree onions?\b",
+     "Growing walking (Egyptian) onions: plant the little top bulbs (bulbils) 1 to 2 in deep, 6 in apart, in late "
+     "summer or fall, or divide a clump in spring. A perennial, it grows green onions early in spring; then it "
+     "makes clusters of small bulbs on top of the stalks, which bend over and plant themselves a foot or two "
+     "away (the walking). Pick the greens any time, and the bulbils for pickling; thin the clumps every few years."),
+    (r"\bfood forests?\b|\bforest gardens?\b",
+     "Planting a food forest: design it in layers on the land's sun: tall nut trees (chestnut, walnut, pecan) to the "
+     "north, then fruit trees, then berry bushes, herbs and perennial vegetables, ground covers, vines and roots. "
+     "Start with the trees and their spacing (as wide as they'll be grown), mulch each with wood chips, plant "
+     "nitrogen fixers (sea buckthorn, goumi, clover) and pollinator flowers between, and fill in over years. Begin "
+     "small, near the house, and water the young trees the first two summers. Keep black walnut away from the "
+     "rest."),
+)
+
+
 TREES = (
     (r"^(?![^?]*\b(?:deep|depth|windbreak|hedge\w*|when|time)\b)[^?]*\bplant (?:a |the )?(?:new )?trees?\b",
      "Planting a tree: dig the hole 2 to 3 times as wide as the root ball but only as deep, so the root flare "
@@ -1269,7 +1455,7 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`PROPAGATE`, mushrooms indoors, sprouts, microgreens,
-    grafting, cuttings and seeds, first; `TREES`, planting and caring for trees;
+    grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
@@ -1285,7 +1471,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in PROPAGATE + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

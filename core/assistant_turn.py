@@ -3740,6 +3740,28 @@ _OWN_TOOLS = (
                                r"|is kahm yeast (?:dangerous|safe|bad|harmful|mold|okay|ok)"
                                r")\s*[?.!]*\s*$", re.I), True),
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) make hard cider from (?:store(?:-bought)? )?(?:apple )?juice\s*[?.!]*\s*$", re.I), True),
+    # the perennial fruits, nuts and vegetables (a perennials sweep, 2026-12-12: 35 of 40 went to the model, harvesting
+    # horseradish and hazelnuts got "which crop?" and walking onions got onions from seed), before the harvest's
+    # routes; core/land_rules.PERENNIAL decides
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) (?:grow|plant) (?:horseradish|globe artichokes?|artichokes?|ginger(?: root)?|cranberr(?:y|ies)(?: bushes| plants)?|hardy kiwis?|kiwis?(?: vines?)?|kiwiberr(?:y|ies)|pawpaws?(?: trees?)?|persimmons?(?: trees?)?|mulberr(?:y|ies)(?: trees?| bushes)?|hazelnuts?(?: trees?| bushes)?|filberts?|pecans?(?: trees?)?|chestnuts?(?: trees?)?|gooseberr(?:y|ies)(?: bushes)?|currants?(?: bushes)?|honeyberr(?:y|ies)|haskaps?|serviceberr(?:y|ies)|juneberr(?:y|ies)|saskatoons?|sea buckthorn|aronia(?: berries)?|chokeberr(?:y|ies)|sunchokes?|jerusalem artichokes?|walking onions?|egyptian onions?|elderberry bushes)"
+                             r"|when (?:do|should) (?:i|we|you) (?:harvest|pick|dig|gather) (?:my |the )?(?:horseradish|globe artichokes?|artichokes?|ginger(?: root)?|cranberr(?:y|ies)(?: bushes| plants)?|hardy kiwis?|kiwis?(?: vines?)?|kiwiberr(?:y|ies)|pawpaws?(?: trees?)?|persimmons?(?: trees?)?|mulberr(?:y|ies)(?: trees?| bushes)?|hazelnuts?(?: trees?| bushes)?|filberts?|pecans?(?: trees?)?|chestnuts?(?: trees?)?|gooseberr(?:y|ies)(?: bushes)?|currants?(?: bushes)?|honeyberr(?:y|ies)|haskaps?|serviceberr(?:y|ies)|juneberr(?:y|ies)|saskatoons?|sea buckthorn|aronia(?: berries)?|chokeberr(?:y|ies)|sunchokes?|jerusalem artichokes?|walking onions?|egyptian onions?|elderberry bushes)"
+                             r"|when (?:are|is) (?:my |the )?(?:pawpaws?|persimmons?) ripe"
+                             r"|how (?:do|can|should) (?:i|we|you) renovate (?:a |my |the )?strawberry (?:bed|patch)"
+                             r"|when (?:do|should) (?:i|we|you) plant asparagus(?: crowns)?"
+                             r"|how long (?:until|till|before) (?:i|we|you) can (?:harvest|pick|cut) asparagus"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:harvest|pick|cut) asparagus"
+                             r"|when (?:do|should) (?:i|we|you) stop (?:picking|harvesting|pulling) rhubarb"
+                             r"|why is (?:my )?rhubarb (?:flowering|bolting|going to seed)"
+                             r"|are rhubarb leaves (?:poisonous|toxic|safe(?: to eat)?)"
+                             r"|why (?:is|isn'?t|won'?t) (?:my )?kiwi(?: vine)? (?:not )?(?:fruiting|producing|flowering|fruit)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:harvest|gather) black walnuts"
+                             r"|why (?:won'?t|doesn'?t|can'?t) anything grow (?:under|near|around) (?:my |the |a )?(?:black )?walnut(?: tree)?"
+                             r"|how long (?:until|till|before|does it take) (?:a |my )?pecan tree (?:to )?(?:produces?|bears?|makes?)(?: nuts)?"
+                             r"|(?:what are|which are) (?:the )?(?:easiest|best) perennial (?:vegetables|veggies)(?: to grow)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my )?(?:sunchokes|jerusalem artichokes) (?:from )?spreading"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:plant|start|design) (?:a )?(?:food forest|forest garden)"
+                             r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
