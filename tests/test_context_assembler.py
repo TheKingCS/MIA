@@ -173,6 +173,8 @@ def test_recurring_streaks_excludes_a_template_with_no_completed_occurrence(isol
 # ------------------------------------------------------------------
 
 def test_skills_growing_declining_dormant(isolated_paths):
+    """A real XP burst two days before today shows its category growing, and a stated interest with no XP shows
+    dormant (the burst dated from the real date: the XP log prunes against it)."""
     _write_skill_definitions(isolated_paths, [
         {"skill_id": "baking", "name": "Baking", "category": "Cooking"},
         {"skill_id": "carpentry", "name": "Carpentry", "category": "Maker"},
