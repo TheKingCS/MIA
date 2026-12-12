@@ -3940,6 +3940,27 @@ _OWN_TOOLS = (
                               r"|how (?:do|should|can) (?:i|we) (?:make|build) a live[- ]edge table"
                               r"|how (?:do|should|can) (?:i|we) (?:flatten|dry) a slab"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # lumber, sawmilling and finding wood (a lumber sweep, 2026-12-12: 34 of 40 went to the model);
+    # core/craft_rules.LUMBER decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) mill a log with a chainsaw|what(?:'s| is) an alaskan mill|how (?:do|can|should) (?:i|we) set up a chainsaw mill"
+                              r"|what chain should (?:i|we) use for milling|how (?:do|can|should) (?:i|we) quarter[- ]?saw (?:a )?logs?"
+                              r"|what(?:'s| is) the difference between quarter[- ]?sawn and (?:flat|plain)[- ]?sawn(?: lumber)?"
+                              r"|how (?:do|can|should) (?:i|we) (?:keep|stop) (?:lumber|boards|wood) from warping(?: while (?:it )?(?:dries|drying))?"
+                              r"|how (?:do|can|should) (?:i|we) seal the ends of (?:logs|boards|lumber)|what(?:'s| is) end[- ]?checking"
+                              r"|what moisture (?:content )?should (?:wood|lumber) be for (?:furniture|woodworking|indoor (?:use|furniture))"
+                              r"|how (?:do|can|should) (?:i|we) build a solar kiln|how (?:do|can) (?:i|we) find free (?:wood|lumber|logs)"
+                              r"|where can (?:i|we) (?:get|find) logs(?: for (?:woodworking|carving|turning))?|how (?:do|can) (?:i|we) get (?:wood|logs) from tree services"
+                              r"|how (?:do|can) (?:i|we) read a log for figure|what(?:'s| is) crotch wood|what(?:'s| is) (?:a )?burl(?: wood)?"
+                              r"|how (?:do|can) (?:i|we) find burls|how (?:do|can|should) (?:i|we) cut a burl"
+                              r"|what woods are (?:toxic|poisonous|dangerous)(?: to work(?: with)?)?|is (?:black )?walnut (?:wood )?toxic"
+                              r"|is cedar (?:safe|good|ok(?:ay)?) for (?:a )?cutting boards?|what(?:'s| is) the (?:hardest|best) wood for (?:tool )?handles"
+                              r"|what wood is best for (?:bowls|turning bowls|outdoor furniture)|how (?:do|can) (?:i|we) tell oak from ash"
+                              r"|how (?:do|can) (?:i|we) identify wood|what does board ?f(?:oo|ee)t mean|how much is a walnut log worth"
+                              r"|how (?:do|can) (?:i|we) sell (?:my )?(?:lumber|slabs)|how (?:do|should) (?:i|we) store lumber"
+                              r"|how (?:do|can) (?:i|we) kill bugs in (?:firewood or lumber|lumber|wood|firewood)|what are powder[- ]?post beetles"
+                              r"|should (?:i|we) buy kiln[- ]?dried or air[- ]?dried (?:lumber|wood)"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
@@ -4136,7 +4157,10 @@ _OWN_TOOLS = (
     ("log_board_feet", re.compile(r"^\s*(?:hey mia,? )?(?:how many board feet (?:are |is )?(?:in|from|does|will|would|can i get "
                                   r"(?:out of|from)) (?:a|an|this|that|my|one) [^?]{0,60}?\blogs?\b(?! (?:cabin|home|house|"
                                   r"wall|siding|book))|scale (?:a|this|my) (?:\d[^?]{0,40}?)?\blogs?\b(?! (?:cabin|home|"
-                                  r"house|wall|siding|book)))[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
+                                  r"house|wall|siding|book))|"
+                                  # a lumber sweep (2026-12-12): it went to the model
+                                  r"how (?:do|can) (?:i|we) (?:calculate|figure|work out|scale) (?:the )?board feet (?:in|of|from) (?:a |my )?logs?"
+                                  r")[^?]{0,60}?\s*[?.!]*\s*$", re.I), True),
     ("sawmill_economics", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do|would|will) (?:a |an )?(?:portable |band |"
                                      r"small )?saw ?mills? cost|how much (?:money )?(?:can|could) (?:i|we|you) make (?:with|"
                                      r"from|running) (?:a |an )?(?:portable |band )?saw ?mill|is (?:a |buying a )?(?:portable "

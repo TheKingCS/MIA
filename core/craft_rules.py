@@ -22,7 +22,12 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
-A woodturning, carving and finishing sweep (2026-12-12) puts `WOODTURN` before everything: a hook knife, drying
+A lumber and sawmilling sweep (2026-12-12) puts `LUMBER` before everything: a milling chain, quartersawing and
+flat-sawing, warping and sealed ends, end checks, moisture for furniture, a solar kiln, free wood and tree services,
+figure, crotches and burls, toxic woods, cedar boards, handle wood, bowl and outdoor woods, oak from ash, identifying
+wood, a board foot, a walnut log's worth, selling and storing lumber, powderpost beetles, killing bugs, and kiln- or
+air-dried.
+A woodturning, carving and finishing sweep (2026-12-12) puts `WOODTURN` after it: a hook knife, drying
 and cracked spoons, a bowl's finish, an end-grain board, walnut, oiling a board, rough-turning and
 drying a bowl, warping, lathe speed, a catch, friction polish, spalted wood, epoxy and CA fills, a glass-smooth
 finish, tung and linseed oil and their rags, time between coats, blotchy stain, a live-edge table and slabs.
@@ -62,6 +67,148 @@ LYE = (" Lye is caustic: goggles, gloves and long sleeves, good air, children an
        "never water into lye; lye in an eye takes 15 minutes of running water and then help.")
 HERBS = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see one "
          "for anything that doesn't clear up.")
+def _walnut_log(context) -> str:
+    """What a walnut log is worth, the figures in his currency (`core.region.money`)."""
+    from core.region import money
+
+    return ("A walnut log's worth depends on its size, straightness and defects: a buyer pays by the board foot "
+            "(Doyle scale) for logs about 16 in or more across the small end, 8 ft or longer, straight, with no limbs, "
+            f"nails or rot showing. Ordinary sawlogs often bring roughly {money(1, ',.0f')} to {money(3, ',.0f')} a "
+            f"board foot at the mill; a clear, veneer-grade log can bring much more, {money(5, ',.0f')} or above, and "
+            "a small, crooked or yard tree with metal in it often nothing. Get two or three bids from mills or log "
+            "buyers, never sell standing trees on one offer, and tell me the log's diameter and length to scale it.")
+
+
+# A lumber and sawmilling sweep (2026-12-12: 34 of 40 went to the model), checked first: sawing, drying and storing
+# lumber, finding wood, figure and burls, woods by use and by danger, identifying wood, a walnut log's worth, selling
+# lumber and the bugs in it. The chainsaw mill and a burl bowl stay the older rows' (widened).
+LUMBER = (
+    (r"\b(?:what|which) chain\b[^?]*\bmill\w*\b|\bripping chain\b|\bmilling chain\b",
+     "A milling chain is a ripping chain: its cutters are filed at about 5 to 10 degrees instead of a crosscut's 25 to "
+     "35, which cuts along the grain faster and smoother. Use a long bar on a big saw (70 cc or more for wide logs), "
+     "keep it sharp (touch it up every tank), and run the bar oil full; a skip or semi-skip chain clears chips in "
+     "wide cuts."),
+    (r"\bquarter[- ]?sawn?\b[^?]*\b(?:flat|plain)[- ]?sawn?\b|\b(?:flat|plain)[- ]?sawn?\b[^?]*\bquarter[- ]?sawn?\b",
+     "Quartersawn or flat-sawn: flat-sawn (plain-sawn) boards are cut straight through the log, the rings across the "
+     "face in arches (cathedrals): more boards, wider and cheaper, but they cup and move more. Quartersawn boards are "
+     "cut with the rings near upright to the face: straight stripes, oak's ray fleck, and far less cupping and seasonal "
+     "movement, but narrower, with more waste and more work."),
+    (r"\bquarter[- ]?saw\w*\b",
+     "Quartersawing a log: split or saw it lengthwise into quarters through the pith, then saw each quarter into "
+     "boards with each cut close to upright to the growth rings, turning the quarter after each board (or saw boards "
+     "alternately from its two flat faces). On a chainsaw or band mill, mount the quarter with its corner up. It gives "
+     "stable, straight-grained boards and oak's ray fleck, with narrower boards and more waste."),
+    (r"\b(?:keep|stop|prevent)\b[^?]*\b(?:lumber|boards|wood|slabs?)\b[^?]*\bwarp\w*\b",
+     "Keeping lumber from warping as it dries: a dead-level foundation, stickers every 12 to 16 in (closer for thin "
+     "or twisty wood) lined up straight above each other, the board ends sealed, the stack in shade with air through "
+     "it, and weight on top (concrete blocks or a strapped top). Dry it slowly: sun and wind on one face cup it. Wood "
+     "with the pith or a lot of reaction wood will move anyway; saw it thicker."),
+    (r"\bseal\w*\b[^?]*\bends?\b[^?]*\b(?:logs?|boards|lumber|slabs?)\b|\b(?:logs?|boards|lumber)\b[^?]*\bends?\b[^?]*\bseal\w*\b|\bend[- ]?grain sealer\b",
+     "Sealing the ends of logs and boards: as soon as they're cut (within hours), brush on a wax emulsion end-grain "
+     "sealer (Anchorseal or similar), or melted paraffin, or two coats of oil paint or wood glue in a pinch, an inch "
+     "up the sides too. End grain loses water 10 to 15 times faster than the faces; sealing slows it so the ends "
+     "don't split. Cut off any check already there first."),
+    (r"\bend[- ]?check\w*\b|\bchecks?\b[^?]*\b(?:wood|lumber|logs?|boards)\b[^?]*\bends?\b",
+     "End checking is splitting at a board's or log's ends: the end grain dries and shrinks faster than the rest, so it "
+     "pulls apart. Seal the ends right after cutting, dry slowly in shade, and cut boards a few inches long so checked "
+     "ends can be trimmed off. Small checks stay at the ends; a check that runs far up the board was usually there "
+     "in the log."),
+    (r"\bmoisture (?:content|level)?\b[^?]*\b(?:furniture|indoor|woodworking|build)\w*\b|\b(?:furniture|indoor)\b[^?]*\bmoisture\b",
+     "Wood for indoor furniture should be about 6 to 8% moisture (a bit higher in humid places, a bit lower in dry "
+     "ones), matching the air it will live in; air-dried wood stops at 12 to 15% outdoors, so finish it indoors for a "
+     "few months, or buy it kiln-dried. Outdoor projects are fine at 12 to 15%. Check several boards mid-length with "
+     "a meter, and let new wood sit in the shop a couple of weeks before cutting joints."),
+    (r"\bsolar kiln\b",
+     "A solar kiln: a small insulated shed (about 8 x 12 ft for 500 to 1,000 board feet) with its roof glazed with "
+     "clear polycarbonate tilted toward the sun, the inside painted black, a fan or two to move air through the stack, "
+     "and vents to let wet air out. Stack the lumber stickered inside. It dries 1 in boards to 6 to 8% in a month or "
+     "two in summer, and the heat kills bugs. Air-dry the wood first for best results."),
+    (r"\bfree (?:wood|lumber|logs?)\b|\b(?:find|get|source)\w*\b[^?]*\b(?:logs?|wood|lumber)\b[^?]*\b(?:woodworking|free|cheap|carving|turning)\b|"
+     r"\bwhere\b[^?]*\b(?:get|find|buy)\b[^?]*\blogs?\b|\btree (?:services?|companies|trimmers?|crews?|arborists?)\b",
+     "Finding free or cheap wood: tree services and arborists (they pay to dump logs: call, leave your number and say "
+     "what sizes you want, and be ready to pick up fast), the town's yard-waste site, neighbors after storms, "
+     "farmers clearing fencerows, firewood sellers (sort their pile for good pieces), Facebook Marketplace and "
+     "Craigslist, and pallets (heat-treated ones, marked HT, not MB). Ask before taking; check for nails and metal; "
+     "never cut on land you don't have permission for."),
+    (r"\b(?:read|spot|find)\w*\b[^?]*\blogs?\b[^?]*\bfigure\b|\bfigure\b[^?]*\blogs?\b",
+     "Reading a log for figure: crotches (where a trunk forks) give feather figure; bumps and swirls on the bark are "
+     "burls; ripples in the bark or wavy bark can mean curl; the root flare and stump give wild grain; and spalting "
+     "shows as dark lines on the end. Look at the end grain after a fresh cut. Quartersawing shows ray fleck in oak and "
+     "sycamore."),
+    (r"\bcrotch (?:wood|figure|grain)\b|\bwhat(?:'s| is) (?:a )?crotch\b",
+     "Crotch wood comes from where a trunk forks into two: the grain twists through it, so sawn through the middle "
+     "it shows a feather or flame figure. Prized for bowls, box lids and veneer, especially in walnut and cherry. It's "
+     "prone to checking: seal it well and dry it slowly."),
+    (r"\bwhat(?:'s| is) (?:a )?burl\b|\bburl wood\b|\bfind\w*\b[^?]*\bburls?\b|\bburls?\b[^?]*\b(?:find|look for)\b",
+     "A burl is a rounded outgrowth on a trunk or root, where buds or an injury made the grain swirl into tight eyes "
+     "and knots: the most prized figure for bowls and boxes. Find them on old trees along fencerows, in logging "
+     "debris, at tree services and on fallen trees (maple, walnut, oak, cherry, redwood). Never cut one off a living "
+     "tree without the owner's say: it can open the tree to rot."),
+    (r"\b(?:toxic|poisonous|dangerous)\b[^?]*\bwoods?\b|\bwoods?\b[^?]*\b(?:toxic|poisonous)\b|\bwalnut\b[^?]*\btoxic\b",
+     "Woods to be careful with: wood dust of any kind harms the lungs, so a respirator and dust collection always. "
+     "More irritating or toxic: black walnut (dust irritates skin and lungs, and its shavings poison horses: never as "
+     "bedding), western red cedar (asthma), many tropical woods (cocobolo, rosewoods, ebony, padauk: allergies), and "
+     "spalted wood (spores). Never burn or turn poison ivy or sumac wood, oleander or yew (toxic). Finished walnut is "
+     "safe to use."),
+    (r"\bcedar\b[^?]*\bcutting boards?\b|\bcutting boards?\b[^?]*\bcedar\b",
+     "Cedar for a cutting board: no. It's soft (knife marks deep) and aromatic, its oils can flavor food and irritate, "
+     "and western red cedar's dust causes asthma in some woodworkers. Use maple, walnut, cherry or beech."),
+    (r"\b(?:wood|hardest)\b[^?]*\b(?:tool )?handles?\b|\bhandles?\b[^?]*\bwood\b",
+     "Wood for tool handles: hickory first (tough, shock-absorbing: axes, hammers, shovels), then white ash (lighter, "
+     "springy), then hard maple or oak. Toughness matters more than hardness. Straight grain running the length of the "
+     "handle, no knots, and rings upright to the head in an axe handle (end grain on edge, not flat)."),
+    (r"\b(?:what|which|best)\b[^?]*\bwoods?\b[^?]*\bbowls?\b",
+     "Woods for bowls: for turning, green hardwoods turn easiest: maple, cherry, walnut, ash, oak, apple and other "
+     "fruitwoods, box elder (red streaks), and birch; for food, closed-grain ones (maple, cherry, walnut, beech). "
+     "Burls and crotches give the best figure. Avoid softwoods (resin) and toxic or very irritating woods."),
+    (r"\b(?:what|which|best)\b[^?]*\bwoods?\b[^?]*\boutdoor\b",
+     "Woods for outdoor furniture: naturally rot-resistant ones: white oak (not red), black locust (the toughest), "
+     "cedar and cypress (light, easy, softer), redwood, and teak if bought; or pressure-treated pine for the frame. "
+     "Keep end grain off the ground, finish with an exterior oil or spar varnish, and leave gaps for water to drain."),
+    (r"\boak\b[^?]*\bash\b|\bash\b[^?]*\boak\b",
+     "Oak from ash: look at a clean end grain and the face. Oak has rays: thin lines running out from the center on "
+     "the end, and flecks or short streaks on the face; ash has none. Red oak's end pores are open (you can blow "
+     "through a thin piece), white oak's plugged. Ash's grain is straighter and paler, and it's lighter in weight."),
+    (r"\bidentif\w*\b[^?]*\bwood\b|\b(?:what|which) (?:kind of )?wood is (?:this|it)\b",
+     "Identifying wood: plane or cut a clean end grain and look with a 10x lens: the pores (ring-porous like oak and "
+     "ash, or even like maple and cherry), rays, color and smell. Check the weight, hardness (a thumbnail dent) and "
+     "the bark if you have it, and compare to a wood ID guide or the Wood Database. Sapwood and heartwood differ, and "
+     "oxidized surfaces darken: always look at fresh wood."),
+    (r"\bwhat (?:does|is) (?:a )?board ?f(?:oo|ee)t(?: mean)?\b|\bboard ?f(?:oo|ee)t mean\b",
+     "A board foot is lumber's unit of volume: 144 cubic inches, a board 12 in long, 12 in wide and 1 in thick. "
+     "Board feet = thickness (in) x width (in) x length (ft) / 12, so a 1x6 8 ft long is 4 board feet. Rough lumber is "
+     "counted at its sawn thickness (4/4 is 1 in, 8/4 is 2 in). For a log, tell me its small-end diameter and length "
+     "and I'll scale it."),
+    (r"\bwalnut\b[^?]*\blogs?\b[^?]*\b(?:worth|value|sell|price)\w*\b|\b(?:worth|value)\b[^?]*\bwalnut\b[^?]*\blog\b", _walnut_log),
+    (r"\bsell\w*\b[^?]*\b(?:lumber|boards|slabs?)\b",
+     "Selling lumber: dry it first (air-dried, or kiln-dried for more money), then sell slabs, burls and figured "
+     "boards to woodworkers through Facebook Marketplace, Craigslist, local woodworking clubs and turners' groups, "
+     "and a sign at the road; plain boards sell slower. Price by the board foot from what local yards and other "
+     "sawyers charge, more for walnut, cherry, figure and wide slabs. Label each piece with species, size and "
+     "moisture content."),
+    (r"\bstor\w*\b[^?]*\b(?:lumber|boards|wood|slabs?)\b",
+     "Storing lumber: flat and well supported (a rack with arms every 16 to 24 in, or on stickers), off the floor, "
+     "out of rain and sun, in the shop or a dry shed where the air matches where you'll use it. Long boards sag if "
+     "they bridge a gap; store sheet goods flat or on edge braced. Keep the ends sealed and check now and then for "
+     "bugs (fine powder)."),
+    (r"\bpowder[- ]?post beetles?\b",
+     "Powderpost beetles: tiny holes (pinhead size) with fine, flour-like dust spilling out are their larvae eating "
+     "the sapwood of hardwoods (ash, oak, hickory, walnut). Fresh, pale dust means they're active. Kill them in "
+     "lumber by kiln drying (wood held at 133 F or above at its core for about an hour), or with a borate wood "
+     "treatment on bare wood; then finish it, since they don't lay eggs in finished wood. Keep infested wood away "
+     "from your other stock."),
+    (r"\b(?:kill|get rid of)\b[^?]*\b(?:bugs?|insects?|beetles?|larvae)\b[^?]*\b(?:wood|lumber|firewood|logs?)\b",
+     "Killing bugs in wood: heat is the sure way: the wood's core held at about 133 F (56 C) for at least an hour, the "
+     "standard for treating firewood and pallets, in a kiln, a solar kiln in summer, or a hot car or closed shed "
+     "only if you measure the core. Freezing helps small pieces (a week at 0 F). A borate treatment on bare wood "
+     "keeps beetles out. Many states forbid moving untreated firewood: buy it where you burn it."),
+    (r"\bkiln[- ]?dried\b[^?]*\bair[- ]?dried\b|\bair[- ]?dried\b[^?]*\bkiln[- ]?dried\b",
+     "Kiln-dried or air-dried: kiln-dried lumber is at 6 to 8%, ready for indoor furniture, and the heat killed any "
+     "bugs; air-dried is at 12 to 15%, keeps a richer color (walnut especially stays warmer) and is often cheaper, but "
+     "needs weeks in a heated shop before fine work. For indoor furniture, buy kiln-dried or let air-dried acclimate "
+     "and check it with a meter; for outdoor work and rough building, air-dried is fine."),
+)
+
 # A woodturning, carving and finishing sweep (2026-12-12: 30 of 40 went to the model, and a spoon's and a bowl's finish
 # got the cutting board's; a spoon's is the older row's), checked first: green spoons and bowls, the lathe, spalted wood, filling cracks, oils and
 # their rags, coats and stain, and slabs.
@@ -1225,7 +1372,7 @@ WOOD_HOW = (
      "shading. Never burn painted, stained, treated or pressure-treated wood, MDF or plywood (the glues and chemicals "
      "give off toxic smoke), and work with a fan pulling smoke away. The tip burns skin: rest the pen in its stand, and "
      "unplug it when you step away."),
-    (r"\bmill\w*\b (?:a |my |the )?(?:logs?|trees?)\b (?:in)?to (?:lumber|boards|slabs)\b|\bchainsaw mill\b|\balaskan mill\b",
+    (r"\bmill\w*\b (?:a |my |the )?(?:logs?|trees?)\b (?:(?:in)?to (?:lumber|boards|slabs)|with a chainsaw)\b|\bchainsaw mill\b|\balaskan mill\b",
      "Milling a log into lumber: a chainsaw mill (an Alaskan) or a bandsaw mill. Raise the log on cradles, screw a "
      "straight rail or ladder on top for the first cut, then run the mill off each flat face. A ripping chain cuts "
      "faster. Chaps, a helmet with a face shield, ear protection, and a second person nearby: logs roll and saws kick. "
@@ -1268,7 +1415,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `WOODTURN` (green spoons
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `LUMBER` (sawing, drying
+    and storing lumber, finding wood, figure and burls, woods by use and danger, a walnut log's worth in his currency:
+    `_walnut_log`) first, then `WOODTURN` (green spoons
     and bowls, the lathe, spalted wood, filling cracks, oils and their rags, coats, stain and slabs) first, then
     `SOAP` (lye's danger and a
     splash, a lye calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap, a wax's flash point) is
@@ -1276,7 +1425,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

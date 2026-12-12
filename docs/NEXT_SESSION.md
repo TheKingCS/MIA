@@ -103,6 +103,9 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Lumber and sawmilling sweep (2026-12-12):** 40 questions on milling, drying, finding and choosing wood; 34 had
+  gone to the model and "kiln dried or air dried?" got a project-needs line. Now 40/40 in code (craft_rules `LUMBER`
+  first; a walnut log's worth in his currency; board feet in a log reach the log scale). `tests/test_lumber_sweep.py`.
 - **Woodturning, carving and finishing sweep (2026-12-12):** 40 questions on spoons, bowls, the lathe, finishes and
   slabs; 30 had gone to the model and a spoon's and a bowl's finish got the cutting board's. Now 40/40 in code
   (craft_rules `WOODTURN` first; a spoon's finish is the older WOOD_HOW row, widened; food_safe_finish keeps cutting

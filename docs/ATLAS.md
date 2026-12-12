@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2581 files, 537,369 lines; 2581 files describe themselves; 27,653 of 27,799 classes and functions are documented.
+2582 files, 537,618 lines; 2582 files describe themselves; 27,658 of 27,804 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 302,848 lines; 13,571 of 13,649 classes and functions documented
+949 files, 303,021 lines; 13,572 of 13,650 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1210 files, 148,012 lines; 11,638 of 11,706 classes and functions documented
+1211 files, 148,088 lines; 11,642 of 11,710 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1830,6 +1830,7 @@
 - `tests/test_loop_catalog.py`: docs/LOOPS.md is the code's own list of MIA's loops (core/loop_catalog.py): generated, kept current by this test.
 - `tests/test_loop_coverage.py`: Every process MIA has is watched by a loop or has a reason not to be (DEC-0101, core/loop_coverage.py). When this fails, something new joined MIA without anyone deciding how it will be watched: give it a loop in core/loops.py (its `covers`) or a line in work/loop_coverage.json (status todo, or none 
 - `tests/test_loops.py`: MIA's improvement loops (DEC-0094, core/loops.py): measured in code, judged against a floor and their own trend, a task opened once while a loop is below, offers for the person through the gate, never a change by itself.
+- `tests/test_lumber_sweep.py`: A lumber and sawmilling sweep (2026-12-12): forty questions on milling, drying, finding and choosing wood through whole turns; thirty-four had gone to the model and kiln- or air-dried lumber got "Nothing I've found meets one of your projects' needs".
 - `tests/test_main_window.py`: Unit tests for gui.main_window's pure functions, same style as tests/test_missions_module.py (no Qt event loop, no fixtures).
 - `tests/test_maintenance_insights.py`: Unit tests for core.maintenance_insights — isolates _DATA_DIR for maintenance/data_logger/insight files into a tmp_path scratch area, same monkeypatch pattern as test_maintenance_manager.py's own isolated_paths, plus insight_manager's files added.
 - `tests/test_maintenance_manager.py`: Unit tests for core.maintenance_manager — the biggest, most complex manager in this codebase (six trigger types, a linear-projection estimator, document storage, Data Logger + Calendar integration) that had zero direct test coverage before this file (only its GUI module's formatting functions were t
