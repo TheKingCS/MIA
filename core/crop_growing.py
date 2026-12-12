@@ -3,7 +3,11 @@ core.crop_growing
 ===================
 
 How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each
-went to the model). A greenhouse and season sweep (2026-12-12) put `COVER` first: a cold frame in winter, a low
+went to the model). An herb garden sweep (2026-12-12) put `HERB_GARDEN` first: chamomile grown, picked and dried,
+comfrey grown, as the garden's tea and never drunk, yarrow and its folk use (told from the hemlocks), calendula and
+its oil, echinacea and its roots, lavender grown, picked and dying, mint kept in, peppermint for tea, lemon balm,
+plantain told, herb vinegar, thyme, sage, rosemary and its winter, and picking herbs so they keep growing and when;
+a folk use carries the doctor line (`_ASK_FIRST`). A greenhouse and season sweep (2026-12-12) put `COVER` first: a cold frame in winter, a low
 tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed, watering and pests under cover, a
 walipini, a Chinese solar greenhouse, thermal mass, succession planting, a fall garden, frost-hardy vegetables, a
 wall of water, the Persephone period, a greenhouse business and size, one from old windows, insulating, mold and
@@ -288,6 +292,135 @@ RULES = (
 # growing under cover and stretching the season (a greenhouse and season sweep, 2026-12-12: 27 of 40 went to the
 # model); checked first. The greenhouse course's own lessons (heat, ventilation, winter crops, pollination,
 # whiteflies) answer before any of these.
+# the herb garden: growing, harvesting and drying the kitchen and medicinal herbs (an herb garden sweep, 2026-12-12: 30
+# of 40 went to the model, and a harvest's "which crop?" and fire cider's fire-making page were wrong), checked first;
+# what a herb is used for is the folk use, said as such, with core/craft_rules.HERBS' doctor line
+_ASK_FIRST = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see "
+              "one for anything that doesn't clear up.")
+HERB_GARDEN = (
+    (r"\b(?:harvest|pick|cut|gather)\w*\b[^?]*\bchamomile\b|\bchamomile\b[^?]*\b(?:harvest|pick|ready)\w*\b",
+     "Harvesting chamomile: pick the flowers when they're fully open, the white petals flat or starting to fold "
+     "back, on a dry morning; pinch or comb off just the flower heads. Pick every few days: the more you pick, "
+     "the more it flowers, for 6 to 8 weeks."),
+    (r"\bdr(?:y|ying|ied)\b[^?]*\bchamomile\b|\bchamomile\b[^?]*\bdr(?:y|ying|ied)\b",
+     "Drying chamomile for tea: spread the flower heads one layer deep on a screen or paper in a warm, dark, airy "
+     "room for 1 to 2 weeks, or in a dehydrator at 95 F or below for a few hours, until they crumble. Store them in "
+     "a sealed jar out of light; they keep their flavor about a year. Tea: 1 to 2 teaspoons dried (or a tablespoon "
+     "fresh) in a cup of hot water, covered, 5 minutes. Chamomile is in the ragweed family: skip it if those make "
+     "you sneeze or itch."),
+    (r"\bchamomile\b",
+     "Growing chamomile: German chamomile is the tea one, a self-seeding annual. Sow the tiny seed on the surface "
+     "in early spring (it needs light to sprout, so don't cover it), in full sun or light shade and ordinary, "
+     "well-drained soil; thin to 6 to 8 in. It flowers in 6 to 10 weeks and drops seed for next year. Roman "
+     "chamomile is a low perennial used as a ground cover."),
+    (r"\bcomfrey\b[^?]*\b(?:safe|drink\w*|internal\w*|eat\w*)\b|\b(?:drink|eat)\w*\b[^?]*\bcomfrey\b",
+     "Comfrey tea to drink: no. Comfrey holds pyrrolizidine alkaloids that damage the liver, and the US, Canada "
+     "and others warn against taking it by mouth. It's used only on unbroken skin (in a salve or poultice, for a "
+     "short time, not on open wounds), and as the garden's fertilizer."),
+    (r"\bcomfrey\b[^?]*\b(?:tea|fertili[sz]\w*|liquid feed|garden|compost)\b",
+     "Comfrey tea for the garden: fill a bucket with chopped comfrey leaves, weigh them down, cover with water and "
+     "a lid, and leave it 3 to 6 weeks (it smells strongly). Dilute the brown liquid about 1 part to 10 to 15 of "
+     "water and give it to tomatoes, peppers and fruit: it's rich in potassium. Or lay the leaves as mulch, or "
+     "under potatoes when planting. Not for drinking."),
+    (r"\bcomfrey\b",
+     "Growing comfrey: plant root cuttings or crowns in spring or fall, 2 to 3 ft apart, in sun or part shade, "
+     "where you want it for good: any piece of root left in the ground regrows. Bocking 14 is sterile and won't "
+     "seed itself around. Cut it to 2 in 4 to 5 times a summer for mulch, compost and liquid feed. Wear gloves: "
+     "the hairy leaves itch. Only for the skin's outside and the garden, never to eat or drink."),
+    (r"\byarrow\b[^?]*\b(?:used?|good|for what|benefits?|medicin\w*)\b|\bwhat\b[^?]*\byarrow\b[^?]*\bfor\b",
+     "Yarrow, by folk use: the fresh leaves crushed and pressed on a small cut to help stop the bleeding (the old "
+     "name is woundwort), and a hot tea at the start of a cold or fever to make you sweat; in the garden it draws "
+     "ladybugs and hoverflies, and its leaves help a compost pile. Not in pregnancy, and not for people allergic "
+     "to ragweed or daisies. Be sure of it: yarrow's feathery leaves set it apart from poison hemlock and water "
+     "hemlock, whose flower heads look alike and can kill." + _ASK_FIRST),
+    (r"\byarrow\b",
+     "Growing yarrow: an easy, drought-hardy perennial. Sow seed on the surface in spring (it needs light) or "
+     "plant divisions, in full sun and poor to average, well-drained soil: rich soil makes it flop. 1 to 2 ft "
+     "apart. It spreads by roots: divide it every 2 to 3 years. Cut the flowers when fully open for drying."),
+    (r"\bcalendula\b[^?]*\boil\b|\boil\b[^?]*\bcalendula\b",
+     "Calendula oil: fill a clean, dry jar loosely with fully dried calendula flowers (fresh ones bring water and "
+     "mold), cover them with olive or sunflower oil by an inch, and either leave it in a warm spot 4 to 6 weeks, "
+     "shaking it daily, or warm it in a water bath below 120 F for a few hours. Strain through cloth, squeeze, "
+     "and store it dark: it keeps about a year. Use it on dry or chapped skin, or make it a salve with beeswax." + _ASK_FIRST),
+    (r"\bcalendula\b",
+     "Growing calendula (pot marigold): a cheerful annual sown straight in the garden in spring, 1/4 in deep, "
+     "9 to 12 in apart, full sun, any decent soil. It flowers from early summer to frost if you keep picking the "
+     "flowers; pick them fully open and dry them on screens for oil and salves. It reseeds itself. The petals are "
+     "edible in salads."),
+    (r"\b(?:harvest|dig|pick)\w*\b[^?]*\bechinacea\b|\bechinacea\b[^?]*\broots?\b",
+     "Harvesting echinacea: the roots from plants 3 to 4 years old, dug in fall after the tops die back; wash, "
+     "chop small while fresh and dry them. Take a few roots and replant a division to keep the patch. Flowers and "
+     "leaves can be cut in summer. Skip it if you're allergic to ragweed or daisies." + _ASK_FIRST),
+    (r"\bechinacea\b|\bconeflowers?\b",
+     "Growing echinacea (purple coneflower): a tough perennial for full sun and well-drained soil, drought hardy "
+     "once settled. Start from plants or sow seed in fall (it needs a winter's cold to sprout), 18 to 24 in apart. "
+     "It flowers from its second year; leave the seed heads for the goldfinches."),
+    (r"\blavender\b[^?]*\b(?:dying|dead|die|brown|grey|gray|woody|rot\w*|black)\b",
+     "Lavender dying is almost always too much water or too rich soil: its roots rot in wet, heavy ground, "
+     "especially in winter. It wants full sun, sharp drainage (gravel, a slope or a raised bed), no mulch against "
+     "the stem, and little water once settled. Prune it every year after flowering, cutting the green growth by "
+     "about a third but never into the bare wood, which doesn't regrow: an old, woody plant is best replaced."),
+    (r"\b(?:harvest|pick|cut)\w*\b[^?]*\blavender\b|\blavender\b[^?]*\b(?:harvest|ready)\w*\b",
+     "Harvesting lavender: cut the stems when about half the buds on each spike have opened, on a dry morning, "
+     "cutting above the leaves. Tie small bunches and hang them upside down in a dark, airy place for 1 to 2 weeks. "
+     "Strip the buds for sachets or cooking (English lavender for the kitchen)."),
+    (r"\blavender\b",
+     "Growing lavender: full sun, poor and very well-drained soil (add gravel, or plant on a mound), 2 to 3 ft "
+     "apart. English lavender (Hidcote, Munstead) is the hardiest, to about zone 5. Water it in its first year, then "
+     "seldom. Prune by a third after flowering, never into old wood."),
+    (r"\b(?:mint|peppermint|spearmint)\b[^?]*\b(?:spread\w*|taking over|invasive|contain\w*)\b|\b(?:contain|stop)\w*\b[^?]*\bmint\b",
+     "Mint without it spreading: grow it in a pot, or in a bottomless bucket or pot sunk in the ground with 2 in "
+     "standing above the soil so the runners can't hop over. Cut it back often; repot or divide it every 2 to 3 "
+     "years when the middle dies out. Keep it out of the main herb bed: one root starts a new patch."),
+    (r"\b(?:peppermint|spearmint|mint)\b[^?]*\btea\b|\btea\b[^?]*\b(?:peppermint|spearmint)\b|\bgrow\w*\b[^?]*\b(?:peppermint|spearmint)\b",
+     "Peppermint for tea: grow it from a plant or a rooted cutting (seed doesn't come true), in sun or part shade "
+     "and moist soil, contained in a pot. Cut stems just before it flowers, when the oil is strongest, leaving 2 "
+     "sets of leaves to regrow; you'll get 2 to 3 cuttings a summer. Use it fresh (a handful of leaves) or dried "
+     "(a teaspoon) per cup. Peppermint can worsen heartburn."),
+    (r"\blemon ?balm\b",
+     "Growing lemon balm: a mint-family perennial for sun or part shade, any decent soil; start from a plant or sow "
+     "seed on the surface in spring. It seeds itself everywhere: cut it back before it flowers. Pick leaves fresh "
+     "for tea (best fresh; dried it loses its lemon). Folk use is a calming tea. It may interact with thyroid "
+     "medicine." + _ASK_FIRST),
+    (r"\b(?:identif\w*|recogni[sz]\w*|tell|look like)\b[^?]*\bplantain\b",
+     "Identifying plantain (the lawn weed): a flat rosette of leaves at ground level; broadleaf plantain's are oval, "
+     "narrowleaf's long and slim, both with 3 to 7 strong parallel veins running end to end; tear a leaf and the "
+     "veins pull out as stringy threads. Its flowers are thin green spikes on leafless stalks. It grows in paths, "
+     "lawns and packed ground. Gather it away from roads and sprayed lawns."),
+    (r"\b(?:herb\w*|garlic|tarragon|rosemary|thyme)\b[^?]*\bvinegar\b|\bvinegar\b[^?]*\bherb\w*\b",
+     "Herb-infused vinegar: fill a clean glass jar about a third full with clean, dry herbs (tarragon, thyme, "
+     "rosemary, chive blossoms, dill), cover them with white wine or cider vinegar, cap with a plastic lid (vinegar "
+     "corrodes metal) and leave 2 to 4 weeks in a cool, dark place. Strain it into a clean bottle; it keeps "
+     "about 6 months. Add garlic only for a vinegar kept in the fridge and used within a month."),
+    (r"\bthyme\b",
+     "Growing thyme: buy a plant or root a cutting (seed is slow), plant it in full sun and lean, well-drained soil, "
+     "9 to 12 in apart; water seldom once settled. Trim it after flowering to keep it bushy, never into the bare "
+     "wood. Replace it every 3 to 4 years when it gets woody."),
+    (r"\bsage\b",
+     "Growing sage: full sun, well-drained soil, 18 to 24 in apart; start from a plant or a cutting. Water little "
+     "once settled. Pick leaves through the summer, lightest in its first year, and cut it back by a third in "
+     "spring to keep it from going woody; replace it after 4 to 5 years."),
+    (r"\brosemary\b[^?]*\b(?:winter|cold|frost|freez\w*|survive|hardy)\b",
+     "Rosemary in winter: most kinds die below about 15 to 20 F; Arp and Madeline Hill are hardier, to about 0 F, in "
+     "a sheltered spot, a south wall, and dry, well-drained soil. North of zone 7, grow it in a pot and bring it in "
+     "to a cool, bright window (40 to 60 F), watering only when the top inch is dry: indoors it dies of wet roots "
+     "or dry air more than cold."),
+    (r"\brosemary\b",
+     "Growing rosemary: full sun and sharp drainage, from a plant or a cutting (seed is slow and uneven), 2 to 3 ft "
+     "apart. Let the soil dry between waterings. Cut sprigs any time, never more than a third of the plant. In cold "
+     "places, grow it in a pot to bring in for the winter."),
+    (r"\b(?:harvest|pick|cut)\w*\b[^?]*\bherbs?\b[^?]*\b(?:keep|grow\w*|regrow|come back|again)\b",
+     "Harvesting herbs so they keep growing: never take more than a third of the plant at once; cut leafy herbs "
+     "(basil, mint, oregano) just above a pair of leaves, so two new stems grow from there; cut chives, parsley and "
+     "cilantro from the outside, low down; pinch off flower buds on basil and mint so the plant keeps making "
+     "leaves. Little and often is best."),
+    (r"\b(?:time of day|when)\b[^?]*\b(?:pick|harvest|cut)\w*\b[^?]*\bherbs?\b|\bbest time\b[^?]*\bherbs?\b",
+     "The best time to pick herbs is mid-morning, after the dew has dried and before the day's heat: the oils that "
+     "give flavor are strongest then. For drying, pick just before the plant flowers. Leaves picked wet mold, and "
+     "picked in hot sun they wilt and lose flavor."),
+)
+
+
 COVER = (
     (r"\bcold ?frames?\b[^?]*\b(?:winter|use|using|open|vent)\b|\b(?:use|using)\b[^?]*\bcold ?frames?\b",
      "Using a cold frame in winter: sow or plant cold-hardy greens (spinach, mâche, kale, lettuce, scallions) by early "
@@ -758,14 +891,15 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`COVER`, under cover and the season's ends,
+    """Pure logic. The growing guidance or trouble his words ask about (`HERB_GARDEN`, the kitchen and medicinal herbs,
+    first; `COVER`, under cover and the season's ends,
     then `SOIL`, compost and soil, then `INDOOR_HOW`,
     then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # the herb garden first (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

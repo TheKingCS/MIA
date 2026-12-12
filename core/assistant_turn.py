@@ -3688,6 +3688,35 @@ _OWN_TOOLS = (
                                 r"|how (?:do|can|should) (?:i|we|you) store (?:garden )?(?:produce|vegetables|veggies) in (?:a |my |the )?basement"
                                 r")\s*[?.!]*\s*$", re.I), True),
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?can (?:i|we|you) (?:store|keep) apples (?:and|with|beside|next to) potatoes(?: together)?\s*[?.!]*\s*$", re.I), True),
+    # the herb garden (an herb garden sweep, 2026-12-12: 30 of 40 went to the model, harvesting chamomile, echinacea
+    # and lavender got "which crop?" and fire cider the fire-making page), before the harvest's routes;
+    # core/crop_growing.HERB_GARDEN decides, core/craft_rules the teas, tinctures and fire cider, core/woods_rules
+    # raw elderberries, which they already had
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) grow (?:chamomile|comfrey|yarrow|calendula|echinacea|coneflowers?|lavender|lemon ?balm|peppermint|spearmint|thyme|sage|rosemary)(?: for tea| (?:indoors|inside|in (?:a )?pots?))?"
+                             r"|when (?:do|should) (?:i|we|you) (?:harvest|pick|cut|dig) (?:the |my )?(?:chamomile|comfrey|yarrow|calendula|echinacea|coneflowers?|lavender|lemon ?balm|peppermint|spearmint|thyme|sage|rosemary)(?: flowers| roots| leaves)?"
+                             r"|how (?:do|can|should) (?:i|we|you) dry (?:chamomile|comfrey|yarrow|calendula|echinacea|coneflowers?|lavender|lemon ?balm|peppermint|spearmint|thyme|sage|rosemary)(?: flowers)?(?: for tea)?"
+                             r"|is comfrey (?:tea )?safe to (?:drink|eat|take)(?: as (?:a )?tea)?"
+                             r"|how (?:do|can|should) (?:i|we|you) make comfrey (?:tea|fertili[sz]er|liquid feed)(?: for (?:the |my )?(?:garden|plants))?"
+                             r"|what(?:'s| is) yarrow (?:used for|good for)"
+                             r"|how (?:do|can|should) (?:i|we|you) make calendula (?:oil|infused oil)"
+                             r"|why (?:is|are) (?:my )?lavender(?: plants?)? (?:dying|turning (?:brown|grey|gray)|dead)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:grow|keep) mint (?:without it spreading|from spreading|contained|in check)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:identify|recogni[sz]e) plantain"
+                             r"|how (?:do|can|should) (?:i|we|you) make (?:an? )?herb(?:al)?(?:[- ]infused)? vinegar"
+                             r"|can rosemary (?:survive|live through|make it through) (?:the )?winter(?: outside| outdoors)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:start|plant|grow) (?:a )?(?:medicinal )?herb garden"
+                             r"|(?:which|what) herbs (?:grow (?:well )?|do well |like )(?:in )?(?:the )?shade"
+                             r"|how (?:do|can|should) (?:i|we|you) grow herbs (?:indoors|inside)(?: in (?:the )?winter)?"
+                             r"|how (?:do|can|should) (?:i|we|you) grow garlic for (?:medicine|medicinal use|health)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:harvest|pick|cut) (?:my )?herbs so (?:they|it) keeps? (?:growing|coming back)"
+                             r"|when is the best time(?: of day)? to (?:pick|harvest|cut) herbs"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we|you) make (?:an? )?herbal (?:tea|tincture)s?(?: from (?:my )?(?:the )?garden)?"
+                              r"|how long (?:does|do|will) (?:a |an )?(?:herbal )?tinctures? (?:last|keep)"
+                              r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is|are) (?:raw )?elderberr(?:y|ies) safe to eat(?: raw)?\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

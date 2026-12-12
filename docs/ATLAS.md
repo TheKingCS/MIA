@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2571 files, 535,130 lines; 2571 files describe themselves; 27,600 of 27,746 classes and functions are documented.
+2572 files, 535,393 lines; 2572 files describe themselves; 27,606 of 27,752 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 301,416 lines; 13,569 of 13,647 classes and functions documented
+949 files, 301,581 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -230,7 +230,7 @@
 - `core/creation_sources.py`: What MIA's screens may show besides their own record sets (ACAF step 2, DEC-0088; `docs/ACAF_REVIEW.md` section 3.3). A catalogue, not free queries: each source is a kind of history MIA already keeps (core/life_events.py), read through `events_for()`, so it follows the same rules every screen does: 
 - `core/creation_spec.py`: What a screen MIA makes may say, and what it shows (DEC-0088/0091; ACAF, `docs/ACAF_REVIEW.md` sections 3.2 to 4). A screen is a specification: a title, the record set it shows (core/record_sets.py) and a list of blocks** from a fixed catalogue. It holds no HTML, script or free formula: values are a
 - `core/creations.py`: What MIA has made for a person, and every version of it (DEC-0091; ACAF, `docs/ACAF_REVIEW.md` section 5). A personal store (PERSONAL_STORES): a person's creations are theirs, even when the records they show are the household's.
-- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). A greenhouse and season sweep (2026-12-12) put `COVER` first: a cold frame in winter, a low tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed,
+- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). An herb garden sweep (2026-12-12) put `HERB_GARDEN` first: chamomile grown, picked and dried, comfrey grown, as the garden's tea and never drunk, yarrow and its folk
 - `core/crop_rotation.py`: Next year's beds, rotated (the gardening course's "plan next year's beds so no family grows where it grew this year", core/gardening_path.py; Zac's goal of growing his own food): from his garden plans' beds and what grew in each (core/project_plans' garden plans, laid out by core/garden_plans.layout
 - `core/cure_dry.py`: Cure and dry timers (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Making"): a piece or a batch (a build, core/job_manager.py) is "ready on" a date, like a recipe's shelf days the other way round.
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1200 files, 147,205 lines; 11,587 of 11,655 classes and functions documented
+1201 files, 147,303 lines; 11,593 of 11,661 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1642,6 +1642,7 @@
 - `tests/test_hen_laying.py`: "Why did my hens stop laying?" (core/hen_laying.py): short winter days counted from the sun for his town with the day they're back over 14 hours, molt season by hemisphere, a young or old flock by when it came, a change in the flock first, and his log's lay rate this week against before; with no flo
 - `tests/test_her_asks.py`: His bare answer to her own last question finished in code (core/her_asks, brainstorm round 19): the generator's fuel and burn rate, his town (only when found, never a command of his), and "is it a good day to work outside?" said in her forecast's own words so her ask reaches him as hers.
 - `tests/test_her_asks_build.py`: A build she offered to work out, kept up across turns (core/her_asks, the conversation check 2026-11-26): its size is its materials, "how much would it cost?" asks the size, and "add it to my projects" adds it; never a board's size, a stale "it", a second project of the name, or a statement about ma
+- `tests/test_herb_garden_sweep.py`: An herb garden sweep (2026-12-12): forty questions on growing, picking, drying and using the kitchen and medicinal herbs through whole turns; thirty had gone to the model and four got wrong answers.
 - `tests/test_herd_sweep.py`: A second livestock sweep (2026-12-11): forty goat, cow, pig, sheep, rabbit, duck and turkey questions went through whole turns with a stubbed model; 22 had gone to the model, and "what do I do when my goat is in labor?" got a person's childbirth steps from the emergency floor. Each now reaches code 
 - `tests/test_hide_leather_sweep.py`: A hide and leather sweep (2026-12-12): forty hide, leather and fiber questions through whole turns; twenty-nine had gone to the model.
 - `tests/test_his_words_reach_the_tool.py`: A calculator whose one detail is his question (canning_time, feed_mix, bleach_for_water, meat_cure) gets his own words, never the model's (core/tool_loop.his_words; live check, 2026-11-25: "how long do I pressure can quart jars of green beans?" reached canning_time with the tool's own description as

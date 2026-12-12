@@ -318,7 +318,9 @@ NOT_ASKS = {
                                        r"tie for)\b|\bchicken run\b"),
     ("carpentry", "chainsaw"): re.compile(r"\bof title\b|\bbikes?\b|\bbicycles?\b|\bfell\w*\b|\bmill\w*\b|\bbuy\w*\b|"
                                           r"\bchoos\w*\b|\breplac\w*\b|\bwhich chain ?saw\b|\bbest chain ?saw\b"),
-    ("bushcraft", "fire"): re.compile(r"\bfire\s*(?:pit|place|insurance|extinguisher|alarm|department|ant)s?\b|"
+    # fire cider is a folk tonic, core/craft_rules' (an herb garden sweep, 2026-12-12: it got the fire-making page)
+    ("bushcraft", "fire"): re.compile(r"\bfire ?cider\b|"
+                                      r"\bfire\s*(?:pit|place|insurance|extinguisher|alarm|department|ant)s?\b|"
                                       r"\bfireplace\b|\bfire\s+(?:the|an?)\s+\w+|"
                                       # lighting a wood stove is core/offgrid_rules' (a firewood sweep, 2026-12-10)
                                       r"\b(?:wood ?stove|woodstove|stove|furnace|boiler|firebox)\b"),
