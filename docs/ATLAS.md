@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2588 files, 539,176 lines; 2588 files describe themselves; 27,688 of 27,834 classes and functions are documented.
+2589 files, 539,396 lines; 2589 files describe themselves; 27,692 of 27,838 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 304,082 lines; 13,578 of 13,656 classes and functions documented
+949 files, 304,222 lines; 13,578 of 13,656 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -545,7 +545,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A maker business sweep (2026-12-12) put `GROWTH` after `ONLINE`: batching, working faster, time, burnout, hours, quitting a job, scaling, hiring and an apprentice, teaching and pricing classes, galleries
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A content sweep (2026-12-12) put `CONTENT` after `GROWTH`: how often and what to post, hashtags, reels, the time to post, captions, filming, a camera, a time-lapse, YouTube, TikTok, Pinterest, Facebook, 
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1217 files, 148,585 lines; 11,666 of 11,734 classes and functions documented
+1218 files, 148,665 lines; 11,670 of 11,738 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1407,6 +1407,7 @@
 - `tests/test_consignment.py`: Consignment (core/consignment.py): pieces left at a shop come out of stock on hand, a sale there goes in the ledger at the full price, and at month end the shop owes the sales less its cut, which goes in as a fee when settled.
 - `tests/test_content_library.py`: The content library (core/content_library.py, core/content_actions.py): photos and clips he adds, tagged to a craft, shown as one folder per craft, made into stock photos and posts through the action contract.
 - `tests/test_content_studio.py`: The content studio (core/content_studio.py): silence found and cut, vertical and wide versions made with ffmpeg (a tiny generated clip; skipped without ffmpeg), captions degrading clearly without faster-whisper, and each platform's words drawn only from his record (Reddit's a title line and a plain 
+- `tests/test_content_sweep.py`: A content sweep (2026-12-12): forty questions a maker asks about posting, reels, video, newsletters and photos through whole turns; all forty had gone to the model.
 - `tests/test_context_assembler.py`: Unit/integration tests for core.context_assembler — the "Life State" synthesis layer. Isolates every underlying manager's own data files into a tmp_path scratch area, same monkeypatch pattern as test_skill_patterns.py's own isolated_paths, extended to cover the extra managers assemble_life_state() r
 - `tests/test_conversation_card.py`: Unit test for gui.widgets.conversation_card's pure formatting helper — no Qt event loop needed. The card widget itself (click-to-select, delete button, selected-state property toggling) needs a real Qt event loop to exercise meaningfully, so that was verified with a manual headless smoke test instea
 - `tests/test_conversation_export.py`: A conversation taken out of the chat (core/conversation_export.py): the export in Markdown and JSON, the summary of the whole of it with and without a model, how it's asked for in words, and the action that saves it to Files.

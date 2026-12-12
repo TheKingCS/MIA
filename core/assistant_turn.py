@@ -4074,6 +4074,27 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) handle the holiday rush|how (?:do|can|should) (?:i|we) plan for the slow season"
                               r"|how (?:do|can|should) (?:i|we) get press coverage|how (?:do|can|should) (?:i|we) get a booth at a (?:big|large|major) (?:show|fair)"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # making content as a maker (a content sweep, 2026-12-12: 40 of 40 went to the model); core/money_rules.CONTENT
+    # decides (growing an Instagram and the newsletter are MARKET's rows). "Make a reel" on its own stays draft_post's.
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how often should (?:i|we) (?:post|send a newsletter)(?: on (?:instagram|facebook|tiktok))?|what should (?:i|we) post on (?:instagram|facebook|tiktok)(?: as (?:a )?makers?)?"
+                              r"|how (?:do|can|should) (?:i|we) grow (?:my|our) (?:instagram|following)|what hashtags should (?:i|we) use|how many hashtags should (?:i|we) use"
+                              r"|how (?:do|can|should) (?:i|we) make a reel|how long should a reel be|what(?:'s| is) the best time to post"
+                              r"|how (?:do|can|should) (?:i|we) write a good caption|how (?:do|can|should) (?:i|we) film (?:my|our) work"
+                              r"|what camera do (?:i|we) need for (?:videos|filming|youtube)|how (?:do|can|should) (?:i|we) light (?:my|our|the) (?:workshop|shop|studio) for (?:filming|videos?)"
+                              r"|how (?:do|can|should) (?:i|we) make a time[- ]?lapse|should (?:i|we) start a youtube channel"
+                              r"|how (?:do|can|should) (?:i|we) make a youtube video(?: about \w+)?|how (?:do|can|should) (?:i|we) get more views on youtube"
+                              r"|how (?:do|can|should) (?:i|we) make a tiktok|should (?:i|we) be on tiktok|how (?:do|can|should) (?:i|we) use pinterest for (?:my|our) business"
+                              r"|should (?:i|we) use facebook for (?:my|our) business|how (?:do|can|should) (?:i|we) start an? (?:email )?newsletter"
+                              r"|what should (?:i|we) write in (?:my|our) newsletter|how (?:do|can|should) (?:i|we) get people to sign up for (?:my|our) (?:email|mailing) list"
+                              r"|how (?:do|can|should) (?:i|we) start a blog|what should (?:i|we) blog about|how (?:do|can|should) (?:i|we) plan (?:my |our )?content"
+                              r"|what(?:'s| is) a content calendar|how (?:do|can|should) (?:i|we) batch (?:my |our )?content"
+                              r"|how (?:do|can|should) (?:i|we) take good (?:photos|pictures) with (?:my|our|a) phone|how (?:do|can|should) (?:i|we) edit (?:photos|pictures) on (?:my|our|a) phone"
+                              r"|what app should (?:i|we) use to edit videos|how (?:do|can|should) (?:i|we) add music to a video|can (?:i|we) use any music in (?:my|our) videos"
+                              r"|how (?:do|can|should) (?:i|we) show (?:my|our) process online|how (?:do|can|should) (?:i|we) deal with (?:negative|mean|rude) comments"
+                              r"|how (?:do|can|should) (?:i|we) get (?:more )?engagement on (?:my|our) posts|should (?:i|we) pay for instagram ads"
+                              r"|how (?:do|can|should) (?:i|we) work with influencers|how (?:do|can|should) (?:i|we) go live on (?:instagram|facebook|tiktok)"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

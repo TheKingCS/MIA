@@ -2,7 +2,11 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A maker business
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A content sweep
+(2026-12-12) put `CONTENT` after `GROWTH`: how often and what to post, hashtags, reels, the time to post, captions,
+filming, a camera, a time-lapse, YouTube, TikTok, Pinterest, Facebook, a blog, a content calendar and batching,
+phone photos and editing, video editing, music and its rights, the process, comments, engagement, ads, influencers
+and going live (growing an Instagram and the newsletter stay `MARKET`'s). A maker business
 sweep (2026-12-12) put `GROWTH` after `ONLINE`: batching, working faster, time, burnout, hours, quitting a job,
 scaling, hiring and an apprentice, teaching and pricing classes, galleries, consignment, wholesale, line sheets and
 a minimum (`_wholesale_min`, in his currency), commissions and a contract, protecting designs, insurance, goals, a
@@ -648,6 +652,121 @@ GROWTH = (
      "Getting into a big show: most are juried: you apply months ahead with 3 to 5 photos of your work and one of your "
      "booth, and a fee. Jurors look for consistent, original work and a clean booth, so photograph both well. Do "
      "smaller shows first to practice your booth and stock levels."),
+)
+
+# Making content as a maker (a content sweep, 2026-12-12: 40 of 40 went to the model), checked after `GROWTH`:
+# what and how often to post, hashtags, reels and their length, the time to post, captions, filming and its light,
+# a time-lapse, YouTube, TikTok, Pinterest, Facebook, a blog, planning and batching content, phone photos and
+# editing, music and its rights, the process, comments, engagement, ads, influencers and going live. Growing an
+# Instagram and the newsletter stay `MARKET`'s rows. Platforms change, so no feature or figure is said as fixed.
+CONTENT = (
+    (r"\bhow often\b[^?]*\bpost\b",
+     "How often to post: what you can keep up, steadily. 3 to 5 times a week on Instagram is plenty for a maker, with "
+     "stories in between; once a week done well beats daily for a month then nothing. Batch it: film and photograph "
+     "while you work, then write a week's posts in one sitting."),
+    (r"\bwhat\b[^?]*\bpost\b[^?]*\b(?:instagram|social|facebook|tiktok)\b|\bpost ideas\b",
+     "What to post as a maker: the making (hands, tools, shavings, glue-ups), the finished piece in daylight, it in "
+     "use in someone's home, your land and workshop, before and after, mistakes and fixes, and you. Tell where to buy "
+     "in every few posts. Process sells handmade better than polish."),
+    (r"\bhow many hashtags\b|\bhashtags?\b",
+     "Hashtags: a few that fit, 3 to 5, now matter less than clear captions and keywords (Instagram reads both). Mix "
+     "what it is (#walnutcuttingboard), the craft (#woodworking, #handmade), and where (#yourtownmade). Skip the huge "
+     "generic ones. Put the words people search in the caption itself."),
+    (r"\b(?:make|film|shoot)\b[^?]*\breels?\b|\breels?\b[^?]*\b(?:how long|length)\b|\bhow long\b[^?]*\breels?\b",
+     "A reel: vertical, 7 to 30 seconds (short ones get watched through, and that's what spreads), the best moment in "
+     "the first second, quick cuts every one or two seconds, a few words on screen since most watch muted, and the "
+     "finished piece at the end. Film clips as you work. Share your clips with me and say \"make a reel\": I'll trim "
+     "them into a draft for you to approve."),
+    (r"\bbest time to post\b|\bwhen (?:should|do) (?:i|we) post\b",
+     "The best time to post: when your own followers are on; your account's insights show it (often early morning, "
+     "lunchtime or evening). Try a few times for a month and compare. Posting steadily matters more than the hour."),
+    (r"\bcaptions?\b",
+     "A good caption: the first line hooks (a question, a surprise, what it is), then a few lines of story (the wood, "
+     "who it's for, how long it took), what to do next (where to buy, ask a question, save it), and the words people "
+     "search. Write like you talk. Say \"draft a post about\" a piece and I'll write one for you to approve."),
+    (r"\bfilm\w*\b[^?]*\b(?:my work|making|workshop|process)\b|\b(?:lighting|light)\b[^?]*\b(?:filming|videos?)\b",
+     "Filming your work: a phone on a cheap tripod or a clamp arm, a few fixed angles (over the bench, the hands up "
+     "close, the whole shop), and daylight from a window or two soft LED panels to the side, never just the overhead "
+     "shop lights. Film the steps in short clips as you go, and the finished piece last. Clean the lens; keep the "
+     "background tidy."),
+    (r"\bcamera\b[^?]*\b(?:videos?|filming|youtube)\b",
+     "A camera for videos: the phone you have is enough to start, in good light with a tripod. Spend first on light and "
+     "sound (a clip-on mic), which matter more than the camera. A mirrorless camera comes later, if you outgrow the "
+     "phone."),
+    (r"\btime[- ]?lapse\b",
+     "A time-lapse: the phone's time-lapse mode on a steady tripod or clamp, framed wide over the bench, with steady "
+     "light (daylight changes and flickers over hours). Long jobs (a glue-up, a carving) make the best ones. Trim it "
+     "to 10 to 20 seconds."),
+    (r"\byoutube\b",
+     "YouTube for a maker: worth it if you like making longer videos; it builds slowly but lasts (videos keep being "
+     "found for years), unlike posts. Start with a build video: the piece, the main steps, what went wrong, the "
+     "result, 8 to 15 minutes, with a clear title and a bright thumbnail of the finished piece. Views come from titles "
+     "and thumbnails people click and videos they watch to the end; post on a steady schedule. Shorts (vertical, "
+     "under a minute) reach new people."),
+    (r"\btiktok\b",
+     "TikTok for a maker: it reaches new people fastest, with short vertical videos of the making, satisfying moments "
+     "and the finished piece. It's the same clips as a reel, so post both. Whether it's worth it depends on your "
+     "buyers: younger and online, yes; local markets, less so."),
+    (r"\bpinterest\b",
+     "Pinterest for a maker: it's a search engine for ideas, and pins keep bringing visitors for months. Pin your best "
+     "photos (tall ones show best) with clear titles and links to your shop listings, in boards by kind (cutting "
+     "boards, gifts, home decor). Good for home goods, gifts and DIY plans."),
+    (r"\bfacebook\b[^?]*\bbusiness\b|\bbusiness\b[^?]*\bfacebook\b",
+     "Facebook for a maker business: a page for the shop, local groups (buy-and-sell, your town's, makers'), "
+     "Marketplace for local pickup, and events for your markets. Local, older buyers are still there. Post what's "
+     "ready and where you'll be."),
+    (r"\b(?:start|write)\b[^?]*\bblog\b|\bblog about\b",
+     "A blog for a maker: posts that answer what buyers and makers search (how to care for a cutting board, how I "
+     "built this table, choosing wood), each with photos and links to your shop. It builds slowly and keeps working for "
+     "years. On your own website it helps people find you; once or twice a month is plenty."),
+    (r"\bcontent calendar\b|\bplan\b[^?]*\bcontent\b",
+     "Planning content: a simple calendar (a spreadsheet or paper) with the next month's posts by day: what's new, "
+     "markets and holidays, process clips, and one story a week. Plan around what you're making anyway. A content "
+     "calendar is just that list, so you're never stuck on what to post."),
+    (r"\bbatch\w*\b[^?]*\bcontent\b",
+     "Batching content: film and photograph a whole batch of work in one go, then sit once a week to edit and write "
+     "the week's posts and schedule them (Meta's planner does Instagram and Facebook). Share the photos and clips with "
+     "me and I'll draft the posts for you to approve."),
+    (r"\b(?:take|good)\b[^?]*\bphotos?\b[^?]*\bphone\b",
+     "Good photos with a phone: daylight by a window or outside in shade, never the flash; a plain background; the "
+     "lens wiped; the phone at the item's height; tap to focus and slide exposure down a little; and several angles. "
+     "Share one with me and I'll make a clean stock photo of it."),
+    (r"\bedit\w*\b[^?]*\bphotos?\b",
+     "Editing photos on a phone: the built-in editor does most of it: straighten and crop, brighten a little, warm or "
+     "cool it so whites look white, and stop there; true color matters when people buy wood. Snapseed and Lightroom "
+     "Mobile (free) do more. Keep every photo of a shop edited the same way."),
+    (r"\b(?:app|software)\b[^?]*\bedit\w*\b[^?]*\bvideos?\b|\bedit\w*\b[^?]*\bvideos?\b",
+     "Editing videos: CapCut (free, phone and computer) or the platform's own editor for short ones; DaVinci Resolve "
+     "(free) on a computer for longer YouTube videos. Cut tight, add a few words on screen, and keep the color true. Or "
+     "share the clips with me and say \"make a reel\"."),
+    (r"\bmusic\b[^?]*\bvideos?\b|\badd music\b",
+     "Music in videos: you can't use any song you like. Popular music is copyrighted, and a video with it can be muted "
+     "or taken down; business accounts get only a limited library. Use the platform's own sound library inside the "
+     "app, or royalty-free music (YouTube Audio Library, or a paid library), or the shop's own sounds, which suit "
+     "making videos well."),
+    (r"\bshow\b[^?]*\bprocess\b",
+     "Showing your process: short clips of each stage (the rough board, cutting, glue-up, sanding, the finish going "
+     "on), before-and-after, the tools, mistakes and fixes, and the hours it took. It shows why handmade costs what it "
+     "does. Share clips with me and I'll draft a post."),
+    (r"\b(?:negative|mean|rude|bad|hateful)\b[^?]*\bcomments?\b",
+     "Negative comments: a fair criticism, thank them and answer once, calmly. A rude one, ignore or delete it; "
+     "abusive ones, block and report. Never argue in public. Most people reading see a calm maker and side with you."),
+    (r"\bengagement\b(?![^?]*\brings?\b)|\b(?:likes|comments)\b[^?]*\bposts?\b",
+     "Engagement: ask a question in the caption, answer every comment soon (the first hour helps most), reply to "
+     "stories, show faces and hands, post reels, and comment on other makers' and local accounts. People engage with "
+     "people more than products."),
+    (r"\b(?:instagram|facebook|social media)\b[^?]*\bads\b|\bads\b[^?]*\b(?:instagram|facebook)\b|\bboost\w*\b[^?]*\bposts?\b",
+     "Instagram ads: wait until you have posts that do well on their own, then boost one of those with a small budget "
+     "for a week, aimed at your area or people interested in your craft, and see if sales follow. Many small makers "
+     "find their time pays better than ads."),
+    (r"\binfluencers?\b",
+     "Working with influencers: small, real accounts whose followers fit your buyers (local, home, cooking, "
+     "woodworking) do better than big ones. Offer a piece in exchange for an honest post, agree what they'll post, "
+     "and they must say it was gifted. Track it with a code for their followers."),
+    (r"\b(?:go|going)\b[^?]*\blive\b[^?]*\b(?:instagram|facebook|tiktok)\b",
+     "Going live: from the app's camera, pick Live. Tell followers a day ahead, have something to show (finishing a "
+     "piece, a shop tour, new work for sale), set the phone on a stand with good light, greet people by name, and "
+     "answer questions. 15 to 30 minutes is plenty; save it after for people who missed it."),
 )
 
 # A small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model), checked first. The
@@ -1474,11 +1593,11 @@ RULES = (
 
 def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
-    a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
+    a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `CONTENT`, making posts and videos, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in SHIPPING + ONLINE + GROWTH + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
+    for pattern, answer in SHIPPING + ONLINE + GROWTH + CONTENT + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None

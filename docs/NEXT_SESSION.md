@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Content sweep (2026-12-12):** 40 questions on posting, reels, video, newsletters and phone photos; all 40 had
+  gone to the model. New `CONTENT` table in core/money_rules.py (after `GROWTH`) and a route; growing an Instagram
+  and the newsletter route to `MARKET`'s older rows; "make a reel" on its own is still the draft_post action's.
+  tests/test_content_sweep.py.
 - **Maker business sweep (2026-12-12):** 40 questions on growing a maker business; 37 had gone to the model. New
   `GROWTH` table in core/money_rules.py (after `ONLINE`) and a route; a quote and an LLC stay the Small business
   basics lessons. "When should I raise prices?" now gets when-to advice instead of the hourly-rate check; worth
