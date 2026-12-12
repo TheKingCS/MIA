@@ -7,7 +7,10 @@ model). `making_food` answers by what his words ask (`RULES`, each needing its s
 first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
 slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
 thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
-sweep, 2026-12-11): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
+sweep, 2026-12-11; and a butchering sweep, 2026-12-12, `MEAT`, checked first: scalding and resting a bird, a hog
+butchered and scraped, hanging weight, fat in sausage, stuffing casings, curing a ham, curing salt and its dose,
+vacuum sealing, grinding, beef's and a hog's cuts, head cheese, a turkey, a duck, a goat, corned beef, pemmican,
+curing without a fridge (cold weather) and pastrami): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
 winter squash, freezer jam, salsa and relish to can (a tested recipe only), freezing milk and smoking meat; then
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
@@ -730,10 +733,145 @@ RULES = (
 )
 
 
+# Butchering and meat, checked before RULES (a sweep, 2026-12-12: 24 of 40 meat questions went to the model). The
+# curing salt dose is the one the bacon row gives (curing salt #1, 1 level teaspoon per 5 lb, about 0.25%).
+MEAT = (
+    (r"\b(?:what|which) (?:temp\w*|heat)\b[^?]*\bscald\w*\b[^?]*\b(?:chickens?|birds?|poultry|turkeys?)\b|\bscald\w*\b"
+     r"[^?]*\b(?:chickens?|birds?|poultry)\b[^?]*\b(?:temp\w*|how hot|for plucking)\b|\bhow (?:do|should|can) (?:i|we|you) "
+     r"scald (?:a |my |the )?(?:chickens?|birds?)\b",
+     "Scalding a chicken: water at 145 to 150 F (a thermometer in the pot), the bird dunked and swished for 30 to 60 "
+     "seconds, until a wing or tail feather pulls out easily. Too cool and the feathers hold; too hot or too long and "
+     "the skin tears. A drop of dish soap helps the water get through the feathers. Pluck right away, while it's warm."),
+    (r"\b(?:rest|age|sit)\b[^?]*\b(?:chickens?|birds?|turkeys?|poultry)\b[^?]*\bbefore (?:freezing|cooking|eating)\b|"
+     r"\bhow long\b[^?]*\b(?:chickens?|birds?|turkeys?|poultry)\b[^?]*\b(?:rest|sit|age)\b",
+     "Resting a home-butchered bird: once it's chilled under 40 F, keep it in the fridge 24 hours (up to 2 to 3 days) "
+     "before cooking or freezing, so the stiffness after death (rigor) passes and it's tender. Cooked or frozen in "
+     "rigor it stays tough; if you freeze it right away, rest it a day in the fridge after it thaws instead."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) scrape (?:a |the )?(?:pig|hog)\b|\bscrap(?:e|ing) (?:a |the )?(?:pig|hog)\b|\b"
+     r"scald\w*\b[^?]*\b(?:pig|hog)\b",
+     "Scraping a hog: scald it in water at 145 to 150 F (a barrel or trough, with a thermometer), rolling it 3 to 6 "
+     "minutes and testing often: when the hair slips out with a light pull, it's ready. Too hot (over about 160 F) "
+     "\"sets\" the hair and it won't come. Lift it out and scrape fast with a bell scraper or a knife's back, head and "
+     "legs first, re-dunking or pouring hot water on stubborn spots; singe what's left. Skinning instead needs no "
+     "scald, but you lose the skin for cracklings and the ham's rind."),
+    (r"\b(?:butcher|slaughter|process|kill)(?:ing)?\b (?:a |my |the |our )?(?:pig|hog)\b(?: at home)?",
+     "Butchering a hog at home: wait for weather under 40 F (or have a cooler), no feed for 12 to 24 hours before. A "
+     "humane stun (a .22 or a captive bolt aimed where a line from each ear to the opposite eye cross, a little above "
+     "the eyes), then stick it right away: the knife in front of the breastbone toward the tail to cut the big vessels, "
+     "so it bleeds out. Scald and scrape it (ask \"how do I scrape a pig?\") or skin it, hang it from a gambrel by "
+     "the hind legs, open it without cutting the guts or bladder, take out the insides, split it down the backbone, and "
+     "chill it under 40 F within a day. Then cut (ask \"what cuts do I get from a pig?\"). Cook pork to 145 F with a 3 "
+     "minute rest, ground pork to 160 F. Have someone who has done it with you the first time."),
+    (r"\bwhat(?:'s| is| does)\b[^?]*\bhanging weight\b|\bhanging weight\b[^?]*\bmean\b",
+     "Hanging weight is the carcass's weight after the head, hide (or hair), feet and insides are off, before it's cut "
+     "up. It's about 60% of the live weight for beef, about 72% for a hog, and about 50% for a lamb or goat. Butchers "
+     "and farms selling halves and quarters charge by it; the meat you take home is about 60 to 75% of it, less with "
+     "more boneless cuts. Ask \"how much meat from a 250 pound hog?\" for the sums."),
+    (r"\b(?:ratio|percent\w*|how much)\b[^?]*\bfat\b[^?]*\bsausages?\b|\bfat\b[^?]*\b(?:to|and) lean\b[^?]*\bsausages?\b|\b"
+     r"sausages?\b[^?]*\bfat\b[^?]*\b(?:ratio|percent\w*)\b",
+     "Fat in sausage: about 25 to 30% fat by weight (70/30 to 75/25 lean to fat). Pork shoulder (butt) is near that "
+     "on its own; lean meat like venison or chicken gets pork fat or fatback added to make it up. Under about 20% it's "
+     "dry and crumbly; over 35% greasy. Keep the fat ice cold so it grinds clean instead of smearing."),
+    (r"\bstuff\w*\b[^?]*\b(?:sausages?|casings?)\b|\bcasings?\b[^?]*\b(?:use|soak|prepare)\b",
+     "Stuffing sausage: rinse the salt off natural hog casings and soak them 30 minutes or more in warm water, then run "
+     "water through each. Slide a length onto the stuffer's horn (a stuffer, not the grinder: it smears the fat), "
+     "leaving a tail. Crank steadily, holding the casing to fill it firm but not tight, so links won't burst. Twist "
+     "links in alternating directions, prick air pockets with a clean pin, and rest them uncovered in the fridge "
+     "overnight to set. Keep the meat ice cold throughout."),
+    (r"\bcur(?:e|ing)\b (?:a |my |the |our )?(?:ham|country ham|fresh ham)\b|\b(?:make|making) (?:a )?(?:country |cured )?ham\b",
+     "Curing a ham: two ways. A wet-cured (city) ham sits in a brine of salt, sugar and curing salt #1 at the tested "
+     "recipe's dose, injected near the bone, about a day per pound in the fridge at 34 to 40 F, then rinsed and smoked "
+     "or cooked to 145 F. A dry-cured (country) ham is packed in salt with curing salt #2 at its exact dose, kept "
+     "under 40 F for about a day and a half per pound, then washed and aged months in a cool, airy place: only by a "
+     "tested recipe (a state extension service publishes them), because the cold and the salt are what keep it safe."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\b(?:pink (?:curing )?salt|curing salt|prague powder|instacure|cure #?[12]|nitrite)\b",
+     "Pink curing salt is ordinary salt with sodium nitrite, dyed pink so it's never mistaken for table salt (it isn't "
+     "Himalayan pink salt). Curing salt #1 (Prague Powder #1, 6.25% nitrite) is for anything cured a short time and "
+     "then cooked or smoked: bacon, ham, corned beef, smoked sausage, jerky. Curing salt #2 adds nitrate, which breaks "
+     "down slowly, for long dry cures like salami and country ham. It keeps botulism from growing and gives the pink "
+     "color. Measure it exactly: too much is poisonous. Store it away from the kitchen salt and out of children's reach."),
+    (r"\bhow much\b[^?]*\b(?:pink (?:curing )?salt|curing salt|prague powder|instacure|cure #?[12])\b|\b(?:pink (?:curing )?"
+     r"salt|curing salt|prague powder|cure #?[12])\b[^?]*\b(?:per|a) (?:pound|lb|kilo|kg)\b",
+     "Curing salt for a dry cure: curing salt #1 at 1 level teaspoon per 5 lb of meat (about 0.25% of the meat's "
+     "weight, about 1.1 g a pound), and curing salt #2 the same for long dry cures. Weigh the meat and measure the cure "
+     "level, never heaped, and mix it evenly with the other salt so every part gets its share. For a brine, use the "
+     "tested recipe's amount per gallon, because the meat takes up only part of it. Never more: it's poisonous in excess."),
+    (r"\bvacuum[- ]?seal\w*\b[^?]*\bmeat\b|\bmeat\b[^?]*\bvacuum[- ]?seal\w*\b",
+     "Vacuum sealing meat: freeze the cuts on a tray for 1 to 2 hours first so juice isn't pulled into the seal (or "
+     "fold a paper towel at the bag's top), leave 2 to 3 inches of bag above the meat, wipe the sealing strip clean, "
+     "and seal twice. Label it with the cut and date. Sealed, it keeps its quality in the freezer about 2 to 3 years "
+     "instead of under a year. Raw sealed meat still needs the fridge or freezer: without air, botulism can grow at "
+     "room temperature. Thaw it in the fridge."),
+    (r"\bgrind\w*\b[^?]*\b(?:my own |own |our own )?(?:meat|beef|hamburger|burger|pork|venison)\b(?! grinder)",
+     "Grinding meat: cube it about an inch, trim sinew and gristle, and chill it in the freezer 30 to 60 minutes with "
+     "the grinder's head, auger, blade and plate, until it's firm but not frozen. Grind once through a coarse plate, "
+     "then again through a fine one for burger. About 15 to 20% fat for burger (more for sausage). If the fat smears, "
+     "stop and chill it again. Cook ground meat to 160 F (165 F for poultry), and use it within 1 to 2 days or freeze it."),
+    (r"\b(?:what|which)\b[^?]*\bcuts?\b[^?]*\b(?:beef|steer|cow)\b|\b(?:beef|steer) cuts\b|\bcuts? of beef\b",
+     "Beef's main (primal) cuts: chuck (the shoulder: roasts, stew, ground), rib (ribeye, prime rib), short loin and "
+     "sirloin (T-bone, strip, tenderloin, sirloin steaks), round (the back leg: roasts, round steak, jerky), brisket, "
+     "plate (short ribs, skirt), flank, and shanks. The loin and rib are tender for quick cooking; the chuck, round, "
+     "brisket and shanks are tough and best slow-cooked or ground. Tell the butcher how thick, how many to a package, "
+     "and what to grind."),
+    (r"\b(?:what|which)\b[^?]*\bcuts?\b[^?]*\b(?:pigs?|hogs?|pork)\b|\bcuts? of pork\b|\bpork cuts\b",
+     "A hog's cuts: the shoulder (the Boston butt for pulled pork or sausage, and the picnic below it), the loin "
+     "(chops, roasts, tenderloin, back ribs), the belly (bacon, and spare ribs from above it), the hams (the back legs: "
+     "cured, smoked or fresh roasts), plus the jowls, hocks, trotters (feet), and fatback and leaf fat for lard. Most "
+     "of the trim goes to sausage."),
+    (r"\bhead cheese\b|\bsouse\b",
+     "Head cheese (souse): a cleaned hog's head (scraped or skinned, ears cleaned, eyes and brain out), with a couple "
+     "of trotters for gelatin, simmered covered in salted water with onion and spices for 3 to 4 hours, until the meat "
+     "falls off the bone. Pick the meat and skin off, chop it, season it (vinegar, pepper, herbs), pack it into a loaf "
+     "pan, and pour over enough of the reduced broth to cover; chill it until set, then slice. Keep it in the fridge "
+     "and eat it within a week, or freeze it."),
+    (r"\b(?:butcher|process|dress|slaughter|pluck)(?:ing)?\b (?:a |my |the |our )?(?:turkeys?)\b",
+     "Processing a turkey: like a chicken, bigger. No feed for 12 hours, a large killing cone, a sharp knife across "
+     "the neck's arteries. Scald at 140 to 150 F for 30 to 90 seconds (a big pot or a turkey fryer, with a "
+     "thermometer), pluck, take off the feet and the oil gland, and draw it whole. Chill it under 40 F within 4 to 6 "
+     "hours (a cooler of ice water), rest it 1 to 2 days in the fridge, then cook or freeze. Cook it to 165 F."),
+    (r"\b(?:butcher|process|dress|slaughter|pluck)(?:ing)?\b (?:a |my |the |our )?(?:ducks?|geese|goose)\b",
+     "Processing a duck or goose: best at about 7 to 8 weeks (or after the next full molt), when pin feathers are few. "
+     "Scald hotter and longer than a chicken, 150 to 160 F for 1 to 3 minutes with a squirt of dish soap, because the "
+     "feathers shed water. Pluck the big feathers, then dip it in melted paraffin wax (kept under its flash point, "
+     "never over a flame), let it set and peel it off with the down; or skin it. Draw it, chill it under 40 F, rest it "
+     "a day, and cook it to 165 F."),
+    (r"\b(?:butcher|process|dress|slaughter)(?:ing)?\b (?:a |my |the |our )?(?:goats?|sheep|lambs?)\b",
+     "Processing a goat or lamb: no feed for 12 to 24 hours. A humane stun (a captive bolt or a .22; with horns, from "
+     "behind the poll toward the throat, as an experienced butcher shows you), then bleed it out by the neck. Hang it "
+     "from the hind legs, skin it (it isn't scalded), keeping the hair off the meat (it gives it a strong taste), and "
+     "take out the insides without cutting the guts or bladder. Chill it at 34 to 40 F for 1 to 3 days, then cut: "
+     "legs, loin, rack, shoulders, shanks and ground. A goat dresses out about half its live weight."),
+    (r"\bcorned (?:beef|brisket)\b|\bcorn(?:ing)? (?:a |my |the )?(?:beef|brisket)\b",
+     "Corned beef: a brisket (or round) in a brine of water, kosher salt, a little sugar, pickling spices and curing "
+     "salt #1 at the tested recipe's dose, kept in the fridge 5 to 7 days (about a day per 2 lb, up to 10) and turned "
+     "daily. Rinse it, then simmer it covered with fresh water and spices for about 3 hours, until a fork slides in "
+     "(it's safe at 145 F with a 3 minute rest; tender closer to 195 F). Without the cure it's still good, just gray, "
+     "not pink."),
+    (r"\bpemmican\b",
+     "Pemmican: lean meat (venison, beef or bison) cut thin and heated to 160 F, then dried hard until it snaps, "
+     "pounded or ground to a powder, and mixed with about the same weight of rendered fat (tallow), plus dried "
+     "berries if you like. Press it into bars or a pan and cut it. Kept dry, cool and sealed it lasts months to years; "
+     "throw it out if it smells rancid. It's dense food: about 150 calories an ounce."),
+    (r"\b(?:salt[- ]?cur\w*|cur(?:e|ing)|preserv\w*|keep)\b[^?]*\bmeat\b[^?]*\b(?:without|no) (?:a )?(?:fridge|refrigerat\w*|"
+     r"power|electricity|freezer)\b|\bsalt[- ]?cur\w* meat\b",
+     "Salt-curing meat without a fridge is what people did in winter: the meat has to stay between about 34 and 40 F "
+     "the whole time it cures, or it spoils before the salt gets through. So butcher and cure in cold weather, packed "
+     "in salt (with curing salt at its exact dose against botulism), a day and a half to two days per pound, then hang "
+     "it to dry and smoke it, and keep it cool and dry. In warm weather, can it in a pressure canner, dry it as jerky "
+     "or pemmican, or smoke and eat it within days instead."),
+    (r"\bpastrami\b",
+     "Pastrami: corned beef first (ask \"how do I make corned beef?\"), usually from the brisket's fatty point or the "
+     "navel. Soak it a few hours in fresh water to draw out salt, coat it thickly with coarse black pepper and ground "
+     "coriander, and smoke it at 225 to 250 F to about 165 F inside. Then steam it until a probe slides in (about 200 "
+     "F), so it's tender. Slice it thin across the grain."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (`RULES`), or None."""
+    """Pure logic. The preserving or making step his words ask about (butchering and meat in `MEAT` first, then
+    `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in MEAT + RULES:
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

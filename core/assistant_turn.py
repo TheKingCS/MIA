@@ -4700,6 +4700,31 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # butchering and meat (a butchering sweep, 2026-12-12: 24 of 40 went to the model); core/kitchen_making decides
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:what|which) (?:temperature|temp|heat) (?:to|should (?:i|we|you)|do (?:i|we|you)) scald (?:a |my |the )?(?:chickens?|birds?|turkeys?)(?: at)?"
+        r"|how (?:do|should|can) (?:i|we|you) scald (?:a |my |the )?(?:chickens?|birds?)(?: for plucking)?"
+        r"|how long should (?:a |my |the )?(?:chickens?|birds?|turkeys?) (?:rest|sit|age) before (?:freezing|cooking|eating)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:butcher|slaughter|process) (?:a |my |the |our )?(?:pig|hog)(?: at home)?"
+        r"|how (?:do|can|should) (?:i|we|you) scrape (?:a |the )?(?:pig|hog)"
+        r"|what(?:'s| is) (?:the )?hanging weight|what does hanging weight mean"
+        r"|what(?:'s| is) dry[- ]aging(?: beef)?|how (?:do|can|should) (?:i|we|you) dry[- ]age beef"
+        r"|what(?:'s| is) the (?:ratio|percentage) of fat to lean in sausage|how much fat (?:goes |should go )?in sausage"
+        r"|how (?:do|can|should) (?:i|we|you) stuff (?:sausage )?casings|how (?:do|can|should) (?:i|we|you) stuff sausages?"
+        r"|how (?:do|can|should) (?:i|we|you) cure (?:a |my |the )?(?:country |fresh )?ham"
+        r"|what(?:'s| is) (?:pink curing salt|pink salt for curing|curing salt|prague powder(?: #?[12])?|cure #?[12])"
+        r"|how much (?:pink |curing |pink curing )?(?:salt|cure)(?: #?[12])? (?:per|a) (?:pound|lb) (?:of meat)?"
+        r"|how much curing salt per pound of meat"
+        r"|how (?:do|can|should) (?:i|we|you) vacuum seal (?:meat|venison|beef|pork|chicken)"
+        r"|how (?:do|can|should) (?:i|we|you) grind (?:my own |our own |your own )?(?:meat|beef|hamburger|venison|pork)"
+        r"|what cuts (?:of beef are there|do (?:i|we|you) get from a (?:steer|cow|beef))"
+        r"|what cuts (?:of pork are there|do (?:i|we|you) get from a (?:pig|hog))"
+        r"|how (?:do|can|should) (?:i|we|you) make head cheese"
+        r"|how (?:do|can|should) (?:i|we|you) (?:butcher|process|dress) (?:a |my |the )?(?:turkey|duck|goose|goat|lamb|sheep)"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:corned beef|pemmican|pastrami)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:salt[- ]?cure|cure) meat without (?:a )?(?:fridge|refrigerat\w*|power|electricity|freezer)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("hang_time", re.compile(r"^\s*(?:hey mia,? )?how long (?:should|do|does) (?:i |we |you )?(?:let )?(?:a )?beef(?: carcass)? hang\s*[?.!]*\s*$", re.I), True),
     # hay, grain and field crops (a field crop sweep, 2026-12-11: 32 of 40 went to the model); core/land_rules decides
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how long (?:does|should) (?:the )?hay (?:need to )?dry(?: before (?:baling|i bale it))?"

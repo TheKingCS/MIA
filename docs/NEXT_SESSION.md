@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Butchering sweep (2026-12-12):** 24 of 40 butchering and meat questions went to the model; now answered in
+  core/kitchen_making.py (`MEAT`, checked before `RULES`): scalding and resting a chicken, butchering and scraping a
+  hog, hanging weight, dry aging, fat in sausage, stuffing casings, curing a ham, pink curing salt and its dose (1
+  level teaspoon per 5 lb, poisonous in excess), vacuum sealing (still needs the cold), grinding, beef's and a hog's
+  cuts, head cheese, a turkey, a duck, a goat or lamb, corned beef, pemmican, curing without a fridge (winter only)
+  and pastrami; "how long should beef hang?" goes to hang_time. tests/test_butchering_sweep.py.
 - **Field crop sweep (2026-12-12):** 32 of 40 hay, grain and field crop questions went to the model; now answered in
   core/land_rules.py (`FIELD`, after `POND`): drying hay, hay fires (fire department; never pull a hot stack apart),
   storing hay, bales an acre, grass hay against alfalfa, moldy hay, haylage and silage, field corn and its nitrogen,

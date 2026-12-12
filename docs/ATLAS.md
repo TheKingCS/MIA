@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2457 files, 505,255 lines; 2457 files describe themselves; 26,186 of 26,332 classes and functions are documented.
+2458 files, 505,496 lines; 2458 files describe themselves; 26,191 of 26,337 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 279,468 lines; 12,575 of 12,653 classes and functions documented
+908 files, 279,631 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1130 files, 140,300 lines; 11,171 of 11,239 classes and functions documented
+1131 files, 140,378 lines; 11,176 of 11,244 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1301,6 +1301,7 @@
 - `tests/test_business_use_actions.py`: Business use of a tool on its asset page (core/business_use_actions.py, 2026-11-09): Log Use and Remove go through the action contract (refused without an amount, a real tool or a real day), the page shows this year's figures and jobs once something is logged and only the form before, and the life s
 - `tests/test_business_voice.py`: His business by voice (core/assistant_business_voice_actions.py, DEC-0125): the quotes still out, the open orders, a customer's details, adding a customer, making a quote for a customer he has, a quote accepted (it becomes an order, due when he says), an order marked delivered; each change through t
 - `tests/test_butchering.py`: The meat side, in code (core/butchering.py; a sweep, 2026-12-01: each went to the model): live weight to hanging to take-home with the freezer room, smoking a cut by its weight and its done temperature, and how long a carcass hangs. Typical figures only.
+- `tests/test_butchering_sweep.py`: A butchering sweep (2026-12-12): forty butchering and meat questions through whole turns; twenty-four had gone to the model.
 - `tests/test_calculator_engine.py`: Unit tests for core.calculator_engine.CalculatorEngine.
 - `tests/test_calculators_are_lookups.py`: The pure calculators (board feet, concrete, Ohm's law, units, a subnet) only read (the observe tier), so a question reaching for one keeps it (live sweep, 2026-11-25: "how many bags of concrete for a 10 by 10 slab?" reached calculate_concrete, was taken for a change, and the model answered from memo
 - `tests/test_calendar_manager.py`: Unit tests for core.calendar_manager. Isolates _DATA_DIR/_EVENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_backup_manager.py's isolated_paths) so these tests never touch the real data/calendar_events.json.
