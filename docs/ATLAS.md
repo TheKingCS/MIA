@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2454 files, 504,594 lines; 2454 files describe themselves; 26,178 of 26,324 classes and functions are documented.
+2455 files, 504,806 lines; 2455 files describe themselves; 26,181 of 26,327 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 279,017 lines; 12,575 of 12,653 classes and functions documented
+908 files, 279,164 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1127 files, 140,090 lines; 11,163 of 11,231 classes and functions documented
+1128 files, 140,155 lines; 11,166 of 11,234 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1442,6 +1442,7 @@
 - `tests/test_eighty_seventh_sweep.py`: A money sweep (2026-12-02): after she prices something in code (a structure's build cost, or the cost of what one of her answers sized: the hay, the rabbits), "save up for that" starts a savings goal for it (core/follow_on.savings_args through core/assistant_turn._then_reply and add_savings_goal): t
 - `tests/test_eighty_sixth_sweep.py`: A feed and buying sweep (2026-12-02): "how much feed do 10 chickens eat a month?" had been one hen's figures and "how much will 3 pigs eat to butcher weight?" the model's; now a flock's feed is worked out for the number said, or his own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, an
 - `tests/test_eighty_third_sweep.py`: An equipment sweep (2026-12-02): a tractor's size and attachments, implement and PTO horsepower, a 3-point hitch's lift, greasing, a diesel's white smoke, cold starts and bleeding, gas or diesel, storing a mower, a mower blade, bar oil, transmission fluid, a check engine light, an oil change, a serp
+- `tests/test_electrical_sweep.py`: An electrical sweep (2026-12-11): forty home wiring, outlet, breaker and smoke alarm questions through whole turns; twenty-three had gone to the model.
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_energy_manager.py`: Unit tests for core.energy_manager. Isolates _DATA_DIR _ENERGY_SOURCES_FILE (and core.data_logger_manager's own data file, since readings are real DataLogger entries this manager passes through), same monkeypatch pattern as tests/test_data_logger_manager .py's isolated_paths.
 - `tests/test_eng_bench.py`: The engineering bench (core/eng_bench.py, DEC-0197): each task's answer comes from MIA's own calculator, a reply is judged right, wrong, guessed, asked or unreadable, and a model is measured alone and with the calculators; a thinking model's working is left out, and only a readable value for a missi

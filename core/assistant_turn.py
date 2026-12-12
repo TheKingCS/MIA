@@ -4700,6 +4700,32 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # the house's wiring, a second round (an electrical sweep, 2026-12-11: 23 of 40 went to the model);
+    # core/house_fixes decides
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is| are) (?:an? )?(?:gfci|gfi|ground[- ]fault)(?: outlets?| breakers?| receptacles?)?"
+        r"|where (?:do|does) (?:i|we|you|a house) need gfci(?: outlets?)?|where are gfci(?: outlets?)? required"
+        r"|what(?:'s| is| are) (?:an? )?(?:afci|arc[- ]fault)(?: breakers?)?"
+        r"|why (?:are|is|do) (?:my |the |our )?lights? (?:keep )?flicker(?:ing)?"
+        r"|can (?:i|we|you) put (?:a )?20[- ]?amp (?:outlet|receptacle) on (?:a )?15[- ]?amp circuit"
+        r"|how many (?:outlets|receptacles) (?:can|should) (?:be|go|i put) on (?:one|a|a single) circuit"
+        r"|how (?:do|can) (?:i|we|you) (?:change|replace|swap|convert) (?:a )?(?:ceiling )?light (?:fixture )?(?:to|with|for) "
+        r"(?:a )?(?:ceiling )?fan"
+        r"|what does (?:a )?hot[- ](?:and[- ])?neutral reverse(?:d)? mean|what(?:'s| is) reverse(?:d)? polarity"
+        r"|how (?:do|can) (?:i|we|you) test (?:an |my |the )?outlets?"
+        r"|how (?:do|should) (?:i|we|you) use (?:a )?non[- ]?contact (?:voltage )?tester"
+        r"|what(?:'s| is) (?:a )?ground(?:ing)? wire|why do (?:i|we) have (?:two|2)[- ]prong(?:ed)? outlets"
+        r"|how (?:do|can) (?:i|we|you) (?:add|install|put in) (?:an? )?(?:new |extra )?outlet"
+        r"|what(?:'s| is) (?:a )?sub[- ]?panel"
+        r"|how (?:do|should) (?:i|we|you) label (?:my |the |a )?(?:breaker )?(?:panel|breakers)"
+        r"|is it safe to use extension cords? (?:permanently|all the time|long[- ]term)"
+        r"|what(?:'s| is) (?:a )?surge (?:protector|suppressor)|do (?:i|we) need (?:a )?whole[- ]house surge protector"
+        r"|how (?:do|should) (?:i|we|you) install (?:a )?smoke (?:detector|alarm)"
+        r"|why is (?:my |the )?smoke (?:detector|alarm) (?:chirping|beeping)"
+        r"|what(?:'s| is) (?:a )?junction box"
+        r"|how (?:do|can) (?:i|we|you) fix (?:a )?loose (?:outlet|receptacle)"
+        r"|what(?:'s| is) knob[- ](?:and|&)[- ]tube(?: wiring)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # plumbing, a second round (a plumbing sweep, 2026-12-11: 24 of 40 went to the model); core/house_fixes decides,
     # core/water_system an outdoor spigot, core/winter_house frozen pipes
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

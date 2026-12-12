@@ -35,6 +35,11 @@ radiant floors. A plumbing sweep (same day, `PLUMBING`, after those) added a dra
 sweating and rocking, a fill valve and flapper, replacing a faucet, a P-trap, the main shutoff (a running outdoor spigot
 widened on core/water_system's leaking-faucet row), push-fit fittings, PEX, low hot water pressure, a water heater's life and size, tankless, a shower valve, cleaning a
 shower head and a backflow preventer (banging pipes and a slow sink widened on their older rows).
+An electrical sweep (same day, `ELECTRIC`, after those, `DEAD` the breaker-off rule each repair says) added what a
+GFCI and an AFCI are, flickering lights (several rooms: an electrician today), 20 A against 15 A, outlets on a
+circuit, a light to a fan, testing an outlet and reversed polarity, a voltage tester, ground wires and two-prong
+outlets, adding an outlet, a subpanel or power to a shed, labeling a panel, extension cords, surge protectors, smoke
+alarms placed and chirping, a junction box, a loose outlet and knob-and-tube.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -701,6 +706,122 @@ PLUMBING = (
      "a chemical sprayer or tank without one."),
 )
 
+# the house's wiring, a second round (an electrical sweep, 2026-12-11: each went to the model), after PLUMBING and
+# before RULES: what a part is and when to call, never wiring past what a homeowner may do
+DEAD = "Breaker off, and test the wires dead with a non-contact tester (check the tester on a live outlet first)."
+_DEAD = "the breaker off and the wires tested dead with a non-contact tester (checked first on a live outlet)."  # after a colon
+ELECTRIC = (
+    (r"^(?![^?]*\b(?:reset\w*|won'?t|tripp\w*|keeps?|no power)\b)[^?]*(?:\bwhat(?:'s| is| are)\b[^?]*\b(?:gfci|gfi|ground[- ]fault)\b|"
+     r"\bwhere\b[^?]*\b(?:gfci|gfi)\b|\b(?:gfci|gfi)\b[^?]*\b(?:required|needed|need)\b)",
+     "A GFCI (ground-fault) outlet or breaker cuts the power in a split second when current leaks to ground, through "
+     "water or a person, which stops a deadly shock. The US code wants them in bathrooms, kitchens (all counter "
+     "outlets), laundry areas, garages, unfinished basements and crawl spaces, outdoors, and within 6 ft of any sink. "
+     "One GFCI protects the outlets wired after it (marked \"GFCI protected\"). Press TEST monthly; it should click "
+     "off, then RESET."),
+    (r"\bafci\b|\barc[- ]fault\b",
+     "An AFCI (arc-fault) breaker senses the crackling arcs of a damaged cord, a loose connection or a nail through "
+     "a wire, and cuts power before they start a fire. The US code wants them on most living-area circuits in new "
+     "work (bedrooms, living rooms, kitchens, laundry). A dual-function breaker does both AFCI and GFCI. If one trips "
+     "often, unplug things on that circuit one at a time to find a bad cord or device; if it still trips with nothing "
+     "plugged in, call an electrician."),
+    (r"\blights?\b[^?]*\bflicker\w*\b|\bflicker\w*\b[^?]*\blights?\b",
+     "Flickering lights: one fixture is usually a loose bulb, a bulb near its end, or an LED on a dimmer not made for "
+     "it. Lights dimming when a big appliance starts is common and small. But flickering in several rooms, lights that "
+     "go bright and dim, or flickering with a buzz, warmth or burning smell is a loose connection or a failing neutral "
+     "(at the panel or the utility's line): turn off what you can and call an electrician, or the power company for "
+     "the whole house, today. Those start fires."),
+    (r"\b20[- ]?amp\b[^?]*\b(?:outlet|receptacle)\b[^?]*\b15[- ]?amp\b|\b15[- ]?amp\b[^?]*\b20[- ]?amp\b",
+     "A 20 A outlet (the one with a sideways T slot) belongs only on a 20 A circuit with 12 gauge wire. On a 15 A circuit "
+     "with 14 gauge wire, use 15 A outlets; putting a 20 A one there invites a 20 A load the wire can't carry. 15 A "
+     "outlets on a 20 A circuit are allowed when there's more than one. Check the breaker and the wire's gauge (printed "
+     "on the cable) before choosing."),
+    (r"\bhow many\b[^?]*\b(?:outlets|receptacles|lights)\b[^?]*\bcircuit\b",
+     "Outlets on a circuit: the US code sets no number for houses, but a common rule is about 8 to 10 on a 15 A circuit "
+     "and 10 to 13 on a 20 A, by load: plan on 80% of the breaker's rating for steady use (about 1,440 W on 15 A, "
+     "1,920 W on 20 A). Kitchens need two 20 A counter circuits, and a bathroom, laundry or garage its own 20 A. Big "
+     "loads (a microwave, space heater, freezer) are best on their own."),
+    (r"\b(?:light|fixture)\b[^?]*\bto (?:a )?(?:ceiling )?fan\b|\breplac\w*\b[^?]*\blight\b[^?]*\bwith (?:a )?(?:ceiling )?fan\b",
+     "Changing a ceiling light to a fan: the box is what matters. An ordinary light box can't hold a fan's weight and "
+     "wobble; it must be marked for fan support and fixed to a joist or a brace (a retrofit fan brace slips through the "
+     "hole and expands between joists). " + DEAD + " Then hang the fan's bracket, match the wires (black to black, white "
+     "to white, ground to green or bare), and balance the blades. A fan with a light on one switch is fine; separate "
+     "control needs a second hot wire or a remote kit."),
+    (r"\bhot[- ](?:and[- ])?neutral (?:reverse\w*|swapp\w*)\b|\breverse(?:d)? polarity\b|\b(?:test|check)\w*\b[^?]*\b(?:outlets?|"
+     r"receptacles?)\b|\boutlet tester\b",
+     "Testing an outlet: a plug-in outlet tester (a few dollars) lights a pattern for each fault. \"Hot/neutral "
+     "reverse\" (reversed polarity) means the black and white wires are swapped at that outlet or upstream: lamps "
+     "then have a live socket shell. \"Open ground\" means no ground. To fix one: " + _DEAD + " Black goes on the brass "
+     "screw, "
+     "white on silver, bare or green on the green screw. If the outlet is wired right, the fault is upstream: an "
+     "electrician."),
+    (r"\b(?:non[- ]?contact|voltage) (?:voltage )?(?:tester|pen|detector)\b|\bmultimeter\b",
+     "A non-contact voltage tester (a pen that beeps near a live wire): check it first on an outlet you know is live, "
+     "then hold its tip to each wire, the outlet's slots or a cord; it beeps or lights when there's voltage. A silent "
+     "pen can mean a dead battery, so test it again on a live outlet afterward. It says live, not safe: wiring is "
+     "treated live until the breaker's off and it's tested. A multimeter set to AC volts reads the voltage itself "
+     "(about 120 between the slots), probes held by their grips."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\b(?:ground(?:ing)? wires?|grounding)\b|\b(?:two|2)[- ]prong(?:ed)? outlets?\b|\bungrounded\b",
+     "The ground wire (bare or green) gives stray current a safe path back to the panel, tripping the breaker instead "
+     "of shocking someone. Two-prong outlets mean an older ungrounded circuit. Don't just fit a three-prong outlet "
+     "(that's a false ground). The fixes: run a new grounded circuit, add a ground wire where the code allows, or "
+     "replace the outlet with a GFCI marked \"No equipment ground,\" which protects people though not electronics. A "
+     "surge strip won't work properly without a ground."),
+    (r"\b(?:add|install|put in)\w*\b[^?]*\b(?:an? )?(?:new |extra )?(?:outlets?|receptacles?)\b",
+     "Adding an outlet: the easiest is to extend from an existing outlet on the same wall that's at the end of its "
+     "run, if the circuit has room for the load. " + DEAD + " Cut an old-work box in, fish 14 gauge cable on a 15 A "
+     "circuit (12 on 20 A), connect it at the old outlet, and wire the new one. Kitchens, baths and outdoors need GFCI "
+     "and a new circuit from the panel is an electrician's job; most places want a permit."),
+    (r"\bsub[- ]?panels?\b|\b(?:run|bring|get)\w*\b[^?]*\b(?:power|electric\w*)\b[^?]*\b(?:shed|barn|workshop|outbuilding|"
+     r"garage)\b",
+     "Power to a shed or a subpanel: a buried feeder in conduit (18 in deep in rigid conduit or 24 in for direct-burial "
+     "cable in the US, call 811 first), a GFCI on the circuit, and at the outbuilding its own disconnect, with a subpanel "
+     "for more than one circuit and its own ground rod (neutral and ground kept separate in a subpanel). Size the wire "
+     "for the load and the distance. It needs a permit and an inspection, and an electrician for the panel work."),
+    (r"\blabel\w*\b[^?]*\b(?:breaker|panel|circuits?)\b|\b(?:breaker|panel)\b[^?]*\blabel\w*\b",
+     "Labeling a breaker panel: with a helper and a phone, or a plug-in circuit tracer, switch off one breaker at a "
+     "time and walk the house noting every outlet, light and appliance that went off (don't forget outdoor outlets, the "
+     "furnace and the well pump). Write clear room names (\"Kitchen counter left\", not \"Misc\") on the panel's "
+     "directory, and keep a copy in a phone note."),
+    (r"\bextension cords?\b[^?]*\b(?:permanent\w*|all the time|long[- ]term|safe|under (?:a )?rugs?)\b",
+     "Extension cords are for temporary use only: never as permanent wiring, under rugs or through walls, doors or "
+     "windows, or daisy-chained. Use one rated above what's plugged in (12 or 14 gauge for heaters, tools and "
+     "appliances), unroll it fully, and keep outdoor ones rated for outdoors. Needing one daily means you need an "
+     "outlet there; a space heater or fridge plugs straight into the wall."),
+    (r"\bsurge (?:protector|suppressor|strip)s?\b|\bwhole[- ]house surge\b",
+     "A surge protector absorbs voltage spikes from lightning or the grid before they reach electronics. A power strip "
+     "isn't one unless it says so with a joule rating (1,000 or more for computers and TVs) and a UL 1449 listing; "
+     "replace it after a big hit or every few years. A whole-house surge protector at the panel (installed by an "
+     "electrician) guards the furnace, well pump and appliances; use both, since neither stops a direct lightning "
+     "strike."),
+    (r"\b(?:smoke|co|carbon monoxide) (?:alarms?|detectors?)\b[^?]*\b(?:install\w*|put|mount|place|where)\b|\b(?:install\w*|"
+     r"where)\b[^?]*\bsmoke (?:alarms?|detectors?)\b",
+     "Smoke alarms: one inside every bedroom, outside each sleeping area and on every level, basement included; on a "
+     "ceiling at least 4 in from the wall, or high on a wall 4 to 12 in below the ceiling, and 10 ft from a stove (to "
+     "stop nuisance alarms). Interconnected ones all sound together. Replace any alarm 10 years old (the date is on "
+     "the back), test monthly, and add a carbon monoxide alarm near the bedrooms if anything burns fuel. Hard-wired "
+     "ones: " + _DEAD),
+    (r"\b(?:smoke|co|carbon monoxide) (?:alarms?|detectors?)\b[^?]*\b(?:chirp\w*|beep\w*)\b|\b(?:chirp\w*|beep\w*)\b[^?]*\bsmoke\b",
+     "A smoke alarm chirping every minute or so is a low battery: replace it (even hard-wired ones have a backup), then "
+     "hold the test button. Still chirping: it's at the end of its life (10 years) and must be replaced, or dust "
+     "inside needs blowing out. A continuous alarm with no smoke can be steam or dust; a carbon monoxide alarm "
+     "sounding steadily means get everyone out and call your emergency number from outside."),
+    (r"\bjunction box\w*\b|\bwhat(?:'s| is) (?:an? )?(?:electrical )?box\b",
+     "A junction box is a closed metal or plastic box where wires are joined, so a loose connection's heat or spark "
+     "stays inside. Every splice must be in one, with its cover on and reachable (never buried in a wall or ceiling), "
+     "the cable clamped where it enters, and no more wires than the box is rated for."),
+    (r"\b(?:loose|wobbly|sagging)\b[^?]*\b(?:outlets?|receptacles?|switch(?:es)?)\b|\b(?:outlets?|receptacles?)\b[^?]*\b(?:loose|"
+     r"wobbl\w*|falls? out)\b",
+     "A loose outlet: " + _DEAD + " Take the cover off, and if the box sits too deep, add plastic outlet spacers behind "
+     "the mounting ears until it's flush, then tighten. Check the wires on the screws are tight; if the box itself is "
+     "loose, fit a box support or replace it with an old-work box. An outlet that won't hold a plug is worn: replace "
+     "it."),
+    (r"\bknob[- ](?:and|&)[- ]tube\b",
+     "Knob-and-tube wiring (porcelain knobs and tubes, cloth-covered wires, before about 1940) has no ground, its "
+     "insulation turns brittle, and it was meant to shed heat in open air, so buried in insulation it can overheat. "
+     "Many insurers won't cover it. Don't add to it or bury it; have an electrician inspect it and plan to replace "
+     "it, starting with the busiest circuits."),
+)
+
 _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
                         r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
                         r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
@@ -1008,8 +1129,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
-    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`PLUMBING`), come first
-    after the exclusion."""
+    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`PLUMBING`), then
+    the wiring (`ELECTRIC`) come first after the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
@@ -1018,7 +1139,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in HEATING + PLUMBING + RULES:  # heating and cooling, then plumbing, first (2026-12-11)
+    for pattern, answer in HEATING + PLUMBING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
