@@ -43,6 +43,15 @@ _DATA_DIR = DATA_DIR
 PORT = 8790
 
 
+def _partial_mb(part: Path) -> int:
+    """A partly downloaded model's size in MB, or 0. Read in one step: the download can finish and rename the
+    `.part` file between a check that it exists and reading its size (a Windows test run caught it, 2026-12-12)."""
+    try:
+        return round(part.stat().st_size / 1e6)
+    except FileNotFoundError:
+        return 0
+
+
 @dataclass(frozen=True)
 class LocalModel:
     """A model the phone can download and run: its id, name, what it's good for, its file, where it's downloaded from,
@@ -194,17 +203,16 @@ class LocalModels:
     def status(self) -> dict:
         """Everything the screen shows: each model (downloaded, partly downloaded, its results, the memory it needs),
         the download, the server and any test run in progress, free memory, the fast cores, why Android last closed MIA,
-        and a note.
+        and a note. A partial download's size is read with `_partial_mb`, safe while the download renames the file.
         """
         with self._lock:
             download, server, run = dict(self._download), dict(self._server), dict(self._run)
         models = []
         for m in MODELS:
-            part = self.path(m).with_suffix(".part")
             models.append({
                 "id": m.model_id, "name": m.name, "about": m.about, "size_mb": m.size_mb,
                 "downloaded": self.path(m).exists(),
-                "partial_mb": round(part.stat().st_size / 1e6) if part.exists() else 0,
+                "partial_mb": _partial_mb(self.path(m).with_suffix(".part")),
                 "results": self.results(m.model_id),
             })
         if run:
