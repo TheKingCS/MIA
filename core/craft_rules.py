@@ -10,6 +10,11 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
+A home-making sweep (2026-12-12) puts `HOMEMADE` first: hot-process and liquid soap, superfat, trace, lye from wood
+ash, soft and crumbly soap, oils and scent for soap, laundry soap, tunneling candles and candles of beeswax, tallow
+or dipped, infused oil, lotion, deodorant, a tincture, beeswax wraps, shampoo bars, toothpaste, bath bombs, a
+poultice, herbal tea, drying herbs, an oil lamp, rush lights, natural dyes, soap molds and fire cider; lye's safety
+(`LYE`) rides on each soap answer that uses it, and the remedies carry `HERBS`.
 And (a woodworking sweep, 2026-12-11, `WOOD_HOW`, checked first) spoon butter, woods for spoons, finishing a spoon,
 mineral oil's safety, sharpening a carving knife and a gouge, turning a bowl, a bowl cracking and drying a green
 one, keeping wood from cracking, sealing end grain, moisture content and a meter, making a cutting board, a panel
@@ -32,6 +37,163 @@ from typing import Optional
 from core.logger import get_logger
 
 log = get_logger(__name__)
+
+# Soap, candles, salves and the home apothecary, checked first (a home-making sweep, 2026-12-12: 27 of 40 went to the
+# model). Lye's safety rides on every soap answer that uses it; the remedies say what they aren't.
+LYE = (" Lye is caustic: goggles, gloves and long sleeves, good air, children and pets away, lye always into water, "
+       "never water into lye; lye in an eye takes 15 minutes of running water and then help.")
+HERBS = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see one "
+         "for anything that doesn't clear up.")
+HOMEMADE = (
+    (r"\bhot[- ]process\b",
+     "Hot-process soap: the same recipe and lye as cold process (run it through a lye calculator), but after trace "
+     "it's cooked in a slow cooker on low for about 1 to 2 hours, stirred now and then, until it looks like glossy "
+     "mashed potatoes and a pH strip on a cooled pinch reads about 9 to 10 (never a tongue test). Stir in scent "
+     "after cooking, pack it into the mold firmly, and unmold the next day. It's usable in days, but bars are harder "
+     "and last longer after 2 to 4 weeks' cure." + LYE),
+    (r"\bsuperfat\w*\b",
+     "Superfat is the share of oil left unsaponified on purpose: the lye calculator takes out that much lye, so the "
+     "soap is milder and no lye is left over. 5% is the usual for bath soap, 0 to 2% for laundry or a pure coconut "
+     "cleaning bar (coconut gets 15 to 20% to be gentle), up to 8% for a very gentle bar (softer and shorter-lived)."),
+    (r"\b(?:what(?:'s| is)|reach\w*|get to|know)\b[^?]*\btrace\b|\btrace\b[^?]*\bsoap\b",
+     "Trace in soap making is when the oils and lye have emulsified and begun to thicken: a drizzle from the stick "
+     "blender leaves a faint line (a trace) on the surface before it sinks. Light trace (like thin custard) is for "
+     "swirls and pouring; medium trace (like pudding) for adding scent and textured tops. Stick-blend in short bursts; "
+     "a hand whisk alone can take an hour."),
+    (r"\blye\b[^?]*\b(?:wood )?ashe?s?\b|\bashe?s?\b[^?]*\blye\b",
+     "Lye from wood ash (potash lye, potassium hydroxide) makes a soft soap. Hardwood ash only, white and fully burned, "
+     "in a barrel or bucket with holes in the bottom over straw and gravel; pour rainwater (soft) slowly over it and "
+     "collect what drips through, brown; run it through again to strengthen it. It's strong enough when a fresh egg "
+     "or a small potato floats with a quarter-sized part showing. Boil it with rendered fat, stirring for hours, until "
+     "it's a thick, clear jelly. The strength varies, so check a cooled bit with a pH strip (about 9 to "
+     "10) and cook in a little more fat while it reads higher. Store it in glass or plastic, never aluminum, labeled." + LYE),
+    (r"\bsoap\b[^?]*\b(?:soft|mushy|won'?t harden|not hard\w*|sticky)\b|\b(?:soft|mushy)\b[^?]*\bsoap\b",
+     "Soft soap: too much liquid or a soft-oil recipe (lots of olive, sunflower or canola), too high a superfat, lye "
+     "weighed short or old lye that took up moisture, or not cured long enough. Leave it 1 to 2 more weeks in open "
+     "air; a 100% olive (castile) bar can take months. Next batch: run it through the lye calculator again, weigh by "
+     "the gram, and add hard fats (coconut, palm, lard, tallow, cocoa butter) to about half the oils."),
+    (r"\bsoap\b[^?]*\b(?:crumbl\w*|brittle|cracked|cracking|chalky|zaps?|lye pockets?)\b|\bcrumbly soap\b",
+     "Crumbly or cracked soap usually means too much lye (weighed wrong, or a recipe not run through a calculator), "
+     "under-mixing (lye pockets), or getting too hot. If it zaps the tongue or shows white crystals or liquid pockets, "
+     "don't use it on skin: grate it, and rebatch it in a slow cooker with a little water and extra oil (a calculator "
+     "shows how much), or throw it away. Too cool or seized batter can crumble too." + LYE),
+    (r"\b(?:what|which|best)\b[^?]*\boils?\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:what|which|best) oils?\b",
+     "Oils for soap, by what each brings: coconut (big, bubbly lather and cleaning, keep it under 30%), olive "
+     "(gentle and conditioning, a slower, softer bar), lard or tallow (a hard, creamy, long-lasting bar: the homestead's "
+     "own), palm (hardness; sustainably sourced if any), castor (5% or so for a stable lather), shea or cocoa butter "
+     "(5 to 15%, hardness and feel). A classic: 30% coconut, 35% olive, 30% lard or tallow, 5% castor at 5% superfat."),
+    (r"\bliquid soap\b|\bsoft soap\b[^?]*\bmake\b",
+     "Liquid soap is made with potassium hydroxide (KOH), not the sodium hydroxide of bars, by its own recipe through "
+     "a calculator set to KOH: cooked hot-process into a paste, then diluted with distilled water (about 1 part paste "
+     "to 2 to 3 of water by weight, by the recipe) and left to clear. Easier: grate a finished bar into hot water "
+     "(about 1 oz to 2 cups), leave it overnight and stir; it's thicker and gloopier, but it works." + LYE),
+    (r"\blaundry (?:soap|detergent)\b[^?]*\bbar soap\b|\bbar soap\b[^?]*\blaundry\b",
+     "Laundry soap from bar soap: grate one bar (a laundry bar like Fels-Naptha or Zote, or your own 0 to 1% "
+     "superfat coconut or lard bar) and mix it with 1 cup of washing soda and 1 cup of borax (or 2 of washing soda): 1 "
+     "to 2 tablespoons a load. It works best in warm water and soft water; in hard water it can leave a film, so add "
+     "a vinegar rinse now and then. HE machines take the smaller amount. Keep it labeled, away from children."),
+    (r"\bessential oils?\b[^?]*\bsoap\b|\bscent\w*\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:scent|essential oils?)\b",
+     "Scenting soap with essential oils: about 3 to 5% of the oils' weight (about 0.5 to 0.8 oz per pound of oils), "
+     "within each oil's safe limit (the supplier lists it; cinnamon and clove are much lower). Stir it in at light "
+     "trace in cold process, after the cook in hot process. Lavender, litsea, peppermint and cedarwood hold well; "
+     "citrus fades unless it's a 10-fold oil. Some oils speed trace or discolor, so read up first."),
+    (r"\bcandles?\b[^?]*\btunnel\w*\b|\btunnel\w*\b[^?]*\bcandles?\b",
+     "Tunneling (burning straight down, wax left on the sides): the first burn was too short, or the wick is too small "
+     "for the jar. Burn it each time until the melt pool reaches the edge, about 1 hour per inch across (3 to 4 hours "
+     "at most). To fix one: wrap foil round the top with a hole in the middle and burn it an hour or two until the "
+     "wax melts level. Next pour, a size larger wick."),
+    (r"\b(?:infus\w*)\b[^?]*\boils?\b|\boils?\b[^?]*\binfus\w*\b|\bherbal oils?\b",
+     "Infusing oil with herbs: dried herbs only (fresh ones' water can grow mold and botulism in oil), about 1 part "
+     "herb to 2 to 3 of oil by volume (olive, sunflower or sweet almond). Slow: a covered jar in a warm spot 4 to 6 "
+     "weeks, shaken daily. Quick: a double boiler or slow cooker at 100 to 140 F for 2 to 4 hours, never frying. "
+     "Strain it through cloth, label it, and keep it cool and dark; use it within about a year. Garlic or fresh herbs "
+     "in oil for food go in the fridge and are used within 4 days."),
+    (r"\b(?:make|making)\b (?:a |my own |homemade |some )?(?:lotion|body butter|hand cream|moisturi[sz]er)\b",
+     "Lotion: a water phase (about 70% distilled water or hydrosol) and an oil phase (about 20% oils and butters plus "
+     "about 5% emulsifying wax, e.g. Olivem 1000 or Emulsifying Wax NF), weighed, each heated to about 160 F, blended "
+     "together with a stick blender until creamy. Because it has water, it grows mold and bacteria without a broad-"
+     "spectrum preservative (about 1%, e.g. Optiphen Plus or Geogard Ultra) added under 120 F. Without one, make body "
+     "butter instead: no water (shea, cocoa butter and oil whipped), which keeps months."),
+    (r"\bdeodorant\b",
+     "Deodorant: 3 tbsp coconut oil, 2 tbsp shea butter, 1 tbsp beeswax melted, then off the heat 3 tbsp arrowroot or "
+     "cornstarch and 1 tbsp baking soda (or magnesium hydroxide if baking soda makes your skin red), a few drops of "
+     "essential oil, poured into a tube or tin. Baking soda irritates many people: try a patch first, and stop at "
+     "redness. It's a deodorant, not an antiperspirant: you'll still sweat."),
+    (r"\btinctures?\b",
+     "A tincture: chopped dried herb in a jar covered with 80 to 100 proof vodka (about 1 part herb to 5 of alcohol by "
+     "weight, or fill the jar a third to half with herb and top with alcohol), sealed, shaken daily, in a dark place "
+     "4 to 6 weeks; strain and bottle it in dark glass with the herb and date. It keeps years. Know the plant for "
+     "sure first: many look alike, and some are poisonous. It's alcohol: not for children, the pregnant, or anyone "
+     "who shouldn't drink." + HERBS),
+    (r"\bbeeswax wraps?\b|\bwax wraps?\b",
+     "Beeswax wraps: 100% cotton cut to size, laid on parchment on a baking sheet, sprinkled with grated beeswax (about "
+     "1 to 2 tbsp for an 8 inch square, with a little pine resin and jojoba oil for cling if you have them), warmed "
+     "at about 200 F for 4 to 5 minutes until melted, brushed even, and hung to cool. Wash them in cool water with "
+     "mild soap; not for raw meat; refresh them in the oven when they stop clinging."),
+    (r"\bshampoo bars?\b",
+     "A shampoo bar is a soap bar made for hair: more castor oil (10 to 15%) for lather, coconut 25 to 30%, olive and "
+     "a butter, at about a 5 to 7% superfat, by a lye calculator. A soap bar's high pH can leave hair rough: rinse "
+     "after with diluted apple cider vinegar (1 to 2 tbsp a cup of water). Syndet bars (pH-balanced, with surfactants "
+     "like SCI) feel more like store shampoo and need no lye." + LYE),
+    (r"\btooth ?paste\b|\btooth powder\b",
+     "Homemade toothpaste: about 2 tbsp baking soda, 2 tbsp coconut oil, a few drops of peppermint oil, and a pinch of "
+     "xylitol to sweeten (xylitol is deadly to dogs: keep it away). It cleans, but it has no fluoride, the thing that "
+     "prevents cavities, and baking soda is mildly abrasive; dentists advise a fluoride toothpaste, especially for "
+     "children. Use it as an extra, or ask your dentist."),
+    (r"\bbath bombs?\b",
+     "Bath bombs: 1 cup baking soda, 1/2 cup citric acid, 1/2 cup cornstarch or Epsom salt, mixed dry; then 2 to 3 tbsp "
+     "melted coconut oil, a few drops of essential oil and color, and just enough witch hazel spritzed in that it "
+     "holds like damp sand (water sets them fizzing early). Pack it hard into molds, dry 24 hours, keep them sealed "
+     "from damp. Skip skin-irritating oils, and rinse the tub after: oil makes it slick."),
+    (r"\bpoultices?\b",
+     "A poultice: herbs (fresh, mashed, or dried and moistened with hot water) spread warm on a cloth and laid on the "
+     "skin, covered, for 15 to 30 minutes; a traditional one is plantain for a sting or splinter. Clean skin, never "
+     "on an open, deep or infected wound, and stop if it reddens or itches. A red, hot, spreading area, red streaks, or "
+     "a fever is an infection for a doctor, not a poultice." + HERBS),
+    (r"\bherbal tea\b|\btea blends?\b|\btisanes?\b",
+     "Herbal tea blends: a base herb (about half: mint, lemon balm, chamomile or rooibos), a supporting one or two "
+     "(about a third: hibiscus, rose hips, nettle, lemongrass), and an accent (a pinch: ginger, cinnamon, lavender). "
+     "Dried herbs, about 1 to 2 tsp a cup, steeped covered 5 to 10 minutes in just-boiled water. Keep blends in sealed "
+     "jars out of light, labeled, for about a year. Know each plant for sure." + HERBS),
+    (r"\b(?:dry|drying|dried)\b[^?]*\bherbs?\b|\bherbs?\b[^?]*\b(?:dry|drying)\b",
+     "Drying herbs: cut them mid-morning once the dew is off, before they flower, rinse only if dirty and pat dry. Hang "
+     "small bundles upside down somewhere warm, dark and airy (out of sun, which bleaches them), 1 to 3 weeks, or lay "
+     "them on a screen; a dehydrator at 95 to 115 F takes hours. They're dry when leaves crumble. Strip the leaves, "
+     "store them whole in sealed jars out of light, and crumble when you use them; best within a year."),
+    (r"\boil lamps?\b|\b(?:olive )?oil lamps?\b|\blamp\b[^?]*\b(?:olive|vegetable|cooking) oil\b",
+     "An oil lamp from a jar: a glass jar with an inch or two of olive or vegetable oil, a cotton wick (a strip of "
+     "cotton cloth or cotton string) held upright by a wire bent into a little stand so only the top quarter inch "
+     "sits above the oil. Olive oil won't flare if tipped: it just goes out, the safest fuel. Never use gasoline or "
+     "lamp oil in an open jar. Set it on a plate, away from anything that catches, never left alone or near children."),
+    (r"\brush ?lights?\b|\brushlights?\b",
+     "Rush lights: soft rush (Juncus effusus) gathered in late summer, cut to about a foot and a half, peeled to leave "
+     "one thin strip of green skin along the white pith, dried, then drawn through warm melted tallow or other fat and "
+     "left to set. Clamped in a holder at an angle, each burns about 15 to 30 minutes with a candle's light. Over a "
+     "plate or tin, never left burning alone."),
+    (r"\bnatural dyes?\b|\bdye\w*\b[^?]*\b(?:with plants|plants?|naturally|onion skins?|walnut)\b",
+     "Natural dyes: wool and silk take dye best (cotton needs more prep). Mordant the fiber first, usually alum at "
+     "about 10 to 15% of the fiber's dry weight simmered an hour. Then simmer the dye plant (onion skins for gold, "
+     "black walnut hulls for brown, which need no mordant, marigold or goldenrod for yellow, madder for red, indigo "
+     "its own way) in water for an hour, strain, add the wet fiber and hold it at a simmer 1 hour, cool in the pot, "
+     "rinse and dry it in the shade. Dye pots stay dye pots, never for food; good air, gloves."),
+    (r"\b(?:make|making)\b[^?]*\b(?:beeswax|tallow|dipped|taper|hand[- ]dipped)\b[^?]*\bcandles?\b|\b(?:dip|dipping)\b[^?]*\bcandles?\b",
+     "Candles at home: beeswax (best: long-burning, clean) or rendered tallow (cheaper, smokier, softer, best mixed "
+     "with a little beeswax). Melt it in a double boiler or a tall can in water, never straight on a burner (wax over "
+     "about 300 F can catch fire; never put water on burning wax: lid it). Dipped tapers: a cotton wick dipped, "
+     "pulled out, let cool 30 seconds, dipped again, 20 to 30 times, until thick; a straight one is pulled straight. "
+     "Poured: wick tabbed to a jar's bottom, wax poured at about 150 to 160 F. Size the wick to the candle (ask \"what "
+     "wick size?\")."),
+    (r"\bsoap molds?\b",
+     "Soap molds: a sturdy cardboard box or wooden box lined with freezer paper (shiny side up), a silicone loaf or "
+     "baking mold, or a cut milk carton or yogurt cup. Not aluminum (lye eats it), and nothing you'll use for food "
+     "again. A wooden loaf mold, about 3.5 by 10 inches by 3 inches deep, holds a 2 lb batch of oils."),
+    (r"\bfire cider\b",
+     "Fire cider is a folk tonic: in a quart jar, about a cup of grated horseradish, chopped onion, garlic, ginger and "
+     "a sliced hot pepper with a lemon, covered with raw apple cider vinegar (a plastic lid or parchment under a metal "
+     "one), shaken daily in a cool dark place 3 to 4 weeks, strained, and sweetened with honey. A spoonful in water. "
+     "There's little evidence it prevents colds, and it's strong on the stomach; honey isn't for babies under a year."
+     + HERBS),
+)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
@@ -523,9 +685,10 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None."""
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `HOMEMADE` (soap,
+    candles, salves and the home apothecary) is checked first."""
     said = str(words or "")
-    for pattern, answer in MEND_HOW + WOOD_HOW + RULES:  # mending, then the wood shop's narrow rows first (2026-12-11)
+    for pattern, answer in HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

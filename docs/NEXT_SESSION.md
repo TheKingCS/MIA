@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Home-making sweep (2026-12-12):** 27 of 40 soap, candle, salve and home apothecary questions went to the model;
+  now answered in core/craft_rules.py (`HOMEMADE`, checked first): hot-process and liquid soap, superfat, trace, lye
+  from wood ash, soft or crumbly soap, oils and scent, laundry soap, wicks and tunneling, candles, infused oil, lotion
+  (needs a preservative), deodorant, tinctures, beeswax wraps, shampoo bars, toothpaste (no fluoride), bath bombs,
+  poultices, herbal tea, drying herbs, oil lamps, rush lights, natural dyes, soap molds, fire cider. Lye safety on
+  every lye answer; remedies say ask a doctor or pharmacist first. tests/test_home_making_sweep.py.
 - **Dairy sweep (2026-12-12):** 27 of 40 milking, milk and cheese questions went to the model; now answered in
   core/kitchen_making.py (`DAIRY`, after `MEAT`: raw milk's safety (who shouldn't drink it), keeping, straining and
   chilling milk, goaty taste, separating cream, cottage cheese, chevre, rennet, paneer, sour cream, ice cream,

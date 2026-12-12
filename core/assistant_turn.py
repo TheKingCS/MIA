@@ -4700,6 +4700,25 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # soap, candles, salves and the home apothecary (a home-making sweep, 2026-12-12: 27 of 40 went to the model);
+    # core/craft_rules decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) make (?:hot[- ]process|cold[- ]process|liquid|lye|homemade) soap(?: safely)?"
+        r"|what(?:'s| is) (?:the )?(?:superfat(?:ting)?|trace)(?: in soap(?: making)?)?"
+        r"|how (?:do|can|should) (?:i|we|you) make lye (?:from|out of|with) (?:wood )?ashe?s?"
+        r"|why is (?:my |the )?soap (?:soft|mushy|crumbly|cracked|cracking|brittle|sticky)"
+        r"|what (?:oils?|fats?) (?:are|is) (?:the )?best (?:for|in) soap(?: making)?"
+        r"|how (?:do|can|should) (?:i|we|you) make laundry (?:soap|detergent) (?:from|with|out of) (?:a )?bar soap"
+        r"|how (?:do|can|should) (?:i|we|you) (?:add|use) essential oils? (?:to|in) soap|how (?:do|can|should) (?:i|we|you) scent soap"
+        r"|how (?:do|can|should) (?:i|we|you) choose (?:a |the )?(?:candle )?wick(?: size)?"
+        r"|why (?:does|is|did) (?:my |the )?candle tunnel(?:l?ing)?"
+        r"|how (?:do|can|should) (?:i|we|you) infuse (?:an? )?oil with herbs|how (?:do|can|should) (?:i|we|you) make (?:an? )?(?:herbal|infused) oil"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:an? )?(?:lotion|body butter|deodorant|tincture|beeswax wraps?|shampoo bars?|tooth ?paste|tooth powder|bath bombs?|poultice|oil lamp|rush ?lights?|soap molds?|natural dyes?|fire cider)"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:beeswax|tallow|dipped|taper|hand[- ]dipped) candles"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:my own )?herbal tea(?: blends?)?"
+        r"|how (?:do|can|should) (?:i|we|you) dry (?:fresh |my |garden )?herbs"
+        r"|how (?:do|can|should) (?:i|we|you) dye (?:wool|yarn|fabric) (?:with plants|naturally)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # milk and cheese, the udder and the milk stand (a dairy sweep, 2026-12-12: 27 of 40 went to the model);
     # core/kitchen_making decides the kitchen's, core/animal_facts the herd's
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
