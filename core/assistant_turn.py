@@ -4700,6 +4700,33 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # knots, rope and rigging (a knots and rigging sweep, 2026-12-12: 32 of 40 went to the model); core/woods_rules
+    # decides knots and rope, core/equipment_rules straps, chains and winches; the bowline, clove and trucker's hitch
+    # stay core/bushcraft's lesson
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) tie (?:a |an )?(?:taut[- ]?line hitch|square knot|reef knot|figure[- ]?(?:of[- ])?(?:eight|8)(?: knot| loop)?|sheet bend|timber hitch|prusik(?: knot)?|slip ?knot|half hitch(?:es)?|rolling hitch|cleat hitch|(?:alpine )?butterfly (?:knot|loop))"
+        r"|how (?:do|can|should) (?:i|we|you) (?:tie|join|connect) two ropes(?: together)?"
+        r"|what knot (?:for|should i use for|do i use for) (?:a )?hammock"
+        r"|how (?:do|can|should) (?:i|we|you) (?:whip|seal|finish) the end of (?:a )?rope|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:a )?rope (?:from )?fraying"
+        r"|what (?:rope|kind of rope) is (?:the )?strongest|which rope is (?:the )?strongest"
+        r"|(?:nylon|polyester) (?:or|vs\.?|versus) (?:nylon|polyester) rope"
+        r"|what(?:'s| is) paracord (?:good|used) for|what(?:'s| is) paracord"
+        r"|what(?:'s| is) (?:a |the )?working load limit|what(?:'s| is) (?:the )?difference between working load (?:limit )?and breaking strength"
+        r"|how (?:do|can|should) (?:i|we|you) coil (?:a |the )?rope"
+        r"|how (?:do|can|should) (?:i|we|you) tie (?:a )?rope (?:to|around) (?:a )?tree"
+        r"|how (?:do|can|should) (?:i|we|you) tie a knot that (?:won'?t|doesn'?t|will not) slip"
+        r"|what(?:'s| is) the strongest knot"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:use|thread|tighten|release|loosen) (?:a )?ratchet strap"
+        r"|how (?:do|can|should) (?:i|we|you) use (?:a )?(?:come[- ]?along|cable puller|chain binder|load binder|boomer)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|rig|build|set up) (?:a )?(?:pulley system|block and tackle)"
+        r"|what(?:'s| is) mechanical advantage"
+        r"|how (?:do|can|should) (?:i|we|you) (?:lift|move) (?:something|anything|a) heavy(?: [a-z]+)? (?:alone|by (?:my|your)self|on (?:my|your) own)"
+        r"|what grade (?:of )?chain (?:should|do) (?:i|we) use(?: for [a-z ]{3,25})?"
+        r"|what(?:'s| is) a carabiner rated (?:for|to)|how much (?:weight )?(?:can|does) a carabiner hold"
+        r"|how (?:do|can|should) (?:i|we|you) use (?:a )?winch(?: safely)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # compost and soil (a compost and soil sweep, 2026-12-12: 31 of 40 went to the model); core/crop_growing decides,
     # core/land_rules wood ash
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

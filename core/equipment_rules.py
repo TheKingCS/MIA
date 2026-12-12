@@ -20,6 +20,8 @@ A small engine sweep (2026-12-12) puts `ENGINE` first: a chainsaw's carburetor, 
 line, an engine that starts then dies, a primer bulb, compression, a flooded engine, a riding mower's belt, one that
 won't move, jumping one, its deck height, a log splitter's and a snowblower's upkeep, tiller tines, a generator's oil
 and monthly run, two-stroke against four-stroke, and a leaking carburetor.
+The same sweep's knots and rigging round adds `RIGGING` after it: a ratchet strap, a come-along, pulleys, mechanical
+advantage, moving something heavy alone, a chain binder, chain grades, a carabiner, a winch and a tarp tied down.
 
 The usual practice, said as such; the machine's own manual and a dealer come first. Intervals are
 core/maintenance_said's. Read only.
@@ -139,6 +141,61 @@ ENGINE = (
      "lightly with a screwdriver handle, and if it keeps leaking, clean the carburetor and replace the needle and seat "
      "or the float bowl gasket. Turn the fuel off between uses if it has a valve. Gas in the oil (the oil level rising, "
      "smelling of gas) means change the oil too. Fix it before running: a gas leak by a hot engine is a fire."),
+)
+
+# Rigging: straps, come-alongs, pulleys, chains, winches (a knots and rigging sweep, 2026-12-12: each went to the
+# model). Never under a raised load, never past a working load limit.
+RIGGING = (
+    (r"\b(?:use|tighten|release|loosen|thread)\w*\b[^?]*\bratchet straps?\b|\bratchet straps?\b[^?]*\b(?:how|use|thread)\b",
+     "A ratchet strap: open the ratchet, feed the strap's loose end up through the slot in the middle spool (the "
+     "mandrel) from below, pull the slack through by hand, then crank the handle until it's tight and close it flat to "
+     "lock. To release: pull the release tab and open the handle all the way flat. Hook to rated anchor points, "
+     "strap over the load (not around sharp edges without a sleeve), and check them after the first few miles."),
+    (r"\bcome[- ]?alongs?\b|\bcable pullers?\b",
+     "A come-along (cable puller): hook it to a solid anchor (a tree with a strap, never a hitch ball), pull out cable "
+     "to the load, hook on, and work the handle to ratchet it in. Never extend its handle with a pipe (the handle "
+     "bends at its safe load on purpose), never stand in line with the cable (a break whips), and drape a jacket or "
+     "blanket over the middle of the cable. Rated loads drop when you use it doubled."),
+    (r"\bpulley systems?\b|\bblock and tackle\b|\b(?:make|rig|build)\w*\b[^?]*\bpulleys?\b",
+     "A pulley system: a fixed pulley only changes the direction; moving pulleys add advantage. Rope tied to the "
+     "moving pulley's anchor, up through a fixed one and back down through the moving one gives 2 to 1; add a pulley "
+     "at each end for 3 to 1 or 4 to 1. Each doubling means pulling twice as much rope. Real pulleys lose 5 to 10% "
+     "to friction each. Rated blocks and rope, and never stand under the load."),
+    (r"\bmechanical advantage\b",
+     "Mechanical advantage is how much a tool multiplies your force: a 4 to 1 pulley lets 50 lb of pull lift about "
+     "200 lb (less friction), but you pull 4 ft of rope for each foot it rises. Levers work the same way: the longer "
+     "your side of the pivot, the more force at the short side. Count the rope segments holding the moving block for "
+     "a pulley's advantage."),
+    (r"\b(?:lift|move)\w*\b[^?]*\bheavy\b[^?]*\b(?:alone|by myself|by yourself|on my own)\b",
+     "Moving something heavy alone: don't lift it, move it. A lever (a pry bar or a long board on a block) to raise "
+     "one edge a little at a time, cribbing (blocks) stacked under it as it rises, then rollers (pipes) or a dolly, "
+     "a come-along or pulleys to pull it, and a ramp. Lift what you must with your legs, the load close, no "
+     "twisting. Never put a hand or foot under a load that's only on a jack or bar."),
+    (r"\bchain binders?\b|\b(?:load ?binders?|boomers?)\b",
+     "A chain binder (boomer) tightens a tie-down chain: hook each end to the chain, then pull the handle over (lever) "
+     "or crank it (ratchet, safer). A lever binder snaps back hard: keep your body out of its arc, never use a cheater "
+     "pipe, and tie the handle down with wire or a strap once closed. Release a lever binder by pushing, not pulling, "
+     "the handle, standing clear. Binder and chain rated for the load."),
+    (r"\b(?:grade|which|what)\b[^?]*\bchains?\b[^?]*\b(?:use|grade|tow|tie|haul)\w*\b|\bgrade (?:30|43|70|80|100) chain\b",
+     "Chain grades, by the stamp on the links: grade 30 (proof coil) is light duty, never for tie-downs on the road; "
+     "grade 43 (high test) for towing and logging; grade 70 (transport, gold) is the standard for load tie-downs; "
+     "grade 80 and 100 (alloy) are the only ones for overhead lifting. The working load limit goes by grade and "
+     "size, stamped or tagged. A 3/8 grade 70 chain carries about 6,600 lb working load."),
+    (r"\bcarabiners?\b",
+     "A carabiner's rating is stamped on its spine in kN: along the spine with the gate closed (often 20 to 25 kN, "
+     "about 4,500 to 5,600 lb breaking), less across or with the gate open (7 to 10 kN). That's breaking strength, "
+     "not a working load. Cheap keychain carabiners have no rating and hold little. Only rated ones for anything that "
+     "matters; climbing and holding a person need climbing gear and training."),
+    (r"\bwinch\w*\b[^?]*\bsaf\w*\b|\bsaf\w*\b[^?]*\bwinch\w*\b|\bhow (?:do|can|should) (?:i|we|you) use (?:a |my |the )?winch\b",
+     "Winching safely: gloves, a tree saver strap round a solid anchor (never the tree with the cable itself), "
+     "at least 5 wraps of cable on the drum, a winch damper or a heavy jacket over the middle of the line, and everyone "
+     "clear, 1.5 times the line's length away. Pull straight, in short pulls to keep the motor from overheating, with "
+     "the engine running. Never step over a loaded line, never hook it back on itself, and use a snatch block to "
+     "double its pull. Spool it back on evenly under a little tension."),
+    (r"\b(?:tie|strap|secure)\w*\b[^?]*\btarp\b[^?]*\bdown\b|\btarp\b[^?]*\b(?:tie|strap|secure)\w*\b[^?]*\bdown\b",
+     "Tying a tarp down over a load: fold it so its open edges face back (the wind gets under the front), bungee or "
+     "rope through every grommet to the rails, and a few straps or rope with trucker's hitches over the top to stop "
+     "it from flapping and tearing. Ask \"how do I tie a trucker's hitch?\" for that knot. Check it after a few miles."),
 )
 
 RULES = (
@@ -511,10 +568,10 @@ RULES = (
 
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The machine's rule of thumb or first steps his words ask about (`ENGINE`, small engines, first,
-    then `RULES`), or None."""
+    """Pure logic. The machine's rule of thumb or first steps his words ask about (`ENGINE`, small engines, then
+    `RIGGING`, straps, chains and winches, first, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in ENGINE + RULES:
+    for pattern, answer in ENGINE + RIGGING + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Knots and rigging sweep (2026-12-12):** 32 of 40 knot, rope and rigging questions went to the model; now
+  answered in core/woods_rules.py (`KNOTS`: 13 knots and hitches, joining ropes, a rope's end, rope strength and
+  fibers, paracord, working load limit, coiling, a rope to a tree) and core/equipment_rules.py (`RIGGING`: ratchet
+  straps, come-alongs, pulleys and mechanical advantage, moving something heavy alone, chain binders and grades,
+  carabiners, winches). The bowline, clove and trucker's hitch stay core/bushcraft's lesson.
+  tests/test_knots_rigging_sweep.py.
 - **Compost and soil sweep (2026-12-12):** 31 of 40 compost and soil questions went to the model; now answered in
   core/crop_growing.py (`SOIL`, checked first: greens to browns, smelly and cold piles, how hot, turning, meat,
   manure and pet waste, compost tea, worm bins, biochar, hugelkultur, sheet mulching, raising pH, sandy soil,

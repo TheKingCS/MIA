@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2465 files, 507,086 lines; 2465 files describe themselves; 26,216 of 26,362 classes and functions are documented.
+2466 files, 507,351 lines; 2466 files describe themselves; 26,219 of 26,365 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,716 lines; 12,576 of 12,654 classes and functions documented
+908 files, 280,902 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1138 files, 140,883 lines; 11,200 of 11,268 classes and functions documented
+1139 files, 140,962 lines; 11,203 of 11,271 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1712,6 +1712,7 @@
 - `tests/test_kitchen_module.py`: Unit tests for modules.kitchen.module's pure row formatters — no Qt event loop needed, same shape as tests/test_budget_module.py.
 - `tests/test_kitchen_sweep_three.py`: A kitchen sweep three (2026-12-11): forty everyday cooking questions put through whole turns.
 - `tests/test_kitchen_sweep_two.py`: A kitchen sweep (2026-12-11): forty canning, fermenting, baking, storing and cooking questions went through whole turns with a stubbed model; 12 had gone to the model. Each now reaches core/kitchen_making's last rows (sauerkraut gone slimy, soft pickles, dense bread, blanching before freezing, flour
+- `tests/test_knots_rigging_sweep.py`: A knots and rigging sweep (2026-12-12): forty knot, rope and rigging questions through whole turns; thirty-two had gone to the model.
 - `tests/test_knowledge_ids.py`: Every knowledge entry in work/knowledge/ has its own id: two sessions working at once can each write the next number, and a merge then brings both in (found 2026-11-07: seven pairs). Renumber the newer one when this fails.
 - `tests/test_knowledge_pack_delete.py`: Deleting a Knowledge pack from the web (core/reference_library_manager.delete_confirmed): only once its name is typed, as the desktop asks, because the file is gone for good.
 - `tests/test_knowledge_pictures.py`: Pictures in Knowledge articles (core/reference_library_manager.article_images): which <img> tags become pictures fetched from the pack, resolved against the article's own path.

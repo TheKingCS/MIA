@@ -25,6 +25,10 @@ storing guns, a deer hide, chronic wasting disease, ticks from a deer and aging 
 A fishing sweep (2026-12-12) puts `FISH` first: crappie, bluegill, hook sizes, casting, line weight, a pond, trotlines
 and jug lines, worms dug, kept and raised, minnows, walking on ice, a coyote's trap, skinning a raccoon, stretching a
 fur, crawfish and gigging frogs, each regulated way saying to check the state's rules.
+A knots and rigging sweep (2026-12-12) adds `KNOTS` after it: the taut-line hitch, square knot, figure eight,
+sheet bend, timber hitch, Prusik, joining ropes, a hammock, a slip knot, half hitches, a rope's end, the strongest
+rope and knot, nylon against polyester, paracord, working load limit, coiling, a rope to a tree, a knot that won't
+slip, and the rolling, cleat and butterfly (the bowline, clove and trucker's hitch stay core/bushcraft's lesson).
 
 Usual practice, said as such; his state's wildlife agency sets seasons, legal cartridges and traps. Read only.
 """
@@ -137,6 +141,104 @@ FISH = (
      "and its eyes shine; ease the gig (a pronged spear on a long pole) to within a few inches and strike quickly. "
      "Most states need a fishing or hunting license and set a season and a daily limit: check yours. Wear a life "
      "jacket in a boat. The hind legs are the meat: skinned, rolled in flour and fried, cooked through."),
+)
+
+# Knots and rope, checked after FISH (a knots and rigging sweep, 2026-12-12: 32 of 40 went to the model). The bowline,
+# clove hitch and trucker's hitch are core/bushcraft's lesson; these are the rest. A knot is never for climbing or
+# lifting a person: that's a course and rated gear.
+KNOTS = (
+    (r"\btaut[- ]?line hitch\b",
+     "A taut-line hitch makes an adjustable loop for guy lines: run the end around the stake, then make two turns "
+     "around the standing line inside the loop (toward the stake), then one more turn outside them, and pull snug. "
+     "Slide the knot up to tighten the line, down to loosen; it holds under tension."),
+    (r"\bsquare knot\b|\breef knot\b",
+     "A square (reef) knot: right over left and under, then left over right and under (\"right over left, left over "
+     "right\"); both ends come out on the same side. It's for tying a bundle or a bandage, not two ropes under load: "
+     "it slips or capsizes. For joining ropes, a sheet bend or a double fisherman's."),
+    (r"\bfigure[- ]?(?:of[- ])?(?:eight|8)\b",
+     "A figure-eight knot: a loop in the rope, the end passed around the standing part and back down through the loop, "
+     "making an 8: a stopper at a rope's end that won't jam. A figure-eight loop (on a bight, or the follow-through "
+     "around an anchor) is a strong fixed loop. Dress it neat with a few inches of tail."),
+    (r"\bsheet bend\b",
+     "A sheet bend joins two ropes, even of different sizes: make a bight (a U) in the thicker rope, pass the thinner "
+     "one's end up through it, around behind both legs of the bight, and tuck it under itself (not through the "
+     "bight). Both short ends on the same side. Doubled (two turns) for slick or very different ropes."),
+    (r"\btimber hitch\b",
+     "A timber hitch grips a log or pole to drag or lift it: pass the rope around the log, around its own standing "
+     "part, then twist the end around itself 3 to 5 times, and pull tight. It holds while pulled and falls loose "
+     "when slack. A half hitch a little up the log toward the pull keeps it straight for dragging."),
+    (r"\bprusik\b",
+     "A Prusik knot is a friction hitch that slides on a rope when loose and grips when loaded: a loop of thinner cord "
+     "wrapped around the main rope 3 times through itself. It's used for adjustable tarp ridgelines and holding loads "
+     "on a rope. For climbing or holding a person, learn it in person with rated cord: never from words alone."),
+    (r"\b(?:tie|join|connect)\w*\b[^?]*\btwo ropes\b|\b(?:join|connect)\w*\b[^?]*\bropes? together\b",
+     "Joining two ropes: a sheet bend for different sizes or quick work; a double fisherman's (each end tied around "
+     "the other rope in a double overhand) for a permanent join that won't slip; a figure-eight bend (a figure eight "
+     "in one end, followed back through by the other) for strong, easy-to-check work. Not a square knot under load."),
+    (r"\bknots?\b[^?]*\bhammocks?\b|\bhammocks?\b[^?]*\bknots?\b",
+     "Hanging a hammock: wide tree straps (1 inch or more) around the trees to protect the bark, at about 6 ft up and "
+     "15 ft apart, with the hammock hanging at about a 30 degree angle. On rope, a bowline or a timber hitch around "
+     "the tree and a slipped buntline or marlin hitch to the hammock, or a carabiner. Test it low, close to the ground."),
+    (r"\bslip ?knot\b",
+     "A slip knot: a loop in the rope, a bight of the standing part pulled through it, and the knot snugged: it slides "
+     "to close and pulls out when you tug the end. Handy to start a lashing or hold a bundle, never for a load or "
+     "around any person's or animal's neck."),
+    (r"\bhalf hitch(?:es)?\b",
+     "A half hitch: pass the end around a post or the standing part and through its own loop. One alone slips; two "
+     "half hitches in the same direction make a quick, secure finish (round turn and two half hitches is the classic "
+     "way to tie a rope to a post or ring)."),
+    (r"\bwhip\w*\b[^?]*\b(?:rope|end)\b|\b(?:keep|stop)\w*\b[^?]*\brope\b[^?]*\bfray\w*\b|\brope\b[^?]*\bfray\w*\b",
+     "Keeping a rope from fraying: nylon and polyester ends melt with a lighter or a hot knife (careful: molten "
+     "plastic burns) into a hard cap. Natural rope gets whipped: lay a loop of strong thread along the end, wrap it "
+     "tightly over the loop toward the end for about the rope's width, pass the end through the loop, and pull it under "
+     "the wraps; trim. Tape is the quick fix."),
+    (r"\b(?:what|which)\b[^?]*\b(?:rope|cordage)\b[^?]*\bstrong\w*\b|\bstrongest rope\b",
+     "Rope strength by fiber: Dyneema and Spectra (UHMWPE) are strongest for their size; nylon is strong and stretchy "
+     "(shock loads, towing); polyester is nearly as strong with little stretch and resists sun (tie-downs, "
+     "ridgelines); polypropylene is weak but floats; manila and sisal are weakest and rot. Use the working load "
+     "limit, not the breaking strength (ask \"what is working load limit?\"), and knots cut strength 30 to 50%."),
+    (r"\bnylon\b[^?]*\bpolyester\b|\bpolyester\b[^?]*\bnylon\b",
+     "Nylon or polyester rope: nylon stretches (15 to 25%), so it absorbs shocks (towing, anchoring, a dropped load) "
+     "but bounces and loses strength wet. Polyester barely stretches, keeps its strength wet and resists sun: better "
+     "for tie-downs, tarps, ridgelines and pulleys. Both melt-seal at the ends."),
+    (r"\bparacord\b",
+     "Paracord (550 cord): a nylon kernmantle cord rated about 550 lb breaking (a working load far less), with 7 inner "
+     "strands you can pull out for thread, fishing line or snares. Good for tarps, guy lines, bear bags, gear and "
+     "repairs; it stretches, so not for tensioned ridgelines or loads, and never for climbing. Buy real 550 (type "
+     "III); cheap \"paracord\" is weaker."),
+    (r"\bworking load limit\b|\bwll\b|\bbreaking strength\b",
+     "The working load limit (WLL) is the most a strap, chain, rope or shackle should ever carry in use, usually a "
+     "quarter to a fifth (or less) of its breaking strength, by its tag. Never load past it, and for a load "
+     "tie-down, the straps' working load limits together should add to at least half the load's weight (US DOT). "
+     "Knots, sharp edges, angles and wear cut it further."),
+    (r"\bcoil\w*\b[^?]*\brope\b",
+     "Coiling a rope: hold the end in one hand, and with the other make even loops across your palm (a butterfly or "
+     "over-under coil keeps it from kinking), leaving a long tail; wrap the tail around the coils a few times, push "
+     "a bight through the top and over, and pull tight. Hang it dry, out of the sun."),
+    (r"\b(?:tie|attach|secure)\w*\b[^?]*\brope\b[^?]*\b(?:to|around) (?:a |the )?trees?\b",
+     "Tying a rope to a tree: a round turn and two half hitches (quick and holds well), a bowline around the trunk for "
+     "a fixed loop, or a timber hitch for a pull. Pad the bark with a strap or a cloth (a tree strap is best) so the "
+     "rope doesn't girdle it, and keep it low for a load."),
+    (r"\bknot\b[^?]*\b(?:won'?t|doesn'?t|never|not) slip\b|\bnon[- ]?slip(?:ping)? knot\b",
+     "A loop that won't slip: a bowline (back it up with a stopper), a figure-eight loop (the most secure and easy to "
+     "check), or a double overhand (it jams). To a post: a round turn and two half hitches. A stopper knot on the "
+     "end (figure eight) keeps any knot from pulling out."),
+    (r"\bstrongest knot\b|\b(?:what|which) knot\b[^?]*\bstrong\w*\b",
+     "The strongest common knots keep the most of a rope's strength: a figure-eight loop or bend (about 75 to 80%), "
+     "the bowline (about 60 to 70%), the double fisherman's (about 65 to 70%). Any knot weakens a rope; a splice "
+     "keeps about 90%. Choose for the job and for one you can tie right every time."),
+    (r"\brolling hitch\b",
+     "A rolling hitch grips a pole or another rope when pulled along it: two turns around the pole crossing over the "
+     "standing part toward the pull, then a half hitch on the other side. It's for taking the load off a jammed line "
+     "or pulling along a spar; a Prusik is its loop version."),
+    (r"\bcleat hitch\b",
+     "A cleat hitch ties a boat's line to a cleat: one full turn around the cleat's base, then a figure eight over "
+     "the horns once or twice, then an underhand loop dropped over the last horn so the line lies parallel, pulled "
+     "tight. It releases fast. Don't pile on extra wraps."),
+    (r"\bbutterfly (?:knot|loop)\b|\balpine butterfly\b",
+     "An alpine butterfly makes a fixed loop in the middle of a rope that takes a pull in any direction: wrap the rope "
+     "around your hand three times, take the middle wrap over the others to the fingertips, then under all the others "
+     "back to your palm, and pull it out as the loop. For a ridgeline's mid-points or isolating a damaged section."),
 )
 
 RULES = (
@@ -719,11 +821,11 @@ RULES = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FISH`, fishing and trapping, first,
-    then `RULES`, the first that matches; a row
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FISH`, fishing and trapping, then
+    `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in FISH + RULES:
+    for pattern, answer in FISH + KNOTS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None
