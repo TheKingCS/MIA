@@ -137,6 +137,12 @@ ROUTES: tuple[tuple[str, re.Pattern, Callable], ...] = (
 )
 
 
+# a question, never a record he keeps by saying it (a workshop sweep, 2026-12-12: "how do I soundproof my workshop?"
+# read as "I sound..." and put up a card to set his brand's voice)
+_ASKING = re.compile(_START + r"(?:how|what|why|when|where|which|who|should|can|could|would|do|does|is|are|will)\b"
+                     r"|.*\?\s*$", re.I | re.S)
+
+
 def _kept():
     """The records he keeps by saying them (core/maker_spoken's readers), each with its tool: the sentence is the
     tool's when its reader reads it."""
@@ -150,12 +156,15 @@ def _kept():
 
 def route_for(words: str) -> Optional[tuple[str, dict]]:
     """Pure logic. The first route his whole sentence matches: (tool, its arguments), or None. After `ROUTES`, a
-    record he keeps by saying it ("the walnut bowl cures for 30 days": `_kept`) goes to its tool with his words."""
+    record he keeps by saying it ("the walnut bowl cures for 30 days": `_kept`) goes to its tool with his words;
+    a question (`_ASKING`) never does."""
     said = str(words or "").strip()
     for tool, pattern, arguments in ROUTES:
         found = pattern.match(said)
         if found:
             return tool, arguments(said, found)
+    if _ASKING.match(said):  # a question is never a record he keeps ("how do I soundproof my shop?", a sweep)
+        return None
     for tool, reader in _kept():
         if reader(said):
             return tool, {"words": said}

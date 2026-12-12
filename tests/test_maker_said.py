@@ -103,3 +103,16 @@ def test_a_maker_command_reaches_its_tool_through_the_turn():
     assert _own_tool_reply(context, "log 3 hours on the business today") == "Logged 3 hours."
     assert ran == [("log_business_hours", {"words": "log 3 hours on the business today"})]
     assert _own_tool_reply(context, "remind me to log 3 hours on the business") != "Logged 3 hours."
+
+
+@pytest.mark.parametrize("question", ["how do I soundproof my workshop?", "should I never say cheap in a listing?",
+                                      "what if the walnut bowl cures for 30 days?"])
+def test_a_question_is_never_a_record_he_keeps(question):
+    assert route_for(question) is None
+
+
+def test_soundproofing_is_no_brand_voice():
+    from core.maker_spoken import brand_params
+
+    assert brand_params("how do I soundproof my workshop") is None
+    assert brand_params("we sound warm and friendly") == {"voice": "warm and friendly"}

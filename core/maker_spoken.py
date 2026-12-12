@@ -206,9 +206,9 @@ _BRAND_PARTS = (
 def brand_params(words: str) -> Optional[dict]:
     """Pure logic. His brand in his words, part by part ("my business name is Walnut Hollow, our colours are green
     and cream, never say cheap"): {name, colours, fonts, voice, banned, logo, mark} as said, for `brand.set`; None
-    when no part is said."""
+    when no part is said. Each part is matched as whole words, so "how do I soundproof my shop?" says no voice."""
     said = str(words or "")
-    keys = "|".join(f"(?P<{k}>{p})" for k, p in _BRAND_PARTS)
+    keys = "|".join(f"(?P<{k}>\\b(?:{p})\\b)" for k, p in _BRAND_PARTS)  # whole words: "I soundproof" is no voice
     marks = list(re.finditer(keys, said, re.I))
     out = {}
     for i, found in enumerate(marks):
