@@ -4700,6 +4700,22 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # cooking over fire, coals and smoke (a fire cooking sweep, 2026-12-12: 31 of 40 went to the model);
+    # core/kitchen_making decides (`FIRE`); a brisket's or shoulder's hours stay their own tool
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:fix|restore|clean up|get rust off) (?:a )?rusty cast iron(?: pan| skillet)?|can (?:i|we|you) use soap on cast iron"
+        r"|how (?:do|can|should) (?:i|we|you) (?:cook|bake)(?: bread| biscuits)? (?:with|in) (?:a )?dutch oven (?:over|on|in) (?:a |the )?(?:fire|coals|campfire)|how many (?:coals|briquettes) (?:for|on) (?:a )?dutch oven"
+        r"|how (?:do|can|should) (?:i|we|you) cook (?:over|on) (?:a |an )?(?:camp ?fire|open fire|fire)|how (?:do|can|should) (?:i|we|you) (?:build|make|start) (?:a )?(?:cooking fire|fire pit for cooking)"
+        r"|what wood is (?:the )?best for cooking|how (?:do|can|should) (?:i|we|you) (?:cook|bake) (?:on|in) (?:a )?wood (?:cook ?stove|cookstove)(?: oven)?"
+        r"|how (?:do|can|should) (?:i|we|you) control the temperature (?:of|on) (?:a )?wood (?:cook ?stove|cookstove)|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:an? )?(?:earth|pit) oven"
+        r"|how (?:do|can|should) (?:i|we|you) roast (?:a )?(?:whole )?pig in the ground|how (?:do|can|should) (?:i|we|you) cook in (?:a )?pit|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?reflector oven"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?(?:hay ?box|retained[- ]heat|thermal|fireless) cooker|what(?:'s| is) (?:a )?(?:retained[- ]heat|hay ?box|fireless) cooker"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:bannock|hardtack|johnny ?cakes|hoe ?cakes)|how (?:do|can|should) (?:i|we|you) (?:cook|smoke|grill) (?:a )?(?:fish|salmon|trout) on (?:a )?plank"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?spit(?: for roasting)?|how (?:do|can|should) (?:i|we|you) make (?:cowboy )?coffee (?:over|on) (?:a )?(?:camp)?fire|how (?:do|can|should) (?:i|we|you) cook in foil (?:packets|packs)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:smoke meat in|build|make) (?:a )?smokehouse|what(?:'s| is) (?:the difference between )?cold smoking (?:vs\.?|and|or|versus) hot smoking"
+        r"|what (?:wood ?chips|wood|chunks) (?:for|to use for) smoking|how (?:do|can|should) (?:i|we|you) keep (?:my |the )?smoker(?:'s)? temperature (?:steady|stable|even)"
+        r"|how (?:do|can|should) (?:i|we|you) use (?:a )?charcoal chimney(?: starter)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # water caught, stored, moved and cleaned (a water sweep, 2026-12-12: 19 of 40 went to the model, and a UV filter
     # got the homemade sand filter); core/offgrid_rules decides (`WATER`)
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2477 files, 509,572 lines; 2477 files describe themselves; 26,247 of 26,393 classes and functions are documented.
+2478 files, 509,772 lines; 2478 files describe themselves; 26,250 of 26,396 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,386 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,514 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1150 files, 141,699 lines; 11,231 of 11,299 classes and functions documented
+1151 files, 141,771 lines; 11,234 of 11,302 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1497,6 +1497,7 @@
 - `tests/test_finance_manager.py`: Unit tests for core.finance_manager. parse_snapshot_content() is tested directly (pure, no filesystem I/O). FinanceManager itself is tested against a real tmp_path watched folder (isolating both the persisted-storage _DATA_DIR/_SNAPSHOTS_FILE, same monkeypatch pattern as test_journal_manager.py's is
 - `tests/test_finance_summary.py`: Finance #4, money on the phone: core/finance_summary.py's numbers, the /api/finance/summary endpoint, and the phone's money.js drawing the real Python output (under Node, skipped without it).
 - `tests/test_findings.py`: Findings (DEC-0052 step 3, core/findings.py): what MIA notices by putting apps together, with the records it came from, why it matters, a next step, and only Zac's chosen kinds unprompted.
+- `tests/test_fire_cooking_sweep.py`: A fire cooking sweep (2026-12-12): forty questions on cooking over fire, coals and smoke through whole turns; thirty-one had gone to the model.
 - `tests/test_firewood.py`: Firewood for the winter (core/firewood.py): cords read from his inventory (full cords, face cords and ricks at about a third), against his own winter figure (set with set_preparedness), what's short said; without his figure the usual range said as only that and his number asked for; a pile with no m
 - `tests/test_firewood_ask.py`: "About 4" answering her own "How many cords does a winter take you?" is kept as his winter's figure (core/firewood.answer_to_ask, brainstorm round 19), and "do I have enough firewood?" is her check's own words.
 - `tests/test_firewood_sweep.py`: A sweep of everyday firewood, wood heat and tool questions (2026-12-10): firewood dry enough, a cord, burning pine, splitting and stacking, creosote, lighting a wood stove, keeping it going all night, black stove glass and the extension cord a table saw needs had gone to the model, and "how do I sta

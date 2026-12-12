@@ -103,6 +103,7 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Fire cooking sweep (2026-12-12, Claude):** forty questions on cooking over fire, coals and smoke; thirty-one went to the model. Now `FIRE` in `core/kitchen_making.py` (checked first) answers them through a whole-sentence `making_food` route: cast iron rust and soap, Dutch oven coals, campfires, cooking wood, wood cookstoves, pit ovens, reflector ovens, haybox cookers, bannock, hardtack, johnnycakes, plank fish, spits, cowboy coffee, foil packets, smokehouses, cold and hot smoking, smoking woods, a steady smoker, a charcoal chimney. Charcoal and smoke answers name carbon monoxide. Jerky over a fire and boiling water without a pot stay with their lessons. Test: `tests/test_fire_cooking_sweep.py`.
 - **Water sweep two (2026-12-12):** 19 of 40 rain barrel, cistern, gravity, filter and water quality questions went
   to the model, and "how do I install a UV water filter?" got the homemade sand filter; now answered in
   code, the new ones by core/offgrid_rules.py's `WATER` (after `POWER`) through one `offgrid_rule` route, and

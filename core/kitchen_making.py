@@ -7,7 +7,10 @@ model). `making_food` answers by what his words ask (`RULES`, each needing its s
 first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
 slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
 thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
-sweep, 2026-12-11; and a butchering sweep, 2026-12-12, `MEAT`, checked first: scalding and resting a bird, a hog
+sweep, 2026-12-11; and a fire cooking sweep, 2026-12-12, `FIRE`, checked before all: rusty cast iron, soap on it, a
+Dutch oven over coals, a campfire, a cooking fire and its wood, a wood cookstove, a pit oven, a reflector oven, a haybox,
+bannock, hardtack, johnnycakes, plank fish, a spit, cowboy coffee, foil packets, a smokehouse, cold and hot smoking,
+smoking woods, a steady smoker and a charcoal chimney, carbon monoxide named; and a butchering sweep, 2026-12-12, `MEAT`, then: scalding and resting a bird, a hog
 butchered and scraped, hanging weight, fat in sausage, stuffing casings, curing a ham, curing salt and its dose,
 vacuum sealing, grinding, beef's and a hog's cuts, head cheese, a turkey, a duck, a goat, corned beef, pemmican,
 curing without a fridge (cold weather) and pastrami; and a dairy sweep, 2026-12-12, `DAIRY`, after `MEAT`: raw milk's
@@ -738,6 +741,114 @@ RULES = (
 
 # Butchering and meat, checked before RULES (a sweep, 2026-12-12: 24 of 40 meat questions went to the model). The
 # curing salt dose is the one the bacon row gives (curing salt #1, 1 level teaspoon per 5 lb, about 0.25%).
+# Cooking over fire, wood, coals and smoke, checked first (a fire cooking sweep, 2026-12-12: 31 of 40 went to the model).
+# Charcoal and smoke make carbon monoxide: never indoors, in a garage, a tent or a closed shed.
+_CO = "Charcoal and smoldering fires make carbon monoxide: only outdoors, never in a garage, tent or closed building."
+FIRE = (
+    (r"\brust\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\brust\w*\b",
+     "Rusty cast iron: scrub the rust off with steel wool or a wire brush (soak it in half vinegar, half water for "
+     "an hour or two first if it's heavy, no longer), rinse, dry it on the stove until it's bone dry, then wipe a thin "
+     "coat of oil all over, wipe off the excess, and bake it upside down at 450 to 500 F for an hour. Repeat 2 or 3 "
+     "times. Badly pitted pans still cook fine."),
+    (r"\bsoap\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\bsoap\b",
+     "Soap on cast iron: yes, a little modern dish soap is fine. It won't strip polymerized seasoning (old lye soaps "
+     "did). Never soak it or put it in the dishwasher; dry it right away on the stove and wipe on a thin coat of oil."),
+    (r"\bdutch oven\b[^?]*\b(?:fire|coals?|campfire|briquettes?)\b|\b(?:coals?|briquettes?)\b[^?]*\bdutch oven\b",
+     "A Dutch oven over coals: for baking at about 350 F, take the oven's diameter in inches, put that many briquettes "
+     "plus 3 on the lid and that number minus 3 underneath (a 12 inch oven: 15 on top, 9 below). Stews and boiling "
+     "want more heat below; bread and biscuits more on top. Turn the oven a quarter turn one way and the lid a quarter "
+     "the other every 15 minutes so it doesn't scorch. Wood coals run hotter: shovel a few at a time. Bread bakes in "
+     "about 30 to 40 minutes, on a trivet or parchment. " + _CO),
+    (r"\bcook\w*\b[^?]*\b(?:over|on) (?:a )?(?:camp ?fire|open fire|fire)\b|\bcampfire cook\w*\b",
+     "Cooking over a campfire: let it burn down to a bed of glowing coals (30 to 45 minutes of hardwood); flames burn "
+     "the outside raw-inside. Rake coals to one side for high heat and leave the other side lower, like a stovetop. "
+     "A grate on rocks, a tripod with a pot, or foil packets in the coals. Keep water and a shovel near, and a clear "
+     "10 ft circle."),
+    (r"\b(?:build|make|start)\w*\b[^?]*\bcooking fire\b|\bcooking fire\b|\bfire pit\b[^?]*\bcook\w*\b|\b(?:build|make)\w*\b[^?]*\bfire pit\b",
+     "A cooking fire: on bare ground or a ring of rocks (never river rocks: they can burst), in a pit 6 to 12 inches "
+     "deep, a long keyhole shape works best: the fire in the round end, and coals raked into the narrow end to cook "
+     "over, with a grate across it. Hardwood, built small and fed often. Away from overhanging branches, with water "
+     "and a shovel ready, and check for burn bans."),
+    (r"\b(?:best|what)\b[^?]*\bwoods?\b[^?]*\bcook\w*\b|\bwood\b[^?]*\bfor cooking\b",
+     "Wood for cooking: dry hardwoods: oak, hickory, maple, ash, beech and fruitwoods (apple, cherry) burn hot and "
+     "make lasting coals. Never resinous softwoods (pine, spruce: sooty, bitter), treated or painted wood, pallets "
+     "of unknown origin, or poison ivy vines."),
+    (r"\bwood (?:cook ?stove|cookstove|range)\b|\bcook ?stove\b",
+     "Cooking on a wood cookstove: small, split dry wood (kindling and wrist-thick pieces), fed often for an even "
+     "heat. The firebox side of the top is hottest, the far side simmers, so move pans rather than changing the "
+     "fire. The oven: open the oven damper (it routes heat around the oven) once the fire's going, and watch the "
+     "thermometer; about 350 F takes 30 to 45 minutes. Turn pans halfway, since the firebox side bakes faster. A "
+     "smaller, hotter fire for baking, a bigger bed of coals for long cooking. Close the damper before opening the "
+     "firebox door, and a CO alarm in the kitchen."),
+    (r"\b(?:earth|pit) oven\b|\bcook\w*\b[^?]*\bin a pit\b|\bpig\b[^?]*\bin the ground\b|\b(?:hangi|imu|kalua)\b",
+     "A pit or earth oven (a pig in the ground): dig a pit about 3 ft deep and big enough for the meat with a foot "
+     "round it, line it with rocks (not river rock), and burn hardwood in it for 3 to 4 hours until the rocks are "
+     "very hot. Rake out most coals, add a layer of wet leaves (banana, corn husks, or wet burlap), the meat wrapped "
+     "in foil and burlap, more leaves, then cover with a tarp and a foot of dirt so no steam escapes. A whole pig "
+     "takes 8 to 12 hours. Check it reaches 145 F (pork, rested) with a thermometer."),
+    (r"\breflector oven\b",
+     "A reflector oven: a box of shiny metal open on one side, with a shelf in the middle and slanted top and bottom "
+     "panels that reflect the fire's heat onto the food from both sides. Set it a foot or so from a high, steady fire "
+     "with flames (not coals), turning the pan halfway. Biscuits, bread and fish bake well. A foil-covered frame "
+     "works."),
+    (r"\b(?:hay ?box|retained[- ]heat|thermal|fireless) cook\w*\b|\bwonder ?bag\b",
+     "A haybox (retained-heat) cooker: bring a stew, beans, rice or grains to a full boil in a lidded pot for a few "
+     "minutes (10 to 15 for beans and meat), then nest it quickly in a box or cooler packed tight with hay, blankets "
+     "or foam all round, and leave it 2 to 8 hours to finish cooking in its own heat. It saves a lot of fuel. Keep "
+     "food above 140 F: reheat to a boil before serving if it has cooled."),
+    (r"\bbannock\b",
+     "Bannock: 2 cups flour, 1 tablespoon baking powder, 1/2 teaspoon salt and 2 tablespoons fat or oil, mixed with "
+     "about 3/4 cup water to a soft dough. Pat it 1/2 inch thick in a greased skillet over coals, 10 to 15 minutes a "
+     "side until it sounds hollow; or wrap it round a green stick and twist it over coals. Add berries or raisins."),
+    (r"\bhard ?tack\b",
+     "Hardtack: 2 cups flour, 1/2 to 3/4 cup water and a teaspoon of salt, kneaded stiff, rolled 1/2 inch thick, cut "
+     "into 3 inch squares, poked with holes, baked at 375 F for 30 minutes a side, then dried in a cooling oven. Kept "
+     "bone dry and airtight, it lasts years; soak it in coffee or soup to eat."),
+    (r"\bjohnny ?cakes?\b|\bhoe ?cakes?\b|\bash ?cakes?\b",
+     "Johnnycakes: 1 cup cornmeal, 1/2 teaspoon salt, a teaspoon of sugar, and about 1 1/4 cups boiling water (or milk) "
+     "stirred in to a thick batter that rests 10 minutes. Spoon onto a hot greased skillet, 1/4 inch thick, and fry "
+     "about 5 minutes a side until crisp and brown."),
+    (r"\bplank\b[^?]*\b(?:fish|salmon|trout)\b|\b(?:fish|salmon|trout)\b[^?]*\bplank\b",
+     "Plank-cooking fish: soak an untreated cedar, alder or oak plank an hour or more, nail or tie the fillet to it "
+     "skin side to the wood (or lay it on top for a grill), and prop it upright facing a hot fire, or set it on the "
+     "grill with the lid down, until the fish flakes at 145 F: about 15 to 25 minutes."),
+    (r"\bspit\b[^?]*\b(?:roast\w*|make|build|fire)\b|\b(?:rotisserie)\b[^?]*\bfire\b|\bspit[- ]roast\w*\b",
+     "A spit for roasting: two forked green hardwood posts (or metal stakes) driven either side of a bed of coals, a "
+     "straight green stick or steel rod through the meat, tied tight so it turns with the spit, set a foot or two "
+     "above the coals. Turn it every few minutes, keep the coals under the thick parts, and a drip pan below. Cook to "
+     "a safe internal temperature with a thermometer."),
+    (r"\bcoffee\b[^?]*\b(?:fire|campfire)\b|\bcowboy coffee\b",
+     "Cowboy coffee: bring water to a boil in a pot over the fire, take it off the heat, stir in about 2 tablespoons "
+     "of coarse grounds per cup, let it steep 4 minutes, then splash in a little cold water to settle the grounds and "
+     "pour slowly. A percolator or a pour-over cone on a mug works too."),
+    (r"\bfoil (?:packet|pack|dinner)s?\b|\bhobo (?:packet|dinner)s?\b",
+     "Foil packets: heavy-duty foil (or two layers), sliced vegetables and meat cut small and even, a little fat, salt "
+     "and herbs, sealed tight with a folded seam on top. Set on coals (not in flames) 15 to 25 minutes, turning once; "
+     "chicken until it reaches 165 F. Open them carefully: the steam burns."),
+    (r"\bsmokehouse\b",
+     "A smokehouse: a small wooden building (about 4 by 4 by 6 ft) with racks or hooks inside, fed by smoke from a "
+     "firebox set 10 ft or more away and downhill through a buried pipe or trench, so the smoke arrives cool. Cold "
+     "smoking (under about 90 F) is for cured meats and fish only: salt-cured first. Hot smoking cooks the meat. "
+     "Vents at the top, and keep the fire small and smoldering, never unattended. " + _CO),
+    (r"\bcold smok\w*\b|\bhot smok\w*\b",
+     "Cold smoking is smoke at under about 90 F for hours or days: it flavors but doesn't cook, so only for meat and "
+     "fish that are salt-cured first (bacon, ham, lox), cheese and nuts. Hot smoking is 165 to 275 F, cooking the food "
+     "as it smokes (brisket, ribs, chicken, fish), checked by a thermometer for a safe internal temperature."),
+    (r"\b(?:what|best|which)\b[^?]*\bwood(?: chips| chunks)?\b[^?]*\bsmok\w*\b|\bsmok\w*\b[^?]*\b(?:wood chips|chunks)\b",
+     "Woods for smoking: hickory and oak for beef and pork (strong), mesquite strongest (short smokes), apple and "
+     "cherry mild and sweet for poultry, pork and fish, pecan between, alder for salmon. Chunks for long smokes, chips "
+     "for short ones, dry and seasoned. Never softwoods, treated or painted wood."),
+    (r"\b(?:keep|hold|control)\w*\b[^?]*\bsmoker\b[^?]*\btemp\w*\b|\bsmoker\b[^?]*\btemp\w*\b[^?]*\b(?:steady|stable|control)\b",
+     "Keeping a smoker steady: control it with the bottom (intake) vent and leave the top vent mostly open; small "
+     "changes, then wait 15 minutes. Start with a full basket of unlit charcoal and a few lit coals on top (the minion "
+     "method) so it burns slowly for hours. A water pan steadies it, keep the lid shut, shelter it from wind, and "
+     "trust a probe thermometer at grate level, not the lid's. " + _CO),
+    (r"\bcharcoal chimney\b|\bchimney starter\b",
+     "A charcoal chimney starter: fill the top with charcoal, stuff two sheets of crumpled newspaper (or a fire "
+     "starter cube) under it, set it on the grill's grate and light the paper. In 15 to 20 minutes the top coals are "
+     "grey-ashed: pour them out carefully with a heat glove. No lighter fluid needed. " + _CO),
+)
+
 MEAT = (
     (r"\b(?:what|which) (?:temp\w*|heat)\b[^?]*\bscald\w*\b[^?]*\b(?:chickens?|birds?|poultry|turkeys?)\b|\bscald\w*\b"
      r"[^?]*\b(?:chickens?|birds?|poultry)\b[^?]*\b(?:temp\w*|how hot|for plucking)\b|\bhow (?:do|should|can) (?:i|we|you) "
@@ -973,10 +1084,11 @@ DAIRY = (
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (butchering and meat in `MEAT` first, then milk
+    """Pure logic. The preserving or making step his words ask about (cooking over fire, coals and smoke in `FIRE`
+    first, then butchering and meat in `MEAT`, then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in MEAT + DAIRY + RULES:
+    for pattern, answer in FIRE + MEAT + DAIRY + RULES:
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None
