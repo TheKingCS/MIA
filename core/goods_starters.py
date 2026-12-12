@@ -135,18 +135,18 @@ STARTERS: tuple[dict, ...] = (
     # of starts sold from a truck bed and at festivals, and garden decor beside them)
     {"id": "starts_3in_flat", "group": "Plants & garden goods", "name": "Plant starts, 3.5in pots (a flat of 18)",
      "category": "plants", "makes": 18, "makes_unit": "pots", "est_hours": 0.75,
-     "materials": "18 pcs Pot 3.5in square\n0.04 bale Potting mix 3.8cu ft bale\n24 seeds Seed\n18 pcs Plant label",
+     "materials": "18 pcs Pot 3.5in square\n10 qt Potting mix\n24 pcs Seed\n18 pcs Plant label",
      "tools": "72-cell plug trays, 18-count carry trays (reused), heat mat, shop lights, watering can",
      "steps": "Sow 1-2 seeds a cell in the plug tray, on heat\nThin to one when they're up\n"
               "Pot up into 3.5in pots at the first true leaves\nGrow on under lights or outside in a cold frame\n"
               "Harden off a week\nLabel each pot, price the flat",
-     "notes": "Set your price (one price for every 3.5in pot keeps the truck simple). The mix is about 550 pots "
-              "to a 3.8 cu ft bale; sow a third more seed than you'll sell. Selling plants can need a nursery "
+     "notes": "Set your price (one price for every 3.5in pot keeps the truck simple). A 3.8 cu ft compressed bale "
+              "fluffs to roughly 200 qt of mix (check the bag), about 20 flats; sow a third more seed than you'll sell. Selling plants can need a nursery "
               "licence: check yours (Compliance)."},
     {"id": "starts_cell_pack", "group": "Plants & garden goods", "name": "Plant starts, 6-cell packs (a flat of 12)",
      "category": "plants", "makes": 12, "makes_unit": "packs", "est_hours": 0.75,
-     "materials": "1 pcs Cell-pack insert 1206 (12 six-packs)\n0.03 bale Potting mix 3.8cu ft bale\n"
-                  "90 seeds Seed\n12 pcs Plant label",
+     "materials": "1 pcs Cell-pack insert 1206 (12 six-packs)\n5 qt Potting mix\n"
+                  "90 pcs Seed\n12 pcs Plant label",
      "tools": "1020 trays (reused), heat mat, shop lights",
      "steps": "Fill the insert and water\nSow 1-2 seeds a cell\nThin to one\nGrow on, harden off a week\n"
               "Label each pack",
