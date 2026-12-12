@@ -26,6 +26,11 @@ A field crop sweep (same day, `FIELD`, after the pond's): hay dried before balin
 an acre, grass hay against alfalfa, moldy hay, haylage and silage, field corn and its nitrogen, wheat, oats and
 barley, harvesting, threshing and winnowing by hand, sorghum, buckwheat, flax, popcorn, alfalfa and hemp, cover crops,
 crop rotation, storing grain and weevils, no-till, a broadcast seeder, a grain drill and grain moisture.
+A land and starting sweep (2026-12-12) puts `BUYING` first: what to check buying land, a perc test, mineral rights,
+easements (and conservation ones), a survey, zoning, floods, water rights, deed restrictions, raw land, financing and
+owner financing, a driveway's and power's cost (`_us_dollars`: US figures marked as such abroad), the first things
+on a new homestead, its layout and permaculture zones, an acre, the hardest part, a full-time job, money from it and
+land without restrictions.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -43,6 +48,145 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its own subject
 # the farm pond and raising fish (a pond sweep, 2026-12-11: each went to the model), checked before LAWN; a pond's
 # depth and its stocking numbers stay RULES' older rows
+
+def _us_dollars(text: str):
+    """Pure logic but for his country. An answer with US dollar figures: as written in the US, else each "$" written
+    "US$" with a note that the figures are American, never his own sign on a US figure (core/buying_prices' rule)."""
+    def say(context) -> str:
+        """The US figures, said for where he is."""
+        from core.region import country_of
+
+        try:
+            us = country_of(context) == "US"
+        except Exception:  # noqa: BLE001  no settings: the default region's
+            us = True
+        return text if us else text.replace("$", "US$") + " (Typical US figures; ask locally for yours.)"
+    return say
+
+
+# Buying land and starting out, checked first (a land and starting sweep, 2026-12-12: 31 of 40 land and start-up
+# questions went to the model). Rules vary by place: each says whose office has the answer.
+BUYING = (
+    (r"\b(?:look|check)\w* for\b[^?]*\bbuy\w*\b[^?]*\b(?:land|property|acreage|homestead)\b|\bbuy\w*\b[^?]*\b(?:land|"
+     r"acreage)\b[^?]*\b(?:look for|check|watch out)\b|\bland buying checklist\b",
+     "Buying land, what to check before you sign: water (a well's depth and yield nearby, water rights, a spring or "
+     "creek), the soil (a soil map and a perc test for a septic), legal access by a recorded easement or a public "
+     "road, a survey with marked corners, zoning and deed restrictions (animals, buildings, living in an RV while you "
+     "build), flood zone, power's distance, the road in winter, property taxes, mineral and timber rights, and the "
+     "neighbors' uses. Walk it in the wet season, and make the offer depend on the perc test, survey and title."),
+    (r"\bperc(?:olation)? tests?\b",
+     _us_dollars("A perc (percolation) test measures how fast water soaks into the soil where a septic drain field would go: holes "
+     "are dug, soaked, and the water's drop timed. Too slow (clay) or too fast (gravel over rock) and a standard septic "
+     "won't be permitted, or needs a costly mound or engineered system. It's done by a licensed tester or the health "
+     "department, about $500 to $2,000 with the permit. On raw land with no sewer, make the purchase depend on it.")),
+    (r"\bmineral rights?\b",
+     "Mineral rights are the right to what's under the land (oil, gas, coal, gravel, metals). In parts of the US they "
+     "can be sold apart from the surface, so the owner of them may be able to drill or mine with access across your "
+     "land. Ask the title company to search them, and whether they were \"severed\" from the surface; buying land "
+     "with them is worth more where drilling happens. Elsewhere the state often owns them."),
+    (r"\bconservation easements?\b",
+     "A conservation easement is a permanent legal limit on how land can be used, given or sold by an owner to a land "
+     "trust or the government to protect it (often no subdividing and limited new building), usually for a tax benefit. "
+     "It stays with the land forever, so read its terms before buying land under one: farming and a home are often "
+     "allowed, but not always where you'd put them."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\beasements?\b|\beasements?\b[^?]*\b(?:mean|work)\b",
+     "An easement is someone's right to use part of your land for a purpose: a neighbor's driveway across it, power "
+     "or pipeline lines, a utility's right of way. It stays with the land when it sells. Check the title search and "
+     "survey for every recorded easement before buying, and make sure the land you're buying has its own recorded, "
+     "legal access to a public road: landlocked land without one is hard to build on, finance or sell."),
+    (r"\b(?:land )?surveys?\b[^?]*\b(?:what|need|why)\b|\bwhat(?:'s| is) (?:a )?(?:land |property |boundary )?survey\b",
+     _us_dollars("A land survey by a licensed surveyor marks the property's corners and lines on the ground and shows them on a "
+     "map, with easements, encroachments (a neighbor's fence or shed over the line) and the true acreage. Get a new one "
+     "before buying rural land, about $500 to $3,000 or more by size and terrain: old fences are often not the line.")),
+    (r"\bzon(?:ing|ed)\b[^?]*\b(?:land|property|check|allow\w*|animals?|chickens?)\b|\b(?:check|find|look up)\b[^?]*\bzoning\b",
+     "Checking zoning: call or visit the county (or city) planning and zoning office with the parcel number, or look "
+     "it up on the county's GIS map online. Ask what the zone allows: homes, animals (and how many), outbuildings, "
+     "living in an RV or tiny house, a farm stand or home business, minimum lot size, and setbacks. Get answers in "
+     "writing. Also read the deed and any HOA covenants, which can be stricter than zoning."),
+    (r"\bflood\w*\b[^?]*\b(?:land|property|lot|acreage)\b|\b(?:land|property)\b[^?]*\bflood\w*\b|\bflood ?zones?\b",
+     "Checking if land floods: look it up on FEMA's Flood Map Service Center by address (in the US), or your "
+     "region's flood maps; ask the county and the neighbors; and walk it after heavy rain and in spring. Signs: debris "
+     "lines on trees and fences, silt, sedge and cattails in low spots, a creek's high banks. Building in a mapped "
+     "flood zone needs flood insurance with a mortgage and can limit where you build."),
+    (r"\bwater rights?\b",
+     "Water rights decide who may use a creek, spring, pond or groundwater. In the eastern US, owners along water "
+     "usually may use it reasonably (riparian rights); in the West, it's first in time, first in right: a creek on "
+     "the land may already belong to someone else's older right, and wells can need a permit. Check with the state's "
+     "water resources office and the title search before buying. Rainwater collection is limited in a few states."),
+    (r"\bdeed restrictions?\b|\b(?:covenants?|ccrs?|cc&rs?)\b[^?]*\b(?:land|property|what)\b",
+     "A deed restriction (covenant) is a rule written into the deed that binds every owner after: no mobile homes, a "
+     "minimum house size, no livestock or commercial use, fences of a certain kind. It can be stricter than zoning, "
+     "and an HOA can enforce its own. Read the deed and the title report before buying; the title company can pull "
+     "every recorded restriction."),
+    (r"\b(?:should|is it (?:smart|wise|good) to)\b[^?]*\bbuy\b[^?]*\braw land\b|\braw land\b[^?]*\b(?:pros?|cons?|worth|good idea)\b",
+     "Raw land is cheaper to buy, but everything costs extra: a driveway, power, a well, a septic, clearing, and a "
+     "home, often as much again as the land, and loans for it are harder to get (bigger down payments, shorter terms). "
+     "It's a good fit if you have time, cash or skills to build, and it lets you set it up your way. Land with a "
+     "house, well and septic is usually cheaper in the end. Check access, water, perc and zoning first."),
+    (r"\bfinanc\w*\b[^?]*\b(?:land|acreage|property|farm)\b|\b(?:land|farm) loans?\b",
+     "Financing land: most banks want 20 to 50% down for raw land and shorter terms than a house; local banks and "
+     "credit unions know rural land best. Other routes: a Farm Credit lender (rural land, farms), a USDA Farm Service "
+     "Agency loan for beginning farmers, owner financing from the seller, or a construction loan once there's a "
+     "plan to build. Paying cash for a small piece and building as you go keeps you out of debt."),
+    (r"\bowner financ\w*\b|\bseller financ\w*\b",
+     "Owner (seller) financing: the seller acts as the bank, you pay them monthly at an agreed rate and term, often "
+     "with a smaller down payment and no bank's approval. Use a real estate attorney to write it, record the deed "
+     "and note properly, and get a title search and survey anyway. Watch for a balloon payment, high rates, and a "
+     "\"contract for deed\" where you don't own it until the last payment."),
+    (r"\bdriveway\b[^?]*\b(?:cost|price|how much)\b|\b(?:cost|how much)\b[^?]*\bdriveway\b",
+     _us_dollars("A gravel driveway in the country runs about $15 to $50 a linear foot built (clearing, a base of large stone, "
+     "then crusher run on top, ditching and a culvert where it crosses a ditch, $500 to $3,000), more on slopes or "
+     "soft ground. A permit for the road entrance is often needed. A rough figure: a quarter-mile drive, $20,000 to "
+     "$65,000. Ask \"how much gravel for a driveway?\" for the stone.")),
+    (r"\b(?:run|bring|get)\w*\b[^?]*\b(?:power|electric\w*)\b[^?]*\bto\b[^?]*\b(?:land|property|lot|acreage|site)\b|"
+     r"\b(?:cost|how much)\b[^?]*\b(?:power|electric\w*)\b[^?]*\b(?:land|property|lot|acreage)\b",
+     _us_dollars("Running power to land: call the electric co-op or utility first; they quote it. Roughly $10,000 to $30,000 "
+     "for a few hundred feet, $15 to $50 or more a foot farther, more for underground; a new pole and transformer "
+     "add more. Some co-ops pay for the first few hundred feet. Far from the line, off-grid solar can cost less: ask "
+     "\"what does going off grid cost?\".")),
+    (r"\bwhat (?:should|do) (?:i|we) do first\b[^?]*\b(?:homestead|land|farm|property)\b|\bfirst (?:year|steps?|things?)\b"
+     r"[^?]*\b(?:homestead\w*|new land|new farm)\b",
+     "On a new homestead, in order: watch the land through a season before big changes (sun, water, wind, wet spots, "
+     "frost); set up water, a place to live and access; start a small garden and a few laying hens near the house; "
+     "fence before animals; plant fruit trees early (they take years). One new thing at a time, finished before the "
+     "next. Keep a notebook of what you see and what it cost."),
+    (r"\b(?:plan|design|lay)\w*\b[^?]*\bhomestead\b[^?]*\b(?:layout|plan|out)\b|\bhomestead layout\b",
+     "Laying out a homestead: what you visit daily goes closest to the house (the kitchen garden, herbs, hens, "
+     "compost), weekly ones farther (the orchard, small livestock, the barn), and the pasture, woodlot and wild areas "
+     "farthest. Keep the paths short between them, water by gravity where you can, buildings out of low frost pockets, "
+     "the garden in full sun, and the barn downhill and downwind of the house and well (100 ft from the well at "
+     "least). Draw it on a map before building."),
+    (r"\bpermaculture zon\w*\b|\bpermaculture zones?\b",
+     "Permaculture zones lay a homestead out by how often you go there: zone 0 the house; zone 1 daily (herbs, salad "
+     "greens, seedlings) by the door; zone 2 near (the orchard, hens, compost, perennials); zone 3 the main crops and "
+     "pasture; zone 4 semi-wild (woodlot, foraging); zone 5 left wild. The point is fewer steps for the work you do "
+     "most."),
+    (r"\bhomestead\w*\b[^?]*\b(?:one|1|an|half an?|1/2|two|2) acres?\b|\b(?:one|1|an) acre\b[^?]*\bhomestead\w*\b",
+     "Homesteading on an acre is very doable: a big garden (a quarter acre feeds a family much of the year), a dozen "
+     "hens, a few fruit trees and berries, bees, rabbits or meat birds, even 2 dwarf goats where zoning allows. What "
+     "it won't do is pasture a cow or grow your hay and grain: those you buy. Check the zoning for animals first."),
+    (r"\bhardest part\b[^?]*\bhomestead\w*\b|\bhomestead\w*\b[^?]*\b(?:hard|hardest|difficult|challeng\w*)\b",
+     "The hardest parts of homesteading, by those who do it: the time (animals need care every day, twice, in all "
+     "weather, so trips need a sitter), doing too much at once, money (it saves on food but rarely earns much early), "
+     "losses (animals die, crops fail), and the physical work. What helps: start small, add one thing a year, keep "
+     "records, and find neighbors and a mentor."),
+    (r"\bhomestead\w*\b[^?]*\b(?:full[- ]time job|working full[- ]time|a (?:day )?job|while working)\b|\b(?:full[- ]time job|working full[- ]time)\b[^?]*\bhomestead\w*\b",
+     "Homesteading around a full-time job: pick what runs itself between chores, morning and evening: hens with an "
+     "automatic door and big feeders and waterers, a garden on drip irrigation with a timer and deep mulch, fruit "
+     "trees and perennials, meat birds in a short batch. Leave daily milking and big projects for later. Batch the "
+     "weekend work, and keep a simple chore list."),
+    (r"\b(?:make|making|earn)\b[^?]*\bmoney\b[^?]*\bhomestead\w*\b|\bhomestead\w*\b[^?]*\b(?:income|make money|profit)\b",
+     "Money from a homestead usually comes from a few small streams, not one: eggs, meat birds, a farm stand, "
+     "baked goods or jams under cottage food law, plants and seedlings, honey, firewood, crafts, classes, or a "
+     "skill (welding, small engines, sawmilling). Start with what you already make well and what neighbors ask for, "
+     "track every cost, and price for your time. Ask \"what are the best bets for my homestead?\" for the figures."),
+    (r"\bfind\w*\b[^?]*\bland\b[^?]*\b(?:no|without|few)\b[^?]*\b(?:restrictions?|zoning|codes?)\b|\bunrestricted land\b",
+     "Land with few restrictions is usually rural, outside city limits and HOAs, in counties with little or no zoning "
+     "(parts of the rural South, Missouri, Arkansas, Texas and the Mountain West, for example). Search listings for "
+     "\"unrestricted\" or \"no HOA\", then confirm with the county planning office and read the deed: an ad's word "
+     "isn't enough. Building and septic codes usually still apply, even with no zoning."),
+)
+
 POND = (
     (r"\b(?:what|which|best)\b[^?]*\bfish\b[^?]*\b(?:stock|put)\b|\bstock\w*\b[^?]*\bpond\b[^?]*\bwith\b|\bwhen\b[^?]*"
      r"\bstock\w*\b[^?]*\bpond\b",
@@ -761,7 +905,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`POND`, the pond and its fish, then `FIELD`, hay and
+    """Pure logic. The rule of thumb his words ask about (`BUYING`, buying land and starting out, first; `POND`, the
+    pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
     and yard's, then `RULES`), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
@@ -775,9 +920,9 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in POND + FIELD + LAWN + RULES:  # the pond's, the field's, the lawn's first (2026-12-11)
+    for pattern, answer in BUYING + POND + FIELD + LAWN + RULES:  # buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
-            return answer
+            return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None
 
 

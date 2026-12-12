@@ -103,6 +103,13 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Land and starting sweep (2026-12-12):** 31 of 40 buying-land, starting-out and farm-business questions went to
+  the model; now answered in core/land_rules.py (`BUYING`, first: land checks, perc tests, mineral and water rights,
+  easements, surveys, zoning, floods, deed restrictions, raw land, financing, driveway and power costs (US figures
+  marked US$ abroad), first steps, layout, permaculture zones, an acre, the hard parts, a full-time job, income,
+  unrestricted land) and core/money_rules.py (farm tax ID, farm stand, selling meat, inspected processors,
+  insurance, a farm LLC, records, homestead exemption; US-only rules point abroad to the country's offices).
+  tests/test_land_and_starting_sweep.py.
 - **Fishing sweep (2026-12-12):** 18 of 40 fishing and trapping questions went to the model; now answered in
   core/woods_rules.py (`FISH`, checked first): crappie, bluegill, hook sizes, casting, line weight, fishing a pond,
   trotlines and jug lines, worms, minnows, walking on ice, a coyote trap, skinning a raccoon, stretching a fur,

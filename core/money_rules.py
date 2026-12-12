@@ -9,6 +9,9 @@ only where his country is the US, else his country's tax office), and selling eg
 food rules, by state); starting a side business and keeping its books; and (a sweep, 2026-12-03) retirement savings,
 a 401(k) and an IRA, debt or savings first, building credit and a good score, the house and the rent he can afford,
 making a budget, groceries, tipping and an LLC's cost (US figures only in the US).
+A land and starting sweep (2026-12-12) adds a farm as a business: a farm tax ID, a farm stand, selling meat, an
+inspected processor, farm insurance, a farm LLC, farm records and a homestead exemption (US rules only in the US,
+else `_FARM_ELSE`, the country's own offices).
 And (a second money sweep, 2026-12-11, the last rows) tax on side income asked any way, paying off debt faster and the
 snowball, a credit report and a freeze, compound interest, a Roth IRA and Roth or traditional, index funds and
 starting to invest, business deductions, a sinking fund, groceries, a homestead's costs, buying or leasing, escrow,
@@ -124,6 +127,9 @@ _QUARTERLY_ELSE = ("Your country's tax office sets its own dates and rates for s
 # (what his words ask, the answer or a function of (context, words)), checked in order; each needs its own subject
 _NOT_HIS_COUNTRY = ("That one's ruled by your country's own system: its tax or consumer agency has the figures for where "
                      "you live.")
+
+_FARM_ELSE = ("A farm's business rules (registration, tax numbers, selling meat, exemptions) are your country's and "
+              "region's own: your tax office and agriculture department have them.")
 
 RULES = (
     # personal money's rules of thumb (a sweep, 2026-12-03: each went to the model); US figures only in the US
@@ -437,6 +443,49 @@ RULES = (
      "successor trustee hands it out without probate, privately and often faster. You can change it any time. It only "
      "covers what's retitled into it (the deed, accounts). It costs more to set up than a will, and you still need a "
      "simple will alongside. Worth it with land in more than one state or a costly probate; a lawyer sets it up right."),
+    # a farm as a business (a land and starting sweep, 2026-12-12: each went to the model); US rules only in the US
+    (r"\bfarm (?:tax ?id|ein)\b|\b(?:tax ?id|ein)\b[^?]*\bfarm\b", _us_rule(
+     "A farm tax ID (US): an EIN comes free from the IRS online in minutes (search \"apply for an EIN\" on irs.gov); a "
+     "sole proprietor can use their Social Security number, but an EIN keeps it off forms. Many states also issue an "
+     "agricultural sales tax exemption number for farm inputs, from the state revenue department, which may need "
+     "proof of farm income. The USDA's Farm Service Agency gives a farm number for its programs.", _FARM_ELSE)),
+    (r"\bfarm stands?\b|\broadside stands?\b",
+     "A farm stand sells what you grow or make at the road: a table or small shed with prices posted, a cash box or "
+     "an honor box (and a payment app's QR code), shade, and a sign readable from a car. Fresh produce and eggs are "
+     "allowed in most places; baked and canned goods follow your cottage food rules; meat needs inspection. Check "
+     "zoning and the road setback, and restock it in the morning."),
+    (r"\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|chicken|poultry)\b[^?]*\b(?:legal\w*|license|rules?|law)\b|\b(?:legal\w*|rules? for|license to)\b[^?]*\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|poultry)\b", _us_rule(
+     "Selling meat (US): beef, pork, lamb and goat sold by the cut must be processed at a USDA-inspected plant (or a "
+     "state-inspected one for sales inside the state), labeled, and kept frozen; selling the live animal by the "
+     "share (a whole, half or quarter) before it's processed at a custom-exempt butcher is the common way around "
+     "it: the buyers own the animal. Poultry has an exemption for up to 1,000 or 20,000 birds a year by state rules. "
+     "Check your state's agriculture department for its rules and any license.", _FARM_ELSE)),
+    (r"\busda[- ]inspected\b|\binspected (?:processor|plant|butcher)\b|\bcustom[- ]exempt\b", _us_rule(
+     "A USDA-inspected processor has a federal inspector on site at slaughter, so its meat carries the USDA mark and "
+     "can be sold by the cut anywhere. A state-inspected plant's meat can be sold within that state. A custom-exempt "
+     "butcher processes your own animal for you (or for the people who bought it live by the share), marked \"not for "
+     "sale\". Book slots months ahead: inspected plants fill up, especially in fall.", _FARM_ELSE)),
+    (r"\bfarm insurance\b|\binsur\w*\b[^?]*\b(?:farm|homestead|livestock|farm stand)\b",
+     "Farm insurance: a homeowner's policy usually doesn't cover farming, selling, or livestock's liability. Ask an "
+     "agent who writes farm policies (a farm bureau or a rural insurer) about a hobby farm or small farm policy: the "
+     "house, barns and equipment, livestock, and liability for animals getting out and for customers on the land. "
+     "Selling at markets often needs product liability too (a few hundred a year for a small seller). Tell them "
+     "every animal and sale."),
+    (r"\bllcs?\b[^?]*\bfarm\b|\bfarm\b[^?]*\bllcs?\b", _us_rule(
+     "An LLC for a farm (US): it separates the farm's debts and lawsuits from your own house and savings, if you keep "
+     "its money in its own bank account and sign as the LLC. It's filed with your state (about $50 to $500, plus a "
+     "yearly fee in many), and a single-owner LLC's taxes are still filed on your own return. It doesn't replace "
+     "liability insurance. Worth it once you sell much or have customers on the land; ask an accountant.", _FARM_ELSE)),
+    (r"\b(?:keep|track)\w*\b[^?]*\bfarm\b[^?]*\brecords?\b|\bfarm (?:records?|bookkeeping|accounting)\b",
+     "Farm records: every sale and expense with its date (a spreadsheet or the Budget app does it), receipts kept, "
+     "and per enterprise if you can (eggs, meat birds, the garden), so you know which pays. Then each animal's "
+     "births, breeding, treatments and sales, and each crop's planting, yields and inputs. A mileage log for farm "
+     "trips. These make taxes, an ag exemption and decisions much easier."),
+    (r"\bhomestead exemption\b", _us_rule(
+     "A homestead exemption (US) lowers the property tax on your main home (and protects some of its value from "
+     "creditors in many states): a set amount or share of the home's value is exempt. You apply once with the county "
+     "assessor or property appraiser, usually by a spring deadline, for the house you live in. Older, disabled and "
+     "veteran owners often get more. It's not the same as farmland's agricultural valuation.", _FARM_ELSE)),
     (r"\b(?:farm|agricultural|ag) (?:tax )?(?:exemption|exempt|valuation|use)\b|\bag exemption\b", _us_rule(
      "A farm tax break (US) is set by your state and county: most have agricultural-use valuation, which taxes farmland "
      "at what it earns farming rather than its market value, often with a minimum acreage (like 5 or 10 acres) and "

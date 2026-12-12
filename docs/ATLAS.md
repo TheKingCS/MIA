@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2462 files, 506,353 lines; 2462 files describe themselves; 26,205 of 26,351 classes and functions are documented.
+2463 files, 506,675 lines; 2463 files describe themselves; 26,211 of 26,357 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,205 lines; 12,575 of 12,653 classes and functions documented
+908 files, 280,432 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1135 files, 140,661 lines; 11,190 of 11,258 classes and functions documented
+1136 files, 140,756 lines; 11,195 of 11,263 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1718,6 +1718,7 @@
 - `tests/test_lab_module.py`: Unit test for modules.lab.module.format_reading_row — pure formatting logic, no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test.
 - `tests/test_lab_page.py`: A course's labs (core/lab_page.py, web/course.html): the course page before and after he starts it (stages, the lab chosen with its sketch and wiring, checks passed), an unknown course, and the action that starts a course (`path.start`, core/path_actions.py), refused for one already started.
 - `tests/test_lab_push.py`: WP-12 (Q-100, DEC-0264): her merged changes are pushed to GitHub with the daily summary, only hers, never forced or rebased, held when anything else is waiting or GitHub has newer commits, and never from the test suite itself.
+- `tests/test_land_and_starting_sweep.py`: A land and starting sweep (2026-12-12): forty buying-land, starting-out and farm-business questions through whole turns; thirty-one had gone to the model.
 - `tests/test_land_need.py`: "How many acres do I need to be self-sufficient?" worked out for his household (core/land_need.py, a live sweep 2026-12-01): the food plan's vegetables and the hens in square feet, a whole diet at a quarter acre a person (or Ecology Action's biointensive figure), a woodlot for the cords he burns, go
 - `tests/test_land_options.py`: What his land could give him (core/land_options.py, DEC-0310): each resource MIA keeps (his well, his creek's fall and flow, his wind, his roof) said in numbers from the salvage builds' own sums; the ones she doesn't know asked for; the sun always; read from his own records; and the routes that brin
 - `tests/test_last_done.py`: "When did I last change the oil?" from his maintenance record, and "remind me in 2 hours to check the oven" with the clock worked out in code (core/reminders_view, the full sweep 2026-11-26). *(1 undocumented)*
