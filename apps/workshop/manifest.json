@@ -192,7 +192,10 @@
       "request.made": "act_within_grant",
       "request.dismiss": "act_within_grant",
       "dry.weigh": "act_within_grant",
-      "wood.link": "act_within_grant"
+      "wood.link": "act_within_grant",
+      "start_curing": "act_within_grant",
+      "start_drying": "act_within_grant",
+      "log_wood": "act_within_grant"
     },
     "outside": []
   },

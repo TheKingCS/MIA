@@ -8,8 +8,9 @@ wood lineage, experiments, the trend radar, classes, consignment, the brand chec
 
 How: each read tool answers from its module's `say` (facts assembled in code; the model only phrases them). A change
 that only touches his own records and is plain in his words (a request someone made, hours he worked, his weekly
-target, a sign-up he read out) runs through the screen's action kind (`core.assistant_correction_actions._run`:
-propose then approve, undoable); everything else is done on the screen's controls, where its fields are. Registered
+target, a sign-up he read out, a cure or drying timer, a class, a debrief, a tree, an experiment: `_spoken`, read by
+core/maker_spoken) runs through the screen's action kind (`core.assistant_correction_actions._run`: propose then
+approve, undoable); consignment and the brand kit are cards for his yes, as on the screen. Registered
 with `register_maker_extras_tools(registry)` beside the other business tools.
 """
 
@@ -85,11 +86,47 @@ def _add_signup(context, arguments: dict) -> str:
                                         "where": str(arguments.get("where") or "")})
 
 
+def _spoken(kind: str, reader, example: str, product: bool = False, ask_first: bool = False):
+    """A tool that keeps one of the maker's records from his sentence (core/maker_spoken, a day test, H-0105): the
+    sentence read in code into `kind`'s params (a product named found among his products, as said or in the singular), then run as the screen's
+    press (records only, undoable) or, for `ask_first` kinds, put up as a card for his yes; how to say it when the
+    sentence isn't one."""
+    def handler(context, arguments: dict) -> str:
+        """Reads his words into the action's params and runs or proposes it."""
+        from core.assistant_correction_actions import _run
+
+        words = _said(arguments, "words")
+        params = reader(words)
+        if not params:
+            return f"Say it like \"{example}\"."
+        if product:
+            from core.assistant_maker_actions import _product_id
+
+            named = params.pop("product")
+            pid, ask = _product_id(context, named)
+            for single in (named[:-1], named[:-2]) if named.lower().endswith("s") else ():  # "4 birdhouses", "boxes"
+                if not ask:
+                    break
+                pid, again = _product_id(context, single)
+                ask = again and ask
+            if ask:
+                return ask
+            params["product_id"] = pid
+        if ask_first:
+            from core.assistant_maker_actions import _card
+
+            return _card(context, kind, params)
+        return _run(context, kind, params)
+    handler.__doc__ = f"Keeps `{kind}` from his words (core/maker_spoken)."
+    return handler
+
+
 def register_maker_extras_tools(registry: AssistantActionRegistry) -> None:
     """Registers the maker extras' tools (domain business): cure_dry_status, customer_requests, channel_profit,
     where_we_will_be, event_lessons, wood_story, experiments_status, season_trends, classes_status,
     consignment_status, brand_check, business_hours (read), and log_request, log_business_hours,
-    set_business_hours_target, add_signup (records only). season_trends answers what to make for a season or a holiday, never crops (best_bets's), each description
+    set_business_hours_target, add_signup, start_curing, start_drying, add_class, keep_debrief, log_wood and
+    start_experiment (records only, read by core/maker_spoken), and leave_on_consignment and set_brand (cards). season_trends answers what to make for a season or a holiday, never crops (best_bets's), each description
     saying so."""
     s = {"type": "string"}
     words = {"question": {**s, "description": "the person's words"}}
@@ -149,3 +186,37 @@ def register_maker_extras_tools(registry: AssistantActionRegistry) -> None:
          {"words": {**s, "description": "the person's words"}, "name": {**s, "description": "their name"},
           "where": {**s, "description": "where they signed up"}}, _add_signup,
          ("add to my list", "signed up at the booth", "to my mailing list", "add to the newsletter"), "words")
+    # the records her answers say to keep by voice (a day test, H-0105: no tool did them); each read in code
+    from core import maker_spoken as spoken
+
+    said = {"words": {**s, "description": "the person's words, whole"}}
+    tool("start_curing", "Start a cure timer on a finished piece (\"the walnut bowl cures for 30 days\").", said,
+         _spoken("cure.start", spoken.cure_params, "the walnut bowl cures for 30 days"),
+         ("cures for", "start curing", "needs to cure"), "words")
+    tool("start_drying", "Start tracking green wood drying by weight (\"start drying an osage stave, 2400 grams\").",
+         said, _spoken("dry.start", spoken.dry_params, "start drying an osage stave, 2400 grams"),
+         ("start drying",), "words")
+    tool("leave_on_consignment", "Pieces left at a shop on consignment, with the shop's cut (\"I left 4 walnut spoons "
+         "at the gallery, they take 30%\"). A card for his yes.", said,
+         _spoken("consign.place", spoken.consign_params, "I left 4 walnut spoons at the gallery, they take 30%",
+                 product=True, ask_first=True), ("left at the gallery", "on consignment at", "dropped off at"), "words")
+    tool("add_class", "Set up a class he teaches (\"add a spoon carving class on 2027-01-16, 6 seats, $65\").", said,
+         _spoken("class.add", lambda w: spoken.class_params(w), "add a spoon carving class on 2027-01-16, 6 seats, $65"),
+         ("add a class", "carving class on", "set up a class"), "words")
+    tool("keep_debrief", "How the last market day went, in his words, kept with its numbers (\"the market went well, "
+         "sold out of spoons\").", said,
+         _spoken("debrief.add", spoken.debrief_params, "the market went well, sold out of spoons by noon"),
+         ("the market went", "the fair went", "the show went"), "words")
+    tool("log_wood", "Log a tree or log he cut, where it grew and when (\"log a walnut from the creek bank, cut in "
+         "March\").", said, _spoken("wood.log", lambda w: spoken.wood_params(w),
+                                    "log a walnut from the creek bank, cut in March"),
+         ("from the creek", "log a walnut", "log a tree"), "words")
+    tool("start_experiment", "Start a small-batch experiment on one of his products (\"start an experiment: 5 "
+         "mushroom stakes for 30 days\").", said,
+         _spoken("experiment.start", spoken.experiment_params, "start an experiment: 5 mushroom stakes for 30 days",
+                 product=True), ("start an experiment", "small batch experiment"), "words")
+    tool("set_brand", "Save his brand kit from his words: business name, colours, fonts, voice, words never used, "
+         "logo, maker's mark. A card for his yes.", said,
+         _spoken("brand.set", spoken.brand_params, "my business name is Walnut Hollow, our colours are green and "
+                 "cream, never say cheap", ask_first=True), ("business name is", "our colours are", "never say"),
+         "words")

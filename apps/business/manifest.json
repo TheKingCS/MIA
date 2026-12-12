@@ -341,7 +341,12 @@
       "log_request": "act_within_grant",
       "log_business_hours": "act_within_grant",
       "set_business_hours_target": "act_within_grant",
-      "add_signup": "act_with_approval"
+      "add_signup": "act_with_approval",
+      "leave_on_consignment": "act_with_approval",
+      "add_class": "act_within_grant",
+      "keep_debrief": "act_within_grant",
+      "start_experiment": "act_within_grant",
+      "set_brand": "act_with_approval"
     },
     "outside": []
   },

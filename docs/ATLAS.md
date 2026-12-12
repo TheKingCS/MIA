@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2567 files, 534,209 lines; 2567 files describe themselves; 27,570 of 27,716 classes and functions are documented.
+2569 files, 534,610 lines; 2569 files describe themselves; 27,587 of 27,733 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-948 files, 300,795 lines; 13,557 of 13,635 classes and functions documented
+949 files, 301,101 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -492,6 +492,7 @@
 - `core/maker_marketing.py`: Marketing from his own records (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Selling"): the "where we'll be this month" post, restock notes to regulars, the booth sign-up list, and a monthly newsletter draft. Every word to another person is a draft: posts go through his approval, emails through
 - `core/maker_requests.py`: The customer requests log (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Making"): "someone asked for a dragon staff" is demand. Each thing asked for is one record with every ask (when, who if he said, where it came from); the same thing asked again adds an ask, so the counts add up. At `WORTH_M
 - `core/maker_said.py`: The maker business's everyday sentences answered by their own tools, in code (a day test on sample data, Zac 2026-12-12: "fix the business tool problems yourself", docs/HANDOFFS/H-0105). Of 42 sentences from a maker's day only six reached her code; with about forty business tools beside the rest, th
+- `core/maker_spoken.py`: The maker business's records he keeps by saying them, read in code (a day test, docs/HANDOFFS/H-0105: her answers said "say 'the walnut bowl cures for 30 days'" and seven more like it, with no voice tool to do them, against DEC-0125's both ways on every device). Each reader turns his sentence into t
 - `core/maker_store.py`: The small household store the maker extras share (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6): cure and dry timers, customer requests, profit settings, the booth sign-up list, debriefs, wood lineage, experiments, classes, consignment, the brand kit and the hours guard each keep their own JSON f
 - `core/maker_trends.py`: The trend radar (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Product development"): the seasons that sell his kinds of goods, with the lead time to make stock for each, and World Intelligence watches it can propose for rising interest.
 - `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a wine cap bed, forcing shiitake, lion's mane, a green (Trichoderma) bag, milling f
@@ -1253,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1197 files, 146,905 lines; 11,569 of 11,637 classes and functions documented
+1198 files, 147,000 lines; 11,574 of 11,642 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1840,6 +1841,7 @@
 - `tests/test_maker_marketing.py`: Marketing from his records (core/maker_marketing.py): the "where we'll be" post from market days and accepted festivals, restock notes drafted to past buyers (never sent), the booth sign-up list, and the newsletter draft.
 - `tests/test_maker_requests.py`: The customer requests log (core/maker_requests.py): the same thing asked again adds up, three asks make it worth making (said once through the gate), a matching recipe is linked, asks from engagement aren't doubled, and requests close as made or dismissed.
 - `tests/test_maker_said.py`: The maker business's everyday sentences reach their own tools in code (core/maker_said.py; a day test, docs/HANDOFFS/H-0105).
+- `tests/test_maker_spoken.py`: The maker's records kept by saying them, read in code (core/maker_spoken.py; a day test, docs/HANDOFFS/H-0105).
 - `tests/test_maker_store.py`: The maker extras' shared store (core/maker_store.py): records by id in named lists, settings, kept in the household's folder through the atomic write, a damaged file starting empty, and one store kept on the context.
 - `tests/test_maker_trends.py`: The trend radar (core/maker_trends.py): the seasons that sell his kinds of goods with their dates and lead times (general knowledge, said as general), matched to his own recipes and products, and a World Intelligence watch only proposed, with his chosen words, as a card for his yes.
 - `tests/test_manage_mission_skills_dialog.py`: Unit tests for gui.manage_mission_skills_dialog's pure format_skill_reward_row() function, same style as tests/test_manage_project_skills_dialog.py (no Qt event loop, no fixtures).

@@ -7,7 +7,8 @@ The maker business's everyday sentences answered by their own tools, in code (a 
 six reached her code; with about forty business tools beside the rest, the model had to pick the right one each time.
 
 `said(context, words)` matches his words against `ROUTES` (each anchored to the whole sentence, so a word in passing
-never sets one off) and runs the first whose tool is registered, with the arguments that tool takes: his words as
+never sets one off), then the records he keeps by saying them (core/maker_spoken: a cure, drying wood, consignment,
+a class, a debrief, a tree, an experiment, his brand), and runs the first whose tool is registered, with the arguments that tool takes: his words as
 its question or words, nothing, or the parts read out of them (a piece and its buyer for a hold, the piece for a
 post; a Reddit or TikTok post is the same draft, handed to him as a package, never posted by MIA). It returns the tool's reply, or None for the model. A tool that changes something still puts up its card for
 his yes (holds, syncing, posts, sales); only the tools' own records-only steps (a listing he took down, hours logged,
@@ -136,13 +137,28 @@ ROUTES: tuple[tuple[str, re.Pattern, Callable], ...] = (
 )
 
 
+def _kept():
+    """The records he keeps by saying them (core/maker_spoken's readers), each with its tool: the sentence is the
+    tool's when its reader reads it."""
+    from core import maker_spoken as spoken
+
+    return (("start_curing", spoken.cure_params), ("start_drying", spoken.dry_params),
+            ("leave_on_consignment", spoken.consign_params), ("add_class", spoken.class_params),
+            ("keep_debrief", spoken.debrief_params), ("log_wood", spoken.wood_params),
+            ("start_experiment", spoken.experiment_params), ("set_brand", spoken.brand_params))
+
+
 def route_for(words: str) -> Optional[tuple[str, dict]]:
-    """Pure logic. The first route his whole sentence matches: (tool, its arguments), or None."""
+    """Pure logic. The first route his whole sentence matches: (tool, its arguments), or None. After `ROUTES`, a
+    record he keeps by saying it ("the walnut bowl cures for 30 days": `_kept`) goes to its tool with his words."""
     said = str(words or "").strip()
     for tool, pattern, arguments in ROUTES:
         found = pattern.match(said)
         if found:
             return tool, arguments(said, found)
+    for tool, reader in _kept():
+        if reader(said):
+            return tool, {"words": said}
     return None
 
 

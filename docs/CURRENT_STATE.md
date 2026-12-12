@@ -14,8 +14,9 @@ own emergencies (trapped in a machine or grain bin, lightning, floods, falls and
 suicide, insulin): 59 phrasings that used to get nothing, kept in its never-miss test; a wet basement stays
 home_urgent's. Sweeps of salvage, survival, trouble, water, power and garden questions put most everyday questions
 on her own answers (tests/test_*_sweep.py). The business and content tools from his Artisan Homestead session had a
-day's test on sample data (docs/HANDOFFS/H-0105): they work, but most of them aren't reached by voice; whether
-Claude fixes that or that session does waits on Zac. The two-PC drive test passes in the VM.
+day's test on sample data (docs/HANDOFFS/H-0105): they work, but most of them weren't reached by voice. Zac
+(2026-12-12): "fix the business tool problems yourself"; all of them are fixed (master merged into this branch first:
+its DEC-0304 became DEC-0311). 40 of the day's 42 sentences now reach their tools in code (core/maker_said). The two-PC drive test passes in the VM.
 Later the same day: minor first aid, firewood and wood heat, cleaning and cooking sweeps took about 50 more
 everyday questions to her own answers. Three gaps in the emergency floor were closed on the way (a vehicle smoking
 or an appliance smelling of burning; a fire said to be spreading after a stove question; fumes breathed in after
@@ -29,8 +30,7 @@ by saying she can't place the call and giving the number at once. Run the other 
 everyday sweep raised two false alarms (a lit wood stove, a curing-salt ppm reading), both quiet now. Two more
 salvage builds (DEC-0310), each with a tool, a four-stage walkthrough, a Salvage tab entry and a junk-pile match: a
 solar food dryer (core/solar_dryer.py, core/salvage_dryer_path.py) and a root cellar from a buried drum, trash can
-or old chest freezer (core/root_cellar.py, core/salvage_cellar_path.py). Still open: Zac's answer on whether Claude
-fixes the business day test's findings (docs/HANDOFFS/H-0105) or hands them to the Artisan Homestead session.
+or old chest freezer (core/root_cellar.py, core/salvage_cellar_path.py). The business day test's findings (docs/HANDOFFS/H-0105) are fixed (2026-12-12).
 
 **Planned (2026-12-09): MIA OS on a drive he carries (DEC-0308).** Everything of his and hers on the USB drive she starts from, nothing on the PC it's plugged into but his own project devices; the disk's lock and her data key move off the PC's TPM onto a passphrase and the drive's own key. Waiting on his answers: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §6.
 

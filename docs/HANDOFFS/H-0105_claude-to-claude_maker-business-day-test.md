@@ -85,6 +85,29 @@ No file of the maker session's was changed. The scripts are in the engine sessio
 The maker files are the business session's. This is a report, not a change: the fixes are for whichever session Zac
 gives them to.
 
+## Resolution (2026-12-12)
+
+Zac: "fix the business tool problems yourself". Claude merged master into the engine branch (master's DEC-0304,
+the business skin, became DEC-0311; this report became H-0105 beside master's H-0104) and fixed each item:
+
+1. core/maker_said.py routes 40 of the 42 sentences to their tools by the whole sentence, with the arguments each
+   takes; "draft a reply to the lady..." and "mark that message handled" need to know which message, so the model
+   keeps them. A command ("log 3 hours on the business today") reaches its tool; "remind me to..." stays a reminder.
+2. Typed sales with or without a colon (assistant_maker_actions.typed_sales), " / " and ";" between them.
+3. event_intake reads "going to / selling at the X", "on the 20th" and "from 9 to 4"; the name is never the place;
+   "the" stays in the place; "this one" names nothing; "the event's name" said once.
+4. "Where we'll be" counts the "(selling)" days on the calendar.
+5. Eight voice tools (start_curing, start_drying, leave_on_consignment, add_class, keep_debrief, log_wood,
+   start_experiment, set_brand), each sentence read in code (core/maker_spoken.py); consignment and the brand kit
+   are cards, the rest records only and undoable; tiers in the business and workshop manifests.
+6. best_bets and season_trends each say which questions are theirs; "what should I make for christmas?" is
+   season_trends' in code.
+7. One full stop on cards, "sold" said once, counts in the right number (and on the Maker Desk's tiles), the fee
+   note in words, "too" and "as well" off a request, "wanted a X" and "a request for X" read.
+8. tests/live_model_check's context has the business books and the festival finder.
+
+Tests: tests/test_maker_day_fixes.py, tests/test_maker_said.py, tests/test_maker_spoken.py.
+
 ## Acceptance criteria
 
 The same day run again gives:
