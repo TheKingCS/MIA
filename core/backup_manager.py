@@ -155,10 +155,12 @@ class BackupError(Exception):
 
 @dataclass
 class BackupResult:
-    """How a backup went: whether it passed, the errors if not, and the file it was written to."""
+    """How a backup went: whether it passed, the errors if not, the file it was written to, and the files left out
+    because another program held them locked (`skipped`, archive names)."""
     passed: bool
     errors: list[str] = field(default_factory=list)
     destination: Optional[Path] = None
+    skipped: list[str] = field(default_factory=list)  # files that couldn't be read (locked by another program)
 
 
 @dataclass
@@ -184,15 +186,56 @@ def is_backup_encrypted(path: Path) -> bool:
     return header == _MAGIC
 
 
+def _in_browser_profile(relative: Path) -> bool:
+    """Pure logic. Whether a path under data/ is inside a browser profile (core/browser: profiles/<id>/browser/profile,
+    browser/<person>/profile). Those are left out of a backup (2026-12-12): Edge holds their files locked while it
+    runs, which failed every nightly backup with the everyday browser open (DEC-0196), and their saved sign-ins are
+    sealed to this Windows account, so they couldn't be restored anywhere else; a restore keeps the live ones."""
+    parts = relative.parts
+    return "browser" in parts and "profile" in parts[parts.index("browser") + 1:]
+
+
+def _browser_profiles(data_dir: Path) -> list[Path]:
+    """The browser profile folders under `data_dir`, as paths relative to it (outermost only)."""
+    if not data_dir.exists():
+        return []
+    found = sorted(p.relative_to(data_dir) for p in data_dir.rglob("profile")
+                   if p.is_dir() and _in_browser_profile(p.relative_to(data_dir)))
+    return [p for p in found if not any(q != p and q in p.parents for q in found)]
+
+
+def _put_back_browser_profiles(kept: Optional[Path], live_profiles: list[Path]) -> None:
+    """The live browser profiles a restore set aside, moved back into data/ (over any an older backup brought); the
+    holding folder is removed only once it's empty, so a failure leaves them there, logged, never deleted."""
+    if kept is None:
+        return
+    for relative in live_profiles:
+        held = kept / relative
+        if not held.exists():
+            continue
+        try:
+            if (_DATA_DIR / relative).exists():
+                shutil.rmtree(_DATA_DIR / relative)
+            (_DATA_DIR / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(held), str(_DATA_DIR / relative))
+        except OSError:
+            log.exception("A browser profile set aside for the restore is still in %s", held)
+    if not any(p.is_file() for p in kept.rglob("*")):
+        shutil.rmtree(kept, ignore_errors=True)
+
+
 def create_backup(destination_path: Path, passphrase: Optional[str] = None, config=None) -> BackupResult:
     """Build a backup archive at destination_path, encrypted if `passphrase` is given.
     `config` resolves external content directories (trip photos, trail
     maps, lite captures) to include — omit to back up config+data only,
-    same as before this parameter existed."""
+    same as before this parameter existed. The browser profiles are left
+    out, and a locked file is left out and named in the result's
+    `skipped` (logged) instead of failing the backup (2026-12-12)."""
     destination_path = Path(destination_path)
 
+    skipped: list[str] = []
     try:
-        zip_bytes = _build_zip_bytes(config)
+        zip_bytes = _build_zip_bytes(config, skipped)
     except OSError as exc:
         return BackupResult(passed=False, errors=[f"Could not read config/data to back up: {exc}"])
 
@@ -207,11 +250,13 @@ def create_backup(destination_path: Path, passphrase: Optional[str] = None, conf
         return BackupResult(passed=False, errors=[f"Could not write backup file: {exc}"])
 
     log.info("Created backup at %s%s", destination_path, " (encrypted)" if passphrase else "")
-    return BackupResult(passed=True, destination=destination_path)
+    if skipped:
+        log.warning("The backup left out %d file(s) another program held open, the first %s", len(skipped), skipped[0])
+    return BackupResult(passed=True, destination=destination_path, skipped=skipped)
 
 
-def _build_zip_bytes(config=None) -> bytes:
-    """The whole backup as zip bytes, in memory: a manifest (app, manifest version, when), config.json, everything under data/ (as data/...), and each external content folder the config names (as content/<name>/...)."""
+def _build_zip_bytes(config=None, skipped: Optional[list] = None) -> bytes:
+    """The whole backup as zip bytes, in memory: a manifest (app, manifest version, when), config.json, everything under data/ (as data/...) but the browser profiles (`_in_browser_profile`), and each external content folder the config names (as content/<name>/...). A file another program holds locked is left out and its name added to `skipped` (2026-12-12: one locked file had failed the whole backup); config.json that can't be read still fails it."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         manifest = {
@@ -224,18 +269,25 @@ def _build_zip_bytes(config=None) -> bytes:
         if _CONFIG_FILE.exists():
             zf.write(_CONFIG_FILE, arcname="config.json")
 
+        def add(file_path: Path, arcname: str) -> None:
+            """One file into the archive; a locked one is noted in `skipped` instead."""
+            try:
+                zf.write(file_path, arcname=arcname)
+            except PermissionError:
+                if skipped is not None:
+                    skipped.append(arcname)
+
         if _DATA_DIR.exists():
             for file_path in _DATA_DIR.rglob("*"):
-                if file_path.is_file():
-                    arcname = "data/" + str(file_path.relative_to(_DATA_DIR))
-                    zf.write(file_path, arcname=arcname)
+                relative = file_path.relative_to(_DATA_DIR)
+                if file_path.is_file() and not _in_browser_profile(relative):
+                    add(file_path, "data/" + str(relative))
 
         for archive_name, content_dir in _resolve_external_content_dirs(config):
             if content_dir.exists():
                 for file_path in content_dir.rglob("*"):
                     if file_path.is_file():
-                        arcname = f"content/{archive_name}/" + str(file_path.relative_to(content_dir))
-                        zf.write(file_path, arcname=arcname)
+                        add(file_path, f"content/{archive_name}/" + str(file_path.relative_to(content_dir)))
 
     return buffer.getvalue()
 
@@ -259,6 +311,8 @@ def restore_backup(source_path: Path, passphrase: Optional[str] = None, config=N
     couldn't be read is cleared (core/data_recovery.recovered). The
     restored config notes when (`sync.restored_at`, `_mark_restored`), so a
     linked phone's next sync takes this computer's copies (REQ-IMP-005).
+    The live browser profiles, which backups leave out, are set aside and
+    put back (`_put_back_browser_profiles`), never replaced or lost.
     """
     source_path = Path(source_path)
 
@@ -314,13 +368,20 @@ def restore_backup(source_path: Path, passphrase: Optional[str] = None, config=N
         data_recovery.recovered()  # what couldn't be read is back
 
         staged_data = staging_dir / "data"
-        if _DATA_DIR.exists():
-            shutil.rmtree(_DATA_DIR)
-        if staged_data.exists():
-            shutil.copytree(staged_data, _DATA_DIR)
-        else:
-            _DATA_DIR.mkdir(parents=True, exist_ok=True)
-
+        live_profiles = _browser_profiles(_DATA_DIR)  # backups leave them out: the live ones stay (2026-12-12)
+        kept = Path(tempfile.mkdtemp(prefix="mia_restore_browser_")) if live_profiles else None
+        try:
+            for relative in live_profiles:
+                (kept / relative).parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(_DATA_DIR / relative), str(kept / relative))
+            if _DATA_DIR.exists():
+                shutil.rmtree(_DATA_DIR)
+            if staged_data.exists():
+                shutil.copytree(staged_data, _DATA_DIR)
+            else:
+                _DATA_DIR.mkdir(parents=True, exist_ok=True)
+        finally:
+            _put_back_browser_profiles(kept, live_profiles)
         for archive_name, content_dir in _resolve_external_content_dirs(config):
             staged_content = staging_dir / "content" / archive_name
             if not staged_content.exists():

@@ -60,7 +60,7 @@ def test_the_rotation_keeps_a_week_of_nights_one_a_week_for_four_weeks_and_one_a
 
 def test_a_night_s_backup_rotates_only_automatic_ones_and_says_a_problem(tmp_path, monkeypatch):
     """Only automatic backups are rotated; with no second place chosen, the copy is skipped; a failed night is said."""
-    monkeypatch.setattr(backup_module, "_build_zip_bytes", lambda config=None: b"PK\x05\x06" + b"\0" * 18)
+    monkeypatch.setattr(backup_module, "_build_zip_bytes", lambda config=None, skipped=None: b"PK\x05\x06" + b"\0" * 18)
     folder = tmp_path / "backups"
     folder.mkdir()
     (folder / "mia_backup_2025-01-01_0900.zip").write_bytes(b"by hand")
@@ -71,7 +71,7 @@ def test_a_night_s_backup_rotates_only_automatic_ones_and_says_a_problem(tmp_pat
     assert sorted(p.name for p in folder.iterdir()) == ["mia_auto_2026-11-10.zip", "mia_backup_2025-01-01_0900.zip"]
     assert context.config.get("backup.auto_last") == "2026-11-10" and context.config.get("backup.auto_problem") == ""
 
-    def _full_disk(config=None):
+    def _full_disk(config=None, skipped=None):
         """The disk is full tonight."""
         raise OSError("No space left on device")
 

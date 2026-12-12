@@ -16,7 +16,7 @@ def test_the_words_for_age_and_size():
 
 
 def test_a_backup_is_made_into_the_folder_and_listed(tmp_path, monkeypatch):
-    monkeypatch.setattr(backup_module, "_build_zip_bytes", lambda config=None: b"PK\\x05\\x06" + b"\\0" * 18)
+    monkeypatch.setattr(backup_module, "_build_zip_bytes", lambda config=None, skipped=None: b"PK\\x05\\x06" + b"\\0" * 18)
     context = SimpleNamespace(config=SimpleNamespace(get=lambda key, default=None: str(tmp_path / "b") if key == "backup.folder" else default))
     assert status(context)["count"] == 0 and status(context)["last"] == "never"
     done = make(context, "", datetime(2026, 11, 7, 21, 30))

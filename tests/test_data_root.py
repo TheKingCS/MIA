@@ -65,15 +65,20 @@ def _files(folder: Path) -> dict:
 
 def test_with_a_home_set_mia_runs_whole_and_writes_nothing_into_the_codes_folder(tmp_path):
     """A fresh Python with MIA_HOME set: the runtime builds, a person and a mission are added, every scheduled job
-    runs; her files are under the home, the skill tree still loads from the code's seed files, and not one file
-    in the code's folder was added or changed."""
+    runs; her files are under the home, the skill tree still loads from the code's seed files, not one file
+    in the code's folder was added or changed, and the night's backup went to its own user folder, never his."""
     import json
 
     home = tmp_path / "mia"
     before = _files(ROOT)
     time.sleep(0.05)
+    # Its own user folder too: the nightly backup it runs goes to "MIA Backups" in the user's home whatever MIA_HOME
+    # says (core/web_backups.folder), and had been written into his real one (2026-12-12).
+    user = tmp_path / "user"
+    user.mkdir()
     done = subprocess.run([sys.executable, "-c", RUN], capture_output=True, text=True, timeout=300, cwd=ROOT,
-                          env={**os.environ, data_root.ENV: str(home), "QT_QPA_PLATFORM": "offscreen"})
+                          env={**os.environ, data_root.ENV: str(home), "QT_QPA_PLATFORM": "offscreen",
+                               "USERPROFILE": str(user), "HOME": str(user)})
     line = next((l for l in done.stdout.splitlines() if l.startswith("RESULT ")), None)
     assert line, done.stdout[-1500:] + done.stderr[-3000:]
     got = json.loads(line[7:])
@@ -84,6 +89,7 @@ def test_with_a_home_set_mia_runs_whole_and_writes_nothing_into_the_codes_folder
     after = _files(ROOT)
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
     assert changed == [], changed[:10]
+    assert any((user / "MIA Backups").glob("mia_auto_*.zip"))  # the night's backup went to its own user folder
 
 
 def _a_mia(folder: Path) -> Path:

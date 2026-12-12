@@ -4306,3 +4306,16 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   Market, More, with Ask MIA and Stop always on screen. Numbers the sites don't give MIA (a shop's visitors) are
   not shown; people reached by posts stands in, named as such. The concept's paintings wait for artwork.
 - Related: DEC-0125, DEC-0136, DEC-0183, H-0104
+
+### DEC-0305: Backups leave the browser profiles out and skip a locked file instead of failing
+- Status: PROPOSED (Claude, 2026-12-12; built, so his backups work again tonight, and undone on his word)
+- Proposed by: claude, 2026-12-12
+- Decision: A backup (nightly or by hand) leaves out each browser profile under data/ (core/browser's
+  `profiles/<id>/browser/profile` and `browser/<person>/profile`), and a file another program holds locked is left
+  out and named (`BackupResult.skipped`, logged) rather than failing the whole backup. A restore sets the live browser
+  profiles aside and puts them back, so restoring never removes his browser. Why: with Edge open (his everyday
+  browser, DEC-0196) its locked profile files failed every nightly backup ("Permission denied", since 2026-12-09 at
+  least); the profile's saved sign-ins and cookies are sealed to this Windows account, so a copy couldn't be used on
+  another computer anyway, and they'd be the most sensitive thing in a backup. What he loses: his browser's sign-ins,
+  history and bookmarks aren't in MIA's backups (Edge's own sync keeps bookmarks if he turns it on).
+- Related: DEC-0117, DEC-0196, DEC-0259

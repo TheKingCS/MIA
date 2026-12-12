@@ -245,7 +245,8 @@ def test_prompt_ignores_a_too_hard_mission_with_no_skill_rewards(isolated_paths)
 # Skill momentum / decline (core.skill_patterns, reused directly)
 # ------------------------------------------------------------------
 
-_TODAY = date(2026, 9, 14)
+# Today, not a fixed date: the XP log keeps 90 days, so a fixed day aged out of it (2026-12-12).
+_TODAY = date.today()
 
 
 def test_prompt_shows_momentum_category_with_a_real_recent_burst(isolated_paths):

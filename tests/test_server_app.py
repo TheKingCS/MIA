@@ -63,8 +63,11 @@ from core.push_subscription_manager import PushSubscriptionManager
 
 @pytest.fixture
 def context(tmp_path, monkeypatch):
-    """MIA's core context with every store's files in a temporary folder (config, push keys, history...) and one profile, Alice, with a password."""
+    """MIA's core context with every store's files in a temporary folder (config, push keys, history...) and one profile, Alice, with a password (tests/conftest.move_home moves every folder MIA writes, then the stores named here are pinned too)."""
     data_dir = tmp_path / "data"
+    from tests.conftest import move_home
+
+    move_home(tmp_path, monkeypatch, ("core/core_runtime.py", "server/app.py"))  # every store and folder, the ones not named below too (2026-12-12)
     monkeypatch.setattr(config_manager_module, "_CONFIG_FILE", tmp_path / "config.json")
     # 2026-09-28: Core also loads what "remind me why" reads.
     import core.budget_manager, core.energy_manager, core.intent_manager, core.kitchen_manager, core.project_manager, core.real_estate_manager, core.security_log, core.why_graph

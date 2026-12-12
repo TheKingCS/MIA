@@ -6,7 +6,9 @@ Unit tests for core.backup_manager. Isolates _CONFIG_FILE/_DATA_DIR
 into a tmp_path scratch area (same monkeypatch pattern as
 test_config_manager.py) so these tests never touch the real
 config/config.json or data/ directory. Also a restore that waits for
-the next start (schedule_restore, then apply_pending_restore).
+the next start (schedule_restore, then apply_pending_restore). And
+(2026-12-12) the browser profiles left out of a backup and kept by a
+restore, and a locked file skipped and named, not the whole backup.
 """
 
 from __future__ import annotations
@@ -410,3 +412,68 @@ def test_a_restore_chosen_while_mia_runs_waits_for_the_next_start(tmp_path, monk
     assert bm.apply_pending_restore().passed
     assert (data / "notes.json").read_text(encoding="utf-8") == '[{"id": "kept"}]'
     assert not bm.PENDING_RESTORE.exists() and bm.apply_pending_restore() is None
+
+
+# ------------------------------------------------------------------
+# 2026-12-12: the browser profiles, and a file another program holds open
+# ------------------------------------------------------------------
+
+def _browser_file(data_dir, *where):
+    """A file inside a browser profile under `data_dir` (core/browser's layout), returned."""
+    path = data_dir.joinpath(*where, "profile", "Default", "Cookies")
+    path.parent.mkdir(parents=True)
+    path.write_text("live sign-ins")
+    return path
+
+
+def test_a_backup_leaves_the_browser_profiles_out_and_keeps_everything_else(isolated_paths, tmp_path):
+    _, data_dir = isolated_paths
+    _browser_file(data_dir, "profiles", "abc123", "browser")
+    _browser_file(data_dir, "browser", "device")
+    (data_dir / "profiles" / "abc123" / "browser" / "notes.json").write_text("{}")  # beside the profile: kept
+
+    result = create_backup(tmp_path / "backup.zip")
+
+    names = zipfile.ZipFile(tmp_path / "backup.zip").namelist()
+    assert result.passed and result.skipped == []
+    assert not [n for n in names if "/profile/" in n]
+    assert "data/profiles/abc123/note.txt" in names and "data/profiles/abc123/browser/notes.json" in names
+
+
+def test_a_file_another_program_holds_open_is_skipped_and_named_not_the_whole_backup(isolated_paths, tmp_path,
+                                                                                     monkeypatch):
+    real_write = zipfile.ZipFile.write
+
+    def write(self, filename, arcname=None, *args, **kwargs):
+        """The notifications file is locked, as Edge locks its own files while it runs."""
+        if str(filename).endswith("notifications.json"):
+            raise PermissionError(13, "Permission denied")
+        return real_write(self, filename, arcname, *args, **kwargs)
+
+    monkeypatch.setattr(zipfile.ZipFile, "write", write)
+    result = create_backup(tmp_path / "backup.zip")
+
+    assert result.passed and result.skipped == ["data/notifications.json"]
+    assert "data/profiles/abc123/note.txt" in zipfile.ZipFile(tmp_path / "backup.zip").namelist()
+
+
+def test_a_restore_keeps_the_live_browser_profiles_even_over_an_older_backups_copy(isolated_paths, tmp_path):
+    _, data_dir = isolated_paths
+    old = tmp_path / "old_data"
+    old.mkdir()
+    (old / "notifications.json").write_text('["old"]')
+    _browser_file(old, "profiles", "abc123", "browser").write_text("old sign-ins")
+    with zipfile.ZipFile(tmp_path / "older.zip", "w") as zf:  # a backup from before profiles were left out
+        zf.writestr("manifest.json", "{}")
+        zf.writestr("config.json", "{}")
+        for path in old.rglob("*"):
+            if path.is_file():
+                zf.write(path, "data/" + path.relative_to(old).as_posix())
+    live = _browser_file(data_dir, "profiles", "abc123", "browser")
+    device = _browser_file(data_dir, "browser", "device")
+
+    assert restore_backup(tmp_path / "older.zip").passed
+
+    assert (data_dir / "notifications.json").read_text() == '["old"]'  # the backup's data came back
+    assert live.read_text() == "live sign-ins" and device.read_text() == "live sign-ins"  # the live profiles stayed
+    assert not (data_dir / "profiles" / "abc123" / "note.txt").exists()  # the rest is the backup's, as before

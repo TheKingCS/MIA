@@ -92,6 +92,11 @@ def test_the_export_command(tmp_path, monkeypatch):
     from core.profile_manager import ProfileManager
     from tools import export_state
 
+    from tests.conftest import move_home
+
+    # The command builds the whole of MIA: every store moved, not only the config and profiles (2026-12-12: it had
+    # opened his sealed craft recipes and obligations, which the test key can't, and copied them aside).
+    move_home(tmp_path, monkeypatch, ("core/core_runtime.py", "tools/export_state.py"))
     monkeypatch.setattr(config_module, "_CONFIG_FILE", tmp_path / "config.json")
     monkeypatch.setattr(profile_module, "_DATA_PROFILES_DIR", tmp_path / "profiles")
     seed = AppContext(config=ConfigManager(), events=EventBus())

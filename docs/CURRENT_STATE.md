@@ -2,8 +2,13 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-03 (the homestead OS sweeps, through the hundred and fifty-eighth), by
+session. Last updated: 2026-12-12 (a full test pass, tests kept off his real data), by
 claude.*
+
+**2026-12-12: the whole suite passes** (10,426; Homestead 318 with its 3 known Windows rsync scenarios). Tests that
+build the whole of MIA now share one move of every folder she writes (tests/conftest.move_home), so none opens his
+real stores or backups; see docs/NEXT_SESSION.md. His nightly backups had been failing (Edge's locked profile
+files) and his backup folder held only test-made ones: fixed in core/backup_manager.py; Zac checks tomorrow's.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:
