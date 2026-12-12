@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Wood finishing sweep (2026-12-12):** 40 questions on polyurethane, oils, shellac, stain, fixes and refinishing;
+  37 had gone to the model and "stain wood evenly" got the bench course's danger step. New `FINISHING` table in
+  core/craft_rules.py, checked first, and a route; every drying-oil answer carries the oily-rag fire warning; the
+  woodturning sweep's tung, linseed and wipe-on rows stay theirs. tests/test_wood_finishing_sweep.py.
 - **Content sweep (2026-12-12):** 40 questions on posting, reels, video, newsletters and phone photos; all 40 had
   gone to the model. New `CONTENT` table in core/money_rules.py (after `GROWTH`) and a route; growing an Instagram
   and the newsletter route to `MARKET`'s older rows; "make a reel" on its own is still the draft_post action's.

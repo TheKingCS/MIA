@@ -2,7 +2,11 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A clay and crafts
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A wood finishing sweep (2026-12-12) put `FINISHING` first of all: polyurethane's kinds, brush marks, coats and
+sanding between them, wipe-on poly, Danish, tung, boiled linseed and hardwax oils (each with `_RAGS`), shellac and
+French polish, lacquer and spraying, staining evenly, conditioner, gel stain, cherry, ebonizing, grain filler, a
+tacky finish, fisheyes, rubbing out, durability, outdoor and tabletop finishes, refinishing, stripping, water rings,
+scratches, wax and food safety. A clay and crafts
 sweep (2026-12-12) put `CLAY` first: finding and processing wild clay, pinch and coil pots, grog, drying before firing,
 a pit kiln and its heat (the burn rules, `_PITFIRE`), a wood stove, why a pot cracks, wild clay not food safe, an ash
 glaze, cutting willow, vine, pine needle and cattail baskets, walnut ink, drawing charcoal, milk and natural paint,
@@ -96,6 +100,164 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+_RAGS = ("Oily rags can catch fire on their own as they dry: lay them flat outside to dry, or keep them in water in a "
+         "closed metal can.")
+
+
+# A wood finishing sweep (2026-12-12: 37 of 40 went to the model, and staining evenly got a lesson's danger step),
+# checked first: polyurethane's kinds, brush marks, coats and sanding between them, wipe-on poly, the oils (Danish,
+# tung, boiled linseed, hardwax, each with `_RAGS`), shellac and French polish, lacquer and spraying, staining evenly
+# and its conditioner, gel stain, darkening cherry, ebonizing, grain filler, a tacky or slow finish, fisheyes,
+# rubbing out, durability, outdoor and tabletop finishes, refinishing and stripping, water rings, scratches, wax and
+# food safety. Applying polyurethane, a glass-smooth finish, blotchy pine and oily rags stay the older rows'.
+FINISHING = (
+    (r"\boil[- ]based\b[^?]*\bwater[- ]based\b|\bwater[- ]based\b[^?]*\boil[- ]based\b",
+     "Oil- or water-based polyurethane: oil-based is a little tougher, ambers to a warm glow (nice on walnut and "
+     "cherry, yellow on maple and white paint), smells strongly and dries slowly (a coat a day). Water-based stays "
+     "clear, barely smells, dries in a couple of hours and cleans up with water, but needs an extra coat or two. For "
+     "a tabletop either works; choose by the color you want."),
+    (r"\bbrush (?:marks|strokes)\b",
+     "Avoiding brush marks: a good brush (natural bristle for oil-based, synthetic for water-based) or a foam brush, "
+     "thin the finish about 10%, lay it on in long strokes with the grain, tip off lightly once, and leave it alone: "
+     "going back over drying finish leaves the marks. Or wipe it on thin instead. Marks that dried: sand flat with 320 "
+     "and recoat."),
+    (r"\bhow many coats\b[^?]*\b(?:poly\w*|varnish|finish|lacquer|oil|shellac)\b",
+     "How many coats: 3 for most furniture with brushed polyurethane, 4 or more on a tabletop or anything that "
+     "gets wet; wipe-on coats are thinner, so 5 or 6. Oils: until the wood stops drinking it in, often 3 to 5. Sand "
+     "lightly between coats."),
+    (r"\bsand\w*\b[^?]*\bbetween coats\b",
+     "Sanding between coats: once the coat is fully dry (hard, and sanding makes powder, not gummy balls), sand "
+     "lightly with 320 to 400 just to knock off dust nibs and give the next coat grip; don't cut through to the wood, "
+     "especially on edges. Wipe the dust off with a barely damp cloth or a tack cloth, then the next coat. Skip it "
+     "before the final coat's done."),
+    (r"\bwhat(?:'s| is) wipe[- ]on poly\w*\b",
+     "Wipe-on poly is polyurethane thinned about half with mineral spirits (bought ready, or mix your own), wiped on "
+     "with a lint-free cloth. Thin coats, no brush marks, few drips, easy on curves; you just need more coats (5 or 6). "
+     "Sand lightly between every two coats. " + _RAGS),
+    (r"\bdanish oil\b",
+     "Applying Danish oil: flood it on with a cloth, keep it wet for 15 minutes, then wipe every bit off before it "
+     "turns tacky; any left on the surface dries gummy. Let it dry a day, then a second and third coat, lightly sanded "
+     "with 400 or wet-sanded with the oil. A warm, low-sheen finish, easy to repair, but not very water-resistant. "
+     + _RAGS),
+    (r"^(?![^?]*\b(?:linseed|difference|vs|versus|apply\w*)\b)[^?]*\btung oil\b",
+     "Tung oil (pure) is pressed from tung nuts and cures to a soft, water-resistant finish that doesn't amber much; "
+     "it's slow: a thin coat, wiped off after 20 to 30 minutes, needs 2 to 3 days to dry, and 5 or more coats to "
+     "build. Fully cured in a few weeks. Many \"tung oil finish\" cans are wiping varnish, not pure tung oil; read the "
+     "label. " + _RAGS),
+    (r"^(?![^?]*\b(?:tung|difference|vs|versus|rags?|fire)\b)[^?]*\b(?:boiled )?linseed oil\b",
+     "Applying boiled linseed oil: thin the first coat with a little mineral spirits, wipe it on, wait 15 minutes, then "
+     "wipe off all of it. A day between coats (longer in cold), 3 or more. It ambers the wood and is a soft finish; "
+     "good on tool handles and rustic work. Never raw linseed (it barely dries). " + _RAGS),
+    (r"\bmix\w*\b[^?]*\bshellac\b|\bshellac flakes\b|\bpound cut\b",
+     "Mixing shellac: flakes dissolved in denatured alcohol. A 2-pound cut is 2 lb of flakes to a gallon (about 1 oz "
+     "to 4 fl oz for a small jar); stir, leave overnight, strain. Mix only what you'll use in a few months: old "
+     "shellac won't harden. Thin to a 1-pound cut for a sealer coat or French polish."),
+    (r"\bshellac\b",
+     "Shellac is a finish made from lac bug resin, dissolved in alcohol: it dries in minutes, sticks to almost "
+     "anything, and seals knots, sap, odors and silicone. Use it as a sealer coat under other finishes (dewaxed for "
+     "under polyurethane), a quick finish for indoor pieces, or for French polishing. Water rings and alcohol harm "
+     "it, so not for tabletops alone."),
+    (r"\bfrench polish\w*\b",
+     "French polishing: a pad of cotton wadding wrapped in linen, charged with thin (1-pound) shellac and a drop of "
+     "oil on the face, rubbed in small circles and figure eights, many very thin coats over several sessions, until "
+     "the pores fill and it shines deep. Finish with straight strokes and alcohol only to clear the oil. It takes "
+     "practice; try it on scrap."),
+    (r"\b(?:apply|spray|brush)\w*\b[^?]*\blacquer\b|\blacquer\b[^?]*\bwood\b",
+     "Applying lacquer: mostly sprayed (aerosol cans for small pieces), several thin coats a few minutes to an hour "
+     "apart; each coat melts into the last, so it builds and repairs well. Brushing lacquer exists for brushes. It's "
+     "very flammable with strong fumes: outdoors or a ventilated spray area, no flames or sparks, and a respirator "
+     "with organic vapor cartridges."),
+    (r"\bspray\w*\b[^?]*\bfinish\b|\bhvlp\b",
+     "Spraying a finish: an HVLP gun (or aerosol cans for small work), the finish thinned to the gun's spec, in a "
+     "ventilated area away from flames, with a respirator with organic vapor cartridges. Hold it a hand's span away "
+     "and square to the surface, move before you pull the trigger, overlap each pass by half, and several light "
+     "coats beat one heavy one. Practice on cardboard."),
+    (r"\b(?:stain|staining)\b[^?]*\bevenly\b|\beven\b[^?]*\bstain\b",
+     "Staining evenly: sand everything to the same grit (150 or 180, not finer), remove all glue and dust, use a "
+     "conditioner on blotchy woods (pine, cherry, maple, birch), stir the stain often, wipe it on generously and wipe "
+     "the excess off evenly after the same few minutes everywhere. Test on a scrap of the same board first. Gel stain "
+     "is easiest on tricky woods."),
+    (r"\bpre[- ]?stain\b|\bwood conditioner\b|\bstain conditioner\b",
+     "A pre-stain conditioner is a thin sealer (a thinned finish) you wipe on before stain, so soft, blotchy woods "
+     "(pine, birch, maple, cherry) soak stain up evenly. Stain within the time on the can, usually 15 minutes to 2 "
+     "hours. A 1-pound cut of shellac or a thinned glue size does the same."),
+    (r"\bgel stain\b",
+     "Gel stain or regular: gel sits on the surface instead of soaking in, so it's even on blotchy woods (pine, "
+     "maple, cherry) and works over old finishes and fiberglass, but hides some grain. Regular liquid stain soaks in "
+     "and shows the grain more, best on oak, walnut and ash. Wipe both off evenly."),
+    (r"\bcherry\b[^?]*\b(?:darker|darken|age|aging)\b",
+     "Darkening cherry: it darkens on its own to a deep red-brown in light, months to a year; a few days in sun "
+     "jump-starts it (keep things off it so it doesn't shadow). Faster: a coat of boiled linseed oil warms it at "
+     "once. Stain on cherry tends to blotch; use gel stain or a conditioner if you must."),
+    (r"\bebonize\w*\b|\bebonizing\b",
+     "Ebonizing wood: steel wool soaked in white vinegar for a few days (strained) reacts with tannin to turn wood "
+     "gray-black. Tannin-rich woods (oak, walnut, cherry) go black; for others, wipe on strong black tea first. Apply, "
+     "let it darken for an hour, repeat if you like, then seal with a clear finish. Test on scrap."),
+    (r"\bhard ?wax oil\b|\bosmo\b|\brubio\b",
+     "Hardwax oil (Osmo, Rubio Monocoat and others): an oil with waxes that soaks in and leaves a natural, matte, "
+     "water-resistant surface that's easy to spot-repair. Apply very thin with a pad or a flat brush, work it in, "
+     "wipe or buff off the excess, then a second thin coat the next day (Rubio is one coat). Too thick and it stays "
+     "tacky. " + _RAGS),
+    (r"\b(?:fill|filling)\b[^?]*\bgrain\b|\bgrain filler\b|\bpore filler\b",
+     "Filling wood grain (for a glass-smooth finish on open-pored woods: oak, ash, walnut, mahogany): a paste grain "
+     "filler, tinted to the wood, rubbed across the grain into the pores, the excess scraped off across the grain once "
+     "it hazes, dried, then sanded lightly. Or slurry-fill: wet-sand the first coats of oil or shellac so the dust and "
+     "finish pack the pores."),
+    (r"\b(?:tacky|sticky|gummy)\b[^?]*\bfinish\b|\bfinish\b[^?]*\b(?:tacky|sticky|not drying|won'?t dry|isn'?t drying)\b",
+     "A tacky finish that won't dry: too thick a coat, oil left on the surface, cold or humid air, old finish, or an "
+     "oily wood (teak, rosewood, cocobolo). Warm the room and give it more days with airflow. If it's still tacky, "
+     "wipe it down with mineral spirits (for oil) to take the excess off, or strip it, and next time apply thinner and "
+     "wipe oils fully off. On oily woods, wipe with acetone first and seal with dewaxed shellac."),
+    (r"\bfish ?eyes?\b",
+     "Fisheyes (craters where finish pulls away) come from silicone or wax on the wood (furniture polish, hand cream, "
+     "some lubricants). Fix: let it dry, sand flat, seal with a coat of dewaxed shellac (it seals silicone in), then "
+     "recoat. Before finishing, clean old wood with mineral spirits, then naphtha."),
+    (r"\brub(?:bing)? out\b",
+     "Rubbing out a finish: let it cure fully (a week or more; a month for oil-based poly), level it with 600 to 1,000 "
+     "wet sandpaper on a block with water and a drop of soap (or mineral oil), then rub with 0000 steel wool or a "
+     "polishing compound for a satin sheen, finer compounds for gloss. Don't cut through edges."),
+    (r"\bmost durable\b[^?]*\bfinish\b|\btoughest\b[^?]*\bfinish\b",
+     "The most durable wood finishes: catalyzed (conversion) varnish and two-part finishes, then oil-based "
+     "polyurethane, then water-based poly and lacquer; oils, wax and shellac are the least. More coats build "
+     "protection. Durable also means repairable: oils and hardwax oils are softer but easy to touch up."),
+    (r"\bfinish\b[^?]*\boutdoor\b|\boutdoor\b[^?]*\bfinish\b|\bexterior\b[^?]*\bfinish\b",
+     "Finishing outdoor furniture: a penetrating outdoor oil or semi-transparent deck stain with UV protection, "
+     "renewed every year or two; or let cedar, teak, white oak or black locust gray naturally. Spar or marine "
+     "varnish (several coats) looks great but needs sanding and recoating every year or two in sun. Indoor "
+     "polyurethane peels outside."),
+    (r"\bfinish\b[^?]*\b(?:table ?top|dining table|kitchen table)\b|\b(?:table ?top)\b[^?]*\bfinish\b",
+     "A finish for a tabletop: oil-based or water-based polyurethane, 4 coats or more, for the toughest against "
+     "water, heat and wear; a hardwax oil for a natural look that's easy to repair; a catalyzed finish for the most "
+     "durable. Finish the underside too so it moves evenly. Avoid shellac or wax alone on a table people eat at."),
+    (r"\brefinish\w*\b[^?]*\b(?:table|desk|dresser|chair|furniture|cabinet|chest|bench)\b",
+     "Refinishing a table: clean it first (sometimes that's all it needs). Then strip the old finish or sand it off "
+     "(sanding through veneer is the danger: go gently), sand 120 to 180, clean the dust, stain if you want, and apply "
+     "a durable finish (polyurethane or hardwax oil). Repair loose joints and dents before you finish."),
+    (r"\bstrip\w*\b[^?]*\b(?:finish|paint|varnish)\b",
+     "Stripping old finish: a chemical stripper (citrus or benzyl alcohol types are milder; follow the label), "
+     "brushed on thick, left until it bubbles, scraped off with a plastic scraper along the grain, then cleaned with "
+     "the stripper's wash and steel wool. Gloves, eye protection and airflow. Old paint may contain lead: test it "
+     "first, and never sand or heat lead paint."),
+    (r"\bwater (?:rings?|marks?|stains?)\b|\bwhite (?:rings?|marks?)\b",
+     "White water rings are moisture trapped in the finish: try a hair dryer on low over it for a few minutes, or a "
+     "dry cotton cloth and an iron on low (no steam) a few seconds at a time, or rub with a little non-gel toothpaste "
+     "or mayonnaise, then polish. Dark rings have gone into the wood: those need the finish removed and the spot "
+     "bleached with oxalic acid."),
+    (r"\bscratch\w*\b[^?]*\bwood\b|\bwood\b[^?]*\bscratch\w*\b",
+     "A scratch in a wood finish: if it's only in the finish, a matching furniture marker or wax stick fills it, or "
+     "rub in a walnut meat for small ones. Deeper, into the wood: color it with a marker or stain, then build up "
+     "finish in the scratch with a small brush and level it. On an oil finish, lightly sand with the oil and re-oil."),
+    (r"\b(?:apply|put|use)\w*\b[^?]*\bwax\b[^?]*\bwood\b|\bpaste wax\b|\bwax(?:ing)? (?:wood|furniture)\b",
+     "Waxing wood: a paste wax over a finish (or on its own for a low-wear piece), a thin coat rubbed on with a cloth "
+     "or 0000 steel wool, left to haze 10 to 20 minutes, then buffed hard with a clean cloth. Thin coats only. Wax "
+     "alone is soft and not water-resistant; it's a polish over another finish."),
+    (r"\bfood[- ]safe\b[^?]*\bfinish\b|\bfinish\b[^?]*\bfood[- ]safe\b",
+     "Food-safe finishes: almost every finish is safe once fully cured (about 30 days), including polyurethane and "
+     "oils. For things in contact with food and washed often (boards, spoons, bowls): mineral oil, a mineral oil and "
+     "beeswax board butter, pure tung oil (fully cured), or a hardwax oil labeled food-safe. Avoid finishes that "
+     "build a film that can chip into food on cutting surfaces."),
+)
 
 # A leather goods sweep (2026-12-12: 28 of 40 went to the model, and a belt and a wallet got one line of the crafts
 # course), checked first: belts, wallets and small goods, leather's weight and tannage, stitching chisels, dye and
@@ -1720,8 +1882,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `LEATHERGOODS` (belts,
-    wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`) first,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
+    refinishing and food safety) first, then `LEATHERGOODS` (belts,
+    wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`),
     then `JOINERY` (the joints,
     glue and clamps, wood movement, furniture builds, squaring, chairs, steam bending, milling and the saw's safety)
     first, then `LUMBER` (sawing, drying
@@ -1734,7 +1897,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

@@ -4095,6 +4095,21 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) get (?:more )?engagement on (?:my|our) posts|should (?:i|we) pay for instagram ads"
                               r"|how (?:do|can|should) (?:i|we) work with influencers|how (?:do|can|should) (?:i|we) go live on (?:instagram|facebook|tiktok)"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # wood finishing (a finishing sweep, 2026-12-12: 37 of 40 went to the model); core/craft_rules.FINISHING decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"(?:should (?:i|we) use )?oil[- ]based or water[- ]based (?:polyurethane|poly)|how (?:do|can|should) (?:i|we) avoid brush marks(?: in (?:poly|polyurethane|varnish))?"
+                              r"|how many coats of (?:poly|polyurethane|varnish|finish)|how (?:do|can|should) (?:i|we) sand between coats|what(?:'s| is) wipe[- ]on poly"
+                              r"|how (?:do|can|should) (?:i|we) apply (?:danish oil|boiled linseed oil|linseed oil|tung oil|lacquer|wax to wood|osmo|hardwax oil)"
+                              r"|what(?:'s| is) (?:tung oil|shellac(?: used for)?|a pre[- ]?stain conditioner|a hard ?wax oil)|how long does tung oil take to dry"
+                              r"|how (?:do|can|should) (?:i|we) (?:mix shellac|french polish|spray (?:a )?finish|stain wood evenly|ebonize wood|fill wood grain|rub out a finish)"
+                              r"|gel stain or regular stain|how (?:do|can|should) (?:i|we) (?:stain|make) cherry darker|how (?:do|can|should) (?:i|we) fix a finish that(?:'s| is) (?:tacky|sticky)"
+                              r"|why is (?:my|the) finish not drying|how (?:do|can|should) (?:i|we) fix fish ?eyes in (?:the |my )?finish"
+                              r"|what(?:'s| is) the most durable wood finish|what finish is best for (?:outdoor furniture|a table ?top)"
+                              r"|how (?:do|can|should) (?:i|we) refinish a (?:table|dresser|desk|chair)|how (?:do|can|should) (?:i|we) strip (?:the )?old finish"
+                              r"|how (?:do|can|should) (?:i|we) remove water rings from (?:wood|a table)|how (?:do|can|should) (?:i|we) fix a scratch in a wood finish"
+                              r"|what finish is food[- ]safe|what grit should (?:i|we) sand to before finishing"
+                              r"|how (?:do|can|should) (?:i|we) (?:stop|prevent|avoid) blotchy stain(?: on (?:pine|cherry|maple|birch))?|how (?:do|can|should) (?:i|we) dispose of oily rags"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

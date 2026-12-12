@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2589 files, 539,396 lines; 2589 files describe themselves; 27,692 of 27,838 classes and functions are documented.
+2590 files, 539,659 lines; 2590 files describe themselves; 27,696 of 27,842 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 304,222 lines; 13,578 of 13,656 classes and functions documented
+949 files, 304,401 lines; 13,578 of 13,656 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -223,7 +223,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A clay and crafts sweep (2026-12-12) put `CLAY` first: finding and processing wild clay, pinch and coil pots, grog, drying before firing, a pit kiln and its heat (the burn rules, `_PITFIRE`), a wood stov
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A wood finishing sweep (2026-12-12) put `FINISHING` first of all: polyurethane's kinds, brush marks, coats and sanding between them, wipe-on poly, Danish, tung, boiled linseed and hardwax oils (each with
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1218 files, 148,665 lines; 11,670 of 11,738 classes and functions documented
+1219 files, 148,749 lines; 11,674 of 11,742 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2446,6 +2446,7 @@
 - `tests/test_windows_desktop.py`: MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a stand-in registry), the pure parts of the tray (which notifications pop, 
 - `tests/test_winter_sweep_two.py`: A winter sweep two (2026-12-11): forty winter questions, house, road, body, garden and stock, through whole turns.
 - `tests/test_wood_and_weekend.py`: "What can I make and sell from wood?" in code (core/wood_sell.py; a stubbed sweep, 2026-12-01: it went to the model), the weekend kept the question plan's (its forecast, wet days and garden; the review), and the typical prices that had made a firewood rack $766 (concrete blocks as a yard of concrete
+- `tests/test_wood_finishing_sweep.py`: A wood finishing sweep (2026-12-12): forty questions on polyurethane, oils, shellac, stain, fixes and refinishing through whole turns; thirty-seven had gone to the model and staining evenly got a lesson's danger step.
 - `tests/test_wood_lineage.py`: Wood lineage (core/wood_lineage.py): a tree logged in his words, builds linked to it ("one walnut, twelve pieces"), its story card, and a certificate of authenticity with a serial number that's never reused, as text, HTML and PNG.
 - `tests/test_wood_plans.py`: Furniture plans with lettered parts and an exploded drawing (core/wood_plans, Zac 2026-11-29, from the Woodsense app): every plan's parts fit inside the piece and their board at every size it allows (or are said as edge-glued), the letters run in order and the steps name them, sizes outside a plan's
 - `tests/test_woodturning_sweep.py`: A woodturning, carving and finishing sweep (2026-12-12): forty questions on spoons, bowls, the lathe, finishes and slabs through whole turns; thirty had gone to the model and a spoon's and a bowl's finish got the cutting board's.
