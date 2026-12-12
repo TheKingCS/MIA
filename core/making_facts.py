@@ -11,7 +11,7 @@ sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, crossi
 freezing, bugs, a seed library, seed potatoes, garlic, sweet potato slips, threshing and winnowing, the easiest
 seeds, labels. `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
 gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days, mushrooms on logs (and spawn), how many plants to save
-seed from, a hive's beeswax, a hog's lard. Each row asks for its own subject with a quantity or how-to word, so "are
+seed from, a hive's beeswax, a hog's lard and how to render it (a pantry staples sweep, 2026-12-12). Each row asks for its own subject with a quantity or how-to word, so "are
 the mushrooms on my firewood poisonous?" (a safety question), "lard vs butter", "beeswax wraps" or "is there sugar in
 wine?" are never these answers (the review, 2026-12-02). Maple syrup's sap and taps are core/maple_syrup's, a sheep's
 wool core/livestock_sums'.
@@ -306,6 +306,15 @@ RULES = (
      "A hive gives about 1 to 2 lb of beeswax a year, mostly from the cappings cut off at harvest (about 1 to 2 lb "
      "of wax for every 100 lb of honey) and old comb rendered down. Melt it in water, strain it through cloth, and "
      "let it set into a block."),
+    # rendering it, the how (a pantry staples sweep, 2026-12-12: "how do I render lard?" got the hog's yield)
+    (r"\b(?:how (?:do|can|should) (?:i|we|you) (?:render|make)|render\w*)\b[^?]*\b(?:lard|tallow|leaf fat|pork fat|suet)\b(?![^?]*\bhow much\b)",
+     "Rendering lard (or tallow): chill the fat and cut it into small cubes or grind it, trimming off meat. Put it in "
+     "a heavy pot with about 1/4 in of water (to keep it from scorching until the fat melts) over low heat, or in a "
+     "slow cooker on low, stirring now and then, for 3 to 6 hours; keep it gentle, never smoking. When the bits "
+     "(cracklings) sink and turn golden, ladle and strain it through cheesecloth into clean jars. Leaf fat makes the "
+     "whitest lard: stop before it browns. It keeps months in the fridge and a year or more frozen. Hot fat burns "
+     "badly: keep children and pets away, and if it catches fire, put a lid on it and turn off the heat; never "
+     "water."),
     (r"(?![^?]*\b(?:vs|versus|or butter|instead of|candles?|soap)\b)\bhow much lard\b|\bhow (?:do|can|should) (?:i|we|you) "
      r"(?:make|render) (?:lard|tallow|fat|leaf fat|pork fat|suet)\b",
      "A 250 lb hog gives about 20 to 30 lb of fat to render (more from a lard breed like a Mangalitsa or Berkshire), "

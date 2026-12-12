@@ -3,7 +3,8 @@ core.kitchen_making
 =====================
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
-model). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
+model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every
+plain recipe, stays the model's). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
 kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
 (poisonous to dogs), wild berry and dandelion wine, an airlock, aging wine, wine gone to vinegar, runny yogurt and
 a starter that won't rise. A grain sweep (2026-12-12) put `GRAIN` after it: hulling and rolling oats,
@@ -59,6 +60,12 @@ log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
 RULES = (
+    # homemade mayonnaise's raw egg (a pantry staples sweep, 2026-12-12: it went to the model; the recipe stays its own)
+    (r"\b(?:mayo|mayonnaise|aioli|caesar dressing)\b[^?]*\b(?:safe|raw egg|salmonella|keep|last)\w*\b",
+     "Homemade mayonnaise uses raw egg yolk, which can carry salmonella: use pasteurized eggs (sold in the shell or "
+     "as liquid yolks) for anyone young, old, pregnant or with a weak immune system, or for everyone to be safe. "
+     "Keep it in the fridge at once and use it within about 4 days; leave it out no more than 2 hours. Fresh eggs "
+     "from your own hens with clean, uncracked shells lower the risk but don't remove it."),
     # drying mushrooms (a foraging sweep, 2026-12-11: it went to the model and the dehydrating table has none), first
     (r"\b(?:dry|dried|drying|dehydrat\w*)\b[^?]*\bmushrooms?\b",
      "Drying mushrooms: brush them clean (no washing), slice 1/4 in thick, and dry them in a single layer at about "

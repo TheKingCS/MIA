@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2575 files, 536,101 lines; 2575 files describe themselves; 27,618 of 27,764 classes and functions are documented.
+2576 files, 536,162 lines; 2576 files describe themselves; 27,622 of 27,768 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 302,048 lines; 13,569 of 13,647 classes and functions documented
+949 files, 302,067 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -435,7 +435,7 @@
 - `core/kind_grants.py`: "Approve From Now On" (DEC-0215, amended by Zac 2026-11-17: "MIA should offer an approve for now or Approve going forward option"). On a card for a change MIA may make within a grant, the person can approve this once, or approve it from now on: then each time MIA herself proposes that kind of change
 - `core/kitchen_actions.py`: Every change the Kitchen screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py, from the shared table in core/record_actions.py: recipes (add, edit, delete, their ingredients written one per line), the pantry (add, edit, delete), the grocery list (add, check of
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
-- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BUR
+- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every plain recipe, stays the model's). A brewing sweep (2026-12-12) put `BRE
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
 - `core/kitchen_swaps.py`: A kitchen's weights and substitutions, in code (a kitchen sweep, 2026-12-02: each went to the model). `cup_weight` answers "how many grams in a cup of flour?" or "how many cups in a pound of sugar?" from `CUP_GRAMS` (the usual weight of a cup of each ingredient, spooned and levelled); `kitchen_swap`
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1204 files, 147,544 lines; 11,605 of 11,673 classes and functions documented
+1205 files, 147,586 lines; 11,609 of 11,677 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1966,6 +1966,7 @@
 - `tests/test_outdoors_sweep.py`: An outdoors sweep (2026-12-11): forty survival and outdoors questions put through whole turns.
 - `tests/test_overdue_said.py`: "What's overdue?" is his whole list's overdue (core/today.overdue_said, the live sweep 2026-11-26: it went to the tax deadlines and said "That's for a grown-up." with no Compliance store), and a missing store is said as that; and "what do I need from the hardware store?" is his projects' open needs,
 - `tests/test_ownership.py`: Whose is it (core/ownership.py), 2026-10-01: owner marks on vehicles, tools and appliances; Today shows your things and shared ones.
+- `tests/test_pantry_staples_sweep.py`: A pantry staples sweep (2026-12-12): forty from-scratch staple questions through whole turns; thirty-two went to the model, which keeps plain recipes, and rendering lard got the hog's yield.
 - `tests/test_parity.py`: Full use both ways on every device (DEC-0125, core/parity.py): every app can be used by voice, on the PC, on the phone and on the glasses, or the gap is decided in work/parity.json; parity can only grow, and docs/PARITY.md is current. Each app's ask (its screen's "Say: …") reaches that app's own too
 - `tests/test_party.py`: Party and guild (DEC-0028): household raids share their jobs out and their reward; the leaderboard only shows people who joined, counting wins.
 - `tests/test_passing_mentions.py`: "Propose, you confirm" (core/passing_mentions.py): offers to record what the owner mentions in passing, made after MIA's reply and carried out only on a yes; wired through core/talk_it_out.py for every chat surface.

@@ -3794,6 +3794,9 @@ _OWN_TOOLS = (
                                r"how long (?:does|will) (?:whole wheat |fresh(?:ly)? ground |home ?ground )?flour (?:keep|last)"
                                r"|how (?:do|can|should) (?:i|we|you) harvest sunflower seeds"
                                r")\s*[?.!]*\s*$", re.I), True),
+    # homemade mayonnaise's raw egg (a pantry staples sweep, 2026-12-12: it went to the model; plain recipes stay its
+    # own); core/kitchen_making decides
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:is|are) (?:homemade |home-made |my )?(?:mayo|mayonnaise|aioli|caesar dressing) (?:safe|ok|okay)(?: to eat)?\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

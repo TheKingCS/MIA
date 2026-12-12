@@ -46,7 +46,7 @@ def test_the_making_s_new_rules():
     for words, start in (("how do I make charcoal?", "Charcoal is wood heated"),
                          ("how do I make biochar?", "Biochar is charcoal"),
                          ("how do I tan a hide?", "Tanning a hide"),
-                         ("how do I render lard?", "A 250 lb hog gives"),
+                         ("how do I render lard?", "Rendering lard (or tallow)"),  # the how since a pantry staples sweep (2026-12-12)
                          ("how long do candles need to cure?", "Let candles cure"),
                          ("how many pounds of tomatoes for a quart of sauce?", "For canned tomato sauce")):
         assert making_facts.making_rule(words).startswith(start), words
@@ -78,8 +78,10 @@ def test_the_review_of_the_making_round():
     assert shop_facts.shop_rule("how long does wood glue take to dry").startswith("Wood glue (PVA")
     for words in ("how do I make charcoal drawings", "how much tomato sauce for spaghetti"):
         assert making_facts.making_rule(words) is None, words
+    # making and rendering get the how since a pantry staples sweep (2026-12-12); "how much lard" keeps the yield
+    assert making_facts.making_rule("how much lard does a hog give?").startswith("A 250 lb hog")
     for words in ("how do I make lard?", "how can I render tallow"):
-        assert making_facts.making_rule(words).startswith("A 250 lb hog"), words
+        assert making_facts.making_rule(words).startswith("Rendering lard (or tallow)"), words
         assert _route(words) == ("making_rule", True), words
     for words in ("my generator won't start and the battery is dead", "my riding mower won't start, is it the battery"):
         assert fix_rules.fix_rule(None, words) is not None, words
