@@ -33,7 +33,7 @@ WORTH_MAKING = 3  # asks before it's worth making (the plan's rule of thumb)
 OPEN, MADE, DISMISSED = "open", "made", "dismissed"
 _ARTICLES = {"a", "an", "the", "some", "any", "another", "more"}
 _ASKED = re.compile(r"\b(?:(?:asked|asking|asks|requested|looking)\s+(?:me\s+)?(?:for|about)|(?:wanted|wants)"
-                    r"(?:\s+(?:me\s+)?(?:for|about))?)\s+(.+)", re.I)
+                    r"(?:\s+(?:me\s+)?(?:for|about))?|requests?\s+for)\s+(.+)", re.I)
 
 
 class RequestBook(MakerStore):

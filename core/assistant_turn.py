@@ -7770,7 +7770,8 @@ def _own_tool_reply(context, prompt: str):
     solar do I need?" (size_solar), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
-    kit, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
+    kit, except the maker business's own whole-sentence commands ("log 3 hours on the business today"); the maker's
+    everyday sentences (core/maker_said: a hold, a day's sales, posts, hours, requests, events) come before the rest, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
     (add_grocery_item, never the pantry; only for groceries: food and household words, or what's in
     his pantry or on his list, never "out of the woods", "out of hope" or "out of diesel": `_groceries`), "do you remember what I told
     you yesterday?" her record of it (list_past_conversations), "what's a good workout for today?" (or tomorrow) his own next
@@ -8592,7 +8593,11 @@ def _own_tool_reply(context, prompt: str):
             log.exception("Couldn't make the job a mission")
             return None
     if _COMMAND_FIRST.match(said):
-        return None  # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis
+        # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis; only the maker's
+        # own whole-sentence commands ("log 3 hours on the business today", core/maker_said) are answered here
+        from core import maker_said
+
+        return maker_said.said(context, said)
     taught = _TEACH_ABOUT.match(said)
     if taught and "start_learning" in getattr(actions, "_actions", {"start_learning": 1}):
         from core import paths
@@ -8677,6 +8682,11 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the customer's orders")
             return None
+    from core import maker_said
+
+    made = maker_said.said(context, said)  # the maker business's everyday sentences (a day test, docs/HANDOFFS/H-0105)
+    if made:
+        return made
     found = _own_tool_for(context, said)
     if found is None:
         # last, one thing in his pantry asked plainly (core/pantry_said, sweep 165), after every other route had its
