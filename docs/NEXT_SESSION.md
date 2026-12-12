@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Cutting board sweep (2026-12-12):** 40 questions on making, finishing, caring for and selling cutting boards;
+  32 had gone to the model and "how do I oil a cutting board?" got the bench course's Danish-oil step (now its own
+  mineral-oil row; "finish a cutting board" stays the lesson). New `BOARDS` table in core/craft_rules.py, checked
+  first, and a route; an end-grain board never goes through a planer. tests/test_cutting_board_sweep.py.
 - **Knifemaking sweep (2026-12-12):** 40 questions on steel, heat treating, grinding, handles, sheaths and
   sharpening; 34 had gone to the model, a kydex sheath got the leather sheath and a knife without a forge got how
   to build a forge. New `KNIVES` table in core/craft_rules.py, checked first, and a route; hardening, tempering,

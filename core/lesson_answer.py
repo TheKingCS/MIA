@@ -358,8 +358,10 @@ NOT_ASKS = {
                                      r"\b(?:from scratch|by hand|in the wild)\b"),  # taking one out is the release lesson
     ("fishing", "cleaning"): re.compile(r"\bfish ?tank\b|\baquarium\b|\baquaponics\b|\bpond\b|\bfryer\b"),
     # a car's, a truck's or a deck's finish isn't the bench's; nor an oil change
-    # staining evenly is core/craft_rules' FINISHING how-to (a finishing sweep, 2026-12-12)
-    ("woodworking", "finishes"): re.compile(r"\b(?:car|truck|deck|floor|concrete|metal|oil change|engine|evenly)\b"),
+    # staining evenly is core/craft_rules' FINISHING how-to (a finishing sweep), and oiling a cutting board its own
+    # row, mineral oil, never the lesson's Danish oil (a cutting board sweep, 2026-12-12)
+    ("woodworking", "finishes"): re.compile(r"\b(?:car|truck|deck|floor|concrete|metal|oil change|engine|evenly)\b"
+                                            r"|\boil\w*\s+(?:a |the |my )?cutting boards?\b"),
     # a hook in a person or a pet is first aid or the vet's, never a fish's release (the Fable check)
     ("fishing", "release"): re.compile(r"\b(?:hand|finger|thumb|skin|arm|leg|ear|eye|lip|face|foot|dog|cat|puppy|horse|"
                                        r"trailer|washing machine|bra)\b"),

@@ -4154,6 +4154,22 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) make a damascus knife|how (?:do|can|should) (?:i|we) price a handmade knife|can (?:i|we) sell knives (?:i|we) make"
                               r"|how (?:do|can|should) (?:i|we) make a kitchen knife|how thick should a knife be|how (?:do|can|should) (?:i|we) harden a knife(?: blade)?|what temperature (?:should (?:i|we) )?(?:to )?temper a knife(?: at)?"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # cutting boards (a cutting board sweep, 2026-12-12: 32 of 40 went to the model); core/craft_rules.BOARDS decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) make an edge[- ]grain cutting board|what woods? should (?:i|we) avoid for (?:a )?cutting boards?"
+                              r"|is oak good for (?:a )?cutting boards?|how thick should a cutting board be|what size should a cutting board be"
+                              r"|how (?:do|can|should) (?:i|we) flatten an end[- ]grain (?:cutting )?board|can (?:i|we) plane an end[- ]grain (?:cutting )?board"
+                              r"|how (?:do|can|should) (?:i|we) glue up a cutting board|how (?:do|can|should) (?:i|we) add juice grooves(?: to a cutting board)?"
+                              r"|how (?:do|can|should) (?:i|we) make a cutting board handle|how (?:do|can|should) (?:i|we) add feet to a cutting board"
+                              r"|how (?:do|can|should) (?:i|we) round (?:over )?the edges of a cutting board|how (?:do|can|should) (?:i|we) raise the grain"
+                              r"|how (?:do|can|should) (?:i|we) oil a cutting board|why did my cutting board crack|how (?:do|can|should) (?:i|we) fix a warped cutting board"
+                              r"|how (?:do|can|should) (?:i|we) (?:clean|sanitize) a (?:wooden )?cutting board|can a (?:wooden )?cutting board go in the dishwasher"
+                              r"|how (?:do|can|should) (?:i|we) get stains out of a cutting board|how (?:do|can|should) (?:i|we) make a (?:charcuterie|serving|bread|pastry) board"
+                              r"|how (?:do|can|should) (?:i|we) make a (?:chopping|butcher) block|how (?:do|can|should) (?:i|we) price a cutting board"
+                              r"|how (?:do|can|should) (?:i|we) make a (?:cutting board pattern|checkerboard cutting board)|how (?:do|can|should) (?:i|we) engrave a cutting board"
+                              r"|how long does a cutting board take to make|how (?:do|can|should) (?:i|we) make a board with epoxy"
+                              r"|what care card should (?:i|we) include with a cutting board|what glue is food[- ]safe for cutting boards?|how (?:do|can|should) (?:i|we) sand a cutting board|how (?:do|can|should) (?:i|we) make a cutting board from scrap(?: wood)?"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

@@ -2,7 +2,11 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A knifemaking sweep
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A cutting board sweep
+(2026-12-12) put `BOARDS` first of all: edge grain, woods to avoid, oak, thickness and size, flattening end grain
+(never through a planer), a glue-up, juice grooves, handles, feet, edges, raising the grain, cracks and warps,
+cleaning, the dishwasher, sanitizing, stains, charcuterie, serving, bread and pastry boards, a butcher block,
+patterns, engraving, epoxy, the time it takes, pricing and a care card. A knifemaking sweep
 (2026-12-12) put `KNIVES` first of all: a knife from a file, steels and 1084, quench oil, normalizing, decarb,
 testing hardness, warps and cracks, grinding and the grinds, handles (scales, pins, wood, a hidden tang), a guard,
 etching and a maker's mark, a strop, serrated edges, chips and rust, kydex, a belt grinder, a knife without a forge,
@@ -114,6 +118,133 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+# Cutting boards (a cutting board sweep, 2026-12-12: 32 of 40 went to the model and oiling one got the bench course's
+# Danish-oil step), checked first: edge grain, woods to avoid and oak, thickness and size, flattening and planing end
+# grain (never through a planer), a glue-up, juice grooves, handles, feet, edges, raising the grain, cracks and warps,
+# cleaning, the dishwasher, sanitizing, stains, charcuterie, serving, bread and pastry boards, a butcher block,
+# patterns and a checkerboard, engraving, epoxy, the time it takes, pricing and a care card. An end-grain board, the
+# woods, walnut, food-safe glue, board butter, oiling how often and a board from scraps stay the older rows'.
+BOARDS = (
+    (r"\bedge[- ]grain\b[^?]*\bboard\b",
+     "An edge-grain cutting board: rip hardwood strips about 1.5 in wide, turn them so the edge grain faces up, glue "
+     "them side by side (Titebond III, clamps every 6 to 8 in, cauls to keep it flat), then plane or sand flat, cut to "
+     "length, round the edges, sand to 180 or 220 and oil. Simpler than end grain and stable; a little harder on knives."),
+    (r"\b(?:woods?|species)\b[^?]*\bavoid\b[^?]*\bcutting boards?\b|\bavoid\b[^?]*\bwoods?\b[^?]*\bcutting boards?\b",
+     "Woods to avoid for cutting boards: open-pored woods that hold food and water (red oak, ash), softwoods (pine, "
+     "cedar) that gouge and can taste, toxic or irritating woods (yew, many exotics like cocobolo, wenge and padauk "
+     "for some people), spalted or punky wood, and treated or reclaimed lumber of unknown history."),
+    (r"\boak\b[^?]*\bcutting boards?\b|\bcutting boards?\b[^?]*\boak\b",
+     "Oak for a cutting board: not the best. Red oak's open pores run the length of the board and hold water and food; "
+     "white oak's pores are plugged (tyloses), so it's acceptable, but maple, walnut and cherry are better. Oak is "
+     "fine for a serving or bread board that's wiped, not cut on."),
+    (r"\bhow thick\b[^?]*\b(?:cutting )?board\b",
+     "Cutting board thickness: about 3/4 to 1 in for an edge-grain board, 1.25 to 2 in for end grain (thinner end "
+     "grain cracks). A serving board can be 1/2 to 3/4 in. Thicker stays flat and stable; too thick is heavy to lift."),
+    (r"\bwhat size\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bsize\b",
+     "Cutting board sizes: small (bar or cheese) about 8x10 in; medium about 12x16 in; large about 15x20 in or more "
+     "for a chef's board. Medium sells most; check that a large one still fits a sink for washing."),
+    (r"\bflatten\w*\b[^?]*\bend[- ]grain\b|\bplane\w*\b[^?]*\bend[- ]grain\b|\bend[- ]grain\b[^?]*\b(?:plane|planer|flatten\w*)\b",
+     "Flattening an end-grain board: never run it through a thickness planer: the knives catch end grain and blow out "
+     "the far edge or throw the board, which is dangerous. Use a router sled (a router on rails over the board, "
+     "a wide flattening bit, light passes), a drum sander, or a belt and random-orbit sander; chamfer the edges first so "
+     "they don't chip."),
+    (r"\bglue\w*\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bglue[- ]?up\b",
+     "Gluing up a cutting board: strips milled flat and square, laid out for looks, Titebond III rolled on every "
+     "joint, clamps alternating top and bottom every 6 to 8 in, just firm (squeezing all the glue out starves the "
+     "joint), cauls to keep it flat. Scrape the squeeze-out when it's rubbery, and leave it clamped an hour, a day "
+     "before machining."),
+    (r"\bjuice grooves?\b",
+     "Juice grooves: a core-box or round-nose bit in a router, guided by a template or a fence clamped to the board, "
+     "about 3/8 in wide and deep, set in about 3/4 in from the edge, in two or three shallow passes. Stop and start "
+     "with the router lifted inside the groove, and sand it smooth with sandpaper wrapped on a dowel."),
+    (r"\bhandles?\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bhandles?\b",
+     "Cutting board handles: routed finger grips on the ends (a cove bit set about 1/2 in deep, routed on the "
+     "underside of each end) or a cut-out handle (drill both ends of a slot, jigsaw between, round over the edges). "
+     "Paddle boards get a handle shaped from the board itself on the bandsaw."),
+    (r"\bfeet\b[^?]*\b(?:cutting )?board\b|\b(?:cutting )?board\b[^?]*\bfeet\b",
+     "Feet on a cutting board: rubber feet screwed into the underside near each corner (stainless screws, holes "
+     "pre-drilled), so the board sits still, dries underneath and doesn't warp. Boards with feet are used on one side "
+     "only; many buyers prefer them on end-grain boards."),
+    (r"\bround\w*\b[^?]*\bedges?\b[^?]*\b(?:cutting )?board\b|\b(?:cutting )?board\b[^?]*\bround\w*\b[^?]*\bedges?\b",
+     "Rounding a cutting board's edges: a roundover bit (1/4 or 3/8 in) in a router or router table, the ends first "
+     "and then the long sides so the long passes clean up any tearout; on end grain, climb-cut the last bit of each "
+     "end or chamfer first so the corners don't blow out. Then sand the edges smooth."),
+    (r"\braise\w*\b[^?]*\bgrain\b",
+     "Raising the grain: after sanding to your last grit, wipe the board with a damp cloth so the loose fibers stand "
+     "up, let it dry, then sand lightly with that last grit again. Do it once or twice, so the board stays smooth "
+     "after its first wash instead of going fuzzy."),
+    (r"\bcutting boards?\b[^?]*\bcrack\w*\b|\bcrack\w*\b[^?]*\bcutting boards?\b",
+     "A cracked cutting board: wood dried out and shrank (left by a stove, never oiled), soaked in water or the "
+     "dishwasher, or glued up from wood that wasn't dry. A small crack: fill it with food-safe glue or epoxy mixed "
+     "with sanding dust, sand and oil. Prevent it: oil monthly, hand wash, dry it standing on edge."),
+    (r"\bwarp\w*\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bwarp\w*\b",
+     "A warped cutting board: it dried unevenly (one side wet). Lay it concave side down on a damp towel for a day, "
+     "or wet the concave side, then weight it flat and let it dry slowly; flatten the rest with a router sled or "
+     "sander and re-oil. Prevent it: dry it on edge so both sides breathe, and oil both sides."),
+    (r"\bclean\w*\b[^?]*\bcutting board\b",
+     "Cleaning a wooden cutting board: hot water and dish soap, scrubbed, rinsed, wiped dry and stood on edge to dry. "
+     "Never soak it or put it in the dishwasher. After raw meat, sanitize it; for smells, rub with coarse salt and "
+     "half a lemon."),
+    (r"\bcutting board\b[^?]*\bdishwasher\b|\bdishwasher\b[^?]*\bcutting board\b",
+     "A wooden cutting board in the dishwasher: no. The heat and soaking warp and crack it and strip the oil, and the "
+     "glue joints can fail. Hand wash with hot soapy water, dry it on edge, and oil it now and then. Plastic boards can "
+     "go in the dishwasher."),
+    (r"\bsaniti[sz]\w*\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bsaniti[sz]\w*\b|\bdisinfect\w*\b[^?]*\bcutting board\b",
+     "Sanitizing a wooden cutting board: after raw meat, wash with hot soapy water, then wipe with undiluted white "
+     "vinegar or a dilute bleach solution (1 tablespoon of unscented bleach in a gallon of water), leave a few "
+     "minutes, rinse and dry on edge. Hydrogen peroxide (3%) works too. Many keep one board for raw meat only."),
+    (r"\bstains?\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bstains?\b",
+     "Stains on a cutting board: coarse salt and half a lemon scrubbed in, left 5 minutes, rinsed; or a paste of "
+     "baking soda and water; deeper stains, a light sanding with 180 or 220, then re-oil. Hydrogen peroxide lightens "
+     "dark spots on maple."),
+    (r"\bcharcuterie\b",
+     "A charcuterie board: a thinner board (1/2 to 3/4 in) in a long shape with a handle, often live edge or a "
+     "contrasting wood, with a groove or a small dish recess for olives if you like, sanded smooth, food-safe oil "
+     "and wax. Live edge bark should come off (it falls off later). They sell well as gifts; a slate-like dark walnut "
+     "shows food well."),
+    (r"\bserving board\b",
+     "A serving board: like a charcuterie board, 1/2 to 3/4 in thick, any attractive food-safe hardwood, a handle "
+     "for carrying, smooth edges, and mineral oil and beeswax. Since it's not cut on much, figure and grain can "
+     "show off more."),
+    (r"\bchopping block\b|\bbutcher block\b",
+     "A chopping block (butcher block): end grain, 3 to 4 in thick or more, from hard maple, glued up like an "
+     "end-grain board, flattened with a router sled or sander (never a planer), on legs or rubber feet. Soak it with "
+     "mineral oil several times when new, then oil monthly. Heavy: keep it where it lives."),
+    (r"\bcutting board\b[^?]*\bpatterns?\b|\bpatterns?\b[^?]*\bcutting board\b|\bcheckerboard\b",
+     "A cutting board pattern: contrasting strips (maple, walnut, cherry, purpleheart) glued into a panel, crosscut "
+     "into strips again, then turned, flipped or offset before the second glue-up: offset each strip one square for a "
+     "checkerboard, rotate for a brick or a chaotic pattern. Plan on paper first, and mill every strip exactly the same "
+     "thickness so the lines meet."),
+    (r"\bengrav\w*\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bengrav\w*\b",
+     "Engraving a cutting board: a laser engraver (a diode for small work), a CNC with a V-bit, or a router with a "
+     "template. Engrave the back or the serving side, not where you cut, since engraving holds food. Sand lightly "
+     "after and oil. Personalized boards (names, dates, a family recipe) sell well as gifts."),
+    (r"\bhow long\b[^?]*\b(?:make|making)\b[^?]*\bcutting board\b|\bhow long\b[^?]*\bcutting board\b[^?]*\b(?:take|make)\b",
+     "How long a cutting board takes: an edge-grain board about 3 to 5 hours of work spread over two days (glue "
+     "drying); an end-grain board 6 to 10 hours over three days (two glue-ups, flattening); faster in batches of 5 or "
+     "more. Track your hours on a few to price them right."),
+    (r"\bbread board\b",
+     "A bread board: end grain or edge grain, about 3/4 to 1 in thick, often with a crumb slot (a grid of shallow "
+     "grooves over a tray) or a simple flat board with a handle. Serrated bread knives dull fast on hard boards, so "
+     "edge-grain maple or walnut works well."),
+    (r"\bpastry board\b",
+     "A pastry board: wide and flat, edge-grain maple or a plywood-cored panel about 3/4 in thick, around 18x24 in, "
+     "with a lip on the underside front edge that hooks over the counter so it doesn't slide. Smooth and lightly "
+     "oiled or left bare."),
+    (r"\bepoxy\b[^?]*\b(?:board|cutting board)\b|\b(?:board|cutting board)\b[^?]*\bepoxy\b",
+     "Epoxy in a board: for a serving or charcuterie board, fine once fully cured (use an epoxy rated food safe when "
+     "cured, cure the full time, often 7 days). Not for cutting surfaces: knives cut the epoxy and it can chip into "
+     "food. Pour it in a sealed form with release tape, warm room, then flatten and sand."),
+    (r"\bprice\w*\b[^?]*\bcutting board\b|\bcutting board\b[^?]*\bprice\w*\b",
+     "Pricing a cutting board: wood, glue, oil and feet, plus your hours (3 to 5 for edge grain, 6 to 10 for end "
+     "grain) at a wage you'd take, plus fees and packing. End grain sells for well over twice edge grain. Compare "
+     "boards at your markets and online, and ask \"what should I charge for\" a board for your own numbers."),
+    (r"\bcare card\b|\bcare instructions\b[^?]*\b(?:board|cutting board)\b",
+     "A care card for a cutting board: hand wash with warm soapy water, never soak or put it in the dishwasher, dry "
+     "it standing on edge, oil it monthly with food-grade mineral oil or board butter, sanitize after raw meat with "
+     "vinegar, and the wood it's made from. Add your shop's name and how to reach you."),
+)
 
 # Making knives (a knifemaking sweep, 2026-12-12: 34 of 40 went to the model, a kydex sheath got leather's and a knife
 # without a forge got a forge's), checked first: a knife from a file, steels and 1084, the quench oil, normalizing,
@@ -2356,8 +2487,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `KNIVES` (steel, heat
-    treating, grinding, handles, sheaths and selling) first, then `POTTERY` (throwing,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `BOARDS` (making,
+    finishing, caring for and selling cutting boards) first, then `KNIVES` (steel, heat
+    treating, grinding, handles, sheaths and selling), then `POTTERY` (throwing,
     drying, glazing and firing), then `WORKSHOP` (setting up a
     shop, its tools, dust, power, safety and jigs), then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
     refinishing and food safety), then `LEATHERGOODS` (belts,
@@ -2374,7 +2506,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
