@@ -4700,6 +4700,29 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # milk and cheese, the udder and the milk stand (a dairy sweep, 2026-12-12: 27 of 40 went to the model);
+    # core/kitchen_making decides the kitchen's, core/animal_facts the herd's
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"is (?:drinking )?raw milk (?:safe|dangerous)(?: to drink)?|how long does (?:raw|fresh) (?:goat |cow )?milk (?:last|keep)(?: in the fridge)?"
+        r"|how (?:do|should|can) (?:i|we|you) strain (?:the |fresh |raw )?milk"
+        r"|how (?:do|should|can) (?:i|we|you) (?:cool|chill) (?:the |fresh |raw )?milk(?: fast| quickly)?"
+        r"|how (?:do|can) (?:i|we|you) (?:keep|stop) (?:my )?goat milk (?:from )?(?:tasting )?goaty|why (?:does|is) (?:my )?goat milk (?:taste )?goaty"
+        r"|how (?:do|can|should) (?:i|we|you) separate (?:the )?cream(?: from (?:the )?milk)?"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:cottage cheese|ch[eè]vre|paneer|sour cream|cheddar(?: cheese)?)"
+        r"|what(?:'s| is) rennet"
+        r"|how (?:do|can|should) (?:i|we|you) make ice cream (?:from|with) (?:fresh |raw |goat |our |my )?(?:own )?milk"
+        r"|how (?:do|can|should) (?:i|we|you) (?:age|wax) (?:a |my |the )?(?:homemade )?cheese"
+        r"|how (?:do|can) (?:i|we|you) (?:make (?:the )?(?:leftover )?whey useful|use (?:the )?(?:leftover )?whey)|what (?:do|can|should) (?:i|we|you) do with (?:the )?(?:leftover )?whey"
+        r"|how (?:do|should|can) (?:i|we|you) (?:clean|wash|sanitize) (?:a |my |the )?milk(?:ing)? (?:pail|bucket|equipment|jars)"
+        r"|how (?:do|can|should) (?:i|we|you) freeze (?:goat |cow |raw |fresh )?milk|can (?:i|we|you) freeze (?:goat |cow |raw )?milk"
+        r"|how (?:do|can|should) (?:i|we|you) make goat(?:'?s)? milk soap"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) mastitis|what are the signs of mastitis"
+        r"|how (?:do|can|should) (?:i|we|you) (?:test|check) (?:for )?mastitis|what(?:'s| is) (?:the |a )?(?:california mastitis test|cmt)"
+        r"|(?:how|when) (?:do|should|can) (?:i|we|you) dry (?:off|up) (?:a |my |the |our )?(?:goats?|does?|cows?)"
+        r"|how (?:do|should|can) (?:i|we|you) use (?:a )?milking machine|what(?:'s| is) (?:a )?milk(?:ing)? stand"
+        r")\s*[?.!]*\s*$", re.I), True),
     # butchering and meat (a butchering sweep, 2026-12-12: 24 of 40 went to the model); core/kitchen_making decides
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:what|which) (?:temperature|temp|heat) (?:to|should (?:i|we|you)|do (?:i|we|you)) scald (?:a |my |the )?(?:chickens?|birds?|turkeys?)(?: at)?"

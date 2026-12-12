@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2458 files, 505,496 lines; 2458 files describe themselves; 26,191 of 26,337 classes and functions are documented.
+2459 files, 505,732 lines; 2459 files describe themselves; 26,195 of 26,341 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 279,631 lines; 12,575 of 12,653 classes and functions documented
+908 files, 279,788 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1131 files, 140,378 lines; 11,176 of 11,244 classes and functions documented
+1132 files, 140,457 lines; 11,180 of 11,248 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1375,6 +1375,7 @@
 - `tests/test_cut_yield.py`: How many pieces a board gives (core/cut_yield.py; a sweep, 2026-12-01: "how many cutting boards can I make from an 8 foot board?" went to the model): the board's length and real width from his words, an inch trimmed off the ends, a saw kerf between pieces, rips across the width, and a question back 
 - `tests/test_daily_occasions.py`: Unit tests for core.daily_occasions' pure decision logic — no Qt, no real clock, no manager instances needed.
 - `tests/test_daily_reminder.py`: A reminder every day goes on the calendar (core/assistant_turn._daily_reminder_reply; the eleventh review: "remind me every morning to give the dog his meds" had nowhere to go): a daily event from today, at the time said ("every night at 9" is 21:00), undoable through add_calendar_event; the calenda
+- `tests/test_dairy_sweep.py`: A dairy sweep (2026-12-12): forty milking, milk and cheese questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_dashboard_module.py`: Unit tests for modules.dashboard.module's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).
 - `tests/test_dashboard_telemetry.py`: The dashboard's system numbers (core/dashboard_telemetry.py): uptime as "3h 42m" and network speed in Mb/s from two byte-counter readings.
 - `tests/test_dashboard_week.py`: The Dashboard's DEC-0153 cards (Zac, 2026-11-11): Your Week (core/today.week_days, each due thing on its day once, by voice too), the weather (core/weather.py: the town found and kept as the person's own, the forecast read into words, never online from a test), the mission in play with its next obje

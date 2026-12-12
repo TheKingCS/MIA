@@ -10,7 +10,10 @@ thickening, a roux, caramelized onions and roasted vegetables (plain recipes sta
 sweep, 2026-12-11; and a butchering sweep, 2026-12-12, `MEAT`, checked first: scalding and resting a bird, a hog
 butchered and scraped, hanging weight, fat in sausage, stuffing casings, curing a ham, curing salt and its dose,
 vacuum sealing, grinding, beef's and a hog's cuts, head cheese, a turkey, a duck, a goat, corned beef, pemmican,
-curing without a fridge (cold weather) and pastrami): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
+curing without a fridge (cold weather) and pastrami; and a dairy sweep, 2026-12-12, `DAIRY`, after `MEAT`: raw milk's
+safety and keeping, straining and chilling milk, goaty taste, separating cream, cottage cheese, chevre, rennet,
+paneer, sour cream, ice cream, cheddar, aging and waxing cheese, whey, a clean pail, freezing milk and goat milk
+soap): checking jar seals, tomatoes frozen whole, carrots in sand, curing garlic and
 winter squash, freezer jam, salsa and relish to can (a tested recipe only), freezing milk and smoking meat; then
 reusing canning lids, jars that didn't seal, how long pickles sit, curing bacon (the cure's measured dose), smoking a
 ham, a smoker's temperature, butchering a chicken, aging beef, processing a deer, making sausage and its salt,
@@ -867,11 +870,113 @@ MEAT = (
 )
 
 
+# Milk and cheese, checked after MEAT (a dairy sweep, 2026-12-12: 27 of 40 dairy questions went to the model).
+DAIRY = (
+    (r"\b(?:is|are)\b[^?]*\braw milk\b[^?]*\b(?:safe|dangerous|ok|okay)\b|\braw milk\b[^?]*\b(?:safe|risks?|dangers?)\b",
+     "Raw milk can carry listeria, E. coli, salmonella and campylobacter even from a clean, healthy animal, so health "
+     "agencies advise pasteurizing it; it matters most for pregnant women, babies and small children, older people "
+     "and anyone with weak immunity, who shouldn't drink it raw. If you drink it raw: healthy, tested animals (TB, "
+     "brucellosis, CAE or Johne's for goats), a clean udder and pail, straining, chilling under 40 F within an hour, "
+     "and drinking it within a few days. Selling raw milk is regulated by state; check yours. Ask \"how do I "
+     "pasteurize milk?\" for doing it at home."),
+    (r"\bhow long\b[^?]*\b(?:raw |fresh |goats?'? |cows?'? )milk\b[^?]*\b(?:last|keep|good)\b",
+     "Fresh raw milk, chilled under 40 F within an hour of milking, keeps about 5 to 7 days in the fridge (pasteurized "
+     "at home, 1 to 2 weeks). The faster it's cooled and the cleaner the milking, the longer it lasts. Sour smell or "
+     "taste, or lumps, and it's past drinking (sour raw milk can still go to the pigs or chickens, not to people)."),
+    (r"\bstrain\w*\b[^?]*\bmilk\b|\bmilk (?:strainer|filters?)\b",
+     "Straining milk: right after milking, pour it through a stainless milk strainer with a single-use filter disc "
+     "(or several layers of clean, fine cloth boiled between uses) into a clean glass or stainless jar. A new disc "
+     "each milking; reused cloth carries bacteria. Then chill it straight away."),
+    (r"\b(?:cool|chill)\w*\b[^?]*\bmilk\b[^?]*\b(?:fast|quick\w*)\b|\bhow (?:do|can|should) (?:i|we|you) (?:cool|chill) "
+     r"(?:the |my |fresh |raw )?milk\b",
+     "Chilling milk fast: strain it into jars, cap them, and set them in a sink or pail of ice water up to their "
+     "necks, stirring the water now and then, then into the fridge: aim for under 40 F within an hour (glass quart "
+     "jars, not one big gallon, cool much faster). Slow cooling is what makes milk taste goaty or off and spoil early."),
+    (r"\bgoaty\b|\bgoat (?:milk|'s milk)\b[^?]*\b(?:taste|tastes|tasting|flavor)\b",
+     "Goat milk tastes goaty from slow cooling (chill it in ice water to under 40 F within an hour), a buck kept near "
+     "the does (his scent gets into the milk), dirty or plastic equipment, shaking or pumping that breaks the fat, "
+     "late lactation, mastitis, or some weeds and browse. Some breeds (Nubian, Nigerian Dwarf, LaMancha) run milder "
+     "than others, and each doe differs."),
+    (r"\bsepar\w*\b[^?]*\bcream\b|\bcream\b[^?]*\bsepar\w*\b|\bskim\w*\b[^?]*\bcream\b",
+     "Separating cream: cow's milk, chilled in a wide jar or pan 12 to 24 hours, lets the cream rise; skim it off "
+     "with a ladle or skimmer, or draw the milk off below with a spigot jar. Goat milk is naturally homogenized, so its "
+     "cream barely rises: it needs a cream separator (hand-crank or electric), used on warm milk straight from the "
+     "doe, taken apart and washed after every use."),
+    (r"\b(?:make|making)\b (?:my own |homemade |some )?cottage cheese\b",
+     "Cottage cheese: warm a gallon of skim milk to 86 F, stir in a mesophilic culture (or 1/4 cup cultured "
+     "buttermilk) and, if you like, a few drops of rennet; leave it covered 12 to 18 hours until it sets with a clean "
+     "break. Cut the curd in 1/2 inch cubes, heat slowly to about 115 F over an hour, stirring gently, until the curds "
+     "are firm, then drain, rinse in cold water, salt, and stir in a little cream. Keep it in the fridge about a week."),
+    (r"\bchevre\b|\bch[eè]vre\b|\bsoft goat cheese\b",
+     "Chevre: warm a gallon of goat milk to 86 F, stir in a chevre culture (with its rennet, or 1 to 2 drops of rennet "
+     "in a little cool water), cover and leave it at room temperature 12 to 24 hours until it sets like yogurt with "
+     "whey on top. Ladle it into cheesecloth or molds and hang it 6 to 12 hours, until thick. Salt it (about 1 tsp a "
+     "pound), add herbs if you like, and keep it in the fridge about a week, or freeze it."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\brennet\b|\brennet\b[^?]*\b(?:made|from|vegetarian|substitute)\b",
+     "Rennet is the enzyme that sets milk into a solid curd for most cheeses (traditionally from a calf's stomach). "
+     "Animal, vegetable (microbial) and liquid or tablet rennet all work; measure it carefully, diluted in cool "
+     "unchlorinated water, because too much makes cheese bitter. Cheeses set by acid instead (ricotta, paneer, queso "
+     "blanco, cream cheese with a culture) need none. Keep liquid rennet in the fridge."),
+    (r"\bpaneer\b",
+     "Paneer: bring a gallon of whole milk to a boil, stirring, take it off the heat and stir in about 1/4 cup of lemon "
+     "juice or vinegar a little at a time until the curds separate from clear, greenish whey. Pour it through "
+     "cheesecloth, rinse with cool water, twist it tight, and press it under a weight 1 to 2 hours into a firm block. "
+     "Cut it in cubes; it keeps about 4 days in the fridge, or frozen."),
+    (r"\b(?:make|making)\b (?:my own |homemade |some )?sour cream\b",
+     "Sour cream: stir 2 tablespoons of cultured buttermilk (or a sour cream culture) into 2 cups of heavy cream "
+     "(pasteurized, or raw if you're comfortable with it), cover loosely and leave it at 70 to 75 F for 12 to 24 hours "
+     "until thick, then chill it, where it thickens more. Keeps about 2 weeks in the fridge."),
+    (r"\bice cream\b[^?]*\b(?:fresh|raw|goat|our|my) (?:own )?milk\b|\b(?:make|making)\b[^?]*\bice cream\b[^?]*\bmilk\b",
+     "Ice cream from your own milk: a custard base keeps it safe and smooth. Heat 2 cups of milk and 2 cups of cream "
+     "with 3/4 cup of sugar, temper 4 to 6 egg yolks with some of it, and cook it, stirring, to 160 F (it coats a "
+     "spoon). Strain, add vanilla, chill it overnight, then churn it in an ice cream maker and freeze it to firm. "
+     "Goat milk works the same; its cream makes it softer."),
+    (r"\b(?:make|making)\b (?:my own |homemade |some )?cheddar\b",
+     "Cheddar: 2 gallons of milk warmed to 86 F, a mesophilic culture, rest 45 minutes, rennet, a clean break in about "
+     "45 minutes; cut the curd in 1/4 inch cubes, heat slowly to 100 F over 30 to 45 minutes, stirring, then drain. "
+     "\"Cheddaring\": the curd slabs stacked and turned at 100 F for about 2 hours, milled into pieces, salted, and "
+     "pressed (10 lb, then 40 to 50 lb over a day). Air dry it 2 to 5 days, wax or bandage it, and age it at 50 to 55 "
+     "F for 2 months at least, up to a year. Follow a tested recipe for the times; it's a full day's work."),
+    (r"\b(?:age|aging|ageing)\b[^?]*\bcheese\b|\bcheese\b[^?]*\b(?:age|aging|ageing|cave)\b",
+     "Aging cheese: a hard cheese ages at 50 to 55 F and 80 to 85% humidity, which a basement rarely holds: a wine "
+     "fridge or an old fridge on an outside thermostat, with a dish of water or a humidity box, works. Turn it daily "
+     "the first week, then weekly; rub off mold with a cloth dipped in salt water, or wax it. Hard cheeses need 60 "
+     "days at least; most are best at 3 to 12 months."),
+    (r"\bwax\w*\b[^?]*\bcheese\b|\bcheese wax\b",
+     "Waxing cheese: let the pressed cheese air dry 2 to 5 days until the rind is dry and firm, and wipe it with a "
+     "little vinegar. Melt cheese wax (not paraffin, which cracks) in a double boiler to about 210 F, never over a bare "
+     "flame (it catches fire), and dip half the cheese for a few seconds, let it set, then the other half; two or three "
+     "coats. Label it with the date. Peel the wax off when you eat it and save it to melt again."),
+    (r"\bwhey\b",
+     "Using whey: sweet whey (from rennet cheeses) makes ricotta (heated to 185 to 190 F with a little vinegar), "
+     "replaces water in bread, soups and cooking rice, and feeds pigs and chickens well. Acid whey (from yogurt, "
+     "chevre and lemon cheeses) is good in smoothies and bread and as a starter for lacto-fermenting, and diluted "
+     "half with water it can go on acid-loving plants. Keep it in the fridge a week, or freeze it."),
+    (r"\b(?:clean|wash|sanitiz)\w*\b[^?]*\bmilk(?:ing)? (?:pail|bucket|equipment|jars?|machine|strainer)\b",
+     "Cleaning milking equipment, every milking: rinse it in lukewarm water first (hot water sets the milk proteins), "
+     "then wash it in hot water with a dairy or unscented detergent and a brush, rinse, and once a week or so rinse in "
+     "a dairy acid rinse or vinegar to stop milkstone. Air dry it upside down. Stainless steel or glass, never plastic "
+     "for milk: it scratches and holds bacteria. Sanitize just before the next use."),
+    (r"\bfreez\w*\b[^?]*\b(?:goats?'? |cows?'? |raw |fresh )?milk\b",
+     "Freezing milk: goat milk freezes well (it barely separates); cow's milk separates a little and is best shaken "
+     "after thawing. Leave 1 to 2 inches of room in the jar or bag for it to expand, freeze it as soon as it's "
+     "chilled, and use it within 3 to 6 months. Thaw it in the fridge and shake it. It's fine for drinking, cooking "
+     "and soap; cheese made from frozen milk sets softer."),
+    (r"\bgoat(?:'?s)? milk soap\b|\bsoap\b[^?]*\bgoat(?:'?s)? milk\b|\bmilk soap\b",
+     "Goat milk soap is cold-process soap with goat milk in place of the water, frozen first: lye heats milk enough to "
+     "scorch it orange. Run the recipe through a lye calculator (ask \"how much lye for my soap?\"), freeze the milk "
+     "in cubes, and add the lye slowly to the slushy milk in an ice bath, stirring, under 90 F. Mix with the oils at "
+     "about 90 to 100 F to trace, mold it, and keep it cool (don't insulate it); cure 4 to 6 weeks. Lye burns: "
+     "goggles, gloves, long sleeves, no children or pets near, vinegar is no cure for lye in the eye (rinse with water "
+     "15 minutes and get help)."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (butchering and meat in `MEAT` first, then
-    `RULES`), or None."""
+    """Pure logic. The preserving or making step his words ask about (butchering and meat in `MEAT` first, then milk
+    and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in MEAT + RULES:
+    for pattern, answer in MEAT + DAIRY + RULES:
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

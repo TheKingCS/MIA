@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Dairy sweep (2026-12-12):** 27 of 40 milking, milk and cheese questions went to the model; now answered in
+  core/kitchen_making.py (`DAIRY`, after `MEAT`: raw milk's safety (who shouldn't drink it), keeping, straining and
+  chilling milk, goaty taste, separating cream, cottage cheese, chevre, rennet, paneer, sour cream, ice cream,
+  cheddar, aging and waxing cheese, whey, cleaning the pail, freezing milk, goat milk soap with lye safety) and
+  core/animal_facts.py's `STOCK` (mastitis, the CMT, drying off, a milking machine, a milk stand).
+  tests/test_dairy_sweep.py.
 - **Butchering sweep (2026-12-12):** 24 of 40 butchering and meat questions went to the model; now answered in
   core/kitchen_making.py (`MEAT`, checked before `RULES`): scalding and resting a chicken, butchering and scraping a
   hog, hanging weight, dry aging, fat in sausage, stuffing casings, curing a ham, pink curing salt and its dose (1

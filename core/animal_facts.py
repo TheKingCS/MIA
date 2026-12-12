@@ -14,7 +14,8 @@ land-grant extension guides, said as typical:
 - **Hens and a rooster** (`HENS_PER_ROOSTER`) and **when pullets lay** (`POINT_OF_LAY`).
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
-  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+  (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, mastitis and its test, drying off, a milking machine
+and a milk stand (a dairy sweep, 2026-12-12), disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -795,6 +796,34 @@ STOCK = (
      "one: the coat insulates, and hay is their furnace. Blanket a horse that's clipped, old, thin, sick, new to the "
      "cold, or out in cold rain with no shelter. A blanket goes on dry and fits well, is checked daily for rubs, and "
      "comes off on warm days so it doesn't sweat under it."),
+    # the udder and the milking parlor (a dairy sweep, 2026-12-12: each went to the model)
+    (r"\b(?:test|check)\w*\b[^?]*\b(?:for )?mastitis\b|\bcalifornia mastitis test\b|\bcmt\b",
+     "Testing for mastitis: the California Mastitis Test (CMT) kit, about $15 to $30. Strip the first squirts, then "
+     "milk about 2 tsp from each teat into its own cup of the paddle, add the same of the reagent, and swirl 10 "
+     "seconds. Stays watery: fine. Thickens, slimes or gels: mastitis, worse the thicker. Goats read a little higher "
+     "than cows normally, so watch for one half thicker than the other. Test monthly, and whenever the milk or udder "
+     "looks off; a positive goes to the vet to culture the milk."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bmastitis\b|\bmastitis\b[^?]*\b(?:signs?|symptoms?|mean)\b",
+     "Mastitis is an infection of the udder, the commonest trouble in dairy animals. Signs: a hot, hard or swollen half "
+     "or quarter, clots, strings, blood or watery milk, salty milk, less milk, and sometimes a fever and going off "
+     "feed. A mild case shows only in the milk, so strip each teat into a cup every milking. Prevention: clean, dry "
+     "bedding, clean hands and teats, a teat dip after, milking out fully at steady times. A cold, blue or black udder "
+     "is an emergency: call the vet now."),
+    (r"\bdry(?:ing)? (?:off|up|her off)\b|\bdry period\b",
+     "Drying off: about 2 months before she's due (60 days for cows and goats), to rest the udder for the next "
+     "freshening. Cut her grain, and milk her once a day for a few days, then every other day, then stop when she "
+     "gives under about a pound (goats) or a few quarts (cows); or stop all at once for a high producer on a vet's "
+     "advice (often with a dry-cow treatment). Watch the udder daily for heat or hardness (mastitis) for two weeks."),
+    (r"\bmilking machines?\b|\bmilk(?:ing)? (?:with )?a machine\b",
+     "A milking machine: a small pump, a bucket and teat cups (inflations), at about 10 to 12 inHg of vacuum for goats, "
+     "12 to 15 for cows, at a steady pulsation. Prep the udder the same as by hand (clean, strip, look for "
+     "mastitis), put the cups on, take them off as soon as the milk stops (over-milking hurts the teats), strip by hand "
+     "if needed, and dip the teats. Wash it all after every milking, and change the rubber inflations on schedule."),
+    (r"\bmilk(?:ing)? stands?\b",
+     "A milk stand: a raised platform about 16 to 20 inches high for a goat (so you sit and milk at a comfortable "
+     "height), with a headgate or stanchion that holds her neck while she eats grain from a feeder, and a ramp or "
+     "step. About 2 by 4 ft for a standard goat. A cow milks from a stanchion in a stall on the floor, with you on a "
+     "stool. Build it from 2 by 4s and plywood; easy to clean."),
     # a livestock sweep two (2026-12-11: each went to the model, and the table's default would have said a gestation)
     (r"\bhow often\b[^?]*\b(?:goats?|does)\b[^?]*\bmilk\w*\b|\bmilk\w*\b[^?]*\bgoats?\b[^?]*\b(?:how often|once|twice|a day)\b",
      "Milking goats: twice a day, about 12 hours apart, at the same times each day, for the most milk. Once a day works "
