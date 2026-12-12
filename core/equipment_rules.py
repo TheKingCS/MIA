@@ -9,7 +9,10 @@ white smoke and cold starts, gas against diesel, bleeding a diesel's fuel, stori
 mower blade, bar oil, checking transmission fluid, a check engine light, changing oil, changing a serpentine belt, a
 tractor tire, and a hydraulic leak. A shop sweep (2026-12-11) added diesel gelling, the two-stroke mix, hydraulic
 fluid, a PTO shear pin, fuel stabilizer, chain tension, a pull cord, a small engine's smoke, spark plugs, a dead
-tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle. A shop sweep two (same
+tractor battery, tractor grease, a wheelbarrow's flat, sharpening a shovel, and an axe handle. A hand tools sweep (2026-12-12)
+added `TOOLCARE`, after `RIGGING`: a plane iron, pruners, whetstones and angles, stropping, a scythe, an axe head, a shovel
+handle, a loose hammer head, a hand saw, a drawknife, froe, shaving horse and spokeshave, a homestead's hand tools,
+storing and oiling them, a bench grinder, and files. A shop sweep two (same
 day) added, first: a generator's safety, a tractor's hydraulic fluid and safety, what a PTO is, hooking up and
 sharpening a brush hog, a riding mower's tire, a tractor tire's patch, a surging engine, smoke by its color and a block
 heater; the gas-oil mix by its everyday words. An equipment sweep two (same day, ahead of all) added a three-point
@@ -196,6 +199,119 @@ RIGGING = (
      "Tying a tarp down over a load: fold it so its open edges face back (the wind gets under the front), bungee or "
      "rope through every grommet to the rails, and a few straps or rope with trucker's hitches over the top to stop "
      "it from flapping and tearing. Ask \"how do I tie a trucker's hitch?\" for that knot. Check it after a few miles."),
+)
+
+# Hand tools and sharpening, checked after `RIGGING` (a hand tools sweep, 2026-12-12: 26 of 40 went to the model).
+# The axe, knife and shovel's sharpening and an axe's handle keep their older rows (core/woods_rules, `RULES` below).
+TOOLCARE = (
+    (r"\bsharpen\w*\b[^?]*\b(?:hand )?plane (?:blade|iron)\b|\bplane iron\b",
+     "Sharpening a plane iron: flatten the back on a coarse stone first (only the first inch matters), then hone the "
+     "bevel at 25 degrees (a honing guide keeps it steady) through the grits, 1000 to 6000 or so, until a burr forms; "
+     "add a small 30 degree micro-bevel, then lap the back on the finest stone to take the burr off. A smoother's "
+     "iron gets its corners eased slightly so they don't leave tracks."),
+    (r"\bsharpen\w*\b[^?]*\b(?:pruning shears|pruners|secateurs|loppers|hedge shears)\b",
+     "Sharpening pruners: open them (or take the pivot bolt out), clean off sap with alcohol, then sharpen only the "
+     "bevelled cutting blade, following its angle with a diamond file or a small stone, pushing toward the edge, "
+     "until a burr forms; take the burr off with one flat stroke on the back. The flat anvil or hook blade just "
+     "gets cleaned. Oil the pivot and reassemble."),
+    (r"\bwhetstones?\b[^?]*\b(?:grit|use|using)\b|\b(?:use|using)\b[^?]*\bwhetstones?\b|\bgrit\b[^?]*\bwhetstones?\b|\bsharpen\w*\b[^?]*\bknife\b[^?]*\bwhetstone\b",
+     "Using a whetstone: soak a water stone 10 minutes (or use oil on an oil stone, and never swap them), set it "
+     "on a damp towel, and hold the knife at its angle (15 to 20 degrees). Push edge-first across the stone in "
+     "sweeping strokes, heel to tip, until you feel a burr along the whole other side, then do that side. Grits: "
+     "about 1000 for a dull knife, 3000 to 6000 to refine and polish; 200 to 400 only for chips or a ruined edge. "
+     "Finish with light alternating strokes and a strop."),
+    (r"\b(?:what )?angle\b[^?]*\bsharpen\w*\b|\bsharpen\w*\b[^?]*\bangle\b",
+     "Sharpening angles (each side): about 15 degrees for Japanese kitchen knives, 17 to 20 for most Western kitchen "
+     "and pocket knives, 20 to 25 for hunting and outdoor knives, 25 to 30 for chisels and plane irons, and 30 to "
+     "35 for an axe or a machete that chops. Two stacked coins under a kitchen knife's spine is about 15 to 20. "
+     "Keeping one steady angle matters more than the exact number."),
+    (r"\bflatten\w*\b[^?]*\b(?:whet ?stone|stone|water ?stone)s?\b|\b(?:whet ?stone|stone)\b[^?]*\b(?:dish\w*|flatten\w*)\b",
+     "Flattening a whetstone: draw a pencil grid on its face, then rub it on a flattening plate, a coarse diamond "
+     "plate, or wet-dry sandpaper (120 to 220) on glass, in figure eights, until the pencil is gone everywhere. "
+     "Do it every few sharpenings, or a dished stone rounds your edges."),
+    (r"\bstrop\w*\b",
+     "Stropping: a leather strop (or cardboard, or denim on a board), with or without a fine polishing compound. "
+     "Lay the blade nearly flat at its sharpening angle and pull it spine-first, edge trailing, away from the edge, "
+     "alternating sides, 10 to 20 light strokes. It takes off the last of the burr and polishes the edge. Never "
+     "push edge-first into a strop: it cuts it."),
+    (r"\bsharpen\w*\b[^?]*\bscythes?\b|\bhon\w*\b[^?]*\bscythes?\b",
+     "Keeping a scythe sharp: hone it every 10 to 15 minutes of mowing with a whetstone carried wet in a holster, "
+     "in light, alternating strokes along the edge, top then bottom, following the bevel. Gloves, the blade's back "
+     "away from you, and the snath held so the blade can't swing. When honing no longer brings it back, it needs "
+     "peening."),
+    (r"\bpeen\w*\b",
+     "Peening a scythe: drawing out the edge thin by hammering it on a peening anvil or a peening jig, a "
+     "little at a time along the whole edge, so the steel thins and hardens. A jig (with its two caps) is easiest "
+     "to learn on. Then hone. It's done every few hours of mowing, or each season for a light user."),
+    (r"\b(?:hang\w*|fit\w*|mount\w*|put\w* on)\b[^?]*\b(?:axe|hatchet|maul) head\b",
+     "Hanging an axe head: fit a straight-grained hickory handle, the grain lines running in line with the head. Shave "
+     "the top until the eye slips on tight for its last inch, drive it home by rapping the handle's butt down on a "
+     "stump, saw off all but about 1/8 inch above the head, then drive a glued hardwood wedge into the kerf and a "
+     "steel wedge across it. Soak it in linseed oil. Never use one with a loose head: it can fly off."),
+    (r"\b(?:replac\w*|new|fix\w*)\b[^?]*\b(?:shovel|spade|rake|hoe|fork|pitchfork) handles?\b",
+     "Replacing a shovel handle: drill out or grind off the rivet, pull the old handle (heat the socket a little "
+     "if it's stuck, never near anything flammable), shape the new handle's end with a rasp to fill the socket "
+     "snugly with the grain in line with the blade, tap it in, drill through and fit a new rivet or a bolt with a "
+     "lock nut. Oil the wood."),
+    (r"\bloose\b[^?]*\b(?:hammer|sledge ?hammer|axe|hatchet|maul) ?head\b|\b(?:hammer|axe) head\b[^?]*\bloose\b",
+     "A loose hammer head: drive a steel wedge across the old wooden one, or a new wood wedge with glue if it's "
+     "missing. A soak in water only swells it for a while. If the handle is cracked or the head still moves, "
+     "replace the handle: a flying head can kill. Don't use it until it's fixed."),
+    (r"\b(?:restor|clean)\w*\b[^?]*\b(?:old )?hand ?saws?\b",
+     "Restoring a hand saw: take the handle off, remove rust with a sanding block and oil, or a soak in vinegar "
+     "(then neutralize with baking soda and dry), keep the etch if there is one, straighten any kink, then joint, "
+     "set and sharpen the teeth, oil the handle and wax the plate."),
+    (r"\bsharpen\w*\b[^?]*\bhand ?saws?\b|\b(?:set|setting)\b[^?]*\bteeth\b[^?]*\bsaw\b|\bsaw\b[^?]*\bteeth\b[^?]*\bset\b",
+     "Sharpening a hand saw: clamp it in a saw vise, run a flat file lightly along the tops of the teeth to even "
+     "them (jointing), set every other tooth with a saw set to the same side, then the rest the other way, then "
+     "file each tooth with a triangular saw file: straight across (90 degrees) for a rip saw, angled about 15 to 20 "
+     "for crosscut, the same strokes on every tooth. Hard-tooth (impulse) saws can't be filed; replace them."),
+    (r"\b(?:use|using)\b[^?]*\bdraw ?knife\b",
+     "Using a drawknife: hold the work in a shaving horse or vise, grip both handles and pull it toward you, bevel "
+     "down for control over curves or bevel up for straight cuts, with the grain (downhill on the fibres), skewing "
+     "the blade for a slicing cut. Keep it sharp, and your body out of its line if it slips."),
+    (r"\bfroe\b",
+     "Using a froe: stand the bolt of wood on end on a stump, set the blade across the end grain where you want the "
+     "split, strike its back with a wooden club (never a steel hammer), then lever the handle to work the split "
+     "down, pushing toward the thicker side to steer it. Split halves, then halves again, for even pieces."),
+    (r"\bshaving horse\b",
+     "A shaving horse: a bench you sit astride, with a sloped work table in front and a pivoting head worked by a "
+     "foot bar, so your foot clamps the work while your hands use a drawknife or spokeshave. Build it from a split "
+     "log or a plank, a 2 by 6 ramp, and a frame through a slot for the head, pinned at a height to fit you."),
+    (r"\bspoke ?shave\b",
+     "Using a spokeshave: set the blade for a fine cut, even across, hold both handles with your thumbs behind the "
+     "blade, and push (or pull) it with the grain, rolling it to keep the sole on curves. For shaping chair "
+     "legs, handles and curves."),
+    (r"\bhand tools?\b[^?]*\b(?:homestead|need|basic|essential|should i (?:have|own))\b|\b(?:homestead|essential|basic)\b[^?]*\bhand tools?\b",
+     "Hand tools for a homestead: an axe, a splitting maul and wedges, a bow saw and a pruning saw, loppers and "
+     "pruners, a shovel, spade, hoe, garden fork and rake, a pick or mattock, a post-hole digger, a sledge and a "
+     "claw hammer, pry bars, hand saws, chisels, a brace or hand drill, files and a whetstone, wrenches, pliers and "
+     "screwdrivers, a level, square and tape, a come-along, and a wheelbarrow. Good used ones beat cheap new ones."),
+    (r"\bstor\w*\b[^?]*\bhand tools?\b|\b(?:organi[sz]\w*)\b[^?]*\btools\b",
+     "Storing hand tools: dry, up off the floor, on a wall (pegboard, French cleats) or in a chest, edges covered, "
+     "cleaned and wiped with oil before they go away. A bucket of sand with a little oil keeps garden tools clean. "
+     "A silica pack or a light in a closed cupboard keeps damp off."),
+    (r"\boil\w*\b[^?]*\b(?:wood|wooden|tool) handles?\b|\bhandles?\b[^?]*\boil\b",
+     "Oiling wooden handles: sand off any varnish and splinters, then wipe on boiled linseed oil (or tung oil), "
+     "let it soak in 20 minutes, wipe off the excess, and repeat yearly. Spread the oily rags flat outdoors to dry "
+     "before throwing away: bunched up they can catch fire on their own."),
+    (r"\bgrind(?:ing|er)? wheels?\b[^?]*\b(?:safe\w*|use|using)\b|\bbench grinder\b[^?]*\bsafe\w*\b",
+     "Using a bench grinder safely: safety glasses and a face shield, the eye shields and tool rest set about 1/8 "
+     "inch from the wheel, no gloves (they can catch), stand to the side while it spins up, a wheel rated for the "
+     "grinder's speed and rung for cracks before mounting, grind on the face not the side, and cool the work in "
+     "water. Never on aluminum: it clogs the wheel."),
+    (r"\bdress\w*\b[^?]*\bgrind\w*\b|\bgrind\w*\b[^?]*\bdress\w*\b",
+     "Dressing a grinding wheel: with the grinder unplugged, set the tool rest close; then, face shield on, run a "
+     "star-wheel or diamond dresser across the face, resting on the tool rest, with light pressure until the face "
+     "is flat, clean and true. It removes glazing and grooves."),
+    (r"\b(?:use|using)\b[^?]*\b(?:a )?(?:metal |mill )?files?\b",
+     "Using a file: always with a handle on its tang. Push it across the work with steady pressure, lifting it on "
+     "the return stroke (it cuts only one way); for flat work, cross-file at an angle, then draw-file (both hands, "
+     "pulled sideways) to finish. Use the whole length and clamp the work."),
+    (r"\bclean\w*\b[^?]*\bfiles?\b",
+     "Cleaning a file: a file card (a short-bristled wire brush) brushed along the teeth's rows, and a brass or "
+     "copper pick for clogged bits. Rub chalk on it before filing soft metal to keep it from clogging. Store files "
+     "apart so the teeth don't dull each other."),
 )
 
 RULES = (
@@ -569,9 +685,9 @@ RULES = (
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`ENGINE`, small engines, then
-    `RIGGING`, straps, chains and winches, first, then `RULES`), or None."""
+    `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in ENGINE + RIGGING + RULES:
+    for pattern, answer in ENGINE + RIGGING + TOOLCARE + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

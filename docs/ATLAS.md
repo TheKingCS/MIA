@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2469 files, 508,071 lines; 2469 files describe themselves; 26,228 of 26,374 classes and functions are documented.
+2470 files, 508,271 lines; 2470 files describe themselves; 26,231 of 26,377 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,388 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,519 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1142 files, 141,196 lines; 11,212 of 11,280 classes and functions documented
+1143 files, 141,265 lines; 11,215 of 11,283 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1568,6 +1568,7 @@
 - `tests/test_guitar.py`: Guitar, the first program on MIA's learning paths (core/guitar.py, core/guitar_ear.py, DEC-0111): her ear hears notes and chords right (and wrong ones as wrong), the program is sound (every shape makes its chord's notes), and the path runs end to end by voice: start, practise, checks counted, said a
 - `tests/test_guitar_thread.py`: The guitar conversation check's fixes (2026-11-26): "I practiced for 30 minutes today" is a session on his course (it had only been noted), "what should I work on next?" after her course reply is its next step (never a project).
 - `tests/test_habit_offers.py`: Routines offered from his habits (core/habit_offers.py, DEC-0294): the same kind of thing on the same weekday three weeks running, from his own doing, offered as a weekly reminder once ever, never what MIA did herself or an email brought; one counts as offered only once the gate let it through, trie
+- `tests/test_hand_tools_sweep.py`: A hand tools sweep (2026-12-12): forty sharpening and hand tool questions through whole turns; twenty-six had gone to the model.
 - `tests/test_harvest_log.py`: Harvests by voice (core/harvest_log.py): a harvest goes on his growing batch of that crop (plurals alike), a crop not in the grow lab gets a batch dated by him first, two batches of it are asked about, a place none is in is a new one, eggs and honey aren't crops; this year's harvest adds up by crop 
 - `tests/test_hash_identifier.py`: Unit tests for core.hash_identifier — pure pattern-matching logic, no external dependency, real hashes used as test fixtures (not mocks).
 - `tests/test_hatch_tracker.py`: Eggs in the incubator as a mission (core/hatch_tracker.py): each bird's milestones dated from the day set (chicken: candle days 7 and 14, lockdown 18, hatch 21), the mission made with a step for each, "how's the hatch going?" saying the day and what's next (saved inside the change), a day set read l

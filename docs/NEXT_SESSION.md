@@ -103,6 +103,9 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Hand tools sweep (2026-12-12):** 26 of 40 sharpening and hand tool questions went to the model; now all 40 are
+  answered in code, by core/equipment_rules.py's new `TOOLCARE` table through one `equipment_rule` route, and a
+  splitting maul goes to core/woods_rules's axe sharpening. Test: tests/test_hand_tools_sweep.py.
 - **Roofing and siding sweep (2026-12-12):** 33 of 40 roof, gutter and siding questions went to the model; now all
   40 are answered in code, by core/shop_facts.py's new `ROOF` table (with `_FALL` and `_LADDER` safety lines) through
   one `shop_rule` route; a leak, a missing shingle and ice dams keep their older answers. Test:

@@ -4700,6 +4700,21 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # hand tools and sharpening (a hand tools sweep, 2026-12-12: 26 of 40 went to the model); core/equipment_rules
+    # decides (`TOOLCARE`); an axe, a maul and a knife on a stone stay core/woods_rules
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) sharpen (?:a |my |the )?(?:hand )?plane (?:blade|iron)|how (?:do|can|should) (?:i|we|you) sharpen (?:my |the )?(?:pruning shears|pruners|secateurs|loppers|hedge shears)"
+        r"|how (?:do|can|should) (?:i|we|you) sharpen (?:a |my )?knife (?:with|on) a whet ?stone|what angle (?:should|do) (?:i|you) sharpen (?:a |my )?(?:knife|knives|chisel|axe)(?: at)?"
+        r"|how (?:do|can|should) (?:i|we|you) use a whet ?stone|what grit (?:whet ?stone|stone|sharpening stone)s? do (?:i|you) need|how (?:do|can|should) (?:i|we|you) flatten (?:a |my )?(?:whet ?stone|water ?stone|sharpening stone)"
+        r"|how (?:do|can|should) (?:i|we|you) strop (?:a |my )?(?:knife|razor|blade)|how (?:do|can|should) (?:i|we|you) (?:sharpen|hone|peen) (?:a |my |the )?scythe(?: blade)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:hang|fit|put on) (?:an? )?(?:axe|hatchet|maul) head|how (?:do|can|should) (?:i|we|you) (?:replace|fix) (?:a |my |the )?(?:shovel|spade|rake|hoe|pitchfork|fork) handle"
+        r"|how (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?loose (?:hammer|sledge ?hammer|axe|hatchet) head|how (?:do|can|should) (?:i|we|you) (?:restore|clean up) (?:an )?(?:old )?hand ?saw"
+        r"|how (?:do|can|should) (?:i|we|you) (?:sharpen|file) (?:a |my )?hand ?saw|how (?:do|can|should) (?:i|we|you) set the teeth on (?:a |my )?saw|how (?:do|can|should) (?:i|we|you) use (?:a )?(?:draw ?knife|froe|spoke ?shave)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?shaving horse|what (?:hand )?tools (?:does|do) (?:a |my )?homestead need|how (?:do|can|should) (?:i|we|you) (?:store|organi[sz]e) (?:my |the )?hand tools"
+        r"|how (?:do|can|should) (?:i|we|you) oil (?:my |the )?(?:wooden |wood )?(?:tool )?handles|how (?:do|can|should) (?:i|we|you) use (?:a )?(?:grinding wheel|bench grinder)(?: safely)?|how (?:do|can|should) (?:i|we|you) dress (?:a )?grinding wheel"
+        r"|how (?:do|can|should) (?:i|we|you) use a (?:metal |mill )?file|how (?:do|can|should) (?:i|we|you) clean (?:a )?file"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) sharpen (?:a |my |the )?(?:splitting )?maul\s*[?.!]*\s*$", re.I), True),
     # roofs and siding (a roofing and siding sweep, 2026-12-12: 33 of 40 went to the model); core/shop_facts decides
     # (`ROOF`, then its older metal-roof and rafter rows); a leak, a missing shingle and ice dams keep their own tools
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
