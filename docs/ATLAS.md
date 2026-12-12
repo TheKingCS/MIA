@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2468 files, 507,839 lines; 2468 files describe themselves; 26,225 of 26,371 classes and functions are documented.
+2469 files, 508,071 lines; 2469 files describe themselves; 26,228 of 26,374 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,231 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,388 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1141 files, 141,121 lines; 11,209 of 11,277 classes and functions documented
+1142 files, 141,196 lines; 11,212 of 11,280 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2041,6 +2041,7 @@
 - `tests/test_reward_shop.py`: The Reward Shop (DEC-0028, Zac 2026-10-17): spend credits on rewards you set. Each person's own shop; spending never lowers the lifetime credits or the level; undo gives the credits back.
 - `tests/test_rewards_manager.py`: Unit tests for core.rewards_manager. Isolates every real manager's own file constants into a tmp_path scratch area, same monkeypatch pattern as tests/test_kitchen_manager.py's own isolated_paths. The homestead stats (produce, eggs, jars) are among every stat listed; their own tests are tests/test_ac
 - `tests/test_rocket_stove.py`: A rocket cookstove from salvage (core/rocket_stove.py, DEC-0310 S5): its sizes and a boil's wood worked out in code; the safety stops said first (outdoors only, no galvanized steel or concrete in the fire, an old propane tank made safe before it's cut, sharp edges, the footing); each part's place in
+- `tests/test_roofing_siding_sweep.py`: A roofing and siding sweep (2026-12-12): forty roof, gutter and siding questions through whole turns; thirty-three had gone to the model.
 - `tests/test_root_cellar.py`: A root cellar from salvage (core/root_cellar.py, DEC-0310 S5): what a drum, a trash can or an old chest freezer holds in bushels, worked out in code; the safety stops said first (811, a trench never deeper than his waist alone, drainage, a vent, and an old freezer's refrigerant and latch so no child
 - `tests/test_route_anchors.py`: Every own-tool route (core/assistant_turn._OWN_TOOLS) answers his question whole: each of its alternatives ends at the end of his words (K-0523). A new alternative appended after a route's group instead of inside it leaves the old ones unanchored, and they then take any sentence that merely contains
 - `tests/test_runs.py`: The run record (prompt 23's review, UI-1, DEC-0188; core/runs.py): one record for anything MIA runs in steps. A run moves through running, waiting and an end, keeping each step with what she said; a restart never leaves a cut-off run looking alive or calls it done (shown with a real process killed m

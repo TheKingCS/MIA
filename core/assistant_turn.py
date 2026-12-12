@@ -4700,6 +4700,25 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # roofs and siding (a roofing and siding sweep, 2026-12-12: 33 of 40 went to the model); core/shop_facts decides
+    # (`ROOF`, then its older metal-roof and rafter rows); a leak, a missing shingle and ice dams keep their own tools
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what (?:size |kind of |type of )?screws (?:for|do i use for|to use for) metal roof(?:ing)?|how much (?:should )?(?:overhang|over ?hang) (?:for|on) (?:a )?metal roof(?:ing)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:put|install|lay) (?:a )?metal roof(?:ing)? over (?:old |the |my )?shingles"
+        r"|how (?:do|can|should) (?:i|we|you) (?:shingle|reroof|re-roof) (?:a |the |my )?roof|how (?:do|can|should) (?:i|we|you) (?:install|lay|put on) (?:asphalt |architectural )?shingles"
+        r"|how many bundles (?:of shingles )?(?:are )?in a square|what(?:'s| is) a (?:roofing )?square(?: of shingles| in roofing)?"
+        r"|what(?:'s| is) (?:a )?roof pitch|how (?:do|can|should) (?:i|we|you) (?:measure|find|figure out) (?:a |the |my )?roof(?:'s)? pitch"
+        r"|what(?:'s| is) (?:a )?drip edge|what(?:'s| is) ice and water (?:shield|barrier)|how (?:do|can|should) (?:i|we|you) (?:install|lay|put down) (?:roofing felt|tar paper|(?:synthetic |roof )?underlayment)"
+        r"|what(?:'s| is) (?:synthetic |roof )?underlayment|how (?:do|can|should) (?:i|we|you) (?:install )?flash(?:ing)? (?:around )?(?:a |the |my )?chimney|how (?:do|can|should) (?:i|we|you) install flashing around (?:a |the |my )?chimney"
+        r"|how (?:do|can|should) (?:i|we|you) flash (?:a |the )?(?:vent|plumbing) (?:pipe|stack)|how (?:do|can|should) (?:i|we|you) (?:fix|stop|repair) (?:a )?leaking skylight"
+        r"|how (?:do|can|should) (?:i|we|you) (?:install|put in|add) (?:a )?ridge vent|how (?:do|can|should) (?:i|we|you) (?:install|hang|put up) (?:the )?gutters|how much (?:slope|pitch|fall) (?:for|on|should) (?:the )?gutters(?: have)?"
+        r"|how (?:do|can|should) (?:i|we|you) clean (?:the |my )?gutters(?: safely)?|how (?:do|can|should) (?:i|we|you) (?:install|put in|add) soffit vents|how (?:do|can|should) (?:i|we|you) (?:fix|replace|repair) (?:the )?rott(?:ed|en|ing) fascia(?: boards?)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:install|put up|hang) vinyl siding|how (?:do|can|should) (?:i|we|you) (?:fix|patch|repair) (?:a )?(?:hole|crack) in (?:the |my )?vinyl siding"
+        r"|how (?:do|can|should) (?:i|we|you) (?:install|put up) board and batten(?: siding)?|how (?:do|can|should) (?:i|we|you) (?:fix|replace|repair) (?:the )?rott(?:ed|en|ing) siding|what(?:'s| is) house ?wrap"
+        r"|how (?:do|can|should) (?:i|we|you) (?:install|put up) t[- ]?1[- ]?11(?: siding)?|how (?:do|can|should) (?:i|we|you) paint (?:the |my )?(?:wood |cedar )?siding"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|install|put) (?:a )?roof on (?:a |the |my )?shed|how (?:do|can|should) (?:i|we|you) (?:build|cut|lay out) (?:roof )?rafters|what(?:'s| is) (?:a )?birds ?mouth(?: cut)?"
+        r"|how (?:do|can|should) (?:i|we|you) build (?:a )?lean[- ]?to(?: roof| shed)?|is it safe to walk on (?:a )?metal roof"
+        r")\s*[?.!]*\s*$", re.I), True),
     # natural building (a natural building sweep, 2026-12-12: 34 of 40 went to the model, and "the cob mix ratio" got
     # the two-stroke fuel mix); core/shop_facts decides (`NATURAL`)
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

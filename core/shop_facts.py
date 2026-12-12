@@ -18,6 +18,11 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   earth-sheltered houses, lime and earthen plaster, timber frames and pegging, sod roofs, shakes, thatch, pole barn
   posts, a rocket mass heater (a CO alarm and the inspector's or insurer's okay), a cob oven, earthen floors, wattle
   and daub. A house to live in goes through the building department.
+- **Roofs and siding** (`ROOF`, after `NATURAL`; a roofing and siding sweep, 2026-12-12): metal roofing screws and
+  metal over shingles, shingling, squares, pitch, drip edge, ice and water shield, underlayment, flashing, a leaking
+  skylight, ridge and soffit vents, gutters, fascia, vinyl, board and batten and T1-11 siding, house wrap, painting
+  siding (lead before 1978), shed and lean-to roofs, rafters, walking on metal. Roof answers carry `_FALL` (a
+  harness and anchor), ladder answers `_LADDER`.
 - **Rules of thumb** (`shop_rule`, `RULES`): stud spacing, framing nails, deck screws (and treated lumber's
   fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits; and metal and mending (2026-12-11): welding,
   MIG against stick, cutting and drilling metal, (a metalwork sweep, 2026-12-11) flux-core, a 120 V welder,
@@ -399,6 +404,139 @@ NATURAL = (
      "every few inches down to the line, knock off the chunks between the cuts (juggling), then hew to the line with a "
      "broad axe, its flat side toward the face. Steel-toe boots and shins out of the swing; stand on the log or to "
      "the side so a glance misses your feet."),
+)
+
+# Roofs and siding, checked after `NATURAL` (a roofing and siding sweep, 2026-12-12: 33 of 40 went to the model). Falls
+# from roofs and ladders kill: every answer that puts him on a roof or a ladder says how to stay on it.
+_FALL = ("Roof work is the commonest fatal fall at home: on anything steeper than about 4:12, a harness tied to a roof "
+         "anchor; a dry roof, soft-soled shoes, and someone on the ground.")
+_LADDER = ("A ladder at 1 ft out for every 4 ft up, 3 ft above the edge, on firm level ground, three points of contact, "
+           "and never reaching past your belt buckle.")
+ROOF = (
+    (r"\bscrews?\b[^?]*\bmetal roof\w*\b|\bmetal roof\w*\b[^?]*\bscrews?\b",
+     "Metal roofing screws: #9 or #10 hex-head self-tapping screws with a bonded EPDM rubber washer, painted to "
+     "match, 1 to 1.5 inches long into wood (long enough to bite at least an inch into the purlin or deck). On "
+     "exposed-fastener panels, screw through the flat beside the rib, about every 2 ft along each purlin, snug "
+     "until the washer just bulges (too tight splits it and leaks)."),
+    (r"\bmetal roof\w*\b[^?]*\bover\b[^?]*\bshingles?\b",
+     "Metal over shingles: allowed by most codes over one layer of flat, sound shingles (check yours). Lay a "
+     "synthetic underlayment over them, then either screw panels to 1 by 4 purlins every 2 ft (they let it breathe "
+     "and level a wavy roof) or straight through to the deck for standing seam as the maker says. Re-flash every "
+     "wall, chimney and pipe for the new roof. " + _FALL),
+    (r"\b(?:shingl\w*|reroof\w*) (?:a |the |my )?roof\b|\b(?:install|lay|put on)\w*\b[^?]*\b(?:asphalt |architectural )?shingles\b",
+     "Shingling a roof: drip edge on the eaves, ice and water shield along the eaves (and valleys), underlayment "
+     "over the rest lapped down-slope, drip edge on the rakes over it. A starter strip at the eave, then courses "
+     "from the bottom up, each row's tabs offset as the bundle says, 4 nails a shingle (6 in high wind) just below "
+     "the sealant line, chalk lines every few courses to keep them straight. Flashing at walls and pipes, ridge "
+     "caps last. " + _FALL),
+    (r"\b(?:bundles?\b[^?]*\bsquare|roofing square|square of (?:shingles|roofing))\b",
+     "A roofing square is 100 square feet of roof. Most three-tab and architectural shingles come 3 bundles to a "
+     "square (heavy designer ones 4 or 5). Measure each roof plane, add them, divide by 100, and add about 10 to "
+     "15 percent for waste, starter, ridge and hips."),
+    (r"\b(?:what is|measure\w*|find)\b[^?]*\b(?:roof )?pitch\b|\broof pitch\b",
+     "Roof pitch is the rise in inches for every 12 inches across: a 4:12 roof rises 4 inches per foot. To measure "
+     "it, hold a level 12 inches out from the roof (from inside on a rafter is safest) and measure straight up to "
+     "the roof at the 12 inch mark, or use a phone app against the rafter. Under 2:12 needs a membrane, not "
+     "shingles; 3:12 or 4:12 is the least for shingles."),
+    (r"\bdrip edge\b",
+     "Drip edge is the L-shaped metal strip at a roof's edges that sends water off past the fascia. It goes under "
+     "the underlayment along the eaves and over it along the rakes (the sloped sides), nailed every 12 to 16 "
+     "inches, laps of 2 inches, and most codes require it."),
+    (r"\bice and water (?:shield|barrier)\b",
+     "Ice and water shield is a self-sticking rubberized membrane for the places water backs up: along the eaves "
+     "(from the edge to at least 24 inches inside the warm wall, in snow country), in valleys, and around "
+     "chimneys, skylights and pipes. It seals around nails. Peel and stick it on a clean, dry deck, over the eave "
+     "drip edge."),
+    (r"\b(?:roofing felt|tar paper|synthetic underlayment|roof underlayment)\b|\b(?:install|lay)\w*\b[^?]*\bunderlayment\b",
+     "Roof underlayment: synthetic (woven polypropylene) is lighter, stronger, and stays put in wind and sun for "
+     "weeks; #15 or #30 felt is cheaper and tears more easily. Roll it out level from the eave up, each course "
+     "lapped over the one below (2 to 4 inches, 6 at ends, as printed on it), fastened with cap nails as the maker "
+     "says. " + _FALL),
+    (r"\bflash\w*\b[^?]*\bchimney\b|\bchimney\b[^?]*\bflash\w*\b",
+     "Flashing a chimney: step flashing woven in with each shingle course up the sides, a one-piece apron at the "
+     "bottom, a cricket (a small peaked saddle) behind a chimney wider than 30 inches, then counter-flashing "
+     "set into a sawn mortar joint and sealed over the step flashing, so water can't get behind. Ice and water "
+     "shield underneath first. " + _FALL),
+    (r"\bflash\w*\b[^?]*\b(?:vent|plumbing|stack|roof) (?:pipe|stack|boot)\b|\b(?:pipe|vent) boot\b",
+     "Flashing a vent pipe: a pipe boot (a flashing with a rubber collar) slid over the pipe, its top flange "
+     "tucked under the shingles above and its bottom flange over the shingles below, nailed in the top corners "
+     "only and sealed. Cracked rubber collars are a common leak: a new boot or a slip-on collar fixes it."),
+    (r"\bskylight\w*\b[^?]*\bleak\w*\b|\bleak\w*\b[^?]*\bskylight\w*\b",
+     "A leaking skylight: first see whether it's condensation (drips on cold mornings, from the glass) or a real "
+     "leak (in rain). For a leak: check the flashing and the shingles around it, the seal around the glass, and "
+     "debris piled up above it; reseal small gaps with roofing sealant, and replace the flashing kit if it's rusted "
+     "or bent. Old skylights often leak at the glass: replacing the unit with a new flashing kit is the lasting "
+     "fix. " + _FALL),
+    (r"\bridge vents?\b",
+     "A ridge vent: cut a slot along the ridge, about 1 inch each side of the peak (stopping 6 inches short of each "
+     "end), with a circular saw set just through the sheathing, then nail the ridge vent over it and cap shingles "
+     "on top. It needs soffit vents at the eaves to draw air in, about as much open area as the ridge. " + _FALL),
+    (r"\bgutters?\b[^?]*\b(?:install|hang|put up|slope|pitch|fall)\w*\b|\b(?:install|hang|put up)\w*\b[^?]*\bgutters?\b|\bslope\b[^?]*\bgutters?\b",
+     "Gutters: slope them about 1/4 inch for every 10 ft toward the downspout (runs over 40 ft slope both ways to "
+     "a downspout at each end). Snap a chalk line on the fascia, hang them with hidden hangers screwed into the "
+     "rafter tails every 2 ft (18 inches in snow country), seal the joints and end caps, and carry each "
+     "downspout 6 to 10 ft away from the house. " + _LADDER),
+    (r"\bclean\w*\b[^?]*\bgutters?\b",
+     "Cleaning gutters safely: from a ladder, not the roof. " + _LADDER + " Gloves (sharp metal and screws), a "
+     "scoop and a bucket hooked to the ladder, then flush with a hose to check the downspouts run. Stay well "
+     "clear of the power line to the house. Gutter guards cut the job down."),
+    (r"\bsoffit vents?\b|\b(?:install|vent)\w*\b[^?]*\bsoffits?\b",
+     "Soffit vents: continuous vented soffit panels, or cut-in round or rectangular vents between rafters. Cut the "
+     "opening from below, screw the vent in, and inside the attic fit a baffle (a rafter vent) in each bay so "
+     "insulation doesn't block the air going up under the roof deck. Pair them with a ridge vent. " + _LADDER),
+    (r"\bfascia\b",
+     "Fixing rotted fascia: take the gutter down, pry off the rotted board, check the rafter tails behind it (cut "
+     "out and sister soft ones), and replace it with primed wood or PVC trim, scarf-jointed at 45 degrees where "
+     "lengths meet, nailed into each rafter tail. Prime and paint every cut. Then the drip edge and the gutter go "
+     "back on. " + _LADDER),
+    (r"\b(?:install|put up|hang)\w*\b[^?]*\bvinyl siding\b",
+     "Installing vinyl siding: house wrap over the sheathing, a starter strip level at the bottom, J-channel around "
+     "windows and doors, corner posts, then panels from the bottom up, each locked into the one below. Nail in the "
+     "center of the slots, every 16 inches, leaving 1/32 inch loose (a dime's thickness) so it can slide as it "
+     "expands, and leave 1/4 inch gaps at ends (3/8 in cold weather). Never nail it tight."),
+    (r"\b(?:fix|repair|patch)\w*\b[^?]*\bvinyl siding\b|\bvinyl siding\b[^?]*\b(?:hole|crack)\w*\b",
+     "Fixing vinyl siding: a small hole can take color-matched caulk. For a bigger one, unlock the panel with a "
+     "zip tool, pull the nails from the one above, cut out the damaged piece, and slide a new piece in, nailed "
+     "loosely in the slots, then lock the one above back down with the zip tool."),
+    (r"\bboard and batten\b",
+     "Board and batten siding: house wrap, then wide boards (1 by 10 or 1 by 12) on end with about a 1/2 inch gap, "
+     "each nailed once down its middle into horizontal nailers or blocking every 2 ft, then narrow battens (1 by 2 "
+     "or 1 by 3) over each gap, nailed through the gap only, so the boards can move. Use rough-sawn cedar or "
+     "treated wood and stainless or galvanized nails."),
+    (r"\b(?:replace|fix|repair)\w*\b[^?]*\brott\w*\b[^?]*\bsiding\b|\brott\w*\b[^?]*\bsiding\b",
+     "Replacing rotted siding: cut out the bad boards between studs (a multi-tool or circular saw set to the "
+     "siding's depth), check the sheathing and framing behind and fix the water source (flashing, caulk, a "
+     "gutter), patch the house wrap, then fit new primed boards to match, nailed into the studs, the seams "
+     "staggered, every cut end primed, and paint."),
+    (r"\bhouse ?wrap\b",
+     "House wrap is a weather barrier over the sheathing under siding: it stops rain and wind but lets water vapor "
+     "out. Roll it on from the bottom up, each course lapping 6 inches over the one below and 6 to 12 inches at "
+     "ends, staple or cap-nail it, tape the seams, and flash windows and doors with it (the top flap over the "
+     "window's flashing, so water runs outside)."),
+    (r"\bt[- ]?1[- ]?11\b",
+     "T1-11 siding: 4 by 8 grooved plywood sheets put up vertically over house wrap (or as both sheathing and "
+     "siding on sheds), the edges landing on studs, 1/8 inch gaps between sheets, the shiplap edges overlapping, "
+     "nailed every 6 inches at edges and 12 in the field with galvanized siding nails, a Z-flashing over "
+     "horizontal joints. Keep the bottom 6 to 8 inches above the ground, and prime and paint or stain every edge."),
+    (r"\bpaint\w*\b[^?]*\b(?:wood |cedar )?siding\b",
+     "Painting wood siding: wash it and let it dry 2 days, scrape and sand loose paint, replace rot, prime bare "
+     "wood (an oil or stain-blocking primer on cedar), caulk gaps (not the drip gaps under boards), then two coats "
+     "of 100 percent acrylic exterior paint, top down, between about 50 and 90 F with no rain coming. Old paint "
+     "on a house built before 1978 may hold lead: test it, and wet-scrape with a drop cloth. " + _LADDER),
+    (r"\broof\b[^?]*\bshed\b|\bshed roof\b|\blean[- ]?to (?:roof|shed)?\b",
+     "A shed or lean-to roof: rafters (2 by 6 for most small sheds) from a higher wall plate to a lower one (or a "
+     "ledger bolted to the building for a lean-to, with flashing over it), with birdsmouth cuts where they sit on "
+     "the plates, 16 or 24 inches on center, hurricane ties at each. At least 3:12 slope for shingles (1:12 or 2:12 "
+     "for some metal panels). Then 1/2 inch plywood or OSB, drip edge, underlayment and roofing. " + _FALL),
+    (r"\b(?:build|cut|lay out)\w*\b[^?]*\brafters?\b|\bbirds ?mouth\b",
+     "Cutting rafters: lay out one pattern rafter with a speed square at the roof's pitch: the plumb cut at the "
+     "ridge, then the birdsmouth (a notch where it sits on the wall plate: a level seat cut as wide as the plate "
+     "and a plumb heel cut, no deeper than a third of the rafter's depth), then the tail. Test it on both walls, "
+     "then trace and cut the rest from it. Set them crown up, opposite each other at the ridge board."),
+    (r"\b(?:safe|walk\w*)\b[^?]*\bmetal roof\w*\b",
+     "Walking on a metal roof: avoid it when you can. It's very slippery wet, frosty or dusty, and the panels dent "
+     "between purlins: step only over the purlins or on the flat beside the ribs, in soft rubber-soled shoes. "
+     + _FALL + " On a steep roof, stay off and use a lift or a roofer."),
 )
 
 RULES = (
@@ -903,10 +1041,10 @@ RULES = (
 
 def shop_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
-    `RULES`), or
+    `ROOF`, roofs and siding, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in CONCRETE + NATURAL + RULES:
+    for pattern, answer in CONCRETE + NATURAL + ROOF + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None
