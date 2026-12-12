@@ -62,7 +62,8 @@ def test_board_feet_said_plainly():
 
 def test_the_review_of_the_making_round():
     """Fishing rods, stainless and aluminum never mild steel's rods; his own skin never a hide; a phone's or a bare
-    battery never a car's; lard and tallow made or rendered answered; a gas engine with an electric start still a gas
+    battery never a car's; lard and tallow made or rendered answered with the how (the yield for "how much
+    lard", since a pantry staples sweep, 2026-12-12); a gas engine with an electric start still a gas
     engine; charcoal drawings and spaghetti sauce never these; what a 2x4 holds never its weight; wood glue its own
     row, never lumber drying; bees and the coop still their own in the cold (the review, 2026-12-02)."""
     from core import animal_facts, fix_rules
