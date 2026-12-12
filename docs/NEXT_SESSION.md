@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Epoxy and resin sweep (2026-12-12):** 40 questions on river tables, deep pours, molds, sealing, bubbles, curing,
+  color, coasters, tumblers, sanding, polishing, fumes, skin, leftovers, cracking, yellowing, overheating, UV resin and
+  embedding, now all in code (`core/craft_rules.EPOXY`; 37 had gone to the model). Two wrong answers fixed: sealing
+  wood before a pour got the bench course's oil step (oil stops epoxy bonding), and a leaking epoxy mold got a damp
+  house's mold. `tests/test_epoxy_resin_sweep.py`. Try on the PC: "how much epoxy do I need for a river table?"
 - **3D printing sweep (2026-12-12):** 40 questions on leveling, adhesion, filament, slicing, fixes, design and
   selling; 39 had gone to the model. New `PRINTING` table in core/craft_rules.py, checked first, and a route;
   pricing a print stays core/print_shop's. Printing words with other meanings (stringing, tolerance, slicer, nozzle,

@@ -2,8 +2,9 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A 3D printing sweep
-(2026-12-12) put `PRINTING` first of all: bed leveling (auto-calibrating printers do it themselves), the first
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). An epoxy sweep
+(2026-12-12) put `EPOXY` first of all (river tables, molds, pours, curing, finishing and safety); a 3D printing sweep
+put `PRINTING` next: bed leveling (auto-calibrating printers do it themselves), the first
 layer, z offset, stringing, warping, PLA's temperature, PLA and PETG, strength, drying and storing filament, infill,
 walls, layer height, supports, brims and rafts, layer shifts, under-extrusion, clogs and nozzles, e-steps,
 retraction, slicers, design and CAD, threads, fits, smoothing, painting, PLA and food, outdoor parts, TPU, ASA and
@@ -123,6 +124,168 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+def _river_epoxy(context) -> str:
+    """How much epoxy a river table takes, worked in code (cubic inches to gallons), with a price note in his currency."""
+    from core.region import money
+
+    return ("Epoxy for a river table: the river's length x average width x depth in inches, divided by 231, gives "
+            "gallons; add 10 to 15% for what soaks into the wood and the mold. A 72 x 6 x 1.5 in river is 648 cubic "
+            "inches, about 2.8 gallons, so buy 3 to 3.5 gallons. Deep pour epoxy often costs about "
+            f"{money(80, ',.0f')} to {money(150, ',.0f')} a gallon, so it's often the biggest cost of the table.")
+
+
+# Epoxy and resin (an epoxy sweep, 2026-12-12: 37 of 40 went to the model, sealing wood before a pour got the bench
+# course's oil step, which would stop the epoxy bonding, and a mold that leaks got a damp house's mold), checked
+# first: a river table and its epoxy (`_river_epoxy`), deep pour and its depth, molds and the tape, sealing the wood,
+# bubbles, cloudiness, curing, stickiness, temperature, color and mica, coasters and tumblers, sanding and polishing,
+# finishing, fumes, a respirator, skin, leftovers, cracks, yellowing, overheating, resin and epoxy, live edge,
+# knots, outdoors, pricing, jewelry, UV resin, embedding, and resin and silicone molds. Filling cracks in wood stays
+# the older row's.
+EPOXY = (
+    (r"\briver table\b[^?]*\b(?:make|build|how)\b|\b(?:make|build)\b[^?]*\briver table\b",
+     "A river table: two slab halves with their live edges facing, dried to 6 to 8% moisture, bark and loose wood "
+     "removed, edges sealed with a thin coat of epoxy, set in a mold of melamine lined with sheathing tape (and "
+     "silicone at the seams), clamped down so they can't float, then deep pour epoxy poured in layers to its rated "
+     "depth. After a full cure (often a week), flatten with a router sled, sand to 400 or more, and finish. Ask how "
+     "much epoxy it takes for the sum."),
+    (r"\bhow much epoxy\b|\bepoxy\b[^?]*\bhow much\b",
+     _river_epoxy),
+    (r"\b(?:what|which)\b[^?]*\bepoxy\b[^?]*\b(?:river table|deep|thick|table)\b|\bdeep[- ]pour\b",
+     "Deep pour epoxy is a slow-curing epoxy made for thick castings (river tables, big fills): it cures slowly so "
+     "it doesn't overheat, letting you pour 1 to 2 in or more at once (read the brand's maximum). Tabletop or coating "
+     "epoxy cures fast and is for layers about 1/8 in; poured thick it overheats, cracks and yellows. Use deep pour "
+     "for a river table."),
+    (r"\bhow thick\b[^?]*\bpour\b|\bpour\b[^?]*\bhow thick\b",
+     "How thick to pour epoxy: whatever the label says, no more: tabletop/coating epoxy about 1/8 to 1/4 in a layer; "
+     "deep pour 1 to 2 in (some to 4 in) a pour. Thicker pours, more heat: past the limit it can smoke, crack or "
+     "yellow. Pour in layers, each after the last has firmed but not fully cured, per the label."),
+    (r"\bmold\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bmold\b|\bleak\w*\b[^?]*\bmold\b",
+     "A mold for epoxy: melamine-faced board (epoxy doesn't stick well to it), cut to size and screwed together, "
+     "every inside surface covered in sheathing tape (Tyvek or epoxy mold tape), and every seam sealed with a bead of "
+     "silicone or hot glue on the outside and inside. Set it dead level and clamp the slab down. Leaks come at the "
+     "seams: seal them all, test with water first, and keep tape and a heat gun nearby to plug one."),
+    (r"\btape\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\btape\b",
+     "Tape that epoxy won't stick to: sheathing tape (Tyvek tape, red construction tape) or packing tape on the mold, "
+     "or purpose-made epoxy mold release tape. Wax or a mold release spray over melamine helps too. Duct and painter's "
+     "tape let epoxy bond."),
+    (r"\bseal\w*\b[^?]*\bwood\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bseal\w*\b[^?]*\bwood\b",
+     "Sealing wood before an epoxy pour: brush a thin coat of the same epoxy on every wood surface the pour will "
+     "touch, let it set till tacky, then pour. It stops air leaving the wood as bubbles. Never oil or wax first: epoxy "
+     "won't bond over them. The wood must be dry (6 to 8%) and free of dust and loose bark."),
+    (r"\bbubbles?\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bbubbles?\b",
+     "Bubbles in epoxy: seal the wood first, warm the epoxy bottles in warm water so it's thinner, mix slowly and "
+     "scrape the sides, pour slowly in a thin stream, and pass a heat gun or a small torch quickly over the surface in "
+     "the first 15 to 30 minutes (deep pour: the label's time). Don't hold the heat in one spot; it scorches."),
+    (r"\bepoxy\b[^?]*\bcloudy\b|\bcloudy\b[^?]*\bepoxy\b",
+     "Cloudy epoxy: moisture (humid room, wet wood, damp tools), mixing too fast (microbubbles), cold epoxy or a cold "
+     "room, or the wrong ratio. Keep the room 70 to 80 F and humidity under 60%, warm the bottles, mix slowly for the "
+     "full time, and measure exactly. A cloudy surface can be sanded and recoated."),
+    (r"\bepoxy\b[^?]*\b(?:not curing|won'?t cure|isn'?t curing|soft|sticky|tacky)\b|\b(?:sticky|tacky|soft)\b[^?]*\bepoxy\b",
+     "Epoxy that's sticky or won't cure: the ratio was off (it must be measured exactly, by volume or weight as the "
+     "label says), it wasn't mixed long enough (scrape the sides and bottom, 3 to 5 minutes), or it was too cold. "
+     "Warm the room to 75 F and wait a few days; still soft spots must be scraped out, cleaned with acetone, and "
+     "re-poured. More hardener never speeds it."),
+    (r"\bhow long\b[^?]*\bepoxy\b[^?]*\bcure\b|\bepoxy\b[^?]*\bcure\w*\b[^?]*\bhow long\b",
+     "Epoxy cure times: tabletop epoxy is tack-free in about 12 to 24 hours, handles in 24 to 48, and fully cures in "
+     "about 7 days; deep pour takes longer, often 3 to 7 days before you can demold and 2 to 3 weeks to full hardness. "
+     "Warmth speeds it; cold slows it."),
+    (r"\b(?:what )?temperature\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\btemperature\b",
+     "Epoxy curing temperature: about 70 to 80 F (21 to 27 C) for the room, the epoxy and the wood, and steady for the "
+     "first day or two. Below about 65 F it cures slowly, cloudy or soft. Don't heat a deep pour hard; it makes its own "
+     "heat."),
+    (r"\bcolou?r\w*\b[^?]*\b(?:epoxy|resin)\b|\bmica powder\b",
+     "Coloring epoxy: mica powder (fine shimmering mineral pigment) for pearly and metallic looks, liquid epoxy "
+     "pigments or alcohol inks for solid and translucent color, a little at a time: under about 6% by volume, so it "
+     "still cures. Never paints or food coloring with water in them. Mix it in part A before adding the hardener."),
+    (r"\b(?:resin|epoxy) coasters?\b|\bcoasters?\b[^?]*\b(?:resin|epoxy)\b",
+     "Resin coasters: silicone coaster molds, a tabletop or casting epoxy, mica or ink for color, and things to embed "
+     "(dried flowers, wood slices: all fully dry). Pour a thin first layer, place the objects, pour the rest, pop the "
+     "bubbles, cure a day or two, demold, sand the edges, and add cork or felt feet."),
+    (r"\btumblers?\b",
+     "An epoxy tumbler: a stainless tumbler sanded and primed, turned slowly on a cup turner, a thin coat of "
+     "food-safe-when-cured tabletop epoxy with glitter or a design, kept turning till it sets (6 to 8 hours), then a "
+     "second coat. Keep epoxy off the lip and inside where mouths and drinks touch, and label them hand wash only."),
+    (r"\bsand\w*\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bsand\w*\b",
+     "Sanding epoxy: fully cured first (a week), then a random-orbit sander from 80 or 120 up through each grit to "
+     "400, wet-sanding from 600 to 1,500 or more for a clear finish. Keep the sander moving so it doesn't heat and "
+     "gum; change discs often. Wear a respirator (N95 or better): cured epoxy dust is a lung and skin irritant."),
+    (r"\bpolish\w*\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\b(?:polish|shine|clear)\b",
+     "Polishing epoxy to a shine: sand evenly up to 1,500 to 3,000 grit wet, then a buffing pad with a polishing "
+     "compound (medium, then fine) on a polisher or drill. Or sand to 400 and flood a final thin flood coat of "
+     "tabletop epoxy, or a hard finish (a hardwax oil or polyurethane) over the whole top."),
+    (r"\bfinish\w*\b[^?]*\briver table\b|\briver table\b[^?]*\bfinish\w*\b",
+     "Finishing a river table: flatten and sand to 400 or more, then a finish that covers wood and epoxy alike: a "
+     "hardwax oil (Rubio, Osmo) for a natural look, polyurethane for toughness, or a flood coat of tabletop epoxy "
+     "for a glass look. Wood and epoxy shine differently, so test on scrap."),
+    (r"\bepoxy\b[^?]*\b(?:breathe|fumes|safe|toxic)\b|\b(?:breathe|fumes)\b[^?]*\bepoxy\b",
+     "Is epoxy safe to breathe: liquid epoxy gives off vapors that irritate, and many people become sensitized after "
+     "repeated skin or vapor contact, then react for life. Work with good airflow (a fan pulling air out), wear "
+     "nitrile gloves and long sleeves, and an organic vapor respirator for big pours. Cured epoxy is inert, but "
+     "sanding its dust needs a mask."),
+    (r"\brespirator\b[^?]*\b(?:epoxy|resin)\b|\b(?:epoxy|resin)\b[^?]*\brespirator\b",
+     "A respirator for epoxy and resin: a half-face respirator with organic vapor cartridges (with P100 pre-filters "
+     "for sanding dust) that fits tightly, cartridges changed as the maker says. Airflow too: a respirator doesn't "
+     "replace ventilation."),
+    (r"\bepoxy\b[^?]*\bskin\b|\bskin\b[^?]*\bepoxy\b",
+     "Epoxy on skin: wipe it off right away with a paper towel, then wash with soap and warm water (or a "
+     "waterless hand cleaner). Never use acetone or solvents on skin: they drive it in. Repeated contact can make "
+     "you allergic for life, so wear nitrile gloves. A rash or swelling means stop and see a doctor."),
+    (r"\b(?:dispose|disposal|leftover|throw away)\w*\b[^?]*\b(?:epoxy|resin)\b|\b(?:epoxy|resin)\b[^?]*\b(?:dispose|leftover)\w*\b",
+     "Leftover epoxy: mix small leftovers of A and B together and let them cure in a container (in a safe spot: a "
+     "big lump gets hot), then cured epoxy goes in the trash. Never pour liquid epoxy down a drain. Unmixed, unwanted "
+     "bottles go to household hazardous waste."),
+    (r"\bepoxy\b[^?]*\bcrack\w*\b",
+     "Epoxy cracking: poured too thick for its type so it overheated (a deep pour of tabletop epoxy is the usual "
+     "cause), a cold or uneven cure, or the wood moving with humidity after. Use deep pour epoxy at its rated depth, "
+     "keep the room steady, and use dry wood. A cracked pour can be routed out and refilled."),
+    (r"\b(?:epoxy|resin)\b[^?]*\byellow\w*\b|\byellow\w*\b[^?]*\b(?:epoxy|resin)\b",
+     "Epoxy yellowing: all epoxy yellows some with time and UV light; overheated pours yellow fast, and old hardener "
+     "yellows in the bottle. Use a UV-stabilized epoxy, keep pieces out of direct sun, use fresh hardener, and finish "
+     "with a UV-resistant topcoat."),
+    (r"\bepoxy\b[^?]*\boverheat\w*\b|\boverheat\w*\b[^?]*\bepoxy\b|\bexotherm\w*\b",
+     "Epoxy overheating (it gets hot, smokes, cracks or foams): the cure makes heat, and the thicker the pour or the "
+     "bigger the mixed batch, the hotter. Use deep pour epoxy for thick pours, keep each layer within its rated depth, "
+     "pour soon after mixing, keep the room cool (not cold), and never leave a big mixed cup sitting. A smoking cup: "
+     "outside, away from anything that burns."),
+    (r"\bresin\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bresin\b[^?]*\bdifference\b",
+     "Resin and epoxy: epoxy is one kind of resin (two parts, mixed 1:1 or 2:1, low smell, strong). Other resins: "
+     "polyester (fiberglass, strong smell, shrinks), polyurethane casting resin (fast, sensitive to moisture) and UV "
+     "resin (cures under a UV light, small pieces). For crafts and tables, \"resin\" usually means epoxy."),
+    (r"\blive[- ]edge\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\blive[- ]edge\b",
+     "A live-edge epoxy table: the slab dried and flattened, bark and loose wood off, cracks and voids sealed with a "
+     "thin epoxy coat, a mold with sheathing tape around it, deep pour epoxy in the voids or along an edge, then "
+     "flattened, sanded and finished like a river table. Clamp the slab down; it floats."),
+    (r"\bknots?\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bknots?\b",
+     "Filling knots with epoxy: clean out loose bits, tape the back if the knot goes through, warm the epoxy so it "
+     "flows in, overfill a little, pop bubbles with heat, and let it cure. Black pigment or coffee grounds make it look "
+     "like the knot. Sand flush once cured."),
+    (r"\bepoxy\b[^?]*\b(?:outside|outdoors?|exterior)\b",
+     "Epoxy outdoors: plain epoxy breaks down and yellows in sunlight, chalking in a year or two. Outside, cover it with "
+     "a UV-resistant finish (marine spar varnish or a UV clear coat) and keep it out of direct sun where you can. River "
+     "tables are indoor furniture."),
+    (r"\bprice\w*\b[^?]*\briver table\b|\briver table\b[^?]*\bprice\w*\b",
+     "Pricing a river table: slab cost, epoxy (often the biggest cost), legs, finish and the mold, plus your hours "
+     "(often 30 to 60) at a wage you'd take, then compare with river tables near you: they're luxury pieces, often "
+     "priced well into four figures. Take a deposit on commissions; the epoxy alone is a big outlay."),
+    (r"\b(?:epoxy|resin) jewel\w*\b|\bjewel\w*\b[^?]*\b(?:epoxy|resin)\b",
+     "Resin jewelry: small silicone molds or open bezels, a jewelry-grade epoxy or UV resin, a little mica or flowers "
+     "inside, bubbles popped, cured, then sanded edges, a domed top coat, and findings (jump rings, bails) attached. "
+     "Gloves even for small pieces; UV resin is a strong skin sensitizer."),
+    (r"\buv resin\b",
+     "UV resin cures in a few minutes under a UV lamp, one part, no mixing: good for small, thin pieces (jewelry, "
+     "charms, doming), not thick pours (the light doesn't reach). Pour thin layers, cure each. It's a skin sensitizer: "
+     "nitrile gloves, and never cure it with skin under the lamp."),
+    (r"\bembed\w*\b[^?]*\b(?:resin|epoxy)\b|\b(?:resin|epoxy)\b[^?]*\bembed\w*\b",
+     "Embedding objects in resin: everything fully dry (flowers pressed or dried in silica gel; wet ones rot and "
+     "brown), sealed first with a thin coat of resin or spray sealer so air comes out, then pour in layers: a base "
+     "layer, the object, then the rest. Weigh down things that float."),
+    (r"\b(?:resin|silicone) molds?\b",
+     "Making a silicone mold: a box around the master (the shape to copy) glued down, a mold release, then a "
+     "two-part platinum silicone (tin-cure is cheaper but shrinks more) mixed by weight, poured slowly from one corner "
+     "to push air out, cured, and the master popped out. Silicone molds release epoxy and resin without a release "
+     "agent and last many pours."),
+)
 
 # 3D printing (a 3D printing sweep, 2026-12-12: 39 of 40 went to the model), checked first: bed leveling and the first
 # layer, z offset, stringing, warping, temperatures, PLA and PETG, strength, drying and storing filament, infill,
@@ -2646,8 +2809,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `PRINTING` (3D printing's
-    setup, filament, fixes, design and selling) first, then `BOARDS` (making,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `EPOXY` (river tables,
+    molds, pours, curing, finishing and epoxy safety) first, then `PRINTING` (3D printing's
+    setup, filament, fixes, design and selling), then `BOARDS` (making,
     finishing, caring for and selling cutting boards), then `KNIVES` (steel, heat
     treating, grinding, handles, sheaths and selling), then `POTTERY` (throwing,
     drying, glazing and firing), then `WORKSHOP` (setting up a
@@ -2666,7 +2830,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

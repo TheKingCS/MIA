@@ -361,7 +361,7 @@ NOT_ASKS = {
     # staining evenly is core/craft_rules' FINISHING how-to (a finishing sweep), and oiling a cutting board its own
     # row, mineral oil, never the lesson's Danish oil (a cutting board sweep, 2026-12-12)
     ("woodworking", "finishes"): re.compile(r"\b(?:car|truck|deck|floor|concrete|metal|oil change|engine|evenly)\b"
-                                            r"|\boil\w*\s+(?:a |the |my )?cutting boards?\b"),
+                                            r"|\boil\w*\s+(?:a |the |my )?cutting boards?\b|\bepoxy\b"),
     # a hook in a person or a pet is first aid or the vet's, never a fish's release (the Fable check)
     ("fishing", "release"): re.compile(r"\b(?:hand|finger|thumb|skin|arm|leg|ear|eye|lip|face|foot|dog|cat|puppy|horse|"
                                        r"trailer|washing machine|bra)\b"),

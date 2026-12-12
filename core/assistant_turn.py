@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # epoxy and resin (an epoxy sweep, 2026-12-12: 37 of 40 went to the model, and two got wrong answers in code);
+    # core/craft_rules.EPOXY decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) (?:make|build|finish|price) (?:a |my |the )?(?:live[- ]edge epoxy |river )table"
+                              r"|how much epoxy (?:do|will|would) (?:i|we) need(?: for (?:a |my |the )?river table)?|what epoxy should (?:i|we) use(?: for (?:a |my )?river table)?"
+                              r"|what(?:'s| is) (?:a )?deep[- ]pour epoxy|how thick can (?:i|we) pour epoxy|how (?:do|can|should) (?:i|we) (?:build|make) a mold for epoxy"
+                              r"|what tape keeps epoxy from sticking|how (?:do|can|should) (?:i|we) seal wood before pouring epoxy|how (?:do|can|should) (?:i|we) get bubbles out of epoxy"
+                              r"|why is my epoxy (?:cloudy|not curing|sticky)|how long does epoxy take to cure|what temperature should epoxy cure at"
+                              r"|how (?:do|can|should) (?:i|we) colou?r epoxy|what(?:'s| is) mica powder|how (?:do|can|should) (?:i|we) make (?:resin coasters|an epoxy tumbler|epoxy jewelry|(?:a )?resin molds?|silicone molds)"
+                              r"|how (?:do|can|should) (?:i|we) (?:sand|polish) epoxy(?: to a shine)?|is epoxy safe to breathe|what respirator do (?:i|we) need for epoxy"
+                              r"|how (?:do|can|should) (?:i|we) get epoxy off my skin|how (?:do|can|should) (?:i|we) dispose of leftover epoxy|why did my epoxy (?:crack|turn yellow)"
+                              r"|how (?:do|can|should) (?:i|we) stop epoxy from overheating|what(?:'s| is) the difference between resin and epoxy"
+                              r"|how (?:do|can|should) (?:i|we) fill (?:knots|cracks in wood) with epoxy|can (?:i|we) use epoxy outside|what(?:'s| is) uv resin"
+                              r"|how (?:do|can|should) (?:i|we) embed objects in resin|how (?:do|can|should) (?:i|we) keep epoxy from leaking out of the mold"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
