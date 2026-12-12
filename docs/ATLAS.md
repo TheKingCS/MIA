@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2478 files, 509,772 lines; 2478 files describe themselves; 26,250 of 26,396 classes and functions are documented.
+2479 files, 510,041 lines; 2479 files describe themselves; 26,255 of 26,401 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,514 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,683 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -464,7 +464,7 @@
 - `core/maintenance_manager.py`: Backs the Maintenance module (modules/maintenance/module.py) — recurring upkeep tracking for anything the user owns that needs it: vehicles, power equipment (mower, e-bike), appliances, the property itself, and tools. Same persisted-JSON pattern as core.journal_manager.JournalManager core.calendar_m
 - `core/maintenance_said.py`: His upkeep, asked in his words and answered from his maintenance records (a sixteenth live sweep, 2026-12-01: "when did I last change the truck's oil?" was "nothing about it in our conversations", "what maintenance is due?" asked him what kind he meant; and "I need to change the oil in the truck" ha
 - `core/make_next.py`: "What should I make next?" (Jarvis brainstorm, round 11: his businesses, from his own records): the workshop's products that sell, against what's on the shelf and what each one earns an hour, so the next build is the one that both runs out soonest and pays best.
-- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A seed saving sweep (2026-12-12) put `SEEDS` ahead of `RULES`: fermenting tomato seed, biennials, corn, sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, cros
+- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a wine cap bed, forcing shiitake, lion's mane, a green (Trichoderma) bag, milling f
 - `core/map_share_actions.py`: Showing MIA's places on TAK apps on the local network (build plan step 14, DEC-0099; `docs/MAPS_AND_COMMS.md`), through the action contract (core/actions.py): `map.tak_share` sends each waypoint once as a Cursor on Target event over UDP multicast with a one-hop limit, so it never leaves the network 
 - `core/map_tile_cache.py`: Disk-backed cache for real basemap tiles — the actual "offline maps" imagery gui/widgets/tile_map_view.py renders, unlike gui/widgets/waypoint_map_canvas.py's schematic waypoint plot (which has no basemap imagery at all, by design — see that module's docstring).
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
@@ -894,7 +894,7 @@
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
 - `core/wood_sell.py`: "What can I make and sell from wood?" from what MIA knows, in code (a stubbed sweep, 2026-12-01: it went to the model). One answer across the parts that each know some of it, nothing guessed:
-- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12) put `TREEWORK` first: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead or dangerous tree, one near a house, each carrying the saw gear and escap
+- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A sugarbush and nut sweep (2026-12-12) put `SUGARBUSH` before all: maple sap boiled down, finished, filtered, kept and canned, never boiled indoors, other trees to tap, hickory nuts, chestnuts stored and r
 - `core/woodworking.py`: Woodworking, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Woodworking / building"), beside the carpentry apprentice (core/carpentry.py, framing and site work): this one is the bench: sharp tools, reading the wood, joinery and finishing. Stages of lessons with why and wha
 - `core/work_activity.py`: Who did what to the development work, and when (DEC-0068, step 2 of `docs/DEV_ECOSYSTEM_AUDIT.md`): `work/activity.jsonl`, one line per event, only ever added to. Every change `tools/work.py` makes to a task is recorded here, so the history is searchable and a task interrupted halfway can be picked 
 - `core/work_agents.py`: Who can do the development work, and what each may do (DEC-0068/0069, step 3 of `docs/DEV_ECOSYSTEM_AUDIT.md`). Roles live in `work/agents.json`: each is a provider (Claude Code, Ollama, Codex...), a model, a permission tier and the documents it reads first. Roles are configuration; providers are ad
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1151 files, 141,771 lines; 11,234 of 11,302 classes and functions documented
+1152 files, 141,871 lines; 11,239 of 11,307 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2165,6 +2165,7 @@
 - `tests/test_storm_thread.py`: The preparedness conversation check's fixes (2026-11-26): "how prepared am I for a winter storm?" is the checklist from his records, "what am I missing?" after it his kit's gaps (it had listed MIA's own software), and her setup's "what am I missing" only when it says her setup; a winter kind says th *(1 undocumented)*
 - `tests/test_subnet_calculator.py`: Unit tests for core.subnet_calculator — real stdlib `ipaddress` calls, not mocked (there's nothing external to fake; this is pure computation against known-correct real values).
 - `tests/test_subscriptions.py`: The "still using it?" mark on subscriptions (core/subscriptions.py, DEC-0054): which bills are subscriptions, the quiet finding for ones not checked in three months (never unprompted), Money's Still Using as bill.still_using, and the same by voice.
+- `tests/test_sugarbush_grain_sweep.py`: A sugarbush, mushroom and grain sweep (2026-12-12): forty maple, nut, mushroom and grain-milling questions through whole turns; thirty-one had gone to the model.
 - `tests/test_sunset.py`: "What time is sunset?" is her sun and moon for his town (get_sun_moon_info, the weather conversation check 2026-11-26: the model had passed his town as a waypoint and got "I don't have a waypoint called ..."); a saved waypoint's name is always the waypoint.
 - `tests/test_support_choice.py`: MIA asks which kind of support when it isn't clear (core/support_choice.py, wired through core/talk_it_out.pre_turn).
 - `tests/test_survival_sweep.py`: A sweep of survival questions (2026-12-10): forty "the power's out / living off what you have" questions went through whole turns with a stubbed model; the ones the code could answer, or should, now reach it.

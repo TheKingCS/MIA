@@ -4700,6 +4700,26 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # maple sap boiled, finished, filtered and kept, and nuts gathered and cracked; mushrooms in bags, straw and beds,
+    # and grain milled and stored (a sugarbush, mushroom and grain sweep, 2026-12-12: 31 of 40 went to the model);
+    # core/woods_rules decides the first (`SUGARBUSH`), core/making_facts the second (`GROWN`)
+    ("maple_syrup", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how many taps (?:can|does|should) (?:a |one |my )?(?:sugar )?maple(?: tree)? (?:take|have|get)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) boil (?:down )?(?:the |my )?(?:maple )?sap|how (?:do|can) (?:i|we|you) (?:tell|know) when (?:maple )?syrup is (?:done|ready)"
+        r"|how (?:do|can|should) (?:i|we|you) filter (?:maple )?syrup|how (?:do|can|should) (?:i|we|you) (?:store|keep) (?:maple )?sap|can (?:i|we|you) tap (?:other trees|trees other than maples?|trees besides maples?|box ?elders?|walnuts?|sycamores?)(?: besides maples?)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:can|jar|bottle|store) (?:maple )?syrup|can (?:i|we|you) boil (?:maple )?sap (?:indoors|inside|in the (?:house|kitchen))"
+        r"|how (?:do|can|should) (?:i|we|you) process acorns(?: to eat)?|how (?:do|can|should) (?:i|we|you) (?:harvest|gather|crack|shell|process) hickory nuts|how (?:do|can|should) (?:i|we|you) (?:store|keep) chestnuts|how (?:do|can|should) (?:i|we|you) dry (?:nuts|walnuts|pecans|hickory nuts|hazelnuts)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:shell|crack) pecans(?: fast| quickly)?|how (?:do|can|should) (?:i|we|you) make (?:homemade )?(?:nut|almond|walnut|pecan|hazelnut|hickory) butter|how (?:do|can|should) (?:i|we|you) roast chestnuts"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) grow shiitake(?: mushrooms)? on logs|how (?:do|can|should) (?:i|we|you) inoculate (?:mushroom|shiitake) logs|what wood is (?:the )?best for (?:shiitake|mushroom) logs"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:a )?mushroom (?:grow )?bags?|how (?:do|can|should) (?:i|we|you) pasteuri[sz]e straw(?: for mushrooms)?|how (?:do|can|should) (?:i|we|you) (?:make|start|build) (?:a )?wine ?cap(?: mushroom)? bed"
+        r"|how (?:do|can|should) (?:i|we|you) force (?:fruit )?(?:my )?shiitake logs(?: to fruit)?|how (?:do|can|should) (?:i|we|you) grow lion'?s mane(?: mushrooms?)?|how (?:do|can|should) (?:i|we|you) make (?:mushroom |grain )?spawn"
+        r"|why is my mushroom (?:bag|jar|block) (?:green|turning green)|how (?:do|can|should) (?:i|we|you) mill (?:my|our) own flour|what (?:grain|flour) mill should (?:i|we) (?:buy|get)"
+        r"|how (?:do|can|should) (?:i|we|you) store wheat berries(?: long[- ]term)?|how (?:do|can|should) (?:i|we|you) make (?:my own )?corn ?meal|how (?:do|can|should) (?:i|we|you) make whole wheat flour last|how (?:do|can|should) (?:i|we|you) grind corn(?: by hand)?|how (?:do|can|should) (?:i|we|you) make oat flour"
+        r")\s*[?.!]*\s*$", re.I), True),
     # cooking over fire, coals and smoke (a fire cooking sweep, 2026-12-12: 31 of 40 went to the model);
     # core/kitchen_making decides (`FIRE`); a brisket's or shoulder's hours stay their own tool
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

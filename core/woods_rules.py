@@ -2,8 +2,10 @@
 core.woods_rules
 ==================
 
-The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A tree sweep
-(2026-12-12) put `TREEWORK` first: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead
+The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A sugarbush and nut sweep (2026-12-12) put `SUGARBUSH` before all: maple sap boiled down, finished,
+filtered, kept and canned, never boiled indoors, other trees to tap, hickory nuts, chestnuts stored and roasted (horse
+chestnuts named poisonous), nuts dried, pecans shelled and nut butter. A tree sweep
+(2026-12-12) put `TREEWORK` next: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead
 or dangerous tree, one near a house, each carrying the saw gear and escape routes (`_SAW`) or an arborist. `woods_rule` answers
 by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter):
 (a foraging sweep, 2026-12-11, first: a spore print, morels and false morels, the deadliest Amanitas, chanterelles,
@@ -248,6 +250,77 @@ KNOTS = (
 # near a house, a line, or hung up says when to stop and call an arborist.
 _SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, never alone, and two escape routes about "
         "45 degrees back from the line of fall.")
+# maple sap boiled, finished, filtered and kept, and nuts gathered, dried and cracked (a sugarbush and nut sweep,
+# 2026-12-12: each went to the model); checked first, before tapping's and acorns' older rows (a birch keeps the
+# foraging sweep's row)
+SUGARBUSH = (
+    (r"\b(?:boil|cook|evaporat)\w*\b[^?]*\bindoors?\b|\bindoors?\b[^?]*\bboil\w*\b[^?]*\bsap\b|\bboil\w* sap (?:in|on) (?:the |my )?(?:kitchen|stove)\b",
+     "Boiling sap indoors: not the main boil. A gallon of syrup drives about 39 gallons of water into the air as steam, "
+     "enough to peel paint and wallpaper and grow mold. Boil outdoors or in an open shed (a sugar shack), and bring "
+     "only the last few gallons, nearly syrup, into the kitchen to finish on the stove, with the hood running. A wood "
+     "fire outside is never left alone, and a propane burner never goes in a closed space (carbon monoxide)."),
+    (r"\bboil\w* (?:down )?(?:the |my )?(?:maple )?sap\b|\bsap\b[^?]*\bboil\w* (?:it )?down\b|\bevaporat\w*\b[^?]*\bsap\b",
+     "Boiling down sap: outdoors, in the widest, shallowest pan you have (a steam table pan or a flat pan on blocks over "
+     "a wood fire), sap about 1 to 2 in deep. Keep adding warm sap as it boils down so the pan never runs shallow "
+     "(a dry pan scorches the syrup and warps the pan). When it's turned golden and thicker, draw it off and finish it "
+     "in a smaller pot where you can watch it closely: it's done at 7 F above water's boiling point (ask \"how do I "
+     "know when maple syrup is done?\"). Never leave a boiling pan; it foams and burns in minutes near the end."),
+    (r"\b(?:maple )?syrup\b[^?]*\b(?:done|ready|finished)\b|\bwhen (?:is|to stop boiling) (?:maple )?syrup\b|\bsyrup\b[^?]*\bhydrometer\b",
+     "Maple syrup is done at 7 F above the temperature water boils at where you are that day (about 219 F at sea level; "
+     "boil plain water first to find your number, since it moves with the weather and height). Other signs: it "
+     "\"aprons\" (sheets off a spoon instead of dripping), and a syrup hydrometer floats to the red line, 66 to 67 "
+     "Brix. Under-boiled syrup ferments in the jar; over-boiled crystallizes."),
+    (r"\bfilter\w*\b[^?]*\b(?:maple )?syrup\b|\bsugar sand\b|\bniter\b",
+     "Filtering maple syrup: filter it hot, about 180 F, through a thick wool or synthetic (Orlon) syrup filter, with a "
+     "paper or felt pre-filter inside it to catch the most. The cloudy grit it removes is sugar sand (niter), minerals "
+     "from the sap: harmless but gritty. A coffee filter clogs at once. Wash the filter in hot water only, never soap. "
+     "Or let it settle a day in a tall jar and pour the clear syrup off the top."),
+    (r"\b(?:store|keep|stor(?:e|ing))\b[^?]*\b(?:maple )?sap\b|\bsap\b[^?]*\b(?:spoil\w*|go bad|keep|last|cloudy)\b",
+     "Keeping maple sap: it spoils like milk. Keep it cold, under about 38 F (in snow, shade, or clean food-grade "
+     "buckets with lids), and boil it within 2 to 3 days, sooner on a warm day. Sap gone cloudy, yellowish or slimy "
+     "makes dark, off-tasting syrup; dump it. Wash the buckets and spouts between runs."),
+    (r"\btap\w*\b[^?]*\b(?:other trees?|trees? (?:besides|other than) maples?|box ?elder|walnuts?|sycamores?)\b",
+     "Other trees to tap: any maple (sugar is sweetest; red, black, silver and Norway maples work, at more sap to the "
+     "gallon), box elder (a maple), black walnut and butternut, sycamore, and birch, which runs after the maples, in "
+     "early spring, and takes about 100 gallons of sap to a gallon of syrup (most drink birch sap fresh instead). "
+     "The same 5/16 in spout and the same rule: no tap in a tree under about 10 in across."),
+    (r"\b(?:can|jar|bottle|store)\w*\b[^?]*\bmaple syrup\b|\bmaple syrup\b[^?]*\b(?:last|keep|stor\w*|mold\w*)\b",
+     "Canning maple syrup: heat the filtered syrup to 180 to 185 F, pour it into hot, clean jars or bottles to just "
+     "below the top, cap, and lay or turn them on their side a few minutes so the hot syrup sterilizes the lid. Sealed, "
+     "it keeps for years in a cool, dark place; opened, in the fridge for months. A little mold on top of a jar: skim "
+     "it, reheat the syrup to a boil, refilter and rejar (many producers do), or toss it if unsure."),
+    (r"\bhickory nuts?\b|\bhickor\w*\b[^?]*\bnuts?\b",
+     "Hickory nuts: gather them off the ground in fall, once the husks split (shagbark and shellbark are the best "
+     "eating; bitternut and pignut are bitter). Drop them in water: floaters are empty or wormy, so toss them. Dry the "
+     "rest in the shell 2 weeks somewhere airy. Crack each on its end on a hard surface with a hammer (or a vise), and "
+     "pick the meat with a nutpick; it's slow, so most boil cracked pieces and skim the meat (or make hickory milk)."),
+    (r"\bchestnuts?\b[^?]*\b(?:store|keep|last|stor\w*)\b|\b(?:store|keep)\b[^?]*\bchestnuts?\b",
+     "Storing chestnuts: they're fresh, not dry like other nuts, and mold fast at room temperature. Keep them in the "
+     "fridge in a perforated bag, near freezing, for 1 to 3 months; a few days there turns their starch sweet. For "
+     "longer, cook and peel them, then freeze. Only true chestnuts (a pointed tip with a little tassel, in a very spiny "
+     "burr): horse chestnuts and buckeyes look alike and are poisonous."),
+    (r"\broast\w* chestnuts?\b|\bchestnuts?\b[^?]*\broast\w*\b",
+     "Roasting chestnuts: cut an X through the shell on the flat side of each (unscored, they burst), then roast at "
+     "425 F for 15 to 20 minutes, or shake in a pan over a fire or burner, until the shells peel back. Wrap them in a "
+     "towel 5 minutes to steam, then peel while warm (the thin inner skin comes off with the shell). Only true "
+     "chestnuts: horse chestnuts and buckeyes are poisonous."),
+    (r"\bdry(?:ing)? (?:my |the )?(?:nuts|walnuts|pecans|hickory nuts|hazelnuts)\b|\b(?:nuts|walnuts|pecans|hazelnuts)\b[^?]*\bdry\w*\b",
+     "Drying nuts: in the shell, hulls off, in a single layer on screens or in mesh bags, somewhere airy, shaded and "
+     "dry (a garage rafters, a shed), safe from squirrels and mice, for 2 to 4 weeks. They're dry when a kernel snaps "
+     "cleanly instead of bending. A dehydrator works below about 100 F (hotter turns the oils rancid). Then store "
+     "them cool in the shell, or shelled in the freezer."),
+    (r"\b(?:shell|crack)\w*\b[^?]*\bpecans?\b|\bpecans?\b[^?]*\b(?:shell|crack)\w*\b",
+     "Shelling pecans fast: soak them in hot water 10 to 15 minutes (or boil a few minutes) so the meat doesn't "
+     "shatter, then crack each on its ends with a lever-style nutcracker (end to end, not on the side). The shell "
+     "splits along its seams and the halves come out whole. Pick out the bitter woody membrane. A crank cracker "
+     "speeds up a big pile."),
+    (r"\b(?:make|making)\b[^?]*\b(?:nut|peanut|almond|walnut|pecan|hazelnut|hickory) butter\b",
+     "Nut butter: roast the shelled nuts first (350 F for 8 to 12 minutes, until fragrant), then run them warm in a "
+     "food processor for 10 to 15 minutes, scraping the sides, through crumbs, a ball, and finally smooth. A pinch of "
+     "salt; honey or oil if you like. Keep homemade nut butter in the fridge (no stabilizers, so the oil goes rancid "
+     "in weeks at room temperature)."),
+)
+
 TREEWORK = (
     (r"\bnotch\w*\b[^?]*\b(?:fell\w*|tree)\b|\b(?:face cut|open face|humboldt)\b",
      "The felling notch (face cut) faces where the tree will fall, about a fifth to a quarter of the way into the "
@@ -875,11 +948,11 @@ RULES = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`TREEWORK`, felling and bucking, then
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`SUGARBUSH`, maple sap and nuts, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in TREEWORK + FISH + KNOTS + RULES:
+    for pattern, answer in SUGARBUSH + TREEWORK + FISH + KNOTS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

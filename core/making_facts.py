@@ -3,7 +3,10 @@ core.making_facts
 ===================
 
 Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the
-model). A seed saving sweep (2026-12-12) put `SEEDS` ahead of `RULES`: fermenting tomato seed, biennials, corn,
+model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a
+wine cap bed, forcing shiitake, lion's mane, a green (Trichoderma) bag, milling flour, choosing a mill, storing
+wheat berries, cornmeal (pellagra named), whole wheat flour's keeping and oat flour. A seed saving sweep
+(2026-12-12) put `SEEDS` next, ahead of `RULES`: fermenting tomato seed, biennials, corn,
 sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, crossing and isolation, storing, drying,
 freezing, bugs, a seed library, seed potatoes, garlic, sweet potato slips, threshing and winnowing, the easiest
 seeds, labels. `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
@@ -75,6 +78,79 @@ def brew_sugar(words: str) -> Optional[str]:
 # Seed saving, checked before `RULES` (a seed saving sweep, 2026-12-12: 24 of 40 went to the model, and "how many plants
 # do I need to save seeds?" and "how do I start a seed library?" got other answers). The older rows below keep tomatoes
 # to lettuce, how many plants, how long seed lasts and germination tests.
+# mushrooms grown in bags, straw and beds, and grain milled and stored (a mushroom and grain sweep, 2026-12-12: each
+# went to the model); checked first, before the logs' older row
+GROWN = (
+    (r"\bmushrooms?\b[^?]*\b(?:green|mold\w*|contaminat\w*|blue)\b|\b(?:green|blue) mold\b[^?]*\b(?:bag|jar|block|log)s?\b",
+     "Green on a mushroom bag or jar: almost always Trichoderma, a green mold, and the bag is lost. Don't open it "
+     "indoors (it'd seed the room with spores); bag it and toss or bury it far from your growing space. Don't eat "
+     "anything from it. Usual causes: the bag wasn't sterilized long enough, the grain spawn was too wet, or it was "
+     "opened in moving air. Next time, sterilize fully and inoculate in a still-air box with clean hands."),
+    (r"\bmushroom\w* (?:grow )?bags?\b|\bgrow ?bags? (?:for|of) mushrooms?\b|\bsawdust (?:blocks?|bags?)\b",
+     "A mushroom grow bag: a filter-patch bag filled with hardwood sawdust (or pellets, soaked) mixed with about 20% "
+     "wheat bran, wet to field capacity (squeezed, a few drops). Sterilize it in a pressure canner at 15 psi for about "
+     "2 1/2 hours, let it cool, then add grain spawn in a still-air box (a clear tote with arm holes) with clean hands, "
+     "and seal. It colonizes white in 3 to 6 weeks in the dark, then cut a slit and give it humidity, light and fresh "
+     "air to fruit. A pressure canner's rules apply: never open it under pressure."),
+    (r"\bmake\w*\b[^?]*\b(?:mushroom )?(?:grain )?spawn\b|\bgrain spawn\b",
+     "Making mushroom spawn: grain spawn is grain the mycelium has grown through. Rinse rye, oats or millet, soak a day, "
+     "simmer 10 to 15 minutes, drain until the surface is dry, and fill jars two-thirds with a filter lid. Pressure "
+     "cook at 15 psi for 90 minutes, cool, then inoculate in a still-air box from a culture or liquid culture bought "
+     "from a supplier; shake at about 30% colonized. Oysters also run on wet cardboard from a few store stems. "
+     "Clean technique decides it: most failures are contamination."),
+    (r"\bpasteuri\w*\b[^?]*\bstraw\b|\bstraw\b[^?]*\b(?:mushrooms?|oysters?)\b",
+     "Pasteurizing straw for mushrooms (oysters): chop it into 2 to 4 in pieces, soak it in 160 to 180 F water for 1 "
+     "to 2 hours (a pot or barrel over a burner, outdoors), drain and cool it to room temperature, then pack it into "
+     "bags or buckets with holes, layered with about 10% grain spawn. Or a cold lime soak: hydrated lime in water "
+     "overnight, then drained (wear gloves and eye protection; lime burns). Fruits in 2 to 4 weeks."),
+    (r"\bwine ?caps?\b|\bmushroom beds?\b|\bking stropharia\b",
+     "A wine cap mushroom bed: in spring, on shady or part-shade ground (garden paths and between vegetables are "
+     "classic), lay fresh hardwood wood chips 3 to 4 in deep, crumble sawdust spawn over it, add another layer of chips "
+     "and water it well. Keep it moist like a wrung sponge. Big burgundy caps come late summer to fall, and the bed "
+     "lasts years if you add chips each spring. Eat only what came up in your bed from known spawn, and pick young."),
+    (r"\bforce (?:fruit\w*|a log)\b|\bshock\w*\b[^?]*\b(?:shiitake|logs?)\b|\bsoak\w*\b[^?]*\bshiitake\b",
+     "Forcing shiitake logs to fruit: once a log has colonized (white at the ends, usually 6 to 12 months), soak it in "
+     "cold, unchlorinated water (a stock tank, creek or barrel) for 12 to 24 hours, then stand it in shade. "
+     "Mushrooms come in about a week. Let a log rest 8 to 12 weeks between soaks; force alternate logs for a steady "
+     "supply. Keep slugs off; pick when the caps are still curled under."),
+    (r"\blion'?s mane\b",
+     "Lion's mane: on supplemented hardwood sawdust bags (ask \"how do I make a mushroom grow bag?\") or on hardwood "
+     "logs (beech, oak, maple, inoculated like shiitake). It fruits from a slit in the bag at high humidity (85 to "
+     "95%), cool (60 to 70 F) and with fresh air; little air makes coral-like branches. Harvest while white, before "
+     "it yellows. Bought spawn only."),
+    (r"\bmill\w*\b[^?]*\bflour\b|\bgrind\w*\b[^?]*\b(?:my own |our own )?(?:flour|wheat)\b|\bwheat berries\b[^?]*\bflour\b",
+     "Milling your own flour: grind wheat berries in a grain mill just before you use them (hard red or hard white for "
+     "bread, soft white for pastry and cake). A cup of berries gives about 1 1/2 cups of flour. Fresh flour drinks "
+     "more water, so add it a little at a time; sift out some bran for a lighter loaf. Grind only dry grain, and keep "
+     "the flour cold (the oils turn rancid; ask \"how do I make whole wheat flour last?\")."),
+    (r"\b(?:grain|flour|wheat|corn) mill\b[^?]*\b(?:buy|get|best|choose|which)\b|\b(?:buy|get|best|choose|which)\b[^?]*\b(?:grain|flour|wheat) mill\b",
+     "Choosing a grain mill: an impact (micronizer) mill is electric, fast and fine, but can't take oily or wet things. "
+     "A stone burr mill (electric or hand) makes fine flour, but no oily seeds or nuts, which glaze the stones. A steel "
+     "burr hand mill grinds anything (corn, beans, nuts, coffee) but coarser, and needs no power. For a homestead: a "
+     "hand mill that works without power, with replaceable burrs and an adjustable grind; a flywheel or bicycle drive "
+     "saves your arm. Buy for what you'll grind most."),
+    (r"\b(?:stor\w*|keep)\b[^?]*\b(?:wheat berries|whole wheat grain|grain|wheat|corn|rice|oats)\b[^?]*\blong[- ]term\b|\blong[- ]term\b[^?]*\b(?:wheat berries|grain)\b",
+     "Storing wheat berries long term: dry grain only (under about 12% moisture). Fill food-grade buckets lined with "
+     "Mylar bags, drop in oxygen absorbers (about 2,000 cc for a 5-gallon bag), seal, and keep them cool, dark and off "
+     "the floor. Stored that way, wheat keeps 25 to 30 years. Freezing the grain 3 days first kills bug eggs, though "
+     "absorbers do too. Label with the date; rotate and eat what you store."),
+    (r"\bmake\w*\b[^?]*\bcorn ?meal\b|\bgrind\w*\b[^?]*\bcorn\b|\bcorn\b[^?]*\bgrind\w*\b|\bgrits\b[^?]*\bmake\b",
+     "Cornmeal and ground corn: from dry flint or dent field corn (sweet corn is too soft), shelled. Grind it in a mill "
+     "with steel burrs (stones glaze on corn's oil): a first coarse pass, then a fine one; sift, and the coarse "
+     "part is grits. By hand, a steel-burr hand mill does it; a stone metate works, slowly. Keep cornmeal in the "
+     "freezer. If corn is a staple, cook it with lime (nixtamal, as for masa): plain corn as a main food causes "
+     "pellagra."),
+    (r"\bwhole wheat flour\b[^?]*\b(?:last|keep|stor\w*|rancid|go bad)\b|\b(?:fresh|home) ?milled flour\b[^?]*\b(?:last|keep)\b",
+     "Making whole wheat flour last: its wheat germ oil goes rancid. At room temperature, about 1 to 3 months; in the "
+     "fridge, about 6; in the freezer, a year, in an airtight bag or jar. Rancid flour smells sharp, bitter or like "
+     "crayons. Better: keep whole wheat berries (they keep for decades) and mill flour as you need it."),
+    (r"\boat flour\b",
+     "Oat flour: blend rolled oats in a blender or food processor 30 to 60 seconds until it's powder, then sift out "
+     "big pieces. About 1 1/4 cups of oats makes a cup of flour. It has no gluten, so for bread mix it with wheat "
+     "flour (up to about a quarter). Oats are often grown beside wheat: only certified gluten-free oats are safe for "
+     "someone with celiac disease."),
+)
+
 SEEDS = (
     (r"\bferment\w*\b[^?]*\bseeds?\b",
      "Fermenting tomato seeds: squeeze the seeds and gel of a fully ripe tomato into a jar, add a little water, and "
@@ -275,13 +351,13 @@ RULES = (
 
 def making_rule(words: str) -> Optional[str]:
     """Pure logic. The figure his words ask about: a batch's sugar (`brew_sugar`), else the first of `RULES` that
-    matches (`SEEDS`, seed saving, ahead of
+    matches (`GROWN`, mushrooms and milled grain, then `SEEDS`, seed saving, ahead of
     them); None otherwise."""
     said = str(words or "")
     brewed = brew_sugar(said)
     if brewed:
         return brewed
-    for pattern, answer in SEEDS + RULES:
+    for pattern, answer in GROWN + SEEDS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None
