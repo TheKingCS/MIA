@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2590 files, 539,681 lines; 2590 files describe themselves; 27,698 of 27,844 classes and functions are documented.
+2591 files, 539,939 lines; 2591 files describe themselves; 27,703 of 27,849 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 304,410 lines; 13,578 of 13,656 classes and functions documented
+949 files, 304,579 lines; 13,578 of 13,656 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -223,7 +223,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A wood finishing sweep (2026-12-12) put `FINISHING` first of all: polyurethane's kinds, brush marks, coats and sanding between them, wipe-on poly, Danish, tung, boiled linseed and hardwax oils (each with
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A workshop setup sweep (2026-12-12) put `WORKSHOP` first of all: a small shop, first tools, a table saw or bandsaw, dust collection and its size, a shop vac, cooling, wiring and outlets (a licensed elect
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1219 files, 148,762 lines; 11,676 of 11,744 classes and functions documented
+1220 files, 148,851 lines; 11,681 of 11,749 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2467,6 +2467,7 @@
 - `tests/test_workout_tomorrow.py`: "What should I work out tomorrow?" from his own training (core/workout_today.say with tomorrow, the fitness conversation check 2026-11-26: it had gone to the model), "last trained" still said from today; never "14 days ago" for a group never trained, and today's undone plan day said before tomorrow'
 - `tests/test_workshop_machine.py`: Unit tests for core.workshop_machine — same shape as tests/test_calculator_engine.py, since WorkshopMachineRegistry is deliberately modeled on CalculatorEngine's registry pattern (see that module's docstring for why). LaserEngraverMachine's own tests confirm it behaves as a real, honest stub — repor
 - `tests/test_workshop_module.py`: Unit tests for modules.workshop.module's pure formatting logic — no Qt event loop needed. Same shape as tests/test_notes_module.py's format_entry_row test. format_component_row() covers Components (the original tab); format_material_row()/format_job_row() format_product_row()/format_revenue_row()/fo
+- `tests/test_workshop_sweep.py`: A workshop setup sweep (2026-12-12): forty questions on setting up a woodshop, its tools, dust, power, safety and jigs through whole turns; thirty-four had gone to the model, the tools to buy first got the deals tool's "nothing found", and soundproofing put up a brand-voice card.
 - `tests/test_world_intel.py`: World Intelligence, phase W1 (DEC-0170; core/world_intel.py, core/world_sources.py, core/world_intel_actions.py, core/web_world_intel.py): a watch's words are matched phrase by phrase; the same find is kept once however it's linked; a run reads each source through its kind's adapter and records one 
 - `tests/test_world_map.py`: The world map with fog of war (DEC-0028): finished trips, arrivals, photos with GPS and "I'm Here" clear tiles; waypoints nobody has reached stay in the fog; new ground earns achievements and XP, and the closest one not earned is shown next.
 - `tests/test_wrap_streaks.py`: Hobby streaks in the evening wrap (core/evening_wrap.streaks, brainstorm round 17): a course practised today on a streak of three days or more is named; a shorter streak, or one not practised today, isn't.

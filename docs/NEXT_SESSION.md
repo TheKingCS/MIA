@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Workshop setup sweep (2026-12-12):** 40 questions on setting up a woodshop; 34 had gone to the model. Two real
+  bugs: "how do I soundproof my workshop?" read "I sound" as his brand's voice and put up a card (brand parts now
+  whole words, and a question never sets a spoken record, core/maker_said `_ASKING`), and "what tools should I
+  buy first?" got the deals tool's "nothing found" (its trigger is now "should I buy it/that"). New `WORKSHOP`
+  table in core/craft_rules.py, checked first, and a route. tests/test_workshop_sweep.py.
 - **Wood finishing sweep (2026-12-12):** 40 questions on polyurethane, oils, shellac, stain, fixes and refinishing;
   37 had gone to the model and "stain wood evenly" got the bench course's danger step. New `FINISHING` table in
   core/craft_rules.py, checked first, and a route; every drying-oil answer carries the oily-rag fire warning; the

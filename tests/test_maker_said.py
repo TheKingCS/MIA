@@ -3,7 +3,8 @@
 What it does: checks each of a maker's day's sentences picks its tool with the arguments that tool takes (a hold's
 piece and buyer, a post's piece, his words, or nothing); that whole sentences only match, so a word in passing or a
 reminder never sets one off; and that a command like "log 3 hours on the business today" reaches its tool through a
-whole turn's routing while "remind me to log 3 hours..." stays the reminder's.
+whole turn's routing while "remind me to log 3 hours..." stays the reminder's. A question never sets off a record he keeps by
+saying it ("how do I soundproof my workshop?" once put up a card to set his brand's voice).
 How: `route_for` directly, and `_own_tool_reply` on a context with stand-in tools.
 """
 from types import SimpleNamespace

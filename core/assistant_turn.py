@@ -4110,6 +4110,23 @@ _OWN_TOOLS = (
                               r"|what finish is food[- ]safe|what grit should (?:i|we) sand to before finishing"
                               r"|how (?:do|can|should) (?:i|we) (?:stop|prevent|avoid) blotchy stain(?: on (?:pine|cherry|maple|birch))?|how (?:do|can|should) (?:i|we) dispose of oily rags"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # setting up a workshop (a workshop sweep, 2026-12-12: 34 of 40 went to the model); core/craft_rules.WORKSHOP decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) set up a (?:small |home )?(?:wood ?shop|workshop)|what tools should (?:i|we) (?:buy|get) first for woodworking"
+                              r"|what(?:'s| is) the best first power tool|do (?:i|we) need a table saw|(?:a )?table saw or (?:a )?band ?saw(?: first)?"
+                              r"|how (?:do|can|should) (?:i|we) set up dust collection|what size dust collector do (?:i|we) need|is a shop ?vac enough for dust(?: collection)?"
+                              r"|how (?:do|can|should) (?:i|we) cool (?:my|our|the) (?:workshop|shop|garage)(?: in summer)?|how (?:do|can|should) (?:i|we) wire (?:my|our|the) (?:workshop|shop)"
+                              r"|how many outlets should a (?:workshop|shop) have|how (?:do|can|should) (?:i|we) light (?:my|our|the) (?:workshop|shop)"
+                              r"|what(?:'s| is) the best floor for a (?:workshop|shop)|how (?:tall|high) should a workbench be|how (?:do|can|should) (?:i|we) organize (?:my|our|the) (?:workshop|shop)"
+                              r"|how (?:do|can|should) (?:i|we) (?:build|make) a lumber rack|how (?:do|can|should) (?:i|we) store (?:my )?clamps|how (?:do|can|should) (?:i|we) make a french cleat wall"
+                              r"|how (?:do|can|should) (?:i|we) sound ?proof (?:my|our|the) (?:workshop|shop|garage)|how (?:do|can|should) (?:i|we) control (?:the )?humidity in (?:my|our|the) (?:shop|workshop)"
+                              r"|how (?:do|can|should) (?:i|we) set up a (?:shop|workshop) in a garage|how (?:do|can|should) (?:i|we) make a mobile base"
+                              r"|what fire extinguisher should (?:i|we) have in the (?:shop|workshop)|how (?:do|can|should) (?:i|we) keep the (?:shop|workshop) safe from fire"
+                              r"|what safety gear do (?:i|we) need in the (?:shop|workshop)|what hearing protection should (?:i|we) use|what respirator do (?:i|we) need for woodworking"
+                              r"|how (?:do|can|should) (?:i|we) set up a finishing (?:room|area)|how (?:do|can|should) (?:i|we) (?:make|build) (?:a router table|a crosscut sled|an outfeed table)"
+                              r"|how (?:do|can|should) (?:i|we) tune up a table saw|how (?:do|can|should) (?:i|we) align a table saw blade|how (?:do|can|should) (?:i|we) set up a band ?saw"
+                              r"|how (?:do|can|should) (?:i|we) change a band ?saw blade|how (?:do|can|should) (?:i|we) choose a table saw blade"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

@@ -2,7 +2,12 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A wood finishing sweep (2026-12-12) put `FINISHING` first of all: polyurethane's kinds, brush marks, coats and
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A workshop setup sweep
+(2026-12-12) put `WORKSHOP` first of all: a small shop, first tools, a table saw or bandsaw, dust collection and its
+size, a shop vac, cooling, wiring and outlets (a licensed electrician for the panel), light, the floor, a bench's
+height, organizing, a lumber rack, clamps, a French cleat wall, soundproofing, humidity, a garage shop, mobile bases,
+fire, safety gear, a finishing room, a router table, a crosscut sled, an outfeed table, and tuning a table saw and
+a bandsaw. A wood finishing sweep (2026-12-12) put `FINISHING` first of all: polyurethane's kinds, brush marks, coats and
 sanding between them, wipe-on poly, Danish, tung, boiled linseed and hardwax oils (each with `_RAGS`), shellac and
 French polish, lacquer and spraying, staining evenly, conditioner, gel stain, cherry, ebonizing, grain filler, a
 tacky finish, fisheyes, rubbing out, durability, outdoor and tabletop finishes, refinishing, stripping, water rings,
@@ -100,6 +105,151 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+# Setting up a workshop (a workshop sweep, 2026-12-12: 34 of 40 went to the model, the tools to buy first got the deals
+# tool's "nothing found", and an outfeed table got a dining table's how-to), checked first: a small shop and the
+# first tools, a table saw or bandsaw, dust collection and its size, cooling, wiring and outlets (an electrician for
+# the panel), light, the floor, a bench's height, organizing, a lumber rack, clamps, a French cleat wall, humidity,
+# a garage shop, mobile bases, fire (an ABC extinguisher), safety gear, hearing and breathing, a finishing room, shop
+# jigs (router table, crosscut sled, outfeed table) and tuning a table saw and bandsaw. Heating, a first bench,
+# storing lumber, rust and soundproofing's neighbors stay the older rows'.
+WORKSHOP = (
+    (r"\bset (?:up|out)\b[^?]*\b(?:small |first |home )?(?:wood ?shop|workshop)\b(?![^?]*\bgarage\b)",
+     "A small woodshop: a solid workbench first, by a window if you can; the big tools on mobile bases along the walls "
+     "so the middle stays open for work; the table saw where long boards have room in front and behind (about 8 ft "
+     "each way); dust collection from the start; plenty of light and outlets; and lumber stored off the floor. Start "
+     "with a few tools and add one as a project needs it."),
+    (r"\b(?:tools?|what)\b[^?]*\b(?:buy|get)\b[^?]*\bfirst\b[^?]*\bwoodwork\w*\b|\bfirst\b[^?]*\btools?\b[^?]*\bwoodwork\w*\b"
+     r"|\bbest first power tool\b",
+     "First woodworking tools: a tape, combination square, pencil and marking knife; a good handsaw (or a circular saw "
+     "with a straightedge guide); a drill/driver; a random-orbit sander; clamps (four 24 in bar clamps to start); "
+     "a block plane and a few chisels with a sharpening stone; safety glasses, hearing protection and a dust mask. "
+     "The best first power tool is usually a drill/driver, then a circular saw; a table saw or bandsaw comes when "
+     "projects need one."),
+    (r"\btable saw or (?:a )?band ?saw\b|\bband ?saw or (?:a )?table saw\b|\bdo (?:i|we) need a table saw\b",
+     "Table saw or bandsaw: a table saw is the fastest, most accurate for ripping and crosscutting boards and sheet "
+     "goods (most furniture shops center on one), and the most dangerous: get one with a riving knife and guard, "
+     "or a flesh-sensing saw. A bandsaw is safer, cuts curves, resaws thick boards into thin and quieter, but is "
+     "slower and rougher for straight cuts. Many start with a circular saw and track rail instead of either, then "
+     "add the one their projects need."),
+    (r"\b(?:what size|how big)\b[^?]*\bdust collector\b|\bdust collector\b[^?]*\bsize\b",
+     "Sizing a dust collector: a single-stage 1 to 1.5 hp unit (600 to 800 CFM real) on a short hose for one machine at "
+     "a time; a 2 to 3 hp cyclone with 5 to 6 in ducts for a table saw, planer and jointer across a shop. A fine filter "
+     "(1 micron or better, or a canister) matters as much as the airflow: cheap bags blow the finest, most harmful "
+     "dust back into the air."),
+    (r"\bshop[- ]?vac\b[^?]*\bdust\b|\bdust\b[^?]*\bshop[- ]?vac\b",
+     "A shop vac for dust: enough for hand tools (sanders, routers, a track saw) and a small benchtop saw, best with a "
+     "cyclone separator in front and a HEPA filter. Not enough for a planer, jointer or a cabinet table saw: those need "
+     "a dust collector's airflow. Add an air cleaner hung from the ceiling and wear a mask for the fine dust."),
+    (r"\b(?:set up|setting up|install\w*)\b[^?]*\bdust collection\b|\bdust collection\b[^?]*\b(?:set ?up|system)\b",
+     "Setting up dust collection: a collector sized to the shop (a shop vac with a cyclone for hand tools; a 1.5 to 3 "
+     "hp collector for big machines), short runs of smooth pipe (not flexible hose) with as few bends as you can, a "
+     "blast gate at each machine, and the best filter you can afford. Add a ceiling air cleaner, and still wear a "
+     "mask: the finest dust is what harms lungs. Ground metal duct; plastic duct can build static."),
+    (r"\b(?:cool|cooling)\b[^?]*\b(?:shop|workshop|garage)\b",
+     "Cooling a shop in summer: insulate the roof and door (heat comes in there), shade the sunny side, a window or "
+     "ductless mini-split air conditioner (also heats in winter, and keeps humidity and rust down), or at least fans "
+     "pulling hot air out high and cooler air in low. Work early mornings in heat waves."),
+    (r"\bwir(?:e|ing)\b[^?]*\b(?:shop|workshop|garage)\b|\bhow many outlets\b|\boutlets?\b[^?]*\b(?:shop|workshop)\b",
+     "Wiring a workshop: a subpanel with its own circuits; outlets every 4 to 6 ft along the walls at bench height "
+     "(about 48 in, above sheet goods leaning on the wall), on 20-amp circuits; GFCI protection in a garage or damp "
+     "shop; a 240-volt circuit for a cabinet saw or big dust collector; lights on their own circuit; and a ceiling "
+     "drop for a saw in the middle. A subpanel and new circuits need a permit and usually a licensed electrician; "
+     "work only with power off at the panel."),
+    (r"\blight\w*\b[^?]*\b(?:shop|workshop|garage)\b(?![^?]*\b(?:filming|videos?)\b)",
+     "Lighting a workshop: bright, even and shadow-free: LED shop lights or panels (5000K daylight, high color "
+     "rendering, CRI 90 or more) in rows across the ceiling, about 50 to 100 lumens per square foot, plus task lights "
+     "at the bench and machines, and a raking light (low, to the side) to see scratches before finishing."),
+    (r"\bfloor\b[^?]*\b(?:shop|workshop)\b|\b(?:shop|workshop)\b[^?]*\bfloor\b",
+     "A workshop floor: sealed concrete is easiest to sweep and move tools on; anti-fatigue mats where you stand long "
+     "(the bench, the lathe), which also save dropped chisels. A wood subfloor (sleepers and plywood) over concrete is "
+     "warmer and kinder to legs but harder for rolling heavy tools. Seal concrete so finishes and oil don't stain it."),
+    (r"\bhow (?:tall|high)\b[^?]*\bworkbench\b|\bworkbench\b[^?]*\bheight\b",
+     "Workbench height: for hand-tool work, about where your palms rest with arms hanging (often 34 to 36 in) so you "
+     "can plane with your body over the work; for assembly and power-tool work a little higher, about your wrist "
+     "bones to 38 in; for carving and detail work higher still. Build it a little tall; you can shorten legs."),
+    (r"\borganiz\w*\b[^?]*\b(?:shop|workshop|garage|tools)\b",
+     "Organizing a workshop: work zones (cutting, assembly, finishing, sharpening), each with its tools within reach; "
+     "everything on walls (a French cleat wall moves as you change), not piled on the bench; like with like in "
+     "labeled bins; and the big tools on mobile bases. Clean up at the end of each day, five minutes."),
+    (r"\b(?:build|make)\b[^?]*\blumber rack\b",
+     "A lumber rack: 2x4 uprights bolted into wall studs every 16 to 32 in, with arms of 2x4 or steel pipe (1/2 or "
+     "3/4 in black pipe in drilled holes, angled up slightly) every 12 to 16 in up the wall, so long boards rest flat "
+     "and supported. Sheet goods stand on edge in a separate bin. Keep the lowest arm off the floor."),
+    (r"\bstor\w*\b[^?]*\bclamps\b|\bclamp rack\b",
+     "Storing clamps: on the wall near the assembly bench: bar and pipe clamps hanging from a rail or a slotted board, "
+     "F-clamps on a strip of 2x4 or a cleat rack, spring clamps along a rod or a cord. Wall or a rolling cart, never "
+     "in a heap: you'll have more than you think."),
+    (r"\bfrench cleats?\b",
+     "A French cleat wall: rip plywood (3/4 in) into strips with a 45-degree bevel on one edge and screw them to the "
+     "studs every 6 to 10 in, bevel up and toward the wall. Each holder gets a matching cleat, bevel down, so it "
+     "hooks on and lifts off: shelves, tool holders, clamp racks, all movable whenever you change the shop."),
+    (r"\bhumidity\b[^?]*\b(?:shop|workshop|garage)\b|\b(?:shop|workshop)\b[^?]*\bhumidity\b",
+     "Shop humidity: aim for 35 to 55%, close to where your finished pieces will live, so wood doesn't move after you "
+     "build. A hygrometer tells you; a dehumidifier in summer (or a mini-split), a humidifier in a dry winter, and "
+     "insulation to stop condensation. Bring lumber in weeks before you use it to settle."),
+    (r"\b(?:shop|workshop)\b[^?]*\bgarage\b|\bgarage\b[^?]*\b(?:shop|workshop)\b",
+     "A shop in a garage: everything on mobile bases so the car can come back in, tools along the walls, a fold-down "
+     "or mobile workbench, a dust collector or a shop vac and air cleaner (dust gets everywhere, including the house), "
+     "insulation and a door seal, and GFCI outlets. Keep finishes and solvents in a metal cabinet away from the water "
+     "heater and furnace flames."),
+    (r"\bsound ?proof\w*\b[^?]*\b(?:shop|workshop|garage)\b|\b(?:shop|workshop)\b[^?]*\b(?:quieter|noise)\b",
+     "Soundproofing a workshop: mass and sealing stop sound: seal every gap (doors, windows, outlets) with weatherstrip "
+     "and caulk, a solid-core door, insulation (mineral wool) in the walls and ceiling, and a second layer of drywall "
+     "with a damping compound between. Foam panels only soften echo inside. Quieter tools help most: a dust collector "
+     "in a closet, a track saw over a table saw, and keeping loud work to daytime hours."),
+    (r"\bmobile base\b",
+     "A mobile base: a frame of 2x4s or plywood a little bigger than the tool's footprint, with locking casters (two "
+     "swivel, two fixed, or four swivel with locks), at least 3 in, rated well over the tool's weight. Keep it low "
+     "and the tool centered so it doesn't tip, and lock it before you work."),
+    (r"\bfire extinguisher\b|\b(?:shop|workshop)\b[^?]*\bfire\b|\bfire\b[^?]*\b(?:shop|workshop)\b",
+     "Fire in the shop: an ABC fire extinguisher (at least 10 lb) by the door and another at the finishing area; a "
+     "smoke or heat detector (a heat detector where dust sets smoke alarms off); oily rags laid out to dry outside or "
+     "in a closed metal can of water; finishes and solvents in a metal cabinet; dust swept up, and the dust "
+     "collector emptied; nothing flammable near a heater; and a clear way out."),
+    (r"\bsafety gear\b|\bhearing protection\b|\brespirator\b[^?]*\bwoodwork\w*\b|\bwoodwork\w*\b[^?]*\brespirator\b",
+     "Safety gear in the shop: safety glasses always; hearing protection (earmuffs or plugs rated about 25 dB or more) "
+     "for saws, routers and planers, since the damage adds up; a respirator for dust (an N95, or better a half mask "
+     "with P100 filters), with organic vapor cartridges for finishes and solvents; push sticks for the table saw; no "
+     "gloves, loose sleeves or jewelry near spinning blades; and a first aid kit."),
+    (r"\bfinishing (?:room|area|booth)\b",
+     "A finishing area: clean and away from dust (finish after the shop's swept and settled, or in a separate room), "
+     "good light, warm (above 65 F), with airflow out (a fan pulling air out, never across a flame or pilot light), "
+     "drying racks, and a metal cabinet and a closed can for rags. Wear an organic vapor respirator for solvent "
+     "finishes."),
+    (r"\b(?:make|build)\b[^?]*\brouter table\b",
+     "A router table: a flat top (two layers of 3/4 in MDF or plywood with laminate) on a cabinet or legs, a router "
+     "plate with the router hung under it (a lift if you can), a straight fence with a dust port and two halves that "
+     "adjust, and featherboards. Feed against the bit's rotation (right to left at the fence), and use a push block "
+     "on small pieces."),
+    (r"\bcrosscut sled\b",
+     "A crosscut sled: a flat plywood base riding on two runners that fit the saw's miter slots, with a front and a "
+     "rear fence. Cut through the base, then square the rear fence to the kerf using the five-cut method; a stop "
+     "block and a blade guard block at the back where the blade exits. Keep hands clear of the kerf line."),
+    (r"\boutfeed table\b",
+     "An outfeed table: level with or a hair below the saw table, at least 3 to 4 ft long, behind the saw so a long "
+     "board is supported as it leaves the blade (never reach over a running blade to catch it). Slots in line with the "
+     "miter slots let a sled pass. A cabinet underneath holds blades and jigs; a folding one saves room."),
+    (r"\b(?:tune|tuning|align\w*)\b[^?]*\btable saw\b|\btable saw\b[^?]*\b(?:blade )?align\w*\b",
+     "Tuning a table saw (power unplugged): align the blade parallel to the miter slot (measure front and back of one "
+     "tooth with a dial indicator or a combination square, adjust the trunnion bolts), set the fence parallel to "
+     "the slot (or a hair wider at the back), square the blade to the table at 90 degrees and check 45, set the "
+     "riving knife in line with the blade, and wax the table. A clean, sharp blade does the rest."),
+    (r"\b(?:set ?up|setting up|tune|adjust)\w*\b[^?]*\bband ?saw\b",
+     "Setting up a bandsaw (unplugged): the right blade for the job, tension it (the gauge or a firm flutter test), "
+     "track it to the center of the upper wheel, set the guide blocks or bearings just behind the gullets and a paper's "
+     "thickness from the blade, the thrust bearing just behind the blade, and the table square. Keep the upper guide "
+     "about 1/4 in above the work."),
+    (r"\bchang\w*\b[^?]*\bband ?saw blade\b|\bband ?saw blade\b[^?]*\bchang\w*\b",
+     "Changing a bandsaw blade (unplugged): release the tension, back the guides away, open the covers and slip the "
+     "blade off the wheels and out through the table slot (gloves: it's sharp and springy). Fit the new one, teeth "
+     "pointing down toward the table, tension it, track it, reset the guides, close the covers and spin it by hand "
+     "before you switch it on."),
+    (r"\b(?:choose|pick|which|what)\b[^?]*\btable saw blade\b",
+     "A table saw blade: a 40- to 50-tooth combination or general-purpose blade does most work; a 24-tooth rip blade "
+     "for thick hardwood rips; a 60- to 80-tooth crosscut blade for clean crosscuts and plywood. Thin-kerf blades help "
+     "an underpowered saw. Keep them clean of pitch; a dull, gummy blade burns and kicks back."),
+)
 
 _RAGS = ("Oily rags can catch fire on their own as they dry: lay them flat outside to dry, or keep them in water in a "
          "closed metal can.")
@@ -1882,8 +2032,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
-    refinishing and food safety) first, then `LEATHERGOODS` (belts,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `WORKSHOP` (setting up a
+    shop, its tools, dust, power, safety and jigs) first, then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
+    refinishing and food safety), then `LEATHERGOODS` (belts,
     wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`),
     then `JOINERY` (the joints,
     glue and clamps, wood movement, furniture builds, squaring, chairs, steam bending, milling and the saw's safety)
@@ -1897,7 +2048,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
