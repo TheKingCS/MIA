@@ -22,6 +22,10 @@ A pond sweep (same day, `POND`, checked before them): what fish to stock and whe
 water, a fish kill, aerating a pond, feeding fish, raising catfish, tilapia, trout, crawfish and koi, aquaponics and
 its fish, testing water, weeds, cattails and grass carp, a leak, liners, winter ice, herons, a stock tank pond,
 swimming, an overflow pipe, duckweed, fertilizing, a pond's size and building one, and harvesting fish.
+A field crop sweep (same day, `FIELD`, after the pond's): hay dried before baling, a hay fire, storing hay, bales
+an acre, grass hay against alfalfa, moldy hay, haylage and silage, field corn and its nitrogen, wheat, oats and
+barley, harvesting, threshing and winnowing by hand, sorghum, buckwheat, flax, popcorn, alfalfa and hemp, cover crops,
+crop rotation, storing grain and weevils, no-till, a broadcast seeder, a grain drill and grain moisture.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -162,6 +166,120 @@ POND = (
      "pound of bass, releasing bass of 12 to 15 in for the first years so they keep the bluegill thinned. Catfish come "
      "out by hook, trotline or seine net when they're a pound or more. Put them on ice at once; clean within a few "
      "hours. Your state's fishing rules may apply even on a private pond."),
+)
+
+# hay, grain and field crops (a field crop sweep, 2026-12-11: each went to the model), checked after POND and
+# before LAWN; when to cut hay is core/hay_cut's, a garden crop's sowing core/crop_growing's
+FIELD = (
+    (r"\bhay\b[^?]*\b(?:dry|drying|cure|curing)\b[^?]*\b(?:bal\w*)\b|\b(?:how long|how dry)\b[^?]*\bhay\b|\bhay\b[^?]*\bmoisture\b",
+     "Drying hay before baling: usually 2 to 4 sunny days after cutting (grass faster, alfalfa slower), tedded the "
+     "first day to spread it and raked into windrows when nearly dry. Bale small squares at 15 to 18% moisture, big "
+     "rounds at 12 to 15% (a hay moisture meter tells, or a twisted handful that snaps, not bends). Wetter than 20% "
+     "molds and can heat; too dry shatters the alfalfa leaves, so rake and bale in the morning dew if it's brittle."),
+    (r"\bhay\b[^?]*\b(?:fire|catch\w* fire|combust\w*|heat\w* up|hot|smok\w*)\b|\bspontaneous combustion\b",
+     "Wet hay catches fire because microbes feeding on it heat the bale, and above about 150 F chemical reactions "
+     "carry it on until it can ignite, often 1 to 6 weeks after baling. Check new hay daily for two weeks with a probe "
+     "thermometer pushed into the stack: 150 F, move it apart and watch; 175 F or a burning, caramel smell, call the "
+     "fire department. Don't open or pull apart a hot stack yourself: air reaching it can make it burst into flame, "
+     "and never walk on top of one (hollow burned spots collapse)."),
+    (r"\bstor\w*\b[^?]*\bhay\b|\bhay\b[^?]*\bstor\w*\b",
+     "Storing hay: dry and off the ground, on pallets, gravel or old tires, under a roof or a tarp, never on bare "
+     "dirt or concrete (it wicks moisture). Stack small squares on edge with gaps for air, round bales end to end in a "
+     "row on a well-drained spot running north to south with space between rows. Store it away from the barn where "
+     "animals live when it's fresh (it can heat), and keep it out of the rain: a quarter of an outdoor round bale can "
+     "spoil in a year."),
+    (r"\b(?:how many|number of)\b[^?]*\bbales?\b[^?]*\bacre\b|\bbales? (?:per|an|a) acre\b",
+     "Bales an acre: a good grass hay field gives about 1.5 to 3 tons an acre a year over all cuttings, alfalfa 3 to "
+     "6. A ton is about 40 small square bales (about 50 lb each) or 2 round bales (about 900 to 1,200 lb), so a "
+     "good first cutting of grass gives roughly 40 to 80 small squares or 2 to 4 rounds an acre, later cuttings "
+     "less. Rain, soil and fertility make the most difference."),
+    (r"\bgrass hay\b[^?]*\balfalfa\b|\balfalfa\b[^?]*\b(?:grass hay|or|vs\.?|versus|difference)\b",
+     "Grass hay against alfalfa: grass hay (timothy, orchard grass, brome, coastal) is lower in protein (about 8 to "
+     "12%) and calcium, the everyday hay for horses, beef cattle and idle animals. Alfalfa is a legume: 15 to 22% "
+     "protein and rich in calcium, for dairy animals, growing stock, does and ewes in milk, and rabbits; too rich for "
+     "easy keepers, and its calcium is wrong for wethers and bucks (urinary stones). Many feed a mix."),
+    (r"\b(?:moldy|mouldy|musty|bad|dusty)\b[^?]*\bhay\b|\bhay\b[^?]*\b(?:mold\w*|mould\w*|musty|dusty)\b",
+     "Telling moldy hay: a musty or sour smell, white or gray dust when a flake is shaken, clumps that stick together, "
+     "dark or black patches, or warmth inside a bale. Good hay smells sweet and is green to light tan. Never feed "
+     "moldy hay to horses (colic, heaves) or to pregnant animals (listeria and abortion in goats and sheep); cattle "
+     "tolerate a little better. Wear a mask handling it."),
+    (r"\bhaylage\b|\bbaleage\b|\bsilage\b",
+     "Haylage (baleage) and silage are forage stored wet, without air, so it ferments and keeps: haylage is grass or "
+     "alfalfa baled at 40 to 60% moisture and wrapped airtight in plastic; silage is usually chopped whole corn "
+     "packed tight in a silo or bag. Both are richer and less weather-bound than dry hay but must stay sealed: a "
+     "puncture spoils it, and spoiled or moldy wraps can carry botulism and listeria (deadly to horses). Use an opened "
+     "bale within a few days."),
+    (r"\b(?:seed|seeds|plant\w*)\b[^?]*\bcorn\b[^?]*\b(?:per acre|an acre|a acre)\b|\bfield corn\b",
+     "Field corn: plant when the soil is 50 F at 2 in deep (about two weeks after the last frost), 1.5 to 2 in deep, "
+     "in 30 in rows, about 28,000 to 34,000 seeds an acre (one 80,000-seed bag does about 2.5 acres). It needs about "
+     "1 lb of nitrogen per bushel of yield expected (about 150 to 200 lb an acre, by a soil test, less after a legume "
+     "or manure), split between planting and knee-high. Harvest dry at 15 to 20% moisture for grain."),
+    (r"\b(?:how much|how many lbs?|pounds)\b[^?]*\bnitrogen\b[^?]*\bcorn\b|\bcorn\b[^?]*\bnitrogen\b",
+     "Nitrogen for corn: about 1 lb per bushel of the yield you expect, so 150 to 200 lb an acre for field corn, less "
+     "the credit from a legume before it (about 40 to 100 lb after soybeans, alfalfa or clover) and from manure. Split "
+     "it: some at planting, the rest as a sidedress at knee-high (V6). A soil test and a late-spring nitrate test "
+     "refine it. In a garden, about 1/4 lb of actual nitrogen per 100 sq ft."),
+    (r"\b(?:grow\w*|plant\w*|sow\w*)\b[^?]*\b(?:wheat|oats|barley|rye grain|winter wheat|spring wheat)\b|\bwinter wheat\b",
+     "Growing small grains (wheat, oats, barley): winter wheat and barley are sown in fall, about 2 weeks after the "
+     "Hessian fly-free date (late September to October in much of the US), spring wheat and oats in early spring as "
+     "soon as the ground can be worked. Broadcast about 2 to 3 lb per 1,000 sq ft (90 to 120 lb an acre) or drill "
+     "1 to 1.5 in deep, on well-drained soil, lightly fed. Harvest when the grain is hard and dry (a kernel cracks "
+     "between your teeth), about 7 to 9 months after a fall sowing."),
+    (r"\b(?:harvest\w*|cut\w*|reap\w*)\b[^?]*\b(?:wheat|oats|barley|grain)\b[^?]*\bby hand\b|\b(?:scythe|sickle)\b[^?]*\b"
+     r"(?:wheat|grain|oats)\b",
+     "Harvesting grain by hand: cut when the stalks are golden and the kernels firm (a thumbnail barely dents them) "
+     "with a scythe with a grain cradle, a sickle or hedge shears, a little above the ground. Bundle the stalks into "
+     "sheaves tied with a twist of straw, stand 6 to 10 heads-up together in a shock to dry for a week or two in dry "
+     "weather, then thresh."),
+    (r"\bthresh\w*\b|\bwinnow\w*\b",
+     "Threshing and winnowing by hand: thresh by beating sheaves inside a barrel or on a tarp, with a flail, or by "
+     "stomping on them on a clean floor, to knock the grain loose. Winnow by pouring it from one bucket to another in "
+     "a steady breeze or in front of a box fan, letting the light chaff blow off and the grain fall; repeat 3 or 4 "
+     "times. Oats and barley hold their hulls tight: hull-less kinds are far easier at home."),
+    (r"\b(?:grow\w*|plant\w*|sow\w*)\b[^?]*\b(?:sorghum|milo|buckwheat|flax|hemp|popcorn|alfalfa)\b",
+     "Growing these grain and field crops: sorghum (sweet for syrup, grain for feed) like corn but more drought-proof, "
+     "sown after the soil is 65 F. Buckwheat sown after frost, about 1 to 2 lb per 1,000 sq ft, ready in 10 to 12 "
+     "weeks, a great bee and smother crop. Flax sown early spring, thick, pulled for fiber at early bloom or cut for "
+     "seed when the bolls rattle. Popcorn like sweet corn, kept 250 ft from it, dried on the stalk. Alfalfa sown on "
+     "limed, well-drained soil in late summer or early spring, lasting 4 to 6 years. Hemp needs a state or tribal "
+     "license in the US, even for a few plants."),
+    (r"\bwhat(?:'s| is| are) (?:an? )?cover crops?\b|\b(?:plant|sow)\w*\b[^?]*\bclover\b[^?]*\bcover crop\b",
+     "A cover crop is planted to protect and feed the soil instead of to harvest: it holds soil against erosion, "
+     "smothers weeds, adds organic matter, and legumes (clover, vetch, peas) add nitrogen. Crimson or white clover "
+     "is broadcast at about 1/4 to 1/2 lb per 1,000 sq ft in late summer or early fall (or frost-seeded in late "
+     "winter), raked in lightly and kept moist; cut or till it under a few weeks before planting in spring."),
+    (r"\bcrop rotation\b|\brotat\w*\b[^?]*\bcrops\b",
+     "Crop rotation: not growing the same family in the same spot year after year, so its pests and diseases die "
+     "out and the soil isn't drained of the same nutrients. A simple four-year garden rotation: legumes (beans, peas) "
+     "to add nitrogen, then heavy feeders (corn, squash, tomatoes, cabbages), then roots (potatoes, carrots, onions), "
+     "then a cover crop or rest. On a farm, corn after soybeans or a hay crop is the classic."),
+    (r"\bstor\w*\b[^?]*\b(?:grain|wheat|corn|oats)\b|\b(?:weevils?|grain moths?|bugs)\b[^?]*\b(?:grain|wheat|flour|corn|"
+     r"oats)\b",
+     "Storing grain: dry first, below about 13% moisture for wheat and 15% for corn, cool and airtight. In buckets "
+     "with gasket lids or a bin, with oxygen absorbers or dry ice for long storage; freeze small amounts 3 days (or "
+     "heat at 140 F for 30 minutes) to kill weevil eggs before sealing. Keep it off concrete, check monthly for warmth, "
+     "webbing or bugs, and clean out old grain before adding new. Diatomaceous earth (food grade) mixed in protects "
+     "it."),
+    (r"\bno[- ]till\b",
+     "No-till farming plants straight into last year's stubble or a killed cover crop without plowing, with a no-till "
+     "drill or planter. It saves soil, fuel and time and builds organic matter, earthworms and water infiltration. "
+     "The weeds are handled by cover crops, crimping or herbicides instead of tillage; soils can be cooler and slower "
+     "in spring. In a garden, the same idea is sheet mulching and permanent beds."),
+    (r"\bbroadcast (?:seeder|spreader)\b|\b(?:calibrat\w*|set\w*)\b[^?]*\b(?:seed|seeder|spreader)\b",
+     "A broadcast seeder: set it by the bag's chart, but calibrate it: weigh the seed, spread it over a measured area "
+     "(1,000 sq ft), weigh what's left, and adjust the opening. Spread half the rate going one way and half crosswise "
+     "for even coverage, walking at a steady pace, then rake or drag the seed in and press it down. Small seeds mix "
+     "with sand to spread evenly."),
+    (r"\bgrain drills?\b|\bseed drills?\b",
+     "A grain drill opens rows with discs, drops seed at a set rate and depth, and closes them, for wheat, oats, "
+     "beans, cover crops and pasture seed, giving better stands than broadcasting with less seed. Calibrate it by "
+     "turning the drive wheel the turns for a known area and weighing the seed. Many conservation districts rent a "
+     "no-till drill cheaply."),
+    (r"\b(?:test\w*|check\w*|measur\w*)\b[^?]*\b(?:grain|corn|wheat|hay)\b[^?]*\bmoisture\b|\bmoisture\b[^?]*\b(?:grain|corn|"
+     r"wheat)\b",
+     "Testing grain moisture: a grain moisture meter (handheld, about the price of a few bushels) set for the grain; "
+     "or the old way, a small sample weighed, dried in an oven at 220 F until its weight stops dropping, and weighed "
+     "again (the lost weight over the first weight is the moisture). Store wheat below about 13%, corn below 15%."),
 )
 
 # the lawn, the yard and its trees (a lawn and yard sweep, 2026-12-11: each went to the model), checked before RULES;
@@ -643,7 +761,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`POND`, the pond and its fish, then `LAWN`, the lawn
+    """Pure logic. The rule of thumb his words ask about (`POND`, the pond and its fish, then `FIELD`, hay and
+    grain, then `LAWN`, the lawn
     and yard's, then `RULES`), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
@@ -656,7 +775,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in POND + LAWN + RULES:  # the pond's, then the lawn and yard's, first (2026-12-11)
+    for pattern, answer in POND + FIELD + LAWN + RULES:  # the pond's, the field's, the lawn's first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None

@@ -4700,6 +4700,28 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # hay, grain and field crops (a field crop sweep, 2026-12-11: 32 of 40 went to the model); core/land_rules decides
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how long (?:does|should) (?:the )?hay (?:need to )?dry(?: before (?:baling|i bale it))?"
+        r"|why (?:does|do|can|did) (?:wet )?hay (?:catch fire|combust|burn|heat up)"
+        r"|how (?:do|should) (?:i|we|you) store (?:hay|hay bales|round bales|square bales)"
+        r"|how many bales(?: of hay)? (?:per|an|a) acre"
+        r"|what(?:'s| is) the difference between grass hay and alfalfa|grass hay or alfalfa"
+        r"|how (?:do|can) (?:i|we|you) tell if (?:the |my )?hay is (?:moldy|mouldy|bad)"
+        r"|what(?:'s| is) (?:haylage|baleage|silage)|how (?:do|can) (?:i|we|you) make (?:silage|haylage|baleage)"
+        r"|how much seed corn (?:per|an|a) acre|when should (?:i|we) plant field corn"
+        r"|how (?:do|can) (?:i|we|you) grow (?:wheat|oats|barley|sorghum|buckwheat|alfalfa|hemp|popcorn|flax|milo)"
+        r"|when (?:do|should) (?:i|we) plant (?:winter |spring )?(?:wheat|oats|barley)"
+        r"|how (?:do|can) (?:i|we|you) harvest (?:wheat|oats|barley|grain) by hand"
+        r"|how (?:do|can) (?:i|we|you) (?:thresh|winnow) (?:grain|wheat|oats|barley)"
+        r"|what(?:'s| is) (?:a )?cover crop|how (?:do|should) (?:i|we|you) plant clover as (?:a )?cover crop"
+        r"|how much nitrogen does corn need"
+        r"|how (?:do|should) (?:i|we|you) store grain|how (?:do|can) (?:i|we|you) keep weevils out of (?:my )?(?:grain|flour|wheat)"
+        r"|what(?:'s| is) no[- ]till(?: farming)?"
+        r"|how (?:do|should) (?:i|we|you) (?:use|calibrate) (?:a )?(?:broadcast )?(?:seeder|seed spreader|spreader)"
+        r"|what(?:'s| is) (?:a )?(?:grain|seed) drill"
+        r"|how (?:do|can) (?:i|we|you) test (?:grain|corn|wheat) moisture"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the farm pond and its fish (a pond sweep, 2026-12-11: 35 of 40 went to the model); core/land_rules decides
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"what (?:fish|kind of fish) should (?:i|we) (?:stock|put) in (?:my |the |a |our )?(?:farm )?pond"
