@@ -1,5 +1,6 @@
 """Saying it to MIA (core/assistant_goods_actions.py): eggs, goods on hand,
-a sale, deadlines and freedom, through the same code as their screens."""
+a sale, deadlines and freedom, through the same code as their screens; a rules question about a license is never
+his deadlines."""
 
 from datetime import date, timedelta
 
@@ -34,3 +35,17 @@ def test_the_homestead_by_voice(shop):  # noqa: F811
     assert _get_deadlines(w, {}).startswith("Estimated tax in ")
     assert _get_freedom(w, {}).startswith("Set what a month of living takes")
     assert "$0.00 of $0.00" not in _get_freedom(w, {})
+
+
+def test_a_rules_question_about_a_license_is_not_his_deadlines():
+    """'Do I need a license to sell eggs?' asks the rules; only a permit or licence that's due or renewing is his
+    deadlines' (a check of every sweep question against the direct lookups, 2026-12-12)."""
+    from core.assistant_actions import AssistantActionRegistry
+    from core.assistant_goods_actions import register_goods_actions
+
+    registry = AssistantActionRegistry()
+    register_goods_actions(registry)
+    phrases = registry._actions["get_deadlines"].trigger_phrases
+    for words in ("do i need a license to sell eggs?", "do i need a permit for solar panels?"):
+        assert not any(p in words for p in phrases)
+    assert any(p in "when is my license renewal due?" for p in phrases)

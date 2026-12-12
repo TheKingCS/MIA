@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Direct lookups checked against every sweep question (2026-12-12):** 2,538 questions through
+  `direct_lookup`; 45 would hit a lookup they aren't for if their route ever missed. The real one: get_deadlines
+  took any "permit" or "license", so "do I need a license to sell eggs?" was his deadlines; now only one due,
+  expiring or renewing. Left as they are, since routes and tests already guard them: eggs' "chicken feed" and
+  "how many eggs", and weather's "weather" ("dress for cold weather").
 - **Workshop setup sweep (2026-12-12):** 40 questions on setting up a woodshop; 34 had gone to the model. Two real
   bugs: "how do I soundproof my workshop?" read "I sound" as his brand's voice and put up a card (brand parts now
   whole words, and a question never sets a spoken record, core/maker_said `_ASKING`), and "what tools should I

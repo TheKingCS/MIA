@@ -383,7 +383,7 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
     count up or down, undoable),
     feed_cost (core/flock.say_feed_cost),
     when_to_butcher (core/broiler_batch.say_when), hatch_days (core/hatch_tracker.hatch_days), list_goods_on_hand,
-    sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (never "what's overdue?"
+    sell_goods, get_freedom_progress (never by "how far along", a project's) and get_deadlines (a permit or licence only when due or renewing, never "do I need a license...?"; never "what's overdue?"
     alone, his whole list's: core/today.overdue_said); get_eggs is also reached by asking about the feed ("how long
     will the feed last?": its answer says how long the feed lasts, core/feed_runway.py) and what the eggs cost ("do the
     eggs pay for themselves?": its answer has the feed cost a dozen). Also start_hatch and hatch_status: eggs in the incubator as a
@@ -566,7 +566,10 @@ def register_goods_actions(registry: AssistantActionRegistry) -> None:
         description="Tax and compliance deadlines: overdue, the next 30 days, what's still to verify.",
         parameters=none, handler=_get_deadlines,
         # never "what's overdue?" alone: that's his whole day's (core/today.overdue_said, the live sweep 2026-11-26)
-        trigger_phrases=("due for taxes", "tax deadline", "deadlines", "permit", "licence", "license", "estimated tax",
-                         "compliance", "taxes due"),
+        # a permit or licence only when it's due or renewing: "do I need a license to sell eggs?" is the rules' (a sweep
+        # check of every question against the direct lookups, 2026-12-12)
+        trigger_phrases=("due for taxes", "tax deadline", "deadlines", "permit due", "permits due", "permit expire",
+                         "license expire", "licence expire", "license renewal", "licence renewal", "renew my license",
+                         "renew my licence", "renew my permit", "estimated tax", "compliance", "taxes due"),
         subjects=("tax", "deadline", "permit", "licence", "license", "compliance"),
     ))
