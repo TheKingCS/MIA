@@ -4700,6 +4700,22 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # natural building (a natural building sweep, 2026-12-12: 34 of 40 went to the model, and "the cob mix ratio" got
+    # the two-stroke fuel mix); core/shop_facts decides (`NATURAL`)
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) build (?:a |my |our )?log (?:cabin|home|house)|how long (?:do|should) (?:the )?logs (?:need to )?dry(?: before building (?:a |the )?(?:log )?cabin)?"
+        r"|what(?:'s| is) the best (?:wood|tree|logs?) (?:for|to build) (?:a )?log (?:cabin|home|house)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:notch|peel|debark|hew) (?:a |the )?logs?|what is a saddle notch|how (?:do|can|should) (?:i|we|you) chink (?:a |my |the )?log (?:cabin|home|house|walls?)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a |an |my )?(?:cob|straw ?bale|earth ?bag|adobe|cordwood|rammed earth|earth[- ]sheltered) (?:house|home|walls?|cottage|cabin)"
+        r"|what(?:'s| is) the cob (?:mix )?(?:ratio|recipe|mix)|how (?:do|can|should) (?:i|we|you) (?:make|mix) cob"
+        r"|how (?:do|can|should) (?:i|we|you) plaster (?:a |my |the )?straw ?bale(?: walls?| house)?|what is (?:lime|earthen|clay) plaster|how (?:do|can|should) (?:i|we|you) (?:make|mix) (?:lime|earthen|clay|mud) plaster"
+        r"|what is rammed earth|how (?:do|can|should) (?:i|we|you) make adobe(?: bricks)?|what is (?:a )?cordwood(?: masonry| wall)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|raise) (?:a )?timber[- ]?frame(?: house| barn)?|what is (?:a )?mortise and tenon(?: joint)?|how (?:do|can|should) (?:i|we|you) peg (?:a )?timber[- ]?frame"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?(?:sod|living|green|thatched) roof|how (?:do|can|should) (?:i|we|you) (?:make|split|rive) (?:wooden |wood |cedar )?(?:shingles|shakes)"
+        r"|how deep (?:do|should) pole barn posts (?:go|be)|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?rocket mass heater"
+        r"|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?(?:cob|clay|earth|mud) (?:oven|pizza oven)|how (?:do|can|should) (?:i|we|you) (?:make|lay|pour|seal|finish) (?:an? )?(?:earthen|earth|dirt) floor"
+        r"|what is wattle and daub"
+        r")\s*[?.!]*\s*$", re.I), True),
     # concrete and masonry (a concrete and masonry sweep, 2026-12-12: 34 of 40 went to the model); core/shop_facts
     # decides (`CONCRETE`, then its older slab, post, retaining-wall and French-drain rows); "how much concrete for..."
     # stays core/house_sums's sums

@@ -13,6 +13,11 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   joints, cold weather, crack and floor repair, block, mortar, repointing, stone walls, pavers, sealing, staining,
   bagged brands and yield, cement against concrete, forms, countertops, hydraulic cement, a wet block wall, a shed
   pad and a hot tub pad. Wet concrete and lime burn skin; footings and structural walls go by the local code.
+- **Natural building** (`NATURAL`, after `CONCRETE`; a natural building sweep, 2026-12-12): log cabins (drying,
+  wood, notching, chinking, peeling, hewing), cob, straw bale, earthbag, adobe, rammed earth, cordwood and
+  earth-sheltered houses, lime and earthen plaster, timber frames and pegging, sod roofs, shakes, thatch, pole barn
+  posts, a rocket mass heater (a CO alarm and the inspector's or insurer's okay), a cob oven, earthen floors, wattle
+  and daub. A house to live in goes through the building department.
 - **Rules of thumb** (`shop_rule`, `RULES`): stud spacing, framing nails, deck screws (and treated lumber's
   fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits; and metal and mending (2026-12-11): welding,
   MIG against stick, cutting and drilling metal, (a metalwork sweep, 2026-12-11) flux-core, a 120 V welder,
@@ -247,6 +252,153 @@ CONCRETE = (
      "mesh on 4 inches of compacted gravel, level, a little bigger than the tub (check its manual's spec). Pavers on "
      "a compacted base or a rated prefab pad can work for smaller tubs. A deck needs an engineer's check. Plan the "
      "electric (a GFCI disconnect, usually 240 V) with an electrician before the pour."),
+)
+
+# Natural building, checked after `CONCRETE` (a natural building sweep, 2026-12-12: 34 of 40 went to the model, two
+# more got the wrong answer). A house to live in still goes through the local building department; several of these
+# (cob, straw bale, earthbag, rammed earth) are allowed by permit or appendix in some places and not others.
+NATURAL = (
+    (r"\b(?:build|building)\b[^?]*\blog (?:cabin|home|house)\b",
+     "A log cabin, in outline: a permit and plan first (logs settle, so doors, windows and stairs need settling "
+     "gaps). A foundation of concrete piers or a stem wall that keeps the bottom log 18 inches off the ground. Sill "
+     "logs, then each course notched over the one below (saddle notches are the simplest), alternating butt and top "
+     "ends to keep it level, with a gasket or chinking between; window and door openings cut after, framed with "
+     "slotted bucks. A wide roof overhang keeps rain off the logs. Logs peeled and dried, or let it settle a year "
+     "before finishing inside."),
+    (r"\b(?:how long|dry|season)\w*\b[^?]*\blogs?\b[^?]*\b(?:cabin|build\w*)\b|\blogs?\b[^?]*\bdry\b[^?]*\bbefore\b",
+     "Logs for a cabin: peel them and let them dry 6 to 12 months stacked off the ground on stickers under a roof, "
+     "or build green and let the walls settle (green logs shrink about 6 percent in height, so plan for an inch or "
+     "more per 8 ft of wall). Standing dead trees (killed by beetles or fire, still sound) are already dry."),
+    (r"\b(?:best|what)\b[^?]*\b(?:wood|trees?|logs?)\b[^?]*\blog (?:cabin|home|house)\b",
+     "Woods for a log cabin: straight, slowly tapering softwoods: Eastern white pine, lodgepole pine, Douglas fir, "
+     "Western red cedar and spruce. Cedar and larch resist rot best. Hardwoods work but are heavy, twist as they dry "
+     "and are hard to notch. Whatever you have locally that's straight, 8 to 14 inches across, and cut in winter."),
+    (r"\bnotch\w*\b[^?]*\blogs?\b|\bsaddle notch\w*\b|\blog notch\w*\b",
+     "Notching logs: the saddle notch is the simplest. Roll the log into place over the one below, scribe the "
+     "lower log's outline onto it with a scriber or compass, roll it back, and cut out the scribed hollow on the "
+     "underside with a chainsaw and axe or gouge so it sits down snugly. Cutting it on the underside sheds water. "
+     "Dovetail and Scandinavian full-scribe notches are tighter but slower."),
+    (r"\bchink\w*\b",
+     "Chinking a log cabin: fill the gaps between logs. Traditionally wood strips or stones with a mortar of lime, "
+     "sand and a little cement (or clay and straw); today a flexible acrylic log chinking over a foam backer rod, "
+     "applied once the logs have dried and settled, so it moves with them. Keep it under a wide overhang."),
+    (r"\bpeel\w*\b[^?]*\blogs?\b|\bdebark\w*\b",
+     "Peeling logs: easiest in spring and early summer when the sap is running and the bark slips off; use a "
+     "drawknife (or a bark spud) with the log at waist height on sawhorses. Peel every bit, or insects and rot get in "
+     "under it. Winter-cut logs peel harder: a drawknife or a power debarker on a grinder."),
+    (r"\bcob\b[^?]*\b(?:mix|ratio|recipe|make|making)\b|\b(?:mix|make|making)\w*\b[^?]*\bcob\b(?![^?]*\b(?:house|oven|wall)\b)",
+     "Cob: clay subsoil, sand and straw. Typically about 1 part clay soil to 2 or 3 parts sharp sand, enough water to "
+     "make it plastic, and long straw mixed in last, trodden together on a tarp. Test with small bricks first: if "
+     "they crack, add sand; if they crumble, add clay. A good mix holds a squeezed ball with no cracks."),
+    (r"\b(?:build|building)\b[^?]*\bcob (?:house|home|walls?|cottage)\b",
+     "A cob house: a stone or rubble-trench foundation keeping the cob at least 18 inches above the ground, and a "
+     "wide roof overhang (\"good boots and a good hat\"). Build walls 18 to 24 inches thick in layers (\"lifts\") of "
+     "about a foot a day, each trodden and thumbed into the one below, set window and door frames as you go, then a "
+     "breathable lime or earthen plaster, never cement or plastic paint (they trap water). Allowed by permit in "
+     "some places."),
+    (r"\bplaster\w*\b[^?]*\bstraw ?bales?\b|\bstraw ?bale\b[^?]*\bplaster\w*\b",
+     "Plastering straw bale walls: trim and fill the bale faces, then three coats of clay or lime plaster: a scratch "
+     "coat worked well into the straw, a brown coat to true it up, and a thin finish coat, each kept damp while it "
+     "cures. Lime outside for weather; clay is fine inside. Never cement stucco or a vapour barrier: the bales must "
+     "breathe or they rot."),
+    (r"\bstraw ?bale\b[^?]*\b(?:house|home|walls?|build\w*)\b(?![^?]*\bplaster)",
+     "A straw bale house: dry, tight bales of wheat, rice or rye straw (not hay), stacked like bricks on a raised "
+     "foundation with a moisture break, pinned and compressed under a top plate (load-bearing) or set inside a post "
+     "and beam frame (infill, simpler to permit). Keep the bales dry above all, through building and after: a wide "
+     "overhang and a breathable lime or clay plaster both sides. The IRC has an appendix for it."),
+    (r"\b(?:make|mix|what is)\w*\b[^?]*\blime plaster\b|\blime plaster\b",
+     "Lime plaster: hydrated or slaked lime putty mixed with sharp sand, about 1 part lime to 2.5 to 3 parts sand, "
+     "with a little fiber (hair or straw) in the first coats. It hardens slowly by taking carbon dioxide from the "
+     "air, stays breathable, and resists rain. Keep it damp and out of sun and frost for days while it cures. Lime "
+     "is caustic: gloves, long sleeves, goggles, and rinse skin right away."),
+    (r"\b(?:make|mix)\w*\b[^?]*\b(?:earthen|clay|mud) plaster\b|\b(?:earthen|clay) plaster\b",
+     "Earthen (clay) plaster: clay soil, sand and chopped straw or manure. Screen the clay, soak it, then mix about 1 "
+     "part clay to 2 to 3 parts sand and a handful of chopped straw; test patches show whether it cracks (more sand) "
+     "or dusts off (more clay). Trowel it on in two or three coats over a damp wall. Best indoors or under a deep "
+     "overhang; a lime wash or linseed oil helps outside."),
+    (r"\bearth ?bags?\b",
+     "An earthbag building: woven polypropylene bags filled with damp subsoil (some clay), laid in courses with two "
+     "strands of barbed wire between rows to stop them slipping, each course tamped flat. Domes and round walls are "
+     "strongest; openings use forms or bucks. The bags break down in sunlight, so plaster them soon. Allowed by "
+     "permit in some places; an engineer for anything big or in earthquake country."),
+    (r"\brammed earth\b",
+     "Rammed earth: damp subsoil (often with about 5 to 10 percent cement for strength) packed in 6 to 8 inch layers "
+     "into sturdy wall forms and pounded hard with a tamper or pneumatic rammer, then the forms come off: walls 12 to "
+     "24 inches thick with great thermal mass. Needs a solid foundation, a roof overhang, and an engineer's design "
+     "where codes apply."),
+    (r"\badobe\b",
+     "Adobe bricks: clay soil with enough sand to keep it from cracking (about 1 part clay to 2 or 3 sand), and "
+     "chopped straw, mixed wet, pressed into wooden forms (often 10 by 14 by 4 inches) on flat ground, the form lifted "
+     "off, the bricks dried a few days flat then on edge for weeks. Laid with a mud mortar of the same mix on a stone "
+     "or concrete foundation, then plastered. Best in dry climates."),
+    (r"\bpeg\w*\b[^?]*\btimber[- ]?frames?\b|\bdraw[- ]?bor\w*\b|\btrunnels?\b|\btreenails?\b",
+     "Pegging a timber frame: draw-boring. Bore the hole through the mortise's cheeks, fit the tenon, mark the hole "
+     "on it, take it out and bore its hole about 1/8 inch closer to the shoulder, then drive a tapered, dry, riven "
+     "oak peg (often 1 inch) through: the offset pulls the joint tight. Pegs split with the grain, not sawn."),
+    (r"\b(?:build|building|raise|raising)\b[^?]*\btimber[- ]?frames?\b|\btimber[- ]?fram(?:e|ing)\b(?![^?]*\b(?:peg|pin)\w*\b)",
+     "A timber frame: big posts and beams joined with mortise and tenon joints held by wooden pegs, the walls then "
+     "infilled or wrapped. Lay out each piece from a plan, cut the joints on sawhorses (a chisel, a slick, a boring "
+     "machine or drill, a saw), test-fit bents (cross-sections of the frame) on the ground, then raise them with a "
+     "crew or gin pole and peg them. Use green oak or Douglas fir, or dried pine. An engineer's check for snow and "
+     "wind; never stand under a bent being raised."),
+    (r"\bmortise and tenon\b(?![^?]*\bcut\w*\b)|\bwhat is a mortise\b",
+     "A mortise and tenon: a rectangular hole (the mortise) in one piece and a matching tongue (the tenon) on the end "
+     "of the other, fitted together and pinned or glued. The tenon is usually a third of the stock's thickness. It's "
+     "the strongest common wood joint, from chairs to timber frames."),
+    (r"\bcordwood\b",
+     "Cordwood masonry: short, debarked, very dry log rounds (12 to 24 inches long, cedar is best) laid like stacked "
+     "firewood in a wall of mortar, with sawdust and lime insulation in the middle between two mortar beads. Dry "
+     "wood matters most (wet wood shrinks and leaves gaps). A post frame carries the roof; corners can be stacked "
+     "log ends. A wide overhang."),
+    (r"\b(?:sod|living|green) roofs?\b",
+     "A living (sod) roof: a stout roof built for the wet weight (soil weighs 100 lb or more per square foot when "
+     "soaked; an engineer's check), a slope between about 2:12 and 6:12, a fully waterproof membrane (EPDM or pond "
+     "liner) with a root barrier, a drainage layer, then 4 to 6 inches of soil or sod held by a timber edge with "
+     "drain gaps. Sedum or local grasses. Plan for leaks to be hard to find."),
+    (r"\b(?:make|split|rive)\w*\b[^?]*\b(?:wooden |wood |cedar )?(?:shingles|shakes)\b",
+     "Making shakes and shingles: straight, knot-free cedar, oak or chestnut cut into 16 to 24 inch bolts, split into "
+     "blocks, then rived into thin boards with a froe and mallet, working from the middle out; shingles are shaved "
+     "smooth and tapered with a drawknife on a shaving horse, shakes left rough. Laid in courses with a third or less "
+     "of each exposed, on spaced battens so they dry."),
+    (r"\bhow deep\b[^?]*\bpole barn posts?\b|\bpole barn posts?\b[^?]*\bdeep\b",
+     "Pole barn posts: usually 4 ft deep, or below the frost line if that's deeper, in 18 to 24 inch holes, on a "
+     "concrete footing pad or collar, with ground-contact treated posts (UC4B) or posts set on concrete piers with "
+     "brackets. The engineered plan for your snow and wind loads gives the depth; follow it."),
+    (r"\bearth[- ]?sheltered\b|\bbermed (?:house|home)\b|\bunderground (?:house|home)\b",
+     "An earth-sheltered house: earth bermed against walls or over the roof for steady temperatures. It needs an "
+     "engineer: the soil pushes hard on walls (reinforced concrete or block), and the roof carries tons. Waterproof "
+     "membranes and drainage outside every buried wall, sloping away, plus good ventilation and egress windows. The "
+     "exposed side faces south."),
+    (r"\brocket mass heater\b",
+     "A rocket mass heater: a rocket stove's very hot burn (a J-shaped insulated feed and burn tunnel and an "
+     "insulated heat riser inside a steel barrel) whose exhaust runs through a long duct buried in a cob or masonry "
+     "bench, which soaks up the heat and gives it back for many hours. Indoors it's a solid-fuel heater: the duct "
+     "and its chimney must be airtight and properly sized, with a CO alarm in the room, and an inspector's or your "
+     "insurer's okay (many don't cover them). Ernie and Erica Wisner's books give tested dimensions."),
+    (r"\bcob (?:oven|pizza oven)\b|\b(?:build|make)\w*\b[^?]*\b(?:clay|earth|mud) oven\b",
+     "A cob oven: a stand or plinth at working height, an insulating layer (glass bottles in sawdust, or perlite) "
+     "under a firebrick hearth, a dome of damp sand shaped as the form, covered with 3 to 4 inches of cob, then an "
+     "insulating layer of straw-clay, then plaster. Cut the door (about 63 percent of the dome's height), dig out "
+     "the sand, dry it with small fires over a week, and keep it under a roof."),
+    (r"\b(?:make|pour|lay|seal|finish)\w*\b[^?]*\b(?:earthen|earth|dirt|adobe) floors?\b|\b(?:earthen|earth) floors?\b",
+     "An earthen floor: a compacted gravel base (and a vapour barrier and insulation if you like), then 2 to 4 inches "
+     "of a stiff clay, sand and chopped straw mix in one or two layers, troweled flat and left to dry slowly (weeks). "
+     "Seal it with several coats of boiled or raw linseed oil thinned with citrus solvent, each soaking in (oily "
+     "rags can catch fire: lay them flat outside to dry), then a hard wax. It's soft until the oil cures."),
+    (r"\bwattle and daub\b",
+     "Wattle and daub: a woven lattice of flexible sticks (hazel, willow) between upright stakes in a frame (the "
+     "wattle), daubed both sides with a sticky mix of clay, sand, straw and dung, pressed in and smoothed, then "
+     "lime-washed. Used inside timber frames for centuries; it needs a roof overhang to keep it dry."),
+    (r"\bthatch\w*\b",
+     "A thatched roof: water reed, long straw or local grasses, dried and bundled, laid on a steep roof (45 degrees or "
+     "more so water runs off quickly) in overlapping courses from the eaves up, each fixed to the battens with spars "
+     "or crooks and beaten tight with a leggett, a foot or more thick. A skilled craft that lasts 20 to 60 years. It "
+     "burns readily: spark arrestors on any chimney, and check your insurer and code."),
+    (r"\bhew\w*\b[^?]*\b(?:logs?|beams?|timbers?)\b",
+     "Hewing a log: snap chalk lines for the beam's faces on the log (dogged up on cribbing), score it with an axe "
+     "every few inches down to the line, knock off the chunks between the cuts (juggling), then hew to the line with a "
+     "broad axe, its flat side toward the face. Steel-toe boots and shins out of the swing; stand on the log or to "
+     "the side so a glance misses your feet."),
 )
 
 RULES = (
@@ -750,10 +902,11 @@ RULES = (
 
 
 def shop_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`CONCRETE`, concrete and masonry, first, then `RULES`), or
+    """Pure logic. The rule of thumb his words ask about (`CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
+    `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in CONCRETE + RULES:
+    for pattern, answer in CONCRETE + NATURAL + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

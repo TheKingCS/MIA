@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Natural building sweep (2026-12-12):** 34 of 40 log cabin, cob, straw bale, earth and timber frame questions
+  went to the model, and "what is the cob mix ratio?" got the chainsaw fuel mix; now all 40 are answered in code by
+  core/shop_facts.py's new `NATURAL` table through one `shop_rule` route (before the two-stroke route catches
+  "mix ratio"). Plastering straw bale and pegging a frame sit before the house and frame rows. Test:
+  tests/test_natural_building_sweep.py.
 - **Concrete and masonry sweep (2026-12-12):** 34 of 40 concrete, block, brick, stone and paver questions went to
   the model; now all 40 are answered in code by core/shop_facts.py's new `CONCRETE` table (checked before `RULES`)
   through one `shop_rule` route. "How much concrete for a 10 by 10 slab?" stays core/house_sums's sums. Waterproofing
