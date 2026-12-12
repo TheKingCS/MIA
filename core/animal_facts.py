@@ -4,7 +4,10 @@ core.animal_facts
 
 The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the
 model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from
-land-grant extension guides, said as typical. A horse sweep (2026-12-12) added `HORSES`, checked before `STOCK`: the
+land-grant extension guides, said as typical. A predator sweep (2026-12-12) put `PREDATORS` first: a guardian dog
+introduced, a donkey or llama guarding, coyotes, hardware cloth, a coop's apron, predator lights, a groundhog
+trapped, shooting a coyote (each state's law), stray dogs, mountain lions, owls (protected), electric poultry netting,
+skunks (`_RABIES`), squirrels and cats in the garden, a fox den, kids and lambs, feral pigs. A horse sweep (2026-12-12) added `HORSES`, checked before `STOCK`: the
 yearly cost (US figures), hooves and thrush, colic and laminitis (call the vet now), worming, vaccines, teeth, poisonous
 plants, shelter, stalls and bedding, handling, tack, vital signs, body condition, a new horse, trailers, Coggins and
 strangles. The same sweep day (a poultry sweep) added `FOWL`, after `HORSES`: duck and goose breeds, chicken feed and
@@ -439,6 +442,108 @@ BEES = (
 # childbirth steps), each needing its own animal's words
 # Horses, checked before `STOCK` (a horse sweep, 2026-12-12: 35 of 40 went to the model). Colic, founder and choke
 # are emergencies: each says call the vet now, before anything else.
+# keeping predators off the stock and critters out of the garden (a predator sweep, 2026-12-12: 22 of 40 went to
+# the model); checked first. Shooting, trapping and moving wildlife are each state's law, said as that; a wild
+# animal acting strangely or a bite is rabies until known otherwise (`_RABIES`).
+_RABIES = ("A skunk, raccoon or fox out in daylight acting tame or staggering may have rabies: keep away, keep pets "
+           "and children in, and call animal control; any bite or scratch, wash it 15 minutes with soap and water and "
+           "see a doctor that day.")
+PREDATORS = (
+    (r"\bintroduc\w*\b[^?]*\b(?:guardian dog|lgd|livestock dog)\b|\b(?:guardian dog|lgd)\b[^?]*\bintroduc\w*\b",
+     "Introducing a guardian dog to goats or sheep: a pup of 8 to 12 weeks, raised in a pen beside or inside the herd's "
+     "(with an escape spot for the pup), so it grows up with them; adult, calm stock first. Supervise every day for "
+     "months: correct chasing, ear chewing or rough play at once, and never let it play with the young unsupervised "
+     "until it's about 2 years old. It bonds to the stock, not the house; feed it where they live."),
+    (r"\bdonkeys?\b[^?]*\b(?:guard\w*|protect\w*)\b|\bguard donkeys?\b",
+     "A guard donkey: one jenny or gelding (never an intact jack, which can kill lambs and kids) alone with the sheep "
+     "or goats, bonded to them over a few weeks. Donkeys hate dogs and coyotes and will bray, chase and stomp them. "
+     "Good against single coyotes and dogs in open pasture, not packs, big cats or bears. Watch that it doesn't eat "
+     "the sheep's grain or mineral (copper)."),
+    (r"\bllamas?\b[^?]*\b(?:guard\w*|protect\w*)\b|\bguard llamas?\b",
+     "A guard llama: one gelded male, alone with the herd so it bonds to them, alerts with an alarm call, puts itself "
+     "between the herd and a threat and chases or kicks coyotes and dogs. Good for small herds in open pasture "
+     "against single predators; not against packs, bears or big cats. Two llamas tend to bond to each other "
+     "instead."),
+    (r"\b(?:keep|stop|protect|deter)\w*\b[^?]*\bcoyotes?\b|\bcoyotes?\b[^?]*\b(?:sheep|goats?|lambs?|calves|livestock)\b",
+     "Keeping coyotes off sheep and goats: a good fence first (woven wire with an electric hot wire low outside and on "
+     "top, or a 5 to 7 strand electric fence), the flock penned near the house at night and through lambing and "
+     "kidding, a guardian (dog, donkey or llama), and lights or noise moved around so they don't get used to them. "
+     "Remove dead stock and afterbirth quickly. A coyote that's learned to kill stock will be back: talk to your "
+     "state's wildlife agency or USDA Wildlife Services."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bhardware cloth\b|\bhardware cloth\b",
+     "Hardware cloth is a stiff welded wire mesh, galvanized, usually 1/2 in or 1/4 in squares, 19 or 23 gauge. "
+     "Unlike chicken wire, which keeps chickens in but raccoons tear through, it keeps predators out: use 1/2 in on "
+     "coops, runs, windows and vents (1/4 in stops mice and weasels too), screwed on with washers, not stapled."),
+    (r"\bapron\b[^?]*\b(?:coop|run|pen|fence)\b|\b(?:dig|digging)\b[^?]*\bunder\b[^?]*\b(?:coop|run)\b",
+     "An apron around a coop: lay hardware cloth or welded wire 2 ft wide flat on the ground all around the outside of "
+     "the run, fastened to the bottom of the wall, and pin it down or cover it with soil or sod. Diggers (foxes, dogs, "
+     "raccoons) dig at the wall, hit the wire and give up. Easier than burying wire 12 in deep."),
+    (r"\b(?:motion|solar|flashing|predator) lights?\b[^?]*\b(?:predators?|coyotes?|foxes|raccoons?)\b|\bnite ?guard\b",
+     "Motion and flashing predator lights work for a while: they startle foxes, raccoons and coyotes, best when you "
+     "move them every week or two so animals don't learn they're harmless. They never replace a locked coop, hardware "
+     "cloth and a good fence; use them as an extra."),
+    (r"\btrap\w*\b[^?]*\b(?:groundhogs?|woodchucks?)\b|\b(?:groundhogs?|woodchucks?)\b[^?]*\btrap\w*\b",
+     "Trapping a groundhog: a large live trap (about 32 by 10 by 12 in) at the burrow entrance or along its path, "
+     "baited with cantaloupe, apple or fresh greens, checked twice a day. Check your state's rules first: many states "
+     "forbid moving wildlife and releasing it elsewhere, and some require a permit. Wear gloves; cover the trap to "
+     "calm it. Fencing keeps the next one out (ask \"how do I keep groundhogs out of the garden?\")."),
+    (r"\b(?:legal|allowed|can i)\b[^?]*\bshoot\w*\b[^?]*\b(?:coyotes?|predators?|foxes|raccoons?|dogs?)\b",
+     "Shooting a coyote on your property: in most US states coyotes are unprotected or have an open season, and a "
+     "landowner may shoot one, but the rules vary, and some need a hunting license. Local ordinances may ban firing a "
+     "gun near houses or roads, and night shooting or lights may be restricted. Foxes, raccoons and bobcats are "
+     "usually furbearers with seasons. Check your state wildlife agency's rules first, and know your backstop."),
+    (r"\bstray dogs?\b|\bneighbou?r'?s dogs?\b[^?]*\b(?:livestock|chickens?|goats?|sheep|stock)\b|\bdogs?\b[^?]*\b(?:killing|chasing|attack\w*)\b[^?]*\b(?:livestock|chickens?|goats?|sheep)\b",
+     "Stray dogs and livestock: dogs are often the worst predator. A good fence (woven wire with an electric strand), "
+     "the stock locked up at night, and a guardian animal. Photograph and report loose dogs to animal control and talk "
+     "to the owner; in most states a dog owner owes for the stock their dog kills, and many states let a farmer act "
+     "to stop a dog in the act of attacking, but the law varies, so check yours first."),
+    (r"\b(?:mountain lions?|cougars?|pumas?|bobcats?)\b",
+     "Mountain lions and livestock: pen goats and sheep in a covered or tall, well-fenced pen near the house at night, "
+     "with lights, since they hunt from dusk to dawn; guardian dogs in pairs help. Clear brush near pens. Report a "
+     "lion that's taken stock to your state wildlife agency: in some states they're protected and a depredation "
+     "permit is needed. If you meet one: stand tall, don't run, back away slowly, and fight back if attacked."),
+    (r"\bowls?\b[^?]*\b(?:chickens?|hens?|poultry|birds?|coop)\b|\b(?:chickens?|hens?)\b[^?]*\bowls?\b",
+     "Owls and chickens: owls hunt at dusk and night, so lock the birds in a closed coop before dark every night, and "
+     "cover the run with netting or wire on top. Birds that roost outside in trees are what owls take. Owls and hawks "
+     "are protected by federal law: never trap or shoot them."),
+    (r"\b(?:electric )?poultry net(?:ting)?\b|\belectric net(?:ting)?\b",
+     "Electric poultry netting: a portable fence of plastic twine with steel wires woven in, on built-in posts, about "
+     "42 to 48 in tall, powered by a fence charger (solar or plug-in) and a ground rod. It keeps foxes, dogs and "
+     "raccoons out of a moving pasture. Keep the bottom clear of grass (it shorts it), test the voltage, and check "
+     "it daily. Not against hawks or owls."),
+    (r"\bskunks?\b[^?]*\bunder\b|\bunder\b[^?]*\b(?:porch|deck|shed|house)\b[^?]*\bskunks?\b",
+     "A skunk under the porch: wait until it goes out at night (sprinkle flour at the hole and look for tracks leading "
+     "out), then close the hole with a one-way door or hardware cloth buried 12 in. Not in spring or early summer, when "
+     "babies may be inside; wait until they leave with her. Don't corner it or handle it. " + _RABIES),
+    (r"\b(?:keep|get rid of|deter)\b[^?]*\bskunks?\b|\bskunks?\b[^?]*\b(?:away|out)\b",
+     "Keeping skunks away: take away food (pet food, fallen fruit, bird seed, open garbage, grubs in the lawn) and "
+     "shelter (close gaps under porches, decks and sheds with hardware cloth buried a foot down). Motion lights and "
+     "sprinklers help. They're mild unless cornered; leave them room. " + _RABIES),
+    (r"\bsquirrels?\b[^?]*\b(?:garden|plants?|bulbs?|tomatoes|vegetables)\b",
+     "Squirrels in the garden: cover beds and young plants with bird netting or wire cages, lay chicken wire over bulb "
+     "beds and pots, and pick tomatoes as they blush. A water dish sometimes stops them biting tomatoes for moisture. "
+     "Spicy pepper sprays wash off; fencing doesn't stop climbers. A large live trap works where the law allows moving "
+     "them."),
+    (r"\bcats?\b[^?]*\b(?:out of|in|away from)\b[^?]*\b(?:garden|beds?|yard)\b",
+     "Cats in the garden: they want loose, bare soil to dig. Lay chicken wire or plastic forks over bare beds, mulch "
+     "with something prickly (pine cones, holly clippings), and water seedlings so the soil isn't dry and fine. A "
+     "motion sprinkler works well. Citrus peels help a little. Talk to the neighbor if it's theirs."),
+    (r"\bfox (?:den|hole)s?\b|\bden\b[^?]*\bfox\w*\b",
+     "A fox den: a hole about 8 to 12 in across, often several, in a bank, under a shed or a brush pile, with a fan of "
+     "dug earth, scraps of bones and feathers, and a musky smell; in spring you may see kits playing outside. Leave "
+     "it be in spring (the kits leave by midsummer); lock up the poultry. Many states regulate trapping foxes."),
+    (r"\b(?:protect|keep safe)\w*\b[^?]*\b(?:baby goats|kids|lambs|calves)\b[^?]*\bpredators?\b|\bpredators?\b[^?]*\b(?:baby goats|kids|lambs)\b",
+     "Protecting kids and lambs from predators: kid and lamb in a barn or small pen near the house, and keep the young "
+     "in at night for their first weeks. A tight fence (woven wire with small openings at the bottom, since kids "
+     "slip through), a guardian animal, and the afterbirth removed at once (it draws coyotes and dogs). Eagles and "
+     "ravens take newborns in open country: shelter overhead."),
+    (r"\b(?:wild|feral) (?:pigs?|hogs?|boars?)\b",
+     "Wild (feral) pigs in the garden: only a strong fence holds them: woven hog panels or welded wire at least 3 ft "
+     "tall, set tight to the ground with an electric strand about 8 in up outside, or a 3-strand electric fence at "
+     "8, 16 and 24 in. They root under, so the bottom matters most. Many states let landowners trap or shoot feral "
+     "hogs year-round, but check yours. Wild boars are dangerous: never corner one."),
+)
+
 HORSES = (
     (r"\b(?:cost|expensive|spend)\w*\b[^?]*\b(?:keep|own|have|feed)\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\bcost\w*\b[^?]*\b(?:year|month|keep)\b",
      "Keeping a horse, a year (typical US figures, late 2026; ask locally for yours): hay and feed about US$1,500 "
@@ -1558,7 +1663,8 @@ BEES_TWO = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`HORSES`, a horse's care, checked first; then `FOWL`, ducks, geese, turkeys,
+    """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
+    horse's care, next; then `FOWL`, ducks, geese, turkeys,
     guineas, quail and game birds; then `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
@@ -1569,7 +1675,7 @@ def stock_answer(words: str) -> Optional[str]:
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HORSES + FOWL + RABBITS + STOCK if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK if re.search(pattern, said, re.I)), None)
 
 
 def hen_answer(words: str) -> Optional[str]:

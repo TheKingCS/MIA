@@ -4704,6 +4704,22 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # keeping predators off the stock and critters out of the garden (a predator sweep, 2026-12-12: 22 of 40 went to
+    # the model); core/animal_facts decides (`PREDATORS`), core/animal_care what got the birds
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) introduce (?:a |my |the )?(?:livestock )?guardian dog to (?:my |the )?(?:goats|sheep|herd|flock)|can (?:a )?donkeys? guard (?:my )?(?:sheep|goats|livestock)"
+        r"|can (?:a )?llamas? guard (?:my )?(?:sheep|goats|livestock)|how (?:do|can|should) (?:i|we|you) (?:keep|protect) (?:the )?coyotes? (?:away )?from (?:my |the )?(?:sheep|goats|lambs|livestock)"
+        r"|how (?:do|can|should) (?:i|we|you) keep coyotes away from (?:my |the )?(?:sheep|goats|lambs|livestock)|what(?:'s| is) hardware cloth|how (?:do|can|should) (?:i|we|you) (?:build|make|put) an apron around (?:a |the |my )?(?:chicken )?coop"
+        r"|do (?:motion|solar|flashing|predator) lights keep predators away|how (?:do|can|should) (?:i|we|you) trap a (?:groundhog|woodchuck)"
+        r"|is it legal to shoot (?:a )?(?:coyotes?|foxes|raccoons?) on my (?:property|land)|how (?:do|can|should) (?:i|we|you) keep stray dogs away from (?:my |the )?(?:livestock|chickens|goats|sheep)"
+        r"|how (?:do|can|should) (?:i|we|you) keep (?:mountain lions|cougars|bobcats) away from (?:my |the )?(?:livestock|goats|sheep|chickens)|how (?:do|can|should) (?:i|we|you) keep owls from (?:killing|getting|eating) (?:my |the )?chickens"
+        r"|what(?:'s| is) (?:an )?electric (?:poultry )?net(?:ting)?|how (?:do|can|should) (?:i|we|you) (?:keep|get rid of) skunks(?: away)?|how (?:do|can|should) (?:i|we|you) get rid of a skunk under (?:my |the )?(?:porch|deck|shed|house)"
+        r"|how (?:do|can|should) (?:i|we|you) keep (?:squirrels|cats) out of (?:my |the )?garden|what does a fox den look like|how (?:do|can|should) (?:i|we|you) protect (?:my )?(?:baby goats|kids|lambs) from predators"
+        r"|how (?:do|can|should) (?:i|we|you) protect (?:a |my |the )?garden from (?:wild|feral) (?:pigs|hogs)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) tell what killed (?:my |the )?(?:chickens?|hens?|birds?|ducks?)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # fish and plants on one water (an aquaponics sweep, 2026-12-12: 24 of 40 went to the model, and a power cut got
     # the fridge's answer); core/land_rules decides (`AQUA`, before the pond's rows); the greenhouse course keeps
     # cycling, pH and feeding

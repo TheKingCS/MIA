@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2485 files, 511,468 lines; 2485 files describe themselves; 26,278 of 26,424 classes and functions are documented.
+2486 files, 511,659 lines; 2486 files describe themselves; 26,282 of 26,428 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,617 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,739 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -24,7 +24,7 @@
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
-- `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical. A horse sweep (2026-12-12) ad
+- `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical. A predator sweep (2026-12-12)
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
 - `core/app_context.py`: Defines AppContext: a small bundle of shared services (config, logger factory, event bus) that gets handed to every module and every GUI component.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1158 files, 142,364 lines; 11,261 of 11,329 classes and functions documented
+1159 files, 142,433 lines; 11,265 of 11,333 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1935,6 +1935,7 @@
 - `tests/test_power_ready.py`: Power in "how prepared am I?" (core/power_ready.py): fuel read from his records by whole word and size (gas cans, propane by the pound or a unit of pounds, quarts or liters; never a gas grill, a generator, a heater or diesel exhaust fluid), none left skipped, days of running from his generator's bur
 - `tests/test_power_sweep.py`: A sweep of everyday power questions (2026-12-10): a generator's fuel and surging, a space heater on a power station, batteries for an inverter, PWM against MPPT, wiring a 12 V light, charging a car battery from solar and wire from the panels had gone to the model. Each now reaches core/offgrid_rules
 - `tests/test_power_web.py`: Power by voice (DEC-0125): a reading said out loud ("log the propane at 60 percent") is logged through the Power screen's own action, `energy.reading` (core/power_actions.py), so it's undoable. The screen itself is tested in tests/test_web_power.py.
+- `tests/test_predator_sweep.py`: A predator sweep (2026-12-12): forty guardian animal, coop, coyote, garden critter and wildlife-law questions through whole turns; twenty-two had gone to the model.
 - `tests/test_preparedness.py`: How ready he is (core/preparedness.py, brainstorm 4.3): days of drinking water from his pantry at a gallon a person a day against his target (the ways water is really stored: sized bottles, gallon jugs, ounces; never coconut water or a filter), days of food from the staples by weight and their calor *(1 undocumented)*
 - `tests/test_preparedness_sweep.py`: A preparedness sweep (2026-12-11): forty questions about storms, outages, stored water and food, generators and getting out went through whole turns with a stubbed model; 16 had gone to the model, and "how do I prepare for a wildfire?" set off the emergency floor's "get out now". Each now reaches co
 - `tests/test_presence.py`: What matters now across every app, with why (core/presence.py): it feeds every turn so MIA answers knowing the person's world. The five-places frame it came with (DEC-0044) was undone by Zac, 2026-10-24; the apps are the layout again.
