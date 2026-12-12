@@ -2194,6 +2194,13 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Open: gmail.readonly vs metadata scope; keep only facts vs optionally file receipts; which extractors first (orders
   + service receipts highest value); polling cadence; later providers.
 - Related: DEC-0128 (device fabric), DEC-0126, DEC-0127; core/connectors.py, core/inbox_classify.py, core/actions.py
+- **Parser and preview committed 2026-12-09** (claude, built 2026-11-08 and left uncommitted on the PC): `core/email_extract.py`
+  (purchases, services, bills with a due date, warranty notices, deliveries, card and account numbers stripped), `core/email_inbox.py`
+  (a read-only IMAP fetch) and `python -m tools.watch_email` (a preview that writes nothing). Not wired into any record.
+  Since then DEC-0120's Inbox mail reader (`core/inbox_mail.fetch_receipts`, a sealed password, filing with Undo) already
+  takes receipts, orders, services, invoices and warranties from the everyday mailbox, so the wiring left is the part it
+  doesn't: a bill notice ("your bill is ready") updating his own bill, through that reader rather than a second IMAP path.
+  Status stays PROPOSED until Zac says yes to that.
 
 ### DEC-0134: Living Worlds & The Convergence (interactive RPG / world-sim / experiential learning)
 - Status: APPROVED for Phase 1 (Zac, 2026-11-08: "approve Living Worlds Phase 1 and start building the world/character
@@ -4391,3 +4398,18 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   then staged walkthroughs checked by evidence. The model only phrases it. Water first, then power and wind.
 - Plan: docs/SALVAGE_BUILDS_PLAN.md
 - Related: DEC-0104, DEC-0112, DEC-0118
+
+### DEC-0311: The business app has its own skin, Homestead, and the concept's layout
+- Status: APPROVED (Zac, 2026-12-10: "We may need to do a second skin for the business app. I like how these look",
+  with two concept pictures made with ChatGPT; then "I definitely like Chats concept layout")
+- Proposed by: zac, 2026-12-10
+- Decision: The phone's business app (one install with MIA, its own icon and window, the business's screens only)
+  always wears the Homestead theme: parchment panels, walnut ink, a forest-green accent, soft gold, a book face
+  (core/themes.BUSINESS_THEME). The Maker Desk follows the concept's layout: Today (greeting, the week's sales,
+  pieces ready, to do, what needs attention, the build in progress, MIA's suggestion, what customers are saying),
+  Make (projects, recipes, materials), Products (cards with photo, price and stock, filtered by stock), Sell,
+  Marketing, Events (event cards), and Business (Analytics with sales against the period before, sales by channel,
+  top products, recent activity and insights; Finances; Reports). The phone's bottom bar is Today, Make, Sell,
+  Market, More, with Ask MIA and Stop always on screen. Numbers the sites don't give MIA (a shop's visitors) are
+  not shown; people reached by posts stands in, named as such. The concept's paintings wait for artwork.
+- Related: DEC-0125, DEC-0136, DEC-0183, H-0104

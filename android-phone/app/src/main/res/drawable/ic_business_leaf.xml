@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The business icon's leaf, cream with a walnut-brown vein, inside the adaptive icon's 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F3EBD8" android:pathData="M54,30 C38,40 36,62 54,76 C72,62 70,40 54,30 Z" />
+    <path android:strokeColor="#6B4A2F" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M54,38 L54,84" />
+</vector>

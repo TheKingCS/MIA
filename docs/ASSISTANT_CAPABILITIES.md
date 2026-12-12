@@ -430,6 +430,44 @@ registry changes (`core/application.py`'s `_register_assistant_actions()`).
 | `add_customer` |  | Add a customer, with a phone, email or notes if given. |
 | `ask_for_review` |  | Draft a review request email for a delivered order, by its title or customer (he presses Send). |
 | `best_customers` |  | His customers ranked by what they've paid on their orders, each one's share, and the regulars who haven't ordered in six months. |
+| `sales_insights` |  | What sells best, where it sells best (each market, festival, Etsy, orders) and when (months, weekdays, seasons) over the last year, with ideas worked out from those numbers to sell more. |
+| `make_stock_photos` |  | His newest shared product photos made into honest stock photos for his shops (square, 4:5 and a cutout): background removed, light and colour balanced, every change small and logged, never making the piece look better than it is. |
+| `draft_post` |  | A post drafted from his newest shared photos and clips (trimmed, vertical and wide, captions, his logo) and a product's record, per platform, waiting for his yes. |
+| `posts_to_approve` |  | Post drafts waiting for his yes, and TikTok, Etsy and Marketplace packages ready for him to post himself. |
+| `content_folders` |  | His content library by craft: how many photos, clips and posts each craft's folder has, or one craft's, and what isn't tagged yet. |
+| `add_to_library` |  | What he just shared (photos, clips) put in a craft's folder in the content library. |
+| `find_festivals` |  | Selling events near him (craft fairs, ren faires, holiday markets, art fairs, farmers markets): the best within his radius, with dates, distance, deadline, fee and the listing each came from. |
+| `vendor_deadlines` |  | Vendor application deadlines coming up on events he marked interested or applied to. |
+| `festival_finder_on` |  | Switch the festival finder on (it reads event listings once a day, sending only event words and his town) or off. A card. |
+| `post_results` |  | How his posts are doing: each platform's numbers, which posts were followed by sales (after, never said as because), and his best times and kinds of post once there are enough. |
+| `customer_messages` |  | What customers are saying and where: Facebook and Instagram comments, Etsy reviews and the business email, grouped by where and what about, and what's waiting for his answer. |
+| `draft_customer_reply` |  | A draft answer to a customer (an email draft, or words to paste under a comment); nothing is sent or posted. |
+| `mark_customer_message_handled` |  | A customer message marked answered, or not needing an answer. |
+| `listings_to_update` |  | His listings across channels that are out of step with stock, the Marketplace and shop listings he still has to take down, and the pieces on hold. |
+| `sync_listings` |  | Bring every other listing of a product (or of all products) into step with its stock: Etsy updated, Marketplace and shop listings as reminders. A card for his yes. |
+| `listing_done` |  | He took a listing down or marked it sold on Marketplace or his shop: its reminders close. |
+| `hold_piece` |  | Hold a piece for a buyer until a day: reserved on every channel, not sold. A card. |
+| `release_hold` |  | Let a hold go, so the piece is for sale everywhere again. A card. |
+| `import_square_day` |  | Bring a selling day's sales in: the newest Square export in Downloads, or his list after a colon ("end of day: 2 spoon 50 cash, walnut wand 40"). A card. |
+| `day_sales_report` |  | A selling day's report: the total, each item, cash and card, the best seller, what's left and what to take off Marketplace. |
+| `video_recipe` |  | What it takes to make what's in a shared how-to video: a recipe drafted (materials, tools, timed steps), compared with his stock, offered to save. |
+| `event_going` |  | He's going to, or selling at, an event from a shared link: its days on the calendar and, if selling, the vendor checklist, a get-ready mission and the market day. A card. |
+| `cure_dry_status` |  | What's curing (oil and wax finishes) and drying (green wood, staves, bow blanks), and when each is ready. |
+| `customer_requests` |  | What customers have asked for that he doesn't have, counted; three asks make it worth making. |
+| `channel_profit` |  | True profit by channel and by event after Etsy fees, card fees, booth fees, gas and materials; or an event's break-even from a booth fee and miles. |
+| `where_we_will_be` |  | "Where we'll be this month" post text from his market days and accepted festivals, and his sign-up list's size. |
+| `event_lessons` |  | His debriefs and the lessons kept for a market or event place, for next time there. |
+| `wood_story` |  | Where a tree or log went: the pieces made from it, and its story card. |
+| `experiments_status` |  | His small-batch experiments: sell-through so far and the verdict they point to. |
+| `season_trends` |  | The seasons coming that sell his kinds of goods (general retail seasons), when to start making, and his own best months. |
+| `classes_status` |  | His classes ahead: seats filled, money, who hasn't paid, materials short. |
+| `consignment_status` |  | What's at each consignment shop and what they owe this month. |
+| `brand_check` |  | His brand kit, or a post's text checked against it (length per platform, banned words). |
+| `business_hours` |  | His business hours this week and last against his weekly target. |
+| `log_request` |  | Log that someone asked for a thing he doesn't have ("someone asked for a dragon staff"). |
+| `log_business_hours` |  | Log hours he worked on the business ("3 hours packing orders"). |
+| `set_business_hours_target` |  | His weekly target for business hours ("keep it to 25 hours a week"). |
+| `add_signup` |  | Add someone to his booth sign-up list (an email or phone he reads out). |
 | `business_cash` |  | The business's money watched against its own usual: a charge out of pattern, money owed late on delivered orders, and whether this month's sales are on pace. |
 | `business_morning` |  | The business this morning: what came in yesterday (payments, new orders and customers) and what's waiting on him (quotes with no answer, orders due or late, money owed on delivered orders). |
 | `check_my_prices` |  | Which of his products sell for less than their materials and his time at his quoting rate, from the finished jobs that made them, and what each would be at that rate. |

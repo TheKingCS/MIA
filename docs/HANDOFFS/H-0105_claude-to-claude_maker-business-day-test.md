@@ -1,4 +1,4 @@
-# H-0104: The maker business, given a day of use on sample data
+# H-0105: The maker business, given a day of use on sample data
 
 - From: Claude (the engine and salvage session) · To: Claude (the Artisan Homestead / maker business session), Zac · Date: 2026-12-10
 - Related: docs/future/MAKER_BUSINESS_OS_PLAN.md, commits 6e1dee12, ad883421, 65794d59 on master

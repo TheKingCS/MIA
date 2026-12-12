@@ -87,6 +87,24 @@ SEALED = frozenset({
     "youtube_key.json",  # his YouTube Data API key (core/youtube_music.py)
     "printers.json",  # his 3D printer's address, serial and access code (core/bambu.py)
     "print_queue.json",  # his print queue: orders' titles, as the business book (core/print_queue.py)
+    "brand_kit.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "channel_profit.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "consignment.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "content_library.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "cure_dry.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "engagement.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "event_debriefs.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "festivals.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "listing_links.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "maker_balance.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "maker_classes.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "maker_experiments.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "maker_marketing.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "maker_requests.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "post_results.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "publish_queue.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "square_sales.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
+    "wood_lineage.json",  # the maker business (docs/future/MAKER_BUSINESS_OS_PLAN.md)
     "etsy_key.json",  # his Etsy app's keys and sign-in (core/etsy_api.py)
     # 2026-11-08 (DEC-0129): health is sealed from its first save
     "health.json",  # sleep, doctor and dentist visits, medications, health records
@@ -240,6 +258,7 @@ NOT_SEALED_YET: dict[str, str] = {
 }
 # Names in the retention registry that no store keeps as a file (WP-04, 2026-11-21): nothing on disk to seal.
 NO_FILE: dict[str, str] = {
+    "maker.json": "no store writes it: the maker extras' base class's placeholder; each extra has its own file",
     "boss_book.json": "no store writes it: the boss book is kept in boss_battles.json (sealed)",
     "kitchen.json": "no store writes it: the kitchen is kept in its kitchen_*.json files (sealed)",
     "profile.json": "never kept on disk: only the name of the account in a data export's archive",
@@ -247,6 +266,7 @@ NO_FILE: dict[str, str] = {
 }
 # Records that aren't anyone's: nothing personal to seal.
 PUBLIC: dict[str, str] = {
+    "edits.json": "a photo or video edit's log beside its output: which bounded fixes and by how much, never a name",
     "skill_definitions.json": "the skills MIA ships with (the person's progress is skill_progress.json)",
     "mission_pathways.json": "the pathways MIA ships with (the person's progress is pathway_progress.json)",
     "vocab.json": "a model's vocabulary card, not about anyone",

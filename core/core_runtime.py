@@ -232,7 +232,8 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
     rules (waypoints/inventory/journal before expeditions/trips before
     memories/missions) but only for the managers this scope actually
     uses — see this module's docstring for what's deliberately excluded.
-    The sensors that send their own readings (core/sensors.py) are built here too, as on the desktop.
+    The sensors that send their own readings (core/sensors.py) are built here too, as on the desktop, and the
+    festival finder's finds (core/festival_finder.FestivalBook) beside the business book.
     """
     context = AppContext(config=config, events=events)
 
@@ -272,6 +273,9 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
     from core.business_book import BusinessBook
 
     context.business = BusinessBook(context)
+    from core.festival_finder import FestivalBook
+
+    context.festivals = FestivalBook(context)
     from core.grow_lab import GrowLab
 
     context.grow_lab = GrowLab(context)

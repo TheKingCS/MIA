@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Maker Desk — MIA</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="maker.css">
+</head>
+<body data-app="businesses" data-icon="business" class="mod-businesses" data-say="What needs me today?">
+  <!--
+    The Maker Desk (docs/future/MAKER_BUSINESS_OS_PLAN.md section 7): one maker business's seven tabs, Today, Make,
+    Products, Sell, Marketing, Events and Business, laid out after Zac's concept pictures and drawn from
+    MIA.makerDesk(id, days) (core/maker_desk.desk) into #panel. Marketing holds the content library: Add Photo/Video
+    tagged to a craft, and a folder per craft (MIA.makerFolder). Built by claude, 2026-12-09; relaid 2026-12-10.
+  -->
+  <div class="layout" id="app" hidden>
+    <nav class="side" aria-label="Apps"></nav>
+    <main class="layout-main">
+      <header class="hero">
+        <h1 id="hero-name">Maker Desk</h1>
+        <p class="tagline" id="desk-sub"></p>
+      </header>
+      <div class="ptabs maker-tabs" id="tabs" role="tablist" aria-label="Maker Desk"></div>
+      <div id="panel"></div>
+    </main>
+  </div>
+  <script src="mia.js?v=17"></script>
+  <script src="icons.js"></script>
+  <script src="sound.js"></script>
+  <script src="places-watch.js"></script>
+  <script src="shell.js"></script>
+  <script src="maker.js"></script>
+</body>
+</html>

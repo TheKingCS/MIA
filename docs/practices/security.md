@@ -14,4 +14,63 @@
 
 ## Learned building her
 
-- Nothing in the vault for this area yet.
+- **A route that turns his words into a record is an allow-list, and its catch-all is checked against th** (K-0500): The 'we're out of X' route (core/assistant_turn._OUT_OF) first used a deny-list of idioms; the Fable review found 'I'm out of hope' and 'I'm out of reasons to live' would have been added to the grocery list, and the…
+- **YouTube in Music: search with his key, the embedded player, songs saved as links** (K-0460): Game layer step 3.
+- **The Planner shows what a draft touches** (K-0417): Step 5 of docs/future/UNIFIED_INTELLIGENCE.md: each draft on the Planner page has a What It Touches panel, read from /api/planner/touches only when opened (the picture runs a dozen lookups, too many for every page load).
+- **A denial in a message cancelled every danger phrase in it** (K-0391): A seventeenth fresh review of fded0659: detect_danger cancelled the whole message when any denial matched, so I'm not suicidal but what's the point of living (the classic way passive thoughts are said) got no safety…
+- **The safety floor knows the common indirect signs** (K-0390): The floor caught only direct words (kill myself, want to die).
+- **A read-only tool must say so, or the PC's tool loop drops it** (K-0383): A thirteenth fresh review of a294f201 found customer_details counted as a change because of its name, so on the PC a question that called it was retried with lookups only, without it.
+- **A held change must be held at propose, and read events must say so** (K-0362): A seventh fresh review of the event-triggered workflows (DEC-0293) and habit offers (DEC-0294) found: (1) a held run proposed records.add as MIA, and propose ran it at once whenever he had pressed Approve From Now On…
+- **A clip that ends fires pause and ended: chained audio must move on once** (K-0358): Third fresh review (2026-11-23), of first-words-sooner and show-me-where-it-says-that: in Chromium a finished Audio fires pause then ended, so the chained playReply took two parts at once and dropped the rest after the…
+- **Linux apps and System Settings pages, from MIA** (K-0336): FW-11 part (REQ-DSK-007/023, REQ-FUN-003, REQ-ARC-013, DEC-0233).
+- **Device records, scoped keys and the lost device's erase** (K-0329): WP-10 (DEC-0242, Q-90).
+- **The orb's states: words, still glyphs, and three more from real events** (K-0326): WP-07 (REQ-VIS-009/010, DEC-0255).
+- **The security log is hash-chained, its head kept on another device** (K-0324): WP-05 (REQ-SEC-034, DEC-0254).
+- **Two locks taken in both orders: the key's and the security log's** (K-0325): WP-05.
+- **Sealing the security log deadlocked the key lock** (K-0321): WP-04.
+- **The lockdown: a phrase in code, lifted only by his password** (K-0317): WP-01 (DEC-0254).
+- **An approval is bound to the card as shown** (K-0318): WP-02.
+- **A capability's tool, kind, tier and effect are checked as one** (K-0311): LS-04 (DEC-0283): core/capability_check.describe() reads the desktop's tools, ACTION_TYPES, the manifests' tiers and outside tags, and action_effects; disagreements() fails on a tool tiered looser than a kind it…
+- **Done means read back: every approved change is checked after it runs** (K-0306): LS-05: core/read_back.check runs after an action executes.
+- **Approving a waiting card by voice, from now on included** (K-0287): core/spoken_approval.py, heard first by core/quick_commands.handle: "what's waiting for me?", "approve it", "approve 2", "approve it from now on", "yes, and from now on", "always do that", "reject it".
+- **Approve Once or Approve From Now On on every card (DEC-0215)** (K-0285): core/kind_grants.py.
+- **UI-4, the shelf: what he sends, kept a week, used together** (K-0270): core/shelf.py, a personal store (PERSONAL_STORES 'shelf', sealed at rest, atomic so undo works) of ShelfEntry, each the UAL's Capture fields unchanged plus kept/until.
+- **UI-2, the stop: "stop" and "stop everything" in code** (K-0269): core/stop.py is section 4 of MIA_OS_AUTONOMY_AND_TRUST_REQUIREMENTS.md as code (REQ-AUT-010, DEC-0181, DEC-0185).
+- **UI-3, second part: every action kind's reach and reversibility** (K-0267): core/action_effects.py.
+- **UI-3, first part: the lasting history of MIA's changes, and undo by time** (K-0265): core/change_history.py.
+- **UI-1: one run record for browser routines, taught skills and workflows** (K-0264): core/runs.py (RunBook, a personal store, runs.json, RunRecord with the EPISTEMIC contract) and docs/schema/run.schema.json.
+- **A theme from a picture, and 'make it darker / warmer' (appearance A7, first part)** (K-0259): core/theme_picture.from_image reads a picture's palette in code and returns the same shape core/theme_design.design does ({name, line, base, choices, understood, missed}), so the Studio previews it and theme.save keeps…
+- **Appearance A6: every sheet's colours from tokens, the glasses page excepted** (K-0257): the web sheets had 203 hard-coded colours.
+- **Appearance A5: the Appearance page and an orb driven by real activity** (K-0256): core/appearance.picker gives the Studio's 'Your look' data (theme in use, schemes with three colours and any problem, density, sidebar, effects choices); themes.studio carries it as 'look'.
+- **Appearance A2: five glass surface tiers as tokens, clamped; a hard-coded colour baseline** (K-0253): web/tokens.css gains --surface-<tier>-<part> for tiers primary, secondary, floating, deep, interactive and parts alpha (panel colour under the glass), tint (sheen; its bottom is a third), blur (px), border, light (inner…
+- **M4, first part: every capability's tier in its manifest, and a grant check that only watches** (K-0246): core/grants.py holds the five tiers (observe, suggest, act_within_grant, act_with_approval, never), the pure decide(tier, initiator, granted) and observe(), a report-only hook called from actions.run_as_tool.
+- **Sealed files on Linux: the data key wrapped under a secret systemd keeps** (K-0235): on Linux there's no DPAPI, so core/at_rest.py wraps the data key (scrypt n=2^17, AES-256-GCM, the key's id bound in) under an unlock secret.
+- **Runtime extraction 2: one builder for the whole MIA, and a headless runtime** (K-0233): (1) core/assistant_tools.py: _register_assistant_actions and all 111 inline handlers (_action_*, _resolve_*), moved unchanged from MIAApplication (application.py went from 6,028 to about 900 lines) as the mixin…
+- **Taught skills, phase 1: steps she already has, each through its own gate** (K-0227): core/taught_skills.py (DEC-0123, part of DEC-0167).
+- **The Universal Action Layer U1: one catalogue with tiers, captures always untrusted** (K-0226): core/ual.py holds the capture contract (Capture.from_dict, kind_of, framed with OUTSIDE_MARK), the catalogue (ActionSpec: inputs, tier read/prepare/act, where local/online/cloud, output, ready) and offer()/run().
+- **Upkeep is scheduled missions, one per task and due date** (K-0223): DEC-0153 (Zac, 2026-11-11).
+- **A song belongs to whoever can keep playing it, never to the Music page** (K-0215): Zac, 2026-11-10: music has to keep playing with the Music app closed and while moving through the other apps.
+- **The music player is asked from the server's thread and only plays on the window's** (K-0216): A QMediaPlayer only plays on the GUI thread, and the web pages' requests arrive on the server's thread.
+- **A conversation is exported exactly and summarised whole, in core/conversation_export.py** (K-0212): The chat page gained Summary and Export, and the same by asking ("summarize this conversation", "export this chat as JSON": route "conversation" in assistant_turn._turn).
+- **Good News Radio as a station on its page: play, read, follow, mark misleading** (K-0209): Zac: the radio was nothing but a card, usable only through chat.
+- **The store lock is let go while the model thinks** (K-0203): core/store_lock.py: StoreLock is a plain lock that records, per thread, that it's held; released() lets go of every StoreLock the thread holds for a block and takes them back in order.
+- **Running the server's tests on the phone's libraries** (K-0206): The phone runs Python 3.13 with fastapi 0.99.1 and pydantic 1.10.27 (android-phone/app/build.gradle.kts, pinned).
+- **Linked phones are listed and unlinked from the PC** (K-0198): core/linked_devices.py owns home_link.devices: for_key (stamps last_seen once a day), listed, unlink by a 12-character prefix of the key's hash (never the key), unlink_all.
+- **One runner for voice tools that run an action** (K-0179): 2026-11-09, from the self-audit's same_body findings.
+- **Voice-only flows given a way without voice through Today's list** (K-0173): DEC-0125, 2026-11-09.
+- **Sensors that send their own readings (core/sensors.py)** (K-0164): Greenhouse, Power and the Lab took readings by hand only.
+- **Account changes made anywhere reach the security log, without the web's double entry** (K-0195): docs/SECURITY.md step 3, 2026-11-09, from the self-audit's unheard events.
+- **A secret from the vault to a device without the model or a log ever holding it** (K-0189): DEC-0150, 2026-11-09.
+- **Look It Up Online: pressing Search is the asking** (K-0148): core/web_lookup.py puts online_lookup on a screen without an action: a search changes nothing, and typing words and pressing Search is the person asking (DEC-0053's offer-then-search is satisfied by the asking), so POST…
+- **Trail Maps and past conversations on the web** (K-0124): Two Qt-only features got web screens.
+- **This one or this one: the answer-style surface** (K-0121): DEC-0138's store (core/response_style.py) learned from picks but nothing offered them.
+- **MIA paints through a local ComfyUI, with one worker thread and a main-thread settle** (K-0119): core/art_studio.py talks to ComfyUI's HTTP API with urllib only: GET /system_stats (is it running), GET /object_info/CheckpointLoaderSimple (models; prefer config art.checkpoint, else one with 'xl', else the first),…
+- **Theme files and themes designed from words (Theme Studio steps 3-4)** (K-0118): Export: the Studio downloads what's on screen as {format: 'mia-theme/1', name, line, choices, tokens, material, room} (core/theme_actions.export has the same shape for saved themes).
+- **The Theme Studio: choices in, tokens out, with checks in core** (K-0117): web/studio.js lets a person start from any theme and tweak a few choices (five colours, corners, font from FONTS, material, room levels and palette).
+- **Themes as data: tokens, a material and the room's light (DEC-0136)** (K-0116): core/themes.py holds each theme as data: CSS tokens from an allowlist (TOKENS: field, panels, lines, text, accent, radii, fonts, label tracking, motion, --theme-backdrop), a material (solid, glass, chrome, wire; drawn…
+- **The ID wallet** (K-0110): core/id_wallet.IdWallet: id_wallet.json (in SEALED and PERSONAL_STORES) plus each photo as its own text file, base64 inside a JSON payload passed through at_rest.seal() (seal works on text; the photo files aren't store…
+- **Search on the web (Ctrl+K)** (K-0101): The frame (web/shell.js openSearch) opens a dialog on Ctrl+K or '/' (not while typing), and from Search in the sidebar and the phone's bottom bar.
+- **Pictures in Knowledge articles** (K-0099): Articles stay plain text on the web (no foreign HTML in MIA's page); their pictures come separately.
+- **Device settings from the web are endpoints, not actions** (K-0090): Backups (core/web_backups.py) and MIA voice (core/web_voice.py) are changed through owner-only endpoints, not the action contract.
+- **My Why, the why chain on the web** (K-0088): core/web_why.py shapes why_graph.build_why_sheet for web/why.html (reading it never records a checkpoint: record_checkpoint=False; asking by voice still records one a month).
+- **A plan page with sizes and a shopping list** (K-0087): core/plan_library.detail(context, id, sizes) reruns the plan calculator for the sizes on the page (size_fields lists them with labels from SIZE_LABELS; read_sizes refuses a non-number or zero and the page shows why, in…

@@ -76,7 +76,7 @@ _DEFAULT_FOLDER = _PROJECT_ROOT / "inbox"
 _DATA_DIR = DATA_DIR
 _ITEMS_FILE = _DATA_DIR / "inbox.json"
 _MIN_QUIET_SECONDS = 3.0  # a file still being copied in is left for the next scan
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+MAX_UPLOAD_BYTES = 200 * 1024 * 1024  # a phone video of a build or a booth (MAKER_BUSINESS_OS_PLAN), as Music allows
 # A file MIA saved itself (receive_file(), the phone's Share): written whole
 # under a hidden name and renamed, so it's ready the moment it appears.
 _SENT = re.compile(r"^\d{8}-\d{6}(?:-[0-9a-f]{4})?\.(phone|email|folder|note)\.(.+)$")
@@ -216,9 +216,10 @@ class InboxManager:
     def receive_file(self, filename: str, data: bytes, source: str = "phone") -> Path:
         """Save an incoming file into the inbox folder for the next scan.
         Safe to call from the phone server's thread: it only writes a file.
-        The source rides along in the name (".phone."), read back by scan()."""
+        The source rides along in the name (".phone."), read back by scan(). Refused over MAX_UPLOAD_BYTES (200 MB, so
+        a phone video of a build fits)."""
         if len(data) > MAX_UPLOAD_BYTES:
-            raise ValueError("That file is over 25 MB.")
+            raise ValueError(f"That file is over {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
         name = Path(filename or "upload").name.strip() or "upload"
         name = re.sub(r"[^\w.\- ]", "_", name)
         self.folder.mkdir(parents=True, exist_ok=True)

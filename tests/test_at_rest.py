@@ -175,6 +175,21 @@ def test_a_key_file_that_won_t_open_is_never_replaced(tmp_path):
 
 
 SEALED_STORES = [
+    ("core.brand_kit", "BrandKit", "brand_kit.json"),  # the maker business
+    ("core.channel_profit", "ProfitSettings", "channel_profit.json"),  # the maker business
+    ("core.consignment", "ConsignmentBook", "consignment.json"),  # the maker business
+    ("core.cure_dry", "CureDryBook", "cure_dry.json"),  # the maker business
+    ("core.event_debrief", "DebriefBook", "event_debriefs.json"),  # the maker business
+    ("core.maker_balance", "BalanceBook", "maker_balance.json"),  # the maker business
+    ("core.maker_classes", "ClassBook", "maker_classes.json"),  # the maker business
+    ("core.maker_experiments", "ExperimentBook", "maker_experiments.json"),  # the maker business
+    ("core.maker_marketing", "MarketingBook", "maker_marketing.json"),  # the maker business
+    ("core.maker_requests", "RequestBook", "maker_requests.json"),  # the maker business
+    ("core.wood_lineage", "LineageBook", "wood_lineage.json"),  # the maker business
+    ("core.square_sales", "SquareBook", "square_sales.json"),  # the maker business
+    ("core.content_library", "ContentLibrary", "content_library.json"),  # the maker business
+    ("core.festival_finder", "FestivalBook", "festivals.json"),  # the maker business
+    ("core.listing_sync", "ListingBook", "listing_links.json"),  # the maker business
     ("core.conversation_manager", "ConversationManager", "conversations.json"),
     ("core.conversation_manager", "ConversationManager", "chat_projects.json"),
     ("core.conversation_manager", "ConversationManager", "chat_project_files.json"),
@@ -342,6 +357,9 @@ SEALED_READERS = [
     ("core.bambu", "load", "printers.json", "path"),
     ("core.print_queue", "entries_in", "print_queue.json", "path"),
     ("core.etsy_api", "load", "etsy_key.json", "path"),
+    ("core.publish_queue", "PublishQueue.all", "publish_queue.json", "folder"),
+    ("core.engagement", "EngagementStore.all", "engagement.json", "folder"),
+    ("core.post_results", "PostResults.all_snapshots", "post_results.json", "folder"),
 ]
 
 

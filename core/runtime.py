@@ -138,7 +138,8 @@ log = get_logger(__name__)
 def build_services(context: AppContext) -> AppContext:
     """Puts every core service on the context, in dependency order (a store that reaches into another is built after
     it), ending with each person's own stores, the module manager (nothing discovered yet), search and the usage
-    and help services (the plans made together among the stores, core/project_plans.py); a download of her
+    and help services (the plans made together among the stores, core/project_plans.py, and the festival finder's finds,
+    core/festival_finder.py); a download of her
     offline packs left waiting goes on (core/offline_library.resume). The
     same for the desktop and the headless runtime; returns the context."""
     # ProfileManager needs the context to already exist (it reads/
@@ -183,6 +184,9 @@ def build_services(context: AppContext) -> AppContext:
     from core.business_book import BusinessBook
 
     context.business = BusinessBook(context)  # quotes, customers, orders (DEC-0030)
+    from core.festival_finder import FestivalBook
+
+    context.festivals = FestivalBook(context)  # selling events found for his shop (core/festival_finder.py)
     from core.grow_lab import GrowLab
 
     context.grow_lab = GrowLab(context)  # the grow lab (DEC-0030)

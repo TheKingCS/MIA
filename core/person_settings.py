@@ -55,6 +55,11 @@ PERSONAL_SETTINGS = (
     "email.send.port",
     "email.send.security",
     "region.country",
+    "festival.on",  # the festival finder reading event listings (core/festival_finder.py)
+    "festival.radius",
+    "festival.towns",
+    "festival.states",
+    "festival.feeds",
     "region.currency",
     "budget.private",
     "display.text_size",

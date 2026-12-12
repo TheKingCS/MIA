@@ -277,6 +277,16 @@ STARTERS: tuple[dict, ...] = (
      "source_url": "https://revenue.ky.gov", "source_title": "Kentucky Department of Revenue",
      "next_action": "Check whether what you sell (baked goods, honey, eggs, produce, wood goods) is taxable, whether "
                     "you must register, and how often you'd file (the state assigns it)."},
+    {"id": "ky_assumed_name", "title": "Kentucky assumed name (a sole proprietor's business name)",
+     "kind": "registration", "jurisdiction": "county", "authority": "Your county clerk", "state": "KY",
+     "source_url": "https://www.sos.ky.gov", "source_title": "Kentucky Secretary of State",
+     "next_action": "Selling under a name that isn't your own legal name: ask your county clerk about filing an "
+                    "assumed name certificate (the fee, and whether it renews), after checking the name is free."},
+    {"id": "fed_ein", "title": "An employer identification number (EIN) for the business", "kind": "registration",
+     "jurisdiction": "federal", "authority": "IRS", "source_url": "https://www.irs.gov/ein",
+     "source_title": "IRS: Employer identification number",
+     "next_action": "Optional for a sole proprietor with no employees, and free from the IRS: it keeps your Social "
+                    "Security number off vendor forms (W-9s) and a business bank account's paperwork."},
     {"id": "ky_home_processor", "title": "Kentucky home-based processor registration", "kind": "registration",
      "jurisdiction": "state", "authority": "Kentucky Department for Public Health, Food Safety Branch", "state": "KY",
      "source_url": "https://www.chfs.ky.gov", "source_title": "Kentucky Cabinet for Health and Family Services",
@@ -285,6 +295,21 @@ STARTERS: tuple[dict, ...] = (
      "authority": "Kentucky Department of Agriculture", "state": "KY", "source_url": "https://www.kyagr.com",
      "source_title": "Kentucky Department of Agriculture",
      "next_action": "Check egg sales rules for a small flock: registration or licence, cartons, labels, storage temperature."},
+    {"id": "ky_nursery", "title": "Kentucky nursery or nursery dealer licence (selling plants and trees)",
+     "kind": "licence", "jurisdiction": "state", "authority": "Kentucky Office of the State Entomologist",
+     "month_day": (12, 31), "recurrence": "yearly", "state": "KY", "source_url": "https://ose.uky.edu/licensing-information",
+     "source_title": "Kentucky Office of the State Entomologist: Licensing",
+     "next_action": "Ask whether selling your own starts or trees needs a nursery licence or a dealer's (Class A or "
+                    "B), the fee a location, and where stock must come from. It expires each December 31."},
+    {"id": "event_vendor", "title": "Selling at a festival, fair or market: vendor rules", "kind": "permit",
+     "jurisdiction": "other", "authority": "Each event's organizer, and the city or county it's in",
+     "next_action": "For each event: the vendor application and fee, whether they want your sales tax number, proof "
+                    "of liability insurance, a temporary vendor permit from the city, and food rules for anything "
+                    "edible."},
+    {"id": "liability_insurance", "title": "Product and vendor liability insurance", "kind": "insurance",
+     "jurisdiction": "other", "authority": "Your insurer", "recurrence": "yearly",
+     "next_action": "Get quotes for vendor or product liability cover (many markets and faires require it; bows, "
+                    "arrows and food carry the most risk) and keep the certificate for event applications."},
     {"id": "ky_annual_report", "title": "Kentucky LLC annual report", "kind": "annual report", "jurisdiction": "state",
      "authority": "Kentucky Secretary of State", "month_day": (6, 30), "recurrence": "yearly", "state": "KY",
      "source_url": "https://www.sos.ky.gov", "source_title": "Kentucky Secretary of State",
@@ -293,6 +318,10 @@ STARTERS: tuple[dict, ...] = (
      "authority": "Your county's or city's occupational tax office",
      "next_action": "Ask your county and city (from the property's real address) whether a business or rental there "
                     "owes an occupational licence tax, and when."},
+    {"id": "vendor_permit", "title": "Selling from a vehicle or a roadside spot: the town's vendor permit",
+     "kind": "permit", "jurisdiction": "county", "authority": "Your city clerk or county clerk",
+     "next_action": "Ask whether selling from a truck or a roadside stand needs a peddler's or transient vendor's "
+                    "permit, the fee, and where you may set up (a private lot needs the owner's yes)."},
     {"id": "property_tax", "title": "Property tax", "kind": "tax payment", "jurisdiction": "county",
      "authority": "Your county", "recurrence": "yearly",
      "next_action": "Check each property's bill date, discount date and due date with the county."},

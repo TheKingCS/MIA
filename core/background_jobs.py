@@ -90,6 +90,10 @@ JOBS: tuple[tuple[str, int, str], ...] = (
     ("recall_index", 600, "_check_recall_index"),  # his records embedded for recall by meaning (DEC-0210)
     ("printer", 60, "_check_printer"),  # his 3D printer: a print finishing, failing or stopping (core/printer.watch)
     ("etsy_orders", 600, "_check_etsy_orders"),  # his paid Etsy orders brought in, once connected (core/etsy_api.sync)
+    ("publish_due", 300, "_check_publish_due"),  # approved posts whose time has come, published (core/publish_queue)
+    ("festivals", 600, "_check_festivals"),  # selling events read once a day when he's switched it on (festival_finder)
+    ("post_results", 600, "_check_post_results"),  # each published post's numbers, read once a day (post_results)
+    ("engagement_read", 600, "_check_engagement_read"),  # customers' comments, reviews and emails read (core/engagement)
 )
 
 # The once-a-day checks, in the order they run: (name, the method). Each has its own "already ran today" gate.
@@ -148,6 +152,10 @@ DAILY_CHECKS: tuple[tuple[str, str], ...] = (
     ("trip_eve", "_check_trip_eve"),
     ("standing_reports", "_check_standing_reports"),
     ("market_eve", "_check_market_eve"),
+    ("listing_sync", "_check_listing_sync"),
+    ("publish_drafts", "_check_publish_drafts"),
+    ("engagement", "_check_engagement"),
+    ("maker_extras", "_check_maker_extras"),
     ("evening_wrap", "_check_evening_wrap"),
     ("morning_briefing", "_check_morning_briefing"),
     ("habit_offer", "_check_habit_offer"),
@@ -220,6 +228,41 @@ class BackgroundJobs:
         from core import etsy_api
 
         etsy_api.sync_in_background(self.context)
+
+    def _check_festivals(self) -> None:
+        """Every 10 minutes: the festival finder's sources read once a day on a thread of their own (nothing while it's
+        off), and new strong finds, deadlines and event mornings said through the gate (core/festival_finder.tick)."""
+        from core import festival_finder
+
+        festival_finder.tick(self.context)
+
+    def _check_post_results(self) -> None:
+        """Every 10 minutes: published posts younger than 30 days have their numbers read, each at most once a day, on a
+        thread of their own (core/post_results.refresh_in_background). Nothing is said from here."""
+        from core import post_results
+
+        post_results.refresh_in_background(self.context)
+
+    def _check_engagement_read(self) -> None:
+        """Every 10 minutes, a read at most every half hour: his posts' comments, Etsy reviews and customers' emails
+        read on a thread of their own (core/engagement.refresh_in_background); the daily check and the gate say what
+        matters."""
+        from core import engagement
+
+        last = engagement.store_for(self.context).last()
+        try:
+            if last and (datetime.now() - datetime.fromisoformat(last)).total_seconds() < 1800:
+                return
+        except ValueError:
+            pass  # an unreadable time is read again now
+        engagement.refresh_in_background(self.context)
+
+    def _check_publish_due(self) -> None:
+        """Every 5 minutes: approved Facebook and Instagram posts whose time has come, published on a thread of their
+        own (a Reel's processing is polled), what happened said through the gate (core/publish_queue)."""
+        from core import publish_queue
+
+        publish_queue.due_in_background(self.context)
 
     def _check_printer(self) -> None:
         """Every minute: one look at his 3D printer through its kept-open link (no network wait; nothing without one set
@@ -475,6 +518,48 @@ class BackgroundJobs:
         from core import market_eve
 
         self._offers.extend(market_eve.offer(self.context, now))
+
+    def _check_listing_sync(self, now: datetime, today_iso: str) -> None:
+        """Listings to take down by hand (core/listing_sync.py): a Marketplace or shop listing whose piece sold, said
+        once, then once more if it isn't marked taken down within a day; through the gate."""
+        from core import listing_sync
+
+        self._offers.extend(listing_sync.offer(self.context, now))
+
+    def _check_publish_drafts(self, now: datetime, today_iso: str) -> None:
+        """Post drafts waiting for his yes and packages waiting for him to post (core/publish_queue.py), once a day
+        for the same set, through the gate."""
+        from core import publish_queue
+
+        self._offers.extend(publish_queue.offer(self.context, now))
+
+    def _check_engagement(self, now: datetime, today_iso: str) -> None:
+        """What customers are saying (core/engagement.offers): the day's digest, and a complaint or a buying or price
+        question waiting over a few hours, through the gate."""
+        from core import engagement
+
+        self._offers.extend(engagement.offers(self.context, now))
+
+    def _check_maker_extras(self, now: datetime, today_iso: str) -> None:
+        """The maker business's smaller daily notes, each through the gate: a piece cured or dry, a thing asked for
+        three times (customers' custom requests from core/engagement.py logged first), a piece back in stock for its
+        regulars, last time's lessons before a market and a debrief after one, an experiment's end, a season coming,
+        a class tomorrow, a consignment shop's month end, and two big weeks running. One failing never stops the
+        rest."""
+        import importlib
+
+        try:
+            from core.maker_requests import add_from_engagement
+
+            add_from_engagement(self.context)
+        except Exception:  # noqa: BLE001 - the requests feed never stops the notes
+            log.exception("Maker extras: couldn't log customers' requests")
+        for name in ("cure_dry", "maker_requests", "maker_marketing", "event_debrief", "maker_experiments",
+                     "maker_trends", "maker_classes", "consignment", "maker_balance"):
+            try:
+                self._offers.extend(importlib.import_module(f"core.{name}").offer(self.context, now))
+            except Exception:  # noqa: BLE001 - one module's failure never stops the rest
+                log.exception("Maker extras: %s's daily note failed", name)
 
     def _check_evening_wrap(self, now: datetime, today_iso: str) -> None:
         """The evening wrap (core/evening_wrap.py, DEC-0292): from his hour on, once a day, through the gate."""

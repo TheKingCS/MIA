@@ -11,3 +11,4 @@ Building her: software engineering, web pages and apps, deploying, monitoring, d
 ## Open questions
 
 - How should a small router model be evaluated before it's used?
+- How do you tell whether a change made a web page slower for someone on a phone?

@@ -21,7 +21,7 @@ import java.util.UUID
  * leaves the phone.
  */
 object Share {
-    const val MAX_BYTES = 25L * 1024 * 1024
+    const val MAX_BYTES = 200L * 1024 * 1024  // phone videos for the photo and post studio
 
     fun isShare(intent: Intent?): Boolean =
         intent != null && (intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE)
@@ -99,7 +99,7 @@ object Share {
                 val n = it.read(buffer)
                 if (n < 0) break
                 total += n
-                if (total > MAX_BYTES) throw IOException("it's over 25 MB")
+                if (total > MAX_BYTES) throw IOException("it's over 200 MB")
                 out.write(buffer, 0, n)
             }
             return out.toByteArray()

@@ -16,7 +16,8 @@ out in code, nothing sent or changed:
 morning briefing says nothing about a business with nothing in it); in the briefing (`weekly`) what waits is said on
 Mondays, or on the day something joins it (a quote reaching a week, an order due today or late since yesterday), so
 the same waiting list isn't said every morning (never nag). `say(context, today)` is the answer to "how's the business
-this morning?" (all of it, something even when it's quiet). Steps 2 to 7 of the plan build on `page`.
+this morning?" (all of it, something even when it's quiet). Steps 2 to 7 of the plan build on `page`. On Mondays
+the briefing's line also carries one idea from his sales (core/sales_insights.py: where and when things sell).
 """
 
 from __future__ import annotations
@@ -105,7 +106,7 @@ def page(context, today: Optional[date] = None) -> Optional[dict]:
 def line(context, today: Optional[date] = None, weekly: bool = False) -> str:
     """The facts as one paragraph: "The business: yesterday ... came in ... Waiting on you: ..."; "" when nothing came
     in and nothing waits. `weekly` (the morning briefing): what waits only on Mondays or when something joined it
-    today."""
+    today, and on Mondays one idea from his sales (core/sales_insights.line), when his sales hold one."""
     from core.region import money
 
     today = today or date.today()
@@ -143,13 +144,20 @@ def line(context, today: Optional[date] = None, weekly: bool = False) -> str:
                     f"({_names(got['expired'])}): renew or mark declined")
     if weekly and not (today.weekday() == 0 or got["new_waiting"]):
         wait = []
-    if not (came or wait):
+    idea = ""
+    if weekly and today.weekday() == 0:
+        from core import sales_insights
+
+        idea = sales_insights.line(context, today)
+    if not (came or wait or idea):
         return ""
     said = "The business:"
     if came:
         said += " yesterday " + "; ".join(came) + "."
     if wait:
         said += " Waiting on you: " + "; ".join(wait) + "."
+    if idea:
+        said += " " + idea
     return said
 
 

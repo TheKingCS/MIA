@@ -291,7 +291,8 @@
   },
   "store:closet": {
    "status": "todo",
-   "why": "a loop counting suggestions worn against skipped, to tune the weights in core/smart_closet.suggest (DEC-0162)"
+   "why": "a loop counting suggestions worn against skipped, to tune the weights in core/smart_closet.suggest (DEC-0162)",
+   "task": "T-0068"
   },
   "store:data_logger": {
    "status": "none",
@@ -399,7 +400,8 @@
   },
   "store:taught_skills": {
    "status": "todo",
-   "why": "a loop over each skill's runs: clean against stopped and declined, to notice a skill that keeps failing or a step that's always refused, and offer to fix it (DEC-0123, phase 2)"
+   "why": "a loop over each skill's runs: clean against stopped and declined, to notice a skill that keeps failing or a step that's always refused, and offer to fix it (DEC-0123, phase 2)",
+   "task": "T-0068"
   },
   "store:textbooks": {
    "status": "none",
@@ -423,7 +425,8 @@
   },
   "store:requirements": {
    "status": "todo",
-   "why": "a loop over needs: how long lines stay open, how many are found by World Intelligence before bought elsewhere, and needs nobody updates (P3, DEC-0172)"
+   "why": "a loop over needs: how long lines stay open, how many are found by World Intelligence before bought elsewhere, and needs nobody updates (P3, DEC-0172)",
+   "task": "T-0068"
   },
   "action:requirement": {
    "status": "none",
@@ -431,7 +434,8 @@
   },
   "store:prices": {
    "status": "todo",
-   "why": "a loop over price observations: how old the latest price for each open need is, and lows missed (P3, DEC-0172)"
+   "why": "a loop over price observations: how old the latest price for each open need is, and lows missed (P3, DEC-0172)",
+   "task": "T-0068"
   },
   "action:price": {
    "status": "none",
@@ -543,15 +547,18 @@
   },
   "action:savings_goal": {
    "status": "todo",
-   "why": "savings goals (core/savings_goals): the loop to build is whether the month and paycheck figures she gives match what he actually puts in, and changing how she suggests them when they don't"
+   "why": "savings goals (core/savings_goals): the loop to build is whether the month and paycheck figures she gives match what he actually puts in, and changing how she suggests them when they don't",
+   "task": "T-0067"
   },
   "action:framing": {
    "status": "todo",
-   "why": "the framing sim (core/frame_sim): the loop to build is which steps his runs miss most, so she teaches those again (the lesson first, a hint sooner) and the mission's steps say more where he missed"
+   "why": "the framing sim (core/frame_sim): the loop to build is which steps his runs miss most, so she teaches those again (the lesson first, a hint sooner) and the mission's steps say more where he missed",
+   "task": "T-0063"
   },
   "action:homestead": {
    "status": "todo",
-   "why": "an area's next tier made a mission (core/self_reliance): the loop to build is which of these missions he finishes or abandons, so the next one sizes its marks and objectives to what he actually gets done"
+   "why": "an area's next tier made a mission (core/self_reliance): the loop to build is which of these missions he finishes or abandons, so the next one sizes its marks and objectives to what he actually gets done",
+   "task": "T-0063"
   },
   "action:printer": {
    "status": "none",
@@ -559,7 +566,8 @@
   },
   "action:printqueue": {
    "status": "todo",
-   "why": "the print queue should learn from its own history which files fail and how long prints really take against Bambu's estimate, for the quotes and the next print (PRINT_BUSINESS_PLAN step 2's history is the record it needs)"
+   "why": "the print queue should learn from its own history which files fail and how long prints really take against Bambu's estimate, for the quotes and the next print (PRINT_BUSINESS_PLAN step 2's history is the record it needs)",
+   "task": "T-0063"
   },
   "action:printcatalog": {
    "status": "none",
@@ -571,27 +579,33 @@
   },
   "check:quote_followups": {
    "status": "todo",
-   "why": "which follow-ups get an answer (a quote accepted after one) should tune the days to wait and the wording; the drafts and the quotes' outcomes are the record it needs"
+   "why": "which follow-ups get an answer (a quote accepted after one) should tune the days to wait and the wording; the drafts and the quotes' outcomes are the record it needs",
+   "task": "T-0069"
   },
   "check:customer_care": {
    "status": "todo",
-   "why": "which review requests get a review and which notes bring a regular back should tune when and to whom she writes; the drafts and the orders that follow are the record it needs"
+   "why": "which review requests get a review and which notes bring a regular back should tune when and to whom she writes; the drafts and the orders that follow are the record it needs",
+   "task": "T-0069"
   },
   "action:post": {
    "status": "todo",
-   "why": "which posts he marks posted and which he skips should tune what she drafts (which builds, which words); the marks in posts.json are the record it needs"
+   "why": "which posts he marks posted and which he skips should tune what she drafts (which builds, which words); the marks in posts.json are the record it needs",
+   "task": "T-0063"
   },
   "store:inventions": {
    "status": "todo",
-   "why": "which inventions reach running, and which blocks he swaps out or adds, should tune what the brainstorm suggests first; the stage and block changes are the record it needs"
+   "why": "which inventions reach running, and which blocks he swaps out or adds, should tune what the brainstorm suggests first; the stage and block changes are the record it needs",
+   "task": "T-0068"
   },
   "action:invention": {
    "status": "todo",
-   "why": "his edits to a design (blocks, rules) are corrections of MIA's first design: counted, they show which defaults to change"
+   "why": "his edits to a design (blocks, rules) are corrections of MIA's first design: counted, they show which defaults to change",
+   "task": "T-0063"
   },
   "action:printphoto": {
    "status": "todo",
-   "why": "which edited photos he keeps and uses on listings (against ones he redoes by hand) should tune the edit's numbers; the photos folder and his listings are the record it needs"
+   "why": "which edited photos he keeps and uses on listings (against ones he redoes by hand) should tune the edit's numbers; the photos folder and his listings are the record it needs",
+   "task": "T-0063"
   },
   "action:production": {
    "status": "none",
@@ -616,6 +630,114 @@
   "action:pocket": {
    "status": "none",
    "why": "pocket.access is a person switching MIA Pocket's listener on or off (DEC-0299); a security switch, nothing of MIA's to improve"
+  },
+  "action:square": {
+   "status": "none",
+   "why": "bringing a day's sales in is his own approved import from Square's export or his list; what's unmatched or skipped is said on each card, and the sales themselves feed sales_insights' ideas (Zac, 2026-12-09)"
+  },
+  "action:video": {
+   "status": "none",
+   "why": "a recipe drafted from a video is saved only on his yes and marked 'from the video, check it'; his edits to it in Workshop are the correction (Zac, 2026-12-09)"
+  },
+  "check:listing_sync": {
+   "status": "none",
+   "why": "one reminder and one follow-up per listing to take down by hand, then it only stays on the list; nothing to tune beyond what he marks done (Zac, 2026-12-09)"
+  },
+  "action:publish": {
+   "status": "todo",
+   "why": "post results (MAKER_BUSINESS_OS_PLAN) will read each published post's reach, saves and clicks beside the sales that followed, and learn his best times and kinds of post; until then the time is his"
+  },
+  "action:photo": {
+   "status": "none",
+   "why": "every photo edit is bounded and logged so it never exaggerates the piece; he keeps or redoes each one, and the limits are deliberate, not tuned"
+  },
+  "action:meta": {
+   "status": "none",
+   "why": "disconnecting his Facebook and Instagram is his own choice about his accounts"
+  },
+  "check:publish_drafts": {
+   "status": "none",
+   "why": "once a day while the same drafts wait, paced by the gate by what he opens (DEC-0171); nothing more to tune"
+  },
+  "action:content": {
+   "status": "none",
+   "why": "filing his own photos and clips into craft folders is his choice; how the posts made from them do is post results' loop (action:publish)"
+  },
+  "action:festival": {
+   "status": "todo",
+   "why": "which finds he marks interested, applies to or dismisses should tune the finder's scoring for him, and a debrief's money per day should rank next year's events; scoring is from his sales and goods today"
+  },
+  "store:festivals": {
+   "status": "none",
+   "why": "the finds are read from listings, each with its source; how they're ranked is action:festival's loop"
+  },
+  "action:engagement": {
+   "status": "todo",
+   "why": "which messages he marks not needed, and which sources he mutes, should tune what counts as needing a reply for him; the rules are fixed keywords today"
+  },
+  "check:engagement": {
+   "status": "none",
+   "why": "once a day plus a timely note for a waiting complaint or buyer, paced by the gate by what he opens (DEC-0171)"
+  },
+  "action:balance": {
+   "status": "none",
+   "why": "his hours and his weekly target are his own word about his own time"
+  },
+  "action:brand": {
+   "status": "none",
+   "why": "his brand kit and banned words are his own choices; the brand check applies them as he set them"
+  },
+  "action:certificate": {
+   "status": "none",
+   "why": "a certificate states what he logged about the piece and its wood, nothing MIA estimates"
+  },
+  "action:class": {
+   "status": "none",
+   "why": "classes, seats and sign-ups are his records of what he set and who came"
+  },
+  "action:consign": {
+   "status": "none",
+   "why": "what a shop holds, sold and paid is his record of what the shop told him"
+  },
+  "action:cure": {
+   "status": "none",
+   "why": "a cure's days come from his finish's label; when it's done is his word"
+  },
+  "action:dry": {
+   "status": "todo",
+   "why": "each species' real drying time from his weighings could replace the typical window and threshold for the next piece of that wood"
+  },
+  "action:debrief": {
+   "status": "none",
+   "why": "his debriefs and the lessons he keeps are his own words; they're handed back before the next market there"
+  },
+  "action:lore": {
+   "status": "none",
+   "why": "his lore is his own words, reused only with his approval"
+  },
+  "action:newsletter": {
+   "status": "none",
+   "why": "a newsletter is a draft he edits and sends; nothing of MIA's to tune until sends are measured"
+  },
+  "action:profit": {
+   "status": "none",
+   "why": "fees and costs are his settings, the typical ones said as typical until he sets them"
+  },
+  "action:restock": {
+   "status": "none",
+   "why": "restock notes are drafts he chooses to send"
+  },
+  "action:signup": {
+   "status": "none",
+   "why": "the booth list is people who asked to be on it, kept with their consent; nothing to tune"
+  },
+  "action:wood": {
+   "status": "none",
+   "why": "trees and the pieces made from them are his log of his own wood"
+  },
+  "check:maker_extras": {
+   "status": "none",
+   "why": "each note is paced by the gate by what he opens (DEC-0171); the notes' rules are fixed and said"
   }
  }
 }

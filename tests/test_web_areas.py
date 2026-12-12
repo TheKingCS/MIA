@@ -19,7 +19,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 # Pages no area owns, on purpose: the frame's own screens, detail pages opened from their app, redirects, and the
 # glasses' and phone's views.
 NOT_OWNED = {"index.html", "hub.html", "nexus.html", "glasses.html", "presence.html", "start.html", "asset.html",
-             "recipe.html", "grow.html", "dev-window.html", "finances.html", "worlds.html", "dashboard.html", "biz.html",
+             "recipe.html", "grow.html", "dev-window.html", "finances.html", "worlds.html", "dashboard.html", "biz.html", "maker.html",
              "maintenance.html", "property.html", "diagnostics.html", "settings.html",
              "selection.html",  # the phone's card over another app (DEC-0165 U2)
              "ambient.html",  # the second monitor's ambient view (DEC-0231), opened by the desktop window

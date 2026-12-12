@@ -12,7 +12,8 @@ Plan: docs/design/EXPERIENCES_AND_THEMES.md.
 
 - `THEMES`: the built-in ones: Stark (DEC-0023), Y2K Cyber, Cyberpunk, Glass,
   and the six glass presets of prompt 24 (Aquatic, the default since DEC-0183,
-  from Zac's picture; Nebula, Evergreen, Aurelia, Glacial, Eclipse). First cuts
+  from Zac's picture; Nebula, Evergreen, Aurelia, Glacial, Eclipse), and Homestead, the
+  phone's business app's own skin (`BUSINESS_THEME`, 2026-12-10). First cuts
   for Muse to refine (DEC-0017, Q-38).
 - `TOKENS`, `MATERIALS`, `ROOM`: what a theme may change. A light theme (Daylight; `Theme.light`) may also set the
   meaning colours to darker shades of the same hues, each checked (`MEANING_TOKENS`, `meaning_problems`; Q-115). Since prompt 24 (DEC-0184) that includes the five glass
@@ -55,6 +56,7 @@ KEY = "display.theme"
 CUSTOM_KEY = "display.custom_themes"
 MAX_CUSTOM = 12
 DEFAULT_THEME = "aquatic"  # DEC-0183, Q-37 (Zac, 2026-11-15); Stark before
+BUSINESS_THEME = "homestead"  # the phone's business app always wears it (Zac, 2026-12-10), whatever MIA's theme
 
 # The tokens a theme may set (web/tokens.css). Meaning colours aren't here on purpose.
 TOKENS = frozenset({
@@ -241,6 +243,48 @@ THEMES: dict[str, Theme] = {t.id: t for t in (
           material="glass", light=True,
           room={"accent": "#0a6aa8", "palette": ["#0a6aa8", "#2f5fc9", "#5a4fc4"], "back_top": "#f2f6fa",
                 "back_bottom": "#e2e9f1", "fire": 0.3, "bloom": 0.3, "mist": 0.4, "grain": 0.1}),
+    # The business app's own skin (Zac, 2026-12-10, from his concept pictures: "a second skin for the business app"):
+    # warm parchment panels, walnut ink, a forest-green accent (a yellow-green, well clear of "done" green), soft
+    # gold, a book face. The business app always uses it (BUSINESS_THEME); anyone may pick it for all of MIA.
+    Theme("homestead", "Homestead", "Parchment and walnut for a maker's workshop: cream panels, dark brown ink, a "
+          "forest-green accent and soft gold; warnings in darker shades of their own colours (Q-115).",
+          tokens={
+              "--rgb-bg": "239, 228, 203", "--bg": "#efe4cb", "--bg-soft": "#e6d7b6",
+              "--rgb-panel": "250, 243, 226", "--rgb-panel-2": "245, 235, 212", "--rgb-panel-3": "236, 222, 192",
+              "--surface-solid": "#faf3e2", "--rgb-line": "92, 64, 38",
+              "--text": "#33240f", "--text-dim": "#56412a", "--text-faint": "#6a5438",
+              "--rgb-accent": "63, 102, 40", "--accent": "#3f6628", "--accent-soft": "#365a22", "--accent-deep": "#27421a",
+              "--rgb-accent-2": "122, 78, 42", "--accent-2": "#7a4e2a", "--rgb-accent-3": "164, 128, 58",
+              "--accent-3": "#a4803a", "--chart-1": "#3f6628", "--chart-2": "#7a4e2a", "--chart-3": "#a4803a",
+              "--chart-4": "#6f8f4a", "--chart-5": "#a8714a", "--chart-6": "#c9a86a",
+              "--radius": "14px", "--radius-sm": "9px", "--label-track": "0.06em",
+              "--font": '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif',
+              "--font-mono": 'Georgia, "Iowan Old Style", "Noto Serif", serif',  # labels and figures in the book face too
+              "--theme-backdrop": "radial-gradient(900px 640px at 85% 0%, rgba(111, 143, 74, 0.22), transparent 60%), "
+                                  "radial-gradient(800px 600px at 0% 100%, rgba(122, 78, 42, 0.20), transparent 62%), "
+                                  "linear-gradient(180deg, #efe4cb, #e0cda4)",
+              "--frame-glow": "0",
+              "--surface-primary-alpha": "0.92", "--surface-primary-tint": "0", "--surface-primary-blur": "0px",
+              "--surface-primary-border": "0.22", "--surface-primary-light": "0.25", "--surface-primary-shadow": "0.14",
+              "--surface-secondary-alpha": "0.85", "--surface-secondary-tint": "0",
+              "--surface-secondary-blur": "0px", "--surface-secondary-border": "0.18",
+              "--surface-secondary-light": "0.2", "--surface-secondary-shadow": "0.08",
+              "--surface-floating-alpha": "0.97", "--surface-floating-tint": "0", "--surface-floating-blur": "0px",
+              "--surface-floating-border": "0.24", "--surface-floating-light": "0.25", "--surface-floating-shadow": "0.2",
+              "--surface-deep-alpha": "0.94", "--surface-deep-tint": "0", "--surface-deep-blur": "0px",
+              "--surface-deep-border": "0.2", "--surface-deep-light": "0.2", "--surface-deep-shadow": "0.14",
+              "--surface-interactive-alpha": "0.8", "--surface-interactive-tint": "0",
+              "--surface-interactive-blur": "0px", "--surface-interactive-border": "0.24",
+              "--surface-interactive-light": "0.2", "--surface-interactive-shadow": "0.06",
+              # Q-115: the same meanings in darker shades, so they read on parchment (each checked: `meaning_problems`)
+              "--rgb-amber": "138, 86, 0", "--attention": "#8a5600", "--soon": "#8a5600", "--soon-deep": "#5c3a00",
+              "--rgb-ok": "19, 115, 66", "--ok": "#137342", "--ok-deep": "#0c4a2b",
+              "--rgb-bad": "176, 32, 32", "--bad": "#b02020", "--bad-deep": "#6e1414",
+              "--rgb-win": "166, 77, 0", "--win": "#a64d00", "--win-deep": "#6b3200",
+          },
+          material="glass", light=True,
+          room={"accent": "#3f6628", "palette": ["#3f6628", "#7a4e2a", "#a4803a"], "back_top": "#efe4cb",
+                "back_bottom": "#e0cda4", "fire": 0.5, "bloom": 0.25, "mist": 0.3, "grain": 0.2}),
     Theme("aquatic", "Aquatic", "Glass over a calm, dim room: blue-graphite panels, a bright cyan frame, charts from cyan to violet.",
           tokens={
               "--rgb-bg": "11, 17, 22",

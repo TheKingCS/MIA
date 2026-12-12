@@ -90,6 +90,7 @@ from core.recall_index import RecallIndex
 from core.reward_shop import RewardShop
 from core.craft_recipes import CraftRecipeBook
 from core.business_book import BusinessBook
+from core.festival_finder import FestivalBook
 from core.grow_lab import GrowLab
 from core.security_cams import SecurityBook
 from core.insurance import InsuranceBook
@@ -252,6 +253,7 @@ HOUSEHOLD_STORES: tuple[tuple[str, type], ...] = (
     ("ledger", LedgerManager),
     ("craft_recipes", CraftRecipeBook),
     ("business", BusinessBook),
+    ("festivals", FestivalBook),  # selling events found for the shop (core/festival_finder.py)
     ("grow_lab", GrowLab),
     ("security", SecurityBook),
     ("insurance", InsuranceBook),

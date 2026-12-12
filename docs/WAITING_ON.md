@@ -4,7 +4,7 @@
 agents or I need to do and I will address those later"). Claude adds to it as work needs someone, and strikes an
 item when it's done. Newest first within each person. Read with `docs/NEXT_SESSION.md`.*
 
-*Last updated: 2026-12-07*
+*Last updated: 2026-12-09*
 
 ## Zac
 
@@ -49,8 +49,9 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### MIA's speed (2026-12-01): Ollama isn't using your graphics card
 
-0zz9. [x] ~~**Reinstall Ollama, then restart MIA.**~~ (Fixed 2026-12-07 without a reinstall: the update finished by itself
-   when Ollama started that morning; 0.40.21 CLI and server, ROCm finds the RX 7900 XTX, qwen2.5:14b 100% on the GPU.) Ollama's automatic update on Nov 30 at 4:55 PM failed partway (a
+0zz9. [x] **(Done by itself, checked 2026-12-09: Ollama updated to 0.40.21, finds the RX 7900 XTX on ROCm again;
+   os/poc/gpu_bench.py on Windows: llama3.2 216.8 tok/s, qwen2.5:14b 71.4 tok/s, both 100% GPU, load 4.7 s and
+   16.9 s. No reinstall needed.) Reinstall Ollama, then restart MIA.** Ollama's automatic update on Nov 30 at 4:55 PM failed partway (a
    file was in use, it rolled back) and left a mixed install: since then it finds no graphics card, so qwen2.5:14b runs
    on the processor and her answers take 100 to 300 seconds instead of a few. Until Nov 29 it ran fully on the RX 7900
    XTX. To fix: quit MIA and Ollama (the llama in the system tray: Quit Ollama), download the current installer from
@@ -286,8 +287,13 @@ item when it's done. Newest first within each person. Read with `docs/NEXT_SESSI
 
 ### From the Fable run (2026-11-16)
 0n. [x] ~~**MIA OS architecture: five questions**~~ (answered 2026-11-16) (Q-47 to Q-51, `docs/mia_os/MIA_OS_CORE_ARCHITECTURE_OPEN_QUESTIONS.md` section 1). In short: is the PC's base Fedora's KDE desktop as an image built from the repository (Ubuntu the fallback)? Should MIA's own screen run on KDE's window manager so ordinary programs can open beside her? May the tests be run? Should system changes always ask your password? Should MIA keep running when you're signed out?
-0m. [ ] **The graphics card test** (part of Q-49): start the PC from a Fedora 45 KDE USB stick, install nothing, and run MIA's three models to measure their speed. About an hour; a Claude session can talk you through it. It decides Fedora or Ubuntu. **2026-11-22: the stick is here** (Zac: "That USB is for you, it will be for the linux fedora thing and then eventually will house the whole program/OS we build"; the 512 GB removable drive). **2026-12-07: the stick is ready** (Ventoy 1.1.18 on it, the Fedora 45 KDE image copied and checked, the maker's files kept in Downloads\MIA OS\stick-backup). Left for you: open `D:\mia\START_HERE.txt`, Restart (not Shut down), F12, pick the stick, Fedora, and follow the card; the result saves back onto the stick, so no photo is needed. Step 9 on the card (2 minutes,
-optional) checks MIA's hands inside Firefox and LibreOffice on real Plasma (`hands_check.sh`, DEC-0305 H3): the one
+0m. [ ] **(2026-12-09: waits on a genuine USB stick.** The "512 GB" stick is counterfeit: Ventoy's start-up partition at
+   its end read back as all zeros minutes after it was written, so the PC could never start from it (no BIOS setting
+   would). Buy a 32-64 GB SanDisk, Samsung, Kingston or PNY sold by the maker or the store itself; Claude checks it with
+   a write-and-read-back test before setting it up. Put the BIOS back meanwhile: Secure Boot Enabled (Restore Factory
+   Keys if asked), Fast Boot as before. The Fedora image and the stick's `mia` folder are kept in Downloads, "MIA OS".)
+   **The graphics card test** (part of Q-49): start the PC from a Fedora 45 KDE USB stick, install nothing, and run MIA's three models to measure their speed. About an hour; a Claude session can talk you through it. It decides Fedora or Ubuntu. **2026-11-22: the stick is here** (Zac: "That USB is for you, it will be for the linux fedora thing and then eventually will house the whole program/OS we build"; the 512 GB removable drive). The Fedora 45 KDE live image is downloaded and checked (Fedora's signed checksum) in Downloads, "MIA OS". Left for you: writing it to the stick needs your Windows yes (an administrator prompt): with Fedora Media Writer, or with Ventoy so the stick keeps room for MIA OS's files later; then start the PC from it.
+   (optional) checks MIA's hands inside Firefox and LibreOffice on real Plasma (`hands_check.sh`, DEC-0305 H3): the one
 thing the test container couldn't settle.
 0l. [ ] **Prompt 23, Universal Intelligence: four questions** (Q-43 to Q-46, `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` section 13): what the shelf may keep; whether MIA may note which program is in front of you (recommended: not yet); whose browsing Recall may search; when the work runs.
 
@@ -315,7 +321,7 @@ thing the test container couldn't settle.
 4. [ ] **Your history's older lines** (DEC-0126): seal them (close MIA, then
        `.venv\Scripts\python -m tools.data_key seal --history`) or say leave them plain.
 5. [ ] **Start SearXNG** for online lookups (`docs/ONLINE_LOOKUP.md`: Docker Desktop and one command).
-6. [ ] **Commit the DEC-0133 email files and finish Plaid** on the PC (both are your uncommitted work: details below).
+6. [ ] **(DEC-0133 files committed 2026-12-09.) Finish Plaid** on the PC (both are your uncommitted work: details below).
    **Plaid deferred (Zac, 2026-11-17):** "I will not be connecting Plaid until this is much further along and secure."
 7. [ ] **Encrypt the PC's drive** (Windows 11 Home has Device Encryption: details under Security).
 
@@ -370,7 +376,7 @@ thing the test container couldn't settle.
       pack (seven assets with their maintenance tasks, three properties — all in your profile, nothing committed to
       the repo). Your memories and directions are written plain so MIA seals them under her own key on first run;
       then do the "Save MIA's recovery key" step below.
-- [ ] **Commit the DEC-0133 files from your PC.** The new `email_*` modules under `core/`, the `watch_email` tool and
+- [x] **(Done 2026-12-09: committed by Claude on the PC.) Commit the DEC-0133 files from your PC.** The new `email_*` modules under `core/`, the `watch_email` tool and
       their two tests are built and passing locally, but a cloud session can't commit them (the safety classifier
       holds them back). `git status` on your PC lists them as untracked — `git add` those five and commit.
 

@@ -2,7 +2,7 @@
 went through whole turns with a stubbed model; 26 had gone to the model, and "do I need to file taxes for my side
 business?" got side-business ideas (the phrase "side business" picked that tool). Each now reaches core/money_rules'
 last rows, US rules only where the person's country is the US. Pricing ("charge per hour", "price my products")
-is left alone: it is the business tools' (H-0104 waits on the owner).
+is left alone: it is the business tools' (H-0105 waits on the owner).
 """
 
 from types import SimpleNamespace

@@ -34,7 +34,9 @@ import java.io.File
  * and server inside this app (mia_phone.py) and shows her web screens
  * from it, so no computer is needed. Timings go to logcat as MIA_SPIKE.
  */
-class MainActivity : Activity() {
+open class MainActivity : Activity() {
+    /** True in the business app (BusinessActivity.kt): the business's pages only, never the rest of MIA. */
+    protected open val businessOnly = false
     private var web: WebView? = null
     // A screen asked where the phone is (World Map's I'm Here, location
     // quests, DEC-0028): answered once Android's own permission is.
@@ -85,6 +87,7 @@ class MainActivity : Activity() {
             arrive != null -> "index.html?arrive=" + Uri.encode(arrive)
             asked != null -> asked
             shared -> "inbox.html"
+            businessOnly -> "maker.html"
             else -> lastPlace() ?: "index.html"
         }
     }
@@ -92,6 +95,7 @@ class MainActivity : Activity() {
     /** Keeps the page MIA is showing (its name and query, never the sign-in token after the #) in the app's own
      *  preferences, so the next start opens there. Only MIA's own screens; a place-arrival page isn't kept. */
     private fun remember(url: String) {
+        if (businessOnly) return  // the business app always opens on its desk; MIA's own last place is left alone
         val prefix = "http://127.0.0.1:$PORT/web/"
         if (!url.startsWith(prefix)) return
         val page = url.removePrefix(prefix).substringBefore('#')
@@ -199,7 +203,11 @@ class MainActivity : Activity() {
             // else opens in the browser, which has none.
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                    if (request.url.toString().startsWith("http://127.0.0.1:$PORT/")) return false
+                    if (request.url.toString().startsWith("http://127.0.0.1:$PORT/")) {
+                        if (!businessOnly || BusinessActivity.allows(request.url.path.orEmpty())) return false
+                        Toast.makeText(this@MainActivity, "That's in MIA, not the business app.", Toast.LENGTH_SHORT).show()
+                        return true
+                    }
                     if (request.isForMainFrame) {
                         try {
                             startActivity(Intent(Intent.ACTION_VIEW, request.url))
@@ -288,10 +296,13 @@ class MainActivity : Activity() {
             addJavascriptInterface(permissions, "MIAPhonePermissions")
             addJavascriptInterface(glassesCamera, "MIAGlassesCamera")
             addJavascriptInterface(MusicBridge(applicationContext), "MIAPhoneMusic")
+            if (businessOnly) addJavascriptInterface(BusinessActivity.Marker, "MIABusinessApp")  // shell.js: business frame
             // Signed in: straight to Home (or the Inbox, after a share). Not
             // yet: the screen asks to make an account (first start) or to
             // sign in (after logging out).
-            loadUrl(page(if (token.isNotEmpty()) start else "index.html", token))
+            // The business app has no sign-in of its own: until MIA is signed in, it says to open MIA first.
+            if (businessOnly && token.isEmpty()) loadData(BusinessActivity.SIGN_IN_FIRST, "text/html", "utf-8")
+            else loadUrl(page(if (token.isNotEmpty()) start else "index.html", token))
         }
         web = view
         setContentView(view)

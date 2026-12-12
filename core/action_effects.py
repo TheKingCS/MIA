@@ -85,6 +85,17 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
                                                    "deleted"),
     "printshop.etsy_draft": ("outside", "compensable", "creates a draft listing on his Etsy shop; he can delete the draft "
                                                        "there"),
+    "listing.sync": ("outside", "compensable", "updates or deactivates his Etsy listings to match stock; he can change "
+                                               "them back on Etsy"),
+    "listing.hold": ("outside", "compensable", "can update his Etsy listings for the held piece; releasing the hold "
+                                               "puts them back"),
+    "listing.release": ("outside", "compensable", "can update his Etsy listings once the piece is free again"),
+    "square.import_day": ("outside", "compensable", "brings the day's sales into his books, then updates his Etsy "
+                                                    "listings to match stock"),
+    "publish.approve": ("outside", "irreversible", "publishes a post on his Facebook Page or Instagram at its time; "
+                                                   "people may see it before it's deleted there"),
+    "meta.disconnect": ("outside", "compensable", "signs MIA out of his Facebook Page and Instagram; connecting again "
+                                                  "brings it back"),
     "track.delete": ("device", "irreversible", "deletes a music file from the disk"),
     "esplab.flash": ("device", "compensable", "writes a lab's sketch to his ESP32; flashing another sketch replaces it"),
     "security.picture_delete": ("device", "irreversible", "deletes a camera picture file"),

@@ -727,6 +727,18 @@
     businesses: () => read("/api/businesses", "businesses"),
     oneBusiness: (id) => demo ? read("", "biz").then((d) => d.by_id[id] || Object.values(d.by_id)[0])
       : call("GET", "/api/businesses/" + encodeURIComponent(id)),
+    // The Maker Desk (core/maker_desk.desk): one maker business's tabs, Business Analytics over `days` (7, 30, 90 or
+    // 365); a craft's folder in its content library.
+    makerDesk: (id, days) => demo ? demoOnly()
+      : call("GET", "/api/maker" + (id ? "/" + encodeURIComponent(id) : "") + (days ? "?days=" + encodeURIComponent(days) : "")),
+    // A sales or social channel connected with his own app's keys ("meta" or "pinterest"): keep the keys, get its
+    // sign-in page, or sign out (server/app.py /api/business/<channel>/...).
+    channelKeys: (name, body) => demo ? demoOnly() : call("POST", "/api/business/" + name + "/keys", body),
+    channelConnect: (name) => demo ? demoOnly() : call("GET", "/api/business/" + name + "/connect"),
+    channelPage: (pageId) => demo ? demoOnly() : call("POST", "/api/business/meta/page", { page_id: pageId }),
+    channelForget: (name) => demo ? demoOnly() : call("POST", "/api/business/" + name + "/forget"),
+    makerFolder: (productId) => demo ? demoOnly()
+      : call("GET", "/api/maker/content/folder?product_id=" + encodeURIComponent(productId || "")),
     // Email drafts (core/email_drafts.py): MIA only drafts; an email goes only when Send is pressed.
     emailDrafts: () => demo ? Promise.resolve({ drafts: [], can_send: false }) : call("GET", "/api/email/drafts"),
     sendDraft: (id) => demo ? demoOnly() : call("POST", "/api/email/drafts/" + encodeURIComponent(id) + "/send"),

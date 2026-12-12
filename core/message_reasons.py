@@ -74,6 +74,32 @@ REASONS: dict[str, tuple[str, str]] = {
                  "tomorrow's weather and the checks for that kind of trip"),
     "market_eve": ("the day before a market", "you set a market day: the day before, I say what to bring from what "
                    "usually sells at yours, and what's short"),
+    "listing_sync": ("a listing to take down", "a piece sold that's still listed where I can't change it (Marketplace, "
+                     "a shop): I say so once, and once more a day later if it isn't marked taken down"),
+    "festival_find": ("a selling event near you", "the festival finder is on and found an event that fits what you "
+                      "make, within your radius, from a listing it names"),
+    "festival_deadline": ("a vendor deadline", "you marked an event interested and its applications close soon: 14 "
+                          "and 3 days ahead"),
+    "festival_day": ("you're vending today", "you were accepted to an event that starts today"),
+    "engagement_digest": ("what customers said", "customers commented, reviewed or emailed the business: once a day, "
+                          "grouped by where and what about"),
+    "engagement_waiting": ("a customer waiting", "a complaint, or a question about buying or a price, has waited a few "
+                           "hours for your answer"),
+    "cure_dry_ready": ("a piece ready to sell", "its finish has cured, or the wood has dried (its weight stopped dropping)"),
+    "dry_weigh": ("time to weigh a piece", "a piece is drying: a weekly weigh tells when it's dry"),
+    "maker_request_worth": ("something worth making", "customers have asked for the same thing three times"),
+    "restock_regulars": ("a piece back in stock", "someone bought it before and it's back: a note to them, as a draft"),
+    "event_lessons": ("last time there", "you're at a market tomorrow where you kept lessons last time"),
+    "event_debrief": ("how a market went", "a market day closed without a debrief: two minutes while it's fresh"),
+    "maker_experiment": ("an experiment ended", "a small-batch experiment reached its end date: keep, change or drop, with the numbers"),
+    "maker_trend_season": ("a season coming", "a buying season for what you make is coming, with its lead time"),
+    "maker_class_eve": ("a class tomorrow", "you're teaching a class tomorrow: who's coming and the materials"),
+    "consignment_settle": ("a shop's month end", "a shop holding your pieces owes you for what sold this month"),
+    "maker_balance": ("two big weeks", "your business hours went over your weekly target two weeks running"),
+    "publish_drafts": ("posts waiting for you", "you have post drafts to approve, or TikTok, Etsy, Marketplace or "
+                       "Reddit packages ready for you to post: once a day while the same ones wait"),
+    "publish_done": ("a post went out", "you approved a post for Facebook or Instagram: I say when it's up, or why "
+                     "it couldn't go"),
     "evening_wrap": ("the evening wrap", "you said yes to it (DEC-0292): once an evening, what got done today and "
                      "tomorrow's first thing and weather, in two sentences"),
     "morning_briefing": ("the morning briefing", "you asked for it: once a morning from the hour you said, the day's "

@@ -7,7 +7,7 @@
 **2026-12-07: the desktop (DEC-0304).** MIA OS becomes a normal Windows-style desktop (KDE Plasma in the Aquatic
 look, MIA's orb on the taskbar, her search in the start menu, her apps as real windows) with full-screen MIA a mode of
 it; DEC-0227 amended. The mockup: https://claude.ai/artifact/MzBQM21UzP6WPy8UhSgueH. The plan: D0 to D9 in
-`MIA_OS_DESKTOP_BUILD_PLAN.md` (task T-0061). Zac answered its four questions. D0 is done (2026-12-07, in the
+`MIA_OS_DESKTOP_BUILD_PLAN.md` (task T-0070). Zac answered its four questions. D0 is done (2026-12-07, in the
 base image on GitHub): every extension point is there, and MIA's D-Bus service works from PySide6. The QML
 widget's own D-Bus call is to be proven in a live session at D2, where it has a fallback. The login screen is
 plasma-login-manager. Next: D1, the look.

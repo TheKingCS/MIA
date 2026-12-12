@@ -14,11 +14,12 @@ should sell for; a product whose price is under it is named, with the gap and wh
 Without a rate, the materials and hours a piece are said and he's asked for one. A product no finished job made, or
 made with no hours logged, is said as not worked out, never guessed. `margin` answers "am I making money on cutting
 boards?" for the one product his words name (`product_named`): what a piece keeps, and an hour, against his rate.
-Read-only.
+`ranked` answers "which product has the best margin?": every timed product by what it keeps an hour. Read-only.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Optional
 
 from core.logger import get_logger
@@ -137,8 +138,52 @@ def margin(context, words: str) -> Optional[str]:
     return out
 
 
+def ranked(context) -> str:
+    """For "which product has the best margin?" (sweep 164, 2026-12-04: it went to the model): his priced products
+    ranked by what each keeps an hour of his time (price less materials, over its hours a piece, from his finished,
+    timed jobs), with a piece's keep beside it; the best named first and the worst last; those not worked out said."""
+    from core.region import money
+
+    if getattr(context, "products", None) is None:
+        return "The Workshop's products aren't on this MIA."
+    rows = [r for r in checked(context) if r["known"] and r["hours"]]
+    unknown = [r["name"] for r in checked(context) if not (r["known"] and r["hours"])]
+    if not rows:
+        return ("No product has a finished build with its hours and materials logged yet, so I can't rank them. Log "
+                "the next build's time and materials in the Workshop and I'll say which earns most an hour.")
+    for r in rows:
+        r["keeps"] = r["price"] - r["materials"]
+        r["hourly"] = r["keeps"] / r["hours"]
+    rows.sort(key=lambda r: -r["hourly"])
+    said = "By what each keeps an hour of your time: " + "; ".join(
+        f"{r['name']} about {money(r['hourly'])} an hour ({money(r['keeps'])} a piece)" for r in rows[:6]) + "."
+    if len(rows) > 1:
+        said += f" {rows[0]['name']} pays best for your time"
+        said += (f"; {rows[-1]['name']} the least" + (", under its materials" if rows[-1]["keeps"] <= 0 else "")
+                 + ".")
+    if unknown:
+        said += " Not worked out (no timed build): " + ", ".join(unknown[:5]) + "."
+    return said
+
+
+# "which product has the best margin?", "what pays best for my time?": every product ranked (`ranked`), not one
+RANK_ASK = re.compile(r"\b(?:which|what) (?:product|thing (?:i|we) (?:make|sell)|of my products)\b[^?]*\b(?:best|most|"
+                      r"highest|worst|least|lowest)\b|\bmost profitable (?:product|thing (?:i|we) (?:make|sell))\b|"
+                      r"\bwhat pays (?:me )?(?:best|most) for my time\b|\brank my products\b", re.I)
+
+
+def _margin_tool(context, arguments: dict) -> str:
+    """Tool product_margin: every product ranked when his words ask which is best (`RANK_ASK`), else the one product
+    they name."""
+    question = str(arguments.get("question") or "")
+    if RANK_ASK.search(question):
+        return ranked(context)
+    return margin(context, question) or "Which product? Say it as it's named."
+
+
 def register_product_margin_actions(registry) -> None:
-    """Registers product_margin (read only)."""
+    """Registers product_margin (read only; one product's figures, or every product ranked by what it keeps an
+    hour)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -147,7 +192,7 @@ def register_product_margin_actions(registry) -> None:
                     "keeps a piece and an hour against his rate.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
-        handler=lambda c, a: margin(c, str(a.get("question") or "")) or "Which product? Say it as it's named.",
+        handler=_margin_tool,
         prompt_arg="question",
         trigger_phrases=("making money on", "profitable", "make on each", "keep on each"),
     ))

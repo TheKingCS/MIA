@@ -53,7 +53,8 @@ KEY = "mia.stop_everything"  # the person's setting: {"since", "until"} while a 
 # initiative or reach outside. The others never wait: alarms, the battery warning, the once-a-day tick itself, and
 # watching the connection (which is how "remind me when I'm back online" works).
 JOBS_THAT_WAIT = frozenset({"recall_index", "activity_watch", "world_intel", "mission_auto_assignment", "inbox", "inbox_mail", "finance_snapshots",
-                            "homestead_snapshots", "lite_captures", "etsy_orders"})
+                            "homestead_snapshots", "lite_captures", "etsy_orders",
+                            "publish_due", "festivals", "post_results", "engagement_read"})  # posting reaches outside: a stop holds it
 JOBS_THAT_RUN = frozenset({"alarms", "power", "daily_occasions", "online", "self_repair",
                            "printer"})  # a print running is a heater on: it's watched whatever else stops
 # Daily checks (DAILY_CHECKS) that wait: her own work, things she makes or changes, and anything that goes online.
@@ -74,7 +75,7 @@ CHECKS_THAT_ONLY_OFFER = frozenset({"self_changes", "checkin", "budget_nudge", "
                                     "skill_decline_insight", "skill_momentum_insight", "walkthrough_suggestion",
                                     "journal_reflection", "memory_callback", "season", "operating_journal",
                                     "direction_nudge", "capability_reminder", "update_waiting", "unusual",
-                                    "garden_week", "money_pulse", "condition_watch", "trip_eve", "standing_reports", "market_eve", "evening_wrap", "morning_briefing",
+                                    "garden_week", "money_pulse", "condition_watch", "trip_eve", "standing_reports", "market_eve", "listing_sync", "publish_drafts", "engagement", "maker_extras", "evening_wrap", "morning_briefing",
                                     "habit_offer", "filament_reorder", "quote_followups", "customer_care"})
 # The gate's topics (core/communication_gate.py) of what the checks in CHECKS_THAT_ALWAYS_RUN offer: reminders he set
 # and the greenhouse's alerts, which "stop everything" never holds (as she says in `report`).

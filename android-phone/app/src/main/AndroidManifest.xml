@@ -107,6 +107,24 @@
             </intent-filter>
         </activity>
 
+        <!-- The business app (BusinessActivity.kt, 2026-12-10): its own icon and window, on MIA's engine and data,
+             showing only the business's screens. -->
+        <activity
+            android:name=".BusinessActivity"
+            android:exported="true"
+            android:label="@string/business_label"
+            android:icon="@mipmap/ic_business"
+            android:taskAffinity="com.mia.phone.business"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- "MIA" on any selection (SelectionActivity.kt, the Universal Action Layer's U2, DEC-0165): Android's
              text-selection menu in every app, and "Do with MIA" in the Share menu for text and links. A card over
              the app you're in; what's selected stays on the phone. -->

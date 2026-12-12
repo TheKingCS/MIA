@@ -14,7 +14,7 @@ own emergencies (trapped in a machine or grain bin, lightning, floods, falls and
 suicide, insulin): 59 phrasings that used to get nothing, kept in its never-miss test; a wet basement stays
 home_urgent's. Sweeps of salvage, survival, trouble, water, power and garden questions put most everyday questions
 on her own answers (tests/test_*_sweep.py). The business and content tools from his Artisan Homestead session had a
-day's test on sample data (docs/HANDOFFS/H-0104): they work, but most of them aren't reached by voice; whether
+day's test on sample data (docs/HANDOFFS/H-0105): they work, but most of them aren't reached by voice; whether
 Claude fixes that or that session does waits on Zac. The two-PC drive test passes in the VM.
 Later the same day: minor first aid, firewood and wood heat, cleaning and cooking sweeps took about 50 more
 everyday questions to her own answers. Three gaps in the emergency floor were closed on the way (a vehicle smoking
@@ -30,7 +30,7 @@ everyday sweep raised two false alarms (a lit wood stove, a curing-salt ppm read
 salvage builds (DEC-0310), each with a tool, a four-stage walkthrough, a Salvage tab entry and a junk-pile match: a
 solar food dryer (core/solar_dryer.py, core/salvage_dryer_path.py) and a root cellar from a buried drum, trash can
 or old chest freezer (core/root_cellar.py, core/salvage_cellar_path.py). Still open: Zac's answer on whether Claude
-fixes the business day test's findings (docs/HANDOFFS/H-0104) or hands them to the Artisan Homestead session.
+fixes the business day test's findings (docs/HANDOFFS/H-0105) or hands them to the Artisan Homestead session.
 
 **Planned (2026-12-09): MIA OS on a drive he carries (DEC-0308).** Everything of his and hers on the USB drive she starts from, nothing on the PC it's plugged into but his own project devices; the disk's lock and her data key move off the PC's TPM onto a passphrase and the drive's own key. Waiting on his answers: docs/mia_os/MIA_OS_PORTABLE_DRIVE_PLAN.md §6.
 
@@ -45,7 +45,7 @@ D9 in the VM truly passes (run 48193151401, 2026-12-09): all 14 desktop checks, 
 runs was the test's own relogin into Plasma, not the image. Left for his PC: the graphics card test and D9 there.
 
 **Latest (2026-12-07): MIA OS as a normal desktop (DEC-0304).** Windows-style KDE Plasma in the Aquatic look with
-MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0061).
+MIA built in; full-screen MIA a mode. Mockup approved; plan `docs/mia_os/MIA_OS_DESKTOP_BUILD_PLAN.md` (T-0070).
 
 **Sweep 165 (2026-12-07):** fifty homestead questions through a whole turn; his hens, one crop's harvest and
 planting, the week's wins, the freezer's meat and the pantry now answered from his records (c8a260d). Its open
