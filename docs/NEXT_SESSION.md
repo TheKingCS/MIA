@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Leather goods sweep (2026-12-12):** 40 questions on making, finishing and selling leather goods; 28 had gone to
+  the model and 2 got a single lesson step (a wallet and a belt). New `LEATHERGOODS` table in core/craft_rules.py,
+  checked first, and a route; the stitching lesson now only catches a sheath or a strap. Rivets, snaps and molding
+  need the word leather, and waterproofing boots stays the mending row. tests/test_leather_goods_sweep.py.
 - **Bookkeeping and taxes sweep (2026-12-12):** 40 questions on a small maker's books, deductions, registration
   and sales tax; 36 had gone to the model, now 40/40 in code (money_rules `BOOKS` first; tax rules US-only, else
   `_BOOKS_ELSE`; yearly-changing figures like the mileage rate and the 1099-K threshold never said as fixed; the

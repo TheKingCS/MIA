@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2584 files, 538,157 lines; 2584 files describe themselves; 27,668 of 27,814 classes and functions are documented.
+2585 files, 538,399 lines; 2585 files describe themselves; 27,673 of 27,819 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 303,388 lines; 13,573 of 13,651 classes and functions documented
+949 files, 303,555 lines; 13,574 of 13,652 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1213 files, 148,260 lines; 11,651 of 11,719 classes and functions documented
+1214 files, 148,335 lines; 11,655 of 11,723 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1802,6 +1802,7 @@
 - `tests/test_learned.py`: Tests for what MIA learned on her own (DEC-0282, LS-10, core/learned.py): each habit with its evidence and its own reset, which never touches what he set himself or a break he asked for; and the daily budget for her own work.
 - `tests/test_learned_week.py`: What she learned this week (core/learned_week.py, 2026-11-25): the memories she kept, the skills he taught her and how many of her changes he corrected, in words on "what did you learn this week?" and as numbers only in the self-report. *(1 undocumented)*
 - `tests/test_learning_from_dismissals.py`: Learning from being ignored (core/communication_gate.py): closing MIA's messages of one kind with their X pauses that kind for a while; urgent ones never pause; the owner can bring a kind back.
+- `tests/test_leather_goods_sweep.py`: A leather goods sweep (2026-12-12): forty questions on making, finishing and selling leather goods through whole turns; twenty-eight had gone to the model and two got a single lesson step.
 - `tests/test_ledger_manager.py`: Unit tests for core.ledger_manager. Isolates _DATA_DIR/_REVENUE_FILE _EXPENSES_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. record_sale() also needs core.product_manager isolated in the same tmp_path, same "combined-manager fixture" patte
 - `tests/test_left_off.py`: Where he left off (core/left_off.py, brainstorm 1.2): missions changed lately with their next step, Planner drafts not yet confirmed, open promises and recent decisions (newest first, without their label said twice), from the records only. *(2 undocumented)*
 - `tests/test_lesson_answer.py`: A how-to answered from one of MIA's own courses (core/lesson_answer.py; live sweep, 2026-11-25): a fire in the rain, water from a creek, a chisel, seeds indoors, a tape measure, a first woodworking piece, each its lesson's steps, why and what to watch for, with a drill to practise it and how to star

@@ -3999,6 +3999,21 @@ _OWN_TOOLS = (
                               r"|how (?:do|should|can) (?:i|we) figure (?:out )?(?:my|our) hourly rate|how (?:do|should|can) (?:i|we) read a profit and loss(?: statement)?"
                               r"|what(?:'s| is) a break[- ]?even(?: point)?|should (?:i|we) hire an accountant"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # leather goods (a leather sweep, 2026-12-12: 28 of 40 went to the model); core/craft_rules.LEATHERGOODS decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) make (?:a |an )?(?:leather )?(?:belt|wallet|axe (?:mask|sheath)|journal cover|dog collar|tool roll)"
+                              r"|how (?:do|can|should) (?:i|we) make (?:a |an )?leather (?:belt|wallet|journal cover|dog collar|tool roll)"
+                              r"|what leather should (?:i|we) use for (?:a )?(?:wallet|belt|sheath)|what does leather(?:'s)? weight(?: in ounces)? mean"
+                              r"|what(?:'s| is) (?:chrome|vegetable|veg)[- ]tanned leather|how (?:do|can|should) (?:i|we) use (?:stitching chisels|pricking irons)"
+                              r"|how (?:do|can|should) (?:i|we) bevel leather(?: edges)?|how (?:do|can|should) (?:i|we) get (?:an )?even (?:leather )?dye(?: on leather)?"
+                              r"|how (?:do|can|should) (?:i|we) seal leather(?: after dyeing)?|how (?:do|can|should) (?:i|we) (?:stamp|tool|carve|case|wet[- ]?mold) leather"
+                              r"|how (?:do|can|should) (?:i|we) set (?:rivets|snaps) (?:in|on) leather|how (?:do|can|should) (?:i|we) punch holes in a belt"
+                              r"|how (?:do|can|should) (?:i|we) (?:skive|glue) leather|what glue should (?:i|we) use (?:for|on) leather"
+                              r"|how (?:do|can|should) (?:i|we) (?:fix|repair) a scratch (?:in|on) leather|how (?:do|can|should) (?:i|we) waterproof leather"
+                              r"|how (?:do|can|should) (?:i|we) make leather patterns|how (?:do|can|should) (?:i|we) price (?:my )?leather (?:goods|work)"
+                              r"|how (?:do|can|should) (?:i|we) sharpen a (?:leather|round|head|skiving) knife|what tools do (?:i|we) need to start leather ?work(?:ing)?"
+                              r"|how (?:do|can|should) (?:i|we) (?:stop|keep) leather from stretching"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

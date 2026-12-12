@@ -211,7 +211,8 @@ ASKS: dict[tuple, re.Pattern] = {
                                    r"smok\w*)\b|\b(?:what|which) size wick\b"),
     ("crafts", "cut_stitch"): re.compile(r"\bsaddle[- ]stitch\w*|\bstitch\w*\s+(?:\w+\s+)?leather\b|"
                                          r"\bburnish\w*\s+(?:\w+\s+)?(?:leather|edges?)\b|\bmake\s+(?:a\s+)?leather\s+"
-                                         r"(?:wallet|belt|sheath|strap)\b"),
+                                         # a wallet and a belt are core/craft_rules' how-tos (a leather sweep, 2026-12-12)
+                                         r"(?:sheath|strap)\b"),
     # a pickle of food, never "get out of a pickle" or a pickle jar's size; eggs, fish and meat are the lesson's
     # refrigerator-only step
     ("preserving", "pickle"): re.compile(r"\bpickl(?:e|es|ed|ing)\s+(?:my\s+|some\s+|the\s+|our\s+)?(?:cucumbers?|"

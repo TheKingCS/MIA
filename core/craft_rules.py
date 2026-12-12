@@ -22,7 +22,11 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
-A joinery and furniture sweep (2026-12-12) puts `JOINERY` before everything: dovetails, a half lap, box joints,
+A leather goods sweep (2026-12-12) puts `LEATHERGOODS` before everything: a belt, a wallet, an axe mask, leather's
+weight, chrome-tan, stitching chisels, even dye and sealing it, stamping, tooling, casing, wet-molding, rivets, snaps,
+a belt's holes, skiving, glue, a scratch, waterproofing, patterns, pricing, a leather knife's strop, starter tools,
+a journal cover, a dog collar, stretch and a tool roll.
+A joinery and furniture sweep (2026-12-12) puts `JOINERY` after it: dovetails, a half lap, box joints,
 rabbets, pocket screws, biscuits, a Domino, a bridle joint, drawboring, the strongest joint, clamps, squeeze-out,
 glue, a tabletop and wood movement, a bookshelf, a table, drawers, a frame-and-panel door, squaring a cabinet, a
 loose chair, a blanket chest, a Shaker box, steam bending, a cut list, milling rough lumber, snipe, table saw safety
@@ -82,6 +86,151 @@ def _walnut_log(context) -> str:
             f"board foot at the mill; a clear, veneer-grade log can bring much more, {money(5, ',.0f')} or above, and "
             "a small, crooked or yard tree with metal in it often nothing. Get two or three bids from mills or log "
             "buyers, never sell standing trees on one offer, and tell me the log's diameter and length to scale it.")
+
+
+def _leather_price(context) -> str:
+    """Pricing leather goods, pointing to her own pricing from his costs."""
+    return ("Pricing leather goods: the leather by the square foot each piece uses (with waste, about a third more), "
+            "thread, hardware, dye and finish, plus your hours at a wage you'd take, plus a share of tools and fees; "
+            "wholesale about twice the materials and labor, retail about twice that. Hand-stitched work earns its "
+            "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
+            "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
+
+
+# A leather goods sweep (2026-12-12: 28 of 40 went to the model, and a belt and a wallet got one line of the crafts
+# course), checked first: belts, wallets and small goods, leather's weight and tannage, stitching chisels, dye and
+# its sealing, stamping and tooling, casing and wet molding, rivets, snaps and holes, skiving, glue, scratches,
+# waterproofing, patterns, a knife's strop, a starter kit and pricing. A sheath, cutting, thread, edges and
+# conditioning stay the older rows'.
+LEATHERGOODS = (
+    (r"\b(?:make|making)\b[^?]*\bleather belts?\b|\b(?:make|making)\b[^?]*\bbelt\b[^?]*\bleather\b",
+     "A leather belt: a strap of 8 to 10 oz vegetable-tanned leather, 1.5 in wide (cut with a strap cutter or a "
+     "knife on a straightedge), about 6 in longer than the waist size. Bevel, sand, dye and burnish the edges; skive "
+     "the buckle end thinner where it folds; punch a slot for the buckle's tongue; fold it around the buckle and "
+     "rivet or stitch it, with a keeper loop. Punch 5 holes 1 in apart, the middle one at the waist size, and round "
+     "or point the tip. Seal it."),
+    (r"\b(?:make|making)\b[^?]*\b(?:leather )?wallets?\b",
+     "A leather wallet: 2 to 4 oz vegetable-tanned or a firm chrome-tan. A simple bifold: an outer piece about 9 x 3.75 "
+     "in folded in half, and two card pockets stitched on the inside; cut from a paper pattern, bevel and burnish the "
+     "pocket tops first (you can't reach them later), glue the pockets in place, mark stitch lines 1/8 in in, punch "
+     "with stitching chisels and saddle-stitch around, then finish the outer edges. Make one from card stock first "
+     "to check it fits cards and bills."),
+    (r"\baxe (?:mask|sheath|cover)\b",
+     "An axe mask: 7 to 9 oz vegetable-tanned leather. Trace the head on paper, add about 1/2 in beyond the edge "
+     "and a welt (a strip of the same leather) along the bit so the edge can't cut the stitches. Fold over, glue the "
+     "welt in, stitch the curve, and close it with a strap and a snap or a button stud around the poll. Wet-mold it "
+     "to the head for a snug fit."),
+    (r"\bleather\b[^?]*\b(?:weight|ounces?|oz)\b|\b(?:weight|ounces?|oz)\b[^?]*\bleather\b",
+     "Leather's weight in ounces is its thickness: 1 oz is about 1/64 in (0.4 mm). 2 to 4 oz (about 1 to 1.6 mm) for "
+     "wallets and linings, 4 to 6 oz for bags and journal covers, 6 to 8 oz for sheaths and straps, 8 to 10 oz for "
+     "belts and heavy sheaths, 10 oz and up for holsters and harness. It's sold as a range (\"7/8 oz\") since hides "
+     "vary."),
+    (r"\bchrome[- ]tan\w*\b",
+     "Chrome-tanned leather is tanned quickly with chromium salts: soft, supple, water-resistant and colored through, "
+     "used for garments, bags, upholstery and gloves. It won't take stamping or tooling or wet-mold, burnishes poorly "
+     "(paint its edges instead), and can't be dyed much. Vegetable-tanned is the one for tooling, carving, molding and "
+     "burnished edges."),
+    (r"\bstitch\w* chisels?\b|\bpricking irons?\b",
+     "Stitching chisels (or pricking irons): mark the stitch line with a wing divider or groover, set the chisel's "
+     "teeth on it, strike straight down with a poly or rawhide mallet on a hard surface (a granite slab or a poly "
+     "board), and walk along by setting the first tooth in the last hole. A 2-prong chisel for curves. Hold it upright "
+     "so the holes line up on the back."),
+    (r"\beven\b[^?]*\bdye\b|\bdye\b[^?]*\b(?:even|blotch\w*|streak\w*)\b",
+     "Even leather dye: clean the surface with deglazer, dampen it lightly so the dye spreads, then apply thin coats "
+     "in small circles with wool daubers or a sheepskin, or dip for small pieces, or use an airbrush. Thin the dye a "
+     "little for the first coat and build up; a second or third light coat beats one heavy one. Let it dry, buff off "
+     "the excess, and only then seal."),
+    (r"\bseal\w*\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:seal\w*|top ?coat|finish(?:ing)? (?:coat|spray))\b",
+     "Sealing leather after dye: let the dye dry a day, buff off loose color with a soft cloth, then a top coat: "
+     "Resolene or a similar acrylic finish (thinned 50:50 with water, one or two thin coats with a sponge or "
+     "dauber) or a wax finish (Tan-Kote, beeswax blends). It keeps the dye from rubbing off and protects it. Test on "
+     "a scrap: some finishes darken it."),
+    (r"\bstamp\w*\b[^?]*\bleather\b|\bleather\b[^?]*\bstamp\w*\b",
+     "Stamping leather: vegetable-tanned only, cased (damp, back to its color but cool to the touch). Lay it on a "
+     "hard, smooth surface (a granite slab), hold the stamp upright and strike it once firmly with a poly mallet; "
+     "practice the pressure on scrap. For letters, a straightedge or guide line. Stamp before dyeing."),
+    (r"\btool\w*\b[^?]*\bleather\b(?![^?]*\bstart)|\bcarv\w*\b[^?]*\bleather\b",
+     "Tooling (carving) leather: vegetable-tanned 6 to 8 oz, cased. Transfer the design with a stylus through tracing "
+     "film, cut the lines with a swivel knife held upright (about 1/3 of the thickness deep), then bevel along the "
+     "cuts to lift the design, background, and add texture with stamps (pear shader, camouflage, seeder). Keep the "
+     "leather damp as you go; let it dry before dye."),
+    (r"\bcas(?:e|ing)\b[^?]*\bleather\b|\bleather\b[^?]*\bcas(?:e|ing)\b",
+     "Casing leather is dampening vegetable-tanned leather so it takes tooling, stamping and molding: wet it with a "
+     "sponge (both sides) or dip it, then let it dry until the surface returns nearly to its natural color but feels "
+     "cool to the cheek. Too wet won't hold an impression; too dry won't take it. Wrap it in plastic overnight in the "
+     "fridge to keep it cased evenly."),
+    (r"\bwet[- ]?mold\w*\b|\b(?:mold|form)(?:ing)? leather\b",
+     "Wet-molding leather: vegetable-tanned only. Soak it in warm water until bubbles stop, let it lose the surface "
+     "water, wrap it around the object (a knife in plastic wrap, a form) and press the shape in with your fingers and a "
+     "bone folder along the outline. Let it dry slowly in place (a day); a low oven (under 150 F) hardens it more. "
+     "Stitch before molding for a sheath."),
+    (r"\brivets?\b[^?]*\bleather\b|\bleather\b[^?]*\brivets?\b",
+     "Setting rivets in leather: punch a hole the size of the post through both layers, push the post through from "
+     "the back, pick a post length that sticks up only 1/8 in above the leather (too long and it bends), put the cap "
+     "on, set the dome in the anvil's matching cup, and strike the setter straight down with a few firm blows."),
+    (r"\bsnaps?\b[^?]*\bleather\b|\bleather\b[^?]*\bsnaps?\b",
+     "Setting snaps on leather (line 24 is the usual): punch holes for the two parts; the cap goes through the top "
+     "piece from the outside with the socket on it, set on the anvil's cup with the setter; the post goes through the "
+     "bottom piece from the back with the stud on top, set on the flat side. Line the holes up first by closing the "
+     "flap and marking through. Firm straight blows."),
+    (r"\bpunch\w*\b[^?]*\bholes?\b[^?]*\bbelt\b|\bbelt\b[^?]*\bholes?\b",
+     "Punching holes in a belt: mark a centerline, the first hole at the wearer's waist size measured from the buckle's "
+     "fold, then two each way 1 in apart (5 holes). Use a round punch (about 3/16 in) or an oval punch for the "
+     "tongue, on a poly board, struck with a mallet; a rotary punch works on thinner belts. Burnish the holes' edges."),
+    (r"\bskiv\w*\b",
+     "Skiving is thinning leather where it folds or overlaps (a belt's buckle fold, a wallet's edges). Use a very "
+     "sharp skiving knife or a safety skiver, the leather flesh side up on glass or a smooth board, taking long, "
+     "shallow strokes at a low angle, feathered toward the edge. A bell skiver does it by machine for production."),
+    (r"\bglue\w*\b[^?]*\bleather\b|\bleather\b[^?]*\bglue\b",
+     "Gluing leather: contact cement (Barge or a water-based one like Renia or Tandy's Eco-Flo) on both surfaces, "
+     "roughened first with sandpaper, left to tack up (5 to 10 minutes) then pressed together with a roller or "
+     "mallet; it holds edges for stitching. Keep glue off the grain side where it shows (dye won't take). For heavy "
+     "loads, stitch or rivet too. Good air for the solvent kinds."),
+    (r"\bscratch\w*\b[^?]*\bleather\b|\bleather\b[^?]*\bscratch\w*\b",
+     "A scratch in leather: on oiled or waxed leather, rub it with your fingertip and a little leather conditioner or "
+     "warm it gently with a hair dryer and rub: the oils often close it. On finished (coated) leather, a matching "
+     "leather recoloring balm. A deep gouge: trim loose fibers, fill with a leather filler, then color. Test somewhere "
+     "hidden first."),
+    (r"\bwaterproof\w* leather\s*[?.!]*$|\bleather\b[^?]*\bwaterproof\w*\b",
+     "Waterproofing leather: a beeswax-based dressing (Sno-Seal, or beeswax and oil) rubbed in warm, especially along "
+     "seams and the welt, for boots and gear; mink oil or a silicone spray for lighter water resistance. Clean it "
+     "first; let it soak in overnight; buff. It darkens most leather. Repeat when water stops beading."),
+    (r"\bpatterns?\b[^?]*\bleather\b|\bleather\b[^?]*\bpatterns?\b",
+     "Making leather patterns: draw it on paper first with the finished sizes, add stitch allowance (about 1/8 to 3/16 "
+     "in from the edge), test it in card stock (fold and fit it), adjust, then transfer to poster board or plastic for "
+     "a durable template. Label each piece with the leather weight and how many. Trace onto the leather with a "
+     "silver pen or a stylus."),
+    (r"\b(?:what|how much)\b[^?]*\b(?:price|charge)\b[^?]*\bleather\b|\bpric\w*\b[^?]*\bleather\b", _leather_price),
+    (r"\bsharpen\w*\b[^?]*\b(?:leather|round|head|skiving|swivel) knife\b|\bstrop\w*\b[^?]*\bleather\b",
+     "Sharpening a leather knife: hone on fine stones (1,000 then 4,000 to 8,000 grit) at its existing bevel, then "
+     "strop often on leather loaded with green compound, pulling the edge away: a leather knife should slice paper "
+     "with no effort. Strop every few minutes of cutting; go back to the stones only when stropping stops working. "
+     "A swivel knife's blade: strop it on a jig at its angle."),
+    (r"\btools?\b[^?]*\b(?:start|begin\w*|need)\b[^?]*\bleather\w*\b|\bleather\w*\b[^?]*\b(?:start\w*|beginner)\b[^?]*\btools?\b",
+     "Tools to start leatherwork: a sharp utility or round knife, a steel ruler and a cutting mat, a wing divider or "
+     "groover, stitching chisels (a 4-prong and a 2-prong) and a poly mallet, harness needles and waxed thread, an "
+     "edge beveler, sandpaper and a wood slicker for burnishing, contact cement, a hole punch, and a granite slab or "
+     "poly board to work on. Add stamps, a swivel knife, rivets and snaps as projects call for them."),
+    (r"\b(?:journal|notebook|book) covers?\b",
+     "A leather journal cover: 4 to 5 oz vegetable-tanned leather, cut to the open notebook's size plus about 1/2 in "
+     "on each side and flaps (pockets) about 3 in wide at each end. Bevel and burnish the flap edges first, glue and "
+     "stitch the flaps along top and bottom, then finish the outer edges. A wrap tie or an elastic band closes it. "
+     "Slide the notebook's covers into the flaps."),
+    (r"\bdog collar\b|\bpet collar\b",
+     "A leather dog collar: 6 to 8 oz vegetable-tanned leather, 1 in wide for a medium dog (wider for big ones), the "
+     "dog's neck size plus about 6 in. Bevel, dye, burnish and seal it; stitch or rivet a roller buckle and a D-ring "
+     "for the leash at one end, punch 5 holes, and add a keeper. Check two fingers fit under it on the dog; stainless "
+     "or solid brass hardware so it doesn't rust."),
+    (r"\b(?:stop|keep|prevent)\w*\b[^?]*\bleather\b[^?]*\bstretch\w*\b",
+     "Keeping leather from stretching: use firmer, thicker leather from the hide's back (the bend), cut straps along "
+     "the backbone (lengthwise), which stretches least, glue a lining or a strip of reinforcement tape on the back of "
+     "straps and handles, and pre-stretch a belt or strap by pulling it hard before cutting holes. Keep it from "
+     "getting soaked: wet leather stretches."),
+    (r"\btool roll\b",
+     "A leather tool roll: 3 to 5 oz leather (or waxed canvas with leather trim) about 18 x 12 in, a pocket strip "
+     "about 5 in tall stitched along the bottom and divided into slots sized for each tool with lines of stitching, "
+     "a top flap folding down over them, and a tie strap or two near one end to wrap and tie it closed."),
+)
 
 
 # A joinery and furniture sweep (2026-12-12: 34 of 40 went to the model), checked first: the joints, glue and
@@ -1571,7 +1720,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `JOINERY` (the joints,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `LEATHERGOODS` (belts,
+    wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`) first,
+    then `JOINERY` (the joints,
     glue and clamps, wood movement, furniture builds, squaring, chairs, steam bending, milling and the saw's safety)
     first, then `LUMBER` (sawing, drying
     and storing lumber, finding wood, figure and burls, woods by use and danger, a walnut log's worth in his currency:
@@ -1583,7 +1734,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
