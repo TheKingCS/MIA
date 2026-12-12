@@ -2,7 +2,12 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). `money_rule`
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A rules and permits
+sweep (2026-12-12) put `LOCAL` first: chickens in town, selling at a farmers market and its insurance, permits for a
+well, a septic, solar and a pond, rainwater's legality, an RV and a tiny house on the land, zoning and finding it,
+property lines, a survey before a fence, right-to-farm, a rooster and the neighbors, animals per acre, a burn
+permit, butchering at home, selling plants, a crafts business license and a fair's sales tax, a farm's records,
+registering with the USDA, grants and selling honey (US rules only in the US, else `_LOCAL_ELSE`). `money_rule`
 answers by what his words ask (`RULES`, each needing its own subject): an emergency fund (with his own month's spending
 from the budget when he has logged it: `emergency_fund`), the 50/30/20 split, the tax on side income (the US figures
 only where his country is the US, else his country's tax office), and selling eggs or baked goods from home (cottage
@@ -131,6 +136,144 @@ _NOT_HIS_COUNTRY = ("That one's ruled by your country's own system: its tax or c
 _FARM_ELSE = ("A farm's business rules (registration, tax numbers, selling meat, exemptions) are your country's and "
               "region's own: your tax office and agriculture department have them.")
 
+_LOCAL_ELSE = ("Building, land use and animal rules are set where you live: your council's planning or building office "
+               "has them for your address, and your agriculture department the farm side.")
+
+# the rules a homestead runs into: zoning, permits, animals in town, a rooster, neighbours and selling at a market or
+# fair (a rules and permits sweep, 2026-12-12: 27 of 40 went to the model, and selling honey and a septic's and solar's
+# permits got "Compliance isn't kept"), checked first; US rules only in the US (`_us_rule`), else `_LOCAL_ELSE`
+LOCAL = (
+    (r"\bchickens?\b[^?]*\b(?:in town|in the city|city limits|backyard|suburbs?|neighbou?rhood|allowed|legal)\b|\bbackyard chickens?\b",
+     _us_rule("Chickens in town (US): many cities allow a few hens (often 3 to 6) and no roosters, with a coop set back "
+              "from property lines (often 10 to 25 ft) and sometimes a permit; some ban them, and HOA rules can forbid "
+              "them even where the city allows. Search your city's code for \"poultry\" or call its zoning office, "
+              "and read your HOA covenants.", _LOCAL_ELSE)),
+    (r"^(?![^?]*\binsur\w*\b)[^?]*(?:\b(?:sell\w*|vend\w*)\b[^?]*\bfarmers'? markets?\b|\bfarmers'? markets?\b[^?]*\bsell\w*\b)",
+     _us_rule("Selling at a farmers market (US): raw fruit and vegetables you grew usually need no license; each market "
+              "has its own rules, fee and application (many want growers only, and liability insurance). Eggs, meat, "
+              "dairy, cut fruit and anything cooked or canned follow your state's food rules (cottage food or a "
+              "license). Your state may also want a sales tax permit for taxable items.", _LOCAL_ELSE)),
+    (r"\binsur\w*\b[^?]*\b(?:farmers'? markets?|craft (?:fair|show)s?|vendors?|booths?)\b",
+     _us_rule("Insurance for a market or fair (US): most farmers markets and many craft fairs require vendor liability "
+              "insurance, often 1 million dollars per claim, naming the market as additional insured. It's sold by "
+              "the day or the year by vendor insurance companies, usually a few hundred dollars a year or less. Your "
+              "homeowner's policy usually doesn't cover selling.", _LOCAL_ELSE)),
+    (r"\b(?:permit|licen[cs]e)\b[^?]*\b(?:drill\w*|dig\w*)\b[^?]*\bwells?\b|\bwells?\b[^?]*\b(?:permit|licen[cs]e)\b",
+     _us_rule("A well's permit (US): most states and counties require one before drilling, and a licensed driller who "
+              "files the well log; the county health department often sets the distances from septic systems (often "
+              "50 to 100 ft) and property lines, and tests the water after. Call your county health department or your "
+              "state's water resources office.", _LOCAL_ELSE)),
+    (r"\b(?:permit|licen[cs]e|inspect\w*)\b[^?]*\bseptic\b|\bseptic\b[^?]*\b(?:permit|licen[cs]e|inspect\w*)\b",
+     _us_rule("A septic system's permit (US): needed almost everywhere, from the county health department: a soil or "
+              "perc test, a designed system sized to the bedrooms, a licensed installer, and an inspection before it's "
+              "covered. Repairs and replacements usually need one too.", _LOCAL_ELSE)),
+    (r"\b(?:permit|licen[cs]e|inspect\w*)\b[^?]*\bsolar\b|\bsolar\b[^?]*\b(?:permit|licen[cs]e|inspect\w*)\b",
+     _us_rule("Solar panels' permits (US): a building and an electrical permit almost everywhere for a system wired to "
+              "the house, and the utility's interconnection approval before it ties to the grid. A small off-grid "
+              "set-up (a panel, a charge controller and a battery for a shed) often needs none: ask your building "
+              "office. An electrician should make the house connection.", _LOCAL_ELSE)),
+    (r"\b(?:permit|licen[cs]e)\b[^?]*\bponds?\b|\bponds?\b[^?]*\b(?:permit|licen[cs]e|legal)\b",
+     _us_rule("A pond's permit (US): many need none, but a pond in or near a stream or wetland needs the Army Corps of "
+              "Engineers' and the state's permit; a dam over a set height or water volume needs the state dam safety "
+              "office's; and some states require a water right for what it holds. Your county's soil and water "
+              "conservation district can tell you, and often helps design it for free.", _LOCAL_ELSE)),
+    (r"\b(?:legal|allowed|law|laws|illegal)\b[^?]*\brain ?water\b|\brain ?water\b[^?]*\b(?:legal|allowed|law|laws|illegal)\w*\b",
+     _us_rule("Collecting rainwater (US): legal in every state; a few (Colorado, Utah) cap how much you may store "
+              "(Colorado about 110 gallons in two barrels), and some states encourage it with rebates. Drinking it "
+              "needs filtering and disinfecting; local codes may govern tying it into a house's plumbing.", _LOCAL_ELSE)),
+    (r"\b(?:live|living|stay\w*)\b[^?]*\b(?:rv|camper|travel trailer|motorhome)\b[^?]*\b(?:land|property|lot)\b",
+     _us_rule("Living in an RV on your own land (US): many counties allow it only while building a house with a permit, "
+              "or for a limited time each year; others allow it in rural zones with an approved septic or sewer "
+              "hookup, water and power; some ban it. Ask the county planning or zoning office before you buy or move in, "
+              "and get it in writing.", _LOCAL_ELSE)),
+    (r"\btiny (?:house|home)\b",
+     _us_rule("A tiny house on your land (US): one on a foundation is a house: it must meet the building code, a minimum "
+              "size in many places (some codes allow very small homes), and the zoning; one on wheels is usually an RV, "
+              "often not allowed as a full-time home. Some counties now allow them as accessory dwellings. Ask the "
+              "county planning office what your zone allows.", _LOCAL_ELSE)),
+    (r"\b(?:how|where|find|check|look up)\b[^?]*\b(?:my |our |the )?(?:land|property|lot|parcel)\b[^?]*\bzon\w*\b",
+     _us_rule("Finding your land's zoning (US): look up the parcel on your county's online GIS or zoning map (search "
+              "\"your county GIS parcel\"), or call the county or city planning and zoning office with the address or "
+              "parcel number; then read that zone's allowed uses in the zoning code. Also check for deed restrictions "
+              "and HOA covenants, which can be stricter.", _LOCAL_ELSE)),
+    (r"\bwhat\b[^?]*\bzoning\b|\bzoning\b[^?]*\bmean\w*\b",
+     "Zoning is the local government's map and rules for what land may be used for: residential, agricultural, "
+     "commercial and so on, and within each the lot sizes, setbacks from the lines, building heights, and what "
+     "animals and businesses are allowed. Agricultural and rural zones usually allow the most livestock and farm "
+     "buildings. A use that doesn't fit can sometimes get a variance or special permit."),
+    (r"\bproperty (?:lines?|corners?|boundar\w*|pins?)\b",
+     "Finding your property lines: start with the deed and the plat or survey from your closing papers, and your "
+     "county's GIS map (close, but not exact). Look for the survey pins, iron rods at the corners, often a few inches "
+     "underground: a metal detector helps. Only a licensed surveyor's survey is exact and holds up in a dispute; it "
+     "usually costs several hundred to a few thousand dollars."),
+    (r"\bsurvey\w*\b[^?]*\bfence\b|\bfence\b[^?]*\bsurvey\w*\b",
+     "A survey before a fence: not always required, but wise on a line you aren't sure of: a fence on the neighbor's "
+     "side can mean tearing it out. Many people set the fence a foot or two inside their line. Talk to the neighbor "
+     "first, check whether a permit and a height limit apply, and call 811 before digging the posts."),
+    (r"\bright[- ]to[- ]farm\b",
+     _us_rule("Right-to-farm laws (every US state has one) protect an established farm from nuisance lawsuits over its "
+              "normal noise, smells and dust, especially when neighbors moved in after the farm. They usually require "
+              "the farm to follow good practice and laws, and they often don't cover a hobby flock in a residential "
+              "zone or a new or changed operation. Your state's agriculture department has its text.", _LOCAL_ELSE)),
+    (r"\broosters?\b[^?]*\b(?:neighbou?rs?|complain\w*|noise|loud|legal|allowed|ban\w*)\b|\bneighbou?rs?\b[^?]*\broosters?\b",
+     "A neighbor and a rooster: many towns ban roosters or count crowing under noise rules, while rural and "
+     "agricultural zones usually allow them and right-to-farm laws may protect a farm. Check your zoning first. "
+     "Keeping him in a dark, insulated coop until a reasonable hour quiets the dawn crowing; talking with the "
+     "neighbor (and a dozen eggs) does more than the law."),
+    (r"\bhow many\b[^?]*\b(?:animals|livestock|chickens|goats|cows|horses|sheep)\b[^?]*\b(?:acre|acres|per acre|allowed)\b",
+     "Animals per acre depend on your pasture and rainfall and on local rules. On good, well-managed pasture, a rough "
+     "guide per acre: 1 to 2 cows or horses (often 2 acres each), 5 to 10 sheep or goats, or about 100 to 250 pastured "
+     "chickens moved often; dry or poor land carries far less. Many counties also limit animal units per acre in "
+     "smaller lots: check your zoning."),
+    (r"\b(?:permit|allowed|legal|law)\b[^?]*\bburn\w*\b[^?]*\b(?:brush|leaves|yard waste|pile|trash)\b|\bburn\w*\b[^?]*\b(?:brush|pile)\b[^?]*\bpermit\b",
+     _us_rule("Burning brush (US): many counties and states require a burn permit or a daily burn day, ban burning in "
+              "dry or windy weather and in town, and never allow burning trash or plastic. Call the fire department "
+              "or check the state forestry office's site for the day. Keep the pile small, away from buildings and "
+              "trees, with water and a rake at hand, and never leave it.", _LOCAL_ELSE)),
+    (r"\b(?:butcher\w*|slaughter\w*|process\w*)\b[^?]*\b(?:on|at) (?:my|our|the) (?:farm|land|property|homestead)\b",
+     _us_rule("Butchering on your own farm (US): you may slaughter your own animals for your own family's table; "
+              "selling the meat needs a USDA- or state-inspected processor (poultry has a small-farm exemption up to "
+              "1,000 or 20,000 birds a year, with rules). Many towns limit slaughter in residential zones. Dispose of "
+              "offal by burying it deep or composting it properly.", _LOCAL_ELSE)),
+    (r"\bsell\w*\b[^?]*\b(?:plants|seedlings|starts|nursery stock|transplants)\b",
+     _us_rule("Selling plants (US): many states require a nursery or plant dealer license (often cheap) and a pest "
+              "inspection to sell live plants, trees and shrubs, even a few; vegetable starts at a farmers market are "
+              "sometimes exempt. Your state's agriculture department has the license. Seeds have their own labeling "
+              "rules.", _LOCAL_ELSE)),
+    (r"^(?![^?]*\b(?:eggs?|honey|meat|milk|produce|food|baked|firewood|plants)\b)[^?]*(?:\bbusiness licen[cs]e\b|\blicen[cs]e\b[^?]*\bsell\w*\b[^?]*\bcrafts?\b)",
+     _us_rule("A business license to sell crafts (US): many cities and counties require a general business license even "
+              "for a home business, and most states a seller's (sales tax) permit to sell taxable goods; craft fairs "
+              "often ask for that permit number. Using a name other than your own needs a DBA filing. Your city "
+              "hall and state revenue office have them; they're usually inexpensive.", _LOCAL_ELSE)),
+    (r"\bsales tax\b[^?]*\b(?:craft|fair|market|show|booth)\w*\b|\b(?:craft|fair|market|show|booth)\w*\b[^?]*\bsales tax\b",
+     _us_rule("Sales tax at a craft fair (US): in most states yes, on taxable goods: you need your state's seller's "
+              "permit and collect the rate for the fair's location (some events collect it for vendors, or you get a "
+              "temporary permit for an out-of-state show). Food and unprocessed produce are often exempt. Keep "
+              "each event's sales for your filing.", _LOCAL_ELSE)),
+    (r"\b(?:what|which)\b[^?]*\brecords?\b[^?]*\bfarm\b|\bfarm\b[^?]*\brecords?\b[^?]*\bkeep\b",
+     "A small farm's records: every sale and expense with receipts (for taxes and to see what pays); animals' "
+     "births, purchases, treatments, withdrawal times and deaths; feed and yields; plantings, sprays and harvests "
+     "by field; mileage for farm trips; and equipment and its repairs. Keep tax records 7 years. MIA keeps "
+     "many of these for you: say what happened and she logs it."),
+    (r"\bfsa\b|\b(?:farm )?service agency\b|\bregister\w*\b[^?]*\bfarm\b[^?]*\busda\b|\busda\b[^?]*\bregister\w*\b|\bfarm number\b",
+     _us_rule("Registering a farm with the USDA: visit your county's USDA Service Center (Farm Service Agency) with "
+              "your ID, deed or lease and tax ID, and fill in forms AD-2047 (customer data) and CCC-902 (farm "
+              "operating plan). They give a farm and tract number, which is needed for FSA loans, disaster programs, "
+              "NRCS cost-share and some state tax breaks. It's free.", _LOCAL_ELSE)),
+    (r"\bgrants?\b[^?]*\b(?:farms?|farmers?|homestead\w*|agricultur\w*)\b|\b(?:farms?|farmers?)\b[^?]*\bgrants?\b",
+     _us_rule("Grants for small farms (US): NRCS's EQIP and its high tunnel program pay toward hoop houses, fencing, "
+              "water and soil work; FSA has microloans and beginning-farmer loans; SARE gives farmer research grants; "
+              "USDA Rural Development's REAP helps with solar and efficiency; and states have their own. Start at your "
+              "county USDA Service Center and extension office. Most are cost-share, paid back after the work.",
+              _LOCAL_ELSE)),
+    (r"\b(?:licen[cs]e|permit|legal|allowed|rules?|law)\b[^?]*\bsell\w*\b[^?]*\bhoney\b|\bsell\w*\b[^?]*\bhoney\b[^?]*\b(?:licen[cs]e|permit|legal|allowed|rules?|law)\b",
+     _us_rule("Selling honey (US): most states let a small beekeeper sell raw honey without a license under a cottage "
+              "food or honey exemption, often up to a set amount a year; the label must give \"honey\", the net "
+              "weight, your name and address. Flavored or creamed honey and other hive products may need more. Your "
+              "state's agriculture department has the limits, and some states want hives registered.", _LOCAL_ELSE)),
+)
+
+
 RULES = (
     # personal money's rules of thumb (a sweep, 2026-12-03: each went to the model); US figures only in the US
     # what one should have, never his own balance (the review)
@@ -247,7 +390,9 @@ RULES = (
      r"self[- ]employ\w*|1099|my business|extra income)\b|\b(?:side (?:income|hustle|business|gig)|self[- ]employ\w*|egg sales|farm income)\b[^?]*\btax\w*\b|"
      r"\bset (?:aside|away) for (?:taxes|tax)\b|\bself[- ]employment tax\b)", side_tax),
     (r"\b(?:licen[cs]e|permit|legal|allowed|law|rules?|regulations?|inspect\w*)\b[^?]*\b(?:sell\w*|sale)\b[^?]*\beggs?\b|"
-     r"\bsell\w* eggs?\b[^?]*\b(?:licen[cs]e|permit|legal|allowed|law|rules?|regulations?)\b",
+     r"\bsell\w* eggs?\b[^?]*\b(?:licen[cs]e|permit|legal|allowed|law|rules?|regulations?)\b|"
+     # "can I sell eggs from my farm?" (a rules and permits sweep, 2026-12-12)
+     r"\bcan (?:i|we) sell (?:my |our )?(?:own |farm |fresh )?eggs\b",
      _us_rule("Selling your own hens' eggs: most US states let a small flock sell straight to customers without a license "
      "(the cutoff runs from about 150 to 3,000 hens by state), as long as they're clean, kept at 45 F or below, and "
      "labeled ungraded with your name and address; many states forbid reusing store cartons. Selling to a store or "
@@ -454,7 +599,7 @@ RULES = (
      "an honor box (and a payment app's QR code), shade, and a sign readable from a car. Fresh produce and eggs are "
      "allowed in most places; baked and canned goods follow your cottage food rules; meat needs inspection. Check "
      "zoning and the road setback, and restock it in the morning."),
-    (r"\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|chicken|poultry)\b[^?]*\b(?:legal\w*|license|rules?|law)\b|\b(?:legal\w*|rules? for|license to)\b[^?]*\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|poultry)\b", _us_rule(
+    (r"\bcan (?:i|we) sell (?:the )?(?:meat|beef|pork|lamb|poultry)\b|\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|chicken|poultry)\b[^?]*\b(?:legal\w*|license|rules?|law)\b|\b(?:legal\w*|rules? for|license to)\b[^?]*\bsell\w*\b[^?]*\b(?:meat|beef|pork|lamb|poultry)\b", _us_rule(
      "Selling meat (US): beef, pork, lamb and goat sold by the cut must be processed at a USDA-inspected plant (or a "
      "state-inspected one for sales inside the state), labeled, and kept frozen; selling the live animal by the "
      "share (a whole, half or quarter) before it's processed at a custom-exempt butcher is the common way around "
@@ -498,9 +643,10 @@ RULES = (
 
 
 def money_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for the budget and his country. The rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic but for the budget and his country. The rule his words ask about (`LOCAL`, a homestead's rules and
+    permits, first, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in LOCAL + RULES:  # a homestead's rules and permits first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2576 files, 536,163 lines; 2576 files describe themselves; 27,622 of 27,768 classes and functions are documented.
+2577 files, 536,421 lines; 2577 files describe themselves; 27,626 of 27,772 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 302,067 lines; 13,569 of 13,647 classes and functions documented
+949 files, 302,243 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -545,7 +545,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). `money_rule` answers by what his words ask (`RULES`, each needing its own subject): an emergency fund (with his own month's spending from the budget when he has logged it: `emergency_fund`), the 50/30/20
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A rules and permits sweep (2026-12-12) put `LOCAL` first: chickens in town, selling at a farmers market and its insurance, permits for a well, a septic, solar and a pond, rainwater's legality, an RV and 
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1205 files, 147,587 lines; 11,609 of 11,677 classes and functions documented
+1206 files, 147,669 lines; 11,613 of 11,681 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2140,6 +2140,7 @@
 - `tests/test_roofing_siding_sweep.py`: A roofing and siding sweep (2026-12-12): forty roof, gutter and siding questions through whole turns; thirty-three had gone to the model.
 - `tests/test_root_cellar.py`: A root cellar from salvage (core/root_cellar.py, DEC-0310 S5): what a drum, a trash can or an old chest freezer holds in bushels, worked out in code; the safety stops said first (811, a trench never deeper than his waist alone, drainage, a vent, and an old freezer's refrigerant and latch so no child
 - `tests/test_route_anchors.py`: Every own-tool route (core/assistant_turn._OWN_TOOLS) answers his question whole: each of its alternatives ends at the end of his words (K-0523). A new alternative appended after a route's group instead of inside it leaves the old ones unanchored, and they then take any sentence that merely contains
+- `tests/test_rules_permits_sweep.py`: A rules and permits sweep (2026-12-12): forty questions on zoning, permits, animals in town, neighbours and selling at a market through whole turns; twenty-seven had gone to the model and three got "Compliance isn't kept".
 - `tests/test_runs.py`: The run record (prompt 23's review, UI-1, DEC-0188; core/runs.py): one record for anything MIA runs in steps. A run moves through running, waiting and an end, keeping each step with what she said; a restart never leaves a cut-off run looking alive or calls it done (shown with a real process killed m
 - `tests/test_runtime.py`: The MIA Runtime (core/runtime.py, DEC-0155): the whole MIA built with no window, the same services and tools the desktop has, her schedule on a thread, and how she says she's doing.
 - `tests/test_safety_escalation.py`: Q-0002 (approved 2026-10-05, H-0011): when a child triggers the safety floor, the child gets the safety reply and is told plainly that a parent will be told; each guardian gets a minimal, direct alert (who and when, never what was written); it's recorded for audit in the child's and the guardians' o

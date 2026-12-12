@@ -3797,6 +3797,36 @@ _OWN_TOOLS = (
     # homemade mayonnaise's raw egg (a pantry staples sweep, 2026-12-12: it went to the model; plain recipes stay its
     # own); core/kitchen_making decides
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:is|are) (?:homemade |home-made |my )?(?:mayo|mayonnaise|aioli|caesar dressing) (?:safe|ok|okay)(?: to eat)?\s*[?.!]*\s*$", re.I), True),
+    # a homestead's rules and permits (a rules and permits sweep, 2026-12-12: 27 of 40 went to the model, and selling
+    # honey and a septic's and solar's permits got "Compliance isn't kept"); core/money_rules.LOCAL decides
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"can (?:i|we) (?:keep|have|raise) (?:backyard )?chickens (?:in (?:town|the city)|in (?:my|the) backyard|in the suburbs|within city limits)"
+                              r"|can (?:i|we) sell (?:my |our )?(?:own |farm |fresh )?eggs(?: from (?:my|our|the) (?:farm|homestead|house))?"
+                              r"|can (?:i|we) sell (?:the )?(?:meat|beef|pork|lamb|poultry)(?: from (?:my|our) (?:own )?(?:animals|livestock|farm))?"
+                              r"|can (?:i|we) sell (?:my |our )?(?:produce|vegetables|veggies) at (?:a|the) farmers'? market"
+                              r"|do (?:i|we) need (?:liability )?insurance to sell at (?:a|the) (?:farmers'? market|craft (?:fair|show))"
+                              r"|do (?:i|we) need a (?:permit|license) (?:to (?:drill|dig) a well|for (?:a |my )?(?:septic(?: system)?|solar(?: panels)?|pond)|to (?:build|dig) a pond|to burn brush)"
+                              r"|do (?:i|we) need a license to sell (?:honey|plants)"
+                              r"|can (?:i|we) (?:collect|catch|harvest) rain ?water(?: legally)?|is (?:collecting )?rain ?water (?:collection )?legal"
+                              r"|can (?:i|we) live in (?:an? )?(?:rv|camper|travel trailer|motorhome) on (?:my|our) (?:own )?(?:land|property)"
+                              r"|can (?:i|we) (?:build|put|live in) a tiny (?:house|home) on (?:my|our) (?:own )?(?:land|property)"
+                              r"|what(?:'s| is) zoning"
+                              r"|how (?:do|can) (?:i|we) (?:find out|check|tell) (?:how|what) (?:my|our) (?:land|property) is zoned"
+                              r"|how (?:do|can) (?:i|we) find (?:my|our) property (?:lines|corners|boundaries)"
+                              r"|do (?:i|we) need a survey before (?:building|putting up) a fence"
+                              r"|what(?:'s| is) a right[- ]to[- ]farm law"
+                              r"|can (?:my|a|the) neighbou?rs? complain about (?:my|our|a) rooster"
+                              r"|how many (?:animals|livestock|chickens|goats|sheep|cows|horses) can (?:i|we) (?:keep|have|raise) (?:per|on an?|on one) acre"
+                              r"|can (?:i|we) (?:butcher|slaughter|process) (?:my |our )?(?:own )?(?:animals|livestock|chickens|pigs) (?:on|at) (?:my|our|the) (?:farm|land|property|homestead)"
+                              r"|can (?:i|we) sell (?:plants|seedlings|starts) from (?:my|our) garden"
+                              r"|do (?:i|we) need a business license to sell (?:crafts|my crafts|things|goods)"
+                              r"|do (?:i|we) (?:need to|have to) (?:collect|charge) sales tax at (?:a|the) (?:craft fair|craft show|farmers'? market|fair)"
+                              r"|what records should (?:a |my |our )?(?:small )?farm keep"
+                              r"|how (?:do|can) (?:i|we) register (?:a|my|our) farm with the usda"
+                              r"|what(?:'s| is) (?:an? )?fsa farm number"
+                              r"|what(?:'s| is) a farm (?:tax ?id|ein)(?: number)?"
+                              r"|are there (?:any )?grants for (?:small )?(?:farms|farmers|homesteaders|homesteads)"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
