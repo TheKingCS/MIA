@@ -327,7 +327,9 @@ NOT_ASKS = {
                                        r"floor|trough|bucket|hard water|dishes)\b"),
     ("bushcraft", "shelter"): re.compile(r"\bfor (?:the |my |our )?(?:goats?|chickens?|hens|animals?|dogs?|horses?|"
                                          r"pigs?|livestock|cows?|sheep|ducks?|rabbits?|cats?)\b"),
-    ("gardening", "seed_starting"): re.compile(r"\b(?:company|business|website|money|fund|funding|round|investor)s?\b"),
+    # a seed library or swap is core/making_facts's (a seed saving sweep, 2026-12-12)
+    ("gardening", "seed_starting"): re.compile(r"\b(?:company|business|website|money|fund|funding|round|investor)s?\b"
+                                               r"|\bseed (?:library|swap|bank)\b"),
     # his own numbers are the plans' (the tenth review): "how much margin did the shop make", "the margin on my
     # cutting boards", another store's markup; and a tax estimate is no quote
     ("business", "biz_price"): re.compile(r"\b(?:markup|margin)\s+(?:on|did|does|this|last|was|is)\b|\bmade\b|"

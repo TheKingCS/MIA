@@ -4700,6 +4700,19 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # seed saving (a seed saving sweep, 2026-12-12: 24 of 40 went to the model, and two got other answers);
+    # core/making_facts decides (`SEEDS`, then its older rows for tomatoes to lettuce and how many plants)
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) ferment (?:tomato |cucumber )?seeds|how (?:do|can|should) (?:i|we|you) (?:save|collect) (?:carrot|beet|onion|cabbage|kale|leek|parsnip|corn|sunflower|herb|basil|dill|cilantro|flower|wildflower) seeds?"
+        r"|what(?:'s| is| are) (?:an? )?(?:heirloom|hybrid|open[- ]pollinated) (?:seeds?|variet(?:y|ies))|what(?:'s| is) open[- ]pollinated"
+        r"|can (?:i|we|you) save seeds? from (?:a )?hybrids?(?: plants?)?|what plants cross[- ]?pollinate"
+        r"|how far apart (?:should i |do i |to )?plant (?:squash|corn|peppers|pumpkins)(?: varieties)? to (?:prevent|stop|avoid) crossing"
+        r"|how (?:do|can|should) (?:i|we|you) isolate (?:plants|crops) for seed(?: saving)?|how many plants do (?:i|we) need to save seeds?(?: from)?"
+        r"|what(?:'s| is) a biennial(?: for seed saving)?|how (?:do|can|should) (?:i|we|you) (?:store|dry) (?:saved )?seeds|can (?:i|we|you) freeze seeds"
+        r"|how (?:do|can|should) (?:i|we|you) keep (?:bugs|weevils|insects) out of (?:stored |saved )?seeds|how (?:do|can|should) (?:i|we|you) start a seed (?:library|swap|bank)"
+        r"|how (?:do|can|should) (?:i|we|you) save (?:seed )?potato(?:es)?(?: seed| for planting)?|how (?:do|can|should) (?:i|we|you) save garlic(?: for planting)?|how (?:do|can|should) (?:i|we|you) (?:save|start|grow|make) sweet potato slips"
+        r"|how (?:do|can|should) (?:i|we|you) (?:winnow|thresh) (?:seeds|beans|peas)|what seeds are (?:the )?easiest to save|how (?:do|can|should) (?:i|we|you) label (?:saved )?seeds"
+        r")\s*[?.!]*\s*$", re.I), True),
     # hides, leather and fiber (a hide and leather sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules
     # decides (`LEATHER`, then its older bark tanning, conditioning and wool rows); a deer hide's tanning stays
     # core/making_facts's outline

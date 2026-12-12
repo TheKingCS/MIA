@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Seed saving sweep (2026-12-12):** 24 of 40 seed saving questions went to the model and two got other answers
+  (how many plants got "which crop, for how many people?", a seed library got the seed-starting lesson); now all 40
+  are answered in code, the new ones by core/making_facts.py's `SEEDS` through one `making_rule` route, and
+  core/lesson_answer's `NOT_ASKS` lets the seed-starting lesson stand aside for a seed library, swap or bank. Test:
+  tests/test_seed_saving_sweep.py.
 - **Hide and leather sweep (2026-12-12):** 29 of 40 hide, leather and fiber questions went to the model; now all
   40 are answered in code, the new ones by core/craft_rules.py's `LEATHER` table (checked first) through one
   `craft_rule` route; smoking a hide sits before brain tanning, or "brain tanned" takes it. Brain tanning names

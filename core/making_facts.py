@@ -3,7 +3,10 @@ core.making_facts
 ===================
 
 Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the
-model). `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
+model). A seed saving sweep (2026-12-12) put `SEEDS` ahead of `RULES`: fermenting tomato seed, biennials, corn,
+sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, crossing and isolation, storing, drying,
+freezing, bugs, a seed library, seed potatoes, garlic, sweet potato slips, threshing and winnowing, the easiest
+seeds, labels. `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the
 gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days, mushrooms on logs (and spawn), how many plants to save
 seed from, a hive's beeswax, a hog's lard. Each row asks for its own subject with a quantity or how-to word, so "are
 the mushrooms on my firewood poisonous?" (a safety question), "lard vs butter", "beeswax wraps" or "is there sugar in
@@ -69,6 +72,107 @@ def brew_sugar(words: str) -> Optional[str]:
 
 
 # (what his words ask, the answer), checked in order; each asks for its subject with a quantity or how-to word
+# Seed saving, checked before `RULES` (a seed saving sweep, 2026-12-12: 24 of 40 went to the model, and "how many plants
+# do I need to save seeds?" and "how do I start a seed library?" got other answers). The older rows below keep tomatoes
+# to lettuce, how many plants, how long seed lasts and germination tests.
+SEEDS = (
+    (r"\bferment\w*\b[^?]*\bseeds?\b",
+     "Fermenting tomato seeds: squeeze the seeds and gel of a fully ripe tomato into a jar, add a little water, and "
+     "leave it uncovered at room temperature 2 to 4 days until a white mold forms on top (it eats the gel that keeps "
+     "seeds from sprouting and kills some diseases). Then pour off the mold and floaters, rinse the good seeds that "
+     "sank in a sieve, and dry them on a plate or screen, never paper towel, for a week or two. Cucumbers the same."),
+    (r"\b(?:save|saving|collect\w*)\b[^?]*\b(?:carrot|beet|parsnip|cabbage|kale|onion|leek)s?\b[^?]*\bseeds?\b|\b(?:biennials?)\b",
+     "Biennials (carrots, beets, parsnips, cabbage, kale, onions, leeks) flower and set seed only in their second "
+     "year. Leave the best plants in the ground over winter (mulched, or dug, stored cool like the harvest, and "
+     "replanted in spring); they bolt in their second summer. Carrots cross with wild Queen Anne's lace, so remove it "
+     "within a quarter mile or bag the flowers. Cut the heads when most seed is brown and dry, finish drying them "
+     "indoors in a paper bag, then rub the seed out. Onion seed lasts only a year or two."),
+    (r"\b(?:save|saving|collect\w*)\b[^?]*\bcorn\b[^?]*\bseeds?\b|\bseed corn\b",
+     "Saving corn seed: open-pollinated corn only, and isolated from any other corn by a quarter mile or more (it's "
+     "wind-pollinated and crosses easily), or by planting 2 or more weeks apart. Save from at least 100 plants (fewer "
+     "and it weakens). Let the best ears dry on the stalk until the husks are brown and the kernels hard, then pull "
+     "back the husks, hang them to dry somewhere airy, and shell them."),
+    (r"\b(?:save|saving|collect\w*|harvest\w*)\b[^?]*\bsunflower\b[^?]*\bseeds?\b",
+     "Saving sunflower seeds: when the back of the head turns yellow-brown and the petals drop, cut the head with a foot "
+     "of stalk, cover it with a paper bag against birds, and hang it somewhere dry and airy a week or two. Rub the "
+     "seeds out by hand. For roasting, soak them in salty water overnight and bake; for planting, store them dry."),
+    (r"\b(?:save|saving|collect\w*)\b[^?]*\b(?:herb|basil|dill|cilantro|coriander|parsley|fennel)s?\b[^?]*\bseeds?\b",
+     "Saving herb seeds: let a few plants flower and set seed. Dill, cilantro (coriander) and fennel: cut the heads as "
+     "they turn brown, hang them upside down in a paper bag, and the seed falls in. Basil: let the flower spikes dry "
+     "brown, then crumble them over a bowl and blow off the chaff. Parsley is a biennial, seeding its second year."),
+    (r"\b(?:save|saving|collect\w*)\b[^?]*\b(?:flower|wildflower|zinnia|marigold|cosmos)s?\b[^?]*\bseeds?\b",
+     "Saving flower seeds: leave a few of the best flowers on the plant until the heads turn brown and dry (zinnias, "
+     "marigolds, cosmos, calendula, sunflowers), or the pods rattle (poppies, columbines), then cut them on a dry "
+     "day, finish drying them in a paper bag, and crumble or shake the seed out. Wildflowers: collect only a little "
+     "from any one patch, and only where you're allowed."),
+    (r"\bheirlooms?\b",
+     "An heirloom seed is an open-pollinated variety passed down for generations, usually 50 years or more (Brandywine "
+     "tomatoes, Cherokee Trail of Tears beans). Saved true, it grows the same plant each year, unlike a hybrid. "
+     "All heirlooms are open-pollinated; not every open-pollinated variety is an heirloom."),
+    (r"\bopen[- ]?pollinat\w*\b",
+     "Open-pollinated means a variety pollinated naturally (by wind, insects or itself) that grows true from saved seed, "
+     "as long as it doesn't cross with another variety of its species. Those are the seeds to save. Labelled \"OP\" in "
+     "catalogs."),
+    (r"\bhybrids?\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\bhybrids?\b|\bf1\b",
+     "A hybrid (F1) seed is a cross of two different parent lines, made fresh each year for vigor and uniformity. You "
+     "can save and plant its seed, but it won't come true: the plants vary, often worse. To save seed that comes true, "
+     "grow open-pollinated varieties. Over several years of selecting you can stabilise a hybrid into your own variety."),
+    (r"\bcross[- ]?pollinat\w*\b|\b(?:prevent|stop|keep)\w*\b[^?]*\bcross\w*\b",
+     "What crosses: squash within a species (most summer squash, zucchini and pumpkins are one, Cucurbita pepo), "
+     "cucumbers with cucumbers, melons with melons, corn, beets with chard, brassicas within a species (cabbage, "
+     "kale, broccoli, collards), and carrots with wild carrot. Tomatoes, beans, peas and lettuce mostly pollinate "
+     "themselves. Isolation by distance: squash and corn about a quarter to half a mile, peppers 300 ft or so; or "
+     "by time, by bagging flowers, or by hand pollinating."),
+    (r"\b(?:isolat\w*|how far apart|distance)\b[^?]*\b(?:seed|crossing|squash|plants?)\b",
+     "Isolating plants for seed: by distance (self-pollinators like tomatoes and beans 10 to 25 ft; peppers 300 ft; "
+     "insect- and wind-pollinated crops like squash, corn and brassicas a quarter to half a mile), by time (planting "
+     "so they flower weeks apart), or by barriers: bag the flowers or cage the plants with fine mesh and hand-pollinate. "
+     "For squash, tape the female flower shut the evening before, pollinate it from a male of the same variety next "
+     "morning, tape it again and tag it."),
+    (r"\b(?:bugs?|weevils?|insects?|pests?)\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\b(?:bugs?|weevils?|insects?)\b",
+     "Keeping bugs out of stored seed: freeze well-dried seed (beans and peas especially, for weevils) for 48 hours "
+     "to a week in a sealed jar, then store it airtight. Check jars twice a year, and don't keep it near flour or "
+     "birdseed."),
+    (r"\bstor\w*\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\bstor\w*\b|\bfreez\w*\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\bfreez\w*\b",
+     "Storing seeds: very dry first (big seeds snap rather than bend), then in a sealed glass jar or a zip bag inside "
+     "one, with a silica packet or a spoonful of dry rice, kept cool, dark and steady: a fridge is ideal, the freezer "
+     "works for well-dried seed (let the jar warm to room temperature before opening, so no water condenses). Label "
+     "everything with the variety and year."),
+    (r"\bdry\w*\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\bdry\w*\b",
+     "Drying seeds: spread them in a single layer on a plate, screen or paper plate (not paper towel for wet seeds), "
+     "somewhere airy and out of sun, stirring daily, for 1 to 3 weeks. They're dry when big seeds snap instead of "
+     "bending. Never in an oven or above about 95 F: it kills them."),
+    (r"\bseed (?:library|swap|bank)\b",
+     "Starting a seed library or swap: find a home for it (a library, a grange, a church, a cabinet with drawers by "
+     "crop), ask growers to donate open-pollinated seed with the variety, year and where it grew, package it in small "
+     "labelled envelopes, and ask borrowers to bring back seed from their harvest. Many states have rules about "
+     "seed labelling; your extension office or a local seed library can help."),
+    (r"\b(?:save|saving|keep\w*)\b[^?]*\bseed potato\w*\b|\b(?:save|saving)\b[^?]*\bpotato\w*\b[^?]*\b(?:seed|plant\w*)\b",
+     "Saving seed potatoes: from healthy plants only (no virus mottling or blight), keep egg-sized tubers from your "
+     "harvest, cure them 2 weeks, and store them cool (38 to 40 F), dark and humid over winter. In spring, chit them "
+     "in light to sprout. Replace with certified seed every few years, since viruses build up."),
+    (r"\b(?:save|saving|keep\w*)\b[^?]*\bgarlic\b",
+     "Saving garlic for planting: set aside the biggest, healthiest bulbs at harvest, cure them 2 to 4 weeks, and "
+     "store them cool and dry until fall. Break them into cloves just before planting and plant the largest ones; "
+     "bigger cloves grow bigger bulbs."),
+    (r"\bsweet potato\b[^?]*\bslips?\b|\bslips?\b[^?]*\bsweet potato\b",
+     "Sweet potato slips: in late winter, 6 to 8 weeks before planting out, half-bury a sweet potato from last year in "
+     "damp potting soil (or suspend it in water) somewhere warm, 75 to 80 F. Sprouts grow; when they're 6 to 8 inches "
+     "with leaves, twist them off, root them in water a week, and plant after frost when the soil is warm."),
+    (r"\bwinnow\w*\b|\bthresh\w*\b",
+     "Threshing and winnowing: thresh by putting dry pods or heads in a pillowcase or a tarp and stomping, beating "
+     "or rubbing them to break the seed loose. Winnow by pouring it slowly from one bucket to another in front of a "
+     "fan or a breeze: the light chaff blows away and the seed falls. Screens of two sizes sort the rest."),
+    (r"\beasiest\b[^?]*\bseeds?\b|\bseeds?\b[^?]*\beasiest\b",
+     "The easiest seeds to save: beans, peas, lettuce and tomatoes (they pollinate themselves, so they come true), "
+     "then peppers, and flowers like zinnias, marigolds and sunflowers. Leave squash, corn, carrots and brassicas for "
+     "later: they cross or take two years."),
+    (r"\blabel\w*\b[^?]*\bseeds?\b",
+     "Labelling saved seed: on each envelope or jar write the crop and variety, the year saved, where it grew, and a "
+     "note (how it did, how many plants it came from, any crossing risk). Pencil or permanent marker. Keep a notebook "
+     "or spreadsheet with the same, and a germination test date."),
+)
+
 RULES = (
     # a whole-turn sweep, 2026-12-03: these went to the model
     (r"\bhard cider\b|^(?![^?]*\b(?:vinegar|mulled|donuts?|doughnuts?|bread|cake)\b)[^?]*\b(?:brew\w*|ferment\w*)\b"
@@ -171,12 +275,13 @@ RULES = (
 
 def making_rule(words: str) -> Optional[str]:
     """Pure logic. The figure his words ask about: a batch's sugar (`brew_sugar`), else the first of `RULES` that
-    matches; None otherwise."""
+    matches (`SEEDS`, seed saving, ahead of
+    them); None otherwise."""
     said = str(words or "")
     brewed = brew_sugar(said)
     if brewed:
         return brewed
-    for pattern, answer in RULES:
+    for pattern, answer in SEEDS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

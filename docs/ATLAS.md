@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2474 files, 509,078 lines; 2474 files describe themselves; 26,240 of 26,386 classes and functions are documented.
+2475 files, 509,260 lines; 2475 files describe themselves; 26,242 of 26,388 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,069 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,189 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -464,7 +464,7 @@
 - `core/maintenance_manager.py`: Backs the Maintenance module (modules/maintenance/module.py) — recurring upkeep tracking for anything the user owns that needs it: vehicles, power equipment (mower, e-bike), appliances, the property itself, and tools. Same persisted-JSON pattern as core.journal_manager.JournalManager core.calendar_m
 - `core/maintenance_said.py`: His upkeep, asked in his words and answered from his maintenance records (a sixteenth live sweep, 2026-12-01: "when did I last change the truck's oil?" was "nothing about it in our conversations", "what maintenance is due?" asked him what kind he meant; and "I need to change the oil in the truck" ha
 - `core/make_next.py`: "What should I make next?" (Jarvis brainstorm, round 11: his businesses, from his own records): the workshop's products that sell, against what's on the shelf and what each one earns an hour, so the next build is the one that both runs out soonest and pays best.
-- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). `making_rule` answers by what his words ask: a batch of wine's, mead's or hard cider's sugar or honey for the gallons said (`brew_sugar`), and from `RULES` a sourdough starter's days
+- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A seed saving sweep (2026-12-12) put `SEEDS` ahead of `RULES`: fermenting tomato seed, biennials, corn, sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, cros
 - `core/map_share_actions.py`: Showing MIA's places on TAK apps on the local network (build plan step 14, DEC-0099; `docs/MAPS_AND_COMMS.md`), through the action contract (core/actions.py): `map.tak_share` sends each waypoint once as a Cursor on Target event over UDP multicast with a one-hop limit, so it never leaves the network 
 - `core/map_tile_cache.py`: Disk-backed cache for real basemap tiles — the actual "offline maps" imagery gui/widgets/tile_map_view.py renders, unlike gui/widgets/waypoint_map_canvas.py's schematic waypoint plot (which has no basemap imagery at all, by design — see that module's docstring).
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1147 files, 141,522 lines; 11,224 of 11,292 classes and functions documented
+1148 files, 141,584 lines; 11,226 of 11,294 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2079,6 +2079,7 @@
 - `tests/test_security_log.py`: The security log (core/security_log.py, docs/SECURITY.md step 3): devices said in words, events kept per account newest first, never a password; a sign-in from a new device and repeated wrong passwords alert the account's owner; and "sign out everywhere" ends every other session; a password or email
 - `tests/test_seed_check.py`: Seeds against the plan (core/seed_check.py): the crops his confirmed garden plans start in the next month, checked against the seeds he logged (pantry or inventory), said in the garden's weekly message when any have none logged. *(1 undocumented)*
 - `tests/test_seed_life.py`: How long his seeds keep (core/seed_life.py): each kind's usual span, his dated packets of it said good, worth a germination test or past it, a plural or another name for a crop understood ("broccoli sprouts" never Brussels sprouts), a packet naming two crops counted for both, a "packed for" year cou
+- `tests/test_seed_saving_sweep.py`: A seed saving sweep (2026-12-12): forty seed saving questions through whole turns; twenty-four had gone to the model, "how many plants do I need to save seeds?" was asked which crop for how many people, and "how do I start a seed library?" got the seed-starting lesson.
 - `tests/test_self_audit.py`: MIA's weekly self-audit (core/self_audit.py) and her best-practices series (core/practices.py), DEC-0108: what the code audit finds, what the interconnection audit finds and leaves out by design, the docs audit's task, the weekly run's report and tasks, and the series written from the principles and
 - `tests/test_self_knowledge.py`: What MIA can honestly say about herself (core/self_knowledge.py): grounded in real data, never guessed; and a question that only ends with something she has ("what's due in the greenhouse?") isn't one about her. `about_me` reports her real scale from the system map; `my_focus` reflects her Night Sch
 - `tests/test_self_merges.py`: MIA's own changes going in on Claude's pass, the daily summary and the Undo (core/self_merges.py, DEC-0225).
