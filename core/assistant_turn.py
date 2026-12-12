@@ -3980,6 +3980,25 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) use a jointer|how (?:do|can|should) (?:i|we) (?:use a planer without|prevent|stop|avoid) snipe"
                               r"|how (?:do|can|should) (?:i|we) use a table saw safely|how (?:do|can|should) (?:i|we) cut a (?:perfect |tight )?45(?: degree)? miter"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # a small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model);
+    # core/money_rules.BOOKS decides, tax rules for the US only
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|should|can) (?:i|we) (?:keep|do) (?:the )?books(?: for (?:my |our |a )?(?:small )?business)?|what(?:'s| is) cost of goods sold"
+                              r"|how (?:do|should|can) (?:i|we) calculate (?:the )?cost of goods sold|how (?:do|should|can) (?:i|we) track inventory(?: for (?:my )?crafts)?"
+                              r"|what (?:business )?expenses can (?:i|we) deduct|can (?:i|we) deduct (?:my |the |our )?(?:shop|workshop|tools|mileage(?: to (?:the )?markets?)?|home office)"
+                              r"|what(?:'s| is) the standard mileage rate|how (?:do|should|can) (?:i|we) track (?:my )?mileage"
+                              r"|should (?:i|we) have a separate (?:bank )?account for (?:my |our |the )?business|what(?:'s| is) a sole proprietorship"
+                              r"|what(?:'s| is) a dba|how (?:do|should|can) (?:i|we) register (?:a|my|our) business name|do (?:i|we) need an ein"
+                              r"|what(?:'s| is) (?:a )?schedule c|what are quarterly estimated taxes|what(?:'s| is) a 1099[- ]?k"
+                              r"|do (?:i|we) (?:have|need) to report (?:my )?etsy income|is my hobby a business|what(?:'s| is) the hobby loss rule"
+                              r"|how (?:do|should|can) (?:i|we) collect sales tax online|does etsy collect sales tax(?: for (?:me|us))?"
+                              r"|what(?:'s| is) a resale certificate|how (?:do|should|can) (?:i|we) buy supplies tax[- ]free"
+                              r"|what receipts should (?:i|we) keep|how long should (?:i|we) keep (?:my )?business records"
+                              r"|what(?:'s| is) depreciation|should (?:i|we) depreciate a (?:big|large|expensive) (?:tool|machine)|what(?:'s| is) section 179"
+                              r"|how (?:do|should|can) (?:i|we) pay (?:myself|ourselves) from (?:my|our|the) business|what(?:'s| is) (?:a )?profit margin"
+                              r"|how (?:do|should|can) (?:i|we) figure (?:out )?(?:my|our) hourly rate|how (?:do|should|can) (?:i|we) read a profit and loss(?: statement)?"
+                              r"|what(?:'s| is) a break[- ]?even(?: point)?|should (?:i|we) hire an accountant"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

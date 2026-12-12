@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Bookkeeping and taxes sweep (2026-12-12):** 40 questions on a small maker's books, deductions, registration
+  and sales tax; 36 had gone to the model, now 40/40 in code (money_rules `BOOKS` first; tax rules US-only, else
+  `_BOOKS_ELSE`; yearly-changing figures like the mileage rate and the 1099-K threshold never said as fixed; the
+  Section 179 small-item figure in his currency). `tests/test_bookkeeping_sweep.py`.
 - **Joinery and furniture sweep (2026-12-12):** 40 questions on joints, glue-ups, furniture builds and the
   machines; 34 had gone to the model, now 40/40 in code (craft_rules `JOINERY` first; furniture answers point to
   "materials for a bookshelf" and "cut list:"; biscuit, Domino and drawer rows kept narrow; the table row leaves

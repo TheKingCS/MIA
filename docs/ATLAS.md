@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2583 files, 537,873 lines; 2583 files describe themselves; 27,662 of 27,808 classes and functions are documented.
+2584 files, 538,157 lines; 2584 files describe themselves; 27,668 of 27,814 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 303,198 lines; 13,572 of 13,650 classes and functions documented
+949 files, 303,388 lines; 13,573 of 13,651 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -545,7 +545,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A market sweep (2026-12-12) put `MARKET` before everything: selling at an honor stand, a CSA, finding and keeping customers, pricing produce, a market's booth, cards and the cash float (`_float`, in his 
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A bookkeeping sweep (2026-12-12) put `BOOKS` first of all: a small maker's books, cost of goods, inventory, deductions, mileage, a separate account, a sole proprietor, a DBA, an EIN, Schedule C, a 1099-K
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1212 files, 148,166 lines; 11,646 of 11,714 classes and functions documented
+1213 files, 148,260 lines; 11,651 of 11,719 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1325,6 +1325,7 @@
 - `tests/test_best_sellers.py`: "What's my best-selling product?" by units sold from the ledger's product sales (core/money_periods.best_sellers, the live sweep 2026-11-26: it had been judged by what's in stock).
 - `tests/test_bicycle_cart_sweep.py`: A bicycle and cart sweep (2026-12-12): forty bike repair, riding, trailer, wheelbarrow and garden cart questions through whole turns; thirty-seven had gone to the model.
 - `tests/test_bleach_for_water.py`: How much bleach makes water safe to drink, by voice (bleach_for_water): the EPA's dose worked out in code (core/eng_calcs.py), the water read in gallons, liters or quarts, the strength when he says it, both common strengths when he doesn't, a strength that isn't for drinking water refused, and "how 
+- `tests/test_bookkeeping_sweep.py`: A bookkeeping and taxes sweep (2026-12-12): forty questions on a small maker's books, deductions, registration and sales tax through whole turns; thirty-six had gone to the model.
 - `tests/test_boot_sound.py`: Unit tests for core.boot_sound — pure synthesis logic, no audio hardware/I/O involved; also the six startup sounds to choose from and the Settings choice that picks one (or Off) (see that module's docstring for why real playback can't be verified in this dev sandbox). write_boot_sound_wav() is exerc
 - `tests/test_boss_battles.py`: Boss battles (DEC-0028): every debt is a boss (max HP is the highest balance seen, payments are hits, interest heals it), and any mission can be made into one (its objectives are its HP); and the same by voice (core/assistant_game_actions.py).
 - `tests/test_brand_kit.py`: His brand kit (core/brand_kit.py): set in parts, a post's text checked (length per platform, his banned words, the logo from the studio's log), and his lore kept in his words, reused only when he cleared it.

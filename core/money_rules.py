@@ -2,7 +2,12 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A market sweep
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A bookkeeping sweep
+(2026-12-12) put `BOOKS` first of all: a small maker's books, cost of goods, inventory, deductions, mileage, a
+separate account, a sole proprietor, a DBA, an EIN, Schedule C, a 1099-K, Etsy income and sales tax, a hobby, a
+resale certificate, records, depreciation and Section 179 (`_min_item`, its figure in his currency), paying
+yourself, margin, an hourly rate, a P&L, break-even and an accountant (tax rules for the US only, else
+`_BOOKS_ELSE`). A market sweep
 (2026-12-12) put `MARKET` before everything: selling at an honor stand, a CSA, finding and keeping customers, pricing
 produce, a market's booth, cards and the cash float (`_float`, in his currency), display, restaurants, stores,
 wholesale, a craft fair, an email list and Instagram, a name, a logo, product photos, selling online and shipping, a
@@ -155,6 +160,171 @@ def _float(context, said: str = "") -> str:
             "two smallest notes (most people pay with a bigger one), in a locked box or an apron that stays on "
             "you. Price in round numbers (whole or half amounts, tax included) so change is easy, count the float "
             "before and after, and take cards too: many shoppers carry no cash.")
+
+
+_BOOKS_ELSE = ("Tax and business-registration rules are your country's: its tax office's guide for the self-employed "
+               "has them, and a local accountant can check your case.")
+
+
+def _min_item(context, said: str = "") -> str:
+    """Section 179 and the small-item rule, the figure through `core.region.money` (US only)."""
+    from core.region import country_of, money
+
+    try:
+        country = country_of(context)
+    except Exception:  # noqa: BLE001
+        country = ""
+    if country != "US":
+        return _BOOKS_ELSE
+    return ("Section 179 (US) lets a business deduct the whole cost of equipment (a tool, a machine, a computer) in the "
+            "year it's bought and put to use, instead of depreciating it over years, up to your business's profit. "
+            f"Smaller items, up to about {money(2500, ',.0f')} each, can simply be expensed under the de minimis rule. "
+            "Deducting it all now lowers this year's tax; spreading it helps more if your income will rise. If you sell "
+            "the tool later, some of that deduction comes back as income. Ask an accountant for a big purchase.")
+
+
+# A small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model), checked first. The
+# money sense is everyone's; tax rules are said for the US only (`_us_rule`), else `_BOOKS_ELSE`, and a figure that
+# changes yearly is never said as fixed.
+BOOKS = (
+    (r"\b(?:keep|do|set up)\b[^?]*\b(?:books|bookkeeping|accounts)\b|\bbookkeeping\b",
+     "Keeping the books for a small business: a separate bank account and card for it, every sale and every expense "
+     "written down the week it happens (date, who, what, amount, which category), receipts kept (a photo is fine), and "
+     "a monthly look at income, expenses and profit. A spreadsheet or a simple app does it; Wave is free, QuickBooks "
+     "and others cost. I keep your workshop's sales and costs: ask \"how's the business doing?\" for the month."),
+    (r"\bcost of goods(?: sold)?\b|\bcogs\b",
+     "Cost of goods sold (COGS) is what the things you sold cost you to make: materials, packaging, and the share of "
+     "supplies each piece used, but not your tools, booth fees or advertising (those are expenses). For a year: "
+     "inventory at the start, plus materials bought, minus inventory at the end. Sales minus COGS is your gross "
+     "profit, the money left to pay your other costs and you."),
+    (r"\b(?:track|keep track of|count|manage)\w*\b[^?]*\binventory\b|\binventory\b[^?]*\b(?:track|crafts?|goods)\b",
+     "Tracking inventory for crafts: a list of every finished piece (name, materials cost, price, where it is: home, "
+     "a shop on consignment, listed online), and of your materials by what you paid. Count it all at year's end for "
+     "the taxes. Mark each piece sold the day it sells, including at markets. I keep your workshop's goods and "
+     "what's on hand: ask \"what do I have on hand?\"."),
+    (r"\bdeduct\w*\b[^?]*\b(?:shop|workshop|home office|studio|part of my house)\b",
+     _us_rule("Deducting your shop (US): a space used regularly and only for the business (a separate shop building, or "
+              "a room used for nothing else) can be deducted: the simplified way is a set amount a square foot up to "
+              "300 sq ft, or the actual share of rent or mortgage interest, utilities, insurance and repairs by its "
+              "share of the floor area. A shared space (the garage you also park in) doesn't count. A separate shop "
+              "building's own costs are business costs.", _BOOKS_ELSE)),
+    (r"\bdeduct\w*\b[^?]*\btools?\b|\btools?\b[^?]*\bdeduct\w*\b",
+     _us_rule("Deducting tools (US): yes, tools bought for the business are deductible: small ones expensed in the year "
+              "you buy them, a big one either depreciated over years or written off at once (ask about Section 179). "
+              "A tool you also use at home: only the business share. Keep the receipt and note what it's for.",
+              _BOOKS_ELSE)),
+    (r"\bstandard mileage\b|\bmileage rate\b",
+     _us_rule("The standard mileage rate (US) is set by the IRS each year (it has been around 65 to 70 cents a mile "
+              "lately): look up this year's on irs.gov. You deduct business miles times the rate, instead of the "
+              "car's actual costs, plus parking and tolls. Commuting to a regular job doesn't count; driving to markets, "
+              "suppliers, the post office for orders and to customers does.", _BOOKS_ELSE)),
+    (r"\b(?:deduct\w*|claim\w*|write off)\b[^?]*\b(?:mileage|miles|driving|gas)\b",
+     _us_rule("Mileage to markets (US): yes, driving for the business (to markets and fairs, to buy supplies, to ship "
+              "orders, to deliver) is deductible, at the IRS standard mileage rate for the year or by the car's "
+              "actual costs times its business share. Keep a log: date, where, why, and the miles.", _BOOKS_ELSE)),
+    (r"\b(?:track|log|record|keep)\w*\b[^?]*\bmileage\b|\bmileage log\b",
+     "Tracking mileage: a log written at the time (a notebook in the car or an app), each trip with the date, where "
+     "to and from, why (market, supplies, shipping) and the miles, plus the odometer at the start and end of the "
+     "year. A log made up later won't stand up. Business trips only; commuting doesn't count."),
+    (r"\bseparate\b[^?]*\b(?:bank )?account\b|\bbusiness (?:bank )?account\b",
+     "A separate bank account for the business: yes, even as a sole proprietor. Every sale goes in, every business "
+     "cost comes out, and you pay yourself by transfer: the books almost keep themselves, taxes are easy to show, "
+     "and an LLC needs it to keep its protection. A free checking account is enough to start; a separate card for "
+     "business buys helps too."),
+    (r"\bsole proprietor\w*\b",
+     _us_rule("A sole proprietorship (US) is the default: you and the business are the same, so there's nothing to "
+              "file to start (beyond local licenses and a DBA if you use a business name). Profit goes on your own "
+              "taxes (Schedule C), with self-employment tax. It's simple and cheap; the catch is that your own "
+              "property isn't protected from the business's debts or a lawsuit, which is what an LLC and insurance "
+              "are for.", _BOOKS_ELSE)),
+    (r"\bdba\b|\bdoing business as\b|\bregister\w*\b[^?]*\bbusiness name\b|\bassumed (?:business )?name\b",
+     _us_rule("A DBA (\"doing business as\", or assumed name) lets you trade under a name that isn't your own (\"Creek "
+              "Hollow Woodworks\" rather than your name). Register it with your county clerk or your state (it "
+              "varies), usually for a small fee; a bank needs it to open an account in that name. An LLC registers "
+              "its name when it forms. A DBA gives no legal protection.", _BOOKS_ELSE)),
+    (r"\bein\b|\bemployer identification\b",
+     _us_rule("An EIN (US) is the business's tax number. A sole proprietor with no employees doesn't need one (your "
+              "Social Security number works), but it's free from irs.gov in minutes and keeps your SSN off forms you "
+              "give to shops and wholesale buyers. You need one with employees, a multi-member LLC, a corporation, or "
+              "some retirement plans; many banks want one for a business account.", _BOOKS_ELSE)),
+    (r"\bschedule c\b",
+     _us_rule("Schedule C (US) is the form a sole proprietor or one-member LLC files with their Form 1040: income from "
+              "sales at the top, then cost of goods sold and expenses by category (supplies, advertising, car, fees, "
+              "the shop), and the profit or loss at the bottom, which goes on your income and Schedule SE for "
+              "self-employment tax. Keep your books in its categories and it's quick to fill in.", _BOOKS_ELSE)),
+    (r"\b1099[- ]?k\b",
+     _us_rule("A 1099-K (US) is the form payment platforms (Etsy, PayPal, Square, Stripe) send you and the IRS showing "
+              "the gross payments they handled for you, before fees and refunds. The threshold that triggers one has "
+              "changed several times; either way, all your business income is taxable whether you get a form or "
+              "not. Report the gross on Schedule C and deduct the fees and refunds as expenses.", _BOOKS_ELSE)),
+    (r"\b(?:report|declare|pay tax\w* on)\b[^?]*\b(?:etsy|online|market|craft|side)\b[^?]*\bincome\b|\b(?:etsy|craft) income\b",
+     _us_rule("Reporting Etsy income (US): yes, all of it, whether or not Etsy sends a 1099-K. As a business it goes "
+              "on Schedule C: gross sales, minus Etsy's fees, shipping, materials and other costs; self-employment "
+              "tax applies once your profit passes the yearly threshold. Etsy's sales tax collected for the states "
+              "isn't your income. Download Etsy's yearly CSV reports for your books.", _BOOKS_ELSE)),
+    (r"\bhobby loss\b|\bhobby\b[^?]*\bbusiness\b|\bbusiness\b[^?]*\bhobby\b",
+     _us_rule("Hobby or business (US): the IRS looks at whether you run it to make a profit: keeping proper books, "
+              "acting like a business (pricing, marketing, a separate account), the time you spend, and whether it "
+              "makes a profit in some years (profit in 3 of 5 years makes it presumed a business). A business deducts "
+              "its losses; a hobby's income is still taxed but its expenses can't be deducted. Run it like a business "
+              "and keep the records that show it.", _BOOKS_ELSE)),
+    (r"\betsy\b[^?]*\bsales tax\b|\bsales tax\b[^?]*\betsy\b",
+     _us_rule("Etsy and sales tax (US): Etsy collects and pays the sales tax on Etsy orders to every state that has one, "
+              "as a marketplace facilitator, so for those sales you don't. Sales outside Etsy (markets, your own "
+              "website, in person) are yours: a seller's permit in your state and its tax collected at markets. "
+              "Some states still want you registered even when Etsy remits.", _BOOKS_ELSE)),
+    (r"\bsales tax\b[^?]*\bonline\b|\bonline\b[^?]*\bsales tax\b",
+     _us_rule("Sales tax online (US): marketplaces (Etsy, Amazon, eBay) collect it for you. On your own website, you "
+              "collect your home state's tax from buyers there (with a seller's permit), and another state's only "
+              "once you pass that state's threshold of sales into it (often about 100,000 dollars or 200 orders a "
+              "year). Shopify, Square Online and others can calculate it at checkout.", _BOOKS_ELSE)),
+    (r"\bresale (?:certificate|permit|license)\b|\b(?:buy|purchase)\w*\b[^?]*\b(?:supplies|materials)\b[^?]*\btax[- ]free\b|\btax[- ]free\b[^?]*\b(?:supplies|materials)\b",
+     _us_rule("A resale certificate (US) lets you buy materials that become part of what you sell (wood for a "
+              "board, wax and wicks for candles, packaging) without paying sales tax, since your customer pays it "
+              "when you sell. You need your state's seller's permit first; then give the supplier your state's form. "
+              "Tools, sandpaper and anything you use up yourself aren't covered: you pay tax on those.", _BOOKS_ELSE)),
+    (r"^(?![^?]*\bfarms?\b)[^?]*(?:\b(?:receipts?|records?)\b[^?]*\b(?:keep|save)\b)|^(?![^?]*\bfarms?\b)[^?]*(?:\b(?:keep|save)\b[^?]*\b(?:receipts?|records)\b|\bhow long\b[^?]*\brecords\b)",
+     _us_rule("Business records (US): keep receipts for every expense (what, when, the business reason), your sales "
+              "records and platform reports, bank statements, the mileage log and inventory counts. Keep them at least "
+              "3 years after you file the return (6 if income was underreported by a lot, 7 for a bad-debt or "
+              "worthless-property claim), and records for a tool or building until 3 years after you sell it. Photos "
+              "of receipts are fine.", _BOOKS_ELSE)),
+    (r"\bsection 179\b|\b(?:depreciate|write off)\b[^?]*\b(?:big|large|expensive)\b[^?]*\b(?:tool|machine|equipment)\b", _min_item),
+    (r"\bdepreciat\w*\b",
+     _us_rule("Depreciation (US) spreads a big purchase's cost (a lathe, a sawmill, a truck, a shop building) over the "
+              "years it's used, a deduction each year, because it lasts. Tools and equipment usually over 5 to 7 "
+              "years, buildings 39. Instead, Section 179 or bonus depreciation can take it all in the first year. "
+              "Small purchases are simply expensed.", _BOOKS_ELSE)),
+    (r"\bpay (?:myself|yourself)\b|\bowner'?s draw\b",
+     "Paying yourself from a small business: as a sole proprietor or one-member LLC you take an owner's draw, a "
+     "transfer from the business account to your own, not a paycheck; you're taxed on the profit whether you take "
+     "it or not. Leave enough in for taxes (a quarter to a third of profit), materials and a cushion, then pay "
+     "yourself a set amount on a set day. Your hours times a wage is the real test of the price."),
+    (r"\bprofit margin\b|\bmargin\b[^?]*\bprofit\b",
+     "Profit margin is the share of each sale you keep: (price minus cost) divided by price. A board that sells for "
+     "100 and costs 40 in materials and fees has a 60% gross margin; take out your other costs and your time for the "
+     "net margin. Handmade goods want about 50 to 70% gross margin at retail to leave room for wholesale at half."),
+    (r"\bhourly (?:rate|wage)\b|\bper hour\b[^?]*\b(?:charge|make|earn)\b",
+     "Figuring your hourly rate: decide what you want to earn in a year, add the business's yearly costs, and divide "
+     "by the hours you can actually sell or make in a year (not 40 a week: some go to marketing, markets and admin). "
+     "Then check each product: (price minus materials and fees) divided by the hours it takes is what it pays you an "
+     "hour. If that's too low, raise the price, make it faster, or drop it."),
+    (r"\bprofit and loss\b|\bp ?(?:&|and) ?l\b|\bincome statement\b",
+     "Reading a profit and loss statement: sales at the top; minus cost of goods sold gives gross profit (and gross "
+     "margin); minus the other expenses (fees, booth, shipping, advertising, tools, car) gives net profit. Compare it "
+     "month to month and with last year: which products and markets carry you, and which costs grew. Ask \"how's "
+     "the business doing?\" and I'll read yours from your workshop's records."),
+    (r"\bbreak[- ]?even\b",
+     "Break-even is where sales just cover costs. Break-even units = fixed costs (booth fees, insurance, the shop, "
+     "tools) divided by what each piece leaves after its own cost (price minus materials and fees). A market with a "
+     "60 booth fee, selling spoons at 30 that cost 8 to make: 60 / 22, about 3 spoons to break even; everything after "
+     "is profit."),
+    (r"\b(?:hire|need|get|use)\b[^?]*\baccountant\b|\b(?:cpa|bookkeeper)\b",
+     "Hiring an accountant: worth it for the first year's setup (structure, what to deduct, quarterly taxes), when "
+     "you add employees or form an LLC, after a big equipment purchase, or once the taxes take more of your time than "
+     "they'd cost. Keep the books yourself and have an accountant check and file once a year: it's usually cheaper "
+     "than the mistakes. An enrolled agent or a CPA who works with small businesses."),
+)
 
 
 # Selling at a farm stand, a market or a fair, and finding customers (a market sweep, 2026-12-12: 36 of 40 went to
@@ -836,11 +1006,12 @@ RULES = (
 
 
 def money_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for the budget and his country. The rule his words ask about (`MARKET`, selling at a farm stand,
+    """Pure logic but for the budget and his country. The rule his words ask about (`BOOKS`, a maker's books and
+    taxes, first, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in MARKET + LOCAL + RULES:  # selling at a stand or market, then a homestead's rules first (2026-12-12)
+    for pattern, answer in BOOKS + MARKET + LOCAL + RULES:  # selling at a stand or market, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None
