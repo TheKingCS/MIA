@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Maker business sweep (2026-12-12):** 40 questions on growing a maker business; 37 had gone to the model. New
+  `GROWTH` table in core/money_rules.py (after `ONLINE`) and a route; a quote and an LLC stay the Small business
+  basics lessons. "When should I raise prices?" now gets when-to advice instead of the hourly-rate check; worth
+  seeing on the PC whether Zac wants his own numbers there too. tests/test_maker_business_sweep.py.
 - **Online shop sweep (2026-12-12):** 40 questions on running an Etsy shop; 38 had gone to the model. New `ONLINE`
   table in core/money_rules.py (after `SHIPPING`) and a route; Etsy's fees and what sells stay craft_rules'. A
   deposit row needs custom work or an order so a security or bank deposit stays out. tests/test_online_shop_sweep.py.

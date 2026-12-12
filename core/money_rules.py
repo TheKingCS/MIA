@@ -2,7 +2,11 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). An online shop
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A maker business
+sweep (2026-12-12) put `GROWTH` after `ONLINE`: batching, working faster, time, burnout, hours, quitting a job,
+scaling, hiring and an apprentice, teaching and pricing classes, galleries, consignment, wholesale, line sheets and
+a minimum (`_wholesale_min`, in his currency), commissions and a contract, protecting designs, insurance, goals, a
+plan, what earns and what to stop, raising prices, the holiday rush and slow season, press and juried shows. An online shop
 sweep (2026-12-12) put `ONLINE` after `SHIPPING`: listing titles, tags and search, descriptions, photos, video, ads,
 Etsy's fees (`_etsy_fees`, craft_rules' answer), the first sale, reviews and a bad one, setting up and naming a
 shop, the About section, listing often, renewing, Star Seller (`_star_seller`), vacation mode, sales and coupons,
@@ -504,6 +508,146 @@ ONLINE = (
      "Selling digital downloads (plans, patterns, printables): make it once, sell it many times, no shipping. Your "
      "build plans with a cut list and clear drawings sell well to woodworkers. Clear photos of the finished piece, an "
      "honest skill level, and a PDF that prints well. Price low (often a few to twenty or so) and make many."),
+)
+
+def _wholesale_min(context, said: str = "") -> str:
+    """A wholesale minimum, its figures in his currency (core.region.money)."""
+    from core.region import money
+
+    return (f"A wholesale minimum: often {money(150, ',.0f')} to {money(300, ',.0f')} for a first order and less for "
+            "reorders, or a set number of each piece (6 or 12). High enough that packing and invoicing one order is "
+            "worth your time; low enough that a small shop will try you. Put it on your line sheet.")
+
+
+# Growing a maker business (a maker business sweep, 2026-12-12: 37 of 40 went to the model), checked after
+# `ONLINE`: batching, time, burnout, quitting a job, scaling and help, teaching classes, galleries and consignment,
+# wholesale, line sheets and a minimum (`_wholesale_min`), commissions, protecting designs, insurance, goals and a
+# plan, what earns and what to stop, raising prices, the busy and slow seasons, press and big shows. A quote and an
+# LLC stay the Small business basics course's lessons.
+GROWTH = (
+    (r"\bbatch\w*\b[^?]*\b(?:work|making|production|pieces)\b|\bbatch work\b",
+     "Batching: make several of a piece at once, doing each step for all of them before the next (cut all the "
+     "boards, then glue all, then sand all, then finish all). Setups are done once, you get fast at each step, and "
+     "drying time overlaps. Batches of 5 to 20 suit most small shops. Keep one or two one-offs going for interest."),
+    (r"\b(?:make|making|work|working)\b[^?]*\bfaster\b[^?]*\b(?:shop|studio|workshop)\b",
+     "Making things faster: time each step once and attack the slowest; batch; build jigs and templates for anything "
+     "you make often; keep tools sharp and set up where you use them; buy material already closer to size; and "
+     "design pieces with fewer steps. Faster is how handmade pays."),
+    (r"\b(?:manage|plan)\w*\b[^?]*\btime\b[^?]*\bmaker\b|\btime management\b",
+     "Time as a maker: block the week (making days, a selling and admin morning, a photo and listing afternoon), "
+     "keep making time protected from email, and track hours on a few pieces so you know what they really take. "
+     "Ask me to log hours on a piece and I'll keep it in your workshop's records."),
+    (r"\bbalance\b[^?]*\bmaking\b[^?]*\bselling\b",
+     "Balancing making and selling: most makers find selling (photos, listings, messages, markets, packing) takes "
+     "as much time as making. Plan it in: a set time each week for it, batching that too (photograph a batch, list "
+     "it in one sitting). If you only make, nothing sells; if you only sell, you run out."),
+    (r"\bburn(?:ed)?[- ]?out\b",
+     "Avoiding burnout as a maker: set hours and stop at them, say no to custom work you don't want, price so you "
+     "aren't working twice as much for the same money, take real days off, and keep one thing you make just for "
+     "joy. When it stops being fun for weeks, change something: fewer products, higher prices, or less selling."),
+    (r"\bhow many hours\b[^?]*\b(?:business|shop)\b",
+     "Hours on the business: as many as you can keep up steadily alongside the rest of life; 10 to 20 a week as a "
+     "side business, 40 or more full time. Steady beats bursts. Track them for a month to see what the business "
+     "actually pays per hour."),
+    (r"\bquit\b[^?]*\bjob\b",
+     "Quitting a job for the business: when the business has paid steadily for a year or so at a level near what you "
+     "need, you have 6 to 12 months of living costs saved, you know how you'll cover health care, and the work is "
+     "limited by your hours, not by demand. Going part time first is a safer step."),
+    (r"\bscal(?:e|ing)\b[^?]*\b(?:business|shop)\b|\bgrow\b[^?]*\b(?:my|our|the|a) (?:maker |craft )?business\b",
+     "Scaling a maker business: raise prices first (it's the cheapest growth), then make faster (batches, jigs, "
+     "better tools), then add products made from the same setups, then more places to sell (wholesale, a second "
+     "market), and only then help. Grow what already sells and earns."),
+    (r"\bhire\b[^?]*\b(?:help|employees?|staff|an? (?:assistant|helper))\b",
+     "Hiring help: when you turn down work you'd like, and the work that could be handed off (sanding, finishing, "
+     "packing, photos, bookkeeping) eats your best hours. Start with a contractor or part-time help on one task. "
+     "Employees bring payroll, taxes and insurance; look up your local rules before hiring anyone."),
+    (r"\bapprentices?\b",
+     "An apprentice: a good fit when you like teaching, have steady work to share and the time to train. Set the "
+     "terms plainly (hours, pay or the trade, what they'll learn, safety rules), and check the law where you are: in "
+     "many places an unpaid apprentice doing real work counts as an employee."),
+    (r"\bteach\w*\b[^?]*\b(?:class|classes|workshops?)\b|\b(?:class|workshop)\b[^?]*\bteach\w*\b",
+     "Teaching a class: one project people finish and take home in the time (2 to 4 hours, or a weekend), a small "
+     "group (4 to 8), materials cut and ready, tools enough for all, safety rules up front, and a written handout. "
+     "Practice it on friends first. Liability insurance and a signed waiver are worth having before strangers use "
+     "your tools."),
+    (r"\bcharge\b[^?]*\b(?:class|classes|workshop)\b|\b(?:class|workshop)\b[^?]*\b(?:charge|price|cost)\b",
+     "Pricing a class: materials for each person, plus your time (prep, teaching and cleanup, at your hourly rate), "
+     "plus the space and insurance, divided by the people, then compare with classes nearby. A good class often "
+     "brings in more per hour than making, and the students become buyers."),
+    (r"\b(?:into|in) a galler(?:y|ies)\b|\bgaller(?:y|ies)\b[^?]*\b(?:sell|show|carry|take)\w*\b[^?]*\b(?:work|art|pieces?)\b",
+     "Getting into a gallery: visit and see if your work fits what they show, then ask how they take submissions "
+     "(usually a short email with 5 to 10 good photos, prices and a line about you). Galleries usually take 40 to 60% "
+     "on consignment, so your retail price has to allow for it, and must match your own shop's price."),
+    (r"\bconsign\w*\b",
+     "Consignment: a shop shows your work and pays you when it sells, keeping a share (often 30 to 50%, 40% is "
+     "common). You keep owning it until then. Get a written agreement (the split, when they pay, who pays for damage "
+     "or theft, how long it stays), keep a list of every piece left, and check in monthly. Say \"consigned 3 boards to "
+     "the gift shop\" and I'll keep track."),
+    (r"\bwholesale minimum\b|\bminimum\b[^?]*\bwholesale\b",
+     _wholesale_min),
+    (r"\bline sheets?\b",
+     "A line sheet is a one- or two-page catalog for shops: a photo of each piece, its name or number, size, wholesale "
+     "price and suggested retail, your minimum order, how long orders take, payment and shipping terms, and your "
+     "contact details. Make it as a simple PDF in a document or design app, and update it each season."),
+    (r"\bwholesale\b[^?]*\bstores?\b|\bsell\w*\b[^?]*\bto (?:stores|shops|retailers)\b",
+     "Selling wholesale to stores: price it at about half your retail price (so your retail must allow that), make a "
+     "line sheet and a minimum order, then visit or email shops whose customers fit your work, with a sample if you "
+     "can. Start with two or three nearby. Terms: payment up front for a first order, net 30 after that."),
+    (r"\b(?:get|find|land)\b[^?]*\bcommissions?\b",
+     "Getting commissions: show custom work you've done (photos with the story), say plainly that you take it and "
+     "how (your shop, social posts, cards at markets), and tell past buyers. Interior designers, builders and "
+     "restaurants are good sources for larger pieces."),
+    (r"\bcontract\b[^?]*\bcustom\b|\bcustom\b[^?]*\bcontract\b",
+     "A contract for custom work: yes, even a short one: what you'll make (size, materials, a sketch), the price, the "
+     "deposit and when the rest is due, the timeline, how many changes are included, what happens if they cancel, "
+     "and that natural materials vary. Both of you sign or agree by email."),
+    (r"\b(?:copyright|protect)\w*\b[^?]*\bdesigns?\b|\bcopied\b[^?]*\bdesign\b|\bdesign\b[^?]*\bcopied\b",
+     "Protecting designs: in most countries a drawing, pattern or artwork is copyrighted as soon as you make it, but "
+     "a useful object's shape (a chair, a board) usually isn't, unless you register a design right or patent, which "
+     "costs more than most small makers spend. Your name, photos, descriptions and plans are yours: if someone copies "
+     "those, report it to the platform (Etsy and others have an IP report form). Mostly, a brand and being first "
+     "protect you best."),
+    (r"\bproduct liability\b|\bbusiness insurance\b|\binsurance\b[^?]*\bbusiness\b",
+     "Business insurance for a maker: general liability (if someone is hurt at your booth or by a product; many "
+     "markets require it), product liability (if something you made hurts someone: a cutting board, a toy, a "
+     "candle), and cover for your tools and stock, since home insurance often excludes a business. Craft-business "
+     "policies bundle these at a small yearly cost; ask an agent."),
+    (r"\bgoals?\b[^?]*\bbusiness\b",
+     "Business goals: one for money (a monthly sales or profit figure), one for growth (a new market, wholesale, a "
+     "product), and one for you (hours, days off). Make each measurable, with a date, and look at them monthly. "
+     "Ask \"how's the business doing?\" and I'll show this month's numbers."),
+    (r"\bbusiness plan\b",
+     "A business plan for a maker, a few pages: what you make and for whom, where you'll sell it, your prices and "
+     "costs, how much you need to make a month, what you'll need to buy (tools, insurance, booth fees), and your "
+     "goals for the year. Write it for yourself first; a bank or grant wants more numbers."),
+    (r"\b(?:which|what) products?\b[^?]*\bmake money\b|\btrack\b[^?]*\bproducts?\b[^?]*\bmoney\b",
+     "Which products earn: for each, the price, materials, hours and fees, giving profit per piece and per hour; then "
+     "how many sold. A popular piece that pays little an hour may be worth less than a slow one that pays well. Ask "
+     "\"what's my best seller?\" for your own numbers."),
+    (r"\b(?:what|which \w+) to stop making\b|\bdecide\b[^?]*\bstop making\b",
+     "What to stop making: anything that earns little per hour and doesn't bring buyers in, anything you dread "
+     "making, and slow sellers taking shelf space. Raise its price first; if it still doesn't sell, retire it."),
+    (r"\braise\b[^?]*\bprices?\b|\bprice increase\b",
+     "Raising prices: raise them when you sell out, have a waiting list, your costs went up, or you're working for "
+     "less than you'd accept an hour. Do it once a year or with new work, 10 to 20% at a time, without apologizing. "
+     "Tell regulars ahead and give them a last chance at the old price. Most buyers don't notice, and some leave; "
+     "you need fewer sales for the same money."),
+    (r"\bholiday rush\b|\bbusy season\b",
+     "The holiday rush: build stock from late summer, set cut-off dates for custom orders and shipping and post them, "
+     "lengthen processing time in December, keep boxes and supplies stocked, and keep the easy gifts (small, "
+     "ready-made) up front. Plan your rest for January."),
+    (r"\bslow season\b",
+     "The slow season: build stock and new designs, photograph and list, fix tools and the shop, take classes, plan "
+     "next year's markets, and do the books. A small sale or new collection keeps buyers in touch. Save some of the "
+     "busy months' money for it."),
+    (r"\bpress coverage\b|\b(?:get|in) the (?:press|news|paper)\b|\bmedia coverage\b",
+     "Getting press: local first: newspapers, radio, magazines and blogs love a local maker with a story. Send a short "
+     "email with the story (what's new or unusual), 3 good photos, and how to reach you. Holidays and events are good "
+     "hooks. Keep a page with your story and photos ready to send."),
+    (r"\bbooth\b[^?]*\b(?:big|large|major)\b[^?]*\b(?:show|fair)\b|\bjuried\b",
+     "Getting into a big show: most are juried: you apply months ahead with 3 to 5 photos of your work and one of your "
+     "booth, and a fee. Jurors look for consistent, original work and a clean booth, so photograph both well. Do "
+     "smaller shows first to practice your booth and stock levels."),
 )
 
 # A small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model), checked first. The
@@ -1330,11 +1474,11 @@ RULES = (
 
 def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
-    a maker's goods, first, then `ONLINE`, running an online shop, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
+    a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in SHIPPING + ONLINE + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
+    for pattern, answer in SHIPPING + ONLINE + GROWTH + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None
