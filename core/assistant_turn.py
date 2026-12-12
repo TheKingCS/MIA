@@ -4040,6 +4040,10 @@ _OWN_TOOLS = (
                              r"\s*[?.!]*\s*$", re.I), True),
     # a gravity sand filter from a drum or a bucket (core/water_filter.rig_filter, DEC-0310 S5), only when it answers
     ("rig_filter", re.compile(r"^[^?]{0,160}\b(?:filters?|filtering)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
+    # a greenhouse built from old windows is a whole build, not one part (a greenhouse and season sweep, 2026-12-12:
+    # it had got a sliding glass door's panel); core/crop_growing decides (`COVER`)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:build|make) a greenhouse "
+                             r"(?:from|out of|with) (?:old|salvaged|recycled|reclaimed) windows)\s*[?.!]*\s*$", re.I), True),
     # what a salvaged part is and can do (core/salvage_parts via core/improvise), only for a part it knows
     ("salvage_part", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|could) (?:i|we) (?:do|make|build|use|rig)(?: up)? "
                                 r"(?:with|from|out of)|what (?:is|'s) (?:an? |the )?[^?]{0,30}\b(?:good for|useful for)|is "
@@ -4700,6 +4704,20 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # growing under cover and stretching the season (a greenhouse and season sweep, 2026-12-12: 27 of 40 went to the
+    # model); core/crop_growing decides (`COVER`); the greenhouse course's lessons answer theirs first
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) use a cold ?frame(?: in (?:the )?winter)?|what(?:'s| is) a (?:low|caterpillar) tunnel|how (?:do|can|should) (?:i|we|you) (?:use|put on) row cover"
+        r"|what(?:'s| is) the best (?:greenhouse|hoop ?house) (?:plastic|film|covering)|how long does greenhouse (?:plastic|film) last"
+        r"|how (?:do|can|should) (?:i|we|you) (?:anchor|secure|tie down) (?:a |my )?(?:hoop ?house|high tunnel|greenhouse)|what(?:'s| is) a hot ?bed|how (?:do|can|should) (?:i|we|you) (?:make|build) a (?:manure )?hot ?bed"
+        r"|how (?:do|can|should) (?:i|we|you) water (?:a |my |the )?greenhouse|how (?:do|can|should) (?:i|we|you) (?:control|deal with|prevent) pests in (?:a |my |the )?greenhouse"
+        r"|what(?:'s| is) a walipini|how (?:do|can|should) (?:i|we|you) build (?:an? )?(?:underground|pit|sunken) greenhouse|what(?:'s| is) a chinese (?:solar )?greenhouse"
+        r"|how (?:do|can|should) (?:i|we|you) use (?:thermal mass|water barrels|water drums) in (?:a |my |the )?greenhouse|what(?:'s| is) succession (?:planting|sowing)"
+        r"|how (?:do|can|should) (?:i|we|you) plant a fall garden|what vegetables (?:survive|can survive|handle|tolerate) (?:a )?(?:frost|freeze)|how (?:do|can|should) (?:i|we|you) use (?:a )?walls? of water"
+        r"|what(?:'s| is) the persephone period|how (?:do|can|should) (?:i|we|you) start a greenhouse business|how big (?:a|of a) greenhouse do (?:i|we) need"
+        r"|how (?:do|can|should) (?:i|we|you) insulate (?:a |my |the )?greenhouse|what(?:'s| is) bubble wrap insulation for (?:a )?greenhouse"
+        r"|how (?:do|can|should) (?:i|we|you) prevent mold in (?:a |my |the )?greenhouse|how (?:do|can|should) (?:i|we|you) keep snow off (?:a |my |the )?(?:hoop ?house|high tunnel)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # fleece to yarn to cloth (a fiber sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules decides
     # (`FIBER`, then the older carding, dye, felting, basket, cordage, knitting and crochet rows)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

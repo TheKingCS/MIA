@@ -3,7 +3,11 @@ core.crop_growing
 ===================
 
 How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each
-went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
+went to the model). A greenhouse and season sweep (2026-12-12) put `COVER` first: a cold frame in winter, a low
+tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed, watering and pests under cover, a
+walipini, a Chinese solar greenhouse, thermal mass, succession planting, a fall garden, frost-hardy vegetables, a
+wall of water, the Persephone period, a greenhouse business and size, one from old windows, insulating, mold and
+snow on a hoop house (a greenhouse's snow keeps the weather sweep's row). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
 tomatoes, peppers, lettuce, beans, corn, zucchini, melons, pumpkins and squash, cucumbers, basil and herbs, kale,
 broccoli, spinach, peas, beets, radishes and sunflowers (a planting sweep, 2026-12-11), carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
@@ -281,6 +285,124 @@ RULES = (
 # went to the model); checked before everything else in grow_rule
 # Compost and soil, checked first (a compost and soil sweep, 2026-12-12: 31 of 40 went to the model). The older rows
 # keep making compost, clay, acid soil, how much compost, leaf mold and chicken manure.
+# growing under cover and stretching the season (a greenhouse and season sweep, 2026-12-12: 27 of 40 went to the
+# model); checked first. The greenhouse course's own lessons (heat, ventilation, winter crops, pollination,
+# whiteflies) answer before any of these.
+COVER = (
+    (r"\bcold ?frames?\b[^?]*\b(?:winter|use|using|open|vent)\b|\b(?:use|using)\b[^?]*\bcold ?frames?\b",
+     "Using a cold frame in winter: sow or plant cold-hardy greens (spinach, mâche, kale, lettuce, scallions) by early "
+     "fall so they're grown before the short days. Prop the lid open a few inches on any sunny day above about 40 F "
+     "(it overheats fast; 80 F inside is too hot), close it by mid-afternoon to hold heat, and add a blanket over it "
+     "on bitter nights. Water sparingly, in the morning. Brush off snow so light gets in."),
+    (r"\blow tunnels?\b|\bcaterpillar tunnels?\b",
+     "A low tunnel: hoops of 9 or 10 gauge wire or bent 1/2 in conduit every 3 to 4 ft over a bed, about 2 ft high, "
+     "covered with row cover (frost and bugs) or greenhouse plastic (winter), the edges held down with sandbags or "
+     "buried. Gains about 4 to 8 F; plastic plus row cover underneath more. Vent plastic tunnels on sunny days by "
+     "opening the ends or lifting a side."),
+    (r"\brow cover\w*\b|\bfloating (?:row )?cover\b|\bfrost cloth\b|\breemay\b",
+     "Row cover is a light spun fabric laid over crops, on hoops or loose: light weight keeps bugs off (flea beetles, "
+     "cabbage moths) with almost no shade; medium and heavy weights add 4 to 8 F of frost protection. Bury or weigh "
+     "the edges all round. Take it off squash, melons and cucumbers when they flower so bees can reach them, and "
+     "lift it on hot days."),
+    (r"\b(?:best|which|what)\b[^?]*\bgreenhouse (?:plastic|film|covering)\b|\bgreenhouse (?:plastic|film)\b[^?]*\b(?:best|buy|thick|mil)\b",
+     "Greenhouse plastic: UV-treated greenhouse film, 6 mil, rated for 4 years; plain hardware-store plastic breaks "
+     "down in a season. Infrared (IR) and anti-condensate (anti-drip) film hold heat better and keep drips off plants. "
+     "Two layers inflated with a small blower insulate much better. Polycarbonate panels (twin-wall) last 10 to 15 "
+     "years for a rigid house."),
+    (r"\b(?:how long|last|lifespan|replace)\b[^?]*\bgreenhouse (?:plastic|film)\b|\bgreenhouse (?:plastic|film)\b[^?]*\b(?:last|replace)\b",
+     "Greenhouse plastic lasts about as long as its rating, usually 4 years for 6-mil UV film (some are rated 5 or "
+     "more), less where it rubs on hot metal hoops (tape the hoops), flaps in the wind, or in strong sun. Plain "
+     "construction plastic lasts one season. Replace it when it yellows, clouds or tears; pull it on a calm, warm day."),
+    (r"\b(?:anchor|secure|tie down|hold down)\w*\b[^?]*\b(?:hoop ?house|high tunnel|greenhouse)\b|\bwind\b[^?]*\b(?:hoop ?house|high tunnel)\b",
+     "Anchoring a hoop house: wind lifts it like a kite. Set the hoops in ground posts driven 2 ft or more (or in "
+     "concrete), add earth anchors (auger anchors) at the corners and along the sides, tied to the baseboard, and "
+     "fasten the plastic in wiggle-wire channel, not staples. Brace the end walls diagonally. Close it up before a "
+     "storm: wind getting inside tears it off."),
+    (r"\bhot ?beds?\b",
+     "A hot bed: a cold frame heated from below by rotting fresh manure. Dig a pit 18 to 24 in deep, fill it with "
+     "fresh horse manure mixed with straw, packed and watered, then 4 to 6 in of soil on top, and the frame over it. "
+     "It heats to over 100 F; wait a few days until the soil cools to about 75 to 85 F before sowing. Good for "
+     "starting seed in late winter. Gloves, and wash your hands; keep manure off leaves you'll eat."),
+    (r"^(?![^?]*\b(?:barrels?|drums?|mass)\b)[^?]*?(?:\bwater\w*\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\bwater\w*\b)",
+     "Watering a greenhouse: at the soil, not the leaves (drip lines or a wand), in the morning so plants dry by "
+     "night (wet leaves at night breed mold). Water deeply and less often; pots dry far faster than beds. In winter "
+     "plants need much less. Warm water from a barrel inside doesn't chill the roots. Check by finger an inch down."),
+    (r"\b(?:control|deal with|prevent|stop)\w*\b[^?]*\bpests?\b[^?]*\bgreenhouse\b|\bgreenhouse pests?\b",
+     "Pests in a greenhouse multiply fast with no rain or predators. Check the leaf undersides weekly, quarantine new "
+     "plants, and hang yellow sticky cards to catch whiteflies, fungus gnats and aphids early. Blast aphids off with "
+     "water; insecticidal soap for soft bugs; release beneficials (ladybugs, lacewings, predatory mites) in a "
+     "closed house. Clean it out between seasons. Ask about one pest by name for more."),
+    (r"\bwalipini\b|\bunderground greenhouse\b|\bpit greenhouse\b|\bsunken greenhouse\b",
+     "A walipini (underground or pit greenhouse): dug 6 to 8 ft into the ground so the earth's steady warmth keeps it "
+     "from freezing, with a sloped clear roof facing the winter sun (south in the northern hemisphere) and earth walls. "
+     "Needs a water table well below the floor, drainage around it, and walls stepped or shored so they can't cave "
+     "in; never work in a deep, unshored trench. Vent it well in summer."),
+    (r"\bchinese (?:solar )?greenhouse\b|\bpassive solar greenhouse\b",
+     "A Chinese-style passive solar greenhouse: a long east-west house with a thick insulated north wall (earth, "
+     "masonry or straw bale) that soaks up the day's sun and gives it back at night, a curved clear south face angled "
+     "to the winter sun, and an insulating blanket rolled down over the plastic at night. It grows through cold "
+     "winters with little or no heat."),
+    (r"\b(?:thermal mass|water barrels?|water drums?)\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:thermal mass|water barrels?)\b",
+     "Thermal mass in a greenhouse: dark-painted water barrels (55 gal) along the north side where the sun hits them "
+     "soak up heat by day and give it back at night, holding off a few degrees of frost. Roughly 2 to 5 gallons of "
+     "water per square foot of glazing makes a difference; stone, brick or earth floors help too. Fill them with a "
+     "cap of oil or close them against mosquitoes, and they make good shelving tops."),
+    (r"\bsuccession (?:planting|sowing)\b",
+     "Succession planting: sowing a little every 2 to 3 weeks instead of all at once, so you harvest steadily instead "
+     "of in one glut: lettuce, radishes, beans, carrots, cilantro. It also means following one crop with another in "
+     "the same bed (early peas, then beans, then fall greens). Count back from your first frost for the last sowing."),
+    (r"\bfall garden\b|\b(?:plant|sow)\w*\b[^?]*\bfor (?:fall|autumn)\b",
+     "A fall garden: count back from your average first frost: each crop's days to maturity plus about 2 weeks "
+     "(days grow short and growth slows). Mid to late summer, sow or transplant kale, collards, cabbage, broccoli, "
+     "carrots, beets, turnips, radishes, spinach, lettuce and peas. Shade and water seedlings in the heat; row cover "
+     "stretches it past the first frosts. Frost sweetens many of them."),
+    (r"\b(?:vegetables?|crops?|plants?)\b[^?]*\b(?:survive|handle|tolerate|take)\b[^?]*\b(?:frost|freez\w*|cold)\b|\bfrost[- ]hardy\b|\bcold[- ]hardy (?:vegetables?|crops?)\b",
+     "Vegetables that survive frost: light frost (to about 28 F): lettuce, chard, beets, peas, cauliflower, Chinese "
+     "cabbage. Hard frost (into the low 20s and below): kale, collards, spinach, Brussels sprouts, cabbage, leeks, "
+     "carrots, parsnips, turnips, garlic, mâche. Tomatoes, peppers, beans, squash, cucumbers and basil die at 32 F."),
+    (r"\bwalls? of water\b|\bwater ?walls?\b",
+     "A wall of water: a ring of water-filled plastic tubes set around a transplant (tomato, pepper) a few weeks early. "
+     "Set it up a week before planting to warm the soil; fill the tubes about three-quarters so the tops lean in into "
+     "a cone. The water holds the day's heat, and freezing water gives off heat, protecting to the high 20s. Open it "
+     "as the plant grows and remove it when nights stay warm."),
+    (r"\bpersephone (?:period|days)\b",
+     "The Persephone period is the stretch of winter when days are shorter than about 10 hours, and plants barely "
+     "grow, even under cover. Where it falls depends on your latitude (in the northern US, roughly mid-November to "
+     "late January). Have winter crops fully grown before it starts and harvest from them through it; sow again as "
+     "the days lengthen."),
+    (r"\bgreenhouse business\b|\bstart\w*\b[^?]*\bgreenhouse\b[^?]*\b(?:business|selling)\b|\bsell\w*\b[^?]*\bfrom (?:a |my )?greenhouse\b",
+     "Starting a greenhouse business: pick what sells near you first (spring bedding plants and vegetable starts, "
+     "microgreens, winter greens, early tomatoes), then size the greenhouse to it. Check the local rules: a nursery "
+     "license or inspection to sell plants, sales tax, zoning. Heat is the biggest running cost, so a passive "
+     "design or selling in spring and fall keeps it down. Start small, sell at a market or roadside stand, and "
+     "track each crop's cost and price; MIA's business tools can keep the books."),
+    (r"\bhow big\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:size|how big)\b",
+     "How big a greenhouse: bigger than you think, since everyone fills it. For a family's starts and some winter "
+     "greens, 8 by 12 ft to 10 by 16; for growing much of a family's food, a 14 by 30 to 20 by 48 ft hoop house. "
+     "Larger houses hold temperature better (more air to swing). Allow a 2 to 3 ft path and benches or beds about "
+     "30 to 48 in wide."),
+    (r"\b(?:old|salvaged|recycled|reclaimed) windows?\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:old|salvaged) windows?\b",
+     "A greenhouse from old windows: gather windows of similar size, then build a frame to fit them, sills on a level "
+     "base and posts at each window's edge, with a solid back (north) wall or more windows, and a roof of clear "
+     "polycarbonate (glass overhead is dangerous if it breaks). Caulk the gaps, and hinge a few windows for vents. "
+     "Old window frames often carry lead paint: don't sand or scrape them; paint over it, and wash your hands."),
+    (r"\binsulat\w*\b[^?]*\bgreenhouse\b|\bbubble wrap\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\bbubble wrap\b",
+     "Insulating a greenhouse: horticultural bubble wrap (UV-stable, large bubbles) clipped or pinned inside the glass "
+     "or plastic adds a layer of trapped air, keeping in heat for little light lost (bubble side to the glass). "
+     "Insulate the north wall and the base solid (foam board, it gets little light anyway), seal drafts, use a double "
+     "inflated plastic layer on a hoop house, and drape row cover over plants on the coldest nights."),
+    (r"\b(?:mold|mildew|botrytis|damping)\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:mold|mildew|humid\w*|condensation)\b",
+     "Preventing mold in a greenhouse: move the air (a small fan running all the time), vent on every mild day even in "
+     "winter, water in the morning at the soil, space plants so air passes, and pick off dead leaves and fallen "
+     "flowers (gray mold, botrytis, starts on them). Anti-drip film stops condensation raining onto leaves. Remove "
+     "moldy plants promptly."),
+    (r"\bsnow\b[^?]*\b(?:hoop ?house|high tunnel)s?\b|\b(?:hoop ?house|high tunnel)s?\b[^?]*\bsnow\b",
+     "Keeping snow off a hoop house: a gothic (peaked) shape and taut plastic shed snow best. Knock snow off from "
+     "inside with a soft broom as it falls, before it piles; keep a little heat on so it slides; brace the hoops with "
+     "props in heavy snow; and clear the sides so the sliding snow has somewhere to go. Never stand under a sagging "
+     "roof loaded with heavy snow: it can collapse."),
+)
+
 SOIL = (
     (r"\bratio\b[^?]*\b(?:greens?|browns?)\b|\b(?:greens?|browns?)\b[^?]*\b(?:ratio|to (?:greens?|browns?))\b|\bc:?n ratio\b|"
      r"\bcarbon to nitrogen\b",
@@ -636,13 +758,14 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`SOIL`, compost and soil, then `INDOOR_HOW`,
+    """Pure logic. The growing guidance or trouble his words ask about (`COVER`, under cover and the season's ends,
+    then `SOIL`, compost and soil, then `INDOOR_HOW`,
     then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

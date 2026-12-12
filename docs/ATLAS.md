@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2482 files, 510,817 lines; 2482 files describe themselves; 26,266 of 26,412 classes and functions are documented.
+2483 files, 511,030 lines; 2483 files describe themselves; 26,269 of 26,415 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,206 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,347 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -222,7 +222,7 @@
 - `core/creation_sources.py`: What MIA's screens may show besides their own record sets (ACAF step 2, DEC-0088; `docs/ACAF_REVIEW.md` section 3.3). A catalogue, not free queries: each source is a kind of history MIA already keeps (core/life_events.py), read through `events_for()`, so it follows the same rules every screen does: 
 - `core/creation_spec.py`: What a screen MIA makes may say, and what it shows (DEC-0088/0091; ACAF, `docs/ACAF_REVIEW.md` sections 3.2 to 4). A screen is a specification: a title, the record set it shows (core/record_sets.py) and a list of blocks** from a fixed catalogue. It holds no HTML, script or free formula: values are a
 - `core/creations.py`: What MIA has made for a person, and every version of it (DEC-0091; ACAF, `docs/ACAF_REVIEW.md` section 5). A personal store (PERSONAL_STORES): a person's creations are theirs, even when the records they show are the household's.
-- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes, tomatoes, peppers, lettuce, beans, corn, zucchini, melons, pumpkins
+- `core/crop_growing.py`: How to grow the homestead's crops, one by one, and the common troubles, in code (a growing sweep, 2026-12-02: each went to the model). A greenhouse and season sweep (2026-12-12) put `COVER` first: a cold frame in winter, a low tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed,
 - `core/crop_rotation.py`: Next year's beds, rotated (the gardening course's "plan next year's beds so no family grows where it grew this year", core/gardening_path.py; Zac's goal of growing his own food): from his garden plans' beds and what grew in each (core/project_plans' garden plans, laid out by core/garden_plans.layout
 - `core/curriculum.py`: What MIA studies to become good at everything a computer can be made to do (Zac, 2026-11-07: "I want her very well trained on how to do all things computer related, software engineering, design, apps, web pages, deploying, cyber security, pen testing, monitoring etc and creating documentation for us
 - `core/customer_care.py`: Reviews and win-backs (docs/future/BUSINESS_DESK_AND_DISTILLATION_PLAN.md step 4): an order he delivered gets a review request drafted, and a regular who's gone quiet a short note, each a draft he sends (core/email_drafts.py); nothing is sent by MIA.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1155 files, 142,124 lines; 11,249 of 11,317 classes and functions documented
+1156 files, 142,196 lines; 11,252 of 11,320 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1564,6 +1564,7 @@
 - `tests/test_greenhouse.py`: Handing the greenhouse to MIA and setting up its hardware (DEC-0150): core/greenhouse_link.py watches every sensor the node reports, raises its new alerts once each (critical urgent, warning timely), keeps its readings in the grow lab, keeps its harvests once each (produce counted, fish not), reads 
 - `tests/test_greenhouse_adjust.py`: MIA setting the greenhouse node's targets (core/greenhouse_adjust.py, DEC-0185 step 4): his words read in code, the exact change said and sent only on "yes, set it", signed so the node's own check accepts it (homestead's core/command_auth.verify, loaded on its own: MIA never imports the node's packa
 - `tests/test_greenhouse_module.py`: Unit tests for modules.greenhouse.module's pure functions, same style as tests/test_garage_module.py/tests/test_property_module.py (no Qt event loop, no fixtures).
+- `tests/test_greenhouse_season_sweep.py`: A greenhouse and season sweep (2026-12-12): forty cold frame, tunnel, greenhouse, frost and fall garden questions through whole turns; twenty-seven had gone to the model, and a greenhouse from old windows got a sliding glass door's panel.
 - `tests/test_greenhouse_secret.py`: The greenhouse node's email password, from the vault to the node (core/greenhouse_provision.py, DEC-0150: "secrets from the vault and never typed by a model"): found in the person's own unlocked vault, never unlocked by MIA, sent only on "yes, send it", over standard input (never in the command or a
 - `tests/test_greenhouse_setup.py`: The greenhouse's setup as one sequence (core/greenhouse_setup.py, DEC-0150): "let's set up the greenhouse" and "what's next?" say the step you're on, with its device, what it needs and what to say; each step is done from what's recorded (a job finished, the MCU flashed, the node pushed, PlatformIO f
 - `tests/test_grow_lab.py`: The grow lab (DEC-0030 phase D): batches, harvests and losses, readings against the person's own ranges (only ever a warning), experiments that compare batches, all undoable; and a planting's stage from what's known.
