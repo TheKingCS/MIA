@@ -4771,6 +4771,23 @@ _OWN_TOOLS = (
         r"|how (?:do|can|should) (?:i|we|you) insulate (?:a |my |the )?greenhouse|what(?:'s| is) bubble wrap insulation for (?:a )?greenhouse"
         r"|how (?:do|can|should) (?:i|we|you) prevent mold in (?:a |my |the )?greenhouse|how (?:do|can|should) (?:i|we|you) keep snow off (?:a |my |the )?(?:hoop ?house|high tunnel)"
         r")\s*[?.!]*\s*$", re.I), True),
+    # clay, baskets, ink, paint and brooms (a crafts sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules
+    # decides (`CLAY` first; dipped candles, a candle's wick, paper and a beeswax finish keep their older rows)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) find clay(?: on (?:my|our|the) (?:land|property))?|how (?:do|can|should) (?:i|we|you) (?:process|clean|prepare) (?:wild |raw )?clay"
+        r"|how (?:do|can|should) (?:i|we|you) make a (?:pinch|coil) pot|how (?:do|can|should) (?:i|we|you) (?:build|make|dig) a (?:pit|barrel) kiln|how hot does a (?:pit|barrel) (?:fire|kiln) get"
+        r"|can (?:i|we|you) fire (?:pottery|pots|clay) in (?:a |my |the )?(?:wood ?stove|fireplace|oven)|why did (?:my|the) (?:pot|pottery) (?:crack|break|explode|burst)(?: in the (?:fire|kiln))?"
+        r"|how long should (?:pottery|clay|a pot) dry before firing|is (?:wild clay |pit[- ]fired |homemade )?pottery food[- ]safe|what(?:'s| is) grog(?: in clay)?"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:my own |an? )?(?:wood )?ash glaze|how (?:do|can|should) (?:i|we|you) make (?:my own )?glaze from (?:wood )?ash"
+        r"|how (?:do|can|should) (?:i|we|you) dip candles|what wick size do (?:i|we) need(?: for a candle)?"
+        r"|how (?:do|can|should) (?:i|we|you) weave a basket from willow|when (?:do|should) (?:i|we|you) (?:harvest|cut) willow(?: for baskets)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|weave) a basket (?:from|out of|with) (?:vines|grapevines?|cattails)|how (?:do|can|should) (?:i|we|you) make a pine needle basket"
+        r"|how (?:do|can|should) (?:i|we|you) make paper from plants|how (?:do|can|should) (?:i|we|you) make (?:ink from (?:black )?walnuts|(?:black )?walnut ink)"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:drawing |willow |vine )?charcoal(?: for drawing| sticks)?|how (?:do|can|should) (?:i|we|you) make (?:natural|homemade|milk) paint"
+        r"|how (?:do|can|should) (?:i|we|you) make a (?:straw )?broom(?: from broom ?corn)?|how (?:do|can|should) (?:i|we|you) grow broom ?corn"
+        r"|how (?:do|can|should) (?:i|we|you) make a bowl from a burl|how (?:do|can|should) (?:i|we|you) make (?:a )?beeswax wood finish"
+        r"|how (?:do|can|should) (?:i|we|you) make a corn ?husk doll|how (?:do|can|should) (?:i|we|you) make a soap dish (?:from|out of) clay"
+        r")\s*[?.!]*\s*$", re.I), True),
     # fleece to yarn to cloth (a fiber sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules decides
     # (`FIBER`, then the older carding, dye, felting, basket, cordage, knitting and crochet rows)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

@@ -2,7 +2,11 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A fiber sweep (2026-12-12) put `FIBER` first: skirting a
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A clay and crafts
+sweep (2026-12-12) put `CLAY` first: finding and processing wild clay, pinch and coil pots, grog, drying before firing,
+a pit kiln and its heat (the burn rules, `_PITFIRE`), a wood stove, why a pot cracks, wild clay not food safe, an ash
+glaze, cutting willow, vine, pine needle and cattail baskets, walnut ink, drawing charcoal, milk and natural paint,
+broomcorn and a broom, a burl bowl, a corn husk doll and a clay soap dish. A fiber sweep (2026-12-12) put `FIBER` first: skirting a
 fleece, hand carders, a drop spindle, a spinning wheel, plying, setting the twist, mordants and alum, onion skin,
 walnut hull and indigo dyes (the dye pot kept out of the kitchen, `_DYEPOT`), needle felting, felted soap, a loom
 warped and woven, a frame loom, a rigid heddle, a willow basket, flax to linen, casting on, a braided rug, storing
@@ -204,6 +208,142 @@ HOMEMADE = (
 )
 
 # (what his words ask, the answer), checked in order; each needs its subject
+# Clay, baskets, ink and brooms (a crafts sweep, 2026-12-12: 29 of 40 went to the model); checked first. A fire for
+# pots goes by the burn rules where he is (`_PITFIRE`); lime and black walnut carry their own care.
+_PITFIRE = (" Fire it only where and when burning is allowed (check for a burn ban), cleared 10 ft around, with water "
+            "and a shovel at hand, and never in wind.")
+CLAY = (
+    (r"\bfind\w*\b[^?]*\bclay\b",
+     "Finding clay: look where the ground is cut: creek and pond banks, road cuts, a ditch or a hole you dig, usually "
+     "below the topsoil. Clay is smooth and sticky when wet and hard when dry. Test it: wet a lump, roll a coil about "
+     "as thick as a pencil and bend it round a finger. If it bends without cracking it's plastic enough to make pots; "
+     "if it cracks, it has too much sand or silt. Dig only on your own land or with the owner's say-so."),
+    (r"\b(?:process|clean|prepare|refine)\w*\b[^?]*\b(?:wild |raw |dug )?clay\b",
+     "Processing wild clay: dry it completely and break it into small pieces, then drop them into a bucket of water "
+     "(dry clay slakes down fast). Stir it into a thin slip and pour it through a window screen or a 30 to 60 mesh "
+     "sieve to take out stones, roots and sand. Let it settle a day or two and pour off the clear water. Spread the "
+     "thick slip on a cotton sheet or a plaster slab until it's stiff enough to hold a shape without sticking, then "
+     "knead (wedge) it to push out air. Make a few test tiles and fire them before trusting a batch."),
+    (r"\bpinch ?pots?\b",
+     "A pinch pot: roll a ball of clay about the size of an orange, push your thumb into the middle to within about "
+     "1/4 in of the bottom, then pinch the wall between thumb and fingers while you turn the ball, a little at a time, "
+     "working up from the bottom. Keep the walls an even 1/4 in or so; thin spots crack and thick ones blow apart in "
+     "the fire. Smooth it with a damp finger and let it dry slowly under loose plastic."),
+    (r"\bcoil(?:ed)? ?pots?\b|\bcoil\w*\b[^?]*\bpot\b",
+     "A coil pot: press out a flat base about 1/4 in thick. Roll coils from pencil to finger thickness on a smooth "
+     "board, score (scratch) the top of the base and the coil, wet it with a little slip (clay thinned with water), "
+     "and lay the coil on. Stack the next ones the same way, and smooth each join inside with a finger or a tool so "
+     "it can't split along the coil. Lean the coils out to widen it and in to narrow it. Keep the walls even, and dry "
+     "it slowly."),
+    (r"\bgrog\b",
+     "Grog is clay that's already been fired and crushed into grit. Mixed into a clay body, usually 10 to 20 percent, "
+     "it opens it up so it dries more evenly, shrinks less and stands the shock of an open fire better. For pit "
+     "firing, sand, crushed shell or crushed old pottery do the same job."),
+    (r"\b(?:dry|drying|dried)\b[^?]*\b(?:pottery|pots?|clay)\b[^?]*\bfir\w*\b|\bhow long\b[^?]*\b(?:pottery|clay)\b[^?]*\bdry\b",
+     "Drying before firing: until it's bone dry, which for small pots is usually 1 to 2 weeks, longer for thick or "
+     "big ones and in damp weather. Dry it slowly at first under loose plastic so the rim doesn't dry ahead of the "
+     "base. Bone dry is lighter in color and feels room temperature, not cool, against your cheek; cool still means "
+     "water inside. Any water left turns to steam in the fire and blows the pot apart."),
+    (r"\b(?:pit|barrel|trench)\b[^?]*\b(?:kiln|fir(?:e|ing))\b[^?]*\bhot\b|\bhow hot\b[^?]*\b(?:pit|barrel)\b",
+     "A pit fire usually reaches about 1,100 to 1,800 F (600 to 1,000 C), hotter where the wood is thickest. That "
+     "fires earthenware: hard and lasting, but still porous, so it won't hold water well and can't melt a glaze. A "
+     "proper glaze needs a kiln."),
+    (r"\b(?:build|make|dig)\w*\b[^?]*\b(?:pit (?:kiln|fire)|barrel kiln)\b|\bpit[- ]?fir\w*\b[^?]*\bpo(?:ts?|ttery)\b|\bfire\b[^?]*\bpo(?:ts?|ttery)\b[^?]*\b(?:in a pit|outdoors|without a kiln)\b",
+     "A pit kiln: dig a pit 1 to 2 ft deep and a little wider than your pots. Warm the bone-dry pots first by "
+     "setting them near a small fire for an hour or more, turning them. Lay a bed of sawdust or dry leaves, set the "
+     "pots in, pack sawdust around and in them, and build a fire of small dry wood over the top, adding bigger wood "
+     "as it catches. Let it burn down for several hours (cover it with sheet metal and soil to fire it slowly "
+     "overnight), and let it cool completely before uncovering: cold air on hot pots cracks them." + _PITFIRE),
+    (r"\b(?:fire|firing|bake|baking)\b[^?]*\b(?:pottery|pots?|clay)\b[^?]*\b(?:wood ?stove|fireplace|oven)\b",
+     "A wood stove can fire small, thin pieces: bone dry, warmed beside the stove for an hour first, then set in the "
+     "ashes at the edge and the fire built up slowly. But a pot that bursts can crack the stove's glass or its "
+     "fire brick, and a kitchen oven tops out around 500 F, which only dries clay; it doesn't fire it. A pit or a "
+     "barrel kiln outdoors is the safer way (ask \"how do I build a pit kiln?\")."),
+    (r"\b(?:pot|pots|pottery|clay)\b[^?]*\b(?:crack|cracked|crack\w*|broke|broken|explode\w*|blew up|burst)\b",
+     "Pots crack or burst in a fire for a few reasons: water still inside (it wasn't bone dry, so steam blew it "
+     "apart), heating too fast (warm them beside the fire first), air trapped in the clay (knead it well), walls of "
+     "uneven thickness, or clay with no grog or sand to stand the shock. Cracks that appear later usually come from "
+     "cooling too fast in a draft. Let the fire cool on its own before uncovering."),
+    (r"\b(?:wild clay|pit[- ]fired|homemade|unglazed)\b[^?]*\b(?:food[- ]safe|safe (?:for|to) (?:food|eat|drink|cook))\b",
+     "Pit-fired wild clay is fine for dry things, plants and decoration, but treat it as not food safe for wet food "
+     "or drink. It's fired low and stays porous, so food soaks into it and bacteria with it, and wild clay can hold "
+     "minerals nobody has tested. For dishes, use a tested food-safe glaze fired in a kiln, and never a lead glaze or "
+     "an old glaze of unknown makeup."),
+    (r"\b(?:ash|wood ash)\b[^?]*\bglaze\b|\bglaze\b[^?]*\b(?:wood )?ash\b",
+     "An ash glaze: sieve hardwood ash and wash it (soak it in water, let it settle, pour off the water, a few times), "
+     "then mix it about half and half by weight with clay, and thin it with water like cream. It needs stoneware "
+     "heat, around 2,300 F (cone 10), so it won't melt in a pit fire. Wet wood ash is caustic like lye: gloves, "
+     "goggles and a dust mask. Ash glazes run, so test them on tiles, and have a pottery test a glaze before using it "
+     "on dishes."),
+    (r"\b(?:harvest|cut|gather)\w*\b[^?]*\bwillow\b|\bwhen\b[^?]*\bwillow\b[^?]*\bbaskets?\b",
+     "Willow for baskets is cut in winter, from leaf fall until before the buds break (roughly November to February "
+     "in the north). Take one-year rods, the straight shoots from a stump or a coppiced plant, cut close to the "
+     "base. Use them green, or dry them to store and soak them before weaving: about a day per foot of length, "
+     "then wrap them in a wet cloth overnight to mellow."),
+    (r"\bvines?\b[^?]*\bbaskets?\b|\bbaskets?\b[^?]*\bvines?\b",
+     "A vine basket: grapevine, honeysuckle, wisteria and Virginia creeper all weave well; check you know the vine, "
+     "and leave the hairy one (poison ivy) alone and wear gloves. Cut them in fall or winter, use them fresh or soak "
+     "dried ones until they bend, and boil them if you want to strip the bark. Lay a few thick stakes in a cross for "
+     "the base, then weave the thinner vines over and under, turning the stakes up for the sides and tucking the "
+     "ends in at the rim."),
+    (r"\bpine needles?\b[^?]*\bbaskets?\b|\bbaskets?\b[^?]*\bpine needles?\b",
+     "A pine needle basket: gather long, dry, brown needles (longleaf or ponderosa, 8 in or more), wash them and soak "
+     "them in warm water 15 to 30 minutes. Start with a small wooden disk or a tight coil, then keep a bundle of "
+     "needles about pencil thick fed into a coil, stitching each round to the one before with raffia or strong "
+     "thread on a blunt needle. Add needles to the bundle as they run out, and stitch closer for a tighter basket."),
+    (r"\bcattails?\b[^?]*\bbaskets?\b|\bbaskets?\b[^?]*\bcattails?\b",
+     "A cattail basket: cut the leaves in late summer or fall as the tips start to brown, and dry them completely in "
+     "the shade (green ones shrink and loosen the weave). Before weaving, dampen them by wrapping them in a wet towel "
+     "for an hour or so. Plait them flat, over and under, for the base, then turn the strips up for the sides and "
+     "fold the ends inside the rim. Gather them from clean water, away from roads and runoff."),
+    (r"\b(?:walnut|black walnut)\b[^?]*\bink\b|\bink\b[^?]*\bwalnuts?\b",
+     "Walnut ink: put black walnut hulls (the green or blackened husks) in an old pot with water to cover and simmer "
+     "them for a few hours, until it's dark brown. Strain it through a cloth and simmer it down to the darkness you "
+     "want. Add a splash of vinegar and a pinch of salt to keep it from molding, and a little gum arabic to thicken "
+     "it. It stains hands and counters for days: gloves, and a pot you keep for crafts."),
+    (r"\b(?:drawing|art|artist'?s?|willow|vine)\b[^?]*\bcharcoal\b|\bcharcoal\b[^?]*\b(?:drawing|sticks?|art)\b",
+     "Drawing charcoal: peel straight willow or grapevine twigs about pencil thick, cut them to fit a metal tin, and "
+     "pack them in tight. Poke one small hole in the lid. Set the tin in a fire's coals: smoke comes out of the "
+     "hole, and when it stops (30 minutes to an hour) it's done. Let the tin cool completely before opening it; "
+     "opened hot, the charcoal catches fire." + _PITFIRE),
+    (r"\bmilk paint\b",
+     "Milk paint: warm a quart of skim milk, stir in about 1/4 cup of vinegar or lemon juice and let it curdle, then "
+     "strain the curds and rinse them. Mix the curds with about a tablespoon of hydrated lime to make casein, then "
+     "stir in a powdered earth pigment and water until it's like thin cream. Use it the same day. Hydrated lime is "
+     "caustic: gloves and goggles, and keep it off your skin. Powdered milk paint from a store is the easy way."),
+    (r"\b(?:natural|homemade|earth|plant)\b[^?]*\bpaints?\b",
+     "Natural paint is a pigment plus a binder. Pigments: earth colors (ochre, red and yellow clays, ground "
+     "charcoal) ground fine and sieved. Binders: egg yolk (egg tempera, for small paintings), linseed oil (oil "
+     "paint), milk curd with lime (milk paint, ask \"how do I make milk paint?\") or slaked lime (limewash, for "
+     "walls). Test a patch first, and don't sand or burn old paint you haven't tested for lead."),
+    (r"\bgrow\w*\b[^?]*\bbroom ?corn\b",
+     "Broomcorn is a sorghum and grows like one: plant after the last frost once the soil is 60 F or warmer, 1 in "
+     "deep, 3 to 6 in apart in rows 30 to 36 in apart. It wants heat and sun and little else. Cut the brush while "
+     "it's still green, as the seeds go from milky to firm, with 6 to 8 in of stalk, dry it flat in the shade for 2 "
+     "to 3 weeks, and comb the seeds off. Ask \"how do I make a broom?\" for the next step."),
+    (r"\b(?:make|making|tie|tying)\b[^?]*\bbrooms?\b|\bbroom ?corn\b[^?]*\bbrooms?\b",
+     "A broom: soak dried broomcorn (or another stiff straw) in warm water for an hour so it bends. Hold the handle "
+     "in a broom vise or loop a cord from your foot round it for tension, and tie the stalks on in layers around the "
+     "handle, wrapping each layer tight with strong twine. Flatten it and stitch through it with a broom needle in 2 "
+     "to 4 rows to hold the shape, let it dry, then trim the end straight."),
+    (r"\bburl\b",
+     "A bowl from a burl: rough it out while green with a chainsaw or an adze, or on a lathe, leaving the walls about "
+     "a tenth of the bowl's width thick. Dry it slowly in a paper bag with its own shavings, weighing it each week, "
+     "until it stops losing weight (weeks to months), then turn or carve it to its final shape. Burls hide bark, "
+     "cracks and sometimes nails: check it first, and on a lathe use a slow speed, a face shield, and stand out of "
+     "line with the work."),
+    (r"\bcorn ?husk\b[^?]*\bdolls?\b",
+     "A corn husk doll: soak dried husks in warm water for about 10 minutes so they bend. Fold a few husks over a "
+     "small ball of husk for the head and tie them under it for the neck. Roll a husk into a tube and push it "
+     "through below the neck for the arms, tie the waist below them, and let the rest fall as a skirt, or split and "
+     "tie it into legs. Traditionally they're left without a face."),
+    (r"\bclay\b[^?]*\bsoap dish\b|\bsoap dish\b[^?]*\bclay\b",
+     "A clay soap dish: roll a slab 1/4 to 3/8 in thick, cut it to shape, and turn the edges up. Press ridges into "
+     "the floor or poke drain holes so the soap sits out of the water. Dry it slowly and fire it; air-dry clay melts "
+     "back to mud when wet, so it has to be fired. An unglazed one soaks up water, so a glaze fired in a kiln lasts "
+     "longer."),
+)
+
 # Hides, leather and fiber, checked first (a hide and leather sweep, 2026-12-12: 29 of 40 went to the model). Brains
 # from deer can carry chronic wasting disease: gloves, and no brains from a CWD area or a sick-looking animal.
 # fleece to yarn to cloth (a fiber sweep, 2026-12-12: 29 of 40 went to the model); checked first. A dye pot is a dye
@@ -743,7 +883,7 @@ MEND_HOW = (
 # The wood shop (a woodworking sweep, 2026-12-11: 29 of 40 went to the model), checked before `RULES` (whose spoon
 # carving took "spoon butter"), so each is as narrow as its route
 WOOD_HOW = (
-    (r"\b(?:spoon butter|board butter|wood butter|beeswax (?:finish|polish|and (?:mineral )?oil))\b",
+    (r"\b(?:spoon butter|board butter|wood butter|beeswax (?:wood )?(?:finish|polish)|beeswax and (?:mineral )?oil)\b",
      "Spoon butter (board butter): 1 part beeswax to 4 parts food-grade mineral oil by weight (1 to 3 for a firmer "
      "one), melted together in a double boiler or a jar in a pan of water, never straight over a flame (wax catches "
      "fire), stirred, and poured into tins to set. Rub it on, leave it 20 minutes, buff off the extra. Walnut oil in "
@@ -929,10 +1069,11 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `FIBER` (fleece to
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `CLAY` (clay, pots, baskets, ink, paint
+    and brooms) is checked first, then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

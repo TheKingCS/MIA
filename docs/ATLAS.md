@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2486 files, 511,659 lines; 2486 files describe themselves; 26,282 of 26,428 classes and functions are documented.
+2487 files, 511,912 lines; 2487 files describe themselves; 26,287 of 26,433 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,739 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,897 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -215,7 +215,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A fiber sweep (2026-12-12) put `FIBER` first: skirting a fleece, hand carders, a drop spindle, a spinning wheel, plying, setting the twist, mordants and alum, onion skin, walnut hull and indigo dyes (the
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A clay and crafts sweep (2026-12-12) put `CLAY` first: finding and processing wild clay, pinch and coil pots, grog, drying before firing, a pit kiln and its heat (the burn rules, `_PITFIRE`), a wood stov
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1159 files, 142,433 lines; 11,265 of 11,333 classes and functions documented
+1160 files, 142,528 lines; 11,270 of 11,338 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1368,6 +1368,7 @@
 - `tests/test_council_quality.py`: The council's answers (T-0045, from Zac's first real turns): the question before the brief, so the CLI members answer it instead of acknowledging their instructions; the local members given the code a question is about, and told they see only that; @mia answering from her documents only when they ma
 - `tests/test_council_session.py`: Council Mode through the glasses (T-0035, core/council_session.py): opened and closed by voice, members addressed by name the way speech recognition hears them, answers arriving as cards with who's speaking and in what voice.
 - `tests/test_crafting.py`: Crafting recipes (DEC-0030 phase B): the smallest real end-to-end workflow. A recipe → what's short → a shopping list → receive what you bought → build it → photos → sell it → the build's real profit. Inventory has to add up, nothing doubles on retry, and every step can be undone.
+- `tests/test_crafts_clay_sweep.py`: A crafts sweep (2026-12-12): forty clay, pottery, candle, basket, ink, paint, broom and folk-craft questions through whole turns; twenty-nine had gone to the model.
 - `tests/test_creations.py`: ACAF's first working demonstration (DEC-0088 to DEC-0091): from one sentence about information MIA has no screen for, she makes a record set and a screen, checked, previewed, published on approval, used, undone and rolled back, all through her own design system and the action contract; and the same 
 - `tests/test_crop_rotation.py`: Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round; a bed whose newest plan repeats last plan's family is named; beds go
 - `tests/test_cross_domain.py`: Cross-domain reasoning (build plan step 8): questions that span apps gather several plans onto one sheet; "can I afford it and still hit my freedom date" is worked out by the freedom plan twice; every plan answer says how sure it can be, from the sheet, and answers.calibration checks that "sure" is 
