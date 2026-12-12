@@ -2,7 +2,12 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A cutting board sweep
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A 3D printing sweep
+(2026-12-12) put `PRINTING` first of all: bed leveling (auto-calibrating printers do it themselves), the first
+layer, z offset, stringing, warping, PLA's temperature, PLA and PETG, strength, drying and storing filament, infill,
+walls, layer height, supports, brims and rafts, layer shifts, under-extrusion, clogs and nozzles, e-steps,
+retraction, slicers, design and CAD, threads, fits, smoothing, painting, PLA and food, outdoor parts, TPU, ASA and
+selling (others' designs only by their license). A cutting board sweep
 (2026-12-12) put `BOARDS` first of all: edge grain, woods to avoid, oak, thickness and size, flattening end grain
 (never through a planer), a glue-up, juice grooves, handles, feet, edges, raising the grain, cracks and warps,
 cleaning, the dishwasher, sanitizing, stains, charcuterie, serving, bread and pastry boards, a butcher block,
@@ -118,6 +123,160 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+# 3D printing (a 3D printing sweep, 2026-12-12: 39 of 40 went to the model), checked first: bed leveling and the first
+# layer, z offset, stringing, warping, temperatures, PLA and PETG, strength, drying and storing filament, infill,
+# walls, layer height, supports, brims and rafts, layer shifts, under-extrusion, clogs and nozzles, e-steps,
+# retraction, slicers, designing and CAD, strength, threads, fits and tolerances, smoothing, painting, food safety,
+# outdoor parts, TPU, ASA and selling (licenses). Pricing a print stays core/print_shop's own answer. Auto-calibrating
+# printers (a Bambu among them) level and calibrate themselves, and the answers say so.
+PRINTING = (
+    (r"\blevel\w*\b[^?]*\b(?:3d )?(?:printer|print)? ?bed\b|\bbed level\w*\b",
+     "Leveling a 3D printer bed: on an auto-leveling printer (a Bambu, a Prusa MK4) run its calibration and keep the "
+     "plate clean; it measures the bed itself. On a manual one: heat the bed, home it, and at each corner adjust the "
+     "knob until a sheet of paper drags lightly under the nozzle, twice round, then the center. Then set the z offset "
+     "with a first-layer test."),
+    (r"\bfirst layer\b[^?]*\b(?:stick\w*|adhe\w*|lifting|peeling)\b|\b(?:stick\w*|adhe\w*)\b[^?]*\bfirst layer\b",
+     "A first layer that won't stick: clean the plate with dish soap and water (fingerprints' oil is the usual cause; "
+     "isopropyl alcohol between washes), use the right plate and glue stick for the filament (PETG on textured PEI, a "
+     "glue stick on smooth for some), the right bed temperature (PLA about 55 to 60 C), a slower first layer, and the "
+     "nozzle close enough to squish it (z offset). Drafts and a cold room lift corners; close the door or enclosure."),
+    (r"\bz[- ]offset\b",
+     "Z offset is the small gap between the nozzle and the bed at the first layer, set after leveling: too high and "
+     "lines are round and don't stick; too low and the nozzle scrapes, lines are thin or see-through. Print a single-"
+     "layer square and adjust in small steps (0.02 mm) until it's smooth and lines just merge. Auto-calibrating printers "
+     "set it themselves."),
+    (r"\bstringing\b(?![^?]*\b(?:beans?|peas?|guitar|bow|racket|lights?|instrument)\b)",
+     "Stringing (fine hairs between parts): wet filament first (dry it), then nozzle temperature too high (lower it 5 C "
+     "at a time), then retraction (a little more distance or speed), and travel moves (turn on avoid crossing walls, "
+     "and wipe). PETG strings more than PLA. A quick pass with a heat gun or a lighter takes off what's left."),
+    (r"\bwarp\w*\b[^?]*\bprints?\b|\bprints?\b[^?]*\bwarp\w*\b",
+     "Prints warping (corners lifting): plastic shrinks as it cools. A clean plate and good first layer, a brim, the "
+     "right bed temperature, no drafts (close the enclosure; it's essential for ABS and ASA), less cooling fan for "
+     "the first layers, and rounded corners on big flat parts. PLA warps least."),
+    (r"\b(?:what )?temp(?:erature)?\b[^?]*\bpla\b|\bpla\b[^?]*\btemp(?:erature)?\b",
+     "PLA temperature: nozzle about 200 to 220 C (the spool's label gives the range), bed about 55 to 60 C, fans "
+     "on. Print a temperature tower to find your spool's best: hotter flows and bonds better, cooler strings less and "
+     "shows finer detail."),
+    (r"\bpla\b[^?]*\bpetg\b|\bpetg\b[^?]*\bpla\b",
+     "PLA or PETG: PLA is easiest, stiff, detailed and cheap, but softens in heat (a hot car, about 55 C) and is "
+     "brittle; PETG is tougher, bends before breaking, handles heat and sun better and resists water, but strings "
+     "more and sticks hard to smooth plates. PLA for models and indoor things; PETG for functional and outdoor parts."),
+    (r"\bstrongest\b[^?]*\bfilament\b|\bfilament\b[^?]*\bstrong\w*\b",
+     "The strongest filaments: for toughness, nylon and carbon-fiber nylon (need drying and a hardened nozzle), then "
+     "polycarbonate, then PETG and ASA; PLA is stiff but brittle, and PLA+ a little tougher. How you print matters as "
+     "much: more walls, hotter, and the part laid so layers don't carry the load."),
+    (r"\bdry\w*\b[^?]*\bfilament\b|\bfilament\b[^?]*\bdry\w*\b|\bwet filament\b",
+     "Drying filament: a filament dryer, or an oven on its lowest setting with a thermometer (PLA about 45 to 50 C, "
+     "PETG 60 to 65 C, nylon 70 to 80 C) for 4 to 8 hours, or the printer's own bed under a box. Wet filament pops, "
+     "strings and prints weak. Some printers (a Bambu AMS heater) dry it too."),
+    (r"\bstor\w*\b[^?]*\bfilament\b",
+     "Storing filament: sealed in bags or a box with desiccant (silica gel, recharged in the oven when it changes "
+     "color), out of sun. Nylon, TPU and PETG soak up water fastest; PLA keeps longer but still goes brittle."),
+    (r"\binfill\b",
+     "Infill: 10 to 20% for most prints (gyroid or grid), 25 to 40% for parts that take load; past that, more walls "
+     "add more strength than more infill. Decorative models can go 5 to 10%. Lightning infill saves the most "
+     "filament for models that only need a top supported."),
+    (r"\bhow many walls\b[^?]*\bprint\b|\bwalls?\b[^?]*\b3d prints?\b|\bperimeters?\b[^?]*\bprint\w*\b",
+     "Walls (perimeters): 2 for models, 3 to 4 for functional parts, 5 or more for strong or watertight ones; walls "
+     "add more strength than infill. Top and bottom layers about 4 to 5 (0.8 to 1 mm) so the top doesn't show gaps."),
+    (r"\blayer height\b",
+     "Layer height: 0.2 mm is the standard balance for a 0.4 mm nozzle; 0.12 to 0.16 for fine detail and smooth "
+     "curves (slower); 0.24 to 0.28 for fast, rough prints. Keep it under about 75% of the nozzle's width."),
+    (r"\b(?:add|use|need)\w*\b[^?]*\bsupports?\b[^?]*\bprint\w*\b|\bhow (?:do|can|should) (?:i|we) add supports\b",
+     "Supports: turn them on in the slicer for overhangs past about 45 to 50 degrees and bridges too long to span; "
+     "tree supports use less material and come off easier. Better still, lay the part out so it needs fewer, or "
+     "paint supports only where needed. A support interface layer and a 0.2 mm gap make clean removal."),
+    (r"\bremov\w*\b[^?]*\bsupports?\b",
+     "Removing supports cleanly: let the print cool, then pull with pliers and flush cutters, starting where the "
+     "support meets the plate. Clean up the scars with a hobby knife, file or sandpaper. A support interface, the "
+     "right z gap and tree supports make it much easier next time."),
+    (r"\bwhat(?:'s| is) a brim\b|\bbrim\b[^?]*\bprint\w*\b",
+     "A brim is a flat skirt of lines around the base of a print, a few mm wide, that holds its edges down against "
+     "warping and helps tall thin parts stand. Snap or cut it off after."),
+    (r"\bwhat(?:'s| is) a raft\b|\braft\b[^?]*\bprint\w*\b",
+     "A raft is a thick lattice printed under the whole part, which then sits on top of it: it helped on old, "
+     "unlevel beds. With a level bed and a good plate, a brim is usually better; rafts leave a rough bottom."),
+    (r"\blayer shift\w*\b|\bshift\w*\b[^?]*\blayers?\b",
+     "Layer shifting: the head or bed skipped steps: the nozzle hit a curled-up part (reduce warping, z hop), a belt "
+     "is loose or a pulley set screw slipped (tighten), the print is too fast or accelerating too hard, or a motor "
+     "overheated. Check belts and pulleys first."),
+    (r"\bunder[- ]?extru\w*\b",
+     "Under-extrusion (thin, gappy lines): a partial clog, wet or tangled filament, a temperature too low for the "
+     "speed, a worn extruder gear or a feed path that drags, or a flow rate set low. Do a cold pull, dry the filament, "
+     "print hotter or slower, and check the extruder."),
+    (r"^(?![^?]*\b(?:hose|spray|sprayer|garden|paint gun|pressure washer|caulk)\b)[^?]*(?:\bclog\w*\b[^?]*\bnozzle\b|\bnozzle\b[^?]*\bclog\w*\b)|\bcold pull\b",
+     "A clogged nozzle: heat it, push filament through by hand; then a cold pull (heat to printing temperature, push "
+     "filament in, cool to about 90 to 120 C for PLA, pull hard and sharp: the clog comes out on the tip), repeated "
+     "till clean. A needle from below for a stubborn one, or swap the nozzle. Hot: no fingers near it."),
+    (r"^(?![^?]*\b(?:hose|spray|sprayer|garden|paint gun|pressure washer)\b)[^?]*(?:\bchang\w*\b[^?]*\bnozzle\b|\bnozzle\b[^?]*\bchang\w*\b|\breplace\w*\b[^?]*\bnozzle\b)",
+     "Changing a nozzle: follow your printer's guide (Bambu's hotend swaps whole, without heating, in a minute). On "
+     "most others: heat to about 240 C, hold the heater block with a wrench, unscrew the nozzle with a socket, screw "
+     "the new one in and tighten it hot, gently. A hardened steel nozzle for carbon fiber and glow filaments."),
+    (r"\be[- ]?steps\b",
+     "Calibrating e-steps (on printers that need it; auto-calibrating ones like a Bambu don't): mark the filament "
+     "120 mm above the extruder, heat the nozzle, extrude 100 mm, measure what's left; new e-steps = old x 100 / "
+     "what really went in. Save it. Then tune flow in the slicer."),
+    (r"\bretraction\b",
+     "Retraction pulls filament back a little before a travel move so it doesn't ooze and string: about 0.5 to 1 mm "
+     "on a direct-drive extruder, 4 to 6 mm on a Bowden, at 30 to 45 mm/s. Tune it with a retraction test tower, "
+     "changing distance in steps; dry filament and lower temperature first, since they matter more."),
+    (r"^(?![^?]*\b(?:meat|bread|deli|mandoline|vegetable|food|egg|cheese|apple)\b)[^?]*\bslicer\b",
+     "A slicer: the one for your printer first (Bambu Studio for a Bambu, PrusaSlicer for a Prusa); OrcaSlicer is a "
+     "free favorite that runs most printers with good calibration tools; Cura is the other common free one. Start "
+     "from your printer's own profiles and change one setting at a time."),
+    (r"\b(?:cad|software)\b[^?]*\b3d print\w*\b|\bdesign\w*\b[^?]*\bto (?:3d )?print\b",
+     "Designing things to print: Tinkercad (free, in a browser) for simple shapes; Fusion (free for personal use) or "
+     "Onshape for real parts with exact sizes; FreeCAD free and open. Measure with calipers, sketch the part, extrude, "
+     "and print a small test of the fit before the whole thing. Design flat bottoms and avoid overhangs past 45 "
+     "degrees."),
+    (r"\bprint\w*\b[^?]*\bstronger\b|\bstronger\b[^?]*\bprint\w*\b",
+     "A stronger print: more walls (4 to 6) before more infill, hotter printing for better layer bonding, a tougher "
+     "filament (PETG, ASA, nylon), and laying the part so layers aren't pulled apart by the load (layers are the weak "
+     "direction). Fillet sharp inside corners; annealing PLA in an oven adds heat resistance."),
+    (r"\bprint\w*\b[^?]*\bthreads?\b|\bthreads?\b[^?]*\b3d\b",
+     "Printing threads: coarse threads print well (M8 and bigger, or modeled with a thread tool in Fusion), printed "
+     "standing up, with a little clearance (about 0.2 to 0.3 mm). For small screws, print a hole and tap it, or melt "
+     "in threaded brass inserts with a soldering iron; they're strongest."),
+    (r"\b(?:printed|3d|print\w*)\b[^?]*\bfit together\b|\bmake (?:printed |3d )?parts fit together\b|\btolerances?\b[^?]*\b(?:parts?|prints?|3d)\b",
+     "Parts that fit: leave clearance in the design: about 0.2 mm a side for a snug fit, 0.3 to 0.4 mm for sliding or "
+     "loose; holes print a little small, so add 0.1 to 0.2 mm. Print a test piece of the fit first; it depends on your "
+     "printer and filament."),
+    (r"\bsmooth\w*\b[^?]*\b3d print\w*\b|\b3d print\w*\b[^?]*\bsmooth\w*\b",
+     "Smoothing a 3D print: sand up through grits (150 to 400, wet for the fine ones), filler primer and sand again for "
+     "a paint finish; or a thinner layer height to start. ABS and ASA smooth with acetone vapor (outdoors, no flames, "
+     "a respirator). XTC-3D coating fills lines on any filament."),
+    (r"\bpaint\w*\b[^?]*\b3d print\w*\b|\b3d print\w*\b[^?]*\bpaint\w*\b",
+     "Painting a 3D print: sand, then a filler primer (spray, thin coats), sand again, then acrylic paint (brushed or "
+     "airbrushed) or spray paint, and a clear coat. Wash first with dish soap so paint sticks; a mask and airflow "
+     "for sprays."),
+    (r"\bpla\b[^?]*\bfood[- ]safe\b|\bfood[- ]safe\b[^?]*\b(?:pla|3d print\w*|filament)\b",
+     "Is PLA food safe: plain PLA itself mostly is, but a printed part isn't, really: bacteria grow in the layer lines "
+     "and can't be washed out, colors and additives may not be safe, and a brass nozzle can carry lead. Fine for a "
+     "cookie cutter used once and a dry scoop; not for repeated use or anything wet. Seal it with a food-safe epoxy "
+     "if you must."),
+    (r"\bprint\w*\b[^?]*\boutdoors?\b[^?]*\bparts?\b|\boutdoor\b[^?]*\b(?:3d )?print\w* parts?\b|\bfilament\b[^?]*\b(?:outdoors?|sun|uv)\b",
+     "Printing parts for outdoors: ASA is best (UV and heat resistant), then PETG; PLA softens in sun and heat and "
+     "turns brittle. More walls, and paint or a UV clear coat help any of them last."),
+    (r"\btpu\b",
+     "Printing TPU (flexible): slow (15 to 30 mm/s), a direct-drive extruder, little or no retraction, dry filament, "
+     "about 220 to 240 C, bed 40 to 60 C. It bonds hard to PEI; a glue stick helps it come off. Great for gaskets, "
+     "bumpers, feet and phone cases."),
+    (r"\basa\b",
+     "Printing ASA: nozzle about 240 to 260 C, bed 90 to 110 C, an enclosure (it warps badly in drafts), little or no "
+     "cooling fan, and good ventilation or a filter (its fumes aren't pleasant). It's strong and UV resistant: the "
+     "outdoor filament."),
+    (r"\bsell\w*\b[^?]*\b3d prints?\b",
+     "Selling 3D prints: your own designs are yours to sell; useful things sell (organizers, replacement parts, "
+     "planters, gifts and custom names), at markets, Etsy (made by you, said honestly), and to local shops. Price from "
+     "filament, machine hours, your design and finishing time, and fees. Ask me \"what should I charge for\" a print "
+     "for your numbers."),
+    (r"\bsell\w*\b[^?]*\bother people'?s designs\b|\bsell\b[^?]*\bdesigns?\b[^?]*\b(?:thingiverse|printables|makerworld)\b",
+     "Selling prints of other people's designs: only if the license allows it. Many on Thingiverse, Printables and "
+     "MakerWorld are non-commercial (CC BY-NC): no selling. Some allow it with credit (CC BY), and some designers sell "
+     "commercial licenses. Characters and brands are trademarked: never without permission. Read each design's "
+     "license first."),
+)
 
 # Cutting boards (a cutting board sweep, 2026-12-12: 32 of 40 went to the model and oiling one got the bench course's
 # Danish-oil step), checked first: edge grain, woods to avoid and oak, thickness and size, flattening and planing end
@@ -2487,8 +2646,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `BOARDS` (making,
-    finishing, caring for and selling cutting boards) first, then `KNIVES` (steel, heat
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `PRINTING` (3D printing's
+    setup, filament, fixes, design and selling) first, then `BOARDS` (making,
+    finishing, caring for and selling cutting boards), then `KNIVES` (steel, heat
     treating, grinding, handles, sheaths and selling), then `POTTERY` (throwing,
     drying, glazing and firing), then `WORKSHOP` (setting up a
     shop, its tools, dust, power, safety and jigs), then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
@@ -2506,7 +2666,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

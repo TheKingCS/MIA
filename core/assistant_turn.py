@@ -4170,6 +4170,21 @@ _OWN_TOOLS = (
                               r"|how long does a cutting board take to make|how (?:do|can|should) (?:i|we) make a board with epoxy"
                               r"|what care card should (?:i|we) include with a cutting board|what glue is food[- ]safe for cutting boards?|how (?:do|can|should) (?:i|we) sand a cutting board|how (?:do|can|should) (?:i|we) make a cutting board from scrap(?: wood)?"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # 3D printing (a 3D printing sweep, 2026-12-12: 39 of 40 went to the model); core/craft_rules.PRINTING decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) level (?:my|the|a) (?:3d )?printer(?:'s)? bed|why is my first layer not sticking|what(?:'s| is) (?:the )?z[- ]offset"
+                              r"|how (?:do|can|should) (?:i|we) fix (?:stringing|warping on my prints|under[- ]?extrusion|a clogged nozzle)(?: on my prints)?"
+                              r"|what temperature should (?:i|we) print pla at|what(?:'s| is) the difference between pla and petg|what filament is (?:the )?strongest"
+                              r"|how (?:do|can|should) (?:i|we) (?:dry|store) (?:my )?filament|what infill should (?:i|we) use|how many walls should a print have"
+                              r"|what layer height should (?:i|we) use|how (?:do|can|should) (?:i|we) (?:add|remove) supports(?: cleanly)?|what(?:'s| is) a (?:brim|raft)"
+                              r"|why is my print layer shifting|how (?:do|can|should) (?:i|we) change the nozzle(?: on my (?:3d )?printer)?|how (?:do|can|should) (?:i|we) calibrate e[- ]?steps"
+                              r"|what(?:'s| is) retraction|how (?:do|can|should) (?:i|we) tune retraction|what slicer should (?:i|we) use"
+                              r"|how (?:do|can|should) (?:i|we) design something to (?:3d )?print|what cad software should (?:i|we) use for 3d printing"
+                              r"|how (?:do|can|should) (?:i|we) make a print stronger|how (?:do|can|should) (?:i|we) print threads|how (?:do|can|should) (?:i|we) make parts fit together"
+                              r"|what tolerance should (?:i|we) use for (?:printed )?parts|how (?:do|can|should) (?:i|we) (?:smooth|paint) a 3d print|is pla food[- ]safe"
+                              r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
+                              r"|can (?:i|we) sell prints of other people'?s designs"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

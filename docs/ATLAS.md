@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2594 files, 540,711 lines; 2594 files describe themselves; 27,718 of 27,864 classes and functions are documented.
+2595 files, 540,975 lines; 2595 files describe themselves; 27,723 of 27,869 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 305,085 lines; 13,579 of 13,657 classes and functions documented
+949 files, 305,260 lines; 13,579 of 13,657 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -223,7 +223,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A cutting board sweep (2026-12-12) put `BOARDS` first of all: edge grain, woods to avoid, oak, thickness and size, flattening end grain (never through a planer), a glue-up, juice grooves, handles, feet, 
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A 3D printing sweep (2026-12-12) put `PRINTING` first of all: bed leveling (auto-calibrating printers do it themselves), the first layer, z offset, stringing, warping, PLA's temperature, PLA and PETG, st
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1223 files, 149,117 lines; 11,695 of 11,763 classes and functions documented
+1224 files, 149,206 lines; 11,700 of 11,768 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1269,6 +1269,7 @@
 - `tests/maker_world.py`: A small maker's world for the maker extras' tests (core/maker_extras_actions.py and its modules): the crafting shop of tests/test_crafting.py plus the business book and email drafts, with the maker-extras action kinds added for the test and taken away after it (so a test run before they're wired int
 - `tests/real_window.py`: A real Windows window for the Windows-only tests of her hands (core/win_windows.py, core/win_controls.py, core/desktop_hands.py). The suite draws Qt off-screen (tests/conftest.py), where Windows can't see a window at all, so the window is shown by a separate Python in Qt's normal Windows mode: run a
 - `tests/run_module.py`: tests/run_module.py
+- `tests/test_3d_printing_sweep.py`: A 3D printing sweep (2026-12-12): forty questions on leveling, adhesion, filament, slicing, fixes, design and selling through whole turns; thirty-nine had gone to the model.
 - `tests/test_accessibility.py`: Accessibility (core/accessibility.py, gui/theme_manager.py, gui/read_aloud.py), 2026-10-01: text size, high contrast, and reading a screen aloud; each person's own.
 - `tests/test_accounts_households.py`: Accounts and households (2026-10-01): sign in with an email, recover a forgotten password with a recovery code, and share household things only after joining a household with a current member's approval (core/profile_manager.py, core/household_manager.py, core/personal_data.py).
 - `tests/test_achievement_cards.py`: The game layer's achievements (2026-11-24): pounds of produce, eggs and jars counted from the records (core/life_milestones.py), structures built from Complete projects, unlocked at once when the record is logged, kept in the log with their dates and shown once as a card (core/achievement_cards.py),

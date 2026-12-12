@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **3D printing sweep (2026-12-12):** 40 questions on leveling, adhesion, filament, slicing, fixes, design and
+  selling; 39 had gone to the model. New `PRINTING` table in core/craft_rules.py, checked first, and a route;
+  pricing a print stays core/print_shop's. Printing words with other meanings (stringing, tolerance, slicer, nozzle,
+  walls, prints) are fenced, and a test lists nine. tests/test_3d_printing_sweep.py.
 - **Cutting board sweep (2026-12-12):** 40 questions on making, finishing, caring for and selling cutting boards;
   32 had gone to the model and "how do I oil a cutting board?" got the bench course's Danish-oil step (now its own
   mineral-oil row; "finish a cutting board" stays the lesson). New `BOARDS` table in core/craft_rules.py, checked
