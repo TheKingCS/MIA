@@ -309,7 +309,11 @@ NOT_ASKS = {
                                            r"\b(?:stor(?:e|ed|es|ing|age)|keep\w*)\b[^?]*\b(?:potato\w*|carrots|beets|parsnips|turnips|squash|"
                                            r"butternut|pumpkins|apples|root vegetables)\b|"
                                            # building one is core/offgrid_rules' (a sweep, 2026-12-02)
-                                           r"\b(?:build|dig|make|construct)\w*\b[^?]*\broot cellar\b"),
+                                           r"\b(?:build|dig|make|construct)\w*\b[^?]*\broot cellar\b|"
+                                           # its vents, mice and onions over winter (plain "store onions" stays the lesson's) are core/offgrid_rules.COLD's (a
+                                           # cold storage sweep, 2026-12-12: they got the lesson's herbs and jerky)
+                                           r"\bvent\w*\b[^?]*\broot cellar\b|\b(?:mice|mouse|rats?|rodents?)\b|"
+                                           r"\b(?:stor(?:e|ed|es|ing|age)|keep\w*)\b[^?]*\bonions?\b[^?]*\bwinter\b"),
     ("bushcraft", "knots"): re.compile(r"\b(?:hooks?|lures?|swivels?|fishing|braid|fluoro\w*|mono\w*|balancer|necktie|"
                                        r"tie for)\b|\bchicken run\b"),
     ("carpentry", "chainsaw"): re.compile(r"\bof title\b|\bbikes?\b|\bbicycles?\b|\bfell\w*\b|\bmill\w*\b|\bbuy\w*\b|"

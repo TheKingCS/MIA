@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2570 files, 534,901 lines; 2570 files describe themselves; 27,594 of 27,740 classes and functions are documented.
+2571 files, 535,130 lines; 2571 files describe themselves; 27,600 of 27,746 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 301,280 lines; 13,569 of 13,647 classes and functions documented
+949 files, 301,416 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -566,7 +566,7 @@
 - `core/ocr.py`: Reading text out of photos and scanned pages (2026-09-28), so a phone photo of a paper receipt or a scanned manual/textbook works in the document inbox (core/inbox_manager.py) and the textbook tutor (core/textbook_manager.py).
 - `core/offgrid_cost.py`: "What would it cost to go fully off grid?" added up in code (a sweep, 2026-12-01: it went to the model, which can only guess). Each part is one MIA already works out, priced at typical late-2026 figures and said as typical:
 - `core/offgrid_path.py`: Off-grid water and power, a learning program on core/paths.py's method (docs/future/FULL_VISION_ROADMAP.md, the self-reliance layer's "water and power's own course"; Zac's goal, 2026-12-01: "self sufficiency and off grid living"). Four stages: know what you use, catch and store water, make and store
-- `core/offgrid_rules.py`: Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the model). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae, linking, winter), cisterns (building, chlorinating), gravity's pressure, a Be
+- `core/offgrid_rules.py`: Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the model). A cold storage sweep (2026-12-12) put `COLD` first: an ice house, harvesting pond ice (`_ICE_SAFE`), a pot-in-pot cooler, a cooler kept cold, dry ice's amount and gas, snow, a spri
 - `core/offgrid_runway.py`: "How long can I go off grid?" (a whole-turn sweep, 2026-12-04: it went to the model): how many days his own stores carry him with no grid and no deliveries, each from what he has logged, and which runs out first. Facts in code; the model only phrases them, and nothing is guessed: a part with nothing
 - `core/offline_library.py`: Her offline library, chosen and fetched (Zac, 2026-11-22: "add as many offline resources as you think would help her to be the most useful offline assistant for all the use cases we have talked about"). The packs are Kiwix ZIM files, read by core/reference_library_manager.py; this module says which 
 - `core/offline_maps.py`: Vector offline maps (build plan step 14; Zac's OK for the outside code, 2026-11-06): an area of OpenStreetMap cut from the Protomaps daily world build into one small file (PMTiles), kept on this PC in `data/maps/`, and drawn by MapLibre on the web's Maps page (`web/vendor/`). Unlike the topo tiles (
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1199 files, 147,112 lines; 11,581 of 11,649 classes and functions documented
+1200 files, 147,205 lines; 11,587 of 11,655 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1391,6 +1391,7 @@
 - `tests/test_cleaning_sweep_two.py`: A second cleaning sweep (2026-12-11): forty stain, laundry, kitchen, smell and pest questions went through whole turns with a stubbed model; 22 had gone to the model, "how do I clean a dishwasher?" got canning's "never" (a bare "dishwasher" read as a canning way) and "how do I get rid of mice smell?
 - `tests/test_clock.py`: LS-07 (DEC-0284): one clock. Now is aware of his zone (his setting, else the computer's), tests can freeze it, the week runs Monday to Sunday, and the day a phrase means is worked out in code: the words life notes already knew, "in N days/weeks/months", month-name and ISO dates, and "the first Satur
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
+- `tests/test_cold_storage_sweep.py`: A cold storage sweep (2026-12-12): forty questions on keeping food cold and stored without power through whole turns; twenty-one had gone to the model and three got a course's drying page.
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
 - `tests/test_compost_soil_sweep.py`: A compost and soil sweep (2026-12-12): forty compost and soil questions through whole turns; thirty-one had gone to the model.

@@ -3,7 +3,10 @@ core.offgrid_rules
 ====================
 
 Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the
-model). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae,
+model). A cold storage sweep (2026-12-12) put `COLD` first: an ice house, harvesting pond ice (`_ICE_SAFE`), a
+pot-in-pot cooler, a cooler kept cold, dry ice's amount and gas, snow, a springhouse's temperature, a root cellar's
+vents, mice and keepers, cabbage and onions over winter, eggs, butter and cheese without a fridge, camping without
+ice and a basement's corner; the 40 F and 2 hour rule rides on each (`_COLD_RULE`). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae,
 linking, winter), cisterns (building, chlorinating), gravity's pressure, a Berkey-style filter,
 SODIS, testing, TDS, iron, hard water, sulfur, a UV system, dew and boiled pond water. A radio and communication
 sweep (2026-12-12) added `RADIO`, after `WATER`: ham and GMRS licences (US rules said as that), FRS and GMRS, a
@@ -55,6 +58,104 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its subject
 # Water to catch, store, move and clean, checked after `POWER` (a water sweep, 2026-12-12: 19 of 40 went to the model,
 # and "how do I install a UV water filter?" got the homemade sand filter).
+# keeping food cold and stored without power (a cold storage sweep, 2026-12-12: 21 of 40 went to the model and the
+# root cellar's vents, onions and mice got a course's drying page), checked first; the safety in each answer
+_ICE_SAFE = (" Ice safety: 4 in of clear, solid ice to walk on, never alone, with a rope and ice picks on you; "
+             "stay off grey, slushy or moving-water ice.")
+_COLD_RULE = (" Perishables (meat, milk, cooked food, cut produce) above 40 F for more than 2 hours go, and never "
+              "taste to check.")
+COLD = (
+    (r"\bice ?house\b",
+     "An ice house keeps ice from winter into summer by insulation and drainage, not by depth: a small shed or a pit "
+     "on well-drained ground in shade, with a raised floor of poles or gravel so meltwater runs away, and a roof "
+     "with vents at the gables. Stack the blocks tight and pack every gap and 12 in or more all round (sides, top "
+     "and under) with dry sawdust, straw or wood shavings. Well packed, a stack of 10 tons or more keeps through "
+     "summer; a small pile melts in weeks. Take ice out from the top and re-cover it each time." + _ICE_SAFE),
+    (r"\b(?:harvest\w*|cut\w*|saw\w*) (?:blocks? of )?(?:the )?(?:pond |lake )?ice\b(?![^?]*\b(?:fish|hole)\b)|\bthick\w*\b[^?]*\bice\b[^?]*\b(?:cut|harvest)\w*\b|\bice blocks?\b",
+     "Harvesting pond ice: cut when it's 8 to 12 in of clear ice, from clean water without much snow on top. Score a "
+     "grid of blocks (about 12 by 18 in) with an ice saw, chisel or a chainsaw kept just for it (bar oil "
+     "fouls the ice; use vegetable oil), float the blocks out along a channel and slide them up a ramp. Pack them "
+     "away the same day." + _ICE_SAFE),
+    (r"\b(?:zeer|pot[- ]in[- ]pot|clay pot (?:fridge|refrigerator|cooler)|evaporative (?:cooler|cooling))\b",
+     "A pot-in-pot (zeer) cooler: one unglazed clay pot inside a bigger one, the gap of 1 to 2 in filled with wet "
+     "sand, a wet cloth over the top, in shade where air moves. Keep the sand wet: as the water evaporates it cools "
+     "the inner pot, by 15 to 25 F in hot dry air, much less in humid weather. It keeps vegetables and fruit for "
+     "days instead of hours. It isn't a fridge: milk, meat and cooked food still need 40 F or below." + _COLD_RULE),
+    (r"(?<!swamp )(?<!evaporative )\bcooler\b[^?]*\b(?:cold|longer|ice|last\w*)\b",
+     "Keeping a cooler cold longer: pre-chill it overnight with a bag of ice or in a cold room; use block ice or "
+     "frozen jugs of water (they last far longer than cubes and don't flood the food); put cold food in cold, "
+     "fill the gaps; keep it in shade off hot ground, covered with a blanket; open it seldom, and keep drinks in a "
+     "second cooler. Drain meltwater only if food sits in it; the cold water itself helps." + _COLD_RULE),
+    (r"\bdry ice\b",
+     "Dry ice for a freezer: about 25 lb keeps a full 18 cubic ft freezer frozen 2 to 3 days with the door shut "
+     "(more for a half-full one), set on top of cardboard over the food. Handle it with thick gloves (it burns "
+     "skin at -109 F), never put it in a sealed container (it can burst), and keep it out of closed cars and small "
+     "rooms: it turns into carbon dioxide gas, which can suffocate. Air the room before going in."),
+    (r"\bsnow\b[^?]*\b(?:food|cold|cool|fridge|freez\w*)\b",
+     "Snow keeps food cold outside in winter, with care: pack food in a closed cooler or bin set in a shaded snow "
+     "bank, out of the sun (food in a sunny spot can thaw even on a freezing day) and away from animals. Clean "
+     "snow packed around a cooler works as ice. Check it with a thermometer: 40 F or colder." + _COLD_RULE),
+    (r"\bspring ?house\b[^?]*\b(?:cold|cool|temperature|temp)\b|\bhow cold\b[^?]*\bspring ?house\b",
+     "A springhouse stays about as cold as the spring: usually 45 to 55 F all year, the ground's temperature where "
+     "you are. That's cooler than a cellar in summer but warmer than a fridge, so it suits milk and butter for a day "
+     "or two in crocks set in the running water, and eggs, cheese and vegetables longer; meat still needs a fridge "
+     "or to be put by. Test the water if you drink it."),
+    (r"\bvent\w*\b[^?]*\broot ?cellar\b|\broot ?cellar\b[^?]*\bvent\w*\b",
+     "Venting a root cellar: two pipes, 3 to 4 in across: an intake that brings cold air in low near the floor, "
+     "and an exhaust high near the ceiling on the far side, so warm, damp air and the gases fruit and vegetables "
+     "give off rise out. Screen both against mice and insects, and fit dampers: open them on cold nights in fall "
+     "to chill it, close them in deep cold to keep it above freezing. Aim for 32 to 40 F and 85 to 95% humidity."),
+    (r"\b(?:mice|mouse|rats?|rodents?|voles?)\b[^?]*\b(?:root ?cellar|stor\w*)\b|\broot ?cellar\b[^?]*\b(?:mice|mouse|rats?|rodents?)\b",
+     "Mice out of a root cellar: 1/4 in hardware cloth over every vent and drain, steel wool and mortar in gaps, a "
+     "door that seals at the bottom; store food in metal bins or crates with hardware cloth, and roots in "
+     "sand or sawdust in closed boxes. Set snap traps along the walls inside a box or a tunnel so pets can't "
+     "reach them. Never poison where food is stored. Throw out anything gnawed or soiled: mice carry disease."),
+    (r"\b(?:which|what)\b[^?]*\b(?:vegetables|veggies|produce|crops?|food)\b[^?]*\broot ?cellar\b",
+     "Root cellar keepers: cold and damp (32 to 40 F, 90 to 95% humid): potatoes, carrots, beets, parsnips, turnips, "
+     "rutabagas, cabbage, leeks, celeriac, apples and pears (apples and pears away from the vegetables). Cool and "
+     "dry (35 to 40 F, 60 to 70%): onions and garlic. Warmer and dry (50 to 55 F): winter squash, pumpkins and sweet "
+     "potatoes. Store only sound ones, never bruised or cut, and check them every week or two: one rotten one "
+     "spreads."),
+    (r"\bcabbages?\b[^?]*\b(?:stor\w*|keep\w*|winter)\b",
+     "Storing cabbage over winter: late, dense heads keep best. Pull the whole plant, roots and all, and hang it "
+     "upside down in a root cellar at 32 to 40 F and 90%+ humidity, or wrap each head in newspaper on a shelf: 3 to "
+     "4 months. Its smell travels, so keep it away from apples and out of the house's cellar if you can. Peel off "
+     "outer leaves that go bad; the inside is fine. In mild places, mulch heavily and leave it in the garden."),
+    (r"\bonions?\b[^?]*\b(?:stor\w*|keep\w*|winter)\b|\b(?:stor\w*|keep\w*)\b[^?]*\bonions?\b",
+     "Storing onions over winter: cure them first: pull them when the tops fall over, dry them in an airy, shaded "
+     "spot 2 to 3 weeks until the necks are tight and the skins papery. Then keep them cool and dry: 32 to 40 F and "
+     "60 to 70% humidity, in mesh bags, braids or slatted crates, away from potatoes (each spoils the other). "
+     "Storage kinds (yellow, pungent) keep 6 to 8 months; sweet onions only a few weeks. Use thick-necked ones first."),
+    (r"\beggs?\b[^?]*\b(?:without|no) (?:a )?(?:fridge|refrigerat\w*)\b",
+     "Eggs without refrigeration: only fresh eggs that were never washed, which keep their natural coating (the "
+     "bloom). Unwashed, they keep about 2 weeks at cool room temperature; in a cool cellar longer; water glassing "
+     "(pickling lime) keeps them for months. Store-bought eggs in the US are washed and must stay cold, and an egg "
+     "that's been cold shouldn't sit out over 2 hours (it sweats, which lets germs in). Crack questionable ones into "
+     "a separate bowl: a bad one smells."),
+    (r"\bbutter\b[^?]*\b(?:without|no) (?:a )?(?:fridge|refrigerat\w*)\b",
+     "Butter without a fridge: salted butter keeps a week or two on the counter below about 70 F, covered from light "
+     "and air; a butter bell (a crock whose lid sits in an inch of cold water, changed every 2 to 3 days) keeps it "
+     "soft and sweet longer. It goes off by turning rancid (a sour, cheesy smell), not by making you sick quickly. "
+     "For months, ghee (clarified butter) keeps in a sealed jar in a cool dark place."),
+    (r"\bcheese\b[^?]*\b(?:without|no|out of) (?:a )?(?:fridge|refrigerat\w*)\b",
+     "Cheese without a fridge: hard, aged cheeses (parmesan, aged cheddar, gouda) keep weeks at cool room "
+     "temperature, longer waxed or wrapped in cheesecloth in a cellar at 50 to 55 F; cut off any mold with an inch "
+     "to spare. Soft and fresh cheeses (cream cheese, ricotta, brie, cottage cheese, mozzarella) need 40 F or "
+     "below: no more than 2 hours out, and moldy soft cheese goes whole."),
+    (r"\bcamp\w*\b[^?]*\b(?:without|no) ice\b|\b(?:without|no) ice\b[^?]*\bcamp\w*\b",
+     "Food cool when camping without ice: pick foods that don't need it (hard cheese, cured sausage, nut butter, "
+     "dried fruit, canned meat and fish, tortillas, dehydrated meals). Freeze the first night's meat solid at home "
+     "and eat it first. Keep things cooler in a wet cloth in the shade where the wind blows, or in a sealed bag "
+     "sunk in a cold stream (tied down, out of reach of animals)." + _COLD_RULE),
+    (r"\bbasement\b[^?]*\b(?:produce|vegetables|veggies|harvest|potatoes|apples|stor\w*)\b|\b(?:produce|vegetables|veggies|harvest|potatoes|apples)\b[^?]*\bbasement\b",
+     "Storing produce in a basement: wall off a corner on the north side, away from the furnace, insulate the "
+     "inside walls and ceiling (not the outside walls: their cold is what you want), and vent it to the outside "
+     "through a window with an intake pipe low and an exhaust high. Keep it dark, 32 to 40 F if you can, and humid: "
+     "a dirt or gravel floor wetted down, or roots packed in damp sand. A heated basement at 55 to 60 F still suits "
+     "winter squash, pumpkins, sweet potatoes, onions and garlic."),
+)
+
+
 WATER = (
     (r"\b(?:set\w* up|install\w*|put\w* in|start)\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\bset ?up\b",
      "Setting up a rain barrel: a food-grade barrel (55 gallons is common) with a screened lid, set level on blocks or "
@@ -1270,7 +1371,8 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
-    his words ask one, else solar, batteries and generators (`POWER`), else water caught, stored, moved and
+    his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
+    generators (`POWER`), else water caught, stored, moved and
     cleaned (`WATER`), else radios and staying in touch (`RADIO`), else keeping clean (`SANITATION`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
@@ -1278,7 +1380,8 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
-    for pattern, answer in POWER + WATER + RADIO + SANITATION:  # radio after (a radio sweep, 2026-12-12); solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
+    for pattern, answer in COLD + POWER + WATER + RADIO + SANITATION:  # keeping food cold first (a cold storage sweep, 2026-12-12)
+     # radio after (a radio sweep, 2026-12-12); solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
         if re.search(pattern, said, re.I):
             return answer
     for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)

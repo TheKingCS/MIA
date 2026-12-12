@@ -50,6 +50,10 @@ _NOT = re.compile(r"\b(?:bill|bills|rate|rates|company'?s? number|solar panels?|
 
 # "how long will food last in the freezer without power?" (a sweep, 2026-12-01: it went to the model)
 _FOOD_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:"
+                       # "should I throw out food after a power outage?" (a cold storage sweep, 2026-12-12: it went
+                       # to the model); the answer's AFTER says what goes
+                       r"(?:should|do|must) (?:i|we) (?:throw out|throw away|toss|keep) (?:the |my |our )?(?:food|fridge food|groceries|meat)(?: in (?:the |my |our )?(?:fridge|freezer))? after (?:a |the )?(?:power outage|power cut|blackout|outage)"
+                       r"|is (?:my |the |our )?(?:food|fridge food|meat) (?:still )?(?:safe|good|ok|okay)(?: to eat)? after (?:a |the )?(?:power outage|power cut|blackout|outage)|"
                        # "the power is out, how long will the food in my fridge stay good?" (a survival sweep,
                        # 2026-12-10: the outage said first went to the model)
                        r"(?:the |our |my )?(?:power|electricity)(?:'s| is| went| has gone) out,? (?:so |and )?how long "

@@ -3663,6 +3663,31 @@ _OWN_TOOLS = (
                                r"|why (?:are|is) (?:my )?mushroom (?:bags?|jars?|blocks?) turning green"
                                r"|how (?:do|can|should) (?:i|we|you) grow lion'?s mane(?: at home)?"
                                r")\s*[?.!]*\s*$", re.I), True),
+    # keeping food cold and stored without power (a cold storage sweep, 2026-12-12: 21 of 40 went to the model; a root
+    # cellar's vents, mice and onions got a course's drying page); core/offgrid_rules.COLD decides, land_rules the
+    # apples beside potatoes it already had
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|can|should) (?:i|we|you) (?:build|make) (?:an |a )?ice ?house"
+                                r"|how long (?:does|will|can) ice (?:last|keep) in (?:an |a )?ice ?house"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:harvest|cut) ice (?:from|on|off) (?:a |the |my |our )?(?:pond|lake)"
+                                r"|how thick should (?:the )?(?:pond |lake )?ice be (?:to|for|before (?:i|we|you)) (?:cut|harvest)(?:ting|ing)?(?: it)?"
+                                r"|what(?:'s| is) (?:a )?(?:zeer|pot[- ]in[- ]pot)(?: pot| cooler| fridge| refrigerator)?"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a |an )?(?:clay pot|zeer|pot[- ]in[- ]pot|evaporative) (?:fridge|refrigerator|cooler)(?: for food)?"
+                                r"|how (?:do|can|should) (?:i|we|you) keep (?:a |my |the )?cooler cold(?: longer)?"
+                                r"|how much dry ice (?:do|should|would) (?:i|we|you) (?:need|use)(?: for (?:a |my |the )?(?:freezer|fridge|cooler))?"
+                                r"|can (?:i|we|you) use snow to keep (?:food|things|meat) (?:cold|cool|frozen)"
+                                r"|how cold (?:is|does) (?:a )?spring ?house(?: stay| get)?"
+                                r"|how (?:do|can|should) (?:i|we|you) vent (?:a |my |the )?root ?cellar"
+                                r"|(?:which|what) (?:vegetables|veggies|produce|crops|foods?) (?:can|should|do) (?:i|we|you) (?:store|keep) in (?:a |my |the )?root ?cellar"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:keep|get) (?:mice|rats|rodents) out of (?:a |my |the )?root ?cellar"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:store|keep) (?:cabbages?|onions)(?: over (?:the )?winter| for (?:the )?winter)?"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:keep|store) (?:fresh )?eggs without (?:a )?(?:fridge|refrigeration|refrigerator)"
+                                r"|how (?:do|can|should) (?:i|we|you) (?:keep|store) butter without (?:a )?(?:fridge|refrigeration|refrigerator)"
+                                r"|how long (?:does|will|can) cheese (?:keep|last) (?:without|out of) (?:a )?(?:fridge|refrigeration|refrigerator)"
+                                r"|how (?:do|can|should) (?:i|we|you) keep food (?:cool|cold) (?:when |while )?camping without ice"
+                                r"|how (?:do|can|should) (?:i|we|you) store (?:garden )?(?:produce|vegetables|veggies) in (?:a |my |the )?basement"
+                                r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?can (?:i|we|you) (?:store|keep) apples (?:and|with|beside|next to) potatoes(?: together)?\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
