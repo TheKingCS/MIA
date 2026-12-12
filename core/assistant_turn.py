@@ -3868,6 +3868,28 @@ _OWN_TOOLS = (
                                 r"|when (?:should|do|can) (?:i|we) clean (?:out )?(?:my |the |our )?(?:chicken )?coop"
                                 r"|when (?:should|do|can) (?:i|we) (?:add|put)(?: on)? (?:a |the |my )?(?:bees'? |honey )?supers?(?: on)?"
                                 r")\s*[?.!]*\s*$", re.I), True),
+    # a soap and candle sweep (2026-12-12: 13 of 40 went to the model): lye, a lye calculation, soda ash,
+    # melt-and-pour, beard oil, a wax's flash point, pricing soap; selling and labeling it are money_rule's
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"is lye (?:dangerous|safe|toxic|bad for you)|how dangerous is lye"
+                              r"|what (?:do|should) (?:i|we) do if (?:i|we) get lye (?:on|in) (?:my |our )?(?:skin|hands?|eyes?|face)"
+                              r"|(?:i|we) got lye (?:on|in) (?:my |our )?(?:skin|hands?|eyes?|face)"
+                              r"|how (?:do|can|should) (?:i|we) (?:calculate|work out|figure out) (?:the )?lye(?: for (?:my |a )?soap)?"
+                              r"|what(?:'s| is) soda ash(?: on soap)?|how (?:do|can) (?:i|we) (?:prevent|get rid of|remove) soda ash"
+                              r"|how (?:do|can|should) (?:i|we) make melt[- ](?:and|&|n)[- ]pour soap"
+                              r"|how (?:do|can|should) (?:i|we) make beard oil"
+                              r"|how much essential oil (?:goes|should go|do (?:i|we) (?:put|use|add)) in (?:my |a )?soap"
+                              r"|what wick size should (?:i|we) use(?: for (?:a |my )?candles?)?"
+                              r"|what(?:'s| is) the flash ?point of (?:candle |soy |bees|paraffin )?wax"
+                              r"|how (?:do|should|can) (?:i|we) price (?:my )?(?:handmade |homemade )?soap"
+                              r"|what oils make (?:a )?good soap(?: bars?)?|what(?:'s| are) the best oils for soap(?: making)?"
+                              r"|can (?:i|we|you) make soap without lye"
+                              r")\s*[?.!]*\s*$", re.I), True),
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"can (?:i|we) sell (?:my )?(?:homemade |handmade |own )?soap"
+                              r"|do (?:i|we) need (?:a license|to label|labels?) (?:to sell |for |on )?(?:my )?(?:homemade |handmade )?soap"
+                              r"|how (?:do|should) (?:i|we) label (?:my )?(?:homemade |handmade )?soap"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
@@ -6283,6 +6305,9 @@ _OWN_TOOLS = (
                                  r"pints|jars))\s*[?.!]*\s*$", re.I), True),
     ("soap_lye_said", re.compile(r"^\s*(?:hey mia,? )?(?:how much lye (?:do|would|should|will) (?:i|we) (?:need|use)|how "
                                  r"much lye (?:for|goes in|in)|what(?:'s| is) (?:a|the) (?:lye|soap) (?:calculation|recipe)"
+                                 # soap from his own lard or tallow (a soap sweep, 2026-12-12: it went to the model)
+                                 r"(?: for)?|how (?:do|can|should) (?:i|we) make soap (?:from|with|out of) (?:my |our )?(?:own )?"
+                                 r"(?:lard|tallow|beef tallow|pork fat|beef fat)"
                                  r"(?: for)?|work out (?:the |my )?lye(?: for)?|lye calculation for|"
                                  # a bar's cure (a sweep, 2026-12-01: it went to the model)
                                  r"how long (?:do|does|should|will|to) (?:i |my |the |homemade |cold process )?(?:soap|soap "

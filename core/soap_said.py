@@ -6,7 +6,7 @@ core.soap_said
 soap lye calculator was built: core/eng_calcs' soap_lye). His oils and their weights as he says them ("24 oz lard, 6
 oz coconut and 2 oz castor", ounces, pounds, grams or kilograms; "at 8% superfat"), worked out by that calculator,
 and said back in his own unit with the calculator's safety lines and its draft caveat; a soap from his own lard or
-tallow with no oils named is a starter recipe worked out the same way, said as one. Every weight is said to the
+tallow with no oils named is a starter recipe worked out the same way (tallow's own when he says tallow), said as one. Every weight is said to the
 gram beside his unit (`_in_unit`: a tenth of a pound off is a caustic bar), and a fat the calculator doesn't know
 (`unknown_oils`: shea butter, sunflower) refuses the batch rather than leave it out. Read only.
 """
@@ -99,7 +99,7 @@ def _each_oil(amount: float, unit: str, said: str) -> str:
 
 def say(context, words: str = "") -> str:
     """The lye and water for his oils at his superfat (5% unless said), in his unit with its grams; a starter lard
-    bar when he names no oils; with an oil the calculator doesn't know among them, that it can't, never part of it;
+    bar when he names no oils (a tallow bar when he says tallow); with an oil the calculator doesn't know among them, that it can't, never part of it;
     "how long do soap bars need to cure?" the cure (`CURE`); a weight of oil he didn't name ("2 pounds of oil"), each
     oil's lye at that weight (`_each_oil`), but beside a named oil, refused as an unknown one."""
     from core import eng_calcs
@@ -119,8 +119,10 @@ def say(context, words: str = "") -> str:
     if bare:  # "how much lye for 2 pounds of oil?": it depends on the oil, so each one's at that weight, never a guess
         return _each_oil(float(bare.group(1)), _UNIT[bare.group(2).lower()], said)
     starter = not oils
-    if starter:
-        oils, unit = dict(STARTER), "oz"
+    tallow = starter and re.search(r"\b(?:beef )?tallow\b|\bbeef fat\b", said, re.I)
+    if starter:  # tallow's bar when tallow is said (a soap sweep, 2026-12-12: it had been called lard)
+        oils, unit = ({"tallow": STARTER["lard"]} | {k: v for k, v in STARTER.items() if k != "lard"} if tallow
+                      else dict(STARTER)), "oz"
     superfat = re.search(r"(\d{1,2}(?:\.\d+)?)\s*%\s*(?:super ?fat)", said, re.I)
     inputs = {name: f"{amount:g} {u}" for name, (amount, u) in oils.items()}
     if superfat:
@@ -133,7 +135,7 @@ def say(context, words: str = "") -> str:
     water = result["values"]["water"].si * 1000
     listed = ", ".join(f"{amount:g} {u} {name}" for name, (amount, u) in oils.items())
     fat = superfat.group(1) if superfat else "5"
-    head = (f"A starter bar from your own lard ({listed}): " if starter else f"For {listed}: ")
+    head = (f"A starter bar from your own {'tallow' if tallow else 'lard'} ({listed}): " if starter else f"For {listed}: ")
     out = (f"{head}{_in_unit(lye, unit)} of lye (sodium hydroxide, 100% pure) in {_in_unit(water, unit)} of water, at "
            f"{fat}% superfat. Weigh everything on a scale, never by volume. Wear gloves and eye protection, add the lye "
            "to the water (never water to lye), and work with air moving; mix at about 100 to 110 F, pour at trace, "

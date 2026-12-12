@@ -143,6 +143,23 @@ _LOCAL_ELSE = ("Building, land use and animal rules are set where you live: your
 # fair (a rules and permits sweep, 2026-12-12: 27 of 40 went to the model, and selling honey and a septic's and solar's
 # permits got "Compliance isn't kept"), checked first; US rules only in the US (`_us_rule`), else `_LOCAL_ELSE`
 LOCAL = (
+    # selling soap (a soap and candle sweep, 2026-12-12: each went to the model): true soap, cosmetic claims, labels
+    (r"\b(?:sell|selling)\b[^?]*\b(?:homemade |handmade |my |own )?soaps?\b|\bsoaps?\b[^?]*\b(?:license|legal\w*|"
+     r"fda)\b",
+     _us_rule("Selling homemade soap (US): no license for the soap itself in most places, beyond your state's sales tax "
+              "permit and any local business license. A true soap (fats and lye, sold only to clean) is a consumer "
+              "product, not an FDA cosmetic. Call it moisturizing, deodorizing or anything for the skin and it's a "
+              "cosmetic (ingredients listed, FDA's rules); say it treats acne, eczema or anything and it's a drug, "
+              "which you can't sell without approval. Product liability insurance is wise, and markets often ask for "
+              "it.", "Soap, cosmetics and their labels have their own rules where you live: your country's consumer "
+              "product or cosmetics authority has them, and your local council the business side.")),
+    (r"\blabel\w*\b[^?]*\bsoaps?\b|\bsoaps?\b[^?]*\blabel\w*\b",
+     _us_rule("Labeling soap (US): any soap sold needs, on the package, what it is (\"soap\"), its net weight (in ounces "
+              "and grams), and your business name and city, state and zip. A true soap needs no ingredient list, "
+              "though most makers give one. Once it makes a cosmetic claim (moisturizing, for the skin), it's a "
+              "cosmetic: ingredients listed by their standard (INCI) names, most to least, on the outer label. No "
+              "claim that it treats or cures anything.", "Soap, cosmetics and their labels have their own rules "
+              "where you live: your country's consumer product or cosmetics authority has them.")),
     (r"\bchickens?\b[^?]*\b(?:in town|in the city|city limits|backyard|suburbs?|neighbou?rhood|allowed|legal)\b|\bbackyard chickens?\b",
      _us_rule("Chickens in town (US): many cities allow a few hens (often 3 to 6) and no roosters, with a coop set back "
               "from property lines (often 10 to 25 ft) and sometimes a permit; some ban them, and HOA rules can forbid "

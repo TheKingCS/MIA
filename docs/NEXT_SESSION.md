@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Soap and candle sweep (2026-12-12):** 40 questions; 13 had gone to the model and 5 got the wrong answer ("how
+  do I make cold process soap?" got the lye first-aid line, melt-and-pour the cold-process row, body butter lotion's,
+  a wax's flash point a wax-amount sum). Now 40/40 in code: craft_rules `SOAP` first; soap from his own lard or
+  tallow is a worked starter bar (tallow's was being called lard: fixed in soap_said); selling and labeling soap are
+  money_rules' US rules; a kind of soap and beeswax or tallow candles leave the crafts lessons (`NOT_ASKS`).
+  `tests/test_soap_candle_sweep.py`; test_hundredth_sweep now expects soap's own pricing row.
 - **Seasonal chores sweep (2026-12-12):** 40 questions on the homestead's year; 22 had gone to the model, now 40/40
   in code. A month's or season's chores reach the homestead year (`_HOMESTEAD_MONTH` widened); "what should I plant
   in March?" is that month's from his frost (fall garden from July to October); "when should I order seeds?" a month

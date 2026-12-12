@@ -22,6 +22,8 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
+A soap and candle sweep (2026-12-12) puts `SOAP` before everything: lye's danger and a splash on the skin, a lye
+calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap and a wax's flash point.
 A home-making sweep (2026-12-12) puts `HOMEMADE` first: hot-process and liquid soap, superfat, trace, lye from wood
 ash, soft and crumbly soap, oils and scent for soap, laundry soap, tunneling candles and candles of beeswax, tallow
 or dipped, infused oil, lotion, deodorant, a tincture, beeswax wraps, shampoo bars, toothpaste, bath bombs, a
@@ -56,6 +58,61 @@ LYE = (" Lye is caustic: goggles, gloves and long sleeves, good air, children an
        "never water into lye; lye in an eye takes 15 minutes of running water and then help.")
 HERBS = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see one "
          "for anything that doesn't clear up.")
+# A soap and candle sweep (2026-12-12: 13 of 40 went to the model, and melt-and-pour, body butter and a wax's flash
+# point got another row's answer), checked first: lye's danger and a splash, a lye calculation, soda ash,
+# melt-and-pour, body butter, beard oil and wax's flash point; goat milk soap's row stays HOMEMADE's.
+SOAP = (
+    (r"\blye\b[^?]*\b(?:on|in|got|splash\w*|spill\w*)\b[^?]*\b(?:skin|hands?|arms?|eyes?|face)\b|\blye burns?\b",
+     "Lye on the skin: take off anything it soaked and rinse the skin under cool running water for 15 to 20 minutes "
+     "(never vinegar: it adds heat). In the eyes: rinse with running water for 15 minutes, holding the lids open, and "
+     "get medical help. Get medical help too for more than a small splash, a burn that blisters, or lye swallowed "
+     "(rinse the mouth, don't make them sick, call poison control or emergency services). Goggles and gloves stop "
+     "nearly all of it."),
+    (r"\b(?:is|how)\b[^?]*\blye\b[^?]*\b(?:dangerous|safe|bad|harmful|toxic)\b|\bdangers? of lye\b",
+     "Lye (sodium hydroxide) is dangerous, but routine handled right: it burns skin and eyes on contact, and mixing it "
+     "with water heats fast and gives off fumes for a minute. Goggles, gloves and long sleeves every time, children "
+     "and pets out of the room, good air, always lye into water (never water onto lye), and stainless steel or "
+     "heavy #2 or #5 plastic, never aluminium. Store it sealed, labeled, up high. In finished, cured soap made from a "
+     "calculated recipe none is left: the lye has all turned the oils to soap."),
+    (r"\b(?:calculat\w*|work out|figure out|how much)\b[^?]*\blye\b(?![^?]*\b\d)|\blye calculat\w*\b",
+     "Calculating lye for soap: every oil takes its own amount of lye to become soap (its saponification value), so "
+     "the recipe is worked out by weight for your exact oils, then a superfat (about 5%) is taken off so no lye is "
+     "left in the bar; water is usually about 2 to 2.5 times the lye's weight. Tell me your oils and their weights "
+     "(\"24 oz lard, 6 oz coconut and 2 oz castor\") and I'll work it out, or check it on a lye calculator. Change an "
+     "oil, and run it again."),
+    (r"\bsoda ash\b|\bwhite (?:film|powder|coating)\b[^?]*\bsoap\b",
+     "Soda ash is the white, chalky film on fresh soap: lye on the surface meeting the air before it saponified. It's "
+     "harmless and only looks bad. Prevent it by spraying the fresh-poured top with 99% rubbing alcohol, covering the "
+     "mold, soaping a little warmer or with a bit less water. Remove it by steaming the bars, wiping them with a damp "
+     "cloth, or planing the top off once they're firm."),
+    (r"\bmelt[- ](?:and|&|n)[- ]pour\b",
+     "Melt-and-pour soap: the lye work is already done, so it's safe for kids with help. Cut the base (glycerin, goat "
+     "milk or shea) into cubes, melt it in the microwave in 30-second bursts or a double boiler, never boiling, stir "
+     "in color and up to about 1 to 3% fragrance or skin-safe essential oil, pour into molds and spray the top with "
+     "rubbing alcohol to pop bubbles. It sets in an hour or two and needs no cure; wrap it, since it draws moisture."),
+    (r"\b(?:make|making)\b[^?]*\bbody butter\b|\bwhipped (?:body )?butter\b",
+     "Body butter (no water, so no preservative needed): about 1/2 cup shea butter, 1/4 cup cocoa or mango butter and "
+     "1/4 cup oil (coconut, sweet almond or jojoba). Melt gently, cool in the fridge until just firming at the edges, "
+     "then whip with a hand mixer 5 to 10 minutes until fluffy; add a few drops of essential oil if you like (under "
+     "1%). Keep it in a jar with clean, dry hands or a scoop; it softens in heat."),
+    (r"\b(?:make|making)\b[^?]*\bbeard oil\b|\bbeard oil\b[^?]*\brecipe\b",
+     "Beard oil: about 1 oz jojoba and 1 oz argan or sweet almond oil (light, quick to soak in), with up to about 10 "
+     "drops of essential oil for 2 oz (cedarwood, sandalwood or a citrus, under 1%). Mix in a dark dropper bottle; a "
+     "few drops worked into the beard and skin after a shower. Patch-test new oils; skip citrus oils before sun."),
+    (r"\bpric\w*\b[^?]*\bsoaps?\b|"
+     r"\bhow much (?:should|do|can) (?:i|we) (?:charge|sell|ask)\b[^?]*\bsoap\b",
+     "Pricing handmade soap: add up a batch's oils, lye, scent, color, molds' wear and wrapping and divide by its "
+     "bars, then add your time at a wage you'd take and a share of market fees and booth costs. Wholesale is about "
+     "twice that cost, retail about twice wholesale, so a shop can stock you later. Check what handmade bars of your "
+     "size go for at your markets and online, and price for the bar's weight and what makes it yours (your own lard "
+     "or goat milk, a story). Ask \"what should I charge for my soap?\" and I'll work it out from your costs."),
+    (r"\bflash ?points?\b[^?]*\b(?:wax|candles?|paraffin|beeswax|soy)\b|\b(?:wax|candles?)\b[^?]*\bflash ?points?\b",
+     "A wax's flash point (where its vapor can catch fire): soy wax about 450 F, paraffin about 390 to 480 F, beeswax "
+     "about 400 F; each maker's sheet gives its own, and fragrance oils lower it. Melt wax in a double boiler, never "
+     "straight on the burner, with a thermometer, and stay with it; pour at the maker's temperature (usually 135 to "
+     "185 F). A wax fire: lid it and turn off the heat, never water on it."),
+)
+
 HOMEMADE = (
     (r"\bhot[- ]process\b",
      "Hot-process soap: the same recipe and lye as cold process (run it through a lye calculator), but after trace "
@@ -1069,11 +1126,13 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `CLAY` (clay, pots, baskets, ink, paint
-    and brooms) is checked first, then `FIBER` (fleece to
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `SOAP` (lye's danger and a
+    splash, a lye calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap, a wax's flash point) is
+    checked first, then `CLAY` (clay, pots, baskets, ink, paint
+    and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

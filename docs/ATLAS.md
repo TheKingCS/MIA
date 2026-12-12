@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2578 files, 536,648 lines; 2578 files describe themselves; 27,638 of 27,784 classes and functions are documented.
+2579 files, 536,833 lines; 2579 files describe themselves; 27,644 of 27,790 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 302,370 lines; 13,570 of 13,648 classes and functions documented
+949 files, 302,477 lines; 13,570 of 13,648 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1207 files, 147,769 lines; 11,624 of 11,692 classes and functions documented
+1208 files, 147,847 lines; 11,630 of 11,698 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2228,6 +2228,7 @@
 - `tests/test_small_stock_sweep.py`: A small stock sweep (2026-12-11): forty questions about rabbits, ducks, turkeys, quail, guineas and geese through whole turns; twenty-eight had gone to the model.
 - `tests/test_smart_closet.py`: Smart Closet (DEC-0162): pieces and outfits, ratings, the day's suggestion worked out in code (weather, occasion, rest, colour), insights, the actions with undo, the page and the voice tools.
 - `tests/test_smart_suggestions.py`: Unit tests for core.smart_suggestions — no Qt, no manager instances, same shape as tests/test_budget_nudges.py.
+- `tests/test_soap_candle_sweep.py`: A soap and candle sweep (2026-12-12): forty questions on soap, candles and body care through whole turns; thirteen had gone to the model and five got another question's answer.
 - `tests/test_solar_dryer.py`: A solar food dryer from salvage (core/solar_dryer.py, DEC-0310 S5): the water to take out, the trays and the clear days worked out in code; the food-safety stops said first (food-safe trays only, meat never dried raw, screened vents, damp nights, insects' eggs) and the glass's, a pallet's and old pa
 - `tests/test_solar_heat.py`: Hot water from the sun out of salvaged parts (core/solar_heat.py, DEC-0310 S5): the heat worked out in code against the usual figures; the safety stops said first (a relief valve on a tank, scalding, the weight for his gallons, frost, tempered glass when he names glass); "solar water heater" never r
 - `tests/test_solar_size.py`: "How many solar panels would I need?" (core/solar_size.py): from the kWh a month he says, else his meter's months, else he's asked for the kWh; the essentials off-grid with two days of battery, typical ones said as typical; his sun hours and panel size used, else 4 hours said as an assumption. A fol

@@ -294,8 +294,12 @@ NOT_ASKS = {
     # soap scum or a dispenser, and wax to get off a car, a carpet or skis, are no craft lessons (2026-11-29)
     ("crafts", "lye_safe"): re.compile(r"\bsoap\s+(?:scum|dispenser|dish|residue|stain)\w*|\b(?:drain|oven)\b|"
                                        # soap without lye is core/craft_rules' (a sweep, 2026-12-02)
-                                       r"\bwithout lye\b|\bno lye\b|\blye[- ]free\b"),
-    ("crafts", "melt_pour"): re.compile(r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"
+                                       r"\bwithout lye\b|\bno lye\b|\blye[- ]free\b|"
+                                       # a soap and candle sweep (2026-12-12): a kind of soap is core/craft_rules' how-to
+                                       r"\b(?:cold|hot)[- ]process\b|\bfrom (?:my )?(?:own )?(?:lard|tallow)\b|\bgoat milk\b|"
+                                       r"\bmelt[- ](?:and|&|n)[- ]pour\b"),
+    ("crafts", "melt_pour"): re.compile(r"\b(?:beeswax|tallow|dipped|taper)\b|"  # core/craft_rules' (2026-12-12)
+                                        r"\b(?:off|out of|from)\s+(?:my|the|a|your)\b|\b(?:car|carpet|skis?|"
                                         r"snowboard|surfboard|ears?|floor|counter|tablecloth)\b"),
     # the Fable review of the skills sweep (2026-11-26): sweet potatoes chill-injure at the potato's temperatures, and
     # cooked food, recipes and pests aren't the lesson's

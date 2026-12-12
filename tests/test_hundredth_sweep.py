@@ -84,7 +84,8 @@ def test_a_meat_birds_feed_and_weeks():
 
 
 def test_earning_from_home_and_pricing_handmade_work():
-    """Making money from home gets the usual ways; pricing handmade work its floor and the market's check."""
+    """Making money from home gets the usual ways; pricing handmade work its floor and the market's check; jam and
+    bread never get the shop's answer, and soap gets its own pricing row."""
     for words in ("what can I make and sell from home?", "how can I make money from home?"):
         assert _route(words) == ("best_bets", True), words
         assert enterprise_sums.best_bets(E(), words).startswith("The usual ways a homestead earns"), words
@@ -93,10 +94,12 @@ def test_earning_from_home_and_pricing_handmade_work():
         assert craft_rules.craft_rule(E(), words).startswith("Pricing handmade work: materials"), words
     # the review: a quilt keeps its prices, and food or soap never gets the shop's answer
     assert craft_rules.craft_rule(E(), "what price can I get for my handmade quilt").startswith("Handmade quilts")
-    for words in ("how do I price my handmade jam", "how do I price my handmade soap", "how do I price my handmade bread"):
+    for words in ("how do I price my handmade jam", "how do I price my handmade bread"):
         assert _route(words) != ("craft_rule", True), words
         assert craft_rules.craft_rule(E(), words) is None or not craft_rules.craft_rule(E(), words).startswith(
             "Pricing handmade work"), words
+    # soap has its own pricing since the soap and candle sweep (2026-12-12), never the shop's
+    assert craft_rules.craft_rule(E(), "how do I price my handmade soap").startswith("Pricing handmade soap")
 
 
 def test_the_other_ways_now_routed():
