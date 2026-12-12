@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Rabbit sweep (2026-12-12):** 19 of 40 rabbit questions went to the model, and "why did my doe eat her babies?"
+  got a goat's pregnancy; now all 40 are answered in code, the new ones by core/animal_facts.py's `RABBITS` (after
+  `FOWL`) through one `animal_facts` route; the older doe-and-kits row in `STOCK` now takes "doe" as well as
+  "rabbit", and tanning a rabbit hide routes to core/making_facts's outline. Test: tests/test_rabbit_sweep.py.
 - **Seed saving sweep (2026-12-12):** 24 of 40 seed saving questions went to the model and two got other answers
   (how many plants got "which crop, for how many people?", a seed library got the seed-starting lesson); now all 40
   are answered in code, the new ones by core/making_facts.py's `SEEDS` through one `making_rule` route, and

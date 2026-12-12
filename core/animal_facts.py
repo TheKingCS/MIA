@@ -9,7 +9,9 @@ yearly cost (US figures), hooves and thrush, colic and laminitis (call the vet n
 plants, shelter, stalls and bedding, handling, tack, vital signs, body condition, a new horse, trailers, Coggins and
 strangles. The same sweep day (a poultry sweep) added `FOWL`, after `HORSES`: duck and goose breeds, chicken feed and
 niacin for ducks, telling drakes, cold, guard geese, geese's and quail's laying, turkeys' butcher age, heritage
-turkeys and their space, guineas, pheasants, peafowl, clipping a duck's wing. The rest:
+turkeys and their space, guineas, pheasants, peafowl, clipping a duck's wing. A rabbit sweep added `RABBITS`, after
+`FOWL`: feed amounts, hay only, winter, kits' eyes, the nest box's day, false pregnancy, snuffles, ear mites,
+RHDV2 (reportable), coccidiosis, sore hocks, nails, manure, pasture, angoras, chickens, a pregnant doe. The rest:
 
 - **Gestation** (`GESTATION`): each animal's days carrying, and with a breeding date said ("she was bred on March
   3", "bred 3/14") the due date and the days left (`due_date`).
@@ -647,6 +649,80 @@ FOWL = (
      "next molt."),
 )
 
+# Rabbits, checked after `FOWL` (a rabbit sweep, 2026-12-12: 19 of 40 went to the model, and "why did my doe eat her
+# babies?" got a goat's pregnancy: the older row in `STOCK` now takes "doe" too). The older rabbit rows in `STOCK` keep
+# breeds, breeding, cages, heat, weaning and a doe eating her kits.
+RABBITS = (
+    (r"\bhow much\b[^?]*\b(?:feed|pellets)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bhow much\b[^?]*\b(?:feed|eat|pellets)\b",
+     "Feeding a rabbit: about 1 oz of pellets per pound of body weight a day for a resting adult (a 10 lb rabbit, about "
+     "6 to 8 oz), all they'll eat for a doe with a litter and for growing fryers, plus free grass hay and clean water. "
+     "A doe and litter of 8 to weaning eats about 50 lb of pellets."),
+    (r"\brabbits?\b[^?]*\bhay\b[^?]*\b(?:only|alone|just)\b|\b(?:only|just)\b[^?]*\bhay\b[^?]*\brabbits?\b",
+     "Rabbits can live on good hay plus greens, but a meat rabbit raised on hay alone grows slowly and a doe with a "
+     "litter won't milk well. Pellets (16 to 18% protein) or a mix of hay, fresh forage, grains and greens fills "
+     "the gap. Change feeds slowly."),
+    (r"\b(?:keep|stay)\w*\b[^?]*\brabbits?\b[^?]*\b(?:warm|winter|cold)\b|\brabbits?\b[^?]*\b(?:in (?:the )?winter|cold)\b",
+     "Rabbits handle cold far better than heat: healthy adults are fine to about 0 F or below if they're out of wind, "
+     "rain and drafts, with deep hay to burrow in. Cover the hutch's windward sides (leave air), check water often "
+     "(a heated bottle or two bottles swapped), and give kits a well-bedded nest box, moved indoors in deep cold."),
+    (r"\bkits?\b[^?]*\beyes\b|\beyes\b[^?]*\bkits?\b",
+     "Kits open their eyes at about 10 to 12 days, start leaving the nest box at about 3 weeks, nibble pellets and hay "
+     "then, and are weaned at 6 to 8 weeks."),
+    (r"\bwhen\b[^?]*\bnest box\b|\bnest box\b[^?]*\bwhen\b",
+     "Put the nest box in on about day 27 or 28 after breeding (kindling is about day 31), with clean straw or hay; "
+     "she'll pull fur to line it. Too early and she uses it as a toilet. Take it out at about 3 to 4 weeks."),
+    (r"\bfalse pregnan\w*\b|\bpseudo ?pregnan\w*\b",
+     "A false pregnancy in a doe: after a sterile mating (or being mounted by another doe), she acts pregnant, pulling "
+     "fur and building a nest at about day 16 to 18 instead of 28 to 31. It passes on its own; breed her again "
+     "after about 18 days."),
+    (r"\bsnuffles\b|\bpasteurell\w*\b",
+     "Snuffles is Pasteurella, a bacterial respiratory infection: sneezing, thick white nasal discharge, matted front "
+     "paws from wiping. Isolate the rabbit, improve ventilation (ammonia from urine sets it off), and ask a vet about "
+     "antibiotics; many stay carriers, so breeders often cull. Keep a clean, airy rabbitry."),
+    (r"\bear mites?\b|\bear canker\b",
+     "Ear mites in rabbits: brown crusty scabs inside the ear, head shaking and scratching. Treat with a vet-advised "
+     "ivermectin or selamectin, or oil in the ear to smother them, and never pick the crusts off (it hurts and "
+     "bleeds). Treat every rabbit in contact and clean the cages."),
+    (r"\brhdv?2?\b|\brabbit hemorrhagic\b",
+     "RHDV2 (rabbit hemorrhagic disease) is a highly contagious, usually fatal virus of rabbits, wild and domestic, now "
+     "across much of the US. Rabbits often die suddenly, sometimes bleeding from the nose. It's reportable: call your "
+     "vet and state veterinarian. A vaccine is available through vets; biosecurity: no wild rabbit contact, clean "
+     "shoes and hands, no foraged greens from where wild rabbits feed."),
+    (r"\bcoccidi\w*\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bcoccidi\w*\b",
+     "Coccidiosis in rabbits is a gut parasite (or a liver form): diarrhea, pot belly, poor growth and deaths in "
+     "young kits around weaning. Clean cages and feeders, keep droppings away from feed, and treat with a vet-advised "
+     "sulfa drug or toltrazuril (some pellets include a coccidiostat). Wire floors help."),
+    (r"\bsore hocks?\b|\bpododermatitis\b",
+     "Sore hocks: sores and lost fur on the bottom of a rabbit's back feet, from wire floors, wet bedding, being "
+     "heavy, or thin foot fur (Rex). Give it a resting board or mat to sit on, clean and dry bedding, and clean "
+     "the sores; an infected or swollen hock needs a vet."),
+    (r"\btrim\w*\b[^?]*\brabbit'?s?\b[^?]*\bnails?\b|\brabbit'?s? nails?\b",
+     "Trimming a rabbit's nails: hold it securely on your lap or wrapped in a towel, and clip just the tip of each "
+     "nail, past the pink quick (shine a light through dark nails to see it). Styptic powder or cornstarch stops "
+     "bleeding. Every 4 to 8 weeks; caged rabbits need it more."),
+    (r"\brabbit manure\b|\bbunny (?:poop|manure|berries)\b",
+     "Rabbit manure is a cold manure: you can put it straight on the garden without burning plants, rich in "
+     "nitrogen and phosphorus. Spread it around plants or work it in; worms beneath the cages turn it into castings. "
+     "Wash produce that grows touching it."),
+    (r"\b(?:raise|keep\w*|put)\b[^?]*\brabbits?\b[^?]*\bpasture\b|\bpastured rabbits?\b",
+     "Rabbits on pasture: a floorless or wire-floored tractor (rabbits dig, so wire on the bottom with holes they can "
+     "graze through), moved daily to fresh grass, with shade, water, a hide box and some pellets. Grass-fed fryers "
+     "grow slower. Watch for heat, predators and coccidiosis."),
+    (r"\bangora\b",
+     "Angora rabbits grow wool, not fur, harvested every 3 to 4 months by plucking (when it loosens, English and "
+     "French) or shearing (German and Giant). They need grooming every week or two so the wool doesn't mat, a clean "
+     "dry cage, and high-fiber hay against wool block. About 8 to 16 oz of wool a year, spun into soft yarn."),
+    (r"\brabbits?\b[^?]*\bchickens?\b|\bchickens?\b[^?]*\brabbits?\b",
+     "Rabbits and chickens together: possible but not ideal. Chickens peck at rabbits and their droppings carry "
+     "diseases rabbits catch (coccidia, Pasteurella), and rabbits dig. Keep them in separate pens side by side; a "
+     "rabbit hutch above a chicken run works."),
+    (r"\b(?:tell|know)\b[^?]*\brabbit\b[^?]*\bpregnant\b|\bpregnan\w*\b[^?]*\brabbit\b|\bpalpat\w*\b",
+     "Telling if a doe is pregnant: palpate her belly gently at 10 to 14 days after breeding: with her head toward you "
+     "and her body steadied, slide a thumb and fingers along the lower belly in front of her hips and feel for "
+     "marble-sized grapes in a row. Or test-breed her back at 2 weeks (a pregnant doe often refuses). Weight gain "
+     "and nest building near the end tell too."),
+)
+
 STOCK = (
     # rabbits, ducks, turkeys, quail, guineas and geese (a small stock sweep, 2026-12-11: they went to a gestation or
     # "which animal?"), first
@@ -1180,7 +1256,7 @@ STOCK = (
      "to the buck's cage (a doe defends her own). A willing doe lifts her tail; he mounts and falls off to the side, "
      "done. Many put her back an hour later for a second. Mark the date: kits come in about 31 days, so the nest box "
      "goes in on day 27 or 28. She can be bred again about 2 to 6 weeks after kindling."),
-    (r"\brabbits?\b[^?]*\b(?:ate|eat\w*|kill\w*)\b[^?]*\b(?:babies|kits|young|litter)\b",
+    (r"\b(?:rabbits?|doe)\b[^?]*\b(?:ate|eat\w*|kill\w*)\b[^?]*\b(?:babies|kits|young|litter)\b",
      "A doe eating her kits is usually a first-time mother or stress: dogs, cats or predators at night, noise, the nest "
      "handled too much, or kits that died first (she cleans up the dead). Low protein in the feed adds to it. Give her "
      "a quiet, covered nest box, keep pets and predators away, check the nest calmly once a day to take out any dead "
@@ -1483,7 +1559,7 @@ BEES_TWO = (
 
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`HORSES`, a horse's care, checked first; then `FOWL`, ducks, geese, turkeys,
-    guineas, quail and game birds; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    guineas, quail and game birds; then `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
@@ -1493,7 +1569,7 @@ def stock_answer(words: str) -> Optional[str]:
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HORSES + FOWL + STOCK if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in HORSES + FOWL + RABBITS + STOCK if re.search(pattern, said, re.I)), None)
 
 
 def hen_answer(words: str) -> Optional[str]:

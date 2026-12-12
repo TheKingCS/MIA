@@ -4700,6 +4700,19 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # rabbits (a rabbit sweep, 2026-12-12: 19 of 40 went to the model, and a doe eating her babies got a goat's
+    # pregnancy); core/animal_facts decides (`RABBITS`, then its older rabbit rows in `STOCK`)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how much (?:feed|pellets?) (?:does|do) (?:a |my |the |our )?rabbits?(?:'s?)? eat(?: a day)?|can rabbits (?:eat|live on) (?:just |only )?hay(?: only| alone)?"
+        r"|should rabbits (?:live|be kept|be raised) in (?:a )?colon(?:y|ies)|how (?:do|can|should) (?:i|we|you) keep (?:a |my |the |our )?rabbits?(?:'s?)? warm(?: in (?:the )?winter)?"
+        r"|when do (?:baby rabbits|kits|bunnies) open their eyes|why did my (?:doe|rabbit) (?:eat|kill) her (?:babies|kits|litter|young)"
+        r"|when (?:do|should) (?:i|we) put (?:in )?the nest box(?: in)?|what(?:'s| is) (?:a )?(?:false|pseudo) pregnancy(?: in rabbits)?"
+        r"|what(?:'s| is| are) (?:snuffles|ear mites|rhdv2?|coccidiosis|sore hocks)(?: in rabbits)?|how (?:do|can|should) (?:i|we|you) trim (?:a |my |the |our )?rabbits?(?:'s?)? nails"
+        r"|what (?:do|should) (?:i|we) do with (?:the )?rabbit manure|can (?:i|we) put rabbit manure (?:straight |directly )?(?:on|in) (?:the|my) garden"
+        r"|how (?:do|can|should) (?:i|we|you) (?:raise|keep) (?:rabbits|angora rabbits|angoras) on pasture|how (?:do|can|should) (?:i|we|you) (?:raise|keep) angora rabbits|how (?:do|can|should) (?:i|we|you) (?:harvest|pluck|shear) angora(?: wool)?"
+        r"|can rabbits and chickens live together|how (?:do|can|should) (?:i|we|you) tell if (?:a |my |the |our )?rabbits?(?:'s?)? is pregnant"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) tan (?:a |the )?rabbit (?:hides?|pelts?|skins?)\s*[?.!]*\s*$", re.I), True),
     # seed saving (a seed saving sweep, 2026-12-12: 24 of 40 went to the model, and two got other answers);
     # core/making_facts decides (`SEEDS`, then its older rows for tomatoes to lettuce and how many plants)
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
