@@ -131,6 +131,52 @@ STARTERS: tuple[dict, ...] = (
      "steps": "Oil the molds\nMix and pack, vibrating out the air\nCure covered 2 days, out of the molds\n"
               "Drill or keep a drain hole\nCure a week more before planting",
      "notes": "Set your price. Wear a dust mask and gloves with dry mix; 3D-print your own molds."},
+    # ---------------------------------------------------------------- plants and garden goods (2026-12-12: a season
+    # of starts sold from a truck bed and at festivals, and garden decor beside them)
+    {"id": "starts_3in_flat", "group": "Plants & garden goods", "name": "Plant starts, 3.5in pots (a flat of 18)",
+     "category": "plants", "makes": 18, "makes_unit": "pots", "est_hours": 0.75,
+     "materials": "18 pcs Pot 3.5in square\n0.04 bale Potting mix 3.8cu ft bale\n24 seeds Seed\n18 pcs Plant label",
+     "tools": "72-cell plug trays, 18-count carry trays (reused), heat mat, shop lights, watering can",
+     "steps": "Sow 1-2 seeds a cell in the plug tray, on heat\nThin to one when they're up\n"
+              "Pot up into 3.5in pots at the first true leaves\nGrow on under lights or outside in a cold frame\n"
+              "Harden off a week\nLabel each pot, price the flat",
+     "notes": "Set your price (one price for every 3.5in pot keeps the truck simple). The mix is about 550 pots "
+              "to a 3.8 cu ft bale; sow a third more seed than you'll sell. Selling plants can need a nursery "
+              "licence: check yours (Compliance)."},
+    {"id": "starts_cell_pack", "group": "Plants & garden goods", "name": "Plant starts, 6-cell packs (a flat of 12)",
+     "category": "plants", "makes": 12, "makes_unit": "packs", "est_hours": 0.75,
+     "materials": "1 pcs Cell-pack insert 1206 (12 six-packs)\n0.03 bale Potting mix 3.8cu ft bale\n"
+                  "90 seeds Seed\n12 pcs Plant label",
+     "tools": "1020 trays (reused), heat mat, shop lights",
+     "steps": "Fill the insert and water\nSow 1-2 seeds a cell\nThin to one\nGrow on, harden off a week\n"
+              "Label each pack",
+     "notes": "Set your price. Cheaper per plant than 3.5in pots: lettuce, cabbage family, onions and bedding "
+              "flowers sell well this way."},
+    {"id": "wood_mushroom", "group": "Plants & garden goods", "name": "Wooden garden mushroom", "category": "garden goods",
+     "makes": 4, "makes_unit": "mushrooms", "est_hours": 2,
+     "materials": "4 pcs Log round 5in (from the land)\n4 pcs Branch stem 2in (from the land)\n"
+                  "4 pcs Exterior screw 3in\n2 oz Exterior paint\n2 oz Exterior sealer",
+     "tools": "Saw, drill, sander, brushes",
+     "steps": "Cut the caps and stems; let green wood dry a few weeks\nShape the cap's dome and sand\n"
+              "Screw the cap to the stem from above\nPaint the spots\nSeal twice, end grain too",
+     "notes": "Set your price. Free wood from the land keeps the cost to paint and screws; sizes from small to "
+              "tall sell as a set."},
+    {"id": "concrete_statue", "group": "Plants & garden goods", "name": "Concrete garden statue (gnome, mushroom)",
+     "category": "garden goods", "makes": 2, "makes_unit": "statues", "est_hours": 1.5, "shelf_days": 0,
+     "materials": "10 lb Concrete casting mix\n1 oz Mold release or cooking oil\n2 oz Exterior acrylic paint\n"
+                  "2 oz Concrete sealer",
+     "tools": "Statue molds (reused: silicone or plastic), bucket, mixing paddle, dust mask, gloves",
+     "steps": "Oil the mold\nMix to a thick milkshake and pour in layers, tapping out the air\n"
+              "Cure covered 2 days, then out of the mold\nCure a week more\nPaint, then seal",
+     "notes": "Set your price. Each mold pays for itself over many pours; wear a dust mask with dry mix."},
+    {"id": "garden_stake_sign", "group": "Plants & garden goods", "name": "Garden stake sign", "category": "garden goods",
+     "makes": 4, "makes_unit": "signs", "est_hours": 1.5,
+     "materials": "1 board Cedar fence picket 6ft\n4 pcs Wooden stake 18in\n8 pcs Exterior screws 1-1/4in\n"
+                  "2 oz Exterior paint\n2 oz Exterior sealer",
+     "tools": "Miter saw, drill/driver, wood burner or stencils",
+     "steps": "Cut the picket into sign blanks\nSand and round the edges\nLetter them (burn, paint or stencil)\n"
+              "Screw each to a stake\nSeal",
+     "notes": "Set your price. Herb and vegetable names sell beside the starts; a custom name is an order."},
     # ---------------------------------------------------------------- carving and whittling
     {"id": "carved_spoon", "group": "Carving & whittling", "name": "Carved spoon", "category": "carved goods",
      "makes": 1, "makes_unit": "spoons", "est_hours": 2.5,

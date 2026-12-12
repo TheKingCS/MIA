@@ -318,6 +318,10 @@ STARTERS: tuple[dict, ...] = (
      "authority": "Your county's or city's occupational tax office",
      "next_action": "Ask your county and city (from the property's real address) whether a business or rental there "
                     "owes an occupational licence tax, and when."},
+    {"id": "vendor_permit", "title": "Selling from a vehicle or a roadside spot: the town's vendor permit",
+     "kind": "permit", "jurisdiction": "county", "authority": "Your city clerk or county clerk",
+     "next_action": "Ask whether selling from a truck or a roadside stand needs a peddler's or transient vendor's "
+                    "permit, the fee, and where you may set up (a private lot needs the owner's yes)."},
     {"id": "property_tax", "title": "Property tax", "kind": "tax payment", "jurisdiction": "county",
      "authority": "Your county", "recurrence": "yearly",
      "next_action": "Check each property's bill date, discount date and due date with the county."},
