@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2455 files, 504,810 lines; 2455 files describe themselves; 26,181 of 26,327 classes and functions are documented.
+2456 files, 505,047 lines; 2456 files describe themselves; 26,184 of 26,330 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 279,164 lines; 12,575 of 12,653 classes and functions documented
+908 files, 279,327 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1128 files, 140,159 lines; 11,166 of 11,234 classes and functions documented
+1129 files, 140,233 lines; 11,169 of 11,237 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1905,6 +1905,7 @@
 - `tests/test_plumbing_sweep.py`: A plumbing sweep (2026-12-11): forty toilet, faucet, drain, pipe and water heater questions through whole turns; twenty-four had gone to the model.
 - `tests/test_pocket_api.py`: MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): pairing by a code a person approves (core/pocket_pairing.py: the key handed over once, only its hash kept, a "pocket" linked device), the key's scope reaching only /api/pocket/v1 (core/linked_devices.allows), the listener
 - `tests/test_pocket_client_sim.py`: MIA Pocket's own C link code (devices/pocket/firmware/src: net.c, json.c, store.c, link.c, unchanged) built for this computer (firmware/host: a stand-in for libctru's header, and link_sim.c driving it like the app's buttons) and run against MIA's real server over a real socket (DEC-0299): it pairs b
+- `tests/test_pond_sweep.py`: A pond sweep (2026-12-11): forty farm pond, fish raising and aquaponics questions through whole turns; thirty-five had gone to the model.
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c
 - `tests/test_portal_pictures.py`: Portal Pictures (core/portal_pictures.py, DEC-0140; the Nexus's portals are the person's stories since DEC-0153): the person puts one of their own paintings in a story's portal in the Nexus, or has MIA paint one for it, and can put it back to the original; each person's Nexus is their own. Uses the 
 - `tests/test_post_queue.py`: Posts drafted (core/post_queue.py; BUSINESS_DESK plan step 7): a build he finished in the last month is a post waiting for him, a recipe counted once however many times it's built, in words from his records only; he marks one posted or skips it, and nothing is posted by MIA; by voice too.

@@ -18,6 +18,10 @@ feeding, mowing and watering a lawn, crabgrass, dandelions, bare spots, grass fo
 lawn, moss, grubs, weeds in gravel, edging, pruning shrubs and hedges, cutting a branch, planting trees and their depth,
 mulch (never a volcano), grass seed, clippings, clover, leveling, a muddy yard, deer, a wildflower meadow, a rain
 garden, raking and composting leaves.
+A pond sweep (same day, `POND`, checked before them): what fish to stock and when, algae and green water, muddy
+water, a fish kill, aerating a pond, feeding fish, raising catfish, tilapia, trout, crawfish and koi, aquaponics and
+its fish, testing water, weeds, cattails and grass carp, a leak, liners, winter ice, herons, a stock tank pond,
+swimming, an overflow pipe, duckweed, fertilizing, a pond's size and building one, and harvesting fish.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
@@ -33,6 +37,133 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its own subject
+# the farm pond and raising fish (a pond sweep, 2026-12-11: each went to the model), checked before LAWN; a pond's
+# depth and its stocking numbers stay RULES' older rows
+POND = (
+    (r"\b(?:what|which|best)\b[^?]*\bfish\b[^?]*\b(?:stock|put)\b|\bstock\w*\b[^?]*\bpond\b[^?]*\bwith\b|\bwhen\b[^?]*"
+     r"\bstock\w*\b[^?]*\bpond\b",
+     "Stocking a farm pond, the usual extension way: largemouth bass with bluegill (and redear sunfish) for a pond of "
+     "an acre or more, stocked as fingerlings, the bluegill and redear in fall or early spring and the bass the "
+     "following June so the bluegill have spawned for them to eat. Channel catfish suit a small pond or a "
+     "catfish-only pond (they need feeding and restocking, rarely spawn in ponds). Buy from a licensed hatchery; never "
+     "move wild fish in (it brings disease and unwanted species), and check your state's stocking rules."),
+    (r"\b(?:algae|scum|green water|pond water (?:is )?green)\b[^?]*\bponds?\b|\bponds?\b[^?]*\b(?:algae|scum|green)\b|\bwhy\b"
+     r"[^?]*\bpond\b[^?]*\bgreen\b",
+     "Algae in a pond comes from nutrients (fertilizer, manure, leaves, septic runoff) plus sun. Green water is "
+     "plankton bloom and is often fine for fish; stringy mats are filamentous algae. Cut the nutrients (a grass buffer "
+     "strip 25 ft wide, cattle fenced out), rake out mats, add barley straw bales in spring, aerate, and use pond dye "
+     "to shade it. Copper algaecides kill fish and invertebrates if overdone and a big kill-off of algae in summer can "
+     "strip the oxygen: treat no more than a third of the pond at a time."),
+    (r"\b(?:muddy|cloudy|murky|brown|turbid)\b[^?]*\bpond\b|\bpond\b[^?]*\b(?:muddy|cloudy|murky)\b",
+     "Muddy pond water is clay held up by its electric charge, or by bottom-feeding fish and livestock stirring it. "
+     "Fence out cattle, grass the bare banks, and remove carp or bullheads. To settle the clay: gypsum (about 250 to "
+     "500 lb an acre-foot), agricultural lime where the water is acid, or bales of hay (two to three an acre) to "
+     "rot and settle it. Clear water may take a few weeks; test a bucketful first."),
+    (r"\bfish ?kills?\b|\b(?:fish|bass|bluegill|catfish)\b[^?]*\b(?:dying|died|dead|floating)\b[^?]*\bpond\b|\bpond\b[^?]*\b"
+     r"fish\b[^?]*\b(?:dying|died|dead)\b",
+     "A fish kill is almost always low oxygen: a hot, still, cloudy summer stretch, an algae bloom dying off, a pond "
+     "turning over after a cold rain, or ice and snow cover blocking sunlight in winter. Fish gulping at the surface "
+     "at dawn is the warning: run an aerator or a pump spraying water across the surface now. Other causes: runoff "
+     "of pesticide or manure, or disease. Remove the dead fish, and your state's fisheries office can test the "
+     "water."),
+    (r"\baerat\w*\b[^?]*\bponds?\b|\bponds?\b[^?]*\baerat\w*\b",
+     "Aerating a pond: a bottom diffuser (a compressor on shore pushing air through a line to diffusers on the "
+     "bottom) aerates and mixes the whole pond and suits deep ponds; a surface fountain or paddlewheel works for "
+     "shallow ones and emergencies. It prevents summer fish kills, cuts algae and muck, and keeps a hole in the ice. "
+     "Start a new diffuser slowly (minutes the first day, adding a little daily over two weeks), so it doesn't turn "
+     "the pond over and kill fish. Run it overnight in summer if nothing else."),
+    (r"\b(?:feed\w*|food)\b[^?]*\b(?:pond )?fish\b(?![^?]*\btank\b)|\bwhat do\b[^?]*\b(?:bluegill|bass|catfish|sunfish|"
+     r"crappie)\b[^?]*\beat\b",
+     "Feeding pond fish: bass and bluegill ponds need no feeding (the pond's insects and small fish feed them), but "
+     "floating pellet feed grows bluegill and catfish faster: about what they eat in 5 to 10 minutes, once a day, "
+     "when the water's above about 60 F, none in winter. Uneaten feed fouls the water. Bluegill eat insects, larvae, "
+     "small crustaceans and zooplankton; bass eat bluegill, minnows and frogs; catfish anything on the bottom."),
+    (r"\b(?:raise|raising|grow\w*|farm\w*)\b[^?]*\b(?:catfish|tilapia|trout|crawfish|crayfish|koi|perch)\b",
+     "Raising fish to eat, by kind: channel catfish in a warm pond, stocked 100 to 300 an acre (up to 1,000 with "
+     "feeding and an aerator), fed pellets daily in summer, harvested at about a pound in 18 months. Tilapia need "
+     "water above about 65 F (die below 50), so tanks indoors or a greenhouse in most of the US, and many states "
+     "require a permit. Trout need cold, clear, well-oxygenated water below about 68 F: a spring-fed pond or "
+     "raceway. Crawfish grow in shallow ponds with rice or forage planted for them. Koi are ornamental, long-lived and "
+     "need clean filtered water. Check your state's rules before stocking any species."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\baquaponics?\b|\b(?:best|which|what)\b[^?]*\bfish\b[^?]*\baquaponics?\b",
+     "Aquaponics raises fish and vegetables together: fish waste in the tank becomes ammonia, bacteria in the grow bed "
+     "turn it into nitrate, the plants take it up, and the cleaned water returns to the fish. Tilapia are the usual "
+     "fish where it's warm (65 to 85 F), with catfish, bluegill, perch or trout for cooler water and goldfish or koi "
+     "to start with. Leafy greens and herbs grow best; fruiting crops need a well-established system."),
+    (r"\btest\w*\b[^?]*\b(?:pond|fish tank|aquaponics?) water\b|\b(?:ammonia|nitrite|nitrate|ph)\b[^?]*\b(?:fish|pond|"
+     r"aquaponics?)\b",
+     "Testing pond or tank water: dissolved oxygen (above 5 mg/L; below 3 stresses fish), pH (6.5 to 9 for a pond, "
+     "6.8 to 7.2 in aquaponics), alkalinity (above 20 mg/L), and in tanks ammonia and nitrite (both near zero: above "
+     "about 1 mg/L ammonia or 0.5 nitrite harms fish) and nitrate. A freshwater test kit with liquid reagents beats "
+     "strips. Test in the morning, when oxygen is lowest."),
+    (r"\b(?:cattails?|weeds?|plants?|lily pads|duckweed|watermeal)\b[^?]*\bponds?\b|\bponds?\b[^?]*\b(?:cattails?|weeds?|lily "
+     r"pads)\b|\bgrass carp\b",
+     "Weeds in a pond: keep the edges 2 to 3 ft deep (cattails and rushes need shallow water), cut cattails below the "
+     "water line in late summer, rake out floating weeds, and shade with pond dye. Grass carp (sterile triploid ones, "
+     "with a state permit) eat submerged weeds, about 5 to 15 an acre, but not cattails or algae mats. Herbicides "
+     "must be labeled for water and used by the label (some states need a permit), never over the whole pond at once "
+     "in summer. Duckweed for feed is another matter: grown in its own shallow tank, it doubles in days."),
+    (r"\bpond\b[^?]*\b(?:leak\w*|won'?t hold water|losing water|seep\w*)\b|\b(?:stop|fix|seal)\w*\b[^?]*\bpond\b[^?]*\bleak\w*\b",
+     "A leaking farm pond: first rule out evaporation (a bucket of pond water set in the pond's edge loses the same if "
+     "it's only that). For a seeping bottom: drain or draw it down and spread sodium bentonite (about 1 to 3 lb a "
+     "sq ft, mixed into the top inches and packed), or compact a clay liner, or a flexible liner for a small pond. "
+     "Muskrat and crayfish burrows in the dam are another cause. A wet spot on the dam's back side is a pond engineer's "
+     "job: a failing dam can wash out."),
+    (r"\bpond liners?\b|\bliner\b[^?]*\bpond\b",
+     "Pond liners: EPDM rubber (45 mil, fish-safe, flexible, lasts 20 years or more) or reinforced polyethylene "
+     "(lighter, cheaper, tougher to puncture) for a backyard or small pond; preformed plastic shells for small water "
+     "gardens. Size: length plus twice the depth plus 2 ft, the same for width. Lay it over sand or an underlayment "
+     "fabric with stones and roots cleared, and keep the edge above the water line under stones."),
+    (r"\bpond\b[^?]*\b(?:freez\w*|ice|winter\w*)\b|\b(?:freez\w*|ice)\b[^?]*\bpond\b",
+     "A pond in winter: fish need a hole in the ice for gas to escape and oxygen to get in, mostly in a small or "
+     "shallow pond. A floating de-icer or a bubbler near the surface keeps one open; never break ice by pounding (the "
+     "shock harms fish). Clear snow off part of clear ice so light reaches the plants. Stop feeding below about 50 F. "
+     "Never walk on pond ice under 4 in of clear ice."),
+    (r"\bherons?\b|\b(?:birds?|raccoons?|otters?)\b[^?]*\b(?:fish|pond)\b",
+     "Keeping herons off a pond: they wade in from shallow edges, so steep sides and water at least 2 ft deep at the "
+     "edge help; net small ponds, string fishing line a foot above the water around the edge, give fish hiding places "
+     "(pipe, rock caves, plants), and use a motion-activated sprinkler. A decoy heron works only if moved often. Herons "
+     "are protected by law: deter, never harm them."),
+    (r"\bstock (?:tank|trough) ponds?\b|\bponds?\b[^?]*\bstock (?:tank|trough)\b",
+     "A stock tank pond: a galvanized or poly tank set level, partly buried or on sand, filled and left a few days "
+     "(dechlorinate city water). A small pump and filter or a solar fountain, a few water plants covering about half the "
+     "surface, and goldfish or minnows for mosquitoes, about one small fish per 10 gallons. Shade in summer, a de-icer "
+     "in winter, and a ramp or stone so wildlife can climb out."),
+    (r"\bswim\w*\b[^?]*\bponds?\b|\bponds?\b[^?]*\bswim\w*\b",
+     "Swimming in a farm pond: many do, but with care. Never alone, never diving (hidden stumps and shallow spots), "
+     "life jackets for children and weak swimmers, and a throw ring on the bank. Stay out during an algae bloom with "
+     "scum or blue-green streaks (some make toxins; keep dogs out too), after heavy rain or near livestock runoff, and "
+     "with open cuts. In warm water in a hot summer, keep your head above water and wear nose clips (a rare "
+     "amoeba in warm fresh water can enter through the nose)."),
+    (r"\boverflow (?:pipe|spillway)\b|\b(?:spillway|drop inlet|trickle tube)\b",
+     "A pond's overflow pipe (principal spillway): a pipe through the dam, often with a riser, that carries normal "
+     "flow out at the right water level so water never tops the dam. An emergency spillway, a wide grassed channel "
+     "around one end, carries big storms. Both need sizing for the watershed; the NRCS (your local USDA office) "
+     "designs farm ponds for free in many places."),
+    (r"\bduckweed\b",
+     "Duckweed for feed: grow it in a shallow tub or pond (6 to 12 in deep) with a little manure tea or compost "
+     "water, in partial shade, and skim off half every few days; it can double in 2 to 3 days in warm weather and is "
+     "about 25 to 35% protein, eaten fresh by chickens, ducks, pigs, fish and rabbits. Keep it out of ponds where you "
+     "don't want it: it covers them and steals oxygen."),
+    (r"\bfertili[sz]\w*\b[^?]*\bponds?\b|\bponds?\b[^?]*\bfertili[sz]\w*\b",
+     "Fertilizing a pond grows plankton, the start of the food chain, and can triple a bass and bluegill pond's "
+     "fish, but only in ponds with little water flowing through, clear water and no weed problem, and once started "
+     "it must be kept up. Liquid or soluble pond fertilizer from spring when water hits 60 F, until visibility (a "
+     "white disk on a stick) is 18 to 24 in. Never in a pond that's already green or weedy."),
+    (r"\b(?:how big|what size|how large)\b[^?]*\bponds?\b|\b(?:build|dig|make)\w*\b[^?]*\b(?:farm |backyard |small |garden "
+     r")?ponds?\b",
+     "A pond's size and building one: a farm pond for fish at least half an acre (an acre or more for bass and "
+     "bluegill), with a watershed of about 5 to 20 acres per surface acre in the east (more in dry country) and clay "
+     "soil that holds water; the NRCS designs them free, and many places need a permit for a dam. A backyard pond: "
+     "a level, partly sunny spot away from trees, at least 2 ft deep (3 for fish over winter), a liner over sand, "
+     "shelves for plants, and a pump with a filter. Call 811 before digging."),
+    (r"\bharvest\w*\b[^?]*\bfish\b|\b(?:catch|net|seine)\w*\b[^?]*\bfish\b[^?]*\bpond\b",
+     "Harvesting pond fish: keep the balance in a bass and bluegill pond, about 4 to 5 lb of bluegill taken for each "
+     "pound of bass, releasing bass of 12 to 15 in for the first years so they keep the bluegill thinned. Catfish come "
+     "out by hook, trotline or seine net when they're a pound or more. Put them on ice at once; clean within a few "
+     "hours. Your state's fishing rules may apply even on a private pond."),
+)
+
 # the lawn, the yard and its trees (a lawn and yard sweep, 2026-12-11: each went to the model), checked before RULES;
 # never a pasture, a hayfield or a garden bed's (theirs are RULES' and core/crop_growing's)
 _NOT_PASTURE = r"^(?![^?]*\b(?:pastures?|hay ?fields?|paddocks?|fields?|garden beds?|vegetable garden|crops?)\b)"
@@ -73,7 +204,7 @@ LAWN = (
      "Augustine or some zoysias in the south. Any grass needs about 4 hours of sun; with less, grow a ground cover "
      "(pachysandra, vinca, ajuga, moss) or mulch instead. Thin the lower tree branches to let light in, mow taller, "
      "and seed in fall when the leaves are down."),
-    (r"\baerat\w*\b",
+    (r"^(?![^?]*\b(?:ponds?|tanks?|aquariums?|aquaponics|water|compost|wine|soil blocks?)\b)[^?]*\baerat\w*\b",
      "Aerating a lawn: with a core aerator (rent one) that pulls plugs, not spikes, which press the soil tighter. "
      "Do it when the grass is growing: early fall for cool-season grass, late spring for warm-season, with the soil "
      "moist. Mark sprinkler heads, go over it twice in a crisscross, leave the plugs to break down, then overseed and "
@@ -512,7 +643,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`LAWN`, the lawn and yard's, then `RULES`), or None; a fruit tree's spacing from its own
+    """Pure logic. The rule of thumb his words ask about (`POND`, the pond and its fish, then `LAWN`, the lawn
+    and yard's, then `RULES`), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -524,7 +656,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in LAWN + RULES:  # the lawn and yard's first (a lawn and yard sweep, 2026-12-11)
+    for pattern, answer in POND + LAWN + RULES:  # the pond's, then the lawn and yard's, first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
